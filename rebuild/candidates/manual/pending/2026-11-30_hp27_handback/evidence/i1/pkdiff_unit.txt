@@ -1,0 +1,9 @@
+NEW_ONLY	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	-	-	NOADDR/5/n/n
+NEW_ONLY	??1?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@	-	-	NOADDR/5/n/n
+NEQ_TO_EQ	??1CDrawDamage@NPlayerGui@@QAE@XZ	00441c70	NEQ/51/n/n	EQ/58/n/n
+SIZE_OR_LEAFREF	??1CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@XZ	-	NOADDR/51/n/n	NOADDR/58/n/n
+NEQ_TO_EQ	??_GCDrawDamage@NPlayerGui@@QAEPAXI@Z	00442d50	NEQ/71/n/n	EQ/78/n/n
+NEQ_TO_EQ	??_GCDrawHighlightingTargetingCursor@NPlayerGui@@QAEPAXI@Z	00442e60	NEQ/71/n/n	EQ/78/n/n
+NEQ_TO_EQ	?DeleteData@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@SIXPAX@Z	00443840	NEQ/63/n/y	EQ/76/n/y
+NEQ_TO_EQ	?DeleteData@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@SIXPAX@Z	00443930	NEQ/63/n/y	EQ/76/n/y
+# {'same': 455, 'NEW_ONLY': 2, 'NEQ_TO_EQ': 5, 'SIZE_OR_LEAFREF': 1}

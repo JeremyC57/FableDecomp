@@ -1,0 +1,6 @@
+0043fcf0	src	DIFF		rebuild/src/compiled/00/43/stdListbase_Listbase_0043fcf0.cpp
+0064ed4f	src	DIFF		rebuild/src/compiled/00/64/NPlayerGuiCDrawDamage_Draw_0064ed4f.cpp
+0064bfba	src	DIFF		rebuild/src/compiled/00/64/NPlayerGuiCDrawHighlightingTargetingCursor_Draw_0064bfba.cpp
+00439070	src	DIFF		rebuild/src/compiled/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070.cpp
+00439070	test	DIFF		rebuild/tests/00/43/CPlayerGui_DrawPreparePrimitivesForEngine_00439070_test.cpp
+00442d50	src	DIFF		rebuild/src/compiled/00/44/NPlayerGuiCDrawDamage_GCDrawDamageNPlayerGuiQAEPAXIZ_00442d50.cpp

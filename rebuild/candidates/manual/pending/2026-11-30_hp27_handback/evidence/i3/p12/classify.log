@@ -1,0 +1,17 @@
+slot PAIRS rows 24048; by table {'table_missing': 21826, 'table_self_target': 168, 'table_other_witness': 2018, 'table_same_witness': 24, 'table_missing_anon': 12}
+SLOT_SELF_SAME distinct (folded) pairs: 1842 (self from rec self_leaf 1842, from the one-spelling fallback 0; also a leaf add 0)
+SLOT_OTHER also a leaf add: 0 (derive excludes these from its slot add lines)
+SLOT_OTHER distinct pairs: 4642 by class {'pdb_name': 1283, 'placeholder': 2458, 'unclassified': 297, 'base_name': 602, 'alias': 2}
+  ('placeholder', 'stand_in_pattern')	1683
+  ('pdb_name', 'slot symbol in a PDB set, self not')	1202
+  ('base_name', 'base')	602
+  ('placeholder', 'purecall_local_model')	521
+  ('placeholder', 'local-model spelling, self proven')	254
+  ('unclassified', 'neither spelling in a PDB set')	166
+  ('unclassified', 'no_self')	118
+  ('pdb_name', 'both PDB, different')	81
+  ('unclassified', 'self is a stand-in, slot symbol not PDB')	13
+  ('alias', 'same member, unrelated classes, both PDB')	2
+SELF_TARGET distinct pairs: 168 by (RHP26-2, fold_equal) {('emit', 'y'): 58, 'hp25_54_y': 66, 'hp25_54_n': 102, ('emit', 'n'): 11, ('skip', 'y'): 99}
+HP25 (b) residual pairs: 280 by class {'self_same_now': 5, 'unclassified': 82, 'placeholder': 145, 'pdb_name': 46, 'alias': 2}
+

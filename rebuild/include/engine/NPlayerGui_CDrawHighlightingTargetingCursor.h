@@ -49,6 +49,12 @@ private:
 #else
 class CDrawHighlightingTargetingCursor : public CDrawBase {
 public:
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWHIGHLIGHTINGTARGETINGCURSOR_HP27_DECLS
+    // Retail opt-in (HP27, row 0x0043B570 CPlayerGui::CPlayerGui): Ego_r.pdb / FableWin.pdb
+    // ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+    // (out of line at 0x006542A4). Declaration only; no layout change.
+    CDrawHighlightingTargetingCursor(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators);   // 0x006542A4
+#endif
     void Draw(const CEnginePrimitivePrepareInfo& info);                  // 0x0064BFBA ?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWHIGHLIGHTINGTARGETINGCURSOR_CLEAR
     // Retail opt-in (wfA2, row 0x00439070 CPlayerGui::DrawPreparePrimitivesForEngine): Ego_r.pdb / FableWin.pdb

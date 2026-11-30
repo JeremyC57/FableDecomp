@@ -1,0 +1,219 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0043b570	41	dir32	??_7CPlayerGui@@6B@	0123177c	other_witness	self	vftable	agree_pdb	??_7CPlayerGui@@6B@	leaf	-
+0043b570	52	DISP32	??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z	0049166e	same_witness	other_spelling	func	split_fixable	??0CSubtitleRenderer@@QAE@PAVCGraphicDataBank@@@Z	leaf	-
+0043b570	57	dir32	?GUI_FONT_NAME@?A0xd6f28c9e@@3VCCharString@@A	013b8788	same_witness	self	data	agree_unverified	?GUI_FONT_NAME@?A0x866a837c@@3VCCharString@@A	leaf	-
+0043b570	70	dir32	?PFontManager@@3PAVCFontManager@@A	013b838c	other_witness	self	data	agree_descriptive	?PFontManager@@3PAVCFontManager@@A	leaf	-
+0043b570	75	DISP32	?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z	009e2c80	other_witness	self	func	agree_pdb	?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z	leaf	-
+0043b570	849	DISP32	??0CBaseClass@@QAE@XZ	0099a2d0	other_witness	self	func	split_fixable	??0CBaseClass@@QAE@XZ	leaf	-
+0043b570	856	dir32	??_7CEnginePrimitiveHandle@@6B@	0122f598	other_witness	no_self	vftable	split_fixable		leaf	-
+0043b570	872	DISP32	_malloc	00bfea0e	other_witness	self	c	agree_std	_malloc	leaf	-
+0043b570	896	DISP32	_malloc	00bfea0e	other_witness	self	c	agree_std	_malloc	leaf	-
+0043b570	925	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	948	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	953	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	963	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	970	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	979	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	984	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1034	DISP32	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z	004428f0	other_witness	self	func	split_unknown	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z	leaf	-
+0043b570	1039	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1067	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	1072	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1082	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	1089	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	1098	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	1103	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1151	DISP32	?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z	00442770	other_witness	other_spelling	func	split_unknown	?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z	leaf	-
+0043b570	1156	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1184	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	1189	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1199	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	1206	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	1215	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	1220	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1268	DISP32	?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z	00442770	other_witness	other_spelling	func	split_unknown	?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z	leaf	-
+0043b570	1275	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	1293	DISP32	??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z	0066eab7	same_witness	other_spelling	func	split_fixable	??0CManager@NHeroInformationScreens@@QAE@PAVCWorld@@@Z	leaf	-
+0043b570	1326	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+0043b570	1342	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+0043b570	1358	DISP32	_free	00bfea14	other_witness	self	c	agree_std	_free	leaf	-
+0043b570	1367	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+0043b570	1385	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	1400	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1418	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	1423	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1433	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	1440	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	1449	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	1455	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1463	DISP32	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	0065431d	same_witness	self	func	split_fixable	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	leaf	-
+0043b570	1479	DISP32	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z	00445190	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z	leaf	-
+0043b570	1486	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	1501	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1519	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	1524	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1534	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	1541	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	1550	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	1555	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1563	DISP32	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	0065431d	same_witness	self	func	split_fixable	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	leaf	-
+0043b570	1579	DISP32	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z	00445190	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z	leaf	-
+0043b570	1586	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	1601	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1619	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	1624	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1634	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	1641	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	1650	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	1656	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1664	DISP32	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	0065431d	same_witness	self	func	split_fixable	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	leaf	-
+0043b570	1680	DISP32	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z	00445190	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z	leaf	-
+0043b570	1687	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	1702	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1720	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	1725	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1735	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	1742	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	1751	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	1757	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1765	DISP32	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	0065431d	same_witness	self	func	split_fixable	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	leaf	-
+0043b570	1781	DISP32	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z	00445190	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z	leaf	-
+0043b570	1788	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	1803	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1821	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	1826	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1836	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	1843	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	1852	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	1857	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1865	DISP32	??0CCrimeStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	00654392	same_witness	other_spelling	func	split_fixable	??0CCrimeStatBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	leaf	-
+0043b570	1881	DISP32	?Reset@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@QAEXPAVCCrimeStatBar@NPlayerGui@@@Z	00445200	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@QAEXPAVCCrimeStatBar@NPlayerGui@@@Z	leaf	-
+0043b570	1891	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	1906	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1924	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	1929	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1939	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	1946	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	1955	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	1961	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	1969	DISP32	??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	006543af	same_witness	other_spelling	func	split_fixable	??0CMultiStatBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	leaf	-
+0043b570	1985	DISP32	?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z	00445270	same_witness	other_spelling	func	split_fixable	?Reset@CCountedPointer_00444e10@@QAEXPAX@Z	leaf	-
+0043b570	1992	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2007	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	2025	DISP32	??0CCharString@@QAE@PBDJ@Z	0099ebf0	other_witness	self	func	split_fixable	??0CCharString@@QAE@PBDJ@Z	leaf	-
+0043b570	2030	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	2040	DISP32	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	other_witness	self	func	split_fixable	?Get@CGameDefinitionManager@@SIAAV1@XZ	leaf	-
+0043b570	2047	DISP32	??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z	0043ff30	same_witness	other_spelling	func	split_fixable	?GetDef_0043ff30@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	leaf	-
+0043b570	2056	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+0043b570	2062	dir32	?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A	013b878c	other_witness	no_self	data	split_unknown		leaf	-
+0043b570	2070	DISP32	??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	006543ff	same_witness	other_spelling	func	split_fixable	??0CAutoPickupBar@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	leaf	-
+0043b570	2086	DISP32	?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z	004452e0	same_witness	other_spelling	func	split_fixable	?Reset@CCountedPointer_00444e50@@QAEXPAX@Z	leaf	-
+0043b570	2093	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2115	DISP32	??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e1e4	same_witness	other_spelling	func	split_fixable	??0CDrawHealth@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2131	DISP32	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z	00444050	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z	leaf	-
+0043b570	2138	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2160	DISP32	??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e24f	same_witness	other_spelling	func	split_fixable	??0CDrawStamina@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2176	DISP32	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z	004440c0	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z	leaf	-
+0043b570	2183	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2205	DISP32	??0CDrawCombatMultiplier@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e2a6	same_witness	self	func	agree_pdb	??0CDrawCombatMultiplier@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@N	leaf	-
+0043b570	2221	DISP32	?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z	00444130	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z	leaf	-
+0043b570	2228	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2250	DISP32	??0CDrawSpiritsHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d2a9	same_witness	self	func	agree_pdb	??0CDrawSpiritsHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPla	leaf	-
+0043b570	2266	DISP32	?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z	004441a0	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z	leaf	-
+0043b570	2276	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2298	DISP32	??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e83f	same_witness	self	func	agree_pdb	??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui	leaf	-
+0043b570	2314	DISP32	?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z	00445400	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z	leaf	-
+0043b570	2321	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2343	DISP32	??0CDrawScreenFade@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e8dc	same_witness	other_spelling	func	split_fixable	??0CDrawScreenFade@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2359	DISP32	?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z	00444210	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z	leaf	-
+0043b570	2366	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2388	DISP32	??0CDrawMoney@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d2c5	same_witness	other_spelling	func	split_fixable	??0CDrawMoney@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2404	DISP32	?Reset@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@QAEXPAVCDrawMoney@NPlayerGui@@@Z	00444280	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@QAEXPAVCDrawMoney@NPlayerGui@@@Z	leaf	-
+0043b570	2411	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2433	DISP32	??0CDrawRenown@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d2e1	same_witness	other_spelling	func	split_fixable	??0CDrawRenown@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2449	DISP32	?Reset@?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@QAEXPAVCDrawRenown@NPlayerGui@@@Z	004442f0	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@QAEXPAVCDrawRenown@NPlayerGui@@@Z	leaf	-
+0043b570	2456	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2478	DISP32	??0CDrawMorality@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d2fd	same_witness	other_spelling	func	split_fixable	??0CDrawMorality@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2494	DISP32	?Reset@?$CCountedPointer@VCDrawMorality@NPlayerGui@@@@QAEXPAVCDrawMorality@NPlayerGui@@@Z	00444360	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawMorality@NPlayerGui@@@@QAEXPAVCDrawMorality@NPlayerGui@@@Z	leaf	-
+0043b570	2501	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2523	DISP32	??0CDrawExperience@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e952	same_witness	self	func	agree_pdb	??0CDrawExperience@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayer	leaf	-
+0043b570	2539	DISP32	?Reset@?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@QAEXPAVCDrawExperience@NPlayerGui@@@Z	004443d0	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@QAEXPAVCDrawExperience@NPlayerGui@@@Z	leaf	-
+0043b570	2546	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2568	DISP32	??0CDrawCrime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d319	same_witness	other_spelling	func	split_fixable	??0CDrawCrime@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2584	DISP32	?Reset@?$CCountedPointer@VCDrawCrime@NPlayerGui@@@@QAEXPAVCDrawCrime@NPlayerGui@@@Z	00444440	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawCrime@NPlayerGui@@@@QAEXPAVCDrawCrime@NPlayerGui@@@Z	leaf	-
+0043b570	2591	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2613	DISP32	??0CDrawReceivedItems@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d335	same_witness	self	func	agree_pdb	??0CDrawReceivedItems@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPla	leaf	-
+0043b570	2629	DISP32	?Reset@?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@QAEXPAVCDrawReceivedItems@NPlayerGui@@@Z	004444b0	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@QAEXPAVCDrawReceivedItems@NPlayerGui@@@Z	leaf	-
+0043b570	2636	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2658	DISP32	??0CDrawFishingGame@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d351	same_witness	self	func	agree_pdb	??0CDrawFishingGame@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlaye	leaf	-
+0043b570	2674	DISP32	?Reset@?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@QAEXPAVCDrawFishingGame@NPlayerGui@@@Z	00444520	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@QAEXPAVCDrawFishingGame@NPlayerGui@@@Z	leaf	-
+0043b570	2681	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2703	DISP32	??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e0a1	same_witness	self	func	agree_pdb	??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlaye	leaf	-
+0043b570	2719	DISP32	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z	00444590	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z	leaf	-
+0043b570	2726	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2748	DISP32	??0CDrawAutoPickups@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d36d	same_witness	other_spelling	func	split_fixable	??0CDrawAutoPickups@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2764	DISP32	?Reset@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QAEXPAVCDrawAutoPickups@NPlayerGui@@@Z	00444600	same_witness	other_spelling	func	split_fixable	?Reset@CCountedPointer_004437e0@@QAEXPAX@Z	leaf	-
+0043b570	2771	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2793	DISP32	??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064ed06	same_witness	other_spelling	func	split_fixable	??0CDrawPerceivers@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2809	DISP32	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	00444670	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	leaf	-
+0043b570	2816	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2838	DISP32	??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d3da	same_witness	other_spelling	func	split_fixable	??0CDrawDamage@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2854	DISP32	?Reset@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@QAEXPAVCDrawDamage@NPlayerGui@@@Z	004446e0	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@QAEXPAVCDrawDamage@NPlayerGui@@@Z	leaf	-
+0043b570	2861	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2883	DISP32	??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064f659	same_witness	other_spelling	func	split_fixable	??0CDrawQuestInfo@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2899	DISP32	?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z	00445470	same_witness	other_spelling	func	split_fixable	?Reset@CCountedPointer_00445370@@QAEXPAX@Z	leaf	-
+0043b570	2909	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2931	DISP32	??0CDrawGuildSeal@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	00651904	same_witness	other_spelling	func	split_fixable	??0CDrawGuildSeal@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	2947	DISP32	?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z	00445520	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z	leaf	-
+0043b570	2954	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	2976	DISP32	??0CDrawScriptScreenText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064da6e	same_witness	self	func	agree_pdb	??0CDrawScriptScreenText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@N	leaf	-
+0043b570	2992	DISP32	?Reset@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@QAEXPAVCDrawScriptScreenText@NPlayerGui@@@Z	004447c0	same_witness	other_spelling	func	split_fixable	?Reset@CCountedPointer_004438b0@@QAEXPAX@Z	leaf	-
+0043b570	2999	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3021	DISP32	??0CDrawTargetInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064dab4	same_witness	other_spelling	func	split_fixable	??0CDrawTargetInfo@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	3037	DISP32	?Reset@?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@QAEXPAVCDrawTargetInfo@NPlayerGui@@@Z	00444830	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@QAEXPAVCDrawTargetInfo@NPlayerGui@@@Z	leaf	-
+0043b570	3044	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3066	DISP32	??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	006542a4	same_witness	other_spelling	func	split_fixable	??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	3082	DISP32	?Reset@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawHighlightingTargetingCursor@NPlayerGui@@@Z	004448a0	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawHighlightingTargetingCursor@NPlayer	leaf	-
+0043b570	3089	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3111	DISP32	??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	006542f7	same_witness	self	func	agree_pdb	??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerG	leaf	-
+0043b570	3127	DISP32	?Reset@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@QAEXPAVCDrawWorldTime@NPlayerGui@@@Z	00444910	same_witness	other_spelling	func	split_fixable	?Reset@CCountedPointer_00443980@@QAEXPAX@Z	leaf	-
+0043b570	3134	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3156	DISP32	??0CDrawLetterBoxBlackBars@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e906	same_witness	self	func	agree_pdb	??0CDrawLetterBoxBlackBars@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase	leaf	-
+0043b570	3172	DISP32	?Reset@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@QAEXPAVCDrawLetterBoxBlackBars@NPlayerGui@@@Z	004449f0	same_witness	other_spelling	func	split_fixable	?Reset@CCountedPointer_004439e0@@QAEXPAX@Z	leaf	-
+0043b570	3179	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3201	DISP32	??0CDrawBettingHUD@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e92c	same_witness	self	func	agree_pdb	??0CDrawBettingHUD@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayer	leaf	-
+0043b570	3217	DISP32	?Reset@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@QAEXPAVCDrawBettingHUD@NPlayerGui@@@Z	00444a60	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@QAEXPAVCDrawBettingHUD@NPlayerGui@@@Z	leaf	-
+0043b570	3224	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3246	DISP32	??0CDrawProjectileTargetingCentre@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064e1be	same_witness	self	func	agree_pdb	??0CDrawProjectileTargetingCentre@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCD	leaf	-
+0043b570	3262	DISP32	?Reset@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@QAEXPAVCDrawProjectileTargetingCentre@NPlayerGui@@@Z	00444ad0	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@QAEXPAVCDrawProjectileTargetingCentre@NPlayerGui@	leaf	-
+0043b570	3269	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3291	DISP32	??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	00654258	same_witness	other_spelling	func	split_fixable	??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	3307	DISP32	?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z	00444b40	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@	leaf	-
+0043b570	3314	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3336	DISP32	??0CDrawSpiritScores@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064d389	same_witness	self	func	agree_pdb	??0CDrawSpiritScores@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlay	leaf	-
+0043b570	3352	DISP32	?Reset@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@QAEXPAVCDrawSpiritScores@NPlayerGui@@@Z	00444bb0	same_witness	other_spelling	func	split_fixable	?Reset@CCountedPointer_00443ac0@@QAEXPAX@Z	leaf	-
+0043b570	3359	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3381	DISP32	??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064dd4d	same_witness	self	func	agree_pdb	??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawB	leaf	-
+0043b570	3397	DISP32	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z	00444c20	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z	leaf	-
+0043b570	3404	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3426	DISP32	??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064da8a	same_witness	self	func	agree_pdb	??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@	leaf	-
+0043b570	3442	DISP32	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z	00445120	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z	leaf	-
+0043b570	3449	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3471	DISP32	??0CDrawMouseCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	00658240	same_witness	other_spelling	func	split_fixable	??0CDrawMouseCursor@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	3487	DISP32	?Reset@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QAEXPAVCDrawMouseCursor@NPlayerGui@@@Z	00444c90	same_witness	other_spelling	func	split_fixable	?Reset@CCountedPointer_00443b20@@QAEXPAX@Z	leaf	-
+0043b570	3494	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3518	DISP32	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	other_witness	other_spelling	func	split_fixable	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAUCRetailDrawList@1@@Z	leaf	-
+0043b570	3527	dir32	??_7CDrawNPCName@NPlayerGui@@6B@	01231770	same_witness	self	vftable	agree_pdb	??_7CDrawNPCName@NPlayerGui@@6B@	leaf	-
+0043b570	3532	DISP32	??0CWideString@@QAE@XZ	0099aed0	other_witness	self	func	split_fixable	??0CWideString@@QAE@XZ	leaf	-
+0043b570	3555	DISP32	?Reset@?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@QAEXPAVCDrawNPCName@NPlayerGui@@@Z	00444d00	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@QAEXPAVCDrawNPCName@NPlayerGui@@@Z	leaf	-
+0043b570	3562	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3584	DISP32	??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	006579b0	same_witness	other_spelling	func	split_fixable	??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	3600	DISP32	?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z	00444980	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z	leaf	-
+0043b570	3610	DISP32	??2@YAPAXI@Z	00bfea1a	other_witness	self	func	agree_pdb	??2@YAPAXI@Z	leaf	-
+0043b570	3632	DISP32	??0CDrawQuickAccessIconsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	00657d60	same_witness	other_spelling	func	split_fixable	??0CDrawQuickAccessIconsPC@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	leaf	-
+0043b570	3648	DISP32	?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z	00444750	same_witness	self	func	agree_pdb	?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z	leaf	-
+0043b570	-	slot	??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	0043cb60	same_witness	other_spelling	slot	split_fixable	??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	slot	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@#0
+0043b570	-	slot	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00644627	other_witness	self	slot	agree_pdb	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	slot	??_7CDrawNPCName@NPlayerGui@@6B@#0
+0043b570	-	slot	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	00442760	other_witness	self	slot	agree_pdb	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	slot	??_7CDrawNPCName@NPlayerGui@@6B@#1
+0043b570	-	slot	??_ECEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	other_witness	self	slot	agree_pdb	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	slot	??_7CEnginePrimitiveHandle@@6B@#0
+0043b570	-	slot	??_ECPlayerGui@@UAEPAXI@Z	00444f20	same_witness	other_spelling	slot	split_fixable	?ScalarDeletingDestructor@CPlayerGui@@QAEPAXI@Z	slot	??_7CPlayerGui@@6B@#0

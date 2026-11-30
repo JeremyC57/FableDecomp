@@ -1241,3 +1241,17 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **R521-3:** a T3 line that records the same respell may be pulled at landing (as nf378 was for HP26). T3 line 404 (nf296) for 0x00646010
     qualifies: its "skipped-held: NF295 entry" hold is long done. Regenerate any recipe pool only after a census, screened for T3-held
     binders and stale lines.
+- **HP27 (2026-11-30; coordinator via the advisor):**
+  - **RHP27-1:** no port may add references that no landed row defines. The stat-bar DeleteData copies wait for the naming lane to
+    respell 0x0043FD40, 0x0043FD80 and 0x004407B0. Apply the folded-address rule on 0x004407B0 first (14 call sites under several
+    element spellings).
+  - **RHP27-2:** a self-target `??_E` slot that folds to the row's own `??_G` Leaf is skipped, as the row's own self. The remaining
+    contradictions go to HOLDS for the naming lane.
+  - **RHP27-3:** HP27's 1,842 SLOT_SELF_SAME lines are applied in their own commit after HP27 lands. Before that, the coordinator checks:
+    - every symbol equals its target's self in a fresh rec dump;
+    - apply_table `--dry`;
+    - a tracker run that expects 0 moves;
+    - a control on about ten emitters.
+
+    SLOT_OTHER stays unapplied (RHP25-5). Its sandbox figure (2,400 of the 3,551 `??_7`-witness rows derived): agree_pdb 31,996 ->
+    30,477, NEW_SPLIT 3,263.

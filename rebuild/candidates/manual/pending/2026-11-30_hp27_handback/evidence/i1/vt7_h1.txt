@@ -1,0 +1,4 @@
+??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@
+??_7CDrawNPCName@NPlayerGui@@6B@
+??_7CEnginePrimitiveHandle@@6B@
+??_7CPlayerGui@@6B@

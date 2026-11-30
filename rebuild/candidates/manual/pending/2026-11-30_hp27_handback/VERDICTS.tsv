@@ -1,0 +1,6 @@
+item	address	verdict	note
+1	0043b570	UNIT hp27_drawers_unit (ACCEPT)	CDrawDamage / CDrawHighlightingTargetingCursor on their shared headers; leaf raw-equal 3661; DeleteData 0x00443840 / 0x00443930 NEQ 63 -> EQ 76, ??_G 0x00442D50 / 0x00442E60 NEQ 71 -> EQ 78, ~CDrawDamage 0x00441C70 NEQ 51 -> EQ 58; 0 EQ -> NEQ; strict HEADER_POLICY both (18 -> 16 warnings), non-strict RELOCATION_MATCH PASS; tracker 0 moves
+1	0043fcf0	NO CHANGE	landed; Leaf = the declared spelling; it is the definer of the unit's new UND (link 0 new unresolved)
+1	00a01c10	NO CHANGE	landed; Leaf ??1CBaseIntelligentPointer@@UAE@XZ = what the HTC half references
+1	0064d3da 006542a4 00442d50 00443840 004446e0 00442e60 00443930 004448a0	NOT PORTED (not needed as definers)	the unit is the only definer the three opt-ins need (RHP20-2); the ctor rows 0x0064D3DA / 0x006542A4 stay split_fixable T3 (stand-in selves), a follow-on port that can use the HP27_DECLS opt-ins
+2	00444d90 00444dd0 00444e10 00444e50	HOLD (not ported)	copies would reach EQ (read from retail disassembly, not compiled) only through three out-of-line callees whose landed selves are stand-ins (0x004407B0, 0x0043FD40, 0x0043FD80): the port would add 3 non-CRT UND references no landed row defines; see NOTES item 2, HOLDS.tsv, RULINGS_NEEDED.tsv

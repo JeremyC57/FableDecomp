@@ -1,0 +1,3 @@
+NOT_REPRODUCED 0043b570 ??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z 00444f20
+NOT_REPRODUCED 0043b570 ??_ECPlayerGui@@UAEPAXI@Z 0043cb60
+{'reproduced': 80, 'reproduced_leaf': 80, 'not_reproduced': 2, 'table_lines': 82}

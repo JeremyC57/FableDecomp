@@ -867,3 +867,13 @@ one-page rules digest are started. The landing script is still to build. A secon
 - **NF522 launched:** the census finish, one full-gate batch of the tryable rows, then the queued `??_G` selves, the CFadeInFadeOutBase
   ctor duplicate and the 17 port_onto_header slot rows.
 - **The landing script** (`lane_tools/coordinator/land_check.py`) is drafted, but not committed until its controls pass.
+
+**HP27 landed** (2026-11-30; `batches/2026-11-30_landing_hp27_drawers_unit/`, rulings RHP27-1..3): 1 row plus two add-only opt-ins;
+agree_pdb unchanged at 31,996.
+- The Damage / HTC drawer copies in 0x0043B570 are EQ on their headers.
+- The stat-bar copies wait for the naming lane (RHP27-1).
+- **Bulk slot derive** (2,400 of 3,551 rows): 1,842 SLOT_SELF_SAME lines will be applied separately (RHP27-3). Applying SLOT_OTHER would
+  take agree_pdb 31,996 -> 30,477, so it stays unapplied.
+- **`land_check.py` adopted** (tools commit) after its controls: it stops on a stale orig/, an open claim, a live lock, a changed payload,
+  a missing orig/ file, a hex dump and a planted table line. HP27 was its first landing.
+- **HP28 launched.**

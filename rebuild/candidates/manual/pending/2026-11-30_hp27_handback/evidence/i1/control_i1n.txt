@@ -1,0 +1,3 @@
+REPRODUCED_SLOT 0043b570 ??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z 0043cb60
+REPRODUCED_SLOT 0043b570 ??_ECPlayerGui@@UAEPAXI@Z 00444f20
+{'reproduced': 82, 'reproduced_leaf': 80, 'reproduced_slot': 2, 'table_lines': 82}

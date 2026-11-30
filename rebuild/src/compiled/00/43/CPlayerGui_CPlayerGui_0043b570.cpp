@@ -24,6 +24,11 @@
 //   FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS gives the inline CDrawNPCName ctor's ??_7CDrawNPCName@NPlayerGui@@6B@ retail's slot order
 //   (0x01231770: slot 0 ClearPrimitivesIfNecessary 0x00644627, slot 1 ClearPrimitives 0x00442760). FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF
 //   (chunk 853's ~CPlayerGui form) is not defined: in this TU it only reshaped the Melee ??1 / CDefPointer copies (RHP24-1).
+// Shape (HP27, 2026-11-30, RHP25-2 debt): CDrawDamage and CDrawHighlightingTargetingCursor are their shared-header classes too (ctor
+//   declarations from the HP27_DECLS opt-ins), so the CCountedPointer DeleteData copies 0x00443840 / 0x00443930 and the ??_G copies
+//   0x00442D50 / 0x00442E60 destroy the +0x28 member first, as retail: Damage's list base destructor out of line (0x0043FCF0, declared
+//   only: FABLE_RETAIL_NPLAYERGUI_CDRAWDAMAGE_HP27_LIST_BASE_DTOR_DECL, RHP26-3; the landed 0x0043FCF0 row is its owner), HTC's
+//   CIntelligentPointer<CThing> member through ??1CBaseIntelligentPointer@@UAE@XZ 0x00A01C10.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_MEMBERS
@@ -96,6 +101,12 @@ enum EEngine2DLayer;
 #include "engine/NPlayerGui_CDrawSpiritTargetingCursor.h"   // HP25: STC from its header (HP20's waiting ctor opt-in)
 #define FABLE_RETAIL_CDRAWQUESTINFO_CTOR_PASS23
 #include "engine/NPlayerGui_CDrawQuestInfo.h"         // HP25: QuestInfo from its header (real members, sizeof 0x5c)
+// HP27: CDrawDamage / CDrawHighlightingTargetingCursor from their shared headers (ctor declarations: the HP27_DECLS opt-ins)
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWDAMAGE_HP27_DECLS
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWDAMAGE_HP27_LIST_BASE_DTOR_DECL
+#include "engine/NPlayerGui_CDrawDamage.h"
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWHIGHLIGHTINGTARGETINGCURSOR_HP27_DECLS
+#include "engine/NPlayerGui_CDrawHighlightingTargetingCursor.h"
 // HP25: retail calls the list<long> base destructor out of line (0x0042AB73, from ~CDrawQuestInfo 0x00443D70); declared only (RHP23-2).
 template<> std::_List_base<long, std::allocator<long> >::~_List_base();
 // HP23: the queue's deque destructor is retail's out-of-line 0x004432B0 (landed on its own fitted model, 150 bytes); declaring the explicit
@@ -131,11 +142,9 @@ class CDrawCrime : public CDrawBase { public: CDrawCrime(CPlayerGui& gui, std::v
 class CDrawReceivedItems : public CDrawBase { public: CDrawReceivedItems(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D335
 class CDrawFishingGame : public CDrawBase { public: CDrawFishingGame(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D351
 class CDrawAutoPickups : public CDrawBase { public: CDrawAutoPickups(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D36D
-class CDrawDamage : public CDrawBase { public: CDrawDamage(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x2c - 0x28]; };   // 0x0064D3DA
 class CDrawQuickAccessIconsPC : public CDrawQuickAccessIcons { public: CDrawQuickAccessIconsPC(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0xa0 - 0x94]; };   // 0x00657D60 (HP22: the QAI base from its header)
 class CDrawScriptScreenText : public CDrawBase { public: CDrawScriptScreenText(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064DA6E
 class CDrawTargetInfo : public CDrawBase { public: CDrawTargetInfo(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x60 - 0x28]; };   // 0x0064DAB4
-class CDrawHighlightingTargetingCursor : public CDrawBase { public: CDrawHighlightingTargetingCursor(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x48 - 0x28]; };   // 0x006542A4
 class CDrawWorldTime : public CDrawBase { public: CDrawWorldTime(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x006542F7
 class CDrawAbilityButtonsPC : public CDrawAbilityButtons { public: CDrawAbilityButtonsPC(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x006579B0 (HP23: the base from its header, sizeof 0x54)
 class CDrawLetterBoxBlackBars : public CDrawBase { public: CDrawLetterBoxBlackBars(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064E906

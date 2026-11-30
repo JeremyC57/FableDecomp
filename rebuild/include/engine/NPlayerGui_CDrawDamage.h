@@ -23,6 +23,12 @@ public:
         float Change;                                                    // +0x04
         bool Hero;                                                       // +0x08
     };
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWDAMAGE_HP27_DECLS
+    // Retail opt-in (HP27, row 0x0043B570 CPlayerGui::CPlayerGui): Ego_r.pdb / FableWin.pdb
+    // ??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+    // (out of line at 0x0064D3DA). Declaration only; no layout change.
+    CDrawDamage(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators);   // 0x0064D3DA
+#endif
     void Update();                                                       // 0x00644CE2
     void AddDamageChange(float change, bool hero);                       // 0x006472B2
     void Draw(const CEnginePrimitivePrepareInfo& info);                  // 0x0064ED4F
@@ -30,5 +36,12 @@ protected:
     std::list<SDamageValue> DamageValues;                                // +0x28
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawDamage) == 0x2c);
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWDAMAGE_HP27_LIST_BASE_DTOR_DECL
+// Retail opt-in (HP27, row 0x0043B570; RHP26-3): retail calls DamageValues' list base destructor out of line (`lea ecx,[ebx+28h] ;
+// call 0x0043FCF0` in CCountedPointer<CDrawDamage>::DeleteData 0x00443840 and ??_GCDrawDamage 0x00442D50). Declared only (RHP23-2's
+// form): the includer references the landed owner row 0x0043FCF0 (its explicit instantiation of the shared STLport body, the same
+// symbol) and emits no copy of its own.
+namespace std { template<> _List_base<NPlayerGui::CDrawDamage::SDamageValue, allocator<NPlayerGui::CDrawDamage::SDamageValue> >::~_List_base(); }   // 0x0043FCF0
+#endif
+FABLE_STATIC_ASSERT_AT(33, sizeof(NPlayerGui::CDrawDamage) == 0x2c);
 #endif

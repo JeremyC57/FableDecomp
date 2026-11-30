@@ -1,0 +1,5 @@
+0043fcf0	jmp	004406c0	in 004406a0 std::list<T_004406a0>::~list
+0043fcf0	call	00441c78	in 00441c20 NPlayerGui::CDrawPerceivers::~CDrawPerceivers
+0043fcf0	call	00442d58	in 00442d50 NPlayerGui::CDrawDamage::`scalar deleting destructor'
+0043fcf0	call	0044384c	in 00443840 CCountedPointer<NPlayerGui::CDrawDamage>::DeleteData
+# 0043fcf0: 4 sites

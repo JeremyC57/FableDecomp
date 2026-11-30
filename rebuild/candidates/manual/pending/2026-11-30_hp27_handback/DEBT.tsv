@@ -1,0 +1,6 @@
+class	address	kind	ruling	note
+NPlayerGui::CDrawDamage / CDrawHighlightingTargetingCursor	0043b570	neq_pickany_reach_not_leafref	RHP25-2	CLOSE (HP27 hp27_drawers_unit): DeleteData 0x00443840 / 0x00443930 EQ 76 v 76 in the new object (and ??_G 0x00442D50 / 0x00442E60 EQ 78, ~CDrawDamage 0x00441C70 EQ 58)
+NPlayerGui (one-line drawer models)	0043b570	local_model_on_shared_cdrawbase	RHP2-2	UPDATE: Damage and HighlightingTargetingCursor leave the one-line list (HP27); the others stay
+NPlayerGui::CStatBar / CCrimeStatBar / CMultiStatBar / CAutoPickupBar	0043b570	neq_pickany_reach_not_leafref	RHP25-2	KEEP, route updated (HP27 item 2): blocked on the stand-in selves of 0x004407B0 / 0x0043FD40 / 0x0043FD80 (HOLDS.tsv); layouts are recoverable (CAutoPickupBar from Ego_r: Pickups +0x68, CurrentDefIndex +0x6c, CurrentCount +0x70, CurrentTimeLeft +0x74, WaitingTimeLeft +0x78 = 0x7c)
+NPlayerGui::CDrawDamage	-	r449d_nplayergui_local_model	RHP17-3	UPDATE count: 0x0043B570 no longer defines CDrawDamage locally (6 landed rows left: 0x0043A080 0x006472B2 0x0064D3DA 0x00644CE2 0x0065544C flagged, 0x00443840 defines it but r449d reads it unflagged)
+NPlayerGui::CDrawHighlightingTargetingCursor	-	r449d_nplayergui_local_model	RHP17-3	UPDATE count: 0x0043B570 no longer defines it locally (flagged left: 0x00442E60 0x00646709 0x006542A4; 0x00443930 unflagged)
