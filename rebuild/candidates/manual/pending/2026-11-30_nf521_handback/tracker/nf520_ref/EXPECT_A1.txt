@@ -1,0 +1,5 @@
+NF520 A1 tracker expectations (stated before the run; A = working tree, B = A1 overlay, CATALOG.tsv first):
+- 0x00443D70 split_fixable -> agree_pdb (the ?Cleanup_00443d70@T hand line deleted; ??1CDrawQuestInfo bound by 0x00444EB0 and the new 0x00445370).
+- 0x00445370 split_unknown -> agree_pdb (self ?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z, bound by 0x00445470).
+- 0x00445470 split_fixable -> agree_pdb (self = the PDB Reset that 0x0043B570 binds).
+- 0 new splits; agree_pdb 31,985 -> 31,988; no other address moves.

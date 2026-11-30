@@ -36,8 +36,9 @@ a case needs it. The coordinator keeps this page current.
 - Moving onto a landed explicit-instantiation form: objgate may fail only by gained pick-any EQ copies (R514-1).
 - Tracker dry run per batch, catalog lines first: state the expected moves first, then 0 new splits.
   - A narrowing (the same spelling count, stand-in to PDB) is not a new split (R513-2, R516-2).
-- **Rename-only rows (reduced gates):** HEAD and new objects equal under a map that touches undefined symbols only. That proof plus the
-  table re-derive and the tracker covers the row. Run the full gates on the first ten rows of a recipe as calibration.
+- **Rename-only rows (reduced gates):** HEAD and new objects equal under a map that touches undefined symbols only, decided by that object
+  test and not by the shape of the edit (R521-1). That proof plus the table re-derive and the tracker covers the row, but only after ten
+  rename-only rows have passed the full gates (R521-2); until then every row takes the full gates.
 
 ## Table (reloc_bindings.tsv)
 - Re-derive every line a unit's rows witness. A line that no longer reproduces gets a TABLE_CHANGES line. A line witnessed outside the

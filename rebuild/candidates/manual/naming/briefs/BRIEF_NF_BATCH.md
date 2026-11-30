@@ -1231,3 +1231,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
 - **Recipe rounds:** naming rounds run one mechanical recipe in 50-row batches until the yield drops, from a status file under
   `naming/recipes/` (the first: T1_BINDER_RESPELL.tsv, 1,923 lines over 1,361 targets). Claim lines name the recipe file, not
   addresses.
+- **NF521 (2026-11-30; recipe round 1, coordinator via the advisor):** lines 1-50 of T1_BINDER_RESPELL.tsv gave 0 respells (11 held, 40
+  not rename-only), so the yield stop fired on the first batch. The pool is mostly ports, not renames.
+  - **R521-1:** whether a row is rename-only is decided by the object test, not by the shape of the edit. A stand-in-alias -> real-class
+    respell may be tried only when the row already includes the engine header and the header already declares the member. Otherwise
+    the declaration goes to the header lane.
+  - **R521-2:** T1 is retired as a file-order recipe and kept as a census. The reduced gates are not usable until ten rename-only rows
+    have passed the full gates.
+  - **R521-3:** a T3 line that records the same respell may be pulled at landing (as nf378 was for HP26). T3 line 404 (nf296) for 0x00646010
+    qualifies: its "skipped-held: NF295 entry" hold is long done. Regenerate any recipe pool only after a census, screened for T3-held
+    binders and stale lines.

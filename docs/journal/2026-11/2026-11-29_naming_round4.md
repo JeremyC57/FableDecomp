@@ -857,3 +857,13 @@ one-page rules digest are started. The landing script is still to build. A secon
 - **R520-3:** three `Xfer_` stand-in bindings recorded. agree_pdb is unchanged; 2 agree_std and 1 agree_unverified move to split.
 - **The QuestInfo ctor 0x0064F659** needs a header override opt-in and goes to HP28 (R520-1).
 - **SLOT_QUEUE.tsv** routes the other 63 same_scope pairs.
+
+**NF521 handed back** (2026-11-30; `pending/2026-11-30_nf521_handback/`, rulings R521-1..3): **recipe round 1 produced nothing.**
+- Lines 1-50 of T1_BINDER_RESPELL.tsv gave 0 respells (11 held, 40 not rename-only), so the yield stop fired on the first batch.
+- The pool was built from tracker fields alone. Most lines change a class, a scope or a signature: they are ports, not renames. Pool-wide
+  only 69 lines are rename-shaped (a floor), and of those about 5 are tryable once T3 holds and missing headers are taken out.
+- T1 is retired as a file-order recipe and kept as a census (R521-2). The reduced gates wait for ten full-gate rename-only rows.
+- The Xfer_ count: 14 rows bind 14 distinct stand-ins in three groups (HOLDS line corrected). The names need research first.
+- **NF522 launched:** the census finish, one full-gate batch of the tryable rows, then the queued `??_G` selves, the CFadeInFadeOutBase
+  ctor duplicate and the 17 port_onto_header slot rows.
+- **The landing script** (`lane_tools/coordinator/land_check.py`) is drafted, but not committed until its controls pass.

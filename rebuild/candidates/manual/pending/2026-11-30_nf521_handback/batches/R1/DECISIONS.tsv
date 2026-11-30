@@ -1,0 +1,50 @@
+1	not_rename_only	class change: binder 0x00405650 models NUISystem::NativeCIME locally (Reset); target is NUISystem::CIME::Shutdown (engine/NUISystem_CIME.h exists, row lacks it)
+2	not_rename_only	signature changes the code: member TransferSignedChar(const char*, char&, const char&) -> template Transfer<unsigned char>(const char*, unsigned char&, const unsigned char&)
+3	held	T3 line 404 (nf296, unit column) names the binder 0x00646010 ("Left: 0x00646010 (skipped-held: NF295 entry)"); otherwise the one name-only shape in R1 (LongToWideString -> GFIntToWideString)
+4	not_rename_only	class and signature change: binder 0x0049D4B0 calls CWideString::GetText (const wchar_t*); target is CUserProfileManager::GetDirectoryNameFromProfileName (CWideString by value, const)
+5	held	T3 line 1560 (flatten1, column 2) names the binder 0x00408360 (identity research); also a class change (free CPlayerGui_Reset -> CUserProfileManager::ApplyValues)
+6	not_rename_only	class change NUISystem::CUserProfileManager -> ::CUserProfileManager and pointer -> reference parameter on a stand-in struct; local model while engine/CUserProfileManager.h exists (not included)
+7	not_rename_only	class change NUISystem::CUserProfileManager -> ::CUserProfileManager; local model while engine/CUserProfileManager.h exists (not included)
+8	not_rename_only	signature changes the code: pointer -> reference parameters (call site passes PLoadStream, &value); the row also defines the local CPersistTraits<unsigned long>::TransferBinaryIn specialization
+9	not_rename_only	class / signature change: CPersistTraits<unsigned long> const member on the stand-in CMemoryDataInputStreamReader -> CPersistTraits<ETutorialCategory> on CMemoryDataInputStream (pointer -> reference)
+10	held	T3 line 1486 (nf312, column 2) names the binder 0x00412C70; also a parameter-type change (stand-in reader struct -> CMemoryDataInputStream)
+11	not_rename_only	class change: stand-in CDisplayModeVector copy ctor -> std::vector<CDisplayModeDesc> copy ctor
+12	not_rename_only	class change: stand-in CRetailDeque<ETutorialCategory>::pop_front -> std::queue<ETutorialCategory>::pop
+13	not_rename_only	class change: stand-in N_00411910::CByteArray(unsigned long) -> std::vector<char>(unsigned int)
+14	held	T3 line 346 (nf293, unit column) names the binder 0x004175E5; also a class change (CConsole::Get -> CTBaseSingleton<CConsole>::Get, pointer -> reference return)
+15	held	T3 line 346 (nf293, unit column) names the binder 0x004175E5; also a class change (stand-in CCountedPointer41915a::Release -> CCountedPointer<CPlayerGui>::ReleaseData)
+16	not_rename_only	scope change: free GetSoundDirectory -> NResourceDirectoryNames::GetSoundDir
+17	not_rename_only	scope change: free GetSaveDir -> NResourceDirectoryNames::GetScoreboardImageCacheDir
+18	not_rename_only	class change ::CSprite -> NUISystem::CSprite (and QAE -> UBE virtual const); local model while engine/NUISystem_CSprite.h exists
+19	not_rename_only	class change ::CSprite -> NUISystem::CSprite; local model while engine/NUISystem_CSprite.h exists
+20	not_rename_only	class change ::CSprite -> NUISystem::CSprite (non-virtual -> virtual dtor); local model while engine/NUISystem_CSprite.h exists
+21	held	T3 line 1300 (nf311, column 2) names the binder 0x0041E61B; otherwise needs_port (long -> ERRORMESSAGE_TYPE; local CManager model while engine/NUISystem_CManager.h declares it under FABLE_RETAIL_CMANAGER_ERRORMESSAGE)
+22	not_rename_only	class change: stand-in RetailUI::Pointer ctor -> CCountedPointer<NUISystem::CComponent> ctor
+23	not_rename_only	class change: stand-in CLongList::push_back -> std::list<long>::push_back
+24	held	T3 line 725 (nf303, column 2) names the binder 0x00F344C0; also a class change (CPSCBase -> CDefClassBase ctor)
+25	not_rename_only	class change: stand-in CMember_0042fa30Member ctor -> CEngineInterpolationInfo ctor
+26	not_rename_only	class change: CDefClassBase ctor -> CParentDefClassBase ctor (the row already includes engine/CParentDefClassBase.h)
+27	not_rename_only	class change: stand-in CFadeInFadeOutBase_Methods -> CFadeInFadeOutBase (row includes engine/CFadeInFadeOutBase.h; R521-1)
+28	not_rename_only	class change: stand-in CFadeInFadeOutBase_Methods -> CFadeInFadeOutBase (row includes engine/CFadeInFadeOutBase.h; R521-1)
+29	not_rename_only	class change: stand-in CDisplayEngine_Methods -> CDisplayEngine (row includes the engine header; R521-1)
+30	not_rename_only	class change: stand-in CThingSearchTools_Calls -> CThingSearchTools, public -> protected (row includes the engine header)
+31	not_rename_only	class change: free Hud_Enable(CHud*) -> CPlayerGui::ForceOpen
+32	not_rename_only	class change: stand-in CGameUI_Retail::ShowGuildMasterMessage -> CPlayerGui::AddGuildSealMessage (R521-1)
+33	held	T3 line 1242 (nf311, column 2) names the binder 0x00646A46; also a class change (CGameUI -> CPlayerGui, pointer -> reference)
+34	not_rename_only	class change: free Hud_Disable(CHud*) -> CPlayerGui::ForceClose
+35	not_rename_only	class and signature change: stand-in CGameUI_Retail::ShowOnScreenMessage(CWideString, long, long, long) -> CPlayerGui::AddScriptScreenText (R521-1)
+36	not_rename_only	class change: stand-in ButtonVector::size (long) -> std::vector<CAbilityButtonGuiDef>::size (unsigned int)
+37	not_rename_only	class change: stand-in CThingPointerVector dtor -> std::vector<CIntelligentPointer<CThing> > dtor
+38	not_rename_only	class change: CPODVector<long>::reserve(unsigned long) -> std::vector<long>::resize(unsigned int)
+39	held	stale: NF520 batch A1 replaced the binder 0x00445370's ?Cleanup_00443d70@T@@QAEXXZ reference (HEAD source and table no longer carry the line); R521-1 count only
+40	not_rename_only	class and signature change: stand-in Sub::Run_00446000 -> CGamePlayerInterface::IsEventQuickAccessItemButton (R521-1)
+41	not_rename_only	class change NCondition00935160::CPlayerManager -> ::CPlayerManager, const and pointer -> reference return; local model while engine/CPlayerManager.h exists
+42	not_rename_only	signature changes the code: member RealDtor() -> the virtual destructor ??1CPlayerManager@@UAE (a destructor call, not a renamed member)
+43	not_rename_only	class change: stand-in CBase_0044c0c0 ctor -> CSubDefClassBase ctor (R521-1); the claim lines naming 0x0044C0C0 (NF381 / NF387) are done
+44	not_rename_only	class and parameter change: stand-in CCombatAbilityStrafingData_Calls(long) -> CCombatAbilityStrafingData(ECombatAbilityInterfaceType)
+45	not_rename_only	class and parameter change: stand-in CCombatAbilityProjectileAttackData_Calls(long) -> CCombatAbilityProjectileAttackData(ECombatAbilityInterfaceType)
+46	not_rename_only	signature changes the code: member real_dtor() -> the virtual destructor ??1CHeroMarriageDef@@UAE
+47	not_rename_only	class and signature change: CAllocator::Allocate(unsigned) -> CCountedPointer<CGameDefinitionManager>::Reset(CGameDefinitionManager*)
+48	not_rename_only	class change: stand-in SubMember::Copy(const CDefClassBase*) -> CTCNoiseDef::operator=
+49	held	T3 lines 2366 (nf324) and 3303 (nf386), column 2, name the binder 0x0045473A; also a scope change (free CVillagePeopleDef_CopyImpl -> CVillagePeopleDef::operator=)
+50	not_rename_only	signature changes the code: free CInventoryDef_dtor(CInventoryDef*) -> the virtual destructor ??1CInventoryDef@@UAE

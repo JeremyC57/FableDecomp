@@ -1,0 +1,15 @@
+shape	count
+name+sig:quals	7
+name+sig:types	70
+name_only	10
+scope_diff	936
+sig_only:quals	52
+sig_only:types	191
+template_scope	460
+unparsed	197
+
+fix	count
+access	29
+other	1417
+signature	193
+standin_alias	284

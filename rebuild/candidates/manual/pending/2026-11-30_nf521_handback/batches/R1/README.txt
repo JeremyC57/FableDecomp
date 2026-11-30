@@ -1,0 +1,1 @@
+R1: 0 rows respelled (pool lines 1-50 screened; 10 held, 40 not_rename_only). Nothing to land: no rows/, no UNITS / RESULTS / TABLE_CHANGES. SCREEN.tsv = the HEAD screen (tools/scr521.py), DECISIONS.tsv = the status and reason per line.

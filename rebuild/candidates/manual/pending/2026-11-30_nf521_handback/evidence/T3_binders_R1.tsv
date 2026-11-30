@@ -1,0 +1,9 @@
+0x00408360	T3:1560	flatten1	0x00408360	identity research
+0x00412c70	T3:1486	nf312	0x00412C70	port
+0x004175e5	T3:346	nf293	0x009ED190	T3: binder 0x004175E5 models Initialise(long width, long height, void* font); the PDB is (char, EInputKey, const CFontBank*): an enum and a class poin
+0x0041e61b	T3:1300	nf311	0x0041E61B	port
+0x0045473a	T3:2366	nf324	0x0045473A	port
+0x0045473a	T3:3303	nf386	0x0045473A	Copy moves behind a _PASS class switch (6)
+0x00646010	T3:404	nf296	0x00405f00	entry 885: unit 3. Free LongToWideString -> GFIntToWideString (Ego_r + FableWin ?GFIntToWideString@@YI?AVCWideString@@J@Z; donor CProgressDisplay::Ini
+0x00646a46	T3:1242	nf311	0x00646A46	port
+0x00f344c0	T3:725	nf303	0x00F344C0	port (census)
