@@ -1520,3 +1520,8 @@ every landed includer and pin_asserts at the merge, as section 3 asks.
 changed and 17 new headers under rebuild/include (the header claim is closed). Equivalence over every landed includer: 4 rows change input,
 all byte-identical. 49 rows stay reserved CODEX31 (gates in pending/2026-11-28_codex_pass31/RESERVED.tsv). B: merge before editing any header
 under rebuild/include/engine that the patch touched (list in handback/evidence/header_apply.tsv).
+
+2026-11-30 A->B: Owner ruling on one-PDB names: "One pdb, use the name but note that it is one". naming_status.py now gives every
+agree_pdb record a `pdb_sets` field and writes `rebuild/candidates/manual/naming/status/ONE_PDB.tsv` (address, set, witnessed by
+another row, symbol), plus one SUMMARY line; no class changes. 23 descriptive_names lines that only said "in one PDB set" were
+removed (agree_pdb 31,909 -> 31,932). A one-PDB self needs no descriptive line from now on (EXTRA_RULES, CLAUDE.md).

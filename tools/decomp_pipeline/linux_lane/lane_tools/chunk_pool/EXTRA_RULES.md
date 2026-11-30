@@ -290,6 +290,16 @@ headers, never as asm in the row.
   measured dead ends. A park needs the measured reason for each residue, not a guess.
 - **Made-up names (owner, 2026-11-10):** "you can use a made up name only if you cant find original name anywhere, are consistent in the names usage, and the name is as accurate as you can make it and makes sense". Search every name source first (Ego_r / FableWin / Ego_d name sets, Fable.exe strings, refs/fse_api_manifest.json, EgoCore, the sibling repos); then one descriptive name per address used everywhere, saying what the body does (not `VirtualNN_<addr>`, not `*_Unproven`), marked "descriptive" in NOTES.md.
 - **Best-guess names (owner, 2026-11-25):** "for anything where proving a name is impossible, as long as you try to make it as close to what you believe retail would have named the function based on what it does, it should be fine". Search first, as above. When two sources cannot be found, land the best-evidence name instead of holding the row: a one-source name (one PDB name set, a GameCODA SDK `.lib` name, the retail-layout T predictor, a caller binding), else a name in retail's own style for that class and module (its PDB neighbours' prefixes, verbs and Hungarian). Rules: never replace a name two sources prove; one address = one name everywhere; no placeholders (`VirtualNN_`, `Unproven`, `sub_`); add one line per address to `rebuild/oracles/descriptive_names.tsv` (address, symbol, basis = one-source:<which> / style, note) so later evidence can correct it. The tracker counts these as `agree_descriptive`, apart from proven. This relaxes R-NF428-1 and R-NF430-1: a held row whose only gap was the second source may now land on its best name.
+- **One PDB (owner, 2026-11-30):** "One pdb, use the name but note that it is one".
+  - A name in one PDB name set (Ego_r, FableWin or Ego_d) is used and counts as `agree_pdb`. It takes no `descriptive_names.tsv`
+    line.
+  - The tracker notes it: each agree_pdb record carries `pdb_sets`, and
+    `rebuild/candidates/manual/naming/status/ONE_PDB.tsv` lists every one-set address, with whether another landed row witnesses a
+    binding.
+  - This replaces "one PDB name set" in the best-guess rule's one-source list above. GameCODA SDK names, layout predictors,
+    caller bindings and style guesses still take a descriptive line.
+  - The 23 lines that only recorded "in one PDB set" were removed on 2026-11-30. Lines that record an identity caveat stay: a
+    per-TU `?A0x` hash, an anonymous namespace, or a split row.
 - **Ego_d is a PDB name set (owner, 2026-11-25, research A2):** `ghidra_out/egod_carved_names.tsv` (Ego_d.pdb names carved from the PDB) counts as the third PDB name set beside Ego_r and FableWin, in `naming_status.py` and `descriptive_check.py`. Only lines llvm-undname demangles (column 3 = `1`), and never `@std@@` / `@stdext@@` names: Ego_d is a VC10 Dinkumware debug build, so its STL spellings are not retail's STLport. An Ego_d name is a PDB name for "two sources" and for the registry (a guess an Ego_d name contradicts is corrected).
 
 ## Library code and naming (owner, 2026-11-12)

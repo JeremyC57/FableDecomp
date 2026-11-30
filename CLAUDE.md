@@ -57,10 +57,13 @@ reconstruction that must compile under VC7.1 to the retail bytes.
   (say what the function does; no `VirtualNN_<addr>` / `Unproven` placeholders in landed code). Mark them descriptive in NOTES.
   Best-guess names (owner, 2026-11-25): "for anything where proving a name is impossible, as long as you try to make it as close
   to what you believe retail would have named the function based on what it does, it should be fine". Where two sources cannot
-  be found after the search, land the best-evidence name: a one-source name (one PDB, the GameCODA SDK, a layout predictor) or
+  be found after the search, land the best-evidence name: a one-source name (the GameCODA SDK, a layout predictor; one PDB: see below) or
   one in retail's own style for that class and module. Never over a proven name; one address = one name; list it in
   `rebuild/oracles/descriptive_names.tsv` with its basis so later evidence can correct it (the tracker counts it apart from proven).
   Ego_d (owner, 2026-11-25): `ghidra_out/egod_carved_names.tsv` (demangling lines, no `@std@@`) is the third PDB name set.
+  One PDB (owner, 2026-11-30): "One pdb, use the name but note that it is one". A name in one PDB name set is used as proven, with
+  no descriptive_names line; the tracker notes it (record field `pdb_sets`, `naming/status/ONE_PDB.tsv`). SDK names, layout
+  predictors and style guesses still take a descriptive line.
 - **Trust the manifest carefully** — module labels are propagated across byte-identical bodies;
   use `label_trust.py` before attributing a function to a class.
 - **Reproducible DB** — names as `ghidra_out/labels_*.tsv`, applied with `LabelApply.java`.

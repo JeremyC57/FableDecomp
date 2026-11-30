@@ -684,3 +684,13 @@ opt-ins; agree_pdb 31,903 -> 31,906.
   1. the 11-drawer table;
   2. the first two drawers on their headers;
   3. 0x0056FAD7 by the PASS26 LowerBound route.
+
+**Owner ruling, one-PDB names (2026-11-30): "One pdb, use the name but note that it is one".**
+- **Tracker** (9da8a71898): every agree_pdb record names its PDB sets, and `naming/status/ONE_PDB.tsv` plus a SUMMARY line note the
+  one-set rows. 0 class moves, and an independent recount gives the same numbers.
+- **descriptive_names:** the 23 lines that only said "in one PDB set" are removed, so 23 rows move agree_descriptive -> agree_pdb
+  (31,909 -> 31,932). Lines with an identity caveat stay: 2 split rows, the per-TU `?A0x` initializer lines, anonymous-namespace and
+  local data.
+- **Today:** 3 sets 193, 2 sets 22,201, 1 set 9,538 (FableWin 6,373, Ego_d 3,164, Ego_r 1); 4,845 one-set rows have no other-row witness.
+- **Records:** CLAUDE.md, EXTRA_RULES.md and BRIEF_NF_BATCH.md carry the sentence. RHP15-1 / R509-2 are withdrawn, and the audit is
+  closed.

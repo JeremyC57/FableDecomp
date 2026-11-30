@@ -36,3 +36,12 @@ call site, so it is arguably the second source of line 52. On that reading, abou
 **The owner decides one of:**
 - (a) agree_pdb stays "any PDB set" and the one-set lines are dropped;
 - (b) every single-source name gets its line, which moves about 4,830 (or 9,514 if a witnessed binding does not count) out of agree_pdb.
+
+## Closed (owner, 2026-11-30)
+The owner ruled: **"One pdb, use the name but note that it is one"**. This is neither option above exactly:
+- one-PDB names stay in agree_pdb;
+- the tracker notes them: each agree_pdb record carries `pdb_sets`, `naming/status/ONE_PDB.tsv` lists them, and SUMMARY.md gives
+  the sub-count;
+- the 23 descriptive lines that only recorded "in one PDB set" were removed (agree_pdb 31,909 -> 31,932), today's three included;
+- lines that record an identity caveat stay: per-TU `?A0x` initializer hashes, anonymous-namespace data, and the two split rows
+  0x00442190 / 0x00AF0710.

@@ -174,7 +174,10 @@ address	set	witnessed_by_other_row	symbol
 0043feb0	fablewin	y	??$GetDef@VCGlobalDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCGlobalDef@@@@@Z
 00441800	fablewin	n	??1CDrawHealth@NPlayerGui@@QAE@XZ
 00441870	fablewin	n	??1CDrawStamina@NPlayerGui@@QAE@XZ
+00441b90	fablewin	y	??1CDrawStatUpdates@NPlayerGui@@QAE@XZ
 00441c20	fablewin	n	??1CDrawPerceivers@NPlayerGui@@QAE@XZ
+004420d0	fablewin	y	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ
+00442280	fablewin	y	??1CStatBase@NPlayerGui@@QAE@XZ
 00442760	fablewin	y	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ
 004427d0	fablewin	y	??1?$deque@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QAE@XZ
 00442870	fablewin	y	??1?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAE@XZ
@@ -369,6 +372,7 @@ address	set	witnessed_by_other_row	symbol
 00457efd	fablewin	n	??0CSpecialAbilitiesDrunkennessDef@@QAE@XZ
 00457f8d	fablewin	n	?GetSizeofClass@CSpecialAbilitiesThunderLightningStormDef@@UAEKXZ
 004580ef	fablewin	n	?GetSizeofClass@CSpecialAbilitiesDivineWrathDef@@UAEKXZ
+004582d6	fablewin	y	??1CSpecialAbilitiesUnholyPowerDef@@UAE@XZ
 004583da	fablewin	n	?GetSizeofClass@CSpecialAbilitiesCreatureTintDef@@UAEKXZ
 004584e4	fablewin	n	?GetSizeofClass@CAttackPatternDef@@UAEKXZ
 004585fa	fablewin	n	?GetSizeofClass@CHitLocationDef@@UAEKXZ
@@ -399,6 +403,7 @@ address	set	witnessed_by_other_row	symbol
 00459795	fablewin	n	?GetSizeofClass@CEngineThemeDef@@UAEKXZ
 0045994c	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EMinimapThemeType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EMinimapThemeType@@@Z
 004599f0	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EWaterType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EWaterType@@@Z
+00459abe	fablewin	y	??1CBrainDef@@UAE@XZ
 00459b53	fablewin	n	?GetSizeofClass@CPlayerInventoryDef@@UAEKXZ
 0045d183	fablewin	y	??4?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
 0045dadb	fablewin	y	??$GFSerialiseMapBinaryIn@MW4ETargetingType@@U?$less@W4ETargetingType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETargetingType@@MU?$less@W4ETargetingType@@@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@@Z
@@ -414,6 +419,7 @@ address	set	witnessed_by_other_row	symbol
 004611f5	fablewin	n	??4?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@QAEAAV01@ABV01@@Z
 004616d6	fablewin	y	??$GFSerialiseMapBinaryIn@MW4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z
 0046190a	fablewin	y	??$GFSerialiseMapBinaryIn@MW4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z
+00461da1	fablewin	y	??4?$vector@W4EActionRegisteredType@@V?$allocator@W4EActionRegisteredType@@@std@@@std@@QAEAAV01@ABV01@@Z
 00462969	fablewin	n	?Copy@CSimBuildingDef@@UAEXPBVCDefClassBase@@@Z
 004629b9	fablewin	n	?Copy@CEngineThemeGroupDef@@UAEXPBVCDefClassBase@@@Z
 00463d18	fablewin	y	??$GFSerialiseMapBinaryIn@JW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EHeroTrainableStatType@@JU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@J@std@@@3@@std@@@Z
@@ -1087,6 +1093,7 @@ address	set	witnessed_by_other_row	symbol
 004daf2b	fablewin	n	?IsComponentSerialisable@CTCVillageMember@@UBE_NXZ
 004dafa2	fablewin	y	??0CTCActionUseChest@@QAE@AAVCThing@@@Z
 004db004	fablewin	y	??1CTCSmashableBase@@UAE@XZ
+004db024	fablewin	y	??0CTCSmashableBarrier@@QAE@AAVCThing@@@Z
 004db050	fablewin	n	??0CTCExpression@@QAE@AAVCThing@@@Z
 004db082	fablewin	n	?IsComponentSerialisable@CTCExpression@@UBE_NXZ
 004db085	fablewin	y	??0CTCCarriedActionUseExpression@@QAE@AAVCThing@@@Z
@@ -1110,6 +1117,7 @@ address	set	witnessed_by_other_row	symbol
 004db575	fablewin	y	??0CTCCarriedActionUseAbility@@QAE@AAVCThing@@@Z
 004dbe39	fablewin	y	??_G?$pair@$$CB_KVCGroupMemberData@@@std@@QAEPAXI@Z
 004dc600	fablewin	y	??1CTCInventoryItem@@UAE@XZ
+004dc6ba	fablewin	y	??0CTCSmashableWindow@@QAE@AAVCThing@@@Z
 004dc775	fablewin	n	?GetInterfaceType@CTCStockItem@@UBE?AW4ETCInterfaceType@@XZ
 004dc789	fablewin	n	?IsComponentSerialisable@CTCStockItem@@UBE_NXZ
 004dc78c	fablewin	n	?HasFrameUpdate@CTCStockItem@@UBE_NXZ
@@ -1132,7 +1140,9 @@ address	set	witnessed_by_other_row	symbol
 004de623	fablewin	n	??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z
 004de647	fablewin	n	?HasFrameUpdate@CTCActivationReceptorBase@@UBE_NXZ
 004de64a	fablewin	n	?IsComponentSerialisable@CTCActivationReceptorBase@@UBE_NXZ
+004de660	fablewin	y	??0CTCActivationReceptorDoor@@QAE@AAVCThing@@@Z
 004de678	fablewin	n	?SetSelfTriggeringIfTriggerPresent@CTCActivationReceptorBase@@UAE_NXZ
+004de68b	fablewin	y	??0CTCActivationReceptorRelay@@QAE@AAVCThing@@@Z
 004de6e9	fablewin	n	?HasFrameUpdate@CTCCreatureItemLevitationBase@@UBE_NXZ
 004de6ec	fablewin	n	?LeafUpdate@CTCCreatureItemLevitationBase@@MAEXXZ
 004de73a	fablewin	n	?GetLeafType@CTCCreatureItemLevitationNymph@@UBE?AW4ELevitationLeaves@CTCCreatureItemLevitationBase@@XZ
@@ -1168,6 +1178,7 @@ address	set	witnessed_by_other_row	symbol
 004e0350	fablewin	y	??0CTCSingleUserActionPoints@@QAE@AAVCThing@@@Z
 004e064e	fablewin	n	?Copy@CEnemyDef@@UAEXPBVCDefClassBase@@@Z
 004e074b	fablewin	n	?Copy@CTimeAppearanceFadeDef@@UAEXPBVCDefClassBase@@@Z
+004e07e3	fablewin	y	??0CTCActivationReceptorChest@@QAE@AAVCThing@@@Z
 004e0ad9	fablewin	n	?HasFrameUpdate@CTCGatherPointBase@@UBE_NXZ
 004e0ae8	fablewin	y	??1CTCGatherPointBase@@UAE@XZ
 004e0afb	fablewin	y	??0CTCGatherPointBuilding@@QAE@AAVCThing@@@Z
@@ -1754,6 +1765,7 @@ address	set	witnessed_by_other_row	symbol
 00687270	fablewin	n	??0CMessageEvent@@QAE@XZ
 006892a0	fablewin	n	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@PBVCThingPlayerCreature@@@Z
 00689370	fablewin	y	?floor@@YAMM@Z
+00690db0	fablewin	y	??0CCombatAction_GenericBreakOffDrain@@QAE@AAVCThingCreatureBase@@@Z
 006920f0	fablewin	n	??0CActionEventBase@NCreatureAction@@IAE@XZ
 00692120	fablewin	n	??0CActionEventTriggerParticle@NCreatureAction@@QAE@XZ
 00692170	fablewin	n	??0CActionEventCameraShake@NCreatureAction@@QAE@XZ
@@ -3155,8 +3167,10 @@ address	set	witnessed_by_other_row	symbol
 008cec90	fablewin	n	?IsToCauseRecoil@CCreatureAction_BattleChargeMiss@@UBE_NXZ
 008ceca0	fablewin	n	?PerformAction@CCreatureAction_BattleChargeTurnLeft@@UAEXXZ
 008cecb0	fablewin	n	?PerformAction@CCreatureAction_BattleChargeTurnRight@@UAEXXZ
+008cf920	fablewin	n	??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z
 008cf960	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_TentacleIdle@@UBE_NXZ
 008cf9e0	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_TentacleStrikeLoop@@UBE_NXZ
+008cfa10	fablewin	n	??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008cfa50	fablewin	n	?IsToEvadeAllHits@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
 008cfa60	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
 008cfa70	fablewin	n	?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeOutOf@@UBE_NXZ
@@ -3178,6 +3192,9 @@ address	set	witnessed_by_other_row	symbol
 008e3810	fablewin	n	?GetAnimFilter@CModeScorpionKingExhausted@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 008e3850	fablewin	n	?GetType@CModeDragonFireBeam@NCreatureMode@@UBEKXZ
 008e3a20	fablewin	n	??1CModeScorpionKingVulnerable@NCreatureMode@@UAE@XZ
+008e43a0	fablewin	y	??0CCombatAction_RecoverFromDazed@@QAE@AAVCThingCreatureBase@@@Z
+008e4420	fablewin	y	??0CCreatureAction_TrollVulnerableInto@@QAE@AAVCThingCreatureBase@@@Z
+008e4500	fablewin	n	??0CCreatureAction_IceTrollIcicleAssaultLoop@@QAE@AAVCThingCreatureBase@@@Z
 008e4560	fablewin	n	??0CCreatureAction_IceTrollIcicleAssaultOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008e4750	fablewin	n	?IsToEvadeAllHits@CCreatureAction_ScorpionSummon@@UBE_NXZ
 008e4800	fablewin	n	??0CCreatureAction_ForcePushOutOf@@QAE@AAVCThingCreatureBase@@@Z
@@ -3189,6 +3206,7 @@ address	set	witnessed_by_other_row	symbol
 008e4a40	fablewin	n	?IsToFaceMovementDirection@CCreatureAction_SnapDragonOutOf@@UBE_NXZ
 008e4a60	fablewin	y	??0CCreatureAction_DragonFireBeamOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008e4ad0	fablewin	y	??0CCreatureAction_DragonStrafeOutOf@@QAE@AAVCThingCreatureBase@@@Z
+008e4b80	fablewin	n	??0CCreatureAction_SummonerDead@@QAE@AAVCThingCreatureBase@@@Z
 008e4bc0	fablewin	n	?IsToEvadeAllHits@CCreatureAction_SummonerDead@@UBE_NXZ
 008e4f20	fablewin	n	??0CCreatureAction_ScorpionTailWithdraw@@QAE@ABV0@@Z
 008e4f90	fablewin	n	??0CCreatureAction_ScorpionTailPlunge@@QAE@ABV0@@Z
@@ -3688,6 +3706,7 @@ address	set	witnessed_by_other_row	symbol
 009074a0	fablewin	n	?IsToRetainSafeDistance@CCreatureAction_FodderSecondaryAttack@@UBE_NXZ
 009074b0	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_FodderSecondaryAttack@@UBE_NXZ
 00907520	fablewin	n	?IsToFaceTarget@CCreatureAction_FodderIdle@@UBE_NXZ
+00907f50	fablewin	n	??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@@Z
 00907f90	fablewin	n	?InitAnimation@CCreatureAction_TrollWhackGroundBase@@MAEXXZ
 00907fa0	fablewin	n	?GetEffectName@CCreatureAction_TrollWhackGroundBase@@MBE_NAAVCCharString@@@Z
 00907fb0	fablewin	n	??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@0@Z
@@ -3740,8 +3759,10 @@ address	set	witnessed_by_other_row	symbol
 0091f740	fablewin	y	??$?R$$CBVCThingObject@@@CThingCompare_Nearest@@QBEPBVCThingObject@@PBV1@0@Z
 0091f990	fablewin	y	??$?0VCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
 00920160	fablewin	n	??$sort_heap@PAPBVCThingObject@@VCThingCompare_Nearest@@@std@@YIXPAPBVCThingObject@@0VCThingCompare_Nearest@@@Z
+00925250	fablewin	n	??0CCreatureAction_TentacleRise@@QAE@AAVCThingCreatureBase@@@Z
 00925290	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_TentacleRise@@UBE_NXZ
 009252a0	fablewin	n	?IsMovementUsingPhysics@CCreatureAction_TentacleRise@@UBE_NXZ
+009252c0	fablewin	n	??0CCreatureAction_TentacleStrikeInto@@QAE@AAVCThingCreatureBase@@@Z
 00925300	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_TentacleStrikeInto@@UBE_NXZ
 00925310	fablewin	n	?IsMovementUsingPhysics@CCreatureAction_TentacleStrikeInto@@UBE_NXZ
 00926660	fablewin	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
@@ -4547,7 +4568,9 @@ address	set	witnessed_by_other_row	symbol
 00b7c510	fablewin	n	?SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
 00b7ece0	fablewin	n	?GetSizeOfVertex@?$CWaterPatchTesselatorBase@VCTVertexSeaBackground@@@@EAEJXZ
 00b7ed70	fablewin	n	?PeekSceneFilterFlags@CEngineWaterRenderer@@UBEKXZ
+00b7eec0	fablewin	n	?SetupForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
 00b7f0f0	fablewin	n	?SetupBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
+00b7f3b0	fablewin	n	?SetupIceForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
 00b7fa20	fablewin	n	?SetupSeaNonReflectiveForegroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ
 00b80660	fablewin	n	??0CParticleContext@@QAE@XZ
 00b81e60	fablewin	n	??1CEngineClothSimulationStaticMesh@@UAE@XZ

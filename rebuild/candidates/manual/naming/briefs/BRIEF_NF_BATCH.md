@@ -1050,3 +1050,8 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     one-line models flip their DeleteData copies to NEQ move onto their real members.
   - **Side effects of the shared-name rule** (0x00443080 standin -> agree_unverified) are not evidence. Such a row lands with a HOLDS
     line and is identified on its own.
+- **One PDB (owner, 2026-11-30): "One pdb, use the name but note that it is one".**
+  - RHP15-1 and R509-2 are **withdrawn**, not suspended.
+  - A one-PDB self needs no descriptive line, and the expected move is agree_pdb.
+  - The tracker records the set count (`pdb_sets` field, `naming/status/ONE_PDB.tsv`, the SUMMARY line).
+  - The 23 descriptive lines that only said "in one PDB set" are removed. Lines with an identity caveat stay.
