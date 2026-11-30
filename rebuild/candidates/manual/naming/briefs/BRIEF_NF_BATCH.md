@@ -1707,7 +1707,7 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
 - **NF551 / NF553 / NF554 (2026-11-30; coordinator via the advisor):** no ruling needed for NF551 (0x004887C0 under HP31-1: hp31cmp
   IDENTICAL; 0x00681500 pick-any under NF550-1).
   - **Correction: below `CF` is NOT exhausted.** NF550 and NF552 were only issued the 49-row F548-1 family. NF548's screen
-    (`pool548.tsv`) still holds 717 rows below `CF` with no verdict, 132 of them `pass_hdr_new`. They go to NF554. The NF550 / NF552
+    (`pool548.tsv`) still holds 717 rows below `CF` with no verdict, 132 of them `pass_hdr_new`. They go to NF554. (**Corrected after NF554:** the recount dropped `??0` / `??1` but not `??_G` / `??_E`; 430 of the 717 are deleting destructors, so about 287 were naming rows.) The NF550 / NF552
     "exhausted" lines above are withdrawn.
   - NF553 takes the 107 no_time method / binder rows of NF551 and NF552. The 30 `??0` / `??1` rows wait for the base-dtor design item
     (R523-1).
@@ -1740,3 +1740,22 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
         (`ret N`), the FSE manifest's parameters, or a callee.
       - The three rows go to identity research (HOLDS).
       - NF553's 16 `_Methods` virtual class moves stay held until each has that second check.
+- **NF554 and the non-circular NF553-1 control (2026-11-30; coordinator via the advisor):** NF554 landed 7 rows, no ruling asked.
+  - **E1 0x00886160 GetThemeWeight:** BSim and the catalog label are predictors. The second source is NF542-2: retail, Ego_r and FableWin
+    StartThemeTransition each call GFGetTime then GetThemeWeight, and 0x008861D0 is table-bound from 0x006B37A0, outside the unit.
+  - **NF554's 644 held rows were held on my "control first" message, not probed.** Re-binned (`pending/2026-11-30_nf554_handback/HELD_BINS.tsv`):
+    430 deleting destructors and 13 implicit `operator=` (deleting-dtor lane: their name comes from the vftable's RTTI class, not a
+    slot label; a target in more than one class's vftable is a folded address), 121 slot-named `pass_hdr_new` rows (the next below-CF
+    pool), 71 `pass_nodecl` (header lane), 22 manual.
+  - **NF553-1 control, second run** (`pending/2026-11-30_nf553_1_control/README.md`): each slot target's retail `ret N` (through a tail
+    `jmp`) against the label's parameter bytes. CGameScriptInterface 907 / 907 resolvable slots match; the 159 classes of NF554's held
+    rows 965 / 965; NF554's held rows 190 / 190; NF553's 16 virtual class moves 15 / 15. **Zero mismatches: no label table is shifted.**
+    A match does not prove one row (688 of CGSI's matches are 0, 4 or 8 bytes); it is the signature check NF553-1 asks for.
+  - **Ruling NF554-1: a slot-named row is issuable when its own `ret N` matches its label.** The held rows it cannot resolve
+    (`jmp [reg+N]` thunks: NF554's 0x00BCFCB0 and 0x009357F0, NF553's 0x00B2B820) need a callee or FSE check instead.
+  - **The first control's "bodies contradict the labels" is withdrawn:** it read the landed rows' stand-in callee spellings. Retail
+    settles all three rtti_conflict rows for their labels: 0x00891AC0 AddQuestInfoBar (jumps to `CDrawQuestInfo::AddBar`, `ret 28`),
+    0x00891BB0 UpdateQuestInfoTimer (jumps to a `ret 8` stub, as Ego_r's 3-byte `CDrawQuestInfo::UpdateTimer`), 0x00890040
+    SetEnvironmentThemeWeightAllInternals (calls the proven `CEnvironment::SetThemeWeight` 0x006B3600, as Ego_r's does). **The landed
+    rows are misnamed: NAME_FIXES** (respell each self to its label; fix the `AddCounter` line bound to 0x0064F7FC, the
+    `UpdateTick_00643f79` placeholder and the junk `?Hook@T@@QAEXHH@Z` self at 0x00643F79 with them). Not identity research.

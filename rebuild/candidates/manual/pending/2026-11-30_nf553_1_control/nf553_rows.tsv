@@ -1,0 +1,16 @@
+0x00896D20	?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ	nf553
+0x0089B110	?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	nf553
+0x008A7F60	?ForceShipsVisible@CGameScriptInterface@@UBEXXZ	nf553
+0x009FCEF0	?GetDefault@CGraphicBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	nf553
+0x0094F730	?Update@CAIStateGroup_BalverineJumpAtFleeingEnemy@@MAEXXZ	nf553
+0x00BE63F0	?InvalidateEdge@CLandscapeBackgroundPatch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	nf553
+0x009046A0	?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	nf553
+0x00904780	?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	nf553
+0x00B2B820	?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z	nf553
+0x006AF790	?ResetInterpolation@CTCPhysicsBase@@UAEXXZ	nf553
+0x008C5FD0	?Initialise@CCreatureAction_TrollWhackGroundBase@@UAEXXZ	nf553
+0x00A66450	?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z	nf553
+0x00954E30	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	nf553
+0x00B4D2C0	?PostLayerRender@CEngineShadowRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	nf553
+0x009547D0	?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ	nf553
+0x00954B50	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	nf553

@@ -1,0 +1,17 @@
+slot	addr	retN	labelN	verdict	label
+nf553	00896d20	0	0	match	?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ	
+nf553	0089b110	8	8	match	?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z	
+nf553	008a7f60	0	0	match	?ForceShipsVisible@CGameScriptInterface@@UBEXXZ	
+nf553	009fcef0	4	4	match	?GetDefault@CGraphicBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	
+nf553	0094f730	0	0	match	?Update@CAIStateGroup_BalverineJumpAtFleeingEnemy@@MAEXXZ	
+nf553	00be63f0	16	16	match	?InvalidateEdge@CLandscapeBackgroundPatch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	
+nf553	009046a0	24	24	match	?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z	
+nf553	00904780	24	24	match	?Speak@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z	
+nf553	00b2b820		4	noret	?FrameEnd@CEngineSurfaceCompositionManager@@UAEXABVCEngineComponentParams@@@Z	
+nf553	006af790	0	0	match	?ResetInterpolation@CTCPhysicsBase@@UAEXXZ	
+nf553	008c5fd0	0	0	match	?Initialise@CCreatureAction_TrollWhackGroundBase@@UAEXXZ	00857520
+nf553	00a66450	4	4	match	?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z	
+nf553	00954e30	0	0	match	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	
+nf553	00b4d2c0	4	4	match	?PostLayerRender@CEngineShadowRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	
+nf553	009547d0	0	0	match	?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ	
+nf553	00954b50	0	0	match	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	

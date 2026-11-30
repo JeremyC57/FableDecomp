@@ -1,0 +1,20 @@
+== retail 0x88ff30
+   call 0x44c6b0 GFGetPreMainMemoryUsed
+   call 0x9ad410 CDefinitionManager::GetDefGlobalIndexFromName
+   call 0x6b3800 CEnvironment::TransitionToTheme
+  ret 8
+== retail 0x890040
+   call 0x44c6b0 GFGetPreMainMemoryUsed
+   call 0x9ad410 CDefinitionManager::GetDefGlobalIndexFromName
+   call 0x6b3600 CEnvironment::TransitionToTheme
+  ret 8
+== egor 0x8ccce0
+   call 0x451f4f ?Get@CGameDefinitionManager@@SIAAV1@XZ
+   call 0xb05360 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+   call 0x6ef450 ?TransitionToTheme@CEnvironment@@QAEXJJJM@Z
+  ret 8
+== egor 0x8cce10
+   call 0x451f4f ?Get@CGameDefinitionManager@@SIAAV1@XZ
+   call 0xb05360 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+   call 0x6ef260 ?SetThemeWeight@CEnvironment@@QAEXJJJM@Z
+  ret 8
