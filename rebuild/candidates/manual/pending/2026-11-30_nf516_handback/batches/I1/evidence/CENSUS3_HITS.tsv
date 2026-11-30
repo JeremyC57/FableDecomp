@@ -1,0 +1,8 @@
+00692c80	sec=11	?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ
+00693b30	sec=0	?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ
+00693dc0	sec=0	?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ
+00856240	sec=3	?CCombatActionBase_InitialiseActionMovement@@YIXXZ
+008c74f0	sec=0	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+00906380	sec=0	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+00908a20	sec=0	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+00908b50	sec=0	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ

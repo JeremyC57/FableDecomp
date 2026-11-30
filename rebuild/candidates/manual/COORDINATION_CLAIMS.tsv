@@ -745,5 +745,6 @@ date	account	item	kind	status	note
 2026-11-30	A	HP21 0x00724010 GetAirResistance opt-in, CDrawHealth pair with 0x00444050, CDrawPerceivers pair	headers	done	agent HP21, the only agent editing rebuild/include
 2026-11-30	A	NF515 drawer DeleteData/Reset rows (StatUpdates, Stamina, STC), CCreatureActionBase rest + 0x00692DB0, F514-1 letters + 0x0056FAD7	naming	done	agent NF515
 2026-11-30	A	HP22 CDraw2DText pair on a new header, CDrawQuickAccessIcons pair, CTCPhysicsStandard force helpers (F514-5)	headers	done	agent HP22, the only agent editing rebuild/include
-2026-11-30	A	NF516 HP21 NAME_FIXES (0x00443500, 0x00443820, 0x00444670), 0x008C74F0 Option S letters, ClearEffects duplicate + 0x00856240	naming	claimed	agent NF516
+2026-11-30	A	NF516 HP21 NAME_FIXES (0x00443500, 0x00443820, 0x00444670), 0x008C74F0 Option S letters, ClearEffects duplicate + 0x00856240	naming	done	agent NF516
 2026-11-30	A	HP23 F514-5 force-helper port, CDrawAbilityButtons pair, CDrawGuildSeal pair	headers	claimed	agent HP23, the only agent editing rebuild/include
+2026-11-30	A	NF517 0x008C74F0 route (b) + Option S letters, ctor 0x0064DA8A onto the 2DText header, 2DText/QAI DeleteData + Reset rows	naming	claimed	agent NF517

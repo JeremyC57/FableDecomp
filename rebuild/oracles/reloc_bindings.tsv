@@ -157,7 +157,7 @@ _helper_5b155a	0042a8bd	0042b44a
 ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	00443520	004440c0
 ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	004437c0	00444590
 ?Destroy_004437e0@@YIXPAX@Z	004437e0	00444600
-?Destroy_00443820@@YIXPAX@Z	00443820	00444670
+?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	00443820	00444670
 ?Destroy_00443890@@YIXPAX@Z	00443890	00444750
 ?Destroy_004438b0@@YIXPAX@Z	004438b0	004447c0
 ?Destroy_00443980@@YIXPAX@Z	00443980	00444910
@@ -38779,3 +38779,4 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ	00856240	008c74f0
 ??1CDraw2DText@NPlayerGui@@QAE@XZ	00443140	00443bb0
 ?v00@CDraw2DText@@UAEXXZ	00646567	0064da8a
+?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	00856240	00908a20

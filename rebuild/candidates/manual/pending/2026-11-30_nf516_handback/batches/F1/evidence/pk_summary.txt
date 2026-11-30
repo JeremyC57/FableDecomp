@@ -1,0 +1,3 @@
+00443500	H copies=0 neq=0 | N copies=22 neq=0	COPIES 0->22	leaf ?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z
+00443820	H copies=0 neq=0 | N copies=18 neq=0	COPIES 0->18	leaf ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z
+00444670	H copies=1 neq=0 | N copies=2 neq=0	COPIES 1->2	leaf ?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z

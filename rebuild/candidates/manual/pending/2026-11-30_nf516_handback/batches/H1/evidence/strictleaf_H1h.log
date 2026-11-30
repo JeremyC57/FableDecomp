@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00644644   WARN SHARED_HEADER_AVAILABLE CDrawHealth (engine/NPlayerGui_CDrawHealth.h)
+00644644   RELOCATION_MATCH PASS   ClearEffects
+
+WINS: 1
+  00644644 RELOCATION_MATCH NPlayerGui::CDrawHealth::?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ

@@ -770,3 +770,11 @@ NPlayerGui_CDraw2DText.h; agree_pdb 31,953 -> 31,958.
   ported.
 - **UNITS.tsv:** HP22's form named the run in the `unit` column; this was fixed in the lander copies.
 - **F514-5:** three sources settle which address gets which force-helper name. The port goes to HP23.
+
+**NF516 landed** (2026-11-30; `batches/2026-11-30_landing_nf516_{f1,h1,i1}/`, rulings R516-1 / R516-2): 5 rows; agree_pdb 31,958 ->
+31,961.
+- **F1:** the Health and Perceivers DeleteData / Reset rows.
+- **H1:** 0x00644644 ClearEffects is now on its header (the HEAD ClearEffects duplicate closes).
+- **I1:** 0x00856240 takes the PDB InitialiseActionMovement, as a narrowing.
+- **Held:** 0x008C74F0. Two copy spellings failed. Its letters stay held under RHP18-4, and route (b) goes to NF517.
+- **New HOLDS lines:** F516-2 (0x0043E420's ClearGui copy), 0x00440770's std `clear` self, and 0x00856240.

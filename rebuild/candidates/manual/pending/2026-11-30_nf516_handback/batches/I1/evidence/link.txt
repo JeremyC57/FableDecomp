@@ -1,0 +1,9 @@
+## HEAD set (1 objects): 00856240/work
+duplicates 0
+DEFINED ?CCombatActionBase_InitialiseActionMovement@@YIXXZ in 00856240.obj
+## new set (1 objects): 00856240/work
+duplicates 0
+DEFINED ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ in 00856240.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CCombatActionBase_InitialiseActionMovement@@YIXXZ
+LK_DONE

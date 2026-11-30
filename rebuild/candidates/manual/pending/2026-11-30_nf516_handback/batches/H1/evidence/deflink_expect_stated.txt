@@ -1,0 +1,11 @@
+H1 definer link (RHP8-6), stated before the run (R504-8). One object per TU.
+HEAD set: 0x00644644's HEAD object (work/wd_H1h) + the HEAD census objects (work/tc_cen1) of the other definer 0x00647AB4 (pick-any
+ClearEffects copy) and of the three binders 0x00438230, 0x0043E420, 0x00439070 (UND ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ).
+New set: 0x00644644's new object (work/wd_H1n) + the same four.
+Expected: duplicates HEAD 1 -> new 0 (the HEAD duplicate is ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ, strong in 0x00644644 and pick-any
+in 0x00647AB4; in new both are pick-any). The three binders resolve on both sides. No new unresolved name.
+Plant: a copy of 0x00644644's HEAD object (work/plantH1_head_00644644.obj), one STRONG external definition (strongdefs505: 1,
+?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ) -> duplicates +1 over the new set.
+Rerun (stated before it): 0x0043E420 is left out, one object per TU: its source carries 0x00438230's CPlayerGui::ClearGui TU text (its own
+TU line says so) instead of an Option S include, which is why the 5-object run showed a ?ClearGui duplicate on both sides
+(evidence/link_H1_*_5obj.txt). Over 0x00644644 + 0x00647AB4 + 0x00438230 + 0x00439070: duplicates HEAD 1 -> new 0 (ClearEffects); plant +1.

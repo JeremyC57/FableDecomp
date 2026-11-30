@@ -666,12 +666,12 @@ address	symbol	status	leaf_given
 00443290	??1list_T_00443290@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00443290@std@@
 004432b0	??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$deque@U?$pair@VCCharString@@J@std@@
 00443350	?DeleteRecordWithThreeVectors@@YIXPAVCRecordWithThreeVectors@@@Z	RELOCATION_MATCH	DeleteRecordWithThreeVectors
-00443500	@OnDie@4	RELOCATION_MATCH	OnDie
+00443500	?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z
 00443520	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z
 00443540	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
 004437c0	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z
 004437e0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
-00443820	@OnDie@4	RELOCATION_MATCH	OnDie
+00443820	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z
 00443890	@OnDie@4	RELOCATION_MATCH	OnDie
 004438b0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
 00443980	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
@@ -688,7 +688,7 @@ address	symbol	status	leaf_given
 004440c0	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z
 00444590	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z
 00444600	?Reset@CCountedPointer_004437e0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
-00444670	?Reset@CCountedPointer_00443820@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00444670	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z
 00444750	?Reset@CCountedPointer_00443890@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 004447c0	?Reset@CCountedPointer_004438b0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00444910	?Reset@CCountedPointer_00443980@@QAEXPAX@Z	RELOCATION_MATCH	Reset
@@ -12813,7 +12813,7 @@ address	symbol	status	leaf_given
 00856170	?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ	MATCH	IsActionReadyForInterruption
 00856190	?CCombatActionBase_IsActionReadyForInterruptionByMovement@@YI_NPAXHH@Z	MATCH	IsActionReadyForInterruptionByMovement
 008561c0	?ResetStrikeState@CCombatActionBase@@QAEXXZ	MATCH	ResetStrikeState
-00856240	?CCombatActionBase_InitialiseActionMovement@@YIXXZ	MATCH	InitialiseActionMovement
+00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	MATCH	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
 008562d0	?Run@T@@QAEXXZ	MATCH	IsBlockCounter
 008562e0	?CCombatActionBase_IsVitalStrike@@YI_NXZ	MATCH	IsVitalStrike
 008562f0	?CCombatActionBase_IsUsingAnimationMovement@@YI_NXZ	MATCH	IsUsingAnimationMovement
@@ -28656,3 +28656,4 @@ address	symbol	status	leaf_given
 00443140	??1CDraw2DText@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDraw2DText@NPlayerGui@@QAE@XZ
 00443bb0	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z
 00442da0	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z
+00644644	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ

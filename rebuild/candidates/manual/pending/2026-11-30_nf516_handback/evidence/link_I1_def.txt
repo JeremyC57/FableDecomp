@@ -1,0 +1,13 @@
+## HEAD set (5 objects): 00856240/work 00906380/tc_cen3 00908a20/tc_cen3 00908b50/tc_cen3 008c74f0/tc_cen3
+duplicates 0
+UNRESOLVED 3 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+UNRESOLVED 1 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+DEFINED ?CCombatActionBase_InitialiseActionMovement@@YIXXZ in 00856240.obj
+## new set (5 objects): 00856240/work 00906380/tc_cen3 00908a20/tc_cen3 00908b50/tc_cen3 008c74f0/tc_cen3
+duplicates 0
+UNRESOLVED 1 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+DEFINED ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ in 00856240.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CCombatActionBase_InitialiseActionMovement@@YIXXZ
+NOW_RESOLVED ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ 00856240.obj
+LK_DONE

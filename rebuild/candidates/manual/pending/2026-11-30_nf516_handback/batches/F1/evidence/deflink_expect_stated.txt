@@ -1,0 +1,13 @@
+F1 definer link (RHP8-6), stated before the run (R504-8). One object per TU.
+HEAD set: the HEAD objects of the three unit rows (work/wd_F1h) + the HEAD census objects (work/tc_cen1) of every landed row that defines
+a symbol the unit gains, or whose Leaf is such a symbol: 0x0043B570 (pick-any DeleteData<Health> / DeleteData<Perceivers> / Reset<Perceivers>
+/ ??1 / ??_G copies of both drawers), 0x00441800 (Leaf ??1CDrawHealth; DeleteData<Health> copy), 0x00442960 (Leaf ??_GCDrawHealth;
+DeleteData<Health> copy), 0x00441C20 (Leaf ??1CDrawPerceivers; DeleteData<Perceivers> copy), 0x00442D30 (Leaf ??_GCDrawPerceivers;
+DeleteData<Perceivers> copy), 0x00444050 (Reset<Health>; DeleteData<Health> copy, the binder of 0x00443500). New set: the three new objects
+(work/wd_F1n) + the same six.
+Expected: duplicates HEAD 1 -> new 0: the one HEAD duplicate is @OnDie@4 (0x00443500 and 0x00443820 both define it strongly); every
+symbol the new objects define is pick-any, as are the six others' copies. HEAD unresolved stand-ins ?Cleanup@T@@QAEXXZ,
+?Cleanup_00441c20@T@@QAEXXZ, ?Destroy_00443820@@YIXPAX@Z: gone in new (each replaced by a PDB name the set defines). No new unresolved name.
+Plant: work/plantF1/plant_f1.obj, three STRONG external definitions (explicit specializations, strongdefs505: 3) of
+?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z, ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z and
+?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z -> duplicates +3 (one on each symbol) over the new set.

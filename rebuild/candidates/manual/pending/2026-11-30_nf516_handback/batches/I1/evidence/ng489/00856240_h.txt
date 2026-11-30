@@ -1,0 +1,3 @@
+00856240 CCombatActionBase::InitialiseActionMovement MATCH
+FAIL 00856240 self   split_unknown    ?CCombatActionBase_InitialiseActionMovement@@YIXXZ   [landed: ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ]
+NAME_GATE FAIL (1)

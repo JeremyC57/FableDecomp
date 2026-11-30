@@ -1,0 +1,5 @@
+00443500 CCountedPointer<NPlayerGui::CDrawHealth>::DeleteData RELOCATION_MATCH
+OK   00441800 +8     agree_pdb        ??1CDrawHealth@NPlayerGui@@QAE@XZ
+OK   00443500 self   agree_pdb        ?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z
+OK   00bfe9bc +e     agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

@@ -1,0 +1,3 @@
+00856240 CCombatActionBase::InitialiseActionMovement MATCH
+OK   00856240 self   split_fixable    ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ   [landed: ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ]
+NAME_GATE PASS

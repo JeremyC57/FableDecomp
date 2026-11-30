@@ -1,0 +1,8 @@
+address	symbol	target	class	target_self
+00443500	??1CDrawHealth@NPlayerGui@@QAE@XZ	00441800	SELF	??1CDrawHealth@NPlayerGui@@QAE@XZ
+00443500	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00443820	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	00441c20	SELF	??1CDrawPerceivers@NPlayerGui@@QAE@XZ
+00443820	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444670	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00444670	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444670	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	00443820	SELF	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z

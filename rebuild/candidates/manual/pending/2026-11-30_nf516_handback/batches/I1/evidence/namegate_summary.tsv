@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+00856240	1	0	FAIL X self   split_unknown    ?CCombatActionBase_InitialiseActionMovement@@YIXXZ   [landed: ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ]		NO_WORSE

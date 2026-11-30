@@ -1,0 +1,2 @@
+batch	line	action	tag	address	reason_read
+I1	2524	close	nf324	0x00856240	the line's reason is the self row's form (NF324's flatten precheck failed on engine/CDefPointer.h's #error); I1 lands that exact self ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ on engine/CCombatActionBase.h, so the unit answers it (R504-3 / R499-8): release tag nf324 for the run and close it into the batch T3_CLOSED.tsv

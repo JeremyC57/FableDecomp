@@ -10634,7 +10634,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13474	nf323	00865a80	?GetAnimationTransitionInTime@CCreatureAction_BeDazed@@UBEJXZ	closed	
 13475	nf323	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	open	GetWeaponTrailUsedInStrikeAction
 13476	nf323	008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	open	?CCreatureAction_SpiritReturnToHero_Initialise@@YIXPAVCCreatureAction_SpiritReturnToHero@@@Z
-13477	nf323	00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	open	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+13477	nf323	00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	partial	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
 13478	nf323	00856170	?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ	closed	
 13479	nf323	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	no_binding	
 13480	nf323	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	no_binding	

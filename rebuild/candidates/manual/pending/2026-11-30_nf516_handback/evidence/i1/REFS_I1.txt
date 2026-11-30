@@ -1,0 +1,8 @@
+00443500	1	.text 004440a0 in 00444050
+00443820	1	.text 004446c0 in 00444670
+00444670	0	
+# target 00443500: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+# target 00443820: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+# target 00444670: 2 rel32 sites (E8 call / E9 jmp) in 2 functions
+not_a_vftable_slot	1	0043b570
+slot_of_other:CPlayerGui	1	00444f20

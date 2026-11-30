@@ -1,0 +1,11 @@
+## HEAD set (5 objects): 00856240/work 00906380/tc_cen3 00908a20/tc_cen3 00908b50/tc_cen3 008c74f0/tc_cen3
+duplicates 0
+UNRESOLVED 1 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+DEFINED ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ in 00856240.obj
+## new set (6 objects): 00856240/work 00906380/tc_cen3 00908a20/tc_cen3 00908b50/tc_cen3 008c74f0/tc_cen3 d/plant_I1
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "protected: virtual void __thiscall CCombatActionBase::InitialiseActionMovement(void)" (?InitialiseActionMovement@CCombatActionBase@@MAEXXZ) already defined in 00856240.obj; second definition ignored
+UNRESOLVED 1 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+DEFINED ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ in 00856240.obj
+## diff HEAD -> new
+LK_DONE

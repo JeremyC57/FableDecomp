@@ -1,0 +1,2 @@
+EQ  00440c40 50 ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ 
+EQ  00441c20 75 ??1CDrawPerceivers@NPlayerGui@@QAE@XZ 

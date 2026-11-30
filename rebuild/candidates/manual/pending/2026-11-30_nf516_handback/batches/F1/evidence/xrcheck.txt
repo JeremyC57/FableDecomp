@@ -1,0 +1,6 @@
+00443500	BAD	?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z -> none	00443500	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00443500	OK	??1CDrawHealth@NPlayerGui@@QAE@XZ -> 00441800	00441800	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00443820	BAD	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z -> none	00443820	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00443820	OK	??1CDrawPerceivers@NPlayerGui@@QAE@XZ -> 00441c20	00441c20	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444670	BAD	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z -> none	00444670	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444670	OK	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z -> 00443820	00443820

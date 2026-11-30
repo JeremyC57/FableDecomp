@@ -1,0 +1,12 @@
+D1 tracker expectation (written before the run, 2026-11-30). A = today's tree, B = A + the D1 overlay (catalog Module line first, the
+row, SELF_SYMBOLS; no table change).
+- 0x004437C0 split_unknown (T3; ?Destroy_004437c0@@YIXPAX@Z (00444590) || @OnDie@4 (self)) -> split_fixable: still 2 spellings
+  (the stand-in binder line witnessed by 0x00444590's Reset row stays: NF515 / its own unit), the self now the two-set PDB name, so the
+  tracker fills pdb_spelling (F513-3). A narrowing, not a close.
+- The nine other @OnDie@4 deleter rows (0x00443520, 0x00443B00, 0x00443500, 0x00443820, 0x004454E0, 0x00445350, 0x00443890,
+  0x004439C0, 0x00445370): no status move. Each is already split on its own stand-in binder line || its own @OnDie@4 self; 0x004437C0
+  leaving the shared name removes one holder, which changes no sibling's spelling set. (If the shared-name rule counts holders, the
+  only possible change is in their rec text, not their status.)
+- 0x00444590 (Reset) and 0x00441B90 / 0x00442CC0 unchanged. Totals: split_unknown -1, split_fixable +1, agree_pdb unchanged; 0 new splits.
+Rerun (D1b, after HEAD 1cabb4ab73 and with CATALOG.tsv applied first): the same single status move; 0x004437C0's rec also changes its
+catalog label to CCountedPointer<NPlayerGui::CDrawStatUpdates>::DeleteData; nothing else.

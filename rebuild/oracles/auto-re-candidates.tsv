@@ -13271,7 +13271,7 @@ address	name	length	bytes
 00443500	CCountedPointer<NPlayerGui::CDrawHealth>::DeleteData	23	568bf185f6740ee8f4e2ffff56e8aab47b0083c4045ec3
 00443520	CCountedPointer<NPlayerGui::CDrawStamina>::DeleteData	23	568bf185f6740ee844e3ffff56e88ab47b0083c4045ec3
 004437c0	CCountedPointer<NPlayerGui::CDrawStatUpdates>::DeleteData	23	568bf185f6740ee8c4e3ffff56e8eab17b0083c4045ec3
-00443820	_global::DeleteObject_00443820	23	568bf185f6740ee8f4e3ffff56e88ab17b0083c4045ec3
+00443820	CCountedPointer<NPlayerGui::CDrawPerceivers>::DeleteData	23	568bf185f6740ee8f4e3ffff56e88ab17b0083c4045ec3
 00443890	_global::DeleteObject_00443890	23	568bf185f6740ee814e4ffff56e81ab17b0083c4045ec3
 004439c0	_global::DeleteObject_004439c0	23	568bf185f6740ee814e5ffff56e8eaaf7b0083c4045ec3
 00443aa0	CCountedPointer<NPlayerGui::CDrawMeleeActionButtonEffects>::DeleteData	23	568bf185f6740ee824e6ffff56e80aaf7b0083c4045ec3

@@ -1,0 +1,3 @@
+00644644 NPlayerGui::CDrawHealth -> NPlayerGui::CDrawHealth: HEAD sizeof 52 vfptr True fields 1 | new sizeof 108 vfptr True fields 9 
+common named fields 1, moved 0: 
+  Effects                        40 ->   40

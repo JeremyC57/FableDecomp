@@ -1,0 +1,4 @@
+conflicts=0 of 3; includers=0
+00443500	?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z	UNREAD 2520 sources
+00443820	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	UNREAD 2520 sources
+00444670	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	UNREAD 1654 sources

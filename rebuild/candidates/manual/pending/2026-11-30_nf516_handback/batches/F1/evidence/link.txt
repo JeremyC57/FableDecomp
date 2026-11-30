@@ -1,0 +1,22 @@
+## HEAD set (3 objects): 00443500/work 00443820/work 00444670/work
+duplicates 1
+  DUP 00443820.obj : warning LNK4006: @OnDie@4 already defined in 00443500.obj; second definition ignored
+UNRESOLVED 1 ?Cleanup@T@@QAEXXZ
+UNRESOLVED 1 ?Cleanup_00441c20@T@@QAEXXZ
+UNRESOLVED 1 ?Destroy_00443820@@YIXPAX@Z
+DEFINED ?Reset@CCountedPointer_00443820@@QAEXPAX@Z in 00444670.obj
+DEFINED @OnDie@4 in 00443500.obj
+## new set (3 objects): 00443500/work 00443820/work 00444670/work
+duplicates 0
+DEFINED ??1CDrawHealth@NPlayerGui@@QAE@XZ in 00443500.obj
+DEFINED ??1CDrawPerceivers@NPlayerGui@@QAE@XZ in 00443820.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z in 00443500.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z in 00443820.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z in 00444670.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00443820@@QAEXPAX@Z
+RESOLVED_TO_GONE @OnDie@4
+GONE_UNRESOLVED ?Cleanup@T@@QAEXXZ 
+GONE_UNRESOLVED ?Cleanup_00441c20@T@@QAEXXZ 
+GONE_UNRESOLVED ?Destroy_00443820@@YIXPAX@Z 
+LK_DONE

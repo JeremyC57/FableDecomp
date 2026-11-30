@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00443500	?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z	00443500 | @OnDie@4 | RELOCATION_MATCH | OnDie
+00443820	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	00443820 | @OnDie@4 | RELOCATION_MATCH | OnDie
+00444670	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	00444670 | ?Reset@CCountedPointer_00443820@@QAEXPAX@Z | RELOCATION_MATCH | Reset

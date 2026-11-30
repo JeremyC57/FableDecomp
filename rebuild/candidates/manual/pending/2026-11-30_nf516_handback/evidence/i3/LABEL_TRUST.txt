@@ -1,0 +1,3 @@
+00644644 '' NPlayerGui::CDrawHealth ClearEffects landed_src= False
+00647ab4 '' CDrawHealth Draw landed_src= False
+00856240 '' CCombatActionBase InitialiseActionMovement landed_src= True

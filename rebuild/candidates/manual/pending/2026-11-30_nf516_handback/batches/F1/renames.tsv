@@ -1,0 +1,6 @@
+00443500	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z	00443500
+00443500	?Cleanup@T@@QAEXXZ	??1CDrawHealth@NPlayerGui@@QAE@XZ	00441800
+00443820	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	00443820
+00443820	?Cleanup_00441c20@T@@QAEXXZ	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	00441c20
+00444670	?Reset@CCountedPointer_00443820@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	00444670
+00444670	?Destroy_00443820@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	00443820

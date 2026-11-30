@@ -1,0 +1,10 @@
+C1 tracker expectation (written before the run, 2026-11-30). A = today's tree (ns512 regenerated after HP20's landing), B = A + the
+C1 overlay (rows, SELF_SYMBOLS, the one TABLE_CHANGES replace; no catalog / descriptive / datum lines).
+Expected per address:
+- 0x006927D0 rtti_identified (T3, emit ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z) -> agree_pdb (self = the two-set PDB name, no other spelling)
+- 0x006927E0 rtti_identified -> agree_pdb (?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z)
+- 0x006923A0 rtti_identified -> agree_pdb (?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ)
+- 0x00692480 rtti_identified (2 spellings: the binder's QAE stand-in || the _Methods self) -> agree_pdb (one spelling UAE: self + the replaced line)
+- 0x008579D0 rtti_identified -> agree_pdb (?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ)
+Totals: agree_pdb +5, rtti_identified -5, every other status unchanged; 0 new splits; no other address's rec changes (the rows'
+other table lines reproduce).

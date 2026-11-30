@@ -1,0 +1,5 @@
+00443820 _global::DeleteObject_00443820 RELOCATION_MATCH
+OK   00441c20 +8     agree_pdb        ??1CDrawPerceivers@NPlayerGui@@QAE@XZ
+OK   00443820 self   split_fixable    ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00443820@@YIXPAX@Z]
+OK   00bfe9bc +e     agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

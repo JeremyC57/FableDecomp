@@ -1,0 +1,2 @@
+action	symbol	target	witness	note	apply_table_dry
+add	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	00856240	00908a20	R495-2 repair (R515 vftable form): the landed 0x00908A20's object binds the MAE name from its emitted ??_7CCreatureAction_InterruptableMidAttack@@6B@ at +0xF4 (slot 61); retail vftable 0x01262EDC slot 61 = 0x00856240 (rtti-vtables-full.tsv); 0x00906380 / 0x00908B50 bind it the same way; the table never recorded the pair	{'add': 1} misses 0 multi-target before 21 after 21 new [] 

@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+00644644	1	0	FAIL SHARED_HEADER_AVAILABLE (row) CDrawHealth: #include "engine/NPlayerGui_CDrawHealth.h"		NO_WORSE

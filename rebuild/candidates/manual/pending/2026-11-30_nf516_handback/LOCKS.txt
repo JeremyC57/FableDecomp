@@ -1,0 +1,8 @@
+NF516 locks (claimed after each row's HEAD test precheck; all released at hand-back):
+00443500 RELEASED 00443500 now=released
+00443820 RELEASED 00443820 now=released
+00444670 RELEASED 00444670 now=released
+00644644 RELEASED 00644644 now=released
+00856240 RELEASED 00856240 now=released
+008c74f0 NOT_OWNER 008c74f0 released now=released
+008c7d30 NOT_OWNER 008c7d30 released now=released

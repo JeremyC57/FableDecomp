@@ -1123,3 +1123,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     override probe.
   - **Vftable binders of a respelled virtual:** run llvm-nm / llvm-objdump on every row that emits the class's `??_7`. A slot symbol
     with no table line gets an R495-2 hand line, with its target from rtti-vtables-full.tsv. (0x0064DA8A's `?v00@CDraw2DText`.)
+- **NF516 (2026-11-30; coordinator via the advisor):**
+  - **R516-1:** 0x008C74F0's GetTrollBattle copy takes route (b): move it, with its manager call, onto engine/CDefPointer.h's
+    CDefPointer<CDefClassBase> / CDefinitionManager::GetPDefFromGlobalIndex (the PDB name 0x008C78F0 binds). Route (a) would put
+    another non-PDB spelling on 0x009ADA10.
+  - **R516-2:** a self respell that replaces a stand-in with the PDB name, with the spelling count unchanged, is a narrowing (R513-2),
+    not a new split. (0x00856240 rtti_identified -> split_fixable.)
+  - **0x008C74F0's letters stay held under RHP18-4.** A letter-only edit is a pure callee respell, and the row's object keeps a
+    leaf-referenced NEQ copy.
+  - **Next census (plan):** two R495-2 repairs came from vftable slots. A count-only census of landed `??_7` slot symbols against
+    rtti-vtables-full.tsv and reloc_bindings.tsv finds the rest.

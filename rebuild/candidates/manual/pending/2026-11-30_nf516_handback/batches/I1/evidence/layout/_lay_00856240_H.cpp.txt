@@ -1,0 +1,2 @@
+void __fastcall CCombatActionBase_InitialiseActionMovement() {}
+typedef char z488_layout_probe[sizeof()];

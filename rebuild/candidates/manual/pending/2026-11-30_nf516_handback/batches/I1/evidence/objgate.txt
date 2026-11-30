@@ -1,0 +1,2 @@
+##### 00856240 ALL_EQ sections=2 renames=?CCombatActionBase_InitialiseActionMovement@@YIXXZ -> ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+

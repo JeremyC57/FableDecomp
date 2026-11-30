@@ -1,0 +1,2 @@
+00647ab4	leafline	y:?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	1	0	
+00644644	leafline	y:?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ	0	0	

@@ -1,0 +1,3 @@
+# target 00644644: 3 rel32 sites (E8 call / E9 jmp) in 3 functions
+not_a_vftable_slot	3	00437a30,00438230,00439070
+00644644	0	

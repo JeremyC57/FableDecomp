@@ -1,0 +1,10 @@
+I1 definer link (RHP8-6), stated before the run (R504-8). One object per TU.
+HEAD set: 0x00856240's HEAD object (work/wd_I1h) + the HEAD census objects (work/tc_cen3) of every landed row that binds the new self's
+name or the member's other spelling: 0x00906380, 0x00908A20, 0x00908B50 (UND ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ, from their
+emitted vftables) and 0x008C74F0 (UND the UAE spelling; held, one object for its Option S TU). No landed row defines the new name.
+New set: 0x00856240's new object (work/wd_I1n) + the same four.
+Expected: duplicates 0 -> 0. The MAE name is unresolved at HEAD (bound by the three E3 rows, defined by nobody) and resolves in new
+(UNRESOLVED_TO_RESOLVED); the stand-in ?CCombatActionBase_InitialiseActionMovement@@YIXXZ is defined at HEAD and bound by nobody (gone in new);
+?InitialiseActionMovement@CCombatActionBase@@UAEXXZ stays unresolved on both sides (0x008C74F0's table line stays). No new unresolved name.
+Plant: a copy of the new 0x00856240 object (work/plantI1_new_00856240.obj), one STRONG external definition (strongdefs505: 1,
+?InitialiseActionMovement@CCombatActionBase@@MAEXXZ) -> duplicates +1 over the new set.

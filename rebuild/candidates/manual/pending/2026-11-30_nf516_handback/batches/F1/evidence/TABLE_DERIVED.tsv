@@ -1,0 +1,9 @@
+address	verdict	symbol	target	other_witnesses
+00443500	sidecar	??1CDrawHealth@NPlayerGui@@QAE@XZ	00441800	00442960
+00443500	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00443820	sidecar	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	00441c20	00442d30
+00443820	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444670	GONE	?Destroy_00443820@@YIXPAX@Z	00443820	
+00444670	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00444670	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444670	add	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	00443820	

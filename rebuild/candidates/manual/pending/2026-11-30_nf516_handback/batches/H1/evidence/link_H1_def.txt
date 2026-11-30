@@ -1,0 +1,20 @@
+## HEAD set (4 objects): 00644644/work 00647ab4/tc_cen1 00438230/tc_cen1 00439070/tc_cen1
+duplicates 1
+  DUP 00647ab4.obj : warning LNK4006: "public: void __thiscall NPlayerGui::CDrawHealth::ClearEffects(void)" (?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ) already defined in 00644644.obj; second definition ignored
+UNRESOLVED 2 ?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ
+UNRESOLVED 2 ?ClearEffects@CDrawBase@NPlayerGui@@SIXAAV?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@@Z
+UNRESOLVED 2 ?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ
+UNRESOLVED 2 ?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+UNRESOLVED 2 ?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ
+DEFINED ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ in 00644644.obj
+## new set (4 objects): 00644644/work 00647ab4/tc_cen1 00438230/tc_cen1 00439070/tc_cen1
+duplicates 0
+UNRESOLVED 2 ?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ
+UNRESOLVED 2 ?ClearEffects@CDrawBase@NPlayerGui@@SIXAAV?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@@Z
+UNRESOLVED 2 ?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ
+UNRESOLVED 2 ?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+UNRESOLVED 2 ?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ
+DEFINED ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ in 00644644.obj
+DEFINED ?UseClearEffects@?A0xa1cd4b8b@@YAXAAVCDrawHealth@NPlayerGui@@@Z in 00644644.obj
+## diff HEAD -> new
+LK_DONE

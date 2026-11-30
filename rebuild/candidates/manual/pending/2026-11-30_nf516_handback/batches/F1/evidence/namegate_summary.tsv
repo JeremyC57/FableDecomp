@@ -1,0 +1,4 @@
+address	head_fail	new_fail	gone	added	verdict
+00443500	0	0			NO_WORSE
+00443820	0	0			NO_WORSE
+00444670	5	1	FAIL X +50    standin          ?Destroy_00443820@@YIXPAX@Z | FAIL X self   split_fixable    ?Reset@CCountedPointer_00443820@@QAEXPAX@Z   [landed: ?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceiv | FAIL RELOC_NAME: ?Destroy_00443820@@YIXPAX@Z -> X labelled '_global::DeleteObject_00443820' | FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the over	FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z -> X labelled '_global::DeleteObject_00443820'	NO_WORSE

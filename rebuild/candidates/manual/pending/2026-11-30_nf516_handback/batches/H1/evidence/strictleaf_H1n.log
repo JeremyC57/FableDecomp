@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00644644   RELOCATION_MATCH PASS   ClearEffects
+
+WINS: 1
+  00644644 RELOCATION_MATCH NPlayerGui::CDrawHealth::?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ

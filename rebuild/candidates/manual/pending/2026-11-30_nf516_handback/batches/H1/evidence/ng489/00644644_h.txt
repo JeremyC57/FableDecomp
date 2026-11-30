@@ -1,0 +1,5 @@
+00644644 NPlayerGui::CDrawHealth::ClearEffects RELOCATION_MATCH
+OK   006445ba +4     agree_pdb        ?ClearEffects@CDrawBase@NPlayerGui@@SIXAAV?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@@Z
+OK   00644644 self   agree_pdb        ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawHealth: #include "engine/NPlayerGui_CDrawHealth.h"
+NAME_GATE FAIL (1)

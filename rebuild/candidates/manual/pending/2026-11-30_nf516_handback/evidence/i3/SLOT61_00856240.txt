@@ -1,0 +1,2 @@
+0x00856240: in 303 vftables, every one at slot 61; classes not CCombatActionBase or derived from it (rtti_bases all): 0 []
+CCombatActionBase own vftable 0x01259E44 slot 61 = 0x00856240; base CCreatureActionBase 0x01259D24 slot 61 = 0x00692C80 (its own landed MAE self): an override, RHP7-10 / R490-4

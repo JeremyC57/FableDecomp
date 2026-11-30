@@ -1,0 +1,6 @@
+## HEAD set (1 objects): 00644644/work
+duplicates 0
+## new set (1 objects): 00644644/work
+duplicates 0
+## diff HEAD -> new
+LK_DONE

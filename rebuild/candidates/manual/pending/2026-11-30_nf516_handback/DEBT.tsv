@@ -1,0 +1,4 @@
+action	line	class	address	kind	ruling	note
+close	424	NPlayerGui::CDrawHealth	00647ab4 00644644	duplicate_head	RHP18-1	closed by NF516 H1: 0x00644644's self is now pick-any on the header body 0x00647AB4 also emits (pk EQ 8); definer link 1 -> 0 on the name
+narrow	423	NPlayerGui::CDrawHealth	00442280 00444d90 00444dd0 0064e1e4	local_model_rows	RHP20-1	NF516 H1 ports 0x00644644 onto engine/NPlayerGui_CDrawHealth.h: drop it from the address list (the line keeps the other four rows)
+narrow	400	NPlayerGui::CDrawHealth	-	r449d_nplayergui_local_model	RHP17-3	NF516 H1: 0x00644644 no longer defines CDrawHealth locally (strict HEADER_POLICY -> PASS), so 10 landed rows remain

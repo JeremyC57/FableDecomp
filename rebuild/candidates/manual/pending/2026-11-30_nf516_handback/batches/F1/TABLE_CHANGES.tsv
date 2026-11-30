@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?Destroy_00443820@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	00443820	00444670	NF516 F1: Reset<CDrawPerceivers> in the landed NF428 form stores the PDB DeleteData (DELETEDATA_DECL_ONLY; re-derived from the new object: TABLE_DERIVED GONE + add)

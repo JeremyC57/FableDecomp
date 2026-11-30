@@ -1,0 +1,41 @@
+## HEAD set (9 objects): 00443500/work 00443820/work 00444670/work 0043b570/tc_cen1 00441800/tc_cen1 00442960/tc_cen1 00441c20/tc_cen1 00442d30/tc_cen1 00444050/tc_cen1
+duplicates 0
+UNRESOLVED 1 ??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+DEFINED ??0?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDrawHealth@NPlayerGui@@QAE@XZ in 00443500.obj
+DEFINED ??1CDrawPerceivers@NPlayerGui@@QAE@XZ in 00443820.obj
+DEFINED ??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z in 00443500.obj
+DEFINED ??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z in 00443820.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z in 00443500.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z in 00443820.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXXZ in 00444670.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z in 00444670.obj
+## new set (10 objects): 00443500/work 00443820/work 00444670/work 0043b570/tc_cen1 00441800/tc_cen1 00442960/tc_cen1 00441c20/tc_cen1 00442d30/tc_cen1 00444050/tc_cen1 d/plant_F1
+duplicates 3
+  DUP anted_copy.obj : warning LNK4006: "public: static void __fastcall CCountedPointer<class NPlayerGui::CDrawHealth>::DeleteData(void *)" (?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z) already defined in 00443500.obj; second definition ignored
+  DUP py.obj : warning LNK4006: "public: static void __fastcall CCountedPointer<class NPlayerGui::CDrawPerceivers>::DeleteData(void *)" (?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z) already defined in 00443820.obj; second definition ignored
+  DUP _thiscall CCountedPointer<class NPlayerGui::CDrawPerceivers>::Reset(class NPlayerGui::CDrawPerceivers *)" (?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z) already defined in 00444670.obj; second definition ignored
+UNRESOLVED 1 ??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+DEFINED ??0?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDrawHealth@NPlayerGui@@QAE@XZ in 00443500.obj
+DEFINED ??1CDrawPerceivers@NPlayerGui@@QAE@XZ in 00443820.obj
+DEFINED ??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z in 00443500.obj
+DEFINED ??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z in 00443820.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z in 00443500.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z in 00443820.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXXZ in 00444670.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z in 00444670.obj
+## diff HEAD -> new
+LK_DONE

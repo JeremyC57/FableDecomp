@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00856240   MATCH            PASS   InitialiseActionMovement
+
+WINS: 1
+  00856240 MATCH CCombatActionBase::?InitialiseActionMovement@CCombatActionBase@@MAEXXZ

@@ -1,0 +1,3 @@
+00443500	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z
+00443820	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z
+00444670	?Reset@CCountedPointer_00443820@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z

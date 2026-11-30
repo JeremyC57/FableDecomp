@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf324	0x00856240	port	00856240 skipped-port ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ work/exp_b4pre SKIP: precheck: new source fails clang where HEAD passes: /home/user/FableDecomp/rebuild/include/engine/CDefPointer.h:32:2: error: engine/CD

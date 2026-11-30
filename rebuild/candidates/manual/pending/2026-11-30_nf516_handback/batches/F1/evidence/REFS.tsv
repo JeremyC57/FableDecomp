@@ -1,0 +1,7 @@
+symbol	status	addresses	locked_not_compiled
+?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z	TOO_MANY	2520 sources	
+?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	TOO_MANY	2520 sources	
+?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	TOO_MANY	1654 sources	
+?Destroy_00443820@@YIXPAX@Z	REFS	00444670	
+?Reset@CCountedPointer_00443820@@QAEXPAX@Z	REFS	00444670	
+?Cleanup_00441c20@T@@QAEXXZ	REFS	00443820	

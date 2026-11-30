@@ -1,0 +1,1 @@
+00856240	BAD	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ -> none	00856240	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

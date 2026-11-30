@@ -1,0 +1,1 @@
+H1: NF516 item 3a: 0x00644644 NPlayerGui::CDrawHealth::ClearEffects moves from a strong definition over a truncated local CDrawHealth model to a pick-any self on engine/NPlayerGui_CDrawHealth.h's in-class body (the body 0x00647AB4 already emits pick-any, EQ), through an anonymous-namespace scaffolding user (RHP1-1). Self unchanged. Test unchanged (self-contained flat stub).

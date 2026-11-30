@@ -1,0 +1,7 @@
+00444670 CCountedPointer<NPlayerGui::CDrawPerceivers>::Reset RELOCATION_MATCH
+OK   00443820 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00443820@@YIXPAX@Z]
+OK   00444670 self   agree_pdb        ?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z -> 00443820 labelled '_global::DeleteObject_00443820'
+NAME_GATE FAIL (1)
