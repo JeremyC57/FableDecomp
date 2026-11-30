@@ -988,3 +988,9 @@ demoted to the header declaration when the owner's object loses only that defini
 under HP31-1 after an objdump compare; P4's witness was run by hand. 0x00645F8D's registered guess gave way to its PDB name
 (descriptive_names line 251 removed). NF538's scan shows the tracker cannot flag a registered guess over a PDB name; its 37 leads went to
 NF539 / NF540.
+
+**NF540 landed** (2026-11-30, NF540-1..6): 12 rows; agree_pdb 32,256 -> 32,264 (8 moves). Run 1 stopped at pk on 0x009B05F0, a
+leaf-referenced NEQ InsertGrow copy that NF540's NOTES called HP31-1 debt but its report did not flag; its callees changed too, so the
+coordinator reverted run 1 and re-landed without it. The coordinator now scans every run's pk evidence for `leaf=y` NEQ before landing
+(GOTCHAS). NF541 (below `CF`) and NF542 (`CF` and above) started screen-first: each hands back its screen without porting if fewer than
+40 candidates pass NF533-1's header test.
