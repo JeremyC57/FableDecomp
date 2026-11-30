@@ -1,0 +1,2 @@
+# leaf ?GetAnimationIndex@CCombatActionBase@@UBEJXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ

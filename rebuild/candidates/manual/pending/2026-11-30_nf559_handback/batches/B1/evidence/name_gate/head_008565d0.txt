@@ -1,0 +1,4 @@
+008565d0 CCombatActionBase::IsKnockdownStrike MATCH
+FAIL 008565d0 self   agree_unverified ?IsKnockdownStrike@CCombatActionBase@@QAI_NPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+NAME_GATE FAIL (2)

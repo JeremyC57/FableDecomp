@@ -1,0 +1,4 @@
+00921270 CAIStateGroup_MinionFollowThing::Initialise RELOCATION_MATCH
+OK   008fcec0 +1f    split_fixable    ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z   [landed: ?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z,?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J]
+OK   00921270 self   agree_pdb        ?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+NAME_GATE PASS

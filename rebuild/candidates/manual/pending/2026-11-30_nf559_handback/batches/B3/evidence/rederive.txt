@@ -1,0 +1,3 @@
+0084d8b0 GONE ?GetCurrentMeshHeight@CThing@@QAEMXZ 00661aa0
+0084d8b0 NEWPAIR ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ 00661aa0
+0084d8b0 pairs 2

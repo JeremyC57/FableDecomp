@@ -1,0 +1,5 @@
+address	symbol	target	verdict
+00958c00	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	TABLE
+00958c00	?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	007ee540	TABLE
+00958c00	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	TABLE
+0055ac90	?Initialise@CHoverable@NUISystem@@UAEXXZ	0055b880	NOT_BOUND

@@ -1,3 +1,11 @@
+// Leaf: ?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ
+// NF559 (2026-11-30, NF554-1 slot-named row, slot 2 of vftable 0x0128CC24): the class onto engine/CAIStateGroup_MinionFollowThing.h
+//   (FABLE_RETAIL_CAISTATEGROUP_MINIONFOLLOWTHING declares the protected virtual OnActivate; PFollowee the engine CIntelligentPointer<CThingCreatureBase>
+//   +0x14, ExpressionUsed +0x22, FollowerAdded +0x23, AvoidDynamicObstacles +0x20, PreviousPushableByHero +0x21) over engine/CAIStateGroupBase.h
+//   (PBrain); Ego_r.pdb / FableWin.pdb ?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ. The other helper classes keep HEAD's row-local models
+//   (NF557-3). Second check (NF542-2): the Ego_r twin 0x00944140 calls LowerBound, GetPItem x2, LowerBound, IsCreatureValidFollower, AddFollower
+//   (CTCFollowed), GetPItem, LowerBound, AddFollower (CTCRegionFollower), IsAbleToMove, RemoveMovementBlockingModes and two indirect calls (`ret`),
+//   retail's sequence. Was the row-local public non-virtual ?OnActivate@CAIStateGroup_MinionFollowThing@@QAEXXZ.
 // CAIStateGroup_MinionFollowThing::OnActivate() -- start following: clear the creature's follow-stopped flag, join the followee's follower list (and, with an expression, its 0x7a list when valid), unblock movement, and make the creature unpushable by the hero (remembering the old state)
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009212C0, length 384 bytes (+ int3 padding).
@@ -79,31 +87,6 @@ class CThing { public:
     }
 };
 
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    void SetPItem(CThing* item);                // 0x00A01B90
-};
-
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(((CThing*)other.GetPItem())); return *this; }
-};
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
-FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
 
 class CAIBrain { public:
     unsigned char _pad[0x18];
@@ -111,26 +94,6 @@ class CAIBrain { public:
 };
 
 
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();               // slot 0
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void Cleanup();                     // slot 9  (+0x24)
-    virtual void OnReplace();                   // slot 10 (+0x28)
-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
-    virtual void Update();                      // slot 12 (+0x30)
-    virtual void v13();
-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
-    virtual void v15(); virtual void v16(); virtual void v17();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    CThing* GetCreature() const { return PBrain->PCreature; }
-};
 
 // vtable padding helpers: V4/V16 declare 4/16 placeholder virtual slots
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
@@ -158,23 +121,23 @@ struct CThingPhysicsSub {                       // the creature's +0x60 sub-obje
     virtual void SetPushableByHero(bool pushable);   // slot 84 (+0x150)
 };
 
-struct CAIStateGroup_MinionFollowThing : CAIStateGroupBase {
-    CBaseIntelligentPointer PFollowee;          // +0x14 CIntelligentPointer<CThingCreatureBase>
-    float FollowDistance;                       // +0x1c
-    bool AvoidDynamicObstacles;                 // +0x20
-    bool PreviousPushableByHero;                // +0x21
-    bool ExpressionUsed;                        // +0x22
-    bool FollowerAdded;                         // +0x23
-    long CurrentMovementType;                   // +0x24
-    void OnActivate();
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONFOLLOWTHING
+class CBaseObject;
+class CBaseObjectPointer;
+#include "engine/CIntelligentPointer.h"
+#include "engine/CAIStateGroup_MinionFollowThing.h"
 bool __fastcall IsAbleToMove(CThing* thing);                  // 0x0085F3E0
 void __fastcall RemoveMovementBlockingModes(CThing* thing);   // 0x0085F600
 
+// The brain's creature (CAIBrain +0x18), read through an inline accessor as HEAD's model did (the engine base keeps PBrain protected).
+inline CThing* GetBrainCreature(CAIBrain* brain) { return brain->PCreature; }
 void CAIStateGroup_MinionFollowThing::OnActivate()
 {
     CTCFollowerState* state;
-    if (GetCreature()->GetInterface(&state, 0xaa))
+    if (GetBrainCreature(PBrain)->GetInterface(&state, 0xaa))
         state->m_followStopped = false;
     if (((CThing*)PFollowee.GetPItem()) != 0) {
         CThing* followee = ((CThing*)PFollowee.GetPItem());
@@ -183,21 +146,21 @@ void CAIStateGroup_MinionFollowThing::OnActivate()
             followee->GetInterfaceV(&followed, 0xbc);
             {
                 bool addToFront = false;
-                bool valid = followed->IsCreatureValidFollower(*reinterpret_cast<CThingAICreature const*>(GetCreature()), &addToFront);
-                followed->AddFollower(*GetCreature(), addToFront);
-                if (ExpressionUsed && valid && !(GetCreature()->m_flags1c9 & 2)) {
+                bool valid = followed->IsCreatureValidFollower(*reinterpret_cast<CThingAICreature const*>(GetBrainCreature(PBrain)), &addToFront);
+                followed->AddFollower(*GetBrainCreature(PBrain), addToFront);
+                if (ExpressionUsed && valid && !(GetBrainCreature(PBrain)->m_flags1c9 & 2)) {
                     CTCRegionFollower* list;
                     if (((CThing*)PFollowee.GetPItem())->GetInterface(&list, 0x7a))
-                        list->AddFollower(*GetCreature());
+                        list->AddFollower(*GetBrainCreature(PBrain));
                 }
             }
             FollowerAdded = true;
         }
     }
-    if (!IsAbleToMove(GetCreature()))
-        RemoveMovementBlockingModes(GetCreature());
+    if (!IsAbleToMove(GetBrainCreature(PBrain)))
+        RemoveMovementBlockingModes(GetBrainCreature(PBrain));
     if (!AvoidDynamicObstacles) {
-        PreviousPushableByHero = ((CThingPhysicsSub*)GetCreature()->m_pSub60)->IsPushableByHero();
-        ((CThingPhysicsSub*)GetCreature()->m_pSub60)->SetPushableByHero(false);
+        PreviousPushableByHero = ((CThingPhysicsSub*)GetBrainCreature(PBrain)->m_pSub60)->IsPushableByHero();
+        ((CThingPhysicsSub*)GetBrainCreature(PBrain)->m_pSub60)->SetPushableByHero(false);
     }
 }

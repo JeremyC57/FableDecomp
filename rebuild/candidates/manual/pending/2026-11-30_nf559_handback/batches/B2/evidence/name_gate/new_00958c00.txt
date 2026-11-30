@@ -1,0 +1,6 @@
+00958c00 CAIStateGroup_MinionReactToCrime::IsGuardOnLevel RELOCATION_MATCH
+FAIL 0040f020 +27    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   007ee540 +3f    agree_pdb        ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+OK   00958c00 self   split_fixable    ?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ   [landed: ?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ]
+OK   00a01b50 +66    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE FAIL (1)

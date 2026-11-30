@@ -1,0 +1,5 @@
+graded False ?IsKnockdownStrike@CCombatActionBase@@QAI_NPAX@Z -> ?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 12 12
+DEF ?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ - -> strong/code
+DEF ?IsKnockdownStrike@CCombatActionBase@@QAI_NPAX@Z strong/code -> -
+DEF ?IsNull@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QBE_NXZ - -> pickany/code

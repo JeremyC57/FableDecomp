@@ -1,0 +1,36 @@
+graded False ?IsGuardOnLevel@@YI_NPAVCAIStateGroupBase@@PAX@Z -> ?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ
+leaf_raw_equal True leaf_masked_equal True 163 163
+DEF ??$?9VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@H@Z - -> pickany/code
+DEF ??$GetInterface@UCTCVillager@@@CRetailThingView@@QAE_NPAPAUCTCVillager@@J@Z pickany/code -> -
+DEF ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCVillageMember@@@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z - -> pickany/code
+DEF ??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ - -> pickany/code
+DEF ??D?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThingAICreature@@@@XZ - -> pickany/code
+DEF ??E?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??_C@_06CBNGNPJL@bitset?$AA@ - -> pickany/data
+DEF ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ pickany/code -> -
+DEF ?GetPointer@?$CIntelligentPointer@VCThingAICreature@@@@ABEPAVCThingAICreature@@XZ - -> pickany/code
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?IsDead@CThing@@QBE_NXZ - -> pickany/code
+DEF ?IsGuardOnLevel@@YI_NPAVCAIStateGroupBase@@PAX@Z strong/code -> -
+DEF ?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ - -> strong/code
+DEF ?PeekVillagePeople@CTCVillage@@QBEABV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@XZ - -> pickany/code
+DEF ?ThingView@@YAPAUCRetailThingView@@PAVCThingAICreature@@@Z pickany/code -> -
+DEF ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z - -> pickany/code
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+DEF ?__stl_throw_out_of_range@std@@YAXPBD@Z - -> pickany/code
+DEF ?begin@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ - -> pickany/code
+DEF ?end@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ - -> pickany/code
+DEF ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+UND _abort - new
+UND _puts - new

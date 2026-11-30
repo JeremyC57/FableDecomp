@@ -1839,3 +1839,26 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **NF558-5: the gated 0x00891310 lands.** R524-1 (a gained pick-any copy reading leafref n / reach n may land) supersedes NF320 Q2
     for such copies; `?GetMusicManager@CWorld@@QAEAAVCMusicManager@@XZ` is FableWin-only (one PDB). The direct-read sibling form
     (0x00891320's, which also retires F558-11) is a follow-up; an ungated draft cannot land (R521-2).
+- **NF559 (2026-11-30; coordinator via the advisor), rulings on coordinator checks:**
+  - **Identity (pe.py):** retail 0x0055AC90 calls 0x0055B880 first, then copies +0x30 to +0x190. FableWin's
+    `CClickable::Initialise` (0x022B9990) calls `?Initialise@CHoverable@NUISystem@@UAEXXZ` (0x022BA880, through an incremental-link
+    thunk) at the same point (FableWin only: one PDB). Retail 0x0084D8B0 calls 0x00661AA0 last; Ego_r's
+    `CBase::GetObservedThingCurrentMeshHeight` (0x00845420) tail-jumps to `?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ` (0x0053C850)
+    there.
+  - **NF559-1 (RN559-1): NF532-4 governs; 0x00BD27F0, 0x00BA6EF0 and 0x0071DE20 stay held.** NF558-5 superseded NF320 Q2 only for
+    copies R524-1 already passes; NF532-4 is the narrower rule. A gained pick-any copy that reads NEQ at a table address can be the body
+    the link picks for that address, whatever its reach, and the address's own landed row defining it too does not remove that.
+    land_check's pk stage is unchanged. The unblock is a form whose object emits no push_back copy at all (declaration only, as NF534's
+    CTrack harness and NF558 B3's out-of-line LowerBound did).
+  - **NF559-2 (B3, 0x0084D8B0): the strict "WORSE" is accepted.** HEAD's strict grade stops at HEADER_POLICY before its reloc warns.
+    The coordinator's own non-strict HEAD grade reads 3 warns (two SHARED_HEADER_AVAILABLE, RELOC_NAME `?GetCurrentMeshHeight@CThing@@QAEMXZ`
+    -> 0x00661AA0 'CThing::ComputeDistanceToMorphDummy'); the new grade reads the same RELOC_NAME under the PDB spelling only. The warn
+    is 0x00661AA0's wrong label (F559-7, NF561).
+  - **NF559-3: the two unpredicted tracker moves are accepted.** 0x0055B880 and 0x00661AA0 go split_unknown -> split_fixable because
+    their table lines now carry a PDB spelling against a stand-in self (n stays 2, 0 new splits). NF561 respells both selves.
+  - **NF559-4 (F559-12): the row-local GetBrainCreature helpers are debt only.** 0x009212C0 and 0x00928E20 each gain one 8-byte
+    pick-any global helper (`?GetBrainCreature@@YAPAVCThing@@PAVCAIBrain@@@Z` / `...PAVCThingCreatureBase@@...`): two different names,
+    one definer each, in no table line, NOADDR leaf=n reach=n (R524-1).
+  - **0x009A6610 stays held:** its identity, not just its name, is untied (the Ego_r twin has no sound-manager construction at that
+    point), so the best-guess name rule does not apply.
+  - **EXPECTED_MOVES:** the coordinator dropped B2's `00958c00 split_fixable split_fixable` line (a narrowing, not a move).

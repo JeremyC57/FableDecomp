@@ -1,0 +1,13 @@
+00921270 rc=0 00921270   HEADER_POLICY    -      Initialise
+009212c0 rc=0 009212c0   HEADER_POLICY    -      OnActivate
+00928e20 rc=0 00928e20   HEADER_POLICY    -      OnReplace
+00929220 rc=0 00929220   HEADER_POLICY    -      GetDiceGame
+009681e0 rc=0 009681e0   HEADER_POLICY    -      IsStillValid
+009681a0 rc=0 009681a0   HEADER_POLICY    -      InitCreaturePosition
+008565d0 rc=0 008565d0   HEADER_POLICY    -      IsKnockdownStrike
+008565b0 rc=0 008565b0   HEADER_POLICY    -      GetAnimationIndex
+00970600 rc=0 00970600   HEADER_POLICY    -      Init
+009705d0 rc=0 009705d0   HEADER_POLICY    -      Initialise
+00977770 rc=0 00977770   HEADER_POLICY    -      Cleanup
+00977a30 rc=0 00977a30   HEADER_POLICY    -      OnDeactivate
+ALLDONE

@@ -1,0 +1,19 @@
+009212c0 CAIStateGroup_MinionFollowThing::OnActivate RELOCATION_MATCH
+FAIL 0040f020 +101   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   006aedc0 +120   agree_pdb        ?AddFollower@CTCRegionFollower@@QAEXAAVCThing@@@Z
+OK   006d4e60 +ab    agree_pdb        ?IsCreatureValidFollower@CTCFollowed@@QBE_NABVCThingAICreature@@PA_N@Z
+OK   006d50c0 +c0    agree_pdb        ?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z
+FAIL 0085f3e0 +130   split_fixable    ?IsAbleToMove@@YI_NPAVCThing@@@Z   [landed: ?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z]
+FAIL 0085f600 +140   split_fixable    ?RemoveMovementBlockingModes@@YIXPAVCThing@@@Z   [landed: ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z]
+FAIL 009212c0 self   agree_unverified ?OnActivate@CAIStateGroup_MinionFollowThing@@QAEXXZ
+OK   00a01b50 +4b    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCFollowed: #include "engine/CTCFollowed.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_MinionFollowThing: #include "engine/CAIStateGroup_MinionFollowThing.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIntelligentPointerThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCFollowerState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingPhysicsSub: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

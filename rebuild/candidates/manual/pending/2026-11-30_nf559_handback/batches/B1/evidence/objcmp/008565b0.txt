@@ -1,0 +1,5 @@
+graded False ?GetAnimationIndex@CCombatActionBase@@QAEPAXXZ -> ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+leaf_raw_equal True leaf_masked_equal True 6 6
+DEF ??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ - -> pickany/code
+DEF ?GetAnimationIndex@CCombatActionBase@@QAEPAXXZ strong/code -> -
+DEF ?GetAnimationIndex@CCombatActionBase@@UBEJXZ - -> strong/code

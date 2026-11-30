@@ -1,0 +1,10 @@
+00929220 CAIStateGroup_BanditPlayDice::GetDiceGame RELOCATION_MATCH
+FAIL 0040f020 +21    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   007ee540 +39    agree_pdb        ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+FAIL 00929220 self   agree_unverified ?GetDiceGame@CAIStateGroup_BanditPlayDice@@QAEPAVCTCDiceGame@@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillage: #include "engine/CTCVillage.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillageMember: #include "engine/CTCVillageMember.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_BanditPlayDice: #include "engine/CAIStateGroup_BanditPlayDice.h"
+NAME_GATE FAIL (7)

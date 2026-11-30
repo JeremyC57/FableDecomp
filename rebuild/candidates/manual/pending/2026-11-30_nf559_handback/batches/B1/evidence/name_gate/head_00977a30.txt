@@ -1,0 +1,10 @@
+00977a30 CAIStateGroup_Guildmaster::OnDeactivate RELOCATION_MATCH
+FAIL 0040f020 +24    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   0073a8a0 +44    split_fixable    ?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z   [landed: ?HasMode@CTCCreatureModeManager@@QAE_NJ@Z,?HasMode@CTCCreatureModeManager@@QAE_NK@Z]
+OK   0073aba0 +51    agree_pdb        ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+FAIL 00977a30 self   agree_unverified ?OnDeactivate@CAIStateGroup_Guildmaster@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_Guildmaster: #include "engine/CAIStateGroup_Guildmaster.h"
+NAME_GATE FAIL (6)

@@ -1,0 +1,3 @@
+address	symbol	target	verdict
+0084d8b0	?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	00661aa0	NOT_BOUND
+0084d8b0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	TABLE

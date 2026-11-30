@@ -1,0 +1,15 @@
+graded False ?GetObservedThingCurrentMeshHeight@CBase@@QAEMXZ -> ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ
+leaf_raw_equal True leaf_masked_equal True 81 81
+DEF ??$IS_THING_ALIVE@PBVCThingGameObject@@@@YI_NABQBVCThingGameObject@@@Z - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ - -> pickany/code
+DEF ?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ - -> pickany/code
+DEF ?GetObservedThing@CCameraManager_0084d8b0@@QAEPAVCThing@@XZ pickany/code -> -
+DEF ?GetObservedThing@CGameCameraManager@@QBEPBVCThingGameObject@@XZ - -> pickany/code
+DEF ?GetObservedThingCurrentMeshHeight@CBase@@QAEMXZ strong/code -> -
+DEF ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ - -> strong/code
+DEF ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?GetPointer@?$CIntelligentPointer@$$CBVCThingGameObject@@@@ABEPBVCThingGameObject@@XZ - -> pickany/code
+DEF ?GetTypeFlags@CThing@@QBEKXZ - -> pickany/code
+DEF ?IsDead@CThing@@QBE_NXZ - -> pickany/code
+UND ?GetCurrentMeshHeight@CThing@@QAEMXZ head -
+UND ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ - new

@@ -1,0 +1,15 @@
+graded False ?IsStillValid@CAIStateGroup_TavernKeeper@@QBE_NXZ -> ?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 77 77
+DEF ??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@H@Z - -> pickany/code
+DEF ??$?9VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@H@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingBuilding@@@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingObject@@@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@@Z - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ - -> pickany/code
+DEF ?IsAlive@CBaseIntelligentPointer@@QAE_NXZ pickany/code -> -
+DEF ?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ - -> strong/code
+DEF ?IsStillValid@CAIStateGroup_TavernKeeper@@QBE_NXZ strong/code -> -
+UND ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ head -
+UND ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ - new

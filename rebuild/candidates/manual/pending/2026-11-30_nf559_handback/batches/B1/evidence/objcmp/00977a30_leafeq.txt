@@ -1,0 +1,2 @@
+graded ?OnDeactivate@CAIStateGroup_Guildmaster@@QAEXXZ -> ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 88 88

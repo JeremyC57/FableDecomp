@@ -1,0 +1,6 @@
+00921270 CAIStateGroup_MinionFollowThing::Initialise RELOCATION_MATCH
+FAIL 008fcec0 +1f    split_fixable    ?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z   [landed: ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z,?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J]
+FAIL 00921270 self   agree_unverified ?Initialise@CAIStateGroup_MinionFollowThing@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_MinionFollowThing: #include "engine/CAIStateGroup_MinionFollowThing.h"
+NAME_GATE FAIL (4)

@@ -1,63 +1,56 @@
-// CBase::GetObservedThingCurrentMeshHeight() -- the observed thing's mesh height, or 1.0 when there is none
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084D8B0, oracle length 81 bytes.
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x3, through the manager's inlined accessor),
-//          CThing::GetCurrentMeshHeight @ 0x00661AA0.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+40h] ; lea ecx,[eax+100h] ; call GetPItem ; test eax,eax ; je D ;
-//                test byte ptr [eax+91h],1 ; jne D ; mov eax,[esi+40h] ; lea ecx,[eax+100h] ; call GetPItem ;
-//                test byte ptr [eax+6Ch],8 ; je D ; mov esi,[esi+40h] ; lea ecx,[esi+100h] ; call GetPItem ;
-//                mov ecx,eax ; call GetCurrentMeshHeight ; pop esi ; ret ; D: fld dword ptr [__real@1.0] ; pop esi ; ret
-// The camera manager at +0x40 holds the observed thing as an intelligent pointer at +0x100 and hands
-// it out through an inline accessor (the manager pointer is materialised in a register and the
-// pointer sub-object formed with `lea`; a direct member call forms `add ecx,100h` instead).  The thing
-// is fetched once for the liveness test (null or dead bit 0 of +0x91), again for the "has a mesh"
-// bit (bit 3 of +0x6c) and a third time for the call, whose float result is a named local so the
-// call is not turned into a tail jump.  The fallback is the float literal 1.0.
-class CThing { public:
-    unsigned char _pad[0x6c];
-    unsigned char m_meshFlags;        // +0x6c bit 3: has a current mesh
-    unsigned char _pad2[0x91 - 0x6d];
-    unsigned char m_lifeFlags;        // +0x91 bit 0: dead
-    float GetCurrentMeshHeight();     // 0x00661AA0
-};
+// NCameraModes::CBase::GetObservedThingCurrentMeshHeight() const -- the observed creature's current mesh height, or 1.0 when the observed
+//   thing is dead / missing or not a creature
+// Leaf: ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084D8B0, 81 bytes, `ret` (vtable slot 15 of NCameraModes::CBase 0x0124DD74 and the 17
+//   derived camera modes that inherit it).
+// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x3, the inline GetObservedThing: CameraManager +0x40, PObservedThing +0x100),
+//   CThingCreatureBase::GetCurrentMeshHeight @ 0x00661AA0.
+// NF559 (2026-11-30, NF556-4 reopened R499-2 row; NF557-1 / NF556-1): onto engine/NCameraModes_CBase.h (FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+//   declares the public virtual const member, line 33) with engine/CGameCameraManager.h (PObservedThing +0x100) and the inline
+//   GetObservedThing of the landed sibling 0x0084D910; Ego_r.pdb / FableWin.pdb ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ
+//   (also tabled here from 0x0087BA90). Callee: the row now binds Ego_r.pdb / FableWin.pdb ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ
+//   to 0x00661AA0 (was the stand-in ?GetCurrentMeshHeight@CThing@@QAEMXZ). Second check (NF542-2): the Ego_r twin 0x00845420 calls GetPItem
+//   three times and ends in a tail jump to ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ; FableWin's 0x02885D40 calls GetObservedThing,
+//   IS_THING_ALIVE<const CThingGameObject*>, GetObservedThing, GetTypeFlags, GetObservedThing, the CThingCreatureBase dynamic cast,
+//   GetCurrentMeshHeight. Was the row-local ?GetObservedThingCurrentMeshHeight@CBase@@QAEMXZ.
+// Shape: the height is a named local so the call is not a tail jump (retail `call ; pop esi ; ret`); the fallback is the float 1.0.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_MESHSIZE
+#define FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_LOOKAROUND
+#define FABLE_RETAIL_CGAMECAMERAMANAGER_GETOBSERVEDTHING
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/ThingAlive.h"
+#include "engine/NCameraModes_CBase.h"
+#include "engine/CGameCameraManager.h"
 
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-struct CCameraManager_0084d8b0 {
-    unsigned char _pad[0x100];
-    CIntelligentPointer<CThing> m_observedThing;   // +0x100
-    CThing* GetObservedThing() { return m_observedThing.GetPItem(); }
-};
-
-struct CBase {
-    unsigned char _pad[0x40];
-    CCameraManager_0084d8b0* m_pManager;       // +0x40
-    float GetObservedThingCurrentMeshHeight(); // 0x0084D8B0
-};
-
-float CBase::GetObservedThingCurrentMeshHeight()
+namespace NCameraModes {
+inline const CThingGameObject* CBase::GetObservedThing() const
 {
-    CThing* thing = m_pManager->GetObservedThing();
-    if (thing != 0 && (thing->m_lifeFlags & 1) == 0) {
-        if (m_pManager->GetObservedThing()->m_meshFlags & 8) {
-            float height = m_pManager->GetObservedThing()->GetCurrentMeshHeight();
-            return height;
-        }
+    return CameraManager.GetObservedThing();
+}
+
+float CBase::GetObservedThingCurrentMeshHeight() const
+{
+    if (IS_THING_ALIVE(GetObservedThing()) && (GetObservedThing()->GetTypeFlags() & 8)) {
+        float height = static_cast<const CThingCreatureBase*>(GetObservedThing())->GetCurrentMeshHeight();
+        return height;
     }
     return 1.0f;
+}
 }

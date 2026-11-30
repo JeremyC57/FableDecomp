@@ -1,0 +1,37 @@
+0084d8b0.obj GAINED ??$IS_THING_ALIVE@PBVCThingGameObject@@@@YI_NABQBVCThingGameObject@@@Z -
+0084d8b0.obj GAINED ?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ -
+0084d8b0.obj GAINED ?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ 0084f1b0:binding 0084f1b0:self_leaf
+0084d8b0.obj GAINED ?GetObservedThing@CGameCameraManager@@QBEPBVCThingGameObject@@XZ -
+0084d8b0.obj GAINED ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ 0084d8b0:binding
+0084d8b0.obj GAINED ?GetPointer@?$CIntelligentPointer@$$CBVCThingGameObject@@@@ABEPBVCThingGameObject@@XZ -
+0084d8b0.obj GAINED ?GetTypeFlags@CThing@@QBEKXZ -
+0084d8b0.obj GAINED ?IsDead@CThing@@QBE_NXZ -
+00958c00.obj GAINED ??$?9VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@H@Z -
+00958c00.obj GAINED ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCVillageMember@@@Z -
+00958c00.obj GAINED ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z 004ab8f0:binding
+00958c00.obj GAINED ??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z -
+00958c00.obj GAINED ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z 0041c780:binding 0041c780:self_leaf
+00958c00.obj GAINED ??9_List_iterator_base@std@@QBE_NABU01@@Z 0041c7c0:binding 0041c7c0:self_leaf
+00958c00.obj GAINED ??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ -
+00958c00.obj GAINED ??D?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThingAICreature@@@@XZ -
+00958c00.obj GAINED ??E?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEAAU01@XZ -
+00958c00.obj GAINED ??_C@_06CBNGNPJL@bitset?$AA@ 0122e068:binding
+00958c00.obj GAINED ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ -
+00958c00.obj GAINED ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ -
+00958c00.obj GAINED ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ -
+00958c00.obj GAINED ?GetPointer@?$CIntelligentPointer@VCThingAICreature@@@@ABEPAVCThingAICreature@@XZ -
+00958c00.obj GAINED ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z 004118c0:binding
+00958c00.obj GAINED ?IsDead@CThing@@QBE_NXZ -
+00958c00.obj GAINED ?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ 00958c00:binding
+00958c00.obj GAINED ?PeekVillagePeople@CTCVillage@@QBEABV?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@XZ -
+00958c00.obj GAINED ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z -
+00958c00.obj GAINED ?_M_incr@_List_iterator_base@std@@QAEXXZ 0041c7a0:binding 0041c7a0:self_leaf
+00958c00.obj GAINED ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z -
+00958c00.obj GAINED ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z -
+00958c00.obj GAINED ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z -
+00958c00.obj GAINED ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z -
+00958c00.obj GAINED ?__stl_throw_out_of_range@std@@YAXPBD@Z -
+00958c00.obj GAINED ?begin@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ -
+00958c00.obj GAINED ?end@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ -
+00958c00.obj GAINED ?test@?$bitset@$0BBC@@std@@QBE_NI@Z 00410de0:binding 00410de0:self_leaf
+0055ac90.obj GAINED ?Initialise@CClickable@NUISystem@@UAEXXZ 0055ac90:binding

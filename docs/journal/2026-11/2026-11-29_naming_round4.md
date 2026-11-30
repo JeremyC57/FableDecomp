@@ -1141,3 +1141,16 @@ coordinator tied 0x006B8390, 0x006BD890 and 0x008907D0 with pe.py before landing
 and is only a pointer). The two virtual-class-move pilots landed (B3), so NF560 takes the other CGSI family rows on that recipe. Every
 land_all stage passed first time. NF558 departures: two pilots locked before they were named in NOTES; one `sleep 0`; `kill` on two of
 its own hung cl.exe processes (the CMusicManager.h hang, GOTCHAS); one stray stdin `cat` stopped with TaskStop.
+
+**NF559 landed** (2026-11-30, NF559-1..4): 15 of 22 rows ported, 6 held, 1 header lane, every row probed; agree_pdb 32,545 -> 32,559.
+RN559-1 went to the advisor: NF532-4 governs, so the three push_back reissues (0x00BD27F0 / 0x00BA6EF0 / 0x0071DE20) stay held and
+land_check is unchanged; the unblock is a form emitting no push_back copy. The coordinator reproduced both NF542-2 ties with pe.py
+(FableWin 0x022B9990 -> CHoverable::Initialise through an ILT thunk; Ego_r 0x00845420 -> 0x0053C850) and graded 0x0084D8B0 non-strict
+on both sides (3 warns -> 1, the same RELOC_NAME at 0x00661AA0 under the PDB spelling), accepting B3's strict WORSE as NF559-2. The two
+unpredicted split_unknown -> split_fixable moves (0x0055B880, 0x00661AA0) were accepted (NF559-3); B2's non-move narrowing line was
+dropped from EXPECTED_MOVES. One ambiguous T3 family line (nf435, two lines at 3378 / 3379) was matched by its exact line number and
+text. Every land_all stage passed first time. NF561 was launched before the landing (evidence only until HEAD moved) so two naming
+agents stay running. Coordinator slip: the first NF561 brief was written through an unquoted heredoc, so bash ran its backticked words
+as commands (each failed as not found, a directory, or a usage message; `kill` and `timeout 900` ran without arguments and only printed
+usage); nothing changed, the brief was rebuilt from a script, and a GOTCHAS line records it. The finished agents' work/ folders
+(NF554..NF558, 731 MB in NF556) were cleared with clean.py; the stale-looking NF100 claim on 0x0063E950 was already closed (line 602).

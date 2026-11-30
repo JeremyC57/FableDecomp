@@ -1,0 +1,8 @@
+0084d8b0.obj GAINED ??$IS_THING_ALIVE@PBVCThingGameObject@@@@YI_NABQBVCThingGameObject@@@Z -
+0084d8b0.obj GAINED ?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ -
+0084d8b0.obj GAINED ?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ 0084f1b0:binding 0084f1b0:self_leaf
+0084d8b0.obj GAINED ?GetObservedThing@CGameCameraManager@@QBEPBVCThingGameObject@@XZ -
+0084d8b0.obj GAINED ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ 0084d8b0:binding
+0084d8b0.obj GAINED ?GetPointer@?$CIntelligentPointer@$$CBVCThingGameObject@@@@ABEPBVCThingGameObject@@XZ -
+0084d8b0.obj GAINED ?GetTypeFlags@CThing@@QBEKXZ -
+0084d8b0.obj GAINED ?IsDead@CThing@@QBE_NXZ -

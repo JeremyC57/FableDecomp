@@ -1,0 +1,4 @@
+00958c00 pairs 3
+0055ac90 GONE ?base_init@FableClickable_0055ac90@@QAIXXZ 0055b880
+0055ac90 NEWPAIR ?Initialise@CHoverable@NUISystem@@UAEXXZ 0055b880
+0055ac90 pairs 1

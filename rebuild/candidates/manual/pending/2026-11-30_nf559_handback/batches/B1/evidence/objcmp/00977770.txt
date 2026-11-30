@@ -1,0 +1,7 @@
+graded False ?Cleanup@CAIStateGroup_Guildmaster@@QAEXXZ -> ?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 44 44
+DEF ?Cleanup@CAIStateGroup_Guildmaster@@QAEXXZ strong/code -> -
+DEF ?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ - -> strong/code
+DEF ?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code

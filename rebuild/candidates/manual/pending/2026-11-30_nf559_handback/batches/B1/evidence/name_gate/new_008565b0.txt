@@ -1,0 +1,3 @@
+008565b0 CCombatActionBase::GetAnimationIndex MATCH
+OK   008565b0 self   agree_pdb        ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+NAME_GATE PASS

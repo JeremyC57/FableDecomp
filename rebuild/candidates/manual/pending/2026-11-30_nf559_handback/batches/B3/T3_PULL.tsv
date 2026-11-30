@@ -1,0 +1,2 @@
+tag	address	line	action	note
+nf303	0x00A01B50	608	pull_and_restore	names relocation target 0x00A01B50 of 0x0084D8B0, 0x009212C0, 0x00928E20, 0x00958C00, 0x009681A0, 0x009681E0; 0x009681E0 moves its call from the stand-in ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ onto the tabled PDB ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ; the stand-in line (witness 0x00941550) stays, still emitted by 0x00946F30 / 0x00962A90; restore unchanged

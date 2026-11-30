@@ -1,0 +1,4 @@
+0055ac90 NUISystem::CClickable::Initialise RELOCATION_MATCH
+OK   0055ac90 self   agree_pdb        ?Initialise@CClickable@NUISystem@@UAEXXZ
+OK   0055b880 +4     split_fixable    ?Initialise@CHoverable@NUISystem@@UAEXXZ   [landed: ?base_init@FableClickable_0055ac90@@QAIXXZ]
+NAME_GATE PASS

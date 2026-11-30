@@ -1,0 +1,4 @@
+009705d0 CAIStateGroup_CreatureUseCoverBase::Initialise RELOCATION_MATCH
+OK   008fcec0 +1f    split_fixable    ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z   [landed: ?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z,?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J]
+OK   009705d0 self   agree_pdb        ?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+NAME_GATE PASS

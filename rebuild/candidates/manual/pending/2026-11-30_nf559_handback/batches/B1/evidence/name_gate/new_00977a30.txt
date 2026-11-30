@@ -1,0 +1,6 @@
+00977a30 CAIStateGroup_Guildmaster::OnDeactivate RELOCATION_MATCH
+FAIL 0040f020 +24    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   0073a8a0 +44    split_fixable    ?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z   [landed: ?HasMode@CTCCreatureModeManager@@QAE_NJ@Z,?HasMode@CTCCreatureModeManager@@QAE_NK@Z]
+OK   0073aba0 +51    agree_pdb        ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+OK   00977a30 self   agree_pdb        ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ
+NAME_GATE FAIL (1)

@@ -1,0 +1,6 @@
+graded False ?Initialise@CAIStateGroup_MinionFollowThing@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z -> ?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 68 68
+DEF ?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z - -> strong/code
+DEF ?Initialise@CAIStateGroup_MinionFollowThing@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z strong/code -> -
+UND ?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z head -
+UND ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z - new

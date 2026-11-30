@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0084d8b0   WARN RELOC_NAME: ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ -> 00661aa0 labelled 'CThing::ComputeDistanceToMorphDummy'
+0084d8b0   RELOCATION_MATCH PASS   GetObservedThingCurrentMeshHeight
+
+WINS: 1
+  0084d8b0 RELOCATION_MATCH CBase::?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ

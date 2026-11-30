@@ -1293,7 +1293,7 @@ __stricmp	00bfeba8	004fb880
 ??_7CScrollBar@NUISystem@@6BCEventSinkInterface@1@@	0124b7b4	00559830
 ??_7CScrollBar@NUISystem@@6BCObserver_Retail@1@@	0124b7bc	00559830
 ?GetDataFromDef@CScrollBar@NUISystem@@QAEXXZ	00559700	00559830
-?base_init@FableClickable_0055ac90@@QAIXXZ	0055b880	0055ac90
+?Initialise@CHoverable@NUISystem@@UAEXXZ	0055b880	0055ac90
 ?OnHovered@CHoverable_Retail@@QAEXXZ	0055bae0	0055aeb0
 ?OnUnhovered@CHoverable_Retail@@QAEXXZ	0055b9a0	0055aef0
 ?OnDeactivate@CHoverable_Retail@@QAEXXZ	0055bde0	0055af30
@@ -2899,7 +2899,7 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCreatureAction_StopFillingTankard@@6B@	01273e9c	0084ca60
 ??_7CCreatureAction_PickUpJugToFill@@6B@	01275504	0084cac0
 ??_7CCreatureAction_PutDownJugFromFilling@@6B@	01275634	0084cb40
-?GetCurrentMeshHeight@CThing@@QAEMXZ	00661aa0	0084d8b0
+?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	00661aa0	0084d8b0
 ?ForEachReset@@YI?AUCCallResetMFInSubComponent@@PAUCCountedSubComponent@@0U1@@Z	0084f280	0084dfe0
 ??_7CSubComponentBase@@6B@	012758f4	0084fc20
 ?base_helper_850280@@YIXPAX@Z	00850280	00850310

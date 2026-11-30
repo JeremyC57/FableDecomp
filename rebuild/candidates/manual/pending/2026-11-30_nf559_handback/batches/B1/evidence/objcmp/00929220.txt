@@ -1,0 +1,7 @@
+graded False ?GetDiceGame@CAIStateGroup_BanditPlayDice@@QAEPAVCTCDiceGame@@XZ -> ?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ
+leaf_raw_equal True leaf_masked_equal True 135 135
+DEF ??$GetTC@UCTCVillager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAUCTCVillager@@@Z pickany/code -> -
+DEF ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCVillageMember@@@Z - -> pickany/code
+DEF ?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ - -> strong/code
+DEF ?GetDiceGame@CAIStateGroup_BanditPlayDice@@QAEPAVCTCDiceGame@@XZ strong/code -> -
+DEF ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ - -> pickany/code

@@ -1,0 +1,4 @@
+# leaf ?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetCombatManager@CWorld@@QAEAAVCCombatManager@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ

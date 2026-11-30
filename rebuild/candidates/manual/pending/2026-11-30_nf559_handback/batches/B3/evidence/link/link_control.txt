@@ -1,0 +1,17 @@
+## set 0: 93 objects, duplicates 6 
+  DUP ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z 008c0fb0.obj 0079deb0.obj;
+  DUP ?GetOriginalExperience@CTCInventoryExperience@@QAEJJ@Z 00577ac0.obj 00577216.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00577ac0.obj 0055fec0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00845b10.obj 0055fec0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0085fb30.obj 008575c0.obj;
+  DUP ?UpdateCameraStretchAroundHero@CBase@NCameraModes@@IBEXAAVC3DVector@@0@Z 0084dc10.obj 0084d910.obj;
+## set 1: 94 objects, duplicates 7 
+  DUP ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z 008c0fb0.obj 0079deb0.obj;
+  DUP ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ planted_copy.obj 0084d8b0.obj;
+  DUP ?GetOriginalExperience@CTCInventoryExperience@@QAEJJ@Z 00577ac0.obj 00577216.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00577ac0.obj 0055fec0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00845b10.obj 0055fec0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0085fb30.obj 008575c0.obj;
+  DUP ?UpdateCameraStretchAroundHero@CBase@NCameraModes@@IBEXAAVC3DVector@@0@Z 0084dc10.obj 0084d910.obj;
+## added by set 1: 1
+  NEWDUP ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ planted_copy.obj 0084d8b0.obj;

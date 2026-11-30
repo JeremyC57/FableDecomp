@@ -1,0 +1,4 @@
+009681e0 CAIStateGroup_TavernKeeper::IsStillValid RELOCATION_MATCH
+OK   009681e0 self   agree_pdb        ?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ
+OK   00a01b50 +15    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE PASS

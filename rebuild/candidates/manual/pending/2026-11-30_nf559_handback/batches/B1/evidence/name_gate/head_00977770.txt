@@ -1,0 +1,13 @@
+00977770 CAIStateGroup_Guildmaster::Cleanup RELOCATION_MATCH
+OK   00662410 +a     agree_pdb        ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ
+OK   006ed9c0 +25    agree_pdb        ?DeregisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z
+OK   008fcfc0 +1c    agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+FAIL 00977770 self   agree_unverified ?Cleanup@CAIStateGroup_Guildmaster@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatManager: #include "engine/CCombatManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_Guildmaster: #include "engine/CAIStateGroup_Guildmaster.h"
+NAME_GATE FAIL (8)

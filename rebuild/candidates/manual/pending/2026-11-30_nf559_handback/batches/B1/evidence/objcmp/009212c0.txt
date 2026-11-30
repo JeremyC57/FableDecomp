@@ -1,0 +1,6 @@
+graded False ?OnActivate@CAIStateGroup_MinionFollowThing@@QAEXXZ -> ?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ
+leaf_raw_equal True leaf_masked_equal True 376 376
+DEF ?GetBrainCreature@@YAPAVCThing@@PAVCAIBrain@@@Z - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ - -> strong/code
+DEF ?OnActivate@CAIStateGroup_MinionFollowThing@@QAEXXZ strong/code -> -

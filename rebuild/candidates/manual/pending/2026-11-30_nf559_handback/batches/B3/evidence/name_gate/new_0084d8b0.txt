@@ -1,0 +1,6 @@
+0084d8b0 CBase::GetObservedThingCurrentMeshHeight RELOCATION_MATCH
+OK   00661aa0 +43    split_fixable    ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ   [landed: ?GetCurrentMeshHeight@CThing@@QAEMXZ]
+OK   0084d8b0 self   agree_pdb        ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ
+OK   00a01b50 +28    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL RELOC_NAME: ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ -> 00661aa0 labelled 'CThing::ComputeDistanceToMorphDummy'
+NAME_GATE FAIL (1)

@@ -1,0 +1,5 @@
+009681a0 CAIStateGroup_TavernKeeper::InitCreaturePosition RELOCATION_MATCH
+OK   00666ef0 +24    agree_pdb        ?AutoPlaceNearBuilding@CThingCreatureBase@@QAE_NPBVCThingBuilding@@M@Z
+OK   009681a0 self   agree_pdb        ?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ
+OK   00a01b50 +1c    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE PASS

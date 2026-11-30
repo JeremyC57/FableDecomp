@@ -1,0 +1,2 @@
+00958c00 HEAD: NAME_GATE FAIL (9) NEW: NAME_GATE FAIL (1)
+0055ac90 HEAD: NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ') NEW: NAME_GATE PASS

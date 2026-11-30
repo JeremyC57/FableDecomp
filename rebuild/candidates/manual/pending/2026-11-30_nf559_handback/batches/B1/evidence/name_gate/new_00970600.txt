@@ -1,0 +1,3 @@
+00970600 CAIStateGroup_CreatureUseCoverBase::Init MATCH
+OK   00970600 self   agree_pdb        ?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ
+NAME_GATE PASS

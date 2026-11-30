@@ -1,0 +1,4 @@
+graded False ?Init@CAIStateGroup_CreatureUseCoverBase@@QAIXPAX@Z -> ?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ
+leaf_raw_equal True leaf_masked_equal True 12 12
+DEF ?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ - -> strong/code
+DEF ?Init@CAIStateGroup_CreatureUseCoverBase@@QAIXPAX@Z strong/code -> -

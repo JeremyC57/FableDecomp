@@ -1,0 +1,2 @@
+# leaf ?InitCreaturePosition@CAIStateGroup_TavernKeeper@@QAEJXZ  source_a=yes  
+NEQ       NEQ                00a01b50 b,o      pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ

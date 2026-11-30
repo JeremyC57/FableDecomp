@@ -1,0 +1,3 @@
+address	change	symbol	target
+0055ac90	gained	?Initialise@CHoverable@NUISystem@@UAEXXZ	0055b880
+0055ac90	lost	?base_init@FableClickable_0055ac90@@QAIXXZ	0055b880

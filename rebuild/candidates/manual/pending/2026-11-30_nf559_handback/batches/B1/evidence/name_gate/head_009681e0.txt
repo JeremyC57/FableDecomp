@@ -1,0 +1,7 @@
+009681e0 CAIStateGroup_TavernKeeper::IsStillValid RELOCATION_MATCH
+FAIL 009681e0 self   agree_unverified ?IsStillValid@CAIStateGroup_TavernKeeper@@QBE_NXZ
+FAIL 00a01b50 +15    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_TavernKeeper: #include "engine/CAIStateGroup_TavernKeeper.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

@@ -1,0 +1,15 @@
+00921270 pairs 1
+009212c0 REPRODUCES ?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z 006d50c0
+009212c0 pairs 7
+00928e20 REPRODUCES ?SetCurrentPlayer@CTCDiceGame@@QAEXPAVCThing@@@Z 00929550
+00928e20 REPRODUCES ?UnsheatheDefaultWeapon@CThingCreatureBase@@QAEXXZ 00664a50
+00928e20 pairs 20
+00929220 pairs 2
+009681e0 pairs 1
+009681a0 pairs 2
+008565d0 pairs 0
+008565b0 pairs 0
+00970600 pairs 0
+009705d0 pairs 1
+00977770 pairs 3
+00977a30 pairs 3

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0055ac90   RELOCATION_MATCH PASS   Initialise
+00958c00   RELOCATION_MATCH PASS   IsGuardOnLevel
+
+WINS: 2
+  0055ac90 RELOCATION_MATCH CClickable::?Initialise@CClickable@NUISystem@@UAEXXZ
+  00958c00 RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ

@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ

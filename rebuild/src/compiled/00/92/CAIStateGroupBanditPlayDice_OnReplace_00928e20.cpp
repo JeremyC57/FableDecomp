@@ -1,8 +1,17 @@
+// NF559 (2026-11-30, NF554-1 slot-named row, slot 10 of vftable 0x0128AD54; BanditPlot 0x0128ADB4 inherits it): the class onto
+//   engine/CAIStateGroup_BanditPlayDice.h (FABLE_RETAIL_CAISTATEGROUP_BANDITPLAYDICE_VIRTUAL_MODEL declares the protected virtual OnReplace, slot 10;
+//   members DiceGamePosition +0x14 / DiceGame +0x18 / FrameToInitiate +0x1c / FrameToJoin +0x20 / WasCarryingWeapon +0x24) over engine/CAIStateGroupBase.h
+//   (_MEMBERS: PBrain, GetPWorldSeed); Ego_r.pdb / FableWin.pdb ?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ. The helper classes keep HEAD's row-local
+//   models (NF557-3). Second check (NF542-2): FableWin's twin 0x02C662B0 calls SetUser, GetNumberOfPlayers / SetNumberOfPlayers, GetCurrentPlayer,
+//   SetCurrentPlayer, the CCharString / CSoundPair / CCreatureAction_PlayAnimation constructors, CBrainOutput, IsFreeToPerformAction,
+//   SetAsPerformAction, SetOutput, UnsheatheDefaultWeapon, GetFrame / GetPWorldSeed / GFRandom twice (`ret`), retail's order; the Ego_r twin
+//   0x0094BFE0 has the same run from the CCharString constructor on (its first part builds two intelligent-pointer temporaries and its
+//   CCountedPointer Reset carries a folded label). Was the row-local public non-virtual ?OnReplace@CAIStateGroup_BanditPlayDice@@QAEXXZ.
+// Leaf: ?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ
 //   CTCDiceGame::GetCurrentPlayer() (`return CurrentPlayer.GetPItem();`) compared as `DiceGame->GetCurrentPlayer() ==
 // NF86 (round 7, q11115): the local CCountBlock / CCountedPointer stand-in is replaced by the shared engine/CCountedPointer.h (Reset declared
 //   only: FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL), so the call at 0x00668D90 binds the explicit instantiation NF83 landed there,
 //   ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z (was ?Reset@CCountedPointer@@QAEXPAX@Z); the local Clone() returns CCreatureActionBase* (its PDB type).
-// Leaf: ?OnReplace@CAIStateGroup_BanditPlayDice@@QAEXXZ
 // NF84 (round 7, q11050 binder): the local CThingCreatureBase model's IsFreeToPerformAction respelt in place to the Ego_r.pdb /
 //   FableWin.pdb form ?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z (const, by const reference; the
 //   landed self row 0x00662210 defines it), as NF83 did in 0x00662210 itself; the call passes the action by reference.
@@ -102,35 +111,24 @@ inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
         return 0;
     return seed % range;
 }
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad[0x0c];
-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
-    protected:
-    unsigned long* GetPWorldSeed() const;       // 0x008FCFD0
-    public:
-};
-struct CAIStateGroup_BanditPlayDice : CAIStateGroupBase {
-    CTCExclusiveUse* DiceGamePosition;          // +0x14
-    CTCDiceGame* DiceGame;                      // +0x18
-    long FrameToInitiate;                       // +0x1c
-    long FrameToJoin;                           // +0x20
-    bool WasCarryingWeapon;                     // +0x24
-    void OnReplace();
-};
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUP_BANDITPLAYDICE_VIRTUAL_MODEL
+#include "engine/CAIStateGroup_BanditPlayDice.h"
 
+// The brain's creature (CAIBrain +0x18), read through an inline accessor as HEAD's model did (the engine base keeps PBrain protected).
+inline CThingCreatureBase* GetBrainCreature(CAIBrain* brain) { return brain->PCreature; }
 void CAIStateGroup_BanditPlayDice::OnReplace()
 {
     if (DiceGame) {
         DiceGamePosition->SetUser(0);
         --DiceGame->NumberOfPlayers;
-        if (DiceGame->GetCurrentPlayer() == GetCreature())
+        if (DiceGame->GetCurrentPlayer() == GetBrainCreature(PBrain))
             DiceGame->SetCurrentPlayer(0);
         DiceGame = 0;
-        CCreatureAction_PlayAnimation action(GetCreature(), "ST_DICEGAME_WATCHING_OUTOF", CSoundPair(), false, true, false, 0, 0);
+        CCreatureAction_PlayAnimation action(GetBrainCreature(PBrain), "ST_DICEGAME_WATCHING_OUTOF", CSoundPair(), false, true, false, 0, 0);
         CBrainOutput output;
-        if (GetCreature()->IsFreeToPerformAction(action)) {
+        if (GetBrainCreature(PBrain)->IsFreeToPerformAction(action)) {
             output.Flags |= 8;
             CCreatureActionBase* performed = &action;
             output.PAction.Reset(performed->Clone());
@@ -138,7 +136,7 @@ void CAIStateGroup_BanditPlayDice::OnReplace()
         }
     }
     if (WasCarryingWeapon)
-        GetCreature()->UnsheatheDefaultWeapon();
+        GetBrainCreature(PBrain)->UnsheatheDefaultWeapon();
     FrameToJoin = (long)(CWorld::GetFrame() + (WorldRandomRange(*GetPWorldSeed(), 750) + 2250) * 0.5f);
     FrameToInitiate = CWorld::GetFrame() + WorldRandomRange(*GetPWorldSeed(), 750) + 2250;
 }

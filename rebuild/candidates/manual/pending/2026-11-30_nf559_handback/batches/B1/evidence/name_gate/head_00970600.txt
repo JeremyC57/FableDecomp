@@ -1,0 +1,4 @@
+00970600 CAIStateGroup_CreatureUseCoverBase::Init MATCH
+FAIL 00970600 self   agree_unverified ?Init@CAIStateGroup_CreatureUseCoverBase@@QAIXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_CreatureUseCoverBase: #include "engine/CAIStateGroup_CreatureUseCoverBase.h"
+NAME_GATE FAIL (2)

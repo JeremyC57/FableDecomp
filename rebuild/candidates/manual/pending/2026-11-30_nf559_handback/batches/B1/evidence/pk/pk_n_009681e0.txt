@@ -1,0 +1,10 @@
+# leaf ?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?IsDead@CThing@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@H@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??$?9VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@H@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??C?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??C?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+EQ        EQ                 0065f8ca b,o      pickany     36 leaf=n reach=n ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingBuilding@@@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+EQ        EQ                 0078b2a0 b,o      pickany     36 leaf=n reach=n ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingObject@@@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@@Z

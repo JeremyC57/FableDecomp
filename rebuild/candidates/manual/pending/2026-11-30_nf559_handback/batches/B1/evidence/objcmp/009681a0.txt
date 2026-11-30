@@ -1,0 +1,8 @@
+graded False ?InitCreaturePosition@CAIStateGroup_TavernKeeper@@QAEJXZ -> ?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 56 56
+DEF ?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ pickany/code -> -
+DEF ?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ - -> strong/code
+DEF ?InitCreaturePosition@CAIStateGroup_TavernKeeper@@QAEJXZ strong/code -> -

@@ -1,0 +1,4 @@
+batches/B2/evidence/vland/grade_head.txt:0084d8b0 rc=0 0084d8b0   HEADER_POLICY    -      GetObservedThingCurrentMeshHeight
+batches/B2/evidence/vland/grade_head_ns.txt:0084d8b0 rc=0 0084d8b0   RELOCATION_MATCH PASS   GetObservedThingCurrentMeshHeight
+batches/B2/evidence/vland/grade_new.txt:0084d8b0 rc=0 0084d8b0   RELOCATION_MATCH PASS   GetObservedThingCurrentMeshHeight
+batches/B2/evidence/vland/grade_new_ns.txt:0084d8b0 rc=0 0084d8b0   RELOCATION_MATCH PASS   GetObservedThingCurrentMeshHeight

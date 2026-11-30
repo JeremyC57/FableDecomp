@@ -1,0 +1,13 @@
+address	symbol	status	leaf_given	current_line
+00921270	?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00921270 | ?Initialise@CAIStateGroup_MinionFollowThing@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z | RELOCATION_MATCH | Initialise
+009212c0	?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ	RELOCATION_MATCH	?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ	009212c0 | ?OnActivate@CAIStateGroup_MinionFollowThing@@QAEXXZ | RELOCATION_MATCH | OnActivate
+00928e20	?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ	-
+00929220	?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ	RELOCATION_MATCH	?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ	-
+009681e0	?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ	-
+009681a0	?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ	RELOCATION_MATCH	?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ	009681a0 | ?InitCreaturePosition@CAIStateGroup_TavernKeeper@@QAEJXZ | RELOCATION_MATCH | InitCreaturePosition
+008565d0	?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ	MATCH	?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ	008565d0 | ?IsKnockdownStrike@CCombatActionBase@@QAI_NPAX@Z | MATCH | IsKnockdownStrike
+008565b0	?GetAnimationIndex@CCombatActionBase@@UBEJXZ	MATCH	?GetAnimationIndex@CCombatActionBase@@UBEJXZ	008565b0 | ?GetAnimationIndex@CCombatActionBase@@QAEPAXXZ | MATCH | GetAnimationIndex
+00970600	?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	MATCH	?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	00970600 | ?Init@CAIStateGroup_CreatureUseCoverBase@@QAIXPAX@Z | MATCH | Init
+009705d0	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	009705d0 | ?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z | RELOCATION_MATCH | Initialise
+00977770	?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ	00977770 | ?Cleanup@CAIStateGroup_Guildmaster@@QAEXXZ | RELOCATION_MATCH | Cleanup
+00977a30	?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ	-

@@ -1,0 +1,3 @@
+008565d0 CCombatActionBase::IsKnockdownStrike MATCH
+OK   008565d0 self   agree_pdb        ?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ
+NAME_GATE PASS

@@ -1,0 +1,7 @@
+graded False @FableClickableInit_0055ac90@4 -> ?Initialise@CClickable@NUISystem@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 19 19
+DEF ?Initialise@CClickable@NUISystem@@UAEXXZ - -> strong/code
+DEF @FableClickableInit_0055ac90@4 strong/code -> -
+UND ?Initialise@CHoverable@NUISystem@@UAEXXZ - new
+UND ?base_init@FableClickable_0055ac90@@QAIXXZ head -
+UND __fltused - new

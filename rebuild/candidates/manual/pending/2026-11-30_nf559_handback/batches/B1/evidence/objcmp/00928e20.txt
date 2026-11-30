@@ -1,0 +1,6 @@
+graded False ?OnReplace@CAIStateGroup_BanditPlayDice@@QAEXXZ -> ?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ
+leaf_raw_equal True leaf_masked_equal True 505 505
+DEF ?GetBrainCreature@@YAPAVCThingCreatureBase@@PAVCAIBrain@@@Z - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ pickany/code -> -
+DEF ?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ - -> strong/code
+DEF ?OnReplace@CAIStateGroup_BanditPlayDice@@QAEXXZ strong/code -> -

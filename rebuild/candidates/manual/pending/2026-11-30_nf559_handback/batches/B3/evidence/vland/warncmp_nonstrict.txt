@@ -1,0 +1,10 @@
+# 0x0084D8B0 WARN lines, non-strict grades (work/B2/g/head_ns, new_ns). Strict HEAD reads HEADER_POLICY and stops before the reloc warns, so the strict warncmp 'WORSE' compares a hidden HEAD RELOC_NAME with the new one: the same kind at the same target 0x00661AA0, the old stand-in spelling respelled.
+== head_ns
+0084d8b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0084d8b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0084d8b0   WARN RELOC_NAME: ?GetCurrentMeshHeight@CThing@@QAEMXZ -> 00661aa0 labelled 'CThing::ComputeDistanceToMorphDummy'
+0084d8b0   RELOCATION_MATCH PASS   GetObservedThingCurrentMeshHeight
+== new_ns
+0084d8b0   WARN RELOC_NAME: ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ -> 00661aa0 labelled 'CThing::ComputeDistanceToMorphDummy'
+0084d8b0   RELOCATION_MATCH PASS   GetObservedThingCurrentMeshHeight
+== warncmp (non-strict): head 3 warns, new 1 warn: FEWER; RELOC_NAME at 00661aa0 in both (spelling only differs)

@@ -1,0 +1,37 @@
+addr       parity           behav  name
+008565b0   MATCH            PASS   GetAnimationIndex
+008565d0   MATCH            PASS   IsKnockdownStrike
+00921270   RELOCATION_MATCH PASS   Initialise
+009212c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009212c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009212c0   WARN SHARED_HEADER_AVAILABLE CTCFollowed (engine/CTCFollowed.h)
+009212c0   RELOCATION_MATCH PASS   OnActivate
+00928e20   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00928e20   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00928e20   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00928e20   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00928e20   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+00928e20   WARN SHARED_HEADER_AVAILABLE CTCExclusiveUse (engine/CTCExclusiveUse.h)
+00928e20   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00928e20   RELOCATION_MATCH PASS   OnReplace
+00929220   RELOCATION_MATCH PASS   GetDiceGame
+009681a0   RELOCATION_MATCH PASS   InitCreaturePosition
+009681e0   RELOCATION_MATCH PASS   IsStillValid
+009705d0   RELOCATION_MATCH PASS   Initialise
+00970600   MATCH            PASS   Init
+00977770   RELOCATION_MATCH PASS   Cleanup
+00977a30   RELOCATION_MATCH PASS   OnDeactivate
+
+WINS: 12
+  008565b0 MATCH CCombatActionBase::?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+  008565d0 MATCH CCombatActionBase::?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ
+  00921270 RELOCATION_MATCH CAIStateGroup_MinionFollowThing::?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  009212c0 RELOCATION_MATCH CAIStateGroup_MinionFollowThing::?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ
+  00928e20 RELOCATION_MATCH CAIStateGroup_BanditPlayDice::?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ
+  00929220 RELOCATION_MATCH CAIStateGroup_BanditPlayDice::?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ
+  009681a0 RELOCATION_MATCH CAIStateGroup_TavernKeeper::?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ
+  009681e0 RELOCATION_MATCH CAIStateGroup_TavernKeeper::?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ
+  009705d0 RELOCATION_MATCH CAIStateGroup_CreatureUseCoverBase::?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  00970600 MATCH CAIStateGroup_CreatureUseCoverBase::?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ
+  00977770 RELOCATION_MATCH CAIStateGroup_Guildmaster::?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ
+  00977a30 RELOCATION_MATCH CAIStateGroup_Guildmaster::?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ

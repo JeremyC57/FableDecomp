@@ -1,0 +1,6 @@
+00977770 CAIStateGroup_Guildmaster::Cleanup RELOCATION_MATCH
+OK   00662410 +a     agree_pdb        ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ
+OK   006ed9c0 +25    agree_pdb        ?DeregisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z
+OK   008fcfc0 +1c    agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+OK   00977770 self   agree_pdb        ?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ
+NAME_GATE PASS

@@ -1,0 +1,8 @@
+graded False ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureModeManager@@@Z -> ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ
+leaf_raw_equal False leaf_masked_equal False 112 88
+DEF ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?OnDeactivate@CAIStateGroup_Guildmaster@@QAEXXZ strong/code -> -
+DEF ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ - -> strong/code
+DEF ?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code

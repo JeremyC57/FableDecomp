@@ -1,0 +1,3 @@
+# leaf ?GetObservedThingCurrentMeshHeight@CBase@@QAEMXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?GetObservedThing@CCameraManager_0084d8b0@@QAEPAVCThing@@XZ

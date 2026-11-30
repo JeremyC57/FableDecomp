@@ -1,59 +1,44 @@
 // CAIStateGroup_Guildmaster::OnDeactivate() -- drop the Guildmaster's combat creature mode (0x3B) when the group ends.
-// Leaf: ?OnDeactivate@CAIStateGroup_Guildmaster@@QAEXXZ
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00977A30, length 88 bytes.
-// Callees: CVectorMap::LowerBound @ 0x0040F020 (the inlined interface lookup, type 0x31 = bit 17 of the bitset
-// dword at +0x24), CTCCreatureModeManager::IsModeActive(ulong) @ 0x0073A8A0 (manifest "CPlayer::HasMode" is
-// propagated) and RemoveMode(ulong) @ 0x0073ABA0.
-//
-// Shape: the brain's creature (PBrain->PCreature at +0x18) is asked for its mode-manager component through the
-// inlined GetInterface: the component pointer is an UNINITIALISED local (hit path: lookup result; miss path:
-// retail reads the never-written slot `[esp+4]`, shared with the key temporary), then
-// `if (HasMode(0x3B)) RemoveMode(0x3B);`. Frame: one `push ecx`. The engine header for the class keeps PBrain
-// as a pad, so the base layout is modelled locally.
-class CTCBase;
-
-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
-// {type, component} vector map at +0x44 searched with LowerBound @ 0x0040F020 -- the same shape the landed
-// GetInterface_0x.. bodies (0x007BEA08 ...) use, here inlined into the caller through GetTC<T>().
+// Leaf: ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00977A30, length 88 bytes, `ret`.
+// Callees: CVectorMap::LowerBound @ 0x0040F020 (the inlined GetTC<CTCCreatureModeManager>, interface 0x31), CTCCreatureModeManager::IsModeActive
+//   @ 0x0073A8A0 and RemoveMode @ 0x0073ABA0.
+// NF559 (2026-11-30, NF554-1 slot-named row, slot 14 of vftable 0x0128D444): onto engine/CAIStateGroup_Guildmaster.h
+//   (FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_VIRTUAL_MODEL declares the public virtual OnDeactivate, slot 14) as the landed sibling 0x00977760;
+//   Ego_r.pdb / FableWin.pdb ?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ. Second check (NF542-2): the Ego_r twin 0x0099CF60 calls
+//   LowerBound, IsModeActive, RemoveMode (`ret`), FableWin's 0x02BFF020 GetCreature, GetTC<CTCCreatureModeManager>, IsModeActive, RemoveMode.
+//   Was the row-local public non-virtual ?OnDeactivate@CAIStateGroup_Guildmaster@@QAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_VIRTUAL_MODEL
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#include "fable_string.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CTCCreatureModeManager { public:                 // interface type 0x31 component
-    void RemoveMode(unsigned long mode);        // 0x0073ABA0
-public:
-    bool IsModeActive(unsigned long) const;   // 0x0073A8A0
-};
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual void v00();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-};
-
-struct CAIStateGroup_Guildmaster : CAIStateGroupBase {
-    unsigned char _guildmaster[0x28];           // +0x14 AttackNum, PEnemy, PLastTeleportMarker, TeleportMarkers, frames
-    void OnDeactivate();
-};
-
-enum { CREATURE_MODE_GUILDMASTER_COMBAT = 0x3B };
+#include "engine/CTCBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CAIStateGroup_Guildmaster.h"
+#include "engine/CAIBrain.h"
 
 void CAIStateGroup_Guildmaster::OnDeactivate()
 {
-    CTCCreatureModeManager* pModes;
-    PBrain->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &pModes);
-    if (pModes->IsModeActive(CREATURE_MODE_GUILDMASTER_COMBAT))
-        pModes->RemoveMode(CREATURE_MODE_GUILDMASTER_COMBAT);
+    CTCCreatureModeManager* modes;
+    GetCreature().GetTC(&modes);
+    if (modes->IsModeActive(0x3b))
+        modes->RemoveMode(0x3b);
 }

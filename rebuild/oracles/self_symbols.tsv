@@ -4992,7 +4992,7 @@ address	symbol	status	leaf_given
 0055a5b0	?OnHovered@CScrollBar@NUISystem@@UAEXXZ	RELOCATION_MATCH	OnHovered
 0055a9c0	??0CDraggable@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CDraggable@
 0055ac70	?CDraggable_scalar_deleting_destructor@@YIPAXPAUCDraggable@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0055ac90	@FableClickableInit_0055ac90@4	RELOCATION_MATCH	Initialise
+0055ac90	?Initialise@CClickable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CClickable@NUISystem@@UAEXXZ
 0055acf0	?OnLeftUnclicked@CClickable_Retail@@QAEXXZ	MATCH	OnLeftUnclicked
 0055ad30	?OnRightUnclicked@CClickable@@QAEXXZ	MATCH	OnRightUnclicked
 0055ad60	?ProcessEvent@CClickable@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	ProcessEvent
@@ -12698,7 +12698,7 @@ address	symbol	status	leaf_given
 0084d0e0	?UpdateFrustrum@C3DFrustrum@?A0x97616df8@@QAEXXZ	RELOCATION_MATCH	?UpdateFrustrum@C3DFrustrum@
 0084d270	?AllocMain@CBaseInit@@QAEPAUCBase@@PAVCGameCameraManager@@AAUCDefPointer_CCameraModeDef@@@Z	RELOCATION_MATCH	AllocMain
 0084d2c0	?UpdateSubComponents@CBase@@QAEXXZ	MATCH	UpdateSubComponents
-0084d8b0	?GetObservedThingCurrentMeshHeight@CBase@@QAEMXZ	RELOCATION_MATCH	GetObservedThingCurrentMeshHeight
+0084d8b0	?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ	RELOCATION_MATCH	?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ
 0084db30	?UpdateCameraOcclusion@CBase@NCameraModes@@IAEXAAVC3DVector@@@Z	RELOCATION_MATCH	UpdateCameraOcclusion
 0084dfe0	?Reset@CBase@NCameraModes@@QAEXXZ	RELOCATION_MATCH	Reset
 0084e390	?AddPoint@C3DFrustrum@?A0x39530b52@@QAEXABVC3DVector@@M@Z	RELOCATION_MATCH	?AddPoint@C3DFrustrum@
@@ -12819,9 +12819,9 @@ address	symbol	status	leaf_given
 008562f0	?CCombatActionBase_IsUsingAnimationMovement@@YI_NXZ	MATCH	IsUsingAnimationMovement
 00856300	?CCombatActionBase_IsMovementUsingPhysics@@YI_NXZ	MATCH	IsMovementUsingPhysics
 00856570	?IsThingWithHelperPoints@?A0xa4c73ac3@@YI_NABVCThing@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	RELOCATION_MATCH	?IsThingWithHelperPoints@
-008565b0	?GetAnimationIndex@CCombatActionBase@@QAEPAXXZ	MATCH	GetAnimationIndex
+008565b0	?GetAnimationIndex@CCombatActionBase@@UBEJXZ	MATCH	?GetAnimationIndex@CCombatActionBase@@UBEJXZ
 008565c0	?IsMeleeFlourish@CCombatActionBase@@MBE_NXZ	MATCH	?IsMeleeFlourish@CCombatActionBase@@MBE_NXZ
-008565d0	?IsKnockdownStrike@CCombatActionBase@@QAI_NPAX@Z	MATCH	IsKnockdownStrike
+008565d0	?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ	MATCH	?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ
 008565e0	??RCThingFilter_CombatIsStrikeToStrike@?A0x5f742f5a@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_CombatIsStrikeToStrike@?A0x
 00856780	?IsValidStrikeEventName@?A0x4a7cbaaa@@YI_NABVCCharString@@AA_N111@Z	RELOCATION_MATCH	?IsValidStrikeEventName@?A0x
 008569c0	?SetForcedMoveToPos@CCombatActionBase@@IAEXABVC3DVector@@@Z	RELOCATION_MATCH	?SetForcedMoveToPos@CCombatActionBase@@IAEXABVC3DVector@@@Z
@@ -16411,8 +16411,8 @@ address	symbol	status	leaf_given
 009207a0	?IsRunnable@CAIStateGroup_CreatureSeekEnemyUnderground@@MAE_NXZ	RELOCATION_MATCH	IsRunnable@CAIStateGroup_CreatureSeekEnemyUnderground
 00920f90	?_M_allocate_and_copy@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEPAVC3DVector@@IPBV3@0@Z	RELOCATION_MATCH	?_M_allocate_and_copy@?$vector@
 00920ff0	?reserve@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@
-00921270	?Initialise@CAIStateGroup_MinionFollowThing@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	RELOCATION_MATCH	Initialise
-009212c0	?OnActivate@CAIStateGroup_MinionFollowThing@@QAEXXZ	RELOCATION_MATCH	OnActivate
+00921270	?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_MinionFollowThing@@MAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+009212c0	?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ	RELOCATION_MATCH	?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ
 009215e0	?SetThingToNotAvoid@CAIStateGroup_MinionFollowThing@@IAEXPBVCThing@@@Z	RELOCATION_MATCH	?SetThingToNotAvoid@CAIStateGroup_MinionFollowThing@@IAEXPBVCThing@@@Z
 00921630	?IsRunnable@CAIStateGroup_MinionWalkToMarker@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionWalkToMarker@@MAE_NXZ
 00921870	?Cleanup@CAIStateGroup_MinionFollowThing@@MAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_MinionFollowThing@@MAEXXZ
@@ -16910,7 +16910,7 @@ address	symbol	status	leaf_given
 009580d0	?Initialise@CAIStateGroup_MinionReactToTrespassing@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	Initialise
 00958720	?IsRunnable@CAIStateGroup_MinionReactToTrespassing_Methods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
 00958760	?InitStateGroup@CAIStateGroup_MinionReactToCrime@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	MATCH	?InitStateGroup@CAIStateGroup_MinionReactToCrime@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
-00958c00	?IsGuardOnLevel@@YI_NPAVCAIStateGroupBase@@PAX@Z	RELOCATION_MATCH	IsGuardOnLevel
+00958c00	?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ	RELOCATION_MATCH	?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ
 00958cb0	?IsRunnable@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
 00958e20	?IsStillValid@CAIStateGroup_MinionReactToCrime@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_MinionReactToCrime@@UBE_NXZ
 00959040	??$FindMostRecentMessage@V?$CFilter_Bind4@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@V?$unary_negate@VCMessageEventFilter_IsOriginatedByThing@@@std@@VCMessageEventFilter_HasExtraData@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind4@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@V?$unary_negate@VCMessageEventFilter_IsOriginatedByThing@@@std@@VCMessageEventFilter_HasExtraData@@@@@Z	RELOCATION_MATCH	FindMostRecentMessage
@@ -17017,7 +17017,7 @@ address	symbol	status	leaf_given
 00968150	?DestroyMembers@CCreatureAction_00968150@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 00968170	?DestroyMembers@CCreatureAction_00968170@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 00968190	?OnActivate@CAIStateGroup_TavernKeeper@@MAEXXZ	MATCH	OnActivate
-009681a0	?InitCreaturePosition@CAIStateGroup_TavernKeeper@@QAEJXZ	RELOCATION_MATCH	InitCreaturePosition
+009681a0	?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ	RELOCATION_MATCH	?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ
 00968230	?WalkToPoint@CAIStateGroupTavernKeeperMethods@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z	RELOCATION_MATCH	WalkToPoint
 009685c0	?InitStateGroup@CAIStateGroup_TavernKeeper_Methods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	InitStateGroup
 009689c0	?LeanOnBar@CAIStateGroup_TavernKeeper@@QAE_NXZ	RELOCATION_MATCH	LeanOnBar
@@ -17108,8 +17108,8 @@ address	symbol	status	leaf_given
 009704d0	?Clone@CCreatureAction_SummonerLightningIdle@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	Clone
 00970500	?Clone@CCreatureAction_SummonerCharge@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	Clone
 00970530	?Clone@CCreatureAction_SummonerChargeSuccess@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	Clone
-009705d0	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	RELOCATION_MATCH	Initialise
-00970600	?Init@CAIStateGroup_CreatureUseCoverBase@@QAIXPAX@Z	MATCH	Init
+009705d0	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+00970600	?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	MATCH	?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ
 00970610	?OnActivate@CAIStateGroupCreatureUseCoverBaseMethods@@QAEXXZ	RELOCATION_MATCH	OnActivate
 00970760	?IsLowCover@CAIStateGroup_CreatureUseCoverBase_Methods@@QAE_NPAUCThingCalls@@@Z	RELOCATION_MATCH	IsLowCover
 00970790	?CanSeeTarget@CAIStateGroup_CreatureUseCoverBase@@IAE_NXZ	RELOCATION_MATCH	?CanSeeTarget@CAIStateGroup_CreatureUseCoverBase@@IAE_NXZ
@@ -17155,7 +17155,7 @@ address	symbol	status	leaf_given
 00977660	?Clone@CCreatureAction_JackFloatUp@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 009776e0	?Clone@CCreatureAction_JackFall@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 00977760	?OnReplace@CAIStateGroup_Guildmaster@@UAEXXZ	MATCH	OnReplace
-00977770	?Cleanup@CAIStateGroup_Guildmaster@@QAEXXZ	RELOCATION_MATCH	Cleanup
+00977770	?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_Guildmaster@@UAEXXZ
 00978100	?Release@?$CDefPointer@$$CBVCGuildMasterDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCGuildMasterDef@@@@QAEXXZ
 00978130	??1?$CDefPointer@$$CBVCGuildMasterDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCGuildMasterDef@@@@QAE@XZ
 009785f0	?CCombatAction_Guildmaster_HealFollowersInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_Guildmaster_HealFollowersInto@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -28753,3 +28753,7 @@ address	symbol	status	leaf_given
 005fae90	?RemapUIDsForLoading@CTCInventoryMap@@ABEXAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	?RemapUIDsForLoading@CTCInventoryMap@@ABEXAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
 00637fc0	?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z	RELOCATION_MATCH	?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z
 0083f9b0	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ	RELOCATION_MATCH	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+00928e20	?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_BanditPlayDice@@MAEXXZ
+00929220	?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ	RELOCATION_MATCH	?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ
+009681e0	?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ
+00977a30	?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ

@@ -1,0 +1,6 @@
+009705d0 CAIStateGroup_CreatureUseCoverBase::Initialise RELOCATION_MATCH
+FAIL 008fcec0 +1f    split_fixable    ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z   [landed: ?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z,?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J]
+FAIL 009705d0 self   agree_unverified ?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_CreatureUseCoverBase: #include "engine/CAIStateGroup_CreatureUseCoverBase.h"
+NAME_GATE FAIL (4)
