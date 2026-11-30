@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?SetGameCamera@CEngineCamera@@QAEXPBVCCamera@@@Z

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+004349d0   WARN STANDIN_LEAF ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ (catalog CDisplayEngine::EndLetterBox; names another function)
+004349d0   MATCH            PASS   EndLetterBox
+004349f0   MATCH            PASS   GetMember_float0x8c_004349f0
+006b2be0   MATCH            PASS   GetMember_float0x1c0_006b2be0
+006b2bf0   MATCH            PASS   GetMember_float0x1c8_006b2bf0
+0088b6e0   MATCH            PASS   SetMemberConst_0088b6e0
+009e9c60   WARN STANDIN_LEAF ?IsValid@CDateAndTime@@QBE_NXZ (catalog C3DMeshInfo::HasPhysicsMesh; names another function)
+009e9c60   MATCH            PASS   HasPhysicsMesh
+
+WINS: 6
+  004349d0 MATCH CDisplayEngine::?EndLetterBoxMode@CDisplayEngine@@QAEXXZ
+  004349f0 MATCH _global::?GetLetterBoxRatio@CDisplayEngine@@QBEMXZ
+  006b2be0 MATCH _global::?GetSnowStrength@CEnvironment@@QBEMXZ
+  006b2bf0 MATCH _global::?GetMistStrength@CEnvironment@@QBEMXZ
+  0088b6e0 MATCH _global::?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ
+  009e9c60 MATCH C3DMeshInfo::?IsValid@CDateAndTime@@QBE_NXZ

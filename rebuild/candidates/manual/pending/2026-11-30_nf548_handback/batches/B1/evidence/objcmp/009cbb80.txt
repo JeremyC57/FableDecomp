@@ -1,0 +1,4 @@
+graded False ?DrawGetEnvironment@@YIHPBE@Z -> ?GetAlignment@CBankFile@@QBEKXZ
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ?DrawGetEnvironment@@YIHPBE@Z strong/code -> -
+DEF ?GetAlignment@CBankFile@@QBEKXZ - -> strong/code

@@ -1,0 +1,2 @@
+00b2fbf0.obj GAINED ?SetGameCamera@CEngineCamera@@QAEXPBVCCamera@@@Z 00b2fbf0:binding
+009cbb80.obj GAINED ?GetAlignment@CBankFile@@QBEKXZ 009cbb80:binding

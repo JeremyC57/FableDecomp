@@ -1,0 +1,3 @@
+009cbb80 _global::GetMember_dword0x98_009cbb80 MATCH
+OK   009cbb80 self   split_fixable    ?GetAlignment@CBankFile@@QBEKXZ   [landed: ?GetAlignment@CBankFileAsync@@QBEKXZ]
+NAME_GATE PASS

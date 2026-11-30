@@ -1,0 +1,2 @@
+00647308 rc=0 00647308   MATCH            PASS   GetElementByIndex
+ALLDONE

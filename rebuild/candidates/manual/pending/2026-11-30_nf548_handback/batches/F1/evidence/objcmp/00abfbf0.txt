@@ -1,0 +1,6 @@
+graded False ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ -> ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 79 79
+DEF ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ strong/code -> -
+DEF ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ - -> strong/code
+DEF ?GetName@C3DMeshFileMaterialChunk@@QBE?AVCCharString@@XZ pickany/code -> -
+DEF ?GetName@C3DMeshFileMaterialChunk@@QBE?BVCCharString@@XZ - -> pickany/code

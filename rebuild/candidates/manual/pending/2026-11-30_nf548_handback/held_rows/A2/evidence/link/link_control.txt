@@ -1,0 +1,5 @@
+## set 0: 4 objects, duplicates 0 
+## set 1: 5 objects, duplicates 1 
+  DUP ?UseIsScreenFullyFadedOut@?A0xb67f4ae5@@YA_NABVCDisplayEngine@@@Z planted_copy.obj 004a9210.obj;
+## added by set 1: 1
+  NEWDUP ?UseIsScreenFullyFadedOut@?A0xb67f4ae5@@YA_NABVCDisplayEngine@@@Z planted_copy.obj 004a9210.obj;

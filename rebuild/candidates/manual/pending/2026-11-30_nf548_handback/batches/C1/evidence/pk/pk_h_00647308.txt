@@ -1,0 +1,6 @@
+# leaf ?GetElementCount@CDrawQuestInfo_Retail@@QAEJXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??Eiterator@?$CRetailList@PAUCQuestInfoElement@@@@QAEAAU01@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??9iterator@?$CRetailList@PAUCQuestInfoElement@@@@QBE_NABU01@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0iterator@?$CRetailList@PAUCQuestInfoElement@@@@QAE@PAUnode@1@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?begin@?$CRetailList@PAUCQuestInfoElement@@@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@?$CRetailList@PAUCQuestInfoElement@@@@QAE?AUiterator@1@XZ

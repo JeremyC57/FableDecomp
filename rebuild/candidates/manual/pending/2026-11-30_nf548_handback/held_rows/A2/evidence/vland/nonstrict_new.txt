@@ -1,0 +1,2 @@
+004a9210 rc=0 004a9210   MATCH            PASS   IsScreenFullyFadedOut
+ALLDONE

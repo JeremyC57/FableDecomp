@@ -1,0 +1,4 @@
+graded False ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ -> ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 51 51
+DEF ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ strong/code -> -
+DEF ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ - -> strong/code

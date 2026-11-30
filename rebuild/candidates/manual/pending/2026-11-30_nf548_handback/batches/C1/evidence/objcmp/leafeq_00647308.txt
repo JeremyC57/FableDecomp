@@ -1,0 +1,2 @@
+graded ?GetElementCount@CDrawQuestInfo_Retail@@QAEJXZ -> ?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ
+leaf_raw_equal True leaf_masked_equal True 17 17

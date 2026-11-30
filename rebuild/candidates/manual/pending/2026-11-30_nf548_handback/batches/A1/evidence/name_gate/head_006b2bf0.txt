@@ -1,0 +1,4 @@
+006b2bf0 _global::GetMember_float0x1c8_006b2bf0 MATCH
+FAIL 006b2bf0 self   split_fixable    ?M@C006b2bf0@@QAEMXZ   [landed: ?GetMistStrength@CEnvironment@@QBEMXZ]
+FAIL LOCAL_CLASS C006b2bf0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

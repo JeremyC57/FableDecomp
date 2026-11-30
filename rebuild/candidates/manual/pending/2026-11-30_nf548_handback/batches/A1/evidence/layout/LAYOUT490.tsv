@@ -1,0 +1,7 @@
+address	class	verdict	detail
+006b2be0	C006b2be0	NO_DUMP	head ok / new ["/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF548/work/lay_A1/_lay490_006b2be0_new.cpp:17:39: error: use of undeclared identifier 'C006b2be0'"]
+006b2bf0	C006b2bf0	NO_DUMP	head ok / new ["/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF548/work/lay_A1/_lay490_006b2bf0_new.cpp:17:39: error: use of undeclared identifier 'C006b2bf0'"]
+004349f0	T	NO_DUMP	head ok / new ["/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF548/work/lay_A1/_lay490_004349f0_new.cpp:19:39: error: use of undeclared identifier 'T'"]
+004349d0	T	NO_DUMP	head ok / new ["/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF548/work/lay_A1/_lay490_004349d0_new.cpp:23:39: error: use of undeclared identifier 'T'"]
+0088b6e0	C0088b6e0	NO_DUMP	head ok / new ["/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF548/work/lay_A1/_lay490_0088b6e0_new.cpp:15:39: error: use of undeclared identifier 'C0088b6e0'"]
+009e9c60	T	NO_DUMP	head ok / new ["/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF548/work/lay_A1/_lay490_009e9c60_new.cpp:15:39: error: use of undeclared identifier 'T'"]

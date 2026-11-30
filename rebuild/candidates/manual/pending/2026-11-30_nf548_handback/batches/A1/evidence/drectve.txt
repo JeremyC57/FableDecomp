@@ -1,0 +1,6 @@
+006b2be0 drectve EQUAL
+006b2bf0 drectve EQUAL
+004349f0 drectve EQUAL
+004349d0 drectve EQUAL
+0088b6e0 drectve EQUAL
+009e9c60 drectve EQUAL

@@ -1,0 +1,3 @@
+009e9c60 C3DMeshInfo::HasPhysicsMesh MATCH
+OK   009e9c60 self   agree_pdb        ?IsValid@CDateAndTime@@QBE_NXZ
+NAME_GATE PASS

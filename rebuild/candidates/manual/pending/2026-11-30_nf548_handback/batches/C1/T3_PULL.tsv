@@ -1,0 +1,2 @@
+line	source	target	row	action	note
+3190	nf388	-	00647308	pull_restore	the NF388 q8 triage line names 00647308 in its reason column only (class B: no Leaf line; fixed by NF401, the row grades on its own function); C1 keeps a Leaf line and does not answer or reopen it: pull and restore unchanged (R505-1). land_check t3_mentions (columns 2 / 3) does not see it.

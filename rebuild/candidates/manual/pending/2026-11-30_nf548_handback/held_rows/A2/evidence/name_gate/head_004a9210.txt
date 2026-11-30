@@ -1,0 +1,4 @@
+004a9210 CDisplayEngine::IsScreenFullyFadedOut MATCH
+FAIL 004a9210 self   split_fixable    ?CDisplayEngine_IsScreenFullyFadedOut@@YIHPAVCDisplayEngine@@@Z   [landed: ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ,?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+NAME_GATE FAIL (2)

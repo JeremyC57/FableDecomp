@@ -1,43 +1,24 @@
-#pragma optimize("s",on)
-// Leaf: ?GetElementCount@CDrawQuestInfo_Retail@@QAEJXZ
-// CDrawQuestInfo::GetElementCount() -- walks the element list (+0x40)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00647308, oracle length 17 bytes.
-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
-//
-// Retail bytes:  mov edx,[ecx+40h] ; mov ecx,[edx] ; xor eax,eax ; jmp T ; L: mov ecx,[ecx] ; inc eax ; T: cmp ecx,edx ; jne L ; ret
-// Counts the nodes of the std::list at +0x40 (retail list: sentinel pointer only). The manifest leaf
-// `GetElementByIndex` takes an index; this body takes none and returns the walk length, so it is
-// named for what it does. With no call inside the loop the sentinel is kept in edx.
-struct CQuestInfoElement;
-// Retail std::list (4 bytes: sentinel pointer) with an iterator OBJECT; begin()/end() are
-// re-read from `this` on every use (see docs/pipeline/GOTCHAS.md).
-template<class T> struct CRetailList {
-    struct node { node* next; node* prev; T value; };
-    node* head;
-    struct iterator {
-        node* p; explicit iterator(node* q) : p(q) {}
-        T& operator*() const { return p->value; }
-        iterator& operator++() { p = p->next; return *this; }
-        bool operator!=(const iterator& o) const { return p != o.p; }
-        bool operator==(const iterator& o) const { return p == o.p; }
-    };
-    iterator begin() { return iterator(head->next); }
-    iterator end() { return iterator(head); }
-    bool empty() const { return head->next == head; }
-    T& front() { return *begin(); }
-};
+// NPlayerGui::CDrawQuestInfo::OracleSymbolSize() -- the number of oracle symbols queued (OracleSymbols, std::list<long> +0x40)
+// Leaf: ?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00647308, size-optimised: walks the STLport list from the sentinel's next to the sentinel.
+// Header port (NF548, 2026-11-30; PLAN2 P5a, NF524 port_onto_header / R522-7): the stand-in CDrawQuestInfo_Retail::GetElementCount
+//   replaced by the shared engine/NPlayerGui_CDrawQuestInfo.h: the Ego_r.pdb declaration under FABLE_RETAIL_CDRAWQUESTINFO_ORACLESYMBOLS
+//   (the opt-in of the landed caller 0x007E6750) and the header's OracleSymbols list (+0x40), with the base switches of the landed
+//   sibling 0x0064A3A1 OracleSymbolPushBack and the caller's FABLE_RETAIL_STLP_LIST (STLport list size()); the count is the list's own size(). Defined on the real class in the PDB spelling
+//   ?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ, which the table already binds to this address (witness 0x007E6750).
+//   Was ?GetElementCount@CDrawQuestInfo_Retail@@QAEJXZ. The size-optimisation pragma sits after the includes (F519-3).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDRAWQUESTINFO_ORACLESYMBOLS
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
+#pragma optimize("s", on)
 
-struct CDrawQuestInfo_Retail {
-    unsigned char                   _pad_0x00[0x40];
-    CRetailList<CQuestInfoElement*> Elements;   // +0x40
-    long GetElementCount();
-};
+namespace NPlayerGui {
 
-long CDrawQuestInfo_Retail::GetElementCount()
+long CDrawQuestInfo::OracleSymbolSize()
 {
-    long count = 0;
-    for (CRetailList<CQuestInfoElement*>::iterator it = this->Elements.begin(); it != this->Elements.end(); ++it)
-        ++count;
-    return count;
+    return OracleSymbols.size();
+}
+
 }

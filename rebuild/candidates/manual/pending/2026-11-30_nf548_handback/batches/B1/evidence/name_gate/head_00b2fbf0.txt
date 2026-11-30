@@ -1,0 +1,4 @@
+00b2fbf0 _global::SetMember_dword0xc_00b2fbf0 MATCH
+FAIL 00b2fbf0 self   split_fixable    ?M@C_00b2fbf0@@QAEXK@Z   [landed: ?SetGameCamera@CEngineCamera@@QAEXPBVCCamera@@@Z]
+FAIL LOCAL_CLASS C_00b2fbf0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

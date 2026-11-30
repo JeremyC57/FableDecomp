@@ -1,0 +1,15 @@
+00aaaa60 C3DMeshFileConvexVolumeChunk::CreateNewInstance RELOCATION_MATCH
+OK   0099e4b0 +2a    split_fixable    ??0CCharString@@QAE@XZ   [landed: ??0CCharString@N006d41f0@@QAE@XZ,?HelperReset@C3DAnimationBlendState@@QAEXXZ,?Init@SubInit@@QAEXXZ,?Release@SubB@@QAE_JXZ]
+OK   00aa8360 +1c    agree_pdb        ??0CChunkedFileSuperChunk@@IAE@PBD@Z
+FAIL 00aaaa60 self   agree_unverified ?CreateNewInstance@C3DMeshFileConvexVolumeChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ
+OK   00bfea1a +7     agree_pdb        ??2@YAPAXI@Z
+OK   0129e634 +25    agree_pdb        ??_7C3DMeshFileConvexVolumeChunk@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CChunkedFileSuperChunk: #include "engine/CChunkedFileSuperChunk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DMeshFileConvexVolumeChunk: #include "engine/C3DMeshFileConvexVolumeChunk.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CChunkedFileChunkFactory: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS C3DVector4: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS C3DMeshFileConvexVolumeChunkFactory: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

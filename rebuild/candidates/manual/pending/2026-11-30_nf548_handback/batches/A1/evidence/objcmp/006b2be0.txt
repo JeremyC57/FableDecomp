@@ -1,0 +1,4 @@
+graded False ?M@C006b2be0@@QAEMXZ -> ?GetSnowStrength@CEnvironment@@QBEMXZ
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ?GetSnowStrength@CEnvironment@@QBEMXZ - -> strong/code
+DEF ?M@C006b2be0@@QAEMXZ strong/code -> -

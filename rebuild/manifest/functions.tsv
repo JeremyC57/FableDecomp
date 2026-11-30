@@ -1266,9 +1266,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00434870	Update	CFadeInFadeOutBase	__thiscall	void	2	CFadeInFadeOutBase *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CFadeInFadeOutBase_Update_00434870.cpp
 004348d0	GetFadeInOutAlpha	CFadeInFadeOutBase	__thiscall	float	1	CFadeInFadeOutBase *	1	yes	accepted									
 00434950	sub_00434950	_global	unknown	undefined	0		0			discovered	gapscan							
-004349d0	EndLetterBox	CDisplayEngine	__thiscall	void	1	CTCCreditsUI *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CTCCreditsUI_Deactivate_004349d0.cpp
+004349d0	EndLetterBoxMode	CDisplayEngine	__thiscall	void	1	CTCCreditsUI *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CTCCreditsUI_Deactivate_004349d0.cpp
 004349e0	GetMember_byte0xec_004349e0	_global	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CTCInventoryBase_GetCanItemBeQuickAssigned_004349e0.cpp
-004349f0	GetMember_float0x8c_004349f0	_global	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CMap_DrawGetSeaLevel_004349f0.cpp
+004349f0	GetLetterBoxRatio	CDisplayEngine	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CMap_DrawGetSeaLevel_004349f0.cpp
 00434a00	Forward_GetFadeInOutAlpha_member0x70_00434a00	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTypeCParticleMorphsCEntrystdpairenumEHeroMorphTypeclassCParticleMorphs_CEntryconst_00434a00.cpp
 00434a10	PreChangeResolution	CDisplayEngine	__thiscall	bool	2	CScriptThing *,CScriptThing *	1	yes	accepted									
 00434a20	PostChangeResolution	CDisplayEngine	__thiscall	bool	2	CScriptThing *,CScriptThing *	1	yes	accepted									
@@ -13849,7 +13849,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00646dbd	DrawStatBarOnLeft	NPlayerGui::CAutoPickupBar	__thiscall	void	8	CAutoPickupBar *,CEnginePrimitivePrepareInfo *,CGraphicDataBank *,C2DVector *,C2DVector *,CRGBColour *,uchar,bool	1	yes	accepted									
 00646f67	Draw	CDrawExperience	__thiscall	void	2	CDrawExperience *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 006472b2	AddDamageChange	NPlayerGui::CDrawDamage	__thiscall	void	3	CDrawDamage *,float,bool	1	yes	accepted									
-00647308	GetElementByIndex	_global	__thiscall	CQuestInfoElement *	2	CDrawQuestInfo *,long	1	yes	accepted									
+00647308	OracleSymbolSize	NPlayerGui::CDrawQuestInfo	__thiscall	CQuestInfoElement *	2	CDrawQuestInfo *,long	1	yes	accepted									
 00647319	Clear	NPlayerGui::CDrawQuestInfo	__thiscall	void	1	CDrawQuestInfo *	1	yes	accepted									
 00647357	RemoveElement	NPlayerGui::CDrawQuestInfo	__thiscall	void	2	CDrawQuestInfo *,long	1	yes	accepted									
 006473b9	RemoveElementsForThing	NPlayerGui::CDrawQuestInfo	__thiscall	void	2	CDrawQuestInfo *,CThing *	1	yes	accepted									
@@ -16520,8 +16520,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006b2ad0	`scalar deleting destructor'	CIDrawEnvironment	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CLandscapeBackgroundPatch_vectordeletingdestructor_006b2ad0.cpp
 006b2b10	OverrideWindDirection	CEnvironment	__thiscall	void	3	CEnvironment *,C3DVector *,float	1	yes	accepted									
 006b2bd0	GetRainStrength	CEnvironment	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\DrawGetSeaLevel_DrawGetSeaLevel_006b2bd0.cpp
-006b2be0	GetMember_float0x1c0_006b2be0	_global	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\DrawGetSeaLevel_DrawGetSeaLevel_006b2be0.cpp
-006b2bf0	GetMember_float0x1c8_006b2bf0	_global	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\DrawGetSeaLevel_DrawGetSeaLevel_006b2bf0.cpp
+006b2be0	GetSnowStrength	CEnvironment	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\DrawGetSeaLevel_DrawGetSeaLevel_006b2be0.cpp
+006b2bf0	GetMistStrength	CEnvironment	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\DrawGetSeaLevel_DrawGetSeaLevel_006b2bf0.cpp
 006b2c00	IsEnvironmentRequiringWeatherMasks	CEnvironment	__thiscall	bool	1	CEnvironment *	1	yes	accepted									
 006b2c60	GetGlobalEnvironmentThemeIndexFromLocal	CEnvironment	__thiscall	long	2	CEnvironment *,long	1	yes	accepted									
 006b2ca0	CGameCamera_UpdateViewMatrix	_global	unknown	undefined	0		0	yes	accepted									
@@ -26539,7 +26539,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0088b4a0	_M_clear	std::vector<C3DSkeletalBoneMorph, std::allocator<C3DSkeletalBoneMorph>>	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
 0088b4f0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 0088b610	push_back	std::vector<C3DSkeletalBoneMorph,std::allocator<C3DSkeletalBoneMorph> >	__thiscall	void	1	CScriptModuleFullTransition *	1	yes	accepted									
-0088b6e0	SetMemberConst_0088b6e0	_global	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CXMVPlaybackInfo_CXMVPlaybackInfo_0088b6e0.cpp
+0088b6e0	EnableCreatureAutoPlacing	CAIBrain	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CXMVPlaybackInfo_CXMVPlaybackInfo_0088b6e0.cpp
 0088b6f0	OnKill	CAIBrain	__thiscall	void	1	CAIBrain *	1	yes	accepted									
 0088b760	GetCurrentStateGroupScriptPriority	CAIBrain	__thiscall	EScriptAIPriority	1	CAIBrain *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CAIBrain_GetCurrentStateGroupScriptPriority_0088b760.cpp
 0088b780	GetCurrentStateGroupType	CAIBrain	__thiscall	EAIStateGroupType	1	CAIBrain *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CAIBrain_GetCurrentStateGroupType_0088b780.cpp
@@ -34506,7 +34506,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009cba70	AdjustUpdateEntries	CBankFile	__thiscall	ulong	1	CBankFile *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CBankFile_AdjustUpdateEntries_009cba70.cpp
 009cba80	UpdateEntry	CBankFile	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\E2_E2_009cba80.cpp
 009cbaa0	SplitSymbol	CBankFile	__thiscall	void	4	CBankFile *,CCharString *,CCharString *,CCharString *	1	yes	accepted									
-009cbb80	GetMember_dword0x98_009cbb80	_global	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\global_DrawGetEnvironment_009cbb80.cpp
+009cbb80	GetAlignment	CBankFile	__thiscall	CIDrawEnvironment *	1	CWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\global_DrawGetEnvironment_009cbb80.cpp
 009cbb90	Align	CBankFile	__thiscall	ulong	2	CBankFile *,ulong	1	yes	accepted									
 009cbbf0	NotifyBankSize	CBankFile	__thiscall	void	3	CBankFile *,ulong,CArray<CBankFileDataTypeCount> const &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CBankFile_NotifyBankSize_009cbbf0.cpp
 009cbc00	NotifyBankOpened	CBankFile	__thiscall	void	1	CBankFile *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9c\CBankFile_NotifyBankOpened_009cbc00.cpp
@@ -35033,7 +35033,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009e9b20	operator!=	CDateAndTime	__thiscall	bool	2	CDateAndTime *,CDateAndTime *	1	yes	accepted									
 009e9b80	operator<	CDateAndTime	__thiscall	bool	2	CDateAndTime *,CDateAndTime *	1	yes	accepted									
 009e9be0	operator>	CDateAndTime	__thiscall	bool	2	CDateAndTime *,CDateAndTime *	1	yes	accepted									
-009e9c60	HasPhysicsMesh	C3DMeshInfo	__thiscall	bool	1	C3DMeshInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\C3DMeshInfo_HasPhysicsMesh_009e9c60.cpp
+009e9c60	IsValid	CDateAndTime	__thiscall	bool	1	C3DMeshInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9e\C3DMeshInfo_HasPhysicsMesh_009e9c60.cpp
 009e9cb0	Initialise	CDateAndTime	__thiscall	void	2	CDateAndTime *,_FILETIME *	1	yes	accepted									
 009e9d40	ToFileTime	CDateAndTime	__thiscall	_FILETIME	1	CDateAndTime *	1	yes	accepted									
 009e9db0	CDateAndTime	CDateAndTime	__thiscall	undefined	2	CDateAndTime *,_FILETIME *	0	yes	accepted									
@@ -41130,7 +41130,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b2fb10	`scalar deleting destructor'	CEnginePrimitiveOcclusionInfo	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\CLandscapeBackgroundPatch_vectordeletingdestructor_00b2fb10.cpp
 00b2fb30	~CEnginePrimitiveOcclusionInfo	CEnginePrimitiveOcclusionInfo	__thiscall	void	1	CSystemRegistry *	1	yes	accepted									
 00b2fb70	TransformScreenTo2DHomogenousSpace	CEngineCamera	__thiscall	void	2	CEngineCamera *,C2DVector *	1	yes	accepted									
-00b2fbf0	SetMember_dword0xc_00b2fbf0	_global	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\AddExclusiveObserver_AddExclusiveObserver_00b2fbf0.cpp
+00b2fbf0	SetGameCamera	CEngineCamera	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\AddExclusiveObserver_AddExclusiveObserver_00b2fbf0.cpp
 00b2fc00	SetGameWindow	CEngineCamera	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b2\AddExclusiveObserver_AddExclusiveObserver_00b2fc00.cpp
 00b2fc10	ConsoleRunDebugScript	CEngineCamera	__fastcall	void	2	CEngineCamera *,vector<CGenericVar,std::allocator<CGenericVar>_> *	1	yes	accepted									
 00b2fc50	RefreshD3DTransforms	_global	__thiscall	void	1	CEngineCamera *	1	yes	accepted									

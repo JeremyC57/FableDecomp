@@ -1,0 +1,7 @@
+006b2be0.obj GAINED ?GetSnowStrength@CEnvironment@@QBEMXZ 006b2be0:binding
+006b2bf0.obj GAINED ?GetMistStrength@CEnvironment@@QBEMXZ 006b2bf0:binding
+004349f0.obj GAINED ?GetLetterBoxRatio@CDisplayEngine@@QBEMXZ 004349f0:binding
+004349d0.obj GAINED ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ 004349d0:binding
+004349d0.obj GAINED ?IsLetterBoxMode@CDisplayEngine@@QBE_NXZ -
+0088b6e0.obj GAINED ?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ 0088b6e0:binding
+009e9c60.obj GAINED ?IsValid@CDateAndTime@@QBE_NXZ 009e9c60:binding

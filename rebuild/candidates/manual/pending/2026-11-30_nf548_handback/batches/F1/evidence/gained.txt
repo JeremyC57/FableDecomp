@@ -1,0 +1,3 @@
+00aa9ad0.obj GAINED ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ -
+00abfbf0.obj GAINED ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ -
+00abfbf0.obj GAINED ?GetName@C3DMeshFileMaterialChunk@@QBE?BVCCharString@@XZ -

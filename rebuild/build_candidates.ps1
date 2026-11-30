@@ -10313,7 +10313,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009cbb80'
-        Module = '_global'
+        Module = 'CBankFile'
         Source = '00/9c/global_DrawGetEnvironment_009cbb80.cpp'
         TestSource = '00/9c/global_DrawGetEnvironment_009cbb80_test.cpp'
         PassPattern = 'AUTO_TINY_009cbb80_TEST PASS'
@@ -66583,7 +66583,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b2fbf0'
-        Module = '_global'
+        Module = 'CEngineCamera'
         Source = '00/b2/AddExclusiveObserver_AddExclusiveObserver_00b2fbf0.cpp'
         TestSource = '00/b2/AddExclusiveObserver_AddExclusiveObserver_00b2fbf0_test.cpp'
         PassPattern = 'OK_00b2fbf0'
@@ -68012,7 +68012,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0088b6e0'
-        Module = '_global'
+        Module = 'CAIBrain'
         Source = '00/88/CXMVPlaybackInfo_CXMVPlaybackInfo_0088b6e0.cpp'
         TestSource = '00/88/CXMVPlaybackInfo_CXMVPlaybackInfo_0088b6e0_test.cpp'
         PassPattern = 'OK_0088b6e0'
@@ -68145,14 +68145,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006b2be0'
-        Module = '_global'
+        Module = 'CEnvironment'
         Source = '00/6b/DrawGetSeaLevel_DrawGetSeaLevel_006b2be0.cpp'
         TestSource = '00/6b/DrawGetSeaLevel_DrawGetSeaLevel_006b2be0_test.cpp'
         PassPattern = 'OK_006b2be0'
     }
     [pscustomobject]@{
         Address = '006b2bf0'
-        Module = '_global'
+        Module = 'CEnvironment'
         Source = '00/6b/DrawGetSeaLevel_DrawGetSeaLevel_006b2bf0.cpp'
         TestSource = '00/6b/DrawGetSeaLevel_DrawGetSeaLevel_006b2bf0_test.cpp'
         PassPattern = 'OK_006b2bf0'
@@ -74613,7 +74613,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004349f0'
-        Module = '_global'
+        Module = 'CDisplayEngine'
         Source = '00/43/CMap_DrawGetSeaLevel_004349f0.cpp'
         TestSource = '00/43/CMap_DrawGetSeaLevel_004349f0_test.cpp'
         PassPattern = 'PASS_004349f0'
@@ -122802,7 +122802,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009e9c60'
-        Module = 'C3DMeshInfo'
+        Module = 'CDateAndTime'
         Source = '00/9e/C3DMeshInfo_HasPhysicsMesh_009e9c60.cpp'
         TestSource = '00/9e/C3DMeshInfo_HasPhysicsMesh_009e9c60_test.cpp'
         PassPattern = 'PASS_009e9c60'
@@ -127887,7 +127887,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00647308'
-        Module = 'CDrawQuestInfo'
+        Module = 'NPlayerGui::CDrawQuestInfo'
         Source = '00/64/CDrawQuestInfo_GetElementCount_00647308.cpp'
         TestSource = '00/64/CDrawQuestInfo_GetElementCount_00647308_test.cpp'
         PassPattern = '00647308_TEST PASS'

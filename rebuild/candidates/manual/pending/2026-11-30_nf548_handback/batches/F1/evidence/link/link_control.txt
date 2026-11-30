@@ -1,0 +1,15 @@
+## set 0: 20 objects, duplicates 5 
+  DUP ??0C3DMeshFileConvexVolumeChunk@@QAE@XZ 00aaaa60.obj 00aaaa10.obj;
+  DUP ??0C3DMeshFileConvexVolumeChunk@@QAE@XZ 00aab6e0.obj 00aaaa10.obj;
+  DUP ??0C3DMeshFileMaterialChunk@@QAE@XZ 00ac0fc0.obj 00ac0ab0.obj;
+  DUP ??0C3DMeshFileMaterialChunk@@QAE@XZ 00ac1e90.obj 00ac0ab0.obj;
+  DUP ??1C3DMeshFileConvexVolumeChunk@@UAE@XZ 00a9d3f0.obj 00aaaa10.obj;
+## set 1: 21 objects, duplicates 6 
+  DUP ??0C3DMeshFileConvexVolumeChunk@@QAE@XZ 00aaaa60.obj 00aaaa10.obj;
+  DUP ??0C3DMeshFileConvexVolumeChunk@@QAE@XZ 00aab6e0.obj 00aaaa10.obj;
+  DUP ??0C3DMeshFileMaterialChunk@@QAE@XZ 00ac0fc0.obj 00ac0ab0.obj;
+  DUP ??0C3DMeshFileMaterialChunk@@QAE@XZ 00ac1e90.obj 00ac0ab0.obj;
+  DUP ??1C3DMeshFileConvexVolumeChunk@@UAE@XZ 00a9d3f0.obj 00aaaa10.obj;
+  DUP ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ planted_copy.obj 00aa9ad0.obj;
+## added by set 1: 1
+  NEWDUP ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ planted_copy.obj 00aa9ad0.obj;

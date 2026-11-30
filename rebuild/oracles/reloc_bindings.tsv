@@ -40293,7 +40293,7 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ??_ECChunkedFile@@UAEPAXI@Z	00aa9190	00aa7db0
 ??_ECChunkedFileSuperChunk@@UAEPAXI@Z	00aa9600	00aa8360
 ?WriteToFile@C3DMeshFileDummyObjectChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00aa9a70	00aa9e10
-?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ	00aa9ad0	00aaaa10
+?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ	00aa9ad0	00aaaa10
 ??_EC3DMeshFileHelperPointChunk@@UAEPAXI@Z	00aab150	00aa9b20
 ??_EC3DMeshFileConvexVolumeChunk@@UAEPAXI@Z	00aab6e0	00aaaa10
 ??_ECSoundEmitterLH@@UAEPAXI@Z	00aacea0	00aac580
@@ -40316,7 +40316,7 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ??_EC3DMeshFileVerticesChunk@@UAEPAXI@Z	00abee10	00abc7b0
 ??_EC3DMeshFileTrianglesChunk@@UAEPAXI@Z	00abee50	00abc890
 ??_EC3DMeshMaterial@@UAEPAXI@Z	00abfaa0	00abf7b0
-?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ	00abfbf0	00ac0ab0
+?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ	00abfbf0	00ac0ab0
 ?GetChunkInfo@C3DMeshFileMapChunk@@UBE?BVCCharString@@XZ	00abfe80	00abfe50
 ?WriteToFile@C3DMeshFileMapChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00abff70	00abfe50
 ?ReadFromFile@C3DMeshFileMapChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00ac03f0	00abfe50

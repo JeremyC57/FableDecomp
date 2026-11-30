@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00647308   WARN STANDIN_LEAF ?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ (catalog GetElementByIndex; names another function)
+00647308   MATCH            PASS   GetElementByIndex
+
+WINS: 1
+  00647308 MATCH CDrawQuestInfo::?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ

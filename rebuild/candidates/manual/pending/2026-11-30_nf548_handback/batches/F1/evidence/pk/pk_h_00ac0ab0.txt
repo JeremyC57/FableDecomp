@@ -1,0 +1,2 @@
+# leaf ??0C3DMeshFileMaterialChunk@@QAE@XZ  source_a=yes  
+EQ        EQ                 00ac1e90 c,o      pickany     40 leaf=n reach=n ??_GC3DMeshFileMaterialChunk@@UAEPAXI@Z

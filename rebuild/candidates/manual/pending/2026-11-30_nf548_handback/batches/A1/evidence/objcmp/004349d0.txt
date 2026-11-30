@@ -1,0 +1,5 @@
+graded False ?Deactivate@T@@QAEXXZ -> ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 16 16
+DEF ?Deactivate@T@@QAEXXZ strong/code -> -
+DEF ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ - -> strong/code
+DEF ?IsLetterBoxMode@CDisplayEngine@@QBE_NXZ - -> pickany/code

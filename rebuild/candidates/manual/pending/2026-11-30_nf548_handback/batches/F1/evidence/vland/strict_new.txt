@@ -1,0 +1,7 @@
+00aa9ad0 rc=0 00aa9ad0   RELOCATION_MATCH PASS   GetChunkInfo
+00aaaa10 rc=0 00aaaa10   HEADER_POLICY    -      C3DMeshFileConvexVolumeChunk
+00aaaa60 rc=0 00aaaa60   HEADER_POLICY    -      CreateNewInstance
+00abfbf0 rc=0 00abfbf0   RELOCATION_MATCH PASS   GetChunkInfo
+00ac0ab0 rc=0 00ac0ab0   HEADER_POLICY    -      C3DMeshFileMaterialChunk
+00ac0fc0 rc=0 00ac0fc0   HEADER_POLICY    -      CreateNewInstance
+ALLDONE

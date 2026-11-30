@@ -1,0 +1,9 @@
+00647308.obj GAINED ??0?$_List_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z -
+00647308.obj GAINED ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z 0041c780:binding 0041c780:self_leaf
+00647308.obj GAINED ??9_List_iterator_base@std@@QBE_NABU01@@Z 0041c7c0:binding 0041c7c0:self_leaf
+00647308.obj GAINED ??E?$_List_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ -
+00647308.obj GAINED ?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ 00647308:binding
+00647308.obj GAINED ?_M_incr@_List_iterator_base@std@@QAEXXZ 0041c7a0:binding 0041c7a0:self_leaf
+00647308.obj GAINED ?begin@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ -
+00647308.obj GAINED ?end@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ -
+00647308.obj GAINED ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ 0042b677:binding

@@ -6228,7 +6228,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8222	land1011bz	00655376	??1?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	no_binding	
 8223	land1011bz	0065537b	??1?$CCountedPointer@VCQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	no_binding	
 8224	land1011bz	00655380	??1?$CCountedPointer@VCQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	no_binding	
-8230	land1011cc	00647308	?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ	partial	?GetElementCount@CDrawQuestInfo_Retail@@QAEJXZ
+8230	land1011cc	00647308	?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ	closed	
 8231	land1011cc	006463f0	?OracleSymbolPopFront@CDrawQuestInfo@NPlayerGui@@QAEXXZ	closed	
 8232	land1011cc	004c84b0	?SaveBinary@CThing@@QAEXAAVCDataOutputStream@@@Z	closed	
 8233	land1011cc	00995eb0	?Write@CDataOutputStream@@QAEXABVCMemoryDataOutputStream@@@Z	closed	
@@ -10600,9 +10600,9 @@ line	tag	address	correct_symbol	status	other_spellings
 13440	nf318	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_obj@@3PAUCObj@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8
 13441	nf320	00463bdb	?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	no_binding	
 13442	nf321	006e7270	?EndFadeScreen@CGameScriptInterface@@IAEXXZ	partial	?CGameScriptInterface_DoFade@@YIXPAVCGameScriptInterface@@@Z || ?Run@T@@QAEXXZ
-13443	nf321	009cbb80	?GetAlignment@CBankFile@@QBEKXZ	partial	?GetAlignment@CBankFileAsync@@QBEKXZ || DrawGetEnvironment
+13443	nf321	009cbb80	?GetAlignment@CBankFile@@QBEKXZ	partial	?GetAlignment@CBankFileAsync@@QBEKXZ
 13444	nf321	004fede0	?UnloadLevel@CWorldMap@@IAEXJ@Z	closed	
-13445	nf321	00b2fbf0	?SetGameCamera@CEngineCamera@@QAEXPBVCCamera@@@Z	partial	?M@C_00b2fbf0@@QAEXK@Z
+13445	nf321	00b2fbf0	?SetGameCamera@CEngineCamera@@QAEXPBVCCamera@@@Z	closed	
 13446	nf321	006e71f0	?Rest@CGameScriptInterface@@IBEXM@Z	partial	?SetQuestProgress@CGameScriptInterface_Methods@@QAEXM@Z || ?applyFloat@CGameScriptInterface_Methods@@QAEXM@Z
 13447	nf323	0062d7d0	??_GCCreatureAction_StartSneaking@@UAEPAXI@Z	partial	??_ECCreatureAction_StartSneaking@@UAEPAXI@Z
 13448	nf323	0062d870	??_GCCreatureAction_StopSneaking@@UAEPAXI@Z	partial	??_ECCreatureAction_StopSneaking@@UAEPAXI@Z

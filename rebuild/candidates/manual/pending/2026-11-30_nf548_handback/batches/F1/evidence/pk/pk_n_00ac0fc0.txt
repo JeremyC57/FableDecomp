@@ -1,0 +1,3 @@
+# leaf ?CreateNewInstance@C3DMeshFileMaterialChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ  source_a=yes  
+EQ        EQ                 00ac0ab0 b,c,o    pickany     45 leaf=n reach=n ??0C3DMeshFileMaterialChunk@@QAE@XZ
+EQ        EQ                 00ac1e90 c,o      pickany     40 leaf=n reach=n ??_GC3DMeshFileMaterialChunk@@UAEPAXI@Z

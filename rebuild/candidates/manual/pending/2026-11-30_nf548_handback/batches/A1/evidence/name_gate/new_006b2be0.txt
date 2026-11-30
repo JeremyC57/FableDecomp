@@ -1,0 +1,3 @@
+006b2be0 _global::GetMember_float0x1c0_006b2be0 MATCH
+OK   006b2be0 self   agree_pdb        ?GetSnowStrength@CEnvironment@@QBEMXZ
+NAME_GATE PASS

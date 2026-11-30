@@ -1,0 +1,9 @@
+006b2be0	CEnvironment	GetSnowStrength
+006b2bf0	CEnvironment	GetMistStrength
+004349f0	CDisplayEngine	GetLetterBoxRatio
+004349d0	CDisplayEngine	EndLetterBoxMode
+0088b6e0	CAIBrain	EnableCreatureAutoPlacing
+009e9c60	CDateAndTime	IsValid
+00b2fbf0	CEngineCamera	SetGameCamera
+009cbb80	CBankFile	GetAlignment
+00647308	NPlayerGui::CDrawQuestInfo	OracleSymbolSize

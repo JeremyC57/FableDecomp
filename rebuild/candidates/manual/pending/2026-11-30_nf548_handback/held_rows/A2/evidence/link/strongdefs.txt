@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?UseIsScreenFullyFadedOut@?A0xb67f4ae5@@YA_NABVCDisplayEngine@@@Z

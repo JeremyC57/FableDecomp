@@ -1,0 +1,2 @@
+# leaf ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        strong       9 leaf=n reach=n ?UseIsScreenFullyFadedOut@?A0xb67f4ae5@@YA_NABVCDisplayEngine@@@Z

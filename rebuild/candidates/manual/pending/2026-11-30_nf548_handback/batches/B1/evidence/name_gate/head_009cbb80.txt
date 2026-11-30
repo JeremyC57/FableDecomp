@@ -1,0 +1,3 @@
+009cbb80 _global::GetMember_dword0x98_009cbb80 MATCH
+FAIL 009cbb80 self   split_fixable    ?DrawGetEnvironment@@YIHPBE@Z   [landed: ?GetAlignment@CBankFile@@QBEKXZ,?GetAlignment@CBankFileAsync@@QBEKXZ]
+NAME_GATE FAIL (1)

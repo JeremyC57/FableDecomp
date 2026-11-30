@@ -1,0 +1,3 @@
+004349d0 CDisplayEngine::EndLetterBox MATCH
+OK   004349d0 self   split_fixable    ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ   [landed: ?EndLetterBox@CDisplayEngine@@QAEXXZ]
+NAME_GATE PASS

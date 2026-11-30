@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given	current_line
+006b2be0	?GetSnowStrength@CEnvironment@@QBEMXZ	MATCH	?GetSnowStrength@CEnvironment@@QBEMXZ	-
+006b2bf0	?GetMistStrength@CEnvironment@@QBEMXZ	MATCH	?GetMistStrength@CEnvironment@@QBEMXZ	-
+004349f0	?GetLetterBoxRatio@CDisplayEngine@@QBEMXZ	MATCH	?GetLetterBoxRatio@CDisplayEngine@@QBEMXZ	-
+004349d0	?EndLetterBoxMode@CDisplayEngine@@QAEXXZ	MATCH	?EndLetterBoxMode@CDisplayEngine@@QAEXXZ	004349d0 | ?Deactivate@T@@QAEXXZ | MATCH | EndLetterBox
+0088b6e0	?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ	MATCH	?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ	-
+009e9c60	?IsValid@CDateAndTime@@QBE_NXZ	MATCH	?IsValid@CDateAndTime@@QBE_NXZ	009e9c60 | ?IsSet@T@@QAE_NXZ | MATCH | HasPhysicsMesh

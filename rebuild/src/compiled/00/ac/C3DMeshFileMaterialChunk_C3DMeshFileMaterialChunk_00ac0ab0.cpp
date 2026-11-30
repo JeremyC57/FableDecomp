@@ -10,6 +10,9 @@
 // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
 // with the PDB member names and says so here instead of including the disagreeing header.
 // Leaf: ??0C3DMeshFileMaterialChunk@@QAE@XZ
+// Slot respell (NF548, 2026-11-30; F544-13, R522-7 qualifier respell): the row-local GetChunkInfo (base slot 2 and the C3DMeshFileMaterialChunk
+//   override) returns `const CCharString`, as engine/CChunkedFileChunk.h and engine/C3DMeshFileMaterialChunk.h declare it, so the emitted vftable's slot 2
+//   names the Ego_r.pdb / FableWin.pdb ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ the definer row defines (was ?AV). Nothing else changes.
 class CCharString { public:
     CCharString();                                      // 0x0099E4B0 default
     CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
@@ -38,7 +41,7 @@ class CDataOutputStream { public:
 class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
     virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
     virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
+    virtual const CCharString GetChunkInfo() const;                    // slot 2
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -73,7 +76,7 @@ class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk { public:
     C3DMeshFileMaterialChunk();
     void Reset();                    // 0x00AC0250 -- fills the colour/shininess defaults
     CCharString GetName() const { return Name; }
-    CCharString GetChunkInfo() const;
+    const CCharString GetChunkInfo() const;
 };
 
 C3DMeshFileMaterialChunk::C3DMeshFileMaterialChunk()

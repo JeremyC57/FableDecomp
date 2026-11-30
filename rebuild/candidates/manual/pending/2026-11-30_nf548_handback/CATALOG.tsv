@@ -1,0 +1,10 @@
+address	catalog_name	module	note
+006b2be0	CEnvironment::GetSnowStrength	CEnvironment	was _global::GetMember_float0x1c0_006b2be0; the PDB name the row now defines (self), which the table binds to this address from a landed caller
+006b2bf0	CEnvironment::GetMistStrength	CEnvironment	was _global::GetMember_float0x1c8_006b2bf0; the PDB name the row now defines (self), which the table binds to this address from a landed caller
+004349f0	CDisplayEngine::GetLetterBoxRatio	CDisplayEngine	was _global::GetMember_float0x8c_004349f0; the PDB name the row now defines (self), which the table binds to this address from a landed caller
+004349d0	CDisplayEngine::EndLetterBoxMode	CDisplayEngine	was CDisplayEngine::EndLetterBox; the PDB name the row now defines (self), which the table binds to this address from a landed caller
+0088b6e0	CAIBrain::EnableCreatureAutoPlacing	CAIBrain	was _global::SetMemberConst_0088b6e0; the PDB name the row now defines (self), which the table binds to this address from a landed caller
+009e9c60	CDateAndTime::IsValid	CDateAndTime	was C3DMeshInfo::HasPhysicsMesh; the PDB name the row now defines (self), which the table binds to this address from a landed caller
+00b2fbf0	CEngineCamera::SetGameCamera	CEngineCamera	was _global::SetMember_dword0xc_00b2fbf0; the PDB name the row now defines (self), which the table binds to this address from a landed caller
+009cbb80	CBankFile::GetAlignment	CBankFile	was _global::GetMember_dword0x98_009cbb80; the PDB name the row now defines (self), which the table binds to this address from a landed caller
+00647308	NPlayerGui::CDrawQuestInfo::OracleSymbolSize	NPlayerGui::CDrawQuestInfo	was GetElementByIndex (_global); the Ego_r.pdb name the row now defines (self), which the table binds to this address from the landed caller 0x007E6750; module as the landed sibling 0x0064A3A1

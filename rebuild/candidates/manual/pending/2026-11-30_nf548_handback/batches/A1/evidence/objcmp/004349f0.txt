@@ -1,0 +1,4 @@
+graded False ?Get@T@@QAEMXZ -> ?GetLetterBoxRatio@CDisplayEngine@@QBEMXZ
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ?Get@T@@QAEMXZ strong/code -> -
+DEF ?GetLetterBoxRatio@CDisplayEngine@@QBEMXZ - -> strong/code

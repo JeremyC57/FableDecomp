@@ -1,0 +1,6 @@
+00aa9ad0 drectve EQUAL
+00aaaa10 drectve EQUAL
+00aaaa60 drectve EQUAL
+00abfbf0 drectve EQUAL
+00ac0ab0 drectve EQUAL
+00ac0fc0 drectve EQUAL

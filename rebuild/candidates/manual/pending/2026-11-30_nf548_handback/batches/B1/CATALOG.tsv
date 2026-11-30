@@ -1,0 +1,3 @@
+address	catalog_name	module	note
+00b2fbf0	CEngineCamera::SetGameCamera	CEngineCamera	was _global::SetMember_dword0xc_00b2fbf0; the PDB name the row now defines (self), which the table binds to this address from a landed caller
+009cbb80	CBankFile::GetAlignment	CBankFile	was _global::GetMember_dword0x98_009cbb80; the PDB name the row now defines (self), which the table binds to this address from a landed caller

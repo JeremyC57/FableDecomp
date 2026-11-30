@@ -9,6 +9,10 @@
 // CChunkedFileSuperChunk base is 0x34 bytes; in retail TLC it is 0x2c (every derived member sits 8 bytes
 // lower, and the vtable slots are the same).  The bytes decide, so this file models the retail layout
 // with the PDB member names and says so here instead of including the disagreeing header.
+// Leaf: ?CreateNewInstance@C3DMeshFileConvexVolumeChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ
+// Slot respell (NF548, 2026-11-30; F544-13, R522-7 qualifier respell): the row-local GetChunkInfo (base slot 2 and the C3DMeshFileConvexVolumeChunk
+//   override) returns `const CCharString`, as engine/CChunkedFileChunk.h and engine/C3DMeshFileConvexVolumeChunk.h declare it, so the emitted vftable's slot 2
+//   names the Ego_r.pdb / FableWin.pdb ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ the definer row defines (was ?AV). Nothing else changes.
 class CCharString { public:
     CCharString();                                      // 0x0099E4B0 default
     CCharString(const char* text, long length);         // 0x0099EBF0 (-1 = strlen)
@@ -37,7 +41,7 @@ class CDataOutputStream { public:
 class CChunkedFileSuperChunk { public:      // RTTI direct base of the mesh/anim chunks (was the invented CChunkedFileSuperChunk)
     virtual ~CChunkedFileSuperChunk();                                 // slot 0 (scalar deleting dtor)
     virtual void v1();
-    virtual CCharString GetChunkInfo() const;                    // slot 2
+    virtual const CCharString GetChunkInfo() const;                    // slot 2
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -65,7 +69,7 @@ class C3DMeshFileConvexVolumeChunk : public CChunkedFileSuperChunk { public:
     CCharString        Name;     // +0x2c
     CArray<C3DVector4> Planes;   // +0x30 .. +0x3b   sizeof == 0x3c
     C3DMeshFileConvexVolumeChunk() : CChunkedFileSuperChunk("HCVL") {}
-    CCharString GetChunkInfo() const;
+    const CCharString GetChunkInfo() const;
 };
 
 struct C3DMeshFileConvexVolumeChunkFactory : CChunkedFileChunkFactory {

@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+00647308	?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ	MATCH	?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ	00647308 | ?GetElementCount@CDrawQuestInfo_Retail@@QAEJXZ | MATCH | GetElementByIndex

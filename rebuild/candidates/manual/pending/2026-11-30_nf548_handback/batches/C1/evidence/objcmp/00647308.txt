@@ -1,0 +1,18 @@
+graded False ??9iterator@?$CRetailList@PAUCQuestInfoElement@@@@QBE_NABU01@@Z -> ?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ
+leaf_raw_equal False leaf_masked_equal False 18 17
+DEF ??0?$_List_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0iterator@?$CRetailList@PAUCQuestInfoElement@@@@QAE@PAUnode@1@@Z pickany/code -> -
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??9iterator@?$CRetailList@PAUCQuestInfoElement@@@@QBE_NABU01@@Z pickany/code -> -
+DEF ??E?$_List_iterator@JU?$_Const_traits@J@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??Eiterator@?$CRetailList@PAUCQuestInfoElement@@@@QAEAAU01@XZ pickany/code -> -
+DEF ?GetElementCount@CDrawQuestInfo_Retail@@QAEJXZ strong/code -> -
+DEF ?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ - -> strong/code
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?begin@?$CRetailList@PAUCQuestInfoElement@@@@QAE?AUiterator@1@XZ pickany/code -> -
+DEF ?begin@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ - -> pickany/code
+DEF ?end@?$CRetailList@PAUCQuestInfoElement@@@@QAE?AUiterator@1@XZ pickany/code -> -
+DEF ?end@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ - -> pickany/code
+DEF ?size@?$list@JV?$allocator@J@std@@@std@@QBEIXZ - -> pickany/code
+NOTE (NF548): objcmp reads the HEAD object at the NEW leaf, which HEAD's multi-function object (CRetailList template members) does not define, so its leaf_raw_equal line compares the wrong HEAD function. The leaf at each object's own leaf: leafeq_00647308.txt (17 / 17 raw-equal); vland new MATCH PASS.

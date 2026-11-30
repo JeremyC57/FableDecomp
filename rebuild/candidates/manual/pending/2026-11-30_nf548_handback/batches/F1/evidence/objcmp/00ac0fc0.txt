@@ -1,0 +1,4 @@
+graded True ?CreateNewInstance@C3DMeshFileMaterialChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ
+leaf_raw_equal True leaf_masked_equal True 84 84
+UND ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ head -
+UND ?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?BVCCharString@@XZ - new

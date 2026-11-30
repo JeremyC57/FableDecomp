@@ -1,0 +1,14 @@
+00ac0ab0 C3DMeshFileMaterialChunk::C3DMeshFileMaterialChunk RELOCATION_MATCH
+OK   0099e4b0 +1e    split_fixable    ??0CCharString@@QAE@XZ   [landed: ??0CCharString@N006d41f0@@QAE@XZ,?HelperReset@C3DAnimationBlendState@@QAEXXZ,?Init@SubInit@@QAEXXZ,?Release@SubB@@QAE_JXZ]
+OK   00aa8360 +9     agree_pdb        ??0CChunkedFileSuperChunk@@IAE@PBD@Z
+DEBT 00ac0250 +25    agree_unverified ?Reset@C3DMeshFileMaterialChunk@@QAEXXZ
+OK   00ac0ab0 self   agree_pdb        ??0C3DMeshFileMaterialChunk@@QAE@XZ
+OK   0129eee0 +12    agree_pdb        ??_7C3DMeshFileMaterialChunk@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CMatrix3x4: #include "engine/CMatrix3x4.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CChunkedFileSuperChunk: #include "engine/CChunkedFileSuperChunk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DMeshFileMaterialChunk: #include "engine/C3DMeshFileMaterialChunk.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CChunkedFileChunkFactory: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

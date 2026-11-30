@@ -1,0 +1,3 @@
+00647308 GetElementByIndex MATCH
+OK   00647308 self   agree_pdb        ?OracleSymbolSize@CDrawQuestInfo@NPlayerGui@@QAEJXZ
+NAME_GATE PASS

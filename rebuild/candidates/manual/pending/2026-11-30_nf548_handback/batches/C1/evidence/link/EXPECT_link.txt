@@ -1,0 +1,3 @@
+census definers in the link: 007e6750 
+planted control: new set + a byte copy of 00647308's new object; expected added duplicates = its strong definitions: 1 line(s) in strongdefs.txt (stated before the control link)
+rerun 2 (advisor): + the landed rows whose selfs C1 gains pick-any (0041c780 / 0041c7a0 / 0041c7c0) and the size binding's row 0042b677; census definers now: 0041c780 0041c7a0 0041c7c0 0042b677 007e6750 ; planted control = new set + the byte copy of 00647308's new object; expected added duplicates = 1 (its strong self), stated before the control link

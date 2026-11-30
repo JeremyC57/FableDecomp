@@ -1,0 +1,13 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+006b2be0	C006b2be0	f	448	CEnvironment	SnowStrength	448	SAME_OFFSET
+006b2bf0	C006b2bf0	f	456	CEnvironment	MistStrength	456	SAME_OFFSET
+004349f0	T	field	140	CDisplayEngine	Ratio	140	SAME_OFFSET
+004349d0	T	active	112	CDisplayEngine	Active	112	SAME_OFFSET
+004349d0b	T	shown	124	CDisplayEngine	Closing	124	SAME_OFFSET
+004349d0c	T	pending	125	CDisplayEngine	Opening	125	SAME_OFFSET
+0088b6e0	C0088b6e0	f	143	CAIBrain	InitialisedCreaturePosition	143	SAME_OFFSET
+009e9c60	T	ptr	4	CDateAndTime	Month	4	SAME_OFFSET
+004a9210	CDisplayEngine	fadeActive	188	CDisplayEngine	Active	188	SAME_OFFSET
+004a9210b	CDisplayEngine	flagC8	200	CDisplayEngine	Closing	200	SAME_OFFSET
+004a9210c	CDisplayEngine	flagC9	201	CDisplayEngine	Opening	201	SAME_OFFSET
+00b2fbf0	C_00b2fbf0	f	12	CEngineCamera	GameCamera	12	SAME_OFFSET

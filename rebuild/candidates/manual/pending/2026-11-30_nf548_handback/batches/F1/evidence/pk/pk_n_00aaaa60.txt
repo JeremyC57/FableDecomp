@@ -1,0 +1,21 @@
+# leaf ?CreateNewInstance@C3DMeshFileConvexVolumeChunkFactory@@QAEPAVCChunkedFileSuperChunk@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__false_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$allocator@UC3DVector4@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$allocator@UC3DVector4@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$_STLP_alloc_proxy@PAUC3DVector4@@U1@V?$allocator@UC3DVector4@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@UC3DVector4@@@std@@QAEXPAUC3DVector4@@I@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??0?$allocator@UC3DVector4@@@std@@QAE@ABV01@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@UC3DVector4@@@std@@YAXPAUC3DVector4@@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$_Vector_base@UC3DVector4@@V?$allocator@UC3DVector4@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_STLP_alloc_proxy@PAUC3DVector4@@U1@V?$allocator@UC3DVector4@@@std@@@std@@QAE@ABV?$allocator@UC3DVector4@@@1@PAUC3DVector4@@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy_aux@PAUC3DVector4@@@std@@YAXPAUC3DVector4@@0ABU__false_type@0@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$_Vector_base@UC3DVector4@@V?$allocator@UC3DVector4@@@std@@@std@@QAE@ABV?$allocator@UC3DVector4@@@1@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy@PAUC3DVector4@@U1@@std@@YAXPAUC3DVector4@@00@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$vector@UC3DVector4@@V?$allocator@UC3DVector4@@@std@@@std@@QAE@ABV?$allocator@UC3DVector4@@@1@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@PAUC3DVector4@@@std@@YAXPAUC3DVector4@@0@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$vector@UC3DVector4@@V?$allocator@UC3DVector4@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$CArray@UC3DVector4@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CArray@UC3DVector4@@@@QAE@XZ
+EQ        EQ                 00aaaa10 b,c,o    pickany     42 leaf=n reach=n ??0C3DMeshFileConvexVolumeChunk@@QAE@XZ
+EQ        EQ                 00aab6e0 c,o      pickany     30 leaf=n reach=n ??_GC3DMeshFileConvexVolumeChunk@@UAEPAXI@Z
+EQ        EQ                 00a9d3f0 a2,c,o   pickany     35 leaf=n reach=n ??1C3DMeshFileConvexVolumeChunk@@UAE@XZ

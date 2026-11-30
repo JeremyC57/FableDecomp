@@ -1,0 +1,10 @@
+00aa9ad0	D	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ
+00aaaa10	U	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ
+00aaaa60	U	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ
+00aab6e0	U	?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ
+00abfbf0	D	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ
+00abfbf0	D	?GetName@C3DMeshFileMaterialChunk@@QBE?AVCCharString@@XZ
+00ac0ab0	U	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ
+00ac0fc0	U	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ
+00ac1e90	U	?GetChunkInfo@C3DMeshFileMaterialChunk@@UBE?AVCCharString@@XZ
+00ac53f0	D	?GetName@C3DMeshFileMaterialChunk@@QBE?BVCCharString@@XZ

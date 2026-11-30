@@ -1,0 +1,4 @@
+graded False ?M@C0088b6e0@@QAEXXZ -> ?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 8 8
+DEF ?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ - -> strong/code
+DEF ?M@C0088b6e0@@QAEXXZ strong/code -> -

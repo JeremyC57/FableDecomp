@@ -1459,7 +1459,7 @@ address	name	length	bytes
 009a4ec0	GFGetSystemManager	6	b818a63c01c3
 009fd0b0	CGraphicDataBank::GetDataFormatVersion	6	b87a000000c3
 00a23ac0	CMeshDataBank::GetDataFormatVersion	6	b8cd000000c3
-009cbb80	_global::GetMember_dword0x98_009cbb80	7	8b8198000000c3
+009cbb80	CBankFile::GetAlignment	7	8b8198000000c3
 00a0d3b0	CProcessedInput::GetPriority	7	8b81ac000000c3
 00a44600	CASuspendableProcess::SuspendableProcess	1	c3
 00ab7940	CJoystickDX::ClearAllRumbles	1	c3
@@ -9470,7 +9470,7 @@ address	name	length	bytes
 00a5d4d0	_global::SetMember_dword0x14_00a5d4d0	10	8b442404894114c20400
 00a5d4e0	_global::SetMember_dword0x34_00a5d4e0	10	8b442404894134c20400
 00ab9f70	_global::SetMember_dword0x2c_00ab9f70	10	8b44240489412cc20400
-00b2fbf0	_global::SetMember_dword0xc_00b2fbf0	10	8b44240489410cc20400
+00b2fbf0	CEngineCamera::SetGameCamera	10	8b44240489410cc20400
 00b2fc00	CEngineCamera::SetGameWindow	10	8b442404894110c20400
 00b5bd00	CEngineScreenEffectRadialBlurRenderer::OnReleaseDefaultPoolResources	8	c7411cffffffffc3
 00b5ec60	CEngineScreenEffectGlowRenderer::OnReleaseDefaultPoolResources	8	c74130ffffffffc3
@@ -9674,7 +9674,7 @@ address	name	length	bytes
 00787c07	CTCTrapBase::ManualActivate	5	c6415801c3
 007e2780	_global::SetMemberConst_007e2780	5	c6411401c3
 007f7700	CTCActivationReceptorBase::Deactivate	5	c6410c00c3
-0088b6e0	_global::SetMemberConst_0088b6e0	8	c6818f00000000c3
+0088b6e0	CAIBrain::EnableCreatureAutoPlacing	8	c6818f00000000c3
 008b0650	_global::SetMemberConst_008b0650	5	c6412401c3
 008fcf40	CAIStateGroupBase::Terminate	5	c6411001c3
 008fcf50	_global::SetMemberConst_008fcf50	5	c6411000c3
@@ -9693,8 +9693,8 @@ address	name	length	bytes
 004fac70	CFourierAnalysis::CFourierAnalysis	5	8bc1c20400
 0063ec80	CPlane::CPlane	3	8bc1c3
 006b2bd0	CEnvironment::GetRainStrength	7	d981c4010000c3
-006b2be0	_global::GetMember_float0x1c0_006b2be0	7	d981c0010000c3
-006b2bf0	_global::GetMember_float0x1c8_006b2bf0	7	d981c8010000c3
+006b2be0	CEnvironment::GetSnowStrength	7	d981c0010000c3
+006b2bf0	CEnvironment::GetMistStrength	7	d981c8010000c3
 006b7320	CEnvironment::PeekWindSpeed	7	d981100c0000c3
 006f8aa0	Func_IdentityReturnArg	3	8bc1c3
 00744440	_global::GetMember_float0x3c_00744440	4	d9413cc3
@@ -10617,7 +10617,7 @@ address	name	length	bytes
 00434110	CEngineVideoOptionsDef::GetSizeofClass	6	b878000000c3
 00434280	CConfigOptionsDefaultsDef::GetSizeofClass	6	b874000000c3
 004349e0	_global::GetMember_byte0xec_004349e0	7	8a81ec000000c3
-004349f0	_global::GetMember_float0x8c_004349f0	7	d9818c000000c3
+004349f0	CDisplayEngine::GetLetterBoxRatio	7	d9818c000000c3
 00437cd0	CPlayerGui::GetPHeroInfoScreensManager	7	8b812c030000c3
 004303c0	CParentDefClassBase::SetInstantiationName	10	8b442404894125c20400
 004303e0	CParentDefClassBase::GetPSubDefInfoMap	4	8d4129c3
@@ -10943,7 +10943,7 @@ address	name	length	bytes
 0043211d	std::vector<std::pair<unsigned long,CDefClassBase::CSubDefInfo>,std::allocator<std::pair<unsigned long,CDefClassBase::CSubDefInfo>>>::_M_clear	14	8b0185c0740750e8ebc87c0059c3
 004379f0	CPlayerGui::HideScreenshotMessage	14	8b8148020000c7402cffffffffc3
 0041c820	CPixelFormat::IsEquivalent	16	8b018b4c24042b01f7d81bc040c20400
-004349d0	CDisplayEngine::EndLetterBox	16	8a417084c07408c6417d00c6417c01c3
+004349d0	CDisplayEngine::EndLetterBoxMode	16	8a417084c07408c6417d00c6417c01c3
 00429a79	CSmallVector<CANavQuadTreeNode_const*,8>::operator[]	12	8b018b4c24048d0488c20400
 004336b0	CStartupDefinitionManager::Set	12	51b960873b01e87f060000c3
 00437470	CUserProfileManager::GetGamma	18	8a410c84c07407d981dc000000c3d9411cc3
@@ -13936,7 +13936,7 @@ address	name	length	bytes
 008fcf30	CThingFilter_IsValid::operator()	5	8b01ff6030
 009d69a0	CCountedPointer<CBankFileAsyncEntry>::CCountedPointer	25	8bc18b4c24048b1189108b510485d28950047402ff02c20400
 009e9ab0	CDateAndTime::CDateAndTime	25	8bc133c9890889480489480889480c894810894814894818c3
-009e9c60	C3DMeshInfo::HasPhysicsMesh	11	8b510433c085d20f95c0c3
+009e9c60	CDateAndTime::IsValid	11	8b510433c085d20f95c0c3
 009f76b0	$E2	11	558bec51894dfc8be55dc3
 009f76e0	$E2	11	558bec51894dfc8be55dc3
 009f7740	$E2	11	558bec51894dfc8be55dc3
@@ -18255,7 +18255,7 @@ address	name	length	bytes
 0049e200	GetChecksum	17	8b4950e8280308008b0dbc893b0103c1c3
 005bc649	NInventory::CTCInventoryBase::ProcessInventoryInputRight	17	83791c00750a8b016a01ff90b8000000c3
 005bc65c	NInventory::CTCInventoryBase::ProcessButtonAReleased	17	83791c00750a8b016a01ff90b8000000c3
-00647308	GetElementByIndex	17	8b51408b0a33c0eb038b09403bca75f9c3
+00647308	NPlayerGui::CDrawQuestInfo::OracleSymbolSize	17	8b51408b0a33c0eb038b09403bca75f9c3
 008b06e0	CCombatSequenceGeneric::GetFramesToPredictTargetPosition	17	db05505537018b4128d84860e97fe33400
 00c0e950	CScriptHost::FindGroup	17	8b417483c1748d54240452ff5044c20400
 00c1aea0	PKCStaticQueue<SFileRequest>::~PKCStaticQueue	17	8b410850c701c82f2b01e80d3bfeff59c3

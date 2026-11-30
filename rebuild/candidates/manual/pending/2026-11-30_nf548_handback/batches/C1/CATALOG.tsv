@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00647308	NPlayerGui::CDrawQuestInfo::OracleSymbolSize	NPlayerGui::CDrawQuestInfo	was GetElementByIndex (_global); the Ego_r.pdb name the row now defines (self), which the table binds to this address from the landed caller 0x007E6750; module as the landed sibling 0x0064A3A1

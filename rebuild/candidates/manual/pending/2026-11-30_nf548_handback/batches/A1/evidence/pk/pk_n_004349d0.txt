@@ -1,0 +1,2 @@
+# leaf ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?IsLetterBoxMode@CDisplayEngine@@QBE_NXZ

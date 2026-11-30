@@ -1,0 +1,4 @@
+0088b6e0 _global::SetMemberConst_0088b6e0 MATCH
+FAIL 0088b6e0 self   split_fixable    ?M@C0088b6e0@@QAEXXZ   [landed: ?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ]
+FAIL LOCAL_CLASS C0088b6e0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

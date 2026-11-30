@@ -1,0 +1,3 @@
+includer	includes_row	grade	test	verdict	symbol
+00aab6e0	00aaaa10	RELOCATION_MATCH	PASS	OK	??_GC3DMeshFileConvexVolumeChunk@@UAEPAXI@Z
+00ac1e90	00ac0ab0	RELOCATION_MATCH	PASS	OK	??_GC3DMeshFileMaterialChunk@@UAEPAXI@Z

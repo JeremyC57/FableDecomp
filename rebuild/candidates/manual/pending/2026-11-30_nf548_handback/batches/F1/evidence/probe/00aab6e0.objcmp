@@ -1,0 +1,4 @@
+graded True ??_GC3DMeshFileConvexVolumeChunk@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+UND ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?AVCCharString@@XZ head -
+UND ?GetChunkInfo@C3DMeshFileConvexVolumeChunk@@UBE?BVCCharString@@XZ - new

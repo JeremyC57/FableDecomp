@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009cbb80   MATCH            PASS   GetMember_dword0x98_009cbb80
+00b2fbf0   MATCH            PASS   SetMember_dword0xc_00b2fbf0
+
+WINS: 2
+  009cbb80 MATCH _global::?GetAlignment@CBankFile@@QBEKXZ
+  00b2fbf0 MATCH _global::?SetGameCamera@CEngineCamera@@QAEXPBVCCamera@@@Z

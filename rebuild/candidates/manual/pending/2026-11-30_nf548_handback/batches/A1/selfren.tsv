@@ -1,0 +1,6 @@
+006b2be0	?M@C006b2be0@@QAEMXZ	?GetSnowStrength@CEnvironment@@QBEMXZ
+006b2bf0	?M@C006b2bf0@@QAEMXZ	?GetMistStrength@CEnvironment@@QBEMXZ
+004349f0	?Get@T@@QAEMXZ	?GetLetterBoxRatio@CDisplayEngine@@QBEMXZ
+004349d0	?Deactivate@T@@QAEXXZ	?EndLetterBoxMode@CDisplayEngine@@QAEXXZ
+0088b6e0	?M@C0088b6e0@@QAEXXZ	?EnableCreatureAutoPlacing@CAIBrain@@QAEXXZ
+009e9c60	?IsSet@T@@QAE_NXZ	?IsValid@CDateAndTime@@QBE_NXZ

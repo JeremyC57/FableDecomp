@@ -1,0 +1,9 @@
+NF548 F1 layout (R484-1 / NF531-2), read from layout541's clang dumps (work/lay_F1):
+- 00aa9ad0 / 00abfbf0 FIELD_MOVED = the row-local truncated base (C3DMeshFileChunk {vptr, _base_body[0x28]}) replaced by the header's real
+  base chain CChunkedFileSuperChunk : CChunkedFileChunk : CBaseClassNonCopyable : CBaseClass (same 0x2c bytes); every member the body
+  reads sits at its HEAD offset: ConvexVolume Name +44 (HEAD 44), Planes +48 (CArray<CPlane> v the row's CArray<C3DVector4>, 12 bytes);
+  sizeof 60 = 60 (header asserts 0x3C). Material Name +76 (HEAD 76), sizeof 80 = 80 (header asserts 0x50). No row depends on sizeof.
+- 00aaaa60 / 00ac0fc0 SAME_FIELDS.
+- 00aaaa10 / 00ac0ab0 NO_DUMP (the dumper cannot name a class from a ??0 self); the edit there is the return type of one member
+  function declaration in each row-local class (no member, base or vfptr change), so the layout is unchanged by construction; the
+  objects are byte- and leaf-equal (objcmp: the slot-2 undefined symbol only).

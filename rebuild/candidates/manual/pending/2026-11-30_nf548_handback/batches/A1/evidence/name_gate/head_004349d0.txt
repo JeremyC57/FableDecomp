@@ -1,0 +1,4 @@
+004349d0 CDisplayEngine::EndLetterBox MATCH
+FAIL 004349d0 self   split_fixable    ?Deactivate@T@@QAEXXZ   [landed: ?EndLetterBox@CDisplayEngine@@QAEXXZ,?EndLetterBoxMode@CDisplayEngine@@QAEXXZ]
+FAIL LOCAL_CLASS T: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

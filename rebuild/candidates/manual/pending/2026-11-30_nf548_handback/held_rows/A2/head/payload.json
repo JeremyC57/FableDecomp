@@ -1,0 +1,15 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "004a9210",
+    "module": "CDisplayEngine",
+    "name": "IsScreenFullyFadedOut",
+    "source_cpp": "// Leaf: ?CDisplayEngine_IsScreenFullyFadedOut@@YIHPAVCDisplayEngine@@@Z\n\nclass CDisplayEngine { public:\n    char pad_bc[0xbc];\n    unsigned char fadeActive;   // +0xbc\n    char pad_c8[0xc8 - 0xbc - 1];\n    unsigned char flagC8;       // +0xc8\n    unsigned char flagC9;       // +0xc9\n};\n\nint __fastcall CDisplayEngine_IsScreenFullyFadedOut(CDisplayEngine *engine)\n{\n    if (engine->fadeActive) {\n        if (!engine->flagC9) {\n            if (!engine->flagC8) {\n                return 1;\n            }\n        }\n    }\n    return 0;\n}",
+    "test_cpp": "\n#include <stdio.h>\n\nclass CDisplayEngine { public:\n    char pad_bc[0xbc];\n    unsigned char fadeActive;   // +0xbc\n    char pad_c8[0xc8 - 0xbc - 1];\n    unsigned char flagC8;       // +0xc8\n    unsigned char flagC9;       // +0xc9\n};\n\nint __fastcall CDisplayEngine_IsScreenFullyFadedOut(CDisplayEngine *engine)\n{\n    if (engine->fadeActive) {\n        if (!engine->flagC9) {\n            if (!engine->flagC8) {\n                return 1;\n            }\n        }\n    }\n    return 0;\n}\n\nstatic int call_it(CDisplayEngine *obj)\n{\n    int r;\n    void *p = obj;\n    __asm {\n        mov ecx, p\n        call CDisplayEngine_IsScreenFullyFadedOut\n        mov r, eax\n    }\n    return r;\n}\n\nint main()\n{\n    CDisplayEngine o;\n\n    // all zero -> fadeActive false -> 0\n    o.fadeActive = 0; o.flagC8 = 0; o.flagC9 = 0;\n    if (call_it(&o) != 0) { printf(\"FAIL case1\\n\"); return 1; }\n\n    // fade active, both flags clear -> 1\n    o.fadeActive = 1; o.flagC8 = 0; o.flagC9 = 0;\n    if (call_it(&o) != 1) { printf(\"FAIL case2\\n\"); return 1; }\n\n    // fade active but flagC9 set -> 0\n    o.fadeActive = 1; o.flagC8 = 0; o.flagC9 = 1;\n    if (call_it(&o) != 0) { printf(\"FAIL case3\\n\"); return 1; }\n\n    // fade active but flagC8 set -> 0\n    o.fadeActive = 1; o.flagC8 = 1; o.flagC9 = 0;\n    if (call_it(&o) != 0) { printf(\"FAIL case4\\n\"); return 1; }\n\n    // fade active, both flags set -> 0\n    o.fadeActive = 1; o.flagC8 = 1; o.flagC9 = 1;\n    if (call_it(&o) != 0) { printf(\"FAIL case5\\n\"); return 1; }\n\n    // nonzero fadeActive value other than 1 -> 1\n    o.fadeActive = 0x42; o.flagC8 = 0; o.flagC9 = 0;\n    if (call_it(&o) != 1) { printf(\"FAIL case6\\n\"); return 1; }\n\n    printf(\"OK_0x004a9210\\n\");\n    return 0;\n}",
+    "pass_pattern": "OK_0x004a9210",
+    "leaf": "?CDisplayEngine_IsScreenFullyFadedOut@@YIHPAVCDisplayEngine@@@Z"
+   }
+  ]
+ }
+}
