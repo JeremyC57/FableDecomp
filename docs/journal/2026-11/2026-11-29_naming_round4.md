@@ -1032,3 +1032,9 @@ added-by-symbol count, not its line count, the test for an EQ pick-any copy besi
 0x009BA170 passes the elimination test (NF545-1) but goes to NF547 as a full-gate row. The first land_all run stopped at pre (orig/ files
 named by basename; the landing copy renamed them to `<addr>.cpp`). NF545 departure: a chain script started with a shell `&` (it ran alone).
 NF546 (30 rows) lands next; NF547 / NF548 started at 2026-11-30 and wait for "HEAD moved".
+
+**NF546 landed** (2026-11-30, NF546-1): 30 rows; agree_pdb 32,378 -> 32,408 (30 moves). 46 own-vftable slot pairs added under NF546-1;
+three of them target landed rows with no self_symbols line (0x008B8CB0 / 0x008CDD40 / 0x008F2FB0, DEBT: repair), checked against
+rtti-vtables-full, the PDB sets and the table. The re-witness derived 42 more pairs; all stay unapplied (13 base-vftable-only,
+29 ??_E or non-self spellings), listed in the pending copy. Held: 0x00868500 (F546-1), 0x0066A880 (F546-7); F546-2..6 / -8 are header
+or prelude work. Both halves remain unexhausted (NF545 16, NF546 30); NF547 / NF548 continue them.

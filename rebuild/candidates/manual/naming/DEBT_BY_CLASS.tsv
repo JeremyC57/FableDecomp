@@ -531,3 +531,6 @@ unrecorded relocation pairs (other spellings)	008430b0 0084b600 00865940	unrecor
 CTCPerceiveThing	0x00744950	link duplicate	NF545-2 / RHP29-1	pick-any GetTimeBasedVisibilityMultiplier EQ at 0x00744580 beside the strong definer; adds 0 by symbol (HEAD twin 0x007448F0 carries the same line); fix: a unit of 0x00744580 with its inlining rows
 CTCHeroRangedAttacks	0x00789B00 0x00789C90	row-local view	NF545	CHeroCombatDefCalls (and CRetailVector on 0x00789C90) stay row-local call-surface views of the def; name_gate LOCAL_CLASS FAILs 1 / 1 / 3 on 0x007899E0 / 0x00789B00 / 0x00789C90, a subset of HEAD 3 / 3 / 6
 (NF545 rows)	16 rows	self-contained HEAD tests	RHP30-2	the C1 / C3 tests copy the old _Methods / local models and include no row source; kept
+CCreatureAction (NF546 P1)	42 pairs	unapplied slot pairs	NF546-1 / RHP25-5	pending/2026-11-30_nf546_handback/batches/P1/DERIVED_UNAPPLIED_SLOT_PAIRS.tsv: 13 base-vftable-only pairs (left to the base witness), 29 ??_E or non-self spellings at rtti_identified targets
+(self_symbols)	0x008B8CB0 0x008CDD40 0x008F2FB0	missing self line	NF546-1	landed rows with a // Leaf: line but no rebuild/oracles/self_symbols.tsv line; add them (address, leaf, grade, leaf) in a repair commit
+CCreatureAction (NF546 P1)	24 rows	self-contained HEAD tests	RHP30-2	kept
