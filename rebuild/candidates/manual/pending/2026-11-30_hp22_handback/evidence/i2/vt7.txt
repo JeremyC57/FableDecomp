@@ -1,0 +1,9 @@
+head_00441cb0.obj ??_7CEnginePrimitiveHandle@@6B@
+new_00441cb0.obj ??_7CEnginePrimitiveHandle@@6B@
+new_00442da0.obj ??_7CEnginePrimitiveHandle@@6B@
+vt_plant.obj ??_7FableHp21Vt7Probe@@6B@
+vt_plant.obj ??_R0?AUFableHp21Vt7Probe@@@8
+vt_plant.obj ??_R1A@?0A@A@FableHp21Vt7Probe@@8
+vt_plant.obj ??_R2FableHp21Vt7Probe@@8
+vt_plant.obj ??_R3FableHp21Vt7Probe@@8
+vt_plant.obj ??_R4FableHp21Vt7Probe@@6B@

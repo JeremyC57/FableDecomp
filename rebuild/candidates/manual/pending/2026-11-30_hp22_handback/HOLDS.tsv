@@ -1,0 +1,3 @@
+address	item	reason	route	ruling
+0043b570	1-2	still held (RHP19-3): GuildSeal, Melee, MiniMap, AbilityButtons and QuestInfo still have one-line models; 2DText and QAI now read EQ in rows/i2/0043b570_qai.cpp	port the remaining drawers; Health ctor opt-in (HP21 HEADERS_WAITING) lands with the 0x0043B570 unit	RHP19-3 / RHP20-1
+008e5f00 008e5fb0	3	F514-5 identity settled (three sources) but not generated in HP22 (context)	new opt-in FABLE_RETAIL_CTCPHYSICSSTANDARD_FORCE_HELPERS + port of both rows (NOTES item 3 route)	F514-5

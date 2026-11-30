@@ -761,3 +761,12 @@ opt-ins; agree_pdb 31,903 -> 31,906.
 - **R495-2:** 0x008C74F0 (held: a NEQ GetTrollBattle copy) binds two vftable slots the table never recorded. Both are added as hand
   lines from rtti-vtables-full, so 0x006923A0 shows split until NF516 lands 0x008C74F0's letters.
 - **Re-witness:** 13 / 13, 0 missing pairs, control 19 / 19.
+
+**HP22 landed** (2026-11-30; `batches/2026-11-30_landing_hp22_{2dtext,qai}_dtor/`, rulings RHP22-1..4): 6 rows plus a new
+NPlayerGui_CDraw2DText.h; agree_pdb 31,953 -> 31,958.
+- **The CDraw2DText pair:** with its DeleteData and ClearPrimitivesIfNecessary rows (a four-self unit).
+- **The CDrawQuickAccessIcons pair:** on its existing header.
+- **R495-2 repair:** the ctor 0x0064DA8A's vftable binds slot 0 through a made-up `?v00`, so 0x00646567 shows split until the ctor is
+  ported.
+- **UNITS.tsv:** HP22's form named the run in the `unit` column; this was fixed in the lander copies.
+- **F514-5:** three sources settle which address gets which force-helper name. The port goes to HP23.

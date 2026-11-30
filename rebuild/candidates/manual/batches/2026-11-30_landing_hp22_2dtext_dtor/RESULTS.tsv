@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00443140	ACCEPT	??1CRecordWithVectorAndList@@QAE@XZ	??1CDraw2DText@NPlayerGui@@QAE@XZ	CDraw2DText destructor trio (??1, ??_G, DeleteData) on the new header; the slot-0 override 0x00646567 ported with it (r449d)
+00443bb0	ACCEPT	?VecDel@T@@QAEPAXI@Z	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z	CDraw2DText destructor trio (??1, ??_G, DeleteData) on the new header; the slot-0 override 0x00646567 ported with it (r449d)
+00444d70	ACCEPT	?CTCMapwho_OnDie@@YIXPAVCTCMapwho@@@Z	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	CDraw2DText destructor trio (??1, ??_G, DeleteData) on the new header; the slot-0 override 0x00646567 ported with it (r449d)
+00646567	ACCEPT	?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	CDraw2DText destructor trio (??1, ??_G, DeleteData) on the new header; the slot-0 override 0x00646567 ported with it (r449d)

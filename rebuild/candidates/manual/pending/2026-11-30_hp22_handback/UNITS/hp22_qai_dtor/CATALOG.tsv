@@ -1,0 +1,3 @@
+address	catalog_name	module	note
+00441cb0	NPlayerGui::CDrawQuickAccessIcons::~CDrawQuickAccessIcons	NPlayerGui::CDrawQuickAccessIcons	unit hp22_qai_dtor: was CPrimitiveHandleSet_00441cb0::~CPrimitiveHandleSet_00441cb0 / CPrimitiveHandleSet_00441cb0 (address-named stand-in); the source file keeps its name (RHP6-7)
+00442da0	NPlayerGui::CDrawQuickAccessIcons::`scalar deleting destructor'	NPlayerGui::CDrawQuickAccessIcons	unit hp22_qai_dtor: was _global::ScalarDeletingDtor_of_CEnginePrimitiveHandle_derived_00442da0 / _global (the 0x00442980 form)

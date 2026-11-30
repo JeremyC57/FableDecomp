@@ -1,0 +1,3 @@
+00443140	00443140	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	00440770	?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ	split_unknown	DIFF_AT_LANDED
+00443140	00443140	_free	00bfea14	-	closed	NO_SELF
+00443140	00443140	-	-	-	-	pairs_differ hard_new=0

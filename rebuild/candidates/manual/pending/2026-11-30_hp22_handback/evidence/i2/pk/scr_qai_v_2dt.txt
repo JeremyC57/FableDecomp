@@ -1,0 +1,12 @@
+??$_Destroy@PAVC2DCoordI@@@std@@YAXPAVC2DCoordI@@0@Z | - -> NOADDR NOADDR - - pickany 1 - n n
+??$_Destroy@VC2DCoordI@@@std@@YAXPAVC2DCoordI@@@Z | - -> NOADDR NOADDR - - pickany 1 - n n
+??$__destroy@PAVC2DCoordI@@V1@@std@@YAXPAVC2DCoordI@@00@Z | - -> NOADDR NOADDR - - pickany 1 - n n
+??$__destroy_aux@PAVC2DCoordI@@@std@@YAXPAVC2DCoordI@@0ABU__false_type@0@@Z | - -> NOADDR NOADDR - - pickany 1 - n n
+??1?$_STLP_alloc_proxy@PAVC2DCoordI@@V1@V?$allocator@VC2DCoordI@@@std@@@std@@QAE@XZ | - -> NOADDR NOADDR - - pickany 1 - n n
+??1?$_Vector_base@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAE@XZ | - -> NOADDR NOADDR - - pickany 14 - n n
+??1?$allocator@VC2DCoordI@@@std@@QAE@XZ | - -> NOADDR NOADDR - - pickany 1 - n n
+??1?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@QAE@XZ | - -> NOADDR NOADDR - - pickany 14 - n n
+??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ | NEQ NEQ 00441cb0 o pickany 51 296 n n -> EQ EQ 00441cb0 a2,o pickany 296 296 n y
+??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z | NEQ NEQ 00442da0 o pickany 71 30 n n -> EQ EQ 00442da0 o pickany 30 30 n n
+?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z | NEQ NEQ 00443890 a2,o pickany 63 23 n y -> EQ EQ 00443890 a2,o pickany 23 23 n y
+?deallocate@?$allocator@VC2DCoordI@@@std@@QAEXPAVC2DCoordI@@I@Z | - -> NOADDR NOADDR - - pickany 18 - n n

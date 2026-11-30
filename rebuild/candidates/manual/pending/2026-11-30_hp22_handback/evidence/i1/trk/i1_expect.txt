@@ -1,0 +1,8 @@
+HP22 item 1 tracker dry run, expected before the run:
+0x00443140 split_unknown -> agree_pdb (??1CDraw2DText; the @CTCMapwho_Cleanup@4 rival replaced by 0x00444D70's new binding, 0x00443BB0 adds a binder)
+0x00443BB0 standin -> agree_pdb (??_GCDraw2DText, FableWin only)
+0x00444D70 split_unknown -> split_fixable (self DeleteData<CDraw2DText>, two PDB sets; rival ?Destroy_00444d70@@YIXPAX@Z from Reset 0x00445120 stays)
+0x00646567 agree_unverified -> agree_pdb (?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ)
+0x00644627 split_fixable -> agree_pdb (SPLIT_CLOSED: the ?base_644627 rival gone; 0x00644D0E's line stays)
+0x00440770 split_unknown 3 -> 3 spellings (?helper_440770 and line 7494's one-argument clear replaced by the two-argument clear; the self keeps the one-argument spelling)
+0 NEW_SPLIT; agree_pdb 31,942 -> 31,946

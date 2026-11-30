@@ -1,0 +1,13 @@
+## set 0: 43 objects, duplicates 5 
+  DUP ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0.obj 0043b570.obj;
+  DUP ?Clear@CEnginePrimitiveHandle@@QAEXXZ 0041be70.obj 00439070.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z 00652fa4.obj 0064546f.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## set 1: 43 objects, duplicates 5 
+  DUP ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0.obj 0043b570.obj;
+  DUP ?Clear@CEnginePrimitiveHandle@@QAEXXZ 0041be70.obj 00439070.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z 00652fa4.obj 0064546f.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## added by set 1: 0

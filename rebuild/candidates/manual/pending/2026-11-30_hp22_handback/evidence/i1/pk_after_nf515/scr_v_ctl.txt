@@ -1,0 +1,8 @@
+??1?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ | - -> NOADDR NOADDR - - pickany 25 - n n
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCEnginePrimitive2DText@@@std@@U12@V?$allocator@U?$_List_node@VCEngineP | - -> NOADDR NOADDR - - pickany 1 - n n
+??1?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ | - -> NOADDR NOADDR - - pickany 1 - n n
+??1?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@XZ | - -> NOADDR NOADDR - - pickany 25 - n n
+??1CDraw2DText@NPlayerGui@@QAE@XZ | NEQ NEQ 00443140 o pickany 51 75 n n -> EQ EQ 00443140 a2,o pickany 75 75 n y
+??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z | NEQ NEQ 00443bb0 o pickany 71 30 n n -> EQ EQ 00443bb0 o pickany 30 30 n n
+?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z | NEQ NEQ 00444d70 a2,o pickany 63 23 n y -> EQ EQ 00444d70 a2,o pickany 23 23 n y
+?deallocate@?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAEXPAU?$_List_node@VCEnginePrimiti | - -> NOADDR NOADDR - - pickany 18 - n n

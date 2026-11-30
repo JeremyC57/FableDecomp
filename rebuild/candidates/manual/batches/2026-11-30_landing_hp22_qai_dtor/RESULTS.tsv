@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00441cb0	ACCEPT	??1CPrimitiveHandleSet_00441cb0@@QAE@XZ	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	CDrawQuickAccessIcons destructor pair on the existing header (real members, sizeof 0x94)
+00442da0	ACCEPT	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z	CDrawQuickAccessIcons destructor pair on the existing header (real members, sizeof 0x94)

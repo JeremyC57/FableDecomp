@@ -1,0 +1,5 @@
+## set 0: 22 objects, duplicates 1 
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 00439070.obj 0043b570.obj;
+## set 1: 22 objects, duplicates 1 
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 00439070.obj 0043b570.obj;
+## added by set 1: 0

@@ -1714,8 +1714,8 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?erase@CRetailDamageList@NPlayerGui@@QAE?AUiterator@12@U312@@Z	00655125	00644ce2
 ?UpdateCounter@CDrawQuestInfo@NPlayerGui@@QAEXJJJ@Z	00644e3c	00644efd
 ?detach_helper@@YIXPAUSub@@@Z	00655a2e	006463f0
-?base_644627@@YIXPAUCDraw2DText@@@Z	00644627	00646567
-?helper_440770@@YIXPAUSub28@@@Z	00440770	00646567
+?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00644627	00646567
+?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	00440770	00646567
 ?DisplayQuestInfo@CDrawQuestInfo@NPlayerGui@@QAEX_N@Z	00643f13	00647319
 ?erase@CRetailElementList@NPlayerGui@@QAE?AUiterator@12@U312@@Z	00655eea	00647319
 ?GetPItem@CBaseIntelligentPointer@NPlayerGui@@QAEPAXXZ	00a01b50	006473b9
@@ -6385,7 +6385,7 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ?g_vtable@@3PAPAXA	01230ba0	0042d9a0
 @ElemA_dtor@4	0099eae0	00443cf0
 @Sub28_clear@4	00442610	00443cf0
-@CTCMapwho_Cleanup@4	00443140	00444d70
+??1CDraw2DText@NPlayerGui@@QAE@XZ	00443140	00444d70
 ?Inner_Process@@YIXPAUCInner@@HPAD@Z	00450a58	004532e6
 ??0CAttitudeEnabledMap@@QAE@XZ	004534a6	00456f71
 ??0COpinionPersonalityTraits@@QAE@XZ	0044c26d	00456f71
@@ -7490,7 +7490,7 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ??$for_each@PAPAVCDrawBase@NPlayerGui@@V?$mem_fun_t@XVCDrawBase@NPlayerGui@@@std@@@std@@YI?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@0@PAPAVCDrawBase@NPlayerGui@@0V10@@Z	0043f310	004382c0
 ?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ	0064a32e	004383d0
 ?ClearGui@CPlayerGui@@QAEXXZ	00438230	00438400
-?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ	00440770	00443140
+?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	00440770	00443140
 ?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ	004407b0	00443190
 ??1CPodListB@@QAE@XZ	0043fd80	00443ca0
 ?LowerBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z	00447c80	00445bd0
@@ -15679,7 +15679,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CActionPerformExpression_Destruct@@YIXPAX@Z	0099a300	00905440
 ?CActionWaitForThingToFinishPerformingTasks_Destruct@@YIXPAX@Z	0099a300	00905470
 ?CActionFollowCreature_Destruct@@YIXPAX@Z	0099a300	009054a0
-?CLandscapeBackgroundPatch_dtor_00441cb0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00441cb0	00442da0
+??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	00441cb0	00442da0
 ?CLandscapeBackgroundPatch_dtor_00441ee0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00441ee0	00442f00
 ??1CPodList@N_0043fd80@@QAE@XZ	0043fd80	00443220
 ?RealDtor@CPlayerManager@@QAEXXZ	0044a140	0044c030
@@ -38777,3 +38777,5 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ??1CDrawPerceivers@NPlayerGui@@QAE@XZ	00441c20	00442d30
 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ	006923a0	008c74f0
 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ	00856240	008c74f0
+??1CDraw2DText@NPlayerGui@@QAE@XZ	00443140	00443bb0
+?v00@CDraw2DText@@UAEXXZ	00646567	0064da8a

@@ -1,0 +1,7 @@
+## set 0: 22 objects, duplicates 1 
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 00439070.obj 0043b570.obj;
+## set 1: 23 objects, duplicates 2 
+  DUP ??1CDraw2DText@NPlayerGui@@QAE@XZ t2d_plant.obj 0043b570.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 00439070.obj 0043b570.obj;
+## added by set 1: 1
+  NEWDUP ??1CDraw2DText@NPlayerGui@@QAE@XZ t2d_plant.obj 0043b570.obj;

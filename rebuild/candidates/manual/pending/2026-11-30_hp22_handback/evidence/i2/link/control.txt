@@ -1,0 +1,11 @@
+## set 0: 40 objects, duplicates 3 
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z 00652fa4.obj 0064546f.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## set 1: 41 objects, duplicates 4 
+  DUP ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ qai_plant.obj 0043b570.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z 00652fa4.obj 0064546f.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## added by set 1: 1
+  NEWDUP ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ qai_plant.obj 0043b570.obj;

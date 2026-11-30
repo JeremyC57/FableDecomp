@@ -1,0 +1,9 @@
+address	verdict	unit	self_old	self_new	note
+00443140	READY	hp22_2dtext_dtor	??1CRecordWithVectorAndList@@QAE@XZ	??1CDraw2DText@NPlayerGui@@QAE@XZ	CDraw2DText destructor trio (??1, ??_G, DeleteData) on the new header; the slot-0 override 0x00646567 ported with it (r449d)
+00443bb0	READY	hp22_2dtext_dtor	?VecDel@T@@QAEPAXI@Z	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z	CDraw2DText destructor trio (??1, ??_G, DeleteData) on the new header; the slot-0 override 0x00646567 ported with it (r449d)
+00444d70	READY	hp22_2dtext_dtor	?CTCMapwho_OnDie@@YIXPAVCTCMapwho@@@Z	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	CDraw2DText destructor trio (??1, ??_G, DeleteData) on the new header; the slot-0 override 0x00646567 ported with it (r449d)
+00646567	READY	hp22_2dtext_dtor	?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	CDraw2DText destructor trio (??1, ??_G, DeleteData) on the new header; the slot-0 override 0x00646567 ported with it (r449d)
+00441cb0	READY	hp22_qai_dtor	??1CPrimitiveHandleSet_00441cb0@@QAE@XZ	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	CDrawQuickAccessIcons destructor pair on the existing header (real members, sizeof 0x94)
+00442da0	READY	hp22_qai_dtor	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z	CDrawQuickAccessIcons destructor pair on the existing header (real members, sizeof 0x94)
+008e5f00	HELD	-	?PerformForceUpdates@CTCPhysicsStandard@@QAEXXZ	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ	F514-5: identity settled by three sources (evidence/i3/IDENTITY.tsv); port + opt-in not generated (context); route in NOTES
+008e5fb0	HELD	-	?AddToRenderList@CThing@@QAEXXZ	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ	F514-5: as above

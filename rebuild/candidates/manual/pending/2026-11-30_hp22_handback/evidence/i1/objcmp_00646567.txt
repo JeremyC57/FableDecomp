@@ -1,0 +1,8 @@
+graded False ?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z -> ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z strong/code -> -
+DEF ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ - -> strong/code
+UND ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ - new
+UND ?base_644627@@YIXPAUCDraw2DText@@@Z head -
+UND ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ - new
+UND ?helper_440770@@YIXPAUSub28@@@Z head -

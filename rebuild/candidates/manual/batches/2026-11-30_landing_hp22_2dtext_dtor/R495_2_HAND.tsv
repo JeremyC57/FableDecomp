@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?v00@CDraw2DText@@UAEXXZ	00646567	0064da8a	R495-2 (HP22 landing): the ctor row 0x0064DA8A emits ??_7CDraw2DText@@6B@ whose slot 0 binds the made-up ?v00@CDraw2DText@@UAEXXZ (llvm-objdump .rdata DIR32); retail vftable 0x0125A5D0 slot 0 = 0x00646567 (rtti-vtables-full.tsv)

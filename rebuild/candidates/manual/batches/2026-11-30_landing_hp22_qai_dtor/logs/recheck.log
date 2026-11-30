@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00441cb0   WARN STANDIN_LEAF ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ (catalog CPrimitiveHandleSet_00441cb0::~CPrimitiveHandleSet_00441cb0; names another function)
+00441cb0   RELOCATION_MATCH PASS   ~CPrimitiveHandleSet_00441cb0
+00442da0   WARN RELOC_NAME: ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ -> 00441cb0 labelled 'CPrimitiveHandleSet_00441cb0::~CPrimitiveHandleSet_00441cb0'
+00442da0   RELOCATION_MATCH PASS   ScalarDeletingDtor_of_CEnginePrimitiveHandle_derived_00442da0
+
+WINS: 2
+  00441cb0 RELOCATION_MATCH CPrimitiveHandleSet_00441cb0::??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ
+  00442da0 RELOCATION_MATCH _global::??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z

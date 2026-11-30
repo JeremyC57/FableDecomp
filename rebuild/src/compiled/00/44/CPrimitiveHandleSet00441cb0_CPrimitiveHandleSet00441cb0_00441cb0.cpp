@@ -1,106 +1,30 @@
-// CPrimitiveHandleSet_00441cb0::~CPrimitiveHandleSet_00441cb0() -- destructor of an unidentified engine record: free its POD vector, destroy three vectors of primitive handles (virtual destructor per element), the embedded primitive handle (last-handle notification, release) and the first handle vector
-// Leaf: ??1CPrimitiveHandleSet_00441cb0
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00441CB0, 296 bytes (+ int3 padding), plain `ret`.
-// Label: the catalog's "CObject::~CObject" is a propagated name (none of the three PDB CObject classes has these
-//   members); the body is the member-wise destructor of a non-polymorphic record whose scalar deleting destructor is
-//   0x00442DA0 (`delete` helper 0x00443890); its real class is still unidentified, so it is named after its address.
-// Callees: free 0x00BFEA14, the handles' virtual destructor (slot 0, called with 0), the primitive's virtual slots 3
-//   (+0x0C, OnLastHandleReleased(handle)) and 1 (+0x04, Destroy), ~CBaseClass 0x0099A2E0 (out of line).
-// Layout: +0x1c vector<CEnginePrimitiveHandle>, +0x5c CEnginePrimitiveHandle (vtable 0x0122F598, 8 bytes),
-//   +0x64/+0x70/+0x7c vector<CEnginePrimitiveHandle>, +0x88 a POD vector (STLport 12-byte vectors).
-// Shape: STLport `~vector()` = by-value `_Destroy(first, last)` (bounds cached) + `if (start) free(start)`; the handle's
-//   inline destructor is `Clear()` (the 0x00AF70D0 form) then the counted pointer's own release and the base call.
-#include "fable_compiler.h"
-extern "C" void __cdecl free(void* block);          // 0x00BFEA14
+// NPlayerGui::CDrawQuickAccessIcons::~CDrawQuickAccessIcons() -- implicit destructor: free EffectPositions, destroy Effects, QuickAccessSpellCrossHandles and SpecialPrimitiveHandles (virtual element destructors), the embedded ChargeUpPrimitiveHandle, then CDrawBase's primitive-handle vector
+// Leaf: ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00441CB0, 296 bytes (+ int3 padding), plain `ret` (thiscall). Callers: the `scalar deleting destructor'
+//   0x00442DA0 and the CCountedPointer<CDrawQuickAccessIcons> deleter 0x00443890 (stored by Reset 0x00444750, which CPlayerGui::CPlayerGui
+//   0x0043B570 uses for PDrawQuickAccessIcons).
+// Callees: free 0x00BFEA14, the handles' / intelligent pointers' virtual destructor (slot 0, called with 0), the primitive's virtual slots 3
+//   (OnLastHandleReleased) and 1 (Destroy) in the embedded handle's inline Clear / release, ~CBaseClass 0x0099A2E0 (out of line).
+// Names: Ego_r.pdb and FableWin.pdb ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ (FableWin 0x01A8D750; HP20 NAME_FIXES). Was the address-named
+//   stand-in CPrimitiveHandleSet_00441cb0 over a row-local record model.
+// Layout (engine/NPlayerGui_CDrawQuickAccessIcons.h, Ego_d / Ego_r members, sizeof 0x94 asserted): CDrawBase::PrimitiveHandles +0x1C,
+//   ChargeUpPrimitiveHandle +0x5C, SpecialPrimitiveHandles +0x64, QuickAccessSpellCrossHandles +0x70, Effects +0x7C, EffectPositions +0x88.
+// Shape (HP22, 2026-11-30, 0x00441800's form, with 0x0043B570's CIVCOUNTEDPOINTER / CENGINEPRIMITIVEHANDLE / _DTOR set for the embedded
+//   ChargeUpPrimitiveHandle's inline destructor): neither class declares a destructor: VC7.1 emits the compiler-generated one out of line for
+//   CCountedPointer<CDrawQuickAccessIcons>::DeleteData and stores no vtable in it. CCountedPointer<CDrawQuickAccessIcons>::DeleteData alone is
+//   instantiated to make the TU emit the destructor (R499-3b).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
+#include "engine/NPlayerGui_CDrawBase.h"
+#include "engine/CEnginePrimitiveHandle.h"
+enum EXboxControllerButton;   // the drawer's FlashButton member type (engine/CGamePlayerInterface.h declares it only under FABLE_RETAIL_EXPRESSION_FRAME; 0x00437A10's form)
+#include "engine/NPlayerGui_CDrawQuickAccessIcons.h"
+#include "engine/CCountedPointer.h"
 
-class CEnginePrimitiveHandle;
-class CEnginePersistentPrimitiveBase {
-public:
-    virtual void v000();
-    virtual void Destroy();                                          // slot 1 (+0x04)
-    virtual void v002();
-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
-    long RefCount;                                                   // +0x04
-    void Release()
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-};
-class CIVCountedPointer {
-public:
-    CEnginePersistentPrimitiveBase* Object;
-    CEnginePersistentPrimitiveBase* operator->() const { return Object; }
-    bool IsUnique() const { return Object != 0 && Object->RefCount == 1; }
-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int)
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-        Object = 0;
-        return *this;
-    }
-    FABLE_FORCEINLINE ~CIVCountedPointer()
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-    }
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598
-public:
-    CIVCountedPointer Data;                        // +0x04
-    FABLE_FORCEINLINE void Clear()
-    {
-        if (Data.IsUnique())
-            Data->OnLastHandleReleased(this);
-        Data = 0;
-    }
-    FABLE_FORCEINLINE virtual ~CEnginePrimitiveHandle() { Clear(); }
-};
-
-template <class T> FABLE_FORCEINLINE void _Destroy(T* first, T* last)
-{
-    for (; first != last; ++first)
-        first->~T();
-}
-template <class T> struct CRetailVector {          // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    FABLE_FORCEINLINE ~CRetailVector()
-    {
-        _Destroy(_M_start, _M_finish);
-        if (_M_start)
-            free(_M_start);
-    }
-};
-struct CRetailPODVector {
-    void* _M_start;
-    void* _M_finish;
-    void* _M_end_of_storage;
-    FABLE_FORCEINLINE ~CRetailPODVector()
-    {
-        if (_M_start)
-            free(_M_start);
-    }
-};
-
-struct CPrimitiveHandleSet_00441cb0 {
-    unsigned char                         _pad00[0x1c];
-    CRetailVector<CEnginePrimitiveHandle> Handles1c;   // +0x1c
-    unsigned char                         _pad28[0x5c - 0x28];
-    CEnginePrimitiveHandle                Handle5c;    // +0x5c
-    CRetailVector<CEnginePrimitiveHandle> Handles64;   // +0x64
-    CRetailVector<CEnginePrimitiveHandle> Handles70;   // +0x70
-    CRetailVector<CEnginePrimitiveHandle> Handles7c;   // +0x7c
-    CRetailPODVector                      Data88;      // +0x88
-    ~CPrimitiveHandleSet_00441cb0();
-};
-
-CPrimitiveHandleSet_00441cb0::~CPrimitiveHandleSet_00441cb0()
-{
-}
+template void FABLE_FASTCALL CCountedPointer<NPlayerGui::CDrawQuickAccessIcons>::DeleteData(void*);   // 0x00443890

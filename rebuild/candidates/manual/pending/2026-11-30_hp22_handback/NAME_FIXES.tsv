@@ -1,0 +1,4 @@
+address	current_self	proposed	evidence
+00440770	?clear@?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAEXXZ	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	the list it clears is CDraw2DText::TextPrimitives (Ego_r list<CEnginePrimitive2DText>); 0x00443140 and 0x00646567 now bind that compiler-derived spelling at 0x00440770 (HP21-4); its 0x006541D1 binder still says ?clear@CRetailTextList@NPlayerGui@@QAEXXZ
+008e5f00	?PerformForceUpdates@CTCPhysicsStandard@@QAEXXZ	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ	evidence/i3/IDENTITY.tsv (FableWin only)
+008e5fb0	?AddToRenderList@CThing@@QAEXXZ	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ	evidence/i3/IDENTITY.tsv (FableWin only)

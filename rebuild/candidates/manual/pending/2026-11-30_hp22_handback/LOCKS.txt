@@ -1,0 +1,6 @@
+00443140	HP22	item 1	released at hand-back
+00443bb0	HP22	item 1	released at hand-back
+00444d70	HP22	item 1	released at hand-back
+00646567	HP22	item 1 (r449d flip, ported)	released at hand-back
+00441cb0	HP22	item 2	released at hand-back
+00442da0	HP22	item 2	released at hand-back

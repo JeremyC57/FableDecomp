@@ -1,0 +1,5 @@
+HP22 item 2 tracker dry run, expected before the run:
+0x00441CB0 split_unknown -> agree_pdb (SPLIT_CLOSED: ??1CDrawQuickAccessIcons, Ego_r + FableWin; the ?CLandscapeBackgroundPatch_dtor_00441cb0 line replaced by 0x00442DA0's new binding)
+0x00442DA0 standin -> agree_pdb (??_GCDrawQuickAccessIcons, FableWin only)
+0 NEW_SPLIT; agree_pdb +2 over the run's HEAD baseline.
+All units (item 1 + item 2): the six item 1 moves plus these two; 0 NEW_SPLIT; agree_pdb +6.

@@ -1,0 +1,7 @@
+class	address	kind	ruling	note
+NPlayerGui::CDraw2DText	0043b570	neq_pickany_not_leafref	RHP6-4 / RHP22-3	0x0043B570 HEAD keeps a 5 B pick-any ??1CDraw2DText copy (NEQ v 75 at 0x00443140, reach n); EQ in the scratch rows/i1/0043b570_2dt.cpp; goes with the 0x0043B570 port
+NPlayerGui::CDrawQuickAccessIcons	0043b570	neq_pickany_not_leafref	RHP6-4 / RHP22-3	0x0043B570 HEAD keeps a 5 B pick-any ??1CDrawQuickAccessIcons copy (NEQ v 296 at 0x00441CB0, reach n); EQ in rows/i2/0043b570_qai.cpp
+NPlayerGui::CDraw2DText	0064b6da 0064da8a 006541d1 0043b570 00439070 00438010	strict_header_policy_gains_line	RHP13-1	the new NPlayerGui_CDraw2DText.h adds one SHARED_HEADER_AVAILABLE CDraw2DText line to each (all already HEADER_POLICY; none flips; evidence/r449d_2dtext_full.txt); the one flip 0x00646567 is ported in the unit
+std::_List_base<CEnginePrimitive2DText>	00440770	unresolved_after_respell	-	its self is the one-argument stand-in clear; HEAD 0x00443140 resolved to it, the new two-argument spelling has no landed definer (evidence/i1/link/unres_*.txt); NAME_FIXES line
+CCountedPointer<NPlayerGui::CDraw2DText>	00444d70 00445120	split_fixable_rival	-	0x00444D70 lands its PDB self; Reset 0x00445120 still binds ?Destroy_00444d70@@YIXPAX@Z (NF516 / drawer Reset lane)
+CEnginePrimitiveHandle	0041c4a0 0041be70	duplicate_head	RHP18-1	the HEAD definer link reports ??1CEnginePrimitiveHandle (0x0041C4A0 v 0x0043B570) and Clear (0x0041BE70 v 0x00439070) as duplicates (evidence/i2/link/unitb.txt); outside the unit

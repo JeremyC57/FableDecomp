@@ -5167,7 +5167,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00444d70'
-        Module = '_global'
+        Module = 'CCountedPointer<NPlayerGui::CDraw2DText>'
         Source = '00/44/CTCMapwho_OnDie_00444d70.cpp'
         TestSource = '00/44/CTCMapwho_OnDie_00444d70_test.cpp'
         PassPattern = 'CTCMapwho_00444d70_TEST PASS'
@@ -5377,7 +5377,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00442da0'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawQuickAccessIcons'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442da0.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442da0_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00442da0_TEST PASS'
@@ -69909,7 +69909,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443bb0'
-        Module = '_global'
+        Module = 'NPlayerGui::CDraw2DText'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00443bb0.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00443bb0_test.cpp'
         PassPattern = 'PASS_00443bb0'
@@ -247904,7 +247904,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00441cb0'
-        Module = 'CPrimitiveHandleSet_00441cb0'
+        Module = 'NPlayerGui::CDrawQuickAccessIcons'
         Source = '00/44/CPrimitiveHandleSet00441cb0_CPrimitiveHandleSet00441cb0_00441cb0.cpp'
         TestSource = '00/44/CPrimitiveHandleSet00441cb0_CPrimitiveHandleSet00441cb0_00441cb0_test.cpp'
         PassPattern = '00441cb0_TEST PASS'
@@ -260289,7 +260289,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443140'
-        Module = 'CRecordWithVectorAndList'
+        Module = 'NPlayerGui::CDraw2DText'
         Source = '00/44/CRecordWithVectorAndList_CRecordWithVectorAndList_00443140.cpp'
         TestSource = '00/44/CRecordWithVectorAndList_CRecordWithVectorAndList_00443140_test.cpp'
         PassPattern = '00443140_TEST PASS'

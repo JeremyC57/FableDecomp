@@ -187,9 +187,11 @@ address	set	witnessed_by_other_row	symbol
 00442cc0	fablewin	n	??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z
 00442d30	fablewin	n	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z
 00442d50	fablewin	n	??_GCDrawDamage@NPlayerGui@@QAEPAXI@Z
+00442da0	fablewin	n	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z
 00442e60	fablewin	n	??_GCDrawHighlightingTargetingCursor@NPlayerGui@@QAEPAXI@Z
 00443080	fablewin	n	??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z
 004430f0	fablewin	n	??_GCDrawNPCName@NPlayerGui@@QAEPAXI@Z
+00443140	fablewin	y	??1CDraw2DText@NPlayerGui@@QAE@XZ
 00443580	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@SIXPAX@Z
 00443600	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@SIXPAX@Z
 00443640	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@SIXPAX@Z
@@ -202,6 +204,7 @@ address	set	witnessed_by_other_row	symbol
 00443a20	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@SIXPAX@Z
 00443a60	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@SIXPAX@Z
 00443b00	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z
+00443bb0	fablewin	n	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z
 00444130	fablewin	y	?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z
 004441a0	fablewin	y	?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z
 00444210	fablewin	y	?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z

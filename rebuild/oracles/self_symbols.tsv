@@ -650,7 +650,7 @@ address	symbol	status	leaf_given
 004416e0	?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@
 00441870	??1CDrawStamina@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawStamina@NPlayerGui@@QAE@XZ
 00441c20	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawPerceivers@NPlayerGui@@QAE@XZ
-00441cb0	??1CPrimitiveHandleSet_00441cb0@@QAE@XZ	RELOCATION_MATCH	??1CPrimitiveHandleSet_00441cb0
+00441cb0	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ
 00441ee0	??1CPrimitiveHandleSet_00441ee0@@QAE@XZ	RELOCATION_MATCH	??1CPrimitiveHandleSet_00441ee0
 004420d0	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawMeleeActionButtonEffects
 004422f0	??1list_T_004422f0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004422f0@std@@
@@ -697,7 +697,7 @@ address	symbol	status	leaf_given
 00444bb0	?Reset@CCountedPointer_00443ac0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00444c20	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z
 00444c90	?Reset@CCountedPointer_00443b20@@QAEXPAX@Z	RELOCATION_MATCH	Reset
-00444d70	?CTCMapwho_OnDie@@YIXPAVCTCMapwho@@@Z	RELOCATION_MATCH	OnDie
+00444d70	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z
 00444e10	?CGuiControlTreePane_Destructor_4@@YIXPAUGuiControlTreePaneOverlay5@@@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_4
 00444e50	?CGuiControlTreePane_Destructor_5@@YIXPAUGuiControlTreePaneOverlay5@@@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_5
 00444ed0	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawGuildSeal
@@ -6879,7 +6879,7 @@ address	symbol	status	leaf_given
 0064639c	?RemoveThing@CPlayerGuiThingList_0064639c@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	RemoveThing
 006463f0	?DetachTarget@@YIXPAUS@@@Z	RELOCATION_MATCH	DetachTarget
 006463ff	?Update@CQuestInfoElementBar@@QAE_NXZ	RELOCATION_MATCH	Update
-00646567	?CDraw2DText_ClearPrimitivesIfNecessary@@YIXPAUCDraw2DText@@@Z	RELOCATION_MATCH	ClearPrimitivesIfNecessary
+00646567	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ
 00646709	?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	Clear
 00646c44	?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	RELOCATION_MATCH	DrawStatBarOnLeft
 00646d90	?GetCurrentChange@CMultiStatBar@@QAEJXZ	MATCH	GetCurrentChange
@@ -28653,3 +28653,6 @@ address	symbol	status	leaf_given
 004378f0	?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z
 00437900	?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z
 00442d30	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z
+00443140	??1CDraw2DText@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDraw2DText@NPlayerGui@@QAE@XZ
+00443bb0	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z
+00442da0	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z

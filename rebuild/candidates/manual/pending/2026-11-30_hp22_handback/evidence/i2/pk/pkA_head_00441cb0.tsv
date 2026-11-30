@@ -1,0 +1,12 @@
+# leaf ??1CPrimitiveHandleSet_00441cb0@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCIVCountedPointer@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?IsUnique@CIVCountedPointer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??4CIVCountedPointer@@QAEAAV0@H@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CIVCountedPointer@@QAE@XZ
+EQ	EQ	0041be70	b	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+EQ	EQ	0041c4a0	o	pickany	93	93	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	c	pickany	114	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CRetailPODVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@@YAXPAVCEnginePrimitiveHandle@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$CRetailVector@VCEnginePrimitiveHandle@@@@QAE@XZ

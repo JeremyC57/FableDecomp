@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+00443140	??1CDraw2DText@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDraw2DText@NPlayerGui@@QAE@XZ
+00443bb0	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z
+00444d70	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z
+00646567	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ

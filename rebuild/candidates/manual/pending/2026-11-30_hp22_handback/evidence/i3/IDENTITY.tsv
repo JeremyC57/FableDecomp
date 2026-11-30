@@ -1,0 +1,10 @@
+source	key	value	read_from
+address_order	FableWin	tc_physics_standard_movement.obj: 0x02AE2870 PerformForceUpdates, 0x02AE28A0 ApplyGravitationalForces, 0x02AE2990 ApplyEnvironmentalForces	ghidra_out/fablewin_pdb_names.tsv lines 96395-96397
+address_order	retail	0x008E5F00 (168 B) before 0x008E5FB0 (52 B), the two after Move 0x008E5D40	NF514 IDENTITY_ADDTORENDERLIST.tsv; functions.tsv
+call_order	FableWin PerformForceUpdates 0x02AE2870	call 1 -> ILT 0x01808E87 -> 0x02AE2990 ApplyEnvironmentalForces; call 2 -> ILT 0x017DA046 -> 0x02AE28A0 ApplyGravitationalForces	objdump of the donor FableWin.exe (read, not copied)
+call_order	retail PerformForceUpdates 0x008E5670 (Ego_r inlined form)	the slot-49 / GetAirResistance sequence (environmental) first, then the slot-48 gravity half	NF514 IDENTITY_ADDTORENDERLIST.tsv content line; landed 0x008E5670 row
+content	FableWin 0x02AE28A0 ApplyGravitationalForces	callees GetPosition, GetWorldMap, CWorldMap::GetGroundFaceNormalAt, GetSquaredMagnitude, C3DVector(f,f,f), ApplyAcceleration	objdump + fablewin_pdb_names (ILT resolved)
+content	FableWin 0x02AE2990 ApplyEnvironmentalForces	callees GetAirResistance, C3DVector::operator*=(float)	objdump + fablewin_pdb_names
+content	retail 0x008E5F00	GetFeelsGravity slot 48, IsOnGround slot 56, GetWorldMap 0x006AF620, GetGroundFaceNormalAt 0x0063AB10, ApplyAcceleration 0x006B0210 (the gravity body)	landed row 00/8e/CTCPhysicsStandard_PerformForceUpdates_008e5f00.cpp
+content	retail 0x008E5FB0	slot 49 test, 1.0f - GetAirResistance 0x006AFDE0 into the velocity (+0x28) (the environmental body)	landed row 00/8e/CThing_AddToRenderList_008e5fb0.cpp
+verdict	mapping	0x008E5F00 = ?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ; 0x008E5FB0 = ?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ: address order, caller order and content all agree (three sources); FableWin only (one PDB, no descriptive line)	-

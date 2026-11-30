@@ -1113,3 +1113,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     symbol against `new`.
   - **A vftable binding the table never recorded** (R495-2) gets a hand line, with the target from rtti-vtables-full.tsv, and the split
     shows. (0x008C74F0's slots 61 / 64.)
+- **HP22 (2026-11-30; coordinator via the advisor):**
+  - **RHP22-1:** a unit may carry four selves when each is its own row in UNITS.tsv: the `unit` column is the row's own address,
+    never the run name. A row under another row's unit is a binder, and the lander skips its symbol check.
+  - **RHP22-2:** a row the new header would flip may land as a self-respelling port (not only HP21-1's identical object). The
+    conditions: the new self is in a PDB set, the function is byte-equal, and the test keeps every assertion.
+  - **RHP22-3:** 0x0043B570's pick-any `??1` copies of drawers a unit lands are DEBT, not holds (RHP19-1's cycle clause).
+  - **RHP22-4:** a unit newly defining a vftable another landed row already emits identically (same one slot, same table line) needs no
+    override probe.
+  - **Vftable binders of a respelled virtual:** run llvm-nm / llvm-objdump on every row that emits the class's `??_7`. A slot symbol
+    with no table line gets an R495-2 hand line, with its target from rtti-vtables-full.tsv. (0x0064DA8A's `?v00@CDraw2DText`.)

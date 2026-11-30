@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00443140   WARN RELOC_NAME: ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ -> 00440770 labelled 'CGuiControlTreePane::SortTreeRecursively'
+00443140   WARN STANDIN_LEAF ??1CDraw2DText@NPlayerGui@@QAE@XZ (catalog CRecordWithVectorAndList::~CRecordWithVectorAndList; names another function)
+00443140   RELOCATION_MATCH PASS   ~CRecordWithVectorAndList
+00443bb0   WARN RELOC_NAME: ??1CDraw2DText@NPlayerGui@@QAE@XZ -> 00443140 labelled 'CRecordWithVectorAndList::~CRecordWithVectorAndList'
+00443bb0   RELOCATION_MATCH PASS   ScalarDeletingDtor_00443bb0
+00444d70   WARN RELOC_NAME: ??1CDraw2DText@NPlayerGui@@QAE@XZ -> 00443140 labelled 'CRecordWithVectorAndList::~CRecordWithVectorAndList'
+00444d70   RELOCATION_MATCH PASS   DeleteObject_00444d70
+00646567   WARN RELOC_NAME: ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ -> 00440770 labelled 'CGuiControlTreePane::SortTreeRecursively'
+00646567   RELOCATION_MATCH PASS   ClearPrimitivesIfNecessary
+
+WINS: 4
+  00443140 RELOCATION_MATCH CRecordWithVectorAndList::??1CDraw2DText@NPlayerGui@@QAE@XZ
+  00443bb0 RELOCATION_MATCH _global::??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z
+  00444d70 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z
+  00646567 RELOCATION_MATCH CDraw2DText::?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ

@@ -1,0 +1,6 @@
+# leaf ??1CRecordWithVectorAndList@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@UCListRecordWithWideStringAt24@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCPolymorphicElement@@@std@@YAXPAVCPolymorphicElement@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@UCListRecordWithWideStringAt24@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCPolymorphicElement@@@std@@YAXPAVCPolymorphicElement@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@VCPolymorphicElement@@@std@@QAE@XZ
