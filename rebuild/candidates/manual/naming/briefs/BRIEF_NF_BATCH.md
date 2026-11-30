@@ -1630,3 +1630,40 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **NF544-1: lands (NF535-5, as NF543-2).** E1's row-local CActionEventBase fields +0x0C / +0x10 become `CThingCreatureBase*` /
     `CGameCameraManager*`, which is what `engine/NCreatureActionEvents.h` declares (PThing, PCameraManager); no member added or moved,
     no vfptr or sizeof change. A row-local retype that agrees with the engine header is a respell; one that disagrees is header-lane work.
+- **NF545 / NF546 (2026-11-30; coordinator via the advisor):**
+  - **NF545-2: RHP29-1 governs.** 0x00744950 lands. Its EQ pick-any `GetTimeBasedVisibilityMultiplier` copy gives the definer link one more
+    LNK line against the strong 0x00744580, but adds 0 duplicates by symbol: HEAD's 0x007448F0 already carries the same symbol's line
+    (`batches/C1/evidence/link/unit.txt`).
+    - The test is the added-by-symbol count against HEAD, not the line count. NF530-6 / NF531-3 hold a row only when its link adds a
+      symbol HEAD's link lacks.
+    - The extra line is DEBT. The likely fix is a unit of 0x00744580 with its two inlining rows: retail has one strong body that the
+      same translation unit inlines later.
+  - **NF545-1: 0x009BA170 is held this round.** The caller clause of F543-5 is waived: retail has no reference to 0x009BA170 (NF545's
+    E8 / E9 and absolute-word scan), so it cannot have call-target evidence. The second source is not waived.
+    - The coordinator's elimination test over the NF544 post dump passes. In CStringParser,
+      `?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z` is the only unbound PDB name of that
+      signature, and 0x009BA170 is the only unproven CStringParser address of that shape.
+    - The name is therefore proven (Ego_r order + elimination, NF539-1) and takes no descriptive line.
+    - Two caveats are recorded. The match is by shape, because the current spelling (PAV / PAV, in no PDB set) is not the PDB
+      signature. A name-keyed census misses unattributed addresses, so the next agent lists the dump's entries between 0x009B9530 and
+      0x009BA900 that carry no CStringParser name before it ports.
+    - It is a self-change, full-gate row with a catalog relabel (NF547 item 2).
+  - **0x00581DDB (F543-4): the hold is right.** Its respell makes a 63-byte pick-any copy that reads NEQ against 0x00581E33's 60-byte
+    strong body, and the link adds a duplicate HEAD's lacks (RHP25-2 / R523-4). Route: unit or header work.
+  - **C3 0x005E9B70 lands under NF531-1 and NF531-2.** The coordinator checked these from the objects:
+    - its new `/alternatename` line's right-hand side, `?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z`,
+      is in no table line, no self line and no `rebuild/src` file;
+    - the member template is declared in `engine/CDefClassBase.h`;
+    - no "drectve unit" T3 line names it;
+    - `engine/CTCTavernGame.h` asserts sizeof 0xF0;
+    - the row has no `sizeof`, `new` or copy dependence.
+    land_check has no `.drectve` stage, so the agent's plain gate is not a landing stop.
+  - **NF546-1: the 46 own-vftable slot pairs land as R495-2 / NF541-3 adds.**
+    - 43 have the symbol equal to the target's `self_symbols` line.
+    - The other three targets are landed rows whose `self_symbols` line is missing: 0x008B8CB0, 0x008CDD40 and 0x008F2FB0, with
+      `// Leaf:` lines equal to the symbols. Each passes R495-2's original evidence:
+      - `rtti-vtables-full.tsv` gives the target at that vftable slot;
+      - the symbol is in Ego_r and FableWin;
+      - the table binds no other spelling to that address.
+    - The missing self lines are a separate repair (FOLLOWUP).
+    - The 13 pairs that sit only in a base vftable and the 6 `??_E` pairs are not added; they are DEBT.
