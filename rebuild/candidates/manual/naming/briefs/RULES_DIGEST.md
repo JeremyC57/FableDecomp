@@ -61,8 +61,17 @@ a case needs it. The coordinator keeps this page current.
 - **The lander holds** a row that appears as `0x<addr>` in T3_PORT_QUEUE columns 2 / 3, in an open claim line, or under a live lock.
   List T3 lines in T3_PULL.tsv.
 
+## Hand-back shape (land_check refuses otherwise)
+- RESULTS.tsv: one header line, then one line per rows.txt address.
+- UNITS.tsv: rows that need each other (a ctor and the callee it newly defines) share one unit value.
+- A TABLE_CHANGES line must be witnessed by a row of the run. A rewitness or add witnessed outside the run goes in HAND_TABLE_CHANGES.tsv:
+  the lander drops it otherwise.
+- Pick-any copies a unit gains: `leafref n, reach n` may land, NOADDR included. A gained `reach y` copy must read EQ (give pk its address
+  with `--addrs`) or the row is held (R524-1).
+
 ## Operations
-- Never write in the repo, never run git, never `rm`. Make symlinks with `ln -sfn` only.
+- Never write in the repo, never run git in any form (not even `git log` / `git show` / `git status`), never `rm`. Make symlinks with
+  `ln -sfn` only. Never name /dev/null as the file argument of cp, mv or sed -i.
 - No sleep or busy waits; check jobs with `kill -0`.
 - Run each grade under `timeout 900`, one heavy compile at a time.
 - Lock only the rows you edit; a census or pk read takes no lock. A COORD lock means "come back later", not a hold.
