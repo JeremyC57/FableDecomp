@@ -54,5 +54,8 @@ The hand-back is in `pending/2026-11-30_nf525_handback/`, and rulings R525-1..3 
 
 ## Left
 - **0x0043B570's `??_G<CPlayerGui>` copy** is NEQ (30 v 31 bytes, R525-1 debt). The fix is NF527 item 2.
+  - HP30's post pk listed this copy as NOADDR (30 bytes): no row carried the name yet. It now resolves to 0x0043CB60, and NF525's pk
+    with `--addrs` on the post-HP30 object reads it NEQ. It is the one newly visible NEQ in 0x0043B570, so HP30's "0 NEQ" was measured
+    before the name existed.
 - **F525-6:** the CHoverable_Retail table lines on 0x0055BAE0 / 0x0055BDE0 are stale. They go to HOLDS for a census of four sources.
 - **Header queue:** CANavQuadTreeNode.h's 4 members, NUISystem_CComponent.h LoadAndReturnDef, and three destructor-access opt-ins.
