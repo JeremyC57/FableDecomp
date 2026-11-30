@@ -101,7 +101,7 @@ parity, coverage, and naming reports:
 | Reconstruction | Landed byte-matching genuine C++, original catalog | **49,151** (99.16%) |
 | Reconstruction | Landed byte-matching genuine C++, all 57,855 known functions | 57,377 (99.17%) |
 | Reconstruction | Retail function bytes reproduced by genuine C++ | 9,577,314 (95.42%) |
-| Reconstruction | — landed rows using retail inline asm (grade `retail_asm`, counted as genuine) | 351 |
+| Reconstruction | — landed rows using retail inline asm (grade `retail_asm`, counted as genuine) | 352 |
 | Reconstruction | — landed rows that are toolchain/vendor library bytes (grade `toolchain_library`, counted as genuine) | 451 |
 | Reconstruction | — landed VC7.1 compiles of vendor CRT source (`// Library:` line, counted as genuine) | 8 |
 | Reconstruction | — of the `toolchain_library` rows, third-party vendor code rebuilt from unmodified source (`// Vendor-library:`) | 9 |
@@ -121,7 +121,7 @@ parity, coverage, and naming reports:
 | Boot path | Current Phase 10 direct calls proven | **21 / 21** (100.00%) |
 | Modern C++23 | GFMain phases promoted into the modern startup lane | **0 / 10** (0.00%) |
 
-Counts above are from the 2026-11-29 canonical refresh: landing rows from
+Counts above are from the 2026-11-30 canonical refresh: landing rows from
 `rebuild/oracles/auto-re-candidates.tsv` and `rebuild/build_candidates.ps1` (`tools/landed_metrics.py`);
 analysis rows from `rebuild/manifest/status.json`, `rebuild/compile-gate/retail-parity.json` and the
 naming-quality reports (rows marked 2026-09 snapshot are not refreshed by the Linux landing lane).
