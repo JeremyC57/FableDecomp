@@ -1,0 +1,6 @@
+         0 | class CPersistContext_TransferableComponent<unsigned char>
+         0 |   class CPersistContext_TransferableComponentGenericType (primary base)
+         0 |     (CPersistContext_TransferableComponentGenericType vftable pointer)
+         4 |   unsigned char * Object
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]

@@ -1,0 +1,3 @@
+006c5080 CPersistContext_TransferableVector::vfunc_0 MATCH
+OK   006c5080 self   agree_pdb        ?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ
+NAME_GATE PASS

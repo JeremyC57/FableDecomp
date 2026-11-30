@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??0CCharString@@QAE@PBDH@Z	0099ebf0	006ac910	NF525 I3 (T1 1866; R522-6 / R522-8 / NF514): 0x008DB030 now calls the PDB ??0CCharString@@QAE@PBDJ@Z, but three landed objects still emit the old spelling (fresh HEAD compiles, work/wd_X3: 0x006AC910, 0x00E1E530, 0x00E80D60, UND), and their witness501s leaf pairs bind it to 0099ebf0 (work/slots_I3RW_derive/PAIRS.tsv): the line is rewitnessed (008db030 -> 006ac910), never deleted

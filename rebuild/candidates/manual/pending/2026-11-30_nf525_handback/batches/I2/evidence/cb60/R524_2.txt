@@ -1,0 +1,13 @@
+R524-2 (NF525, tree 5f2ef71edc): the line ??_7CTBaseSingletonNoDefaultAlloc@@6B@ 01231720 0043cb60.
+Fresh HEAD compiles of 0x004B6AA0 and 0x009A6B70 (repo witness501s.py `one`, tag R5242, work/slots_R5242_derive/PAIRS.tsv), LEAF pairs
+(reloc_identity on the graded ??_G leaf, retail-resolved):
+  0x004B6AA0: ??_7CTBaseSingletonNoDefaultAlloc@@6B@ -> 01239370 (table: missing; the address's self ??_7?$..@VCQuestManager@@@@6B@)
+  0x009A6B70: ??_7CTBaseSingletonNoDefaultAlloc@@6B@ -> 0129afec (table: missing; untracked)
+Neither resolves to 01231720 -> the line is a delete (TABLE_CHANGES.tsv), not a rewitness.
+The SLOT pairs the same run prints for these two rows (??_E..@@ -> 0043cb60) are not evidence: the slot pass locates a vftable by the
+symbol's single table line, which is 01231720 (CPlayerGui's), so it reads the wrong retail vtable for these instances. Disregarded.
+New 0x0043CB60 object (slots_obj): ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@#0 = ??_E?$..@VCPlayerGui@@@@UAEPAXI@Z ->
+  0043cb60 (self_target): slot 0 is the row's own self.
+Multi-target symbols (apply_table --dry): before 21, after TABLE_CHANGES + HAND 21 (no new).
+Not added: the two leaf pairs above (the table lacks them). Adding them after the delete would make ??_7CTBaseSingletonNoDefaultAlloc@@6B@
+a two-target symbol (multi-target 21 -> 22): RULINGS_NEEDED R525-2.

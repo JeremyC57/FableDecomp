@@ -1,0 +1,9 @@
+##### 00405a10 ALL_EQ sections=2 renames=?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z -> ?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+
+##### 004cbe00 ALL_EQ sections=2 renames=?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z -> ?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+
+##### 00403f90 ALL_EQ sections=4 renames=?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z -> ?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+
+##### 006c5080 NOT_EQ sections=3 renames=?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ -> ?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ
+  ADDED ('COMDAT', '?size@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QBEIXZ', '.text')
+  DEF delta -[] +['?size@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QBEIXZ']

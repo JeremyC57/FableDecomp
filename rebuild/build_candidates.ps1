@@ -183204,7 +183204,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006c5080'
-        Module = 'CPersistContext_TransferableVector'
+        Module = 'CPersistContext_TransferableVector<std::pair<long,COpinionDeed *> >'
         Source = '00/6c/CPersistContextTransferableVector_vfunc0_006c5080.cpp'
         TestSource = '00/6c/CPersistContextTransferableVector_vfunc0_006c5080_test.cpp'
         PassPattern = '006c5080_TEST PASS'

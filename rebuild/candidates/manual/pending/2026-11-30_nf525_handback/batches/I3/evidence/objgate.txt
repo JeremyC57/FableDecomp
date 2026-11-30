@@ -1,0 +1,4 @@
+##### 008db030 ALL_EQ sections=25 renames=??0CCharString@@QAE@PBDH@Z -> ??0CCharString@@QAE@PBDJ@Z
+
+##### 00991c10 ALL_EQ sections=17 renames=?ConvertToCharString@CWideString@@QBE?AVCCharString@@XZ -> ?ToCharString@CWideString@@QBE?AVCCharString@@XZ | ??4CCharString@@QAEAAV0@ABV0@@Z -> ??4CCharString@@QAEABV0@ABV0@@Z
+

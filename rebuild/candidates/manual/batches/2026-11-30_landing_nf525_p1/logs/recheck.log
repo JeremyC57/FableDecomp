@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00403f90   RELOCATION_MATCH PASS   TransferOut
+00405a10   RELOCATION_MATCH PASS   TransferOut
+004cbe00   RELOCATION_MATCH PASS   TransferOut
+006c5080   MATCH            PASS   vfunc_0
+
+WINS: 4
+  00403f90 RELOCATION_MATCH CPersistContext_TransferableComponent<bool>::?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  00405a10 RELOCATION_MATCH CPersistContext_TransferableComponent<unsigned char>::?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  004cbe00 RELOCATION_MATCH CPersistContext_TransferableComponent<signed char>::?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  006c5080 MATCH CPersistContext_TransferableVector::?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ

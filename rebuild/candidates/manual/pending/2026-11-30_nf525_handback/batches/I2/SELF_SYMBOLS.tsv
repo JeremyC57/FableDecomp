@@ -1,0 +1,6 @@
+address	symbol	status	leaf_given	current_line
+0043cb60	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	-
+0055bae0	?OnHovered@CHoverable@NUISystem@@MAEXXZ	MATCH	?OnHovered@CHoverable@NUISystem@@MAEXXZ	-
+0055bbf0	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	0055bbf0 | ?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ | RELOCATION_MATCH | RemoveFromHoveredList
+0055bde0	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	MATCH	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	0055bde0 | ?OnDeactivate@CHoverable@NUISystem@@QAEXXZ | MATCH | OnDeactivate
+00647ab4	?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	-

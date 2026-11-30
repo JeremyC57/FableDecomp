@@ -1,0 +1,5 @@
+0055bde0 NUISystem::CHoverable::OnDeactivate MATCH
+FAIL 0055bde0 self   split_unknown    ?OnDeactivate@CHoverable@NUISystem@@QAEXXZ   [landed: ?OnDeactivate@CHoverable_Retail@@QAEXXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CHoverable: #include "engine/CHoverable.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CHoverable: #include "engine/CHoverable.h"
+NAME_GATE FAIL (3)

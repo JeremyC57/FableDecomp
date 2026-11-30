@@ -1,0 +1,4 @@
+00405a10	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+004cbe00	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+00403f90	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+006c5080	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ

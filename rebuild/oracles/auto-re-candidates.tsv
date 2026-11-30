@@ -26057,7 +26057,7 @@ address	name	length	bytes
 009bc8a0	_global::SetLeftAlignText	7	880deba73c01c3
 00cbe0c0	SetDSTGame	7	890df8e84301c3
 006a9c50	CThingPlayerCreature::GetMaxHoverSpeedFast	15	8b81e0000000d980ac000000c20400
-006c5080	CPersistContext_TransferableVector::vfunc_0	12	8b49048b41042b01c1f803c3
+006c5080	CPersistContext_TransferableVector<std::pair<long,COpinionDeed *> >::Size	12	8b49048b41042b01c1f803c3
 00a860f0	CPhysicsFacesSegmentLeaf::GetNoFaces	9	8b41082b4104d1f8c3
 00c1c220	_unattributed::CallWith_00c1c220	11	6838322b01e8e6ffffffc3
 00c27b80	CPKVoiceParams::GetTrackBit1	11	33c08a4144d1e883e001c3

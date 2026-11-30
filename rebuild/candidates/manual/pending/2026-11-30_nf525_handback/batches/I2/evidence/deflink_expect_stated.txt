@@ -1,0 +1,16 @@
+NF525 I2 definer link (RHP8-6), stated BEFORE the run (R504-8), tree 5f2ef71edc.
+HEAD = the 5 HEAD I2 objects (work/wd_I2h); new = the 5 new I2 objects (work/wd_I2n). Extras on both sides, fresh HEAD compiles (work/wd_X2):
+  0x007FFFB0 (defines ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ: the 6th new name), 0x006655A0 (references the QBE spelling),
+  0x0055AEB0 (references ?OnHovered@..MAEXXZ), 0x00558EC0 (vftable emitter binding OnHovered / OnDeactivate / RemoveFromHoveredList),
+  0x0043B570 and 0x0043A570 (CPlayerGui ctor / dtor: define ??_7 / ??_G of CTBaseSingletonNoDefaultAlloc<CPlayerGui>),
+  0x004B6AA0 and 0x009A6B70 (the other two emitters of the old local-struct spelling).
+Expected:
+  duplicates HEAD = new (the 3 ?MakeOne@@YAPAXXZ strong definitions give 2 duplicates on both sides; nothing else);
+  the old ??_GCTBaseSingletonNoDefaultAlloc@@ / ??_7CTBaseSingletonNoDefaultAlloc@@ stay defined (0x004B6AA0 / 0x009A6B70);
+  new unresolved: none (?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ resolves to 0x007FFFB0's object);
+  llvm-nm definer set of ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z and of ??_7?$..@VCPlayerGui@@@@6B@:
+    HEAD {0043b570, 0043a570} -> new {0043b570, 0043a570, 0043cb60}.
+Plant (tests the self, not MakeOne): work/plantsrc/plant_cb60.cpp, the new row's header + opt-in with a helper named MakeOnePlant525;
+  strong definitions 1 (?MakeOnePlant525@@YAPAXXZ, unique) -> duplicates new+plant = new + 0;
+  nm definer set of both CPlayerGui symbols +1 (the planted object); placed FIRST in the link order, the map's defining object of
+  ??_G?$..@VCPlayerGui@@@@UAEPAXI@Z and ??_7?$..@VCPlayerGui@@@@6B@ moves to planted_copy.obj.

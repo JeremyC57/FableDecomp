@@ -1,5 +1,10 @@
 // NUISystem::CHoverable::RemoveFromHoveredList() -- take this component out of the shared hovered-component list
-// Leaf: RemoveFromHoveredList
+// Leaf: ?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ
+// Naming (NF524, 2026-11-30; RHP28-2 local-model respell, DEBT: engine/CHoverable.h is a generated flat global `struct CHoverable` with no
+//   virtuals and no NUISystem namespace, so it cannot model NUISystem::CHoverable's vftable slot (R520-2 (ii)'s checkable reason)): `virtual` on
+//   RemoveFromHoveredList (slot 133). The local model is empty (no data member; the body uses only `this` and the static list), so the
+//   vfptr it takes moves no offset (sizeof 1 -> 4, R488-1 as NF520 B1's COpinionDeedMaskDef); no vftable is emitted, no ctor.
+//   Self ?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ -> ?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ (Ego_r.pdb + FableWin.pdb).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0055BBF0, 52 bytes (plain `ret`).
 // Callee: free @ 0x00BFEA14 (the list node).
 // Label: the catalog "NUISystem::CMenuEntry::vfunc_133" is the first vtable listing this body; the CHoverable vtable
@@ -90,7 +95,7 @@ class CHoverable {
 public:
     static std::list<CComponent*> GHoveredComponents;   // 0x013B8AD4
     CComponent* AsComponent() { return (CComponent*)this; }
-    void RemoveFromHoveredList();
+    virtual void RemoveFromHoveredList();
 };
 
 void CHoverable::RemoveFromHoveredList()

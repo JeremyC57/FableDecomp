@@ -49,7 +49,7 @@ address	symbol	status	leaf_given
 00403a10	?CCharString_operator_char_const@@YIPBDPBVCCharString@@@Z	RELOCATION_MATCH	operator_char_const*
 00403b10	??0CSystemManagerInit@@QAE@XZ	RELOCATION_MATCH	??0CSystemManagerInit
 00403c20	?Init@CStringParser@@QAEXABVCCharString@@P6IX0@Z0J@Z	RELOCATION_MATCH	?Init@CStringParser@@QAEXABVCCharString@@
-00403f90	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	RELOCATION_MATCH	TransferOut
+00403f90	?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 00403fc0	?TransferIn@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
 00403ff0	?TransferIn@?$CPersistTraits@_N@@QAEXPAVCPersistContext@@PAVCStringParser@@PA_N@Z	RELOCATION_MATCH	?TransferIn@?$CPersistTraits@_N@@
 00404500	?CheckCRC@CPersistContext@@IAEXPBD@Z	RELOCATION_MATCH	CheckCRC
@@ -66,7 +66,7 @@ address	symbol	status	leaf_given
 00405650	?Initialise@CIME@NUISystem@@QAEXPAUHWND__@@@Z	RELOCATION_MATCH	?Initialise@CIME@NUISystem@@QAEXPAUHWND__@@@Z
 00405730	?Get@T@@QAEHXZ	MATCH	sub_00405730
 00405940	?TransferBinaryIn@?$CPersistTraits@E@@QBEXPAUCMemoryDataInputStreamReader@@PAE@Z	RELOCATION_MATCH	TransferBinaryIn
-00405a10	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	RELOCATION_MATCH	TransferOut
+00405a10	?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 00405ba0	?Std_Move_Backward@@YIPAXPAX00@Z	RELOCATION_MATCH	Std_Move_Backward
 00405bc0	?CopyTrivialBackward@@YIPADPBD0PAD@Z	RELOCATION_MATCH	CopyTrivialBackward
 00405c10	?CFourierAnalysis_00405c10@@YAPAXPAX0@Z	MATCH	operator new
@@ -2779,7 +2779,7 @@ address	symbol	status	leaf_given
 004cbc70	?TransferBinaryIn@?$CPersistTraits@F@@QBEXPAUCMemoryDataInputStreamReader@@PAF@Z	RELOCATION_MATCH	TransferBinaryIn
 004cbd30	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	RELOCATION_MATCH	TransferOut
 004cbd50	?TransferBinaryIn@?$CPersistTraits@E@@QBEXPAUCMemoryDataInputStreamReader@@PAE@Z	RELOCATION_MATCH	TransferBinaryIn
-004cbe00	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	RELOCATION_MATCH	TransferOut
+004cbe00	?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 004cbe80	?__unguarded_insertion_sort_aux@@YIXPAUSComponentPair@@00UCKeyPairCompareLess@@@Z	MATCH	__unguarded_insertion_sort_aux
 004cbed0	?_Adjust_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	RELOCATION_MATCH	_Adjust_heap
 004cbfb0	?SetThingCollisionPtr@CTCAssassinRush@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	SetThingCollisionPtr
@@ -5009,10 +5009,10 @@ address	symbol	status	leaf_given
 0055b9f0	?ChangePosition@CDraggable@NUISystem@@QAEXABVC2DVector@@M_N@Z	RELOCATION_MATCH	ChangePosition
 0055ba20	??0CHoverable@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CHoverable@
 0055bb40	?GIsAnyAlreadyHovered@CHoverable@NUISystem@@SI_NAAVC2DBoxI@2@PAVCComponent@2@@Z	RELOCATION_MATCH	?GIsAnyAlreadyHovered@
-0055bbf0	?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ	RELOCATION_MATCH	RemoveFromHoveredList
+0055bbf0	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ
 0055bc30	??1CHoverable@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CHoverable
 0055bd50	?IgnoreEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	IgnoreEvent
-0055bde0	?OnDeactivate@CHoverable@NUISystem@@QAEXXZ	MATCH	OnDeactivate
+0055bde0	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	MATCH	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ
 0055bf10	?UpdateHovering@CHoverable@NUISystem@@MAEXXZ	RELOCATION_MATCH	UpdateHovering
 0055c2e0	?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	CircularLinkedList_InitializeSmall
 0055c300	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
@@ -8469,7 +8469,7 @@ address	symbol	status	leaf_given
 006c4ce0	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 006c4d70	??_GCOwner_006c4d70@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_COwner_006c4d70
 006c4fc0	??$find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@@Z	MATCH	find
-006c5080	?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ	MATCH	vfunc_0
+006c5080	?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ
 006c5110	??0COwner_006c5110@@QAE@XZ	RELOCATION_MATCH	??0COwner_006c5110
 006c5460	??0CWitnessesSearchingDeed@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CWitnessesSearchingDeed
 006c54c0	??0COpinionDeed@@QAE@JJABVC3DVector@@PBVCThing@@_N2J@Z	RELOCATION_MATCH	??0COpinionDeed
@@ -28676,3 +28676,8 @@ address	symbol	status	leaf_given
 00444dd0	?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z
 005db410	?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ	MATCH	?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ
 005db480	?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z
+0043cb60	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+0055bae0	?OnHovered@CHoverable@NUISystem@@MAEXXZ	MATCH	?OnHovered@CHoverable@NUISystem@@MAEXXZ
+00647ab4	?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+008db030	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z	RELOCATION_MATCH	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z
+00991c10	?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z	RELOCATION_MATCH	?RegisterAtmosSoundBank@CASoundManager@@

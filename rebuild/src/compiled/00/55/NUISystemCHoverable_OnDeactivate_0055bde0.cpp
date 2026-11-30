@@ -1,4 +1,10 @@
 // NUISystem::CHoverable::OnDeactivate() -- clear dragging flag and unregister from the drag list.
+// Leaf: ?OnDeactivate@CHoverable@NUISystem@@MAEXXZ
+// Naming (NF524, 2026-11-30; RHP28-2 local-model respell, DEBT: engine/CHoverable.h is a generated flat global `struct CHoverable` with no
+//   virtuals and no NUISystem namespace, so it cannot model NUISystem::CHoverable's vftable slot (R520-2 (ii)'s checkable reason)): `protected: virtual` on
+//   OnDeactivate (slot 141 of the CHoverable vftable; the local model already has its vfptr: a new trailing slot, no member / vfptr /
+//   layout change; no vftable is emitted, no ctor).
+//   Self ?OnDeactivate@CHoverable@NUISystem@@QAEXXZ -> ?OnDeactivate@CHoverable@NUISystem@@MAEXXZ (Ego_r.pdb + FableWin.pdb).
 // Retail0055bde0 is15 bytes, tail jump ends55bdee; int3 at55bdef; following int3 separates unrelated bodies.
 // RTTI0124b2d4 slot141; slot133=0055bbf0 removes this from global013b8ad4 list.
 // No shared target header exists. Donor CDraggableInto has only opaque padding here.
@@ -138,7 +144,7 @@ virtual void slot131();
 virtual void slot132();
 virtual void UnregisterDrag(); //slot133
 char nativeBase[0x15c];bool Dragging;
-void OnDeactivate();
+protected: virtual void OnDeactivate();
 };
 void CHoverable::OnDeactivate(){Dragging=false;UnregisterDrag();}
 }

@@ -1,0 +1,3 @@
+batch	t3_line	tag	address_col2	action	note
+I3	1534	nf314	0x0099EBF0	pull_restore	census line for the target of T1 order 1866; I3 drops binder 0x008DB030's stand-in ??0CCharString@@QAE@PBDH@Z, but the spelling stays live (rewitnessed to 0x006AC910; 0x00E1E530 and 0x00E80D60 emit it too): restore unchanged
+I3	1316	nf311	0x0099EFB0	none	names 0x008DB030 in column 4 only (operator= return type; its model already declares `CCharString const& operator=`); I3 changes 0x008DB030's ctor spelling, not this binding; 0x00991C10's operator= respell (T1 1328) is not this line's binder. No lander hold (columns 2 / 3 do not name a batch row)

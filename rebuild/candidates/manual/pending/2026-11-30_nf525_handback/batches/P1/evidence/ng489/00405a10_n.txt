@@ -1,0 +1,5 @@
+00405a10 CPersistContext_TransferableComponent<unsigned char>::TransferOut RELOCATION_MATCH
+OK   00405a10 self   agree_pdb        ?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+FAIL 009e2560 +17    split_fixable    ?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z   [landed: ?AppendIntegerText_009e2560@@YIXPAVCPersistContext@@AAVCCharString@@ABH@Z,?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z,?Transf]
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistContext_TransferableComponent: #include "engine/CPersistContext_TransferableComponent.h"
+NAME_GATE FAIL (2)

@@ -1,13 +1,17 @@
 #include "fable_compiler.h"
 // CASoundManager::RegisterAtmosSoundBank(long id, const CWideString& name, const CWideString& fileName) -- create an ambient (atmos) sample bank through the platform factory, flag it, show "Register Atmos Sound Bank" progress, and add its (id, record) entry to the sorted bank map
 // Leaf: ?RegisterAtmosSoundBank@CASoundManager@@
+// Naming (NF524, 2026-11-30; T1 orders 765 + 1328, R522-7 rename inside the row-local model: no member, vfptr or layout change): the
+//   local CWideString::ConvertToCharString -> ToCharString (?ToCharString@CWideString@@QBE?AVCCharString@@XZ, 0x0099B2C0) and the local
+//   CCharString::operator= returns const& (??4CCharString@@QAEABV0@ABV0@@Z, 0x0099EFB0): the Ego_r.pdb / FableWin.pdb spellings that
+//   rebuild/include/fable_string.h declares. The model's debt stays.
 // Descriptive name, not a PDB name: no symbol in Ego_r or FableWin. The retail string is "Register Atmos Sound Bank".
 // Grade: RELOCATION_MATCH. CVectorMap::Add / Sort are FABLE_FORCEINLINE. NeedsSort is volatile: retail stores it and
 //   re-reads it (`mov byte [esi+0Dh],1 ; cmp byte [esi+0Dh],bl ; je`).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00991C10, 338 bytes, thiscall `ret 0Ch`. Class RTTI "CASoundManager" (vtable 0x0129A574).
 //   One caller 0x0041816A. String 0x0129A67C "Register Atmos Sound Bank".
 // Callees: CreateSoundBank (this slot 1), the bank's slot 8 (+0x20), CCharString(const char*, long) 0x0099EBF0,
-//   DisplayProgress 0x009E9F40, ~CCharString 0x0099EAE0, CCharString() 0x0099E4B0 (x4), ConvertToCharString 0x0099B2C0,
+//   DisplayProgress 0x009E9F40, ~CCharString 0x0099EAE0, CCharString() 0x0099E4B0 (x4), ToCharString 0x0099B2C0,
 //   CCharString::operator= 0x0099EFB0, CCountedPointer<CASoundBank>::Reset 0x0042FD6F, the record copy ctor 0x009922F0
 //   (pair copy and push_back's _Construct), vector::_M_insert_overflow 0x00993310 (this chunk), ~CSoundBankRecord
 //   0x00992510, sort 0x009939B0.
@@ -30,7 +34,7 @@ public:
     CCharString(const char* text, long length = -1);                                // 0x0099EBF0
     CCharString(const CCharString& other);                                          // 0x0099EC30
     ~CCharString();                                                                 // 0x0099EAE0
-    CCharString& operator=(const CCharString& other);                               // 0x0099EFB0
+    const CCharString& operator=(const CCharString& other);                               // 0x0099EFB0
     bool IsEmpty() const { return PStringData == 0 || ((const long*)PStringData)[1] == 0; }
 };
 
@@ -38,7 +42,7 @@ class CWideString
 {
 public:
     void* PStringData;
-    CCharString ConvertToCharString() const;                                        // 0x0099B2C0
+    CCharString ToCharString() const;                                        // 0x0099B2C0
     bool operator!=(const wchar_t* other) const;                                    // 0x0099B150
 };
 
@@ -194,8 +198,8 @@ void CASoundManager::RegisterAtmosSoundBank(unsigned long id, const CWideString&
     bank->SetAtmos();
     DisplayProgress("Register Atmos Sound Bank", -1.0f, false, false);
     CSoundBankRecord record;
-    record.Name = name.ConvertToCharString();
-    record.FileName = fileName.ConvertToCharString();
+    record.Name = name.ToCharString();
+    record.FileName = fileName.ToCharString();
     record.Bank.Reset(bank);
     SoundBanks.Add(id, record);
 }

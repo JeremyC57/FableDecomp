@@ -147,7 +147,6 @@ _helper_5b155a	0042a8bd	0042b44a
 ??1InitGuard@@QAE@XZ	0099eae0	00438570
 ?Build@Builder@@QAEPAU1@XZ	0043ff30	00438570
 ?g_PlayerGuiDef@@3UCPlayerGuiDefPointer@@A	013b878c	00438770
-??_7CTBaseSingletonNoDefaultAlloc@@6B@	01231720	0043cb60
 ?C3DAnimationBlendState_vtable@@3QAXA	0122f598	0043f450
 @CActiveFile_Helper_0043f230@4	0043f230	0043fcd0
 ?Release@T@@QAEXPAX0@Z	0043f510	0043fdc0
@@ -19505,7 +19504,7 @@ _floor0_map_lazy_init@12	00ca36e0	00ca39c0
 ??_7?$CPersistContext_TransferableComponent@_K@@6B@	01231c80	0044bb00
 ??$insert@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1@Z	0053cb02	0053cb20
 ??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z	0053c94a	0053cb20
-??0CCharString@@QAE@PBDH@Z	0099ebf0	008db030
+??0CCharString@@QAE@PBDH@Z	0099ebf0	006ac910
 ?IsTimeToPrepareMeal@CAIStateGroup_PrepareMeal@@ABE_NXZ	009462a0	00946330
 ??0CCreatureAction_ScorpionRecover@@QAE@AAVCThingCreatureBase@@@Z	008e4770	0097c5e0
 ?UpdateCombat@CAIStateGroup_ScorpionKing@@IAEXXZ	0097bda0	0097c5e0
@@ -33406,7 +33405,6 @@ _MAX_NODE_SIZE	01230894	00a770b0
 ?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z	005bdec1	005bdfb1
 ?GetMaxNumberOfItems@CTCInventoryItem@@SIJJ@Z	005d99f0	005bec92
 ??$__find_if@PAVCCategory@NInventory@@VCIsInventoryCategory@2@@std@@YIPAVCCategory@NInventory@@PAV12@0VCIsInventoryCategory@2@ABUrandom_access_iterator_tag@0@@Z	005c06c3	005c08d3
-?GetActionSpeedMultiplier@CTCHaste@@QAEMXZ	007fffb0	00647ab4
 ?GetAnimationSpeedValue@CTCWeapon@@QAEMXZ	005da850	006655a0
 ?GetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QBEMXZ	004c5fa0	006655a0
 ?GetMaxStrikeSpeed@CTCHeroExperience@@QAEMXZ	006d6540	006655a0
@@ -38411,8 +38409,6 @@ _COS_45	013bad6c	0121ee10
 ?SetLungedThisFrame@@YAMXZ	00c62350	00c62370
 ??$GetAllThings@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z	0094b490	00947eb0
 ??$sort@PAU?$pair@JVCSoundBankRecord@@@std@@VCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0VCSoundBankEntryLess@@@Z	009939b0	00991c10
-??4CCharString@@QAEAAV0@ABV0@@Z	0099efb0	00991c10
-?ConvertToCharString@CWideString@@QBE?AVCCharString@@XZ	0099b2c0	00991c10
 ?DisplayProgress@@YIXABVCCharString@@M_N1@Z	009e9f40	00991c10
 ?_M_insert_overflow@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEXPAU?$pair@JVCSoundBankRecord@@@2@ABU32@ABV__false_type@2@I_N@Z	00993310	00991c10
 ?GetFrequencyTableEntry@@YAKMM@Z	00c6bdc0	00c6be60
@@ -40661,3 +40657,10 @@ __purecall	00bfea08	00418b7a
 ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z	005db480	005dd670
 ?Clone@CAnimComponentStrikeResponseAnim@@UBEPAVCAnimComponentBase@@XZ	005db4a0	005dd670
 ?OnLevelUnload@CTCBase@@UAEXXZ	00686900	004d2b2a
+?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	0055bbf0	0053e4e0
+?OnHovered@CHoverable@NUISystem@@MAEXXZ	0055bae0	00558ec0
+?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	0055bde0	00558ec0
+?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	00403f90	004045c0
+?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	00405a10	00405a60
+?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	004cbe00	004cc5c0
+?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ	006c5080	006c9ee0

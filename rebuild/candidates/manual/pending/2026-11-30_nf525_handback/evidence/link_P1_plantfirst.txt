@@ -1,0 +1,60 @@
+## HEAD set (11 objects): 00405a10/work 004cbe00/work 00403f90/work 006c5080/work 004045c0/work 00405a60/work 004cc5c0/work 006c9ee0/work 00403fc0/work 004059f0/work 004cbde0/work
+duplicates 0
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 3 ?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+UNRESOLVED 3 ?TransferObjectSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 2 ?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z
+UNRESOLVED 1 ?TransferVectorLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z
+UNRESOLVED 1 ?TransferVectorSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z
+DEFINED ??0?$CPersistContext_TransferableComponent@C@@QAE@AAC@Z in 004cc5c0.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@E@@QAE@AAE@Z in 00405a60.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@_N@@QAE@AA_N@Z in 004045c0.obj
+DEFINED ??0?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@QAE@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@Z in 006c9ee0.obj
+DEFINED ??0CPersistContext_TransferableComponentGenericType@@QAE@XZ in 004045c0.obj
+DEFINED ??0CPersistContext_TransferableVectorGenericType@@QAE@XZ in 006c9ee0.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@C@@6B@ in 004cc5c0.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@E@@6B@ in 00405a60.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@_N@@6B@ in 004045c0.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@6B@ in 006c9ee0.obj
+DEFINED ??_7CPersistContext_TransferableComponentGenericType@@6B@ in 004045c0.obj
+DEFINED ??_7CPersistContext_TransferableVectorGenericType@@6B@ in 006c9ee0.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ in 006c5080.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z in 004cbde0.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z in 004059f0.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z in 00403fc0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 004cbe00.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 00405a10.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 00403f90.obj
+## new set (12 objects): d/plant_P1 00405a10/work 004cbe00/work 00403f90/work 006c5080/work 004045c0/work 00405a60/work 004cc5c0/work 006c9ee0/work 00403fc0/work 004059f0/work 004cbde0/work
+duplicates 0
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXJ@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 3 ?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+UNRESOLVED 3 ?TransferObjectSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 3 ?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z
+UNRESOLVED 1 ?TransferVectorLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z
+UNRESOLVED 1 ?TransferVectorSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z
+DEFINED ??0?$CPersistContext_TransferableComponent@C@@QAE@AAC@Z in 004cc5c0.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@E@@QAE@AAE@Z in 00405a60.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@_N@@QAE@AA_N@Z in 004045c0.obj
+DEFINED ??0?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@QAE@AAV?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@@Z in 006c9ee0.obj
+DEFINED ??0CPersistContext_TransferableComponentGenericType@@QAE@XZ in 004045c0.obj
+DEFINED ??0CPersistContext_TransferableVectorGenericType@@QAE@XZ in 006c9ee0.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@C@@6B@ in 004cc5c0.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@E@@6B@ in 00405a60.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@_N@@6B@ in 004045c0.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@6B@ in 006c9ee0.obj
+DEFINED ??_7CPersistContext_TransferableComponentGenericType@@6B@ in 004045c0.obj
+DEFINED ??_7CPersistContext_TransferableVectorGenericType@@6B@ in 006c9ee0.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ in 006c5080.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z in 004cbde0.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z in 004059f0.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z in 00403fc0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 004cbe00.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in planted_copy.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 00403f90.obj
+## diff HEAD -> new
+LK_DONE

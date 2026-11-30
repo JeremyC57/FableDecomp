@@ -1,0 +1,15 @@
+# NF525 locks (owner NF525), taken 2026-11-30
+0043cb60	released at hand-back	I2/I3/item3
+0055bae0	released at hand-back	I2/I3/item3
+0055bbf0	released at hand-back	I2/I3/item3
+0055bde0	released at hand-back	I2/I3/item3
+00647ab4	released at hand-back	I2/I3/item3
+008db030	released at hand-back	I2/I3/item3
+00991c10	released at hand-back	I2/I3/item3
+0056e3e0	released at hand-back	I2/I3/item3
+0069df50	released at hand-back	I2/I3/item3
+007650d0	released at hand-back	I2/I3/item3
+00405a10	released at hand-back	P1 (item 2)
+004cbe00	released at hand-back	P1 (item 2)
+00403f90	released at hand-back	P1 (item 2)
+006c5080	released at hand-back	P1 (item 2)

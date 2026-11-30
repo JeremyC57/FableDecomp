@@ -1,0 +1,6 @@
+0043cb60	BAD	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z -> none	0043cb60	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0055bae0	BAD	?OnHovered@CHoverable@NUISystem@@MAEXXZ -> none	0055bae0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0055bbf0	BAD	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ -> none	0055bbf0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0055bde0	BAD	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ -> none	0055bde0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0043cb60	OK	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@ -> 01231720	01231720
+00647ab4	OK	?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ -> 007fffb0	007fffb0

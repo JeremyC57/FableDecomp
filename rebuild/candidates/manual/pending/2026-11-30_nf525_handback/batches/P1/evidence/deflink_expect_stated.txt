@@ -1,0 +1,10 @@
+NF525 P1 definer link (RHP8-6), stated BEFORE the run (R504-8).
+HEAD = the 4 HEAD P1 objects, new = the 4 new ones; extras both sides (fresh HEAD compiles, work/wd_X5): the vftable emitters 0x004045C0, 0x00405A60, 0x004CC5C0, 0x006C9EE0 (they name the new selves in their vftables) and the landed TransferIn twins 0x00403FC0, 0x004059F0, 0x004CBDE0 (the same instances on the same header).
+Expected: duplicates HEAD 2 (the three rows' shared stand-in TransferOut) -> new 0 (distinct PDB selves); no NEW_UNRESOLVED; the four new names defined once each.
+Plant: a second copy of the new 0x00405A10 object; strong external definitions (strongdefs505):
+0
+-> duplicates new + that count.
+RESTATED before a second plant run (advisor review; the first run's count was printed in the same command): plant = the copy of the new
+0x00405A10 object placed FIRST in the link order. Expected: duplicates +0 (0 strong definitions); the llvm-nm definer set of
+?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z 1 -> 2; the map's defining object of that
+symbol moves 00405a10.obj -> planted_copy.obj. -> evidence/link_P1_plantfirst.txt

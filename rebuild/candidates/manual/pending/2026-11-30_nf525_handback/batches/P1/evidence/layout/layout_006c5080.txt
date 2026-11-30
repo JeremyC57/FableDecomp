@@ -1,0 +1,10 @@
+== HEAD CPersistContext_TransferableVector
+         0 | struct CPersistContext_TransferableVector
+         0 |   unsigned char[4] _pad
+         4 |   CRange * m_pRange
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF525/batches/P1/evidence/layout/_lay_006c5080_N.cpp:16:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?

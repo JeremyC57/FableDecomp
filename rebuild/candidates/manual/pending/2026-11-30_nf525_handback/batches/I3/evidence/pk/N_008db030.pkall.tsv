@@ -1,0 +1,20 @@
+# leaf ??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z
+# leaf ??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+EQ	EQ	00403a00	b	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ_AMBIG	NEQ	00429a45	c	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00834cd0	c	pickany	31	31	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+EQ	EQ	00739db0	b	pickany	19	19	n	n	??1CAnimFilterOfGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CModeBase@CTCCreatureModeManager@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z
+NEQ	NEQ	0073d860	b	pickany	7	278	n	n	??1CModeStandBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Vector_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Vector_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+EQ	EQ	0073e8f0	b,c	pickany	80	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??_GCAnimFilterOfGroup@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z

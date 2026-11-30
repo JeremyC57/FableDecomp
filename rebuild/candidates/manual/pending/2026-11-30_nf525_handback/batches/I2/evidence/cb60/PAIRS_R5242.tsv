@@ -1,0 +1,8 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+004b6aa0	10	dir32	??_7CTBaseSingletonNoDefaultAlloc@@6B@	01239370	missing	other_spelling	vftable	agree_pdb	??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@	leaf	-
+004b6aa0	18	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+009a6b70	10	dir32	??_7CTBaseSingletonNoDefaultAlloc@@6B@	0129afec	missing	no_self	vftable	untracked		leaf	-
+009a6b70	18	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+0043cb60	-	slot	??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	0043cb60	self_target	-	slot	-	-	slot	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@#0
+004b6aa0	-	slot	??_ECTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	0043cb60	missing	self	slot	split_fixable	??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	slot	??_7CTBaseSingletonNoDefaultAlloc@@6B@#0
+009a6b70	-	slot	??_ECTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	0043cb60	missing	self	slot	split_fixable	??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	slot	??_7CTBaseSingletonNoDefaultAlloc@@6B@#0

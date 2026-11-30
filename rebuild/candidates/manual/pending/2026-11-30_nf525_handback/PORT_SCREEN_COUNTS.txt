@@ -1,0 +1,21 @@
+pairs 532 targets 510
+any_fixed	12
+any_folded	36
+any_header_lane	11
+any_hp30_def_header	23
+any_inherited_slot	88
+any_stayoff	14
+any_t3	118
+candidate	322
+fixed	11
+folded	12
+header_lane	3
+inherited_slot	64
+stayoff	2
+t3	118
+controls	[('CONTROL_stale', 't3', 't3:2337:nf324; stale:leaf=?CDiskFileWin32_GetLength@@YIJPBVCDiskFileWin32@@@Z'), ('CONTROL_fixed', 't3', 't3:2337:nf324; fixed:leaf_is_slot_symbol'), ('CONTROL_header', 't3', 't3:2337:nf324; header_lane:no')]
+rows (targets) by verdict	Counter({'candidate': 322, 't3': 111, 'inherited_slot': 59, 'fixed': 11, 'header_lane': 3, 'stayoff': 2, 'folded': 2})
+targets with two or more slot symbols	14	{'0042d930': ['??_ECDefPointeeBase@@UAEPAXI@Z', '??_ECUIDef@NUISystem@@UAEPAXI@Z', '?Delete@CIVCountedPointeeBase@@UBEXXZ'], '0069b790': ['??_ECGameCameraManager@@UAEPAXI@Z', '?Update@CGameCameraManager@@UAEXXZ'], '0073e940': ['??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z', '??_ECAnimFilterOfGroup@@UAEPAXI@Z'], '007e72c0': ['?Validate@CBaseObject@@UBEXXZ', '?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ'], '00856190': ['?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z', '?IsActionReadyForInterruptionByMovement@CCreatureActionBase@@UBE_NABVC3DVector@@@Z'], '008562d0': ['?IsBlockCounter@CCombatActionBase@@MBE_NXZ', '?IsBlockCounter@CCreatureActionBase@@UBE_NXZ'], '008562e0': ['?IsVitalStrike@CCombatActionBase@@MBE_NXZ', '?IsVitalStrike@CCreatureActionBase@@UBE_NXZ'], '008562f0': ['?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ', '?IsUsingAnimationMovement@CCreatureActionBase@@MBE_NXZ'], '00856300': ['?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ', '?IsMovementUsingPhysics@CCreatureActionBase@@MBE_NXZ'], '00987cf0': ['?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ', '?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ', '?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ'], '00a19ce0': ['?CreateLineList@CSB@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z', '?Reset@CSB@@UAEXXZ'], '00a19cf0': ['?CreateLineList@CSB@@UAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z', '?Reset@CSB@@UAEXXZ'], '00a7f2a0': ['?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ', '?GetNeighbours@CNavNavigableLeafNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ'], '00bfea08': ['??_ECAIGameCameraBase@@UAEPAXI@Z', '??_ECAnimFilterBase@@UAEPAXI@Z', '??_ECCombatSequenceBase@@UAEPAXI@Z', '??_ECIDrawWorld@@UAEPAXI@Z', '??_ECIDrawWorldMap@@UAEPAXI@Z', '??_ECIPhysicsFacesSegmentBase@@UAEPAXI@Z', '??_ECNavigatorExternalInterface@@UAEPAXI@Z', '?ConsolidateFreeAreas@CMemoryAllocatorBase@@UAEXXZ']}
+candidates by catalog class v slot-symbol class	Counter({'same': 317, 'differs': 5})
+decl	Counter({'optin': 338, 'yes': 183, 'no': 8, 'sig_partial': 3})
+header_lane by header	[('CANavQuadTreeNode.h', 7), ('CMiniMapDisplay.h', 1), ('NUISystem_CComponent.h', 1), ('CShaderBase.h', 1), ('CPSCSplineBase.h', 1), ('CDiskFileWin32.h', 0)]

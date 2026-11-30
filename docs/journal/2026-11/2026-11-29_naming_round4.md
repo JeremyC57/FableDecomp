@@ -918,3 +918,7 @@ later header round. A planning agent writes a full updated plan, fastest naming 
 
 **HP30 landed** (2026-11-30, rulings RHP30-1..3): 6 rows plus one opt-in; agree_pdb 32,040 -> 32,045. HP30's header_lane screen moved 217 pairs
 to the naming lane (56 yes, 161 opt-in). NF526 replaced HP30, so both agents are on naming.
+
+**NF525 landed** (2026-11-30, rulings R525-1..3): 11 rows; agree_pdb 32,045 -> 32,054. Its port_onto_header screen cut HP28's
+532 pairs to 322 candidates, now NF527's pool. Calibration (R521-2) 6 of 10. PLAN2 (the full plan) handed back an inventory that
+partitions all 21,087 open addresses; it is filling the missing package fields before adoption.

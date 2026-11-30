@@ -1,0 +1,4 @@
+P1 00405a10 drectve EQUAL (3 dump lines)
+P1 004cbe00 drectve EQUAL (3 dump lines)
+P1 00403f90 drectve EQUAL (3 dump lines)
+P1 006c5080 drectve EQUAL (3 dump lines)

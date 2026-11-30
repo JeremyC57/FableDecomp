@@ -1,0 +1,3 @@
+008db030	OK	??0CCharString@@QAE@PBDJ@Z -> 0099ebf0	0099ebf0
+00991c10	OK	?ToCharString@CWideString@@QBE?AVCCharString@@XZ -> 0099b2c0	0099b2c0
+00991c10	OK	??4CCharString@@QAEABV0@ABV0@@Z -> 0099efb0	0099efb0

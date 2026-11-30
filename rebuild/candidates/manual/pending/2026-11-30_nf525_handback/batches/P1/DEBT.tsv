@@ -1,0 +1,2 @@
+address	class	debt
+006c5080	CPersistContext_TransferableVector<std::pair<long,COpinionDeed*> >	gains a pick-any ?size@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@..@std@@QBEIXZ copy (STLport inline, NOADDR, leafref n, reach n): may land under R524-1

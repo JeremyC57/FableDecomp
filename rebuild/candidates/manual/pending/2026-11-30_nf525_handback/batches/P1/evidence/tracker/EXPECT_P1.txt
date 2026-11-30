@@ -1,0 +1,5 @@
+NF525 P1 tracker dry run, expected moves stated BEFORE the run:
+  0x00405A10, 0x004CBE00, 0x00403F90, 0x006C5080: standin -> agree_pdb (self = the PDB slot name, plus the HAND slot add from its emitter).
+  The other addresses sharing the old stand-in names (?TransferOut@CPersistContext_TransferableComponent@@UAEX.. at 4 more addresses,
+  ?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ at 5 more) stay standin; their "shared name" count drops (7 -> 4, 6 -> 5): no
+  status change, no new split. 0 new splits; agree_pdb +4.

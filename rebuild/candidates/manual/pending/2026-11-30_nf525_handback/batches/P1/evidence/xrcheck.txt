@@ -1,0 +1,4 @@
+00405a10	BAD	?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z -> none	00405a10	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004cbe00	BAD	?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z -> none	004cbe00	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00403f90	BAD	?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z -> none	00403f90	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+006c5080	BAD	?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ -> none	006c5080	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

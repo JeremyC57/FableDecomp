@@ -1,0 +1,7 @@
+symbol	status	addresses	locked_not_compiled
+?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ	TOO_MANY	1091 sources	
+?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	TOO_MANY	187 sources	00403f90,00405a10,004cbe00
+?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	TOO_MANY	187 sources	00403f90,00405a10,004cbe00
+?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	TOO_MANY	187 sources	00403f90,00405a10,004cbe00
+?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	TOO_MANY	187 sources	00403f90,00405a10,004cbe00
+?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ	REFS	00614420,006d3800,007b4010,0057f745,005c0923	006c5080

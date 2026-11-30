@@ -1,0 +1,16 @@
+## HEAD set (4 objects): 00405a10/work 004cbe00/work 00403f90/work 006c5080/work
+duplicates 2
+  DUP hiscall CPersistContext_TransferableComponent::TransferOut(class CPersistContext *,class CCharString *)" (?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z) already defined in 00405a10.obj; second definition ignored
+  DUP hiscall CPersistContext_TransferableComponent::TransferOut(class CPersistContext *,class CCharString *)" (?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z) already defined in 00405a10.obj; second definition ignored
+DEFINED ?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z in 00405a10.obj
+DEFINED ?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ in 006c5080.obj
+## new set (4 objects): 00405a10/work 004cbe00/work 00403f90/work 006c5080/work
+duplicates 0
+DEFINED ?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ in 006c5080.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 004cbe00.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 00405a10.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 00403f90.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z
+RESOLVED_TO_GONE ?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ
+LK_DONE

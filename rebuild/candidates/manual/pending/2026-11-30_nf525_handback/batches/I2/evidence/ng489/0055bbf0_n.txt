@@ -1,0 +1,12 @@
+0055bbf0 NUISystem::CHoverable::RemoveFromHoveredList RELOCATION_MATCH
+OK   0055bbf0 self   agree_pdb        ?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ
+OK   00bfea14 +2c    agree_std        _free
+FAIL 013b8ad4 +2     split_unknown    ?GHoveredComponents@CHoverable@NUISystem@@2V?$list@PAVCComponent@NUISystem@@@std@@A   [landed: ?GAlreadyHovered@CHoverable@NUISystem@@2V?$CRetailList@PAVCHoverable@NUISystem@@@2@A,?HoveredComponents_013b8ad4@NUISystem@@3UCHoveredList@1@A,?g_HoverList@NUIS]
+FAIL SHARED_HEADER_AVAILABLE (row) CObserver: #include "engine/CObserver.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CHoverable: #include "engine/CHoverable.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CHoverable: #include "engine/CHoverable.h"
+FAIL LOCAL_CLASS _List_node_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS list: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

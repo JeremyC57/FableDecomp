@@ -1,0 +1,7 @@
+         0 | class CPersistContext_TransferableVector<struct std::pair<long, class COpinionDeed *> >
+         0 |   class CPersistContext_TransferableVectorGenericType (primary base)
+         0 |     (CPersistContext_TransferableVectorGenericType vftable pointer)
+         4 |   std::vector<pair<long, COpinionDeed *>, std::allocator<pair<long, COpinionDeed *> > > * TransVector
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

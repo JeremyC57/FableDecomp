@@ -1,0 +1,10 @@
+== HEAD CPersistContext_TransferableComponent
+         0 | struct CPersistContext_TransferableComponent
+         0 |   (CPersistContext_TransferableComponent vftable pointer)
+         4 |   _Bool * m_pValue
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF525/batches/P1/evidence/layout/_lay_00403f90_N.cpp:23:39: error: unknown type name 'CPersistContext_TransferableComponent'; did you mean 'CPersistContext_TransferableComponentGenericType'?

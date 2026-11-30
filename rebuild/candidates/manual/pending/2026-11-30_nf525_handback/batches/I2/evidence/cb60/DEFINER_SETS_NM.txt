@@ -1,0 +1,12 @@
+HEAD	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	2	 0043b570 0043a570
+HEAD	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@	2	 0043b570 0043a570
+HEAD	??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	3	 0043cb60 004b6aa0 009a6b70
+HEAD	??_7CTBaseSingletonNoDefaultAlloc@@6B@	3	 0043cb60 004b6aa0 009a6b70
+new	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	3	 0043cb60 0043b570 0043a570
+new	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@	3	 0043cb60 0043b570 0043a570
+new	??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	2	 004b6aa0 009a6b70
+new	??_7CTBaseSingletonNoDefaultAlloc@@6B@	2	 004b6aa0 009a6b70
+plant	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	4	 planted_copy 0043cb60 0043b570 0043a570
+plant	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@	4	 planted_copy 0043cb60 0043b570 0043a570
+plant	??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	2	 004b6aa0 009a6b70
+plant	??_7CTBaseSingletonNoDefaultAlloc@@6B@	2	 004b6aa0 009a6b70

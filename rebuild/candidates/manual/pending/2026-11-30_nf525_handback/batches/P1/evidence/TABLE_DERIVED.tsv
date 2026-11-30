@@ -1,0 +1,4 @@
+address	verdict	symbol	target	other_witnesses
+00405a10	REPRODUCED	?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	
+004cbe00	sidecar	?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00405a10
+00403f90	sidecar	??YCCharString@@QAEABV0@PBD@Z	0099f100	0055e5f0

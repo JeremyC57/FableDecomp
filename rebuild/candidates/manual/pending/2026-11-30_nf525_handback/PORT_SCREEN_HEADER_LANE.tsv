@@ -1,0 +1,12 @@
+target	slot_symbol	header	decl	decl_evidence	verdict
+004426e0	??_ECMiniMapDisplay@@UAEPAXI@Z	CMiniMapDisplay.h	sig_partial	virtual ~CMiniMapDisplay private [#ifdef FABLE_RETAIL_CMINIMAPDISPLAY] {access private!=public} ; virtual ~CMiniMapDisplay private [#ifdef FABLE_RETAIL_CMINIMAPDISPLAY] {access private!=public}	header_lane
+0054eca0	?LoadAndReturnDef@CComponent@NUISystem@@UBE?AV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@XZ	NUISystem_CComponent.h	no	CComponent::LoadAndReturnDef absent from the class body	inherited_slot
+00987d10	??_ECShaderBase@@MAEPAXI@Z	CShaderBase.h	sig_partial	virtual ~CShaderBase public {access public!=protected}	header_lane
+00a19b50	?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	CANavQuadTreeNode.h	no	CANavQuadTreeNode::GetNeighbours absent from the class body	t3
+00a19b60	?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	CANavQuadTreeNode.h	no	CANavQuadTreeNode::GetNeighbours absent from the class body	t3
+00a75a80	?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ	CANavQuadTreeNode.h	no	CANavQuadTreeNode::GetRegion absent from the class body	t3
+00a75c00	?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ	CANavQuadTreeNode.h	no	CANavQuadTreeNode::GetRegion absent from the class body	t3
+00a75c10	?GetPreferabilityCost@CANavQuadTreeNode@@UBEEXZ	CANavQuadTreeNode.h	no	CANavQuadTreeNode::GetPreferabilityCost absent from the class body	t3
+00a7f290	?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	CANavQuadTreeNode.h	no	CANavQuadTreeNode::GetNeighbours absent from the class body	inherited_slot
+00a7f2a0	?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	CANavQuadTreeNode.h	no	CANavQuadTreeNode::GetNeighbours absent from the class body	inherited_slot
+00b230c0	??_ECPSCSplineBase@NParticleEngine@@UAEPAXI@Z	CPSCSplineBase.h	sig_partial	virtual ~CPSCSplineBase private [#if defined(FABLE_RETAIL_CPSCSPLINEBASE_PASS23) && !defined(FABLE_RETAIL_CPSCSPLINEBASE_NO_CONTAINERS) && #ifdef FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS] {access private!=public}	header_lane

@@ -212,7 +212,8 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | HP29 | header lane / 3 | 18 | 15 CIntelligentPointer ??_G rows (header already emits them; label was a heuristic miss); Def GetSizeofClass 0x0045853A / 0x00677350; 0x0082A460 on CFadeInFadeOutBase inline-ctor opt-in; 0x00BE8920 virtual CTemporaryBuffer dtor (landed by hand, DIFFER both sides; 0x00A98910 split closes) |
 | 2026-11-30 | HP30 | header lane / 3 | 5 | stat-bar binders 0x00443190..0x00443CA0 + four 0x0043B570 copies EQ (CCrimeStatBar implicit-dtor opt-in); header_lane screen: yes 56 / opt-in 161 -> naming, no 12 + 10 hand-read -> HEADER_QUEUE |
 | running | NF526 | naming (second) | - | HP30 screen yes (41 new ??_G) + opt-in (161, by macro); 0x004431C0 / 0x00443BD0 / 0x00443C10; 0x00454F7C |
-| running | NF525 | 8 / 9 / 12 | - | finish NF524 I2 / I3; port_onto_header recipe (screen 532 pairs, then batches by header); namespace rows (R524-3) |
+| 2026-11-30 | NF525 | naming / 3 | 9 | I2 + I3 (NF524) and P1 (port_onto_header calibration, 4 of 4); PORT_SCREEN: 532 pairs -> 322 candidates, 118 T3, 64 inherited_slot; R525-1..3 |
+| running | NF527 | naming (second) | - | NF525 PORT_SCREEN candidates by header; 0x004B6AA0 / 0x009A6B70; 0x0043B570 singleton opt-in; ??_E rows; namespace rows |
 | 2026-11-30 | NF524 | 8 / 9 / 12 | - | I1 14 port_onto_header rows gated (to land; 7 ALL_EQ, 7 by R524-1); I2 / I3 partly gated (NF525 finishes); 0x00548790 needs 14 accessors; 0x0052EEC0 held |
 | rule | agents | - | - | owner 2026-11-30: back to two agents (one naming, one header) when the next of NF522 / NF523 / HP28 finishes; that finisher is not replaced |
 | 2026-11-30 | NF522 | 8 / 9 / 12 | 1 (+1 narrowing) | T1 census finished (955 needs_port lines under 361 headers; T1 yielded 3 rows over two rounds); T1 batch 0x00646010 / 0x00BDE860 / 0x008E6940 (rename-only, full gates; calibration 3 of 10); R522-1..8; not replaced (owner: back to two agents) |

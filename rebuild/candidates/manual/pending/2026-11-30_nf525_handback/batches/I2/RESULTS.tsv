@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+0043cb60	ACCEPT	??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	NF524/NF525 I2 (full gates, R521-2); lands only with its TABLE_CHANGES delete ??_7CTBaseSingletonNoDefaultAlloc@@6B@ 01231720 (witness 0x0043CB60) and gives the tracker moves 0x0043CB60 + 0x01231720 -> agree_pdb; without it the batch gives agree_pdb +2 (0x0055BBF0, 0x007FFFB0), not +4
+0055bae0	ACCEPT	?OnHovered@CHoverable@NUISystem@@UAEXXZ	?OnHovered@CHoverable@NUISystem@@MAEXXZ	NF524/NF525 I2 (full gates, R521-2)
+0055bbf0	ACCEPT	?RemoveFromHoveredList@CHoverable@NUISystem@@QAEXXZ	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	NF524/NF525 I2 (full gates, R521-2)
+0055bde0	ACCEPT	?OnDeactivate@CHoverable@NUISystem@@QAEXXZ	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	NF524/NF525 I2 (full gates, R521-2)
+00647ab4	ACCEPT	?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	NF524/NF525 I2 (full gates, R521-2)

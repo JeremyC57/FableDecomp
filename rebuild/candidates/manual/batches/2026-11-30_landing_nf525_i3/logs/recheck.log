@@ -1,0 +1,19 @@
+addr       parity           behav  name
+008db030   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008db030   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008db030   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+008db030   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008db030   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008db030   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008db030   RELOCATION_MATCH PASS   CModeGuildmasterPowerUpHeal
+00991c10   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00991c10   WARN SHARED_HEADER_AVAILABLE CASoundBank (engine/CASoundBank.h)
+00991c10   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00991c10   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00991c10   WARN SHARED_HEADER_AVAILABLE CASoundManager (engine/CASoundManager.h)
+00991c10   WARN RELOC_NAME: ??0CSoundBankRecord@@QAE@ABV0@@Z -> 009922f0 labelled 'SRecord::SRecord'
+00991c10   RELOCATION_MATCH PASS   RegisterAtmosSoundBank
+
+WINS: 2
+  008db030 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpHeal::??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z
+  00991c10 RELOCATION_MATCH CASoundManager::?RegisterAtmosSoundBank@CASoundManager@@

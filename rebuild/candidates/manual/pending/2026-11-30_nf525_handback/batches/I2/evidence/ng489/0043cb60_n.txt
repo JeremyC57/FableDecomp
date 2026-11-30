@@ -1,0 +1,5 @@
+0043cb60 CTBaseSingletonNoDefaultAlloc<CPlayerGui>::`scalar deleting destructor' RELOCATION_MATCH
+OK   0043cb60 self   agree_pdb        ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+OK   00bfe9bc +12    agree_pdb        ??3@YAXPAX@Z
+OK   01231720 +a     split_fixable    ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@   [landed: ??_7CTBaseSingletonNoDefaultAlloc@@6B@]
+NAME_GATE PASS

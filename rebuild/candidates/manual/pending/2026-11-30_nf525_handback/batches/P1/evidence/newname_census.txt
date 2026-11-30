@@ -1,0 +1,5 @@
+conflicts=0 of 4; includers=0
+00405a10	?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	UNREAD 187 sources
+004cbe00	?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	UNREAD 187 sources
+00403f90	?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	UNREAD 187 sources
+006c5080	?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ	UNREAD 1091 sources

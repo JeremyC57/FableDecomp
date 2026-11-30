@@ -1,0 +1,9 @@
+== TABLE_CHANGES.tsv
+{'delete': 2} misses 0
+multi-target before 21 after 21 new []
+== HAND_TABLE_CHANGES.tsv
+{'add': 3} misses 0
+multi-target before 21 after 21 new []
+== /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF525/work/I2_all_tc.tsv
+{'delete': 2, 'add': 3} misses 0
+multi-target before 21 after 21 new []

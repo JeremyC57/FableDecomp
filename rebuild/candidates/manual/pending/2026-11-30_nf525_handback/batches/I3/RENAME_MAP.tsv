@@ -1,0 +1,4 @@
+binder	target	old	new
+008db030	0099ebf0	??0CCharString@@QAE@PBDH@Z	??0CCharString@@QAE@PBDJ@Z
+00991c10	0099b2c0	?ConvertToCharString@CWideString@@QBE?AVCCharString@@XZ	?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+00991c10	0099efb0	??4CCharString@@QAEAAV0@ABV0@@Z	??4CCharString@@QAEABV0@ABV0@@Z

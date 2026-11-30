@@ -1,0 +1,6 @@
+address	class	debt
+0055bae0	NUISystem::CHoverable	row-local CHoverable model (RHP28-2): engine/CHoverable.h is a flat global struct with no virtuals
+0055bbf0	NUISystem::CHoverable	the same; the empty local model takes a vfptr (sizeof 1 -> 4, no offsets)
+0055bde0	NUISystem::CHoverable	the same; slot placeholders slot1..slot132 and the UnregisterDrag stand-in (slot 133) stay
+00647ab4	NPlayerGui::CDrawHealth (binder)	pk_all: a pick-any copy ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ NEQ at 0x00A01C10 (5 v 52), leafref n, reach n, in HEAD's object and the new one alike (unchanged by the respell): pre-existing, not gained (RHP25-2 / R524-1)
+0043cb60	CTBaseSingletonNoDefaultAlloc<CPlayerGui>	the landed 0x0043B570 (CPlayerGui ctor, HP30's row, unchanged) defines a pick-any copy of the new self ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z that is NEQ at 0x0043CB60 (30 v 31: it calls an out-of-line ??1, built without FABLE_RETAIL_SINGLETON_INLINE_DTOR); leafref n, reach n; HEAD already binds that copy's ??_E alias to 0x0043CB60 (table line witness 0x0043B570). 0x0043A570's copy is EQ. RULINGS_NEEDED R525-1

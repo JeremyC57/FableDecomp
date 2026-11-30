@@ -1325,3 +1325,17 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - HP30's clang screen classifies; the VC7.1 probe decides.
   - **Owner, 2026-11-30, naming first:** HP30's slot went to a second naming agent, NF526. Header items are queued in
     `naming/HEADER_QUEUE.tsv` and run as one header round when the list is worth it.
+- **NF525 (2026-11-30; coordinator via the advisor):**
+  - **R525-1:** a NEQ pick-any copy of a run row's new self in a landed row the run does not edit is debt (RHP25-2), not a hold, when
+    the row's own object and another landed copy read EQ. A hold applies only if the row's own object shows the NEQ. 0x0043CB60 lands,
+    and 0x0043B570's `??_G<CPlayerGui>` copy (30 v 31 bytes) is debt; its fix is FABLE_RETAIL_SINGLETON_INLINE_DTOR in 0x0043B570
+    (NF527 item 2).
+  - **R525-2:** never add a table line that makes a symbol two-target (multi-target 21 must stay 21). 0x004B6AA0 / 0x009A6B70's
+    stand-in `??_7CTBaseSingletonNoDefaultAlloc@@6B@` pairs are not added. Those rows port onto the template header instead (NF527).
+  - **R525-3:** a port_onto_header pair whose slot symbol binds more than one retail address is screened out as inherited_slot, unless
+    a PDB set names the slot symbol at that exact target. The rest route by whether the derived header declares the override: naming
+    lane if it does, HEADER_QUEUE if not. Class-mismatch candidates are read by hand, never batched.
+  - **Calibration (R521-2):** 0x00647AB4, 0x008DB030 and 0x00991C10 are rename-only rows that passed the full gates with the census.
+    The count is now 6 of 10.
+  - **Post on a self respell:** land_check's rename-only stage applies to rename-only rows. A row whose defined self changes (a
+    full-gate port or respell) fails it by design, so post runs pk, then witness, for such batches.

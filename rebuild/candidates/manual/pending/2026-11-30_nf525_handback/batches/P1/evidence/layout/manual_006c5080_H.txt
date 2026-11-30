@@ -1,0 +1,5 @@
+         0 | struct CPersistContext_TransferableVector
+         0 |   unsigned char[4] _pad
+         4 |   CRange * m_pRange
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]

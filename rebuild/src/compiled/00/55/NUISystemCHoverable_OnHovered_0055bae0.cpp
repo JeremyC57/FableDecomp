@@ -1,5 +1,9 @@
 // NUISystem::CHoverable::OnHovered() -- remember the requested state as the state before hovering, change to the definition's hovered state, then run the on-hovered actions
-// Leaf: ?OnHovered@CHoverable@NUISystem@@UAEXXZ
+// Leaf: ?OnHovered@CHoverable@NUISystem@@MAEXXZ
+// Naming (NF524, 2026-11-30; RHP28-2 local-model respell, DEBT: engine/CHoverable.h is a generated flat global `struct CHoverable` with no
+//   virtuals and no NUISystem namespace, so it cannot model NUISystem::CHoverable's vftable slot (R520-2 (ii)'s checkable reason)): `protected:` on the
+//   existing virtual OnHovered (slot 143 of the CHoverable vftable 0x0124BFB4; access only, no member / vfptr / layout change, R522-7).
+//   Self ?OnHovered@CHoverable@NUISystem@@UAEXXZ -> ?OnHovered@CHoverable@NUISystem@@MAEXXZ (Ego_r.pdb + FableWin.pdb).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0055BAE0, 96 bytes, virtual thiscall, plain `ret`.
 // Identity (proven): slot 143 (+0x23C) of CHoverable's vtable 0x0124BFB4, inherited by CDraggableInto 0x0124B2D4;
@@ -64,6 +68,7 @@ class CHoverable : public CChangingStateComponent { public:
     bool WasHovered;                                            // +0x160
     std::list<CCountedPointer<CAction> >* PActionsOnHovered;    // +0x164
     std::list<CCountedPointer<CAction> >* PActionsOnUnhovered;  // +0x168
+protected:
     virtual void OnHovered();
 };
 }

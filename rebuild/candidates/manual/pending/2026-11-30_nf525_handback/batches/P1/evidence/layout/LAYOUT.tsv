@@ -1,0 +1,4 @@
+00405a10	NO_DUMP	CPersistContext_TransferableComponent	8	?	405a10_N.cpp:20:39: error: unknown type name 'CPersistContext_TransferableComponent'; did you mean 'CPersistContext_TransferableComponentGenericType'?
+004cbe00	NO_DUMP	CPersistContext_TransferableComponent	8	?	4cbe00_N.cpp:20:39: error: unknown type name 'CPersistContext_TransferableComponent'; did you mean 'CPersistContext_TransferableComponentGenericType'?
+00403f90	NO_DUMP	CPersistContext_TransferableComponent	8	?	403f90_N.cpp:23:39: error: unknown type name 'CPersistContext_TransferableComponent'; did you mean 'CPersistContext_TransferableComponentGenericType'?
+006c5080	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_006c5080_N.cpp:16:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?

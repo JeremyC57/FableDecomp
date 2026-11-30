@@ -1,0 +1,32 @@
+== HEAD NUISystem::CHoverable
+         0 | class NUISystem::CHoverable
+         0 |   class NUISystem::CChangingStateComponent (primary base)
+         0 |     class NUISystem::CComponent (primary base)
+         0 |       (CComponent vftable pointer)
+         4 |       class NUISystem::CUIInterface (base) (empty)
+         4 |     unsigned char[328] _pad04
+       332 |     unsigned long RequestedState
+       336 |     unsigned char[12] _pad150
+       348 |   unsigned long StateBeforeHovered
+       352 |   _Bool WasHovered
+       356 |   std::list<CCountedPointer<CAction> > * PActionsOnHovered
+       360 |   std::list<CCountedPointer<CAction> > * PActionsOnUnhovered
+           | [sizeof=364, align=4,
+           |  nvsize=364, nvalign=4]
+
+== NEW
+         0 | class NUISystem::CHoverable
+         0 |   class NUISystem::CChangingStateComponent (primary base)
+         0 |     class NUISystem::CComponent (primary base)
+         0 |       (CComponent vftable pointer)
+         4 |       class NUISystem::CUIInterface (base) (empty)
+         4 |     unsigned char[328] _pad04
+       332 |     unsigned long RequestedState
+       336 |     unsigned char[12] _pad150
+       348 |   unsigned long StateBeforeHovered
+       352 |   _Bool WasHovered
+       356 |   std::list<CCountedPointer<CAction> > * PActionsOnHovered
+       360 |   std::list<CCountedPointer<CAction> > * PActionsOnUnhovered
+           | [sizeof=364, align=4,
+           |  nvsize=364, nvalign=4]
+

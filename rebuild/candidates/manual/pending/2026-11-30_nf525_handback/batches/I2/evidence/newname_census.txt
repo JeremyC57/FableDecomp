@@ -1,0 +1,5 @@
+conflicts=0 of 4; includers=0
+0043cb60	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	UNREAD no identifier
+0055bae0	?OnHovered@CHoverable@NUISystem@@MAEXXZ	UNREAD 0055aeb0
+0055bbf0	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	clean
+0055bde0	?OnDeactivate@CHoverable@NUISystem@@MAEXXZ	clean

@@ -1,0 +1,18 @@
+addr       parity           behav  name
+0043cb60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0055bae0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0055bae0   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0055bae0   MATCH            PASS   OnHovered
+0055bbf0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0055bbf0   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0055bbf0   RELOCATION_MATCH PASS   RemoveFromHoveredList
+0055bde0   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0055bde0   MATCH            PASS   OnDeactivate
+00647ab4   RELOCATION_MATCH PASS   Draw
+
+WINS: 5
+  0043cb60 RELOCATION_MATCH CTBaseSingletonNoDefaultAlloc<CPlayerGui>::??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z
+  0055bae0 MATCH NUISystem::CHoverable::?OnHovered@CHoverable@NUISystem@@MAEXXZ
+  0055bbf0 RELOCATION_MATCH NUISystem::CHoverable::?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ
+  0055bde0 MATCH NUISystem::CHoverable::?OnDeactivate@CHoverable@NUISystem@@MAEXXZ
+  00647ab4 RELOCATION_MATCH NPlayerGui::CDrawHealth::?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

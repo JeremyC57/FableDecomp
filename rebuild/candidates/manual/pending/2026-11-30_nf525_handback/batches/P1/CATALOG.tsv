@@ -1,0 +1,2 @@
+batch	address	old_label	new_label	note
+P1	006c5080	CPersistContext_TransferableVector::vfunc_0	CPersistContext_TransferableVector<std::pair<long,COpinionDeed *> >::Size	auto-re-candidates.tsv name relabel (applied before the tracker compare): the PDB slot-0 member (Ego_r / FableWin ?Size@?$CPersistContext_TransferableVector@..@@EAEJXZ); source file keeps its name

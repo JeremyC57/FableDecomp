@@ -1,0 +1,59 @@
+## HEAD set (8 objects): 008db030/work 00991c10/work 0099ebf0/work 0099efb0/work 0099b2c0/work 006ac910/work 00e1e530/work 00e80d60/work
+duplicates 0
+UNRESOLVED 3 ??0CCharString@@QAE@PBDH@Z
+UNRESOLVED 3 ??0CCharString@@QAE@XZ
+UNRESOLVED 5 ??1CCharString@@QAE@XZ
+UNRESOLVED 1 ??ACCutsceneCastMap@Row00e80d60@@QAEAAUCScriptGameResourceObjectScriptedThingBase@1@ABVCCharString@@@Z
+UNRESOLVED 1 ?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z
+UNRESOLVED 1 ?DisplayProgress@@YIXABVCCharString@@M_N1@Z
+UNRESOLVED 1 ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+UNRESOLVED 1 ?RunCutsceneMacro@Row00e80d60@@YIXABVCCharString@@PAUCCutsceneCastMap@1@HPAUCCutsceneArgMap@1@HH@Z
+UNRESOLVED 2 ?UnassignString@CCharString@@IAEXXZ
+UNRESOLVED 1 ?g_CCharStringInstanceCount_013BD800@@3HA
+DEFINED ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z in 008db030.obj
+DEFINED ??0CCharString@@QAE@PBDJ@Z in 0099ebf0.obj
+DEFINED ??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z in 008db030.obj
+DEFINED ??4CCharString@@QAEABV0@ABV0@@Z in 0099efb0.obj
+DEFINED ??_7CModeGuildmasterPowerUpHeal@NCreatureMode@@6B@ in 008db030.obj
+DEFINED ??_ECModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z in 008db030.obj
+DEFINED ??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z in 008db030.obj
+DEFINED ?GetAsCharArray@CCharString@@QBEPBDXZ in 008db030.obj
+DEFINED ?GetAsCharArray@CWideString@@QBEPBGXZ in 0099b2c0.obj
+DEFINED ?GetLength@CCharString@@QBEJXZ in 008db030.obj
+DEFINED ?GetLength@CWideString@@QBEJXZ in 0099b2c0.obj
+DEFINED ?GetLength@CWideStringData@@QBEJXZ in 0099b2c0.obj
+DEFINED ?PeekStringData@CWideStringData@@QAEPBGXZ in 0099b2c0.obj
+DEFINED ?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z in 00991c10.obj
+DEFINED ?Run@Script@Row00e80d60@@QAEXVCCharString@@@Z in 00e80d60.obj
+DEFINED ?ToCharString@CWideString@@QBE?AVCCharString@@XZ in 0099b2c0.obj
+## new set (9 objects): 008db030/work 00991c10/work 0099ebf0/work 0099efb0/work 0099b2c0/work 006ac910/work 00e1e530/work 00e80d60/work d/plant_I3
+duplicates 1
+  DUP 6: "public: void __thiscall CASoundManager::RegisterAtmosSoundBank(unsigned long,class CWideString const &,class CWideString const &)" (?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z) already defined in 00991c10.obj; second definition ignored
+UNRESOLVED 3 ??0CCharString@@QAE@PBDH@Z
+UNRESOLVED 4 ??0CCharString@@QAE@XZ
+UNRESOLVED 6 ??1CCharString@@QAE@XZ
+UNRESOLVED 1 ??ACCutsceneCastMap@Row00e80d60@@QAEAAUCScriptGameResourceObjectScriptedThingBase@1@ABVCCharString@@@Z
+UNRESOLVED 1 ?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z
+UNRESOLVED 2 ?DisplayProgress@@YIXABVCCharString@@M_N1@Z
+UNRESOLVED 1 ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+UNRESOLVED 1 ?RunCutsceneMacro@Row00e80d60@@YIXABVCCharString@@PAUCCutsceneCastMap@1@HPAUCCutsceneArgMap@1@HH@Z
+UNRESOLVED 2 ?UnassignString@CCharString@@IAEXXZ
+UNRESOLVED 1 ?g_CCharStringInstanceCount_013BD800@@3HA
+DEFINED ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z in 008db030.obj
+DEFINED ??0CCharString@@QAE@PBDJ@Z in 0099ebf0.obj
+DEFINED ??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@M@Z in 008db030.obj
+DEFINED ??4CCharString@@QAEABV0@ABV0@@Z in 0099efb0.obj
+DEFINED ??_7CModeGuildmasterPowerUpHeal@NCreatureMode@@6B@ in 008db030.obj
+DEFINED ??_ECModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z in 008db030.obj
+DEFINED ??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z in 008db030.obj
+DEFINED ?GetAsCharArray@CCharString@@QBEPBDXZ in 008db030.obj
+DEFINED ?GetAsCharArray@CWideString@@QBEPBGXZ in 0099b2c0.obj
+DEFINED ?GetLength@CCharString@@QBEJXZ in 008db030.obj
+DEFINED ?GetLength@CWideString@@QBEJXZ in 0099b2c0.obj
+DEFINED ?GetLength@CWideStringData@@QBEJXZ in 0099b2c0.obj
+DEFINED ?PeekStringData@CWideStringData@@QAEPBGXZ in 0099b2c0.obj
+DEFINED ?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z in 00991c10.obj
+DEFINED ?Run@Script@Row00e80d60@@QAEXVCCharString@@@Z in 00e80d60.obj
+DEFINED ?ToCharString@CWideString@@QBE?AVCCharString@@XZ in 0099b2c0.obj
+## diff HEAD -> new
+LK_DONE

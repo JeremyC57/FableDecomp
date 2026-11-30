@@ -1,0 +1,8 @@
+id	item	note
+F525-1	0x0043CB60 re-gate	after HP30's new 0x0043B570 lands: re-run work/headobj (0x0043B570 / 0x0043A570), pk --addrs (work/addrs_cb60.tsv), the definer sets and link (evidence/deflink_expect_stated.txt), the tracker A/B
+F525-2	0x004B6AA0 / 0x009A6B70	the CQuestManager / CDriveManager twins of 0x0043CB60 (PORT_SCREEN candidates): the same template-header recipe (engine/CTBaseSingletonNoDefaultAlloc.h + FABLE_RETAIL_SINGLETON_INLINE_DTOR) answers R525-2
+F525-3	the 8 slot-spelling-wrong ??_E rows, 0x0069B790, 0x008571A0	not started (scope): each is a destructor / class unit (R507-2) whose port needs the header class with its virtual dtor at slot 0
+F525-4	namespace rows 0x0056E3E0 / 0x0069DF50 / 0x007650D0 (R524-3)	not started (scope). Note: engine/NCameraModes_CBase.h (virtual ~CBase) and engine/NShape*.h exist, so per R524-3 check first whether each row's base is one of those headers' classes (then port onto it) before the 0x00BDE860 form
+F525-5	item 2 remainder	PORT_SCREEN.tsv 322 candidate pairs; probed 4 (all graded), batch P1 = those 4; the next groups by header are in PORT_SCREEN.tsv (candidate, column 5) with work/cand_rank.tsv (retail length, smallest first)
+F525-6	0x0055BAE0 stale witness	the table line ?OnHovered@CHoverable_Retail@@QAEXXZ 0055bae0 0055aeb0 is not reproduced by the fresh HEAD 0x0055AEB0 object (it references ?OnHovered@CHoverable@NUISystem@@MAEXXZ); a census of CHoverable_Retail::OnHovered in 0x0055AF30 / 0x0055AF60 / 0x0055ACF0 / 0x0055AEF0 decides delete or rewitness; then 0x0055BAE0 closes (agree_pdb)
+F525-7	I3 tracker tree	I3's tracker A/B ran before HP30 landed (612dcb5e1f); HP30 touched no I3 input; re-run if the lander wants it on the landing tree

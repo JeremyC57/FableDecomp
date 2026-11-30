@@ -1951,6 +1951,7 @@ address	set	witnessed_by_other_row	symbol
 006c4420	fablewin	n	?HasFrameUpdate@CTCFadeOutAndIn@@UBE_NXZ
 006c4b90	fablewin	y	??$fill@PAU?$pair@JPAVCOpinionDeed@@@std@@U12@@std@@YIXPAU?$pair@JPAVCOpinionDeed@@@0@0ABU10@@Z
 006c4ce0	fablewin	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+006c5080	fablewin	y	?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ
 006c5460	fablewin	y	??0CWitnessesSearchingDeed@@QAE@ABV0@@Z
 006c76b0	fablewin	y	??$GetDef@VCOpinionDeedEffectsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@@Z
 006c7b00	fablewin	y	?TransferOut@?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAV?$CIntelligentPointer@VCThing@@@@@Z
@@ -6495,6 +6496,7 @@ address	set	witnessed_by_other_row	symbol
 01231574	egod	y	??_7CDisplayEngine@@6B@
 01231584	egod	y	??_7CEngineManager@@6B@
 01231718	egod	y	??_7CWStringParser@@6B@
+01231720	egod	y	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@
 01231768	egod	y	??_7CMiniMapDisplay@@6B@
 01231770	egod	y	??_7CDrawNPCName@NPlayerGui@@6B@
 0123177c	egod	y	??_7CPlayerGui@@6B@

@@ -1,0 +1,5 @@
+         0 | struct CPersistContext_TransferableComponent
+         0 |   (CPersistContext_TransferableComponent vftable pointer)
+         4 |   signed char * m_pValue
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]

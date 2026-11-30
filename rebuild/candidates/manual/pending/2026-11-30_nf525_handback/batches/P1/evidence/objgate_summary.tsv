@@ -1,0 +1,4 @@
+00405a10	ALL_EQ	
+004cbe00	ALL_EQ	
+00403f90	ALL_EQ	
+006c5080	NOT_EQ	ADDED ('COMDAT', '?size@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QBEIXZ', '.text'); DEF delta -[] +['?size@?$vector@U?$pair@JPAVCOpinionDeed@@@std@@V?$allocator@U?$pair@JPAVCOpinionDeed@@@std@@@2@@std@@QBEIXZ']

@@ -1,0 +1,71 @@
+## HEAD set (13 objects): 0043cb60/work 0055bae0/work 0055bbf0/work 0055bde0/work 00647ab4/work 007fffb0/work 006655a0/work 0055aeb0/work 00558ec0/work 0043b570/work 0043a570/work 004b6aa0/work 009a6b70/work
+duplicates 2
+  DUP 004b6aa0.obj : warning LNK4006: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0043cb60.obj; second definition ignored
+  DUP 009a6b70.obj : warning LNK4006: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0043cb60.obj; second definition ignored
+UNRESOLVED 1 ??0CHoverable@NUISystem@@QAE@J@Z
+UNRESOLVED 1 ??1CHoverable@NUISystem@@UAE@XZ
+UNRESOLVED 1 ?AddActionOnHovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+UNRESOLVED 1 ?AddActionOnUnhovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+UNRESOLVED 1 ?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z
+UNRESOLVED 1 ?GHoveredComponents@CHoverable@NUISystem@@2V?$list@PAVCComponent@NUISystem@@@std@@A
+UNRESOLVED 1 ?IgnoreEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z
+UNRESOLVED 1 ?Initialise@CHoverable@NUISystem@@UAEXXZ
+UNRESOLVED 1 ?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z
+UNRESOLVED 1 ?OnUnhovered@CHoverable@NUISystem@@MAEXXZ
+UNRESOLVED 1 ?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z
+UNRESOLVED 1 ?Update@CHoverable@NUISystem@@UAEXM@Z
+UNRESOLVED 1 ?UpdateHovering@CHoverable@NUISystem@@MAEXXZ
+DEFINED ??$GetInterface@VCTCHaste@@@CThing@@QBE_NPAPAVCTCHaste@@J@Z in 006655a0.obj
+DEFINED ??$PeekTC@$$CBVCTCHaste@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHaste@@@Z in 00647ab4.obj
+DEFINED ??0?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@QAE@XZ in 0043cb60.obj
+DEFINED ??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ in 004b6aa0.obj
+DEFINED ??1?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAE@XZ in 0043a570.obj
+DEFINED ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@ in 0043cb60.obj
+DEFINED ??_7CTBaseSingletonNoDefaultAlloc@@6B@ in 004b6aa0.obj
+DEFINED ??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z in 0043cb60.obj
+DEFINED ??_ECTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z in 004b6aa0.obj
+DEFINED ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z in 0043cb60.obj
+DEFINED ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z in 004b6aa0.obj
+DEFINED ?AsComponent@CHoverable@NUISystem@@QAEPAVCComponent@2@XZ in 0055bbf0.obj
+DEFINED ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ in 007fffb0.obj
+DEFINED ?MakeOne@@YAPAXXZ in 0043cb60.obj
+DEFINED ?OnDeactivate@CHoverable@NUISystem@@MAEXXZ in 0055bde0.obj
+DEFINED ?OnHovered@CHoverable@NUISystem@@MAEXXZ in 0055bae0.obj
+DEFINED ?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ in 0055bbf0.obj
+## new set (14 objects): d/plant_I2 0043cb60/work 0055bae0/work 0055bbf0/work 0055bde0/work 00647ab4/work 007fffb0/work 006655a0/work 0055aeb0/work 00558ec0/work 0043b570/work 0043a570/work 004b6aa0/work 009a6b70/work
+duplicates 2
+  DUP 004b6aa0.obj : warning LNK4006: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0043cb60.obj; second definition ignored
+  DUP 009a6b70.obj : warning LNK4006: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0043cb60.obj; second definition ignored
+UNRESOLVED 1 ??0CHoverable@NUISystem@@QAE@J@Z
+UNRESOLVED 1 ??1CHoverable@NUISystem@@UAE@XZ
+UNRESOLVED 1 ?AddActionOnHovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+UNRESOLVED 1 ?AddActionOnUnhovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+UNRESOLVED 1 ?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z
+UNRESOLVED 1 ?GHoveredComponents@CHoverable@NUISystem@@2V?$list@PAVCComponent@NUISystem@@@std@@A
+UNRESOLVED 1 ?IgnoreEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z
+UNRESOLVED 1 ?Initialise@CHoverable@NUISystem@@UAEXXZ
+UNRESOLVED 1 ?IsHovered@CHoverable@NUISystem@@MBE_NAAVC2DBoxI@@@Z
+UNRESOLVED 1 ?OnUnhovered@CHoverable@NUISystem@@MAEXXZ
+UNRESOLVED 1 ?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z
+UNRESOLVED 1 ?Update@CHoverable@NUISystem@@UAEXM@Z
+UNRESOLVED 1 ?UpdateHovering@CHoverable@NUISystem@@MAEXXZ
+DEFINED ??$GetInterface@VCTCHaste@@@CThing@@QBE_NPAPAVCTCHaste@@J@Z in 006655a0.obj
+DEFINED ??$PeekTC@$$CBVCTCHaste@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHaste@@@Z in 00647ab4.obj
+DEFINED ??0?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@QAE@XZ in planted_copy.obj
+DEFINED ??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ in 004b6aa0.obj
+DEFINED ??1?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAE@XZ in 0043a570.obj
+DEFINED ??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@ in planted_copy.obj
+DEFINED ??_7CTBaseSingletonNoDefaultAlloc@@6B@ in 004b6aa0.obj
+DEFINED ??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z in planted_copy.obj
+DEFINED ??_ECTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z in 004b6aa0.obj
+DEFINED ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z in planted_copy.obj
+DEFINED ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z in 004b6aa0.obj
+DEFINED ?AsComponent@CHoverable@NUISystem@@QAEPAVCComponent@2@XZ in 0055bbf0.obj
+DEFINED ?GetActionSpeedMultiplier@CTCHaste@@QBEMXZ in 007fffb0.obj
+DEFINED ?MakeOne@@YAPAXXZ in 0043cb60.obj
+DEFINED ?MakeOnePlant525@@YAPAXXZ in planted_copy.obj
+DEFINED ?OnDeactivate@CHoverable@NUISystem@@MAEXXZ in 0055bde0.obj
+DEFINED ?OnHovered@CHoverable@NUISystem@@MAEXXZ in 0055bae0.obj
+DEFINED ?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ in 0055bbf0.obj
+## diff HEAD -> new
+LK_DONE

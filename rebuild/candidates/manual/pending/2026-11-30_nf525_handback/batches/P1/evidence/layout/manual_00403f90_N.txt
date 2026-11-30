@@ -1,0 +1,7 @@
+         0 | class CPersistContext_TransferableComponent<_Bool>
+         0 |   class CPersistContext_TransferableComponentGenericType (primary base)
+         0 |     (CPersistContext_TransferableComponentGenericType vftable pointer)
+         4 |   _Bool * Object
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

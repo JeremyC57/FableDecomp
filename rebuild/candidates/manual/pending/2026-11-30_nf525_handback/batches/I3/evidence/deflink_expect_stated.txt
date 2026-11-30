@@ -1,0 +1,9 @@
+NF525 I3 definer link (RHP8-6), stated BEFORE the run (R504-8).
+HEAD = the 2 HEAD I3 objects; new = the 2 new ones. Extras both sides (fresh HEAD compiles): 0x0099EBF0 (??0CCharString@@QAE@PBDJ@Z),
+0x0099EFB0 (??4CCharString@@QAEABV0@ABV0@@Z), 0x0099B2C0 (?ToCharString@CWideString@@QBE?AVCCharString@@XZ): the landed rows whose
+Leaf is a name the unit now references; 0x006AC910 / 0x00E1E530 / 0x00E80D60 (still reference the old ctor spelling).
+Expected: duplicates HEAD = new; the three new names resolve to the extras; the old ctor spelling stays unresolved on both sides (no definer
+anywhere; the three census objects still reference it), the old ??4 / ConvertToCharString go (GONE_UNRESOLVED); no NEW_UNRESOLVED.
+Plant: a second copy of the new 0x00991C10 object; its strong external definitions (strongdefs505) = the count printed below; duplicates +that.
+1
+  ?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z
