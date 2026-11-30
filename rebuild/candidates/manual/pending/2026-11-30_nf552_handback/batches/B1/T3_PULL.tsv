@@ -1,0 +1,2 @@
+tag	address	line	action	note
+nf285	0x009852C0	11	close	column 2 is 0x009852C0 (standin_alias port: the binder 0x00985420's stand-in CClass_00985420::Method(long,long) v the PDB FollowUpdate(float,bool)). B1 answers it: 0x00985420 now calls ?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z (2.0f, true), the table line ?Method@CClass_00985420@@QAEXJJ@Z -> 009852c0 is deleted (TABLE_CHANGES), and 0x009852C0 keeps one spelling (its landed PDB self).

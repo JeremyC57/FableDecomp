@@ -1701,7 +1701,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?helper@CPredicate_And@@QAEXPAUCIsThingAlive@@@Z	0041a7c0	00643bef
 ?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ	0082a1d0	00643de5
 ?g_framesPerSecond@@3JA	01375550	00643f13
-?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ	004a9210	00644179
 ?GetSpiritScoreText@PlayerManagerMethods@@QBE_NJAAVCWideString@@@Z	0044a2a0	00644424
 ?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ	00438570	006448a4
 ?erase@CRetailDamageList@NPlayerGui@@QAE?AUiterator@12@U312@@Z	00655125	00644ce2
@@ -2164,7 +2163,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?Insert@CRetailTree_006e6f70@@QAEPAUSIterator@N_006e6650@@PAU23@PAUSNode@@1ABUSValue@@1@Z	006e6ea0	006e6f70
 ??_7CScriptGameResourceObjectBase@@6B@	0126008c	006e70a0
 ??_7CGameScriptInterfaceBase@@6B@	0126009c	006e7150
-?EndLetterBox@CDisplayEngine@@QAEXXZ	004349d0	006e7290
 ?FreezePlayerControls@CPlayerManager@@QAEXJ@Z	00449a30	006e73b0
 ?UnfreezePlayerControls@CPlayerManager@@QAEXJ@Z	00449a50	006e73e0
 ?LowerBound@TimerMap@@QAE?AUIter@@PBJ@Z	006e7c40	006e7710
@@ -3851,7 +3849,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CEventVillagerInteraction@NEntityEvents@@6B@	012995a8	00982320
 ??_7CCreatureAction_MagicBlast@@6B@	0129935c	009826d0
 ??_7CCreatureAction_SendMessage@@6B@	0129947c	00982750
-?Method@CClass_00985420@@QAEXJJ@Z	009852c0	00985420
 ??_7CShaderBase@@6B@	0129a030	00987d10
 ??_7CShaderConstantRange@@6B@	0129a04c	00987d50
 ??_7CPixelShader@@6B@	0129a054	00987e20
@@ -4553,7 +4550,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?GetUsedBones@C3DPrimitive2@@QAEXAAUCBoolArray@@@Z	00a8fcf0	00a8b5f0
 ?DeleteData@?$CCountedPointer@VCScopedMemoryHandle@@@@SIXPAX@Z	00a8d7c0	00a8d9f0
 ??_7C3DMeshStripifier@@6B@	0129df20	00a8df70
-?WriteUChar@CDataOutputStream@@QAEXE@Z	00993e50	00a8e710
 ?GetUsedBones@C3DClothPrimitive@@QAEXAAUCBoolArray@@@Z	00ac3ae0	00a8fcf0
 ?GetUsedBones@CDeviceIndependent@@QAEXAAUCBoolArray@@@Z	00a8ef50	00a8fcf0
 ?DestroyAnimatedBlocks@@YIXPAUCAnimatedBlock@@K@Z	00a96810	00a901e0
@@ -22281,7 +22277,7 @@ _New_c35b10@8	00c35b10	00c275e0
 ?SetActivePersistenceFlags@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	004bffd0	006b0150
 ?IsCapableOfStealthAttackBy@CTCWeapon@@QBE_NPAVCThing@@@Z	005dad60	00747790
 ?GetEvent@CTCEntityEvents@@QBE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@3@@Z	005ed5a0	005eb510
-?GiveGold@CTCHeroMoney@@QBEXJ@Z	00639e40	00435000
+?GlobalDraw@CTCRegionDisplay@@QBEXABVCInterpolationInfo@@@Z	00639e40	00435000
 ?IsPosNavLineOfSightTo@CTCCreatureNavigation@@QBE_NABVC3DVector@@@Z	006cba20	008b76b0
 ?GetObject@CTCInterface31@@QBEPAUCTypedObject@@XZ	0073a6e0	007892ea
 ?GetSightRadius@CTCPerceiveThing@@QBEMXZ	007448f0	009207a0

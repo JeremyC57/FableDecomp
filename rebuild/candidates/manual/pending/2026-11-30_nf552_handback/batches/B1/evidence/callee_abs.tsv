@@ -1,0 +1,6 @@
+address	symbol	target	verdict
+00985420	?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z	009852c0	TABLE
+00435000	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	TABLE
+00435000	?GlobalDraw@CTCRegionDisplay@@QBEXABVCInterpolationInfo@@@Z	00639e40	SELF
+00435000	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	TABLE
+00435000	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	TABLE

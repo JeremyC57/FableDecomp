@@ -1,0 +1,10 @@
+address	symbol	status	leaf_given	current_line
+00644179	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	RELOCATION_MATCH	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	00644179 | ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ | RELOCATION_MATCH | ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+0064401c	?Update@CDrawMiniMap@@QAEXABM@Z	RELOCATION_MATCH	?Update@CDrawMiniMap@@QAEXABM@Z	0064401c | ?Update@CDrawMiniMap@@QAEXABM@Z | RELOCATION_MATCH | Update
+006441be	?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ	RELOCATION_MATCH	?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ	006441be | ?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ | RELOCATION_MATCH | IsFinishedClosing
+00a8e710	?SaveBinary@CStaticBlock@@QBEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	?SaveBinary@CStaticBlock@@QBEXPAVCDataOutputStream@@@Z	00a8e710 | ?SaveBinary@CStaticBlock@@QBEXPAVCDataOutputStream@@@Z | RELOCATION_MATCH | SaveBinary
+00a4beb0	?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z	00a4beb0 | ?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z | RELOCATION_MATCH | WriteCompressedToFile
+00a8e770	?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z	RELOCATION_MATCH	?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z	00a8e770 | ?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z | RELOCATION_MATCH | SaveBinary
+00a8fd40	?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z	00a8fd40 | ?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z | RELOCATION_MATCH | SaveBinary
+007795a0	??1CTCDRegionExit@@UAE@XZ	RELOCATION_MATCH	??1CTCDRegionExit@@UAE@XZ	007795a0 | ??1CTCDRegionExit@@UAE@XZ | RELOCATION_MATCH | ??1CTCDRegionExit
+007796b0	?FrameUpdate@CTCDRegionExit@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCDRegionExit@@UAEXXZ	007796b0 | ?FrameUpdate@CTCDRegionExit@@UAEXXZ | RELOCATION_MATCH | FrameUpdate

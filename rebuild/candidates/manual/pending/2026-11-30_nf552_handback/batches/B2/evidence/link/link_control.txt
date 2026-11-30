@@ -1,0 +1,5 @@
+## set 0: 17 objects, duplicates 0 
+## set 1: 18 objects, duplicates 1 
+  DUP ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ planted_copy.obj 00644179.obj;
+## added by set 1: 1
+  NEWDUP ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ planted_copy.obj 00644179.obj;

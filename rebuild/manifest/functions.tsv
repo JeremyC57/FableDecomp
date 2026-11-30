@@ -1285,7 +1285,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00434dd0	Nop_ret4_00434dd0	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\43\0x00434DD0_global_E2.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\E2_E2_00434dd0.cpp
 00434e10	CDisplayEngine	CDisplayEngine	__thiscall	undefined	2	CDisplayEngine *,CDisplayEngineInit *	0	yes	accepted									
 00434f60	WorldUpdate	CDisplayEngine	__thiscall	void	1	CDisplayEngine *	1	yes	accepted									
-00435000	GiveHeroGold	CGameScriptInterface	__thiscall	void	2	CGameScriptInterface *,long	1	yes	accepted									
+00435000	RenderHeroFuckShit	CDisplayEngine	__thiscall	void	2	CGameScriptInterface *,long	1	yes	accepted									
 00435070	RenderHeroDrunkenness	CDisplayEngine	__thiscall	bool	2	CGameScriptInterface *,ETutorialCategory	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CGameScriptInterface_DisplayTutorial_00435070.cpp
 004350d0	Init	CDisplayEngine	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\43\0x004350D0_global_InitDisplayEngine_InitGraphics.cpp				
 00435190	?InitEngine@CDisplayEngine@@MAE_NXZ	CDisplayEngine	__thiscall	bool	1	CDisplayEngine *	1	yes	accepted									

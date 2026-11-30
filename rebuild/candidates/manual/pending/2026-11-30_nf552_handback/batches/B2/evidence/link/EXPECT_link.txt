@@ -1,0 +1,3 @@
+census objects in the link (work/cen_b2, rows excluded): 00435530.obj 004a2f10.obj 006d0830.obj 006e7290.obj 007ec710.obj 0084cf60.obj 00996be0.obj 00aaf650.obj 
+unit: expected added duplicates by symbol = 0
+planted control: new set + a byte copy of 00644179's new object; expected added duplicates = its strong definitions: 1 line(s) in strongdefs.txt (stated before the control link)

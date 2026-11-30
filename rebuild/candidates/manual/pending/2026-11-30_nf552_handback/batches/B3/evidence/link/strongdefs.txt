@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?SetPixel@CSurface@@QAEXJJABVCRGBColour@@ABVCSurfaceLockedRect@@@Z

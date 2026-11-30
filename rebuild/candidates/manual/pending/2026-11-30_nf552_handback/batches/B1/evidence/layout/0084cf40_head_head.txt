@@ -1,0 +1,8 @@
+
+*** Dumping AST Record Layout
+         0 | class CEditControlCentre
+         0 |   char[144] pad
+       144 |   unsigned long f90
+       148 |   unsigned long f94
+           | [sizeof=152, align=4,
+           |  nvsize=152, nvalign=4]

@@ -1,0 +1,3 @@
+# leafeq548: each object read at its own leaf (objcmp reads HEAD at the new leaf, which HEAD's object does not define; its 'graded' line names HEAD's PeekTC copy)
+graded ?GiveHeroGold@CGameScriptInterface@@QAEXJ@Z -> ?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z
+leaf_raw_equal True leaf_masked_equal True 98 98

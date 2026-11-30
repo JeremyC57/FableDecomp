@@ -1,0 +1,5 @@
+0x0084CF40: laymove548 prints CHECK because its member-path parse reads RightStickVector+X as 16 / 20; the clang dump (evidence/layout/0084cf40_new_tail.txt, from work/laymove_B1/0084cf40_new.txt
+line 292) puts NCameraModes::CBase::RightStickVector at 144 (+0x90) with X at 144 and Y at 148, and HEAD's CEditControlCentre f90 / f94 sit at 144 / 148
+(0084cf40_head.txt lines 5-6): SAME_OFFSET by hand. vland strict new MATCH PASS and the leaf is raw-equal (24 / 24).
+0x00435000: SAME_OFFSET (PlayerManager +0x0C both sides).
+0x00985420: reads no data member (FollowUpdate(2.0f, true) on this).

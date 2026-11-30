@@ -1,6 +1,9 @@
 #pragma optimize("s", on)
 // NPlayerGui::CDrawMiniMap::IsFinishedOpening() -- true unless the map is opening during a region change: then the fade must report open (the screen must be faded out, the world must be showing the mini map on region load and the fade must be active)
 // Leaf: ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+// NF552 (2026-11-30; F548-5 / item 2, binder respell, R522-7 rename inside the row-local model): the CDisplayEngine model's IsScreenFullyFadedOut
+//   is const, so this row binds 0x004A9210 under its landed PDB self ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ (Ego_r.pdb / FableWin.pdb; was
+//   the non-const stand-in ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ, in no PDB set). Bytes unchanged.
 // HP13 (2026-11-29, RHP12-3 / HP12 NAME_FIXES): const per Ego_r.pdb 0x006870C4 + FableWin.pdb 0x020E07D6 (QBE; was QAE); the row-local models stay (debt).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00644179, length 69 bytes.
 // Callees: CDisplayEngine::IsScreenFullyFadedOut @ 0x004A9210 (on the component's display engine, `[Component+28h]`), CWorld::IsDisplayingMiniMapOnRegionLoad
@@ -11,7 +14,7 @@
 // Shape: five tests in source order through `&&`, the fade addressed once (`lea ecx,[esi+100h]`) for its Active byte and the tail call; the
 // early-out result is `mov al,1`.
 class CDisplayEngine { public:
-    bool IsScreenFullyFadedOut();                  // 0x004A9210
+    bool IsScreenFullyFadedOut() const;            // 0x004A9210 (NF552: const, the Ego_r.pdb / FableWin.pdb ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ the landed self 0x004A9210 defines; was QAE)
 };
 class CMainGameComponent { public:
     unsigned char   _pad[0x28];

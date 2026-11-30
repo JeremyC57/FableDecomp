@@ -1,5 +1,8 @@
 // CSurface::GetByteLength() -- size of the surface's pixel data in bytes: one GetDesc for the dimensions, the pixel format (GetPixelFormat, inlined) for the bits per pixel, then depth * Width * Height / 8
 // Leaf: ?GetByteLength@CSurface@@QBEKXZ
+// NF552 (2026-11-30; F549-3, item 3): the TU-mate GetPixelFormat below is a plain inline (0x009F40A0's HP6 form), not a second strong
+//   definition of ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ: 0x009F2F60 now owns that self strong (NF549-2). Any copy this object
+//   still emits is a pick-any COMDAT, EQ at 0x009F2F60 (pk); the leaf is unchanged.
 // Naming wave 25: CPixelFormat::Initialise 0x009E3830 is ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z (Ego_r.pdb; no constructor:
 //   the body returns nothing), the format a _D3DFORMAT; a CPixelFormat built from a format is the inline constructor calling it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F2FC0, length 75 bytes.
@@ -59,7 +62,7 @@ public:
 #define FABLE_RETAIL_CSURFACE_GETBYTELENGTH
 #include "engine/CSurface.h"
 
-CPixelFormat CSurface::GetPixelFormat() const
+inline CPixelFormat CSurface::GetPixelFormat() const
 {
     D3DSURFACE_DESC_Local desc;
     PD3DSurface->GetDesc(&desc);

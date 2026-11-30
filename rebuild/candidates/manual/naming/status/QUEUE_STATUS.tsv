@@ -754,7 +754,7 @@ line	tag	address	correct_symbol	status	other_spellings
 759	561	0049d4e0	?IsHeroStateFileValid@CWorld@@IBE_NABVCWideString@@@Z	closed	
 760	561	004a21f0	?LoadGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z	closed	
 761	561	004a2d70	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z	closed	
-762	561	004a9210	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ	partial	?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ
+762	561	004a9210	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ	closed	
 763	561	004ab640	??$Transfer@W4ESaveType@CWorld@@@CPersistContext@@QAEXPBDAAW4ESaveType@CWorld@@ABW412@@Z	closed	
 764	561	004c8310	??1CThing@@MAE@XZ	partial	??1CThing@@UAE@XZ
 765	561	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	partial	DrawGetEnvironment
@@ -1723,7 +1723,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1946	c612	00aa39a0	?ToMatrix@C3DKeyframe@@QBEXAAVCMatrix4x4@@_N@Z	closed	
 1947	c612	00760a70	?GetUpDirection@CSubdivisionTriangle@NShape@@AAEXXZ	partial	GetUpDirection
 1948	c612	0058301a	?CreateEditBoxActions@CTCInventory@@QAEXPAVCComponent@NUISystem@@ABVCCharString@@1ABVCWideString@@_N2@Z	closed	
-1949	c612	009852c0	?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z	partial	?Method@CClass_00985420@@QAEXJJ@Z
+1949	c612	009852c0	?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z	closed	
 1950	c612	007f6170	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z;	open	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z
 1955	c614	00783a30	?GetCrowd@CTCBoastingCrowdControl@@AAE_NAAVCThing@@PAPAV2@PAPAVCTCCreatureGroupBoastingCrowd@@_N@Z	closed	
 1956	c614	00747020	?GetSneakingSpeed@CTCStealth@@QBEMXZ	closed	
@@ -8062,7 +8062,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10172	land1116gn	00435f70	?Render@CDisplayEngine@@QAEXPBVCInterpolationInfo@@_N1@Z	closed	
 10173	land1116gn	0048e062	?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z	closed	
 10174	land1116gn	0048e072	?IsTextReadyForClickPast@CSubtitleRenderer@@QBE_NXZ	partial	IsTextReadyForClickPast
-10175	land1116gn	00435000	?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z	partial	?GiveHeroGold@CGameScriptInterface@@QAEXJ@Z
+10175	land1116gn	00435000	?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z	closed	
 10176	land1116gn	00437770	?SetCrimeAsDisplaying@CPlayerGui@@QAEXXZ	closed	
 10177	land1116gn	013b85e0	?GVersionString@@3VCCharString@@A	closed	
 10178	land1116gn	00b27ee0	?GetScratchZBufferD24S8@CEngine@@QAEAAVCSurface@@J@Z	closed	
@@ -10775,7 +10775,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13632	nf377	005dc340	?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z	partial	?GetAnimation@CAnimationSet@@QBEPBVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z
 13633	nf380	00a629d0	?Clear@CPackedUIntArray@@QAEXXZ	closed	
 13634	nf380	00e0f1d0	?WatchForTermination@CQ_WaspBossScript@NScript@@QAEXXZ	closed	
-13635	nf380	00993e50	?WriteUBYTE@CDataOutputStream@@QAEXE@Z	partial	?WriteUChar@CDataOutputStream@@QAEXE@Z
+13635	nf380	00993e50	?WriteUBYTE@CDataOutputStream@@QAEXE@Z	closed	
 13649	nf392	005bc277	??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z	partial	??_GSRecord_005bc277@@QAEPAXI@Z
 13650	nf392	005bc26f	??1?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAE@XZ	no_binding	
 13658	nf395	009b77b0	??$__push_heap@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@HU12@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@HHU10@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z	partial	_Push_heap
@@ -10832,7 +10832,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13718	nf431	013833d4	?TradingPriceMult@CTCAIScratchpad@@2MA	open	?g_TradingPriceMult@@3MA || ?g_sellPriceScale_013833d4@@3MB || ?g_tradingPriceMult@@3HA
 13719	nf432	0064cc65	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	partial	??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z || ??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
 13720	nf432	0064560d	?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	closed	
-13721	nf433	004349d0	?EndLetterBoxMode@CDisplayEngine@@QAEXXZ	partial	?EndLetterBox@CDisplayEngine@@QAEXXZ
+13721	nf433	004349d0	?EndLetterBoxMode@CDisplayEngine@@QAEXXZ	closed	
 13722	nf433	004b3810	?SetCreatureGenerationEnabledDuringScript@CQuestManager@@QAEXABVCCharString@@_N@Z	closed	
 13723	nf433	00654593	?DisplayMiniGameInfo@CDrawQuestInfo@NPlayerGui@@QAEX_NW4EMiniGameType@@J@Z	partial	?DisplayMiniGameInfo@CDrawQuestInfo@@QAEXJJJ@Z || ?DisplayMiniGameInfo@CDrawQuestInfo@@QAEX_NJJ@Z
 13724	nf433	004fc970	?SetRegionsAsConnectedInGraph@CWorldMap@@QAEXABVCCharString@@0_N@Z	closed	

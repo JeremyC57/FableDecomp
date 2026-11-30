@@ -1,0 +1,66 @@
+addr       parity           behav  name
+0064401c   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0064401c   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+0064401c   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0064401c   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0064401c   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0064401c   WARN SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h)
+0064401c   WARN RELOC_NAME: ?IsRegionLoadShowingMiniMap@CWorld@@QAE_NXZ -> 0048db13 labelled 'CWorld::Query_48db13'
+0064401c   RELOCATION_MATCH PASS   Update
+00644179   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+00644179   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00644179   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00644179   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00644179   WARN SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h)
+00644179   RELOCATION_MATCH PASS   IsFinishedOpening
+006441be   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+006441be   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006441be   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006441be   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+006441be   WARN SHARED_HEADER_AVAILABLE CDrawMiniMap (engine/CDrawMiniMap.h)
+006441be   RELOCATION_MATCH PASS   IsFinishedClosing
+007795a0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007795a0   WARN SHARED_HEADER_AVAILABLE CTCRegionDisplay (engine/CTCRegionDisplay.h)
+007795a0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007795a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007795a0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+007795a0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007795a0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007795a0   WARN SHARED_HEADER_AVAILABLE CTCDRegionExit (engine/CTCDRegionExit.h)
+007795a0   RELOCATION_MATCH PASS   ~CTCDRegionExit
+007796b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007796b0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007796b0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007796b0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+007796b0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007796b0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+007796b0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+007796b0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007796b0   WARN SHARED_HEADER_AVAILABLE CTCRegionDisplay (engine/CTCRegionDisplay.h)
+007796b0   WARN SHARED_HEADER_AVAILABLE CTCDRegionExit (engine/CTCDRegionExit.h)
+007796b0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+007796b0   RELOCATION_MATCH PASS   FrameUpdate
+00a4beb0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00a4beb0   WARN SHARED_HEADER_AVAILABLE CQuaternion (engine/CQuaternion.h)
+00a4beb0   WARN SHARED_HEADER_AVAILABLE C3DAnimationSequenceData (engine/C3DAnimationSequenceData.h)
+00a4beb0   RELOCATION_MATCH PASS   WriteCompressedToFile
+00a8e710   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00a8e710   RELOCATION_MATCH PASS   SaveBinary
+00a8e770   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00a8e770   RELOCATION_MATCH PASS   SaveBinary
+00a8fd40   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00a8fd40   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00a8fd40   WARN SHARED_HEADER_AVAILABLE C3DClothPrimitive (engine/C3DClothPrimitive.h)
+00a8fd40   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a8fd40   RELOCATION_MATCH PASS   SaveBinary
+
+WINS: 9
+  0064401c RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?Update@CDrawMiniMap@@QAEXABM@Z
+  00644179 RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+  006441be RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+  007795a0 RELOCATION_MATCH CTCDRegionExit::??1CTCDRegionExit@@UAE@XZ
+  007796b0 RELOCATION_MATCH CTCDRegionExit::?FrameUpdate@CTCDRegionExit@@UAEXXZ
+  00a4beb0 RELOCATION_MATCH C3DAnimationSequenceData::?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z
+  00a8e710 RELOCATION_MATCH CStaticBlock::?SaveBinary@CStaticBlock@@QBEXPAVCDataOutputStream@@@Z
+  00a8e770 RELOCATION_MATCH CAnimatedBlock::?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z
+  00a8fd40 RELOCATION_MATCH C3DPrimitive2::?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z

@@ -3,7 +3,6 @@ T1	access	(none)	2	1		013bacb4 013bacb8
 T1	access	CBankFile	1	1	engine/CBankFile.h	009d0880
 T1	access	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d5200
 T1	access	CComponent	1	1		00531ec0
-T1	access	CDisplayEngine	1	1	engine/CDisplayEngine.h	004a9210
 T1	access	CDrawQuestInfo	1	1		0064a37b
 T1	access	CEnginePrimitiveManager	1	1	engine/CEnginePrimitiveManager.h	00bacda0
 T1	access	CEnginePrimitiveOcclusionInfo	1	1	engine/CEnginePrimitiveOcclusionInfo.h	00b2f8b0
@@ -84,7 +83,6 @@ T1	standin_alias	CAIStateGroup_JackOfBladesBase	1	1	engine/CAIStateGroup_JackOfB
 T1	standin_alias	CAIStateGroup_MazeTutorialBattleRespondToLightning	1	1	engine/CAIStateGroup_MazeTutorialBattleRespondToLightning.h	00954c60
 T1	standin_alias	CAIStateGroup_MinionReactToCrime	1	1	engine/CAIStateGroup_MinionReactToCrime.h	00958770
 T1	standin_alias	CAIStateGroup_MinionReactToTrespassing	1	1	engine/CAIStateGroup_MinionReactToTrespassing.h	009580e0
-T1	standin_alias	CAIStateGroup_OpinionReactionRoot	1	1	engine/CAIStateGroup_OpinionReactionRoot.h	009852c0
 T1	standin_alias	CAIStateGroup_VersusEnemyBase	1	1	engine/CAIStateGroup_VersusEnemyBase.h	00962af0
 T1	standin_alias	CAIStateGroup_WorkAtSchool	1	1	engine/CAIStateGroup_WorkAtSchool.h	009426d0
 T1	standin_alias	CAbilityTrackLevelDef	1	1	engine/CAbilityTrackLevelDef.h	004787f6
@@ -442,7 +440,6 @@ T1	other	CBaseClass	3	9	engine/CBaseClass.h	0099a2d0 0099a2e0 01231710
 T1	other	CBaseObject	3	3	engine/CBaseObject.h	0099a380 0099a3b0 0099a430
 T1	other	CCombatSequenceBase	3	7	engine/CCombatSequenceBase.h	008b0650 008b0a60 008b0b10
 T1	other	CCompressorZlib	3	2	engine/CCompressorZlib.h	00a3a7d0 00a3a9c0 00a3aa00
-T1	other	CDataOutputStream	3	3	engine/CDataOutputStream.h	00993e50 00993eb0 00993fd0
 T1	other	CDefString	3	6	engine/CDefString.h	0044fc00 004b7980 005fa740
 T1	other	CEngineComponent	3	5	engine/CEngineComponent.h	00b59710 00b59750 012a2544
 T1	other	CEngineInternalPrimitiveBase	3	10	engine/CEngineInternalPrimitiveBase.h	00b8fd40 00b8ff00 0143b8e0
@@ -481,6 +478,7 @@ T1	other	CCombatWheel	2	2		006e8850 006e9200
 T1	other	CComponent	2	5		0052f1b0 00533b50
 T1	other	CCreatureAction_DropWeapon	2	2	engine/CCreatureAction_DropWeapon.h	007ecfd0 00845ce0
 T1	other	CCylinder	2	2		00a593f0 00a59fd0
+T1	other	CDataOutputStream	2	2	engine/CDataOutputStream.h	00993eb0 00993fd0
 T1	other	CDecal	2	1	engine/CDecal.h	00af7c10 00af8ad0
 T1	other	CDefClassBase	2	4	engine/CDefClassBase.h	0042d9e0 00431f10
 T1	other	CDiskFileWin32	2	1	engine/CDiskFileWin32.h	0099a920 0122d06c
@@ -529,7 +527,6 @@ T1	other	CTCEnemy	2	2	engine/CTCEnemy.h	0076d2f0 0076d4f0
 T1	other	CTCEntityEvents	2	6	engine/CTCEntityEvents.h	00811340 00811380
 T1	other	CTCParamsPhysicsBase	2	3	engine/CTCParamsPhysicsBase.h	006a06e0 0125c818
 T1	other	CTCPhysicsBase	2	2	engine/CTCPhysicsBase.h	006af630 006b0c10
-T1	other	CTCRegionDisplay	2	2	engine/CTCRegionDisplay.h	00639ba0 00639e40
 T1	other	CTCSoundPlayer	2	2	engine/CTCSoundPlayer.h	0066ace0 0066add0
 T1	other	CTCTavernGame	2	2	engine/CTCTavernGame.h	005ea000 005eda50
 T1	other	CThingBuilding	2	5	engine/CThingBuilding.h	0082d2d0 0082e090
@@ -628,7 +625,6 @@ T1	other	CDefStringTable	1	1	engine/CDefStringTable.h	009d49b0
 T1	other	CDefinitionManager	1	3	engine/CDefinitionManager.h	009ad410
 T1	other	CDialogueLayerDef	1	1		004663e7
 T1	other	CDisplacementMonochromeEffectColourEntry	1	1		01277ff8
-T1	other	CDisplayEngine	1	1	engine/CDisplayEngine.h	004349d0
 T1	other	CDrawQuestInfo	1	2		00644efd
 T1	other	CDriveManager	1	1	engine/CDriveManager.h	009e4bc0
 T1	other	CEngine	1	2	engine/CEngine.h	00b24500
@@ -797,6 +793,7 @@ T1	other	CTCParticleAttachmentTracker	1	1		0071a940
 T1	other	CTCPerceiveThing	1	2	engine/CTCPerceiveThing.h	00744730
 T1	other	CTCPhotojournalCapture	1	1	engine/CTCPhotojournalCapture.h	0055dc00
 T1	other	CTCPhysicalShieldSpell	1	1	engine/CTCPhysicalShieldSpell.h	0079ddb0
+T1	other	CTCRegionDisplay	1	1	engine/CTCRegionDisplay.h	00639ba0
 T1	other	CTCShapeManager	1	1	engine/CTCShapeManager.h	007624e0
 T1	other	CTCShotDefinitionFireballSpell	1	1		01241064
 T1	other	CTCSimpleAppearanceMorph	1	1		00727580
@@ -977,7 +974,6 @@ T3	standin_alias	CAIStateGroup_EatAtTable	1	1		0096c9a0
 T3	standin_alias	CAIStateGroup_Guildmaster	1	1	engine/CAIStateGroup_Guildmaster.h	00977820
 T3	standin_alias	CAIStateGroup_JackDragon	1	1	engine/CAIStateGroup_JackDragon.h	0094feb0
 T3	standin_alias	CAIStateGroup_MinionReactToCrime	1	1	engine/CAIStateGroup_MinionReactToCrime.h	00958cb0
-T3	standin_alias	CAIStateGroup_OpinionReactionRoot	1	1	engine/CAIStateGroup_OpinionReactionRoot.h	00985420
 T3	standin_alias	CAIStateGroup_TavernKeeper	1	1	engine/CAIStateGroup_TavernKeeper.h	00968230
 T3	standin_alias	CAIStateGroup_TavernServer	1	1	engine/CAIStateGroup_TavernServer.h	00967250
 T3	standin_alias	CAIStateGroup_WorkAtSchool	1	1	engine/CAIStateGroup_WorkAtSchool.h	009428a0
@@ -1465,11 +1461,9 @@ T3	other	CTCInventoryStats	4	4	engine/CTCInventoryStats.h	004d2fdc 005cc862 005c
 T3	other	CTCTargeted	4	4	engine/CTCTargeted.h	007ea280 007ea290 007ea2b0 007ea2d0
 T3	other	CThingPhysical	4	5	engine/CThingPhysical.h	006a4b80 006a4cf0 006a4d10 006a4df0
 T3	other	IS_THING_ALIVE	4	9		0048c740 004a88f0 004ab8f0 00655d04
-T3	other	CBase	3	5		0066e734 0084cf40 0084d8b0
 T3	other	CCombatWheel	3	4		006e8520 006e8560 006ec7d0
 T3	other	CComponent	3	5		0052e830 005303f0 00535c10
 T3	other	CCreatureActionBase	3	11	engine/CCreatureActionBase.h	00692380 006925a0 006925e0
-T3	other	CDisplayEngine	3	3	engine/CDisplayEngine.h	00434ad0 00434dc0 00435000
 T3	other	CDrawQuestInfo	3	5		006463f0 0064f6dc 00654593
 T3	other	CGameJoystickManager	3	4	engine/CGameJoystickManager.h	0049bb30 0049bb40 0049bb50
 T3	other	COpinionReactionManager	3	9	engine/COpinionReactionManager.h	006feae0 00700780 007008c0
@@ -1498,11 +1492,13 @@ T3	other	CAIStateGroup_MinionReactToCrime	2	4	engine/CAIStateGroup_MinionReactTo
 T3	other	CASuspendableProcess	2	2	engine/CASuspendableProcess.h	00a44610 00a4b200
 T3	other	CActiveQuest	2	2		004b0310 004b9b90
 T3	other	CBankFileAsyncData	2	5	engine/CBankFileAsyncData.h	009d5630 009d68a0
+T3	other	CBase	2	4		0066e734 0084d8b0
 T3	other	CBasicString	2	6		009a0390 009a0590
 T3	other	CCombatAbilityData	2	7	engine/CCombatAbilityData.h	0044c3ee 00453f18
 T3	other	CCombatActionBase	2	4	engine/CCombatActionBase.h	00856b10 00857e40
 T3	other	CCreatureAction_ReloadMissileWeapon	2	4		00718710 00929e60
 T3	other	CDiskFileWin32	2	4	engine/CDiskFileWin32.h	0099a960 0099aa90
+T3	other	CDisplayEngine	2	2	engine/CDisplayEngine.h	00434ad0 00434dc0
 T3	other	CDrawAutoPickups	2	2		00643eb1 0064d36d
 T3	other	CDrawMiniMap	2	2	engine/CDrawMiniMap.h	00643e2e 0064401c
 T3	other	CDrawMorality	2	2		006448a4 0064d2fd

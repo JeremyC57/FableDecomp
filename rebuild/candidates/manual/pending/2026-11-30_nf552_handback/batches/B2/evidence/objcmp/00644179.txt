@@ -1,0 +1,4 @@
+graded True ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 69 69
+UND ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ head -
+UND ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ - new

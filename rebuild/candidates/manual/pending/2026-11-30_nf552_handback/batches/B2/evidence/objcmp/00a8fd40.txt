@@ -1,0 +1,4 @@
+graded True ?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z
+leaf_raw_equal True leaf_masked_equal True 525 525
+UND ?WriteUBYTE@CDataOutputStream@@QAEXE@Z - new
+UND ?WriteUChar@CDataOutputStream@@QAEXE@Z head -

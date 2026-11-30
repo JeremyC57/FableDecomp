@@ -1,4 +1,8 @@
 // CAnimatedBlock::SaveBinary(CDataOutputStream* stream) const -- writes the skinned mesh block: the base block (two words, two flags, a byte), the vertex count, bones per vertex, the paletted flag, the group count and the raw group bytes
+// Leaf: ?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z
+// NF552 (2026-11-30; F548-5 / item 2, binder respell, R522-7 rename inside the row-local model): the CDataOutputStream model's 1-byte writer
+//   0x00993E50 is WriteUBYTE, the landed self ?WriteUBYTE@CDataOutputStream@@QAEXE@Z (Ego_r.pdb / FableWin.pdb; was the stand-in
+//   ?WriteUChar@CDataOutputStream@@QAEXE@Z, in no PDB set). Bytes unchanged.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A8E770, 140 bytes, __fastcall, ret 4.
 // Callees (CDataOutputStream, landed): WriteULong 0x00993EA0, WriteBool 0x00993E30, WriteUChar 0x00993E50,
 // WriteUShort 0x00993E80, and the stream's virtual Write(const void*, long) (slot 4, `call [eax+10h]`).
@@ -15,7 +19,7 @@ public:
     virtual void v02();
     virtual void v03();
     virtual void Write(const void* data, long size);   // slot 4
-    void WriteUChar(unsigned char value);       // 0x00993E50
+    void WriteUBYTE(unsigned char value);       // 0x00993E50
     void WriteUWORD(unsigned short value);     // 0x00993E80
 public:
     void WriteEBOOL(bool);   // 0x00993E30
@@ -42,11 +46,11 @@ void CAnimatedBlock::SaveBinary(CDataOutputStream* stream) const
     stream->WriteULONG(m_firstIndex);
     stream->WriteULONG(m_count);
     stream->WriteEBOOL(m_flagA);
-    stream->WriteUChar(m_type);
+    stream->WriteUBYTE(m_type);
     stream->WriteEBOOL(m_flagB);
     stream->WriteULONG(VertexCount);
     stream->WriteUWORD(BonesPerVertex);
     stream->WriteEBOOL(PalettedFlag);
-    stream->WriteUChar(GroupCount);
+    stream->WriteUBYTE(GroupCount);
     stream->Write(Groups, GroupCount);
 }

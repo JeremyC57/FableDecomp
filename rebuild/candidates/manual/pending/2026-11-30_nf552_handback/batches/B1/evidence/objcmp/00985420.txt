@@ -1,0 +1,7 @@
+graded False ?CallWith2_00985420@CClass_00985420@@QAEXXZ -> ?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 13 13
+DEF ?CallWith2_00985420@CClass_00985420@@QAEXXZ strong/code -> -
+DEF ?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ - -> strong/code
+UND ?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z - new
+UND ?Method@CClass_00985420@@QAEXJJ@Z head -
+UND __fltused - new

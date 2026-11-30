@@ -1,0 +1,4 @@
+00985420 CAIStateGroup_OpinionReactionRoot::FollowCloseUpdate RELOCATION_MATCH
+OK   009852c0 +8     split_fixable    ?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z   [landed: ?Method@CClass_00985420@@QAEXJJ@Z]
+OK   00985420 self   agree_pdb        ?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+NAME_GATE PASS

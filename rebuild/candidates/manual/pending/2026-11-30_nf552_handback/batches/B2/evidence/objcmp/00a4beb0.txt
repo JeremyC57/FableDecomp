@@ -1,0 +1,4 @@
+graded True ?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z
+leaf_raw_equal True leaf_masked_equal True 480 480
+UND ?WriteUBYTE@CDataOutputStream@@QAEXE@Z - new
+UND ?WriteUChar@CDataOutputStream@@QAEXE@Z head -

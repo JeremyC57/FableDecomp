@@ -1,0 +1,10 @@
+00a8e770 CAnimatedBlock::SaveBinary RELOCATION_MATCH
+OK   00993e30 +26    agree_pdb        ?WriteEBOOL@CDataOutputStream@@QAEX_N@Z
+FAIL 00993e50 +33    split_fixable    ?WriteUChar@CDataOutputStream@@QAEXE@Z   [landed: ?WriteUBYTE@CDataOutputStream@@QAEXE@Z]
+OK   00993e80 +59    agree_pdb        ?WriteUWORD@CDataOutputStream@@QAEXG@Z
+OK   00993ea0 +19    agree_pdb        ?WriteULONG@CDataOutputStream@@QAEXK@Z
+FAIL 00a8e770 self   split_unknown    ?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z   [landed: ?SaveBinary@CAnimatedBlock@@QBEXAAVCDataOutputStream@@@Z]
+FAIL RELOC_NAME: ?WriteUChar@CDataOutputStream@@QAEXE@Z -> 00993e50 labelled 'CDataOutputStream::WriteUBYTE'
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL LOCAL_CLASS CAnimatedBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

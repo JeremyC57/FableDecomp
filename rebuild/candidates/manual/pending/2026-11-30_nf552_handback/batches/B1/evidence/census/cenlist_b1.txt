@@ -1,0 +1,6 @@
+00985430 00/98/CAIStateGroupOpinionReactionRoot_FollowFarUpdate_00985430.cpp
+01221d20 01/22/CAIStateGroupOpinionReactionRoot_dynamicinitializerforBehavioursobjectsymbolE1ofi_01221d20.cpp
+00697b10 00/69/CGameCameraManager_SetRightStickLookAroundVector_00697b10.cpp
+00435530 00/43/CDisplayEngine_DoRender_00435530.cpp
+0084cf60 00/84/CEditControlCentre_OnEngineSurveyLMBHeld_0084cf60.cpp
+00639e40 00/63/CTCRegionDisplay_GlobalDraw_00639e40.cpp

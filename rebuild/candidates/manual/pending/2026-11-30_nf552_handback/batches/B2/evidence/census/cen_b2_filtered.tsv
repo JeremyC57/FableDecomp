@@ -1,0 +1,6 @@
+004a2f10	U	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ
+006d0830	T	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ
+007ec710	T	?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ
+00aaf650	U	?WriteUBYTE@CDataOutputStream@@QAEXE@Z
+00996be0	T	?WriteUBYTE@CDataOutputStream@@QAEXE@Z
+006e7290	U	?EndLetterBoxMode@CDisplayEngine@@QAEXXZ

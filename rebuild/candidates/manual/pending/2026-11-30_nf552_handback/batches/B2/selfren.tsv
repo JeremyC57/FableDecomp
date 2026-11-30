@@ -1,0 +1,9 @@
+00644179	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ	?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+0064401c	?Update@CDrawMiniMap@@QAEXABM@Z	?Update@CDrawMiniMap@@QAEXABM@Z
+006441be	?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ	?IsFinishedClosing@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+00a8e710	?SaveBinary@CStaticBlock@@QBEXPAVCDataOutputStream@@@Z	?SaveBinary@CStaticBlock@@QBEXPAVCDataOutputStream@@@Z
+00a4beb0	?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z	?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z
+00a8e770	?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z	?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z
+00a8fd40	?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z	?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z
+007795a0	??1CTCDRegionExit@@UAE@XZ	??1CTCDRegionExit@@UAE@XZ
+007796b0	?FrameUpdate@CTCDRegionExit@@UAEXXZ	?FrameUpdate@CTCDRegionExit@@UAEXXZ

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00435000   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00435000   WARN STANDIN_LEAF ?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z (catalog CGameScriptInterface::GiveHeroGold; names another function)
+00435000   RELOCATION_MATCH PASS   GiveHeroGold
+0084cf40   MATCH            PASS   SetRightStickLookAround
+00985420   RELOCATION_MATCH PASS   FollowCloseUpdate
+
+WINS: 3
+  00435000 RELOCATION_MATCH CGameScriptInterface::?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z
+  0084cf40 MATCH CEditControlCentre::?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z
+  00985420 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ

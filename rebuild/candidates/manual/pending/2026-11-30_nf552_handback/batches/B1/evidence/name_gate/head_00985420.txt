@@ -1,0 +1,6 @@
+00985420 CAIStateGroup_OpinionReactionRoot::FollowCloseUpdate RELOCATION_MATCH
+FAIL 009852c0 +8     split_fixable    ?Method@CClass_00985420@@QAEXJJ@Z   [landed: ?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z]
+FAIL 00985420 self   split_fixable    ?CallWith2_00985420@CClass_00985420@@QAEXXZ   [landed: ?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ]
+FAIL RELOC_NAME: ?Method@CClass_00985420@@QAEXJJ@Z -> 009852c0 labelled 'CAIStateGroup_OpinionReactionRoot::FollowUpdate'
+FAIL LOCAL_CLASS CClass_00985420: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

@@ -1,0 +1,4 @@
+tag	address	line	action	note
+nf285	0x009852C0	11	close	column 2 is 0x009852C0 (standin_alias port: the binder 0x00985420's stand-in CClass_00985420::Method(long,long) v the PDB FollowUpdate(float,bool)). B1 answers it: 0x00985420 now calls ?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z (2.0f, true), the table line ?Method@CClass_00985420@@QAEXJJ@Z -> 009852c0 is deleted (TABLE_CHANGES), and 0x009852C0 keeps one spelling (its landed PDB self).
+nf296	0x0048db13	404	pull_and_restore	column 3 ends "Left: 0x0064401C (skipped-held: NF295 entry)"; B2 edits 0x0064401C (IsScreenFullyFadedOut QAE -> QBE and CFadeInFadeOutBase Start -> Open, renames inside its row-local models) but not the CWorld IsInSpecialMode / IsPerformingRegionLoad item the line is about; restore unchanged.
+nf309	0x00643E2E	1352	pull_and_restore	column 4 names binder 0064401c (no 0x) in NF309's census of stand-in binders; B2 does not touch 0x00643E2E's binding; restore unchanged.

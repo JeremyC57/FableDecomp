@@ -1,0 +1,14 @@
+00a4beb0 C3DAnimationSequenceData::WriteCompressedToFile RELOCATION_MATCH
+OK   00993e30 +61    agree_pdb        ?WriteEBOOL@CDataOutputStream@@QAEX_N@Z
+FAIL 00993e50 +140   split_fixable    ?WriteUChar@CDataOutputStream@@QAEXE@Z   [landed: ?WriteUBYTE@CDataOutputStream@@QAEXE@Z]
+OK   00993e80 +126   agree_pdb        ?WriteUWORD@CDataOutputStream@@QAEXG@Z
+OK   00993e90 +175   agree_pdb        ?WriteSWORD@CDataOutputStream@@QAEXF@Z
+OK   00993ea0 +4c    agree_pdb        ?WriteULONG@CDataOutputStream@@QAEXK@Z
+OK   00993ee0 +104   agree_pdb        ?WriteFloat@CDataOutputStream@@QAEXM@Z
+OK   00a4beb0 self   agree_pdb        ?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z
+FAIL RELOC_NAME: ?WriteUChar@CDataOutputStream@@QAEXE@Z -> 00993e50 labelled 'CDataOutputStream::WriteUBYTE'
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CQuaternion: #include "engine/CQuaternion.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationSequenceData: #include "engine/C3DAnimationSequenceData.h"
+FAIL LOCAL_CLASS C3DVectorWord: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

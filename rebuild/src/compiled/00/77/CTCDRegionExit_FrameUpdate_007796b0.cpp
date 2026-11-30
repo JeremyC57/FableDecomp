@@ -1,7 +1,10 @@
 // CTCDRegionExit::FrameUpdate() -- while the exit is active and connected: when the live hero walks inside the exit radius
 // move it through the exit; inside the message radius start the letterbox and show the destination region's name, and on
 // leaving it end the letterbox and finish the region name; re-arm the waiting flags once the hero is outside the radii
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCDRegionExit@@UAEXXZ
+// NF552 (2026-11-30; F548-5 / item 2, binder respell, R522-7 rename inside the row-local model): the CDisplayEngine model's 0x004349D0 is
+//   EndLetterBoxMode, the landed self ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ (Ego_r.pdb / FableWin.pdb; was the stand-in
+//   ?EndLetterBox@CDisplayEngine@@QAEXXZ, in no PDB set). Bytes unchanged.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -59,7 +62,7 @@ class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };
 class CCharString { public: void* PStringData; };
 class CDisplayEngine { public:
     void StartLetterBoxMode(float a, float b, float aspect); // 0x00434BA0
-    void EndLetterBox();                                     // 0x004349D0
+    void EndLetterBoxMode();                                     // 0x004349D0
 };
 class CMainGameComponent {
 protected:
@@ -150,7 +153,7 @@ void CTCDRegionExit::FrameUpdate()
             InLetterBoxMode = true;
         }
     } else if (InLetterBoxMode && !CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Busy) {
-        CMainGameComponent::Get()->DisplayEngine->EndLetterBox();
+        CMainGameComponent::Get()->DisplayEngine->EndLetterBoxMode();
         if (PeekWorld().ShowRegionNames) {
             CTCRegionDisplay* display;
             if (hero->HasTC(0x8e))

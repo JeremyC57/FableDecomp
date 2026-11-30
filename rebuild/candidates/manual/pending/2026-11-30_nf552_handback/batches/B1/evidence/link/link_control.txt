@@ -1,0 +1,5 @@
+## set 0: 9 objects, duplicates 0 
+## set 1: 10 objects, duplicates 1 
+  DUP ?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ planted_copy.obj 00985420.obj;
+## added by set 1: 1
+  NEWDUP ?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ planted_copy.obj 00985420.obj;

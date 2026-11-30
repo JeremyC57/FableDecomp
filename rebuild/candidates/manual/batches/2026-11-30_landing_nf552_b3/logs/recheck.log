@@ -1,0 +1,13 @@
+addr       parity           behav  name
+009f2fc0   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+009f2fc0   RELOCATION_MATCH PASS   GetByteLength
+009f31c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+009f31c0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+009f31c0   WARN SHARED_HEADER_AVAILABLE CSurfaceLockedRect (engine/CSurfaceLockedRect.h)
+009f31c0   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+009f31c0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+009f31c0   RELOCATION_MATCH PASS   SetPixel
+
+WINS: 2
+  009f2fc0 RELOCATION_MATCH CSurface::?GetByteLength@CSurface@@QBEKXZ
+  009f31c0 RELOCATION_MATCH CSurface::?SetPixel@CSurface@@QAEXJJABVCRGBColour@@ABVCSurfaceLockedRect@@@Z

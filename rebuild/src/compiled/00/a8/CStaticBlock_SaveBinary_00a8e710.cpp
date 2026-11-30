@@ -1,5 +1,8 @@
 // CStaticBlock::SaveBinary(CDataOutputStream*) const -- writes the static mesh block: the two base words, the two base flags and the base byte, then the material index
-// Leaf: SaveBinary
+// Leaf: ?SaveBinary@CStaticBlock@@QBEXPAVCDataOutputStream@@@Z
+// NF552 (2026-11-30; F548-5 / item 2, binder respell, R522-7 rename inside the row-local model): the CDataOutputStream model's 1-byte writer
+//   0x00993E50 is WriteUBYTE, the landed self ?WriteUBYTE@CDataOutputStream@@QAEXE@Z (Ego_r.pdb / FableWin.pdb; was the stand-in
+//   ?WriteUChar@CDataOutputStream@@QAEXE@Z, in no PDB set). Bytes unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A8E710, 84 bytes (+12 int3 padding). Callees (CDataOutputStream, all
 // landed, each a `Write(&value, size)` through vtable slot 4): WriteULong @ 0x00993EA0, WriteBool @ 0x00993E30
 // (normalises to 0/1), the 1-byte WriteUChar @ 0x00993E50, WriteLong @ 0x00993EB0.
@@ -10,7 +13,7 @@
 // extended into a fresh register (`xor reg,reg ; mov reg8,[esi+n]`); the writes follow the source order.
 class CDataOutputStream {
 public:
-    void WriteUChar(unsigned char value);       // 0x00993E50
+    void WriteUBYTE(unsigned char value);       // 0x00993E50
 public:
     void WriteEBOOL(bool);   // 0x00993E30
     void WriteSLONG(long);   // 0x00993EB0
@@ -38,7 +41,7 @@ void CStaticBlock::SaveBinary(CDataOutputStream* stream) const
     stream->WriteULONG(m_firstIndex);
     stream->WriteULONG(m_count);
     stream->WriteEBOOL(m_flagA);
-    stream->WriteUChar(m_type);
+    stream->WriteUBYTE(m_type);
     stream->WriteEBOOL(m_flagB);
     stream->WriteSLONG(MaterialIndex);
 }

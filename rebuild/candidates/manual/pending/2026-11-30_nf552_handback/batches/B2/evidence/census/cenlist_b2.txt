@@ -1,0 +1,8 @@
+0084cf60 00/84/CEditControlCentre_OnEngineSurveyLMBHeld_0084cf60.cpp
+004a2f10 00/4a/CWorld_UpdateSaveGameLoad_004a2f10.cpp
+006d0830 00/6d/CTCWife_GlobalUpdate_006d0830.cpp
+007ec710 00/7e/CTCActionUseBed_GlobalUpdate_007ec710.cpp
+00aaf650 00/aa/C3DAnimFileSequenceChunk_WriteToFile_00aaf650.cpp
+00996be0 00/99/CDataInputStream_ReadString_00996be0.cpp
+006e7290 00/6e/CGameScriptInterface_EndLetterBox_006e7290.cpp
+00435530 00/43/CDisplayEngine_DoRender_00435530.cpp

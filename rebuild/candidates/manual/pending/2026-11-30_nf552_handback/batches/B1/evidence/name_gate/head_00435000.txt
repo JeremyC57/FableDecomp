@@ -1,0 +1,13 @@
+00435000 CGameScriptInterface::GiveHeroGold RELOCATION_MATCH
+FAIL 00435000 self   split_fixable    ?GiveHeroGold@CGameScriptInterface@@QAEXJ@Z   [landed: ?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z]
+FAIL 004365b0 +39    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00449960 +5     split_fixable    ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ   [landed: ?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ]
+OK   00487dd0 +c     split_fixable    ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ   [landed: ?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ]
+FAIL 00639e40 +59    split_fixable    ?GiveGold@CTCHeroMoney@@QBEXJ@Z   [landed: ?GlobalDraw@CTCRegionDisplay@@QBEXABVCInterpolationInfo@@@Z]
+FAIL RELOC_NAME: ?GiveGold@CTCHeroMoney@@QBEXJ@Z -> 00639e40 labelled 'CTCRegionDisplay::GlobalDraw'
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerManager: #include "engine/CPlayerManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameScriptInterface: #include "engine/CGameScriptInterface.h"
+FAIL LOCAL_CLASS CTCHeroMoney: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

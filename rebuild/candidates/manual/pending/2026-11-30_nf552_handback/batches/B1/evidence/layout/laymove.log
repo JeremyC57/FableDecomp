@@ -1,0 +1,4 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0084cf40	CEditControlCentre	f90	144	NCameraModes::CBase	RightStickVector+X	16	CHECK
+0084cf40	CEditControlCentre	f94	148	NCameraModes::CBase	RightStickVector+Y	20	CHECK
+00435000	CGameScriptInterface	PlayerManager	12	CDisplayEngine	PlayerManager	12	SAME_OFFSET

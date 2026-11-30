@@ -1,0 +1,5 @@
+address	change	symbol	target
+00985420	gained	?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z	009852c0
+00985420	lost	?Method@CClass_00985420@@QAEXJJ@Z	009852c0
+00435000	gained	?GlobalDraw@CTCRegionDisplay@@QBEXABVCInterpolationInfo@@@Z	00639e40
+00435000	lost	?GiveGold@CTCHeroMoney@@QBEXJ@Z	00639e40

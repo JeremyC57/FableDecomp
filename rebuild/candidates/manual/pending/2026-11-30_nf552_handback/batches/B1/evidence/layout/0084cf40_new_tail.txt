@@ -1,0 +1,16 @@
+       124 |         class std::_STLP_alloc_proxy<struct std::_List_node<struct std::pair<class C3DVector, float> > *, s
+       124 |           class std::allocator<struct std::_List_node<struct std::pair<class C3DVector, float> > > (base) (
+       124 |           struct std::_List_node<struct std::pair<class C3DVector, float> > * _M_data
+       128 |     _Bool CullPhysics
+       132 |   float CameraFOV
+       136 |   float RollAngle
+       140 |   float ObservedPositionZOffset
+       144 |   class C2DVector RightStickVector
+       144 |     float X
+       148 |     float Y
+       152 |   class C2DVector LeftStickVector
+       152 |     float X
+       156 |     float Y
+       160 |   _Bool ViewOccluded
+           | [sizeof=164, align=4,
+           |  nvsize=164, nvalign=4]

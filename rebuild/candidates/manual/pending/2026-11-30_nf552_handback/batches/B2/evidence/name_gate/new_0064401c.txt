@@ -1,0 +1,16 @@
+0064401c NPlayerGui::CDrawMiniMap::Update RELOCATION_MATCH
+OK   00434840 +67    split_fixable    ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z   [landed: ?Open@CFadeInFadeOutBase_Methods@@QAEXMMVCRGBColour@@@Z]
+OK   00434870 +127   agree_pdb        ?Update@CFadeInFadeOutBase@@QAEXM@Z
+FAIL 0048db13 +2e    split_fixable    ?IsRegionLoadShowingMiniMap@CWorld@@QAE_NXZ   [landed: ?IsPerformingRegionLoad@CWorld@@QBE_NXZ]
+OK   0049e9f0 +1c    agree_pdb        ?IsDisplayingMiniMapOnRegionLoad@CWorld@@QBE_NXZ
+OK   004a9210 +c     split_fixable    ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ   [landed: ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ]
+FAIL 00643e2e +153   split_fixable    ?SetAsActive@CDrawMiniMap@@QAEX_N@Z   [landed: ?SetAsActive@CDrawMiniMap@NPlayerGui@@QAEX_N@Z]
+FAIL 0064401c self   split_fixable    ?Update@CDrawMiniMap@@QAEXABM@Z   [landed: ?Update@CDrawMiniMap@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z]
+FAIL RELOC_NAME: ?IsRegionLoadShowingMiniMap@CWorld@@QAE_NXZ -> 0048db13 labelled 'CWorld::Query_48db13'
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFadeInFadeOutBase: #include "engine/CFadeInFadeOutBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawMiniMap: #include "engine/CDrawMiniMap.h"
+NAME_GATE FAIL (10)

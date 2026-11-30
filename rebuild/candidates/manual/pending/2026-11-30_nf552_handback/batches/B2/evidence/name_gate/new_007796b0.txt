@@ -1,0 +1,31 @@
+007796b0 CTCDRegionExit::FrameUpdate RELOCATION_MATCH
+FAIL 0040f020 +15e   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004349d0 +1b2   split_fixable    ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ   [landed: ?EndLetterBox@CDisplayEngine@@QAEXXZ]
+OK   00434ba0 +130   split_fixable    ?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z   [landed: ?StartLetterBoxMode@CDisplayEngine_Methods@@QAEXMMM@Z]
+OK   00449970 +2f    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +36    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   004c73d0 +5a    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00639930 +201   agree_pdb        ?FinishShowingRegionName@CTCRegionDisplay@@QAEXXZ
+OK   00639ba0 +18c   split_fixable    ?SetCurrentAreaName@CTCRegionDisplay@@QAEXABVCCharString@@M_N11@Z   [landed: ?d@AstmTarget@@QAEXPAXM_NHH@Z]
+OK   00686a80 +137   agree_pdb        ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+OK   00686d40 +28    agree_pdb        ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+OK   00779080 +247   agree_pdb        ?MoveHeroThroughExit@CTCDRegionExit@@QAEXXZ
+OK   00779260 +184   agree_pdb        ?GetDisplayName@CTCDRegionExit@@QBEABVCCharString@@XZ
+OK   007796b0 self   agree_pdb        ?FrameUpdate@CTCDRegionExit@@UAEXXZ
+OK   00a01b50 +18    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   0129ba3c +239   agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+OK   013b86a0 +119   split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+OK   013b8790 +19d   split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A,?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A,?g_MovieT]
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCRegionDisplay: #include "engine/CTCRegionDisplay.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDRegionExit: #include "engine/CTCDRegionExit.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

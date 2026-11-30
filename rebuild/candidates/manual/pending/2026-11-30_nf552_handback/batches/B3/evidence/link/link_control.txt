@@ -1,0 +1,9 @@
+## set 0: 31 objects, duplicates 2 
+  DUP ?GetByteLength@CSurface@@QBEKXZ 009f40a0.obj 009f2fc0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f2f60.obj 009f31c0.obj;
+## set 1: 32 objects, duplicates 3 
+  DUP ?GetByteLength@CSurface@@QBEKXZ 009f40a0.obj 009f2fc0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f2f60.obj 009f31c0.obj;
+  DUP ?SetPixel@CSurface@@QAEXJJABVCRGBColour@@ABVCSurfaceLockedRect@@@Z planted_copy.obj 009f31c0.obj;
+## added by set 1: 1
+  NEWDUP ?SetPixel@CSurface@@QAEXJJABVCRGBColour@@ABVCSurfaceLockedRect@@@Z planted_copy.obj 009f31c0.obj;

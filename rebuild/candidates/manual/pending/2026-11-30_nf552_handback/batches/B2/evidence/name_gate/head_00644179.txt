@@ -1,0 +1,11 @@
+00644179 NPlayerGui::CDrawMiniMap::IsFinishedOpening RELOCATION_MATCH
+OK   0048da30 +3d    split_fixable    ?IsOpen@CFadeInFadeOutBase@@QBE_NXZ   [landed: ?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ]
+OK   0049e9f0 +28    agree_pdb        ?IsDisplayingMiniMapOnRegionLoad@CWorld@@QBE_NXZ
+FAIL 004a9210 +1c    split_fixable    ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ   [landed: ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ]
+OK   00644179 self   agree_pdb        ?IsFinishedOpening@CDrawMiniMap@NPlayerGui@@QBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFadeInFadeOutBase: #include "engine/CFadeInFadeOutBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawMiniMap: #include "engine/CDrawMiniMap.h"
+NAME_GATE FAIL (6)

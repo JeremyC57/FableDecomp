@@ -1,5 +1,8 @@
 // CTCDRegionExit::~CTCDRegionExit() -- a region exit dying while it holds the screen in letterbox mode (and the world still shows it) ends the letterbox and tells the living hero's region display to finish showing the region name; then the entrance pointer and the CTCBase go
-// Leaf: ??1CTCDRegionExit
+// Leaf: ??1CTCDRegionExit@@UAE@XZ
+// NF552 (2026-11-30; F548-5 / item 2, binder respell, R522-7 rename inside the row-local model): the CDisplayEngine model's 0x004349D0 is
+//   EndLetterBoxMode, the landed self ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ (Ego_r.pdb / FableWin.pdb; was the stand-in
+//   ?EndLetterBox@CDisplayEngine@@QAEXXZ, in no PDB set). Bytes unchanged.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -38,7 +41,7 @@ class CWorld { public:
     bool LetterBoxShown;                                // +0xdf
 };
 class CDisplayEngine { public:
-    void EndLetterBox();                                // 0x004349D0
+    void EndLetterBoxMode();                                // 0x004349D0
 };
 class CMainGameComponent {
 protected:
@@ -82,7 +85,7 @@ class CTCDRegionExit : public CTCBase { public:                       // vtable 
 CTCDRegionExit::~CTCDRegionExit()
 {
     if (InLetterBoxMode && PeekWorld().LetterBoxShown) {
-        CMainGameComponent::Get()->PDisplayEngine->EndLetterBox();
+        CMainGameComponent::Get()->PDisplayEngine->EndLetterBoxMode();
         CThing* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
         if (IsThingAlive(hero)) {
             CTCRegionDisplay* display;

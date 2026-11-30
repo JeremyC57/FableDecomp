@@ -1,0 +1,4 @@
+graded True ?FrameUpdate@CTCDRegionExit@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 598 598
+UND ?EndLetterBox@CDisplayEngine@@QAEXXZ head -
+UND ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ - new

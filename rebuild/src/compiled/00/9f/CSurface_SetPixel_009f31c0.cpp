@@ -1,5 +1,8 @@
 // CSurface::SetPixel(long x, long y, const CRGBColour& colour, const CSurfaceLockedRect& rect) -- write one pixel into a locked surface: take the surface's pixel format (GetPixelFormat, inlined), address the pixel at PMem + y * Pitch + x * bytes-per-pixel and let the format encode the colour there
 // Leaf: ?SetPixel@CSurface@@QAEXJJABVCRGBColour@@ABVCSurfaceLockedRect@@@Z
+// NF552 (2026-11-30; F549-3, item 3): the TU-mate GetPixelFormat below is a plain inline (0x009F40A0's HP6 form), not a second strong
+//   definition of ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ: 0x009F2F60 now owns that self strong (NF549-2). Any copy this object
+//   still emits is a pick-any COMDAT, EQ at 0x009F2F60 (pk); the leaf is unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F31C0, length 82 bytes.
 // Naming wave 26 (DECISIONS_W25 D7): Ego_r.pdb / FableWin.pdb ?SetPixel@CSurface@@QAEXJJABVCRGBColour@@ABVCSurfaceLockedRect@@@Z -- the colour
 //   by const reference (retail `mov eax,[esp+30h] ; push eax` forwards the argument word unchanged: the same bytes for the reference),
@@ -79,7 +82,7 @@ class CSurface : public CSurfaceLayout { public:
     void SetPixel(long x, long y, const CRGBColour& colour, const CSurfaceLockedRect& rect);
 };
 
-CPixelFormat CSurface::GetPixelFormat() const
+inline CPixelFormat CSurface::GetPixelFormat() const
 {
     D3DSURFACE_DESC_Local desc;
     PD3DSurface->GetDesc(&desc);

@@ -1,0 +1,4 @@
+00985420.obj GAINED ?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ 00985420:binding
+0084cf40.obj GAINED ?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z 0084cf40:binding
+00435000.obj GAINED ??$PeekTC@$$CBVCTCRegionDisplay@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCRegionDisplay@@@Z -
+00435000.obj GAINED ?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z 00435000:binding

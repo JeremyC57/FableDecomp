@@ -1,0 +1,9 @@
+00a8e710 CStaticBlock::SaveBinary RELOCATION_MATCH
+OK   00993e30 +26    agree_pdb        ?WriteEBOOL@CDataOutputStream@@QAEX_N@Z
+OK   00993e50 +33    split_fixable    ?WriteUBYTE@CDataOutputStream@@QAEXE@Z   [landed: ?WriteUChar@CDataOutputStream@@QAEXE@Z]
+OK   00993ea0 +19    agree_pdb        ?WriteULONG@CDataOutputStream@@QAEXK@Z
+OK   00993eb0 +4b    split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+FAIL 00a8e710 self   agree_unverified ?SaveBinary@CStaticBlock@@QBEXPAVCDataOutputStream@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL LOCAL_CLASS CStaticBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

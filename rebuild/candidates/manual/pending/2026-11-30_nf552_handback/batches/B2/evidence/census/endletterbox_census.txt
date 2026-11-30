@@ -1,0 +1,6 @@
+# Text census of EndLetterBox (not EndLetterBoxMode) in rebuild/src, HEAD c101c500ea: 45 files
+# 40: 'virtual void EndLetterBox(...)' = CGameScriptInterface(Base) vftable slot 378 (0x006E7290), no CDisplayEngine symbol
+# 00/6e/CGameScriptInterface_EndLetterBox_006e7290.cpp: defines CGameScriptInterface::EndLetterBox, calls DisplayEngine->EndLetterBoxMode() (engine/CDisplayEngine.h)
+# 00/cb/global_RunCutsceneMacro_00cbfb7d.cpp: pDSTGame->EndLetterBox() on CGameScriptInterfaceBase* (virtual slot 378)
+# 00/43/CDisplayEngine_GetLetterBoxAlpha_00434a00.cpp: comment only
+# 00/77/...007795a0.cpp, 00/77/...007796b0.cpp: the two row-local CDisplayEngine::EndLetterBox declarations (B2 respells both)

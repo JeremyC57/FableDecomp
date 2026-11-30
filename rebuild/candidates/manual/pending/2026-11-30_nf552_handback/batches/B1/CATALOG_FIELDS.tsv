@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+B1	00435000	name	GiveHeroGold	RenderHeroFuckShit	rebuild/manifest/functions.tsv name (relabel.tsv; auto-re-candidates name CDisplayEngine::RenderHeroFuckShit, CATALOG.tsv); source file keeps its name
+B1	00435000	module	CGameScriptInterface	CDisplayEngine	rebuild/manifest/functions.tsv module (relabel.tsv)

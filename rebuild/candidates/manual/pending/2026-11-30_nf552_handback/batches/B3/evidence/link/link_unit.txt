@@ -1,0 +1,17 @@
+## set 0: 31 objects, duplicates 12 
+  DUP ?GetByteLength@CSurface@@QBEKXZ 009f40a0.obj 009f2fc0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f2f60.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f2fc0.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f3470.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f35d0.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f37e0.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f3b00.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f3ff0.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f40a0.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f4120.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f4190.obj 009f31c0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f4390.obj 009f31c0.obj;
+## set 1: 31 objects, duplicates 2 
+  DUP ?GetByteLength@CSurface@@QBEKXZ 009f40a0.obj 009f2fc0.obj;
+  DUP ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 009f2f60.obj 009f31c0.obj;
+## added by set 1: 0

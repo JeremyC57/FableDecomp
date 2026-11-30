@@ -1,0 +1,23 @@
+00a8fd40 C3DPrimitive2::SaveBinary RELOCATION_MATCH
+OK   00993e30 +d8    agree_pdb        ?WriteEBOOL@CDataOutputStream@@QAEX_N@Z
+OK   00993e50 +e5    split_fixable    ?WriteUBYTE@CDataOutputStream@@QAEXE@Z   [landed: ?WriteUChar@CDataOutputStream@@QAEXE@Z]
+OK   00993ea0 +179   agree_pdb        ?WriteULONG@CDataOutputStream@@QAEXK@Z
+OK   00993eb0 +14    split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+OK   00993ee0 +35    agree_pdb        ?WriteFloat@CDataOutputStream@@QAEXM@Z
+OK   00993fd0 +2a    split_fixable    ?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z   [landed: ?LM_Handle3@@YIXPAXUPBox@@@Z]
+OK   00996610 +19d   agree_pdb        ?WriteCompressed@CDataOutputStream@@QAEXPBXJ@Z
+DEBT 00a8e770 +127   agree_unverified ?SaveBinary@CAnimatedBlock@@QBEXAAVCDataOutputStream@@@Z
+OK   00a8f9e0 +1ad   agree_pdb        ?UploadToIndexBuffer@C3DPrimitive2@@AAE_NK@Z
+OK   00a8fd40 self   agree_pdb        ?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z
+OK   00ac1f00 +1d7   agree_pdb        ?Unlock@CIndexBuffer@@QAEXXZ
+OK   00ac1fb0 +1bd   agree_pdb        ?Lock@CIndexBuffer@@QAEPAEKKK@Z
+OK   00ac20a0 +191   agree_pdb        ?Lock@CVertexBufferBase@@QAEPAEKKK@Z
+OK   00ac20b0 +1a4   agree_pdb        ?Unlock@CVertexBufferBase@@QAEXXZ
+OK   00ac3b00 +1fa   agree_pdb        ?SaveBinary@C3DClothPrimitive@@QBEXAAVCDataOutputStream@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIndexBuffer: #include "engine/CIndexBuffer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DClothPrimitive: #include "engine/C3DClothPrimitive.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DPrimitive2: #include "engine/C3DPrimitive2.h"
+FAIL LOCAL_CLASS CStaticBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAnimatedBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

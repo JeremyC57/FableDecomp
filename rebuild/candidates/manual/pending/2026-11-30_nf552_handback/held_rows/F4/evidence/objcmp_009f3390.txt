@@ -1,0 +1,3 @@
+graded True ?GetPitch@CSurface@@QBEKXZ
+leaf_raw_equal True leaf_masked_equal True 72 72
+DEF ?GetPixelFormat@CSurface_Methods@@QBE?AVCPixelFormat@@XZ strong/code -> pickany/code

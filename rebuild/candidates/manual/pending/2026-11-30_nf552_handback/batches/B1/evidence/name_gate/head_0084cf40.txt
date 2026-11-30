@@ -1,0 +1,5 @@
+0084cf40 NCameraModes::CBase::SetRightStickLookAround MATCH
+FAIL 0084cf40 self   split_fixable    ?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z   [landed: ?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEditControlCentre: #include "engine/CEditControlCentre.h"
+NAME_GATE FAIL (3)

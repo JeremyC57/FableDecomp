@@ -1,0 +1,9 @@
+00644179	NPlayerGui::CDrawMiniMap	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 284; vfptr - -> -
+0064401c	CDrawMiniMap	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 284; vfptr - -> -
+006441be	NPlayerGui::CDrawMiniMap	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 284; vfptr - -> -
+00a8e710	CStaticBlock	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 32; vfptr - -> -
+00a4beb0	C3DAnimationSequenceData	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 44; vfptr - -> -
+00a8e770	CAnimatedBlock	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 44; vfptr - -> -
+00a8fd40	C3DPrimitive2	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 108; vfptr [('', 0)] -> [('', 0)]
+007795a0		NO_DUMP	head ['/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF552/work/lay_B2/_lay490_007795a0_head.cpp:94:39: error: expected expression'] / new ['/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agen
+007796b0	CTCDRegionExit	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 50; vfptr [('CTCBase/CBaseClassNonCopyable/CBaseClass', 0), ('CBaseIntelligentPointer', 42)] -> [('CTCBase/CBaseClassNonCopyable/CBaseClass', 0), ('CBaseIntelligentPointer', 42)]

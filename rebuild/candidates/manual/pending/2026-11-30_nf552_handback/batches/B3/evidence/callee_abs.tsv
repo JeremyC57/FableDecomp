@@ -1,0 +1,6 @@
+address	symbol	target	verdict
+009f31c0	?ConvertRGBToPFDData@CPixelFormat@@QBEXABVCRGBColour@@PAE@Z	009e3f60	TABLE
+009f31c0	?GetByteColourDepth@CPixelFormat@@QBEKXZ	009e3800	TABLE
+009f31c0	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	009e3830	TABLE
+009f2fc0	?GetColourDepth@CPixelFormat@@QBEKXZ	009e3820	TABLE
+009f2fc0	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	009e3830	TABLE

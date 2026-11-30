@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00435000	CDisplayEngine::RenderHeroFuckShit	CDisplayEngine	was CGameScriptInterface::GiveHeroGold (a row-local view; +0x0C is CDisplayEngine PlayerManager); the Ego_r.pdb / FableWin.pdb name the row now defines (self), which the table binds to this address from the landed caller 0x00435530 (CDisplayEngine::DoRender)

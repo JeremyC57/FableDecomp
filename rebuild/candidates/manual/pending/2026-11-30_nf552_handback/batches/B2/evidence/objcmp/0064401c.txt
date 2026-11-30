@@ -1,0 +1,6 @@
+graded True ?Update@CDrawMiniMap@@QAEXABM@Z
+leaf_raw_equal True leaf_masked_equal True 349 349
+UND ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ head -
+UND ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ - new
+UND ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z - new
+UND ?Start@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z head -

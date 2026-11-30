@@ -1,0 +1,8 @@
+graded False ??$PeekTC@$$CBUCTCHeroMoney@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCHeroMoney@@@Z -> ?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z
+leaf_raw_equal False leaf_masked_equal False 112 98
+DEF ??$PeekTC@$$CBUCTCHeroMoney@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCHeroMoney@@@Z pickany/code -> -
+DEF ??$PeekTC@$$CBVCTCRegionDisplay@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCRegionDisplay@@@Z - -> pickany/code
+DEF ?GiveHeroGold@CGameScriptInterface@@QAEXJ@Z strong/code -> -
+DEF ?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z - -> strong/code
+UND ?GiveGold@CTCHeroMoney@@QBEXJ@Z head -
+UND ?GlobalDraw@CTCRegionDisplay@@QBEXABVCInterpolationInfo@@@Z - new

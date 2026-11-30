@@ -1,0 +1,7 @@
+00985430	U	?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z
+01221d20	U	?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+00697b10	U	?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z
+00697b10	T	?SetRightStickLookAroundVector@CGameCameraManager@@QAEXABVC2DVector@@@Z
+00435530	U	?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z
+0084cf60	T	?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z
+00639e40	T	?GlobalDraw@CTCRegionDisplay@@QBEXABVCInterpolationInfo@@@Z

@@ -1,4 +1,8 @@
 // C3DPrimitive2::SaveBinary(CDataOutputStream&) const -- write the primitive header, static/animated blocks, the vertex buffer (format block + raw data), the index buffer and every cloth primitive
+// Leaf: ?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z
+// NF552 (2026-11-30; F548-5 / item 2, binder respell, R522-7 rename inside the row-local model): the CDataOutputStream model's 1-byte writer
+//   0x00993E50 is WriteUBYTE, the landed self ?WriteUBYTE@CDataOutputStream@@QAEXE@Z (Ego_r.pdb / FableWin.pdb; was the stand-in
+//   ?WriteUChar@CDataOutputStream@@QAEXE@Z, in no PDB set). Bytes unchanged.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
@@ -26,7 +30,7 @@
 class CDataOutputStream { public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void WriteData(const void* data, unsigned long size);   // slot 4 (+0x10)
-    void WriteUChar(unsigned char value);               // 0x00993E50
+    void WriteUBYTE(unsigned char value);               // 0x00993E50
     void WriteFloat(float value);                       // 0x00993EE0
     void Write3DVector(const C3DVector& value);         // 0x00993FD0
     void WriteCompressed(const void* data, long size);      // 0x00996610 (compressed block); NF299: PDB name, was WriteBuffer
@@ -109,7 +113,7 @@ void C3DPrimitive2::SaveBinary(CDataOutputStream& out)
         out.WriteULONG(block.StartIndex);
         out.WriteULONG(block.PrimitiveCount);
         out.WriteEBOOL(block.DiffuseFlag);
-        out.WriteUChar(block.TextureStage);
+        out.WriteUBYTE(block.TextureStage);
         out.WriteEBOOL(block.BumpFlag);
         out.WriteSLONG(block.MaterialIndex);
     }

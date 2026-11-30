@@ -1,4 +1,8 @@
 // C3DAnimationSequenceData::WriteCompressedToFile(CDataOutputStream&) const -- write the bone name, packed header fields and the four compressed tracks
+// Leaf: ?WriteCompressedToFile@C3DAnimationSequenceData@@QBEXAAVCDataOutputStream@@@Z
+// NF552 (2026-11-30; F548-5 / item 2, binder respell, R522-7 rename inside the row-local model): the CDataOutputStream model's 1-byte writer
+//   0x00993E50 is WriteUBYTE, the landed self ?WriteUBYTE@CDataOutputStream@@QAEXE@Z (Ego_r.pdb / FableWin.pdb; was the stand-in
+//   ?WriteUChar@CDataOutputStream@@QAEXE@Z, in no PDB set). Bytes unchanged.
 // Retail @ 0x00A4BEB0, 480 bytes (ret 4).
 // Callees: CDataOutputStream::WriteData (vtable slot 4), WriteBool 0x00993E30, WriteUChar 0x00993E50,
 //   WriteUShort 0x00993E80, WriteShort 0x00993E90, WriteULong 0x00993EA0, WriteFloat 0x00993EE0.
@@ -13,7 +17,7 @@ extern "C" unsigned int __cdecl strlen(const char* text);
 class CDataOutputStream { public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void WriteData(const void* data, unsigned long size); // slot 4 (+0x10)
-    void WriteUChar(unsigned char value);                      // 0x00993E50
+    void WriteUBYTE(unsigned char value);                      // 0x00993E50
     void WriteUWORD(unsigned short value);                    // 0x00993E80
     void WriteFloat(float value);                              // 0x00993EE0
 public:
@@ -52,13 +56,13 @@ class C3DAnimationSequenceData { public:
 void C3DAnimationSequenceData::WriteCompressedToFile(CDataOutputStream& out) const
 {
     out.WriteData(BoneName, strlen(BoneName) + 1);
-    out.WriteUChar(BoneType);
+    out.WriteUBYTE(BoneType);
     out.WriteFloat(SamplesPerSecond);
     out.WriteULONG(FrameCount);
     out.WriteEBOOL(AnimatedFlag);
-    out.WriteUChar(RotationTrackMode);
-    out.WriteUChar(PositionTrackMode);
-    out.WriteUChar(ScalingTrackMode);
+    out.WriteUBYTE(RotationTrackMode);
+    out.WriteUBYTE(PositionTrackMode);
+    out.WriteUBYTE(ScalingTrackMode);
     out.WriteFloat(PositionFactor);
     out.WriteFloat(ScalingFactor);
     out.WriteUWORD(RotationTrackSize);
@@ -71,7 +75,7 @@ void C3DAnimationSequenceData::WriteCompressedToFile(CDataOutputStream& out) con
     }
     out.WriteUWORD(PalettedRotationTrackSize);
     for (unsigned long j = 0; j < PalettedRotationTrackSize; ++j)
-        out.WriteUChar(PalettedRotationTrack[j]);
+        out.WriteUBYTE(PalettedRotationTrack[j]);
     out.WriteUWORD(PositionTrackSize);
     for (unsigned long k = 0; k < PositionTrackSize; ++k) {
         const C3DVectorWord& v = PositionTrack[k];
@@ -81,5 +85,5 @@ void C3DAnimationSequenceData::WriteCompressedToFile(CDataOutputStream& out) con
     }
     out.WriteUWORD(PalettedPositionTrackSize);
     for (unsigned long m = 0; m < PalettedPositionTrackSize; ++m)
-        out.WriteUChar(PalettedPositionTrack[m]);
+        out.WriteUBYTE(PalettedPositionTrack[m]);
 }

@@ -1,0 +1,22 @@
+007795a0 CTCDRegionExit::~CTCDRegionExit RELOCATION_MATCH
+FAIL 0040f020 +6f    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004349d0 +2d    split_fixable    ?EndLetterBox@CDisplayEngine@@QAEXXZ   [landed: ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ]
+OK   00449970 +3b    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +42    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   00639930 +91    agree_pdb        ?FinishShowingRegionName@CTCRegionDisplay@@QAEXXZ
+OK   00686830 +a0    split_fixable    ??1CTCBase@@UAE@XZ   [landed: ??1CBase_00686830@@QAE@XZ,??1CTCBase@@QAE@XZ,?Dtor@CTCBandit@@QAEXXZ]
+OK   00686a80 +16    agree_pdb        ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+OK   00686d40 +34    agree_pdb        ?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ
+OK   007795a0 self   agree_pdb        ??1CTCDRegionExit@@UAE@XZ
+OK   00a01c10 +99    split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   0126ab54 +b     agree_pdb        ??_7CTCDRegionExit@@6B@
+OK   013b86a0 +25    split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCRegionDisplay: #include "engine/CTCRegionDisplay.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDRegionExit: #include "engine/CTCDRegionExit.h"
+NAME_GATE FAIL (10)

@@ -1,0 +1,19 @@
+00644179 GONE ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ 004a9210
+00644179 pairs 3
+0064401c REPRODUCES ?IsRegionLoadShowingMiniMap@CWorld@@QAE_NXZ 0048db13
+0064401c REPRODUCES ?SetAsActive@CDrawMiniMap@@QAEX_N@Z 00643e2e
+0064401c pairs 6
+006441be pairs 2
+00a8e710 GONE ?WriteUChar@CDataOutputStream@@QAEXE@Z 00993e50
+00a8e710 pairs 4
+00a4beb0 pairs 6
+00a8e770 pairs 4
+00a8fd40 REPRODUCES ?SaveBinary@C3DClothPrimitive@@QBEXAAVCDataOutputStream@@@Z 00ac3b00
+00a8fd40 REPRODUCES ?SaveBinary@CAnimatedBlock@@QBEXAAVCDataOutputStream@@@Z 00a8e770
+00a8fd40 pairs 14
+007795a0 REPRODUCES ?FinishShowingRegionName@CTCRegionDisplay@@QAEXXZ 00639930
+007795a0 pairs 11
+007796b0 REPRODUCES ?MoveHeroThroughExit@CTCDRegionExit@@QAEXXZ 00779080
+007796b0 REPRODUCES ?StartLetterBoxMode@CDisplayEngine@@QAEXMMM@Z 00434ba0
+007796b0 REPRODUCES ?GetDisplayName@CTCDRegionExit@@QBEABVCCharString@@XZ 00779260
+007796b0 pairs 16

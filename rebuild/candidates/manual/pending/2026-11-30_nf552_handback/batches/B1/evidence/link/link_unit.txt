@@ -1,0 +1,4 @@
+## set 0: 9 objects, duplicates 1 
+  DUP ?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z 0084cf60.obj 0084cf40.obj;
+## set 1: 9 objects, duplicates 0 
+## added by set 1: 0

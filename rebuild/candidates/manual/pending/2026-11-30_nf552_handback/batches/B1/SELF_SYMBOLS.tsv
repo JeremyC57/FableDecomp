@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00985420	?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	RELOCATION_MATCH	?FollowCloseUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	00985420 | ?CallWith2_00985420@CClass_00985420@@QAEXXZ | RELOCATION_MATCH | FollowCloseUpdate
+0084cf40	?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z	MATCH	?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z	0084cf40 | ?OnEngineSurveyLMBHeld@@YIXPAVCEditControlCentre@@HPAVC3DVector@@@Z | MATCH | SetRightStickLookAround
+00435000	?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z	RELOCATION_MATCH	?RenderHeroFuckShit@CDisplayEngine@@IBEXABVCInterpolationInfo@@@Z	-

@@ -1,5 +1,10 @@
 // NPlayerGui::CDrawMiniMap::Update(const float& elapsed) -- while the screen is faded out for a region load that shows the mini map, open the map fade (remembering the old active flag) and close it once the world reaches load stage 8; otherwise restore the active flag after a region change, start the fade for an active map or close it for an inactive one; then step the fade and mirror the world's mini-map enable flag into SetAsActive
-// Leaf: Update
+// Leaf: ?Update@CDrawMiniMap@@QAEXABM@Z
+// NF552 (2026-11-30; F548-5 / item 2, binder respell, R522-7 rename inside the row-local model): the CDisplayEngine model's IsScreenFullyFadedOut
+//   is const, so this row binds 0x004A9210 under its landed PDB self ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ (Ego_r.pdb / FableWin.pdb; was
+//   the non-const stand-in ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ, in no PDB set). Bytes unchanged.
+//   Also the model's 0x00434840 call: CFadeInFadeOutBase::Open, the landed self ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z (both PDB sets;
+//   the table binds it from 0x00787C35), was the stand-in Start, which no table line binds (callee_abs NOT_BOUND in HEAD and new). Bytes unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064401C, length 347 bytes, `ret 4`.
 // Callees: CDisplayEngine::IsScreenFullyFadedOut @ 0x004A9210 (on the component's display engine, `[Component+28h]`), CWorld::
 // IsDisplayingMiniMapOnRegionLoad @ 0x0049E9F0, CWorld @ 0x0048DB13 (a bool query on the world; the manifest label "CPersistContext::IsBinary"
@@ -31,7 +36,7 @@ class CFadeInFadeOutBase { public:
     float      OpenTimer;                          // +0x10
     float      CloseTimer;                         // +0x14
     CRGBColour ToColour;                           // +0x18
-    void Start(float fadeInTime, float fadeOutTime, CRGBColour toColour);   // 0x00434840
+    void Open(float fadeInTime, float fadeOutTime, CRGBColour toColour);    // 0x00434840 (NF552: Ego_r.pdb / FableWin.pdb ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z, the landed self; was Start)
     void Update(float elapsed);                    // 0x00434870
     void FadeOut()
     {
@@ -40,7 +45,7 @@ class CFadeInFadeOutBase { public:
     }
 };
 class CDisplayEngine { public:
-    bool IsScreenFullyFadedOut();                  // 0x004A9210
+    bool IsScreenFullyFadedOut() const;            // 0x004A9210 (NF552: const, the Ego_r.pdb / FableWin.pdb ?IsScreenFullyFadedOut@CDisplayEngine@@QBE_NXZ the landed self 0x004A9210 defines; was QAE)
 };
 class CMainGameComponent { public:
     unsigned char _pad[0x28];
@@ -76,7 +81,7 @@ void CDrawMiniMap::Update(const float& elapsed)
     CWorld* world;
     if (Component->m_pDisplayEngine->IsScreenFullyFadedOut() && World->IsDisplayingMiniMapOnRegionLoad() && (world = World)->IsRegionLoadShowingMiniMap()) {
         if (!RegionChange) {
-            FadeInOut.Start(0.5f, 1.0f, CRGBColour(0, 0, 0, 255));
+            FadeInOut.Open(0.5f, 1.0f, CRGBColour(0, 0, 0, 255));
             OldActive = Active;
             Active = true;
             RegionChange = true;
@@ -91,7 +96,7 @@ void CDrawMiniMap::Update(const float& elapsed)
         }
         else if (Active) {
             if (!FadeInOut.Active)
-                FadeInOut.Start(0.5f, 0.5f, CRGBColour(0, 0, 0, 255));
+                FadeInOut.Open(0.5f, 0.5f, CRGBColour(0, 0, 0, 255));
         }
         else if (FadeInOut.Active)
             FadeInOut.FadeOut();
