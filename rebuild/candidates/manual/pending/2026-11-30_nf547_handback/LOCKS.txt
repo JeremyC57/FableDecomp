@@ -1,0 +1,22 @@
+# NF547 locks (owner NF547), 2026-11-30
+RELEASED 00a01f80 (hand-back) [RELEASED 00a01f80]
+RELEASED 006afe20 (hand-back) [RELEASED 006afe20]
+RELEASED 00a0aa30 (hand-back) [RELEASED 00a0aa30]
+RELEASED 00a0ac60 (hand-back) [RELEASED 00a0ac60]
+RELEASED 00a0ae40 (hand-back) [RELEASED 00a0ae40]
+RELEASED 00a0ae70 (hand-back) [RELEASED 00a0ae70]
+RELEASED 008389a0 (hand-back) [RELEASED 008389a0]
+RELEASED 00a0b480 (hand-back) [RELEASED 00a0b480]
+RELEASED 006ceea0 (hand-back) [RELEASED 006ceea0]
+RELEASED 00a0abe0 (hand-back) [RELEASED 00a0abe0]
+RELEASED 00a0aca0 (hand-back) [RELEASED 00a0aca0]
+RELEASED 009ba170 (hand-back) [RELEASED 009ba170]
+RELEASED 00744500 (hand-back) [RELEASED 00744500]
+RELEASED 00744540 (hand-back) [RELEASED 00744540]
+RELEASED 00744ed0 (hand-back) [RELEASED 00744ed0]
+RELEASED 009fc4f0 (hand-back) [RELEASED 009fc4f0]
+RELEASED 00a01f50 (probe P4/P5: definer leaf moves under the inline form; released before hand-back)
+RELEASED 00a02020 (probe P4/P5: definer leaf moves under the inline form; released before hand-back)
+RELEASED 00a02c00 (probe P4/P5: definer leaf moves under the inline form; released before hand-back)
+RELEASED 00a02df0 (probe P4/P5: definer leaf moves under the inline form; released before hand-back)
+RELEASED 007305f0 (probe P6: CDoorDef retail branch lacks the +0x38 member; released before hand-back)

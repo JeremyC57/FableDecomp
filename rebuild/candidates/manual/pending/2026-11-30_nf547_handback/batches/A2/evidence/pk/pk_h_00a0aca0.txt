@@ -1,0 +1,2 @@
+# leaf ?DrawCurrentBuffersIndexed@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKKKK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     79 leaf=n reach=n ?AttachTextureToStage@CRenderManagerCore_Methods@@QAEXJPBVCTexture@@@Z

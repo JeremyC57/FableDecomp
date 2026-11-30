@@ -1,4 +1,10 @@
 // CTCWife::IsOfferingSex() const -- the wife offers sex once she has been in love with her husband at home for longer than the def's delay
+// Leaf: ?IsOfferingSex@CTCWife@@QBE_NXZ
+// NF547 (2026-11-30; NF545 screen item 1, port_onto_header R522-7): was ?IsOfferingSex@CTCWife_Sex@@QBE_NXZ (a row-local carrier over a
+//   renaming-include CTCWifeLayout view with row-local CTCBase / CWorld / CMainGameComponent models); now the member of the retail
+//   branch of engine/CTCWife.h (FABLE_RETAIL_CTCWIFE, the preamble of the landed 0x006D03E0; the typed PHeroMarriageDef +0x0C),
+//   CTCBase::GetWorld from engine/CTCBase.h and the inline CWorld::GetFramesPerSecond of engine/CWorld.h
+//   (FABLE_RETAIL_CWORLD_GETFRAMESPERSECOND, the landed 0x00970F30 opt-in). Ego_r.pdb / FableWin.pdb ?IsOfferingSex@CTCWife@@QBE_NXZ.
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CEEA0, length 76 bytes (+ int3 padding).
@@ -12,42 +18,22 @@
 // Shape: the frames-per-second value is a long local (homed for `fild`) read before the frame call, the def pointer a
 // local taken before the call too (kept in edi across it), the elapsed frames another long local; `elapsed > fps * secs` compares with `fcompp ; test ah,5 ; jp`, the bool result materialised with full-register
 // `mov eax,1` / `xor eax,eax` tails.
-#define CTCWife CTCWifeLayout
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCWIFE
+#define FABLE_RETAIL_CTCWIFE_MARRY
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_GETFRAMESPERSECOND
 #include "engine/CTCWife.h"
-#undef CTCWife
-class CWorld;
-
-class CTCBase
-{
-protected:
-    CWorld& GetWorld() const;   // 0x00686A70
-};
-class CTCWife : public CTCBase, public CTCWifeLayout
-{
-};
 #include "engine/CHeroMarriageDef.h"
+#include "engine/CWorld.h"
 
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-
-class CWorld { public:
-    static long __fastcall GetFrame();                            // 0x0049D870
-    static long GetFramesPerSecond() { return CMainGameComponent::GetConstantFPS(); }
-};
-
-struct CTCWife_Sex : CTCWife {
-    const CHeroMarriageDef* GetDef() const { return (const CHeroMarriageDef*)PHeroMarriageDef_Object; }
-    bool IsOfferingSex() const;
-};
-
-bool CTCWife_Sex::IsOfferingSex() const
+bool CTCWife::IsOfferingSex() const
 {
     long framesPerSecond = GetWorld().GetFramesPerSecond();
-    const CHeroMarriageDef* def = GetDef();
+    const CHeroMarriageDef* def = PHeroMarriageDef.Get();
     long framesInLove = CWorld::GetFrame() - FrameEnteredLoveWithHusbandPresentAtHome;
     return framesInLove > framesPerSecond * def->SecsInLoveAndHusbandPresentBeforeSexOffered;
 }

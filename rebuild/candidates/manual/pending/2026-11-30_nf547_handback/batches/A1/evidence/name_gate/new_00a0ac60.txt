@@ -1,0 +1,4 @@
+00a0ac60 CRenderManagerCore::DrawCurrentBuffersAsIndexedTris RELOCATION_MATCH
+OK   00a058c0 +4     agree_pdb        ?RealiseRenderState@CRenderStateManager@@QAEXXZ
+OK   00a0ac60 self   agree_pdb        ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z
+NAME_GATE PASS

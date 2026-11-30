@@ -1,0 +1,21 @@
+addr       parity           behav  name
+006afe20   RELOCATION_MATCH PASS   CalculateRadius
+006ceea0   RELOCATION_MATCH PASS   IsOfferingSex
+008389a0   MATCH            PASS   SetAddToComboMultiplierOnHit
+00a01f80   MATCH            PASS   UpdateLargestFreeArea
+00a0aa30   MATCH            PASS   SetVertexFormat
+00a0ac60   RELOCATION_MATCH PASS   DrawCurrentBuffersAsIndexedTris
+00a0ae40   RELOCATION_MATCH PASS   DrawCurrentBuffersAsTriFan
+00a0ae70   RELOCATION_MATCH PASS   DrawCurrentBuffersAsPointList
+00a0b480   RELOCATION_MATCH PASS   BeginRender
+
+WINS: 9
+  006afe20 RELOCATION_MATCH CTCPhysicsBase::?CalculateRadius@CTCPhysicsBase@@IBEMXZ
+  006ceea0 RELOCATION_MATCH CTCWife::?IsOfferingSex@CTCWife@@QBE_NXZ
+  008389a0 MATCH CThingGameObject::?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z
+  00a01f80 MATCH CHandleBasedMemoryPool::?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ
+  00a0aa30 MATCH CRenderManagerCore::?SetVertexFormat@CRenderManagerCore@@QAEXK@Z
+  00a0ac60 RELOCATION_MATCH CRenderManagerCore::?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z
+  00a0ae40 RELOCATION_MATCH CRenderManagerCore::?DrawCurrentBuffersAsTriFan@CRenderManagerCore@@QAEXJJ@Z
+  00a0ae70 RELOCATION_MATCH CRenderManagerCore::?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z
+  00a0b480 RELOCATION_MATCH CRenderManagerCore::?BeginRender@CRenderManagerCore@@QAE_NXZ

@@ -1,0 +1,9 @@
+## set 0: 40 objects, duplicates 2 
+  DUP ??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z 00ae8d50.obj 005248b0.obj;
+  DUP ?LoadEntitiesFromScript@CThingManager@@QAEXABVCCharString@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z 00521cf0.obj 00520d00.obj;
+## set 1: 41 objects, duplicates 3 
+  DUP ??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z 00ae8d50.obj 005248b0.obj;
+  DUP ?LoadEntitiesFromScript@CThingManager@@QAEXABVCCharString@@JJABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@PAVCASuspendableProcess@@JAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@@Z 00521cf0.obj 00520d00.obj;
+  DUP ?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z plant_009ba170.obj 009ba170.obj;
+## added by set 1: 1
+  NEWDUP ?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z plant_009ba170.obj 009ba170.obj;

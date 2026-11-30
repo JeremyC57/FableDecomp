@@ -1,0 +1,4 @@
+008389a0 CThingGameObject::SetAddToComboMultiplierOnHit MATCH
+FAIL 008389a0 self   split_fixable    ?SetAddToComboMultiplierOnHit@CThingGameObject_Methods@@QAEX_N@Z   [landed: ?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z]
+FAIL LOCAL_CLASS CThingGameObject_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

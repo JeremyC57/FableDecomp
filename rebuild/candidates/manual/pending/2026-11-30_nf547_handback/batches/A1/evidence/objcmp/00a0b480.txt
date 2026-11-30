@@ -1,0 +1,4 @@
+graded False ?BeginRender@CRenderManagerCore_Methods@@QAE_NXZ -> ?BeginRender@CRenderManagerCore@@QAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 146 146
+DEF ?BeginRender@CRenderManagerCore@@QAE_NXZ - -> strong/code
+DEF ?BeginRender@CRenderManagerCore_Methods@@QAE_NXZ strong/code -> -

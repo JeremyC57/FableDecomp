@@ -1,0 +1,2 @@
+batch	address	field	catalog_now	catalog_new	note
+I2	009ba170	name	ReadAsStringUntilString	ReadAsStringUntilWholeString	rebuild/manifest/functions.tsv name (module CStringParser unchanged; relabel.tsv); source file keeps its name

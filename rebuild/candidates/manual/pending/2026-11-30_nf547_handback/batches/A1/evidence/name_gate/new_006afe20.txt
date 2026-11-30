@@ -1,0 +1,3 @@
+006afe20 CTCPhysicsBase::CalculateRadius RELOCATION_MATCH
+OK   006afe20 self   agree_pdb        ?CalculateRadius@CTCPhysicsBase@@IBEMXZ
+NAME_GATE PASS

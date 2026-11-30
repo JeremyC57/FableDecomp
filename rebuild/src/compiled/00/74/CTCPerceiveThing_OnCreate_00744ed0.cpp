@@ -1,5 +1,8 @@
 // CTCPerceiveThing::OnCreate() -- fetch the parent's thing def, take its CPerceivedThingDef sub-def into PDef, reset the perception state, load the four radii from the def (keeping ExtendedSightRadius >= SightRadius), the give-up-chase radius, and clear DirectAwareness
 // Leaf: ?OnCreate@CTCPerceiveThing@@UAEXXZ
+// NF547 (2026-11-30; unit 00744ed0 with 0x00744500 / 0x00744540): SetSightRadius / SetExtendedSightRadius are now `inline` here: their
+//   rows define the PDB spellings out of line (each row moved off its `_Methods` stand-in onto this header), so this TU keeps the
+//   bodies visible for the expansion without a second strong definition. SetSoundRadius / SetSmellRadius are left as they were.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00744ED0, 157 bytes (plain `ret`); CTCBase slot 4 override (Ego_r.pdb / FableWin.pdb
 // ?OnCreate@CTCPerceiveThing@@UAEXXZ).
 // Callees: CTCBase::GetDefinitionManager() const @ 0x006869D0, CDefinitionManager::GetDef<CThingBaseDef> @ 0x0042AF3C,
@@ -58,7 +61,7 @@ void CTCPerceiveThing::SetSmellRadius(float radius)
         SmellRadius = PDef->SmellRadius;
 }
 
-void CTCPerceiveThing::SetSightRadius(float radius)
+inline void CTCPerceiveThing::SetSightRadius(float radius)
 {
     if (radius != -1.0f) {
         SightRadius = radius;
@@ -69,7 +72,7 @@ void CTCPerceiveThing::SetSightRadius(float radius)
         ExtendedSightRadius = SightRadius;
 }
 
-void CTCPerceiveThing::SetExtendedSightRadius(float radius)
+inline void CTCPerceiveThing::SetExtendedSightRadius(float radius)
 {
     if (radius != -1.0f) {
         ExtendedSightRadius = radius;

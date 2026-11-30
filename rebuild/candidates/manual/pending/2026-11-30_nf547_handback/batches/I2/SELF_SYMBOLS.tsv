@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	current_line
+009ba170	?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z	RELOCATION_MATCH	?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z	009ba170 | ?ReadAsStringUntilString@CStringParser@@QAE_NPAVCCharString@@PAVCParsedItem@@@Z | RELOCATION_MATCH | ReadAsStringUntilString

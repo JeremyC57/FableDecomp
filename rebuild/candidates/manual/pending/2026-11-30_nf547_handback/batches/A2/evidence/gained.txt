@@ -1,0 +1,6 @@
+00a0abe0.obj GAINED ?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z -
+00a0abe0.obj GAINED ?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z 009a0cf0:binding 009a0cf0:self_leaf
+00a0abe0.obj GAINED ?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKK@Z 00a0abe0:binding
+00a0aca0.obj GAINED ?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z -
+00a0aca0.obj GAINED ?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z 009a0cf0:binding 009a0cf0:self_leaf
+00a0aca0.obj GAINED ?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z 00a0aca0:binding

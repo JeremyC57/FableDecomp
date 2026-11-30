@@ -1,0 +1,9 @@
+00a0aca0 CRenderManagerCore::DrawCurrentBuffersIndexed RELOCATION_MATCH
+OK   00a058c0 +63    agree_pdb        ?RealiseRenderState@CRenderStateManager@@QAEXXZ
+FAIL 00a0aca0 self   split_fixable    ?DrawCurrentBuffersIndexed@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKKKK@Z   [landed: ?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CRenderStateManager: #include "engine/CRenderStateManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRenderManagerCore: #include "engine/CRenderManagerCore.h"
+FAIL SHARED_HEADER_AVAILABLE (row) IDirect3DDevice9: #include "engine/IDirect3DDevice9.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTexture: #include "engine/CTexture.h"
+FAIL LOCAL_CLASS CRenderManagerCore_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

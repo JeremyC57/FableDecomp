@@ -1,0 +1,4 @@
+00a0ae70 CRenderManagerCore::DrawCurrentBuffersAsPointList RELOCATION_MATCH
+OK   00a058c0 +4     agree_pdb        ?RealiseRenderState@CRenderStateManager@@QAEXXZ
+OK   00a0ae70 self   agree_pdb        ?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z
+NAME_GATE PASS

@@ -1,0 +1,136 @@
+#### probe P1
+== 00a01f80 h:rc 0 n:rc 0
+graded False ?UpdateLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEXXZ -> ?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 85 85
+DEF ?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ - -> strong/code
+DEF ?UpdateLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEXXZ strong/code -> -
+== 006afe20 h:rc 0 n:rc 2
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w22\agentNF547\batches\P1\rows\006afe20.cpp(31) : error C2027: use of undefined type 'CThingPhysicsMeshInfo'
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w22\agentNF547\batches\P1\rows\006afe20.cpp(31) : error C2227: left of '->BoundingCircleRadius' must point to class/struct/union
+== 009ba170 h:rc 0 n:rc 0
+graded False ?ReadAsStringUntilString@CStringParser@@QAE_NPAVCCharString@@PAVCParsedItem@@@Z -> ?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z
+leaf_raw_equal True leaf_masked_equal True 93 93
+DEF ?ReadAsStringUntilString@CStringParser@@QAE_NPAVCCharString@@PAVCParsedItem@@@Z strong/code -> -
+DEF ?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z - -> strong/code
+== 00744500 h:rc 0 n:rc 0
+graded False ?SetExtendedSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z -> ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z
+leaf_raw_equal True leaf_masked_equal True 57 57
+DEF ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?GetDef@CTCPerceiveThing_Methods@@QBEPBVCPerceivedThingDef@@XZ pickany/code -> -
+DEF ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z - -> strong/code
+DEF ?SetExtendedSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z strong/code -> -
+== 00744540 h:rc 0 n:rc 0
+graded False ?SetSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z -> ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z
+leaf_raw_equal True leaf_masked_equal True 59 59
+DEF ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?GetDef@CTCPerceiveThing_Methods@@QBEPBVCPerceivedThingDef@@XZ pickany/code -> -
+DEF ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z - -> strong/code
+DEF ?SetSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z strong/code -> -
+== 00744ed0 h:rc 0 n:rc 0
+graded True ?OnCreate@CTCPerceiveThing@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 157 157
+DEF ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z strong/code -> pickany/code
+DEF ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z strong/code -> pickany/code
+== 00a0aa30 h:rc 0 n:rc 0
+graded False ?SetVertexFormat@CRenderManagerCore_Methods@@QAEXK@Z -> ?SetVertexFormat@CRenderManagerCore@@QAEXK@Z
+leaf_raw_equal True leaf_masked_equal True 23 23
+DEF ?SetVertexFormat@CRenderManagerCore@@QAEXK@Z - -> strong/code
+DEF ?SetVertexFormat@CRenderManagerCore_Methods@@QAEXK@Z strong/code -> -
+== 00a0ac60 h:rc 0 n:rc 0
+graded False ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEJKKKK@Z -> ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z
+leaf_raw_equal True leaf_masked_equal True 51 51
+DEF ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z - -> strong/code
+DEF ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEJKKKK@Z strong/code -> -
+== 00a0ae40 h:rc 0 n:rc 0
+graded False ?DrawCurrentBuffersAsTriFan@CRenderManagerCore_Methods@@QAEJKK@Z -> ?DrawCurrentBuffersAsTriFan@CRenderManagerCore@@QAEXJJ@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ?DrawCurrentBuffersAsTriFan@CRenderManagerCore@@QAEXJJ@Z - -> strong/code
+DEF ?DrawCurrentBuffersAsTriFan@CRenderManagerCore_Methods@@QAEJKK@Z strong/code -> -
+== 00a0ae70 h:rc 0 n:rc 0
+graded False ?DrawCurrentBuffersAsPointList@CRenderManagerCore_Methods@@QAEJKK@Z -> ?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z - -> strong/code
+DEF ?DrawCurrentBuffersAsPointList@CRenderManagerCore_Methods@@QAEJKK@Z strong/code -> -
+#### probe PD
+== 00744ed0 h:rc 0 n:rc 0
+graded True ?OnCreate@CTCPerceiveThing@@UAEXXZ
+leaf_raw_equal False leaf_masked_equal False 157 138
+DEF ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z strong/code -> -
+DEF ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z strong/code -> -
+UND ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z - new
+UND ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z - new
+BODY_DIFF ?OnCreate@CTCPerceiveThing@@UAEXXZ 157 138
+#### probe PN
+== 00744ed0 h:rc 0 n:rc 0
+graded True ?OnCreate@CTCPerceiveThing@@UAEXXZ
+leaf_raw_equal False leaf_masked_equal False 157 138
+DEF ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z strong/code -> pickany/code
+DEF ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z strong/code -> pickany/code
+BODY_DIFF ?OnCreate@CTCPerceiveThing@@UAEXXZ 157 138
+#### probe P2 (summary as printed)
+== 006afe20
+graded False ?CalculateRadius@CTCPhysicsBase_Methods@@QAEMXZ -> ?CalculateRadius@CTCPhysicsBase@@IBEMXZ
+leaf_raw_equal True leaf_masked_equal True 46 46
+== 008389a0
+graded False ?SetAddToComboMultiplierOnHit@CThingGameObject_Methods@@QAEX_N@Z -> ?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+== 00a0b480
+graded False ?BeginRender@CRenderManagerCore_Methods@@QAE_NXZ -> ?BeginRender@CRenderManagerCore@@QAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 146 146
+#### probe P3 (summary as printed)
+== 009fc4f0
+graded False ?MakeFreeSpace@CResourceList_Methods@@QAE_NK@Z -> ?MakeFreeSpace@CResourceList@@QAE_NK@Z
+leaf_raw_equal True leaf_masked_equal True 33 33
+== 006ceea0
+graded False ?IsOfferingSex@CTCWife_Sex@@QBE_NXZ -> ?IsOfferingSex@CTCWife@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 76 76
+#### probe P4 (summary as printed)
+== 00a01f50
+graded False ?FindLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEPAUCHeader@@XZ -> ?FindLargestFreeArea@CHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+leaf_raw_equal True leaf_masked_equal True 47 47
+== 00a02020
+graded False ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@QAE_NPAUCHeader@@J@Z -> ?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z
+leaf_raw_equal True leaf_masked_equal True 209 209
+== 00a02c00
+graded False ?GrowFreeArea@CHandleBasedMemoryPool@@QAE_NAAPAUHeader@@@Z -> ?GrowFreeArea@CHandleBasedMemoryPool@@AAE_NAAPAVCHeader@1@@Z
+leaf_raw_equal True leaf_masked_equal True 285 285
+== 00a02df0
+graded True ?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z
+leaf_raw_equal False leaf_masked_equal False 585 585
+#### probe P5 (summary as printed)
+== 00a02df0
+graded True ?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z
+leaf_raw_equal False leaf_masked_equal False 585 585
+#### probe P6 (summary as printed)
+== 007305f0
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF547/hptools/objcmp.py", line 24, in <module>
+#### probe P7 (summary as printed)
+== 00a0abe0
+graded False ?DrawCurrentBuffersAsTris@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKK@Z -> ?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKK@Z
+leaf_raw_equal True leaf_masked_equal True 127 127
+== 00a0aca0
+graded False ?DrawCurrentBuffersIndexed@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKKKK@Z -> ?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z
+leaf_raw_equal True leaf_masked_equal True 147 147
+#### probe P8 (summary as printed)
+== 00744500
+graded False ?SetExtendedSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z -> ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z
+leaf_raw_equal True leaf_masked_equal True 57 57
+== 00744540
+graded False ?SetSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z -> ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z
+leaf_raw_equal True leaf_masked_equal True 59 59
+#### PartialDefragment HEAD v plain-inline (P5 noinline) disassembly diff
+2c2
+< h/00a02df0.obj:	file format coff-i386
+---
+> n/00a02df0.obj:	file format coff-i386
+35,36c35,37
+<       	calll	0x4f <?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z+0x4f>
+< 			0000004b:  IMAGE_REL_I386_REL32	?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z
+---
+>       	movl	%ebp, %ecx
+>       	calll	0x51 <?PartialDefragment@CHandleBasedMemoryPool@@QAE_NJ@Z+0x51>
+> 			0000004d:  IMAGE_REL_I386_REL32	?TestIfAreaIsGrowable@CHandleBasedMemoryPool@@AAE_NPAVCHeader@1@J@Z
+42c43

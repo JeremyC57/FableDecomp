@@ -1,0 +1,2 @@
+00a0abe0 drectve EQUAL
+00a0aca0 drectve EQUAL

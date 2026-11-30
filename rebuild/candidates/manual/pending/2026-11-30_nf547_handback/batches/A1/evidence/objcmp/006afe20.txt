@@ -1,0 +1,7 @@
+graded False ?CalculateRadius@CTCPhysicsBase_Methods@@QAEMXZ -> ?CalculateRadius@CTCPhysicsBase@@IBEMXZ
+leaf_raw_equal True leaf_masked_equal True 46 46
+DEF ??C?$CDefPointer@$$CBVCPhysicsDef@@@@QBEPBVCPhysicsDef@@XZ - -> pickany/code
+DEF ?CalculateRadius@CTCPhysicsBase@@IBEMXZ - -> strong/code
+DEF ?CalculateRadius@CTCPhysicsBase_Methods@@QAEMXZ strong/code -> -
+DEF ?Get@?$CDefPointer@$$CBVCPhysicsDef@@@@QBEPBVCPhysicsDef@@XZ - -> pickany/code
+DEF ?IsNull@?$CDefPointer@$$CBVCPhysicsDef@@@@QBE_NXZ - -> pickany/code

@@ -1,0 +1,2 @@
+009ba170 D old_009ba170 ?ReadAsStringUntilString@CStringParser@@QAE_NPAVCCharString@@PAVCParsedItem@@@Z
+# objects 40

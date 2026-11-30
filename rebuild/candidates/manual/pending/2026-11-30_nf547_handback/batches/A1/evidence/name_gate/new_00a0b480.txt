@@ -1,0 +1,4 @@
+00a0b480 CRenderManagerCore::BeginRender RELOCATION_MATCH
+OK   009e1bc0 +11    agree_pdb        ?GFGetTime@@YINXZ
+OK   00a0b480 self   agree_pdb        ?BeginRender@CRenderManagerCore@@QAE_NXZ
+NAME_GATE PASS

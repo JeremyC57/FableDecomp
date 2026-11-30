@@ -1,0 +1,7 @@
+00744ed0 CTCPerceiveThing::OnCreate RELOCATION_MATCH
+OK   0042af3c +28    agree_pdb        ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+OK   006869d0 +21    agree_pdb        ?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ
+OK   00744db0 +3e    agree_pdb        ?ResetPerceptionVariables@CTCPerceiveThing@@QAEXXZ
+OK   00744ed0 self   agree_pdb        ?OnCreate@CTCPerceiveThing@@UAEXXZ
+OK   00746100 +37    agree_pdb        ??$GetSubDef@VCPerceivedThingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCPerceivedThingDef@@@@@Z
+NAME_GATE PASS

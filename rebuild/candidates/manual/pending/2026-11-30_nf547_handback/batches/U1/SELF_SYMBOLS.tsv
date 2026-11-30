@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00744500	?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z	RELOCATION_MATCH	?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z	00744500 | ?SetExtendedSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z | RELOCATION_MATCH | SetExtendedSightRadius
+00744540	?SetSightRadius@CTCPerceiveThing@@QAEXM@Z	RELOCATION_MATCH	?SetSightRadius@CTCPerceiveThing@@QAEXM@Z	00744540 | ?SetSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z | RELOCATION_MATCH | SetSightRadius
+00744ed0	?OnCreate@CTCPerceiveThing@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCPerceiveThing@@UAEXXZ	-

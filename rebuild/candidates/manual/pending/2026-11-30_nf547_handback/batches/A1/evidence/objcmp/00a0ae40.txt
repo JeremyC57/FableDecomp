@@ -1,0 +1,4 @@
+graded False ?DrawCurrentBuffersAsTriFan@CRenderManagerCore_Methods@@QAEJKK@Z -> ?DrawCurrentBuffersAsTriFan@CRenderManagerCore@@QAEXJJ@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ?DrawCurrentBuffersAsTriFan@CRenderManagerCore@@QAEXJJ@Z - -> strong/code
+DEF ?DrawCurrentBuffersAsTriFan@CRenderManagerCore_Methods@@QAEJKK@Z strong/code -> -

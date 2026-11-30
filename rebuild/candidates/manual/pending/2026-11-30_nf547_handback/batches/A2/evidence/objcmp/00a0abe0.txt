@@ -1,0 +1,7 @@
+graded False ?DrawCurrentBuffersAsTris@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKK@Z -> ?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKK@Z
+leaf_raw_equal True leaf_masked_equal True 127 127
+DEF ?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z - -> pickany/code
+DEF ?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z - -> pickany/code
+DEF ?AttachTextureToStage@CRenderManagerCore_Methods@@QAEXJPBVCTexture@@@Z pickany/code -> -
+DEF ?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKK@Z - -> strong/code
+DEF ?DrawCurrentBuffersAsTris@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKK@Z strong/code -> -

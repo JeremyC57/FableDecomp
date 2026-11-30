@@ -1,0 +1,13 @@
+## set 0: 46 objects, duplicates 0 
+## set 1: 47 objects, duplicates 5 
+  DUP ?OnCreate@CTCPerceiveThing@@UAEXXZ plant_00744ed0_head.obj 00744ed0.obj;
+  DUP ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z plant_00744ed0_head.obj 00744500.obj;
+  DUP ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z plant_00744ed0_head.obj 00744540.obj;
+  DUP ?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z plant_00744ed0_head.obj 00744ed0.obj;
+  DUP ?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z plant_00744ed0_head.obj 00744ed0.obj;
+## added by set 1: 5
+  NEWDUP ?OnCreate@CTCPerceiveThing@@UAEXXZ plant_00744ed0_head.obj 00744ed0.obj;
+  NEWDUP ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z plant_00744ed0_head.obj 00744500.obj;
+  NEWDUP ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z plant_00744ed0_head.obj 00744540.obj;
+  NEWDUP ?SetSmellRadius@CTCPerceiveThing@@QAEXM@Z plant_00744ed0_head.obj 00744ed0.obj;
+  NEWDUP ?SetSoundRadius@CTCPerceiveThing@@QAEXM@Z plant_00744ed0_head.obj 00744ed0.obj;

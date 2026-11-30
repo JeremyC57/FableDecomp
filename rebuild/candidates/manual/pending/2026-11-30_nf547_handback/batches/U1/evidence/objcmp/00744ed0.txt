@@ -1,0 +1,4 @@
+graded True ?OnCreate@CTCPerceiveThing@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 157 157
+DEF ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z strong/code -> pickany/code
+DEF ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z strong/code -> pickany/code

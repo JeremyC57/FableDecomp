@@ -1,0 +1,4 @@
+graded False ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEJKKKK@Z -> ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z
+leaf_raw_equal True leaf_masked_equal True 51 51
+DEF ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z - -> strong/code
+DEF ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEJKKKK@Z strong/code -> -

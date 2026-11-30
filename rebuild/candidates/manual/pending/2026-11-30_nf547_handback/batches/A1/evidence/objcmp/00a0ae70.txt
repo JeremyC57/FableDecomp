@@ -1,0 +1,4 @@
+graded False ?DrawCurrentBuffersAsPointList@CRenderManagerCore_Methods@@QAEJKK@Z -> ?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z - -> strong/code
+DEF ?DrawCurrentBuffersAsPointList@CRenderManagerCore_Methods@@QAEJKK@Z strong/code -> -

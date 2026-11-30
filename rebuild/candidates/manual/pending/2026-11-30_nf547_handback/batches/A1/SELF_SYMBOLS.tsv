@@ -1,0 +1,10 @@
+address	symbol	status	leaf_given	current_line
+00a01f80	?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ	MATCH	?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ	00a01f80 | ?UpdateLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEXXZ | MATCH | UpdateLargestFreeArea
+006afe20	?CalculateRadius@CTCPhysicsBase@@IBEMXZ	RELOCATION_MATCH	?CalculateRadius@CTCPhysicsBase@@IBEMXZ	006afe20 | ?CalculateRadius@CTCPhysicsBase_Methods@@QAEMXZ | RELOCATION_MATCH | CalculateRadius
+00a0aa30	?SetVertexFormat@CRenderManagerCore@@QAEXK@Z	MATCH	?SetVertexFormat@CRenderManagerCore@@QAEXK@Z	00a0aa30 | ?SetVertexFormat@CRenderManagerCore_Methods@@QAEXK@Z | MATCH | SetVertexFormat
+00a0ac60	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z	RELOCATION_MATCH	?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z	00a0ac60 | ?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore_Methods@@QAEJKKKK@Z | RELOCATION_MATCH | DrawCurrentBuffersAsIndexedTris
+00a0ae40	?DrawCurrentBuffersAsTriFan@CRenderManagerCore@@QAEXJJ@Z	RELOCATION_MATCH	?DrawCurrentBuffersAsTriFan@CRenderManagerCore@@QAEXJJ@Z	00a0ae40 | ?DrawCurrentBuffersAsTriFan@CRenderManagerCore_Methods@@QAEJKK@Z | RELOCATION_MATCH | DrawCurrentBuffersAsTriFan
+00a0ae70	?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z	RELOCATION_MATCH	?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z	00a0ae70 | ?DrawCurrentBuffersAsPointList@CRenderManagerCore_Methods@@QAEJKK@Z | RELOCATION_MATCH | DrawCurrentBuffersAsPointList
+008389a0	?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z	MATCH	?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z	008389a0 | ?SetAddToComboMultiplierOnHit@CThingGameObject_Methods@@QAEX_N@Z | MATCH | SetAddToComboMultiplierOnHit
+00a0b480	?BeginRender@CRenderManagerCore@@QAE_NXZ	RELOCATION_MATCH	?BeginRender@CRenderManagerCore@@QAE_NXZ	00a0b480 | ?BeginRender@CRenderManagerCore_Methods@@QAE_NXZ | RELOCATION_MATCH | BeginRender
+006ceea0	?IsOfferingSex@CTCWife@@QBE_NXZ	RELOCATION_MATCH	?IsOfferingSex@CTCWife@@QBE_NXZ	006ceea0 | ?IsOfferingSex@CTCWife_Sex@@QBE_NXZ | RELOCATION_MATCH | IsOfferingSex

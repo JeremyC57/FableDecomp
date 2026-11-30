@@ -1,0 +1,6 @@
+006ceea0 CTCWife::IsOfferingSex RELOCATION_MATCH
+OK   0049d870 +19    agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   00686a70 +8     agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+OK   006ceea0 self   agree_pdb        ?IsOfferingSex@CTCWife@@QBE_NXZ
+OK   01375550 +d     split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+NAME_GATE PASS

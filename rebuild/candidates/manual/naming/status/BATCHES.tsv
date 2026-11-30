@@ -891,7 +891,6 @@ T3	standin_alias	GetAllThings	15	18		004acd70 004acf90 00518850 005198b0 005ed86
 T3	standin_alias	map	15	15		0042bf35 0042d191 0045338b 00453447 00453465 004534c4 00453536 004dd5ad 004dd5ee 004df8ad 004ebab0 00594803 005bb3d1 00cd3640 00cd365e
 T3	standin_alias	GetPBestThing	11	11		004a9da0 004a9e50 004ac2c0 0065f6da 00782670 00783110 009223a0 0093b640 0093f930 00941450 00986d90
 T3	standin_alias	GetPFirstThing	10	10		00512ed0 00512f60 00615750 006d3fb0 00777000 00783090 00799c40 007ee660 008abdf0 00986e30
-T3	standin_alias	CRenderManagerCore	9	9	engine/CRenderManagerCore.h	00a0aa30 00a0abe0 00a0ac60 00a0aca0 00a0ae40 00a0ae70 00a0b0a0 00a0b140 00a0b480
 T3	standin_alias	CTCInventoryBase	9	9		005bc4b6 005bc4df 005bc505 005bc6b3 005bc9c8 005bca87 005bccf1 005bce49 005c024a
 T3	standin_alias	CBankFile	8	9	engine/CBankFile.h	009cbe10 009cbf10 009cc210 009cc350 009cc3b0 009ccb20 009cccd0 009d0380
 T3	standin_alias	CWorldMap	7	7	engine/CWorldMap.h	004fb310 004fb330 004fb4d0 004fcbb0 004fcfc0 004fe630 004ff390
@@ -911,7 +910,6 @@ T3	standin_alias	CConsole	4	4	engine/CConsole.h	009eac80 009eb260 009eb590 009ec
 T3	standin_alias	CPersistTraits	4	4	engine/CPersistTraits.h	00632470 006db0f0 00e1e040 00e38eb0
 T3	standin_alias	CSurface	4	4	engine/CSurface.h	009f2f60 009f3470 009f35d0 009f3ff0
 T3	standin_alias	CTCInventoryClothing	4	4	engine/CTCInventoryClothing.h	005b406d 005b4771 005b4ea8 005b6881
-T3	standin_alias	CTCPhysicsBase	4	4	engine/CTCPhysicsBase.h	006af790 006afcb0 006afe20 006aff00
 T3	standin_alias	CWorld	4	4	engine/CWorld.h	0049d4b0 0049ddd0 0049dec0 0049e200
 T3	standin_alias	(none)	3	5		00401377 00405c10 00864250
 T3	standin_alias	CBusyResourceManager	3	3	engine/CBusyResourceManager.h	00a61880 00a61a80 00a61b10
@@ -919,7 +917,6 @@ T3	standin_alias	CClickable	3	3		0055ac90 0055acf0 0055af60
 T3	standin_alias	CCombatSequenceBase	3	3	engine/CCombatSequenceBase.h	008b0610 008b0750 008b0780
 T3	standin_alias	CCompressorZlib	3	4	engine/CCompressorZlib.h	009c7060 00a3ab00 00a3add0
 T3	standin_alias	CEngineWeatherRenderer	3	3	engine/CEngineWeatherRenderer.h	00b54100 00b54210 00b54310
-T3	standin_alias	CHandleBasedMemoryPool	3	3	engine/CHandleBasedMemoryPool.h	00a01f50 00a01f80 00a026b0
 T3	standin_alias	CInputProcessGameBase	3	3	engine/CInputProcessGameBase.h	00687c70 00687c80 00687ce0
 T3	standin_alias	CLandscapeBackgroundTreeNode	3	4	engine/CLandscapeBackgroundTreeNode.h	00bf6130 00bf6160 00bf7370
 T3	standin_alias	CNavigatorManager	3	3	engine/CNavigatorManager.h	00a14e80 00a14eb0 00a15670
@@ -929,7 +926,7 @@ T3	standin_alias	CTCCoopSpirit	3	3		0066fae0 0066fb00 0066fb20
 T3	standin_alias	CTCDoor	3	3	engine/CTCDoor.h	007305f0 00730c00 00730dd0
 T3	standin_alias	CTCInventoryAbilities	3	3	engine/CTCInventoryAbilities.h	005edea3 005ee146 005eedcf
 T3	standin_alias	CTCInventoryTrade	3	3	engine/CTCInventoryTrade.h	0042d437 0042d44a 0059c8ae
-T3	standin_alias	CTCPerceiveThing	3	3	engine/CTCPerceiveThing.h	00643b3b 00744500 00744540
+T3	standin_alias	CTCPhysicsBase	3	3	engine/CTCPhysicsBase.h	006af790 006afcb0 006aff00
 T3	standin_alias	CTCShotDefinitionBase	3	3		007bed70 007bed80 007bed90
 T3	standin_alias	CTCTrapBase	3	3	engine/CTCTrapBase.h	00787c1b 00787c23 00788388
 T3	standin_alias	CTCTurncoat	3	4	engine/CTCTurncoat.h	007c76d0 007c7810 007c7890
@@ -952,8 +949,10 @@ T3	standin_alias	CEngineWorldMap	2	2	engine/CEngineWorldMap.h	00b3edf0 00b3ee80
 T3	standin_alias	CGPUScratchBufferTextureManager	2	2	engine/CGPUScratchBufferTextureManager.h	00f36ee0 00f36f10
 T3	standin_alias	CGameEvent	2	2	engine/CGameEvent.h	004159a0 009f17a0
 T3	standin_alias	CGameEventPackageSet	2	2	engine/CGameEventPackageSet.h	009f1730 009f1750
+T3	standin_alias	CHandleBasedMemoryPool	2	2	engine/CHandleBasedMemoryPool.h	00a01f50 00a026b0
 T3	standin_alias	CMemoryAllocatorVariableSize	2	2	engine/CMemoryAllocatorVariableSize.h	00a646e0 00a64c10
 T3	standin_alias	CQuestManager	2	3	engine/CQuestManager.h	004af3c0 004afdd0
+T3	standin_alias	CRenderManagerCore	2	2	engine/CRenderManagerCore.h	00a0b0a0 00a0b140
 T3	standin_alias	CResource	2	2	engine/CResource.h	009fbf50 009fc450
 T3	standin_alias	CResourceBank	2	3	engine/CResourceBank.h	009fc380 009fc3d0
 T3	standin_alias	CSimpleMemoryPool	2	2	engine/CSimpleMemoryPool.h	00a5c790 00a5c850
@@ -1100,6 +1099,7 @@ T3	standin_alias	CTCInventory	1	1	engine/CTCInventory.h	0041ca3e
 T3	standin_alias	CTCMapwho	1	1	engine/CTCMapwho.h	0071a6d0
 T3	standin_alias	CTCNymph	1	1	engine/CTCNymph.h	0091c080
 T3	standin_alias	CTCOracleMinigame	1	1	engine/CTCOracleMinigame.h	007e5d00
+T3	standin_alias	CTCPerceiveThing	1	1	engine/CTCPerceiveThing.h	00643b3b
 T3	standin_alias	CTCPhysicalShieldSpell	1	1	engine/CTCPhysicalShieldSpell.h	0079dd80
 T3	standin_alias	CTCPhysicsStandard	1	1	engine/CTCPhysicsStandard.h	00724240
 T3	standin_alias	CTCQuestCard	1	1	engine/CTCQuestCard.h	00702560
@@ -1112,7 +1112,6 @@ T3	standin_alias	CTCWillLightning	1	1	engine/CTCWillLightning.h	0079f680
 T3	standin_alias	CTargetPoint	1	2		00806ae0
 T3	standin_alias	CThemeChannel	1	1		006b5b80
 T3	standin_alias	CThingDrainLifeShotDef	1	1	engine/CThingDrainLifeShotDef.h	004e0f52
-T3	standin_alias	CThingGameObject	1	1	engine/CThingGameObject.h	008389a0
 T3	standin_alias	CThingMapManager	1	1	engine/CThingMapManager.h	00638310
 T3	standin_alias	CThunderBattleDef	1	1	engine/CThunderBattleDef.h	004e45f7
 T3	standin_alias	CTimeAppearanceFadeDef	1	1	engine/CTimeAppearanceFadeDef.h	004e0750
@@ -1564,7 +1563,6 @@ T3	other	CTCShotDefinitionBase	2	3		007bee20 007c21a0
 T3	other	CTCShotDefinitionProjectile	2	3	engine/CTCShotDefinitionProjectile.h	004dc991 004dea57
 T3	other	CTCTavernGame	2	3	engine/CTCTavernGame.h	005e9aa0 005e9c30
 T3	other	CTCVillage	2	4	engine/CTCVillage.h	00658e90 00933280
-T3	other	CTCWife	2	2	engine/CTCWife.h	006cec80 006ceea0
 T3	other	CTexture	2	2	engine/CTexture.h	009f9e60 009fa230
 T3	other	CThemeChannel	2	2		006b5fb0 006b6180
 T3	other	CThingBuilding	2	2	engine/CThingBuilding.h	0082dd90 0082de20
@@ -1891,6 +1889,7 @@ T3	other	CTCTrophy	1	1	engine/CTCTrophy.h	004d36ce
 T3	other	CTCUnholyPower	1	1	engine/CTCUnholyPower.h	004d4acc
 T3	other	CTCUserActionPointBase	1	1	engine/CTCUserActionPointBase.h	007febf0
 T3	other	CTCWeaponTrail	1	1	engine/CTCWeaponTrail.h	004d3e13
+T3	other	CTCWife	1	1	engine/CTCWife.h	006cec80
 T3	other	CTargetPoint	1	1		004d7a76
 T3	other	CTavernGameCardBaseDef	1	1	engine/CTavernGameCardBaseDef.h	004e2db2
 T3	other	CTestTheInventoryScript	1	1	engine/CTestTheInventoryScript.h	00eeed20

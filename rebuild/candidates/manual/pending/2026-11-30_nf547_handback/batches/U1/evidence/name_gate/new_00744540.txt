@@ -1,0 +1,4 @@
+00744540 CTCPerceiveThing::SetSightRadius RELOCATION_MATCH
+OK   00744540 self   agree_pdb        ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z
+FAIL LOCAL_CLASS CTCPerceiveThingEmit: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

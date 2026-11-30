@@ -1,0 +1,23 @@
+## set 0: 65 objects, duplicates 10 
+  DUP ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z 007c57c0.obj 0079acc0.obj;
+  DUP ?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z 009c9170.obj 009c9070.obj;
+  DUP ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z 007c57c0.obj 0079acc0.obj;
+  DUP ?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z 009c9170.obj 009c9070.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c9170.obj 009c9070.obj;
+  DUP ?IsLoaded@CDataBankTextEntry@NGameText@@QBE_NXZ 009c9170.obj 009c9070.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00724630.obj 0064bfba.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0079acc0.obj 0064bfba.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 007c57c0.obj 0064bfba.obj;
+  DUP ?UpdateLargestFreeArea@CHandleBasedMemoryPool_012b4098@@QAEXXZ 00c28870.obj 00c28080.obj;
+## set 1: 65 objects, duplicates 10 
+  DUP ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z 007c57c0.obj 0079acc0.obj;
+  DUP ?BeginLoadingText@CDataBank@NGameText@@QBEXK@Z 009c9170.obj 009c9070.obj;
+  DUP ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z 007c57c0.obj 0079acc0.obj;
+  DUP ?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z 009c9170.obj 009c9070.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c9170.obj 009c9070.obj;
+  DUP ?IsLoaded@CDataBankTextEntry@NGameText@@QBE_NXZ 009c9170.obj 009c9070.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00724630.obj 0064bfba.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0079acc0.obj 0064bfba.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 007c57c0.obj 0064bfba.obj;
+  DUP ?UpdateLargestFreeArea@CHandleBasedMemoryPool_012b4098@@QAEXXZ 00c28870.obj 00c28080.obj;
+## added by set 1: 0

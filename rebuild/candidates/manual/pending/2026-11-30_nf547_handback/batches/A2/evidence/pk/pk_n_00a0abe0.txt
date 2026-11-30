@@ -1,0 +1,3 @@
+# leaf ?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     69 leaf=n reach=n ?AttachD3DTextureToStage@CRenderManagerCore@@AAEXJPAUIDirect3DBaseTexture9@@@Z
+EQ        EQ                 009a0cf0 b,o      pickany     79 leaf=n reach=n ?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z

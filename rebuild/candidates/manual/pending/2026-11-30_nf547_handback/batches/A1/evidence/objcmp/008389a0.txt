@@ -1,0 +1,4 @@
+graded False ?SetAddToComboMultiplierOnHit@CThingGameObject_Methods@@QAEX_N@Z -> ?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z - -> strong/code
+DEF ?SetAddToComboMultiplierOnHit@CThingGameObject_Methods@@QAEX_N@Z strong/code -> -

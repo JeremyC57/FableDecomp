@@ -1,0 +1,8 @@
+graded False ?SetSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z -> ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z
+leaf_raw_equal True leaf_masked_equal True 59 59
+DEF ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?GetDef@CTCPerceiveThing_Methods@@QBEPBVCPerceivedThingDef@@XZ pickany/code -> -
+DEF ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z - -> pickany/code
+DEF ?SetSightRadius@CTCPerceiveThing_Methods@@QAEXM@Z strong/code -> -
+DEF ?Use@CTCPerceiveThingEmit@?A0x1b729980@@SAXAAVCTCPerceiveThing@@M@Z - -> strong/code

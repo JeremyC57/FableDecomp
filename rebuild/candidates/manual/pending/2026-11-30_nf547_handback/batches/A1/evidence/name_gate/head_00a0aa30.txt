@@ -1,0 +1,5 @@
+00a0aa30 CRenderManagerCore::SetVertexFormat MATCH
+FAIL 00a0aa30 self   split_fixable    ?SetVertexFormat@CRenderManagerCore_Methods@@QAEXK@Z   [landed: ?SetVertexFormat@CRenderManagerCore@@QAEXK@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) IDirect3DDevice9: #include "engine/IDirect3DDevice9.h"
+FAIL LOCAL_CLASS CRenderManagerCore_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

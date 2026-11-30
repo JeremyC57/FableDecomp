@@ -34144,7 +34144,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009b9fc0	ReadNextString	CStringParser	__thiscall	bool	2	CStringParser *,CParsedItem *	1	yes	accepted									
 009ba080	ReadNextItem	CStringParser	__thiscall	bool	2	CStringParser *,CParsedItem *	1	yes	accepted									
 009ba110	ReadAsStringUntilString	CStringParser	__thiscall	bool	3	CStringParser *,CCharString *,CParsedItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CStringParser_ReadAsStringUntilString_009ba110.cpp
-009ba170	ReadAsStringUntilString	CStringParser	__thiscall	bool	3	CStringParser *,CCharString *,CParsedItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CStringParser_ReadAsStringUntilString_009ba170.cpp
+009ba170	ReadAsStringUntilWholeString	CStringParser	__thiscall	bool	3	CStringParser *,CCharString *,CParsedItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9b\CStringParser_ReadAsStringUntilString_009ba170.cpp
 009ba1d0	ReadNextItemAsQuotedString	CStringParser	__thiscall	bool	2	CStringParser *,CCharString *	1	yes	accepted									
 009ba330	ReadAsStringUntilString	CStringParser	__thiscall	CCharString	2	CStringParser *,CCharString *	1	yes	accepted									
 009ba390	ReadLineAsString	CStringParser	__thiscall	CCharString	1	CStringParser *	1	yes	accepted									

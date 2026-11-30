@@ -1,0 +1,6 @@
+00a0b480 CRenderManagerCore::BeginRender RELOCATION_MATCH
+OK   009e1bc0 +11    agree_pdb        ?GFGetTime@@YINXZ
+FAIL 00a0b480 self   split_fixable    ?BeginRender@CRenderManagerCore_Methods@@QAE_NXZ   [landed: ?BeginRender@CRenderManagerCore@@QAE_NXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) IDirect3DDevice9: #include "engine/IDirect3DDevice9.h"
+FAIL LOCAL_CLASS CRenderManagerCore_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

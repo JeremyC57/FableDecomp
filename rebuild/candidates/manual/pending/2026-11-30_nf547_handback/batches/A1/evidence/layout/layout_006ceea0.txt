@@ -1,0 +1,138 @@
+== HEAD CTCWife
+         0 | class CTCWife
+         0 |   class CTCBase (base) (empty)
+         0 |   class CTCWifeLayout (base)
+         0 |     void * __vftable
+         4 |     unsigned char[4] _pad_0x04
+         8 |     unsigned char[4] _pad_0x08
+        12 |     CDefPointeeBase * PHeroMarriageDef_Object
+        16 |     unsigned char[4] OpinionAttitude
+        20 |     unsigned char AttitudeUpdateCounter
+        21 |     _Bool CourtingBlocked
+        22 |     unsigned char[2] _pad_0x16
+        24 |     long CurrentRegionNumber
+        28 |     _Bool PermittedToRegionFollow
+        29 |     unsigned char[3] _pad_0x1d
+        32 |     long FrameGotMarriedToThePlayer
+        36 |     _Bool DivorcedHero
+        37 |     _Bool JustMarried
+        38 |     _Bool NeedsToChangeBrain
+        39 |     _Bool WaitingForFadeOut
+        40 |     _Bool WaitingForFadeIn
+        41 |     _Bool WaitingForDivorce
+        42 |     _Bool WaitingForDivorceRenting
+        43 |     _Bool WaitingForDowry
+        44 |     _Bool WaitingForSex
+        45 |     _Bool WaitingForSexCutscene
+        46 |     unsigned char[2] _pad_0x2e
+        48 |     unsigned long CurrentSexCutsceneSampleID
+        52 |     long FrameStartedSexCutscene
+        56 |     long FrameEndedSoundInSexCutscene
+        60 |     float CurrentProportionOfSoundGap
+        64 |     long FrameLastAwareOfHusband
+        68 |     long FrameToCheckAppearanceChanges
+        72 |     long FrameLastReducedOpinion
+        76 |     long FrameLastEvaluatedGiftOpinion
+        80 |     long FrameLastConsideredGivingGift
+        84 |     long FrameLastEvaluatedLoveAttitude
+        88 |     long FrameEnteredAttitudeHate
+        92 |     long FrameLastGaveDivorceWarning
+        96 |     long FrameEnteredLoveWithHusbandPresentAtHome
+       100 |     long FrameLastGaveSexOffer
+       104 |     _Bool DivorceDeedPending
+       105 |     _Bool DivorceWarningPending
+       106 |     unsigned char[2] _pad_0x6a
+       108 |     float GiftGivingOpinionDistanceFromMax
+       112 |     long GiftGivingPriceValue
+       116 |     long GiftToGiveDef
+       120 |     unsigned char[12] GiftsReceived
+       132 |     long FrameLastReceivedNiceGift
+       136 |     long FrameLastCulledGiftsReceived
+       140 |     float LoveAttitudeValue
+       144 |     _Bool HasBeenInLoveWithPlayer
+       145 |     _Bool ReceivedWeddingRing
+       146 |     unsigned char[2] _pad_0x92
+       148 |     long HouseDressingLevelLastCommentedOn
+       152 |     unsigned char[12] ThingsSeenThePlayerWear
+       164 |     long[16] FrameNoticedChangeInAppearance
+       228 |     float LastFatnessChangePoint
+       232 |     _Bool[4] BooleanHusbandAppearances
+           | [sizeof=236, align=1,
+           |  nvsize=236, nvalign=1]
+
+== NEW
+         0 | class CTCWife
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class CDefPointer<const class CHeroMarriageDef> PHeroMarriageDef
+        12 |     CDefPointeeBase * Object
+        16 |   EOpinionAttitudeType OpinionAttitude
+        20 |   unsigned char AttitudeUpdateCounter
+        21 |   _Bool CourtingBlocked
+        24 |   long CurrentRegionNumber
+        28 |   _Bool PermittedToRegionFollow
+        32 |   long FrameGotMarriedToThePlayer
+        36 |   _Bool DivorcedHero
+        37 |   _Bool JustMarried
+        38 |   _Bool NeedsToChangeBrain
+        39 |   _Bool WaitingForFadeOut
+        40 |   _Bool WaitingForFadeIn
+        41 |   _Bool WaitingForDivorce
+        42 |   _Bool WaitingForDivorceRenting
+        43 |   _Bool WaitingForDowry
+        44 |   _Bool WaitingForSex
+        45 |   _Bool WaitingForSexCutscene
+        48 |   unsigned long CurrentSexCutsceneSampleID
+        52 |   long FrameStartedSexCutscene
+        56 |   long FrameEndedSoundInSexCutscene
+        60 |   float CurrentProportionOfSoundGap
+        64 |   long FrameLastAwareOfHusband
+        68 |   long FrameToCheckAppearanceChanges
+        72 |   long FrameLastReducedOpinion
+        76 |   long FrameLastEvaluatedGiftOpinion
+        80 |   long FrameLastConsideredGivingGift
+        84 |   long FrameLastEvaluatedLoveAttitude
+        88 |   long FrameEnteredAttitudeHate
+        92 |   long FrameLastGaveDivorceWarning
+        96 |   long FrameEnteredLoveWithHusbandPresentAtHome
+       100 |   long FrameLastGaveSexOffer
+       104 |   _Bool DivorceDeedPending
+       105 |   _Bool DivorceWarningPending
+       108 |   float GiftGivingOpinionDistanceFromMax
+       112 |   long GiftGivingPriceValue
+       116 |   long GiftToGiveDef
+       120 |   class std::map<long, long> GiftsReceived
+       120 |     class std::_Rb_tree<long, struct std::pair<const long, long>, struct std::_Select1st<struct std::pair<const long, long> >, struct std::less<long>, class std::allocator<struct std::pair<const long, long> > > _M_t
+       120 |       struct std::_Rb_tree_base<struct std::pair<const long, long>, class std::allocator<struct std::pair<const long, long> > > (base)
+       120 |         class std::_STLP_alloc_proxy<struct std::_Rb_tree_node<struct std::pair<const long, long> > *, struct std::_Rb_tree_node<struct std::pair<const long, long> >, class std::allocator<struct std::_Rb_tree_node<struct std::pair<const long, long> > > > _M_header
+       120 |           class std::allocator<struct std::_Rb_tree_node<struct std::pair<const long, long> > > (base) (empty)
+       120 |           struct std::_Rb_tree_node<struct std::pair<const long, long> > * _M_data
+       124 |       size_t _M_node_count
+       128 |       struct std::less<long> _M_key_compare (empty)
+       128 |         struct std::binary_function<long, long, _Bool> (base) (empty)
+       132 |   long FrameLastReceivedNiceGift
+       136 |   long FrameLastCulledGiftsReceived
+       140 |   float LoveAttitudeValue
+       144 |   _Bool HasBeenInLoveWithPlayer
+       145 |   _Bool ReceivedWeddingRing
+       148 |   long HouseDressingLevelLastCommentedOn
+       152 |   class std::set<long> ThingsSeenThePlayerWear
+       152 |     class std::_Rb_tree<long, long, struct std::_Identity<long>, struct std::less<long>, class std::allocator<long> > _M_t
+       152 |       struct std::_Rb_tree_base<long, class std::allocator<long> > (base)
+       152 |         class std::_STLP_alloc_proxy<struct std::_Rb_tree_node<long> *, struct std::_Rb_tree_node<long>, class std::allocator<struct std::_Rb_tree_node<long> > > _M_header
+       152 |           class std::allocator<struct std::_Rb_tree_node<long> > (base) (empty)
+       152 |           struct std::_Rb_tree_node<long> * _M_data
+       156 |       size_t _M_node_count
+       160 |       struct std::less<long> _M_key_compare (empty)
+       160 |         struct std::binary_function<long, long, _Bool> (base) (empty)
+       164 |   long[16] FrameNoticedChangeInAppearance
+       228 |   float LastFatnessChangePoint
+       232 |   _Bool[4] BooleanHusbandAppearances
+           | [sizeof=236, align=4,
+           |  nvsize=236, nvalign=4]
+

@@ -1,0 +1,4 @@
+# leaf ?IsOfferingSex@CTCWife_Sex@@QBE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?GetFramesPerSecond@CWorld@@SAJXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetDef@CTCWife_Sex@@QBEPBVCHeroMarriageDef@@XZ

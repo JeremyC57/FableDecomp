@@ -1,0 +1,7 @@
+## set 0: 46 objects, duplicates 0 
+## set 1: 46 objects, duplicates 2 
+  DUP ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z 00744ed0.obj 00744500.obj;
+  DUP ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z 00744ed0.obj 00744540.obj;
+## added by set 1: 2
+  NEWDUP ?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z 00744ed0.obj 00744500.obj;
+  NEWDUP ?SetSightRadius@CTCPerceiveThing@@QAEXM@Z 00744ed0.obj 00744540.obj;

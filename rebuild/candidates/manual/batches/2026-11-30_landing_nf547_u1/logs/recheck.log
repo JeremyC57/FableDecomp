@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00744500   RELOCATION_MATCH PASS   SetExtendedSightRadius
+00744540   RELOCATION_MATCH PASS   SetSightRadius
+00744ed0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 3
+  00744500 RELOCATION_MATCH CTCPerceiveThing::?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z
+  00744540 RELOCATION_MATCH CTCPerceiveThing::?SetSightRadius@CTCPerceiveThing@@QAEXM@Z
+  00744ed0 RELOCATION_MATCH CTCPerceiveThing::?OnCreate@CTCPerceiveThing@@UAEXXZ

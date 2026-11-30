@@ -1,0 +1,2 @@
+batch	address	old_label	new_label	note
+I2	009ba170	CStringParser::ReadAsStringUntilString	CStringParser::ReadAsStringUntilWholeString	auto-re-candidates.tsv name relabel (RHP7-7: applied before the tracker compare); the address carried 0x009BA110's name; with the manifest name in relabel.tsv

@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+00a0abe0	?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKK@Z	RELOCATION_MATCH	?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKK@Z	00a0abe0 | ?DrawCurrentBuffersAsTris@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKK@Z | RELOCATION_MATCH | DrawCurrentBuffersAsTris
+00a0aca0	?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z	RELOCATION_MATCH	?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z	00a0aca0 | ?DrawCurrentBuffersIndexed@CRenderManagerCore_Methods@@QAEXPBQAVCTexture@@KKKKK@Z | RELOCATION_MATCH | DrawCurrentBuffersIndexed

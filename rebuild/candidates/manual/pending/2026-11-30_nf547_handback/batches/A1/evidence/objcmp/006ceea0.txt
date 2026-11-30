@@ -1,0 +1,6 @@
+graded False ?IsOfferingSex@CTCWife_Sex@@QBE_NXZ -> ?IsOfferingSex@CTCWife@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 76 76
+DEF ?Get@?$CDefPointer@$$CBVCHeroMarriageDef@@@@QBEPBVCHeroMarriageDef@@XZ - -> pickany/code
+DEF ?GetDef@CTCWife_Sex@@QBEPBVCHeroMarriageDef@@XZ pickany/code -> -
+DEF ?IsOfferingSex@CTCWife@@QBE_NXZ - -> strong/code
+DEF ?IsOfferingSex@CTCWife_Sex@@QBE_NXZ strong/code -> -

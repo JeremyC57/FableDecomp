@@ -1,0 +1,9 @@
+00a01f80 drectve EQUAL
+006afe20 drectve EQUAL
+00a0aa30 drectve EQUAL
+00a0ac60 drectve EQUAL
+00a0ae40 drectve EQUAL
+00a0ae70 drectve EQUAL
+008389a0 drectve EQUAL
+00a0b480 drectve EQUAL
+006ceea0 drectve EQUAL

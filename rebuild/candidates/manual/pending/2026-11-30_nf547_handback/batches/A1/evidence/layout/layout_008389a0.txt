@@ -1,0 +1,150 @@
+== HEAD CThingGameObject
+         0 | class CThingGameObject
+         0 |   void * __vftable
+         4 |   unsigned char[4] _pad_0x04
+         8 |   unsigned char[4] _pad_0x08
+        12 |   unsigned char[4] _pad_0x0c
+        16 |   unsigned char[1] _pad_0x10
+        17 |   unsigned char[7] _pad_0x11
+        24 |   unsigned char[4] _pad_0x18
+        28 |   unsigned char[4] _pad_0x1c
+        32 |   unsigned char[56] _pad_0x20
+        88 |   unsigned char[4] _pad_0x58
+        92 |   unsigned char[4] _pad_0x5c
+        96 |   unsigned char[4] _pad_0x60
+       100 |   unsigned char[4] _pad_0x64
+       104 |   unsigned char[4] _pad_0x68
+       108 |   unsigned char[4] _pad_0x6c
+       112 |   unsigned char[4] _pad_0x70
+       116 |   unsigned char[4] _pad_0x74
+       120 |   unsigned char[4] _pad_0x78
+       124 |   unsigned char[4] _pad_0x7c
+       128 |   unsigned char[4] _pad_0x80
+       132 |   unsigned char[4] _pad_0x84
+       136 |   unsigned char[4] _pad_0x88
+       140 |   unsigned char[4] _pad_0x8c
+       144 |   unsigned char[4] _pad_0x90
+       148 |   unsigned char[1] _pad_0x94
+       149 |   unsigned char[7] _pad_0x95
+       156 |   unsigned char[4] _pad_0x9c
+       160 |   unsigned char[4] _pad_0xa0
+       164 |   unsigned char[4] _pad_0xa4
+       168 |   unsigned char[4] _pad_0xa8
+       172 |   unsigned char[4] _pad_0xac
+       176 |   unsigned char[1] _pad_0xb0
+       177 |   unsigned char[3] _pad_0xb1
+       180 |   unsigned char[4] _pad_0xb4
+       184 |   unsigned char[4] _pad_0xb8
+       188 |   unsigned char[1] _pad_0xbc
+       189 |   unsigned char[3] _pad_0xbd
+       192 |   unsigned char[8] PThingStandingOn
+       200 |   unsigned char[8] GiveHeroStatChangesOnBeingHitOverrideSet
+           | [sizeof=208, align=1,
+           |  nvsize=208, nvalign=1]
+
+== NEW
+         0 | class CThingGameObject
+         0 |   class CThingPhysical (primary base)
+         0 |     class CThing (primary base)
+         0 |       class CClass (primary base)
+         0 |         class CBaseObject (primary base)
+         0 |           class CBaseClass (primary base)
+         0 |             (CBaseClass vftable pointer)
+         4 |           CBaseObjectPointer * IntelligentPointer
+         8 |         unsigned char[4] ClassListPos
+        12 |         unsigned char[4] TypeListPos
+        16 |         unsigned char Type
+        24 |       unsigned long long UniqueID
+        32 |       class std::bitset<274> UsingComponents
+        32 |         struct std::_Base_bitset<9> (base)
+        32 |           _WordT[9] _M_w
+        68 |       class CVectorMap<enum ETCInterfaceType, class CTCBase *> Components
+        68 |         class CArray<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |           class std::vector<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |             class std::_Vector_base<struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > (base)
+        68 |               struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_start
+        72 |               struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_finish
+        76 |               class std::_STLP_alloc_proxy<struct std::pair<enum ETCInterfaceType, class CTCBase *> *, struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > _M_end_of_storage
+        76 |                 class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base) (empty)
+        76 |                 struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_data
+        80 |         class CKeyPairCompareLess<enum ETCInterfaceType, class CTCBase *> Compare (empty)
+        81 |         _Bool Dirty
+        84 |       class std::list<class CTCBase *> UpdateComponentsList
+        84 |         class std::_List_base<class CTCBase *, class std::allocator<class CTCBase *> > (base)
+        84 |           class std::_STLP_alloc_proxy<struct std::_List_node<class CTCBase *> *, struct std::_List_node<class CTCBase *>, class std::allocator<struct std::_List_node<class CTCBase *> > > _M_node
+        84 |             class std::allocator<struct std::_List_node<class CTCBase *> > (base) (empty)
+        84 |             struct std::_List_node<class CTCBase *> * _M_data
+        88 |       class CCharString SerialisationSectionName
+        88 |         CCharStringData * PStringData
+        92 |       CTCDriverBase * PTCDriver
+        96 |       CTCPhysicsBase * PhysicsTC
+       100 |       NGraphicAppearance::CTCGraphicAppearance * PTCGraphicAppearance
+       104 |       long WorldFrameCreatedAt
+       108 |       unsigned long ThingTypeFlags
+       112 |       class CDefPointer<const class CThingBaseDef> PBaseDef
+       112 |         CDefPointeeBase * Object
+       116 |       class CCharString ScriptName
+       116 |         CCharStringData * PStringData
+       120 |       class CCharString ScriptData
+       120 |         CCharStringData * PStringData
+       124 |       CThing * RenderListPrev
+       128 |       CThing * RenderListNext
+       132 |       CThing * UpdateListPrev
+       136 |       CThing * UpdateListNext
+       140 |       unsigned short DefGlobalIndex
+       142 |       short CurrentMapNumber
+       144 |       signed char PlayerNumber
+   145:0-0 |       unsigned char Dead
+   145:1-1 |       unsigned char CreatedByOwnerThingCreation
+   145:2-2 |       unsigned char IncludeInThingScans
+   145:3-3 |       unsigned char Activated
+   145:4-4 |       unsigned char GloballyLoaded
+   145:5-5 |       unsigned char InLimbo
+   145:6-6 |       unsigned char KillLocked
+   145:7-7 |       unsigned char CreatedBySerialisation
+   146:0-0 |       unsigned char DeletedOnOwnerLevelOutOfScope
+   146:1-1 |       unsigned char Drawable
+   146:2-2 |       unsigned char Dying
+   146:3-3 |       unsigned char ForceFrameUpdate
+   146:4-4 |       unsigned char LevelPersistent
+   146:5-5 |       unsigned char GameStatePersisted
+   146:6-6 |       unsigned char PersistOnUnloadWhenInLimbo
+   146:7-7 |       unsigned char PausedDuringCutscenes
+   147:0-0 |       unsigned char NotPausedDuringCutscenes
+   147:1-1 |       unsigned char DeathPersistent
+   147:2-2 |       unsigned char KillOnLevelUnload
+   147:3-3 |       unsigned char ActivatedScript
+   147:4-4 |       unsigned char LevelIsUnloading
+   147:5-5 |       unsigned char IsAffectedByBulletTimeOverride
+   147:6-6 |       unsigned char AddingTCsPermitted
+   148:0-2 |       unsigned char InitialisationStage
+       152 |     unsigned char[4] HealthOverTimeEffects
+       156 |     float Scale
+       160 |     class CIntelligentPointer<class CThingPhysical> PLastCreator
+       160 |       class CBaseIntelligentPointer (primary base)
+       160 |         (CBaseIntelligentPointer vftable pointer)
+       164 |         CBaseObjectPointer * PData
+       168 |     class CIntelligentPointer<class CThingPhysical> POriginalCreator
+       168 |       class CBaseIntelligentPointer (primary base)
+       168 |         (CBaseIntelligentPointer vftable pointer)
+       172 |         CBaseObjectPointer * PData
+       176 |     float MaxHealth
+       180 |     float Health
+       184 |     long CanComeBetweenCameraAndObservedThing
+   188:0-0 |     unsigned char Damageable
+   188:1-1 |     unsigned char Killable
+   188:2-2 |     unsigned char RespondToHits
+   188:3-3 |     unsigned char EvadeAllHits
+   188:4-4 |     unsigned char NegateAllHits
+   188:5-5 |     unsigned char AbleToBeEngagedInCombat
+       192 |   class CIntelligentPointer<class CThing> PThingStandingOn
+       192 |     class CBaseIntelligentPointer (primary base)
+       192 |       (CBaseIntelligentPointer vftable pointer)
+       196 |       CBaseObjectPointer * PData
+   200:0-0 |   unsigned char AddToComboMultiplierOnHit
+   200:1-1 |   unsigned char AddToComboMultiplierOnHitOverrideSet
+   200:2-2 |   unsigned char GiveHeroStatChangesOnBeingHit
+   200:3-3 |   unsigned char GiveHeroStatChangesOnBeingHitOverrideSet
+           | [sizeof=208, align=8,
+           |  nvsize=208, nvalign=8]
+

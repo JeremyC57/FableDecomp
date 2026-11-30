@@ -1,0 +1,3 @@
+00a0aa30 CRenderManagerCore::SetVertexFormat MATCH
+OK   00a0aa30 self   agree_pdb        ?SetVertexFormat@CRenderManagerCore@@QAEXK@Z
+NAME_GATE PASS

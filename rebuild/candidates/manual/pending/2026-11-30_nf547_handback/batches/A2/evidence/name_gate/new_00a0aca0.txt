@@ -1,0 +1,4 @@
+00a0aca0 CRenderManagerCore::DrawCurrentBuffersIndexed RELOCATION_MATCH
+OK   00a058c0 +63    agree_pdb        ?RealiseRenderState@CRenderStateManager@@QAEXXZ
+OK   00a0aca0 self   agree_pdb        ?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z
+NAME_GATE PASS

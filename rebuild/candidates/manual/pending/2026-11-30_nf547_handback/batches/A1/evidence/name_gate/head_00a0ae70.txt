@@ -1,0 +1,8 @@
+00a0ae70 CRenderManagerCore::DrawCurrentBuffersAsPointList RELOCATION_MATCH
+OK   00a058c0 +4     agree_pdb        ?RealiseRenderState@CRenderStateManager@@QAEXXZ
+FAIL 00a0ae70 self   split_fixable    ?DrawCurrentBuffersAsPointList@CRenderManagerCore_Methods@@QAEJKK@Z   [landed: ?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CRenderStateManager: #include "engine/CRenderStateManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRenderManagerCore: #include "engine/CRenderManagerCore.h"
+FAIL SHARED_HEADER_AVAILABLE (row) IDirect3DDevice9: #include "engine/IDirect3DDevice9.h"
+FAIL LOCAL_CLASS CRenderManagerCore_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

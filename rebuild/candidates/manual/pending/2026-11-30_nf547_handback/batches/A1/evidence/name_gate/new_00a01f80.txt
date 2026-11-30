@@ -1,0 +1,3 @@
+00a01f80 CHandleBasedMemoryPool::UpdateLargestFreeArea MATCH
+OK   00a01f80 self   agree_pdb        ?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ
+NAME_GATE PASS

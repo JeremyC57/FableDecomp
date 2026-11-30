@@ -1,0 +1,7 @@
+006afe20 CTCPhysicsBase::CalculateRadius RELOCATION_MATCH
+FAIL 006afe20 self   split_fixable    ?CalculateRadius@CTCPhysicsBase_Methods@@QAEMXZ   [landed: ?CalculateRadius@CTCPhysicsBase@@IBEMXZ]
+FAIL LOCAL_CLASS CCollisionShapeCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPhysicsDefCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCPhysicsVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCPhysicsBase_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

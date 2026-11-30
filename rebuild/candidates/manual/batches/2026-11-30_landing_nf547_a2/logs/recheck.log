@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a0abe0   RELOCATION_MATCH PASS   DrawCurrentBuffersAsTris
+00a0aca0   RELOCATION_MATCH PASS   DrawCurrentBuffersIndexed
+
+WINS: 2
+  00a0abe0 RELOCATION_MATCH CRenderManagerCore::?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKK@Z
+  00a0aca0 RELOCATION_MATCH CRenderManagerCore::?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z

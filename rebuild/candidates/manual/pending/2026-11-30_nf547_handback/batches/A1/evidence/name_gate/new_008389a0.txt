@@ -1,0 +1,3 @@
+008389a0 CThingGameObject::SetAddToComboMultiplierOnHit MATCH
+OK   008389a0 self   agree_pdb        ?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z
+NAME_GATE PASS

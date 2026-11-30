@@ -1,0 +1,10 @@
+address	verdict	detail
+00a01f80	PASS	pairs HEAD 0 new 0 added 0; 
+006afe20	PASS	pairs HEAD 0 new 0 added 0; 
+00a0aa30	PASS	pairs HEAD 0 new 0 added 0; 
+00a0ac60	PASS	pairs HEAD 1 new 1 added 0; 
+00a0ae40	PASS	pairs HEAD 1 new 1 added 0; 
+00a0ae70	PASS	pairs HEAD 1 new 1 added 0; 
+008389a0	PASS	pairs HEAD 0 new 0 added 0; 
+00a0b480	PASS	pairs HEAD 1 new 1 added 0; 
+006ceea0	PASS	pairs HEAD 3 new 3 added 0; 

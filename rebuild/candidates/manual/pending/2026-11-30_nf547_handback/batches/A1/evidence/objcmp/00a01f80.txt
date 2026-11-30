@@ -1,0 +1,4 @@
+graded False ?UpdateLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEXXZ -> ?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 85 85
+DEF ?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ - -> strong/code
+DEF ?UpdateLargestFreeArea@CHandleBasedMemoryPool_Methods@@QAEXXZ strong/code -> -

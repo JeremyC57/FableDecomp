@@ -1,0 +1,4 @@
+graded False ?SetVertexFormat@CRenderManagerCore_Methods@@QAEXK@Z -> ?SetVertexFormat@CRenderManagerCore@@QAEXK@Z
+leaf_raw_equal True leaf_masked_equal True 23 23
+DEF ?SetVertexFormat@CRenderManagerCore@@QAEXK@Z - -> strong/code
+DEF ?SetVertexFormat@CRenderManagerCore_Methods@@QAEXK@Z strong/code -> -

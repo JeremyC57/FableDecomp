@@ -1,0 +1,4 @@
+00a0ae40 CRenderManagerCore::DrawCurrentBuffersAsTriFan RELOCATION_MATCH
+OK   00a058c0 +4     agree_pdb        ?RealiseRenderState@CRenderStateManager@@QAEXXZ
+OK   00a0ae40 self   agree_pdb        ?DrawCurrentBuffersAsTriFan@CRenderManagerCore@@QAEXJJ@Z
+NAME_GATE PASS

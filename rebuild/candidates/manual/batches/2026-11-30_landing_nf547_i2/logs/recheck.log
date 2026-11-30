@@ -1,0 +1,8 @@
+addr       parity           behav  name
+009ba170   WARN SHARED_HEADER_AVAILABLE CParsedItem (engine/CParsedItem.h)
+009ba170   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+009ba170   WARN STANDIN_LEAF ?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z (catalog CStringParser::ReadAsStringUntilString; names another function)
+009ba170   RELOCATION_MATCH PASS   ReadAsStringUntilString
+
+WINS: 1
+  009ba170 RELOCATION_MATCH CStringParser::?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z

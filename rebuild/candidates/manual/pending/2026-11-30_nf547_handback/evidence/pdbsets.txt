@@ -1,0 +1,15 @@
+?UpdateLargestFreeArea@CHandleBasedMemoryPool@@AAEXXZ	Ego_r,FableWin
+?CalculateRadius@CTCPhysicsBase@@IBEMXZ	Ego_r,FableWin
+?SetVertexFormat@CRenderManagerCore@@QAEXK@Z	Ego_r,FableWin
+?DrawCurrentBuffersAsIndexedTris@CRenderManagerCore@@QAEXKKKK@Z	Ego_r,FableWin
+?DrawCurrentBuffersAsTriFan@CRenderManagerCore@@QAEXJJ@Z	Ego_r,FableWin
+?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z	Ego_r,FableWin
+?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z	Ego_r,FableWin
+?BeginRender@CRenderManagerCore@@QAE_NXZ	Ego_r,FableWin
+?IsOfferingSex@CTCWife@@QBE_NXZ	Ego_r,FableWin
+?DrawCurrentBuffersAsTris@CRenderManagerCore@@QAEXPAPBVCTexture@@KKK@Z	Ego_r,FableWin
+?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXPAPBVCTexture@@KKKKK@Z	Ego_r,FableWin
+?SetExtendedSightRadius@CTCPerceiveThing@@QAEXM@Z	Ego_r,FableWin
+?SetSightRadius@CTCPerceiveThing@@QAEXM@Z	Ego_r,FableWin
+?OnCreate@CTCPerceiveThing@@UAEXXZ	Ego_r,FableWin
+?ReadAsStringUntilWholeString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z	Ego_r,FableWin

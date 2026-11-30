@@ -1,0 +1,4 @@
+id	address	kind	note
+D547-1	0x00A0ABE0 0x00A0ACA0	RHP29-1 / NF545-2	the header-expanded AttachTextureToStage leaves a pick-any ?AttachTextureToStage@CRenderManagerCore@@QAEXJPBVCTexture@@@Z copy in each object (EQ at 0x009A0CF0, leaf n reach n); the VC7.1 link duplicates it against the strong 0x009A0CF0 as HEAD already does from 41 landed objects (added by symbol 0; line count 62 -> 64). Debt until 0x009A0CF0 is the pick-any owner.
+D547-2	0x00744500 0x00744540	NF535-1 / NF540-3 form	the rows carry a TU-local emit helper (scaffolding, ?Use@CTCPerceiveThingEmit@?A0x<hash>@@...; the hash follows the compile path, NF537-1) that makes VC7.1 emit the inline self as a pick-any COMDAT; name_gate keeps its LOCAL_CLASS (1).
+D547-3	0x009BA170	row-local model	kept in the landed 0x009BA110 form (engine/CStringParser.h lacks the declaration, F547-1): strict HEADER_POLICY and name_gate SHARED_HEADER_AVAILABLE / LOCAL_CLASS stay as in HEAD.

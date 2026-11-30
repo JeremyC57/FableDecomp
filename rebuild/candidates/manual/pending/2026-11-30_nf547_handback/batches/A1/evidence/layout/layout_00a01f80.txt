@@ -1,0 +1,75 @@
+== HEAD CHandleBasedMemoryPool
+         0 | class CHandleBasedMemoryPool
+         0 |   void * __vftable
+         4 |   void * Buffer
+         8 |   void * UnalignedBuffer
+        12 |   long PoolSize
+        16 |   long AllocatedSize
+        20 |   long NumAllocations
+        24 |   long LockCount
+        28 |   long LargestFreeArea
+        32 |   unsigned long MemoryFlags
+        36 |   _Bool MultiThreaded
+        37 |   _Bool ShutdownFlag
+        38 |   _Bool EnableDefrag
+        39 |   _Bool EnableFullDefragIfPartialFails
+        40 |   unsigned long MaxFreeSizeBeforeDefrag
+        44 |   unsigned long MaxFreeSizeBeforeFailure
+        48 |   long MaxBlocksToTryOnPartialDefrag
+        52 |   CFailedAllocationHandler * FailureHandler
+        56 |   CHeader *[256] FreeLists
+      1080 |   unsigned char[12] Handles
+      1092 |   long FirstUnusedHandle
+      1096 |   CCharStringData * Name_PStringData
+      1100 |   _RTL_CRITICAL_SECTION_DEBUG * CriticalSection_DebugInfo
+      1104 |   long CriticalSection_LockCount
+      1108 |   long CriticalSection_RecursionCount
+      1112 |   void * CriticalSection_OwningThread
+      1116 |   void * CriticalSection_LockSemaphore
+      1120 |   unsigned long CriticalSection_SpinCount
+           | [sizeof=1124, align=1,
+           |  nvsize=1124, nvalign=1]
+
+== NEW
+         0 | class CHandleBasedMemoryPool
+         0 |   class CBaseClassNonCopyable (primary base)
+         0 |     class CBaseClass (primary base)
+         0 |       (CBaseClass vftable pointer)
+         4 |   void * Buffer
+         8 |   void * UnalignedBuffer
+        12 |   long PoolSize
+        16 |   long AllocatedSize
+        20 |   long NumAllocations
+        24 |   long LockCount
+        28 |   long LargestFreeArea
+        32 |   unsigned long MemoryFlags
+        36 |   _Bool MultiThreaded
+        37 |   _Bool ShutdownFlag
+        38 |   _Bool EnableDefrag
+        39 |   _Bool EnableFullDefragIfPartialFails
+        40 |   unsigned long MaxFreeSizeBeforeDefrag
+        44 |   unsigned long MaxFreeSizeBeforeFailure
+        48 |   long MaxBlocksToTryOnPartialDefrag
+        52 |   CFailedAllocationHandler * FailureHandler
+        56 |   CHeader *[256] FreeLists
+      1080 |   class CArray<class CHandleBasedMemoryPool::CHandleInfo> Handles
+      1080 |     class std::vector<class CHandleBasedMemoryPool::CHandleInfo> (base)
+      1080 |       class std::_Vector_base<class CHandleBasedMemoryPool::CHandleInfo, class std::allocator<class CHandleBasedMemoryPool::CHandleInfo> > (base)
+      1080 |         class CHandleBasedMemoryPool::CHandleInfo * _M_start
+      1084 |         class CHandleBasedMemoryPool::CHandleInfo * _M_finish
+      1088 |         class std::_STLP_alloc_proxy<class CHandleBasedMemoryPool::CHandleInfo *, class CHandleBasedMemoryPool::CHandleInfo, class std::allocator<class CHandleBasedMemoryPool::CHandleInfo> > _M_end_of_storage
+      1088 |           class std::allocator<class CHandleBasedMemoryPool::CHandleInfo> (base) (empty)
+      1088 |           class CHandleBasedMemoryPool::CHandleInfo * _M_data
+      1092 |   long FirstUnusedHandle
+      1096 |   class CCharString Name
+      1096 |     CCharStringData * storage_
+      1100 |   struct _RTL_CRITICAL_SECTION CriticalSection
+      1100 |     _RTL_CRITICAL_SECTION_DEBUG * DebugInfo
+      1104 |     long LockCount
+      1108 |     long RecursionCount
+      1112 |     void * OwningThread
+      1116 |     void * LockSemaphore
+      1120 |     unsigned long SpinCount
+           | [sizeof=1124, align=4,
+           |  nvsize=1124, nvalign=4]
+

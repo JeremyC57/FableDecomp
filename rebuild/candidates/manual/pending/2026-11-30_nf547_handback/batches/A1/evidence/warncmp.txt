@@ -1,0 +1,10 @@
+00a01f80 SAME 0 0 |  |- 
+006afe20 SAME 0 0 |  |- 
+00a0aa30 FEWER 1 0 |  |- 00a0aa30 WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+00a0ac60 FEWER 3 0 |  |- 00a0ac60 WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h); 00a0ac60 WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h); 00a0ac60 WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+00a0ae40 FEWER 3 0 |  |- 00a0ae40 WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h); 00a0ae40 WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h); 00a0ae40 WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+00a0ae70 FEWER 3 0 |  |- 00a0ae70 WARN SHARED_HEADER_AVAILABLE CRenderManagerCore (engine/CRenderManagerCore.h); 00a0ae70 WARN SHARED_HEADER_AVAILABLE CRenderStateManager (engine/CRenderStateManager.h); 00a0ae70 WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+008389a0 SAME 0 0 |  |- 
+00a0b480 FEWER 1 0 |  |- 00a0b480 WARN SHARED_HEADER_AVAILABLE IDirect3DDevice9 (engine/IDirect3DDevice9.h)
+009fc4f0 SAME 0 0 |  |- 
+006ceea0 FEWER 4 0 |  |- 006ceea0 WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h); 006ceea0 WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h); 006ceea0 WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h); 006ceea0 WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
