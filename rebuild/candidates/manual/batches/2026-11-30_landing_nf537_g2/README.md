@@ -21,9 +21,13 @@ The hand-back is in `pending/2026-11-30_nf537_handback/`, and rulings NF537-1..3
   - 0x00A6A540 also respells its AddResource callee to the PDB reference form, already bound at 0x009FBFE0.
 
 ## Before landing
-- **Census re-run:** both agents gated while the disk was at 0 MB. The coordinator re-ran the census for every claim that carries a table
-  change or a new pick-any self, by source text: `IsThingAttackable` is named only by the unit's three rows. Every `OverlappingArea` source
-  is a G2 row or one of the six siblings NF537 pk'd (each pk file complete, EQ).
+- **Census re-run:** both agents gated while the disk was at 0 MB. The coordinator re-ran the censuses by source text, not by compile:
+  - `IsThingAttackable` is named only by the unit's three rows.
+  - `CThingFilter_OverlappingArea` is named by 15 sources: G2's five rows, the six siblings NF537 pk'd (each pk file complete, EQ), and
+    0x0050A650, 0x00642AA0 (the header), 0x006437D0 and 0x006A7C60, which only declare `operator()` or mention it in a comment. The header
+    only declares it. (A first grep for `\bOverlappingArea\b` missed the class token; corrected after the landing.)
+  - After the landing, every new self in NF537 and NF538 was checked the same way (33 rows, class and member text outside the runs):
+    no outside source defines one. The hits are declarations, calls, the camera `CTrack` (another class) or destructors.
 - **T3:** T3_PORT_QUEUE lines 349, 376 and 1199 name 0x0093C4E0 in column 2 or 3 (nf295 / nf311: the flat StealthSeekEnemy header
   port). The unit only respells a callee, so they were pulled for the landing and restored byte-for-byte (R505-1).
 

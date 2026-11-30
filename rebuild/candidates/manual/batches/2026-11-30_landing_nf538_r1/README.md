@@ -7,7 +7,9 @@ The hand-back is in `pending/2026-11-30_nf538_handback/`, and rulings NF538-1..3
 
 ## The runs
 - **R1 (1 row, NF538-2):** 0x00761F40, the NShape::CTrack ctor.
-  - The row carries the inline `~CShape` body, as 0x00764F70 does. Its `??_GCShape` copy is 63 bytes, EQ at 0x00764FC0 (NF538's pk `--addrs`).
+  - The row carries the inline `~CShape` body, as 0x00764F70 does. land_all's pk reads `??_GCShape` as NOADDR (it is not in the table),
+    so the coordinator re-ran pk `--addrs` on the landed object: `??_GCShape` EQ at 0x00764FC0 (63 B), `??1CShape` EQ at 0x00764F70 (43 B),
+    `??_GCTrack` EQ at 0x007650D0 (36 B).
   - TABLE_CHANGES adds slot 0 `??_ECTrack@NShape@@UAEPAXI@Z -> 007650d0`.
   - Debt: the landed 0x007634E0 still emits a 30-byte NEQ `??_GCShape`. R1 neither makes that name a self nor edits 0x007634E0 (NF532-3),
     so it goes to NF540 item 1.
@@ -32,7 +34,7 @@ The hand-back is in `pending/2026-11-30_nf538_handback/`, and rulings NF538-1..3
     `.debug$S` (the build path) differs. pk stopped on it by design.
 
 ## Before landing
-- **Census re-run** (the agent's gates ran while the disk was full): by source text, `ClearGraphics` is named outside the unit only in three
+- **Census re-run** (the agent's gates ran while the disk was full), by source text and not by compile: `ClearGraphics` is named outside the unit only in three
   comments, and `FindRegisteredSubChunkType` only in its two rows and a declaration in `engine/CChunkedFileSuperChunk.h`.
 - No NF538 row names a spelling NF537 changed, and the reverse also holds.
 
