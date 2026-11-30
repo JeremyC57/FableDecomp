@@ -1,0 +1,124 @@
+0043b570 CPlayerGui::CPlayerGui RELOCATION_MATCH
+OK   0043b570 self   agree_pdb        ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z
+OK   0043ff30 +3ca   split_fixable    ??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z   [landed: ?Build@Builder@@QAEPAU1@XZ,?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCPlayerGuiDefPointer@@@Z]
+FAIL 00442770 +47f   split_unknown    ?resize@?$vector@MV?$allocator@M@std@@@std@@QAEXIABM@Z   [landed: ?resize@?$CArray@M@@QAEXKABM@Z,?resize@?$CNativeVector12@M@@QAEXKABM@Z,?resize@?$vector@IV?$allocator@I@std@@@std@@QAEXIABI@Z,?resize@?$vector@M@std@@QAEXIABM@Z]
+FAIL 004428f0 +40a   split_unknown    ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z   [landed: ?Resize@CRetailVector_long@@QAEXKABJ@Z]
+OK   00444050 +853   agree_pdb        ?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z
+OK   004440c0 +880   agree_pdb        ?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z
+OK   00444130 +8ad   agree_pdb        ?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z
+OK   004441a0 +8da   agree_pdb        ?Reset@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@QAEXPAVCDrawSpiritsHealth@NPlayerGui@@@Z
+OK   00444210 +937   agree_pdb        ?Reset@?$CCountedPointer@VCDrawScreenFade@NPlayerGui@@@@QAEXPAVCDrawScreenFade@NPlayerGui@@@Z
+OK   00444280 +964   agree_pdb        ?Reset@?$CCountedPointer@VCDrawMoney@NPlayerGui@@@@QAEXPAVCDrawMoney@NPlayerGui@@@Z
+OK   004442f0 +991   agree_pdb        ?Reset@?$CCountedPointer@VCDrawRenown@NPlayerGui@@@@QAEXPAVCDrawRenown@NPlayerGui@@@Z
+OK   00444360 +9be   agree_pdb        ?Reset@?$CCountedPointer@VCDrawMorality@NPlayerGui@@@@QAEXPAVCDrawMorality@NPlayerGui@@@Z
+OK   004443d0 +9eb   agree_pdb        ?Reset@?$CCountedPointer@VCDrawExperience@NPlayerGui@@@@QAEXPAVCDrawExperience@NPlayerGui@@@Z
+OK   00444440 +a18   agree_pdb        ?Reset@?$CCountedPointer@VCDrawCrime@NPlayerGui@@@@QAEXPAVCDrawCrime@NPlayerGui@@@Z
+OK   004444b0 +a45   agree_pdb        ?Reset@?$CCountedPointer@VCDrawReceivedItems@NPlayerGui@@@@QAEXPAVCDrawReceivedItems@NPlayerGui@@@Z
+OK   00444520 +a72   agree_pdb        ?Reset@?$CCountedPointer@VCDrawFishingGame@NPlayerGui@@@@QAEXPAVCDrawFishingGame@NPlayerGui@@@Z
+OK   00444590 +a9f   agree_pdb        ?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z
+OK   00444600 +acc   agree_pdb        ?Reset@?$CCountedPointer@VCDrawAutoPickups@NPlayerGui@@@@QAEXPAVCDrawAutoPickups@NPlayerGui@@@Z
+OK   00444670 +af9   agree_pdb        ?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z
+OK   004446e0 +b26   agree_pdb        ?Reset@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@QAEXPAVCDrawDamage@NPlayerGui@@@Z
+OK   00444750 +e40   agree_pdb        ?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z
+OK   004447c0 +bb0   agree_pdb        ?Reset@?$CCountedPointer@VCDrawScriptScreenText@NPlayerGui@@@@QAEXPAVCDrawScriptScreenText@NPlayerGui@@@Z
+OK   00444830 +bdd   agree_pdb        ?Reset@?$CCountedPointer@VCDrawTargetInfo@NPlayerGui@@@@QAEXPAVCDrawTargetInfo@NPlayerGui@@@Z
+OK   004448a0 +c0a   agree_pdb        ?Reset@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawHighlightingTargetingCursor@NPlayerGui@@@Z
+OK   00444910 +c37   agree_pdb        ?Reset@?$CCountedPointer@VCDrawWorldTime@NPlayerGui@@@@QAEXPAVCDrawWorldTime@NPlayerGui@@@Z
+OK   00444980 +e10   agree_pdb        ?Reset@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QAEXPAVCDrawAbilityButtons@NPlayerGui@@@Z
+OK   004449f0 +c64   agree_pdb        ?Reset@?$CCountedPointer@VCDrawLetterBoxBlackBars@NPlayerGui@@@@QAEXPAVCDrawLetterBoxBlackBars@NPlayerGui@@@Z
+OK   00444a60 +c91   agree_pdb        ?Reset@?$CCountedPointer@VCDrawBettingHUD@NPlayerGui@@@@QAEXPAVCDrawBettingHUD@NPlayerGui@@@Z
+OK   00444ad0 +cbe   agree_pdb        ?Reset@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@QAEXPAVCDrawProjectileTargetingCentre@NPlayerGui@@@Z
+OK   00444b40 +ceb   agree_pdb        ?Reset@?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QAEXPAVCDrawMeleeActionButtonEffects@NPlayerGui@@@Z
+OK   00444bb0 +d18   agree_pdb        ?Reset@?$CCountedPointer@VCDrawSpiritScores@NPlayerGui@@@@QAEXPAVCDrawSpiritScores@NPlayerGui@@@Z
+OK   00444c20 +d45   agree_pdb        ?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z
+OK   00444c90 +d9f   agree_pdb        ?Reset@?$CCountedPointer@VCDrawMouseCursor@NPlayerGui@@@@QAEXPAVCDrawMouseCursor@NPlayerGui@@@Z
+OK   00444d00 +de3   agree_pdb        ?Reset@?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@QAEXPAVCDrawNPCName@NPlayerGui@@@Z
+OK   00445120 +d72   agree_pdb        ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z
+OK   00445190 +5c7   agree_pdb        ?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z
+OK   00445200 +759   agree_pdb        ?Reset@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@QAEXPAVCCrimeStatBar@NPlayerGui@@@Z
+OK   00445270 +7c1   agree_pdb        ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z
+OK   004452e0 +826   agree_pdb        ?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z
+OK   00445400 +90a   agree_pdb        ?Reset@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QAEXPAVCDrawMiniMap@NPlayerGui@@@Z
+OK   00445470 +b53   agree_pdb        ?Reset@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QAEXPAVCDrawQuestInfo@NPlayerGui@@@Z
+OK   00445520 +b83   agree_pdb        ?Reset@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QAEXPAVCDrawGuildSeal@NPlayerGui@@@Z
+OK   0044c6b0 +3c3   split_fixable    ?Get@CGameDefinitionManager@@SIAAV1@XZ   [landed: ?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z,?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ]
+OK   0049166e +34    agree_pdb        ??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
+OK   0064cc65 +dbe   split_fixable    ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z   [landed: ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z,??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z]
+OK   0064d2a9 +8ca   agree_pdb        ??0CDrawSpiritsHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064d2c5 +954   agree_pdb        ??0CDrawMoney@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064d2e1 +981   agree_pdb        ??0CDrawRenown@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064d2fd +9ae   agree_pdb        ??0CDrawMorality@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064d319 +a08   agree_pdb        ??0CDrawCrime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064d335 +a35   agree_pdb        ??0CDrawReceivedItems@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064d351 +a62   agree_pdb        ??0CDrawFishingGame@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064d36d +abc   agree_pdb        ??0CDrawAutoPickups@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064d389 +d08   agree_pdb        ??0CDrawSpiritScores@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064d3da +b16   agree_pdb        ??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064da6e +ba0   agree_pdb        ??0CDrawScriptScreenText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064da8a +d62   agree_pdb        ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064dab4 +bcd   agree_pdb        ??0CDrawTargetInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064dd4d +d35   agree_pdb        ??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e0a1 +a8f   agree_pdb        ??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e1be +cae   agree_pdb        ??0CDrawProjectileTargetingCentre@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e1e4 +843   agree_pdb        ??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e24f +870   agree_pdb        ??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e2a6 +89d   agree_pdb        ??0CDrawCombatMultiplier@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e83f +8fa   agree_pdb        ??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e8dc +927   agree_pdb        ??0CDrawScreenFade@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e906 +c54   agree_pdb        ??0CDrawLetterBoxBlackBars@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e92c +c81   agree_pdb        ??0CDrawBettingHUD@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064e952 +9db   agree_pdb        ??0CDrawExperience@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064ed06 +ae9   agree_pdb        ??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0064f659 +b43   agree_pdb        ??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   00651904 +b73   agree_pdb        ??0CDrawGuildSeal@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   00654258 +cdb   agree_pdb        ??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   006542a4 +bfa   agree_pdb        ??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   006542f7 +c27   agree_pdb        ??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0065431d +5b7   split_fixable    ??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z   [landed: ??0CStatBase@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z]
+OK   00654392 +749   agree_pdb        ??0CCrimeStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+OK   006543af +7b1   agree_pdb        ??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+OK   006543ff +816   agree_pdb        ??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+OK   006579b0 +e00   agree_pdb        ??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   00657d60 +e30   agree_pdb        ??0CDrawQuickAccessIconsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   00658240 +d8f   agree_pdb        ??0CDrawMouseCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+OK   0066eab7 +50d   agree_pdb        ??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z
+OK   0099a2d0 +351   split_fixable    ??0CBaseClass@@QAE@XZ   [landed: ??0CBase@N_0099a2d0@@QAE@XZ,??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ,??0CBaseClass@NFoot008f7bd0@@QAE@XZ,??0CBaseNative@@QAE@XZ]
+OK   0099aed0 +dcc   split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+OK   0099eae0 +3d3   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +3b4   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009e2c80 +4b    agree_pdb        ?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z
+OK   00bfe9bc +557   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea0e +368   agree_std        _malloc
+OK   00bfea14 +52e   agree_std        _free
+OK   00bfea1a +4fb   agree_pdb        ??2@YAPAXI@Z
+OK   0122f598 +358   split_fixable    ??_7CEnginePrimitiveHandle@@6B@   [landed: ??_7CBatchRecord_0122f598@@6B@,??_7CEnginePrimitiveHandle@NUISystem@@6B@,??_7CEnginePrimitiveHandleNative@@6B@,?C3DAnimationBlendState_vtable@@3QAXA]
+OK   01231770 +dc7   agree_pdb        ??_7CDrawNPCName@NPlayerGui@@6B@
+OK   0123177c +29    agree_pdb        ??_7CPlayerGui@@6B@
+DEBT 013b838c +46    agree_unverified ?PFontManager@@3PAVCFontManager@@A
+FAIL 013b8788 +39    split_unknown    ?GUI_FONT_NAME@?A0x8fdc9a39@@3VCCharString@@A   [landed: ?GUI_FONT_NAME@?A0x866a837c@@3VCCharString@@A,?GUI_FONT_NAME@?A0xd0804183@@3VCCharString@@A]
+DEBT 013b878c +39d   split_unknown    ?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A   [landed: ?PGuiDef@CPlayerGui@@2V?$CDefPointer@VCPlayerGuiDef@@@@A,?g_PlayerGuiDef@@3UCPlayerGuiDefPointer@@A,?g_playerGuiDef@@3PAVCPlayerGuiDef@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CFontManager: #include "engine/CFontManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawCombatMultiplier: #include "engine/NPlayerGui_CDrawCombatMultiplier.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawSpiritsHealth: #include "engine/NPlayerGui_CDrawSpiritsHealth.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawExperience: #include "engine/NPlayerGui_CDrawExperience.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawReceivedItems: #include "engine/NPlayerGui_CDrawReceivedItems.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawFishingGame: #include "engine/NPlayerGui_CDrawFishingGame.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawQuickAccessIconsPC: #include "engine/NPlayerGui_CDrawQuickAccessIconsPC.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawScriptScreenText: #include "engine/NPlayerGui_CDrawScriptScreenText.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawTargetInfo: #include "engine/NPlayerGui_CDrawTargetInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawLetterBoxBlackBars: #include "engine/NPlayerGui_CDrawLetterBoxBlackBars.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawBettingHUD: #include "engine/NPlayerGui_CDrawBettingHUD.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawProjectileTargetingCentre: #include "engine/NPlayerGui_CDrawProjectileTargetingCentre.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawSpiritScores: #include "engine/NPlayerGui_CDrawSpiritScores.h"
+FAIL LOCAL_CLASS CScriptScreenText: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScreenMessage: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawScreenFade: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawMoney: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawRenown: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawMorality: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawCrime: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawAutoPickups: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawWorldTime: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawAbilityButtonsPC: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDrawMouseCursor: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (27)

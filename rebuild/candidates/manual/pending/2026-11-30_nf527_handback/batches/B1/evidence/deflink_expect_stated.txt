@@ -1,0 +1,9 @@
+NF527 B1 definer link (RHP8-6), stated BEFORE the run (R504-8).
+HEAD = the 16 HEAD B1 objects, new = the 16 new ones; extras both sides (fresh HEAD compiles, work/wd_X1): the vftable emitters 0x00410620,
+0x00412E80, 0x0044BB00, 0x004AB640, 0x00569FE0, 0x005815D6, 0x0058165D, 0x005C2B8B, 0x005E9840, 0x006D4C00, 0x0077FDE0 (they name the new
+selves in their vftables).
+Expected: the shared stand-in duplicates of HEAD (gates481 link: 9) -> new 0; no NEW_UNRESOLVED; the 16 new names, unresolved at HEAD
+(the emitters already name them), each resolve to one row.
+Plant: a copy of the new 0x0040FB60 object placed FIRST; strong external definitions (strongdefs505): 0 -> duplicates +0; the map's
+defining object of ?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ moves 0040fb60.obj -> planted_copy.obj, and
+its llvm-nm definer set 1 -> 2.

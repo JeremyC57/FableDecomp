@@ -1,0 +1,10 @@
+== HEAD CTransferableLong_009e2560
+         0 | struct CTransferableLong_009e2560
+         0 |   (CTransferableLong_009e2560 vftable pointer)
+         4 |   long * m_pValue
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_0077fdc0_N.cpp:19:39: error: use of undeclared identifier 'CTransferableLong_009e2560'

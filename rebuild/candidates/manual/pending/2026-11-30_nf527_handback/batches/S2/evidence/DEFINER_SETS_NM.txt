@@ -1,0 +1,30 @@
+llvm-nm definer sets (T/R/D = defines; w = weak alias) of the S2 class symbols, HEAD objects (wd_S2h + fresh 0x004B4770 wd_X1) -> new (wd_S2n) -> plant (copy of new 0x004B6AA0)
+== h
+004b6aa0: 00000000 T ??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ
+004b6aa0: 00000000 R ??_7CTBaseSingletonNoDefaultAlloc@@6B@
+004b6aa0:          w ??_ECTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z
+004b6aa0: 00000000 T ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z
+004b6aa0: 00000000 T ?MakeOne@@YAPAXXZ
+009a6b70: 00000000 T ??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ
+009a6b70: 00000000 R ??_7CTBaseSingletonNoDefaultAlloc@@6B@
+009a6b70:          w ??_ECTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z
+009a6b70: 00000000 T ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z
+009a6b70: 00000000 T ?MakeOne@@YAPAXXZ
+== n
+004b6aa0: 00000000 T ??0?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@QAE@XZ
+004b6aa0: 00000000 R ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@
+004b6aa0:          w ??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+004b6aa0: 00000000 T ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+004b6aa0: 00000000 T ?MakeOne@@YAPAXXZ
+009a6b70: 00000000 T ??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ
+009a6b70: 00000000 R ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@
+009a6b70:          w ??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+009a6b70: 00000000 T ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+009a6b70: 00000000 T ?MakeOne@@YAPAXXZ
+== 004b4770 (fresh HEAD, both sides)
+004b4770: 00000000 T ??1?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAE@XZ
+004b4770: 00000000 R ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@
+004b4770:          w ??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+004b4770: 00000000 T ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+== plant: planted_copy.obj = new 004b6aa0 (same set as new 004b6aa0 above); link_S2_plant.txt: the map's definer of ??_G/??_7/??_E<CQuestManager> moves to planted_copy.obj, MakeOne duplicates 1 -> 2 (as stated)
+Old-spelling census (R522-6): after S2, ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z / ??_7CTBaseSingletonNoDefaultAlloc@@6B@ / ??_ECTBase..@@ / ??0CTBase..@@QAE@XZ are defined by no landed object: the third text hit (0x004B4770's source, line 99) is a row-local TEMPLATE model (template <class T> struct CTBaseSingletonNoDefaultAlloc), whose fresh object emits only the template names; the table has no line for any of them (01231720 deleted at NF525's landing). Nothing to rewitness or delete.

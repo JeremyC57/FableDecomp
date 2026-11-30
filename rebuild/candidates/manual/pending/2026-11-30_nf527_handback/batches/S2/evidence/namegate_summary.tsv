@@ -1,0 +1,3 @@
+address	head_fail	new_fail	gone	added	verdict
+004b6aa0	2	0	FAIL X +a     split_fixable    ??_7CTBaseSingletonNoDefaultAlloc@@6B@   [landed: ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@] | FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"		NO_WORSE
+009a6b70	1	0	FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"		NO_WORSE

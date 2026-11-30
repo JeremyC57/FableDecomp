@@ -1,0 +1,1 @@
+NF525 tool changes: copies of NF524's tools with agentNF524 -> agentNF527 and lock owner NF524 -> NF525 (sed). New: portscreen525.py (item 2 screen), selfsym525.py (SELF_SYMBOLS / RESULTS; a prefix // Leaf: takes the rec dump's full self).

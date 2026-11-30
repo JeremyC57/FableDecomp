@@ -928,3 +928,7 @@ RP-1..9 are in `naming/plan2/README.md`. RP-1 closes 92 funclets now, not 1,332.
 
 **NF526 landed** (2026-11-30, NF526-1..3): 8 rows; agree_pdb 32,054 -> 32,062. Its "yes" pairs measured 5 of 41 against
 PLAN2's 38. The first A1 landing held 3 rows because the lander copies tests only from `tests/` (GOTCHA). NF528 replaced it.
+
+**NF527 landed** (2026-11-30, R527-1..3): 19 rows; agree_pdb 32,062 -> 32,081. P2 ported 16 of 28 (the plan priced 82%). The owner
+asked whether the fastest work runs first. Partly: P0, the coordinator's tracker rules, had not started, so it runs now. HP31 (header
+round) replaced NF527.

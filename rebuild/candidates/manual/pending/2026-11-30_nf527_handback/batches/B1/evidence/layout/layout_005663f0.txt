@@ -1,0 +1,10 @@
+== HEAD CPersistContext_TransferableVector
+         0 | struct CPersistContext_TransferableVector
+         0 |   (CPersistContext_TransferableVector vftable pointer)
+         4 |   CRetailVector<float> * TransVector
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_005663f0_N.cpp:24:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?

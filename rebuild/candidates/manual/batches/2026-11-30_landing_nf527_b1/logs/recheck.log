@@ -1,0 +1,38 @@
+addr       parity           behav  name
+0040f870   RELOCATION_MATCH PASS   TransferOut
+0040fb60   MATCH            PASS   vfunc_0
+0040fba0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+0040fba0   RELOCATION_MATCH PASS   TransferOut
+0044b800   RELOCATION_MATCH PASS   TransferOut
+004aa340   WARN RELOC_NAME: ?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z -> 009e2560 labelled 'CPersistContext::TransferOutLong'
+004aa340   RELOCATION_MATCH PASS   TransferOut
+005663b0   MATCH            PASS   vfunc_0
+005663c0   RELOCATION_MATCH PASS   TransferIn
+005663f0   RELOCATION_MATCH PASS   TransferOut
+0057f6dd   MATCH            PASS   vfunc_0
+0057f6e9   RELOCATION_MATCH PASS   TransferIn
+0057f745   MATCH            PASS   vfunc_0
+005c0923   MATCH            PASS   vfunc_0
+005e8cb0   MATCH            PASS   vfunc_0
+005e8cc0   RELOCATION_MATCH PASS   TransferIn
+006d3800   MATCH            PASS   vfunc_0
+0077fdc0   WARN RELOC_NAME: ?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z -> 009e2560 labelled 'CPersistContext::TransferOutLong'
+0077fdc0   RELOCATION_MATCH PASS   TransferOut
+
+WINS: 16
+  0040f870 RELOCATION_MATCH CPersistContext_TransferableComponent<float>::?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  0040fb60 MATCH CPersistContext_TransferableVector<ETutorialCategory>::?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ
+  0040fba0 RELOCATION_MATCH CPersistContext_TransferableVector<ETutorialCategory>::?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  0044b800 RELOCATION_MATCH CPersistContext_TransferableComponent<unsigned __int64>::?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  004aa340 RELOCATION_MATCH CPersistContext_TransferableComponent<CWorld::ESaveType>::?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  005663b0 MATCH CPersistContext_TransferableVector<float>::?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ
+  005663c0 RELOCATION_MATCH CPersistContext_TransferableVector::?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  005663f0 RELOCATION_MATCH CPersistContext_TransferableVector<float>::?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  0057f6dd MATCH CPersistContext_TransferableVector<long>::?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ
+  0057f6e9 RELOCATION_MATCH CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  0057f745 MATCH CPersistContext_TransferableVector::?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ
+  005c0923 MATCH CPersistContext_TransferableVector::?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ
+  005e8cb0 MATCH CPersistContext_TransferableVector<unsigned_long>::?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ
+  005e8cc0 RELOCATION_MATCH CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0>::?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  006d3800 MATCH CPersistContext_TransferableVector::?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ
+  0077fdc0 RELOCATION_MATCH CPersistContext_TransferableComponent<EHeroCentreDoorType>::?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z

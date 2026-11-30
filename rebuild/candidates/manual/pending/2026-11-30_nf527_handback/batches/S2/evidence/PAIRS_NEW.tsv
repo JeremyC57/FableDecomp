@@ -1,0 +1,5 @@
+address	symbol	target	class	target_self
+004b6aa0	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+004b6aa0	??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@	01239370	SELF	??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@
+009a6b70	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+009a6b70	??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@	0129afec	NEW_BAD	

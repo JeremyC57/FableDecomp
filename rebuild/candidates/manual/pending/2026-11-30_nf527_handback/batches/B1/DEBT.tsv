@@ -1,0 +1,9 @@
+address	class	debt
+0040f870	CCharString	row-local CCharString model (~CCharString, operator+=) and the free GFFloatToCharString declaration, kept from HEAD; callee spellings unchanged (UND equal HEAD v new); strict not worse
+0044b800	CCharString	row-local CCharString model and the free GFUHUGEToCharString declaration, kept from HEAD; callee spellings unchanged
+005663f0	CCharString	row-local CCharString model and the free GFFloatToCharString declaration, kept from HEAD; callee spellings unchanged
+0040fba0	CPersistTraits<long>	row-local CPersistTraits<T> with the inline copy-and-forward TransferOut over the stand-in TransferOutLong 0x009E2560, kept from HEAD (retail's load order; a plain local copy grades DIFFER(37v37)); strict HEADER_POLICY both sides
+0040fba0	CPersistTraitsSLONG	stand-in callee ?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z for 0x009E2560 (both PDBs: ?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z): a callee respell for a later unit
+004aa340	CPersistTraitsSLONG	stand-in callee ?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z for 0x009E2560 (as above), unchanged here
+0077fdc0	CPersistTraitsSLONG	stand-in callee ?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z for 0x009E2560 (as above), unchanged here
+0077fdc0	EHeroCentreDoorType	local `enum EHeroCentreDoorType {}` (no engine header declares the enum): a declaration for the header lane

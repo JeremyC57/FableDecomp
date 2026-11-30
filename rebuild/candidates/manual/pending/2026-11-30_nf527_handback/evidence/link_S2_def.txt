@@ -1,0 +1,21 @@
+## HEAD set (3 objects): 004b6aa0/work 009a6b70/work 004b4770/work
+duplicates 1
+  DUP 009a6b70.obj : warning LNK4006: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004b6aa0.obj; second definition ignored
+DEFINED ??1?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAE@XZ in 004b4770.obj
+DEFINED ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@ in 004b4770.obj
+DEFINED ??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z in 004b4770.obj
+DEFINED ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z in 004b4770.obj
+## new set (3 objects): 004b6aa0/work 009a6b70/work 004b4770/work
+duplicates 1
+  DUP 009a6b70.obj : warning LNK4006: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004b6aa0.obj; second definition ignored
+DEFINED ??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ in 009a6b70.obj
+DEFINED ??0?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@QAE@XZ in 004b6aa0.obj
+DEFINED ??1?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAE@XZ in 004b4770.obj
+DEFINED ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@ in 009a6b70.obj
+DEFINED ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@ in 004b6aa0.obj
+DEFINED ??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z in 009a6b70.obj
+DEFINED ??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z in 004b6aa0.obj
+DEFINED ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z in 009a6b70.obj
+DEFINED ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z in 004b6aa0.obj
+## diff HEAD -> new
+LK_DONE

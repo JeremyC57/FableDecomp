@@ -1,0 +1,5 @@
+# leaf ?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+# leaf ?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?TransferOut@?$CPersistTraits@J@@QAEXPAVCPersistContext@@PAVCCharString@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEPAW4ETutorialCategory@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEAAW4ETutorialCategory@@I@Z

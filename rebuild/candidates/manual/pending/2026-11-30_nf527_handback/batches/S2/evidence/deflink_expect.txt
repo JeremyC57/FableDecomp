@@ -1,0 +1,3 @@
+planted copy: 004b6aa0.obj (row 004b6aa0)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?MakeOne@@YAPAXXZ

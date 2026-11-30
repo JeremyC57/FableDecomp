@@ -300,7 +300,9 @@ def stage_tracker(rep, work, base, expected):
     exp = {}
     for l in open(expected).read().splitlines():
         f = l.split()
-        if len(f) >= 3 and not l.startswith("#"): exp[f[0].lower()] = (f[1], f[2])
+        # a header line (address from to) is skipped; `None` / `-` as the from-status means an address absent from the base dump
+        if len(f) >= 3 and not l.startswith("#") and f[0].lower() != "address":
+            exp[f[0].lower()] = (None if f[1] in ("None", "-") else f[1], f[2])
     un = [f"{k} {v[0]} -> {v[1]} (not expected)" for k, v in sorted(moves.items()) if exp.get(k) != v]
     miss = [f"{k} {v[0]} -> {v[1]} (expected, not observed)" for k, v in sorted(exp.items()) if moves.get(k) != v]
     if un or miss: rep.bad(f"tracker: {len(moves)} moves, {len(un)} unexpected, {len(miss)} missing", un + miss)

@@ -1,0 +1,2 @@
+address	head_class	head_sizeof	head_plus4	new_class	new_sizeof	new_plus4	verdict
+0043b570	CPlayerGui	824	CWorld * World	CPlayerGui	824	CWorld * World	SAME_SIZE_AND_PLUS4

@@ -1,0 +1,16 @@
+0040fb60	?Size@T@@QAEHXZ	?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ
+005663b0	?Size@T@@QAEHXZ	?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ
+0057f6dd	?Size@T@@QAEHXZ	?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ
+0057f745	?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ	?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ
+005c0923	?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ	?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ
+005e8cb0	?Size@T@@QAEHXZ	?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ
+006d3800	?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ	?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ
+005663c0	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+0040f870	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+0044b800	?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+004aa340	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+0077fdc0	?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+0057f6e9	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+005e8cc0	?TransferIn@?$CPersistContext_TransferableVector@W4CUnprovenEnum4_005e8cc0@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+005663f0	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+0040fba0	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z

@@ -1,0 +1,12 @@
+## HEAD set (2 objects): 004b6aa0/work 009a6b70/work
+duplicates 1
+  DUP 009a6b70.obj : warning LNK4006: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004b6aa0.obj; second definition ignored
+DEFINED ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z in 004b6aa0.obj
+## new set (2 objects): 004b6aa0/work 009a6b70/work
+duplicates 1
+  DUP 009a6b70.obj : warning LNK4006: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 004b6aa0.obj; second definition ignored
+DEFINED ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z in 009a6b70.obj
+DEFINED ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z in 004b6aa0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z
+LK_DONE

@@ -1,0 +1,3 @@
+0040fb60 CPersistContext_TransferableVector<ETutorialCategory>::vfunc_0 MATCH
+OK   0040fb60 self   agree_pdb        ?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ
+NAME_GATE PASS

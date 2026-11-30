@@ -1,0 +1,8 @@
+## HEAD set (1 objects): 0043b570/work
+duplicates 0
+DEFINED ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z in 0043b570.obj
+## new set (1 objects): 0043b570/work
+duplicates 0
+DEFINED ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z in 0043b570.obj
+## diff HEAD -> new
+LK_DONE

@@ -1,0 +1,193 @@
+
+*** Dumping AST Record Layout
+         0 | class std::vector<enum CUnprovenEnum4_005e8cc0>
+         0 |   enum CUnprovenEnum4_005e8cc0 * _M_start
+         4 |   enum CUnprovenEnum4_005e8cc0 * _M_finish
+         8 |   enum CUnprovenEnum4_005e8cc0 * _M_end_of_storage
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistTraits<enum CUnprovenEnum4_005e8cc0>
+         0 |   enum CUnprovenEnum4_005e8cc0 DefaultVal
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVectorGenericType
+         0 |   (CPersistContext_TransferableVectorGenericType vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVector<enum CUnprovenEnum4_005e8cc0>
+         0 |   class CPersistContext_TransferableVectorGenericType (primary base)
+         0 |     (CPersistContext_TransferableVectorGenericType vftable pointer)
+         4 |   std::vector<CUnprovenEnum4_005e8cc0> * TransVector
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x55ee7d3c6460 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005e8cc0.cpp:21:1, line:27:1> line:21:60 class vector definition implicit_instantiation
+|-DefinitionData pass_in_registers aggregate standard_layout trivially_copyable pod trivial literal
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-TemplateArgument type 'CUnprovenEnum4_005e8cc0'
+| `-EnumType 0x55ee7d3bbc20 'CUnprovenEnum4_005e8cc0'
+|   `-Enum 0x55ee7d3bbb80 'CUnprovenEnum4_005e8cc0'
+|-TemplateArgument type 'std::allocator<CUnprovenEnum4_005e8cc0>'
+| `-RecordType 0x55ee7d3c63a0 'std::allocator<CUnprovenEnum4_005e8cc0>'
+|   `-ClassTemplateSpecialization 0x55ee7d3c62c0 'allocator'
+|-OwnerAttr 0x55ee7d3c8728 <<invalid sloc>> Implicit
+|-CXXRecordDecl 0x55ee7d3c87f0 <col:54, col:60> col:60 implicit class vector
+|-AccessSpecDecl 0x55ee7d3c8880 <line:22:1, col:7> col:1 public
+|-FieldDecl 0x55ee7d3c8920 <line:23:5, col:10> col:10 _M_start 'CUnprovenEnum4_005e8cc0 *'
+|-FieldDecl 0x55ee7d3c8980 <line:24:5, col:10> col:10 _M_finish 'CUnprovenEnum4_005e8cc0 *'
+|-FieldDecl 0x55ee7d3c89e0 <line:25:5, col:10> col:10 _M_end_of_storage 'CUnprovenEnum4_005e8cc0 *'
+`-CXXMethodDecl 0x55ee7d3cadd0 <line:26:5, col:16> col:10 used begin 'CUnprovenEnum4_005e8cc0 *() __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x55ee7d3bc9b0
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::vector" = type { ptr, ptr, ptr }
+  NonVirtualBaseLLVMType:%"class.std::vector" = type { ptr, ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x55ee7d3c0840 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005e8cc0.cpp:40:1, line:46:1> line:40:7 referenced class CPersistContext_TransferableVectorGenericType definition
+|-DefinitionData polymorphic abstract literal has_constexpr_non_copy_move_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial constexpr needs_implicit defaulted_is_constexpr
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x55ee7d3c0958 <col:1, col:7> col:7 implicit class CPersistContext_TransferableVectorGenericType
+|-AccessSpecDecl 0x55ee7d3c09e8 <line:41:1, col:7> col:1 public
+|-CXXMethodDecl 0x55ee7d3c0a98 <line:42:5, col:27> col:18 Size 'long () __attribute__((thiscall))' virtual pure
+|-CXXMethodDecl 0x55ee7d3c0c20 <line:43:5, col:39> col:18 Resize 'void (long) __attribute__((thiscall))' virtual pure
+| `-ParmVarDecl 0x55ee7d3c0b58 <col:25, col:30> col:30 count 'long'
+|-CXXMethodDecl 0x55ee7d3c2270 <line:44:5, col:88> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x55ee7d3c0ce8 <col:30, col:47> col:47 context 'CPersistContext &'
+| |-ParmVarDecl 0x55ee7d3c0df8 <col:56, col:69> col:69 out 'CCharString &'
+| `-ParmVarDecl 0x55ee7d3c0e78 <col:74, col:79> col:79 index 'long'
+|-CXXMethodDecl 0x55ee7d3c2580 <line:45:5, col:92> col:18 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x55ee7d3c2348 <col:29, col:46> col:46 context 'CPersistContext &'
+| |-ParmVarDecl 0x55ee7d3c23c8 <col:55, col:70> col:70 parser 'CStringParser &'
+| `-ParmVarDecl 0x55ee7d3c2448 <col:78, col:83> col:83 index 'long'
+|-CXXMethodDecl 0x55ee7d3c2730 <line:40:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(const CPersistContext_TransferableVectorGenericType &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55ee7d3c2730
+| `-ParmVarDecl 0x55ee7d3c2860 <col:7> col:7 'const CPersistContext_TransferableVectorGenericType &'
+|-CXXMethodDecl 0x55ee7d3c2930 <col:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(CPersistContext_TransferableVectorGenericType &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55ee7d3c2930
+| `-ParmVarDecl 0x55ee7d3c2a60 <col:7> col:7 'CPersistContext_TransferableVectorGenericType &&'
+`-CXXDestructorDecl 0x55ee7d3c2af8 <col:7> col:7 implicit ~CPersistContext_TransferableVectorGenericType 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x55ee7d3c2af8
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x55ee7d3c5090 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005e8cc0.cpp:47:1, line:60:1> line:47:26 class CPersistContext_TransferableVector definition implicit_instantiation
+|-DefinitionData polymorphic has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-public 'CPersistContext_TransferableVectorGenericType'
+|-TemplateArgument type 'CUnprovenEnum4_005e8cc0'
+| `-EnumType 0x55ee7d3bbc20 'CUnprovenEnum4_005e8cc0'
+|   `-Enum 0x55ee7d3bbb80 'CUnprovenEnum4_005e8cc0'
+|-CXXRecordDecl 0x55ee7d3c52a0 <col:20, col:26> col:26 implicit class CPersistContext_TransferableVector
+|-AccessSpecDecl 0x55ee7d3c5330 <line:48:1, col:7> col:1 public
+|-CXXConstructorDecl 0x55ee7d3c67d8 <line:49:5, col:59> col:5 CPersistContext_TransferableVector 'void (std::vector<CUnprovenEnum4_005e8cc0> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x55ee7d3c45a0
+| `-ParmVarDecl 0x55ee7d3c6698 <col:40, col:56> col:56 vec 'std::vector<CUnprovenEnum4_005e8cc0> &'
+|-AccessSpecDecl 0x55ee7d3c68a0 <line:50:1, col:8> col:1 private
+|-CXXMethodDecl 0x55ee7d3c68c8 <line:51:5, col:23> col:18 Size 'long () __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x55ee7d3c46a8
+| `-Overrides: [ 0x55ee7d3c0a98 CPersistContext_TransferableVectorGenericType::Size 'long () __attribute__((thiscall))' ]
+|-CXXMethodDecl 0x55ee7d3c6a40 <line:52:5, col:35> col:18 Resize 'void (long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x55ee7d3c4828
+| |-Overrides: [ 0x55ee7d3c0c20 CPersistContext_TransferableVectorGenericType::Resize 'void (long) __attribute__((thiscall))' ]
+| `-ParmVarDecl 0x55ee7d3c69b0 <col:25, col:30> col:30 count 'long'
+|-CXXMethodDecl 0x55ee7d3c6c70 <line:53:5, col:84> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x55ee7d3c4a90
+| |-Overrides: [ 0x55ee7d3c2270 CPersistContext_TransferableVectorGenericType::TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x55ee7d3c6b00 <col:30, col:47> col:47 context 'CPersistContext &'
+| |-ParmVarDecl 0x55ee7d3c6b68 <col:56, col:69> col:69 out 'CCharString &'
+| `-ParmVarDecl 0x55ee7d3c6bd0 <col:74, col:79> col:79 index 'long'
+|-CXXMethodDecl 0x55ee7d3c6eb0 <line:54:5, line:58:5> line:54:18 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' explicit_instantiation_definition virtual implicit-inline instantiated_from 0x55ee7d3c4d08
+| |-Overrides: [ 0x55ee7d3c2580 CPersistContext_TransferableVectorGenericType::TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x55ee7d3c6d40 <col:29, col:46> col:46 used context 'CPersistContext &'
+| |-ParmVarDecl 0x55ee7d3c6da8 <col:55, col:70> col:70 used parser 'CStringParser &'
+| |-ParmVarDecl 0x55ee7d3c6e10 <col:78, col:83> col:83 used index 'long'
+| `-CompoundStmt 0x55ee7d3ce340 <line:55:5, line:58:5> FPEvalMethod=2
+|   |-DeclStmt 0x55ee7d3caff0 <line:56:9, col:43>
+|   | `-VarDecl 0x55ee7d3c8680 <col:9, col:42> col:12 used elements 'CUnprovenEnum4_005e8cc0 *' cinit
+|   |   `-CXXMemberCallExpr 0x55ee7d3caef0 <col:23, col:42> 'CUnprovenEnum4_005e8cc0 *' FPEvalMethod=2
+|   |     `-MemberExpr 0x55ee7d3caec0 <col:23, col:36> '<bound member function type>' ->begin 0x55ee7d3cadd0
+|   |       `-ImplicitCastExpr 0x55ee7d3caea0 <col:23> 'std::vector<CUnprovenEnum4_005e8cc0> *' <LValueToRValue> FPEvalMethod=2
+|   |         `-MemberExpr 0x55ee7d3c86f8 <col:23> 'std::vector<CUnprovenEnum4_005e8cc0> *' lvalue ->TransVector 0x55ee7d3c7158
+|   |           `-CXXThisExpr 0x55ee7d3c86e8 <col:23> 'CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0> *' implicit this
+|   `-ExprWithCleanups 0x55ee7d3ce328 <line:57:9, col:73> 'CUnprovenEnum4_005e8cc0' lvalue
+|     `-BinaryOperator 0x55ee7d3ce300 <col:9, col:73> 'CUnprovenEnum4_005e8cc0' lvalue '=' FPEvalMethod=2
+|       |-ArraySubscriptExpr 0x55ee7d3cb088 <col:9, col:23> 'CUnprovenEnum4_005e8cc0' lvalue
+|       | |-ImplicitCastExpr 0x55ee7d3cb048 <col:9> 'CUnprovenEnum4_005e8cc0 *' <LValueToRValue> FPEvalMethod=2
+|       | | `-DeclRefExpr 0x55ee7d3cb008 <col:9> 'CUnprovenEnum4_005e8cc0 *' lvalue Var 0x55ee7d3c8680 'elements' 'CUnprovenEnum4_005e8cc0 *'
+|       | `-ImplicitCastExpr 0x55ee7d3cb068 <col:18> 'long' <LValueToRValue> FPEvalMethod=2
+|       |   `-DeclRefExpr 0x55ee7d3cb028 <col:18> 'long' lvalue ParmVar 0x55ee7d3c6e10 'index' 'long'
+|       `-CXXMemberCallExpr 0x55ee7d3cdbd8 <col:27, col:73> 'CUnprovenEnum4_005e8cc0' FPEvalMethod=2
+|         |-MemberExpr 0x55ee7d3cdb68 <col:27, col:47> '<bound member function type>' .TransferIn 0x55ee7d3cb6c0
+|         | `-MaterializeTemporaryExpr 0x55ee7d3cdb50 <col:27, col:45> 'CPersistTraits<CUnprovenEnum4_005e8cc0>' xvalue
+|         |   `-CXXTemporaryObjectExpr 0x55ee7d3cbd48 <col:27, col:45> 'CPersistTraits<CUnprovenEnum4_005e8cc0>' 'void () __attribute__((thiscall))'
+|         |-DeclRefExpr 0x55ee7d3cdb98 <col:58> 'CPersistContext' lvalue ParmVar 0x55ee7d3c6d40 'context' 'CPersistContext &'
+|         `-DeclRefExpr 0x55ee7d3cdbb8 <col:67> 'CStringParser' lvalue ParmVar 0x55ee7d3c6da8 'parser' 'CStringParser &'
+|-FieldDecl 0x55ee7d3c7158 <line:59:5, col:21> col:21 referenced TransVector 'std::vector<CUnprovenEnum4_005e8cc0> *'
+|-CXXMethodDecl 0x55ee7d3c7b00 <line:47:26> col:26 implicit operator= 'CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0> &(const CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55ee7d3c7b00
+| `-ParmVarDecl 0x55ee7d3c7c30 <col:26> col:26 'const CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0> &'
+|-CXXMethodDecl 0x55ee7d3c7d00 <col:26> col:26 implicit operator= 'CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0> &(CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55ee7d3c7d00
+| `-ParmVarDecl 0x55ee7d3c7e30 <col:26> col:26 'CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0> &&'
+`-CXXDestructorDecl 0x55ee7d3c7ec8 <col:26> col:26 implicit ~CPersistContext_TransferableVector 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x55ee7d3c7ec8
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x55ee7d3cb0b8 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005e8cc0.cpp:29:1, line:39:1> line:29:26 class CPersistTraits definition implicit_instantiation
+|-DefinitionData pass_in_registers standard_layout trivially_copyable has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided
+| |-CopyConstructor simple trivial has_const_param implicit_has_const_param
+| |-MoveConstructor exists simple trivial
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial
+|-TemplateArgument type 'CUnprovenEnum4_005e8cc0'
+| `-EnumType 0x55ee7d3bbc20 'CUnprovenEnum4_005e8cc0'
+|   `-Enum 0x55ee7d3bbb80 'CUnprovenEnum4_005e8cc0'
+|-CXXRecordDecl 0x55ee7d3cb2c8 <col:20, col:26> col:26 implicit class CPersistTraits
+|-AccessSpecDecl 0x55ee7d3cb358 <line:30:1, col:7> col:1 public
+|-FieldDecl 0x55ee7d3cb3c0 <line:31:5, col:7> col:7 DefaultVal 'CUnprovenEnum4_005e8cc0'
+|-CXXConstructorDecl 0x55ee7d3cb478 <line:32:5, col:20> col:5 used CPersistTraits 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x55ee7d3c0510
+|-CXXMethodDecl 0x55ee7d3cb6c0 <line:33:5, col:65> col:7 used TransferIn 'CUnprovenEnum4_005e8cc0 (CPersistContext &, CStringParser &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x55ee7d3c0770
+| |-ParmVarDecl 0x55ee7d3cb538 <col:18, col:35> col:35 context 'CPersistContext &'
+| `-ParmVarDecl 0x55ee7d3cb5a0 <col:44, col:59> col:59 parser 'CStringParser &'
+|-CXXConstructorDecl 0x55ee7d3cb830 <line:29:26> col:26 implicit constexpr CPersistTraits 'void (const CPersistTraits<CUnprovenEnum4_005e8cc0> &) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x55ee7d3cb830
+| `-ParmVarDecl 0x55ee7d3cb960 <col:26> col:26 'const CPersistTraits<CUnprovenEnum4_005e8cc0> &'
+|-CXXConstructorDecl 0x55ee7d3cba40 <col:26> col:26 implicit constexpr CPersistTraits 'void (CPersistTraits<CUnprovenEnum4_005e8cc0> &&) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x55ee7d3cba40
+| `-ParmVarDecl 0x55ee7d3cbb70 <col:26> col:26 'CPersistTraits<CUnprovenEnum4_005e8cc0> &&'
+`-CXXDestructorDecl 0x55ee7d3cda20 <col:26> col:26 implicit referenced ~CPersistTraits 'void () __attribute__((thiscall)) noexcept' inline default trivial
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistTraits = type { i32 }
+  NonVirtualBaseLLVMType:%class.CPersistTraits = type { i32 }
+  IsZeroInitializable:1
+  BitFields:[
+]>

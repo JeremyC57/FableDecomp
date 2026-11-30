@@ -1,0 +1,105 @@
+
+*** Dumping AST Record Layout
+         0 | class CCharString
+         0 |   struct SBlock * m_pBlock
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct CPersistContext_TransferableVector
+         0 |   (CPersistContext_TransferableVector vftable pointer)
+         4 |   CRetailVector<float> * TransVector
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct CRetailVector<float>
+         0 |   float * m_pFirst
+         4 |   float * m_pLast
+         8 |   float * m_pEnd
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x55a24d7c0e08 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005663f0.cpp:26:1, line:31:1> line:26:27 struct CRetailVector definition implicit_instantiation
+|-DefinitionData pass_in_registers aggregate standard_layout trivially_copyable pod trivial literal
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-TemplateArgument type 'float'
+| `-BuiltinType 0x55a24d754d60 'float'
+|-CXXRecordDecl 0x55a24d7c1b18 <col:20, col:27> col:27 implicit struct CRetailVector
+|-FieldDecl 0x55a24d7c1c20 <line:27:5, col:8> col:8 referenced m_pFirst 'float *'
+|-FieldDecl 0x55a24d7c1c80 <line:28:5, col:8> col:8 m_pLast 'float *'
+|-FieldDecl 0x55a24d7c1ce0 <line:29:5, col:8> col:8 m_pEnd 'float *'
+`-CXXMethodDecl 0x55a24d7c4040 <line:30:5, col:29> col:8 operator[] 'float &(long) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x55a24d7bf6a0
+  `-ParmVarDecl 0x55a24d7c3f30 <col:19, col:24> col:24 index 'long'
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CRetailVector = type { ptr, ptr, ptr }
+  NonVirtualBaseLLVMType:%struct.CRetailVector = type { ptr, ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x55a24d7bf768 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005663f0.cpp:33:1, line:39:1> line:33:8 struct CPersistContext_TransferableVector definition
+|-DefinitionData polymorphic
+| |-DefaultConstructor exists non_trivial needs_implicit
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x55a24d7bf888 <col:1, col:8> col:8 implicit struct CPersistContext_TransferableVector
+|-CXXMethodDecl 0x55a24d7bf9a8 <line:34:5, col:27> col:18 GetCount 'long () __attribute__((thiscall))' virtual
+|-CXXMethodDecl 0x55a24d7bfb30 <line:35:5, col:35> col:18 Resize 'void (long) __attribute__((thiscall))' virtual
+| `-ParmVarDecl 0x55a24d7bfa68 <col:25, col:30> col:30 count 'long'
+|-CXXMethodDecl 0x55a24d7bfef0 <line:36:5, col:84> col:18 TransferOut 'void (CPersistContext *, CCharString *, long) __attribute__((thiscall))' virtual
+| |-ParmVarDecl 0x55a24d7bfc88 <col:30, col:47> col:47 context 'CPersistContext *'
+| |-ParmVarDecl 0x55a24d7bfd38 <col:56, col:69> col:69 out 'CCharString *'
+| `-ParmVarDecl 0x55a24d7bfdb8 <col:74, col:79> col:79 index 'long'
+|-CXXMethodDecl 0x55a24d7c0d30 <line:37:5, col:88> col:18 TransferIn 'void (CPersistContext *, CStringParser *, long) __attribute__((thiscall))' virtual
+| |-ParmVarDecl 0x55a24d7bffc8 <col:29, col:46> col:46 context 'CPersistContext *'
+| |-ParmVarDecl 0x55a24d7c00d8 <col:55, col:70> col:70 parser 'CStringParser *'
+| `-ParmVarDecl 0x55a24d7c0158 <col:78, col:83> col:83 index 'long'
+|-FieldDecl 0x55a24d7c1038 <line:38:5, col:27> col:27 referenced TransVector 'CRetailVector<float> *'
+|-CXXMethodDecl 0x55a24d7c1180 <line:33:8> col:8 implicit operator= 'CPersistContext_TransferableVector &(const CPersistContext_TransferableVector &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55a24d7c1180
+| `-ParmVarDecl 0x55a24d7c12b0 <col:8> col:8 'const CPersistContext_TransferableVector &'
+|-CXXMethodDecl 0x55a24d7c1380 <col:8> col:8 implicit operator= 'CPersistContext_TransferableVector &(CPersistContext_TransferableVector &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55a24d7c1380
+| `-ParmVarDecl 0x55a24d7c14b0 <col:8> col:8 'CPersistContext_TransferableVector &&'
+`-CXXDestructorDecl 0x55a24d7c1548 <col:8> col:8 implicit ~CPersistContext_TransferableVector 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x55a24d7c1548
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CPersistContext_TransferableVector = type { ptr, ptr }
+  NonVirtualBaseLLVMType:%struct.CPersistContext_TransferableVector = type { ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x55a24d7b8350 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005663f0.cpp:18:1, line:22:1> line:18:7 referenced class CCharString definition
+|-DefinitionData aggregate standard_layout
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-CXXRecordDecl 0x55a24d7b8468 <col:1, col:7> col:7 implicit referenced class CCharString
+|-AccessSpecDecl 0x55a24d7b84f8 <col:21, col:27> col:21 public
+|-CXXRecordDecl 0x55a24d7b8520 parent 0x55a24d754b58 <line:19:5, col:12> col:12 struct SBlock
+|-FieldDecl 0x55a24d7b86a8 <col:5, col:20> col:20 m_pBlock 'struct SBlock *'
+|-CXXDestructorDecl 0x55a24d7b87f0 <line:20:5, col:18> col:5 used ~CCharString 'void () __attribute__((thiscall)) noexcept'
+`-CXXMethodDecl 0x55a24d7b8a78 <line:21:5, col:59> col:24 used operator+= 'const CCharString &(const CCharString &) __attribute__((thiscall))'
+  `-ParmVarDecl 0x55a24d7b8968 <col:35, col:54> col:54 other 'const CCharString &'
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CCharString = type { ptr }
+  NonVirtualBaseLLVMType:%class.CCharString = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

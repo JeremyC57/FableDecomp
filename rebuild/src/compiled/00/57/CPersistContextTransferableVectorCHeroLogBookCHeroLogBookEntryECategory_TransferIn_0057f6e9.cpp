@@ -1,45 +1,22 @@
-// CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::TransferIn(CPersistContext* context, CStringParser* parser, long index) -- parses element `index` of an enum vector through the __fastcall long reader 0x009E2590
-// Leaf: TransferIn
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057F6E9, 38 bytes, `ret 0Ch`.
-// Callee: 0x009E2590 the __fastcall enum/long text reader (context in ecx, parser in edx, &result on the stack;
-// the reader the landed TransferableComponent<long-like> TransferIn rows call).
-// Persist READ hook (vtable 0x0124F33C slot 3; slot 2 is TransferOut 0x0057F70F, slot 1 Resize 0x005813BC, slot 0
-// the count 0x0057F6DD) of CPersistContext_TransferableVector<T> { vptr; vector<T>* TransVector; } with a 4-byte
-// enum element. The vector's data pointer is read into esi BEFORE the call (a named local), the parsed value lands
-// in the dead `parser` argument slot ([ebp+0Ch]) and is stored into first[index] afterwards. The module keeps the
-// EBP frame (`optimize("y", off)`) and is size-optimised.
-// NF136 (2026-11-20, q5199 / q5220): the free stand-in declaration TransferEnumIn_009e2590(CPersistContext*, CStringParser*, long*) (0x009E2590) replaced by the shared
-//   engine/CPersistTraits.h CPersistTraitsSLONG (partial mode FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY): the static __fastcall Ego_r.pdb / FableWin.pdb
-//   ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z (the landed self spelling of 0x009E2590).
+// CPersistContext_TransferableVector<long>::TransferIn(CPersistContext&, CStringParser&, long) -- parses element `index` of the long vector through CPersistTraitsSLONG::TransferIn 0x009E2590
+// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+// Header port (NF527, 2026-11-30; HP28 SLOT_PDB_CLASSES port_onto_header, R520-2): the private slot override of engine/CPersistContext_TransferableVector.h
+//   (Ego_r / FableWin, @@EAE), in the landed explicit-instantiation form (template member definition + explicit instantiation; cf.
+//   0x00615920 / 0x004AA320 / NF525 P1). Was the row-local model's ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z.
+//   Callees keep their HEAD spellings (unchanged here). Retail: Fable.exe (TLC, VC7.1) function @ 0x0057F6E9.
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext_TransferableVector.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-class CPersistContext;
-class CStringParser;
-class CCharString;
-
-#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
-#include "engine/CPersistTraits.h"
-
-typedef long ECategory;                                // CHeroLogBook::CHeroLogBookEntry::ECategory
-
-template <class T> struct CRetailVector {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-};
-
-struct CPersistContext_TransferableVector {
-    virtual long GetCount();
-    virtual void Resize(long count);
-    virtual void TransferOut(CPersistContext* context, CCharString* out, long index);
-    virtual void TransferIn(CPersistContext* context, CStringParser* parser, long index);
-    CRetailVector<ECategory>* TransVector;             // +0x4
-};
-
-void CPersistContext_TransferableVector::TransferIn(CPersistContext* context, CStringParser* parser, long index)
+template <class T>
+void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
 {
-    ECategory* first = TransVector->m_pFirst;
+    T* first = TransVector->begin();
     long value;
-    CPersistTraitsSLONG::TransferIn(*context, *parser, value);
-    first[index] = value;
+    CPersistTraitsSLONG::TransferIn(context, parser, value);
+    first[index] = (T)value;
 }
+template void CPersistContext_TransferableVector<long>::TransferIn(CPersistContext&, CStringParser&, long);

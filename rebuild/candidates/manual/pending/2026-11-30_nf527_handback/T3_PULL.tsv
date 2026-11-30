@@ -1,0 +1,2 @@
+batch	t3_line	tag	address_col2	action	note
+S3	3549	nf432	-	pull_restore	column 4 (notes) of the nf432 family line names 0x0043B570 (CDrawNPCName swapped slots, CTOR without VSLOTS); S3 only adds FABLE_RETAIL_SINGLETON_INLINE_DTOR and does not answer it: pull before landing S3, restore unchanged after (R505-1). Not in columns 2 / 3: no lander hold.

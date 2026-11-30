@@ -1,0 +1,16 @@
+address	symbol	target	class	target_self
+005663c0	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	0040f7e0	SELF	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+0040f870	??1CCharString@@QAE@XZ	0099eae0	SELF	??1CCharString@@QAE@XZ
+0040f870	??YCCharString@@QAEABV0@ABV0@@Z	0099f0a0	SELF	??YCCharString@@QAEABV0@ABV0@@Z
+0040f870	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	SELF	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z
+0044b800	??1CCharString@@QAE@XZ	0099eae0	SELF	??1CCharString@@QAE@XZ
+0044b800	??YCCharString@@QAEABV0@ABV0@@Z	0099f0a0	SELF	??YCCharString@@QAEABV0@ABV0@@Z
+0044b800	?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z	0099f930	SELF	?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z
+004aa340	?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z	009e2560	DEBT	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+0077fdc0	?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z	009e2560	DEBT	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+0057f6e9	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	009e2590	SELF	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z
+005e8cc0	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	009e2590	SELF	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z
+005663f0	??1CCharString@@QAE@XZ	0099eae0	SELF	??1CCharString@@QAE@XZ
+005663f0	??YCCharString@@QAEABV0@ABV0@@Z	0099f0a0	SELF	??YCCharString@@QAEABV0@ABV0@@Z
+005663f0	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	SELF	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z
+0040fba0	?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	DEBT	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z

@@ -1,0 +1,9 @@
+0040fba0 CPersistContext_TransferableVector<ETutorialCategory>::TransferOut RELOCATION_MATCH
+FAIL 0040fba0 self   agree_unverified ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z
+FAIL 009e2560 +1e    split_fixable    ?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z   [landed: ?AppendIntegerText_009e2560@@YIXPAVCPersistContext@@AAVCCharString@@ABH@Z,?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z,?Transf]
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistTraits: #include "engine/CPersistTraits.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext_TransferableVector: #include "engine/CPersistContext_TransferableVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistTraits: #include "engine/CPersistTraits.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistContext_TransferableVector: #include "engine/CPersistContext_TransferableVector.h"
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

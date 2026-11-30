@@ -1,0 +1,23 @@
+0x004B6AA0 leaf raw-equal under the row's own map (leafraw515's rename map is global: both S2 rows rename ??_7CTBaseSingletonNoDefaultAlloc@@6B@ to different template spellings, the later line wins, so the tool reads DIFF here and RAW_EQUAL for 0x009A6B70).
+data_eq=True ch_eq=True (leafraw515). Leaf section relocations (llvm-objdump -r of the section defining the leaf), HEAD then new:
+-- h
+RELOCATION RECORDS FOR [.text]: | 00000004 IMAGE_REL_I386_DIR32 ??_7CTBaseSingletonNoDefaultAlloc@@6B@
+RELOCATION RECORDS FOR [.rdata]: | 00000000 IMAGE_REL_I386_DIR32 ??_ECTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z
+RELOCATION RECORDS FOR [.debug$F]: | 00000000 IMAGE_REL_I386_DIR32NB ??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ
+RELOCATION RECORDS FOR [.text]: | 0000000a IMAGE_REL_I386_DIR32 ??_7CTBaseSingletonNoDefaultAlloc@@6B@
+RELOCATION RECORDS FOR [.text]: | 00000012 IMAGE_REL_I386_REL32 ??3@YAXPAX@Z
+RELOCATION RECORDS FOR [.debug$F]: | 00000000 IMAGE_REL_I386_DIR32NB ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z
+RELOCATION RECORDS FOR [.text]: | 00000003 IMAGE_REL_I386_REL32 ??2@YAPAXI@Z
+RELOCATION RECORDS FOR [.text]: | 00000010 IMAGE_REL_I386_DIR32 ??_7CTBaseSingletonNoDefaultAlloc@@6B@
+RELOCATION RECORDS FOR [.debug$F]: | 00000000 IMAGE_REL_I386_DIR32NB ?MakeOne@@YAPAXXZ
+-- n
+RELOCATION RECORDS FOR [.text]: | 00000004 IMAGE_REL_I386_DIR32 ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@
+RELOCATION RECORDS FOR [.rdata]: | 00000000 IMAGE_REL_I386_DIR32 ??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+RELOCATION RECORDS FOR [.debug$F]: | 00000000 IMAGE_REL_I386_DIR32NB ??0?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@QAE@XZ
+RELOCATION RECORDS FOR [.text]: | 00000003 IMAGE_REL_I386_REL32 ??2@YAPAXI@Z
+RELOCATION RECORDS FOR [.text]: | 00000010 IMAGE_REL_I386_DIR32 ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@
+RELOCATION RECORDS FOR [.debug$F]: | 00000000 IMAGE_REL_I386_DIR32NB ?MakeOne@@YAPAXXZ
+RELOCATION RECORDS FOR [.text]: | 0000000a IMAGE_REL_I386_DIR32 ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@
+RELOCATION RECORDS FOR [.text]: | 00000012 IMAGE_REL_I386_REL32 ??3@YAXPAX@Z
+RELOCATION RECORDS FOR [.debug$F]: | 00000000 IMAGE_REL_I386_DIR32NB ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+The leaf (??_G) section's list: HEAD {DIR32 ??_7CTBaseSingletonNoDefaultAlloc@@6B@, REL32 ??3@YAXPAX@Z}; new {DIR32 ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@, REL32 ??3@YAXPAX@Z}: equal under ??_7CTBase.. -> ??_7<CQuestManager> (renames.tsv line 2) -> RAW_EQUAL.

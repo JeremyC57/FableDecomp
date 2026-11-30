@@ -1,0 +1,35 @@
+
+*** Dumping AST Record Layout
+         0 | struct CTransferableLong_009e2560
+         0 |   (CTransferableLong_009e2560 vftable pointer)
+         4 |   long * m_pValue
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x55a3e0dd73a8 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/004aa340.cpp:15:1, line:19:1> line:15:8 struct CTransferableLong_009e2560 definition
+|-DefinitionData polymorphic
+| |-DefaultConstructor exists non_trivial needs_implicit
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x55a3e0dd74c8 <col:1, col:8> col:8 implicit struct CTransferableLong_009e2560
+|-CXXMethodDecl 0x55a3e0dd75e0 <line:16:5, col:22> col:18 v00 'void () __attribute__((thiscall))' virtual
+|-FieldDecl 0x55a3e0dd76a0 <line:17:5, col:11> col:11 referenced m_pValue 'long *'
+|-CXXMethodDecl 0x55a3e0dd78a0 <line:18:5, col:65> col:18 TransferOut 'void (CPersistContext *, long) __attribute__((thiscall))' virtual
+| |-ParmVarDecl 0x55a3e0dd7708 <col:30, col:47> col:47 context 'CPersistContext *'
+| `-ParmVarDecl 0x55a3e0dd7788 <col:56, col:61> col:61 name 'long'
+|-CXXMethodDecl 0x55a3e0dd7a50 <line:15:8> col:8 implicit operator= 'CTransferableLong_009e2560 &(const CTransferableLong_009e2560 &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55a3e0dd7a50
+| `-ParmVarDecl 0x55a3e0dd7b80 <col:8> col:8 'const CTransferableLong_009e2560 &'
+|-CXXMethodDecl 0x55a3e0dd7c50 <col:8> col:8 implicit operator= 'CTransferableLong_009e2560 &(CTransferableLong_009e2560 &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55a3e0dd7c50
+| `-ParmVarDecl 0x55a3e0dd7d80 <col:8> col:8 'CTransferableLong_009e2560 &&'
+`-CXXDestructorDecl 0x55a3e0dd7e18 <col:8> col:8 implicit ~CTransferableLong_009e2560 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x55a3e0dd7e18
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CTransferableLong_009e2560 = type { ptr, ptr }
+  NonVirtualBaseLLVMType:%struct.CTransferableLong_009e2560 = type { ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

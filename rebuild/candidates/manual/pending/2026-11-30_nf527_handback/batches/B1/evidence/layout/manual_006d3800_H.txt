@@ -1,0 +1,61 @@
+
+*** Dumping AST Record Layout
+         0 | struct SElement
+         0 |   unsigned char[8] _body
+           | [sizeof=8, align=1,
+           |  nvsize=8, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct CPersistContext_TransferableVector
+         0 |   unsigned char[4] _pad
+         4 |   CRange * m_pRange
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct CRange
+         0 |   SElement * m_first
+         4 |   SElement * m_last
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x5578a2dc7fd0 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/006d3800.cpp:12:1, line:15:1> line:12:8 referenced struct CRange definition
+|-DefinitionData pass_in_registers aggregate standard_layout trivially_copyable pod trivial literal
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-CXXRecordDecl 0x5578a2dc80e8 <col:1, col:8> col:8 implicit struct CRange
+|-FieldDecl 0x5578a2dc8228 <line:13:5, col:15> col:15 referenced m_first 'SElement *'
+`-FieldDecl 0x5578a2dc8290 <line:14:5, col:15> col:15 referenced m_last 'SElement *'
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CRange = type { ptr, ptr }
+  NonVirtualBaseLLVMType:%struct.CRange = type { ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x5578a2dc82f8 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/006d3800.cpp:17:1, line:21:1> line:17:8 struct CPersistContext_TransferableVector definition
+|-DefinitionData pass_in_registers aggregate standard_layout trivially_copyable pod trivial literal
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-CXXRecordDecl 0x5578a2dc8418 <col:1, col:8> col:8 implicit struct CPersistContext_TransferableVector
+|-FieldDecl 0x5578a2dc8558 <line:18:5, col:27> col:19 _pad 'unsigned char[4]'
+|-FieldDecl 0x5578a2dc8658 <line:19:5, col:13> col:13 referenced m_pRange 'CRange *'
+`-CXXMethodDecl 0x5578a2dc8738 <line:20:5, col:18> col:10 vfunc_0 'long () __attribute__((thiscall))'
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CPersistContext_TransferableVector = type { [4 x i8], ptr }
+  NonVirtualBaseLLVMType:%struct.CPersistContext_TransferableVector = type { [4 x i8], ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

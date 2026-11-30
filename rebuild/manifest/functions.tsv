@@ -322,7 +322,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0040f9b0	Size	CPersistContext_TransferableVector<CActionInputControl>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0040f9d0	TransferOut	CPersistContext_TransferableVector<CActionInputControl>	__thiscall	void	4	CPersistContext_TransferableVector<long> *,CPersistContext *,CCharString *,long	1	yes	accepted									
 0040fa20	TransferOut	CPersistTraits<CActionInputControl>	__thiscall	void	4	CPersistTraits<CActionInputControl> *,CPersistContext *,CCharString *,CActionInputControl *	1	yes	accepted									
-0040fb60	vfunc_0	CPersistContext_TransferableVector<ETutorialCategory>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0040fb60	Size	CPersistContext_TransferableVector<ETutorialCategory>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0040fb70	TransferIn	CPersistContext_TransferableVector<ETutorialCategory>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0040fba0	TransferOut	CPersistContext_TransferableVector<ETutorialCategory>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0040fbd0	CIVCountedPointer_Release_0040fbd0	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\40\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3DPrimitive_CTriangleList_0040fbd0.cpp
@@ -10193,8 +10193,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00566320	vfunc_0	CPersistContext_TransferableVector<int>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00566330	TransferIn	CPersistContext_TransferableVector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00566360	TransferOut	CPersistContext_TransferableVector<int>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-005663b0	vfunc_0	CPersistContext_TransferableVector<float>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-005663c0	TransferIn	CPersistContext_TransferableVector	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+005663b0	Size	CPersistContext_TransferableVector<float>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+005663c0	TransferIn	CPersistContext_TransferableVector<float>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005663f0	TransferOut	CPersistContext_TransferableVector<float>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00566430	__uninitialized_copy	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 005664b0	fill	std	__fastcall	void	3	pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *,pair<class_CCharString,class_NQuestManager::CRuntimeQuestPersistence::CPersistInfo> *	1	yes	accepted									
@@ -10753,10 +10753,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0057f683	UninitFillN_CElement16_0057f092_0057f683	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 0057f6a9	RBTree_GetMaxNode_2	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\57\global_RBTreeGetMaxNode2_0057f6a9.cpp
 0057f6ba	RBTree_GetMaxNode_3	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\57\global_RBTreeGetMaxNode3_0057f6ba.cpp
-0057f6dd	vfunc_0	CPersistContext_TransferableVector<long>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0057f6e9	TransferIn	CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>	__thiscall	void	4	CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory> *,CPersistContext *,CStringParser *,long	1	yes	accepted									
+0057f6dd	Size	CPersistContext_TransferableVector<long>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0057f6e9	TransferIn	CPersistContext_TransferableVector<long>	__thiscall	void	4	CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory> *,CPersistContext *,CStringParser *,long	1	yes	accepted									
 0057f70f	TransferOut	CPersistContext_TransferableVector<long>	__thiscall	void	4	CPersistContext_TransferableVector<ECreatureGeneratorGenerateType> *,CPersistContext *,CCharString *,long	1	yes	accepted									
-0057f745	vfunc_0	CPersistContext_TransferableVector	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0057f745	Size	CPersistContext_TransferableVector<CHeroMarriageInfo>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0057f754	TransferOut	CPersistContext_TransferableVector<CHeroMarriageInfo>	__thiscall	void	4	CPersistContext_TransferableVector<long> *,CPersistContext *,CCharString *,long	1	yes	accepted									
 0057f78f	TransferOut	CPersistTraits<CHeroMarriageInfo>	unknown	undefined	0		0	yes	accepted									
 0057f846	CIVCountedPointer_Attach_0057f846	_global	__thiscall	bool	2	CEngineInternalPrimitiveMeshBase *,CIVCountedPointer<CEngineMeshEffect> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\57\CEngineInternalPrimitiveMeshBase_GetMeshEffect_0057f846.cpp
@@ -11886,7 +11886,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c08c0	find_if	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\std_Umove_005c08c0.cpp
 005c08d3	find_if	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\std_Umove_005c08d3.cpp
 005c08e6	CItem	NInventory::CItem	__thiscall	CEnginePrimitive2DText *	2	CEnginePrimitive2DText *,CEnginePrimitive2DText *	1	yes	accepted									
-005c0923	vfunc_0	CPersistContext_TransferableVector	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+005c0923	Size	CPersistContext_TransferableVector<NInventory::CItem>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005c0932	_Vector_base	std::_Vector_base<NInventory::CItem, std::allocator<NInventory::CItem> >	unknown	undefined	0		0	yes	accepted									
 005c0965	__find_if	std	unknown	undefined	0		0	yes	accepted									
 005c09f6	CIVCountedPointer_Attach_005c09f6	_global	__thiscall	bool	2	CEngineInternalPrimitiveMeshBase *,CIVCountedPointer<CEngineMeshEffect> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CEngineInternalPrimitiveMeshBase_GetMeshEffect_005c09f6.cpp
@@ -12512,8 +12512,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005e8ad0	CIVCountedPointer_Attach_005e8ad0	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5e\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005e8ad0.cpp
 005e8c00	_M_erase	std::_Rb_tree<long, std::pair<long const, unsigned long>, std::_Select1st<std::pair<long const, unsigned long>>, std::less<long>, std::allocator<std::pair<long const, unsigned long>>>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
 005e8c40	operator--	std::_Rb_tree_iterator<std::pair<long const, unsigned long>, std::_Nonconst_traits<std::pair<long const, unsigned long>>>	unknown	undefined	0		0	yes	accepted									
-005e8cb0	vfunc_0	CPersistContext_TransferableVector<unsigned_long>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-005e8cc0	TransferIn	CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+005e8cb0	Size	CPersistContext_TransferableVector<unsigned long>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+005e8cc0	TransferIn	CPersistContext_TransferableVector<unsigned long>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005e8cf0	TransferOut	CPersistContext_TransferableVector<unsigned long>	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005e8dd0	Remove_005e8dd0	_unattributed	unknown	undefined	0		0	yes	accepted									
 005e8e10	RbTree_Clear_005e8e10	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5e\CTCCarryable_OnKill_005e8e10.cpp
@@ -17153,7 +17153,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006d3710	CIVCountedPointer_Release_006d3710	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_006d3710.cpp
 006d3770	__uninitialized_copy<std::pair<CCharString,long>*,std::pair<CCharString,long>*>	std	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 006d37b0	UninitFillN_SPairCSecond_0099ec30Long_006d37b0	_global	__thiscall	__uint64 *	4	vector<unsigned___int64,std::allocator<unsigned___int64>_> *,__uint64 *,uint,__uint64 *	1	yes	accepted									
-006d3800	vfunc_0	CPersistContext_TransferableVector	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+006d3800	Size	CPersistContext_TransferableVector<std::pair<CCharString,long> >	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006d3810	TransferOut	CPersistContext_TransferableVector	__thiscall	void	4	CPersistContext_TransferableVector<CCharString> *,CPersistContext *,CCharString *,long	1	yes	accepted									
 006d3880	TransferOut	CPersistTraits<std::pair<CCharString,long> >	__thiscall	void	4	CPersistTraits<std::pair<CCharString,long>_> *,CPersistContext *,CCharString *,pair<CCharString,long> *	1	yes	accepted									
 006d3a30	GFSerialiseVectorBinaryOut	_global	__fastcall	void	2	CDataOutputStream *,vector<std::pair<CCharString,long>,std::allocator<std::pair<CCharString,long>_>_> *	1	yes	accepted									

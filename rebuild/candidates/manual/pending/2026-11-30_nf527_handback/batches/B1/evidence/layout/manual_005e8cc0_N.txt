@@ -1,0 +1,679 @@
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext
+         0 |   const CDefinitionManager * PDefinitionManager
+         4 |   const CSymbolMap * PSymbolMap
+         8 |   CStringParser * PParser
+        12 |   void (*)(const CCharString &) __attribute__((fastcall)) ErrorCallback
+        16 |   CCharString * PStringToClean
+        20 |   _Bool UseDefaults
+        21 |   _Bool UseCRCCheck
+        22 |   _Bool SingleTransfer
+        23 |   _Bool Finished
+        24 |   EMode Mode
+        28 |   _Bool Binary
+        32 |   CCharString * PStringToSaveTo
+        36 |   CMemoryDataInputStream * PLoadStream
+        40 |   CDataOutputStream * PSaveStream
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CBaseClass
+         0 |   (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CBaseClassNonCopyable
+         0 |   class CBaseClass (primary base)
+         0 |     (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CWideStringData
+         0 |   wchar_t * text
+         4 |   fable_u32 unknown04
+         8 |   fable_u32 unknown08
+        12 |   fable_i32 owners
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CCharStringData
+         0 |   char * text
+         4 |   fable_u32 unknown04
+         8 |   fable_u32 unknown08
+        12 |   fable_u8 flags0C
+        13 |   fable_i32 owners
+           | [sizeof=17, align=1,
+           |  nvsize=17, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class CWideString
+         0 |   CWideStringData * storage_
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CCharString
+         0 |   CCharStringData * storage_
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDataStream
+         0 |   class CBaseClassNonCopyable (primary base)
+         0 |     class CBaseClass (primary base)
+         0 |       (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDataOutputStream
+         0 |   class CDataStream (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |   class CCharString NewLine
+         4 |     CCharStringData * storage_
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class C2DCoordI
+         0 |   long X
+         4 |   long Y
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class C3DVector
+         0 |   float X
+         4 |   float Y
+         8 |   float Z
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class exception
+         0 |   (exception vftable pointer)
+         4 |   __exString _m_what
+         8 |   int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_exception
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_alloc
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct _iobuf
+         0 |   char * _ptr
+         4 |   int _cnt
+         8 |   char * _base
+        12 |   int _flag
+        16 |   int _file
+        20 |   int _charbuf
+        24 |   int _bufsiz
+        28 |   char * _tmpfname
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct std::input_iterator_tag (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::forward_iterator_tag (empty)
+         0 |   struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::bidirectional_iterator_tag (empty)
+         0 |   struct std::forward_iterator_tag (base) (empty)
+         0 |     struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<unsigned long> (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<unsigned long *, unsigned long, class std::allocator<unsigned long> >
+         0 |   class std::allocator<unsigned long> (base) (empty)
+         0 |   unsigned long * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_Vector_base<unsigned long, class std::allocator<unsigned long> >
+         0 |   unsigned long * _M_start
+         4 |   unsigned long * _M_finish
+         8 |   class std::_STLP_alloc_proxy<unsigned long *, unsigned long, class std::allocator<unsigned long> > _M_end_of_storage
+         8 |     class std::allocator<unsigned long> (base) (empty)
+         8 |     unsigned long * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::vector<unsigned long>
+         0 |   class std::_Vector_base<unsigned long, class std::allocator<unsigned long> > (base)
+         0 |     unsigned long * _M_start
+         4 |     unsigned long * _M_finish
+         8 |     class std::_STLP_alloc_proxy<unsigned long *, unsigned long, class std::allocator<unsigned long> > _M_end_of_storage
+         8 |       class std::allocator<unsigned long> (base) (empty)
+         8 |       unsigned long * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVectorGenericType
+         0 |   (CPersistContext_TransferableVectorGenericType vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVector<unsigned long>
+         0 |   class CPersistContext_TransferableVectorGenericType (primary base)
+         0 |     (CPersistContext_TransferableVectorGenericType vftable pointer)
+         4 |   std::vector<unsigned long, std::allocator<unsigned long> > * TransVector
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x5577ccfa3840 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:688:1, line:725:1> line:688:27 class allocator definition implicit_instantiation
+|-DefinitionData empty standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided defaulted_is_constexpr
+| |-CopyConstructor non_trivial user_declared has_const_param implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-TemplateArgument type 'unsigned long'
+| `-BuiltinType 0x5577cce08d20 'unsigned long'
+|-CXXRecordDecl 0x5577ccfacae8 <col:21, col:27> col:27 implicit class allocator
+|-AccessSpecDecl 0x5577ccfacb78 <line:689:1, col:7> col:1 public
+|-CXXConstructorDecl 0x5577ccfacc08 <line:690:5, col:15> col:5 allocator 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf6f878
+|-CXXConstructorDecl 0x5577ccface30 <line:691:5, col:31> col:5 allocator 'void (const allocator<unsigned long> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf6fae0
+| `-ParmVarDecl 0x5577ccfacd48 <col:15, col:30> col:31 'const allocator<unsigned long> &'
+|-FunctionTemplateDecl 0x5577ccfad2a0 <line:692:5, col:58> col:26 allocator
+| |-TemplateTypeParmDecl 0x5577ccfacf08 <col:14, col:20> col:20 class depth 0 index 0 _Tp1
+| |-CXXConstructorDecl 0x5577ccfad1f0 <col:26, col:58> col:26 allocator 'void (const allocator<_Tp1> &) __attribute__((thiscall))' implicit-inline
+| | `-ParmVarDecl 0x5577ccfad0c8 <col:36, col:57> col:58 'const allocator<_Tp1> &'
+| `-CXXConstructorDecl 0x5577ccfae160 <col:26, col:58> col:26 allocator 'void (const allocator<unsigned long> &) __attribute__((thiscall))' implicit_instantiation implicit-inline
+|   |-TemplateArgument type 'unsigned long'
+|   | `-BuiltinType 0x5577cce08d20 'unsigned long'
+|   `-ParmVarDecl 0x5577ccfae098 <col:36, col:57> col:58 'const allocator<unsigned long> &'
+|-CXXDestructorDecl 0x5577ccfad3b0 <line:693:5, col:16> col:5 ~allocator 'void () __attribute__((thiscall))' implicit_instantiation noexcept-unevaluated 0x5577ccfad3b0 implicit-inline instantiated_from 0x5577ccf70078
+|-CXXMethodDecl 0x5577ccfad6a0 <line:710:5, col:42> col:10 allocate 'unsigned long *(size_t, const void *) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf70370
+| |-ParmVarDecl 0x5577ccfad520 <col:19, col:26> col:26 n 'size_t':'unsigned int'
+| `-ParmVarDecl 0x5577ccfad588 <col:28, col:41> col:40 'const void *'
+|-CXXMethodDecl 0x5577ccfad900 <line:717:5, col:34> col:10 deallocate 'void (unsigned long *, size_t) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf70630
+| |-ParmVarDecl 0x5577ccfad778 <col:21, col:26> col:26 p 'unsigned long *'
+| `-ParmVarDecl 0x5577ccfad7e0 <col:28> col:34 'size_t':'unsigned int'
+`-CXXMethodDecl 0x5577ccfb1980 <line:688:27> col:27 implicit operator= 'allocator<unsigned long> &(const allocator<unsigned long> &) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x5577ccfb1980
+  `-ParmVarDecl 0x5577ccfb1ab0 <col:27> col:27 'const allocator<unsigned long> &'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::allocator" = type { i8 }
+  NonVirtualBaseLLVMType:%"class.std::allocator.base" = type {}
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x5577ccfac070 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:761:1, line:771:1> line:762:7 class _STLP_alloc_proxy definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_overload_resolution implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_overload_resolution
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_overload_resolution
+| `-Destructor simple non_trivial needs_overload_resolution
+|-public 'std::allocator<unsigned long>'
+|-TemplateArgument type 'unsigned long *'
+| `-PointerType 0x5577ccfab300 'unsigned long *'
+|   `-BuiltinType 0x5577cce08d20 'unsigned long'
+|-TemplateArgument type 'unsigned long'
+| `-BuiltinType 0x5577cce08d20 'unsigned long'
+|-TemplateArgument type 'std::allocator<unsigned long>'
+| `-RecordType 0x5577ccfa3920 'std::allocator<unsigned long>'
+|   `-ClassTemplateSpecialization 0x5577ccfa3840 'allocator'
+|-CXXRecordDecl 0x5577ccfad9f8 <col:1, col:7> col:7 implicit class _STLP_alloc_proxy
+|-AccessSpecDecl 0x5577ccfada88 <line:763:1, col:7> col:1 public
+|-FieldDecl 0x5577ccfadaf0 <line:764:5, col:12> col:12 _M_data 'unsigned long *'
+|-CXXConstructorDecl 0x5577ccfadd78 <line:765:5, col:60> col:5 _STLP_alloc_proxy 'void (const std::allocator<unsigned long> &, unsigned long *) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf74000
+| |-ParmVarDecl 0x5577ccfadbb0 <col:23, col:49> col:49 a 'const std::allocator<unsigned long> &'
+| `-ParmVarDecl 0x5577ccfadc28 <col:52, col:59> col:59 p 'unsigned long *'
+|-CXXConstructorDecl 0x5577ccfae270 <line:762:7> col:7 implicit _STLP_alloc_proxy 'void (const _STLP_alloc_proxy<unsigned long *, unsigned long, allocator<unsigned long>> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5577ccfae270
+| `-ParmVarDecl 0x5577ccfae3a0 <col:7> col:7 'const _STLP_alloc_proxy<unsigned long *, unsigned long, allocator<unsigned long>> &'
+|-CXXConstructorDecl 0x5577ccfae4e8 <col:7> col:7 implicit _STLP_alloc_proxy 'void (_STLP_alloc_proxy<unsigned long *, unsigned long, allocator<unsigned long>> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5577ccfae4e8
+| `-ParmVarDecl 0x5577ccfae620 <col:7> col:7 '_STLP_alloc_proxy<unsigned long *, unsigned long, allocator<unsigned long>> &&'
+|-CXXMethodDecl 0x5577ccfae700 <col:7> col:7 implicit operator= '_STLP_alloc_proxy<unsigned long *, unsigned long, allocator<unsigned long>> &(_STLP_alloc_proxy<unsigned long *, unsigned long, allocator<unsigned long>> &&) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x5577ccfae700
+| `-ParmVarDecl 0x5577ccfae830 <col:7> col:7 '_STLP_alloc_proxy<unsigned long *, unsigned long, allocator<unsigned long>> &&'
+`-CXXDestructorDecl 0x5577ccfb1b38 <col:7> col:7 implicit ~_STLP_alloc_proxy 'void () __attribute__((thiscall))' inline default noexcept-unevaluated 0x5577ccfb1b38
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::_STLP_alloc_proxy" = type { ptr }
+  NonVirtualBaseLLVMType:%"class.std::_STLP_alloc_proxy" = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x5577ccfab560 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:780:1, line:811:1> line:780:41 class _Vector_base definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-TemplateArgument type 'unsigned long'
+| `-BuiltinType 0x5577cce08d20 'unsigned long'
+|-TemplateArgument type 'std::allocator<unsigned long>'
+| `-RecordType 0x5577ccfa3920 'std::allocator<unsigned long>'
+|   `-ClassTemplateSpecialization 0x5577ccfa3840 'allocator'
+|-CXXRecordDecl 0x5577ccfab7a0 <col:35, col:41> col:41 implicit class _Vector_base
+|-AccessSpecDecl 0x5577ccfab830 <line:781:1, col:7> col:1 public
+|-CXXConstructorDecl 0x5577ccfaba78 <line:782:5, col:33> col:5 _Vector_base 'void (const std::allocator<unsigned long> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf74780
+| `-ParmVarDecl 0x5577ccfab930 <col:18, col:32> col:32 a 'const std::allocator<unsigned long> &'
+|-CXXConstructorDecl 0x5577ccfabcf0 <line:784:5, col:42> col:5 _Vector_base 'void (size_t, const std::allocator<unsigned long> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf74a40
+| |-ParmVarDecl 0x5577ccfabb40 <col:18, col:25> col:25 n 'size_t':'unsigned int'
+| `-ParmVarDecl 0x5577ccfabbb8 <col:27, col:41> col:41 a 'const std::allocator<unsigned long> &'
+|-CXXDestructorDecl 0x5577ccfabdf8 <line:802:5, col:19> col:5 ~_Vector_base 'void () __attribute__((thiscall))' implicit_instantiation noexcept-unevaluated 0x5577ccfabdf8 implicit-inline instantiated_from 0x5577ccf74b88
+|-AccessSpecDecl 0x5577ccfabef8 <line:807:1, col:10> col:1 protected
+|-FieldDecl 0x5577ccfabf90 <line:808:5, col:10> col:10 _M_start 'unsigned long *'
+|-FieldDecl 0x5577ccfabff0 <line:809:5, col:10> col:10 _M_finish 'unsigned long *'
+`-FieldDecl 0x5577ccfb1c28 <line:810:5, col:40> col:40 _M_end_of_storage '_STLP_alloc_proxy<unsigned long *, unsigned long, allocator<unsigned long>>':'std::_STLP_alloc_proxy<unsigned long *, unsigned long, std::allocator<unsigned long>>'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::_Vector_base" = type { ptr, ptr, %"class.std::_STLP_alloc_proxy" }
+  NonVirtualBaseLLVMType:%"class.std::_Vector_base" = type { ptr, ptr, %"class.std::_STLP_alloc_proxy" }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x5577ccfa39f0 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:837:1, line:1350:1> line:838:7 class vector definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided
+| |-CopyConstructor non_trivial user_declared has_const_param needs_overload_resolution implicit_has_const_param
+| |-MoveConstructor needs_overload_resolution
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment needs_overload_resolution
+| `-Destructor non_trivial user_declared needs_overload_resolution
+|-public '_Vector_base<unsigned long, allocator<unsigned long>>':'std::_Vector_base<unsigned long, std::allocator<unsigned long>>'
+|-TemplateArgument type 'unsigned long'
+| `-BuiltinType 0x5577cce08d20 'unsigned long'
+|-TemplateArgument type 'std::allocator<unsigned long>'
+| `-RecordType 0x5577ccfa3920 'std::allocator<unsigned long>'
+|   `-ClassTemplateSpecialization 0x5577ccfa3840 'allocator'
+|-OwnerAttr 0x5577ccfab418 <<invalid sloc>> Inherited Implicit
+|-CXXRecordDecl 0x5577ccfb1ca8 <col:1, col:7> col:7 implicit class vector
+|-AccessSpecDecl 0x5577ccfb1d38 <line:839:1, col:7> col:1 public
+|-TypedefDecl 0x5577ccfb1da0 <line:840:5, col:18> col:18 referenced iterator 'unsigned long *'
+| `-PointerType 0x5577ccfb1d60 'unsigned long *'
+|   `-SubstTemplateTypeParmType 0x5577ccfab4e0 'unsigned long' sugar class depth 0 index 0 _Tp
+|     |-ClassTemplateSpecialization 0x5577ccfa39f0 'vector'
+|     `-BuiltinType 0x5577cce08d20 'unsigned long'
+|-TypedefDecl 0x5577ccfb1e70 <line:841:5, col:24> col:24 referenced const_iterator 'const unsigned long *'
+| `-PointerType 0x5577ccfb1e30 'const unsigned long *'
+|   `-QualType 0x5577ccfab4e1 'const unsigned long' const
+|     `-SubstTemplateTypeParmType 0x5577ccfab4e0 'unsigned long' sugar class depth 0 index 0 _Tp
+|       |-ClassTemplateSpecialization 0x5577ccfa39f0 'vector'
+|       `-BuiltinType 0x5577cce08d20 'unsigned long'
+|-TypedefDecl 0x5577ccfb1ed8 <line:842:5, col:17> col:17 value_type 'unsigned long'
+| `-SubstTemplateTypeParmType 0x5577ccfab4e0 'unsigned long' sugar class depth 0 index 0 _Tp
+|   |-ClassTemplateSpecialization 0x5577ccfa39f0 'vector'
+|   `-BuiltinType 0x5577cce08d20 'unsigned long'
+|-TypedefDecl 0x5577ccfb1f30 <line:848:5, col:20> col:20 referenced size_type 'size_t':'unsigned int'
+| `-ElaboratedType 0x5577ccf756a0 'size_t' sugar
+|   `-UsingType 0x5577ccf75670 'size_t' sugar
+|     |-UsingShadow 0x5577ccee7918 'size_t'
+|     `-TypedefType 0x5577ccefa300 'size_t' sugar
+|       |-Typedef 0x5577cce8fb50 'size_t'
+|       `-BuiltinType 0x5577cce08d00 'unsigned int'
+|-TypedefDecl 0x5577ccfb20b0 <line:849:5, col:74> col:74 _IsPODType 'typename __type_traits<unsigned long>::has_trivial_assignment_operator':'std::__true_type'
+| `-ElaboratedType 0x5577ccfb2060 'typename __type_traits<unsigned long>::has_trivial_assignment_operator' sugar
+|   `-TypedefType 0x5577ccfb2030 'std::__type_traits<unsigned long>::has_trivial_assignment_operator' sugar
+|     |-Typedef 0x5577ccf58f20 'has_trivial_assignment_operator'
+|     `-ElaboratedType 0x5577ccf53ab0 '__true_type' sugar
+|       `-RecordType 0x5577ccf4ef50 'std::__true_type'
+|         `-CXXRecord 0x5577ccf4eeb8 '__true_type'
+|-CXXConstructorDecl 0x5577ccfb2258 <line:882:5, col:45> col:14 vector 'void (const std::allocator<unsigned long> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf75a50
+| `-ParmVarDecl 0x5577ccfb2150 <col:21, col:44> col:35 a 'const std::allocator<unsigned long> &'
+|-CXXConstructorDecl 0x5577ccfb25d0 <line:895:5, col:65> col:5 vector 'void (size_type, const unsigned long &, const std::allocator<unsigned long> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf778a0
+| |-ParmVarDecl 0x5577ccfb2320 <col:12, col:22> col:22 n 'size_type':'unsigned int'
+| |-ParmVarDecl 0x5577ccfb2400 <col:24, col:35> col:35 value 'const unsigned long &'
+| `-ParmVarDecl 0x5577ccfb2478 <col:41, col:64> col:55 a 'const std::allocator<unsigned long> &'
+|-CXXConstructorDecl 0x5577ccfb2768 <line:927:5, col:32> col:14 vector 'void (size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf77a90
+| `-ParmVarDecl 0x5577ccfb26b8 <col:21, col:31> col:31 n 'size_type':'unsigned int'
+|-CXXConstructorDecl 0x5577ccfb2a10 <line:950:5, col:27> col:5 vector 'void (const vector<unsigned long> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf77d10
+| `-ParmVarDecl 0x5577ccfb28e8 <col:12, col:26> col:26 x 'const vector<unsigned long> &'
+|-CXXDestructorDecl 0x5577ccfb2b10 <line:979:5, col:13> col:5 ~vector 'void () __attribute__((thiscall))' implicit_instantiation noexcept-unevaluated 0x5577ccfb2b10 implicit-inline instantiated_from 0x5577ccf77e20
+|-CXXMethodDecl 0x5577ccfb2ca0 <line:1001:5, col:28> col:12 get_allocator 'std::allocator<unsigned long> () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x5577ccf77f90
+|-CXXMethodDecl 0x5577ccfb2e40 <line:1010:5, col:20> col:14 used begin 'iterator () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf78120
+|-CXXMethodDecl 0x5577ccfb2fe0 <line:1011:5, col:28> col:20 begin 'const_iterator () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x5577ccf782b0
+|-CXXMethodDecl 0x5577ccfb30c8 <line:1012:5, col:18> col:14 end 'iterator () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf783c0
+|-CXXMethodDecl 0x5577ccfb31a0 <line:1013:5, col:26> col:20 end 'const_iterator () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x5577ccf78488
+|-CXXMethodDecl 0x5577ccfb3268 <line:1014:5, col:22> col:15 size 'size_type () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x5577ccf785c0
+|-CXXMethodDecl 0x5577ccfb3320 <line:1030:5, col:18> col:10 empty 'bool () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x5577ccf78688
+|-CXXMethodDecl 0x5577ccfb34c0 <line:1048:5, col:16> col:10 front 'unsigned long &() __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf787e0
+|-CXXMethodDecl 0x5577ccfb3598 <line:1050:5, col:15> col:10 back 'unsigned long &() __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf788a8
+|-CXXMethodDecl 0x5577ccfb36d0 <line:1051:5, col:23> col:16 back 'const unsigned long &() __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x5577ccf789d0
+|-CXXMethodDecl 0x5577ccfb3798 <line:1052:5, col:19> col:10 pop_back 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf78aa8
+|-CXXMethodDecl 0x5577ccf21070 <line:1085:5, col:32> col:10 operator[] 'unsigned long &(size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf78c70
+| `-ParmVarDecl 0x5577ccfb3850 <col:21, col:31> col:31 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x5577ccf21240 <line:1086:5, col:40> col:16 operator[] 'const unsigned long &(size_type) __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x5577ccf78e40
+| `-ParmVarDecl 0x5577ccf21130 <col:27, col:37> col:37 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x5577ccf21430 <line:1122:5, col:32> col:10 push_back 'void (const unsigned long &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf79020
+| `-ParmVarDecl 0x5577ccf21320 <col:20, col:31> col:31 x 'const unsigned long &'
+|-CXXMethodDecl 0x5577ccf21690 <line:1135:5, col:51> col:14 insert 'iterator (iterator, const unsigned long &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf79270
+| |-ParmVarDecl 0x5577ccf21500 <col:21, col:30> col:30 position 'iterator':'unsigned long *'
+| `-ParmVarDecl 0x5577ccf21578 <col:39, col:50> col:50 x 'const unsigned long &'
+|-CXXMethodDecl 0x5577ccf21870 <line:1166:5, col:37> col:14 erase 'iterator (iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf79440
+| `-ParmVarDecl 0x5577ccf21768 <col:20, col:29> col:29 position 'iterator':'unsigned long *'
+|-CXXMethodDecl 0x5577ccf21ad0 <line:1184:5, col:48> col:14 erase 'iterator (iterator, iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf79690
+| |-ParmVarDecl 0x5577ccf21940 <col:20, col:29> col:29 first 'iterator':'unsigned long *'
+| `-ParmVarDecl 0x5577ccf219b8 <col:35, col:44> col:44 last 'iterator':'unsigned long *'
+|-CXXMethodDecl 0x5577ccf21ba8 <line:1198:5, col:16> col:10 clear 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf79778
+|-CXXMethodDecl 0x5577ccf21df0 <line:1229:5, col:41> col:10 resize 'void (size_type, const unsigned long &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf81cc0
+| |-ParmVarDecl 0x5577ccf21c60 <col:17, col:27> col:27 n 'size_type':'unsigned int'
+| `-ParmVarDecl 0x5577ccf21cd8 <col:29, col:40> col:40 x 'const unsigned long &'
+|-CXXMethodDecl 0x5577ccf21f48 <line:1263:5, col:28> col:10 resize 'void (size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf81e18
+| `-ParmVarDecl 0x5577ccf21eb8 <col:17, col:27> col:27 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x5577ccf22240 <line:1268:5, col:67> col:10 _M_fill_insert 'void (iterator, size_type, const unsigned long &) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x5577ccf82110
+| |-ParmVarDecl 0x5577ccf22028 <col:25, col:34> col:34 position 'iterator':'unsigned long *'
+| |-ParmVarDecl 0x5577ccf22090 <col:43, col:53> col:53 n 'size_type':'unsigned int'
+| `-ParmVarDecl 0x5577ccf22108 <col:55, col:66> col:66 x 'const unsigned long &'
+|-AccessSpecDecl 0x5577ccf22310 <line:1319:1, col:10> col:1 protected
+|-CXXMethodDecl 0x5577ccf22660 <line:1321:5, col:111> col:10 _M_insert_overflow 'void (iterator, const unsigned long &, const __false_type &, size_type, bool) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x5577ccf82560
+| |-ParmVarDecl 0x5577ccf22348 <col:29, col:38> col:38 position 'iterator':'unsigned long *'
+| |-ParmVarDecl 0x5577ccf223c0 <col:47, col:58> col:58 x 'const unsigned long &'
+| |-ParmVarDecl 0x5577ccf22428 <col:60, col:78> col:79 'const __false_type &'
+| |-ParmVarDecl 0x5577ccf22490 <col:80, col:90> col:90 fillLength 'size_type':'unsigned int'
+| `-ParmVarDecl 0x5577ccf224f8 <col:101, col:106> col:106 atEnd 'bool'
+|-CXXMethodDecl 0x5577ccf22a70 <line:1322:5, col:110> col:10 _M_insert_overflow 'void (iterator, const unsigned long &, const __true_type &, size_type, bool) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x5577ccf82990
+| |-ParmVarDecl 0x5577ccf22750 <col:29, col:38> col:38 position 'iterator':'unsigned long *'
+| |-ParmVarDecl 0x5577ccf227c8 <col:47, col:58> col:58 x 'const unsigned long &'
+| |-ParmVarDecl 0x5577ccf22830 <col:60, col:77> col:78 'const __true_type &'
+| |-ParmVarDecl 0x5577ccf22898 <col:79, col:89> col:89 fillLength 'size_type':'unsigned int'
+| `-ParmVarDecl 0x5577ccf22900 <col:100, col:105> col:105 atEnd 'bool'
+|-CXXMethodDecl 0x5577ccf22b60 <line:1329:5, col:19> col:10 _M_clear 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf82a90
+`-CXXMethodDecl 0x5577ccf22e50 <line:1334:5, col:49> col:10 _M_set 'void (iterator, iterator, iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccf82d70
+  |-ParmVarDecl 0x5577ccf22c28 <col:17, col:26> col:26 s 'iterator':'unsigned long *'
+  |-ParmVarDecl 0x5577ccf22ca0 <col:28, col:37> col:37 f 'iterator':'unsigned long *'
+  `-ParmVarDecl 0x5577ccf22d18 <col:39, col:48> col:48 e 'iterator':'unsigned long *'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::vector" = type { %"class.std::_Vector_base" }
+  NonVirtualBaseLLVMType:%"class.std::vector" = type { %"class.std::_Vector_base" }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x5577ccee5a80 prev 0x5577cce74850 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVectorGenericType.h:5:1, line:11:1> line:5:7 referenced class CPersistContext_TransferableVectorGenericType definition
+|-DefinitionData polymorphic abstract literal has_constexpr_non_copy_move_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial constexpr needs_implicit defaulted_is_constexpr
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x5577ccee5b78 <col:1, col:7> col:7 implicit class CPersistContext_TransferableVectorGenericType
+|-AccessSpecDecl 0x5577ccee5c08 <line:6:1, col:7> col:1 public
+|-CXXMethodDecl 0x5577ccee5cb8 <line:7:5, col:25> col:18 Size 'long () __attribute__((thiscall))' virtual pure
+|-CXXMethodDecl 0x5577ccee5e08 <line:8:5, col:31> col:18 Resize 'void (long) __attribute__((thiscall))' virtual pure
+| `-ParmVarDecl 0x5577ccee5d78 <col:25> col:29 'long'
+|-CXXMethodDecl 0x5577ccee6110 <line:9:5, col:66> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x5577ccee5ed0 <col:30, col:45> col:46 'CPersistContext &'
+| |-ParmVarDecl 0x5577ccee5f50 <col:47, col:58> col:59 'CCharString &'
+| `-ParmVarDecl 0x5577ccee5fd0 <col:60> col:64 'long'
+|-CXXMethodDecl 0x5577ccee6420 <line:10:5, col:67> col:18 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x5577ccee61e8 <col:29, col:44> col:45 'CPersistContext &'
+| |-ParmVarDecl 0x5577ccee6268 <col:46, col:59> col:60 'CStringParser &'
+| `-ParmVarDecl 0x5577ccee62e8 <col:61> col:65 'long'
+|-CXXMethodDecl 0x5577ccee65d0 <line:5:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(const CPersistContext_TransferableVectorGenericType &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5577ccee65d0
+| `-ParmVarDecl 0x5577ccee6700 <col:7> col:7 'const CPersistContext_TransferableVectorGenericType &'
+|-CXXMethodDecl 0x5577ccee6f40 <col:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(CPersistContext_TransferableVectorGenericType &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5577ccee6f40
+| `-ParmVarDecl 0x5577ccee7070 <col:7> col:7 'CPersistContext_TransferableVectorGenericType &&'
+`-CXXDestructorDecl 0x5577ccee7108 <col:7> col:7 implicit ~CPersistContext_TransferableVectorGenericType 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x5577ccee7108
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x5577ccfa3520 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVector.h:13:1, line:22:1> line:13:25 class CPersistContext_TransferableVector definition implicit_instantiation
+|-DefinitionData polymorphic has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-public 'CPersistContext_TransferableVectorGenericType'
+|-TemplateArgument type 'unsigned long'
+| `-BuiltinType 0x5577cce08d20 'unsigned long'
+|-CXXRecordDecl 0x5577ccfa3730 <col:19, col:25> col:25 implicit class CPersistContext_TransferableVector
+|-AccessSpecDecl 0x5577ccfa37c0 <line:14:1, col:7> col:1 public
+|-CXXConstructorDecl 0x5577ccfa3d88 <line:15:5, col:80> col:5 CPersistContext_TransferableVector 'void (std::vector<unsigned long, std::allocator<unsigned long>> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5577ccfa16a0
+| `-ParmVarDecl 0x5577ccfa3c40 <col:40, col:75> col:75 value 'std::vector<unsigned long, std::allocator<unsigned long>> &'
+|-AccessSpecDecl 0x5577ccfa3e50 <line:16:1, col:8> col:1 private
+|-CXXMethodDecl 0x5577ccfa3e78 <line:17:5, col:23> col:18 Size 'long () __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x5577ccfa17a8
+| `-Overrides: [ 0x5577ccee5cb8 CPersistContext_TransferableVectorGenericType::Size 'long () __attribute__((thiscall))' ]
+|-CXXMethodDecl 0x5577ccfa3ff0 <line:18:5, col:34> col:18 Resize 'void (long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x5577ccfa1928
+| |-Overrides: [ 0x5577ccee5e08 CPersistContext_TransferableVectorGenericType::Resize 'void (long) __attribute__((thiscall))' ]
+| `-ParmVarDecl 0x5577ccfa3f60 <col:25, col:30> col:30 size 'long'
+|-CXXMethodDecl 0x5577ccfa4220 <line:19:5, col:82> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x5577ccfa1b90
+| |-Overrides: [ 0x5577ccee6110 CPersistContext_TransferableVectorGenericType::TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x5577ccfa40b0 <col:30, col:47> col:47 context 'CPersistContext &'
+| |-ParmVarDecl 0x5577ccfa4118 <col:55, col:68> col:68 out 'CCharString &'
+| `-ParmVarDecl 0x5577ccfa4180 <col:72, col:77> col:77 index 'long'
+|-CXXMethodDecl 0x5577ccfa4460 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/005e8cc0.cpp:13:1, line:19:1> line:13:45 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' explicit_instantiation_definition virtual instantiated_from 0x5577ccfa1e08
+| |-Overrides: [ 0x5577ccee6420 CPersistContext_TransferableVectorGenericType::TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x5577ccfa42f0 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVector.h:20:29, col:46> col:46 used context 'CPersistContext &'
+| |-ParmVarDecl 0x5577ccfa4358 <col:54, col:69> col:69 used parser 'CStringParser &'
+| |-ParmVarDecl 0x5577ccfa43c0 <col:76, col:81> col:81 used index 'long'
+| `-CompoundStmt 0x5577ccfbc740 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/005e8cc0.cpp:14:1, line:19:1> FPEvalMethod=2
+|   |-DeclStmt 0x5577ccfbc480 <line:15:5, col:39>
+|   | `-VarDecl 0x5577ccfab370 <col:5, col:38> col:8 used elements 'unsigned long *' cinit
+|   |   `-CXXMemberCallExpr 0x5577ccf22fd0 <col:19, col:38> 'iterator':'unsigned long *' FPEvalMethod=2
+|   |     `-MemberExpr 0x5577ccf22fa0 <col:19, col:32> '<bound member function type>' ->begin 0x5577ccfb2e40
+|   |       `-ImplicitCastExpr 0x5577ccf22f20 <col:19> 'std::vector<unsigned long, std::allocator<unsigned long>> *' <LValueToRValue> FPEvalMethod=2
+|   |         `-MemberExpr 0x5577ccfab3e8 <col:19> 'std::vector<unsigned long, std::allocator<unsigned long>> *' lvalue ->TransVector 0x5577ccfa4730
+|   |           `-CXXThisExpr 0x5577ccfab3d8 <col:19> 'CPersistContext_TransferableVector<unsigned long> *' implicit this
+|   |-DeclStmt 0x5577ccfbc500 <line:16:5, col:15>
+|   | `-VarDecl 0x5577ccfbc498 <col:5, col:10> col:10 used value 'long'
+|   |-CallExpr 0x5577ccfbc598 <line:17:5, col:59> 'void' FPEvalMethod=2
+|   | |-ImplicitCastExpr 0x5577ccfbc578 <col:5, col:26> 'void (*)(CPersistContext &, CStringParser &, long &) __attribute__((fastcall))' <FunctionToPointerDecay> FPEvalMethod=2
+|   | | `-DeclRefExpr 0x5577ccfab078 <col:5, col:26> 'void (CPersistContext &, CStringParser &, long &) __attribute__((fastcall))' lvalue CXXMethod 0x5577ccedce40 'TransferIn' 'void (CPersistContext &, CStringParser &, long &) __attribute__((fastcall))'
+|   | |   `-NestedNameSpecifier TypeSpec 'CPersistTraitsSLONG'
+|   | |-DeclRefExpr 0x5577ccfbc518 <col:37> 'CPersistContext' lvalue ParmVar 0x5577ccfa42f0 'context' 'CPersistContext &'
+|   | |-DeclRefExpr 0x5577ccfbc538 <col:46> 'CStringParser' lvalue ParmVar 0x5577ccfa4358 'parser' 'CStringParser &'
+|   | `-DeclRefExpr 0x5577ccfbc558 <col:54> 'long' lvalue Var 0x5577ccfbc498 'value' 'long'
+|   `-BinaryOperator 0x5577ccfbc718 <line:18:5, col:26> 'unsigned long' lvalue '=' FPEvalMethod=2
+|     |-ArraySubscriptExpr 0x5577ccfbc658 <col:5, col:19> 'unsigned long' lvalue
+|     | |-ImplicitCastExpr 0x5577ccfbc618 <col:5> 'unsigned long *' <LValueToRValue> FPEvalMethod=2
+|     | | `-DeclRefExpr 0x5577ccfbc5d8 <col:5> 'unsigned long *' lvalue Var 0x5577ccfab370 'elements' 'unsigned long *'
+|     | `-ImplicitCastExpr 0x5577ccfbc638 <col:14> 'long' <LValueToRValue> FPEvalMethod=2
+|     |   `-DeclRefExpr 0x5577ccfbc5f8 <col:14> 'long' lvalue ParmVar 0x5577ccfa43c0 'index' 'long'
+|     `-CStyleCastExpr 0x5577ccfbc6e8 <col:23, col:26> 'unsigned long' <NoOp> FPEvalMethod=2
+|       `-ImplicitCastExpr 0x5577ccfbc6c8 <col:26> 'unsigned long' <IntegralCast> FPEvalMethod=2 part_of_explicit_cast
+|         `-ImplicitCastExpr 0x5577ccfbc6a8 <col:26> 'long' <LValueToRValue> FPEvalMethod=2 part_of_explicit_cast
+|           `-DeclRefExpr 0x5577ccfbc688 <col:26> 'long' lvalue Var 0x5577ccfbc498 'value' 'long'
+|-FieldDecl 0x5577ccfa4730 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVector.h:21:5, col:40> col:40 referenced TransVector 'std::vector<unsigned long, std::allocator<unsigned long>> *'
+|-CXXMethodDecl 0x5577ccfa4840 <line:13:25> col:25 implicit operator= 'CPersistContext_TransferableVector<unsigned long> &(const CPersistContext_TransferableVector<unsigned long> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5577ccfa4840
+| `-ParmVarDecl 0x5577ccfa4970 <col:25> col:25 'const CPersistContext_TransferableVector<unsigned long> &'
+|-CXXMethodDecl 0x5577ccfa4a40 <col:25> col:25 implicit operator= 'CPersistContext_TransferableVector<unsigned long> &(CPersistContext_TransferableVector<unsigned long> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5577ccfa4a40
+| `-ParmVarDecl 0x5577ccfa4b70 <col:25> col:25 'CPersistContext_TransferableVector<unsigned long> &&'
+`-CXXDestructorDecl 0x5577ccfa4c08 <col:25> col:25 implicit ~CPersistContext_TransferableVector 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x5577ccfa4c08
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x5577cce74d90 </home/user/FableDecomp/rebuild/include/engine/CPersistContext.h:26:1, line:174:1> line:26:7 referenced class CPersistContext definition
+|-DefinitionData pass_in_registers standard_layout trivially_copyable has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-CXXRecordDecl 0x5577cce74ea8 <col:1, col:7> col:7 implicit referenced class CPersistContext
+|-AccessSpecDecl 0x5577cce74f38 <line:27:1, col:7> col:1 public
+|-FunctionTemplateDecl 0x5577cce753e8 <line:28:5, col:60> col:28 Transfer
+| |-TemplateTypeParmDecl 0x5577cce74f60 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5577cce75340 <col:23, col:60> col:28 Transfer 'void (const char *, T &, const T &) __attribute__((thiscall))'
+|   |-ParmVarDecl 0x5577cce75010 <col:37, col:47> col:48 'const char *'
+|   |-ParmVarDecl 0x5577cce750f0 <col:49, col:50> col:51 'T &'
+|   `-ParmVarDecl 0x5577cce751d0 <col:52, col:59> col:60 'const T &'
+|-FunctionTemplateDecl 0x5577cce7a998 <line:29:5, col:83> col:28 Transfer
+| |-TemplateTypeParmDecl 0x5577cce7a380 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5577cce7a8f0 <col:23, col:83> col:28 Transfer 'void (const char *, std::vector<T, std::allocator<T>> &) __attribute__((thiscall))'
+|   |-ParmVarDecl 0x5577cce7a430 <col:37, col:47> col:48 'const char *'
+|   `-ParmVarDecl 0x5577cce7a7d0 <col:49, col:82> col:83 'std::vector<T, std::allocator<T>> &'
+|-CXXConstructorDecl 0x5577cce7cdd0 <line:30:5, col:136> col:5 CPersistContext 'void (CStringParser &, void (*)(const CCharString &) __attribute__((fastcall)), bool, const CDefinitionManager *, const CSymbolMap *, CCharString *) __attribute__((thiscall))'
+| |-ParmVarDecl 0x5577cce7aab8 <col:21, col:34> col:35 'CStringParser &'
+| |-ParmVarDecl 0x5577cce7ae90 <col:36, col:52> col:53 'void (*)(const CCharString &) __attribute__((fastcall))'
+| |-ParmVarDecl 0x5577cce7af08 <col:75> col:79 'bool'
+| |-ParmVarDecl 0x5577cce7b018 <col:80, col:104> col:105 'const CDefinitionManager *'
+| |-ParmVarDecl 0x5577cce7b128 <col:106, col:122> col:123 'const CSymbolMap *'
+| `-ParmVarDecl 0x5577cce7b208 <col:124, col:135> col:136 'CCharString *'
+|-CXXMethodDecl 0x5577cce7cf30 <line:37:5, col:78> col:10 IsSaving 'bool () __attribute__((thiscall)) const' implicit-inline
+| `-CompoundStmt 0x5577cce80f50 <col:25, col:78> FPEvalMethod=2
+|   `-ReturnStmt 0x5577cce80f40 <col:26, col:61>
+|     `-BinaryOperator 0x5577cce80f20 <col:33, col:61> 'bool' '||'
+|       |-BinaryOperator 0x5577cce80e38 <col:33, col:39> 'bool' '=='
+|       | |-ImplicitCastExpr 0x5577cce80e08 <col:33> 'int' <IntegralCast>
+|       | | `-ImplicitCastExpr 0x5577cce80df0 <col:33> 'EMode':'CPersistContext::EMode' <LValueToRValue>
+|       | |   `-MemberExpr 0x5577cce80da0 <col:33> 'const EMode':'const CPersistContext::EMode' lvalue ->Mode 0x5577cce80b00
+|       | |     `-CXXThisExpr 0x5577cce80d90 <col:33> 'const CPersistContext *' implicit this
+|       | `-ImplicitCastExpr 0x5577cce80e20 <col:39> 'int' <IntegralCast>
+|       |   `-DeclRefExpr 0x5577cce80dd0 <col:39> 'CPersistContext::EMode' EnumConstant 0x5577cce7d4d8 'MODE_SAVE_TEXT' 'CPersistContext::EMode'
+|       `-BinaryOperator 0x5577cce80f00 <col:55, col:61> 'bool' '=='
+|         |-ImplicitCastExpr 0x5577cce80ed0 <col:55> 'int' <IntegralCast>
+|         | `-ImplicitCastExpr 0x5577cce80eb8 <col:55> 'EMode':'CPersistContext::EMode' <LValueToRValue>
+|         |   `-MemberExpr 0x5577cce80e68 <col:55> 'const EMode':'const CPersistContext::EMode' lvalue ->Mode 0x5577cce80b00
+|         |     `-CXXThisExpr 0x5577cce80e58 <col:55> 'const CPersistContext *' implicit this
+|         `-ImplicitCastExpr 0x5577cce80ee8 <col:61> 'int' <IntegralCast>
+|           `-DeclRefExpr 0x5577cce80e98 <col:61> 'CPersistContext::EMode' EnumConstant 0x5577cce7d608 'MODE_SAVE_BINARY' 'CPersistContext::EMode'
+|-CXXMethodDecl 0x5577cce7d0c8 <line:39:5, col:48> col:20 GetPParser 'CStringParser *() __attribute__((thiscall))' implicit-inline
+| `-CompoundStmt 0x5577cce80fd8 <col:32, col:48> FPEvalMethod=2
+|   `-ReturnStmt 0x5577cce80fc8 <col:33, col:40>
+|     `-ImplicitCastExpr 0x5577cce80fb0 <col:40> 'CStringParser *' <LValueToRValue>
+|       `-MemberExpr 0x5577cce80f80 <col:40> 'CStringParser *' lvalue ->PParser 0x5577cce80728
+|         `-CXXThisExpr 0x5577cce80f70 <col:40> 'CPersistContext *' implicit this
+|-CXXMethodDecl 0x5577cce7d290 <line:45:5, col:40> col:10 WriteString 'void (const CCharString &) __attribute__((thiscall))'
+| `-ParmVarDecl 0x5577cce7d188 <col:22, col:39> col:40 'const CCharString &'
+|-EnumDecl 0x5577cce7d340 <line:46:5, col:103> col:10 referenced EMode
+| |-EnumConstantDecl 0x5577cce7d440 <col:18, col:33> col:18 MODE_LOAD_TEXT 'CPersistContext::EMode'
+| | `-ConstantExpr 0x5577cce7d420 <col:33> 'int'
+| |   |-value: Int 0
+| |   `-IntegerLiteral 0x5577cce7d400 <col:33> 'int' 0
+| |-EnumConstantDecl 0x5577cce7d4d8 <col:35, col:50> col:35 referenced MODE_SAVE_TEXT 'CPersistContext::EMode'
+| | `-ConstantExpr 0x5577cce7d4b8 <col:50> 'int'
+| |   |-value: Int 1
+| |   `-IntegerLiteral 0x5577cce7d498 <col:50> 'int' 1
+| |-EnumConstantDecl 0x5577cce7d570 <col:52, col:69> col:52 MODE_LOAD_BINARY 'CPersistContext::EMode'
+| | `-ConstantExpr 0x5577cce7d550 <col:69> 'int'
+| |   |-value: Int 2
+| |   `-IntegerLiteral 0x5577cce7d530 <col:69> 'int' 2
+| |-EnumConstantDecl 0x5577cce7d608 <col:71, col:88> col:71 referenced MODE_SAVE_BINARY 'CPersistContext::EMode'
+| | `-ConstantExpr 0x5577cce7d5e8 <col:88> 'int'
+| |   |-value: Int 3
+| |   `-IntegerLiteral 0x5577cce7d5c8 <col:88> 'int' 3
+| `-EnumConstantDecl 0x5577cce7d6a0 <col:90, col:101> col:90 MODE_CLEAR 'CPersistContext::EMode'
+|   `-ConstantExpr 0x5577cce7d680 <col:101> 'int'
+|     |-value: Int 4
+|     `-IntegerLiteral 0x5577cce7d660 <col:101> 'int' 4
+|-FunctionTemplateDecl 0x5577cce7dc08 <line:52:5, col:89> col:28 TransferVector
+| |-TemplateTypeParmDecl 0x5577cce7d6f8 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5577cce7db60 <col:23, col:89> col:28 TransferVector 'void (const char *, std::vector<T, std::allocator<T>> &) __attribute__((thiscall))'
+|   |-ParmVarDecl 0x5577cce7d7b0 <col:43, col:53> col:54 'const char *'
+|   `-ParmVarDecl 0x5577cce7da80 <col:55, col:88> col:89 'std::vector<T, std::allocator<T>> &'
+|-CXXConstructorDecl 0x5577cce7e620 <line:53:5, col:49> col:5 CPersistContext 'void (CMemoryDataInputStream &, bool) __attribute__((thiscall))'
+| |-ParmVarDecl 0x5577cce7dd18 <col:21, col:43> col:44 'CMemoryDataInputStream &'
+| `-ParmVarDecl 0x5577cce7e500 <col:45> col:49 'bool'
+|-CXXMethodDecl 0x5577cce7e7d8 <line:54:5, col:68> col:29 GetPLoadStream 'CMemoryDataInputStream *() __attribute__((thiscall))' implicit-inline
+| `-CompoundStmt 0x5577cce81060 <col:46, col:68> FPEvalMethod=2
+|   `-ReturnStmt 0x5577cce81050 <col:48, col:55>
+|     `-ImplicitCastExpr 0x5577cce81038 <col:55> 'CMemoryDataInputStream *' <LValueToRValue>
+|       `-MemberExpr 0x5577cce81008 <col:55> 'CMemoryDataInputStream *' lvalue ->PLoadStream 0x5577cce80c30
+|         `-CXXThisExpr 0x5577cce80ff8 <col:55> 'CPersistContext *' implicit this
+|-FunctionTemplateDecl 0x5577cce7eb18 <line:104:5, col:39> col:28 Transfer
+| |-TemplateTypeParmDecl 0x5577cce7e880 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5577cce7ea70 <col:23, col:39> col:28 Transfer 'void (T &) __attribute__((thiscall))'
+|   `-ParmVarDecl 0x5577cce7e960 <col:37, col:38> col:39 'T &'
+|-FunctionTemplateDecl 0x5577cce7eeb8 <line:131:5, col:51> col:28 Transfer
+| |-TemplateTypeParmDecl 0x5577cce7eb88 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5577cce7ee10 <col:23, col:51> col:28 Transfer 'void (const char *, T &) __attribute__((thiscall))'
+|   |-ParmVarDecl 0x5577cce7ec40 <col:37, col:47> col:48 'const char *'
+|   `-ParmVarDecl 0x5577cce7ecf0 <col:49, col:50> col:51 'T &'
+|-FunctionTemplateDecl 0x5577cce7f3e8 <line:133:5, col:77> col:28 TransferVector
+| |-TemplateTypeParmDecl 0x5577cce7ef30 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5577cce7f340 <col:23, col:77> col:28 TransferVector 'void (std::vector<T, std::allocator<T>> &) __attribute__((thiscall))'
+|   `-ParmVarDecl 0x5577cce7f230 <col:43, col:76> col:77 'std::vector<T, std::allocator<T>> &'
+|-FunctionTemplateDecl 0x5577cce7fe98 <line:134:5, col:114> col:36 TransferMap
+| |-TemplateTypeParmDecl 0x5577cce7f458 <col:14, col:20> col:20 referenced class depth 0 index 0 V
+| |-TemplateTypeParmDecl 0x5577cce7f560 <col:22, col:28> col:28 referenced class depth 0 index 1 K
+| `-CXXMethodDecl 0x5577cce7fdf0 <col:31, col:114> col:36 TransferMap 'void (std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V>>> &) __attribute__((thiscall))'
+|   `-ParmVarDecl 0x5577cce7fce0 <col:48, col:113> col:114 'std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V>>> &'
+|-FunctionTemplateDecl 0x5577cce80378 <line:135:5, col:92> col:28 TransferVectorOfSubComponents
+| |-TemplateTypeParmDecl 0x5577cce7fef8 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5577cce802d0 <col:23, col:92> col:28 TransferVectorOfSubComponents 'void (std::vector<T, std::allocator<T>> &) __attribute__((thiscall))'
+|   `-ParmVarDecl 0x5577cce80200 <col:58, col:91> col:92 'std::vector<T, std::allocator<T>> &'
+|-AccessSpecDecl 0x5577cce803d8 <line:141:1, col:10> col:1 protected
+|-CXXMethodDecl 0x5577cce80590 <line:142:5, col:30> col:10 CheckCRC 'void (const char *) __attribute__((thiscall))'
+| `-ParmVarDecl 0x5577cce80418 <col:19, col:29> col:30 'const char *'
+|-FieldDecl 0x5577cce80658 <line:163:5, col:31> col:31 PDefinitionManager 'const CDefinitionManager *'
+|-FieldDecl 0x5577cce806c0 <line:164:5, col:23> col:23 PSymbolMap 'const CSymbolMap *'
+|-FieldDecl 0x5577cce80728 <line:165:5, col:20> col:20 referenced PParser 'CStringParser *'
+|-FieldDecl 0x5577cce80860 <line:166:5, col:23> col:23 ErrorCallback 'void (*)(const CCharString &) __attribute__((fastcall))'
+|-FieldDecl 0x5577cce808c8 <line:167:5, col:18> col:18 PStringToClean 'CCharString *'
+|-FieldDecl 0x5577cce80928 <line:168:5, col:10> col:10 UseDefaults 'bool'
+|-FieldDecl 0x5577cce80988 <col:5, col:22> col:22 UseCRCCheck 'bool'
+|-FieldDecl 0x5577cce809e8 <col:5, col:34> col:34 SingleTransfer 'bool'
+|-FieldDecl 0x5577cce80a48 <col:5, col:49> col:49 Finished 'bool'
+|-FieldDecl 0x5577cce80b00 <line:169:5, col:11> col:11 referenced Mode 'EMode':'CPersistContext::EMode'
+|-FieldDecl 0x5577cce80b60 <line:170:5, col:10> col:10 Binary 'bool'
+|-FieldDecl 0x5577cce80bc8 <line:171:5, col:18> col:18 PStringToSaveTo 'CCharString *'
+|-FieldDecl 0x5577cce80c30 <line:172:5, col:29> col:29 referenced PLoadStream 'CMemoryDataInputStream *'
+`-FieldDecl 0x5577cce80d28 <line:173:5, col:24> col:24 PSaveStream 'CDataOutputStream *'
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext = type { ptr, ptr, ptr, ptr, ptr, i8, i8, i8, i8, i32, i8, ptr, ptr, ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext = type { ptr, ptr, ptr, ptr, ptr, i8, i8, i8, i8, i32, i8, ptr, ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

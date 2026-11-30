@@ -29,6 +29,10 @@
 //   0x00442D50 / 0x00442E60 destroy the +0x28 member first, as retail: Damage's list base destructor out of line (0x0043FCF0, declared
 //   only: FABLE_RETAIL_NPLAYERGUI_CDRAWDAMAGE_HP27_LIST_BASE_DTOR_DECL, RHP26-3; the landed 0x0043FCF0 row is its owner), HTC's
 //   CIntelligentPointer<CThing> member through ??1CBaseIntelligentPointer@@UAE@XZ 0x00A01C10.
+// Singleton (NF527, 2026-11-30; R525-1): FABLE_RETAIL_SINGLETON_INLINE_DTOR (HP28 opt-in of engine/CTBaseSingletonNoDefaultAlloc.h) so
+//   this TU's pick-any ??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z copy is the inline empty destructor's (no ??1 call),
+//   as the landed 0x0043CB60 that owns it (31 bytes, EQ there); was the out-of-line ??1 form (30 v 31 bytes).
+#define FABLE_RETAIL_SINGLETON_INLINE_DTOR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_MEMBERS

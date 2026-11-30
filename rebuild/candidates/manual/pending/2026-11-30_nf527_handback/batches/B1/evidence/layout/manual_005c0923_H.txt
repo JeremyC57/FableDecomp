@@ -1,0 +1,55 @@
+
+*** Dumping AST Record Layout
+         0 | struct CPersistContext_TransferableVector
+         0 |   unsigned char[4] _pad
+         4 |   SRange * m_pRange
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct SRange
+         0 |   long m_first
+         4 |   long m_last
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x558abc273e20 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005c0923.cpp:11:1, line:14:1> line:11:8 referenced struct SRange definition
+|-DefinitionData pass_in_registers aggregate standard_layout trivially_copyable pod trivial literal
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-CXXRecordDecl 0x558abc273f38 <col:1, col:8> col:8 implicit struct SRange
+|-FieldDecl 0x558abc273fe0 <line:12:5, col:10> col:10 referenced m_first 'long'
+`-FieldDecl 0x558abc274048 <line:13:5, col:10> col:10 referenced m_last 'long'
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.SRange = type { i32, i32 }
+  NonVirtualBaseLLVMType:%struct.SRange = type { i32, i32 }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x558abc2740b0 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005c0923.cpp:16:1, line:20:1> line:16:8 struct CPersistContext_TransferableVector definition
+|-DefinitionData pass_in_registers aggregate standard_layout trivially_copyable pod trivial literal
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-CXXRecordDecl 0x558abc2741c8 <col:1, col:8> col:8 implicit struct CPersistContext_TransferableVector
+|-FieldDecl 0x558abc274308 <line:17:5, col:27> col:19 _pad 'unsigned char[4]'
+|-FieldDecl 0x558abc274408 <line:18:5, col:13> col:13 referenced m_pRange 'SRange *'
+`-CXXMethodDecl 0x558abc2744e8 <line:19:5, col:18> col:10 vfunc_0 'long () __attribute__((thiscall))'
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CPersistContext_TransferableVector = type { [4 x i8], ptr }
+  NonVirtualBaseLLVMType:%struct.CPersistContext_TransferableVector = type { [4 x i8], ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

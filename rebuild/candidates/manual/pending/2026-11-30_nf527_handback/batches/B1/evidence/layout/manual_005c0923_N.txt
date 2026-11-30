@@ -1,0 +1,791 @@
+
+*** Dumping AST Record Layout
+         0 | class CCharString
+         0 |   CCharStringData * PStringData
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CBasicString<char>
+         0 |   char * PData
+         4 |   unsigned long StringLength
+    8:0-30 |   unsigned long DataLength
+    12:0-0 |   _Bool UseFastExtend
+           | [sizeof=13, align=1,
+           |  nvsize=13, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class CWideStringData
+         0 |   wchar_t * text
+         4 |   fable_u32 unknown04
+         8 |   fable_u32 unknown08
+        12 |   fable_i32 owners
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CCharStringData
+         0 |   class CBasicString<char> Data
+         0 |     char * PData
+         4 |     unsigned long StringLength
+    8:0-30 |     unsigned long DataLength
+    12:0-0 |     _Bool UseFastExtend
+        13 |   long NoRefs
+           | [sizeof=17, align=1,
+           |  nvsize=17, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class CWideString
+         0 |   CWideStringData * storage_
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CBaseClass
+         0 |   (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CBaseClassNonCopyable
+         0 |   class CBaseClass (primary base)
+         0 |     (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDataStream
+         0 |   class CBaseClassNonCopyable (primary base)
+         0 |     class CBaseClass (primary base)
+         0 |       (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDataOutputStream
+         0 |   class CDataStream (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |   class CCharString NewLine
+         4 |     CCharStringData * PStringData
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDefStringTableRecovered
+         0 |   fable_u8[48] unknown00_
+        48 |   class CWideString tablePath_
+        48 |     CWideStringData * storage_
+           | [sizeof=52, align=4,
+           |  nvsize=52, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDefStringTable
+         0 |   unsigned char[12] StringMap
+        12 |   unsigned char[24] StringStream
+        36 |   unsigned long StringCount
+        40 |   unsigned long SharedCount
+        44 |   unsigned long RandomID
+        48 |   class CWideString TableFilename
+        48 |     CWideStringData * storage_
+        52 |   _Bool Locked
+        53 |   _Bool ReadOnly
+           | [sizeof=56, align=4,
+           |  nvsize=56, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CFailedAllocationHandler
+         0 |   (CFailedAllocationHandler vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CIVCountedPointeeBase
+         0 |   (CIVCountedPointeeBase vftable pointer)
+         4 |   unsigned long IVRefCount
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CResource
+         0 |   class CIVCountedPointeeBase (primary base)
+         0 |     (CIVCountedPointeeBase vftable pointer)
+         4 |     unsigned long IVRefCount
+         8 |   CResourceList * ResourceList
+        12 |   CResource * PrevResource
+        16 |   CResource * NextResource
+        20 |   unsigned long ResourceSize
+        24 |   unsigned long LastUsedFrame
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CResourceList
+         0 |   class CFailedAllocationHandler (primary base)
+         0 |     (CFailedAllocationHandler vftable pointer)
+         4 |   class CResource Head
+         4 |     class CIVCountedPointeeBase (primary base)
+         4 |       (CIVCountedPointeeBase vftable pointer)
+         8 |       unsigned long IVRefCount
+        12 |     CResourceList * ResourceList
+        16 |     CResource * PrevResource
+        20 |     CResource * NextResource
+        24 |     unsigned long ResourceSize
+        28 |     unsigned long LastUsedFrame
+        32 |   unsigned long ResourceCount
+        36 |   long AllocatedMemory
+        40 |   long MaximumMemory
+        44 |   unsigned long CurrentFrame
+        48 |   unsigned long DebugStatsFrame
+        52 |   unsigned long UnloadDelay
+        56 |   unsigned long UnloadedThisFrame
+           | [sizeof=60, align=4,
+           |  nvsize=60, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDefPointeeBase
+         0 |   class CResource (primary base)
+         0 |     class CIVCountedPointeeBase (primary base)
+         0 |       (CIVCountedPointeeBase vftable pointer)
+         4 |       unsigned long IVRefCount
+         8 |     CResourceList * ResourceList
+        12 |     CResource * PrevResource
+        16 |     CResource * NextResource
+        20 |     unsigned long ResourceSize
+        24 |     unsigned long LastUsedFrame
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDefPointer<class CDefPointeeBase>
+         0 |   CDefPointeeBase * Object
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDefinitionManager
+         0 |   class CResourceList (primary base)
+         0 |     class CFailedAllocationHandler (primary base)
+         0 |       (CFailedAllocationHandler vftable pointer)
+         4 |     class CResource Head
+         4 |       class CIVCountedPointeeBase (primary base)
+         4 |         (CIVCountedPointeeBase vftable pointer)
+         8 |         unsigned long IVRefCount
+        12 |       CResourceList * ResourceList
+        16 |       CResource * PrevResource
+        20 |       CResource * NextResource
+        24 |       unsigned long ResourceSize
+        28 |       unsigned long LastUsedFrame
+        32 |     unsigned long ResourceCount
+        36 |     long AllocatedMemory
+        40 |     long MaximumMemory
+        44 |     unsigned long CurrentFrame
+        48 |     unsigned long DebugStatsFrame
+        52 |     unsigned long UnloadDelay
+        56 |     unsigned long UnloadedThisFrame
+        60 |   unsigned char[4] PDefTypeDebugInfoMap
+        64 |   unsigned char[12] SymbolPathList
+        76 |   unsigned char[12] CompilePathList
+        88 |   unsigned char[8] PSymbolMap
+        96 |   unsigned char[8] PDefinitionSymbolMap
+       104 |   unsigned char[16] NameCRCToIndexMap
+       120 |   unsigned char[16] DefClassInfo
+       136 |   unsigned char[12] CompressedDefData
+       148 |   unsigned char[16] CompressedOffsets
+       164 |   unsigned char[12] InstantiatedDefs
+       176 |   unsigned char[4] ErrorCallback
+       180 |   unsigned char[4] CurrentFilename
+       184 |   unsigned char[4] CompiledFileName
+       188 |   unsigned long DependencyCheckCRC
+       192 |   _Bool UseSafeBinaryFormat
+       193 |   unsigned char[3] _pad_0xc1
+       196 |   unsigned char[12] RecompiledDefs
+           | [sizeof=208, align=4,
+           |  nvsize=208, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CGameDefinitionManager
+         0 |   class CDefinitionManager (primary base)
+         0 |     class CResourceList (primary base)
+         0 |       class CFailedAllocationHandler (primary base)
+         0 |         (CFailedAllocationHandler vftable pointer)
+         4 |       class CResource Head
+         4 |         class CIVCountedPointeeBase (primary base)
+         4 |           (CIVCountedPointeeBase vftable pointer)
+         8 |           unsigned long IVRefCount
+        12 |         CResourceList * ResourceList
+        16 |         CResource * PrevResource
+        20 |         CResource * NextResource
+        24 |         unsigned long ResourceSize
+        28 |         unsigned long LastUsedFrame
+        32 |       unsigned long ResourceCount
+        36 |       long AllocatedMemory
+        40 |       long MaximumMemory
+        44 |       unsigned long CurrentFrame
+        48 |       unsigned long DebugStatsFrame
+        52 |       unsigned long UnloadDelay
+        56 |       unsigned long UnloadedThisFrame
+        60 |     unsigned char[4] PDefTypeDebugInfoMap
+        64 |     unsigned char[12] SymbolPathList
+        76 |     unsigned char[12] CompilePathList
+        88 |     unsigned char[8] PSymbolMap
+        96 |     unsigned char[8] PDefinitionSymbolMap
+       104 |     unsigned char[16] NameCRCToIndexMap
+       120 |     unsigned char[16] DefClassInfo
+       136 |     unsigned char[12] CompressedDefData
+       148 |     unsigned char[16] CompressedOffsets
+       164 |     unsigned char[12] InstantiatedDefs
+       176 |     unsigned char[4] ErrorCallback
+       180 |     unsigned char[4] CurrentFilename
+       184 |     unsigned char[4] CompiledFileName
+       188 |     unsigned long DependencyCheckCRC
+       192 |     _Bool UseSafeBinaryFormat
+       193 |     unsigned char[3] _pad_0xc1
+       196 |     unsigned char[12] RecompiledDefs
+       208 |   unsigned char[16] _pad_0xd0
+           | [sizeof=224, align=4,
+           |  nvsize=224, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CTCBase
+         0 |   class CBaseClassNonCopyable (primary base)
+         0 |     class CBaseClass (primary base)
+         0 |       (CBaseClass vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   _Bool ToBeRemoved
+         9 |   _Bool IsInGlobalUpdateTCs
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class exception
+         0 |   (exception vftable pointer)
+         4 |   __exString _m_what
+         8 |   int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_exception
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_alloc
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct _iobuf
+         0 |   char * _ptr
+         4 |   int _cnt
+         8 |   char * _base
+        12 |   int _flag
+        16 |   int _file
+        20 |   int _charbuf
+        24 |   int _bufsiz
+        28 |   char * _tmpfname
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct std::input_iterator_tag (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::forward_iterator_tag (empty)
+         0 |   struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::bidirectional_iterator_tag (empty)
+         0 |   struct std::forward_iterator_tag (base) (empty)
+         0 |     struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class CCPPointerInfo
+         0 |   unsigned long RefCount
+         4 |   void (*)(void *) __attribute__((fastcall)) DeleteFunc
+         8 |   void * Data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<class NInventory::CItem> (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<class NInventory::CItem *, class NInventory::CItem, class std::allocator<class NInventory::CItem> >
+         0 |   class std::allocator<class NInventory::CItem> (base) (empty)
+         0 |   class NInventory::CItem * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_Vector_base<class NInventory::CItem, class std::allocator<class NInventory::CItem> >
+         0 |   class NInventory::CItem * _M_start
+         4 |   class NInventory::CItem * _M_finish
+         8 |   class std::_STLP_alloc_proxy<class NInventory::CItem *, class NInventory::CItem, class std::allocator<class NInventory::CItem> > _M_end_of_storage
+         8 |     class std::allocator<class NInventory::CItem> (base) (empty)
+         8 |     class NInventory::CItem * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::vector<class NInventory::CItem>
+         0 |   class std::_Vector_base<class NInventory::CItem, class std::allocator<class NInventory::CItem> > (base)
+         0 |     class NInventory::CItem * _M_start
+         4 |     class NInventory::CItem * _M_finish
+         8 |     class std::_STLP_alloc_proxy<class NInventory::CItem *, class NInventory::CItem, class std::allocator<class NInventory::CItem> > _M_end_of_storage
+         8 |       class std::allocator<class NInventory::CItem> (base) (empty)
+         8 |       class NInventory::CItem * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class NInventory::CTCInventoryBase
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   unsigned char[12] Components
+        24 |   _Bool FirstRenderFrame
+        28 |   EInventorySelectionState InventorySelectionState
+        32 |   unsigned char[12] Categories
+        44 |   long HighlightedItemNumOwned
+        48 |   long HighlightedItemMaxOwned
+        52 |   _Bool CanItemBeQuickAssigned
+        53 |   _Bool CanItemBeUsed
+        56 |   ESelectionState MenuArrowHighlightsCategoryUp
+        60 |   ESelectionState MenuArrowHighlightsCategoryDn
+        64 |   ESelectionState MenuArrowHighlightsItemUp
+        68 |   ESelectionState MenuArrowHighlightsItemDn
+        72 |   ESelectionState TriggerStateLeft
+        76 |   ESelectionState TriggerStateRight
+        80 |   double LastRenderTime
+        88 |   _Bool InventoryOpen
+        89 |   unsigned char[3] _pad_after_InventoryOpen
+        92 |   unsigned char[8] OldIntervalDesc
+       100 |   _Bool OldIntervalDescInitialised
+       101 |   unsigned char[3] _pad_after_OldIntervalDescInitialised
+       104 |   unsigned char[4] PDef
+       108 |   long GlobalDefIndex
+       112 |   long SelectedCategoryIndex
+       116 |   const CGraphicDataBank * GraphicManager
+       120 |   unsigned char[8] SerialisedItems
+       128 |   unsigned char[8] SerialisedSelectedItems
+       136 |   _Bool Dying
+       137 |   _Bool CategoryMoving
+       140 |   float CategoryMovement
+       144 |   float CategoryMovementDirection
+       148 |   unsigned char[12] MenuDisplayListItem
+       160 |   unsigned char[12] MenuDisplayListCategory
+       172 |   class std::vector<class NInventory::CItem> ConfiscatedItems
+       172 |     class std::_Vector_base<class NInventory::CItem, class std::allocator<class NInventory::CItem> > (base)
+       172 |       class NInventory::CItem * _M_start
+       176 |       class NInventory::CItem * _M_finish
+       180 |       class std::_STLP_alloc_proxy<class NInventory::CItem *, class NInventory::CItem, class std::allocator<class NInventory::CItem> > _M_end_of_storage
+       180 |         class std::allocator<class NInventory::CItem> (base) (empty)
+       180 |         class NInventory::CItem * _M_data
+       184 |   CThing * pBuildingThing
+       188 |   unsigned char[16] InventoryAnimRenderBox
+       204 |   unsigned char[24] InventoryAnimCurrentRHSet
+       228 |   unsigned char[24] InventoryAnimLastRHSet
+       252 |   float InventoryAnimCurrentXRotationAngle
+       256 |   float InventoryAnimLastXRotationAngle
+       260 |   float InventoryAnimCurrentYRotationAngle
+       264 |   float InventoryAnimLastYRotationAngle
+       268 |   float InventoryAnimCurrentZRotationAngle
+       272 |   float InventoryAnimLastZRotationAngle
+       276 |   float InventoryAnimXRotationAngleGain
+       280 |   float InventoryAnimYRotationAngleGain
+       284 |   float InventoryAnimZRotationAngleGain
+       288 |   _Bool EnableAnimXAxis
+       289 |   _Bool EnableAnimZAxis
+       292 |   long InventoryAnimThingDefIndex
+       296 |   long RHSetInvItemDefIndex
+       300 |   long ParentMapNumber
+           | [sizeof=304, align=8,
+           |  nvsize=304, nvalign=8]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVectorGenericType
+         0 |   (CPersistContext_TransferableVectorGenericType vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVector<class NInventory::CItem>
+         0 |   class CPersistContext_TransferableVectorGenericType (primary base)
+         0 |     (CPersistContext_TransferableVectorGenericType vftable pointer)
+         4 |   std::vector<CItem, std::allocator<CItem> > * TransVector
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x564dcc3cf2d0 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:688:1, line:725:1> line:688:27 class allocator definition implicit_instantiation
+|-DefinitionData empty standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided defaulted_is_constexpr
+| |-CopyConstructor non_trivial user_declared has_const_param implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-TemplateArgument type 'NInventory::CItem'
+| `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|   `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|-CXXRecordDecl 0x564dcc3d05c8 <col:21, col:27> col:27 implicit class allocator
+|-AccessSpecDecl 0x564dcc3d0658 <line:689:1, col:7> col:1 public
+|-CXXConstructorDecl 0x564dcc3d06b8 <line:690:5, col:15> col:5 allocator 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc37d2f8
+|-CXXConstructorDecl 0x564dcc3d08e0 <line:691:5, col:31> col:5 allocator 'void (const allocator<CItem> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc37d560
+| `-ParmVarDecl 0x564dcc3d07f8 <col:15, col:30> col:31 'const allocator<CItem> &'
+|-FunctionTemplateDecl 0x564dcc3d0ce0 <line:692:5, col:58> col:26 allocator
+| |-TemplateTypeParmDecl 0x564dcc3d09b8 <col:14, col:20> col:20 class depth 0 index 0 _Tp1
+| |-CXXConstructorDecl 0x564dcc3d0c30 <col:26, col:58> col:26 allocator 'void (const allocator<_Tp1> &) __attribute__((thiscall))' implicit-inline
+| | `-ParmVarDecl 0x564dcc3d0b48 <col:36, col:57> col:58 'const allocator<_Tp1> &'
+| `-CXXConstructorDecl 0x564dcc3d35c0 <col:26, col:58> col:26 allocator 'void (const allocator<CItem> &) __attribute__((thiscall))' implicit_instantiation implicit-inline
+|   |-TemplateArgument type 'NInventory::CItem'
+|   | `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|   |   `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|   `-ParmVarDecl 0x564dcc3d34f8 <col:36, col:57> col:58 'const allocator<CItem> &'
+|-CXXDestructorDecl 0x564dcc3d0df0 <line:693:5, col:16> col:5 ~allocator 'void () __attribute__((thiscall)) noexcept' implicit_instantiation implicit-inline instantiated_from 0x564dcc37dac8
+|-CXXMethodDecl 0x564dcc3d2b40 <line:710:5, col:42> col:10 allocate 'NInventory::CItem *(size_t, const void *) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc37ddc0
+| |-ParmVarDecl 0x564dcc3d29c0 <col:19, col:26> col:26 n 'size_t':'unsigned int'
+| `-ParmVarDecl 0x564dcc3d2a28 <col:28, col:41> col:40 'const void *'
+|-CXXMethodDecl 0x564dcc3d2da0 <line:717:5, col:34> col:10 deallocate 'void (NInventory::CItem *, size_t) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc37e080
+| |-ParmVarDecl 0x564dcc3d2c18 <col:21, col:26> col:26 p 'NInventory::CItem *'
+| `-ParmVarDecl 0x564dcc3d2c80 <col:28> col:34 'size_t':'unsigned int'
+`-CXXMethodDecl 0x564dcc3d3d20 <line:688:27> col:27 implicit operator= 'allocator<CItem> &(const allocator<CItem> &) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x564dcc3d3d20
+  `-ParmVarDecl 0x564dcc3d3e50 <col:27> col:27 'const allocator<CItem> &'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::allocator" = type { i8 }
+  NonVirtualBaseLLVMType:%"class.std::allocator.base" = type {}
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x564dcc3d02a0 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:761:1, line:771:1> line:762:7 class _STLP_alloc_proxy definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_overload_resolution implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_overload_resolution
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_overload_resolution
+| `-Destructor simple non_trivial needs_overload_resolution
+|-public 'std::allocator<NInventory::CItem>'
+|-TemplateArgument type 'NInventory::CItem *'
+| `-PointerType 0x564dcc3b6eb0 'NInventory::CItem *'
+|   `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|     `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|-TemplateArgument type 'NInventory::CItem'
+| `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|   `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|-TemplateArgument type 'std::allocator<NInventory::CItem>'
+| `-RecordType 0x564dcc3cf3b0 'std::allocator<NInventory::CItem>'
+|   `-ClassTemplateSpecialization 0x564dcc3cf2d0 'allocator'
+|-CXXRecordDecl 0x564dcc3d2e98 <col:1, col:7> col:7 implicit class _STLP_alloc_proxy
+|-AccessSpecDecl 0x564dcc3d2f28 <line:763:1, col:7> col:1 public
+|-FieldDecl 0x564dcc3d2f90 <line:764:5, col:12> col:12 _M_data 'NInventory::CItem *'
+|-CXXConstructorDecl 0x564dcc3d31e8 <line:765:5, col:60> col:5 _STLP_alloc_proxy 'void (const std::allocator<NInventory::CItem> &, NInventory::CItem *) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc37f460
+| |-ParmVarDecl 0x564dcc3d3020 <col:23, col:49> col:49 a 'const std::allocator<NInventory::CItem> &'
+| `-ParmVarDecl 0x564dcc3d3098 <col:52, col:59> col:59 p 'NInventory::CItem *'
+|-CXXConstructorDecl 0x564dcc3d36d0 <line:762:7> col:7 implicit _STLP_alloc_proxy 'void (const _STLP_alloc_proxy<CItem *, CItem, allocator<CItem>> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x564dcc3d36d0
+| `-ParmVarDecl 0x564dcc3d3800 <col:7> col:7 'const _STLP_alloc_proxy<CItem *, CItem, allocator<CItem>> &'
+|-CXXConstructorDecl 0x564dcc3d3940 <col:7> col:7 implicit _STLP_alloc_proxy 'void (_STLP_alloc_proxy<CItem *, CItem, allocator<CItem>> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x564dcc3d3940
+| `-ParmVarDecl 0x564dcc3d3a70 <col:7> col:7 '_STLP_alloc_proxy<CItem *, CItem, allocator<CItem>> &&'
+|-CXXMethodDecl 0x564dcc3d3b50 <col:7> col:7 implicit operator= '_STLP_alloc_proxy<CItem *, CItem, allocator<CItem>> &(_STLP_alloc_proxy<CItem *, CItem, allocator<CItem>> &&) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x564dcc3d3b50
+| `-ParmVarDecl 0x564dcc3d3c80 <col:7> col:7 '_STLP_alloc_proxy<CItem *, CItem, allocator<CItem>> &&'
+`-CXXDestructorDecl 0x564dcc3d3ed8 <col:7> col:7 implicit ~_STLP_alloc_proxy 'void () __attribute__((thiscall)) noexcept' inline default
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::_STLP_alloc_proxy" = type { ptr }
+  NonVirtualBaseLLVMType:%"class.std::_STLP_alloc_proxy" = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x564dcc3cf7c0 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:780:1, line:811:1> line:780:41 class _Vector_base definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-TemplateArgument type 'NInventory::CItem'
+| `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|   `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|-TemplateArgument type 'std::allocator<NInventory::CItem>'
+| `-RecordType 0x564dcc3cf3b0 'std::allocator<NInventory::CItem>'
+|   `-ClassTemplateSpecialization 0x564dcc3cf2d0 'allocator'
+|-CXXRecordDecl 0x564dcc3cfa00 <col:35, col:41> col:41 implicit class _Vector_base
+|-AccessSpecDecl 0x564dcc3cfa90 <line:781:1, col:7> col:1 public
+|-CXXConstructorDecl 0x564dcc3cfca8 <line:782:5, col:33> col:5 _Vector_base 'void (const std::allocator<NInventory::CItem> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc3809c0
+| `-ParmVarDecl 0x564dcc3cfb60 <col:18, col:32> col:32 a 'const std::allocator<NInventory::CItem> &'
+|-CXXConstructorDecl 0x564dcc3cff20 <line:784:5, col:42> col:5 _Vector_base 'void (size_t, const std::allocator<NInventory::CItem> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc380c80
+| |-ParmVarDecl 0x564dcc3cfd70 <col:18, col:25> col:25 n 'size_t':'unsigned int'
+| `-ParmVarDecl 0x564dcc3cfde8 <col:27, col:41> col:41 a 'const std::allocator<NInventory::CItem> &'
+|-CXXDestructorDecl 0x564dcc3d0028 <line:802:5, col:19> col:5 ~_Vector_base 'void () __attribute__((thiscall)) noexcept' implicit_instantiation implicit-inline instantiated_from 0x564dcc380dc8
+|-AccessSpecDecl 0x564dcc3d0128 <line:807:1, col:10> col:1 protected
+|-FieldDecl 0x564dcc3d01c0 <line:808:5, col:10> col:10 _M_start 'NInventory::CItem *'
+|-FieldDecl 0x564dcc3d0220 <line:809:5, col:10> col:10 _M_finish 'NInventory::CItem *'
+`-FieldDecl 0x564dcc3d3fc8 <line:810:5, col:40> col:40 _M_end_of_storage '_STLP_alloc_proxy<CItem *, CItem, allocator<CItem>>':'std::_STLP_alloc_proxy<NInventory::CItem *, NInventory::CItem, std::allocator<NInventory::CItem>>'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::_Vector_base" = type { ptr, ptr, %"class.std::_STLP_alloc_proxy" }
+  NonVirtualBaseLLVMType:%"class.std::_Vector_base" = type { ptr, ptr, %"class.std::_STLP_alloc_proxy" }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x564dcc3cf470 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:837:1, line:1350:1> line:838:7 class vector definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided
+| |-CopyConstructor non_trivial user_declared has_const_param needs_overload_resolution implicit_has_const_param
+| |-MoveConstructor needs_overload_resolution
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment needs_overload_resolution
+| `-Destructor non_trivial user_declared needs_overload_resolution
+|-public '_Vector_base<CItem, allocator<CItem>>':'std::_Vector_base<NInventory::CItem, std::allocator<NInventory::CItem>>'
+|-TemplateArgument type 'NInventory::CItem'
+| `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|   `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|-TemplateArgument type 'std::allocator<NInventory::CItem>'
+| `-RecordType 0x564dcc3cf3b0 'std::allocator<NInventory::CItem>'
+|   `-ClassTemplateSpecialization 0x564dcc3cf2d0 'allocator'
+|-OwnerAttr 0x564dcc3cf670 <<invalid sloc>> Implicit
+|-CXXRecordDecl 0x564dcc3d4048 <col:1, col:7> col:7 implicit class vector
+|-AccessSpecDecl 0x564dcc3d40d8 <line:839:1, col:7> col:1 public
+|-TypedefDecl 0x564dcc3d4140 <line:840:5, col:18> col:18 referenced iterator 'NInventory::CItem *'
+| `-PointerType 0x564dcc3d4100 'NInventory::CItem *'
+|   `-SubstTemplateTypeParmType 0x564dcc3cf740 'NInventory::CItem' sugar class depth 0 index 0 _Tp
+|     |-ClassTemplateSpecialization 0x564dcc3cf470 'vector'
+|     `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|       `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|-TypedefDecl 0x564dcc3d4210 <line:841:5, col:24> col:24 referenced const_iterator 'const NInventory::CItem *'
+| `-PointerType 0x564dcc3d41d0 'const NInventory::CItem *'
+|   `-QualType 0x564dcc3cf741 'const NInventory::CItem' const
+|     `-SubstTemplateTypeParmType 0x564dcc3cf740 'NInventory::CItem' sugar class depth 0 index 0 _Tp
+|       |-ClassTemplateSpecialization 0x564dcc3cf470 'vector'
+|       `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|         `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|-TypedefDecl 0x564dcc3d4278 <line:842:5, col:17> col:17 value_type 'NInventory::CItem'
+| `-SubstTemplateTypeParmType 0x564dcc3cf740 'NInventory::CItem' sugar class depth 0 index 0 _Tp
+|   |-ClassTemplateSpecialization 0x564dcc3cf470 'vector'
+|   `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|     `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|-TypedefDecl 0x564dcc3d42d0 <line:848:5, col:20> col:20 referenced size_type 'size_t':'unsigned int'
+| `-ElaboratedType 0x564dcc383350 'size_t' sugar
+|   `-UsingType 0x564dcc383320 'size_t' sugar
+|     |-UsingShadow 0x564dcc2d7648 'size_t'
+|     `-TypedefType 0x564dcc2890b0 'size_t' sugar
+|       |-Typedef 0x564dcc288380 'size_t'
+|       `-BuiltinType 0x564dcc220d00 'unsigned int'
+|-TypedefDecl 0x564dcc3d4850 <line:849:5, col:74> col:74 _IsPODType 'typename __type_traits<CItem>::has_trivial_assignment_operator':'std::__false_type'
+| `-ElaboratedType 0x564dcc3d4800 'typename __type_traits<CItem>::has_trivial_assignment_operator' sugar
+|   `-TypedefType 0x564dcc3d47d0 'std::__type_traits<NInventory::CItem>::has_trivial_assignment_operator' sugar
+|     |-Typedef 0x564dcc3d46a8 'has_trivial_assignment_operator'
+|     `-ElaboratedType 0x564dcc35e7a0 '__false_type' sugar
+|       `-RecordType 0x564dcc35a040 'std::__false_type'
+|         `-CXXRecord 0x564dcc359fa8 '__false_type'
+|-CXXConstructorDecl 0x564dcc3d5258 <line:882:5, col:45> col:14 vector 'void (const std::allocator<NInventory::CItem> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc383700
+| `-ParmVarDecl 0x564dcc3d48f0 <col:21, col:44> col:35 a 'const std::allocator<NInventory::CItem> &'
+|-CXXConstructorDecl 0x564dcc3d55a0 <line:895:5, col:65> col:5 vector 'void (size_type, const NInventory::CItem &, const std::allocator<NInventory::CItem> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc383a90
+| |-ParmVarDecl 0x564dcc3d5320 <col:12, col:22> col:22 n 'size_type':'unsigned int'
+| |-ParmVarDecl 0x564dcc3d53d0 <col:24, col:35> col:35 value 'const NInventory::CItem &'
+| `-ParmVarDecl 0x564dcc3d5448 <col:41, col:64> col:55 a 'const std::allocator<NInventory::CItem> &'
+|-CXXConstructorDecl 0x564dcc3d5738 <line:927:5, col:32> col:14 vector 'void (size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc383c80
+| `-ParmVarDecl 0x564dcc3d5688 <col:21, col:31> col:31 n 'size_type':'unsigned int'
+|-CXXConstructorDecl 0x564dcc3d59e0 <line:950:5, col:27> col:5 vector 'void (const vector<CItem> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc383f00
+| `-ParmVarDecl 0x564dcc3d58b8 <col:12, col:26> col:26 x 'const vector<CItem> &'
+|-CXXDestructorDecl 0x564dcc3d5ae0 <line:979:5, col:13> col:5 ~vector 'void () __attribute__((thiscall)) noexcept' implicit_instantiation implicit-inline instantiated_from 0x564dcc384010
+|-CXXMethodDecl 0x564dcc3d5c70 <line:1001:5, col:28> col:12 get_allocator 'std::allocator<NInventory::CItem> () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x564dcc384180
+|-CXXMethodDecl 0x564dcc3d5e10 <line:1010:5, col:20> col:14 begin 'iterator () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc388760
+|-CXXMethodDecl 0x564dcc3d5fb0 <line:1011:5, col:28> col:20 begin 'const_iterator () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x564dcc3888c0
+|-CXXMethodDecl 0x564dcc3d60d0 <line:1012:5, col:18> col:14 end 'iterator () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc3889d0
+|-CXXMethodDecl 0x564dcc3d61a8 <line:1013:5, col:26> col:20 end 'const_iterator () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x564dcc388a98
+|-CXXMethodDecl 0x564dcc3d6270 <line:1014:5, col:22> col:15 used size 'size_type () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x564dcc388bd0
+|-CXXMethodDecl 0x564dcc3d6328 <line:1030:5, col:18> col:10 empty 'bool () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x564dcc388c98
+|-CXXMethodDecl 0x564dcc3d6490 <line:1048:5, col:16> col:10 front 'NInventory::CItem &() __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc388df0
+|-CXXMethodDecl 0x564dcc3d6568 <line:1050:5, col:15> col:10 back 'NInventory::CItem &() __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc388eb8
+|-CXXMethodDecl 0x564dcc3d66a0 <line:1051:5, col:23> col:16 back 'const NInventory::CItem &() __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x564dcc388fe0
+|-CXXMethodDecl 0x564dcc3d6768 <line:1052:5, col:19> col:10 pop_back 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc3890b8
+|-CXXMethodDecl 0x564dcc3d6930 <line:1085:5, col:32> col:10 operator[] 'NInventory::CItem &(size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc389280
+| `-ParmVarDecl 0x564dcc3d6820 <col:21, col:31> col:31 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x564dcc3d6b00 <line:1086:5, col:40> col:16 operator[] 'const NInventory::CItem &(size_type) __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x564dcc389450
+| `-ParmVarDecl 0x564dcc3d69f0 <col:27, col:37> col:37 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x564dcc3d6cb0 <line:1122:5, col:32> col:10 push_back 'void (const NInventory::CItem &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc38b480
+| `-ParmVarDecl 0x564dcc3d6be0 <col:20, col:31> col:31 x 'const NInventory::CItem &'
+|-CXXMethodDecl 0x564dcc3d6f10 <line:1135:5, col:51> col:14 insert 'iterator (iterator, const NInventory::CItem &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc38b6d0
+| |-ParmVarDecl 0x564dcc3d6d80 <col:21, col:30> col:30 position 'iterator':'NInventory::CItem *'
+| `-ParmVarDecl 0x564dcc3d6df8 <col:39, col:50> col:50 x 'const NInventory::CItem &'
+|-CXXMethodDecl 0x564dcc3d70f0 <line:1166:5, col:37> col:14 erase 'iterator (iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc38b8a0
+| `-ParmVarDecl 0x564dcc3d6fe8 <col:20, col:29> col:29 position 'iterator':'NInventory::CItem *'
+|-CXXMethodDecl 0x564dcc3d7b80 <line:1184:5, col:48> col:14 erase 'iterator (iterator, iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc38baf0
+| |-ParmVarDecl 0x564dcc3d79f0 <col:20, col:29> col:29 first 'iterator':'NInventory::CItem *'
+| `-ParmVarDecl 0x564dcc3d7a68 <col:35, col:44> col:44 last 'iterator':'NInventory::CItem *'
+|-CXXMethodDecl 0x564dcc3d7c58 <line:1198:5, col:16> col:10 clear 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc38bbd8
+|-CXXMethodDecl 0x564dcc3d7ea0 <line:1229:5, col:41> col:10 resize 'void (size_type, const NInventory::CItem &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc38be20
+| |-ParmVarDecl 0x564dcc3d7d10 <col:17, col:27> col:27 n 'size_type':'unsigned int'
+| `-ParmVarDecl 0x564dcc3d7d88 <col:29, col:40> col:40 x 'const NInventory::CItem &'
+|-CXXMethodDecl 0x564dcc3d7ff8 <line:1263:5, col:28> col:10 resize 'void (size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc38bf78
+| `-ParmVarDecl 0x564dcc3d7f68 <col:17, col:27> col:27 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x564dcc3d82f0 <line:1268:5, col:67> col:10 _M_fill_insert 'void (iterator, size_type, const NInventory::CItem &) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x564dcc38c270
+| |-ParmVarDecl 0x564dcc3d80d8 <col:25, col:34> col:34 position 'iterator':'NInventory::CItem *'
+| |-ParmVarDecl 0x564dcc3d8140 <col:43, col:53> col:53 n 'size_type':'unsigned int'
+| `-ParmVarDecl 0x564dcc3d81b8 <col:55, col:66> col:66 x 'const NInventory::CItem &'
+|-AccessSpecDecl 0x564dcc3d83c0 <line:1319:1, col:10> col:1 protected
+|-CXXMethodDecl 0x564dcc3d8710 <line:1321:5, col:111> col:10 _M_insert_overflow 'void (iterator, const NInventory::CItem &, const __false_type &, size_type, bool) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x564dcc38edd0
+| |-ParmVarDecl 0x564dcc3d83f8 <col:29, col:38> col:38 position 'iterator':'NInventory::CItem *'
+| |-ParmVarDecl 0x564dcc3d8470 <col:47, col:58> col:58 x 'const NInventory::CItem &'
+| |-ParmVarDecl 0x564dcc3d84d8 <col:60, col:78> col:79 'const __false_type &'
+| |-ParmVarDecl 0x564dcc3d8540 <col:80, col:90> col:90 fillLength 'size_type':'unsigned int'
+| `-ParmVarDecl 0x564dcc3d85a8 <col:101, col:106> col:106 atEnd 'bool'
+|-CXXMethodDecl 0x564dcc3d8b20 <line:1322:5, col:110> col:10 _M_insert_overflow 'void (iterator, const NInventory::CItem &, const __true_type &, size_type, bool) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x564dcc38f200
+| |-ParmVarDecl 0x564dcc3d8800 <col:29, col:38> col:38 position 'iterator':'NInventory::CItem *'
+| |-ParmVarDecl 0x564dcc3d8878 <col:47, col:58> col:58 x 'const NInventory::CItem &'
+| |-ParmVarDecl 0x564dcc3d88e0 <col:60, col:77> col:78 'const __true_type &'
+| |-ParmVarDecl 0x564dcc3d8948 <col:79, col:89> col:89 fillLength 'size_type':'unsigned int'
+| `-ParmVarDecl 0x564dcc3d89b0 <col:100, col:105> col:105 atEnd 'bool'
+|-CXXMethodDecl 0x564dcc3d8c10 <line:1329:5, col:19> col:10 _M_clear 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc38f300
+`-CXXMethodDecl 0x564dcc3d8f00 <line:1334:5, col:49> col:10 _M_set 'void (iterator, iterator, iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc38f5e0
+  |-ParmVarDecl 0x564dcc3d8cd8 <col:17, col:26> col:26 s 'iterator':'NInventory::CItem *'
+  |-ParmVarDecl 0x564dcc3d8d50 <col:28, col:37> col:37 f 'iterator':'NInventory::CItem *'
+  `-ParmVarDecl 0x564dcc3d8dc8 <col:39, col:48> col:48 e 'iterator':'NInventory::CItem *'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::vector" = type { %"class.std::_Vector_base" }
+  NonVirtualBaseLLVMType:%"class.std::vector" = type { %"class.std::_Vector_base" }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x564dcc3db500 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVectorGenericType.h:5:1, line:11:1> line:5:7 referenced class CPersistContext_TransferableVectorGenericType definition
+|-DefinitionData polymorphic abstract literal has_constexpr_non_copy_move_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial constexpr needs_implicit defaulted_is_constexpr
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x564dcc3db618 <col:1, col:7> col:7 implicit class CPersistContext_TransferableVectorGenericType
+|-AccessSpecDecl 0x564dcc3db6a8 <line:6:1, col:7> col:1 public
+|-CXXMethodDecl 0x564dcc3db758 <line:7:5, col:25> col:18 Size 'long () __attribute__((thiscall))' virtual pure
+|-CXXMethodDecl 0x564dcc3db8a8 <line:8:5, col:31> col:18 Resize 'void (long) __attribute__((thiscall))' virtual pure
+| `-ParmVarDecl 0x564dcc3db818 <col:25> col:29 'long'
+|-CXXMethodDecl 0x564dcc3dbbb0 <line:9:5, col:66> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x564dcc3db970 <col:30, col:45> col:46 'CPersistContext &'
+| |-ParmVarDecl 0x564dcc3db9f0 <col:47, col:58> col:59 'CCharString &'
+| `-ParmVarDecl 0x564dcc3dba70 <col:60> col:64 'long'
+|-CXXMethodDecl 0x564dcc3dbf50 <line:10:5, col:67> col:18 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x564dcc3dbc88 <col:29, col:44> col:45 'CPersistContext &'
+| |-ParmVarDecl 0x564dcc3dbd98 <col:46, col:59> col:60 'CStringParser &'
+| `-ParmVarDecl 0x564dcc3dbe18 <col:61> col:65 'long'
+|-CXXMethodDecl 0x564dcc3dc100 <line:5:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(const CPersistContext_TransferableVectorGenericType &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x564dcc3dc100
+| `-ParmVarDecl 0x564dcc3e2270 <col:7> col:7 'const CPersistContext_TransferableVectorGenericType &'
+|-CXXMethodDecl 0x564dcc3e2340 <col:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(CPersistContext_TransferableVectorGenericType &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x564dcc3e2340
+| `-ParmVarDecl 0x564dcc3e2470 <col:7> col:7 'CPersistContext_TransferableVectorGenericType &&'
+`-CXXDestructorDecl 0x564dcc3e2508 <col:7> col:7 implicit ~CPersistContext_TransferableVectorGenericType 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x564dcc3e2508
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x564dcc3e3e68 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVector.h:13:1, line:22:1> line:13:25 class CPersistContext_TransferableVector definition implicit_instantiation
+|-DefinitionData polymorphic has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-public 'CPersistContext_TransferableVectorGenericType'
+|-TemplateArgument type 'NInventory::CItem'
+| `-RecordType 0x564dcc3b6c60 'NInventory::CItem'
+|   `-CXXRecord 0x564dcc3b6bd0 'CItem'
+|-CXXRecordDecl 0x564dcc3e4080 <col:19, col:25> col:25 implicit class CPersistContext_TransferableVector
+|-AccessSpecDecl 0x564dcc3e4110 <line:14:1, col:7> col:1 public
+|-CXXConstructorDecl 0x564dcc3e44b8 <line:15:5, col:80> col:5 CPersistContext_TransferableVector 'void (std::vector<CItem, std::allocator<CItem>> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x564dcc3e2ef0
+| `-ParmVarDecl 0x564dcc3e4370 <col:40, col:75> col:75 value 'std::vector<CItem, std::allocator<CItem>> &'
+|-AccessSpecDecl 0x564dcc3e4580 <line:16:1, col:8> col:1 private
+|-CXXMethodDecl 0x564dcc3e45a8 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/005c0923.cpp:26:1, line:29:1> line:26:45 Size 'long () __attribute__((thiscall))' explicit_instantiation_definition virtual instantiated_from 0x564dcc3e2ff8
+| |-Overrides: [ 0x564dcc3db758 CPersistContext_TransferableVectorGenericType::Size 'long () __attribute__((thiscall))' ]
+| `-CompoundStmt 0x564dcc3e6028 <line:27:1, line:29:1> FPEvalMethod=2
+|   `-ReturnStmt 0x564dcc3e6018 <line:28:5, col:30>
+|     `-ImplicitCastExpr 0x564dcc3e5ff8 <col:12, col:30> 'long' <IntegralCast> FPEvalMethod=2
+|       `-CXXMemberCallExpr 0x564dcc3e5fd0 <col:12, col:30> 'size_type':'unsigned int' FPEvalMethod=2
+|         `-MemberExpr 0x564dcc3e5f50 <col:12, col:25> '<bound member function type>' ->size 0x564dcc3d6270
+|           `-ImplicitCastExpr 0x564dcc3e5fb0 <col:12> 'const std::vector<NInventory::CItem> *' <NoOp> FPEvalMethod=2
+|             `-ImplicitCastExpr 0x564dcc3e5f30 <col:12> 'std::vector<CItem, std::allocator<CItem>> *' <LValueToRValue> FPEvalMethod=2
+|               `-MemberExpr 0x564dcc3e5f00 <col:12> 'std::vector<CItem, std::allocator<CItem>> *' lvalue ->TransVector 0x564dcc3e4e60
+|                 `-CXXThisExpr 0x564dcc3e5ef0 <col:12> 'CPersistContext_TransferableVector<NInventory::CItem> *' implicit this
+|-CXXMethodDecl 0x564dcc3e4720 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVector.h:18:5, col:34> col:18 Resize 'void (long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x564dcc3e3178
+| |-Overrides: [ 0x564dcc3db8a8 CPersistContext_TransferableVectorGenericType::Resize 'void (long) __attribute__((thiscall))' ]
+| `-ParmVarDecl 0x564dcc3e4690 <col:25, col:30> col:30 size 'long'
+|-CXXMethodDecl 0x564dcc3e4950 <line:19:5, col:82> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x564dcc3e33e0
+| |-Overrides: [ 0x564dcc3dbbb0 CPersistContext_TransferableVectorGenericType::TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x564dcc3e47e0 <col:30, col:47> col:47 context 'CPersistContext &'
+| |-ParmVarDecl 0x564dcc3e4848 <col:55, col:68> col:68 out 'CCharString &'
+| `-ParmVarDecl 0x564dcc3e48b0 <col:72, col:77> col:77 index 'long'
+|-CXXMethodDecl 0x564dcc3e4b90 <line:20:5, col:86> col:18 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x564dcc3e3658
+| |-Overrides: [ 0x564dcc3dbf50 CPersistContext_TransferableVectorGenericType::TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x564dcc3e4a20 <col:29, col:46> col:46 context 'CPersistContext &'
+| |-ParmVarDecl 0x564dcc3e4a88 <col:54, col:69> col:69 parser 'CStringParser &'
+| `-ParmVarDecl 0x564dcc3e4af0 <col:76, col:81> col:81 index 'long'
+|-FieldDecl 0x564dcc3e4e60 <line:21:5, col:40> col:40 referenced TransVector 'std::vector<CItem, std::allocator<CItem>> *'
+|-CXXMethodDecl 0x564dcc3e4f70 <line:13:25> col:25 implicit operator= 'CPersistContext_TransferableVector<CItem> &(const CPersistContext_TransferableVector<CItem> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x564dcc3e4f70
+| `-ParmVarDecl 0x564dcc3e50a0 <col:25> col:25 'const CPersistContext_TransferableVector<CItem> &'
+|-CXXMethodDecl 0x564dcc3e5170 <col:25> col:25 implicit operator= 'CPersistContext_TransferableVector<CItem> &(CPersistContext_TransferableVector<CItem> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x564dcc3e5170
+| `-ParmVarDecl 0x564dcc3e52a0 <col:25> col:25 'CPersistContext_TransferableVector<CItem> &&'
+`-CXXDestructorDecl 0x564dcc3e5338 <col:25> col:25 implicit ~CPersistContext_TransferableVector 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x564dcc3e5338
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping AST Record Layout
+         0 | class CCountedPointer<class NInventory::CPerItemData>
+         0 |   class NInventory::CPerItemData * Data
+         4 |   CCPPointerInfo * Info
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class NInventory::CItem
+         0 |   long ItemType
+         4 |   long NumberOfItems
+         8 |   class CCountedPointer<class NInventory::CPerItemData> PPerItemData
+         8 |     class NInventory::CPerItemData * Data
+        12 |     CCPPointerInfo * Info
+        16 |   long AverageBoughtPrice
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]

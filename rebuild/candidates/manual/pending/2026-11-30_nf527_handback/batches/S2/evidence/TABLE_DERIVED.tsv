@@ -1,0 +1,5 @@
+address	verdict	symbol	target	other_witnesses
+004b6aa0	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+004b6aa0	sidecar	??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@	01239370	004b4770
+009a6b70	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+009a6b70	add	??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@	0129afec	

@@ -1,0 +1,2 @@
+004b6aa0	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+009a6b70	H copies=2 neq=0 | N copies=2 neq=0	OK	leaf ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z

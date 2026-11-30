@@ -1,0 +1,7 @@
+NF527 S2 definer link (RHP8-6), stated BEFORE the run (R504-8).
+HEAD = the 2 HEAD S2 objects, new = the 2 new ones; extras both sides: 0x004B4770 (fresh HEAD, the CQuestManager ctor: it emits
+??_7<CQuestManager> and so a ??_G<CQuestManager> copy) and the landed 0x0043CB60 / 0x0043A570 MakeOne objects if on disk.
+Expected: ?MakeOne@@YAPAXXZ duplicates equal HEAD v new (the strong MakeOne in each row: unchanged by the respell); no NEW_UNRESOLVED;
+??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z / ??_7CTBaseSingletonNoDefaultAlloc@@6B@ lose two definers (the third local copy keeps them).
+Plant: a copy of the new 0x004B6AA0 object; strong external definitions (strongdefs505): 1 (?MakeOne@@YAPAXXZ) -> duplicates +1; the
+llvm-nm definer set of ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z +1.

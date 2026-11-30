@@ -1,0 +1,46 @@
+
+*** Dumping AST Record Layout
+         0 | class CCPPointerInfo
+         0 |   unsigned long RefCount
+         4 |   void (*)(void *) __attribute__((fastcall)) DeleteFunc
+         8 |   void * Data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CTBaseSingletonNoDefaultAlloc<class CQuestManager>
+         0 |   (CTBaseSingletonNoDefaultAlloc vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x55e2f992bc10 </home/user/FableDecomp/rebuild/include/engine/CTBaseSingletonNoDefaultAlloc.h:5:1, line:31:1> line:5:25 class CTBaseSingletonNoDefaultAlloc definition implicit_instantiation
+|-DefinitionData polymorphic has_constexpr_non_copy_move_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial constexpr defaulted_is_constexpr
+| |-CopyConstructor simple non_trivial has_const_param implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-TemplateArgument type 'CQuestManager'
+| `-RecordType 0x55e2f992ba60 'CQuestManager'
+|   `-CXXRecord 0x55e2f992b9d0 'CQuestManager'
+|-CXXRecordDecl 0x55e2f992e180 <col:19, col:25> col:25 implicit class CTBaseSingletonNoDefaultAlloc
+|-AccessSpecDecl 0x55e2f992e210 <line:6:1, col:8> col:1 private
+|-VarDecl 0x55e2f992e420 <col:10, col:36> col:36 PClass 'CCountedPointer<CQuestManager>' implicit_instantiation static
+|-AccessSpecDecl 0x55e2f992e498 <line:7:1, col:7> col:1 public
+|-CXXDestructorDecl 0x55e2f992e518 <line:13:5, col:44> col:13 ~CTBaseSingletonNoDefaultAlloc 'void () __attribute__((thiscall))' implicit_instantiation virtual noexcept-unevaluated 0x55e2f992e518 implicit-inline instantiated_from 0x55e2f992b758
+|-CXXMethodDecl 0x55e2f992e778 <line:17:5, col:30> col:26 Get 'CQuestManager &() __attribute__((fastcall))' implicit_instantiation static implicit-inline instantiated_from 0x55e2f992b928
+|-CXXMethodDecl 0x55e2f992e920 <line:5:25> col:25 implicit operator= 'CTBaseSingletonNoDefaultAlloc<CQuestManager> &(const CTBaseSingletonNoDefaultAlloc<CQuestManager> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55e2f992e920
+| `-ParmVarDecl 0x55e2f992ea50 <col:25> col:25 'const CTBaseSingletonNoDefaultAlloc<CQuestManager> &'
+|-CXXConstructorDecl 0x55e2f992fb98 <col:25> col:25 implicit used constexpr CTBaseSingletonNoDefaultAlloc 'void () __attribute__((thiscall)) noexcept' inline default
+| `-CompoundStmt 0x55e2f992fe70 <col:25>
+`-CXXConstructorDecl 0x55e2f992fc88 <col:25> col:25 implicit constexpr CTBaseSingletonNoDefaultAlloc 'void (const CTBaseSingletonNoDefaultAlloc<CQuestManager> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55e2f992fc88
+  `-ParmVarDecl 0x55e2f992fdc0 <col:25> col:25 'const CTBaseSingletonNoDefaultAlloc<CQuestManager> &'
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CTBaseSingletonNoDefaultAlloc = type { ptr }
+  NonVirtualBaseLLVMType:%class.CTBaseSingletonNoDefaultAlloc = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

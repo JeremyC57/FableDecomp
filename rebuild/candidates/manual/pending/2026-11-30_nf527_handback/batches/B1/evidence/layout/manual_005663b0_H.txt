@@ -1,0 +1,57 @@
+
+*** Dumping AST Record Layout
+         0 | struct T
+         0 |   char[4] pad_0
+         4 |   Vec * vec
+           | [sizeof=8, align=1,
+           |  nvsize=8, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct Vec
+         0 |   int * first
+         4 |   int * last
+           | [sizeof=8, align=1,
+           |  nvsize=8, nvalign=1]
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x5650b1d0fa80 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005663b0.cpp:5:1, col:37> col:8 referenced struct Vec definition
+|-DefinitionData pass_in_registers aggregate standard_layout trivially_copyable pod trivial literal
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-MaxFieldAlignmentAttr 0x5650b1d718a0 <<invalid sloc>> Implicit 8
+|-CXXRecordDecl 0x5650b1d71960 <col:1, col:8> col:8 implicit struct Vec
+|-FieldDecl 0x5650b1d71a38 <col:14, col:19> col:19 referenced first 'int *'
+`-FieldDecl 0x5650b1d71aa0 <col:26, col:31> col:31 referenced last 'int *'
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.Vec = type { ptr, ptr }
+  NonVirtualBaseLLVMType:%struct.Vec = type { ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x5650b1d71b08 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/005663b0.cpp:6:1, line:10:1> line:6:8 struct T definition
+|-DefinitionData pass_in_registers aggregate standard_layout trivially_copyable pod trivial literal
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-MaxFieldAlignmentAttr 0x5650b1d71bc0 <<invalid sloc>> Implicit 8
+|-CXXRecordDecl 0x5650b1d71c80 <col:1, col:8> col:8 implicit struct T
+|-FieldDecl 0x5650b1d71db0 <line:7:5, col:19> col:10 pad_0 'char[4]'
+|-FieldDecl 0x5650b1d71ea8 <line:8:5, col:10> col:10 referenced vec 'Vec *'
+`-CXXMethodDecl 0x5650b1d71f88 <line:9:5, col:14> col:9 Size 'int () __attribute__((thiscall))'
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.T = type { [4 x i8], ptr }
+  NonVirtualBaseLLVMType:%struct.T = type { [4 x i8], ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

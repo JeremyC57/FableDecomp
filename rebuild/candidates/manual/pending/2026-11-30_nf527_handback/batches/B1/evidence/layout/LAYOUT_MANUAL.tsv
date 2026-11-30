@@ -1,0 +1,17 @@
+address	head_class	head_sizeof	head_plus4	new_class	new_sizeof	new_plus4	verdict
+0040fb60	T	8	Vec * vec	CPersistContext_TransferableVector<enum ETutorialCategory>	8	std::vector<ETutorialCategory, std::allocator<ETutorialCategory> > * TransVector	SAME_SIZE_AND_PLUS4
+005663b0	T	8	Vec * vec	CPersistContext_TransferableVector<float>	8	std::vector<float, std::allocator<float> > * TransVector	SAME_SIZE_AND_PLUS4
+0057f6dd	T	8	Vec * vec	CPersistContext_TransferableVector<long>	8	std::vector<long, std::allocator<long> > * TransVector	SAME_SIZE_AND_PLUS4
+0057f745	CPersistContext_TransferableVector	8	SRange * m_pRange	CPersistContext_TransferableVector<class CHeroMarriageInfo>	8	std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo> > * TransVector	SAME_SIZE_AND_PLUS4
+005c0923	CPersistContext_TransferableVector	8	SRange * m_pRange	CPersistContext_TransferableVector<class NInventory::CItem>	8	std::vector<CItem, std::allocator<CItem> > * TransVector	SAME_SIZE_AND_PLUS4
+005e8cb0	T	8	Vec * vec	CPersistContext_TransferableVector<unsigned long>	8	std::vector<unsigned long, std::allocator<unsigned long> > * TransVector	SAME_SIZE_AND_PLUS4
+006d3800	CPersistContext_TransferableVector	8	CRange * m_pRange	CPersistContext_TransferableVector<struct std::pair<class CCharString, long> >	8	std::vector<pair<CCharString, long>, std::allocator<pair<CCharString, long> > > * TransVector	SAME_SIZE_AND_PLUS4
+005663c0	CPersistContext_TransferableVector	8	CRetailVector<float> * TransVector	CPersistContext_TransferableVector<float>	8	std::vector<float, std::allocator<float> > * TransVector	SAME_SIZE_AND_PLUS4
+0040f870	CPersistContext_TransferableComponent	8	float * m_pValue	CPersistContext_TransferableComponent<float>	8	float * Object	SAME_SIZE_AND_PLUS4
+0044b800	CPersistContext_TransferableComponent	8	unsigned long long * m_pValue	None	?	?	DIFF_OR_NODUMP
+004aa340	CTransferableLong_009e2560	8	long * m_pValue	CPersistContext_TransferableComponent<enum CWorld::ESaveType>	8	enum CWorld::ESaveType * Object	SAME_SIZE_AND_PLUS4
+0077fdc0	CTransferableLong_009e2560	8	long * m_pValue	CPersistContext_TransferableComponent<enum EHeroCentreDoorType>	8	enum EHeroCentreDoorType * Object	SAME_SIZE_AND_PLUS4
+0057f6e9	CPersistContext_TransferableVector	8	CRetailVector<ECategory> * TransVector	CPersistContext_TransferableVector<long>	8	std::vector<long, std::allocator<long> > * TransVector	SAME_SIZE_AND_PLUS4
+005e8cc0	CPersistContext_TransferableVector<enum CUnprovenEnum4_005e8cc0>	8	std::vector<CUnprovenEnum4_005e8cc0> * TransVector	CPersistContext_TransferableVector<unsigned long>	8	std::vector<unsigned long, std::allocator<unsigned long> > * TransVector	SAME_SIZE_AND_PLUS4
+005663f0	CPersistContext_TransferableVector	8	CRetailVector<float> * TransVector	CPersistContext_TransferableVector<float>	8	std::vector<float, std::allocator<float> > * TransVector	SAME_SIZE_AND_PLUS4
+0040fba0	CPersistContext_TransferableVector	8	CRetailVector<long> * TransVector	CPersistContext_TransferableVector<enum ETutorialCategory>	8	std::vector<ETutorialCategory, std::allocator<ETutorialCategory> > * TransVector	SAME_SIZE_AND_PLUS4

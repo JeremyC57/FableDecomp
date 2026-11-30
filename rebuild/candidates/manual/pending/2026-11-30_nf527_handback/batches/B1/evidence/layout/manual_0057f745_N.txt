@@ -1,0 +1,447 @@
+
+*** Dumping AST Record Layout
+         0 | class CHeroMarriageInfo
+         0 |   unsigned long long WifeUID
+         8 |   unsigned long long MaritalHomeUID
+        16 |   unsigned char[4] State
+        20 |   _Bool GayMarriage
+        21 |   unsigned char[3] _pad_0x15
+           | [sizeof=24, align=1,
+           |  nvsize=24, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class exception
+         0 |   (exception vftable pointer)
+         4 |   __exString _m_what
+         8 |   int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_exception
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_alloc
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct _iobuf
+         0 |   char * _ptr
+         4 |   int _cnt
+         8 |   char * _base
+        12 |   int _flag
+        16 |   int _file
+        20 |   int _charbuf
+        24 |   int _bufsiz
+        28 |   char * _tmpfname
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct std::input_iterator_tag (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::forward_iterator_tag (empty)
+         0 |   struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::bidirectional_iterator_tag (empty)
+         0 |   struct std::forward_iterator_tag (base) (empty)
+         0 |     struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<class CHeroMarriageInfo> (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<class CHeroMarriageInfo *, class CHeroMarriageInfo, class std::allocator<class CHeroMarriageInfo> >
+         0 |   class std::allocator<class CHeroMarriageInfo> (base) (empty)
+         0 |   class CHeroMarriageInfo * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_Vector_base<class CHeroMarriageInfo, class std::allocator<class CHeroMarriageInfo> >
+         0 |   class CHeroMarriageInfo * _M_start
+         4 |   class CHeroMarriageInfo * _M_finish
+         8 |   class std::_STLP_alloc_proxy<class CHeroMarriageInfo *, class CHeroMarriageInfo, class std::allocator<class CHeroMarriageInfo> > _M_end_of_storage
+         8 |     class std::allocator<class CHeroMarriageInfo> (base) (empty)
+         8 |     class CHeroMarriageInfo * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::vector<class CHeroMarriageInfo>
+         0 |   class std::_Vector_base<class CHeroMarriageInfo, class std::allocator<class CHeroMarriageInfo> > (base)
+         0 |     class CHeroMarriageInfo * _M_start
+         4 |     class CHeroMarriageInfo * _M_finish
+         8 |     class std::_STLP_alloc_proxy<class CHeroMarriageInfo *, class CHeroMarriageInfo, class std::allocator<class CHeroMarriageInfo> > _M_end_of_storage
+         8 |       class std::allocator<class CHeroMarriageInfo> (base) (empty)
+         8 |       class CHeroMarriageInfo * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVectorGenericType
+         0 |   (CPersistContext_TransferableVectorGenericType vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVector<class CHeroMarriageInfo>
+         0 |   class CPersistContext_TransferableVectorGenericType (primary base)
+         0 |     (CPersistContext_TransferableVectorGenericType vftable pointer)
+         4 |   std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo> > * TransVector
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x56471c5c9f00 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:688:1, line:725:1> line:688:27 class allocator definition implicit_instantiation
+|-DefinitionData empty standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided defaulted_is_constexpr
+| |-CopyConstructor non_trivial user_declared has_const_param implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-TemplateArgument type 'CHeroMarriageInfo'
+| `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|   `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|-CXXRecordDecl 0x56471c5cdeb8 <col:21, col:27> col:27 implicit class allocator
+|-AccessSpecDecl 0x56471c5cdf48 <line:689:1, col:7> col:1 public
+|-CXXConstructorDecl 0x56471c5cdfd8 <line:690:5, col:15> col:5 allocator 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c592028
+|-CXXConstructorDecl 0x56471c5ce200 <line:691:5, col:31> col:5 allocator 'void (const allocator<CHeroMarriageInfo> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c592290
+| `-ParmVarDecl 0x56471c5ce118 <col:15, col:30> col:31 'const allocator<CHeroMarriageInfo> &'
+|-FunctionTemplateDecl 0x56471c5ce670 <line:692:5, col:58> col:26 allocator
+| |-TemplateTypeParmDecl 0x56471c5ce2d8 <col:14, col:20> col:20 class depth 0 index 0 _Tp1
+| |-CXXConstructorDecl 0x56471c5ce5c0 <col:26, col:58> col:26 allocator 'void (const allocator<_Tp1> &) __attribute__((thiscall))' implicit-inline
+| | `-ParmVarDecl 0x56471c5ce498 <col:36, col:57> col:58 'const allocator<_Tp1> &'
+| `-CXXConstructorDecl 0x56471c5d1e40 <col:26, col:58> col:26 allocator 'void (const allocator<CHeroMarriageInfo> &) __attribute__((thiscall))' implicit_instantiation implicit-inline
+|   |-TemplateArgument type 'CHeroMarriageInfo'
+|   | `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|   |   `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|   `-ParmVarDecl 0x56471c5d1d78 <col:36, col:57> col:58 'const allocator<CHeroMarriageInfo> &'
+|-CXXDestructorDecl 0x56471c5ce780 <line:693:5, col:16> col:5 ~allocator 'void () __attribute__((thiscall))' implicit_instantiation noexcept-unevaluated 0x56471c5ce780 implicit-inline instantiated_from 0x56471c594bf8
+|-CXXMethodDecl 0x56471c5cea70 <line:710:5, col:42> col:10 allocate 'CHeroMarriageInfo *(size_t, const void *) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c594ef0
+| |-ParmVarDecl 0x56471c5ce8f0 <col:19, col:26> col:26 n 'size_t':'unsigned int'
+| `-ParmVarDecl 0x56471c5ce958 <col:28, col:41> col:40 'const void *'
+|-CXXMethodDecl 0x56471c5cecd0 <line:717:5, col:34> col:10 deallocate 'void (CHeroMarriageInfo *, size_t) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5951b0
+| |-ParmVarDecl 0x56471c5ceb48 <col:21, col:26> col:26 p 'CHeroMarriageInfo *'
+| `-ParmVarDecl 0x56471c5cebb0 <col:28> col:34 'size_t':'unsigned int'
+`-CXXMethodDecl 0x56471c5d25a0 <line:688:27> col:27 implicit operator= 'allocator<CHeroMarriageInfo> &(const allocator<CHeroMarriageInfo> &) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x56471c5d25a0
+  `-ParmVarDecl 0x56471c5d2b60 <col:27> col:27 'const allocator<CHeroMarriageInfo> &'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::allocator" = type { i8 }
+  NonVirtualBaseLLVMType:%"class.std::allocator.base" = type {}
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x56471c5cdb60 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:761:1, line:771:1> line:762:7 class _STLP_alloc_proxy definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_overload_resolution implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_overload_resolution
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_overload_resolution
+| `-Destructor simple non_trivial needs_overload_resolution
+|-public 'std::allocator<CHeroMarriageInfo>'
+|-TemplateArgument type 'CHeroMarriageInfo *'
+| `-PointerType 0x56471c4fd8b0 'CHeroMarriageInfo *'
+|   `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|     `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|-TemplateArgument type 'CHeroMarriageInfo'
+| `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|   `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|-TemplateArgument type 'std::allocator<CHeroMarriageInfo>'
+| `-RecordType 0x56471c5c9fe0 'std::allocator<CHeroMarriageInfo>'
+|   `-ClassTemplateSpecialization 0x56471c5c9f00 'allocator'
+|-CXXRecordDecl 0x56471c5d16e0 <col:1, col:7> col:7 implicit class _STLP_alloc_proxy
+|-AccessSpecDecl 0x56471c5d1770 <line:763:1, col:7> col:1 public
+|-FieldDecl 0x56471c5d17e0 <line:764:5, col:12> col:12 _M_data 'CHeroMarriageInfo *'
+|-CXXConstructorDecl 0x56471c5d1a68 <line:765:5, col:60> col:5 _STLP_alloc_proxy 'void (const std::allocator<CHeroMarriageInfo> &, CHeroMarriageInfo *) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5969c0
+| |-ParmVarDecl 0x56471c5d18a0 <col:23, col:49> col:49 a 'const std::allocator<CHeroMarriageInfo> &'
+| `-ParmVarDecl 0x56471c5d1918 <col:52, col:59> col:59 p 'CHeroMarriageInfo *'
+|-CXXConstructorDecl 0x56471c5d1f50 <line:762:7> col:7 implicit _STLP_alloc_proxy 'void (const _STLP_alloc_proxy<CHeroMarriageInfo *, CHeroMarriageInfo, allocator<CHeroMarriageInfo>> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x56471c5d1f50
+| `-ParmVarDecl 0x56471c5d2080 <col:7> col:7 'const _STLP_alloc_proxy<CHeroMarriageInfo *, CHeroMarriageInfo, allocator<CHeroMarriageInfo>> &'
+|-CXXConstructorDecl 0x56471c5d21c0 <col:7> col:7 implicit _STLP_alloc_proxy 'void (_STLP_alloc_proxy<CHeroMarriageInfo *, CHeroMarriageInfo, allocator<CHeroMarriageInfo>> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x56471c5d21c0
+| `-ParmVarDecl 0x56471c5d22f0 <col:7> col:7 '_STLP_alloc_proxy<CHeroMarriageInfo *, CHeroMarriageInfo, allocator<CHeroMarriageInfo>> &&'
+|-CXXMethodDecl 0x56471c5d23d0 <col:7> col:7 implicit operator= '_STLP_alloc_proxy<CHeroMarriageInfo *, CHeroMarriageInfo, allocator<CHeroMarriageInfo>> &(_STLP_alloc_proxy<CHeroMarriageInfo *, CHeroMarriageInfo, allocator<CHeroMarriageInfo>> &&) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x56471c5d23d0
+| `-ParmVarDecl 0x56471c5d2500 <col:7> col:7 '_STLP_alloc_proxy<CHeroMarriageInfo *, CHeroMarriageInfo, allocator<CHeroMarriageInfo>> &&'
+`-CXXDestructorDecl 0x56471c5d2be8 <col:7> col:7 implicit ~_STLP_alloc_proxy 'void () __attribute__((thiscall))' inline default noexcept-unevaluated 0x56471c5d2be8
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::_STLP_alloc_proxy" = type { ptr }
+  NonVirtualBaseLLVMType:%"class.std::_STLP_alloc_proxy" = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x56471c5cd050 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:780:1, line:811:1> line:780:41 class _Vector_base definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-TemplateArgument type 'CHeroMarriageInfo'
+| `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|   `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|-TemplateArgument type 'std::allocator<CHeroMarriageInfo>'
+| `-RecordType 0x56471c5c9fe0 'std::allocator<CHeroMarriageInfo>'
+|   `-ClassTemplateSpecialization 0x56471c5c9f00 'allocator'
+|-CXXRecordDecl 0x56471c5cd290 <col:35, col:41> col:41 implicit class _Vector_base
+|-AccessSpecDecl 0x56471c5cd320 <line:781:1, col:7> col:1 public
+|-CXXConstructorDecl 0x56471c5cd568 <line:782:5, col:33> col:5 _Vector_base 'void (const std::allocator<CHeroMarriageInfo> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c597140
+| `-ParmVarDecl 0x56471c5cd420 <col:18, col:32> col:32 a 'const std::allocator<CHeroMarriageInfo> &'
+|-CXXConstructorDecl 0x56471c5cd7e0 <line:784:5, col:42> col:5 _Vector_base 'void (size_t, const std::allocator<CHeroMarriageInfo> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c597400
+| |-ParmVarDecl 0x56471c5cd630 <col:18, col:25> col:25 n 'size_t':'unsigned int'
+| `-ParmVarDecl 0x56471c5cd6a8 <col:27, col:41> col:41 a 'const std::allocator<CHeroMarriageInfo> &'
+|-CXXDestructorDecl 0x56471c5cd8e8 <line:802:5, col:19> col:5 ~_Vector_base 'void () __attribute__((thiscall))' implicit_instantiation noexcept-unevaluated 0x56471c5cd8e8 implicit-inline instantiated_from 0x56471c597548
+|-AccessSpecDecl 0x56471c5cd9e8 <line:807:1, col:10> col:1 protected
+|-FieldDecl 0x56471c5cda80 <line:808:5, col:10> col:10 _M_start 'CHeroMarriageInfo *'
+|-FieldDecl 0x56471c5cdae0 <line:809:5, col:10> col:10 _M_finish 'CHeroMarriageInfo *'
+`-FieldDecl 0x56471c5d2cd8 <line:810:5, col:40> col:40 _M_end_of_storage '_STLP_alloc_proxy<CHeroMarriageInfo *, CHeroMarriageInfo, allocator<CHeroMarriageInfo>>':'std::_STLP_alloc_proxy<CHeroMarriageInfo *, CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::_Vector_base" = type { ptr, ptr, %"class.std::_STLP_alloc_proxy" }
+  NonVirtualBaseLLVMType:%"class.std::_Vector_base" = type { ptr, ptr, %"class.std::_STLP_alloc_proxy" }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x56471c5ca0b0 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:837:1, line:1350:1> line:838:7 class vector definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided
+| |-CopyConstructor non_trivial user_declared has_const_param needs_overload_resolution implicit_has_const_param
+| |-MoveConstructor needs_overload_resolution
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment needs_overload_resolution
+| `-Destructor non_trivial user_declared needs_overload_resolution
+|-public '_Vector_base<CHeroMarriageInfo, allocator<CHeroMarriageInfo>>':'std::_Vector_base<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>'
+|-TemplateArgument type 'CHeroMarriageInfo'
+| `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|   `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|-TemplateArgument type 'std::allocator<CHeroMarriageInfo>'
+| `-RecordType 0x56471c5c9fe0 'std::allocator<CHeroMarriageInfo>'
+|   `-ClassTemplateSpecialization 0x56471c5c9f00 'allocator'
+|-OwnerAttr 0x56471c5ccf00 <<invalid sloc>> Implicit
+|-CXXRecordDecl 0x56471c5d2d58 <col:1, col:7> col:7 implicit class vector
+|-AccessSpecDecl 0x56471c5d2de8 <line:839:1, col:7> col:1 public
+|-TypedefDecl 0x56471c5d2e50 <line:840:5, col:18> col:18 referenced iterator 'CHeroMarriageInfo *'
+| `-PointerType 0x56471c5d2e10 'CHeroMarriageInfo *'
+|   `-SubstTemplateTypeParmType 0x56471c5ccfd0 'CHeroMarriageInfo' sugar class depth 0 index 0 _Tp
+|     |-ClassTemplateSpecialization 0x56471c5ca0b0 'vector'
+|     `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|       `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|-TypedefDecl 0x56471c5d2f20 <line:841:5, col:24> col:24 referenced const_iterator 'const CHeroMarriageInfo *'
+| `-PointerType 0x56471c5d2ee0 'const CHeroMarriageInfo *'
+|   `-QualType 0x56471c5ccfd1 'const CHeroMarriageInfo' const
+|     `-SubstTemplateTypeParmType 0x56471c5ccfd0 'CHeroMarriageInfo' sugar class depth 0 index 0 _Tp
+|       |-ClassTemplateSpecialization 0x56471c5ca0b0 'vector'
+|       `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|         `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|-TypedefDecl 0x56471c5d2f88 <line:842:5, col:17> col:17 value_type 'CHeroMarriageInfo'
+| `-SubstTemplateTypeParmType 0x56471c5ccfd0 'CHeroMarriageInfo' sugar class depth 0 index 0 _Tp
+|   |-ClassTemplateSpecialization 0x56471c5ca0b0 'vector'
+|   `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|     `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|-TypedefDecl 0x56471c5d2fe0 <line:848:5, col:20> col:20 referenced size_type 'size_t':'unsigned int'
+| `-ElaboratedType 0x56471c59cc40 'size_t' sugar
+|   `-UsingType 0x56471c59cc10 'size_t' sugar
+|     |-UsingShadow 0x56471c510828 'size_t'
+|     `-TypedefType 0x56471c4fd830 'size_t' sugar
+|       |-Typedef 0x56471c4f4560 'size_t'
+|       `-BuiltinType 0x56471c48dd00 'unsigned int'
+|-TypedefDecl 0x56471c5d3560 <line:849:5, col:74> col:74 _IsPODType 'typename __type_traits<CHeroMarriageInfo>::has_trivial_assignment_operator':'std::__false_type'
+| `-ElaboratedType 0x56471c5d3510 'typename __type_traits<CHeroMarriageInfo>::has_trivial_assignment_operator' sugar
+|   `-TypedefType 0x56471c5d34e0 'std::__type_traits<CHeroMarriageInfo>::has_trivial_assignment_operator' sugar
+|     |-Typedef 0x56471c5d33b8 'has_trivial_assignment_operator'
+|     `-ElaboratedType 0x56471c572a10 '__false_type' sugar
+|       `-RecordType 0x56471c56cd80 'std::__false_type'
+|         `-CXXRecord 0x56471c56cce8 '__false_type'
+|-CXXConstructorDecl 0x56471c5d3708 <line:882:5, col:45> col:14 vector 'void (const std::allocator<CHeroMarriageInfo> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c59cff0
+| `-ParmVarDecl 0x56471c5d3600 <col:21, col:44> col:35 a 'const std::allocator<CHeroMarriageInfo> &'
+|-CXXConstructorDecl 0x56471c5d3a80 <line:895:5, col:65> col:5 vector 'void (size_type, const CHeroMarriageInfo &, const std::allocator<CHeroMarriageInfo> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c59dcf0
+| |-ParmVarDecl 0x56471c5d37d0 <col:12, col:22> col:22 n 'size_type':'unsigned int'
+| |-ParmVarDecl 0x56471c5d38b0 <col:24, col:35> col:35 value 'const CHeroMarriageInfo &'
+| `-ParmVarDecl 0x56471c5d3928 <col:41, col:64> col:55 a 'const std::allocator<CHeroMarriageInfo> &'
+|-CXXConstructorDecl 0x56471c5d4920 <line:927:5, col:32> col:14 vector 'void (size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c59dee0
+| `-ParmVarDecl 0x56471c5d4870 <col:21, col:31> col:31 n 'size_type':'unsigned int'
+|-CXXConstructorDecl 0x56471c5d4bd0 <line:950:5, col:27> col:5 vector 'void (const vector<CHeroMarriageInfo> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c59e160
+| `-ParmVarDecl 0x56471c5d4aa8 <col:12, col:26> col:26 x 'const vector<CHeroMarriageInfo> &'
+|-CXXDestructorDecl 0x56471c5d4cd0 <line:979:5, col:13> col:5 ~vector 'void () __attribute__((thiscall))' implicit_instantiation noexcept-unevaluated 0x56471c5d4cd0 implicit-inline instantiated_from 0x56471c59e270
+|-CXXMethodDecl 0x56471c5d4e60 <line:1001:5, col:28> col:12 get_allocator 'std::allocator<CHeroMarriageInfo> () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x56471c59e3e0
+|-CXXMethodDecl 0x56471c5d5000 <line:1010:5, col:20> col:14 begin 'iterator () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c59e570
+|-CXXMethodDecl 0x56471c5d51a0 <line:1011:5, col:28> col:20 begin 'const_iterator () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x56471c59e700
+|-CXXMethodDecl 0x56471c5d5288 <line:1012:5, col:18> col:14 end 'iterator () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c59e810
+|-CXXMethodDecl 0x56471c5d5360 <line:1013:5, col:26> col:20 end 'const_iterator () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x56471c59e8d8
+|-CXXMethodDecl 0x56471c5d5428 <line:1014:5, col:22> col:15 used size 'size_type () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x56471c59ea10
+|-CXXMethodDecl 0x56471c5d54e0 <line:1030:5, col:18> col:10 empty 'bool () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x56471c59eb10
+|-CXXMethodDecl 0x56471c5d5680 <line:1048:5, col:16> col:10 front 'CHeroMarriageInfo &() __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a03c0
+|-CXXMethodDecl 0x56471c5d5758 <line:1050:5, col:15> col:10 back 'CHeroMarriageInfo &() __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a0488
+|-CXXMethodDecl 0x56471c5d5cd0 <line:1051:5, col:23> col:16 back 'const CHeroMarriageInfo &() __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x56471c5a05b0
+|-CXXMethodDecl 0x56471c5d5d98 <line:1052:5, col:19> col:10 pop_back 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a0688
+|-CXXMethodDecl 0x56471c5d5f60 <line:1085:5, col:32> col:10 operator[] 'CHeroMarriageInfo &(size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a0850
+| `-ParmVarDecl 0x56471c5d5e50 <col:21, col:31> col:31 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x56471c5d6130 <line:1086:5, col:40> col:16 operator[] 'const CHeroMarriageInfo &(size_type) __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x56471c5a0a20
+| `-ParmVarDecl 0x56471c5d6020 <col:27, col:37> col:37 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x56471c5d6320 <line:1122:5, col:32> col:10 push_back 'void (const CHeroMarriageInfo &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a0c00
+| `-ParmVarDecl 0x56471c5d6210 <col:20, col:31> col:31 x 'const CHeroMarriageInfo &'
+|-CXXMethodDecl 0x56471c5d6580 <line:1135:5, col:51> col:14 insert 'iterator (iterator, const CHeroMarriageInfo &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a0e50
+| |-ParmVarDecl 0x56471c5d63f0 <col:21, col:30> col:30 position 'iterator':'CHeroMarriageInfo *'
+| `-ParmVarDecl 0x56471c5d6468 <col:39, col:50> col:50 x 'const CHeroMarriageInfo &'
+|-CXXMethodDecl 0x56471c5d6760 <line:1166:5, col:37> col:14 erase 'iterator (iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a1020
+| `-ParmVarDecl 0x56471c5d6658 <col:20, col:29> col:29 position 'iterator':'CHeroMarriageInfo *'
+|-CXXMethodDecl 0x56471c5d69c0 <line:1184:5, col:48> col:14 erase 'iterator (iterator, iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a1270
+| |-ParmVarDecl 0x56471c5d6830 <col:20, col:29> col:29 first 'iterator':'CHeroMarriageInfo *'
+| `-ParmVarDecl 0x56471c5d68a8 <col:35, col:44> col:44 last 'iterator':'CHeroMarriageInfo *'
+|-CXXMethodDecl 0x56471c5d6a98 <line:1198:5, col:16> col:10 clear 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a6ba0
+|-CXXMethodDecl 0x56471c5d6d00 <line:1229:5, col:41> col:10 resize 'void (size_type, const CHeroMarriageInfo &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a6df0
+| |-ParmVarDecl 0x56471c5d6b50 <col:17, col:27> col:27 n 'size_type':'unsigned int'
+| `-ParmVarDecl 0x56471c5d6bc8 <col:29, col:40> col:40 x 'const CHeroMarriageInfo &'
+|-CXXMethodDecl 0x56471c5d6e58 <line:1263:5, col:28> col:10 resize 'void (size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a6f48
+| `-ParmVarDecl 0x56471c5d6dc8 <col:17, col:27> col:27 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x56471c5d7150 <line:1268:5, col:67> col:10 _M_fill_insert 'void (iterator, size_type, const CHeroMarriageInfo &) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x56471c5a7240
+| |-ParmVarDecl 0x56471c5d6f38 <col:25, col:34> col:34 position 'iterator':'CHeroMarriageInfo *'
+| |-ParmVarDecl 0x56471c5d6fa0 <col:43, col:53> col:53 n 'size_type':'unsigned int'
+| `-ParmVarDecl 0x56471c5d7018 <col:55, col:66> col:66 x 'const CHeroMarriageInfo &'
+|-AccessSpecDecl 0x56471c5d7220 <line:1319:1, col:10> col:1 protected
+|-CXXMethodDecl 0x56471c5d7570 <line:1321:5, col:111> col:10 _M_insert_overflow 'void (iterator, const CHeroMarriageInfo &, const __false_type &, size_type, bool) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x56471c5a7690
+| |-ParmVarDecl 0x56471c5d7258 <col:29, col:38> col:38 position 'iterator':'CHeroMarriageInfo *'
+| |-ParmVarDecl 0x56471c5d72d0 <col:47, col:58> col:58 x 'const CHeroMarriageInfo &'
+| |-ParmVarDecl 0x56471c5d7338 <col:60, col:78> col:79 'const __false_type &'
+| |-ParmVarDecl 0x56471c5d73a0 <col:80, col:90> col:90 fillLength 'size_type':'unsigned int'
+| `-ParmVarDecl 0x56471c5d7408 <col:101, col:106> col:106 atEnd 'bool'
+|-CXXMethodDecl 0x56471c5d7980 <line:1322:5, col:110> col:10 _M_insert_overflow 'void (iterator, const CHeroMarriageInfo &, const __true_type &, size_type, bool) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x56471c5a7ac0
+| |-ParmVarDecl 0x56471c5d7660 <col:29, col:38> col:38 position 'iterator':'CHeroMarriageInfo *'
+| |-ParmVarDecl 0x56471c5d76d8 <col:47, col:58> col:58 x 'const CHeroMarriageInfo &'
+| |-ParmVarDecl 0x56471c5d7740 <col:60, col:77> col:78 'const __true_type &'
+| |-ParmVarDecl 0x56471c5d77a8 <col:79, col:89> col:89 fillLength 'size_type':'unsigned int'
+| `-ParmVarDecl 0x56471c5d7810 <col:100, col:105> col:105 atEnd 'bool'
+|-CXXMethodDecl 0x56471c5d7a70 <line:1329:5, col:19> col:10 _M_clear 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a7bd0
+`-CXXMethodDecl 0x56471c5d7dc0 <line:1334:5, col:49> col:10 _M_set 'void (iterator, iterator, iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5a7eb0
+  |-ParmVarDecl 0x56471c5d7b38 <col:17, col:26> col:26 s 'iterator':'CHeroMarriageInfo *'
+  |-ParmVarDecl 0x56471c5d7bb0 <col:28, col:37> col:37 f 'iterator':'CHeroMarriageInfo *'
+  `-ParmVarDecl 0x56471c5d7c28 <col:39, col:48> col:48 e 'iterator':'CHeroMarriageInfo *'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::vector" = type { %"class.std::_Vector_base" }
+  NonVirtualBaseLLVMType:%"class.std::vector" = type { %"class.std::_Vector_base" }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x56471c503510 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVectorGenericType.h:5:1, line:11:1> line:5:7 referenced class CPersistContext_TransferableVectorGenericType definition
+|-DefinitionData polymorphic abstract literal has_constexpr_non_copy_move_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial constexpr needs_implicit defaulted_is_constexpr
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x56471c503628 <col:1, col:7> col:7 implicit class CPersistContext_TransferableVectorGenericType
+|-AccessSpecDecl 0x56471c5036b8 <line:6:1, col:7> col:1 public
+|-CXXMethodDecl 0x56471c503768 <line:7:5, col:25> col:18 Size 'long () __attribute__((thiscall))' virtual pure
+|-CXXMethodDecl 0x56471c5038f0 <line:8:5, col:31> col:18 Resize 'void (long) __attribute__((thiscall))' virtual pure
+| `-ParmVarDecl 0x56471c503828 <col:25> col:29 'long'
+|-CXXMethodDecl 0x56471c503d10 <line:9:5, col:66> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x56471c503a48 <col:30, col:45> col:46 'CPersistContext &'
+| |-ParmVarDecl 0x56471c503b58 <col:47, col:58> col:59 'CCharString &'
+| `-ParmVarDecl 0x56471c503bd8 <col:60> col:64 'long'
+|-CXXMethodDecl 0x56471c504ea0 <line:10:5, col:67> col:18 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x56471c504bd0 <col:29, col:44> col:45 'CPersistContext &'
+| |-ParmVarDecl 0x56471c504ce8 <col:46, col:59> col:60 'CStringParser &'
+| `-ParmVarDecl 0x56471c504d68 <col:61> col:65 'long'
+|-CXXMethodDecl 0x56471c505050 <line:5:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(const CPersistContext_TransferableVectorGenericType &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x56471c505050
+| `-ParmVarDecl 0x56471c505180 <col:7> col:7 'const CPersistContext_TransferableVectorGenericType &'
+|-CXXMethodDecl 0x56471c505250 <col:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(CPersistContext_TransferableVectorGenericType &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x56471c505250
+| `-ParmVarDecl 0x56471c505380 <col:7> col:7 'CPersistContext_TransferableVectorGenericType &&'
+`-CXXDestructorDecl 0x56471c505418 <col:7> col:7 implicit ~CPersistContext_TransferableVectorGenericType 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x56471c505418
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x56471c5c9bd8 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVector.h:13:1, line:22:1> line:13:25 class CPersistContext_TransferableVector definition implicit_instantiation
+|-DefinitionData polymorphic has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-public 'CPersistContext_TransferableVectorGenericType'
+|-TemplateArgument type 'CHeroMarriageInfo'
+| `-RecordType 0x56471c4f51a0 'CHeroMarriageInfo'
+|   `-CXXRecord 0x56471c4f5108 'CHeroMarriageInfo'
+|-CXXRecordDecl 0x56471c5c9df0 <col:19, col:25> col:25 implicit class CPersistContext_TransferableVector
+|-AccessSpecDecl 0x56471c5c9e80 <line:14:1, col:7> col:1 public
+|-CXXConstructorDecl 0x56471c5ca448 <line:15:5, col:80> col:5 CPersistContext_TransferableVector 'void (std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x56471c5c8920
+| `-ParmVarDecl 0x56471c5ca300 <col:40, col:75> col:75 value 'std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>> &'
+|-AccessSpecDecl 0x56471c5ca620 <line:16:1, col:8> col:1 private
+|-CXXMethodDecl 0x56471c5ca648 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/0057f745.cpp:12:1, line:15:1> line:12:45 Size 'long () __attribute__((thiscall))' explicit_instantiation_definition virtual instantiated_from 0x56471c5c8a28
+| |-Overrides: [ 0x56471c503768 CPersistContext_TransferableVectorGenericType::Size 'long () __attribute__((thiscall))' ]
+| `-CompoundStmt 0x56471c5d82a8 <line:13:1, line:15:1> FPEvalMethod=2
+|   `-ReturnStmt 0x56471c5d8298 <line:14:5, col:30>
+|     `-ImplicitCastExpr 0x56471c5d8278 <col:12, col:30> 'long' <IntegralCast> FPEvalMethod=2
+|       `-CXXMemberCallExpr 0x56471c5d7f30 <col:12, col:30> 'size_type':'unsigned int' FPEvalMethod=2
+|         `-MemberExpr 0x56471c5d7eb0 <col:12, col:25> '<bound member function type>' ->size 0x56471c5d5428
+|           `-ImplicitCastExpr 0x56471c5d7f10 <col:12> 'const std::vector<CHeroMarriageInfo> *' <NoOp> FPEvalMethod=2
+|             `-ImplicitCastExpr 0x56471c5d7e90 <col:12> 'std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>> *' <LValueToRValue> FPEvalMethod=2
+|               `-MemberExpr 0x56471c5cced0 <col:12> 'std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>> *' lvalue ->TransVector 0x56471c5caf00
+|                 `-CXXThisExpr 0x56471c5ccec0 <col:12> 'CPersistContext_TransferableVector<CHeroMarriageInfo> *' implicit this
+|-CXXMethodDecl 0x56471c5ca7c0 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVector.h:18:5, col:34> col:18 Resize 'void (long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x56471c5c8ba8
+| |-Overrides: [ 0x56471c5038f0 CPersistContext_TransferableVectorGenericType::Resize 'void (long) __attribute__((thiscall))' ]
+| `-ParmVarDecl 0x56471c5ca730 <col:25, col:30> col:30 size 'long'
+|-CXXMethodDecl 0x56471c5ca9f0 <line:19:5, col:82> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x56471c5c8e10
+| |-Overrides: [ 0x56471c503d10 CPersistContext_TransferableVectorGenericType::TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x56471c5ca880 <col:30, col:47> col:47 context 'CPersistContext &'
+| |-ParmVarDecl 0x56471c5ca8e8 <col:55, col:68> col:68 out 'CCharString &'
+| `-ParmVarDecl 0x56471c5ca950 <col:72, col:77> col:77 index 'long'
+|-CXXMethodDecl 0x56471c5cac30 <line:20:5, col:86> col:18 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x56471c5c9088
+| |-Overrides: [ 0x56471c504ea0 CPersistContext_TransferableVectorGenericType::TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x56471c5caac0 <col:29, col:46> col:46 context 'CPersistContext &'
+| |-ParmVarDecl 0x56471c5cab28 <col:54, col:69> col:69 parser 'CStringParser &'
+| `-ParmVarDecl 0x56471c5cab90 <col:76, col:81> col:81 index 'long'
+|-FieldDecl 0x56471c5caf00 <line:21:5, col:40> col:40 referenced TransVector 'std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>> *'
+|-CXXMethodDecl 0x56471c5cb010 <line:13:25> col:25 implicit operator= 'CPersistContext_TransferableVector<CHeroMarriageInfo> &(const CPersistContext_TransferableVector<CHeroMarriageInfo> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x56471c5cb010
+| `-ParmVarDecl 0x56471c5cb140 <col:25> col:25 'const CPersistContext_TransferableVector<CHeroMarriageInfo> &'
+|-CXXMethodDecl 0x56471c5cb210 <col:25> col:25 implicit operator= 'CPersistContext_TransferableVector<CHeroMarriageInfo> &(CPersistContext_TransferableVector<CHeroMarriageInfo> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x56471c5cb210
+| `-ParmVarDecl 0x56471c5cb340 <col:25> col:25 'CPersistContext_TransferableVector<CHeroMarriageInfo> &&'
+`-CXXDestructorDecl 0x56471c5cb3d8 <col:25> col:25 implicit ~CPersistContext_TransferableVector 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x56471c5cb3d8
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

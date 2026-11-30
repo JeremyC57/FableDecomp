@@ -1,25 +1,16 @@
+// CPersistContext_TransferableVector<CHeroMarriageInfo>::Size() -- the element count of the transferred vector
+// Leaf: ?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ
+// Header port (NF527, 2026-11-30; HP28 SLOT_PDB_CLASSES port_onto_header, R520-2): the private Size override (slot 0) of engine/
+//   CPersistContext_TransferableVector.h (Ego_r / FableWin ?Size@?$CPersistContext_TransferableVector@<T>@@EAEJXZ, member TransVector +4),
+//   in the landed 0x00615920 / 0x006C5080 form (template member definition + explicit instantiation). Was the row-local model's
+//   ?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ.
+//   Retail: Fable.exe (TLC, VC7.1) function @ 0x0057F745, slot 0 of the vftable (??_7?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@6B@#0).
+#include "engine/CHeroMarriageInfo.h"
+#include "engine/CPersistContext_TransferableVector.h"
 #pragma optimize("s",on)
-// CPersistContext_TransferableVector::vfunc_0() -- element count of the {first, last} range object at +0x4 (24-byte elements, signed division)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057F745, oracle length 15 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov ecx, dword ptr [ecx + 4] ; mov eax, dword ptr [ecx + 4] ; sub eax, dword ptr [ecx] ; push 0x18 ; cdq  ; pop ecx ; idiv ecx ; ret 
-// Tiny-body shape `GetCountThroughRange` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-struct SRange {
-    long m_first;                          // byte positions: the elements are 24 bytes
-    long m_last;
-};
-
-struct CPersistContext_TransferableVector {
-    unsigned char _pad[0x4];
-    SRange* m_pRange;                      // +0x4
-    long vfunc_0();
-};
-
-long CPersistContext_TransferableVector::vfunc_0()
+template <class T>
+long CPersistContext_TransferableVector<T>::Size()
 {
-    return (m_pRange->m_last - m_pRange->m_first) / 24;
+    return TransVector->size();
 }
+template long CPersistContext_TransferableVector<CHeroMarriageInfo >::Size();

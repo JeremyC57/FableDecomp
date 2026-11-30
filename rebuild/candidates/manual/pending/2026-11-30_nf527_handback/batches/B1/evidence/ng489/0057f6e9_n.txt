@@ -1,0 +1,3 @@
+0057f6e9 CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::TransferIn LEAF_MISMATCH(?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVC)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVC))
+  WARN leaf '?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z' matches no symbol in 0057f6e9.obj; graded the largest function

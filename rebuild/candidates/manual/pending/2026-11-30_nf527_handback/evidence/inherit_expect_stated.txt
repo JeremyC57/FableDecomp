@@ -1,0 +1,1 @@
+stated before run: exact PDB-at-target hits expected 0 (the PDB name sets carry Ego_r / FableWin build addresses, not retail)

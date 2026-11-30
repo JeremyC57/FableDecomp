@@ -1,0 +1,2 @@
+planted copy: 0040fb60.obj (row 0040fb60)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 0

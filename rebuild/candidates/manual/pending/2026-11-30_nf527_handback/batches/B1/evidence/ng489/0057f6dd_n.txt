@@ -1,0 +1,3 @@
+0057f6dd CPersistContext_TransferableVector<long>::vfunc_0 MATCH
+OK   0057f6dd self   agree_pdb        ?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ
+NAME_GATE PASS

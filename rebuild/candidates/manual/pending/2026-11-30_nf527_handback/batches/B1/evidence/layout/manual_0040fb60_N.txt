@@ -1,0 +1,437 @@
+
+*** Dumping AST Record Layout
+         0 | class exception
+         0 |   (exception vftable pointer)
+         4 |   __exString _m_what
+         8 |   int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_exception
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_alloc
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct _iobuf
+         0 |   char * _ptr
+         4 |   int _cnt
+         8 |   char * _base
+        12 |   int _flag
+        16 |   int _file
+        20 |   int _charbuf
+        24 |   int _bufsiz
+        28 |   char * _tmpfname
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct std::input_iterator_tag (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::forward_iterator_tag (empty)
+         0 |   struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::bidirectional_iterator_tag (empty)
+         0 |   struct std::forward_iterator_tag (base) (empty)
+         0 |     struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<enum ETutorialCategory> (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<enum ETutorialCategory *, enum ETutorialCategory, class std::allocator<enum ETutorialCategory> >
+         0 |   class std::allocator<enum ETutorialCategory> (base) (empty)
+         0 |   enum ETutorialCategory * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_Vector_base<enum ETutorialCategory, class std::allocator<enum ETutorialCategory> >
+         0 |   enum ETutorialCategory * _M_start
+         4 |   enum ETutorialCategory * _M_finish
+         8 |   class std::_STLP_alloc_proxy<enum ETutorialCategory *, enum ETutorialCategory, class std::allocator<enum ETutorialCategory> > _M_end_of_storage
+         8 |     class std::allocator<enum ETutorialCategory> (base) (empty)
+         8 |     enum ETutorialCategory * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::vector<enum ETutorialCategory>
+         0 |   class std::_Vector_base<enum ETutorialCategory, class std::allocator<enum ETutorialCategory> > (base)
+         0 |     enum ETutorialCategory * _M_start
+         4 |     enum ETutorialCategory * _M_finish
+         8 |     class std::_STLP_alloc_proxy<enum ETutorialCategory *, enum ETutorialCategory, class std::allocator<enum ETutorialCategory> > _M_end_of_storage
+         8 |       class std::allocator<enum ETutorialCategory> (base) (empty)
+         8 |       enum ETutorialCategory * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVectorGenericType
+         0 |   (CPersistContext_TransferableVectorGenericType vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableVector<enum ETutorialCategory>
+         0 |   class CPersistContext_TransferableVectorGenericType (primary base)
+         0 |     (CPersistContext_TransferableVectorGenericType vftable pointer)
+         4 |   std::vector<ETutorialCategory, std::allocator<ETutorialCategory> > * TransVector
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x557dab137130 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:688:1, line:725:1> line:688:27 class allocator definition implicit_instantiation
+|-DefinitionData empty standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided defaulted_is_constexpr
+| |-CopyConstructor non_trivial user_declared has_const_param implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-TemplateArgument type 'ETutorialCategory'
+| `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|   `-Enum 0x557daaff8a60 'ETutorialCategory'
+|-CXXRecordDecl 0x557dab13b268 <col:21, col:27> col:27 implicit class allocator
+|-AccessSpecDecl 0x557dab13b2f8 <line:689:1, col:7> col:1 public
+|-CXXConstructorDecl 0x557dab13b388 <line:690:5, col:15> col:5 allocator 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab100078
+|-CXXConstructorDecl 0x557dab13b5b0 <line:691:5, col:31> col:5 allocator 'void (const allocator<ETutorialCategory> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab1002e0
+| `-ParmVarDecl 0x557dab13b4c8 <col:15, col:30> col:31 'const allocator<ETutorialCategory> &'
+|-FunctionTemplateDecl 0x557dab13ba20 <line:692:5, col:58> col:26 allocator
+| |-TemplateTypeParmDecl 0x557dab13b688 <col:14, col:20> col:20 class depth 0 index 0 _Tp1
+| |-CXXConstructorDecl 0x557dab13b970 <col:26, col:58> col:26 allocator 'void (const allocator<_Tp1> &) __attribute__((thiscall))' implicit-inline
+| | `-ParmVarDecl 0x557dab13b848 <col:36, col:57> col:58 'const allocator<_Tp1> &'
+| `-CXXConstructorDecl 0x557dab13cb10 <col:26, col:58> col:26 allocator 'void (const allocator<ETutorialCategory> &) __attribute__((thiscall))' implicit_instantiation implicit-inline
+|   |-TemplateArgument type 'ETutorialCategory'
+|   | `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|   |   `-Enum 0x557daaff8a60 'ETutorialCategory'
+|   `-ParmVarDecl 0x557dab13ca48 <col:36, col:57> col:58 'const allocator<ETutorialCategory> &'
+|-CXXDestructorDecl 0x557dab13bb30 <line:693:5, col:16> col:5 ~allocator 'void () __attribute__((thiscall))' implicit_instantiation noexcept-unevaluated 0x557dab13bb30 implicit-inline instantiated_from 0x557dab101c38
+|-CXXMethodDecl 0x557dab13c060 <line:710:5, col:42> col:10 allocate 'ETutorialCategory *(size_t, const void *) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab101f30
+| |-ParmVarDecl 0x557dab13bca0 <col:19, col:26> col:26 n 'size_t':'unsigned int'
+| `-ParmVarDecl 0x557dab13bd08 <col:28, col:41> col:40 'const void *'
+|-CXXMethodDecl 0x557dab13c2c0 <line:717:5, col:34> col:10 deallocate 'void (ETutorialCategory *, size_t) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab1021f0
+| |-ParmVarDecl 0x557dab13c138 <col:21, col:26> col:26 p 'ETutorialCategory *'
+| `-ParmVarDecl 0x557dab13c1a0 <col:28> col:34 'size_t':'unsigned int'
+`-CXXMethodDecl 0x557dab13fd70 <line:688:27> col:27 implicit operator= 'allocator<ETutorialCategory> &(const allocator<ETutorialCategory> &) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x557dab13fd70
+  `-ParmVarDecl 0x557dab13fea0 <col:27> col:27 'const allocator<ETutorialCategory> &'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::allocator" = type { i8 }
+  NonVirtualBaseLLVMType:%"class.std::allocator.base" = type {}
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x557dab13af40 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:761:1, line:771:1> line:762:7 class _STLP_alloc_proxy definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_overload_resolution implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_overload_resolution
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_overload_resolution
+| `-Destructor simple non_trivial needs_overload_resolution
+|-public 'std::allocator<ETutorialCategory>'
+|-TemplateArgument type 'ETutorialCategory *'
+| `-PointerType 0x557dab13adf0 'ETutorialCategory *'
+|   `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|     `-Enum 0x557daaff8a60 'ETutorialCategory'
+|-TemplateArgument type 'ETutorialCategory'
+| `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|   `-Enum 0x557daaff8a60 'ETutorialCategory'
+|-TemplateArgument type 'std::allocator<ETutorialCategory>'
+| `-RecordType 0x557dab137210 'std::allocator<ETutorialCategory>'
+|   `-ClassTemplateSpecialization 0x557dab137130 'allocator'
+|-CXXRecordDecl 0x557dab13c3b8 <col:1, col:7> col:7 implicit class _STLP_alloc_proxy
+|-AccessSpecDecl 0x557dab13c448 <line:763:1, col:7> col:1 public
+|-FieldDecl 0x557dab13c4b0 <line:764:5, col:12> col:12 _M_data 'ETutorialCategory *'
+|-CXXConstructorDecl 0x557dab13c738 <line:765:5, col:60> col:5 _STLP_alloc_proxy 'void (const std::allocator<ETutorialCategory> &, ETutorialCategory *) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab103a10
+| |-ParmVarDecl 0x557dab13c570 <col:23, col:49> col:49 a 'const std::allocator<ETutorialCategory> &'
+| `-ParmVarDecl 0x557dab13c5e8 <col:52, col:59> col:59 p 'ETutorialCategory *'
+|-CXXConstructorDecl 0x557dab13cc20 <line:762:7> col:7 implicit _STLP_alloc_proxy 'void (const _STLP_alloc_proxy<ETutorialCategory *, ETutorialCategory, allocator<ETutorialCategory>> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x557dab13cc20
+| `-ParmVarDecl 0x557dab13cd50 <col:7> col:7 'const _STLP_alloc_proxy<ETutorialCategory *, ETutorialCategory, allocator<ETutorialCategory>> &'
+|-CXXConstructorDecl 0x557dab13ce90 <col:7> col:7 implicit _STLP_alloc_proxy 'void (_STLP_alloc_proxy<ETutorialCategory *, ETutorialCategory, allocator<ETutorialCategory>> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x557dab13ce90
+| `-ParmVarDecl 0x557dab13fac0 <col:7> col:7 '_STLP_alloc_proxy<ETutorialCategory *, ETutorialCategory, allocator<ETutorialCategory>> &&'
+|-CXXMethodDecl 0x557dab13fba0 <col:7> col:7 implicit operator= '_STLP_alloc_proxy<ETutorialCategory *, ETutorialCategory, allocator<ETutorialCategory>> &(_STLP_alloc_proxy<ETutorialCategory *, ETutorialCategory, allocator<ETutorialCategory>> &&) __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x557dab13fba0
+| `-ParmVarDecl 0x557dab13fcd0 <col:7> col:7 '_STLP_alloc_proxy<ETutorialCategory *, ETutorialCategory, allocator<ETutorialCategory>> &&'
+`-CXXDestructorDecl 0x557dab13ff28 <col:7> col:7 implicit ~_STLP_alloc_proxy 'void () __attribute__((thiscall))' inline default noexcept-unevaluated 0x557dab13ff28
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::_STLP_alloc_proxy" = type { ptr }
+  NonVirtualBaseLLVMType:%"class.std::_STLP_alloc_proxy" = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x557dab138f40 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:780:1, line:811:1> line:780:41 class _Vector_base definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-TemplateArgument type 'ETutorialCategory'
+| `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|   `-Enum 0x557daaff8a60 'ETutorialCategory'
+|-TemplateArgument type 'std::allocator<ETutorialCategory>'
+| `-RecordType 0x557dab137210 'std::allocator<ETutorialCategory>'
+|   `-ClassTemplateSpecialization 0x557dab137130 'allocator'
+|-CXXRecordDecl 0x557dab139180 <col:35, col:41> col:41 implicit class _Vector_base
+|-AccessSpecDecl 0x557dab139210 <line:781:1, col:7> col:1 public
+|-CXXConstructorDecl 0x557dab139458 <line:782:5, col:33> col:5 _Vector_base 'void (const std::allocator<ETutorialCategory> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab104190
+| `-ParmVarDecl 0x557dab139310 <col:18, col:32> col:32 a 'const std::allocator<ETutorialCategory> &'
+|-CXXConstructorDecl 0x557dab1396d0 <line:784:5, col:42> col:5 _Vector_base 'void (size_t, const std::allocator<ETutorialCategory> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab104450
+| |-ParmVarDecl 0x557dab139520 <col:18, col:25> col:25 n 'size_t':'unsigned int'
+| `-ParmVarDecl 0x557dab139598 <col:27, col:41> col:41 a 'const std::allocator<ETutorialCategory> &'
+|-CXXDestructorDecl 0x557dab1397d8 <line:802:5, col:19> col:5 ~_Vector_base 'void () __attribute__((thiscall))' implicit_instantiation noexcept-unevaluated 0x557dab1397d8 implicit-inline instantiated_from 0x557dab104598
+|-AccessSpecDecl 0x557dab13ad90 <line:807:1, col:10> col:1 protected
+|-FieldDecl 0x557dab13ae60 <line:808:5, col:10> col:10 _M_start 'ETutorialCategory *'
+|-FieldDecl 0x557dab13aec0 <line:809:5, col:10> col:10 _M_finish 'ETutorialCategory *'
+`-FieldDecl 0x557dab140018 <line:810:5, col:40> col:40 _M_end_of_storage '_STLP_alloc_proxy<ETutorialCategory *, ETutorialCategory, allocator<ETutorialCategory>>':'std::_STLP_alloc_proxy<ETutorialCategory *, ETutorialCategory, std::allocator<ETutorialCategory>>'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::_Vector_base" = type { ptr, ptr, %"class.std::_STLP_alloc_proxy" }
+  NonVirtualBaseLLVMType:%"class.std::_Vector_base" = type { ptr, ptr, %"class.std::_STLP_alloc_proxy" }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x557dab1372e0 </home/user/FableDecomp/rebuild/include/stlport/fable_containers.h:837:1, line:1350:1> line:838:7 class vector definition implicit_instantiation
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided
+| |-CopyConstructor non_trivial user_declared has_const_param needs_overload_resolution implicit_has_const_param
+| |-MoveConstructor needs_overload_resolution
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment needs_overload_resolution
+| `-Destructor non_trivial user_declared needs_overload_resolution
+|-public '_Vector_base<ETutorialCategory, allocator<ETutorialCategory>>':'std::_Vector_base<ETutorialCategory, std::allocator<ETutorialCategory>>'
+|-TemplateArgument type 'ETutorialCategory'
+| `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|   `-Enum 0x557daaff8a60 'ETutorialCategory'
+|-TemplateArgument type 'std::allocator<ETutorialCategory>'
+| `-RecordType 0x557dab137210 'std::allocator<ETutorialCategory>'
+|   `-ClassTemplateSpecialization 0x557dab137130 'allocator'
+|-OwnerAttr 0x557dab138df0 <<invalid sloc>> Implicit
+|-CXXRecordDecl 0x557dab140098 <col:1, col:7> col:7 implicit class vector
+|-AccessSpecDecl 0x557dab140128 <line:839:1, col:7> col:1 public
+|-TypedefDecl 0x557dab140190 <line:840:5, col:18> col:18 referenced iterator 'ETutorialCategory *'
+| `-PointerType 0x557dab140150 'ETutorialCategory *'
+|   `-SubstTemplateTypeParmType 0x557dab138ec0 'ETutorialCategory' sugar class depth 0 index 0 _Tp
+|     |-ClassTemplateSpecialization 0x557dab1372e0 'vector'
+|     `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|       `-Enum 0x557daaff8a60 'ETutorialCategory'
+|-TypedefDecl 0x557dab140260 <line:841:5, col:24> col:24 referenced const_iterator 'const ETutorialCategory *'
+| `-PointerType 0x557dab140220 'const ETutorialCategory *'
+|   `-QualType 0x557dab138ec1 'const ETutorialCategory' const
+|     `-SubstTemplateTypeParmType 0x557dab138ec0 'ETutorialCategory' sugar class depth 0 index 0 _Tp
+|       |-ClassTemplateSpecialization 0x557dab1372e0 'vector'
+|       `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|         `-Enum 0x557daaff8a60 'ETutorialCategory'
+|-TypedefDecl 0x557dab1402c8 <line:842:5, col:17> col:17 value_type 'ETutorialCategory'
+| `-SubstTemplateTypeParmType 0x557dab138ec0 'ETutorialCategory' sugar class depth 0 index 0 _Tp
+|   |-ClassTemplateSpecialization 0x557dab1372e0 'vector'
+|   `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|     `-Enum 0x557daaff8a60 'ETutorialCategory'
+|-TypedefDecl 0x557dab140320 <line:848:5, col:20> col:20 referenced size_type 'size_t':'unsigned int'
+| `-ElaboratedType 0x557dab1069b0 'size_t' sugar
+|   `-UsingType 0x557dab106980 'size_t' sugar
+|     |-UsingShadow 0x557dab0767e8 'size_t'
+|     `-TypedefType 0x557dab0896c0 'size_t' sugar
+|       |-Typedef 0x557dab06ed10 'size_t'
+|       `-BuiltinType 0x557daaff7d00 'unsigned int'
+|-TypedefDecl 0x557dab1408a0 <line:849:5, col:74> col:74 _IsPODType 'typename __type_traits<ETutorialCategory>::has_trivial_assignment_operator':'std::__false_type'
+| `-ElaboratedType 0x557dab140850 'typename __type_traits<ETutorialCategory>::has_trivial_assignment_operator' sugar
+|   `-TypedefType 0x557dab140820 'std::__type_traits<ETutorialCategory>::has_trivial_assignment_operator' sugar
+|     |-Typedef 0x557dab1406f8 'has_trivial_assignment_operator'
+|     `-ElaboratedType 0x557dab0e00f0 '__false_type' sugar
+|       `-RecordType 0x557dab0da840 'std::__false_type'
+|         `-CXXRecord 0x557dab0da7b0 '__false_type'
+|-CXXConstructorDecl 0x557dab140f00 <line:882:5, col:45> col:14 vector 'void (const std::allocator<ETutorialCategory> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10adf0
+| `-ParmVarDecl 0x557dab140940 <col:21, col:44> col:35 a 'const std::allocator<ETutorialCategory> &'
+|-CXXConstructorDecl 0x557dab141270 <line:895:5, col:65> col:5 vector 'void (size_type, const ETutorialCategory &, const std::allocator<ETutorialCategory> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10b180
+| |-ParmVarDecl 0x557dab140fc8 <col:12, col:22> col:22 n 'size_type':'unsigned int'
+| |-ParmVarDecl 0x557dab1410a0 <col:24, col:35> col:35 value 'const ETutorialCategory &'
+| `-ParmVarDecl 0x557dab141118 <col:41, col:64> col:55 a 'const std::allocator<ETutorialCategory> &'
+|-CXXConstructorDecl 0x557dab141408 <line:927:5, col:32> col:14 vector 'void (size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10b370
+| `-ParmVarDecl 0x557dab141358 <col:21, col:31> col:31 n 'size_type':'unsigned int'
+|-CXXConstructorDecl 0x557dab1416b0 <line:950:5, col:27> col:5 vector 'void (const vector<ETutorialCategory> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10b5f0
+| `-ParmVarDecl 0x557dab141588 <col:12, col:26> col:26 x 'const vector<ETutorialCategory> &'
+|-CXXDestructorDecl 0x557dab1417b0 <line:979:5, col:13> col:5 ~vector 'void () __attribute__((thiscall))' implicit_instantiation noexcept-unevaluated 0x557dab1417b0 implicit-inline instantiated_from 0x557dab10b700
+|-CXXMethodDecl 0x557dab141940 <line:1001:5, col:28> col:12 get_allocator 'std::allocator<ETutorialCategory> () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x557dab10b870
+|-CXXMethodDecl 0x557dab141ae0 <line:1010:5, col:20> col:14 begin 'iterator () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10ba00
+|-CXXMethodDecl 0x557dab141c80 <line:1011:5, col:28> col:20 begin 'const_iterator () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x557dab10bb90
+|-CXXMethodDecl 0x557dab141d68 <line:1012:5, col:18> col:14 end 'iterator () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10bca0
+|-CXXMethodDecl 0x557dab141e40 <line:1013:5, col:26> col:20 end 'const_iterator () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x557dab10e210
+|-CXXMethodDecl 0x557dab1427a0 <line:1014:5, col:22> col:15 used size 'size_type () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x557dab10e350
+|-CXXMethodDecl 0x557dab142858 <line:1030:5, col:18> col:10 empty 'bool () __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x557dab10e450
+|-CXXMethodDecl 0x557dab1429f0 <line:1048:5, col:16> col:10 front 'ETutorialCategory &() __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10e5b0
+|-CXXMethodDecl 0x557dab142ac8 <line:1050:5, col:15> col:10 back 'ETutorialCategory &() __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10e678
+|-CXXMethodDecl 0x557dab142c00 <line:1051:5, col:23> col:16 back 'const ETutorialCategory &() __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x557dab10e7a0
+|-CXXMethodDecl 0x557dab142cc8 <line:1052:5, col:19> col:10 pop_back 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10e878
+|-CXXMethodDecl 0x557dab142e90 <line:1085:5, col:32> col:10 operator[] 'ETutorialCategory &(size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10ea40
+| `-ParmVarDecl 0x557dab142d80 <col:21, col:31> col:31 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x557dab143060 <line:1086:5, col:40> col:16 operator[] 'const ETutorialCategory &(size_type) __attribute__((thiscall)) const' implicit_instantiation implicit-inline instantiated_from 0x557dab10ec10
+| `-ParmVarDecl 0x557dab142f50 <col:27, col:37> col:37 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x557dab143250 <line:1122:5, col:32> col:10 push_back 'void (const ETutorialCategory &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10edf0
+| `-ParmVarDecl 0x557dab143140 <col:20, col:31> col:31 x 'const ETutorialCategory &'
+|-CXXMethodDecl 0x557dab1434b0 <line:1135:5, col:51> col:14 insert 'iterator (iterator, const ETutorialCategory &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab10f040
+| |-ParmVarDecl 0x557dab143320 <col:21, col:30> col:30 position 'iterator':'ETutorialCategory *'
+| `-ParmVarDecl 0x557dab143398 <col:39, col:50> col:50 x 'const ETutorialCategory &'
+|-CXXMethodDecl 0x557dab143690 <line:1166:5, col:37> col:14 erase 'iterator (iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab113f40
+| `-ParmVarDecl 0x557dab143588 <col:20, col:29> col:29 position 'iterator':'ETutorialCategory *'
+|-CXXMethodDecl 0x557dab143930 <line:1184:5, col:48> col:14 erase 'iterator (iterator, iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab114190
+| |-ParmVarDecl 0x557dab1437a0 <col:20, col:29> col:29 first 'iterator':'ETutorialCategory *'
+| `-ParmVarDecl 0x557dab143818 <col:35, col:44> col:44 last 'iterator':'ETutorialCategory *'
+|-CXXMethodDecl 0x557dab143a08 <line:1198:5, col:16> col:10 clear 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab114278
+|-CXXMethodDecl 0x557dab143c50 <line:1229:5, col:41> col:10 resize 'void (size_type, const ETutorialCategory &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab1144c0
+| |-ParmVarDecl 0x557dab143ac0 <col:17, col:27> col:27 n 'size_type':'unsigned int'
+| `-ParmVarDecl 0x557dab143b38 <col:29, col:40> col:40 x 'const ETutorialCategory &'
+|-CXXMethodDecl 0x557dab143da8 <line:1263:5, col:28> col:10 resize 'void (size_type) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab114618
+| `-ParmVarDecl 0x557dab143d18 <col:17, col:27> col:27 n 'size_type':'unsigned int'
+|-CXXMethodDecl 0x557dab1440a0 <line:1268:5, col:67> col:10 _M_fill_insert 'void (iterator, size_type, const ETutorialCategory &) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x557dab114910
+| |-ParmVarDecl 0x557dab143e88 <col:25, col:34> col:34 position 'iterator':'ETutorialCategory *'
+| |-ParmVarDecl 0x557dab143ef0 <col:43, col:53> col:53 n 'size_type':'unsigned int'
+| `-ParmVarDecl 0x557dab143f68 <col:55, col:66> col:66 x 'const ETutorialCategory &'
+|-AccessSpecDecl 0x557dab144170 <line:1319:1, col:10> col:1 protected
+|-CXXMethodDecl 0x557dab1444c0 <line:1321:5, col:111> col:10 _M_insert_overflow 'void (iterator, const ETutorialCategory &, const __false_type &, size_type, bool) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x557dab114d60
+| |-ParmVarDecl 0x557dab1441a8 <col:29, col:38> col:38 position 'iterator':'ETutorialCategory *'
+| |-ParmVarDecl 0x557dab144220 <col:47, col:58> col:58 x 'const ETutorialCategory &'
+| |-ParmVarDecl 0x557dab144288 <col:60, col:78> col:79 'const __false_type &'
+| |-ParmVarDecl 0x557dab1442f0 <col:80, col:90> col:90 fillLength 'size_type':'unsigned int'
+| `-ParmVarDecl 0x557dab144358 <col:101, col:106> col:106 atEnd 'bool'
+|-CXXMethodDecl 0x557dab144970 <line:1322:5, col:110> col:10 _M_insert_overflow 'void (iterator, const ETutorialCategory &, const __true_type &, size_type, bool) __attribute__((thiscall))' implicit_instantiation instantiated_from 0x557dab1151b0
+| |-ParmVarDecl 0x557dab1445b0 <col:29, col:38> col:38 position 'iterator':'ETutorialCategory *'
+| |-ParmVarDecl 0x557dab144628 <col:47, col:58> col:58 x 'const ETutorialCategory &'
+| |-ParmVarDecl 0x557dab144690 <col:60, col:77> col:78 'const __true_type &'
+| |-ParmVarDecl 0x557dab1446f8 <col:79, col:89> col:89 fillLength 'size_type':'unsigned int'
+| `-ParmVarDecl 0x557dab144800 <col:100, col:105> col:105 atEnd 'bool'
+|-CXXMethodDecl 0x557dab144a60 <line:1329:5, col:19> col:10 _M_clear 'void () __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab1152b0
+`-CXXMethodDecl 0x557dab144d50 <line:1334:5, col:49> col:10 _M_set 'void (iterator, iterator, iterator) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab115590
+  |-ParmVarDecl 0x557dab144b28 <col:17, col:26> col:26 s 'iterator':'ETutorialCategory *'
+  |-ParmVarDecl 0x557dab144ba0 <col:28, col:37> col:37 f 'iterator':'ETutorialCategory *'
+  `-ParmVarDecl 0x557dab144c18 <col:39, col:48> col:48 e 'iterator':'ETutorialCategory *'
+
+Layout: <CGRecordLayout
+  LLVMType:%"class.std::vector" = type { %"class.std::_Vector_base" }
+  NonVirtualBaseLLVMType:%"class.std::vector" = type { %"class.std::_Vector_base" }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x557dab0684d0 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVectorGenericType.h:5:1, line:11:1> line:5:7 referenced class CPersistContext_TransferableVectorGenericType definition
+|-DefinitionData polymorphic abstract literal has_constexpr_non_copy_move_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial constexpr needs_implicit defaulted_is_constexpr
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x557dab0685e8 <col:1, col:7> col:7 implicit class CPersistContext_TransferableVectorGenericType
+|-AccessSpecDecl 0x557dab068678 <line:6:1, col:7> col:1 public
+|-CXXMethodDecl 0x557dab068728 <line:7:5, col:25> col:18 Size 'long () __attribute__((thiscall))' virtual pure
+|-CXXMethodDecl 0x557dab0688b0 <line:8:5, col:31> col:18 Resize 'void (long) __attribute__((thiscall))' virtual pure
+| `-ParmVarDecl 0x557dab0687e8 <col:25> col:29 'long'
+|-CXXMethodDecl 0x557dab068cd0 <line:9:5, col:66> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x557dab068a08 <col:30, col:45> col:46 'CPersistContext &'
+| |-ParmVarDecl 0x557dab068b18 <col:47, col:58> col:59 'CCharString &'
+| `-ParmVarDecl 0x557dab068b98 <col:60> col:64 'long'
+|-CXXMethodDecl 0x557dab06e3a0 <line:10:5, col:67> col:18 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x557dab068da8 <col:29, col:44> col:45 'CPersistContext &'
+| |-ParmVarDecl 0x557dab06e1e8 <col:46, col:59> col:60 'CStringParser &'
+| `-ParmVarDecl 0x557dab06e268 <col:61> col:65 'long'
+|-CXXMethodDecl 0x557dab06e550 <line:5:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(const CPersistContext_TransferableVectorGenericType &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x557dab06e550
+| `-ParmVarDecl 0x557dab06e680 <col:7> col:7 'const CPersistContext_TransferableVectorGenericType &'
+|-CXXMethodDecl 0x557dab06e750 <col:7> col:7 implicit operator= 'CPersistContext_TransferableVectorGenericType &(CPersistContext_TransferableVectorGenericType &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x557dab06e750
+| `-ParmVarDecl 0x557dab06e880 <col:7> col:7 'CPersistContext_TransferableVectorGenericType &&'
+`-CXXDestructorDecl 0x557dab06e918 <col:7> col:7 implicit ~CPersistContext_TransferableVectorGenericType 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x557dab06e918
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVectorGenericType = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x557dab136e10 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVector.h:13:1, line:22:1> line:13:25 class CPersistContext_TransferableVector definition implicit_instantiation
+|-DefinitionData polymorphic has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-public 'CPersistContext_TransferableVectorGenericType'
+|-TemplateArgument type 'ETutorialCategory'
+| `-EnumType 0x557daaff8b00 'ETutorialCategory'
+|   `-Enum 0x557daaff8a60 'ETutorialCategory'
+|-CXXRecordDecl 0x557dab137020 <col:19, col:25> col:25 implicit class CPersistContext_TransferableVector
+|-AccessSpecDecl 0x557dab1370b0 <line:14:1, col:7> col:1 public
+|-CXXConstructorDecl 0x557dab137738 <line:15:5, col:80> col:5 CPersistContext_TransferableVector 'void (std::vector<ETutorialCategory, std::allocator<ETutorialCategory>> &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x557dab1343a0
+| `-ParmVarDecl 0x557dab1375f0 <col:40, col:75> col:75 value 'std::vector<ETutorialCategory, std::allocator<ETutorialCategory>> &'
+|-AccessSpecDecl 0x557dab137800 <line:16:1, col:8> col:1 private
+|-CXXMethodDecl 0x557dab137828 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/0040fb60.cpp:12:1, line:15:1> line:12:45 Size 'long () __attribute__((thiscall))' explicit_instantiation_definition virtual instantiated_from 0x557dab1344a8
+| |-Overrides: [ 0x557dab068728 CPersistContext_TransferableVectorGenericType::Size 'long () __attribute__((thiscall))' ]
+| `-CompoundStmt 0x557dab145238 <line:13:1, line:15:1> FPEvalMethod=2
+|   `-ReturnStmt 0x557dab145228 <line:14:5, col:30>
+|     `-ImplicitCastExpr 0x557dab145208 <col:12, col:30> 'long' <IntegralCast> FPEvalMethod=2
+|       `-CXXMemberCallExpr 0x557dab144ec0 <col:12, col:30> 'size_type':'unsigned int' FPEvalMethod=2
+|         `-MemberExpr 0x557dab144e40 <col:12, col:25> '<bound member function type>' ->size 0x557dab1427a0
+|           `-ImplicitCastExpr 0x557dab144ea0 <col:12> 'const std::vector<ETutorialCategory> *' <NoOp> FPEvalMethod=2
+|             `-ImplicitCastExpr 0x557dab144e20 <col:12> 'std::vector<ETutorialCategory, std::allocator<ETutorialCategory>> *' <LValueToRValue> FPEvalMethod=2
+|               `-MemberExpr 0x557dab138dc0 <col:12> 'std::vector<ETutorialCategory, std::allocator<ETutorialCategory>> *' lvalue ->TransVector 0x557dab1380e0
+|                 `-CXXThisExpr 0x557dab138db0 <col:12> 'CPersistContext_TransferableVector<ETutorialCategory> *' implicit this
+|-CXXMethodDecl 0x557dab1379a0 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableVector.h:18:5, col:34> col:18 Resize 'void (long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x557dab134628
+| |-Overrides: [ 0x557dab0688b0 CPersistContext_TransferableVectorGenericType::Resize 'void (long) __attribute__((thiscall))' ]
+| `-ParmVarDecl 0x557dab137910 <col:25, col:30> col:30 size 'long'
+|-CXXMethodDecl 0x557dab137bd0 <line:19:5, col:82> col:18 TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x557dab136460
+| |-Overrides: [ 0x557dab068cd0 CPersistContext_TransferableVectorGenericType::TransferOut 'void (CPersistContext &, CCharString &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x557dab137a60 <col:30, col:47> col:47 context 'CPersistContext &'
+| |-ParmVarDecl 0x557dab137ac8 <col:55, col:68> col:68 out 'CCharString &'
+| `-ParmVarDecl 0x557dab137b30 <col:72, col:77> col:77 index 'long'
+|-CXXMethodDecl 0x557dab137e10 <line:20:5, col:86> col:18 TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x557dab1366d8
+| |-Overrides: [ 0x557dab06e3a0 CPersistContext_TransferableVectorGenericType::TransferIn 'void (CPersistContext &, CStringParser &, long) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x557dab137ca0 <col:29, col:46> col:46 context 'CPersistContext &'
+| |-ParmVarDecl 0x557dab137d08 <col:54, col:69> col:69 parser 'CStringParser &'
+| `-ParmVarDecl 0x557dab137d70 <col:76, col:81> col:81 index 'long'
+|-FieldDecl 0x557dab1380e0 <line:21:5, col:40> col:40 referenced TransVector 'std::vector<ETutorialCategory, std::allocator<ETutorialCategory>> *'
+|-CXXMethodDecl 0x557dab1381f0 <line:13:25> col:25 implicit operator= 'CPersistContext_TransferableVector<ETutorialCategory> &(const CPersistContext_TransferableVector<ETutorialCategory> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x557dab1381f0
+| `-ParmVarDecl 0x557dab138320 <col:25> col:25 'const CPersistContext_TransferableVector<ETutorialCategory> &'
+|-CXXMethodDecl 0x557dab1388e0 <col:25> col:25 implicit operator= 'CPersistContext_TransferableVector<ETutorialCategory> &(CPersistContext_TransferableVector<ETutorialCategory> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x557dab1388e0
+| `-ParmVarDecl 0x557dab138a10 <col:25> col:25 'CPersistContext_TransferableVector<ETutorialCategory> &&'
+`-CXXDestructorDecl 0x557dab138aa8 <col:25> col:25 implicit ~CPersistContext_TransferableVector 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x557dab138aa8
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableVector = type { %class.CPersistContext_TransferableVectorGenericType, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

@@ -1,0 +1,32 @@
+
+*** Dumping AST Record Layout
+         0 | struct CTBaseSingletonNoDefaultAlloc
+         0 |   (CTBaseSingletonNoDefaultAlloc vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x557925e16a60 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/S2/orig/rows/009a6b70.cpp:13:1, line:15:1> line:13:8 referenced struct CTBaseSingletonNoDefaultAlloc definition
+|-DefinitionData polymorphic has_constexpr_non_copy_move_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial constexpr defaulted_is_constexpr
+| |-CopyConstructor simple non_trivial has_const_param implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-CXXRecordDecl 0x557925e78fb8 <col:1, col:8> col:8 implicit referenced struct CTBaseSingletonNoDefaultAlloc
+|-CXXDestructorDecl 0x557925e79130 <line:14:5, col:48> col:13 referenced ~CTBaseSingletonNoDefaultAlloc 'void () __attribute__((thiscall)) noexcept' virtual implicit-inline
+| `-CompoundStmt 0x557925e794c0 <col:46, col:48> FPEvalMethod=2
+|-CXXMethodDecl 0x557925e792f0 <line:13:8> col:8 implicit operator= 'CTBaseSingletonNoDefaultAlloc &(const CTBaseSingletonNoDefaultAlloc &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x557925e792f0
+| `-ParmVarDecl 0x557925e79420 <col:8> col:8 'const CTBaseSingletonNoDefaultAlloc &'
+|-CXXConstructorDecl 0x557925e79e78 <col:8> col:8 implicit used constexpr CTBaseSingletonNoDefaultAlloc 'void () __attribute__((thiscall)) noexcept' inline default
+| `-CompoundStmt 0x557925e824a0 <col:8>
+`-CXXConstructorDecl 0x557925e822e8 <col:8> col:8 implicit constexpr CTBaseSingletonNoDefaultAlloc 'void (const CTBaseSingletonNoDefaultAlloc &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x557925e822e8
+  `-ParmVarDecl 0x557925e82420 <col:8> col:8 'const CTBaseSingletonNoDefaultAlloc &'
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CTBaseSingletonNoDefaultAlloc = type { ptr }
+  NonVirtualBaseLLVMType:%struct.CTBaseSingletonNoDefaultAlloc = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

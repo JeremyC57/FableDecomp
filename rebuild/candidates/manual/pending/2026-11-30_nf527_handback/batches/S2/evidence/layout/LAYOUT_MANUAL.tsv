@@ -1,0 +1,3 @@
+address	head_class	head_sizeof	head_plus4	new_class	new_sizeof	new_plus4	verdict
+004b6aa0	CTBaseSingletonNoDefaultAlloc	4	-	CTBaseSingletonNoDefaultAlloc<class CQuestManager>	4	-	SAME (sizeof 4 both, vfptr at 0, no members: struct v class template, as NF525 0x0043CB60)
+009a6b70	CTBaseSingletonNoDefaultAlloc	4	-	CTBaseSingletonNoDefaultAlloc<class CDriveManager>	4	-	SAME (sizeof 4 both, vfptr at 0, no members: struct v class template, as NF525 0x0043CB60)

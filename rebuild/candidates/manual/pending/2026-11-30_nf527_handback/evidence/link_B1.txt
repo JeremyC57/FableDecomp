@@ -1,0 +1,45 @@
+## HEAD set (16 objects): 0040fb60/work 005663b0/work 0057f6dd/work 0057f745/work 005c0923/work 005e8cb0/work 006d3800/work 005663c0/work 0040f870/work 0044b800/work 004aa340/work 0077fdc0/work 0057f6e9/work 005e8cc0/work 005663f0/work 0040fba0/work
+duplicates 9
+  DUP 005663b0.obj : warning LNK4006: "public: int __thiscall T::Size(void)" (?Size@T@@QAEHXZ) already defined in 0040fb60.obj; second definition ignored
+  DUP 0057f6dd.obj : warning LNK4006: "public: int __thiscall T::Size(void)" (?Size@T@@QAEHXZ) already defined in 0040fb60.obj; second definition ignored
+  DUP 005c0923.obj : warning LNK4006: "public: long __thiscall CPersistContext_TransferableVector::vfunc_0(void)" (?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ) already defined in 0057f745.obj; second definition ignored
+  DUP 005e8cb0.obj : warning LNK4006: "public: int __thiscall T::Size(void)" (?Size@T@@QAEHXZ) already defined in 0040fb60.obj; second definition ignored
+  DUP 006d3800.obj : warning LNK4006: "public: long __thiscall CPersistContext_TransferableVector::vfunc_0(void)" (?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ) already defined in 0057f745.obj; second definition ignored
+  DUP hiscall CPersistContext_TransferableComponent::TransferOut(class CPersistContext *,class CCharString *)" (?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z) already defined in 0040f870.obj; second definition ignored
+  DUP dc0.obj : warning LNK4006: "public: virtual void __thiscall CTransferableLong_009e2560::TransferOut(class CPersistContext *,long)" (?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z) already defined in 004aa340.obj; second definition ignored
+  DUP scall CPersistContext_TransferableVector::TransferIn(class CPersistContext *,class CStringParser *,long)" (?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z) already defined in 005663c0.obj; second definition ignored
+  DUP hiscall CPersistContext_TransferableVector::TransferOut(class CPersistContext *,class CCharString *,long)" (?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z) already defined in 005663f0.obj; second definition ignored
+DEFINED ?Size@T@@QAEHXZ in 0040fb60.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@W4CUnprovenEnum4_005e8cc0@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 005e8cc0.obj
+DEFINED ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z in 005663c0.obj
+DEFINED ?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z in 0040f870.obj
+DEFINED ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z in 005663f0.obj
+DEFINED ?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z in 004aa340.obj
+DEFINED ?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ in 0057f745.obj
+## new set (16 objects): 0040fb60/work 005663b0/work 0057f6dd/work 0057f745/work 005c0923/work 005e8cb0/work 006d3800/work 005663c0/work 0040f870/work 0044b800/work 004aa340/work 0077fdc0/work 0057f6e9/work 005e8cc0/work 005663f0/work 0040fba0/work
+duplicates 0
+DEFINED ?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ in 0057f6dd.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ in 005e8cb0.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ in 005663b0.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ in 006d3800.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ in 0057f745.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ in 005c0923.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ in 0040fb60.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 0057f6e9.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 005e8cc0.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 005663c0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 0040f870.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 0077fdc0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 004aa340.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 0044b800.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z in 005663f0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z in 0040fba0.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Size@T@@QAEHXZ
+RESOLVED_TO_GONE ?TransferIn@?$CPersistContext_TransferableVector@W4CUnprovenEnum4_005e8cc0@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+RESOLVED_TO_GONE ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
+RESOLVED_TO_GONE ?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z
+RESOLVED_TO_GONE ?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z
+RESOLVED_TO_GONE ?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
+RESOLVED_TO_GONE ?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ
+LK_DONE

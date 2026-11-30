@@ -1,0 +1,5 @@
+005c0923 CPersistContext_TransferableVector::vfunc_0 MATCH
+FAIL 005c0923 self   agree_unverified ?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext_TransferableVector: #include "engine/CPersistContext_TransferableVector.h"
+FAIL LOCAL_CLASS SRange: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

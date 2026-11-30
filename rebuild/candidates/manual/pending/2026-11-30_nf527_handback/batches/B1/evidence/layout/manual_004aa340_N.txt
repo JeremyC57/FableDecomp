@@ -1,0 +1,685 @@
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext
+         0 |   const CDefinitionManager * PDefinitionManager
+         4 |   const CSymbolMap * PSymbolMap
+         8 |   CStringParser * PParser
+        12 |   void (*)(const CCharString &) __attribute__((fastcall)) ErrorCallback
+        16 |   CCharString * PStringToClean
+        20 |   _Bool UseDefaults
+        21 |   _Bool UseCRCCheck
+        22 |   _Bool SingleTransfer
+        23 |   _Bool Finished
+        24 |   EMode Mode
+        28 |   _Bool Binary
+        32 |   CCharString * PStringToSaveTo
+        36 |   CMemoryDataInputStream * PLoadStream
+        40 |   CDataOutputStream * PSaveStream
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CBaseClass
+         0 |   (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CBaseClassNonCopyable
+         0 |   class CBaseClass (primary base)
+         0 |     (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CWideStringData
+         0 |   wchar_t * text
+         4 |   fable_u32 unknown04
+         8 |   fable_u32 unknown08
+        12 |   fable_i32 owners
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CCharStringData
+         0 |   char * text
+         4 |   fable_u32 unknown04
+         8 |   fable_u32 unknown08
+        12 |   fable_u8 flags0C
+        13 |   fable_i32 owners
+           | [sizeof=17, align=1,
+           |  nvsize=17, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class CWideString
+         0 |   CWideStringData * storage_
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CCharString
+         0 |   CCharStringData * storage_
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDataStream
+         0 |   class CBaseClassNonCopyable (primary base)
+         0 |     class CBaseClass (primary base)
+         0 |       (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CDataOutputStream
+         0 |   class CDataStream (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |   class CCharString NewLine
+         4 |     CCharStringData * storage_
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class exception
+         0 |   (exception vftable pointer)
+         4 |   __exString _m_what
+         8 |   int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_exception
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_alloc
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct _iobuf
+         0 |   char * _ptr
+         4 |   int _cnt
+         8 |   char * _base
+        12 |   int _flag
+        16 |   int _file
+        20 |   int _charbuf
+        24 |   int _bufsiz
+        28 |   char * _tmpfname
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct std::input_iterator_tag (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::forward_iterator_tag (empty)
+         0 |   struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::bidirectional_iterator_tag (empty)
+         0 |   struct std::forward_iterator_tag (base) (empty)
+         0 |     struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class CIDrawWorld
+         0 |   (CIDrawWorld vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<class CCharString> (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<class CCharString *, class CCharString, class std::allocator<class CCharString> >
+         0 |   class std::allocator<class CCharString> (base) (empty)
+         0 |   class CCharString * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_Vector_base<class CCharString, class std::allocator<class CCharString> >
+         0 |   class CCharString * _M_start
+         4 |   class CCharString * _M_finish
+         8 |   class std::_STLP_alloc_proxy<class CCharString *, class CCharString, class std::allocator<class CCharString> > _M_end_of_storage
+         8 |     class std::allocator<class CCharString> (base) (empty)
+         8 |     class CCharString * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::vector<class CCharString>
+         0 |   class std::_Vector_base<class CCharString, class std::allocator<class CCharString> > (base)
+         0 |     class CCharString * _M_start
+         4 |     class CCharString * _M_finish
+         8 |     class std::_STLP_alloc_proxy<class CCharString *, class CCharString, class std::allocator<class CCharString> > _M_end_of_storage
+         8 |       class std::allocator<class CCharString> (base) (empty)
+         8 |       class CCharString * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CArray<class CCharString>
+         0 |   class std::vector<class CCharString> (base)
+         0 |     class std::_Vector_base<class CCharString, class std::allocator<class CCharString> > (base)
+         0 |       class CCharString * _M_start
+         4 |       class CCharString * _M_finish
+         8 |       class std::_STLP_alloc_proxy<class CCharString *, class CCharString, class std::allocator<class CCharString> > _M_end_of_storage
+         8 |         class std::allocator<class CCharString> (base) (empty)
+         8 |         class CCharString * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<class CTestQuest> (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<class CTestQuest *, class CTestQuest, class std::allocator<class CTestQuest> >
+         0 |   class std::allocator<class CTestQuest> (base) (empty)
+         0 |   class CTestQuest * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_Vector_base<class CTestQuest, class std::allocator<class CTestQuest> >
+         0 |   class CTestQuest * _M_start
+         4 |   class CTestQuest * _M_finish
+         8 |   class std::_STLP_alloc_proxy<class CTestQuest *, class CTestQuest, class std::allocator<class CTestQuest> > _M_end_of_storage
+         8 |     class std::allocator<class CTestQuest> (base) (empty)
+         8 |     class CTestQuest * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::vector<class CTestQuest>
+         0 |   class std::_Vector_base<class CTestQuest, class std::allocator<class CTestQuest> > (base)
+         0 |     class CTestQuest * _M_start
+         4 |     class CTestQuest * _M_finish
+         8 |     class std::_STLP_alloc_proxy<class CTestQuest *, class CTestQuest, class std::allocator<class CTestQuest> > _M_end_of_storage
+         8 |       class std::allocator<class CTestQuest> (base) (empty)
+         8 |       class CTestQuest * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<class CEnginePrimitiveHandle> (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> >
+         0 |   class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+         0 |   class CEnginePrimitiveHandle * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> >
+         0 |   class CEnginePrimitiveHandle * _M_start
+         4 |   class CEnginePrimitiveHandle * _M_finish
+         8 |   class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+         8 |     class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+         8 |     class CEnginePrimitiveHandle * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::vector<class CEnginePrimitiveHandle>
+         0 |   class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+         0 |     class CEnginePrimitiveHandle * _M_start
+         4 |     class CEnginePrimitiveHandle * _M_finish
+         8 |     class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+         8 |       class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+         8 |       class CEnginePrimitiveHandle * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CWorld
+         0 |   class CBaseClassNonCopyable (primary base)
+         0 |     class CBaseClass (primary base)
+         0 |       (CBaseClass vftable pointer)
+         4 |   class CIDrawWorld (base)
+         4 |     (CIDrawWorld vftable pointer)
+         8 |   CMainGameComponent * Component
+        12 |   CPlayerManager * PlayerManager
+        16 |   CGameDefinitionManager * DefinitionManager
+        20 |   CWorldMap * PWorldMap_ptr
+        24 |   CEnvironment * PEnvironment_ptr
+        28 |   CGameTimeManager * PGameTimeManager_ptr
+        32 |   CThingSearchTools * PThingSearchTools_ptr
+        36 |   CAtmosProcess * PAtmosProcessor_Data
+        40 |   CCPPointerInfo * PAtmosProcessor_Info
+        44 |   CAIGameCameraBase * PGameCamera_ptr
+        48 |   CAIGameCameraBase * PGameCameraManager_ptr
+        52 |   CAIGameCameraBase * PCurrentGameCamera
+        56 |   CGameScriptInterface * PGameScriptInterface_ptr
+        60 |   CMeshDataBank * PMainMeshBank_Data
+        64 |   CCPPointerInfo * PMainMeshBank_Info
+        68 |   C3DAnimationManager * PAnimationManager
+        72 |   CNavigatorManager * PNavigationManager_ptr
+        76 |   CCombatManager * PThingCombatManager_ptr
+        80 |   CThingManager * PThingManager_ptr
+        84 |   CFactionManager * PFactionManager_ptr
+        88 |   CScriptInfoManager * PScriptInfoManager_Data
+        92 |   CCPPointerInfo * PScriptInfoManager_Info
+        96 |   CMessageEventManager * PMessageEventManager_Data
+       100 |   CCPPointerInfo * PMessageEventManager_Info
+       104 |   CBulletTimeManager * PBulletTimeManager_ptr
+       108 |   CMusicManager * PMusicManager_Data
+       112 |   CCPPointerInfo * PMusicManager_Info
+       116 |   COpinionReactionManager * POpinionReactionManager_Data
+       120 |   CCPPointerInfo * POpinionReactionManager_Info
+       124 |   CScriptConversationManager * PScriptConversationManager_ptr
+       128 |   _Bool JustLoaded
+       129 |   unsigned char[3] _pad_0x81
+       132 |   CCharStringData * CurrentWorldName_PStringData
+       136 |   long ConsolePauseAtFrameNumber
+       140 |   long FrameStarted3DRendering
+       144 |   double LastUpdateTimeLength
+       152 |   double LastUpdateTime
+       160 |   long CountdownTimer
+       164 |   _Bool Paused
+       165 |   _Bool SlowMotion
+       166 |   _Bool ShowDebugText
+       167 |   _Bool ShowFPSText
+       168 |   _Bool ShowProfileText
+       169 |   unsigned char[3] _pad_0xa9
+       172 |   class CArray<class CCharString> InitialActiveQuests
+       172 |     class std::vector<class CCharString> (base)
+       172 |       class std::_Vector_base<class CCharString, class std::allocator<class CCharString> > (base)
+       172 |         class CCharString * _M_start
+       176 |         class CCharString * _M_finish
+       180 |         class std::_STLP_alloc_proxy<class CCharString *, class CCharString, class std::allocator<class CCharString> > _M_end_of_storage
+       180 |           class std::allocator<class CCharString> (base) (empty)
+       180 |           class CCharString * _M_data
+       184 |   class std::vector<class CCharString> RegisteredQuests
+       184 |     class std::_Vector_base<class CCharString, class std::allocator<class CCharString> > (base)
+       184 |       class CCharString * _M_start
+       188 |       class CCharString * _M_finish
+       192 |       class std::_STLP_alloc_proxy<class CCharString *, class CCharString, class std::allocator<class CCharString> > _M_end_of_storage
+       192 |         class std::allocator<class CCharString> (base) (empty)
+       192 |         class CCharString * _M_data
+       196 |   class std::vector<class CTestQuest> ActiveTestQuests
+       196 |     class std::_Vector_base<class CTestQuest, class std::allocator<class CTestQuest> > (base)
+       196 |       class CTestQuest * _M_start
+       200 |       class CTestQuest * _M_finish
+       204 |       class std::_STLP_alloc_proxy<class CTestQuest *, class CTestQuest, class std::allocator<class CTestQuest> > _M_end_of_storage
+       204 |         class std::allocator<class CTestQuest> (base) (empty)
+       204 |         class CTestQuest * _M_data
+       208 |   unsigned long CreatureGenerationDisabledGroups
+       212 |   _Bool CreatureGenerationEnabled
+       213 |   _Bool TeleportingEnabled
+       214 |   _Bool ExperienceSpendingEnabled
+       215 |   _Bool SavingEnabled
+       216 |   _Bool DontPopulateNextLoadedRegion
+       217 |   _Bool HeroSleepingEnabled
+       218 |   _Bool MapTableShowQuestCardsOnUsed
+       219 |   _Bool ScreenToFadeInOnNextRegionChange
+       220 |   _Bool DoneExtraFrameUpdateBeforeRegionLoadScreenFadeIn
+       221 |   _Bool MiniMapEnabled
+       222 |   _Bool MiniMapActiveBeforeDisabled
+       223 |   _Bool RegionLoadDisplayRegionName
+       224 |   _Bool GuildMasterMessagesEnabled
+       225 |   _Bool SummonerDeathExplosionAffectsHero
+       226 |   _Bool WaitingForInventoryTutorialToFinish
+       227 |   unsigned char[1] _pad_0xe3
+       228 |   EPlayerMode HeroInformationScreenModeAfterTutorial
+       232 |   long FrameCachedLODCentre
+       236 |   float CachedLODCentre_X
+       240 |   float CachedLODCentre_Y
+       244 |   float CachedLODCentre_Z
+       248 |   ESaveGameLoadStatus SaveGameLoadStatus
+       252 |   class CWideString SaveGamePathName
+       252 |     CWideStringData * storage_
+       256 |   _Bool AutoSaveLocked
+       257 |   _Bool SerialisingAboutToLoadHeroState
+       258 |   _Bool SerialisingHeroState
+       259 |   _Bool SerialisingNonPersistentQuestItems
+       260 |   ERegionLoadStatus RegionLoadStatus
+       264 |   float RegionLoadStartPos_X
+       268 |   float RegionLoadStartPos_Y
+       272 |   float RegionLoadStartPos_Z
+       276 |   float RegionLoadStartAngleXY
+       280 |   unsigned char[12] RegionLoadFollowers
+       292 |   long PreviousRegion
+       296 |   long NumberOfTimesFreezeControlsModeAddedDuringRegionLoad
+       300 |   _Bool RegionLoadViaTeleporter
+       301 |   _Bool RegionLoadViaDoor
+       302 |   _Bool PutIntoPauseModeOnRegionChange
+       303 |   _Bool DisplayMiniMapOnRegionLoad
+       304 |   _Bool RegionLoadWaitingForConfirmation
+       305 |   _Bool RegionLoadScreenFullyFaded
+       306 |   _Bool RegionLoadScreenWasFadedOut
+       307 |   _Bool WaitingForResetToFrontEndConfirmation
+       308 |   ESaveType MostRecentSaveType
+       312 |   ESaveType MostRecentSaveTypeBeforeManualSave
+       316 |   class CWideString MostRecentManualSaveName
+       316 |     CWideStringData * storage_
+       320 |   _Bool AutoSaveCheckPointExists
+       321 |   unsigned char[15] SaveGameMarkerPos
+       336 |   float SaveGameMarkerAngleXY
+       340 |   float GuildSealRecallPos_X
+       344 |   float GuildSealRecallPos_Y
+       348 |   float GuildSealRecallPos_Z
+       352 |   float GuildSealRecallAngleXY
+       356 |   _Bool WeatherMaskingPrimitivesSent
+       357 |   unsigned char[3] _pad_0x165
+       360 |   class std::vector<class CEnginePrimitiveHandle> WeatherMaskingPrimitiveHandles
+       360 |     class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+       360 |       class CEnginePrimitiveHandle * _M_start
+       364 |       class CEnginePrimitiveHandle * _M_finish
+       368 |       class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+       368 |         class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+       368 |         class CEnginePrimitiveHandle * _M_data
+       372 |   unsigned char[4] AtmosBanksWaitingToCopy
+       376 |   EPlayerSpawnStatus PlayerSpawnStatus
+       380 |   long VillagerReactionDebug
+       384 |   double StartTime
+       392 |   double TimePlayed
+       400 |   _Bool HasInitialisedStartTime
+       401 |   unsigned char[7] _pad_0x191
+           | [sizeof=408, align=8,
+           |  nvsize=408, nvalign=8]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableComponentGenericType
+         0 |   (CPersistContext_TransferableComponentGenericType vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableComponent<enum CWorld::ESaveType>
+         0 |   class CPersistContext_TransferableComponentGenericType (primary base)
+         0 |     (CPersistContext_TransferableComponentGenericType vftable pointer)
+         4 |   enum CWorld::ESaveType * Object
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x5632d330d7d0 prev 0x5632d32e3960 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableComponent.h:15:1, line:20:1> line:15:7 referenced class CPersistContext_TransferableComponentGenericType definition
+|-DefinitionData polymorphic abstract has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided defaulted_is_constexpr
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x5632d330d8c8 <col:1, col:7> col:7 implicit referenced class CPersistContext_TransferableComponentGenericType
+|-AccessSpecDecl 0x5632d330d958 <line:16:1, col:7> col:1 public
+|-CXXConstructorDecl 0x5632d330d9e8 <line:17:5, col:57> col:5 CPersistContext_TransferableComponentGenericType 'void () __attribute__((thiscall))' implicit-inline
+| `-CompoundStmt 0x5632d330f478 <col:56, col:57> FPEvalMethod=2
+|-CXXMethodDecl 0x5632d330dd10 <line:18:5, col:76> col:18 TransferOut 'void (CPersistContext &, CCharString &) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x5632d330db18 <col:30, col:47> col:47 context 'CPersistContext &'
+| `-ParmVarDecl 0x5632d330dbf8 <col:56, col:69> col:69 out 'CCharString &'
+|-CXXMethodDecl 0x5632d330df80 <line:19:5, col:80> col:18 TransferIn 'void (CPersistContext &, CStringParser &) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x5632d330dde0 <col:29, col:46> col:46 context 'CPersistContext &'
+| `-ParmVarDecl 0x5632d330de60 <col:55, col:70> col:70 parser 'CStringParser &'
+|-CXXMethodDecl 0x5632d330e130 <line:15:7> col:7 implicit operator= 'CPersistContext_TransferableComponentGenericType &(const CPersistContext_TransferableComponentGenericType &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5632d330e130
+| `-ParmVarDecl 0x5632d330e260 <col:7> col:7 'const CPersistContext_TransferableComponentGenericType &'
+|-CXXMethodDecl 0x5632d330e330 <col:7> col:7 implicit operator= 'CPersistContext_TransferableComponentGenericType &(CPersistContext_TransferableComponentGenericType &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5632d330e330
+| `-ParmVarDecl 0x5632d330f2f0 <col:7> col:7 'CPersistContext_TransferableComponentGenericType &&'
+`-CXXDestructorDecl 0x5632d330f388 <col:7> col:7 implicit ~CPersistContext_TransferableComponentGenericType 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x5632d330f388
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableComponentGenericType = type { ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableComponentGenericType = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x5632d3434550 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableComponent.h:21:1, line:28:1> line:21:25 class CPersistContext_TransferableComponent definition implicit_instantiation
+|-DefinitionData polymorphic has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-public 'CPersistContext_TransferableComponentGenericType'
+|-TemplateArgument type 'CWorld::ESaveType'
+| `-EnumType 0x5632d33de020 'CWorld::ESaveType'
+|   `-Enum 0x5632d33ddf80 'ESaveType'
+|-CXXRecordDecl 0x5632d3434760 <col:19, col:25> col:25 implicit class CPersistContext_TransferableComponent
+|-AccessSpecDecl 0x5632d34347f0 <line:22:1, col:7> col:1 public
+|-FieldDecl 0x5632d3434890 <line:23:5, col:8> col:8 referenced Object 'CWorld::ESaveType *'
+|-CXXConstructorDecl 0x5632d3434a68 <line:24:5, col:52> col:5 CPersistContext_TransferableComponent 'void (CWorld::ESaveType &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x5632d330fb40
+| `-ParmVarDecl 0x5632d3434920 <col:43, col:46> col:46 object 'CWorld::ESaveType &'
+|-AccessSpecDecl 0x5632d3434b30 <line:25:1, col:8> col:1 private
+|-CXXMethodDecl 0x5632d3434c58 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/004aa340.cpp:16:1, line:20:1> line:16:48 TransferOut 'void (CPersistContext &, CCharString &) __attribute__((thiscall))' explicit_instantiation_definition virtual instantiated_from 0x5632d330fd50
+| |-Overrides: [ 0x5632d330dd10 CPersistContext_TransferableComponentGenericType::TransferOut 'void (CPersistContext &, CCharString &) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x5632d3434b58 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableComponent.h:26:30, col:47> col:47 used context 'CPersistContext &'
+| |-ParmVarDecl 0x5632d3434bc0 <col:56, col:69> col:69 used out 'CCharString &'
+| `-CompoundStmt 0x5632d3436dd0 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/004aa340.cpp:17:1, line:20:1> FPEvalMethod=2
+|   |-DeclStmt 0x5632d3436c68 <line:18:5, col:25>
+|   | `-VarDecl 0x5632d3436b40 <col:5, col:19> col:10 used value 'long' cinit
+|   |   `-ImplicitCastExpr 0x5632d3436c48 <col:18, col:19> 'long' <IntegralCast> FPEvalMethod=2
+|   |     `-ImplicitCastExpr 0x5632d3436c28 <col:18, col:19> 'CWorld::ESaveType' <LValueToRValue> FPEvalMethod=2
+|   |       `-UnaryOperator 0x5632d3436c08 <col:18, col:19> 'CWorld::ESaveType' lvalue prefix '*' cannot overflow FPEvalMethod=2
+|   |         `-ImplicitCastExpr 0x5632d3436be8 <col:19> 'CWorld::ESaveType *' <LValueToRValue> FPEvalMethod=2
+|   |           `-MemberExpr 0x5632d3436bb8 <col:19> 'CWorld::ESaveType *' lvalue ->Object 0x5632d3434890
+|   |             `-CXXThisExpr 0x5632d3436ba8 <col:19> 'CPersistContext_TransferableComponent<CWorld::ESaveType> *' implicit this
+|   `-CallExpr 0x5632d3436d90 <line:19:5, col:54> 'void' FPEvalMethod=2
+|     |-ImplicitCastExpr 0x5632d3436d70 <col:5> 'void (*)(CPersistContext *, long, long *) __attribute__((fastcall))' <FunctionToPointerDecay> FPEvalMethod=2
+|     | `-DeclRefExpr 0x5632d3436958 <col:5> 'void (CPersistContext *, long, long *) __attribute__((fastcall))' lvalue Function 0x5632d3433f60 'TransferOut_009e2560' 'void (CPersistContext *, long, long *) __attribute__((fastcall))'
+|     |-UnaryOperator 0x5632d3436ca0 <col:26, col:27> 'CPersistContext *' prefix '&' cannot overflow FPEvalMethod=2
+|     | `-DeclRefExpr 0x5632d3436c80 <col:27> 'CPersistContext' lvalue ParmVar 0x5632d3434b58 'context' 'CPersistContext &'
+|     |-CStyleCastExpr 0x5632d3436d00 <col:36, col:43> 'long' <PointerToIntegral> FPEvalMethod=2
+|     | `-UnaryOperator 0x5632d3436ce0 <col:42, col:43> 'CCharString *' prefix '&' cannot overflow FPEvalMethod=2
+|     |   `-DeclRefExpr 0x5632d3436cc0 <col:43> 'CCharString' lvalue ParmVar 0x5632d3434bc0 'out' 'CCharString &'
+|     `-UnaryOperator 0x5632d3436d50 <col:48, col:49> 'long *' prefix '&' cannot overflow FPEvalMethod=2
+|       `-DeclRefExpr 0x5632d3436d30 <col:49> 'long' lvalue Var 0x5632d3436b40 'value' 'long'
+|-CXXMethodDecl 0x5632d3434e50 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableComponent.h:27:5, col:76> col:18 TransferIn 'void (CPersistContext &, CStringParser &) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x5632d330ff70
+| |-Overrides: [ 0x5632d330df80 CPersistContext_TransferableComponentGenericType::TransferIn 'void (CPersistContext &, CStringParser &) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x5632d3434d50 <col:29, col:46> col:46 context 'CPersistContext &'
+| `-ParmVarDecl 0x5632d3434db8 <col:55, col:70> col:70 parser 'CStringParser &'
+|-CXXMethodDecl 0x5632d3434fe0 <line:21:25> col:25 implicit operator= 'CPersistContext_TransferableComponent<ESaveType> &(const CPersistContext_TransferableComponent<ESaveType> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5632d3434fe0
+| `-ParmVarDecl 0x5632d3435110 <col:25> col:25 'const CPersistContext_TransferableComponent<ESaveType> &'
+|-CXXMethodDecl 0x5632d34351e0 <col:25> col:25 implicit operator= 'CPersistContext_TransferableComponent<ESaveType> &(CPersistContext_TransferableComponent<ESaveType> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x5632d34351e0
+| `-ParmVarDecl 0x5632d3436420 <col:25> col:25 'CPersistContext_TransferableComponent<ESaveType> &&'
+`-CXXDestructorDecl 0x5632d34364b8 <col:25> col:25 implicit ~CPersistContext_TransferableComponent 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x5632d34364b8
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableComponent = type { %class.CPersistContext_TransferableComponentGenericType, ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableComponent = type { %class.CPersistContext_TransferableComponentGenericType, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x5632d3305800 prev 0x5632d32ff5c8 </home/user/FableDecomp/rebuild/include/fable_string.h:568:1, line:920:1> line:568:7 referenced class CCharString definition
+|-DefinitionData standard_layout has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided
+| |-CopyConstructor non_trivial user_declared has_const_param implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment non_trivial has_const_param user_declared implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-CXXRecordDecl 0x5632d33058f8 <col:1, col:7> col:7 implicit referenced class CCharString
+|-AccessSpecDecl 0x5632d3305988 <line:570:1, col:7> col:1 public
+|-CXXConstructorDecl 0x5632d33059e8 <line:579:5, col:17> col:5 CCharString 'void () __attribute__((thiscall))'
+|-CXXConstructorDecl 0x5632d3305c10 <line:805:5, col:46> col:5 CCharString 'void (const char *, long) __attribute__((thiscall))'
+| |-ParmVarDecl 0x5632d3305ab0 <col:17, col:29> col:29 text 'const char *'
+| `-ParmVarDecl 0x5632d3305b30 <col:35, col:40> col:40 length 'long'
+|-CXXConstructorDecl 0x5632d3305d88 <line:807:5, col:41> col:5 CCharString 'void (const CCharString &) __attribute__((thiscall))'
+| `-ParmVarDecl 0x5632d3305cf8 <col:17, col:36> col:36 other 'const CCharString &'
+|-CXXDestructorDecl 0x5632d3305e98 <line:808:5, col:18> col:5 ~CCharString 'void () __attribute__((thiscall)) noexcept'
+|-CXXConversionDecl 0x5632d33060d8 <line:809:5, col:28> col:5 operator const char * 'const char *() __attribute__((thiscall)) const'
+|-CXXMethodDecl 0x5632d33062b8 <line:810:5, col:58> col:24 operator= 'const CCharString &(const CCharString &) __attribute__((thiscall))'
+| `-ParmVarDecl 0x5632d33061a8 <col:34, col:53> col:53 other 'const CCharString &'
+|-CXXMethodDecl 0x5632d3306498 <line:811:5, col:50> col:24 operator= 'const CCharString &(const char *) __attribute__((thiscall))'
+| `-ParmVarDecl 0x5632d3306380 <col:34, col:46> col:46 text 'const char *'
+|-CXXMethodDecl 0x5632d33065e0 <line:817:5, col:32> col:17 ToWideString 'CWideString () __attribute__((thiscall)) const'
+|-AccessSpecDecl 0x5632d3306688 <line:892:1, col:10> col:1 protected
+|-CXXMethodDecl 0x5632d33066d0 <line:907:5, col:25> col:10 UnassignString 'void () __attribute__((thiscall))'
+|-CXXMethodDecl 0x5632d33069c8 <line:908:5, line:910:20> line:908:22 AllocStringData 'CCharStringData *(const char *, long) __attribute__((thiscall))'
+| |-ParmVarDecl 0x5632d33067c8 <line:909:9, col:21> col:21 text 'const char *'
+| `-ParmVarDecl 0x5632d3306848 <line:910:9, col:14> col:14 length 'long'
+|-AccessSpecDecl 0x5632d3306a80 <line:917:1, col:8> col:1 private
+`-FieldDecl 0x5632d3306ac0 <line:918:5, col:22> col:22 storage_ 'CCharStringData *'
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CCharString = type { ptr }
+  NonVirtualBaseLLVMType:%class.CCharString = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x5632d32e3df0 </home/user/FableDecomp/rebuild/include/engine/CPersistContext.h:26:1, line:174:1> line:26:7 referenced class CPersistContext definition
+|-DefinitionData pass_in_registers standard_layout trivially_copyable has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-CXXRecordDecl 0x5632d32e3f08 <col:1, col:7> col:7 implicit referenced class CPersistContext
+|-AccessSpecDecl 0x5632d32e3f98 <line:27:1, col:7> col:1 public
+|-FunctionTemplateDecl 0x5632d32e4448 <line:28:5, col:60> col:28 Transfer
+| |-TemplateTypeParmDecl 0x5632d32e3fc0 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5632d32e43a0 <col:23, col:60> col:28 Transfer 'void (const char *, T &, const T &) __attribute__((thiscall))'
+|   |-ParmVarDecl 0x5632d32e4070 <col:37, col:47> col:48 'const char *'
+|   |-ParmVarDecl 0x5632d32e4150 <col:49, col:50> col:51 'T &'
+|   `-ParmVarDecl 0x5632d32e4230 <col:52, col:59> col:60 'const T &'
+|-FunctionTemplateDecl 0x5632d32e99f8 <line:29:5, col:83> col:28 Transfer
+| |-TemplateTypeParmDecl 0x5632d32e93e0 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5632d32e9950 <col:23, col:83> col:28 Transfer 'void (const char *, std::vector<T, std::allocator<T>> &) __attribute__((thiscall))'
+|   |-ParmVarDecl 0x5632d32e9490 <col:37, col:47> col:48 'const char *'
+|   `-ParmVarDecl 0x5632d32e9830 <col:49, col:82> col:83 'std::vector<T, std::allocator<T>> &'
+|-CXXConstructorDecl 0x5632d32ebe30 <line:30:5, col:136> col:5 CPersistContext 'void (CStringParser &, void (*)(const CCharString &) __attribute__((fastcall)), bool, const CDefinitionManager *, const CSymbolMap *, CCharString *) __attribute__((thiscall))'
+| |-ParmVarDecl 0x5632d32e9b18 <col:21, col:34> col:35 'CStringParser &'
+| |-ParmVarDecl 0x5632d32e9ef0 <col:36, col:52> col:53 'void (*)(const CCharString &) __attribute__((fastcall))'
+| |-ParmVarDecl 0x5632d32e9f68 <col:75> col:79 'bool'
+| |-ParmVarDecl 0x5632d32ea078 <col:80, col:104> col:105 'const CDefinitionManager *'
+| |-ParmVarDecl 0x5632d32ea188 <col:106, col:122> col:123 'const CSymbolMap *'
+| `-ParmVarDecl 0x5632d32ea268 <col:124, col:135> col:136 'CCharString *'
+|-CXXMethodDecl 0x5632d32ebf90 <line:37:5, col:78> col:10 IsSaving 'bool () __attribute__((thiscall)) const' implicit-inline
+| `-CompoundStmt 0x5632d32effb0 <col:25, col:78> FPEvalMethod=2
+|   `-ReturnStmt 0x5632d32effa0 <col:26, col:61>
+|     `-BinaryOperator 0x5632d32eff80 <col:33, col:61> 'bool' '||'
+|       |-BinaryOperator 0x5632d32efe98 <col:33, col:39> 'bool' '=='
+|       | |-ImplicitCastExpr 0x5632d32efe68 <col:33> 'int' <IntegralCast>
+|       | | `-ImplicitCastExpr 0x5632d32efe50 <col:33> 'EMode':'CPersistContext::EMode' <LValueToRValue>
+|       | |   `-MemberExpr 0x5632d32efe00 <col:33> 'const EMode':'const CPersistContext::EMode' lvalue ->Mode 0x5632d32efb60
+|       | |     `-CXXThisExpr 0x5632d32efdf0 <col:33> 'const CPersistContext *' implicit this
+|       | `-ImplicitCastExpr 0x5632d32efe80 <col:39> 'int' <IntegralCast>
+|       |   `-DeclRefExpr 0x5632d32efe30 <col:39> 'CPersistContext::EMode' EnumConstant 0x5632d32ec538 'MODE_SAVE_TEXT' 'CPersistContext::EMode'
+|       `-BinaryOperator 0x5632d32eff60 <col:55, col:61> 'bool' '=='
+|         |-ImplicitCastExpr 0x5632d32eff30 <col:55> 'int' <IntegralCast>
+|         | `-ImplicitCastExpr 0x5632d32eff18 <col:55> 'EMode':'CPersistContext::EMode' <LValueToRValue>
+|         |   `-MemberExpr 0x5632d32efec8 <col:55> 'const EMode':'const CPersistContext::EMode' lvalue ->Mode 0x5632d32efb60
+|         |     `-CXXThisExpr 0x5632d32efeb8 <col:55> 'const CPersistContext *' implicit this
+|         `-ImplicitCastExpr 0x5632d32eff48 <col:61> 'int' <IntegralCast>
+|           `-DeclRefExpr 0x5632d32efef8 <col:61> 'CPersistContext::EMode' EnumConstant 0x5632d32ec668 'MODE_SAVE_BINARY' 'CPersistContext::EMode'
+|-CXXMethodDecl 0x5632d32ec128 <line:39:5, col:48> col:20 GetPParser 'CStringParser *() __attribute__((thiscall))' implicit-inline
+| `-CompoundStmt 0x5632d32f0038 <col:32, col:48> FPEvalMethod=2
+|   `-ReturnStmt 0x5632d32f0028 <col:33, col:40>
+|     `-ImplicitCastExpr 0x5632d32f0010 <col:40> 'CStringParser *' <LValueToRValue>
+|       `-MemberExpr 0x5632d32effe0 <col:40> 'CStringParser *' lvalue ->PParser 0x5632d32ef788
+|         `-CXXThisExpr 0x5632d32effd0 <col:40> 'CPersistContext *' implicit this
+|-CXXMethodDecl 0x5632d32ec2f0 <line:45:5, col:40> col:10 WriteString 'void (const CCharString &) __attribute__((thiscall))'
+| `-ParmVarDecl 0x5632d32ec1e8 <col:22, col:39> col:40 'const CCharString &'
+|-EnumDecl 0x5632d32ec3a0 <line:46:5, col:103> col:10 referenced EMode
+| |-EnumConstantDecl 0x5632d32ec4a0 <col:18, col:33> col:18 MODE_LOAD_TEXT 'CPersistContext::EMode'
+| | `-ConstantExpr 0x5632d32ec480 <col:33> 'int'
+| |   |-value: Int 0
+| |   `-IntegerLiteral 0x5632d32ec460 <col:33> 'int' 0
+| |-EnumConstantDecl 0x5632d32ec538 <col:35, col:50> col:35 referenced MODE_SAVE_TEXT 'CPersistContext::EMode'
+| | `-ConstantExpr 0x5632d32ec518 <col:50> 'int'
+| |   |-value: Int 1
+| |   `-IntegerLiteral 0x5632d32ec4f8 <col:50> 'int' 1
+| |-EnumConstantDecl 0x5632d32ec5d0 <col:52, col:69> col:52 MODE_LOAD_BINARY 'CPersistContext::EMode'
+| | `-ConstantExpr 0x5632d32ec5b0 <col:69> 'int'
+| |   |-value: Int 2
+| |   `-IntegerLiteral 0x5632d32ec590 <col:69> 'int' 2
+| |-EnumConstantDecl 0x5632d32ec668 <col:71, col:88> col:71 referenced MODE_SAVE_BINARY 'CPersistContext::EMode'
+| | `-ConstantExpr 0x5632d32ec648 <col:88> 'int'
+| |   |-value: Int 3
+| |   `-IntegerLiteral 0x5632d32ec628 <col:88> 'int' 3
+| `-EnumConstantDecl 0x5632d32ec700 <col:90, col:101> col:90 MODE_CLEAR 'CPersistContext::EMode'
+|   `-ConstantExpr 0x5632d32ec6e0 <col:101> 'int'
+|     |-value: Int 4
+|     `-IntegerLiteral 0x5632d32ec6c0 <col:101> 'int' 4
+|-FunctionTemplateDecl 0x5632d32ecc68 <line:52:5, col:89> col:28 TransferVector
+| |-TemplateTypeParmDecl 0x5632d32ec758 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5632d32ecbc0 <col:23, col:89> col:28 TransferVector 'void (const char *, std::vector<T, std::allocator<T>> &) __attribute__((thiscall))'
+|   |-ParmVarDecl 0x5632d32ec810 <col:43, col:53> col:54 'const char *'
+|   `-ParmVarDecl 0x5632d32ecae0 <col:55, col:88> col:89 'std::vector<T, std::allocator<T>> &'
+|-CXXConstructorDecl 0x5632d32ed680 <line:53:5, col:49> col:5 CPersistContext 'void (CMemoryDataInputStream &, bool) __attribute__((thiscall))'
+| |-ParmVarDecl 0x5632d32ecd78 <col:21, col:43> col:44 'CMemoryDataInputStream &'
+| `-ParmVarDecl 0x5632d32ed560 <col:45> col:49 'bool'
+|-CXXMethodDecl 0x5632d32ed838 <line:54:5, col:68> col:29 GetPLoadStream 'CMemoryDataInputStream *() __attribute__((thiscall))' implicit-inline
+| `-CompoundStmt 0x5632d32f00c0 <col:46, col:68> FPEvalMethod=2
+|   `-ReturnStmt 0x5632d32f00b0 <col:48, col:55>
+|     `-ImplicitCastExpr 0x5632d32f0098 <col:55> 'CMemoryDataInputStream *' <LValueToRValue>
+|       `-MemberExpr 0x5632d32f0068 <col:55> 'CMemoryDataInputStream *' lvalue ->PLoadStream 0x5632d32efc90
+|         `-CXXThisExpr 0x5632d32f0058 <col:55> 'CPersistContext *' implicit this
+|-FunctionTemplateDecl 0x5632d32edb78 <line:104:5, col:39> col:28 Transfer
+| |-TemplateTypeParmDecl 0x5632d32ed8e0 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5632d32edad0 <col:23, col:39> col:28 Transfer 'void (T &) __attribute__((thiscall))'
+|   `-ParmVarDecl 0x5632d32ed9c0 <col:37, col:38> col:39 'T &'
+|-FunctionTemplateDecl 0x5632d32edf18 <line:131:5, col:51> col:28 Transfer
+| |-TemplateTypeParmDecl 0x5632d32edbe8 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5632d32ede70 <col:23, col:51> col:28 Transfer 'void (const char *, T &) __attribute__((thiscall))'
+|   |-ParmVarDecl 0x5632d32edca0 <col:37, col:47> col:48 'const char *'
+|   `-ParmVarDecl 0x5632d32edd50 <col:49, col:50> col:51 'T &'
+|-FunctionTemplateDecl 0x5632d32ee448 <line:133:5, col:77> col:28 TransferVector
+| |-TemplateTypeParmDecl 0x5632d32edf90 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5632d32ee3a0 <col:23, col:77> col:28 TransferVector 'void (std::vector<T, std::allocator<T>> &) __attribute__((thiscall))'
+|   `-ParmVarDecl 0x5632d32ee290 <col:43, col:76> col:77 'std::vector<T, std::allocator<T>> &'
+|-FunctionTemplateDecl 0x5632d32eeef8 <line:134:5, col:114> col:36 TransferMap
+| |-TemplateTypeParmDecl 0x5632d32ee4b8 <col:14, col:20> col:20 referenced class depth 0 index 0 V
+| |-TemplateTypeParmDecl 0x5632d32ee5c0 <col:22, col:28> col:28 referenced class depth 0 index 1 K
+| `-CXXMethodDecl 0x5632d32eee50 <col:31, col:114> col:36 TransferMap 'void (std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V>>> &) __attribute__((thiscall))'
+|   `-ParmVarDecl 0x5632d32eed40 <col:48, col:113> col:114 'std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V>>> &'
+|-FunctionTemplateDecl 0x5632d32ef3d8 <line:135:5, col:92> col:28 TransferVectorOfSubComponents
+| |-TemplateTypeParmDecl 0x5632d32eef58 <col:14, col:20> col:20 referenced class depth 0 index 0 T
+| `-CXXMethodDecl 0x5632d32ef330 <col:23, col:92> col:28 TransferVectorOfSubComponents 'void (std::vector<T, std::allocator<T>> &) __attribute__((thiscall))'
+|   `-ParmVarDecl 0x5632d32ef260 <col:58, col:91> col:92 'std::vector<T, std::allocator<T>> &'
+|-AccessSpecDecl 0x5632d32ef438 <line:141:1, col:10> col:1 protected
+|-CXXMethodDecl 0x5632d32ef5f0 <line:142:5, col:30> col:10 CheckCRC 'void (const char *) __attribute__((thiscall))'
+| `-ParmVarDecl 0x5632d32ef478 <col:19, col:29> col:30 'const char *'
+|-FieldDecl 0x5632d32ef6b8 <line:163:5, col:31> col:31 PDefinitionManager 'const CDefinitionManager *'
+|-FieldDecl 0x5632d32ef720 <line:164:5, col:23> col:23 PSymbolMap 'const CSymbolMap *'
+|-FieldDecl 0x5632d32ef788 <line:165:5, col:20> col:20 referenced PParser 'CStringParser *'
+|-FieldDecl 0x5632d32ef8c0 <line:166:5, col:23> col:23 ErrorCallback 'void (*)(const CCharString &) __attribute__((fastcall))'
+|-FieldDecl 0x5632d32ef928 <line:167:5, col:18> col:18 PStringToClean 'CCharString *'
+|-FieldDecl 0x5632d32ef988 <line:168:5, col:10> col:10 UseDefaults 'bool'
+|-FieldDecl 0x5632d32ef9e8 <col:5, col:22> col:22 UseCRCCheck 'bool'
+|-FieldDecl 0x5632d32efa48 <col:5, col:34> col:34 SingleTransfer 'bool'
+|-FieldDecl 0x5632d32efaa8 <col:5, col:49> col:49 Finished 'bool'
+|-FieldDecl 0x5632d32efb60 <line:169:5, col:11> col:11 referenced Mode 'EMode':'CPersistContext::EMode'
+|-FieldDecl 0x5632d32efbc0 <line:170:5, col:10> col:10 Binary 'bool'
+|-FieldDecl 0x5632d32efc28 <line:171:5, col:18> col:18 PStringToSaveTo 'CCharString *'
+|-FieldDecl 0x5632d32efc90 <line:172:5, col:29> col:29 referenced PLoadStream 'CMemoryDataInputStream *'
+`-FieldDecl 0x5632d32efd88 <line:173:5, col:24> col:24 PSaveStream 'CDataOutputStream *'
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext = type { ptr, ptr, ptr, ptr, ptr, i8, i8, i8, i8, i32, i8, ptr, ptr, ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext = type { ptr, ptr, ptr, ptr, ptr, i8, i8, i8, i8, i32, i8, ptr, ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

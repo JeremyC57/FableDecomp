@@ -1,0 +1,1 @@
+NF527 S3 tracker dry run, expected BEFORE the run: no status change (self unchanged; the ??_G<CPlayerGui> copy is a pick-any copy, not a table line); 0 new splits.

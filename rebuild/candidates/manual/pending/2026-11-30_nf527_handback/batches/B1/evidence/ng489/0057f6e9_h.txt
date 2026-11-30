@@ -1,0 +1,9 @@
+0057f6e9 CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>::TransferIn RELOCATION_MATCH
+FAIL 0057f6e9 self   agree_unverified ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
+OK   009e2590 +14    split_fixable    ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z   [landed: ?TransferIn@@YIXPAVCPersistContext@@PAVCStringParser@@PAJ@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext_TransferableVector: #include "engine/CPersistContext_TransferableVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CStringParser: #include "engine/CStringParser.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistContext_TransferableVector: #include "engine/CPersistContext_TransferableVector.h"
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

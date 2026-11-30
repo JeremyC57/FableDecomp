@@ -1,0 +1,3 @@
+NF527 S2 tracker dry run, expected BEFORE the run: 0x004B6AA0 / 0x009A6B70 -> agree_pdb (??_G<CQuestManager> / ??_G<CDriveManager>, egor +
+fablewin). The third local copy keeps ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z (shared count 3 -> 1). 0x0129AFEC (??_7<CDriveManager>
+add) -> agree_pdb if the tracker tracks it. 0 new splits.

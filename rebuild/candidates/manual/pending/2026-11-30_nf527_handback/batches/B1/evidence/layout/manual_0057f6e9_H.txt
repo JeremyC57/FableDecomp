@@ -1,0 +1,73 @@
+
+*** Dumping AST Record Layout
+         0 | struct CPersistContext_TransferableVector
+         0 |   (CPersistContext_TransferableVector vftable pointer)
+         4 |   CRetailVector<ECategory> * TransVector
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct CRetailVector<long>
+         0 |   long * m_pFirst
+         4 |   long * m_pLast
+         8 |   long * m_pEnd
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x55dcea132390 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/0057f6e9.cpp:25:1, line:29:1> line:25:27 struct CRetailVector definition implicit_instantiation
+|-DefinitionData pass_in_registers aggregate standard_layout trivially_copyable pod trivial literal
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple trivial needs_implicit
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment exists simple trivial needs_implicit
+| `-Destructor simple irrelevant trivial needs_implicit
+|-TemplateArgument type 'long'
+| `-BuiltinType 0x55dcea0c0c80 'long'
+|-CXXRecordDecl 0x55dcea134960 <col:20, col:27> col:27 implicit struct CRetailVector
+|-FieldDecl 0x55dcea134a60 <line:26:5, col:8> col:8 referenced m_pFirst 'long *'
+|-FieldDecl 0x55dcea134ac0 <line:27:5, col:8> col:8 m_pLast 'long *'
+`-FieldDecl 0x55dcea134b20 <line:28:5, col:8> col:8 m_pEnd 'long *'
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CRetailVector = type { ptr, ptr, ptr }
+  NonVirtualBaseLLVMType:%struct.CRetailVector = type { ptr, ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x55dcea12dba8 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/0057f6e9.cpp:31:1, line:37:1> line:31:8 struct CPersistContext_TransferableVector definition
+|-DefinitionData polymorphic
+| |-DefaultConstructor exists non_trivial needs_implicit
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x55dcea12dcc8 <col:1, col:8> col:8 implicit struct CPersistContext_TransferableVector
+|-CXXMethodDecl 0x55dcea12dde8 <line:32:5, col:27> col:18 GetCount 'long () __attribute__((thiscall))' virtual
+|-CXXMethodDecl 0x55dcea12df70 <line:33:5, col:35> col:18 Resize 'void (long) __attribute__((thiscall))' virtual
+| `-ParmVarDecl 0x55dcea12dea8 <col:25, col:30> col:30 count 'long'
+|-CXXMethodDecl 0x55dcea12e360 <line:34:5, col:84> col:18 TransferOut 'void (CPersistContext *, CCharString *, long) __attribute__((thiscall))' virtual
+| |-ParmVarDecl 0x55dcea12e098 <col:30, col:47> col:47 context 'CPersistContext *'
+| |-ParmVarDecl 0x55dcea12e1a8 <col:56, col:69> col:69 out 'CCharString *'
+| `-ParmVarDecl 0x55dcea12e228 <col:74, col:79> col:79 index 'long'
+|-CXXMethodDecl 0x55dcea132260 <line:35:5, col:88> col:18 TransferIn 'void (CPersistContext *, CStringParser *, long) __attribute__((thiscall))' virtual
+| |-ParmVarDecl 0x55dcea12e438 <col:29, col:46> col:46 context 'CPersistContext *'
+| |-ParmVarDecl 0x55dcea1320a8 <col:55, col:70> col:70 parser 'CStringParser *'
+| `-ParmVarDecl 0x55dcea132128 <col:78, col:83> col:83 index 'long'
+|-FieldDecl 0x55dcea1325b8 <line:36:5, col:31> col:31 referenced TransVector 'CRetailVector<ECategory> *'
+|-CXXMethodDecl 0x55dcea132700 <line:31:8> col:8 implicit operator= 'CPersistContext_TransferableVector &(const CPersistContext_TransferableVector &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55dcea132700
+| `-ParmVarDecl 0x55dcea132830 <col:8> col:8 'const CPersistContext_TransferableVector &'
+|-CXXMethodDecl 0x55dcea132900 <col:8> col:8 implicit operator= 'CPersistContext_TransferableVector &(CPersistContext_TransferableVector &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55dcea132900
+| `-ParmVarDecl 0x55dcea132a30 <col:8> col:8 'CPersistContext_TransferableVector &&'
+`-CXXDestructorDecl 0x55dcea132ac8 <col:8> col:8 implicit ~CPersistContext_TransferableVector 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x55dcea132ac8
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CPersistContext_TransferableVector = type { ptr, ptr }
+  NonVirtualBaseLLVMType:%struct.CPersistContext_TransferableVector = type { ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

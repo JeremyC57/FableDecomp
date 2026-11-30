@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004b6aa0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009a6b70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  004b6aa0 RELOCATION_MATCH CTBaseSingletonNoDefaultAlloc<CQuestManager>::??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+  009a6b70 RELOCATION_MATCH CTBaseSingletonNoDefaultAlloc<CDriveManager>::??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z

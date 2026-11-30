@@ -1,0 +1,3 @@
+005663b0 CPersistContext_TransferableVector<float>::vfunc_0 LEAF_MISMATCH(?Size@T@@QAEHXZ)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?Size@T@@QAEHXZ))
+  WARN leaf '?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ' matches no symbol in 005663b0.obj; graded the largest function

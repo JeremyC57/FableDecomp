@@ -35,3 +35,6 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
 - **P1 "yes" pairs (NF526):** 5 of 41 gated, against the plan's about 38 (14 abstract on the screen config, 15 with no vftable
   emission because the only constructor is out of line, 3 leaf differs, 3 held, 1 false pair). P1's opt-in rate is measured by NF528's
   `MACRO_YIELD.tsv`.
+- **P2 port_onto_header candidates (NF527):** 16 of 28 ported on the CPersistContext_Transferable* family, against the plan's 82%.
+  The 12 misses needed a callee respell (6), a CItem default ctor (2) or STLport Resize calibration (4). 173 of the remaining candidates
+  are `??_E` / `??_G` destructor rows that need their own pilot (R507-2), and NF528's NF526-1 probe decides whether they are ready.

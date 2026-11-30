@@ -1,0 +1,1 @@
+0043b570	BAD	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z -> none	0043b570	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

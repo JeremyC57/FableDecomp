@@ -1,0 +1,1 @@
+0043b570	NOT_EQ	ADDED ('COMDAT', '??1?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAE@XZ', '.text'); DATA ('COMDAT', '??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z', '.text'); RELOC ('COMDAT', '??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z', '.text'); DEF delta -[] +['??1?$CTBaseSing

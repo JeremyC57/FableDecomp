@@ -1,0 +1,3 @@
+0044b800 CPersistContext_TransferableComponent<unsigned __int64>::TransferOut LEAF_MISMATCH(?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAE)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAE))
+  WARN leaf '?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z' matches no symbol in 0044b800.obj; graded the largest function

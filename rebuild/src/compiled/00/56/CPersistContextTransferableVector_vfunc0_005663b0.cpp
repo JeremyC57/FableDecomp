@@ -1,12 +1,14 @@
-// Element count of the vector reached through the member pointer at this+0x4
-// Leaf: ?Size@T@@QAEHXZ
-// (`(last - first) >> 2`). __fastcall this=ecx.
-#pragma pack(push,1)
-struct Vec { int* first; int* last; };
-struct T {
-    char pad_0[0x4];
-    Vec* vec;
-    int Size();
-};
-#pragma pack(pop)
-int T::Size() { return this->vec->last - this->vec->first; }
+// CPersistContext_TransferableVector<float>::Size() -- the element count of the transferred vector
+// Leaf: ?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ
+// Header port (NF527, 2026-11-30; HP28 SLOT_PDB_CLASSES port_onto_header, R520-2): the private Size override (slot 0) of engine/
+//   CPersistContext_TransferableVector.h (Ego_r / FableWin ?Size@?$CPersistContext_TransferableVector@<T>@@EAEJXZ, member TransVector +4),
+//   in the landed 0x00615920 / 0x006C5080 form (template member definition + explicit instantiation). Was the row-local model's
+//   ?Size@T@@QAEHXZ.
+//   Retail: Fable.exe (TLC, VC7.1) function @ 0x005663B0, slot 0 of the vftable (??_7?$CPersistContext_TransferableVector@M@@6B@#0).
+#include "engine/CPersistContext_TransferableVector.h"
+template <class T>
+long CPersistContext_TransferableVector<T>::Size()
+{
+    return TransVector->size();
+}
+template long CPersistContext_TransferableVector<float >::Size();

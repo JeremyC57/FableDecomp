@@ -1,0 +1,9 @@
+005663c0 CPersistContext_TransferableVector::TransferIn RELOCATION_MATCH
+OK   0040f7e0 +24    agree_pdb        ?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z
+FAIL 005663c0 self   agree_unverified ?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistTraits: #include "engine/CPersistTraits.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext_TransferableVector: #include "engine/CPersistContext_TransferableVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistTraits: #include "engine/CPersistTraits.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistContext_TransferableVector: #include "engine/CPersistContext_TransferableVector.h"
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

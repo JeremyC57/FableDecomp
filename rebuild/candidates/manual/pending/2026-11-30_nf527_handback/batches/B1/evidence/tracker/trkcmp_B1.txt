@@ -1,0 +1,17 @@
+status changes: {('standin', 'agree_pdb'): 16}
+   0040f870 standin -> agree_pdb
+   0040fb60 standin -> agree_pdb
+   0040fba0 standin -> agree_pdb
+   0044b800 standin -> agree_pdb
+   004aa340 standin -> agree_pdb
+   005663b0 standin -> agree_pdb
+   005663c0 standin -> agree_pdb
+   005663f0 standin -> agree_pdb
+   0057f6dd standin -> agree_pdb
+   0057f6e9 standin -> agree_pdb
+   0057f745 standin -> agree_pdb
+   005c0923 standin -> agree_pdb
+   005e8cb0 standin -> agree_pdb
+   005e8cc0 standin -> agree_pdb
+   006d3800 standin -> agree_pdb
+   0077fdc0 standin -> agree_pdb

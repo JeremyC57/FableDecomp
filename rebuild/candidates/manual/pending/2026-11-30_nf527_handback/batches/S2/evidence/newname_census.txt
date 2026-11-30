@@ -1,0 +1,3 @@
+conflicts=0 of 2; includers=0
+004b6aa0	??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z	UNREAD no identifier
+009a6b70	??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z	UNREAD no identifier

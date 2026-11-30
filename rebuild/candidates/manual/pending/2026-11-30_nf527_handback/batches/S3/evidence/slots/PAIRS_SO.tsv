@@ -1,0 +1,9 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0043b570	-	slot	??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	0043cb60	same_witness	self	slot	agree_pdb	??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	slot	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@#0
+0043b570	-	slot	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00644627	other_witness	self	slot	agree_pdb	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	slot	??_7CDrawNPCName@NPlayerGui@@6B@#0
+0043b570	-	slot	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	00442760	other_witness	self	slot	agree_pdb	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	slot	??_7CDrawNPCName@NPlayerGui@@6B@#1
+0043b570	-	slot	??_ECEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	other_witness	self	slot	agree_pdb	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	slot	??_7CEnginePrimitiveHandle@@6B@#0
+0043b570	-	slot	??_ECPlayerGui@@UAEPAXI@Z	00444f20	same_witness	other_spelling	slot	split_fixable	?ScalarDeletingDestructor@CPlayerGui@@QAEPAXI@Z	slot	??_7CPlayerGui@@6B@#0
+004b4770	-	slot	??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z	004b6aa0	missing	other_spelling	slot	agree_std	??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	slot	??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@#0
+004b4770	-	slot	??_ECQuestManager@@UAEPAXI@Z	004bbba0	other_witness	self	slot	agree_pdb	??_GCQuestManager@@UAEPAXI@Z	slot	??_7CQuestManager@@6B@#0
+004b6aa0	-	slot	??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z	004b6aa0	self_target	-	slot	-	-	slot	??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@#0

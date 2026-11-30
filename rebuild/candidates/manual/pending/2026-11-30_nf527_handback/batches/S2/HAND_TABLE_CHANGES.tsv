@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_E?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z	004b6aa0	004b4770	NF527 S2 slot line (R495-2 / RHP25-5): the fresh HEAD object of the CQuestManager ctor 0x004B4770 binds ??_E<CQuestManager> at ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@#0 (retail slot = 0x004B6AA0, rtti-vtables-full.tsv); repo witness501s.py slots_obj (work/slots_SO_derive/PAIRS.tsv); the CPlayerGui twin has the same line (??_E<CPlayerGui> 0x0043CB60); Ego_d PUB32 name

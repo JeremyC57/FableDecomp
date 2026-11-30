@@ -1,0 +1,6 @@
+004b6aa0 CTBaseSingletonNoDefaultAlloc<CQuestManager>::`scalar deleting destructor' RELOCATION_MATCH
+OK   004b6aa0 self   agree_std        ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z
+OK   00bfe9bc +12    agree_pdb        ??3@YAXPAX@Z
+FAIL 01239370 +a     split_fixable    ??_7CTBaseSingletonNoDefaultAlloc@@6B@   [landed: ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@]
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+NAME_GATE FAIL (2)

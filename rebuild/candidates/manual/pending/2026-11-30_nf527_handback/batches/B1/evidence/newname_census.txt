@@ -1,0 +1,17 @@
+conflicts=0 of 16; includers=0
+0040fb60	?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ	UNREAD 1087 sources
+005663b0	?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ	UNREAD 1087 sources
+0057f6dd	?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ	UNREAD 1087 sources
+0057f745	?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ	UNREAD 1087 sources
+005c0923	?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ	UNREAD 1087 sources
+005e8cb0	?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ	UNREAD 1087 sources
+006d3800	?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ	UNREAD 1087 sources
+005663c0	?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	UNREAD 238 sources
+0040f870	?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	UNREAD 181 sources
+0044b800	?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	UNREAD 181 sources
+004aa340	?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	UNREAD 181 sources
+0077fdc0	?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	UNREAD 181 sources
+0057f6e9	?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	UNREAD 238 sources
+005e8cc0	?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	UNREAD 238 sources
+005663f0	?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	UNREAD 181 sources
+0040fba0	?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	UNREAD 181 sources

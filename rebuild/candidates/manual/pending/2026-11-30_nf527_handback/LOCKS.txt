@@ -1,0 +1,20 @@
+# NF527 locks (owner NF527), taken 2026-11-30
+0040fb60	released at hand-back	B1
+005663b0	released at hand-back	B1
+0057f6dd	released at hand-back	B1
+0057f745	released at hand-back	B1
+005c0923	released at hand-back	B1
+005e8cb0	released at hand-back	B1
+006d3800	released at hand-back	B1
+005663c0	released at hand-back	B1
+0040f870	released at hand-back	B1
+0044b800	released at hand-back	B1
+004aa340	released at hand-back	B1
+0077fdc0	released at hand-back	B1
+0057f6e9	released at hand-back	B1
+005e8cc0	released at hand-back	B1
+005663f0	released at hand-back	B1
+0040fba0	released at hand-back	B1
+004b6aa0	released at hand-back	S2 (item 2)
+009a6b70	released at hand-back	S2 (item 2)
+0043b570	released at hand-back	S3 (item 2, R525-1)

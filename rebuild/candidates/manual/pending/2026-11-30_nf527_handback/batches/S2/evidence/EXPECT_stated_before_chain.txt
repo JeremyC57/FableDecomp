@@ -1,0 +1,11 @@
+NF527 S2 (item 2), stated before the chain (tree d724e186):
+- 0x004B6AA0 / 0x009A6B70 move from the non-template local struct (self ??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z, shared with the
+  third local copy) onto engine/CTBaseSingletonNoDefaultAlloc.h + FABLE_RETAIL_SINGLETON_INLINE_DTOR (NF525 I2 recipe, landed 0x0043CB60):
+  selves ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z / ...@VCDriveManager@@@@UAEPAXI@Z (egor + fablewin).
+- objgate NOT_EQ only by the template respell of the derived names (??0 / ??_7 / ??_G): a destructor unit, R507-2 / R509-3.
+- leaf pairs: ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@ -> 01239370 (already in the table, witness 0x004B4770: a
+  duplicate, not missing, NF517); ??_7?$...@VCDriveManager@@@@6B@ -> 0129AFEC (missing: one add witnessed by 0x009A6B70). No stand-in
+  pair added (R525-2); multi-target 21 -> 21.
+- definer link: ?MakeOne@@YAPAXXZ strong-definition duplicates unchanged (HEAD 2 among the three MakeOne rows -> same); the template
+  ??_G / ??_7 are COMDATs; planted copy of the new 0x004B6AA0 object: MakeOne +1 duplicate (strong), ??_G<CQuestManager> definer set +1.
+- tracker: 0x004B6AA0 / 0x009A6B70 -> agree_pdb (two-PDB names); 0x01239370 / 0x0129AFEC vftable lines to agree_pdb if tracked; 0 new splits.

@@ -1,0 +1,6 @@
+0077fdc0 CPersistContext_TransferableComponent<EHeroCentreDoorType>::TransferOut RELOCATION_MATCH
+FAIL 0077fdc0 self   standin          ?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z
+FAIL 009e2560 +16    split_fixable    ?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z   [landed: ?AppendIntegerText_009e2560@@YIXPAVCPersistContext@@AAVCCharString@@ABH@Z,?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z,?Transf]
+FAIL RELOC_NAME: ?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z -> 009e2560 labelled 'CPersistContext::TransferOutLong'
+FAIL LOCAL_CLASS CTransferableLong_009e2560: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

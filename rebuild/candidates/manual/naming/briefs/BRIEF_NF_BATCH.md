@@ -1367,3 +1367,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Measured:** P1's "yes" pairs gated 5 of 41, against PLAN2's estimate of about 38. Of the 41: 14 abstract on the screen config,
     15 with no vftable emission (out-of-line ctor), 3 with a differing leaf, 3 held, 1 false pair. Screen yields must be measured
     with VC7.1 before they are priced.
+- **NF527 (2026-11-30; coordinator via the advisor):**
+  - **R527-1:** the slot reader's other-spelling pairs at stand-in targets outside the run are not added (RHP25-5, NF526-3). Each
+    lands with its own target's port, routed by what the target needs: a header member to HEADER_QUEUE, a callee respell to the next
+    naming brief.
+  - **R527-2:** an anonymous-namespace hash line left unreproduced by a row's edit stays as is, with no table change, when the
+    coordinator's control on HEAD's object gives the same GONE set and post reproduces every other line the row witnesses.
+  - **R527-3:** R525-3's exception ("a PDB set names the slot symbol at that exact target") can never fire, because the PDB name sets
+    carry build addresses, not retail ones. The test is RTTI instead: a target is a candidate when a retail vftable whose RTTI class is
+    the slot symbol's class points at it, and it is the only target of that symbol that passes. It applies to NF527's 14
+    same_class_multi_address targets, with survivors read by hand.
+  - **pk's `# leaf` line is not a byte check** (0x0040FBA0: pk OK, vland DIFFER 37v37). A probe passes on the vland grade.
+  - **Carried twice, so first in the next naming brief:** NF527 item 3 (the 8 `??_E` rows, 0x0069B790, 0x008571A0, the namespace
+    rows 0x0056E3E0 / 0x0069DF50 / 0x007650D0), plus 0x00B1DB00 (CPSCDecalRenderer::Update, two PDB sets).

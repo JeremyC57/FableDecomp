@@ -1,0 +1,10 @@
+== HEAD T
+         0 | struct T
+         0 |   char[4] pad_0
+         4 |   Vec * vec
+           | [sizeof=8, align=1,
+           |  nvsize=8, nvalign=1]
+
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_0040fb60_N.cpp:18:39: error: use of undeclared identifier 'T'

@@ -1,0 +1,16 @@
+address	verdict	symbol	target	other_witnesses
+005663c0	sidecar	?TransferIn@?$CPersistTraits@M@@QAEXAAVCPersistContext@@AAVCStringParser@@AAM@Z	0040f7e0	0040f7b0
+0040f870	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,00443cf0,008fd2ca
+0040f870	sidecar	??YCCharString@@QAEABV0@ABV0@@Z	0099f0a0	0099f690
+0040f870	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+0044b800	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,00443cf0,008fd2ca
+0044b800	sidecar	??YCCharString@@QAEABV0@ABV0@@Z	0099f0a0	0099f690
+0044b800	sidecar	?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z	0099f930	004fb990
+004aa340	REPRODUCED	?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z	009e2560	
+0077fdc0	sidecar	?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z	009e2560	004aa340
+0057f6e9	sidecar	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	009e2590	009bb110
+005e8cc0	sidecar	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	009e2590	009bb110
+005663f0	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,00443cf0,008fd2ca
+005663f0	sidecar	??YCCharString@@QAEABV0@ABV0@@Z	0099f0a0	0099f690
+005663f0	sidecar	?GFFloatToCharString@@YI?AVCCharString@@NJ@Z	009a08b0	0099fa90
+0040fba0	sidecar	?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00405a10

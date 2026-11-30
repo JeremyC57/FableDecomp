@@ -1,0 +1,24 @@
+symbol	status	addresses	locked_not_compiled
+?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ	TOO_MANY	1087 sources	0040fb60,005663b0,0057f6dd,005e8cb0,005e8cc0
+?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ	TOO_MANY	1087 sources	0040fb60,005663b0,0057f6dd,005e8cb0,005e8cc0
+?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ	TOO_MANY	1087 sources	0040fb60,005663b0,0057f6dd,005e8cb0,005e8cc0
+?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ	TOO_MANY	1087 sources	0040fb60,005663b0,0057f6dd,005e8cb0,005e8cc0
+?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ	TOO_MANY	1087 sources	0040fb60,005663b0,0057f6dd,005e8cb0,005e8cc0
+?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ	TOO_MANY	1087 sources	0040fb60,005663b0,0057f6dd,005e8cb0,005e8cc0
+?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ	TOO_MANY	1087 sources	0040fb60,005663b0,0057f6dd,005e8cb0,005e8cc0
+?Size@T@@QAEHXZ	TOO_MANY	753 sources	0040fb60,005663b0,0057f6dd,005e8cb0,005e8cc0
+?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	TOO_MANY	238 sources	005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	TOO_MANY	238 sources	005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	TOO_MANY	238 sources	005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferIn@?$CPersistContext_TransferableVector@W4CUnprovenEnum4_005e8cc0@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	TOO_MANY	238 sources	005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	TOO_MANY	238 sources	005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	TOO_MANY	181 sources	004aa340,0077fdc0,0040f870,0044b800,005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	TOO_MANY	181 sources	004aa340,0077fdc0,0040f870,0044b800,005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	TOO_MANY	181 sources	004aa340,0077fdc0,0040f870,0044b800,005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	TOO_MANY	181 sources	004aa340,0077fdc0,0040f870,0044b800,005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	TOO_MANY	181 sources	004aa340,0077fdc0,0040f870,0044b800,005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	TOO_MANY	181 sources	004aa340,0077fdc0,0040f870,0044b800,005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z	TOO_MANY	181 sources	004aa340,0077fdc0,0040f870,0044b800,005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	TOO_MANY	181 sources	004aa340,0077fdc0,0040f870,0044b800,005663c0,005663f0,0040fba0,0057f6e9,005e8cc0
+?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z	REFS	007b41a0,00cdcc00,00cdcf60	004aa340,0077fdc0
+?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ	REFS	00614420,007b4010	006d3800,0057f745,005c0923

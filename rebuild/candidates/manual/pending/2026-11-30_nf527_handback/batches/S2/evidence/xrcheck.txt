@@ -1,0 +1,2 @@
+004b6aa0	BAD	??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z -> none	004b6aa0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+009a6b70	BAD	??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z -> none	009a6b70	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

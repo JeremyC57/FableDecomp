@@ -1,0 +1,32 @@
+0040fb60	NO_DUMP	T	8	?	ec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_0040fb60_N.cpp:18:39: error: use of undeclared identifier 'T'
+005663b0	NO_DUMP	T	8	?	ec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_005663b0_N.cpp:16:39: error: use of undeclared identifier 'T'
+0057f6dd	NO_DUMP	T	8	?	ec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_0057f6dd_N.cpp:16:39: error: use of undeclared identifier 'T'
+0057f745	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_0057f745_N.cpp:18:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+005c0923	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_005c0923_N.cpp:32:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+005e8cb0	NO_DUMP	T	8	?	ec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_005e8cb0_N.cpp:16:39: error: use of undeclared identifier 'T'
+006d3800	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_006d3800_N.cpp:18:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+005663c0	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_005663c0_N.cpp:18:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+0040f870	NO_DUMP	CPersistContext_TransferableComponent	8	?	40f870_N.cpp:23:39: error: unknown type name 'CPersistContext_TransferableComponent'; did you mean 'CPersistContext_TransferableComponentGenericType'?
+0044b800	NO_DUMP	CPersistContext_TransferableComponent	8	?	44b800_N.cpp:22:39: error: unknown type name 'CPersistContext_TransferableComponent'; did you mean 'CPersistContext_TransferableComponentGenericType'?
+004aa340	NO_DUMP	CTransferableLong_009e2560	8	?	b1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_004aa340_N.cpp:23:39: error: use of undeclared identifier 'CTransferableLong_009e2560'
+0077fdc0	NO_DUMP	CTransferableLong_009e2560	8	?	b1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_0077fdc0_N.cpp:19:39: error: use of undeclared identifier 'CTransferableLong_009e2560'
+0057f6e9	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_0057f6e9_N.cpp:24:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+005e8cc0	NO_DUMP	W4CUnprovenEnum4_005e8cc0::?$CPersistContext_TransferableVector	?	?	bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_005e8cc0_H.cpp:62:39: error: use of undeclared identifier 'W4CUnprovenEnum4_005e8cc0'
+005663f0	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_005663f0_N.cpp:24:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+0040fba0	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_0040fba0_N.cpp:21:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+0040fb60	NO_DUMP	T	8	?	ec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_0040fb60_N.cpp:18:39: error: use of undeclared identifier 'T'
+005663b0	NO_DUMP	T	8	?	ec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_005663b0_N.cpp:16:39: error: use of undeclared identifier 'T'
+0057f6dd	NO_DUMP	T	8	?	ec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_0057f6dd_N.cpp:16:39: error: use of undeclared identifier 'T'
+0057f745	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_0057f745_N.cpp:18:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+005c0923	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_005c0923_N.cpp:32:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+005e8cb0	NO_DUMP	T	8	?	ec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_005e8cb0_N.cpp:16:39: error: use of undeclared identifier 'T'
+006d3800	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_006d3800_N.cpp:18:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+005663c0	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_005663c0_N.cpp:18:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+0040f870	NO_DUMP	CPersistContext_TransferableComponent	8	?	40f870_N.cpp:23:39: error: unknown type name 'CPersistContext_TransferableComponent'; did you mean 'CPersistContext_TransferableComponentGenericType'?
+0044b800	NO_DUMP	CPersistContext_TransferableComponent	8	?	44b800_N.cpp:22:39: error: unknown type name 'CPersistContext_TransferableComponent'; did you mean 'CPersistContext_TransferableComponentGenericType'?
+004aa340	NO_DUMP	CTransferableLong_009e2560	8	?	b1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_004aa340_N.cpp:23:39: error: use of undeclared identifier 'CTransferableLong_009e2560'
+0077fdc0	NO_DUMP	CTransferableLong_009e2560	8	?	b1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_0077fdc0_N.cpp:19:39: error: use of undeclared identifier 'CTransferableLong_009e2560'
+0057f6e9	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_0057f6e9_N.cpp:24:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+005e8cc0	NO_DUMP	W4CUnprovenEnum4_005e8cc0::?$CPersistContext_TransferableVector	?	?	bb1c2d/scratchpad/w22/agentNF527/batches/B1/evidence/layout/_lay_005e8cc0_H.cpp:62:39: error: use of undeclared identifier 'W4CUnprovenEnum4_005e8cc0'
+005663f0	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_005663f0_N.cpp:24:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?
+0040fba0	NO_DUMP	CPersistContext_TransferableVector	8	?	lay_0040fba0_N.cpp:25:39: error: unknown type name 'CPersistContext_TransferableVector'; did you mean 'CPersistContext_TransferableVectorGenericType'?

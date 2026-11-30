@@ -1,0 +1,9 @@
+0044b800 CPersistContext_TransferableComponent<unsigned __int64>::TransferOut RELOCATION_MATCH
+FAIL 0044b800 self   agree_unverified ?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z
+OK   0099eae0 +22    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099f0a0 +1a    agree_pdb        ??YCCharString@@QAEABV0@ABV0@@Z
+OK   0099f930 +10    agree_pdb        ?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext_TransferableComponent: #include "engine/CPersistContext_TransferableComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPersistContext_TransferableComponent: #include "engine/CPersistContext_TransferableComponent.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

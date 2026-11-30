@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@	0129afec	009a6b70	NF527 S2 (R525-2): the new 0x009A6B70 object's leaf pair (rgate507 TABLE_DERIVED add): its ??_7 template spelling binds retail 0x0129AFEC = rtti-vtables-full .?AV?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@ (slot 0 = 0x009A6B70); Ego_d.pdb PUB32 (one PDB, used as proven); the table has no line at 0x0129AFEC (untracked: rgate's differential reads NEW_BAD only because the tracker has no self there); no stand-in pair added

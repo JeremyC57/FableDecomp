@@ -1,0 +1,7 @@
+NF527 B1 tracker dry run, expected moves stated BEFORE the run (A = tree, B = tree + B1 overlay: rows, SELF_SYMBOLS, HAND slot adds):
+  The 16 B1 targets leave standin / split_* / agree_unverified for agree_pdb (self = the PDB slot name, bound only at its own address,
+  plus the HAND slot add from its vftable emitter); 0x005E8CC0 leaves its Unproven-enum template self.
+  The addresses that keep the old shared stand-ins (?Size@T@@QAEHXZ, ?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ,
+  ?TransferIn/?TransferOut@CPersistContext_TransferableVector@@UAE.., ?TransferOut@CPersistContext_TransferableComponent@@UAE..,
+  ?TransferOut@CTransferableLong_009e2560@@UAE..) stay as they are (shared-name counts drop: no status change, no new split).
+  0 new splits; agree_pdb +16 (at most).

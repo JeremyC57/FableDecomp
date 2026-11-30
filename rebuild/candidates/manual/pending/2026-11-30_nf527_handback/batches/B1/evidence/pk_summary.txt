@@ -1,0 +1,16 @@
+0040fb60	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ
+005663b0	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ
+0057f6dd	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ
+0057f745	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ
+005c0923	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ
+005e8cb0	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ
+006d3800	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ
+005663c0	H copies=2 neq=0 | N copies=3 neq=0	COPIES 2->3	leaf ?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+0040f870	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+0044b800	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+004aa340	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+0077fdc0	H copies=0 neq=0 | N copies=0 neq=0	OK	leaf ?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+0057f6e9	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+005e8cc0	H copies=3 neq=0 | N copies=1 neq=0	COPIES 3->1	leaf ?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+005663f0	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+0040fba0	H copies=2 neq=0 | N copies=3 neq=0	COPIES 2->3	leaf ?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z

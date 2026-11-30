@@ -1,0 +1,7 @@
+symbol	status	addresses	locked_not_compiled
+??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@	TOO_MANY	no identifier	
+??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@	TOO_MANY	no identifier	
+??_7CTBaseSingletonNoDefaultAlloc@@6B@	TOO_MANY	353 sources	009a6b70,004b6aa0
+??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z	TOO_MANY	no identifier	
+??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z	TOO_MANY	no identifier	
+??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z	TOO_MANY	353 sources	009a6b70,004b6aa0

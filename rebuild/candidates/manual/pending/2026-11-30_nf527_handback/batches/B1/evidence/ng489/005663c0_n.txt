@@ -1,0 +1,3 @@
+005663c0 CPersistContext_TransferableVector::TransferIn LEAF_MISMATCH(?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVC)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVC))
+  WARN leaf '?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z' matches no symbol in 005663c0.obj; graded the largest function

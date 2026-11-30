@@ -1,0 +1,3 @@
+0040fba0 CPersistContext_TransferableVector<ETutorialCategory>::TransferOut LEAF_MISMATCH(?TransferOut@?$CPersistContext_TransferableVector@W4ETutoria)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?TransferOut@?$CPersistContext_TransferableVector@W4ETutoria))
+  WARN leaf '?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z' matches no symbol in 0040fba0.obj; graded the largest function

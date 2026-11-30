@@ -1,0 +1,139 @@
+
+*** Dumping AST Record Layout
+         0 | class CCharString
+         0 |   struct SBlock * m_pBlock
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableComponentGenericType
+         0 |   (CPersistContext_TransferableComponentGenericType vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPersistContext_TransferableComponent<float>
+         0 |   class CPersistContext_TransferableComponentGenericType (primary base)
+         0 |     (CPersistContext_TransferableComponentGenericType vftable pointer)
+         4 |   float * Object
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x562323804b90 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableComponent.h:15:1, line:20:1> line:15:7 referenced class CPersistContext_TransferableComponentGenericType definition
+|-DefinitionData polymorphic abstract has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor exists non_trivial user_provided defaulted_is_constexpr
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x562323804ca8 <col:1, col:7> col:7 implicit referenced class CPersistContext_TransferableComponentGenericType
+|-AccessSpecDecl 0x562323804d38 <line:16:1, col:7> col:1 public
+|-CXXConstructorDecl 0x562323804dc8 <line:17:5, col:57> col:5 CPersistContext_TransferableComponentGenericType 'void () __attribute__((thiscall))' implicit-inline
+| `-CompoundStmt 0x56232380ed38 <col:56, col:57> FPEvalMethod=2
+|-CXXMethodDecl 0x56232380e3d0 <line:18:5, col:76> col:18 TransferOut 'void (CPersistContext &, CCharString &) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x56232380e1d8 <col:30, col:47> col:47 context 'CPersistContext &'
+| `-ParmVarDecl 0x56232380e2b8 <col:56, col:69> col:69 out 'CCharString &'
+|-CXXMethodDecl 0x56232380e6d0 <line:19:5, col:80> col:18 TransferIn 'void (CPersistContext &, CStringParser &) __attribute__((thiscall))' virtual pure
+| |-ParmVarDecl 0x56232380e4a0 <col:29, col:46> col:46 context 'CPersistContext &'
+| `-ParmVarDecl 0x56232380e5b8 <col:55, col:70> col:70 parser 'CStringParser &'
+|-CXXMethodDecl 0x56232380e880 <line:15:7> col:7 implicit operator= 'CPersistContext_TransferableComponentGenericType &(const CPersistContext_TransferableComponentGenericType &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x56232380e880
+| `-ParmVarDecl 0x56232380e9b0 <col:7> col:7 'const CPersistContext_TransferableComponentGenericType &'
+|-CXXMethodDecl 0x56232380ea80 <col:7> col:7 implicit operator= 'CPersistContext_TransferableComponentGenericType &(CPersistContext_TransferableComponentGenericType &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x56232380ea80
+| `-ParmVarDecl 0x56232380ebb0 <col:7> col:7 'CPersistContext_TransferableComponentGenericType &&'
+`-CXXDestructorDecl 0x56232380ec48 <col:7> col:7 implicit ~CPersistContext_TransferableComponentGenericType 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x56232380ec48
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableComponentGenericType = type { ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableComponentGenericType = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: ClassTemplateSpecializationDecl 0x562323812ce8 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableComponent.h:21:1, line:28:1> line:21:25 class CPersistContext_TransferableComponent definition implicit_instantiation
+|-DefinitionData polymorphic has_user_declared_ctor can_const_default_init
+| |-DefaultConstructor
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-public 'CPersistContext_TransferableComponentGenericType'
+|-TemplateArgument type 'float'
+| `-BuiltinType 0x5623237a0d60 'float'
+|-CXXRecordDecl 0x562323812f00 <col:19, col:25> col:25 implicit class CPersistContext_TransferableComponent
+|-AccessSpecDecl 0x562323812f90 <line:22:1, col:7> col:1 public
+|-FieldDecl 0x562323816310 <line:23:5, col:8> col:8 referenced Object 'float *'
+|-CXXConstructorDecl 0x562323816518 <line:24:5, col:52> col:5 CPersistContext_TransferableComponent 'void (float &) __attribute__((thiscall))' implicit_instantiation implicit-inline instantiated_from 0x562323812340
+| `-ParmVarDecl 0x5623238163d0 <col:43, col:46> col:46 object 'float &'
+|-AccessSpecDecl 0x5623238165e0 <line:25:1, col:8> col:1 private
+|-CXXMethodDecl 0x562323816708 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/0040f870.cpp:16:1, line:20:1> line:16:48 TransferOut 'void (CPersistContext &, CCharString &) __attribute__((thiscall))' explicit_instantiation_definition virtual instantiated_from 0x562323812550
+| |-Overrides: [ 0x56232380e3d0 CPersistContext_TransferableComponentGenericType::TransferOut 'void (CPersistContext &, CCharString &) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x562323816608 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableComponent.h:26:30, col:47> col:47 context 'CPersistContext &'
+| |-ParmVarDecl 0x562323816670 <col:56, col:69> col:69 used out 'CCharString &'
+| `-CompoundStmt 0x5623238195c0 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/0040f870.cpp:17:1, line:20:1> FPEvalMethod=2
+|   |-DeclStmt 0x562323819118 <line:18:5, col:22>
+|   | `-VarDecl 0x562323819050 <col:5, col:16> col:8 used value 'float *' cinit
+|   |   `-ImplicitCastExpr 0x5623238190f8 <col:16> 'float *' <LValueToRValue> FPEvalMethod=2
+|   |     `-MemberExpr 0x5623238190c8 <col:16> 'float *' lvalue ->Object 0x562323816310
+|   |       `-CXXThisExpr 0x5623238190b8 <col:16> 'CPersistContext_TransferableComponent<float> *' implicit this
+|   `-ExprWithCleanups 0x5623238195a8 <line:19:5, col:41> 'const CCharString' lvalue
+|     `-CXXOperatorCallExpr 0x562323819470 <col:5, col:41> 'const CCharString' lvalue '+=' FPEvalMethod=2
+|       |-ImplicitCastExpr 0x562323819450 <col:9> 'const CCharString &(*)(const CCharString &) __attribute__((thiscall))' <FunctionToPointerDecay> FPEvalMethod=2
+|       | `-DeclRefExpr 0x5623238193d0 <col:9> 'const CCharString &(const CCharString &) __attribute__((thiscall))' lvalue CXXMethod 0x5623238045e8 'operator+=' 'const CCharString &(const CCharString &) __attribute__((thiscall))'
+|       |-DeclRefExpr 0x562323819130 <col:5> 'CCharString' lvalue ParmVar 0x562323816670 'out' 'CCharString &'
+|       `-MaterializeTemporaryExpr 0x5623238193b8 <col:12, col:41> 'const CCharString' lvalue
+|         `-ImplicitCastExpr 0x562323819398 <col:12, col:41> 'const CCharString' <NoOp> FPEvalMethod=2
+|           `-CXXBindTemporaryExpr 0x562323819378 <col:12, col:41> 'CCharString' (CXXTemporary 0x562323819378)
+|             `-CallExpr 0x5623238192a0 <col:12, col:41> 'CCharString' FPEvalMethod=2
+|               |-ImplicitCastExpr 0x562323819280 <col:12> 'CCharString (*)(double, long) __attribute__((fastcall))' <FunctionToPointerDecay> FPEvalMethod=2
+|               | `-DeclRefExpr 0x5623238191f8 <col:12> 'CCharString (double, long) __attribute__((fastcall))' lvalue Function 0x5623238048b8 'GFFloatToCharString' 'CCharString (double, long) __attribute__((fastcall))'
+|               |-ImplicitCastExpr 0x5623238192f8 <col:32, col:33> 'double' <FloatingCast> FPEvalMethod=2
+|               | `-ImplicitCastExpr 0x5623238192d8 <col:32, col:33> 'float' <LValueToRValue> FPEvalMethod=2
+|               |   `-UnaryOperator 0x5623238191d8 <col:32, col:33> 'float' lvalue prefix '*' cannot overflow FPEvalMethod=2
+|               |     `-ImplicitCastExpr 0x5623238191b8 <col:33> 'float *' <LValueToRValue> FPEvalMethod=2
+|               |       `-DeclRefExpr 0x562323819198 <col:33> 'float *' lvalue Var 0x562323819050 'value' 'float *'
+|               `-ImplicitCastExpr 0x562323819318 <col:40> 'long' <IntegralCast> FPEvalMethod=2
+|                 `-IntegerLiteral 0x562323817258 <col:40> 'int' 6
+|-CXXMethodDecl 0x562323816900 </home/user/FableDecomp/rebuild/include/engine/CPersistContext_TransferableComponent.h:27:5, col:76> col:18 TransferIn 'void (CPersistContext &, CStringParser &) __attribute__((thiscall))' implicit_instantiation virtual instantiated_from 0x562323812770
+| |-Overrides: [ 0x56232380e6d0 CPersistContext_TransferableComponentGenericType::TransferIn 'void (CPersistContext &, CStringParser &) __attribute__((thiscall))' ]
+| |-ParmVarDecl 0x562323816800 <col:29, col:46> col:46 context 'CPersistContext &'
+| `-ParmVarDecl 0x562323816868 <col:55, col:70> col:70 parser 'CStringParser &'
+|-CXXMethodDecl 0x562323816a90 <line:21:25> col:25 implicit operator= 'CPersistContext_TransferableComponent<float> &(const CPersistContext_TransferableComponent<float> &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x562323816a90
+| `-ParmVarDecl 0x562323816bc0 <col:25> col:25 'const CPersistContext_TransferableComponent<float> &'
+|-CXXMethodDecl 0x562323816c90 <col:25> col:25 implicit operator= 'CPersistContext_TransferableComponent<float> &(CPersistContext_TransferableComponent<float> &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x562323816c90
+| `-ParmVarDecl 0x562323816dc0 <col:25> col:25 'CPersistContext_TransferableComponent<float> &&'
+`-CXXDestructorDecl 0x562323816e58 <col:25> col:25 implicit ~CPersistContext_TransferableComponent 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x562323816e58
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CPersistContext_TransferableComponent = type { %class.CPersistContext_TransferableComponentGenericType, ptr }
+  NonVirtualBaseLLVMType:%class.CPersistContext_TransferableComponent = type { %class.CPersistContext_TransferableComponentGenericType, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x562323803ec0 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/rows/0040f870.cpp:8:1, line:12:1> line:8:7 referenced class CCharString definition
+|-DefinitionData aggregate standard_layout
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-CXXRecordDecl 0x562323803fd8 <col:1, col:7> col:7 implicit referenced class CCharString
+|-AccessSpecDecl 0x562323804068 <col:21, col:27> col:21 public
+|-CXXRecordDecl 0x562323804090 parent 0x5623237a0b58 <line:9:5, col:12> col:12 struct SBlock
+|-FieldDecl 0x562323804218 <col:5, col:20> col:20 m_pBlock 'struct SBlock *'
+|-CXXDestructorDecl 0x562323804360 <line:10:5, col:18> col:5 used ~CCharString 'void () __attribute__((thiscall)) noexcept'
+`-CXXMethodDecl 0x5623238045e8 <line:11:5, col:59> col:24 used operator+= 'const CCharString &(const CCharString &) __attribute__((thiscall))'
+  `-ParmVarDecl 0x5623238044d8 <col:35, col:54> col:54 other 'const CCharString &'
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CCharString = type { ptr }
+  NonVirtualBaseLLVMType:%class.CCharString = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

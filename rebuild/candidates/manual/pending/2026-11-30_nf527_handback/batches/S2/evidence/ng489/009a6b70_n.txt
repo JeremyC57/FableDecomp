@@ -1,0 +1,5 @@
+009a6b70 CTBaseSingletonNoDefaultAlloc<CDriveManager>::`scalar deleting destructor' RELOCATION_MATCH
+OK   009a6b70 self   agree_pdb        ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+OK   00bfe9bc +12    agree_pdb        ??3@YAXPAX@Z
+OK   0129afec +a     agree_pdb        ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@
+NAME_GATE PASS

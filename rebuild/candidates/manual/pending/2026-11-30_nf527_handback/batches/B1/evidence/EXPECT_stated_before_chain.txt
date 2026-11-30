@@ -1,0 +1,11 @@
+NF527 B1, stated before the chain (2026-11-30, tree d724e186 + base rec agree_pdb 32,054):
+- vland HEAD = new for all 16 (same grade, test PASS: the tests are self-contained mirrors, they do not include the row).
+- objgate: ALL_EQ except gained pick-any NOADDR copies of the stlport vector members (?size / ?begin / ??A of vector<T>), leafref n,
+  reach n (R524-1, as NF525's 0x006C5080); the row-local pick-any stand-ins (??A?$CRetailVector, CPersistTraits<J>::TransferOut,
+  ??0CPersistTraits<W4CUnprovenEnum4..>, ...) disappear.
+- callee UND sets: unchanged HEAD -> new for all 16 (probe527: UND- / UND+ empty).
+- definer link: duplicates over HEAD +0; the new selves are explicit-instantiation COMDATs (pick-any, not strong): a planted copy of the
+  new 005663c0 object adds +0 duplicates and +1 to that self's llvm-nm definer set.
+- slot read: each new self is the PDB slot symbol of a retail vftable whose emitter is a landed row; any (symbol, target) pair the table
+  lacks becomes a HAND add (as NF525 P1).
+- tracker: the 16 targets leave standin / split_* for agree_pdb where the new self binds only its own address; 0 new splits.

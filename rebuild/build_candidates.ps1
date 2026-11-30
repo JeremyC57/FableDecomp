@@ -120597,7 +120597,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e8cb0'
-        Module = 'CPersistContext_TransferableVector<unsigned_long>'
+        Module = 'CPersistContext_TransferableVector<unsigned long>'
         Source = '00/5e/CPersistContextTransferableVector_vfunc0_005e8cb0.cpp'
         TestSource = '00/5e/CPersistContextTransferableVector_vfunc0_005e8cb0_test.cpp'
         PassPattern = 'PASS_005e8cb0'
@@ -182973,7 +182973,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006d3800'
-        Module = 'CPersistContext_TransferableVector'
+        Module = 'CPersistContext_TransferableVector<std::pair<CCharString,long> >'
         Source = '00/6d/CPersistContextTransferableVector_vfunc0_006d3800.cpp'
         TestSource = '00/6d/CPersistContextTransferableVector_vfunc0_006d3800_test.cpp'
         PassPattern = '006d3800_TEST PASS'
@@ -184282,14 +184282,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057f745'
-        Module = 'CPersistContext_TransferableVector'
+        Module = 'CPersistContext_TransferableVector<CHeroMarriageInfo>'
         Source = '00/57/CPersistContextTransferableVector_vfunc0_0057f745.cpp'
         TestSource = '00/57/CPersistContextTransferableVector_vfunc0_0057f745_test.cpp'
         PassPattern = '0057f745_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005c0923'
-        Module = 'CPersistContext_TransferableVector'
+        Module = 'CPersistContext_TransferableVector<NInventory::CItem>'
         Source = '00/5c/CPersistContextTransferableVector_vfunc0_005c0923.cpp'
         TestSource = '00/5c/CPersistContextTransferableVector_vfunc0_005c0923_test.cpp'
         PassPattern = '005c0923_TEST PASS'
@@ -207863,7 +207863,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005663c0'
-        Module = 'CPersistContext_TransferableVector'
+        Module = 'CPersistContext_TransferableVector<float>'
         Source = '00/56/CPersistContextTransferableVector_TransferIn_005663c0.cpp'
         TestSource = '00/56/CPersistContextTransferableVector_TransferIn_005663c0_test.cpp'
         PassPattern = '005663c0_TEST PASS'
@@ -277349,7 +277349,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057f6e9'
-        Module = 'CPersistContext_TransferableVector<CHeroLogBook::CHeroLogBookEntry::ECategory>'
+        Module = 'CPersistContext_TransferableVector<long>'
         Source = '00/57/CPersistContextTransferableVectorCHeroLogBookCHeroLogBookEntryECategory_TransferIn_0057f6e9.cpp'
         TestSource = '00/57/CPersistContextTransferableVectorCHeroLogBookCHeroLogBookEntryECategory_TransferIn_0057f6e9_test.cpp'
         PassPattern = '0057f6e9_TEST PASS'
@@ -335259,7 +335259,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005e8cc0'
-        Module = 'CPersistContext_TransferableVector<CUnprovenEnum4_005e8cc0>'
+        Module = 'CPersistContext_TransferableVector<unsigned long>'
         Source = '00/5e/CPersistContextTransferableVectorCUnprovenEnum4005e8cc0_TransferIn_005e8cc0.cpp'
         TestSource = '00/5e/CPersistContextTransferableVectorCUnprovenEnum4005e8cc0_TransferIn_005e8cc0_test.cpp'
         PassPattern = '005e8cc0_TEST PASS'

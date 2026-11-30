@@ -1,0 +1,6 @@
+NF525 I3 tracker dry run, expected moves stated BEFORE the run (tree at the I1 landing, base agree_pdb 32,040 at the HP29 tree):
+  0x0099B2C0 split_fixable -> agree_pdb (?ConvertToCharString line deleted; ?ToCharString self only)
+  0x0099EFB0 split_fixable stays split, 3 -> 2 spellings (non-const ??4 deleted; ??4SymbolString stand-in under 0x009E6FA0 stays): narrowing
+  0x0099EBF0 unchanged: 11 spellings (??0CCharString@@QAE@PBDH@Z rewitnessed 0x008DB030 -> 0x006AC910, not removed)
+  0x008DB030 / 0x00991C10 unchanged (selves unchanged)
+  0 new splits; agree_pdb +1.

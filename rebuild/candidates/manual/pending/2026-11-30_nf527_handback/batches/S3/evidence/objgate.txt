@@ -1,0 +1,6 @@
+##### 0043b570 NOT_EQ sections=486 renames=??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z -> ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z
+  ADDED ('COMDAT', '??1?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAE@XZ', '.text')
+  DATA ('COMDAT', '??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z', '.text')
+  RELOC ('COMDAT', '??_G?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z', '.text')
+  DEF delta -[] +['??1?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAE@XZ']
+  UND delta -['??1?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAE@XZ'] +[] (expected -[] +[])

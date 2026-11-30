@@ -1,31 +1,20 @@
-// CPersistContext_TransferableComponent<unsigned __int64>::TransferOut(CPersistContext*, CCharString*) -- formats the 64-bit integer behind the target pointer ("%I64u") and appends it to the output string
-// Leaf: TransferOut
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0044B800, 42 bytes.
-// Callees: 0x0099F930 GFUHUGEToCharString(unsigned __int64), 0x0099F0A0
-// CCharString::operator+=(const CCharString&), 0x0099EAE0 CCharString::~CCharString.
-//
-// Persist WRITE hook (vtable slot 0) of a 64-bit component: the component holds a pointer to the
-// value at +0x4. Both halves are pushed (high word first) and a CCharString temporary is built in
-// the `push ecx` frame slot by the unsigned 64-bit constructor; its returned `this` (eax) is
-// appended to the output string (second argument), then the temporary dies.
+// CPersistContext_TransferableComponent<unsigned __int64>::TransferOut(CPersistContext&, CCharString&) -- appends the 64-bit value behind Object, formatted by GFUHUGEToCharString 0x0099F930, to the output string
+// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+// Header port (NF527, 2026-11-30; HP28 SLOT_PDB_CLASSES port_onto_header, R520-2): the private slot override of engine/CPersistContext_TransferableComponent.h
+//   (Ego_r / FableWin, @@EAE), in the landed explicit-instantiation form (template member definition + explicit instantiation; cf.
+//   0x00615920 / 0x004AA320 / NF525 P1). Was the row-local model's ?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z.
+//   Callees keep their HEAD spellings (unchanged here). Retail: Fable.exe (TLC, VC7.1) function @ 0x0044B800.
 class CPersistContext;
-
 class CCharString { public:
     struct SBlock* m_pBlock;
     ~CCharString();                                              // 0x0099EAE0
-    const CCharString& operator+=(const CCharString& other);           // 0x0099F0A0
+    const CCharString& operator+=(const CCharString& other);     // 0x0099F0A0
 };
-// Naming (NF183, 2026-11-20, q4628): 0x0099F930 is the free __fastcall GFUHUGEToCharString (Ego_r.pdb + FableWin.pdb
-//   ?GFUHUGEToCharString@@YI?AVCCharString@@_K@Z, the spelling the landed 0x004FB990 / 0x004B5EE0 / 0x008304A0 bind), was a stand-in
-//   CCharString(unsigned __int64) constructor (same registers: hidden result in ecx, the value on the stack).
 CCharString __fastcall GFUHUGEToCharString(unsigned __int64 value);   // 0x0099F930
-
-struct CPersistContext_TransferableComponent {
-    virtual void TransferOut(CPersistContext* context, CCharString* out);
-    unsigned __int64* m_pValue;            // +0x4
-};
-
-void CPersistContext_TransferableComponent::TransferOut(CPersistContext* context, CCharString* out)
+#include "engine/CPersistContext_TransferableComponent.h"
+template <class T>
+void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
 {
-    *out += GFUHUGEToCharString(*m_pValue);
+    out += GFUHUGEToCharString(*Object);
 }
+template void CPersistContext_TransferableComponent<unsigned __int64>::TransferOut(CPersistContext& context, CCharString& out);

@@ -1,0 +1,122 @@
+## HEAD set (27 objects): 0040fb60/work 005663b0/work 0057f6dd/work 0057f745/work 005c0923/work 005e8cb0/work 006d3800/work 005663c0/work 0040f870/work 0044b800/work 004aa340/work 0077fdc0/work 0057f6e9/work 005e8cc0/work 005663f0/work 0040fba0/work 00410620/work 00412e80/work 0044bb00/work 004ab640/work 00569fe0/work 005815d6/work 0058165d/work 005c2b8b/work 005e9840/work 006d4c00/work 0077fde0/work
+duplicates 0
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@J@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@K@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@M@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXJ@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+DEFINED ??0?$CPersistContext_TransferableComponent@M@@QAE@AAM@Z in 00410620.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@QAE@AAW4EHeroCentreDoorType@@@Z in 0077fde0.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@QAE@AAW4ESaveType@CWorld@@@Z in 004ab640.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@_K@@QAE@AA_K@Z in 0044bb00.obj
+DEFINED ??0?$CPersistContext_TransferableVector@J@@QAE@AAV?$vector@JV?$allocator@J@std@@@std@@@Z in 005815d6.obj
+DEFINED ??0?$CPersistContext_TransferableVector@K@@QAE@AAV?$vector@KV?$allocator@K@std@@@std@@@Z in 005e9840.obj
+DEFINED ??0?$CPersistContext_TransferableVector@M@@QAE@AAV?$vector@MV?$allocator@M@std@@@std@@@Z in 00569fe0.obj
+DEFINED ??0?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@QAE@AAV?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@@Z in 006d4c00.obj
+DEFINED ??0?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@QAE@AAV?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@Z in 0058165d.obj
+DEFINED ??0?$CPersistContext_TransferableVector@VCItem@NInventory@@@@QAE@AAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z in 005c2b8b.obj
+DEFINED ??0?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@QAE@AAV?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@Z in 00412e80.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@M@@6B@ in 00410620.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@6B@ in 0077fde0.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@6B@ in 004ab640.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@_K@@6B@ in 0044bb00.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@J@@6B@ in 005815d6.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@K@@6B@ in 005e9840.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@M@@6B@ in 00569fe0.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@6B@ in 006d4c00.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@6B@ in 0058165d.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@VCItem@NInventory@@@@6B@ in 005c2b8b.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@6B@ in 00412e80.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ in 0057f6dd.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ in 005e8cb0.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ in 005663b0.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ in 006d3800.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ in 0057f745.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ in 005c0923.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ in 0040fb60.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 0057f6e9.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 005e8cc0.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 005663c0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 0040f870.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 0077fdc0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 004aa340.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 0044b800.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z in 005663f0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z in 0040fba0.obj
+## new set (28 objects): d/plant_B1 0040fb60/work 005663b0/work 0057f6dd/work 0057f745/work 005c0923/work 005e8cb0/work 006d3800/work 005663c0/work 0040f870/work 0044b800/work 004aa340/work 0077fdc0/work 0057f6e9/work 005e8cc0/work 005663f0/work 0040fba0/work 00410620/work 00412e80/work 0044bb00/work 004ab640/work 00569fe0/work 005815d6/work 0058165d/work 005c2b8b/work 005e9840/work 006d4c00/work 0077fde0/work
+duplicates 0
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@J@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@K@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@M@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXJ@Z
+UNRESOLVED 1 ?Resize@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXJ@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 1 ?TransferIn@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+UNRESOLVED 1 ?TransferOut@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+DEFINED ??0?$CPersistContext_TransferableComponent@M@@QAE@AAM@Z in 00410620.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@QAE@AAW4EHeroCentreDoorType@@@Z in 0077fde0.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@QAE@AAW4ESaveType@CWorld@@@Z in 004ab640.obj
+DEFINED ??0?$CPersistContext_TransferableComponent@_K@@QAE@AA_K@Z in 0044bb00.obj
+DEFINED ??0?$CPersistContext_TransferableVector@J@@QAE@AAV?$vector@JV?$allocator@J@std@@@std@@@Z in 005815d6.obj
+DEFINED ??0?$CPersistContext_TransferableVector@K@@QAE@AAV?$vector@KV?$allocator@K@std@@@std@@@Z in 005e9840.obj
+DEFINED ??0?$CPersistContext_TransferableVector@M@@QAE@AAV?$vector@MV?$allocator@M@std@@@std@@@Z in 00569fe0.obj
+DEFINED ??0?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@QAE@AAV?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@@Z in 006d4c00.obj
+DEFINED ??0?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@QAE@AAV?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@Z in 0058165d.obj
+DEFINED ??0?$CPersistContext_TransferableVector@VCItem@NInventory@@@@QAE@AAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z in 005c2b8b.obj
+DEFINED ??0?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@QAE@AAV?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@Z in 00412e80.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@M@@6B@ in 00410620.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@6B@ in 0077fde0.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@6B@ in 004ab640.obj
+DEFINED ??_7?$CPersistContext_TransferableComponent@_K@@6B@ in 0044bb00.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@J@@6B@ in 005815d6.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@K@@6B@ in 005e9840.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@M@@6B@ in 00569fe0.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@6B@ in 006d4c00.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@6B@ in 0058165d.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@VCItem@NInventory@@@@6B@ in 005c2b8b.obj
+DEFINED ??_7?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@6B@ in 00412e80.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ in 0057f6dd.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ in 005e8cb0.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ in 005663b0.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ in 006d3800.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ in 0057f745.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ in 005c0923.obj
+DEFINED ?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ in planted_copy.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 0057f6e9.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 005e8cc0.obj
+DEFINED ?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z in 005663c0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 0040f870.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 0077fdc0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 004aa340.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z in 0044b800.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z in 005663f0.obj
+DEFINED ?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z in 0040fba0.obj
+## diff HEAD -> new
+LK_DONE

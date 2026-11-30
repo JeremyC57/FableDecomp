@@ -1,0 +1,64 @@
+
+*** Dumping AST Record Layout
+         0 | class CCharString
+         0 |   struct SBlock * m_pBlock
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct CPersistContext_TransferableComponent
+         0 |   (CPersistContext_TransferableComponent vftable pointer)
+         4 |   float * m_pValue
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x55a7ab7a0c98 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/0040f870.cpp:25:1, line:28:1> line:25:8 struct CPersistContext_TransferableComponent definition
+|-DefinitionData polymorphic
+| |-DefaultConstructor exists non_trivial needs_implicit
+| |-CopyConstructor simple non_trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor exists simple non_trivial needs_implicit
+| |-CopyAssignment simple non_trivial has_const_param implicit_has_const_param
+| |-MoveAssignment exists simple non_trivial
+| `-Destructor simple irrelevant trivial
+|-CXXRecordDecl 0x55a7ab7a0db8 <col:1, col:8> col:8 implicit struct CPersistContext_TransferableComponent
+|-CXXMethodDecl 0x55a7ab7a10f0 <line:26:5, col:72> col:18 TransferOut 'void (CPersistContext *, CCharString *) __attribute__((thiscall))' virtual
+| |-ParmVarDecl 0x55a7ab7a0ef8 <col:30, col:47> col:47 context 'CPersistContext *'
+| `-ParmVarDecl 0x55a7ab7a0fa8 <col:56, col:69> col:69 out 'CCharString *'
+|-FieldDecl 0x55a7ab7a7238 <line:27:5, col:12> col:12 referenced m_pValue 'float *'
+|-CXXMethodDecl 0x55a7ab7a7380 <line:25:8> col:8 implicit operator= 'CPersistContext_TransferableComponent &(const CPersistContext_TransferableComponent &) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55a7ab7a7380
+| `-ParmVarDecl 0x55a7ab7a74b0 <col:8> col:8 'const CPersistContext_TransferableComponent &'
+|-CXXMethodDecl 0x55a7ab7a7580 <col:8> col:8 implicit operator= 'CPersistContext_TransferableComponent &(CPersistContext_TransferableComponent &&) __attribute__((thiscall))' inline default noexcept-unevaluated 0x55a7ab7a7580
+| `-ParmVarDecl 0x55a7ab7a76b0 <col:8> col:8 'CPersistContext_TransferableComponent &&'
+`-CXXDestructorDecl 0x55a7ab7a7748 <col:8> col:8 implicit ~CPersistContext_TransferableComponent 'void () __attribute__((thiscall))' inline default trivial noexcept-unevaluated 0x55a7ab7a7748
+
+Layout: <CGRecordLayout
+  LLVMType:%struct.CPersistContext_TransferableComponent = type { ptr, ptr }
+  NonVirtualBaseLLVMType:%struct.CPersistContext_TransferableComponent = type { ptr, ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>
+
+*** Dumping IRgen Record Layout
+Record: CXXRecordDecl 0x55a7ab7a01a0 </tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF527/batches/B1/orig/rows/0040f870.cpp:17:1, line:21:1> line:17:7 referenced class CCharString definition
+|-DefinitionData aggregate standard_layout
+| |-DefaultConstructor exists trivial needs_implicit
+| |-CopyConstructor simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveConstructor
+| |-CopyAssignment simple trivial has_const_param needs_implicit implicit_has_const_param
+| |-MoveAssignment
+| `-Destructor non_trivial user_declared
+|-CXXRecordDecl 0x55a7ab7a02b8 <col:1, col:7> col:7 implicit referenced class CCharString
+|-AccessSpecDecl 0x55a7ab7a0348 <col:21, col:27> col:21 public
+|-CXXRecordDecl 0x55a7ab7a0370 parent 0x55a7ab73cb58 <line:18:5, col:12> col:12 struct SBlock
+|-FieldDecl 0x55a7ab7a04f8 <col:5, col:20> col:20 m_pBlock 'struct SBlock *'
+|-CXXDestructorDecl 0x55a7ab7a0640 <line:19:5, col:18> col:5 used ~CCharString 'void () __attribute__((thiscall)) noexcept'
+`-CXXMethodDecl 0x55a7ab7a08c8 <line:20:5, col:59> col:24 used operator+= 'const CCharString &(const CCharString &) __attribute__((thiscall))'
+  `-ParmVarDecl 0x55a7ab7a07b8 <col:35, col:54> col:54 other 'const CCharString &'
+
+Layout: <CGRecordLayout
+  LLVMType:%class.CCharString = type { ptr }
+  NonVirtualBaseLLVMType:%class.CCharString = type { ptr }
+  IsZeroInitializable:1
+  BitFields:[
+]>

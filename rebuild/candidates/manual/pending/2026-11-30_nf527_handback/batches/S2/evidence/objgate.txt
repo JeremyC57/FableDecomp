@@ -1,0 +1,18 @@
+##### 004b6aa0 NOT_EQ sections=5 renames=??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z -> ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+  ADDED ('COMDAT', '??0?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@', '.rdata')
+  DROPPED ('COMDAT', '??_7CTBaseSingletonNoDefaultAlloc@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z', '.text')
+  RELOC ('COMDAT', '?MakeOne@@YAPAXXZ', '.text')
+  DEF delta -['??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ', '??_7CTBaseSingletonNoDefaultAlloc@@6B@'] +['??0?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@QAE@XZ', '??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@']
+  UND delta -['??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z'] +['??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z'] (expected -[] +[])
+##### 009a6b70 NOT_EQ sections=5 renames=??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z -> ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+  ADDED ('COMDAT', '??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@', '.rdata')
+  DROPPED ('COMDAT', '??_7CTBaseSingletonNoDefaultAlloc@@6B@', '.rdata')
+  RELOC ('COMDAT', '??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z', '.text')
+  RELOC ('COMDAT', '?MakeOne@@YAPAXXZ', '.text')
+  DEF delta -['??0CTBaseSingletonNoDefaultAlloc@@QAE@XZ', '??_7CTBaseSingletonNoDefaultAlloc@@6B@'] +['??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ', '??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@']
+  UND delta -['??_GCTBaseSingletonNoDefaultAlloc@@UAEPAXI@Z'] +['??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z'] (expected -[] +[])

@@ -1,0 +1,51 @@
+##### 0040fb60 NOT_EQ sections=3 renames=?Size@T@@QAEHXZ -> ?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ
+  ADDED ('COMDAT', '?size@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QBEIXZ', '.text')
+  DEF delta -[] +['?size@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QBEIXZ']
+##### 005663b0 NOT_EQ sections=3 renames=?Size@T@@QAEHXZ -> ?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ
+  ADDED ('COMDAT', '?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ', '.text')
+  DEF delta -[] +['?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ']
+##### 0057f6dd NOT_EQ sections=3 renames=?Size@T@@QAEHXZ -> ?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ
+  ADDED ('COMDAT', '?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ', '.text')
+  DEF delta -[] +['?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ']
+##### 0057f745 NOT_EQ sections=3 renames=?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ -> ?Size@?$CPersistContext_TransferableVector@VCHeroMarriageInfo@@@@EAEJXZ
+  ADDED ('COMDAT', '?size@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QBEIXZ', '.text')
+  DEF delta -[] +['?size@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QBEIXZ']
+##### 005c0923 NOT_EQ sections=3 renames=?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ -> ?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ
+  ADDED ('COMDAT', '?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ', '.text')
+  DEF delta -[] +['?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ']
+##### 005e8cb0 NOT_EQ sections=3 renames=?Size@T@@QAEHXZ -> ?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ
+  ADDED ('COMDAT', '?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ', '.text')
+  DEF delta -[] +['?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ']
+##### 006d3800 NOT_EQ sections=3 renames=?vfunc_0@CPersistContext_TransferableVector@@QAEJXZ -> ?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ
+  ADDED ('COMDAT', '?size@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QBEIXZ', '.text')
+  DEF delta -[] +['?size@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QBEIXZ']
+##### 005663c0 NOT_EQ sections=5 renames=?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z -> ?TransferIn@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  DROPPED ('COMDAT', '??A?$CRetailVector@M@@QAEAAMJ@Z', '.text')
+  ADDED ('COMDAT', '??A?$vector@MV?$allocator@M@std@@@std@@QAEAAMI@Z', '.text')
+  ADDED ('COMDAT', '?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ', '.text')
+  DEF delta -['??A?$CRetailVector@M@@QAEAAMJ@Z'] +['??A?$vector@MV?$allocator@M@std@@@std@@QAEAAMI@Z', '?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ']
+##### 0040f870 ALL_EQ sections=2 renames=?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z -> ?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+
+##### 0044b800 ALL_EQ sections=2 renames=?TransferOut@CPersistContext_TransferableComponent@@UAEXPAVCPersistContext@@PAVCCharString@@@Z -> ?TransferOut@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+
+##### 004aa340 ALL_EQ sections=2 renames=?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z -> ?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+
+##### 0077fdc0 ALL_EQ sections=2 renames=?TransferOut@CTransferableLong_009e2560@@UAEXPAVCPersistContext@@J@Z -> ?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+
+##### 0057f6e9 NOT_EQ sections=3 renames=?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z -> ?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  ADDED ('COMDAT', '?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ', '.text')
+  DEF delta -[] +['?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ']
+##### 005e8cc0 NOT_EQ sections=3 renames=?TransferIn@?$CPersistContext_TransferableVector@W4CUnprovenEnum4_005e8cc0@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z -> ?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+  DROPPED ('COMDAT', '??0?$CPersistTraits@W4CUnprovenEnum4_005e8cc0@@@@QAE@XZ', '.text')
+  DROPPED ('COMDAT', '?TransferIn@?$CPersistTraits@W4CUnprovenEnum4_005e8cc0@@@@QAE?AW4CUnprovenEnum4_005e8cc0@@AAVCPersistContext@@AAVCStringParser@@@Z', '.text')
+  ADDED ('COMDAT', '?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ', '.text')
+  DROPPED ('COMDAT', '?begin@?$vector@W4CUnprovenEnum4_005e8cc0@@V?$allocator@W4CUnprovenEnum4_005e8cc0@@@std@@@std@@QAEPAW4CUnprovenEnum4_005e8cc0@@XZ', '.text')
+  DEF delta -['??0?$CPersistTraits@W4CUnprovenEnum4_005e8cc0@@@@QAE@XZ', '?TransferIn@?$CPersistTraits@W4CUnprovenEnum4_005e8cc0@@@@QAE?AW4CUnprovenEnum4_005e8cc0@@AAVCPersistContext@@AAVCStringParser@@@Z', '?begin@?$vector@W4CUnprovenEnum4_005e8cc0@@V?$allocator@W4CUnprovenEnum4_005e8cc0@@@std@@@std@@QAEPAW4CUnprovenEnum4_005e8cc0@@XZ'] +['?begin@?$vector@KV?$allocator@K@std@@@std@@QAEPAKXZ']
+##### 005663f0 NOT_EQ sections=3 renames=?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z -> ?TransferOut@?$CPersistContext_TransferableVector@M@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  ADDED ('COMDAT', '?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ', '.text')
+  DEF delta -[] +['?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ']
+##### 0040fba0 NOT_EQ sections=5 renames=?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z -> ?TransferOut@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+  DROPPED ('COMDAT', '??A?$CRetailVector@J@@QAEAAJJ@Z', '.text')
+  ADDED ('COMDAT', '??A?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEAAW4ETutorialCategory@@I@Z', '.text')
+  ADDED ('COMDAT', '?begin@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEPAW4ETutorialCategory@@XZ', '.text')
+  DEF delta -['??A?$CRetailVector@J@@QAEAAJJ@Z'] +['??A?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEAAW4ETutorialCategory@@I@Z', '?begin@?$vector@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEPAW4ETutorialCategory@@XZ']

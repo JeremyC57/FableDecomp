@@ -1,0 +1,8 @@
+NF527 S3 definer link (RHP8-6), stated BEFORE the run (R504-8).
+HEAD = the HEAD 0x0043B570 object, new = the new one; extras both sides (fresh HEAD compiles at 06ec41b7, work/wd_X3): 0x0043CB60 (the
+??_G<CPlayerGui> owner, MakeOne) and 0x0043A570 (~CPlayerGui: emits ??_7 / ??_G<CPlayerGui> copies).
+Expected: duplicates HEAD = new (the respell adds no strong definition; the two strong definitions of 0x0043B570, its ctor self and
+?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ, unchanged); no NEW_UNRESOLVED; ??1?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAE@XZ
+becomes defined (pick-any, inline in retail, no landed // Leaf: owner) -- a RESOLVED / DEFINED change only.
+Plant: a copy of the new 0x0043B570 object placed FIRST; strong external definitions (strongdefs505): 2 -> duplicates +2; the map's
+definer of ??_G<CPlayerGui> moves to planted_copy.obj.

@@ -1,0 +1,5 @@
+004b6aa0 CTBaseSingletonNoDefaultAlloc<CQuestManager>::`scalar deleting destructor' RELOCATION_MATCH
+OK   004b6aa0 self   agree_pdb        ??_G?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@UAEPAXI@Z
+OK   00bfe9bc +12    agree_pdb        ??3@YAXPAX@Z
+OK   01239370 +a     agree_pdb        ??_7?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@6B@
+NAME_GATE PASS

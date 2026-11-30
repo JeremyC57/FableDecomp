@@ -1,0 +1,5 @@
+# leaf ?TransferIn@?$CPersistContext_TransferableVector@W4CUnprovenEnum4_005e8cc0@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+# leaf ?TransferIn@?$CPersistContext_TransferableVector@W4CUnprovenEnum4_005e8cc0@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4CUnprovenEnum4_005e8cc0@@V?$allocator@W4CUnprovenEnum4_005e8cc0@@@std@@@std@@QAEPAW4CUnprovenEnum4_005e8cc0@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@W4CUnprovenEnum4_005e8cc0@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?TransferIn@?$CPersistTraits@W4CUnprovenEnum4_005e8cc0@@@@QAE?AW4CUnprovenEnum4_005e8cc0@@AAVCPersistContext@@AAVCStringParser@@@Z

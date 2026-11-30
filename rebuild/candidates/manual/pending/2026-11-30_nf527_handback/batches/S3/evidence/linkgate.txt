@@ -1,0 +1,1 @@
+S3: 1 rows + 0 definers; duplicates HEAD 0 -> new 0; NEW_UNRESOLVED 0; new names defined 1/1; HEAD unresolved stand-ins 0 -> new 0; FAIL; old ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGam still bound by 

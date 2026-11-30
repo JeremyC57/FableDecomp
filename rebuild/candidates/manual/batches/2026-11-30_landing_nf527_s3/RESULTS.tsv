@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0043b570	ACCEPT	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z	NF527 S3 (item 2, R525-1): FABLE_RETAIL_SINGLETON_INLINE_DTOR in the CPlayerGui ctor row so its pick-any ??_G<CPlayerGui> copy reads EQ at 0x0043CB60 (was NEQ 30 v 31); self unchanged; full re-witness (82 table lines) with the HEAD-object control

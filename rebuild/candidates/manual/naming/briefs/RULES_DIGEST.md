@@ -68,6 +68,7 @@ a case needs it. The coordinator keeps this page current.
   the lander drops it otherwise.
 - An edited test goes in `<run>/tests/<addr>_test.cpp`. The lander copies tests only from there: a test in `rows/` is not copied, and the
   row is held on the HEAD test (NF526: LINK_FAIL).
+- A probe passes on the vland grade. pk's `# leaf` line names the symbol and is not a byte check (NF527: pk OK, vland DIFFER).
 - Pick-any copies a unit gains: `leafref n, reach n` may land, NOADDR included. A gained `reach y` copy must read EQ (give pk its address
   with `--addrs`) or the row is held (R524-1).
 
