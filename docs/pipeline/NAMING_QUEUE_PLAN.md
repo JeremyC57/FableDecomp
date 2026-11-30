@@ -152,6 +152,7 @@ checks and rulings. In short:
 | 2026-11-30 | NF541 | naming (below CF, screen first) | 23 | 27 rows: the particle-emitter resize unit (U2 since NF536), 0x00BB6B50 own respell, 0x005502E0 plain inline, 21 P6 rows + a thin row; screen 44 passes, 21 of 23 probes ported |
 | 2026-11-30 | NF543 | naming (CF and above, from NF542 screen) | 23 | 24 rows: 15 screened singles, the SetLastActionHandedness unit, 7 item-2 rows; 0x00449B40 is RemovePlayerCharacter (held for header declarations) |
 | 2026-11-30 | NF544 | naming (below CF, screen + P5a) | 10 | 21 rows: the GetTimeToBlendIn unit (12 rows), TestDirForValidFilePermissions, three CActionEvent ctors (NF544-1), four chunk rows; P5a screen below CF: 963 after exclusions, 269 header-new passes |
+| 2026-11-30 | NF545 | naming (CF and above, P5a class moves) | 16 | 15 class moves from NF542's screen (seven CPlayer mode handlers, CTCPhysicsBase, CTCHeroExperience, CTCPerceiveThing, CTCHeroRangedAttacks), SetStateAfterTime (NF531-1 / -2); NF545-1 / NF545-2; F543-4 held |
 | 2026-11-30 | NF525 | naming / 3 | 9 | I2 + I3 (NF524) and P1 (port_onto_header calibration, 4 of 4); PORT_SCREEN: 532 pairs -> 322 candidates, 118 T3, 64 inherited_slot; R525-1..3 |
 | 2026-11-30 | NF527 | P2 (port_onto_header) | 19 | 16 Transferable* slot selves (16 of 28), 0x004B6AA0 / 0x009A6B70 singleton twins, 0x0043B570 opt-in; R527-1..3 |
 | 2026-11-30 | HP31 | header round | 11 | six header opt-ins; 11 of 11 attempted overrides (CTCDoor, CTCStockItem, CMap, CMenuEntry, CFrontEndButton, CTCGuard); HP31-1 / HP31-2 |

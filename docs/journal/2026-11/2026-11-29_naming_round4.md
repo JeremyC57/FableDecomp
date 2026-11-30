@@ -1026,3 +1026,9 @@ once the compiled census found every binder of the old spellings. NF544-1: a row
 respell. NF544's P5a screen below `CF` (963 rows after exclusions, 269 header-new passes, a planted control flipping 249) feeds NF546.
 Departures recorded for NF544: one throwaway file written to /tmp outside its folder (moved to the coordinator's scratch), one refused
 `sleep 0`.
+
+**NF545 landed** (2026-11-30, NF545-1 / NF545-2): 16 rows; agree_pdb 32,362 -> 32,378 (16 moves). NF545-2 makes the definer link's
+added-by-symbol count, not its line count, the test for an EQ pick-any copy beside a landed strong definer (RHP29-1 v NF531-3).
+0x009BA170 passes the elimination test (NF545-1) but goes to NF547 as a full-gate row. The first land_all run stopped at pre (orig/ files
+named by basename; the landing copy renamed them to `<addr>.cpp`). NF545 departure: a chain script started with a shell `&` (it ran alone).
+NF546 (30 rows) lands next; NF547 / NF548 started at 2026-11-30 and wait for "HEAD moved".

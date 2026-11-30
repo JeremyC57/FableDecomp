@@ -166,3 +166,5 @@ nf530 item 2 rows	see NF530 HOLDS.tsv / held_rows/I2	copy-harness definer-link c
 00449b40	NF543 R3	RemovePlayerCharacter (NF543-1) probes leaf raw-equal, but the row-local CPlayerManager / CPlayer models add two SHARED_HEADER_AVAILABLE warnings: the header declarations come first	header lane F543-2, then R3	NF543-1
 00b98a50	NF544 F544-12	five landed objects define the PDB ctor spelling pick-any from the header inline branch, so a strong self would duplicate it (NF531-3)	NF540-3 form or a header change	NF531-3
 00aa9ad0 00abfbf0	NF544 F544-13	probe clean, but six vftable emitters still use the old slot spelling	one unit with the emitters (NF546 item 2)	R527-1
+00581ddb	NF545 F543-4	respelled inline GetQuickAccessItem copy is pick-any 63 B, NEQ v the 60 B strong 0x00581E33, and the definer link adds a duplicate HEAD lacks (RHP25-2 / R523-4)	unit with 0x00581E33 or header work	NF545 (F543-4)
+009ba170	NF545 F543-5	ReadAsStringUntilWholeString: elimination test passes (NF545-1); caller clause waived (no retail reference); not ported this round	NF547 item 2 (full-gate self change + relabel)	NF545-1
