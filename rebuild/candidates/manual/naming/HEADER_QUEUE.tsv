@@ -23,3 +23,6 @@ header_lane no	0045951b	?Transfer@CThingPhysicalSwitchDef@@UAEXAAVCPersistContex
 header_lane no	00406800	?OnPostDeviceReset@CUserProfileManager@@MAE_NXZ (CUserProfileManager.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
 header_lane inconclusive	00873b20	??_ECSimplePointBase@NCameraModes@@UAEPAXI@Z (NCameraModes_CSimplePointBase.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
 header_lane inconclusive	00811ec0	??_ECEventKilledCreature@NEntityEvents@@UAEPAXI@Z (NEntityEvents_CEventKilledCreature.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+CANavQuadTreeNode.h: 4 members	00a19b50 00a19b60 00a75a80 00a75c00 00a75c10 00a7f290 00a7f2a0	declare GetNeighbours (const / non-const), GetRegion and GetPreferabilityCost on engine/CANavQuadTreeNode.h (7 slot pairs; 5 also in T3, 2 inherited_slot)	NF525 PORT_SCREEN_HEADER_LANE.tsv	queued
+NUISystem_CComponent.h: LoadAndReturnDef	0054eca0	declare CComponent::LoadAndReturnDef (const virtual) on engine/NUISystem_CComponent.h	NF525 PORT_SCREEN_HEADER_LANE.tsv	queued
+destructor access: CMiniMapDisplay / CShaderBase / CPSCSplineBase	004426e0 00987d10 00b230c0	the header's virtual dtor access differs from the PDB ??_E spelling (private v public; public v protected; private v public): an access opt-in per header	NF525 PORT_SCREEN_HEADER_LANE.tsv	queued
