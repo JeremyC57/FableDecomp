@@ -912,3 +912,6 @@ plus four header opt-ins; agree_pdb 32,007 -> 32,025.
 - **Agents:** NF524 handed back I1 (14 rows, to land next). NF525 replaces it, so the agents running are HP30 and NF525.
 
 **NF524 I1 landed** (2026-11-30): 14 port_onto_header rows; agree_pdb 32,025 -> 32,040. Since the speed plan began (31,988): +52.
+
+**Owner, 2026-11-30:** naming first: when HP30 finishes, its slot goes to a second naming agent, with header items queued for a
+later header round. A planning agent writes a full updated plan, fastest naming fixes first.
