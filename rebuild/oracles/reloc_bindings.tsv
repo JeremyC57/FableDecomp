@@ -26508,7 +26508,6 @@ _CommonStaticMapHeaderEntryName	01436ecc	012246c0
 ?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QAE_NABVCCharString@@ABVC3DVector@@ABVCRightHandedSet@@JKPAV4@PAV5@@Z	004c0c80	00705190
 ?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0xf9f34f16@@3JB	013bad40	007332d0
 ?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0x190cdd7f@@3JB	013bad40	007339e0
-?SetLastActionHandedness@CThingCreatureBase@@QAEXJ@Z	006619f0	007339e0
 ?GetNumFramesBeforeCrazyIdle@CTCBerserk@@SIJXZ	0078c000	0073a6f0
 ??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	00414ea0	00787f29
 ??8?$CBasicString@D@@QBE_NABV0@@Z	004a93c0	00787f29

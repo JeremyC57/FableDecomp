@@ -1,4 +1,7 @@
 // CThingTrackNode::PeekTrackStartNode() -- walks back along the track from this node through the previous-node links and returns the first node flagged IsStart (null when the chain ends first or this is null)
+// Leaf: ?PeekTrackStartNode@CThingTrackNode@@QBEPBV1@XZ
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?PeekTrackStartNode@CThingTrackNode@@QAEPAV1@XZ respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?PeekTrackStartNode@CThingTrackNode@@QBEPBV1@XZ (const, returns const CThingTrackNode*); engine/CThingTrackNode.h declares it so. Old spelling bound by this row only (tracker rec).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00836DA0, length 29 bytes. Callers: 0x0093CAD2, 0x0093CBC2, 0x0093F5F5.
 // Layout as the landed CThingTrackNode::~CThingTrackNode 0x00836D00: PDB CThingTrackNode is 264 bytes,
 // retail 0x18 smaller (the CThingGameObject base is 0xd0 bytes): the two track words +0xd0/+0xd4 (the
@@ -26,13 +29,13 @@ class CThingTrackNode : public CThingGameObject { public:
     CCharString      TrackName;                    // +0xe8
     bool             IsStart;                      // +0xec
     bool             IsEnd;                        // +0xed
-    CThingTrackNode* PeekTrackStartNode();
+    const CThingTrackNode* PeekTrackStartNode() const;
 };
 #pragma pack(pop)
 
-CThingTrackNode* CThingTrackNode::PeekTrackStartNode()
+const CThingTrackNode* CThingTrackNode::PeekTrackStartNode() const
 {
-    CThingTrackNode* node = this;
+    const CThingTrackNode* node = this;
     while (node) {
         if (node->IsStart)
             return node;

@@ -1,0 +1,3 @@
+# leaf ?GetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@PAD@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@LDocumentPartVector@LHNetworkLib@@QAEPAPAULHHttpDocumentParts@2@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@LDocumentPartVector@LHNetworkLib@@QAEPAPAULHHttpDocumentParts@2@XZ

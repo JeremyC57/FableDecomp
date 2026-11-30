@@ -1,0 +1,5 @@
+007b6750 CTCCrateStack::GetNextCrate RELOCATION_MATCH
+OK   007b6750 self   agree_pdb        ?GetNextCrate@CTCCrateStack@@QBEPAVCThing@@XZ
+OK   00a01b50 +1b    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCrateStack: #include "engine/CTCCrateStack.h"
+NAME_GATE FAIL (1)

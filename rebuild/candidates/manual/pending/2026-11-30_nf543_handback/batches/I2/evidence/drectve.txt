@@ -1,0 +1,7 @@
+007aa840 drectve EQUAL
+00680950 drectve EQUAL
+0066b300 drectve EQUAL
+009ba110 drectve EQUAL
+0065ee66 drectve EQUAL
+00771620 drectve EQUAL
+00ac2010 drectve EQUAL

@@ -1,0 +1,10 @@
+00771620 CTCOpinionSource::PushNewSourceDef RELOCATION_MATCH
+OK   00686a80 +4     agree_pdb        ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+OK   007714b0 +1f    agree_pdb        ?PushNewSourceDef@CTCOpinionSource@@QAE_NJ@Z
+FAIL 00771620 self   split_fixable    ?PushNewSourceDef@CTCOpinionSource@@QAEJABVCCharString@@@Z   [landed: ?PushNewSourceDef@CTCOpinionSource@@QAE_NABVCCharString@@@Z]
+OK   009ad410 +13    split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCOpinionSource: #include "engine/CTCOpinionSource.h"
+NAME_GATE FAIL (5)

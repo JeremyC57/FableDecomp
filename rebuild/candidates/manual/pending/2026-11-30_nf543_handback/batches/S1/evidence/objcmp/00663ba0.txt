@@ -1,0 +1,8 @@
+graded False ?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@QAEMABVC3DVector@@J@Z -> ?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@IBEMABVC3DVector@@W4EMovementType@@@Z
+leaf_raw_equal True leaf_masked_equal True 151 151
+DEF ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAEPAVCTCCreatureModeManager@@J@Z pickany/code -> -
+DEF ??$GetTC@VCTCCreatureModeManager@@@CThing@@QBEPAVCTCCreatureModeManager@@J@Z - -> pickany/code
+DEF ?GetModeManager@CThingCreatureBase@@QAEPAVCTCCreatureModeManager@@XZ pickany/code -> -
+DEF ?GetModeManager@CThingCreatureBase@@QBEPAVCTCCreatureModeManager@@XZ - -> pickany/code
+DEF ?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@IBEMABVC3DVector@@W4EMovementType@@@Z - -> strong/code
+DEF ?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@QAEMABVC3DVector@@J@Z strong/code -> -

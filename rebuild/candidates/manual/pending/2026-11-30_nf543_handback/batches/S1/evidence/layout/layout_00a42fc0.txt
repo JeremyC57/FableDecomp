@@ -1,0 +1,30 @@
+== HEAD CLipSyncDataBank
+         0 | class CLipSyncDataBank
+         0 |   (CLipSyncDataBank vftable pointer)
+         4 |   unsigned char[352] _body
+       356 |   class CArray<class CLipSyncDataBankEntry> Entries
+       356 |     class std::vector<class CLipSyncDataBankEntry> (base)
+       356 |       class std::_Vector_base<class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry> > (base)
+       356 |         class CLipSyncDataBankEntry * _M_start
+       360 |         class CLipSyncDataBankEntry * _M_finish
+       364 |         class std::_STLP_alloc_proxy<class CLipSyncDataBankEntry *, class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry> > _M_end_of_storage
+       364 |           class std::allocator<class CLipSyncDataBankEntry> (base) (empty)
+       364 |           class CLipSyncDataBankEntry * _M_data
+           | [sizeof=368, align=4,
+           |  nvsize=368, nvalign=4]
+
+== NEW
+         0 | class CLipSyncDataBank
+         0 |   (CLipSyncDataBank vftable pointer)
+         4 |   unsigned char[352] _body
+       356 |   class CArray<class CLipSyncDataBankEntry> Entries
+       356 |     class std::vector<class CLipSyncDataBankEntry> (base)
+       356 |       class std::_Vector_base<class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry> > (base)
+       356 |         class CLipSyncDataBankEntry * _M_start
+       360 |         class CLipSyncDataBankEntry * _M_finish
+       364 |         class std::_STLP_alloc_proxy<class CLipSyncDataBankEntry *, class CLipSyncDataBankEntry, class std::allocator<class CLipSyncDataBankEntry> > _M_end_of_storage
+       364 |           class std::allocator<class CLipSyncDataBankEntry> (base) (empty)
+       364 |           class CLipSyncDataBankEntry * _M_data
+           | [sizeof=368, align=4,
+           |  nvsize=368, nvalign=4]
+

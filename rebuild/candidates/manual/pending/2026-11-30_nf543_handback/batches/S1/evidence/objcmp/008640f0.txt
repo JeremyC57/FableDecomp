@@ -1,0 +1,4 @@
+graded False ?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBEJPAVCThingAICreature@@@Z -> ?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z
+leaf_raw_equal True leaf_masked_equal True 34 34
+DEF ?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBEJPAVCThingAICreature@@@Z strong/code -> -
+DEF ?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z - -> strong/code

@@ -1,0 +1,28 @@
+== HEAD CTCCrateStack
+         0 | class CTCCrateStack
+         0 |   void * __vftable
+         4 |   unsigned char[8] _pad04
+        12 |   class CBaseIntelligentPointer FirstCrate
+        12 |     (CBaseIntelligentPointer vftable pointer)
+        16 |     CBaseObjectPointer * PData
+        20 |   class CBaseIntelligentPointer SecondCrate
+        20 |     (CBaseIntelligentPointer vftable pointer)
+        24 |     CBaseObjectPointer * PData
+        28 |   long CrateDefIndex
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+== NEW
+         0 | class CTCCrateStack
+         0 |   void * __vftable
+         4 |   unsigned char[8] _pad04
+        12 |   class CBaseIntelligentPointer FirstCrate
+        12 |     (CBaseIntelligentPointer vftable pointer)
+        16 |     CBaseObjectPointer * PData
+        20 |   class CBaseIntelligentPointer SecondCrate
+        20 |     (CBaseIntelligentPointer vftable pointer)
+        24 |     CBaseObjectPointer * PData
+        28 |   long CrateDefIndex
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+

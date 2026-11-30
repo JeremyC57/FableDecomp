@@ -1,0 +1,13 @@
+00a42fc0 CLipSyncDataBank::GetLipSyncData RELOCATION_MATCH
+FAIL 009cc190 +1b    split_fixable    ?EntryExists@CLipSyncDataBank@@QAE_NJ@Z   [landed: ?EntryExists@CBankFile@@QBE_NK@Z,?EntryExists@CDataBank@NGameText@@QAE_NK@Z,?EntryExists@CLipSyncDataBank@@QBE_NK@Z]
+OK   009fbf90 +6d    agree_pdb        ?ListInsert@CResource@@AAEXPAV1@0@Z
+OK   009fbfb0 +5b    agree_pdb        ?ListRemove@CResource@@AAEXXZ
+OK   00a42980 +35    agree_pdb        ?BeginLoading@CLipSyncDataBankEntry@@AAEXKAAVCLipSyncDataBank@@@Z
+DEBT 00a42ea0 +43    agree_unverified ?BuildLipSync@CLipSyncEntryData@@QAEXXZ
+OK   00a42fc0 self   agree_pdb        ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CResource: #include "engine/CResource.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CResourceList: #include "engine/CResourceList.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CLipSyncDataBankEntry: #include "engine/CLipSyncDataBankEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CLipSyncDataBank: #include "engine/CLipSyncDataBank.h"
+FAIL LOCAL_CLASS CLipSyncEntryData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

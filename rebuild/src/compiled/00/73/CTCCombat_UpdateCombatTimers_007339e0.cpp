@@ -1,5 +1,7 @@
 // CTCCombat::UpdateCombatTimers() -- per-frame combat bookkeeping: track action/strike state, run the combo and handedness grace countdowns, the unarmed idle timer, the block-counter timer, every combat ability's timers, and the block hold/blocking counters
 // Leaf: ?UpdateCombatTimers@CTCCombat@@AAEXXZ
+// NF543 (2026-11-30; item 1, unit U2 with 0x006619F0): the callee 0x006619F0 respelled to its Ego_r.pdb / FableWin.pdb spelling ?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z
+//   (the global enum from engine/ECombatAnimationHandedness.h, PASS29 opt-in; the constant 0 is HANDED_RIGHT); was the long form, this row and 0x006619F0 the only binders.
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail 0x007339E0, 400 bytes, `ret`.
@@ -19,6 +21,8 @@
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013BAD40 DEFAULT_UNARMED_COMBAT_IDLE_COUNT (anonymous namespace, const; initializer 0x0121ED60), was g_UnarmedCombatIdleFrames.
 namespace { extern const long DEFAULT_UNARMED_COMBAT_IDLE_COUNT; }                     // 0x013BAD40
+#define FABLE_RETAIL_GENERIC_STRIKE_RESPONSE_PASS29
+#include "engine/ECombatAnimationHandedness.h"
 class CMainGameComponent {
 protected:
     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
@@ -37,7 +41,7 @@ class CThingCreatureBase { public:
     unsigned char      _pad104[0x138 - 0x104];
     long               LastActionHandedness;               // +0x138
     bool IsPerformingAnyAction() const;                          // 0x006622A0
-    void SetLastActionHandedness(long handedness);         // 0x006619F0
+    void SetLastActionHandedness(ECombatAnimationHandedness handedness);   // 0x006619F0
 };
 class CCombatAbilityData { public:
     unsigned char _pad00[0x0c];
@@ -118,7 +122,7 @@ void CTCCombat::UpdateCombatTimers()
         if (HandednessGracePeriodCountdown)
             --HandednessGracePeriodCountdown;
         else if (ParentCreature->LastActionHandedness)
-            ParentCreature->SetLastActionHandedness(0);
+            ParentCreature->SetLastActionHandedness(HANDED_RIGHT);
     }
     PerformingAction = performing;
     PerformingStrikeAction = strike;

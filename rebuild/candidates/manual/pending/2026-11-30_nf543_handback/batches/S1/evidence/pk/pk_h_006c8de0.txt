@@ -1,0 +1,12 @@
+# leaf ??0CThingFilter_IsEligibleWitness@@QAE@PAVCOpinionDeed@@PAVCThing@@_NPAVCThingAICreature@@PAVCFaction@@22@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     33 leaf=n reach=n ?HasTC@CThing@@QBE_NJ@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CThingFilter_HasTC@@QAE@J@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CThingFilter_IsDeedTypeEnabled@@QAE@J@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CThingFilter_IsPerceivingThingAndIsThingPerceived@@QAE@PAVCThing@@_N@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CThingFilter_IsNot@@QAE@PBX@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CThingFilter_IsAlliedWithFaction@@QAE@PAVCFaction@@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CThingFilter_IsEnemyOfFaction@@QAE@PAVCFaction@@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ        EQ                 004365b0 a,b,o    pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ??$GetTC@VCTCOpinionSource@@@CThing@@QBEPAVCTCOpinionSource@@J@Z

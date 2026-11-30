@@ -1,0 +1,4 @@
+graded False ?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@QAEXABVC3DVector@@ABVCRightHandedSet@@PAV2@PAV3@_N@Z -> ?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@ABEXABVC3DVector@@ABVCRightHandedSet@@AAV2@AAV3@_N@Z
+leaf_raw_equal True leaf_masked_equal True 168 168
+DEF ?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@ABEXABVC3DVector@@ABVCRightHandedSet@@AAV2@AAV3@_N@Z - -> strong/code
+DEF ?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@QAEXABVC3DVector@@ABVCRightHandedSet@@PAV2@PAV3@_N@Z strong/code -> -

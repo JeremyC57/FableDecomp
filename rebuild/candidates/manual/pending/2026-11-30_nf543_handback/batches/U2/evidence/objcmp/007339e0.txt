@@ -1,0 +1,6 @@
+graded True ?UpdateCombatTimers@CTCCombat@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 392 392
+UND ?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0x412ca757@@3JB head -
+UND ?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0x96c5ae26@@3JB - new
+UND ?SetLastActionHandedness@CThingCreatureBase@@QAEXJ@Z head -
+UND ?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z - new

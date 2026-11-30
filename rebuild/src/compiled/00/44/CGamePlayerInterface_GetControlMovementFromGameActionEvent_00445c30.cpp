@@ -1,4 +1,8 @@
 // CGamePlayerInterface::GetControlMovementFromGameActionEvent(EGameAction action, const CInputEvent& event, C2DVector& movement) -- walk the input types bound to the game action (the Controls map's equal range) and, for the first one that recognises the event, store its movement vector and return true; false when none does
+// Leaf: ?GetControlMovementFromGameActionEvent@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@AAVC2DVector@@@Z
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?GetControlMovementFromGameActionEvent@CGamePlayerInterface@@QAE_NJABVCInputEvent@@AAVC2DVector@@@Z respelled to the Ego_r.pdb /
+//   FableWin.pdb spelling ?GetControlMovementFromGameActionEvent@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@AAVC2DVector@@@Z (const; the global EGameAction from engine/EGameAction.h: R489-3);
+//   engine/CGamePlayerInterface.h declares it so. Old spelling bound by this row only (tracker rec). The map lookups keep their table-bound callee spellings (key cast, const_cast of the row-local map: no symbol change).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00445C30, length 122 bytes (+ int3 padding). `ret 0Ch`.
 // Callees: CVectorMap<EGameAction, CCountedPointer<const CInputTypeBase> >::UpperBound @ 0x00447CE0 and ::LowerBound @ 0x00447C80 (key by the
 // address of the action argument; the LowerBound label names another instantiation of the identical body), the input type's virtual
@@ -7,6 +11,7 @@
 // {EGameAction, CCountedPointer<const CInputTypeBase>} = 12 bytes, the input type object at +4.
 // Shape: the upper bound is taken first (kept in ebx), then the lower bound walks to it; the input type object is a named local per entry (esi, used by
 // both virtual calls; going through the entry twice re-reads it); the movement is the implicit two-dword copy of the returned vector.
+#include "engine/EGameAction.h"
 class C2DVector { public:
     float X;
     float Y;
@@ -43,13 +48,14 @@ struct CControlsMap {                       // CVectorMap<EGameAction, CCountedP
 class CGamePlayerInterface { public:
     unsigned char _pad[0x7a8];
     CControlsMap  Controls;                 // +0x7a8
-    bool GetControlMovementFromGameActionEvent(long action, const CInputEvent& event, C2DVector& movement);
+    bool GetControlMovementFromGameActionEvent(EGameAction action, const CInputEvent& event, C2DVector& movement) const;
 };
 
-bool CGamePlayerInterface::GetControlMovementFromGameActionEvent(long action, const CInputEvent& event, C2DVector& movement)
+bool CGamePlayerInterface::GetControlMovementFromGameActionEvent(EGameAction action, const CInputEvent& event, C2DVector& movement) const
 {
-    SControlEntry* end = Controls.UpperBound(&action);
-    for (SControlEntry* it = Controls.LowerBound(&action); it != end; ++it) {
+    CControlsMap& controls = const_cast<CControlsMap&>(Controls);
+    SControlEntry* end = controls.UpperBound((const long*)&action);
+    for (SControlEntry* it = controls.LowerBound((const long*)&action); it != end; ++it) {
         CInputTypeBase* inputType = it->second.m_pObject;
         if (inputType->RecognisesEvent(event)) {
             movement = inputType->GetMovement(event);

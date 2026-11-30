@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+006619f0	?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z	RELOCATION_MATCH	?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z	006619f0 | ?SetLastActionHandedness@CThingCreatureBase@@QAEXJ@Z | RELOCATION_MATCH | SetLastActionHandedness
+007339e0	?UpdateCombatTimers@CTCCombat@@AAEXXZ	RELOCATION_MATCH	?UpdateCombatTimers@CTCCombat@@AAEXXZ	007339e0 | ?UpdateCombatTimers@CTCCombat@@AAEXXZ | RELOCATION_MATCH | ?UpdateCombatTimers@CTCCombat@@AAEXXZ

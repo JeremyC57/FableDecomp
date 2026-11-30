@@ -1,0 +1,3 @@
+# leaf ?GetQuickAccessItem@CTCInventory@@QBEJJ@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@CLongVector@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??ACLongVector@@QBEAAJK@Z

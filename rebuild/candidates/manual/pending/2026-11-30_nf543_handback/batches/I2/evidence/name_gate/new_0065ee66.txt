@@ -1,0 +1,14 @@
+0065ee66 CVillageTaskPatrol::CVillageTaskPatrol RELOCATION_MATCH
+DEBT 0065e0f8 +17    agree_unverified ??0CIntelligentPointerTrackNode@@QAE@PAVCThingTrackNode@@@Z
+OK   0065ee66 self   agree_pdb        ??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z
+FAIL 0099a380 +5     split_fixable    ??0CVillageTask@@QAE@XZ   [landed: ??0CBaseObject@@IAE@XZ]
+OK   00a01b10 +21    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+FAIL 01237f1c +27    split_fixable    ??_7CIntelligentPointerConstThing@@6B@   [landed: ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@,??_7CConstIntelligentPointer@@6B@,??_7CIntelligentPointerOfThing@@6B@,??_7CIntelligentPointer_CThingConst@@6B@,??_7]
+OK   0125a900 +12    agree_pdb        ??_7CVillageTaskPatrol@@6B@
+FAIL RELOC_NAME: ??0CVillageTask@@QAE@XZ -> 0099a380 labelled 'CBaseObject::CBaseObject'
+FAIL RELOC_NAME: ??0CIntelligentPointerTrackNode@@QAE@PAVCThingTrackNode@@@Z -> 0065e0f8 labelled 'CIntelligentPointer<const CThingTrackNode>::CIntelligentPointer'
+FAIL SHARED_HEADER_AVAILABLE (row) CVillageTaskPatrol: #include "engine/CVillageTaskPatrol.h"
+FAIL LOCAL_CLASS CIntelligentPointerConstThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIntelligentPointerTrackNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CVillageTask: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

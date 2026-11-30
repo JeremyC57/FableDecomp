@@ -1,0 +1,4 @@
+graded False ?GetBlankTexture@CGraphicInfoFrame@@QAEPAUCBlankTextureSlot@@XZ -> ?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ?GetBlankTexture@CGraphicInfoFrame@@QAEPAUCBlankTextureSlot@@XZ strong/code -> -
+DEF ?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ - -> strong/code

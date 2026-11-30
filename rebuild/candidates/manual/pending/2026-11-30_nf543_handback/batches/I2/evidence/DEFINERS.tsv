@@ -1,0 +1,8 @@
+address	verdict	detail
+007aa840	PASS	HEAD [] new [] expected []; planted control FLAGS
+00680950	PASS	HEAD [] new [] expected []; planted control FLAGS
+0066b300	PASS	HEAD [] new [] expected []; planted control FLAGS
+009ba110	PASS	HEAD [] new [] expected []; planted control FLAGS
+0065ee66	PASS	HEAD ['??_7CIntelligentPointerConstThing@@6B@', '??_7CVillageTaskPatrol@@6B@', '??_GCIntelligentPointerConstThing@@UAEPAXI@Z'] new ['??_7CIntelligentPointerConstThing@@6B@', '??_7CVillageTaskPatrol@@6B@', '??_GCIntelligentPointerConstThing@@UAEPAXI@Z'] expected ['??_7CIntelligentPointerConstThing@@6B@', '??_7CVillageTaskPatrol@@6B@', '??_GCIntelligentPointerConstThing@@UAEPAXI@Z']; planted control FLAGS
+00771620	PASS	HEAD [] new [] expected []; planted control FLAGS
+00ac2010	PASS	HEAD ['??_7CIndexBuffer@@6B@'] new ['??_7CIndexBuffer@@6B@'] expected ['??_7CIndexBuffer@@6B@']; planted control FLAGS

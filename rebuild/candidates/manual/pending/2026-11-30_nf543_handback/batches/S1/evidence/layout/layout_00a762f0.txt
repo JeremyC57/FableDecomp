@@ -1,0 +1,28 @@
+== HEAD CNavQuadTree
+         0 | class CNavQuadTree
+         0 |   long m_0
+         4 |   _Bool m_setUp
+         5 |   unsigned char[2] _pad05
+         7 |   float m_originX
+        11 |   float m_originY
+        15 |   unsigned char _pad0f
+        16 |   long m_10
+        20 |   long m_14
+        24 |   long m_18
+           | [sizeof=28, align=1,
+           |  nvsize=28, nvalign=1]
+
+== NEW
+         0 | class CNavQuadTree
+         0 |   long m_0
+         4 |   _Bool m_setUp
+         5 |   unsigned char[2] _pad05
+         7 |   float m_originX
+        11 |   float m_originY
+        15 |   unsigned char _pad0f
+        16 |   float MapWidth
+        20 |   float MapHeight
+        24 |   long MapIndex
+           | [sizeof=28, align=1,
+           |  nvsize=28, nvalign=1]
+

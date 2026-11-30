@@ -1,0 +1,4 @@
+graded False ?TransferBinaryIn@CSimVoice@@QAEXPAVCMemoryDataInputStream@@@Z -> ?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z
+leaf_raw_equal True leaf_masked_equal True 233 233
+DEF ?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z - -> strong/code
+DEF ?TransferBinaryIn@CSimVoice@@QAEXPAVCMemoryDataInputStream@@@Z strong/code -> -

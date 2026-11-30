@@ -1,0 +1,4 @@
+graded False ?PeekTrackStartNode@CThingTrackNode@@QAEPAV1@XZ -> ?PeekTrackStartNode@CThingTrackNode@@QBEPBV1@XZ
+leaf_raw_equal True leaf_masked_equal True 29 29
+DEF ?PeekTrackStartNode@CThingTrackNode@@QAEPAV1@XZ strong/code -> -
+DEF ?PeekTrackStartNode@CThingTrackNode@@QBEPBV1@XZ - -> strong/code

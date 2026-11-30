@@ -1,0 +1,2 @@
+006619f0 SAME CThingCreatureBase sizeof 320 -> 320 []
+007339e0 SAME CTCCombat sizeof 116 -> 116 []

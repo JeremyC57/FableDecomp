@@ -1,0 +1,12 @@
+rows by grade: {'CENSUS_OBJ': 15}
+pairs by (table, self_check, sym_kind):
+R499-2 other-spelling pairs by (table, target status):
+rows with >= 1 missing pair: 0 of 15
+add lines: 0 in 0 files
+slots (HP26): vftables by resolution {'row_line': 1, 'single_line': 1}
+slots (HP26): {'slot_match_exact': 2, 'slot_same_witness': 2, 'slots_read': 2}
+slot pairs by (slot, table, self_check):
+  ('slot', 'same_witness', 'self')	2
+slot rows with >= 1 missing slot pair: 0 of 15
+slot add lines: 0 in 0 files (distinct folded (symbol, target), none already a leaf add)
+

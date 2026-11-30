@@ -1,0 +1,42 @@
+== HEAD CThingCreatureBase
+         0 | class CThingCreatureBase
+         0 |   class CThing (base)
+         0 |     unsigned char[32] _pad00
+        32 |     unsigned long[9] m_presentBits
+        68 |     class CVectorMap<enum ETCInterfaceType, class CTCBase *> m_interfaces
+        68 |       class CArray<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |         class std::vector<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |           class std::_Vector_base<struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > (base)
+        68 |             struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_start
+        72 |             struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_finish
+        76 |             class std::_STLP_alloc_proxy<struct std::pair<enum ETCInterfaceType, class CTCBase *> *, struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > _M_end_of_storage
+        76 |               class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base) (empty)
+        76 |               struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_data
+        80 |       class CKeyPairCompareLess<enum ETCInterfaceType, class CTCBase *> Compare (empty)
+        81 |       _Bool Dirty
+        84 |     unsigned char[12] _pad54
+        96 |     CTCPhysicsBase * PhysicsTC
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+
+== NEW
+         0 | class CThingCreatureBase
+         0 |   class CThing (base)
+         0 |     unsigned char[32] _pad00
+        32 |     unsigned long[9] m_presentBits
+        68 |     class CVectorMap<enum ETCInterfaceType, class CTCBase *> m_interfaces
+        68 |       class CArray<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |         class std::vector<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base)
+        68 |           class std::_Vector_base<struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > (base)
+        68 |             struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_start
+        72 |             struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_finish
+        76 |             class std::_STLP_alloc_proxy<struct std::pair<enum ETCInterfaceType, class CTCBase *> *, struct std::pair<enum ETCInterfaceType, class CTCBase *>, class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > > _M_end_of_storage
+        76 |               class std::allocator<struct std::pair<enum ETCInterfaceType, class CTCBase *> > (base) (empty)
+        76 |               struct std::pair<enum ETCInterfaceType, class CTCBase *> * _M_data
+        80 |       class CKeyPairCompareLess<enum ETCInterfaceType, class CTCBase *> Compare (empty)
+        81 |       _Bool Dirty
+        84 |     unsigned char[12] _pad54
+        96 |     CTCPhysicsBase * PhysicsTC
+           | [sizeof=100, align=4,
+           |  nvsize=100, nvalign=4]
+

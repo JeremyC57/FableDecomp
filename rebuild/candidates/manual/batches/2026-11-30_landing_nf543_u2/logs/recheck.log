@@ -1,0 +1,15 @@
+addr       parity           behav  name
+006619f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006619f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006619f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006619f0   RELOCATION_MATCH PASS   SetLastActionHandedness
+007339e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007339e0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+007339e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007339e0   WARN SHARED_HEADER_AVAILABLE CCombatAbilityData (engine/CCombatAbilityData.h)
+007339e0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+007339e0   RELOCATION_MATCH PASS   UpdateCombatTimers
+
+WINS: 2
+  006619f0 RELOCATION_MATCH CThingCreatureBase::?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z
+  007339e0 RELOCATION_MATCH CTCCombat::?UpdateCombatTimers@CTCCombat@@AAEXXZ

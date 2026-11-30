@@ -1,5 +1,8 @@
 // CTCCarryable::GetInterpolatedPickupOffsetAndOrientationAt(const C3DVector&, const CRightHandedSet&, C3DVector*, CRightHandedSet*, bool) -- where the carrier's hand dummy (right hand, else left hand) would be for the given placement; the offset from that placement is written out when either dummy exists
-// Leaf: ?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@QAEXABVC3DVector@@ABVCRightHandedSet@@PAV2@PAV3@_N@Z
+// Leaf: ?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@ABEXABVC3DVector@@ABVCRightHandedSet@@AAV2@AAV3@_N@Z
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@QAEXABVC3DVector@@ABVCRightHandedSet@@PAV2@PAV3@_N@Z respelled to the
+//   Ego_r.pdb / FableWin.pdb spelling ?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@ABEXABVC3DVector@@ABVCRightHandedSet@@AAV2@AAV3@_N@Z (private const; both out pointers -> references;
+//   R489-3: never null-tested, reassigned or indexed); engine/CTCCarryable.h declares it so. Old spelling bound by this row only (tracker rec).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00705190, 168 bytes (`ret 14h`, 0x18-byte frame: the dummy position and the difference temporary).
 // Callees: CTCGraphicAppearance::GetDummyObjectAssumingObjectAt(const CCharString&, const C3DVector&, const CRightHandedSet&,
@@ -34,21 +37,22 @@ class CTCCarryable { public:
     virtual void v00();
     CThing* ParentThing;                                // +0x04 (CTCBase)
     CTCGraphicAppearance* GetGraphicAppearance() const { return ParentThing->GetTCGraphicAppearance(); }
+private:
     void GetInterpolatedPickupOffsetAndOrientationAt(const C3DVector& position, const CRightHandedSet& orientation,
-                                                     C3DVector* outOffset, CRightHandedSet* outOrientation, bool exact);
+                                                     C3DVector& outOffset, CRightHandedSet& outOrientation, bool exact) const;
 };
 
 void CTCCarryable::GetInterpolatedPickupOffsetAndOrientationAt(const C3DVector& position, const CRightHandedSet& orientation,
-                                                               C3DVector* outOffset, CRightHandedSet* outOrientation, bool exact)
+                                                               C3DVector& outOffset, CRightHandedSet& outOrientation, bool exact) const
 {
     C3DVector dummy;
     unsigned long flags = 0;
     if (!exact)
         flags = 0x21;
-    if (GetGraphicAppearance()->GetDummyObjectAssumingObjectAt(PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, position, orientation, 0, flags, &dummy, outOrientation)) {
-        *outOffset = dummy - position;
+    if (GetGraphicAppearance()->GetDummyObjectAssumingObjectAt(PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, position, orientation, 0, flags, &dummy, &outOrientation)) {
+        outOffset = dummy - position;
         return;
     }
-    if (GetGraphicAppearance()->GetDummyObjectAssumingObjectAt(SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, position, orientation, 0, flags, &dummy, outOrientation))
-        *outOffset = dummy - position;
+    if (GetGraphicAppearance()->GetDummyObjectAssumingObjectAt(SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, position, orientation, 0, flags, &dummy, &outOrientation))
+        outOffset = dummy - position;
 }

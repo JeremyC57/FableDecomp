@@ -1,0 +1,4 @@
+graded False ??0CThingFilter_IsEligibleWitness@@QAE@PAVCOpinionDeed@@PAVCThing@@_NPAVCThingAICreature@@PAVCFaction@@22@Z -> ??0CThingFilter_IsEligibleWitness@@QAE@PBVCOpinionDeed@@AAVCThing@@_NPAVCThingAICreature@@PBVCFaction@@22@Z
+leaf_raw_equal True leaf_masked_equal True 172 172
+DEF ??0CThingFilter_IsEligibleWitness@@QAE@PAVCOpinionDeed@@PAVCThing@@_NPAVCThingAICreature@@PAVCFaction@@22@Z strong/code -> -
+DEF ??0CThingFilter_IsEligibleWitness@@QAE@PBVCOpinionDeed@@AAVCThing@@_NPAVCThingAICreature@@PBVCFaction@@22@Z - -> strong/code

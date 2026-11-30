@@ -1,0 +1,14 @@
+007aa840	SAME	CTCAssassinRush	152	152	hes/I2/evidence/layout/_lay_007aa840_N.cpp:36:19: error: friend declaration of 'EmitFinishMove' does not match any declaration in the global namespace
+00680950	SAME	CSimVoice	20	20	
+0066b300	SAME	CTCSoundPlayer	8	8	
+009ba110	SAME	CStringParser	36	36	
+0065ee66	SAME	CVillageTaskPatrol	28	28	
+00771620	SAME	CTCOpinionSource	12	12	
+00ac2010	SAME	CIndexBuffer	20	20	
+007aa840	SAME	CTCAssassinRush	152	152	
+00680950	SAME	CSimVoice	20	20	
+0066b300	SAME	CTCSoundPlayer	8	8	
+009ba110	SAME	CStringParser	36	36	
+0065ee66	SAME	CVillageTaskPatrol	28	28	
+00771620	SAME	CTCOpinionSource	12	12	
+00ac2010	SAME	CIndexBuffer	20	20	

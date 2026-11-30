@@ -1,0 +1,1 @@
+# leaf ?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z  source_a=yes  

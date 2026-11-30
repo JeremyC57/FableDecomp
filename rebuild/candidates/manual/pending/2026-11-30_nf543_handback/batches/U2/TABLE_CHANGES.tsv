@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?SetLastActionHandedness@CThingCreatureBase@@QAEXJ@Z	006619f0	007339e0	NF543 U2 unit 006619f0: the binder 0x007339E0 now binds the PDB enum form (re-derived from the new object, evidence/table_rederive.txt); that pair is already tabled under witness 008bf0f0 (NF517: adding it again would duplicate the (symbol, target) key); old-spelling census (S1 evidence/census_compiled.txt, U2 rows): no landed object emits the long form any more

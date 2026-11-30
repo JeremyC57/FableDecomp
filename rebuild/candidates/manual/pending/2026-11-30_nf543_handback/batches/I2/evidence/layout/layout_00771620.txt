@@ -1,0 +1,16 @@
+== HEAD CTCOpinionSource
+         0 | class CTCOpinionSource
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     unsigned char[8] _pad04
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | class CTCOpinionSource
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     unsigned char[8] _pad04
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+

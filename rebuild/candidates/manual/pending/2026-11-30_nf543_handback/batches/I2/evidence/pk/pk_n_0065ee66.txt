@@ -1,0 +1,5 @@
+# leaf ??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CIntelligentPointerConstThing@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CIntelligentPointerConstThing@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CIntelligentPointerTrackNode@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ??_GCIntelligentPointerConstThing@@UAEPAXI@Z

@@ -1,0 +1,32 @@
+== HEAD CThingTrackNode
+         0 | class CThingTrackNode
+         0 |   class CThingGameObject (primary base)
+         0 |     (CThingGameObject vftable pointer)
+         4 |     unsigned char[204] _pad04
+       208 |   long m_trackWordD0
+       212 |   CThingTrackNode * PreviousNode
+       216 |   unsigned long long NextNodeUID
+       224 |   unsigned long long PreviousNodeUID
+       232 |   class CCharString TrackName
+       232 |     void * m_pData
+       236 |   _Bool IsStart
+       237 |   _Bool IsEnd
+           | [sizeof=240, align=4,
+           |  nvsize=240, nvalign=4]
+
+== NEW
+         0 | class CThingTrackNode
+         0 |   class CThingGameObject (primary base)
+         0 |     (CThingGameObject vftable pointer)
+         4 |     unsigned char[204] _pad04
+       208 |   long m_trackWordD0
+       212 |   CThingTrackNode * PreviousNode
+       216 |   unsigned long long NextNodeUID
+       224 |   unsigned long long PreviousNodeUID
+       232 |   class CCharString TrackName
+       232 |     void * m_pData
+       236 |   _Bool IsStart
+       237 |   _Bool IsEnd
+           | [sizeof=240, align=4,
+           |  nvsize=240, nvalign=4]
+

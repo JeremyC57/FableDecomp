@@ -1,0 +1,34 @@
+== HEAD CVillageTaskPatrol
+         0 | class CVillageTaskPatrol
+         0 |   struct CVillageTask (primary base)
+         0 |     (CVillageTask vftable pointer)
+         4 |     void * m_pVillage
+         8 |   struct CIntelligentPointerTrackNode PatrolStart
+         8 |     class CBaseIntelligentPointer (primary base)
+         8 |       (CBaseIntelligentPointer vftable pointer)
+        12 |       CBaseObjectPointer * PData
+        16 |   struct CIntelligentPointerConstThing CreatureAssignedToTask
+        16 |     class CBaseIntelligentPointer (primary base)
+        16 |       (CBaseIntelligentPointer vftable pointer)
+        20 |       CBaseObjectPointer * PData
+        24 |   _Bool TaskLocked
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | class CVillageTaskPatrol
+         0 |   struct CVillageTask (primary base)
+         0 |     (CVillageTask vftable pointer)
+         4 |     void * m_pVillage
+         8 |   struct CIntelligentPointerTrackNode PatrolStart
+         8 |     class CBaseIntelligentPointer (primary base)
+         8 |       (CBaseIntelligentPointer vftable pointer)
+        12 |       CBaseObjectPointer * PData
+        16 |   struct CIntelligentPointerConstThing CreatureAssignedToTask
+        16 |     class CBaseIntelligentPointer (primary base)
+        16 |       (CBaseIntelligentPointer vftable pointer)
+        20 |       CBaseObjectPointer * PData
+        24 |   _Bool TaskLocked
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

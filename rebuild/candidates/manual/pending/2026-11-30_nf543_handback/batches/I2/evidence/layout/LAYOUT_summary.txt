@@ -1,0 +1,7 @@
+007aa840 SAME CTCAssassinRush sizeof 152 -> 152 []
+00680950 SAME CSimVoice sizeof 20 -> 20 []
+0066b300 SAME CTCSoundPlayer sizeof 8 -> 8 []
+009ba110 SAME CStringParser sizeof 36 -> 36 []
+0065ee66 SAME CVillageTaskPatrol sizeof 28 -> 28 []
+00771620 SAME CTCOpinionSource sizeof 12 -> 12 []
+00ac2010 SAME CIndexBuffer sizeof 20 -> 20 []

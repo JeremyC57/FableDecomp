@@ -1,0 +1,11 @@
+00445c30 CGamePlayerInterface::GetControlMovementFromGameActionEvent RELOCATION_MATCH
+OK   00445c30 self   agree_pdb        ?GetControlMovementFromGameActionEvent@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@AAVC2DVector@@@Z
+FAIL 00447c80 +23    split_unknown    ?LowerBound@CControlsMap@@QAEPAUSControlEntry@@PBJ@Z   [landed: ?LowerBound@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEPAU?$pair@JV?$CIntelligentPointer@V]
+FAIL 00447ce0 +15    split_unknown    ?UpperBound@CControlsMap@@QAEPAUSControlEntry@@PBJ@Z   [landed: ?UpperBound@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@]
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputTypeBase: #include "engine/CInputTypeBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGamePlayerInterface: #include "engine/CGamePlayerInterface.h"
+FAIL LOCAL_CLASS CCountedPointer_InputType: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SControlEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CControlsMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

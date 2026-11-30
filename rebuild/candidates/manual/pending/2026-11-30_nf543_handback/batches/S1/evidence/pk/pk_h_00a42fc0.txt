@@ -1,0 +1,5 @@
+# leaf ?GetLipSyncData@CLipSyncDataBank@@QAE?AV?$CCountedPointer@$$CBUCLipSyncData@@@@J@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ?Touch@CResource@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0?$CCountedPointer@$$CBUCLipSyncData@@@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1?$CCountedPointer@$$CBUCLipSyncData@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CArray@VCLipSyncDataBankEntry@@@@QAEAAVCLipSyncDataBankEntry@@I@Z

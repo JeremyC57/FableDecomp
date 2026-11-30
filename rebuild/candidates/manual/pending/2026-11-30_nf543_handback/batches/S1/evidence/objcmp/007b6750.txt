@@ -1,0 +1,4 @@
+graded False ?GetNextCrate@CTCCrateStack@@QBEPAVCBaseObject@@XZ -> ?GetNextCrate@CTCCrateStack@@QBEPAVCThing@@XZ
+leaf_raw_equal True leaf_masked_equal True 60 60
+DEF ?GetNextCrate@CTCCrateStack@@QBEPAVCBaseObject@@XZ strong/code -> -
+DEF ?GetNextCrate@CTCCrateStack@@QBEPAVCThing@@XZ - -> strong/code

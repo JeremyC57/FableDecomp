@@ -1,0 +1,16 @@
+== HEAD CThingCreatureBase
+         0 | class CThingCreatureBase
+         0 |   unsigned char[312] _pad000
+       312 |   long PreviousActionHandedness
+       316 |   long PreviousActionHandednessWF
+           | [sizeof=320, align=4,
+           |  nvsize=320, nvalign=4]
+
+== NEW
+         0 | class CThingCreatureBase
+         0 |   unsigned char[312] _pad000
+       312 |   long PreviousActionHandedness
+       316 |   long PreviousActionHandednessWF
+           | [sizeof=320, align=4,
+           |  nvsize=320, nvalign=4]
+

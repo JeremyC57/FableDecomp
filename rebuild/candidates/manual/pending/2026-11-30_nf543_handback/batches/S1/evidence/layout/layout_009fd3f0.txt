@@ -1,0 +1,22 @@
+== HEAD CGraphicInfoFrame
+         0 | class CGraphicInfoFrame
+         0 |   void * __vftable
+         4 |   unsigned short FrameNum
+         6 |   signed char SmallMipmapLevel
+         7 |   unsigned char _pad_0x07
+         8 |   void * Data
+        12 |   CGraphicInfo * GraphicInfo
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+== NEW
+         0 | class CGraphicInfoFrame
+         0 |   void * __vftable
+         4 |   unsigned short FrameNum
+         6 |   signed char SmallMipmapLevel
+         7 |   unsigned char _pad_0x07
+         8 |   void * Data
+        12 |   CGraphicInfo * GraphicInfo
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+

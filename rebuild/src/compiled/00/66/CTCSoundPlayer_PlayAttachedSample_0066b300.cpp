@@ -1,5 +1,8 @@
 // CTCSoundPlayer::PlayAttachedSample(CASoundBank* bank, const CSoundPair* pair, CSoundInit* init, bool a, bool b, bool c) -- play a random sample index from the pair's [min, max] range attached to the owner
-// Leaf: PlayAttachedSample
+// Leaf: ?PlayAttachedSample@CTCSoundPlayer@@QAEKAAVCASoundBank@@ABVCSoundPair@@ABVCSoundInit@@_N33@Z
+// NF543 (2026-11-30; item 2, NF542 screen: a text definer of the new self, see the compiled census): the self ?PlayAttachedSample@CTCSoundPlayer@@QAEKPAVCASoundBank@@PBVCSoundPair@@PAVCSoundInit@@_N33@Z respelled to the Ego_r.pdb /
+//   FableWin.pdb spelling ?PlayAttachedSample@CTCSoundPlayer@@QAEKAAVCASoundBank@@ABVCSoundPair@@ABVCSoundInit@@_N33@Z (the three pointers -> references, init const; R489-3: never null-tested,
+//   dereferenced into the callee's references); engine/CTCSoundPlayer.h declares it so. Old spelling bound by this row only (tracker rec).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0066B300, length 112 bytes (`ret 18h`).
 // Callees: CTCBase accessor @ 0x00686D60 (`[[0x13B8A1C]+0x1C]`, the game object that owns a random generator at +0x16140; manifest label
 // "CViewBase::GetDisplayEngine" is a byte twin), GFROR13 @ 0x00497890 (`__fastcall`), CTCSoundPlayer::InternalPlayAttachedSample @ 0x0066B080
@@ -33,12 +36,12 @@ public:
 };
 class CTCSoundPlayer : public CTCBase { public:
 private: unsigned long InternalPlayAttachedSample(CASoundBank& bank, long index, const CSoundInit& init, bool a, bool b, bool c); public:   // 0x0066B080 (NF306: Ego_r + FableWin AAE; was PlayAttachedSampleIndex(CASoundBank*, long, CSoundInit*, ...))
-    unsigned long PlayAttachedSample(CASoundBank* bank, const CSoundPair* pair, CSoundInit* init, bool a, bool b, bool c);
+    unsigned long PlayAttachedSample(CASoundBank& bank, const CSoundPair& pair, const CSoundInit& init, bool a, bool b, bool c);
 };
 
-unsigned long CTCSoundPlayer::PlayAttachedSample(CASoundBank* bank, const CSoundPair* pair, CSoundInit* init, bool a, bool b, bool c)
+unsigned long CTCSoundPlayer::PlayAttachedSample(CASoundBank& bank, const CSoundPair& pair, const CSoundInit& init, bool a, bool b, bool c)
 {
     CRandomGenerator& rng = const_cast<CMainGameComponent&>(PeekComponent()).Random;
-    long index = pair->Min + rng.Random(pair->Max - pair->Min + 1);
-    return InternalPlayAttachedSample(*bank, index, *init, a, b, c);
+    long index = pair.Min + rng.Random(pair.Max - pair.Min + 1);
+    return InternalPlayAttachedSample(bank, index, init, a, b, c);
 }

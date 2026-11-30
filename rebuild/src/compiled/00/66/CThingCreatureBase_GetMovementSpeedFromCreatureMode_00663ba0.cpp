@@ -1,4 +1,8 @@
 // CThingCreatureBase::GetMovementSpeedFromCreatureMode(const C3DVector& target, long movementType) -- ask the creature's current mode for the movement speed towards a target, given the offset from the creature and its facing
+// Leaf: ?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@IBEMABVC3DVector@@W4EMovementType@@@Z
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@QAEMABVC3DVector@@J@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@IBEMABVC3DVector@@W4EMovementType@@@Z (protected const; the global EMovementType from engine/fable_ai_action_enums.h: R489-3; the row-local
+//   inline accessors take const); engine/CThingCreatureBase.h declares it so. Old spelling bound by this row only (tracker rec).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the interface lookup written as the ternary entry pick (`((it == last || type < it->type) ? last : it)->component`, the landed 0x00584157 idiom): the component loads straight into ecx
@@ -16,6 +20,7 @@
 // Name fix (agentNF6 2026-11-10): CTCCreatureModeManager::GetCurrentMode 0x0073A6E0 is ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ (Ego_r.pdb / FableWin.pdb; engine/CTCCreatureModeManager.h): const, returns a reference to the nested CTCCreatureModeManager::CModeBase.
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
+#include "engine/fable_ai_action_enums.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
@@ -52,7 +57,7 @@ class CThing { public:
     unsigned char _pad54[0xc];
     CTCPhysicsBase* PhysicsTC;                  // +0x60
     const C3DVector& GetPos() const;       // 0x004C73D0
-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
+    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType) const
     {
         ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
         const CInterfaceMap* map = &m_interfaces;
@@ -68,8 +73,10 @@ class CThing { public:
 };
 
 class CThingCreatureBase : public CThing { public:
-    float GetMovementSpeedFromCreatureMode(const C3DVector& target, long movementType);
-    FABLE_FORCEINLINE CTCCreatureModeManager* GetModeManager()
+protected:
+    float GetMovementSpeedFromCreatureMode(const C3DVector& target, EMovementType movementType) const;
+public:
+    FABLE_FORCEINLINE CTCCreatureModeManager* GetModeManager() const
     {
         CTCCreatureModeManager* modes = 0;
         if (HasTC(0x31))
@@ -78,7 +85,7 @@ class CThingCreatureBase : public CThing { public:
     }
 };
 
-float CThingCreatureBase::GetMovementSpeedFromCreatureMode(const C3DVector& target, long movementType)
+float CThingCreatureBase::GetMovementSpeedFromCreatureMode(const C3DVector& target, EMovementType movementType) const
 {
     CTCCreatureModeManager::CModeBase* mode = &GetModeManager()->GetCurrentMode();
     C3DVector offset = target - GetPos();

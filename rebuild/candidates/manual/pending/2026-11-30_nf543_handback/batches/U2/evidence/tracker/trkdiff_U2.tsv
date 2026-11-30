@@ -1,0 +1,2 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	006619f0	split_fixable	agree_pdb	2	1	unit:006619f0,unit:007339e0	?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z (008bf0f0,self)

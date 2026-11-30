@@ -1,0 +1,154 @@
+== HEAD CQuestManager
+         0 | class CQuestManager
+         0 |   (CQuestManager vftable pointer)
+         4 |   class CCountedPointer<class CGameScriptThingManager> PGameScriptThingManager
+         4 |     class CGameScriptThingManager * Data
+         8 |     CCPPointerInfo * Info
+        12 |   struct CRuntimeQuestPersistence RuntimeQuestPersistence
+        12 |     struct CVectorMap PersistScripts
+        12 |       struct CSTLVector Items
+        12 |         void * _M_start
+        16 |         void * _M_finish
+        20 |         void * _M_end_of_storage
+        24 |       unsigned char Compare
+        25 |       _Bool Dirty
+        28 |     struct CVectorMap MasterDataPersistScripts
+        28 |       struct CSTLVector Items
+        28 |         void * _M_start
+        32 |         void * _M_finish
+        36 |         void * _M_end_of_storage
+        40 |       unsigned char Compare
+        41 |       _Bool Dirty
+        44 |   struct CSTLVector RegisteredQuestNames
+        44 |     void * _M_start
+        48 |     void * _M_finish
+        52 |     void * _M_end_of_storage
+        56 |   struct CSTLList<16> ActiveQuests
+        56 |     CListNodeBase * _M_node
+        60 |   struct CSTLList<16> PendingQuestsToDeactivate
+        60 |     CListNodeBase * _M_node
+        64 |   struct CSTLVector CreatureGenerationDisabledQuests
+        64 |     void * _M_start
+        68 |     void * _M_finish
+        72 |     void * _M_end_of_storage
+        76 |   struct CSTLVector BetweenStartAndEndScreenQuests
+        76 |     void * _M_start
+        80 |     void * _M_finish
+        84 |     void * _M_end_of_storage
+        88 |   struct CSTLList<24> AvailableQuestCardTypes
+        88 |     CListNodeBase * _M_node
+        92 |   struct CSTLList<16> ActiveQuestCards
+        92 |     CListNodeBase * _M_node
+        96 |   struct CSTLList<16> CompletedQuestCards
+        96 |     CListNodeBase * _M_node
+       100 |   unsigned long FrameBoastsLastUpdated
+       104 |   struct CSTLList<40> Boasts
+       104 |     CListNodeBase * _M_node
+       108 |   struct CSTLList<40> AcceptedBoasts
+       108 |     CListNodeBase * _M_node
+       112 |   struct CSTLList<40> TempBoasts
+       112 |     CListNodeBase * _M_node
+       116 |   struct CSTLList<20> Objectives
+       116 |     CListNodeBase * _M_node
+       120 |   CScriptInfoManager * ScriptInfoManager
+       124 |   CWorld * World
+       128 |   CGameScriptInterface * GameInterface
+       132 |   long CurrentQuestID
+       136 |   CActiveQuest * PQuestCurrentlyRunning
+       140 |   _Bool DayActive
+       141 |   _Bool NightActive
+       142 |   _Bool WorldDestructed
+       143 |   _Bool QuestCardsNeedUpdating
+       144 |   long HeroMapNumber
+       148 |   long LastAutoSaveFrame
+       152 |   long NumberOfQuestsBetweenStartAndFinishScreens
+       156 |   struct CStringSet QuestsWithResourcesLoadedThatAreNotActivated
+       156 |     CTreeNode * Head
+       160 |     unsigned long Count
+       164 |     unsigned long Compare
+       168 |   class CIntelligentPointer<class CThing> PMostRecentValidUsedTarget
+       168 |     class CBaseIntelligentPointer (primary base)
+       168 |       (CBaseIntelligentPointer vftable pointer)
+       172 |       CBaseObjectPointer * PData
+       176 |   class CCharString PMostRecentValidUsedTargetName
+       176 |     void * PStringData
+           | [sizeof=180, align=4,
+           |  nvsize=180, nvalign=4]
+
+== NEW
+         0 | class CQuestManager
+         0 |   (CQuestManager vftable pointer)
+         4 |   class CCountedPointer<class CGameScriptThingManager> PGameScriptThingManager
+         4 |     class CGameScriptThingManager * Data
+         8 |     CCPPointerInfo * Info
+        12 |   struct CRuntimeQuestPersistence RuntimeQuestPersistence
+        12 |     struct CVectorMap PersistScripts
+        12 |       struct CSTLVector Items
+        12 |         void * _M_start
+        16 |         void * _M_finish
+        20 |         void * _M_end_of_storage
+        24 |       unsigned char Compare
+        25 |       _Bool Dirty
+        28 |     struct CVectorMap MasterDataPersistScripts
+        28 |       struct CSTLVector Items
+        28 |         void * _M_start
+        32 |         void * _M_finish
+        36 |         void * _M_end_of_storage
+        40 |       unsigned char Compare
+        41 |       _Bool Dirty
+        44 |   struct CSTLVector RegisteredQuestNames
+        44 |     void * _M_start
+        48 |     void * _M_finish
+        52 |     void * _M_end_of_storage
+        56 |   struct CSTLList<16> ActiveQuests
+        56 |     CListNodeBase * _M_node
+        60 |   struct CSTLList<16> PendingQuestsToDeactivate
+        60 |     CListNodeBase * _M_node
+        64 |   struct CSTLVector CreatureGenerationDisabledQuests
+        64 |     void * _M_start
+        68 |     void * _M_finish
+        72 |     void * _M_end_of_storage
+        76 |   struct CSTLVector BetweenStartAndEndScreenQuests
+        76 |     void * _M_start
+        80 |     void * _M_finish
+        84 |     void * _M_end_of_storage
+        88 |   struct CSTLList<24> AvailableQuestCardTypes
+        88 |     CListNodeBase * _M_node
+        92 |   struct CSTLList<16> ActiveQuestCards
+        92 |     CListNodeBase * _M_node
+        96 |   struct CSTLList<16> CompletedQuestCards
+        96 |     CListNodeBase * _M_node
+       100 |   unsigned long FrameBoastsLastUpdated
+       104 |   struct CSTLList<40> Boasts
+       104 |     CListNodeBase * _M_node
+       108 |   struct CSTLList<40> AcceptedBoasts
+       108 |     CListNodeBase * _M_node
+       112 |   struct CSTLList<40> TempBoasts
+       112 |     CListNodeBase * _M_node
+       116 |   struct CSTLList<20> Objectives
+       116 |     CListNodeBase * _M_node
+       120 |   CScriptInfoManager * ScriptInfoManager
+       124 |   CWorld * World
+       128 |   CGameScriptInterface * GameInterface
+       132 |   long CurrentQuestID
+       136 |   CActiveQuest * PQuestCurrentlyRunning
+       140 |   _Bool DayActive
+       141 |   _Bool NightActive
+       142 |   _Bool WorldDestructed
+       143 |   _Bool QuestCardsNeedUpdating
+       144 |   long HeroMapNumber
+       148 |   long LastAutoSaveFrame
+       152 |   long NumberOfQuestsBetweenStartAndFinishScreens
+       156 |   struct CStringSet QuestsWithResourcesLoadedThatAreNotActivated
+       156 |     CTreeNode * Head
+       160 |     unsigned long Count
+       164 |     unsigned long Compare
+       168 |   class CIntelligentPointer<class CThing> PMostRecentValidUsedTarget
+       168 |     class CBaseIntelligentPointer (primary base)
+       168 |       (CBaseIntelligentPointer vftable pointer)
+       172 |       CBaseObjectPointer * PData
+       176 |   class CCharString PMostRecentValidUsedTargetName
+       176 |     void * PStringData
+           | [sizeof=180, align=4,
+           |  nvsize=180, nvalign=4]
+

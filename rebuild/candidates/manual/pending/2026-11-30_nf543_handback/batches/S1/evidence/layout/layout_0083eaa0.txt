@@ -1,0 +1,64 @@
+== HEAD LHNetworkLib::LHHttp2
+         0 | class LHNetworkLib::LHHttp2
+         0 |   LSocket * Host
+         4 |   struct CRetailString Hostname
+         4 |     char * _M_start
+         8 |     char * _M_finish
+        12 |     char * _M_end_of_storage
+        16 |   unsigned short Port
+        20 |   struct CRetailString PreparedRequest
+        20 |     char * _M_start
+        24 |     char * _M_finish
+        28 |     char * _M_end_of_storage
+        32 |   unsigned long RequestBytesSent
+        36 |   unsigned long RequestLength
+        40 |   unsigned char[72] _pad028
+       112 |   char[2048] CurrentHeaderPart
+      2160 |   unsigned long CurrentHeaderPos
+      2164 |   struct CRetailString ProxyHost
+      2164 |     char * _M_start
+      2168 |     char * _M_finish
+      2172 |     char * _M_end_of_storage
+      2176 |   unsigned long ProxyPort
+      2180 |   struct LHNetworkLib::LDocumentPartVector DocumentParts
+      2180 |     LHHttpDocumentParts ** _M_start
+      2184 |     LHHttpDocumentParts ** _M_finish
+      2188 |     LHHttpDocumentParts ** _M_end_of_storage
+      2192 |   unsigned long DocumentEncoding
+      2196 |   unsigned long DocumentEstimatedLength
+      2200 |   unsigned long DocumentLength
+           | [sizeof=2204, align=4,
+           |  nvsize=2204, nvalign=4]
+
+== NEW
+         0 | class LHNetworkLib::LHHttp2
+         0 |   LSocket * Host
+         4 |   struct CRetailString Hostname
+         4 |     char * _M_start
+         8 |     char * _M_finish
+        12 |     char * _M_end_of_storage
+        16 |   unsigned short Port
+        20 |   struct CRetailString PreparedRequest
+        20 |     char * _M_start
+        24 |     char * _M_finish
+        28 |     char * _M_end_of_storage
+        32 |   unsigned long RequestBytesSent
+        36 |   unsigned long RequestLength
+        40 |   unsigned char[72] _pad028
+       112 |   char[2048] CurrentHeaderPart
+      2160 |   unsigned long CurrentHeaderPos
+      2164 |   struct CRetailString ProxyHost
+      2164 |     char * _M_start
+      2168 |     char * _M_finish
+      2172 |     char * _M_end_of_storage
+      2176 |   unsigned long ProxyPort
+      2180 |   struct LHNetworkLib::LDocumentPartVector DocumentParts
+      2180 |     LHHttpDocumentParts ** _M_start
+      2184 |     LHHttpDocumentParts ** _M_finish
+      2188 |     LHHttpDocumentParts ** _M_end_of_storage
+      2192 |   unsigned long DocumentEncoding
+      2196 |   unsigned long DocumentEstimatedLength
+      2200 |   unsigned long DocumentLength
+           | [sizeof=2204, align=4,
+           |  nvsize=2204, nvalign=4]
+

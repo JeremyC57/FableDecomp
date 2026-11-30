@@ -1,0 +1,22 @@
+== HEAD CTCAssassinRush
+         0 | class CTCAssassinRush
+         0 |   unsigned char[44] _pad00
+        44 |   _Bool StartTrailDelay
+        45 |   unsigned char[99] _pad2d
+       144 |   struct CCountedActionPointer FinalAction
+       144 |     CCreatureActionBase * m_pObject
+       148 |     SCountBlock * m_pCount
+           | [sizeof=152, align=4,
+           |  nvsize=152, nvalign=4]
+
+== NEW
+         0 | class CTCAssassinRush
+         0 |   unsigned char[44] _pad00
+        44 |   _Bool StartTrailDelay
+        45 |   unsigned char[99] _pad2d
+       144 |   struct CCountedActionPointer FinalAction
+       144 |     CCreatureActionBase * m_pObject
+       148 |     SCountBlock * m_pCount
+           | [sizeof=152, align=4,
+           |  nvsize=152, nvalign=4]
+

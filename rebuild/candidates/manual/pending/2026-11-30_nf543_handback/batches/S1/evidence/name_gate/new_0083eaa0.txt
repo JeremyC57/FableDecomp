@@ -1,0 +1,7 @@
+0083eaa0 LHNetworkLib::LHHttp2::GetDocument MATCH
+OK   0083eaa0 self   agree_pdb        ?GetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@PAD@Z
+FAIL SHARED_HEADER_AVAILABLE (row) LHHttp2: #include "engine/LHHttp2.h"
+FAIL LOCAL_CLASS CRetailString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS LHHttpDocumentParts: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS LDocumentPartVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

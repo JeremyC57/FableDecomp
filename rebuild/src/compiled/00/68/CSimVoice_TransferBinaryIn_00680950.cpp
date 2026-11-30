@@ -9,7 +9,9 @@
 // Shape: an inlined 4-byte ReadULong() for the count (local in the dead argument slot), `resize(count)`, then the
 // inlined block Read of the landed 0x00AA48D0 into GetData() (array address when empty). GetData and the byte
 // count each recompute size() here (8-byte elements: no common `sar` to share).
-// Leaf: TransferBinaryIn@CSimVoice
+// Leaf: ?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z
+// NF543 (2026-11-30; item 2, NF542 screen: a text definer of the new self, see the compiled census): the self ?TransferBinaryIn@CSimVoice@@QAEXPAVCMemoryDataInputStream@@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z (pointer -> reference; R489-3: never null-tested, reassigned or indexed); the only caller 0x00464B9A already binds it. Old spelling bound by this row only (tracker rec).
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
@@ -85,12 +87,12 @@ template<class T> inline T* GetData(CArray<T>& a)
 class CSimVoice { public:
     unsigned char _00[8];                  // +0x00
     CArray<CVoiceEntry> Voices;            // +0x08 CVectorMap<EReactionSpeechType,long> storage
-    void TransferBinaryIn(CMemoryDataInputStream* stream);
+    void TransferBinaryIn(CMemoryDataInputStream& stream);
 };
 
-void CSimVoice::TransferBinaryIn(CMemoryDataInputStream* stream)
+void CSimVoice::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
-    unsigned long count = stream->ReadULong();
+    unsigned long count = stream.ReadULong();
     Voices.resize(count);
-    stream->ReadBlock(GetData(Voices), Voices.size() * sizeof(CVoiceEntry));
+    stream.ReadBlock(GetData(Voices), Voices.size() * sizeof(CVoiceEntry));
 }

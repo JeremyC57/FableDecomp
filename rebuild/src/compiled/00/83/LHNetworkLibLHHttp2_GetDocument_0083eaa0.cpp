@@ -1,5 +1,7 @@
 // LHNetworkLib::LHHttp2::GetDocument(char* buffer) -- copies every non-null received document part back to back into the caller's buffer; returns LH_HTTP_STATUS 1000
-// Leaf: GetDocument
+// Leaf: ?GetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@PAD@Z
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?GetDocument@LHHttp2@LHNetworkLib@@QAEJPAD@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?GetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@PAD@Z (returns LHNetworkLib::LH_HTTP_STATUS, from engine/LHNetworkTypes.h: R489-3; 1000 = HTTP_STATUS_OK); engine/LHHttp2.h declares it so. Old spelling bound by this row only (tracker rec).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0083EAA0, 96 bytes. Intrinsic memcpy (rep movsd/movsb). Ego_r.pdb
 // ?GetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@PAD@Z.
 // Layout: retail LHHttp2 offsets (engine/LHHttp2.h is the PDB layout and does not fit retail; see GetDocumentSize 0x0083EA70):
@@ -8,6 +10,7 @@
 // every iteration because the copy may alias it. The status is the constant 1000 (0x3E8).
 extern "C" void* __cdecl memcpy(void* dest, const void* source, unsigned int count);
 #pragma intrinsic(memcpy)
+#include "engine/LHNetworkTypes.h"
 struct LSocket;                                    // global, as the landed LSocket rows bind it
 
 struct CRetailString {                             // STLport basic_string<char>, 12 bytes in retail (global, the landed 0x00841E90 name)
@@ -49,10 +52,10 @@ class LHHttp2 { public:                                   // retail offsets (Ego
     unsigned long       DocumentEncoding;          // +0x890
     unsigned long       DocumentEstimatedLength;   // +0x894
     unsigned long       DocumentLength;            // +0x898
-    long GetDocument(char* buffer);
+    LH_HTTP_STATUS GetDocument(char* buffer);
 };
 
-long LHHttp2::GetDocument(char* buffer)
+LH_HTTP_STATUS LHHttp2::GetDocument(char* buffer)
 {
     unsigned long offset = 0;
     for (LHHttpDocumentParts** it = DocumentParts.begin(); it != DocumentParts.end(); ++it) {
@@ -62,7 +65,7 @@ long LHHttp2::GetDocument(char* buffer)
             offset += part->BufferLength;
         }
     }
-    return 1000;
+    return HTTP_STATUS_OK;
 }
 
 }

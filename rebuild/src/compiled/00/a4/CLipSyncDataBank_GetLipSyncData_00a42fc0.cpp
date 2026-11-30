@@ -3,7 +3,10 @@
 //   (?ListRemove@CResource@@AAEXXZ / ?ListInsert@CResource@@AAEXPAV1@0@Z); the row's local CResource declares them private and the
 //   touch (FableWin.pdb's inline CResource::TouchResource body) is a public inline CResource member, the 0x00A262B0 form (was public
 //   QAE declarations and a Touch on the derived class).
-// Leaf: GetLipSyncData
+// Leaf: ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?GetLipSyncData@CLipSyncDataBank@@QAE?AV?$CCountedPointer@$$CBUCLipSyncData@@@@J@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z (const, unsigned long index, CCountedPointer<CLipSyncSampleData>: the row-local forward-declared
+//   CLipSyncData takes its PDB name CLipSyncSampleData, the table's ??1 / Reset / DeleteData instantiation); engine/CLipSyncDataBank.h declares it so. Old spelling bound by this row only (tracker rec).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount are the header CCPPointerInfo's (same offsets).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A42FC0, 155 bytes. Callees: CBankFile::EntryExists 0x009CC190 (bool),
@@ -56,11 +59,11 @@ inline void CResource::Touch()
 #include "engine/CCountedPointer.h"
 
 
-struct CLipSyncData;
+class CLipSyncSampleData;
 class CLipSyncDataBank;
 
 struct CLipSyncEntryData : CResource {
-    CCountedPointer<const CLipSyncData> LipSync;       // +0x1c
+    CCountedPointer<CLipSyncSampleData> LipSync;       // +0x1c
     void BuildLipSync();                               // 0x00A42EA0
 };
 
@@ -81,16 +84,17 @@ class CLipSyncDataBank { public:
     unsigned char _body[0x160];            // +0x004 .. +0x163 (CBankFile base and bank state)
     CArray<CLipSyncDataBankEntry> Entries; // +0x164
     bool EntryExists(long index);          // 0x009CC190 (CBankFile)
-    CCountedPointer<const CLipSyncData> GetLipSyncData(long index);
+    CCountedPointer<CLipSyncSampleData> GetLipSyncData(unsigned long index) const;
 };
 
-CCountedPointer<const CLipSyncData> CLipSyncDataBank::GetLipSyncData(long index)
+CCountedPointer<CLipSyncSampleData> CLipSyncDataBank::GetLipSyncData(unsigned long index) const
 {
-    CLipSyncDataBankEntry* entry = &Entries[index];
-    if (EntryExists(index)) {
-        CLipSyncDataBankEntry& slot = Entries[index];
+    CLipSyncDataBank& bank = const_cast<CLipSyncDataBank&>(*this);
+    CLipSyncDataBankEntry* entry = &bank.Entries[index];
+    if (bank.EntryExists(index)) {
+        CLipSyncDataBankEntry& slot = bank.Entries[index];
         if (slot.Data == 0)
-            slot.BeginLoading(index, *this);
+            slot.BeginLoading(index, bank);
     }
     if (entry->Data->LipSync.Data == 0)
         entry->Data->BuildLipSync();

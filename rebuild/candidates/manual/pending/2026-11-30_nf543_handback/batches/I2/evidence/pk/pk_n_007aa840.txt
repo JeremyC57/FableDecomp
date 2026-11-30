@@ -1,0 +1,2 @@
+# leaf ?FinishMove@CTCAssassinRush@@AAEXAAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        strong      15 leaf=n reach=n ?Use@CTCAssassinRushEmit@?A0x42676c1f@@SAXAAVCTCAssassinRush@@AAVCThingCreatureBase@@@Z

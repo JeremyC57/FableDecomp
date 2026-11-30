@@ -1,0 +1,2 @@
+# leaf ?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??0CSurfaceNative@@QAE@XZ

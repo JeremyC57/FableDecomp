@@ -1,0 +1,6 @@
+008640f0 CTCOpinionSource::PeekWitnessWillOverrideFactionEnemy RELOCATION_MATCH
+OK   00771540 +d     agree_pdb        ?AppliesToWitness@CTCOpinionSource@@ABE_NPBVCThingAICreature@@@Z
+FAIL 008640f0 self   split_fixable    ?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBEJPAVCThingAICreature@@@Z   [landed: ?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCOpinionSource: #include "engine/CTCOpinionSource.h"
+FAIL LOCAL_CLASS CTCBase_008640f0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

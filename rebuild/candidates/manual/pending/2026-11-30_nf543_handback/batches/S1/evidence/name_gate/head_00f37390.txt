@@ -1,0 +1,14 @@
+00f37390 CGPUScratchBufferTextureManager::AllocateDepthBufferSurface RELOCATION_MATCH
+FAIL 009f32a0 +7f    split_fixable    ?CreateDepthBufferSurface@CSurfaceNative@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N@Z   [landed: ?InitialiseAsDepthBuffer@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@_N@Z,?InitialiseAsDepthBuffer@CSurfaceNative@@QAE_NABVC2DExt]
+OK   00bfea1a +3e    agree_pdb        ??2@YAPAXI@Z
+OK   00f36f40 +8b    agree_pdb        ?FreeResourceEntry@CGPUScratchBufferTextureManager@@AAEXJ@Z
+OK   00f372b0 +c     agree_pdb        ?AllocResourceEntry@CGPUScratchBufferTextureManager@@AAEJJ@Z
+FAIL 00f37390 self   split_fixable    ?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI@@ABVCPixelFormat@@J@Z   [landed: ?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@@Z]
+FAIL 0122f84c +4d    split_fixable    ?g_CSurfaceVtable@@3PAPAXA   [landed: ??_7CSurface@@6B@,?CSurface_vftable@@3PBXB]
+DEBT 0143e968 +69    agree_unverified ?g_HeadlessRendering@@3DA
+FAIL RELOC_NAME: ?CreateDepthBufferSurface@CSurfaceNative@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N@Z -> 009f32a0 labelled 'CSurface::InitialiseAsDepthBuffer'
+FAIL SHARED_HEADER_AVAILABLE (row) C2DExtentsI: #include "engine/C2DExtentsI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGPUScratchBufferTextureManager: #include "engine/CGPUScratchBufferTextureManager.h"
+FAIL LOCAL_CLASS CSurfaceNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CResourceEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

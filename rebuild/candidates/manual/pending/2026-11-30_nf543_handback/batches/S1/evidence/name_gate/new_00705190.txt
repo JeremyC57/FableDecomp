@@ -1,0 +1,8 @@
+00705190 CTCCarryable::GetInterpolatedPickupOffsetAndOrientationAt RELOCATION_MATCH
+FAIL 004c0c80 +3b    split_fixable    ?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QAE_NABVCCharString@@ABVC3DVector@@ABVCRightHandedSet@@JKPAV4@PAV5@@Z   [landed: ?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@ABVC3DVector@@ABVCRightHandedSet@@JKAAV4@AAV5@@Z]
+OK   00705190 self   agree_pdb        ?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@ABEXABVC3DVector@@ABVCRightHandedSet@@AAV2@AAV3@_N@Z
+OK   013bac30 +36    agree_pdb        ?PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B
+OK   013bac34 +59    agree_pdb        ?SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCarryable: #include "engine/CTCCarryable.h"
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

@@ -1,0 +1,4 @@
+graded False ??0CIndexBuffer@@QAE@KKJJJ@Z -> ??0CIndexBuffer@@QAE@KKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z
+leaf_raw_equal True leaf_masked_equal True 83 83
+DEF ??0CIndexBuffer@@QAE@KKJJJ@Z strong/code -> -
+DEF ??0CIndexBuffer@@QAE@KKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z - -> strong/code

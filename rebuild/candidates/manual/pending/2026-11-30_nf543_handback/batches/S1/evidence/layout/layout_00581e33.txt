@@ -1,0 +1,28 @@
+== HEAD CTCInventory
+         0 | class CTCInventory
+         0 |   unsigned char[328] _pad_0x000
+       328 |   struct CLongVector QuickAccessItems
+       328 |     long * first
+       332 |     long * last
+       336 |     long * end_of_storage
+       340 |   struct CLongVector ContextSensitiveItems
+       340 |     long * first
+       344 |     long * last
+       348 |     long * end_of_storage
+           | [sizeof=352, align=4,
+           |  nvsize=352, nvalign=4]
+
+== NEW
+         0 | class CTCInventory
+         0 |   unsigned char[328] _pad_0x000
+       328 |   struct CLongVector QuickAccessItems
+       328 |     long * first
+       332 |     long * last
+       336 |     long * end_of_storage
+       340 |   struct CLongVector ContextSensitiveItems
+       340 |     long * first
+       344 |     long * last
+       348 |     long * end_of_storage
+           | [sizeof=352, align=4,
+           |  nvsize=352, nvalign=4]
+

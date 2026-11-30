@@ -1,0 +1,7 @@
+# leaf ?TransferBinaryIn@CSimVoice@@QAEXPAVCMemoryDataInputStream@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR    NOADDR                    - -        pickany    108 leaf=n reach=n ?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR    NOADDR                    - -        pickany    112 leaf=n reach=n ?ReadBlock@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR    NOADDR                    - -        pickany     92 leaf=n reach=n ?ReadULong@CMemoryDataInputStream@@QAEKXZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$CArray@UCVoiceEntry@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??$GetData@UCVoiceEntry@@@@YAPAUCVoiceEntry@@AAV?$CArray@UCVoiceEntry@@@@@Z

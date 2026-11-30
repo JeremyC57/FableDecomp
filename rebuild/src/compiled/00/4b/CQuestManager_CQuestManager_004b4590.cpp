@@ -1,5 +1,8 @@
 // CQuestManager::CQuestManager(CWorld* world, CScriptInfoManager* scriptInfoManager, CGameScriptInterface* gameInterface) -- construct the quest manager: empty persistence maps, quest/card/boast/objective lists and the loaded-resources set, then create its CGameScriptThingManager
-// Leaf: ??0CQuestManager
+// Leaf: ??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ??0CQuestManager@@QAE@PAVCWorld@@PAVCScriptInfoManager@@PAVCGameScriptInterface@@@Z respelled to the Ego_r.pdb / FableWin.pdb
+//   spelling ??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z (the three pointers -> references, their addresses stored; R489-3: never null-tested); engine/CQuestManager.h
+//   declares it so. Old spelling bound by this row only (tracker rec).
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail 0x004B4590, 477 bytes, __fastcall ret 0xC (no EH frame). Callees: malloc 0x00BFEA0E (ten list sentinels and the
@@ -109,15 +112,15 @@ class CQuestManager { public:
     CIntelligentPointer<CThing> PMostRecentValidUsedTarget;             // +0xa8
     CCharString              PMostRecentValidUsedTargetName;            // +0xb0
 
-    CQuestManager(CWorld* world, CScriptInfoManager* scriptInfoManager, CGameScriptInterface* gameInterface);
+    CQuestManager(CWorld& world, CScriptInfoManager& scriptInfoManager, CGameScriptInterface& gameInterface);
     virtual ~CQuestManager();
 };
 
-CQuestManager::CQuestManager(CWorld* world, CScriptInfoManager* scriptInfoManager, CGameScriptInterface* gameInterface)
+CQuestManager::CQuestManager(CWorld& world, CScriptInfoManager& scriptInfoManager, CGameScriptInterface& gameInterface)
     : FrameBoastsLastUpdated(0),
-      ScriptInfoManager(scriptInfoManager),
-      World(world),
-      GameInterface(gameInterface),
+      ScriptInfoManager(&scriptInfoManager),
+      World(&world),
+      GameInterface(&gameInterface),
       CurrentQuestID(1),
       PQuestCurrentlyRunning(0),
       DayActive(false),

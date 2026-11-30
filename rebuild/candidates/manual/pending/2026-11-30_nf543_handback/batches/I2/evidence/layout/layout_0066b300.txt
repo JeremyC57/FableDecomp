@@ -1,0 +1,16 @@
+== HEAD CTCSoundPlayer
+         0 | class CTCSoundPlayer
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     void * ParentThing
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+         0 | class CTCSoundPlayer
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     void * ParentThing
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+

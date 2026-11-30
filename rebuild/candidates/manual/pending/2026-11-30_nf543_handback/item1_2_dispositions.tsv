@@ -1,0 +1,21 @@
+address	item	disposition	reason
+00f37390 00445c30 009fd3f0 00a42fc0 00a762f0 004b4590 00705190 007b6750 00581e33 008640c0 008640f0 00663ba0 006c8de0 00836da0 0083eaa0	1	S1 (15 rows)	score 0, closes by the self alone (closes543 on base1); full gates
+006619f0	1	U2 (+ binder 007339e0)	score 0, the one other binder of the old spelling is at CF and above, unlocked: two-row unit
+00a64e70	1	not probed (paper)	nested type: the PDB self takes CMemoryAllocatorVariableSize::CMemoryArea (`@1@`), so the callee InsertFixup respells too (class move of a type, R522-7)
+0098ebc0	1	not probed (paper)	nested CThreadedFileManager::CFileObject (`@1@`): a type move, R522-7
+005ee288 0059c447 005e9b70 005eadc0 005eaf30 005eb080 00e38290	1	not probed (paper)	R489-3: the PDB self takes an enum nested in the class (`W4...@1@` / `@12@`) and the row does not take that header
+008138e0	1	not probed (paper)	binders 0x00934100 (CheckValid) and 0x00934120 bind other spellings: not a self-only close
+007fc820	1	not probed (paper)	nested EKrakenBossPhase@1@ (R489-3) and the old spelling is also bound by 0x007FC8E0
+0055fc90	1	not probed (paper)	return type CTexturePointer -> CCountedPointer<CTexture>: a stand-in type model change (R522-7)
+009e4420 00a2d710 00a472f0 00b22530	1	not probed (paper)	score 1: `virtual` on a row-local model of a class with an engine header (R520-2); 0x00B22530 also has the 0x00B1AFC0 binder
+score-2 rows (114)	1	not probed (paper)	class moves of `_Methods` stand-ins onto the header class and stand-in -> real types: the brief's item 1 excludes them (port_onto_header, R522-7); the three arity / callconv rows (0x00418C3B, 0x00A15470, 0x0056E5DE) change the call shape, not a respell
+007aa840 00680950 0066b300 009ba110 0065ee66 00771620 00ac2010	2	I2 (7 rows)	compiled census (cen2 / cenI2): only 0x007AAC50 defines a new self (FinishMove, pick-any, EQ at 0x007AA840: NF535-1 form); the other text definers define nothing of the new self
+00a02020	2	not probed (paper)	nested CHandleBasedMemoryPool::CHeader (`@1@`): a type move
+008d92c0	2	not probed	the row models EConversationAttitude as `typedef long`: the real enum respells its GetAnimGroupName / GetAttitude callees too (callee table lines)
+006e3b60	2	not probed (paper)	nested ESpeechPlaybackResult@1@ (R489-3)
+00697ac0	2	not probed (paper)	NCameraModes::EMode has only MS forward declarations in the engine headers (R489-3)
+004c9030	2	not probed (paper)	the old spelling is also bound by 0x005296B0 / 0x008385B0 (and 0x00838530 binds a third spelling): not a self-only close
+007f9e70 009baa10	2	not probed (paper)	other rows define the OLD spelling (inline comparator copies in three std sort rows; 0x009BAE10's inline Init): a respell leaves those emitters; their respell first
+008168b0	2	not probed	`long flags` -> float radius propagates into the IntersectFiniteLine call and the row-local volume model (more than a rename)
+00bf73a0 0073d860	2	not probed (paper)	`virtual` destructor on a row-local model (R520-2); 0x00BF73A0's old spelling also bound by 0x00BF8D10
+score 6-9 item-2 rows (27)	2	not probed (paper)	class moves / type-model changes besides the other definer (R522-7)

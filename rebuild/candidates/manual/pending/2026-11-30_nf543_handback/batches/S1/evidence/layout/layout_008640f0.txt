@@ -1,0 +1,24 @@
+== HEAD CTCOpinionSource
+         0 | class CTCOpinionSource
+         0 |   struct CTCBase_008640f0 (primary base)
+         0 |     (CTCBase_008640f0 vftable pointer)
+         4 |     unsigned char[8] _pad04
+        12 |   unsigned char[12] DefStack
+        24 |   _Bool UseNavLineOfSight
+        25 |   _Bool WitnessesWillNotAttack
+        26 |   _Bool WitnessesWillOverrideFactionEnemy
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+
+== NEW
+         0 | class CTCOpinionSource
+         0 |   struct CTCBase_008640f0 (primary base)
+         0 |     (CTCBase_008640f0 vftable pointer)
+         4 |     unsigned char[8] _pad04
+        12 |   unsigned char[12] DefStack
+        24 |   _Bool UseNavLineOfSight
+        25 |   _Bool WitnessesWillNotAttack
+        26 |   _Bool WitnessesWillOverrideFactionEnemy
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

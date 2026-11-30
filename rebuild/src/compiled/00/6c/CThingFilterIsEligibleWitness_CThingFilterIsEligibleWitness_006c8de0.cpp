@@ -1,5 +1,8 @@
 // CThingFilter_IsEligibleWitness::CThingFilter_IsEligibleWitness(COpinionDeed* deed, CThing* perpetrator, bool useHearing, CThingAICreature* notRecipient, CFaction* faction, bool reverseFactionSearch, bool unknownThreatSearch) -- build the witness filter chain for a deed; perceiving is skipped when the perpetrator's opinion source is always aware
-// Leaf: ??0CThingFilter_IsEligibleWitness
+// Leaf: ??0CThingFilter_IsEligibleWitness@@QAE@PBVCOpinionDeed@@AAVCThing@@_NPAVCThingAICreature@@PBVCFaction@@22@Z
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ??0CThingFilter_IsEligibleWitness@@QAE@PAVCOpinionDeed@@PAVCThing@@_NPAVCThingAICreature@@PAVCFaction@@22@Z respelled to the
+//   Ego_r.pdb / FableWin.pdb spelling ??0CThingFilter_IsEligibleWitness@@QAE@PBVCOpinionDeed@@AAVCThing@@_NPAVCThingAICreature@@PBVCFaction@@22@Z (const COpinionDeed*, CThing& (R489-3: never
+//   null-tested), const CFaction*; the row-local members and sub-filter ctors are unchanged: const_cast at the three initialisers); engine/CThingFilter_IsEligibleWitness.h declares it so. Old spelling bound by this row only (tracker rec).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C8DE0, length 170 bytes, `ret 1Ch`, returns `this`.
 // Callees: CInterfaceMap::LowerBound const @ 0x004365B0 (TC 0x50 = CTCOpinionSource).
@@ -93,17 +96,17 @@ class CThingFilter_IsEligibleWitness { public:
     bool UseIsNot;                                                  // +0x27
     bool UseFaction;                                                // +0x28
     bool ReverseFactionSearch;                                      // +0x29
-    CThingFilter_IsEligibleWitness(COpinionDeed* deed, CThing* perpetrator, bool useHearing, CThingAICreature* notRecipient,
-        CFaction* faction, bool reverseFactionSearch, bool unknownThreatSearch);
+    CThingFilter_IsEligibleWitness(const COpinionDeed* deed, CThing& perpetrator, bool useHearing, CThingAICreature* notRecipient,
+        const CFaction* faction, bool reverseFactionSearch, bool unknownThreatSearch);
 };
 
-CThingFilter_IsEligibleWitness::CThingFilter_IsEligibleWitness(COpinionDeed* deed, CThing* perpetrator, bool useHearing,
-    CThingAICreature* notRecipient, CFaction* faction, bool reverseFactionSearch, bool unknownThreatSearch)
-    : Perpetrator(perpetrator), PDeed(deed), HasOpinions(0x4f), DeedTypeEnabled(deed ? deed->Type : 0),
-      IsPerceivingPerpetrator(perpetrator, useHearing), IsNotRecipient(notRecipient), IsAllied(faction), IsEnemy(faction),
+CThingFilter_IsEligibleWitness::CThingFilter_IsEligibleWitness(const COpinionDeed* deed, CThing& perpetrator, bool useHearing,
+    CThingAICreature* notRecipient, const CFaction* faction, bool reverseFactionSearch, bool unknownThreatSearch)
+    : Perpetrator(&perpetrator), PDeed(const_cast<COpinionDeed*>(deed)), HasOpinions(0x4f), DeedTypeEnabled(deed ? deed->Type : 0),
+      IsPerceivingPerpetrator(&perpetrator, useHearing), IsNotRecipient(notRecipient), IsAllied(const_cast<CFaction*>(faction)), IsEnemy(const_cast<CFaction*>(faction)),
       UnknownThreatSearch(unknownThreatSearch), UseHearing(useHearing), UsePerceiving(true), UseIsNot(notRecipient != 0),
       UseFaction(faction != 0), ReverseFactionSearch(reverseFactionSearch)
 {
-    if (perpetrator->HasTC(0x50))
-        UsePerceiving = UsePerceiving && !perpetrator->GetTC<CTCOpinionSource>(0x50)->AlwaysAwareOf;
+    if (perpetrator.HasTC(0x50))
+        UsePerceiving = UsePerceiving && !perpetrator.GetTC<CTCOpinionSource>(0x50)->AlwaysAwareOf;
 }

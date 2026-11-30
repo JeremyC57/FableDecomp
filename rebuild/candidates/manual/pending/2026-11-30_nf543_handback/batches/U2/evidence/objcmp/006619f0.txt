@@ -1,0 +1,4 @@
+graded False ?SetLastActionHandedness@CThingCreatureBase@@QAEXJ@Z -> ?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z
+leaf_raw_equal True leaf_masked_equal True 33 33
+DEF ?SetLastActionHandedness@CThingCreatureBase@@QAEXJ@Z strong/code -> -
+DEF ?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z - -> strong/code

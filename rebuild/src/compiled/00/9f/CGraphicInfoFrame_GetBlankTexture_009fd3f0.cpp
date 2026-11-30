@@ -1,4 +1,7 @@
 // CGraphicInfoFrame::GetBlankTexture()
+// Leaf: ?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?GetBlankTexture@CGraphicInfoFrame@@QAEPAUCBlankTextureSlot@@XZ respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ (const, returns const CTexture*: the slot address, cast); engine/CGraphicInfoFrame.h declares it so. Old spelling bound by this row only (tracker rec).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD3F0, oracle length 17 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
 //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
@@ -9,6 +12,7 @@
 // slot per texture type starting at +0x2B4; this returns the address of the slot for this
 // frame's texture type. The slot type is opaque here (manifest return type: CTexture*).
 
+class CTexture;
 struct CBlankTextureSlot { unsigned char _slot[8]; };   // 8-byte per-type slot (manifest return type: CTexture*)
 
 class CGraphicDataBank { public:
@@ -29,11 +33,11 @@ class CGraphicInfoFrame { public:
     unsigned char  _pad_0x07;
     void*          Data;                          // +0x08 CIVCountedPointer<CFrameData> (PDB)
     CGraphicInfo*  GraphicInfo;                   // +0x0C (PDB)
-    CBlankTextureSlot* GetBlankTexture();
+    const CTexture* GetBlankTexture() const;
 };
 
-CBlankTextureSlot* CGraphicInfoFrame::GetBlankTexture()
+const CTexture* CGraphicInfoFrame::GetBlankTexture() const
 {
     CGraphicInfo* info = this->GraphicInfo;
-    return &info->Bank->BlankTextures[info->TextureType];
+    return (const CTexture*)&info->Bank->BlankTextures[info->TextureType];
 }

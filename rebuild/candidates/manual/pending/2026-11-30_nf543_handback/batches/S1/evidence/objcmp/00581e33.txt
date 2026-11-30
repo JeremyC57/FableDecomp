@@ -1,0 +1,6 @@
+graded False ?GetQuickAccessItem@CTCInventory@@QAEJK@Z -> ?GetQuickAccessItem@CTCInventory@@QBEJJ@Z
+leaf_raw_equal True leaf_masked_equal True 60 60
+DEF ??ACLongVector@@QAEAAJK@Z pickany/code -> -
+DEF ??ACLongVector@@QBEAAJK@Z - -> pickany/code
+DEF ?GetQuickAccessItem@CTCInventory@@QAEJK@Z strong/code -> -
+DEF ?GetQuickAccessItem@CTCInventory@@QBEJJ@Z - -> strong/code

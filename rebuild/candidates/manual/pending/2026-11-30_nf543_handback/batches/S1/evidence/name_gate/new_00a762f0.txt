@@ -1,0 +1,5 @@
+00a762f0 CNavQuadTree::SetUpMapStructure MATCH
+OK   00a762f0 self   agree_pdb        ?SetUpMapStructure@CNavQuadTree@@QAEXABVC2DVector@@MMJ@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CNavQuadTree: #include "engine/CNavQuadTree.h"
+NAME_GATE FAIL (2)

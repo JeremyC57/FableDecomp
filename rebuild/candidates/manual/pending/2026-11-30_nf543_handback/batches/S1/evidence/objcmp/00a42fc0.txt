@@ -1,0 +1,8 @@
+graded False ?GetLipSyncData@CLipSyncDataBank@@QAE?AV?$CCountedPointer@$$CBUCLipSyncData@@@@J@Z -> ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z
+leaf_raw_equal True leaf_masked_equal True 155 155
+DEF ??0?$CCountedPointer@$$CBUCLipSyncData@@@@QAE@ABV0@@Z pickany/code -> -
+DEF ??0?$CCountedPointer@VCLipSyncSampleData@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1?$CCountedPointer@$$CBUCLipSyncData@@@@QAE@XZ pickany/code -> -
+DEF ??1?$CCountedPointer@VCLipSyncSampleData@@@@QAE@XZ - -> pickany/code
+DEF ?GetLipSyncData@CLipSyncDataBank@@QAE?AV?$CCountedPointer@$$CBUCLipSyncData@@@@J@Z strong/code -> -
+DEF ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z - -> strong/code

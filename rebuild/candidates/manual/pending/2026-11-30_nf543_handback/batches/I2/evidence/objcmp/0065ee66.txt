@@ -1,0 +1,4 @@
+graded False ??0CVillageTaskPatrol@@QAE@PAVCThingTrackNode@@@Z -> ??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z
+leaf_raw_equal True leaf_masked_equal True 54 54
+DEF ??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z - -> strong/code
+DEF ??0CVillageTaskPatrol@@QAE@PAVCThingTrackNode@@@Z strong/code -> -

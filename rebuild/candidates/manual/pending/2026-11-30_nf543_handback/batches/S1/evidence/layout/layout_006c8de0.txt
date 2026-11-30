@@ -1,0 +1,52 @@
+== HEAD CThingFilter_IsEligibleWitness
+         0 | class CThingFilter_IsEligibleWitness
+         0 |   CThing * Perpetrator
+         4 |   COpinionDeed * PDeed
+         8 |   class CThingFilter_HasTC HasOpinions
+         8 |     long Type
+        12 |   struct CThingFilter_IsDeedTypeEnabled DeedTypeEnabled
+        12 |     long DeedType
+        16 |   struct CThingFilter_IsPerceivingThingAndIsThingPerceived IsPerceivingPerpetrator
+        16 |     CThing * Thing
+        20 |     _Bool UseHearing
+        24 |   class CThingFilter_IsNot IsNotRecipient
+        24 |     const void * Thing
+        28 |   class CThingFilter_IsAlliedWithFaction IsAllied
+        28 |     CFaction * Faction
+        32 |   struct CThingFilter_IsEnemyOfFaction IsEnemy
+        32 |     CFaction * Faction
+        36 |   _Bool UnknownThreatSearch
+        37 |   _Bool UseHearing
+        38 |   _Bool UsePerceiving
+        39 |   _Bool UseIsNot
+        40 |   _Bool UseFaction
+        41 |   _Bool ReverseFactionSearch
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_IsEligibleWitness
+         0 |   CThing * Perpetrator
+         4 |   COpinionDeed * PDeed
+         8 |   class CThingFilter_HasTC HasOpinions
+         8 |     long Type
+        12 |   struct CThingFilter_IsDeedTypeEnabled DeedTypeEnabled
+        12 |     long DeedType
+        16 |   struct CThingFilter_IsPerceivingThingAndIsThingPerceived IsPerceivingPerpetrator
+        16 |     CThing * Thing
+        20 |     _Bool UseHearing
+        24 |   class CThingFilter_IsNot IsNotRecipient
+        24 |     const void * Thing
+        28 |   class CThingFilter_IsAlliedWithFaction IsAllied
+        28 |     CFaction * Faction
+        32 |   struct CThingFilter_IsEnemyOfFaction IsEnemy
+        32 |     CFaction * Faction
+        36 |   _Bool UnknownThreatSearch
+        37 |   _Bool UseHearing
+        38 |   _Bool UsePerceiving
+        39 |   _Bool UseIsNot
+        40 |   _Bool UseFaction
+        41 |   _Bool ReverseFactionSearch
+           | [sizeof=44, align=4,
+           |  nvsize=44, nvalign=4]
+

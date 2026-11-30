@@ -1,0 +1,12 @@
+# NF538-1 demote probe of 0x007AAC50 (RushForwards): its inline FinishMove body removed (engine/CTCAssassinRush.h declares FinishMove), HEAD v demoted object, leaf ?RushForwards@CTCAssassinRush@@AAEXXZ
+graded True ?RushForwards@CTCAssassinRush@@AAEXXZ
+leaf_raw_equal False leaf_masked_equal False 1336 1304
+DEF ??D?$CCountedPointer@VCCreatureActionBase@@@@QBEAAVCCreatureActionBase@@XZ pickany/code -> -
+DEF ?FinishMove@CTCAssassinRush@@AAEXAAVCThingCreatureBase@@@Z pickany/code -> -
+DEF ?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ pickany/code -> -
+UND ?CleanUpEffects@CTCAssassinRush@@AAEXXZ head -
+UND ?FinishCurrentAction@CThingCreatureBase@@QAEXXZ head -
+UND ?FinishMove@CTCAssassinRush@@AAEXAAVCThingCreatureBase@@@Z - new
+UND ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z head -
+BODY_DIFF ?RushForwards@CTCAssassinRush@@AAEXXZ 1336 1304
+=> the demote moves the owner's leaf (1336 -> 1304 bytes, BODY_DIFF): NF540-3 / NF542-3 pick-any form applies

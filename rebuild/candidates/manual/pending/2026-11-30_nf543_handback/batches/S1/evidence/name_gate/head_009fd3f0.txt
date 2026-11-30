@@ -1,0 +1,7 @@
+009fd3f0 CGraphicInfoFrame::GetBlankTexture MATCH
+FAIL 009fd3f0 self   split_fixable    ?GetBlankTexture@CGraphicInfoFrame@@QAEPAUCBlankTextureSlot@@XZ   [landed: ?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicDataBank: #include "engine/CGraphicDataBank.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicInfo: #include "engine/CGraphicInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicInfoFrame: #include "engine/CGraphicInfoFrame.h"
+FAIL LOCAL_CLASS CBlankTextureSlot: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

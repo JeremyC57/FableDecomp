@@ -1,0 +1,4 @@
+graded False ?GetDocument@LHHttp2@LHNetworkLib@@QAEJPAD@Z -> ?GetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@PAD@Z
+leaf_raw_equal True leaf_masked_equal True 96 96
+DEF ?GetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@PAD@Z - -> strong/code
+DEF ?GetDocument@LHHttp2@LHNetworkLib@@QAEJPAD@Z strong/code -> -

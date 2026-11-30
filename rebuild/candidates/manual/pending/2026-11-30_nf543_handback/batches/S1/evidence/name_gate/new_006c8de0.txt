@@ -1,0 +1,14 @@
+006c8de0 CThingFilter_IsEligibleWitness::CThingFilter_IsEligibleWitness RELOCATION_MATCH
+FAIL 004365b0 +83    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   006c8de0 self   agree_pdb        ??0CThingFilter_IsEligibleWitness@@QAE@PBVCOpinionDeed@@AAVCThing@@_NPAVCThingAICreature@@PBVCFaction@@22@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCOpinionSource: #include "engine/CTCOpinionSource.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) COpinionDeed: #include "engine/COpinionDeed.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_HasTC: #include "engine/CThingFilter_HasTC.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsDeedTypeEnabled: #include "engine/CThingFilter_IsDeedTypeEnabled.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsPerceivingThingAndIsThingPerceived: #include "engine/CThingFilter_IsPerceivingThingAndIsThingPerceived.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsNot: #include "engine/CThingFilter_IsNot.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsAlliedWithFaction: #include "engine/CThingFilter_IsAlliedWithFaction.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsEnemyOfFaction: #include "engine/CThingFilter_IsEnemyOfFaction.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsEligibleWitness: #include "engine/CThingFilter_IsEligibleWitness.h"
+NAME_GATE FAIL (11)

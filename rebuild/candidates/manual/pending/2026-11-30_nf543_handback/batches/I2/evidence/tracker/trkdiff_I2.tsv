@@ -1,0 +1,8 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	0065ee66	split_fixable	agree_pdb	2	1	unit:0065ee66	??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z (0065b854,self)
+SPLIT_CLOSED	0066b300	split_fixable	agree_pdb	2	1	unit:0066b300	?PlayAttachedSample@CTCSoundPlayer@@QAEKAAVCASoundBank@@ABVCSoundPair@@ABVCSoundInit@@_N33@Z (006e3580,self)
+SPLIT_CLOSED	00680950	split_fixable	agree_pdb	2	1	unit:00680950	?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z (00464b9a,self)
+SPLIT_CLOSED	00771620	split_fixable	agree_pdb	2	1	unit:00771620	?PushNewSourceDef@CTCOpinionSource@@QAE_NABVCCharString@@@Z (00700780,self)
+SPLIT_CLOSED	007aa840	split_fixable	agree_pdb	2	1	unit:007aa840	?FinishMove@CTCAssassinRush@@AAEXAAVCThingCreatureBase@@@Z (007aac50,self)
+SPLIT_CLOSED	009ba110	split_fixable	agree_pdb	2	1	unit:009ba110	?ReadAsStringUntilString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z (00998250,self)
+SPLIT_CLOSED	00ac2010	split_fixable	agree_pdb	2	1	unit:00ac2010	??0CIndexBuffer@@QAE@KKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z (00be3110,self)

@@ -1,0 +1,37 @@
+addr       parity           behav  name
+0065ee66   WARN SHARED_HEADER_AVAILABLE CVillageTaskPatrol (engine/CVillageTaskPatrol.h)
+0065ee66   WARN RELOC_NAME: ??0CVillageTask@@QAE@XZ -> 0099a380 labelled 'CBaseObject::CBaseObject'
+0065ee66   WARN RELOC_NAME: ??0CIntelligentPointerTrackNode@@QAE@PAVCThingTrackNode@@@Z -> 0065e0f8 labelled 'CIntelligentPointer<const CThingTrackNode>::CIntelligentPointer'
+0065ee66   RELOCATION_MATCH PASS   CVillageTaskPatrol
+0066b300   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0066b300   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0066b300   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0066b300   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0066b300   RELOCATION_MATCH PASS   PlayAttachedSample
+00680950   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00680950   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00680950   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00680950   RELOCATION_MATCH PASS   TransferBinaryIn
+00771620   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00771620   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00771620   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00771620   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+00771620   RELOCATION_MATCH PASS   PushNewSourceDef
+007aa840   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007aa840   WARN SHARED_HEADER_AVAILABLE CTCAssassinRush (engine/CTCAssassinRush.h)
+007aa840   RELOCATION_MATCH PASS   FinishMove
+009ba110   WARN SHARED_HEADER_AVAILABLE CParsedItem (engine/CParsedItem.h)
+009ba110   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+009ba110   RELOCATION_MATCH PASS   ReadAsStringUntilString
+00ac2010   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00ac2010   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00ac2010   RELOCATION_MATCH PASS   CIndexBuffer
+
+WINS: 7
+  0065ee66 RELOCATION_MATCH CVillageTaskPatrol::??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z
+  0066b300 RELOCATION_MATCH CTCSoundPlayer::?PlayAttachedSample@CTCSoundPlayer@@QAEKAAVCASoundBank@@ABVCSoundPair@@ABVCSoundInit@@_N33@Z
+  00680950 RELOCATION_MATCH CSimVoice::?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z
+  00771620 RELOCATION_MATCH CTCOpinionSource::?PushNewSourceDef@CTCOpinionSource@@QAE_NABVCCharString@@@Z
+  007aa840 RELOCATION_MATCH CTCAssassinRush::?FinishMove@CTCAssassinRush@@AAEXAAVCThingCreatureBase@@@Z
+  009ba110 RELOCATION_MATCH CStringParser::?ReadAsStringUntilString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z
+  00ac2010 RELOCATION_MATCH CIndexBuffer::??0CIndexBuffer@@QAE@KKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z

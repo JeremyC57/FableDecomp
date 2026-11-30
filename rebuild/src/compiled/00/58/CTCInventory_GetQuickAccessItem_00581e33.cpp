@@ -1,4 +1,7 @@
 #pragma optimize("s", on)
+// Leaf: ?GetQuickAccessItem@CTCInventory@@QBEJJ@Z
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?GetQuickAccessItem@CTCInventory@@QAEJK@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?GetQuickAccessItem@CTCInventory@@QBEJJ@Z (const, long index; the unsigned size() comparison keeps retail's `jae`); engine/CTCInventory.h declares it so. Old spelling bound by this row only (tracker rec).
 // CTCInventory::GetQuickAccessItem(unsigned long index) -- item of a combined slot index: the context-sensitive items first, then the quick-access items
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00581E33, length 60 bytes; size-optimised TU ("s").
 // Callees: none.
@@ -13,19 +16,19 @@ struct CLongVector {
     long* last;                                      // +0x04
     long* end_of_storage;                            // +0x08
     unsigned long size() const { return (unsigned long)(last - first); }
-    long& operator[](unsigned long n) { return first[n]; }
+    long& operator[](unsigned long n) const { return first[n]; }
 };
 
 class CTCInventory { public:
     unsigned char _pad_0x000[0x148];
     CLongVector   QuickAccessItems;                  // +0x148 (PDB +0x168)
     CLongVector   ContextSensitiveItems;             // +0x154 (PDB +0x178)
-    long GetQuickAccessItem(unsigned long index);
+    long GetQuickAccessItem(long index) const;
 };
 
-long CTCInventory::GetQuickAccessItem(unsigned long index)
+long CTCInventory::GetQuickAccessItem(long index) const
 {
-    if (index < ContextSensitiveItems.size())
+    if ((unsigned long)index < ContextSensitiveItems.size())
         return ContextSensitiveItems[index];
     return QuickAccessItems[index - ContextSensitiveItems.size()];
 }

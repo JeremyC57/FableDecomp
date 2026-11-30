@@ -1,0 +1,4 @@
+graded False ?SetUpMapStructure@CNavQuadTree@@QAEXPBVC2DVector@@JJJ@Z -> ?SetUpMapStructure@CNavQuadTree@@QAEXABVC2DVector@@MMJ@Z
+leaf_raw_equal True leaf_masked_equal True 43 43
+DEF ?SetUpMapStructure@CNavQuadTree@@QAEXABVC2DVector@@MMJ@Z - -> strong/code
+DEF ?SetUpMapStructure@CNavQuadTree@@QAEXPBVC2DVector@@JJJ@Z strong/code -> -

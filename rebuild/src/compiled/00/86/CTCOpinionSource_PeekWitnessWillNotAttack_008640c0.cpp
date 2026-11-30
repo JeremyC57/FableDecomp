@@ -1,4 +1,7 @@
 // CTCOpinionSource::PeekWitnessWillNotAttack(CThingAICreature*) const -- WitnessesWillNotAttack set and the source applies to that witness
+// Leaf: ?PeekWitnessWillNotAttack@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z
+// NF543 (2026-11-30; item 1, NF542 screen, NF533-1 header test): the self ?PeekWitnessWillNotAttack@CTCOpinionSource@@QBEJPAVCThingAICreature@@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+//   ?PeekWitnessWillNotAttack@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z (bool result, const CThingAICreature*; `return a && b;` keeps retail's `mov eax,1` / `xor eax,eax`, the if / return-true form gives `mov al,1`); engine/CTCOpinionSource.h exists but does not declare it (NF542 screen: pass_nodecl), so the row keeps its row-local model. Old spelling bound by this row only (tracker rec).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008640C0, length 34 bytes.
 // Callees: CTCOpinionSource::AppliesToWitness(CThingAICreature*) const @ 0x00771540 (bool).
 // Retail CTCOpinionSource offsets: DefStack (12-byte retail vector) +0x0c, UseNavLineOfSight +0x18,
@@ -18,12 +21,10 @@ class CTCOpinionSource : public CTCBase_008640c0 { public:
     bool          WitnessesWillNotAttack;           // +0x19
     bool          WitnessesWillOverrideFactionEnemy;   // +0x1a
     private: bool AppliesToWitness(const CThingAICreature* witness) const; public:   // 0x00771540
-    long PeekWitnessWillNotAttack(CThingAICreature* witness) const;
+    bool PeekWitnessWillNotAttack(const CThingAICreature* witness) const;
 };
 
-long CTCOpinionSource::PeekWitnessWillNotAttack(CThingAICreature* witness) const
+bool CTCOpinionSource::PeekWitnessWillNotAttack(const CThingAICreature* witness) const
 {
-    if (WitnessesWillNotAttack && AppliesToWitness(witness))
-        return 1;
-    return 0;
+    return WitnessesWillNotAttack && AppliesToWitness(witness);
 }

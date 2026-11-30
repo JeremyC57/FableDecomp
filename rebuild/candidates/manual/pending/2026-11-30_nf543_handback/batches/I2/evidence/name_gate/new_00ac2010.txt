@@ -1,0 +1,9 @@
+00ac2010 CIndexBuffer::CIndexBuffer RELOCATION_MATCH
+OK   009a4ec0 +1b    agree_pdb        ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+OK   00ac2010 self   agree_pdb        ??0CIndexBuffer@@QAE@KKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z
+OK   0129ef2c +9     agree_pdb        ??_7CIndexBuffer@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CSystemManager: #include "engine/CSystemManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIndexBuffer: #include "engine/CIndexBuffer.h"
+FAIL LOCAL_CLASS IDirect3DDevice_Retail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SRenderDevice_Retail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

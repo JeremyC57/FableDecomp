@@ -1,0 +1,3 @@
+address	verdict	detail
+006619f0	PASS	HEAD [] new [] expected []; planted control FLAGS
+007339e0	PASS	HEAD [] new [] expected []; planted control FLAGS

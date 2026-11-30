@@ -1,0 +1,4 @@
+graded False ?PlayAttachedSample@CTCSoundPlayer@@QAEKPAVCASoundBank@@PBVCSoundPair@@PAVCSoundInit@@_N33@Z -> ?PlayAttachedSample@CTCSoundPlayer@@QAEKAAVCASoundBank@@ABVCSoundPair@@ABVCSoundInit@@_N33@Z
+leaf_raw_equal True leaf_masked_equal True 112 112
+DEF ?PlayAttachedSample@CTCSoundPlayer@@QAEKAAVCASoundBank@@ABVCSoundPair@@ABVCSoundInit@@_N33@Z - -> strong/code
+DEF ?PlayAttachedSample@CTCSoundPlayer@@QAEKPAVCASoundBank@@PBVCSoundPair@@PAVCSoundInit@@_N33@Z strong/code -> -

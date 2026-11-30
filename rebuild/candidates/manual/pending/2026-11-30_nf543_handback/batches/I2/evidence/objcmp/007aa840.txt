@@ -1,0 +1,5 @@
+graded False ?FinishMove@CTCAssassinRush@@QAEXPAVCThingCreatureBase@@@Z -> ?FinishMove@CTCAssassinRush@@AAEXAAVCThingCreatureBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 49 49
+DEF ?FinishMove@CTCAssassinRush@@AAEXAAVCThingCreatureBase@@@Z - -> pickany/code
+DEF ?FinishMove@CTCAssassinRush@@QAEXPAVCThingCreatureBase@@@Z strong/code -> -
+DEF ?Use@CTCAssassinRushEmit@?A0x42676c1f@@SAXAAVCTCAssassinRush@@AAVCThingCreatureBase@@@Z - -> strong/code

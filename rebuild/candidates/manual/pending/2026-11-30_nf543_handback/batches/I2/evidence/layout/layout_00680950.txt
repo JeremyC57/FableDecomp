@@ -1,0 +1,20 @@
+== HEAD CSimVoice
+         0 | class CSimVoice
+         0 |   unsigned char[8] _00
+         8 |   class CArray<struct CVoiceEntry> Voices
+         8 |     struct CVoiceEntry * m_begin
+        12 |     struct CVoiceEntry * m_end
+        16 |     struct CVoiceEntry * m_capacity
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+
+== NEW
+         0 | class CSimVoice
+         0 |   unsigned char[8] _00
+         8 |   class CArray<struct CVoiceEntry> Voices
+         8 |     struct CVoiceEntry * m_begin
+        12 |     struct CVoiceEntry * m_end
+        16 |     struct CVoiceEntry * m_capacity
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+

@@ -1,0 +1,78 @@
+addr       parity           behav  name
+00445c30   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00445c30   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+00445c30   WARN SHARED_HEADER_AVAILABLE CGamePlayerInterface (engine/CGamePlayerInterface.h)
+00445c30   RELOCATION_MATCH PASS   GetControlMovementFromGameActionEvent
+004b4590   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+004b4590   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b4590   RELOCATION_MATCH PASS   CQuestManager
+00581e33   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00581e33   MATCH            PASS   GetQuickAccessItem
+00663ba0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00663ba0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00663ba0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00663ba0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00663ba0   RELOCATION_MATCH PASS   GetMovementSpeedFromCreatureMode
+006c8de0   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsDeedTypeEnabled (engine/CThingFilter_IsDeedTypeEnabled.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsPerceivingThingAndIsThingPerceived (engine/CThingFilter_IsPerceivingThingAndIsThingPerceived.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsAlliedWithFaction (engine/CThingFilter_IsAlliedWithFaction.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsEnemyOfFaction (engine/CThingFilter_IsEnemyOfFaction.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsEligibleWitness (engine/CThingFilter_IsEligibleWitness.h)
+006c8de0   RELOCATION_MATCH PASS   CThingFilter_IsEligibleWitness
+00705190   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+00705190   RELOCATION_MATCH PASS   GetInterpolatedPickupOffsetAndOrientationAt
+007b6750   WARN SHARED_HEADER_AVAILABLE CTCCrateStack (engine/CTCCrateStack.h)
+007b6750   RELOCATION_MATCH PASS   GetNextCrate
+00836da0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00836da0   WARN SHARED_HEADER_AVAILABLE CThingTrackNode (engine/CThingTrackNode.h)
+00836da0   MATCH            PASS   PeekTrackStartNode
+0083eaa0   WARN SHARED_HEADER_AVAILABLE LHHttp2 (engine/LHHttp2.h)
+0083eaa0   MATCH            PASS   GetDocument
+008640c0   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+008640c0   RELOCATION_MATCH PASS   PeekWitnessWillNotAttack
+008640f0   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+008640f0   RELOCATION_MATCH PASS   PeekWitnessWillOverrideFactionEnemy
+009fd3f0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+009fd3f0   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+009fd3f0   WARN SHARED_HEADER_AVAILABLE CGraphicInfoFrame (engine/CGraphicInfoFrame.h)
+009fd3f0   MATCH            PASS   GetBlankTexture
+00a42fc0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a42fc0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a42fc0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBankEntry (engine/CLipSyncDataBankEntry.h)
+00a42fc0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42fc0   RELOCATION_MATCH PASS   GetLipSyncData
+00a762f0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a762f0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a762f0   MATCH            PASS   SetUpMapStructure
+00f37390   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00f37390   WARN SHARED_HEADER_AVAILABLE CGPUScratchBufferTextureManager (engine/CGPUScratchBufferTextureManager.h)
+00f37390   WARN RELOC_NAME: ?CreateDepthBufferSurface@CSurfaceNative@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N@Z -> 009f32a0 labelled 'CSurface::InitialiseAsDepthBuffer'
+00f37390   RELOCATION_MATCH PASS   AllocateDepthBufferSurface
+
+WINS: 15
+  00445c30 RELOCATION_MATCH CGamePlayerInterface::?GetControlMovementFromGameActionEvent@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@AAVC2DVector@@@Z
+  004b4590 RELOCATION_MATCH CQuestManager::??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z
+  00581e33 MATCH CTCInventory::?GetQuickAccessItem@CTCInventory@@QBEJJ@Z
+  00663ba0 RELOCATION_MATCH CThingCreatureBase::?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@IBEMABVC3DVector@@W4EMovementType@@@Z
+  006c8de0 RELOCATION_MATCH CThingFilter_IsEligibleWitness::??0CThingFilter_IsEligibleWitness@@QAE@PBVCOpinionDeed@@AAVCThing@@_NPAVCThingAICreature@@PBVCFaction@@22@Z
+  00705190 RELOCATION_MATCH CTCCarryable::?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@ABEXABVC3DVector@@ABVCRightHandedSet@@AAV2@AAV3@_N@Z
+  007b6750 RELOCATION_MATCH CTCCrateStack::?GetNextCrate@CTCCrateStack@@QBEPAVCThing@@XZ
+  00836da0 MATCH CThingTrackNode::?PeekTrackStartNode@CThingTrackNode@@QBEPBV1@XZ
+  0083eaa0 MATCH LHNetworkLib::LHHttp2::?GetDocument@LHHttp2@LHNetworkLib@@QAE?AW4LH_HTTP_STATUS@2@PAD@Z
+  008640c0 RELOCATION_MATCH CTCOpinionSource::?PeekWitnessWillNotAttack@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z
+  008640f0 RELOCATION_MATCH CTCOpinionSource::?PeekWitnessWillOverrideFactionEnemy@CTCOpinionSource@@QBE_NPBVCThingAICreature@@@Z
+  009fd3f0 MATCH CGraphicInfoFrame::?GetBlankTexture@CGraphicInfoFrame@@QBEPBVCTexture@@XZ
+  00a42fc0 RELOCATION_MATCH CLipSyncDataBank::?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z
+  00a762f0 MATCH CNavQuadTree::?SetUpMapStructure@CNavQuadTree@@QAEXABVC2DVector@@MMJ@Z
+  00f37390 RELOCATION_MATCH CGPUScratchBufferTextureManager::?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@@Z
+# ---- includers of the landed files
+addr       parity           behav  name
+004bbba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  004bbba0 RELOCATION_MATCH CQuestManager::??_GCQuestManager@@UAEPAXI@Z

@@ -1,0 +1,15 @@
+00f37390	SAME	CGPUScratchBufferTextureManager	16	16	
+00445c30	SAME	CGamePlayerInterface	1980	1980	
+009fd3f0	SAME	CGraphicInfoFrame	16	16	
+00a42fc0	SAME	CLipSyncDataBank	368	368	
+00a762f0	DIFF	CNavQuadTree	28	28	
+004b4590	SAME	CQuestManager	180	180	
+00705190	SAME	CTCCarryable	8	8	
+007b6750	SAME	CTCCrateStack	32	32	
+00581e33	SAME	CTCInventory	352	352	
+008640c0	SAME	CTCOpinionSource	28	28	
+008640f0	SAME	CTCOpinionSource	28	28	
+00663ba0	SAME	CThingCreatureBase	100	100	
+006c8de0	SAME	CThingFilter_IsEligibleWitness	44	44	
+00836da0	SAME	CThingTrackNode	240	240	
+0083eaa0	SAME	LHNetworkLib::LHHttp2	2204	2204	

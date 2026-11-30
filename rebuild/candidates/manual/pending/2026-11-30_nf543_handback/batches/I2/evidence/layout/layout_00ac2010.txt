@@ -1,0 +1,20 @@
+== HEAD CIndexBuffer
+         0 | class CIndexBuffer
+         0 |   (CIndexBuffer vftable pointer)
+         4 |   IDirect3DIndexBuffer_Retail * m_pBuffer
+         8 |   unsigned long m_length
+        12 |   long m_count
+        16 |   long PAllocatedBuffer
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+
+== NEW
+         0 | class CIndexBuffer
+         0 |   (CIndexBuffer vftable pointer)
+         4 |   IDirect3DIndexBuffer_Retail * m_pBuffer
+         8 |   unsigned long m_length
+        12 |   long m_count
+        16 |   long PAllocatedBuffer
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]
+

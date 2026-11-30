@@ -1,0 +1,4 @@
+graded False ??0CQuestManager@@QAE@PAVCWorld@@PAVCScriptInfoManager@@PAVCGameScriptInterface@@@Z -> ??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z
+leaf_raw_equal True leaf_masked_equal True 477 477
+DEF ??0CQuestManager@@QAE@AAVCWorld@@AAVCScriptInfoManager@@AAVCGameScriptInterface@@@Z - -> strong/code
+DEF ??0CQuestManager@@QAE@PAVCWorld@@PAVCScriptInfoManager@@PAVCGameScriptInterface@@@Z strong/code -> -

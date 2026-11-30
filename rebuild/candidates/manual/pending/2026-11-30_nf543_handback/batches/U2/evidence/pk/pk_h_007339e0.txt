@@ -1,0 +1,3 @@
+# leaf ?UpdateCombatTimers@CTCCombat@@AAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR    NOADDR                    - -        static      52 leaf=n reach=n ?_M_increment@@YAPAUSAbilityNode@@PAU1@@Z

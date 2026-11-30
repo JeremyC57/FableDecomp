@@ -1,0 +1,3 @@
+# leaf ?PlayAttachedSample@CTCSoundPlayer@@QAEKAAVCASoundBank@@ABVCSoundPair@@ABVCSoundInit@@_N33@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ?Next@CRandomGenerator@@QAEKXZ
+NOADDR    NOADDR                    - -        pickany     49 leaf=n reach=n ?Random@CRandomGenerator@@QAEKK@Z

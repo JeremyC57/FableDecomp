@@ -1,0 +1,1 @@
+006619f0.obj GAINED ?SetLastActionHandedness@CThingCreatureBase@@QAEXW4ECombatAnimationHandedness@@@Z 006619f0:binding

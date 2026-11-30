@@ -1,0 +1,50 @@
+== HEAD CTCCombat
+         0 | class CTCCombat
+         0 |   void * __vftable
+         4 |   unsigned char[8] _pad04
+        12 |   long ComboChainPos
+        16 |   long ComboChainID
+        20 |   long ComboChainGracePeriodCountdown
+        24 |   long HandednessGracePeriodCountdown
+        28 |   long UnarmedCombatIdleCountdown
+        32 |   void * CombatManager
+        36 |   CThingCreatureBase * ParentCreature
+        40 |   unsigned char[40] _pad28
+        80 |   long BlockCounterTimer
+        84 |   unsigned char[12] _pad54
+        96 |   _Bool PerformingAction
+        97 |   _Bool PerformingStrikeAction
+        98 |   _Bool StartingToBlock
+        99 |   _Bool Blocking
+       100 |   long BlockHoldTimer
+       104 |   long BlockingNumFrames
+       108 |   long UnsheathingWeaponType
+       112 |   SAbilityNode * CombatAbilities
+           | [sizeof=116, align=4,
+           |  nvsize=116, nvalign=4]
+
+== NEW
+         0 | class CTCCombat
+         0 |   void * __vftable
+         4 |   unsigned char[8] _pad04
+        12 |   long ComboChainPos
+        16 |   long ComboChainID
+        20 |   long ComboChainGracePeriodCountdown
+        24 |   long HandednessGracePeriodCountdown
+        28 |   long UnarmedCombatIdleCountdown
+        32 |   void * CombatManager
+        36 |   CThingCreatureBase * ParentCreature
+        40 |   unsigned char[40] _pad28
+        80 |   long BlockCounterTimer
+        84 |   unsigned char[12] _pad54
+        96 |   _Bool PerformingAction
+        97 |   _Bool PerformingStrikeAction
+        98 |   _Bool StartingToBlock
+        99 |   _Bool Blocking
+       100 |   long BlockHoldTimer
+       104 |   long BlockingNumFrames
+       108 |   long UnsheathingWeaponType
+       112 |   SAbilityNode * CombatAbilities
+           | [sizeof=116, align=4,
+           |  nvsize=116, nvalign=4]
+

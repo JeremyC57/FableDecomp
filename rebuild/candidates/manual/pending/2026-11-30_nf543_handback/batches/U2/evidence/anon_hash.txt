@@ -1,0 +1,7 @@
+# NF543 U2: cl 13.10.3077 ?A0x hash of 0x007339E0 (DEFAULT_UNARMED_COMBAT_IDLE_COUNT), same path work/hash/p/007339e0.cpp, two contents
+HEAD content: ?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0x5e7d9c0b@@3JB
+new content:  ?DEFAULT_UNARMED_COMBAT_IDLE_COUNT@?A0x5e7d9c0b@@3JB
+(HEAD object at the repo path: ?A0x412ca757 via job_obj, tabled ?A0x190cdd7f from the landing build path; the hash follows the path, not the content: NF537-1 design item)
+Gate-side names (each compile dir its own hash, HEAD source included): grade_src HEAD (rv h_U2) ?A0xb45ef55c, grade_src new (rv g_U2) ?A0x7dfaa0a8,
+calleegate's new vland wd ?A0x57e95422 (CALLEE.tsv FAIL), the tabled line ?A0x190cdd7f (landing build path). Every compile of the HEAD source outside
+the repo path differs from the table too, so the FAIL and the table_rederive non-reproduction of this line are path artefacts on both sides.
