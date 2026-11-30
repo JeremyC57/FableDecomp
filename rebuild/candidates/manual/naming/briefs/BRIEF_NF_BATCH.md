@@ -1092,3 +1092,12 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Lanes:** the drawer `??1` respells (2DText, QuickAccessIcons, AbilityButtons, MiniMap) and F514-5's two FableWin names go to the
     header lane (HP22). For F514-5, the address-to-name mapping needs two sources (neighbour order and the caller's call order), or
     the names are registered descriptive.
+- **HP21 (2026-11-30; coordinator via the advisor):**
+  - **HP21-1:** a header unit may add rows that its new header would flip strict PASS -> HEADER_POLICY, when their objects are byte- and
+    symbol-identical to HEAD (RHP13-2; the coordinator runs objeq). (0x004378F0 / 0x00437900.)
+  - **HP21-2:** a table `replace` that leaves a proven pair with two witness lines is fine; keep what was gated.
+  - **HP21-3:** an enum that appears in no mangled name and no source with a scope is forward-declared at global scope. Correct it when
+    evidence gives a scope.
+  - **HP21-4:** a callee respelled to a compiler-derived std spelling at the same reloc target needs no descriptive line.
+  - **After a new drawer header lands,** count the landed rows that `shared_header_redefinitions` flags for it, on the landed tree. Any
+    flip beyond the unit's own DEBT line is a hold.

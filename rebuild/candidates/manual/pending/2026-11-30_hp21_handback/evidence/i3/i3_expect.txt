@@ -1,0 +1,5 @@
+HP21 item 3 tracker dry run, expected before the run (2026-11-30): 0x00442D30 standin -> agree_pdb (self ??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z,
+FableWin one-PDB; catalog relabel). 0x00441C20 (agree_pdb) gains the 0x00442D30 binder only. 0x0043F230 (split_unknown, 4 spellings): the one-argument
+CIntelligentPointer<const CThing> clear spelling (its only binder 0x00441C20) is replaced by the two-argument STLport one: still 4 spellings, still
+split_unknown, no NEW_SPLIT (the count does not grow). 0x0064A2DB / 0x0064639C: no move (pairs same; 0x004378F0 / 0x00437900 objects identical).
+No side move (?VecDel@T@@QAEPAXI@Z shared by ~186 open addresses). 0 NEW_SPLIT. agree_pdb +1.

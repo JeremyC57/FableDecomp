@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00442d30	NPlayerGui::CDrawPerceivers::`scalar deleting destructor'	NPlayerGui::CDrawPerceivers	unit hp21_perceivers_dtor: the auto-re-candidates name was _global::ScalarDeletingDtor_00442d30 and the catalog Module _global (the 0x00442980 form); the source file keeps its name (RHP6-7)

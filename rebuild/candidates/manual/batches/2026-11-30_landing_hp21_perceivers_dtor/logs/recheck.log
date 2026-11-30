@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004378f0   RELOCATION_MATCH PASS   AddPerceivingThing
+00437900   RELOCATION_MATCH PASS   RemovePerceivingThing
+00441c20   RELOCATION_MATCH PASS   ~CDrawPerceivers
+00442d30   RELOCATION_MATCH PASS   ScalarDeletingDtor_00442d30
+
+WINS: 4
+  004378f0 RELOCATION_MATCH CPlayerGui::?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z
+  00437900 RELOCATION_MATCH CPlayerGui::?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z
+  00441c20 RELOCATION_MATCH NPlayerGui::CDrawPerceivers::??1CDrawPerceivers@NPlayerGui@@QAE@XZ
+  00442d30 RELOCATION_MATCH _global::??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z

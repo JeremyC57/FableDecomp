@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00441800	ACCEPT	??1CDrawHealth@NPlayerGui@@QAE@XZ	??1CDrawHealth@NPlayerGui@@QAE@XZ	CDrawHealth destructor pair on the shared headers; Reset<CDrawHealth> sees the class complete
+00442960	ACCEPT	?VecDel@T@@QAEPAXI@Z	??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z	CDrawHealth destructor pair on the shared headers; Reset<CDrawHealth> sees the class complete
+00444050	ACCEPT	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z	CDrawHealth destructor pair on the shared headers; Reset<CDrawHealth> sees the class complete

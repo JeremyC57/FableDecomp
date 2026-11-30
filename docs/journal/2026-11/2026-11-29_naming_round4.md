@@ -739,3 +739,14 @@ opt-ins; agree_pdb 31,903 -> 31,906.
   a HOLDS line.
 - **IDENTITY_ADDTORENDERLIST.tsv:** the route for 0x008E5FB0 / 0x008E5F00 is FableWin names behind a new CTCPhysicsStandard.h opt-in.
   It goes to HP22, which needs two sources for which address gets which name.
+
+**HP21 landed** (2026-11-30; `batches/2026-11-30_landing_hp21_*`, rulings HP21-1..4): 8 rows in 3 units, plus two headers; agree_pdb
+31,939 -> 31,942.
+- **0x00724010:** now binds `GetAirResistance` through a new CTCPhysicsBase.h opt-in, so 0x006AFDE0 closes (F513-1).
+- **The CDrawHealth pair:** `??_GCDrawHealth` lands, and 0x00444050's DeleteData copy is EQ.
+- **The CDrawPerceivers pair:** on a new header built from Ego_r. 0x004378F0 / 0x00437900 joined the unit, identical objects.
+- **Coordinator checks:** a strict count after landing found exactly HP21's 8 debt rows and 0 flips. Re-witness 8 / 8, 0 missing
+  pairs, control 9 / 9.
+- **Held:** the Health ctor opt-in waits for 0x0043B570. The ClearEffects duplicate (0x00647AB4 / 0x00644644) has a HOLDS line.
+- **Next agents:** HP22 gets 2DText, QuickAccessIcons and F514-5. AbilityButtons, GuildSeal and MiniMap go to HP23. NF516 gets HP21's
+  NAME_FIXES (0x00443500, 0x00443820, 0x00444670).

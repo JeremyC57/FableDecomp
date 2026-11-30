@@ -1,0 +1,3 @@
+HP21 all three units together, expected before the run: exactly the three items' moves: 0x006AFDE0 split_fixable -> agree_pdb; 0x00442960 standin ->
+agree_pdb; 0x00442D30 standin -> agree_pdb; binder-only changes at 0x00441800 / 0x00441C20; 0x0043F230 one spelling replaced (4 -> 4); 0 NEW_SPLIT;
+agree_pdb +3.

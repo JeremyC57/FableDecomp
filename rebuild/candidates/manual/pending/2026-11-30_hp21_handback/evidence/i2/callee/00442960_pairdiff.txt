@@ -1,0 +1,4 @@
+0a1
+> ??1CDrawHealth@NPlayerGui@@QAE@XZ	00441800
+2d2
+< ?Dtor_00441800@T@@QAEXXZ	00441800

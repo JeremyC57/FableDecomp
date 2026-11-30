@@ -1,22 +1,32 @@
-// NPlayerGui::CDrawHealth::~CDrawHealth() -- Destroy effect references and owned primitive handles.
+// NPlayerGui::CDrawHealth::~CDrawHealth() -- implicit destructor: destroy the Effects emitter-pointer vector, then CDrawBase's primitive-handle vector (virtual element destructors, then free the storage)
 // Leaf: ??1CDrawHealth@NPlayerGui@@QAE@XZ
-// Identity: proven. Own scalar-dtor00442960 and counted deleter00443500 -> Reset00444050 -> CPlayerGui constructor0043bdc2, matching CDrawHealth ctor0064e1e4 and own typed vectors28/40. PDB original nonvirtual compiler-generated destructor; own class intentionally declares no destructor, so no invented vptr store. Genuine STLport vector/base/proxy, original polymorphic CEnginePrimitiveHandle:CBaseClass and CIntelligentPointer:CBaseIntelligentPointer element types. Original named fields all retained; unused constructors/APIs omitted.
-// Layout: base Draw40, Health108, Stat72 in retail; two element types8 each. No matching target engine header exists.
-#include "fable_compiler.h"
-#include <stdlib.h>
-#ifndef _MSC_VER
-#define __forceinline inline
-#endif
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CIVCountedPointeeBase;class CEnginePersistentPrimitiveBase;
-template<class T>class CIVCountedPointer{public:CIVCountedPointeeBase* Object;CIVCountedPointer():Object(0){}~CIVCountedPointer();};class CEnginePrimitiveHandle:public CBaseClass{public:CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;virtual ~CEnginePrimitiveHandle();};
-struct CBaseObjectPointer;class CBaseIntelligentPointer{public:virtual ~CBaseIntelligentPointer();CBaseObjectPointer* PData;};template<class T>class CIntelligentPointer:public CBaseIntelligentPointer{};namespace NParticleEngine{class CParticleEmitter;}
-namespace std{template<class T>class allocator{};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;_STLP_alloc_proxy(const A& a,V p):A(a),_M_data(p){}};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;_Vector_base(const A& a):_M_start(0),_M_finish(0),_M_end_of_storage(a,0){}FABLE_FORCEINLINE ~_Vector_base(){if(_M_start)free(_M_start);}};template<class T>FABLE_FORCEINLINE void _Destroy(T* first,T* last){for(;first!=last;++first)first->~T();}template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector(const A& a=A()):_Vector_base<T,A>(a){}FABLE_FORCEINLINE ~vector(){_Destroy(this->_M_start,this->_M_finish);}};}
-class CPlayerGui;class CPlayerManager;class CWorld;class CMainGameComponent;class CGraphicDataBank;class CPlayerGuiDef;
-class CRGBColour{public:unsigned char R,G,B,A;};class CFadeInFadeOutBase{public:bool Active;float FadeInTime,FadeOutTime;bool Closing,Opening;float OpenTimer,CloseTimer;CRGBColour ToColour;};enum EPlayerGuiMode{EPlayerGuiMode_DescriptiveFixture};
-namespace NPlayerGui{
-class CDrawBase{public:virtual void ClearPrimitivesIfNecessary();virtual void ClearPrimitives();CPlayerGui* PlayerGui;CPlayerManager* PlayerManager;CWorld* World;CMainGameComponent* Component;CGraphicDataBank* Bank;bool Drawing;std::vector<CEnginePrimitiveHandle> PrimitiveHandles;};
-class CDrawHealth:public CDrawBase{public:std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> > Effects;float PreviousHealth;CFadeInFadeOutBase HealthIncreaseFade;float HealthReduction,HealthReductionAlpha,HealthFlashTimer,LowHealthPulseScale,LowHealthPulseDirection;long PreviousEffect;};
-class CStatBase{public:virtual void UnprovenStatSlot0()=0;virtual void UnprovenStatSlot1()=0;virtual void UnprovenStatSlot2()=0;CPlayerGuiDef* GuiDef;bool ValueInitialised;float CurrentValue,OldValue,LastOldValue,RecentMaxValue,OldRecentMaxValue;unsigned long FrameCurrentValueLastMoved,FrameFullyOpenedOn;EPlayerGuiMode GuiMode;float FadeInTimer;std::vector<CEnginePrimitiveHandle> PrimitiveHandles;std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> > Effects;};
-}
-void DestroyCandidate(NPlayerGui::CDrawHealth* p){p->CDrawHealth::~CDrawHealth();}
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00441800, length 99 bytes, plain `ret` (thiscall).
+// Callees: free @ 0x00BFEA14 (STLport allocator deallocate); the element destructors run through vtable slot 0 (`push 0 ;
+//   call [vptr]`, the virtual ~CIntelligentPointer / ~CEnginePrimitiveHandle).
+// Identity: its callers are the `scalar deleting destructor' 0x00442960 and the CCountedPointer<NPlayerGui::CDrawHealth> deleter
+//   0x00443500, whose Reset (0x00444050) the CPlayerGui constructor uses for the member it fills with `new (0x6c) CDrawHealth`
+//   (ctor 0x0064E1E4) -- the PDB's PDrawHealth. Ego_r.pdb has no ??1 names; FableWin.pdb ??1CDrawHealth@NPlayerGui@@QAE@XZ (0x01A8C940).
+// Layout (engine/NPlayerGui_CDrawHealth.h, Ego_r members, sizeof 0x6c asserted): CDrawBase::PrimitiveHandles +0x1C
+//   (vector<CEnginePrimitiveHandle>), Effects +0x28 (vector<CIntelligentPointer<CParticleEmitter> >, 8-byte polymorphic elements), then
+//   PreviousHealth, HealthIncreaseFade (CFadeInFadeOutBase, trivial destructor) and five floats / one long (trivial).
+// Shape: neither class declares a destructor (a user-declared one would store the vtable); the implicit ~CDrawHealth destroys the
+//   emitter vector, then expands the implicit ~CDrawBase (each handle's virtual destructor, then the handle vector's block), and is
+//   emitted out of line because it is large: CCountedPointer<CDrawHealth>::DeleteData (retail 0x00443500, 23 bytes) calls it.
+// HP21 (2026-11-30, hp20_stamina_dtor's form): the row-local STLport / CBaseClass / CEnginePrimitiveHandle / CIntelligentPointer /
+//   CFadeInFadeOutBase / CDrawBase / CDrawHealth models (and an unrelated CStatBase model) and the scaffolding DestroyCandidate are
+//   replaced by the shared headers: engine/NPlayerGui_CDrawBase.h with the landed opt-ins FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES and
+//   _IMPLICIT_DTOR (as 0x00441870), engine/NPlayerGui_CDrawHealth.h (FABLE_RETAIL_NPLAYERGUI_CDRAWHEALTH_PASS28), engine/CCountedPointer.h.
+//   CCountedPointer<CDrawHealth>::DeleteData alone is instantiated to make the TU emit the destructor (not graded; a whole-class
+//   `template class` line would add CCountedPointer<CDrawHealth> members no landed row needs, R499-3b).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWHEALTH_PASS28
+#include "engine/NPlayerGui_CDrawBase.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/NPlayerGui_CDrawHealth.h"
+#include "engine/CCountedPointer.h"
+
+template void FABLE_FASTCALL CCountedPointer<NPlayerGui::CDrawHealth>::DeleteData(void*);   // 0x00443500

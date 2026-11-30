@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?GetAirResistance@CTCPhysicsStandard@@QAEMXZ -> ?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	00724010	HP21 item 1 (F513-1 route): the new object binds the PDB spelling at the same target (callee pair diff); the pair also has line 25142 (witness 0x008E5670), as 135 other pairs have two lines; a delete of this line is the equivalent alternative

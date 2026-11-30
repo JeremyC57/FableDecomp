@@ -1,0 +1,4 @@
+3c3
+< ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ	006afde0
+---
+> ?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0

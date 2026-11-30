@@ -13174,7 +13174,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	00438aa0
 ?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	009bece0	00438aa0
 ?_M_insert_overflow@C2DVectorVector@@QAEXPAVC2DVector@@ABV2@ABU__true_type@@I_N@Z	004416e0	0043a4d0
-?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAEXXZ	0043f230	00441c20
+?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	0043f230	00441c20
 ??1?$deque@U?$pair@VCCharString@@J@std@@@std@@QAE@XZ	004432b0	00444ed0
 ?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z	00a0d3c0	00446a30
 ?DestroyRange@@YIXPAV?$CCountedPointer@VCInputTypeBase@@@@0ABUSNonscalarPtrIteratorTag@@@Z	00448860	00446be0
@@ -35042,7 +35042,7 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAEJJUCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ2@Z	00980bd0	009352c0
 ?Fired@CAIStateGroup_ScriptingBase@@QAEXXZ	009350c0	009352c0
 ?StartScreenFadeOut@CDisplayEngine@@QAEXMMVCRGBColour@@M@Z	00434c00	006cf920
-?GetAirResistance@CTCPhysicsStandard@@QAEMXZ	006afde0	00724010
+?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	00724010
 ?HasPhysicsMesh@C3DMeshInfo@@QBE_NXZ	00a23c40	00724010
 ?g_OnGroundTolerance@@3MB	0125a15c	00724010
 ?g_HeadTurnAcceleration@@3USLookAnglePair@@A	01382690	00752190
@@ -38775,3 +38775,5 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?ToggleCharge@CDrawQuickAccessIcons@NPlayerGui@@QAEXJ_N@Z	0064d92a	00437a10
 ?IsShowingScreenshotMessage@CDrawNPCName@NPlayerGui@@QAE_NXZ	00657240	00437a00
 ??1CDrawStamina@NPlayerGui@@QAE@XZ	00441870	00442980
+??1CDrawHealth@NPlayerGui@@QAE@XZ	00441800	00442960
+??1CDrawPerceivers@NPlayerGui@@QAE@XZ	00441c20	00442d30

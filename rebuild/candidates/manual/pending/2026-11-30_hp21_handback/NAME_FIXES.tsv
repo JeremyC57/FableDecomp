@@ -1,0 +1,4 @@
+address	correct_symbol	evidence	wrong_spellings_seen
+00443500	?DeleteData@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@SIXPAX@Z	Reset 0x00444050 stores it (its table line); pk EQ 23 v 23 there on the hp21_health_dtor objects and 0x0043B570; Ego_r 1558 + FableWin 14110 name; it calls 0x00441800 = ??1CDrawHealth	@OnDie@4 (struct T Cleanup)
+00443820	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	Reset 0x00444670 stores it; pk EQ 23 v 23 there on the hp21_perceivers_dtor objects and the 0x0043B570 scratch / HEAD; Ego_r 1551 + FableWin 14125 name; it calls 0x00441C20 = ??1CDrawPerceivers	@OnDie@4; ?Destroy_00443820@@YIXPAX@Z (0x00444670 binder)
+00444670	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	its catalog / pdb_spelling (Ego_r 1565, FableWin 14048); 0x0043B570 HEAD binds it (pk EQ 103)	?Reset@CCountedPointer_00443820@@QAEXPAX@Z (self stand-in)

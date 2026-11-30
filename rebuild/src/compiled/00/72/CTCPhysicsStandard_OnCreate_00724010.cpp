@@ -26,10 +26,14 @@
 //   calls use the base list's names (slot 36 EnablePhysics, 43 SetInteractionFlags, 52 IsImmoveable); slots 97 / 98 are the two
 //   virtuals CTCPhysicsStandard introduces (Ego_r.pdb protected UpdateOnSurface / const GetPossibleCollidedWithArea). Position (+0x0c)
 //   and the physics def (+0x38) are the view's flat Position_X / PhysicsDef_Object words, read in place.
+// HP21 (2026-11-30, F513-1 / R513-2): GetAirResistance 0x006AFDE0 is the header's CTCPhysicsBase member (Ego_r.pdb / FableWin.pdb
+//   ?GetAirResistance@CTCPhysicsBase@@QBEMXZ, public const) from the new FABLE_RETAIL_CTCPHYSICSBASE_GETAIRRESISTANCE opt-in; the local
+//   CTCPhysicsStandard declaration (a stand-in spelling) is gone.
 #define FABLE_RETAIL_CTCBASE                    // HP14 (F506-2): the polymorphic CTCBase the slot list below derives from
 #define FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS    // HP14 (F506-2): CTCPhysicsBase's retail slot list (vftable 0x0125D2C4, 97 slots)
 #define FABLE_RETAIL_CTCPHYSICSBASE_GETMASS
 #define FABLE_RETAIL_CTCPHYSICSBASE_HP16_DECLS  // HP16: GetWorldMap / CreatePPhysicsMeshInfo on this view
+#define FABLE_RETAIL_CTCPHYSICSBASE_GETAIRRESISTANCE  // HP21: GetAirResistance on this view
 #include "fable_compiler.h"
 #include <math.h>
 #include "engine/CEngineGraphic.h"
@@ -127,7 +131,6 @@ public:
     unsigned char   NavigationLayers : 1;
     unsigned char   PushableByHero : 1;
 
-    float GetAirResistance();                       // 0x006AFDE0
 protected:
     void GetPossibleInteractedWithList(const C2DBoxI& area, std::vector<CThing*>& things, float range) const;   // 0x008E57D0 (Ego_r.pdb 0x0090DA20, IBE)
 public:

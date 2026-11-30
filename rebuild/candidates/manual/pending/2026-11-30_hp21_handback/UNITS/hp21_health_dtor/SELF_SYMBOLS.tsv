@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00441800	??1CDrawHealth@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawHealth@NPlayerGui@@QAE@XZ
+00442960	??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z
+00444050	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z

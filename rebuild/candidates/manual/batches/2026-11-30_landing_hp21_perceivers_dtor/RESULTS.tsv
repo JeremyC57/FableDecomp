@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00441c20	ACCEPT	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	CDrawPerceivers destructor pair on the new header; the two CPlayerGui forwarders take the class from it (r449d)
+00442d30	ACCEPT	?VecDel@T@@QAEPAXI@Z	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z	CDrawPerceivers destructor pair on the new header; the two CPlayerGui forwarders take the class from it (r449d)
+004378f0	ACCEPT	?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	CDrawPerceivers destructor pair on the new header; the two CPlayerGui forwarders take the class from it (r449d)
+00437900	ACCEPT	?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	CDrawPerceivers destructor pair on the new header; the two CPlayerGui forwarders take the class from it (r449d)

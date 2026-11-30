@@ -1,0 +1,2 @@
+00441800   RELOCATION_MATCH PASS   ~CDrawHealth
+  00441800 RELOCATION_MATCH NPlayerGui::CDrawHealth::??1CDrawHealth@NPlayerGui@@QAE@XZ

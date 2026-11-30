@@ -1,0 +1,4 @@
+HP21 item 2 tracker dry run, expected before the run (2026-11-30): 0x00442960 standin -> agree_pdb (self ??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z,
+FableWin one-PDB; catalog relabel). 0x00441800 (agree_pdb) gains a binder only (0x00442960's ??1CDrawHealth pair), no move. 0x00444050 no move
+(pairs same). 0x00443500 split_fixable no move (its binders and stand-in self unchanged). No side move (?VecDel@T@@QAEPAXI@Z is shared by ~186
+open addresses). 0 NEW_SPLIT. agree_pdb +1.

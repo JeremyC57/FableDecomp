@@ -1,0 +1,9 @@
+# HP21 locks (all released at hand-back, 2026-11-30)
+00724010 item1 -- released
+00441800 item2 -- released
+00442960 item2 -- released
+00444050 item2 -- released
+00441c20 item3 -- released
+00442d30 item3 -- released
+004378f0 item3 (r449d flip port) -- released
+00437900 item3 (r449d flip port) -- released

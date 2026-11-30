@@ -1,0 +1,4 @@
+graded True ?OnCreate@CTCPhysicsStandard@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 556 556
+UND ?GetAirResistance@CTCPhysicsBase@@QBEMXZ - new
+UND ?GetAirResistance@CTCPhysicsStandard@@QAEMXZ head -

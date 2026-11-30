@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+00441c20	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawPerceivers@NPlayerGui@@QAE@XZ
+00442d30	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z
+004378f0	?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z
+00437900	?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z

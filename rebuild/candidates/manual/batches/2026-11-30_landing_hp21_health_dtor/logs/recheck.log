@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00441800   RELOCATION_MATCH PASS   ~CDrawHealth
+00442960   RELOCATION_MATCH PASS   ScalarDeletingDtor_00442960
+00444050   RELOCATION_MATCH PASS   Reset
+
+WINS: 3
+  00441800 RELOCATION_MATCH NPlayerGui::CDrawHealth::??1CDrawHealth@NPlayerGui@@QAE@XZ
+  00442960 RELOCATION_MATCH _global::??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z
+  00444050 RELOCATION_MATCH CCountedPointer<NPlayerGui::CDrawHealth>::?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z

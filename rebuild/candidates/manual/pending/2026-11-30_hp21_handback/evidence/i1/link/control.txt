@@ -1,0 +1,5 @@
+## set 0: 4 objects, duplicates 0 
+## set 1: 5 objects, duplicates 1 
+  DUP ?GetAirResistance@CTCPhysicsBase@@QBEMXZ 006afde0_copy.obj 006afde0.obj;
+## added by set 1: 1
+  NEWDUP ?GetAirResistance@CTCPhysicsBase@@QBEMXZ 006afde0_copy.obj 006afde0.obj;

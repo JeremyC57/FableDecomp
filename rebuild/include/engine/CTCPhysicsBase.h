@@ -326,6 +326,12 @@ public:
 public:
     float GetMass() const;                                             // 0x006AFE00
 #endif // FABLE_RETAIL_CTCPHYSICSBASE_GETMASS
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_GETAIRRESISTANCE
+// HP21 opt-in (2026-11-30, row 0x00724010 CTCPhysicsStandard::OnCreate; F513-1, RHP15-6: a new opt-in): Ego_r.pdb / FableWin.pdb
+// ?GetAirResistance@CTCPhysicsBase@@QBEMXZ (public const, out of line in retail at 0x006AFDE0). Declaration only: no layout change.
+public:
+    float GetAirResistance() const;                                    // 0x006AFDE0
+#endif // FABLE_RETAIL_CTCPHYSICSBASE_GETAIRRESISTANCE
 #ifdef FABLE_RETAIL_CTCPHYSICSBASE_GETTURNSPEEDANGLEXY
 // NF66 opt-in (row 0x006666A0 CThingCreatureBase::WorldUpdate): Ego_r.pdb / FableWin.pdb ?GetTurnSpeedAngleXY@CTCPhysicsBase@@QBEMXZ
 // (public const, out of line at 0x006AFF40, landed under that leaf). Declaration only: no layout change.
@@ -627,6 +633,11 @@ public:
     // agentNF19: the same declaration as the retail branch's opt-in (Ego_r.pdb ?GetMass@CTCPhysicsBase@@QBEMXZ, 0x006AFE00),
     // for rows on this layout view (0x007232E0 CTCPhysicsLight::OnCreate). Declaration only: no layout change.
     float GetMass() const;                                   // 0x006AFE00
+#endif
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_GETAIRRESISTANCE
+    // HP21 opt-in (2026-11-30, row 0x00724010 CTCPhysicsStandard::OnCreate): the same declaration as the retail branch's opt-in
+    // (Ego_r.pdb / FableWin.pdb ?GetAirResistance@CTCPhysicsBase@@QBEMXZ, 0x006AFDE0), for rows on this layout view. Declaration only: no layout change.
+    float GetAirResistance() const;                          // 0x006AFDE0
 #endif
 #ifdef FABLE_RETAIL_CTCPHYSICSBASE_DUMMYRHSET
     // agentNF19: the retail branch's static (FableWin.pdb `dynamic initializer for 'CTCPhysicsBase::DummyRHSet'`; access as

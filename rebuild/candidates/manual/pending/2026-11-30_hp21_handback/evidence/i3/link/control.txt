@@ -1,0 +1,13 @@
+## set 0: 27 objects, duplicates 4 
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0064a1ae.obj 00439070.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 00439070.obj 0043b570.obj;
+  DUP ?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z 00744a70.obj 00744db0.obj;
+  DUP ?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z 00744a00.obj 00744db0.obj;
+## set 1: 28 objects, duplicates 5 
+  DUP ??1CDrawPerceivers@NPlayerGui@@QAE@XZ perc_plant.obj 0043b570.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0064a1ae.obj 00439070.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 00439070.obj 0043b570.obj;
+  DUP ?SetThingExtendedLineOfSight@CTCPerceiveThing@@QAEX_N@Z 00744a70.obj 00744db0.obj;
+  DUP ?SetThingLineOfSight@CTCPerceiveThing@@QAEX_N@Z 00744a00.obj 00744db0.obj;
+## added by set 1: 1
+  NEWDUP ??1CDrawPerceivers@NPlayerGui@@QAE@XZ perc_plant.obj 0043b570.obj;

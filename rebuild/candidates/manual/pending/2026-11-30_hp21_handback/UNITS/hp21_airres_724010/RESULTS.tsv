@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00724010	ACCEPT	?OnCreate@CTCPhysicsStandard@@UAEXXZ	?OnCreate@CTCPhysicsStandard@@UAEXXZ	GetAirResistance respelled to the PDB CTCPhysicsBase member through the new add-only opt-in

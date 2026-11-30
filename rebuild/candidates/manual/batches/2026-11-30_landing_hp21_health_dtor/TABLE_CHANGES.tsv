@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??1CDrawHealth@NPlayerGui@@QAE@XZ	00441800	00442960	HP21 item 2: the new 0x00442960 object binds it (callee pair, was ?Dtor_00441800@T@@QAEXXZ, no table line); no line held the pair

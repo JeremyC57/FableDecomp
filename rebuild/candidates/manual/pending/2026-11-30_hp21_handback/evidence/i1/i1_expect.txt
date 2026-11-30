@@ -1,0 +1,3 @@
+HP21 item 1 tracker dry run, expected before the run (2026-11-30): 0x006AFDE0 split_fixable (T1, 2 spellings: QBE self/0x008E5670 || the
+CTCPhysicsStandard stand-in at 0x00724010) -> agree_pdb (one spelling, the two-set PDB name). 0x00724010 no move (its self unchanged).
+No other address moves (the one relocation pair respelled targets 0x006AFDE0). 0 NEW_SPLIT. agree_pdb +1.

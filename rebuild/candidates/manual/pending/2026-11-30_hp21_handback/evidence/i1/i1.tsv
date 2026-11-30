@@ -1,0 +1,2 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	006afde0	split_fixable	agree_pdb	2	1	unit:00724010	?GetAirResistance@CTCPhysicsBase@@QBEMXZ (008e5670,self)

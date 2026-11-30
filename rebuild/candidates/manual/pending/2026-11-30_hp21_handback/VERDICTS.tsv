@@ -1,0 +1,9 @@
+address	unit	verdict	old_self	new_self	note
+00724010	hp21_airres_724010	LANDED_READY	?OnCreate@CTCPhysicsStandard@@UAEXXZ	?OnCreate@CTCPhysicsStandard@@UAEXXZ	callee respell GetAirResistance -> ?GetAirResistance@CTCPhysicsBase@@QBEMXZ via the new add-only opt-in FABLE_RETAIL_CTCPHYSICSBASE_GETAIRRESISTANCE (HEADERS/); leaf raw-equal; strict HEADER_POLICY both (same 9 lines); 0x006AFDE0 split_fixable -> agree_pdb
+00441800	hp21_health_dtor	LANDED_READY	??1CDrawHealth@NPlayerGui@@QAE@XZ	??1CDrawHealth@NPlayerGui@@QAE@XZ	header port (CDrawBase IMPLICIT_DTOR + HANDLES, NPlayerGui_CDrawHealth.h PASS28); leaf raw-equal 99; strict HEADER_POLICY -> RELOCATION_MATCH
+00442960	hp21_health_dtor	LANDED_READY	?VecDel@T@@QAEPAXI@Z	??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z	FableWin one-PDB self; standin -> agree_pdb; catalog relabel
+00444050	hp21_health_dtor	LANDED_READY	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z	(same)	CDrawHealth complete: the leaf-referenced DeleteData copy NEQ 8 v 23 -> EQ 23; leaf raw-equal 103; no tracker move
+00441c20	hp21_perceivers_dtor	LANDED_READY	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	header port (CDrawBase IMPLICIT_DTOR + HANDLES, the new NPlayerGui_CDrawPerceivers.h, list clear out of line); leaf raw-equal 75; strict HEADER_POLICY -> RELOCATION_MATCH; clear callee respelled to the two-argument STLport _List_base (0x0043F230)
+00442d30	hp21_perceivers_dtor	LANDED_READY	?VecDel@T@@QAEPAXI@Z	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z	FableWin one-PDB self; standin -> agree_pdb; catalog relabel
+004378f0	hp21_perceivers_dtor	LANDED_READY	?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	(same)	r449d: local one-member CDrawPerceivers -> the new header; object identical to HEAD; strict PASS both (would flip to HEADER_POLICY unported)
+00437900	hp21_perceivers_dtor	LANDED_READY	?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	(same)	r449d: as 0x004378F0

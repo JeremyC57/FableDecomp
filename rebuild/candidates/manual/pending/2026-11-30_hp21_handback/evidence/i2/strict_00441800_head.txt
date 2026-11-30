@@ -1,0 +1,9 @@
+00441800   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00441800   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00441800   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00441800   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00441800   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00441800   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+00441800   WARN SHARED_HEADER_AVAILABLE CDrawHealth (engine/NPlayerGui_CDrawHealth.h)
+00441800   WARN SHARED_HEADER_AVAILABLE CStatBase (engine/NPlayerGui_CStatBase.h)
+00441800   HEADER_POLICY    -      ~CDrawHealth

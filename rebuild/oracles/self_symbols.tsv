@@ -649,7 +649,7 @@ address	symbol	status	leaf_given
 00441670	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 004416e0	?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@
 00441870	??1CDrawStamina@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawStamina@NPlayerGui@@QAE@XZ
-00441c20	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawPerceivers
+00441c20	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawPerceivers@NPlayerGui@@QAE@XZ
 00441cb0	??1CPrimitiveHandleSet_00441cb0@@QAE@XZ	RELOCATION_MATCH	??1CPrimitiveHandleSet_00441cb0
 00441ee0	??1CPrimitiveHandleSet_00441ee0@@QAE@XZ	RELOCATION_MATCH	??1CPrimitiveHandleSet_00441ee0
 004420d0	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawMeleeActionButtonEffects
@@ -28647,3 +28647,9 @@ address	symbol	status	leaf_given
 00441b90	??1CDrawStatUpdates@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawStatUpdates@NPlayerGui@@QAE@XZ
 00442980	??_GCDrawStamina@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawStamina@NPlayerGui@@QAEPAXI@Z
 00442190	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ
+00441800	??1CDrawHealth@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawHealth@NPlayerGui@@QAE@XZ
+00442960	??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawHealth@NPlayerGui@@QAEPAXI@Z
+00444050	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QAEXPAVCDrawHealth@NPlayerGui@@@Z
+004378f0	?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	?AddPerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z
+00437900	?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	?RemovePerceivingThing@CPlayerGui@@QAEXAAVCThing@@@Z
+00442d30	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z

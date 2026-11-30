@@ -1,0 +1,13 @@
+## set 0: 32 objects, duplicates 4 
+  DUP ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ 00647ab4.obj 00644644.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z 00444d90.obj 00444dd0.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 00439070.obj 0043b570.obj;
+## set 1: 33 objects, duplicates 5 
+  DUP ??1CDrawHealth@NPlayerGui@@QAE@XZ health_plant.obj 0043b570.obj;
+  DUP ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ 00647ab4.obj 00644644.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z 00444d90.obj 00444dd0.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 00439070.obj 0043b570.obj;
+## added by set 1: 1
+  NEWDUP ??1CDrawHealth@NPlayerGui@@QAE@XZ health_plant.obj 0043b570.obj;

@@ -1,0 +1,4 @@
+0a1
+> ??1CDrawPerceivers@NPlayerGui@@QAE@XZ	00441c20
+2d2
+< ?Dtor_00441c20@T@@QAEXXZ	00441c20

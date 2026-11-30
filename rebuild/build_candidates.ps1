@@ -69895,14 +69895,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00442960'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawHealth'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442960.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442960_test.cpp'
         PassPattern = 'PASS_00442960'
     }
     [pscustomobject]@{
         Address = '00442d30'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawPerceivers'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442d30.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442d30_test.cpp'
         PassPattern = 'PASS_00442d30'

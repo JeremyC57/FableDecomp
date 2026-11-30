@@ -1,0 +1,10 @@
+# leaf ??1CDrawPerceivers@NPlayerGui@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1CDrawBase@NPlayerGui@@QAE@XZ
+EQ	EQ	00442d30	o	pickany	30	30	n	n	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	23	-	n	n	?DestroyDrawPerceivers@@YIXPAVCDrawPerceivers@NPlayerGui@@@Z

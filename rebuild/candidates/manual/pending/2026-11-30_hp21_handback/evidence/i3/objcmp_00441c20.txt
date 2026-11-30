@@ -1,0 +1,25 @@
+graded True ??1CDrawPerceivers@NPlayerGui@@QAE@XZ
+leaf_raw_equal True leaf_masked_equal True 75 75
+DEF ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z - -> pickany/code
+DEF ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z pickany/code -> -
+DEF ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VCEnginePrimitiveHandle@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VCEnginePrimitiveHandle@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z - -> pickany/code
+DEF ?DestroyDrawPerceivers@@YIXPAVCDrawPerceivers@NPlayerGui@@@Z strong/code -> -
+DEF ?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z - -> pickany/code
+UND ?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAEXXZ head -
+UND ?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ - new

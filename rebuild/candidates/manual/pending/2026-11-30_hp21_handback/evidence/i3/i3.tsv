@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	0043f230	split_unknown	split_unknown	4	4	unit:00441c20	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ (00441c20) || ?clear@?$_List_base@VCListPolymorphicElement@@@std@@QAEXXZ (self) || ?clear@COpinionSourceList@@QAEXXZ (004ac800) || @CActiveFile_Helper_0043f230@4 (0043fcd0)
+CHANGED	00441c20	agree_pdb	agree_pdb	1	1	unit:00441c20,unit:00442d30	??1CDrawPerceivers@NPlayerGui@@QAE@XZ (00442d30,self)
+CHANGED	00442d30	standin	agree_pdb	1	1	unit:00442d30	??_GCDrawPerceivers@NPlayerGui@@QAEPAXI@Z (self)
