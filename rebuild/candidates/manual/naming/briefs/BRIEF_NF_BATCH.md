@@ -1471,3 +1471,18 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Measured:** P3 fold proofs gave 0 of 5 and leave the naming lane. The three NF529-3 rows are header items (F532-11: the derived
     dtor must be implicit), and the two G2 rows are respells to their own class's FinishAction (F532-10). The CCreatureAction / CCombatAction
     ctor family gave 3 of 53 (P7 shape).
+- **NF533 (2026-11-30; coordinator via the advisor):**
+  - **NF533-1 and NF533-4 share one test: what the class's engine header declares.** A row-local respell of access or a parameter type
+    lands when no header declares the member, or when the header's declaration mangles to the new self. It holds when the header declares
+    the old access or type (header-lane work).
+    - NF533-1: `engine/CPlayer.h` declares the nine mode handlers `private:` with `EPlayerMode`, so C1 lands. NAME_FIXES land1123nf286's
+      "T3" label is not a bar for rows that took the full gates; it names only the held 0x00633BF0 / 0x00633CB0.
+    - NF533-4: `engine/CMemoryAllocator.h` declares `~CMemoryAllocator()` protected, so 0x009F2310 lands. Census: the table has no line
+      for the old `QAE` spelling (0x009F2B20 binds `IAE`). The only other public declaration, in 0x00A02610's local model, is never
+      called.
+  - **NF533-2:** yes, under R489-3; no new ruling. The 16 no-header filter retypes (`T*` -> `const T&`) land per row when the new self
+    string-equals a PDB name, the body never null-tests, reassigns or indexes the parameter, and the census covers every landed row that
+    models the filter locally. One DEBT line. They are NF535's item 1.
+  - **NF533-3:** C2's layout DIFFs land: 0x00A66B60's view grows to CMouse's asserted 0x3414 bytes (NF531-2, no `sizeof` use); the rest
+    are names and types only (NF530-5).
+  - **land_check `stage_pk` (NF532-4 made mechanical):** a gained copy that reads NEQ at a table address is a finding, not a note.
