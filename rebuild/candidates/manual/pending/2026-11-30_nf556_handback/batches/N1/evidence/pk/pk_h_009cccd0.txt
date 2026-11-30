@@ -1,0 +1,6 @@
+# leaf ?InternalWriteEntryData@CBankFile_Retail@@QAEXKKPBXK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?IsPacked@CPackedUIntArray@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CArray@UCRuntimeData@@@@QBEABUCRuntimeData@@I@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CArray@PAVCBankFileEntryUpdateData@@@@QAEAAPAVCBankFileEntryUpdateData@@I@Z
+NOADDR    NOADDR                    - -        pickany     37 leaf=n reach=n ?GetEntryDataSize@CBankFile_Retail@@QBEKK@Z
+NOADDR    NOADDR                    - -        pickany     36 leaf=n reach=n ?GetEntryDataOffset@CBankFile_Retail@@QBEKK@Z

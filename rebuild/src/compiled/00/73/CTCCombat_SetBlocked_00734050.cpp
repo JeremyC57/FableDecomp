@@ -1,5 +1,5 @@
+// Leaf: ?SetBlocked@CTCCombat@@QAEXAAVCThing@@@Z
 // CTCCombat::SetBlocked(CThing* blocker) -- when the blocking thing is a creature-type thing with interface 48, that component's +0x50 frame counter is set to two seconds of frames; then the combat manager marks the parent creature as struck
-// Leaf: ?SetBlocked@CTCCombat_Methods@@QAEXPAVCThing@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -16,40 +16,35 @@
 // __ftol2`; the SetAttackerAsBeenStruck call is unconditional.
 // Naming (NF341, 2026-11-24): 0x006EA430 is ?SetAttackerAsBeenStruck@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z (Ego_r.pdb + FableWin.pdb;
 //   Ego_r object order and size, FableWin body), not DeregisterCombatant (0x006ED9C0); the local model's declaration is respelled.
-class CTCBase;
-
+// NF556 (2026-11-30): onto engine/CTCCombat.h (FABLE_RETAIL_CTCCOMBAT + COMBAT_SETSTRUCK_PASS29: the public member SetBlocked(CThing&), CombatManager +0x20,
+//   ParentCreature +0x24, BlockCounterTimer +0x50 typed), engine/CMainGameComponent.h (GetConstantFPS) and engine/CCombatManager.h
+//   (_SETATTACKERASBEENSTRUCK): self Ego_r + FableWin ?SetBlocked@CTCCombat@@QAEXAAVCThing@@@Z (was the CTCCombat_Methods stand-in on a
+//   row-local CTCBase view whose +0x50 pad is the other combat component's BlockCounterTimer). R489-3: the thing is only read through the
+//   header's CThing (type, GetTC), the reference is the header's declared signature.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
+#define FABLE_RETAIL_STLP_MULTIMAP_PASS22_ATMOS_ITERATION
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CCOMBATMANAGER_SETATTACKERASBEENSTRUCK
+#include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CTCBase { public:
-    unsigned char _pad[0x50];
-    long          m_frameCounter;           // +0x50
-};
-
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-
+#include "engine/ECombatAbilityDataType.h"
+#include "engine/ECombatAbilityInterfaceType.h"
+#include "engine/EWeaponClass.h"
+class CHitParameters;
 #include "engine/CTCCombat.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CCombatManager.h"
 
-class CThingCreatureBase;
-class CCombatManager { public:
-    void SetAttackerAsBeenStruck(CThingCreatureBase& attacker);   // 0x006EA430 ?SetAttackerAsBeenStruck@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z
-};
-
-struct CTCCombat_Methods : CTCCombat {
-    void SetBlocked(CThing* blocker);
-};
-
-void CTCCombat_Methods::SetBlocked(CThing* blocker)
+void CTCCombat::SetBlocked(CThing& blocker)
 {
     CTCBase* component;
-    if (blocker->GetType() == 2 && blocker->GetTC(TCI_COMBAT, &component))
-        component->m_frameCounter = (long)(CMainGameComponent::GetConstantFPS() * 2.0f);
-    CombatManager->SetAttackerAsBeenStruck(*ParentCreature);
+    if (blocker.GetType() == 2 && blocker.GetTC(TCI_COMBAT, &component))
+        ((CTCCombat*)component)->BlockCounterTimer = (long)(CMainGameComponent::GetConstantFPS() * 2.0f);
+    CombatManager.SetAttackerAsBeenStruck(*ParentCreature);
 }

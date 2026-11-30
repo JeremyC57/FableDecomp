@@ -1,0 +1,3 @@
+009cbc20 CBankFile::NotifyEntryAdded MATCH
+FAIL 009cbc20 self   split_fixable    ?CBankFile_NotifyEntryAdded@@YGXHHH@Z   [landed: ?NotifyEntryAdded@CBankFile@@MAEXKKABV?$CArray@D@@@Z]
+NAME_GATE FAIL (1)

@@ -1,0 +1,4 @@
+00a5aca0 CBuyHouseDef::Copy RELOCATION_MATCH
+OK   00a5aca0 self   agree_pdb        ?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@@Z
+OK   00a5ae00 +a     split_fixable    ??4?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z   [landed: ?BaseCopy@CBuyHouseBase@@QAEXPAVCDefClassBase@@@Z]
+NAME_GATE PASS

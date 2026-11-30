@@ -1,0 +1,13 @@
+# leaf ?GetQuestCards@CTCHeroCentre@@QBE_NAAUCThingPointerVector@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@CThingPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CThingPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@CThingPointerVector@@QBEPBV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CThingPointerVector@@QBEPBV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@CThingPointerVector@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?empty@CThingPointerVector@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??ACThingPointerVector@@QAEAAV?$CIntelligentPointer@VCThing@@@@I@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??ACThingPointerVector@@QBEABV?$CIntelligentPointer@VCThing@@@@I@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?clear@CThingPointerVector@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+EQ        EQ                 004a9760 b,c,o    pickany     26 leaf=n reach=n ??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z

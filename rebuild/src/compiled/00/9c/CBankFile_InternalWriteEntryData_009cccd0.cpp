@@ -1,5 +1,5 @@
 // CBankFile::InternalWriteEntryData(unsigned long index, unsigned long start, const void* data, unsigned long size) -- write part of an entry's data: on the first write reopen the bank file for writing at the same position, seek to the entry offset + start, write, and when the write ends the entry pad it to the alignment and clear the entry's pending-update flag
-// Leaf: InternalWriteEntryData
+// Leaf: ?InternalWriteEntryData@CBankFile@@QAEXKKPBXK@Z
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CCCD0, length 229 bytes (+11 int3), ret 0x10.
 // Callees: CPackedUIntArray::operator[] @ 0x00A629F0 (inline GetEntryDataSize / GetEntryDataOffset, as the landed
@@ -11,96 +11,47 @@
 // entry's pending flag.
 // Layout: the landed retail CBankFile model (0x009CC240), plus Filename +0x84 (CWideString), WrittenToFile +0x8e,
 // Alignment +0x98.
-class CWideString { public: void* PStringData; };
-struct CDiskFileCalls {
-    virtual void v00();
-    virtual void Open(const CWideString& pathname, long access, unsigned long flags);   // slot 1 (+0x04)
-    virtual void Close();                          // slot 2 (+0x08)
-    virtual void v03();
-    virtual void Write(const void* data, unsigned long size, long flags);   // slot 4 (+0x10)
-    virtual void Seek(unsigned long position);     // slot 5 (+0x14)
-    virtual void v06();
-    virtual unsigned long GetPosition();           // slot 7 (+0x1c)
-};
-class CBankFileEntryUpdateData { public:
-    unsigned char _pad[0x14];
-    bool RequiresUpdate;                           // +0x14
-};
-
-struct CRuntimeData {                   // CBankFile::CRuntimeData, 12 bytes, RuntimeData[0] is unused
-    unsigned long DataOffset;           // +0x00
-    unsigned long DataSize;             // +0x04
-    unsigned char DataType;             // +0x08
-    bool          Valid;                // +0x09
-    unsigned char _pad[2];
-};
-
-struct CPackedUIntArray {               // 16 bytes; m_pData == 0 means "not packed, use RuntimeData"
-    unsigned long  m_bitsPerValue;      // +0x00
-    unsigned long* m_pData;             // +0x04
-    unsigned long  m_count;             // +0x08
-    unsigned long  m_capacity;          // +0x0c
-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
-    bool IsPacked() const { return m_pData != 0; }
-};
-
+// NF556 (2026-11-30): onto engine/CBankFile.h (FABLE_RETAIL_CBANKFILE_ENTRYWRITE declares the member; the WriteFileInformation opt-in set
+//   of the landed 0x009CE370 gives the Ego_r.pdb BankFile / Filename members, the private MakeWritable inline and the WritePadding
+//   declaration; ENTRYDATA_INLINE the GetEntryDataSize / GetEntryDataOffset inline bodies): self ?InternalWriteEntryData@CBankFile@@QAEXKKPBXK@Z
+//   (Ego_r + FableWin), WritePadding the PDB ?WritePadding@CBankFile@@AAEXK@Z already tabled to 0x009CCB20 (witness 0x009CE370).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
+#define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
+#define FABLE_RETAIL_CBANKFILE_PACKRUNTIMEDATA
+#define FABLE_RETAIL_CBANKFILE_ENTRYDATA_INLINE
+#define FABLE_RETAIL_CBANKFILE_WRITEFILEINFORMATION
+#define FABLE_RETAIL_CBANKFILE_ENTRYWRITE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+#include "engine/CAFile.h"
+#include "engine/CDiskFileWin32.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CFileDataOutputStream.h"
 #include "engine/CArray.h"
+#include "engine/CPackedUIntArray.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CBankFileEntryUpdateData.h"
+#include "engine/CBankFile.h"
 
-struct CBankFile_Retail {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
-    void*                     __vftable;            // +0x00
-    unsigned long             Size;                 // +0x04 entry count (index 0 is reserved)
-    unsigned char             Symbols[0x0c];        // +0x08 CArray<CCharString>
-    unsigned char             Checksums[0x0c];      // +0x14 CArray<unsigned long>
-    CArray<CRuntimeData>      RuntimeData;          // +0x20 1-based: entry i is RuntimeData[i]
-    CArray<CBankFileEntryUpdateData*> UpdateData;   // +0x2c 0-based
-    CPackedUIntArray          PackedDataOffset;     // +0x38 0-based: entry i is [i-1]
-    CPackedUIntArray          PackedDataSize;       // +0x48
-    CPackedUIntArray          PackedDataType;       // +0x58
-    CPackedUIntArray          PackedValid;          // +0x68
-    unsigned long             OpenFlags;            // +0x78
-    CDiskFileCalls*           BankFile_Data;        // +0x7c CCountedPointer<CDiskFileWin32>::Data
-    void*                     BankFile_Info;        // +0x80
-    CWideString               Filename;             // +0x84
-    void*                     BankHandle_PStringData; // +0x88 CCharString
-    bool                      RetailMode;           // +0x8c
-    bool                      ReadOnly;             // +0x8d
-    bool                      WrittenToFile;        // +0x8e
-    bool                      Solid;                // +0x8f
-    unsigned long             ChangeCount;          // +0x90
-    bool                      FileValid;            // +0x94
-    bool                      UpdatingFlag;         // +0x95
-    unsigned long             Alignment;            // +0x98
-    unsigned long GetEntryDataSize(unsigned long index) const
-    {
-        if (PackedDataSize.IsPacked())
-            return PackedDataSize[index - 1];
-        return RuntimeData[index].DataSize;
-    }
-    unsigned long GetEntryDataOffset(unsigned long index) const
-    {
-        if (PackedDataOffset.IsPacked())
-            return PackedDataOffset[index - 1];
-        return RuntimeData[index].DataOffset;
-    }
-    void WritePadding(unsigned long size);          // 0x009CCB20
-    void InternalWriteEntryData(unsigned long index, unsigned long start, const void* data, unsigned long size);
-};
-
-void CBankFile_Retail::InternalWriteEntryData(unsigned long index, unsigned long start, const void* data, unsigned long size)
+void CBankFile::InternalWriteEntryData(unsigned long index, unsigned long dest_offset, const void* src_data, unsigned long src_size)
 {
-    unsigned long entrySize = GetEntryDataSize(index);
-    unsigned long entryOffset = GetEntryDataOffset(index);
-    if (!WrittenToFile) {
-        unsigned long position = BankFile_Data->GetPosition();
-        BankFile_Data->Close();
-        BankFile_Data->Open(Filename, 2, 4);
-        BankFile_Data->Seek(position);
-        WrittenToFile = true;
-    }
-    BankFile_Data->Seek(entryOffset + start);
-    BankFile_Data->Write(data, size, 0);
-    if (start + size == entrySize) {
-        WritePadding((entrySize + Alignment - 1) / Alignment * Alignment - entrySize);
+    unsigned long entry_size = GetEntryDataSize(index);
+    unsigned long entry_offset = GetEntryDataOffset(index);
+    MakeWritable();
+    BankFile->SetPosition(entry_offset + dest_offset);
+    BankFile->Write(src_data, src_size, 0);
+    if (dest_offset + src_size == entry_size) {
+        WritePadding(Align(entry_size) - entry_size);
         UpdateData[index]->RequiresUpdate = false;
     }
 }

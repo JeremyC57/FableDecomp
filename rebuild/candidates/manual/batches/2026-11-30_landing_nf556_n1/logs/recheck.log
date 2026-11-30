@@ -1,0 +1,58 @@
+addr       parity           behav  name
+004b19f0   RELOCATION_MATCH PASS   GetBoastsForScript
+004bd420   RELOCATION_MATCH PASS   GetAllMeshes
+005fae90   RELOCATION_MATCH PASS   RemapUIDsForLoading
+00637fc0   RELOCATION_MATCH PASS   PlaceThing
+0063e3c0   RELOCATION_MATCH PASS   GetImpassabilityFactorAround
+006aff00   RELOCATION_MATCH PASS   UpdateCollisionGroundIneractions
+00734050   RELOCATION_MATCH PASS   SetBlocked
+0077dbc0   RELOCATION_MATCH PASS   GetQuestCards
+0082a390   RELOCATION_MATCH PASS   GetNonAutoMarkers
+0083f9b0   WARN SHARED_HEADER_AVAILABLE LSocket (engine/LSocket.h)
+0083f9b0   WARN SHARED_HEADER_AVAILABLE LHHttp2 (engine/LHHttp2.h)
+0083f9b0   WARN RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+0083f9b0   RELOCATION_MATCH PASS   Open
+009ba9d0   MATCH            PASS   Init
+009cbc20   MATCH            PASS   NotifyEntryAdded
+009cbe10   RELOCATION_MATCH PASS   ConvertPathToFilename
+009cc410   RELOCATION_MATCH PASS   FindIndexBySymbolCRC
+009cccd0   RELOCATION_MATCH PASS   InternalWriteEntryData
+00a5aca0   WARN STANDIN_LEAF ?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@@Z (catalog CBuyHouseDef::Copy; names another function)
+00a5aca0   RELOCATION_MATCH PASS   Copy
+00d80ba0   RELOCATION_MATCH PASS   Alloc
+00da2a20   RELOCATION_MATCH PASS   UpdateTarget
+
+WINS: 18
+  004b19f0 RELOCATION_MATCH CQuestManager::?GetBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@@Z
+  004bd420 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+  005fae90 RELOCATION_MATCH CTCInventoryMap::?RemapUIDsForLoading@CTCInventoryMap@@ABEXAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+  00637fc0 RELOCATION_MATCH NThingMap::CThingMapManager::?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z
+  0063e3c0 RELOCATION_MATCH CWorldMap::?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAV?$vector@MV?$allocator@M@std@@@std@@_N@Z
+  006aff00 RELOCATION_MATCH CTCPhysicsBase::?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+  00734050 RELOCATION_MATCH CTCCombat::?SetBlocked@CTCCombat@@QAEXAAVCThing@@@Z
+  0077dbc0 RELOCATION_MATCH CTCHeroCentre::?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
+  0082a390 RELOCATION_MATCH CMiniMapDisplay::?GetNonAutoMarkers@CMiniMapDisplay@@QBEXAAV?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@@Z
+  0083f9b0 RELOCATION_MATCH LHNetworkLib::LHHttp2::?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+  009ba9d0 MATCH CPersistContext::?Init@CPersistContext@@QAEXAAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV3@@Z
+  009cbc20 MATCH CBankFile::?NotifyEntryAdded@CBankFile@@MAEXKKABV?$CArray@D@@@Z
+  009cbe10 RELOCATION_MATCH CBankFile::?ConvertPathToFilename@CBankFile@@ABE?AVCCharString@@ABV2@@Z
+  009cc410 RELOCATION_MATCH NGameText::CDataBank::?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z
+  009cccd0 RELOCATION_MATCH CBankFile::?InternalWriteEntryData@CBankFile@@QAEXKKPBXK@Z
+  00a5aca0 RELOCATION_MATCH CBuyHouseDef::?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@@Z
+  00d80ba0 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00da2a20 RELOCATION_MATCH CBriarRose::?UpdateTarget@CBriarRose@CQ_MinionCampScript@NScript@@AAE_NXZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+004b1960   RELOCATION_MATCH PASS   GetAcceptedBoastsForScript
+0059b79a   RELOCATION_MATCH PASS   GetMenuBranchFromDefIndex
+005cd6b7   WARN RELOC_NAME: ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z -> 0040f0a0 labelled 'std::operator==<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'
+005cd6b7   RELOCATION_MATCH PASS   ConvertMap
+00637b10   MATCH            PASS   GetCellsForThingLayerCellPositions
+00637e70   RELOCATION_MATCH PASS   GetThingLayerCellPositions
+
+WINS: 5
+  004b1960 RELOCATION_MATCH CQuestManager::?GetAcceptedBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@@Z
+  0059b79a RELOCATION_MATCH CTCInventoryTrade::?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+  005cd6b7 RELOCATION_MATCH CTCInventoryStats::?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z
+  00637b10 MATCH CThingMapManager::?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z
+  00637e70 RELOCATION_MATCH CThingMapManager::?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z

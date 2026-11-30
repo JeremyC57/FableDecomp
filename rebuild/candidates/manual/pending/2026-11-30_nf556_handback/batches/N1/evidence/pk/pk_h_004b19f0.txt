@@ -1,0 +1,8 @@
+# leaf ?GetBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAUCBoastList@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany     49 leaf=n reach=n ?SameString@@YA_NPAVCCharStringData@@0@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0iterator@CBoastList@@QAE@PAUCBoastNode@@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@CBoastList@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany     36 leaf=n reach=n ?_M_create_node@CBoastList@@QAEPAUCBoastNode@@ABUCBoast@@@Z
+NOADDR    NOADDR                    - -        pickany     51 leaf=n reach=n ?insert@CBoastList@@QAEXUiterator@1@ABUCBoast@@@Z
+NOADDR    NOADDR                    - -        pickany     51 leaf=n reach=n ?push_back@CBoastList@@QAEXABUCBoast@@@Z

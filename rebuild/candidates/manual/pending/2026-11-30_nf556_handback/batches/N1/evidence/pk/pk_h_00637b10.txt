@@ -1,0 +1,10 @@
+# leaf ?GetCellsForThingLayerCellPositions@CThingMapManager@@QAEXPAUCMapCellPosInfoGroup@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??8C2DCoordI@@QBE_NABV0@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$CRetailVector@VCMapwhoLevelInfo@NThingMap@@@NThingMap@@QBEPAVCMapwhoLevelInfo@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$CRetailVector@U?$CRetailVector@VCThingMapCell@NThingMap@@@NThingMap@@@NThingMap@@QBEPAU?$CRetailVector@VCThingMapCell@NThingMap@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$CRetailVector@VCThingMapCell@NThingMap@@@NThingMap@@QBEPAVCThingMapCell@2@XZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CRetailVector@VCMapwhoLevelInfo@NThingMap@@@NThingMap@@QBEAAVCMapwhoLevelInfo@1@K@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CRetailVector@U?$CRetailVector@VCThingMapCell@NThingMap@@@NThingMap@@@NThingMap@@QBEAAU?$CRetailVector@VCThingMapCell@NThingMap@@@1@K@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CRetailVector@VCThingMapCell@NThingMap@@@NThingMap@@QBEAAVCThingMapCell@1@K@Z
+NOADDR    NOADDR                    - -        pickany     43 leaf=n reach=n ?GetCell@CThingMap@NThingMap@@QAEAAVCThingMapCell@2@EJJ@Z
+NOADDR    NOADDR                    - -        pickany     50 leaf=n reach=n ?GetMapCell@@YAPAVCThingMapCell@NThingMap@@PAUCThingMapInfo@@JABVC2DCoordI@@@Z

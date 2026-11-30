@@ -1,0 +1,3 @@
+id	address	note
+D556-1	0x004BD420	pick-any self (NF543-3 / NF550-1 form): CTCGraphicAppearance::GetAllMeshes is emitted as a pick-any member copy by 11 landed objects, so the row carries the inline body plus a TU-local user under #pragma inline_depth(0) instead of a strong self; retail's shape is a strong out-of-line function. Goes strong when those emitters take a declaration-only opt-in (header lane).
+D556-3	0x00734050	gained pick-any CThing::GetTC<CTCBase> reads NEQ at 0x005943A2, leafref n / reach n (R524-1); HEAD emits the same NEQ copy.

@@ -11,52 +11,32 @@
 //   FableWin 0x024A4450, `ret 8`: hidden result + position only), declared by engine/CWorldMap.h; the `push 0` belongs to
 //   CThing::OnCollision(ECollideType, const C3DVector&, const C3DVector&, CThing*) (Ego_r / FableWin ?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z).
 //   Was GetGroundFaceNormalAt(const C3DVector&, long) (QAE, an extra argument).
-// Leaf: UpdateCollisionGroundIneractions
+// Leaf: ?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-#define CTCPhysicsBase CTCPhysicsBaseLayout
-#include "engine/CTCPhysicsBase.h"
-#undef CTCPhysicsBase
-class CWorld;
-
-class CTCBase
-{
-protected:
-    CWorld& GetWorld() const;   // 0x00686A70
-};
-class CTCPhysicsBase : public CTCBase, public CTCPhysicsBaseLayout
-{
-};
-
-#include "engine/C3DVector.h"
-
+// NF556 (2026-11-30): onto engine/CTCPhysicsBase.h (FABLE_RETAIL_CTCPHYSICSBASE_IMPULSE declares the public member, line 289) with the shared
+//   CTCBase (GetWorld, GetParentThing), CWorld (slot 12 GetWorldMap, as the landed 0x006AF620), CWorldMap (GetGroundFaceNormalAt) and CThing
+//   (OnCollision, ECollideType COLLIDE_TYPE_MAP = 3) headers: self Ego_r.pdb / FableWin.pdb ?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z,
+//   the spelling the landed caller 0x00725500 binds here (was the CTCPhysicsBase_Methods stand-in and the row-local CWorld / CThing slot views).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_IMPULSE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CWORLDMAP
 #define FABLE_RETAIL_CWORLDMAP_GROUNDFACENORMAL
-#include "engine/CWorldMap.h"                                             // GetGroundFaceNormalAt(const C3DVector&) const 0x0063AB10
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#include "engine/ETCInterfaceType.h"
+#include "engine/ECollideType.h"
+#include "engine/CThing.h"
+#include "engine/C3DVector.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CWorld.h"
+#include "engine/CWorldMap.h"
 
-class CWorld { public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
-    virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
-    virtual CWorldMap* GetWorldMap();       // slot 12 (+0x30)
-};
-
-class CThing { public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
-    virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
-    virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017();
-    virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
-    virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040();
-    virtual void OnCollision(long kind, const C3DVector& pos, const C3DVector& normal, CThing* other);   // slot 41 (+0xa4)
-};
-
-struct CTCPhysicsBase_Methods : CTCPhysicsBase {
-    CThing* GetThing() { return reinterpret_cast<CThing*>(sub); }
-    void UpdateCollisionGroundIneractions(const C3DVector& pos);
-};
-
-void CTCPhysicsBase_Methods::UpdateCollisionGroundIneractions(const C3DVector& pos)
+void CTCPhysicsBase::UpdateCollisionGroundIneractions(const C3DVector& pos)
 {
-    CThing* thing = GetThing();
-    thing->OnCollision(3, pos, GetWorld().GetWorldMap()->GetGroundFaceNormalAt(pos), 0);
+    CThing& thing = GetParentThing();
+    thing.OnCollision(COLLIDE_TYPE_MAP, pos, GetWorld().GetWorldMap().GetGroundFaceNormalAt(pos), 0);
 }

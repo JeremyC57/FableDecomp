@@ -1,0 +1,7 @@
+0077dbc0 CTCHeroCentre::GetQuestCards RELOCATION_MATCH
+FAIL 004ac0f0 +13    split_unknown    ?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z   [landed: ?Erase@IntelligentThingVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV2@0@Z,?Method@CircleMarkerStorage@@QAEXII@Z,?erase@CParticleVector@@QAEPAUCParticlePoin]
+OK   00739b40 +2e    split_fixable    ?resize@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXI@Z   [landed: ?resize@CThingPointerVector@@QAEXI@Z]
+OK   0077dbc0 self   agree_pdb        ?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
+OK   00a01b50 +4b    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +54    split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+NAME_GATE FAIL (1)

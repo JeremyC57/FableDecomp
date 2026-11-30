@@ -1,0 +1,24 @@
+address	reason
+00da2a20	header port onto engine/CQ_MinionCampScript.h: self -> the nested PDB member (Ego_r + FableWin)
+009cbe10	header port onto engine/CBankFile.h (_FILENAMEINDICES): CBankFile_Retail stand-in -> PDB self
+009cccd0	header port onto engine/CBankFile.h (_ENTRYWRITE + the WriteFileInformation opt-in set): PDB self
+009cc410	identity + header port: CBankFile::FindIndexBySymbolCRC (Ego_r + FableWin), was the CDataBank::LookupValue stand-in
+009cbc20	header port: the empty virtual CBankFile::NotifyEntryAdded (ret 0Ch; called from 0x00A5F430)
+0059b79a	Option S thin row owned by 0x005A04F7 (four landed TU-mates define the PDB self strong; every copy reads EQ here)
+006aff00	header port onto engine/CTCPhysicsBase.h: CTCPhysicsBase_Methods stand-in -> PDB self
+009ba9d0	header port onto engine/CPersistContext.h: parameter retype to the PDB Init overload
+00637b10	Option S thin row owned by 0x00637FC0 (its strong PDB-spelled copy reads EQ here)
+00637e70	Option S thin row owned by 0x00637FC0 (its strong PDB-spelled copy reads EQ here)
+00a5aca0	identity + header port: CCachedVolumes::InitialiseNavigationContainmentVolumes (Ego_r + FableWin), catalog relabel
+004b1960	Option S thin row owned by 0x004B2890 (its strong PDB-spelled same-TU body reads EQ here)
+004b19f0	header port onto engine/CQuestManager.h (_BOASTUI) and the shared STLport list<CBoast>
+0077dbc0	header port onto engine/CTCHeroCentre.h and the shared STLport vector<CIntelligentPointer<CThing> >
+0063e3c0	header port onto engine/CWorldMap.h / CGameDefinitionManager.h: PDB self
+004bd420	pick-any form (NF543-3 / NF550-1): inline CTCGraphicAppearance::GetAllMeshes plus a TU-local user under inline_depth(0); DEBT
+005fae90	header port onto engine/CTCInventoryMap.h / CThingManager.h: PDB self
+0083f9b0	Leaf line completed to the full PDB spelling the object already defines (no code change)
+0082a390	header port onto engine/CMiniMapDisplay.h (_GETNONAUTOMARKERS) and the shared STLport list
+00734050	header port onto engine/CTCCombat.h (COMBAT_SETSTRUCK_PASS29): CTCCombat_Methods stand-in -> PDB self
+005cd6b7	Option S thin row owned by 0x005CE0E6 (two landed TU-mates define the PDB self strong; both copies read EQ here)
+00d80ba0	header port onto engine/CQ_HeroSoulsArenaScript.h (the ??_G row 0x00D80C00 opt-ins), constructor inline in the TU
+00637fc0	Option S owner edit for 0x00637B10 / 0x00637E70: the three bodies put in retail address order (s_unit_check); no code change, every leaf and body raw-equal

@@ -1,0 +1,25 @@
+tag	address	line	action	note
+nf311	0x00686AF0	1183	close	binder 0x005FAE90 (the only binder named): N1 ports it onto engine/CTCInventoryMap.h / CThingManager.h; its stand-in pair ?GetThingManager@CTCInventoryMap@@QAEPAVCThingManager@@XZ -> 0x00686AF0 no longer reproduces (rederive GONE; TABLE_CHANGES delete)
+nf311	0x004C46C0	1208	pull_and_restore	binders 0x004BD420 / 0x004BDA30: N1 answers 0x004BD420 (its stand-in ?reserve@CMeshVector@@QAEXK@Z line goes; the new pair is the tabled genuine reserve spelling); restore with binder 0x004BDA30 only
+nf311	0x00739B40	1219	close	binder 0x0077DBC0 (the only binder named): its stand-in ?resize@CThingPointerVector@@QAEXI@Z pair no longer reproduces (rederive GONE); the new call is the genuine vector<CIntelligentPointer<CThing> >::resize spelling
+nf311	0x00A5AE00	1318	close	binder 0x00A5ACA0 (the only binder named): its stand-in ?BaseCopy@CBuyHouseBase@@QAEXPAVCDefClassBase@@@Z pair no longer reproduces (rederive GONE); the new pair is the genuine vector operator= spelling (NEWPAIR, witness 0x00A5ACA0)
+nf309	0x009CCB20	1329	close	binders 009cccd0 009cd330: N1 answers 009cccd0 (its stand-in ?WritePadding@CBankFile_Retail@@QAEXK@Z pair goes, rederive GONE; it now calls ?WritePadding@CBankFile@@AAEXK@Z, tabled from 0x009CE370); 009cd330's HEAD object (work/cen_N1/009cd330.obj, rc 0) names no WritePadding symbol at all (llvm-nm), so no stand-in binder of 0x009CCB20 remains; 0x009CCB20's own self is still the CBankFile_Retail stand-in (a self respell, not this line's binder work)
+nf417	_Methods	3288	pull_and_restore	names 0x00734050 (CTCCombat_Methods) in its list: N1 moves 0x00734050 off the stand-in class; the line is a family debt with other rows still on <Class>_Methods; restore unchanged (or drop "CTCCombat_Methods 0x00734050" from the list if no other CTCCombat_Methods user remains)
+nf294	0x00411570	300	pull_and_restore	names a relocation target of 0x004B19F0: its compare call moves from the stand-in Compare to 0x00411570's self ?Compare@?$CBasicString@D@@KIJPBD0@Z; the family line names other binders; restore unchanged
+nf294	0x004b73a0	305	pull_and_restore	names a relocation target of 0x004B19F0: its CBoast copy ctor call moves to ??0CBoast@CQuestManager@@QAE@ABV01@@Z (0x004B73A0's self); the line's other binders remain; restore unchanged
+nf291	0x00cd4470	182	pull_and_restore	names a relocation target (~CTimer) of the pick-any ??_G copy in 0x00D80BA0's object (the binding ??1CTimer@@QAE@XZ is tabled; unchanged by the unit); restore unchanged
+nf294	0x0099ec30	311	pull_and_restore	names a relocation target of N1 objects (CCharString copy ctor, pairs unchanged); restore unchanged
+nf303	0x00A01B50	608	pull_and_restore	names a relocation target of N1 objects (pairs unchanged); restore unchanged
+nf303	0x0099EAE0	615	pull_and_restore	names a relocation target of N1 objects (~CCharString, pairs unchanged); restore unchanged
+nf303	0x009AD410	675	pull_and_restore	names a relocation target of 0x0059B79A's unit (the owner 0x005A04F7's TU, unchanged); restore unchanged
+nf303	0x0044C6B0	711	pull_and_restore	names a relocation target of 0x0059B79A's unit (the owner 0x005A04F7's TU, unchanged); restore unchanged
+nf303	0x00CB8110	781	pull_and_restore	names a relocation target of 0x00D80BA0 (CScriptBase ctor, pair unchanged v HEAD); restore unchanged
+nf303	0x0099AED0	872	pull_and_restore	names a relocation target of N1 objects (pairs unchanged); restore unchanged
+nf303	0x0099B510	873	pull_and_restore	names a relocation target of 0x005CD6B7's unit (~CWideString; the owner 0x005CE0E6's TU, unchanged); restore unchanged
+nf311	0x0099EFB0	1246	pull_and_restore	names a relocation target of N1 objects (pairs unchanged); restore unchanged
+nf311	0x0099B720	1269	pull_and_restore	names a relocation target of 0x005CD6B7's unit (CWideString copy ctor; owner TU unchanged); restore unchanged
+nf311	0x008AC970	1317	pull_and_restore	names a relocation target of 0x00DA2A20 (vector<CScriptThing> dtor, pair unchanged v HEAD); restore unchanged
+nf314	0x0099EBF0	1458	pull_and_restore	names a relocation target of N1 objects (CCharString(const char*) ctor, pairs unchanged); restore unchanged
+flatten1	0x004C7930	1482	pull_and_restore	names a relocation target of N1 objects (pairs unchanged); restore unchanged
+nf326	0x008AC970	2647	pull_and_restore	names a relocation target of 0x00DA2A20 (pair unchanged v HEAD); restore unchanged
+nf374	0x00A01B90	2964	pull_and_restore	names a relocation target of N1 objects (pairs unchanged); restore unchanged

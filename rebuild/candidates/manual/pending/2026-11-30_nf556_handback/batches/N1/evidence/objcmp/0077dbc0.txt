@@ -1,0 +1,27 @@
+graded False ?GetQuestCards@CTCHeroCentre@@QBE_NAAUCThingPointerVector@@@Z -> ?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 118 118
+DEF ??A?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCThing@@@@I@Z - -> pickany/code
+DEF ??A?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThing@@@@I@Z - -> pickany/code
+DEF ??ACThingPointerVector@@QAEAAV?$CIntelligentPointer@VCThing@@@@I@Z pickany/code -> -
+DEF ??ACThingPointerVector@@QBEABV?$CIntelligentPointer@VCThing@@@@I@Z pickany/code -> -
+DEF ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?GetQuestCards@CTCHeroCentre@@QBE_NAAUCThingPointerVector@@@Z strong/code -> -
+DEF ?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z - -> strong/code
+DEF ?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z pickany/code -> -
+DEF ?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ - -> pickany/code
+DEF ?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@VCThing@@@@XZ - -> pickany/code
+DEF ?begin@CThingPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ pickany/code -> -
+DEF ?begin@CThingPointerVector@@QBEPBV?$CIntelligentPointer@VCThing@@@@XZ pickany/code -> -
+DEF ?clear@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ - -> pickany/code
+DEF ?clear@CThingPointerVector@@QAEXXZ pickany/code -> -
+DEF ?empty@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE_NXZ - -> pickany/code
+DEF ?empty@CThingPointerVector@@QBE_NXZ pickany/code -> -
+DEF ?end@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ - -> pickany/code
+DEF ?end@CThingPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ pickany/code -> -
+DEF ?end@CThingPointerVector@@QBEPBV?$CIntelligentPointer@VCThing@@@@XZ pickany/code -> -
+DEF ?size@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ - -> pickany/code
+DEF ?size@CThingPointerVector@@QBEIXZ pickany/code -> -
+UND ?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z - new
+UND ?erase@CThingPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV2@0@Z head -
+UND ?resize@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXI@Z - new
+UND ?resize@CThingPointerVector@@QAEXI@Z head -

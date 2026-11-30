@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+rewitness	??0CBoast@@QAE@ABU0@@Z	004b73a0	004b1720	NF556 N1 (R522-6): 0x004B1960's new unit object no longer emits this stand-in spelling (it is 0x004B2890's TU, which calls ??0CBoast@CQuestManager@@QAE@ABV01@@Z), but the landed 0x004B1720 HEAD object still references it (llvm-nm U, work/gone_emitters.txt): the line is rewitnessed to 0x004B1720, not deleted
+rewitness	?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z	0040f0a0	0059a238	NF556 N1 (R522-6): 0x005CD6B7's unit object (0x005CE0E6's TU) no longer emits this stand-in, but the landed 0x0059A238 HEAD object still references it (llvm-nm U): rewitnessed to 0x0059A238, not deleted

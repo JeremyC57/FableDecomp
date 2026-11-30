@@ -1,0 +1,6 @@
+graded False ?UpdateCollisionGroundIneractions@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z -> ?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+leaf_raw_equal True leaf_masked_equal True 63 63
+DEF ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ - -> pickany/code
+DEF ?GetThing@CTCPhysicsBase_Methods@@QAEPAVCThing@@XZ pickany/code -> -
+DEF ?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z - -> strong/code
+DEF ?UpdateCollisionGroundIneractions@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z strong/code -> -

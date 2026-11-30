@@ -1,0 +1,10 @@
+005cd6b7 CTCInventoryStats::ConvertMap RELOCATION_MATCH
+FAIL 0040f0a0 +4b    split_unknown    ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z   [landed: ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z]
+FAIL 004292c0 +8f    split_unknown    ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z   [landed: ?GetNoAllocatedAreas@@YAPAXPAX@Z,?Helper@@YAHPAX@Z,?Increment@SRbGlobal@@SAPAUSReactionNode@@PAU2@@Z,?RbIncrement@@YAPAUSRbNode@@PAU1@@Z,?RegionExitTextHelper@@]
+OK   005cc9ad +27    agree_pdb        ?GetCreatureGroupAsString@CTCInventoryStats@@QAE?AVCWideString@@K@Z
+OK   005cd6b7 self   agree_pdb        ?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z
+FAIL 005d86b2 +79    split_unknown    ?push_back@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z   [landed: ?push_back@?$list@U?$pair@VCWideString@@J@std@@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z]
+OK   0099b510 +81    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b720 +67    split_fixable    ??0CWideString@@QAE@ABV0@@Z   [landed: ??0CWideString@@QAE@ABVCWideStringText@@@Z,??0CWideString@FableCopy_006be700@@QAE@ABU01@@Z,??0CWideString@N0047b5c0@@QAE@ABU01@@Z,??0CWideString@N00566180@@QAE@]
+FAIL RELOC_NAME: ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z -> 0040f0a0 labelled 'std::operator==<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'
+NAME_GATE FAIL (4)

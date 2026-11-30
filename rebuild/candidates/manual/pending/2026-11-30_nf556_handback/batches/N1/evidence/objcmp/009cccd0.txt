@@ -1,0 +1,17 @@
+graded False ?InternalWriteEntryData@CBankFile_Retail@@QAEXKKPBXK@Z -> ?InternalWriteEntryData@CBankFile@@QAEXKKPBXK@Z
+leaf_raw_equal True leaf_masked_equal True 229 229
+DEF ??A?$CArray@UCRuntimeData@@@@QBEABUCRuntimeData@@I@Z pickany/code -> -
+DEF ??A?$CArray@UCRuntimeData@CBankFile@@@@QBEABUCRuntimeData@CBankFile@@I@Z - -> pickany/code
+DEF ??C?$CCountedPointer@VCDiskFileWin32@@@@QBEPAVCDiskFileWin32@@XZ - -> pickany/code
+DEF ?Align@CBankFile@@QBEKK@Z - -> pickany/code
+DEF ?GetEntryDataOffset@CBankFile@@QBEKK@Z - -> pickany/code
+DEF ?GetEntryDataOffset@CBankFile_Retail@@QBEKK@Z pickany/code -> -
+DEF ?GetEntryDataSize@CBankFile@@QBEKK@Z - -> pickany/code
+DEF ?GetEntryDataSize@CBankFile_Retail@@QBEKK@Z pickany/code -> -
+DEF ?GetSize@CPackedUIntArray@@QBEKXZ - -> pickany/code
+DEF ?InternalWriteEntryData@CBankFile@@QAEXKKPBXK@Z - -> strong/code
+DEF ?InternalWriteEntryData@CBankFile_Retail@@QAEXKKPBXK@Z strong/code -> -
+DEF ?IsPacked@CPackedUIntArray@@QBE_NXZ pickany/code -> -
+DEF ?MakeWritable@CBankFile@@AAEXXZ - -> pickany/code
+UND ?WritePadding@CBankFile@@AAEXK@Z - new
+UND ?WritePadding@CBankFile_Retail@@QAEXK@Z head -

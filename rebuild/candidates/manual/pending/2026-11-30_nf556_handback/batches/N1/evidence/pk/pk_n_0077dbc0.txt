@@ -1,0 +1,10 @@
+# leaf ?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?empty@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBE_NXZ
+EQ        EQ                 004a9760 b,c,o    pickany     26 leaf=n reach=n ??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCThing@@@@I@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEABV?$CIntelligentPointer@VCThing@@@@I@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?clear@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ

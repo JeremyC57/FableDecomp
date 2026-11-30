@@ -1,0 +1,7 @@
+004b1960 CQuestManager::GetAcceptedBoastsForScript RELOCATION_MATCH
+OK   00411570 +42    split_fixable    ?Compare@?$CBasicString@D@@KIJPBD0@Z   [landed: ?Compare@@YIJPBD0@Z,?Compare@N006d41f0@@YIHPBD0@Z,?Compare_00411570@@YIJPBD0@Z]
+OK   004b1960 self   agree_pdb        ?GetAcceptedBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@@Z
+OK   004b73a0 +69    split_fixable    ??0CBoast@CQuestManager@@QAE@ABV01@@Z   [landed: ??0CBoast@@QAE@ABU0@@Z,??0CSecond_004b73a0@@QAE@ABU0@@Z]
+FAIL 004b8c00 +12    split_unknown    ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ   [landed: ?BaseReadDone@@YIXPAUCActiveFile@@@Z,?Clear@BoastList@@QAEXXZ,?clear@?$CSTLList@UCBoast@@@@QAEXXZ,?clear@CBoastList@@QAEXXZ]
+OK   00bfea0e +54    agree_std        _malloc
+NAME_GATE FAIL (1)

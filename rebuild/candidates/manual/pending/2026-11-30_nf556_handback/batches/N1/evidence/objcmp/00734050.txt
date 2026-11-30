@@ -1,0 +1,4 @@
+graded False ??$GetTC@VCTCBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCBase@@@Z -> ?SetBlocked@CTCCombat@@QAEXAAVCThing@@@Z
+leaf_raw_equal False leaf_masked_equal False 112 96
+DEF ?SetBlocked@CTCCombat@@QAEXAAVCThing@@@Z - -> strong/code
+DEF ?SetBlocked@CTCCombat_Methods@@QAEXPAVCThing@@@Z strong/code -> -

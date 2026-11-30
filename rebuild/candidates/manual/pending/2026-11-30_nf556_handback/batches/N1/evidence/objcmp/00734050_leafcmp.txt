@@ -1,0 +1,2 @@
+head ?SetBlocked@CTCCombat_Methods@@QAEXPAVCThing@@@Z new ?SetBlocked@CTCCombat@@QAEXAAVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 96 96

@@ -1,5 +1,5 @@
+// Leaf: ?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
 // NGraphicAppearance::CTCGraphicAppearance::GetAllMeshes(CMeshVector& meshes) -- reserve room for four, then let every appearance component append its meshes
-// Leaf: ?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAUCMeshVector@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004BD420, length 54 bytes. Callees: the vector reserve @ 0x004C46C0 (manifest
 // "VectorReserve"), each component's virtual slot 2 (+0x08) with the same vector.
@@ -12,122 +12,40 @@
 // ActivePersistenceFlags +0x52, FrameUpdatedWasRenderedFlag +0x54, UpdatePrimitiveReasons +0x58, the flag bits +0x59
 // (SelfIlluminating 0, ForceResendEveryRenderFrame 1, ResendPrimsEveryRenderFrame 2, DisableOcclusionTesting 3, DrawAfterWater 4,
 // CachedStaticFocalPos 5, RenderedLastFrame 6, PrimitivesDrawn 7), Alpha +0x5a, ByPassColorFilter +0x5b.
-// No engine header exists for CTCGraphicAppearance: local model.
-#include "engine/C3DVector.h"
-
-class CTCAnimationBase;
-
-#include "engine/CThing.h"
-
-namespace NGraphicAppearance {
-
-class CAGraphicAppearanceComponent;
-
-struct CEnginePersistentPrimitiveBase {                 // CIVCountedPointer<CEnginePersistentPrimitiveBase> target
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual bool WasRenderedLastFrame();                // slot 4 (+0x10)
-};
-
-struct CEnginePrimitiveHandle {                         // 8 bytes (Ego_r.pdb): a leading word, then the counted data pointer
-    long                            m_header;           // +0x00
-    CEnginePersistentPrimitiveBase* Data;               // +0x04 CIVCountedPointer<CEnginePersistentPrimitiveBase>
-};
-
-class CPrimitive { public:                                     // 16 bytes (Ego_r.pdb)
-    long                            Type;               // +0x00 EPrimitiveType
-    CEnginePrimitiveHandle          PrimitiveHandle;    // +0x04
-    long                            BankIndex;          // +0x0c
-    ~CPrimitive();                                      // 0x004C4160 (manifest "CObject::~CObject")
-};
-
-}
-
-struct CPrimitiveListNode {
-    CPrimitiveListNode*            m_next;              // +0x00
-    CPrimitiveListNode*            m_prev;              // +0x04
-    NGraphicAppearance::CPrimitive m_value;             // +0x08
-};
-
-struct CPrimitiveList {                                 // STLport list<CPrimitive>: the header-node pointer
-    CPrimitiveListNode* m_head;
-    bool empty() const { return m_head->m_next == m_head; }
-};
-
-struct CComponentListNode {
-    CComponentListNode*                              m_next;    // +0x00
-    CComponentListNode*                              m_prev;    // +0x04
-    NGraphicAppearance::CAGraphicAppearanceComponent* m_value;  // +0x08
-};
-
-struct CComponentList {                                 // STLport list<CAGraphicAppearanceComponent*>: the header-node pointer
-    CComponentListNode* m_head;
-};
-
-struct CMesh;
-
-struct CMeshVector {                                    // retail std::vector<CMesh*>: first, last, end
-    CMesh** m_pFirst;
-    CMesh** m_pLast;
-    CMesh** m_pEnd;
-    void reserve(unsigned long count);                  // 0x004C46C0
-};
+// NF556 (2026-11-30): onto engine/NGraphicAppearance_CTCGraphicAppearance.h (FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPER_BODY declares the const
+//   member, line 221; Components the typed STLport list) with the landed 0x004BE3E0's body (it defines the same member inline in its TU and
+//   binds the PDB reserve here): self Ego_r + FableWin ?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z;
+//   the reserve callee is the PDB spelling tabled to 0x004C46C0 (witness 0x004BE3E0).
+// Row-carried pick-any form (NF543-3 / NF550-1, as NF554's 0x009CC210): eleven landed objects (0x004BDA30 / 0x004BDB40 / 0x004BDD70 / 0x004BDE90 /
+//   0x004BE000 / 0x004BE170 / 0x004BE2C0 / 0x004BE3E0 / 0x004C0560 / 0x004C08C0 / 0x004C0C80) already emit this body pick-any from the same inline
+//   definition, the ones pk resolves EQ at 0x004BD420; a strong definition here would duplicate them. A TU-local user compiled with
+//   inline_depth(0) emits the body as this row's COMDAT copy. DEBT: retail's shape is one out-of-line copy.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPER_BODY
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPERNAMES
+#include "engine/ETCInterfaceType.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
+#include "engine/NGraphicAppearance_CMeshInfo.h"
 
 namespace NGraphicAppearance {
 
-class CAGraphicAppearanceComponent { public:
-    virtual void v00(); virtual void v01();
-    virtual void GetAllMeshes(CMeshVector& meshes);     // slot 2 (+0x08)
-};
-
-}
-
-#pragma pack(push, 2)
-class CEngineGraphic { public:                                 // 14 bytes (PDB size 14)
-    unsigned long BankIndex;                            // +0x00
-    float         AnimStep;                             // +0x04
-    float         RenderSizeX;                          // +0x08
-    bool          AdditiveAlpha;                        // +0x0c
-    unsigned char Type;                                 // +0x0d
-};
-#pragma pack(pop)
-
-namespace NGraphicAppearance {
-
-class CTCGraphicAppearance { public:
-    void*          __vftable;                           // +0x00 (CTCBase)
-    CThing*        ParentThing;                         // +0x04
-    bool           ToBeRemoved;                         // +0x08
-    bool           IsInGlobalUpdateTCs;                 // +0x09
-    unsigned char  MeshEffects[0x0c];                   // +0x0c map<void*, CMeshEffectPriorityEntry> (STLport)
-    unsigned char  TintColours[0x0c];                   // +0x18 map<void*, CRGBColour> (STLport)
-    CTCAnimationBase* PTCAnimation;                     // +0x24
-    C3DVector      CachedStaticFocalPosOffset;          // +0x28
-    float          Scale;                               // +0x34
-    CPrimitiveList Primitives;                          // +0x38 list<CPrimitive> (header-node pointer)
-    CComponentList Components;                          // +0x3c list<CAGraphicAppearanceComponent*> (header-node pointer)
-    unsigned long  LightingChannel;                     // +0x40 CEnginePrimitiveThemeChannelDesc
-    CEngineGraphic MainGraphic;                         // +0x44
-    unsigned short ActivePersistenceFlags;              // +0x52
-    long           FrameUpdatedWasRenderedFlag;         // +0x54
-    unsigned char  UpdatePrimitiveReasons;              // +0x58
-    unsigned char  SelfIlluminating : 1;                // +0x59 bit 0
-    unsigned char  ForceResendEveryRenderFrame : 1;     //        bit 1
-    unsigned char  ResendPrimsEveryRenderFrame : 1;     //        bit 2
-    unsigned char  DisableOcclusionTesting : 1;         //        bit 3
-    unsigned char  DrawAfterWater : 1;                  //        bit 4
-    unsigned char  CachedStaticFocalPos : 1;            //        bit 5
-    unsigned char  RenderedLastFrame : 1;               //        bit 6
-    unsigned char  PrimitivesDrawn : 1;                 //        bit 7
-    unsigned char  Alpha;                               // +0x5a
-    signed char    ByPassColorFilter;                   // +0x5b
-    void GetAllMeshes(CMeshVector& meshes);
-};
-
-void CTCGraphicAppearance::GetAllMeshes(CMeshVector& meshes)
+inline void CTCGraphicAppearance::GetAllMeshes(std::vector<CMeshInfo>& meshes) const
 {
     meshes.reserve(4);
-    for (CComponentListNode* node = Components.m_head->m_next; node != Components.m_head; node = node->m_next)
-        node->m_value->GetAllMeshes(meshes);
+    for (std::list<CAGraphicAppearanceComponent*>::const_iterator it = Components.begin(); it != Components.end(); ++it)
+        (*it)->GetMeshesUsed(meshes);
 }
 
+}
+
+namespace {
+#pragma inline_depth(0)
+void UseGetAllMeshes(const NGraphicAppearance::CTCGraphicAppearance& appearance, std::vector<NGraphicAppearance::CMeshInfo>& meshes)
+{
+    appearance.GetAllMeshes(meshes);
+}
+#pragma inline_depth()
 }

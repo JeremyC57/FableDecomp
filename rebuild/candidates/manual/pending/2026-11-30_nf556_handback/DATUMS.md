@@ -1,0 +1,1 @@
+# NF556 datums: no datum, data-symbol or EINIT change in run dir N1 (the 0x0063E3C0 data line ?g_BlockNeighbourOffsets@@3QBVC2DCoordI@@B 0x01385978 reproduces unchanged; the 0x00734050 / 0x00D80BA0 data references (CMainGameComponent::ConstantFPS 0x01375550, pDSTGame 0x0143E8F8) keep their HEAD spellings). DATUM_WITNESSES.tsv is header-only.

@@ -1,0 +1,24 @@
+00da2a20 rc=0 00da2a20   RELOCATION_MATCH PASS   UpdateTarget
+009cbe10 rc=0 009cbe10   RELOCATION_MATCH PASS   ConvertPathToFilename
+009cccd0 rc=0 009cccd0   RELOCATION_MATCH PASS   InternalWriteEntryData
+009cc410 rc=0 009cc410   RELOCATION_MATCH PASS   FindIndexBySymbolCRC
+009cbc20 rc=0 009cbc20   MATCH            PASS   NotifyEntryAdded
+0059b79a rc=0 0059b79a   RELOCATION_MATCH PASS   GetMenuBranchFromDefIndex
+006aff00 rc=0 006aff00   RELOCATION_MATCH PASS   UpdateCollisionGroundIneractions
+009ba9d0 rc=0 009ba9d0   MATCH            PASS   Init
+00637b10 rc=0 00637b10   MATCH            PASS   GetCellsForThingLayerCellPositions
+00637e70 rc=0 00637e70   RELOCATION_MATCH PASS   GetThingLayerCellPositions
+00a5aca0 rc=0 00a5aca0   RELOCATION_MATCH PASS   Copy
+004b1960 rc=0 004b1960   RELOCATION_MATCH PASS   GetAcceptedBoastsForScript
+004b19f0 rc=0 004b19f0   RELOCATION_MATCH PASS   GetBoastsForScript
+00706800 rc=0 00706800   RELOCATION_MATCH PASS   GetAppearanceModifierList
+0077dbc0 rc=0 0077dbc0   RELOCATION_MATCH PASS   GetQuestCards
+0063e3c0 rc=0 0063e3c0   RELOCATION_MATCH PASS   GetImpassabilityFactorAround
+004bd420 rc=0 004bd420   RELOCATION_MATCH PASS   GetAllMeshes
+005fae90 rc=0 005fae90   RELOCATION_MATCH PASS   RemapUIDsForLoading
+0083f9b0 rc=0 0083f9b0   RELOCATION_MATCH PASS   Open
+0082a390 rc=0 0082a390   RELOCATION_MATCH PASS   GetNonAutoMarkers
+00734050 rc=0 00734050   RELOCATION_MATCH PASS   SetBlocked
+005cd6b7 rc=0 005cd6b7   RELOCATION_MATCH PASS   ConvertMap
+00d80ba0 rc=0 00d80ba0   RELOCATION_MATCH PASS   Alloc
+ALLDONE

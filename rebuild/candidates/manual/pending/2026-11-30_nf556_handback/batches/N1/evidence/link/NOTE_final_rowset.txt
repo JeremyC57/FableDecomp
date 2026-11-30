@@ -1,0 +1,12 @@
+NF556: unit.txt / control.txt were run on 24 rows that included 0x00706800 and not the owner 0x00637FC0. The final N1 drops 0x00706800 and
+adds 0x00637FC0 (body-order edit). Dropping an object from the new side cannot add a duplicate; the reordered owner's DEF / UND sets equal
+HEAD's (owner_00637fc0/objcmp: 0 DEF / UND lines, 0 BODY_DIFF), and the HEAD owner object is already in the census of both sets, so the
+0-NEWDUP result stands for the final row set. EXPECT.txt is left as written before the run.
+The thin rows 0x00637B10 / 0x00637E70 were compiled against the HEAD owner text (the payload resolves ../src/compiled/ in root_head); the
+reordered owner text is byte-identical in every function (owner_00637fc0/objcmp/00637fc0*.txt), so their objects are unchanged.
+The owner source has no includer besides the two thin rows (grep of rebuild/src and rebuild/tests).
+After the first hand-back the coordinator took 0x0071DE20 out of N1 (NF532-4 pk: gained NEQ pick-any push_back at the table address
+0x005B3325). Dropping an object from the new side cannot add a duplicate, and HEAD's 0x0071DE20 object stays in the census side, so the
+0-NEWDUP unit result stands for the final 23 rows. The aggregate evidence files (rederive, tblderive_final, CALLEE*, DEFINERS, drectve,
+gained, includers, name_gate/SUMMARY, vland/*, old_new_spelling_census) had their 0x0071DE20 lines filtered out; the 24-row originals and
+0x0071DE20's per-row evidence are in work/dropped_0071de20 (snapshot24/, evidence/). unit.txt / control.txt are unchanged files.

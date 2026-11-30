@@ -1,0 +1,8 @@
+graded False ?Copy@CBuyHouseDef@@QAEXPAVCDefClassBase@@@Z -> ?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@@Z
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ??4?$CArray@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@@QAEAAV0@ABV0@@Z - -> pickany/code
+DEF ??4?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@QAEAAV0@ABV0@@Z - -> pickany/code
+DEF ?Copy@CBuyHouseDef@@QAEXPAVCDefClassBase@@@Z strong/code -> -
+DEF ?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@@Z - -> strong/code
+UND ??4?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z - new
+UND ?BaseCopy@CBuyHouseBase@@QAEXPAVCDefClassBase@@@Z head -

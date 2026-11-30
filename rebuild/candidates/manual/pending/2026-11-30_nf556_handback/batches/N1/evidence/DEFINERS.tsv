@@ -1,0 +1,24 @@
+address	verdict	detail
+00da2a20	PASS	HEAD [] new [] expected []; planted control FLAGS
+009cbe10	PASS	HEAD [] new [] expected []; planted control FLAGS
+009cccd0	PASS	HEAD [] new [] expected []; planted control FLAGS
+009cc410	PASS	HEAD [] new [] expected []; planted control FLAGS
+009cbc20	PASS	HEAD [] new [] expected []; planted control FLAGS
+0059b79a	FAIL	HEAD [] new ['??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z'] expected []; planted control FLAGS
+006aff00	PASS	HEAD [] new [] expected []; planted control FLAGS
+009ba9d0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00637b10	PASS	HEAD [] new [] expected []; planted control FLAGS
+00637e70	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a5aca0	PASS	HEAD [] new [] expected []; planted control FLAGS
+004b1960	FAIL	HEAD [] new ['??_GCBoast@CQuestManager@@QAEPAXI@Z'] expected []; planted control FLAGS
+004b19f0	FAIL	HEAD [] new ['??_GCBoast@CQuestManager@@QAEPAXI@Z'] expected []; planted control FLAGS
+00706800	PASS	HEAD [] new [] expected []; planted control FLAGS
+0077dbc0	PASS	HEAD [] new [] expected []; planted control FLAGS
+0063e3c0	PASS	HEAD [] new [] expected []; planted control FLAGS
+004bd420	PASS	HEAD [] new [] expected []; planted control FLAGS
+005fae90	PASS	HEAD [] new [] expected []; planted control FLAGS
+0083f9b0	PASS	HEAD [] new [] expected []; planted control FLAGS
+0082a390	PASS	HEAD [] new [] expected []; planted control FLAGS
+00734050	PASS	HEAD [] new [] expected []; planted control FLAGS
+005cd6b7	FAIL	HEAD [] new ['??_7CActionParam@NUISystem@@6B@', '??_7CActionParamState@NUISystem@@6B@', '??_G?$pair@VCWideString@@J@std@@QAEPAXI@Z', '??_GCActionParam@NUISystem@@UAEPAXI@Z', '??_GCActionParamState@NUISystem@@UAEPAXI@Z', '??_GCWideString@@QAEPAXI@Z'] expected []; planted control FLAGS
+00d80ba0	FAIL	HEAD ['??_7CQ_HeroSoulsArenaScript@NScript@@6B@', '??_GCQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z'] new ['??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@', '??_7CQ_HeroSoulsArenaScript@NScript@@6B@', '??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z', '??_GCQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z'] expected ['??_7CQ_HeroSoulsArenaScript@NScript@@6B@', '??_GCQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z']; planted control FLAGS

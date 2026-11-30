@@ -1,0 +1,13 @@
+009cbe10 CBankFile::ConvertPathToFilename RELOCATION_MATCH
+OK   00997620 +35    agree_pdb        ?SplitPath@CAFile@@SIXABVCWideString@@PAV2@111@Z
+OK   0099aed0 +12    split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+OK   0099b2c0 +5a    agree_pdb        ?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+OK   0099b510 +3e    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b8d0 +4c    agree_pdb        ??YCWideString@@QAEABV0@ABV0@@Z
+OK   0099e480 +2c    agree_pdb        ?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+FAIL 009cbe10 self   split_fixable    ?ConvertPathToFilename@CBankFile_Retail@@QBE?AVCCharString@@ABV2@@Z   [landed: ?ConvertPathToFilename@CBankFile@@ABE?AVCCharString@@ABV2@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CAFile: #include "engine/CAFile.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBankFile_Retail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

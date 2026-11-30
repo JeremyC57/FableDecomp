@@ -1,0 +1,23 @@
+00da2a20 SAME 0 0 |  |- 
+009cbe10 FEWER 1 0 |  |- 009cbe10 WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009cccd0 FEWER 2 0 |  |- 009cccd0 WARN SHARED_HEADER_AVAILABLE CBankFileEntryUpdateData (engine/CBankFileEntryUpdateData.h); 009cccd0 WARN SHARED_HEADER_AVAILABLE CPackedUIntArray (engine/CPackedUIntArray.h)
+009cc410 FEWER 1 0 |  |- 009cc410 WARN STANDIN_LEAF ?LookupValue@CDataBank@NGameText@@QAEPAXK@Z (catalog CBankFile::FindIndexBySymbolCRC; names another function)
+009cbc20 SAME 0 0 |  |- 
+0059b79a FEWER 1 0 |  |- 0059b79a WARN SHARED_HEADER_AVAILABLE CTCInventoryTrade (engine/CTCInventoryTrade.h)
+006aff00 FEWER 4 0 |  |- 006aff00 WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h); 006aff00 WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h); 006aff00 WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h); 006aff00 WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+009ba9d0 FEWER 1 0 |  |- 009ba9d0 WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00637b10 FEWER 3 0 |  |- 00637b10 WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h); 00637b10 WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h); 00637b10 WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+00637e70 FEWER 3 0 |  |- 00637e70 WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h); 00637e70 WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h); 00637e70 WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+00a5aca0 DIFF 1 1 | 00a5aca0 WARN STANDIN_LEAF ?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@@Z (catalog CBuyHouseDef::Copy; names another function) |- 00a5aca0 WARN SHARED_HEADER_AVAILABLE CBuyHouseDef (engine/CBuyHouseDef.h)
+004b1960 FEWER 1 0 |  |- 004b1960 WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b19f0 FEWER 1 0 |  |- 004b19f0 WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+00706800 FEWER 1 0 |  |- 00706800 WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+0077dbc0 FEWER 3 0 |  |- 0077dbc0 WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h); 0077dbc0 WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h); 0077dbc0 WARN SHARED_HEADER_AVAILABLE CTCHeroCentre (engine/CTCHeroCentre.h)
+0063e3c0 FEWER 2 0 |  |- 0063e3c0 WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h); 0063e3c0 WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004bd420 FEWER 3 0 |  |- 004bd420 WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h); 004bd420 WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h); 004bd420 WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+005fae90 FEWER 2 0 |  |- 005fae90 WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h); 005fae90 WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0083f9b0 SAME 2 2 |  |- 
+0082a390 FEWER 2 0 |  |- 0082a390 WARN SHARED_HEADER_AVAILABLE CMarkerInfo (engine/CMarkerInfo.h); 0082a390 WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+00734050 FEWER 3 0 |  |- 00734050 WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h); 00734050 WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h); 00734050 WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005cd6b7 DIFF 1 1 | 005cd6b7 WARN RELOC_NAME: ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z -> 0040f0a0 labelled 'std::operator==<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >' |- 005cd6b7 WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+00d80ba0 FEWER 2 0 |  |- 00d80ba0 WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsArenaScript (engine/CQ_HeroSoulsArenaScript.h); 00d80ba0 WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)

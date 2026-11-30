@@ -1,0 +1,5 @@
+# written before the run (NF556, run 3, 24 rows): unit link = census objects (work/cen_N1, 163 HEAD sources, incl. the Option S owners
+# 0x00637FC0 / 0x004B2890 / 0x005A04F7 / 0x005CE0E6) + the rows' HEAD objects (set 0) v census + the new objects of the 19 non-thin rows
+# (set 1; the 5 Option S thin rows 00637b10 / 00637e70 / 004b1960 / 0059b79a / 005cd6b7 are their owners' TUs, one object per TU):
+# expected 0 NEWDUP. Control link (set 1 + a planted copy of 00da2a20's new object): exactly 1 NEWDUP,
+# ?UpdateTarget@CBriarRose@CQ_MinionCampScript@NScript@@AAE_NXZ plant_00da2a20.obj v 00da2a20.obj.

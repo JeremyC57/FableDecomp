@@ -1,0 +1,15 @@
+004b1960 CQuestManager::GetAcceptedBoastsForScript RELOCATION_MATCH
+FAIL 00411570 +42    split_fixable    ?Compare_00411570@@YIJPBD0@Z   [landed: ?Compare@?$CBasicString@D@@KIJPBD0@Z,?Compare@@YIJPBD0@Z,?Compare@N006d41f0@@YIHPBD0@Z]
+FAIL 004b1960 self   split_fixable    ?GetAcceptedBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAUCBoastList@@@Z   [landed: ?GetAcceptedBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@@Z]
+FAIL 004b73a0 +69    split_fixable    ??0CBoast@@QAE@ABU0@@Z   [landed: ??0CBoast@CQuestManager@@QAE@ABV01@@Z,??0CSecond_004b73a0@@QAE@ABU0@@Z]
+FAIL 004b8c00 +12    split_unknown    ?clear@CBoastList@@QAEXXZ   [landed: ?BaseReadDone@@YIXPAUCActiveFile@@@Z,?Clear@BoastList@@QAEXXZ,?clear@?$CSTLList@UCBoast@@@@QAEXXZ,?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoas]
+OK   00bfea0e +54    agree_std        _malloc
+FAIL SHARED_HEADER_AVAILABLE (row) CQuestManager: #include "engine/CQuestManager.h"
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBoast: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBoastNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBoastList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

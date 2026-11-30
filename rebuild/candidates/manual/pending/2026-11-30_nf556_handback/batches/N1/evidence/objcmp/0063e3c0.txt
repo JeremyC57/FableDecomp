@@ -1,0 +1,21 @@
+graded False ?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAUCFloatVector@@_N@Z -> ?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAV?$vector@MV?$allocator@M@std@@@std@@_N@Z
+leaf_raw_equal True leaf_masked_equal True 177 177
+DEF ??$_Destroy@PAM@std@@YAXPAM0@Z - -> pickany/code
+DEF ??$__copy_ptrs@PAMPAM@std@@YAPAMPAM00ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__destroy@PAMM@std@@YAXPAM00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??A?$vector@MV?$allocator@M@std@@@std@@QAEAAMI@Z - -> pickany/code
+DEF ??ACFloatVector@@QAEAAMK@Z pickany/code -> -
+DEF ?CopyDown@CFloatVector@@SAPAMPAM00@Z pickany/code -> -
+DEF ?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAUCFloatVector@@_N@Z strong/code -> -
+DEF ?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAV?$vector@MV?$allocator@M@std@@@std@@_N@Z - -> strong/code
+DEF ?__copy_trivial@std@@YAPAXPBX0PAX@Z - -> pickany/code
+DEF ?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ - -> pickany/code
+DEF ?begin@CFloatVector@@QAEPAMXZ pickany/code -> -
+DEF ?clear@?$vector@MV?$allocator@M@std@@@std@@QAEXXZ - -> pickany/code
+DEF ?clear@CFloatVector@@QAEXXZ pickany/code -> -
+DEF ?end@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ - -> pickany/code
+DEF ?end@CFloatVector@@QAEPAMXZ pickany/code -> -
+DEF ?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z - -> pickany/code
+DEF ?erase@CFloatVector@@QAEXPAM0@Z pickany/code -> -

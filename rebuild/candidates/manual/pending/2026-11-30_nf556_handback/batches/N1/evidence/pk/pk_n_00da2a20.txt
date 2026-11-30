@@ -1,0 +1,4 @@
+# leaf ?UpdateTarget@CBriarRose@CQ_MinionCampScript@NScript@@AAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ
+EQ        EQ                 00cd1fb1 b,o      pickany     15 leaf=n reach=n ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z

@@ -1,0 +1,13 @@
+00637b10 CThingMapManager::GetCellsForThingLayerCellPositions MATCH
+FAIL 00637b10 self   split_fixable    ?GetCellsForThingLayerCellPositions@CThingMapManager@@QAEXPAUCMapCellPosInfoGroup@@@Z   [landed: ?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) C2DExtentsI: #include "engine/C2DExtentsI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DCoordI: #include "engine/C2DCoordI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingMapManager: #include "engine/CThingMapManager.h"
+FAIL LOCAL_CLASS CMapwhoLevelInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingMapCell: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingMapInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMapCellPosInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMapCellPosInfoGroup: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

@@ -1,0 +1,31 @@
+address	from	to	pdb_equals_leaf	note
+00da2a20	split_fixable	agree_pdb	y	
+009cbe10	split_fixable	agree_pdb	y	
+009cccd0	split_fixable	agree_pdb	y	
+009cc410	split_fixable	agree_pdb	y	
+009cbc20	split_fixable	agree_pdb	y	
+0059b79a	split_fixable	agree_pdb	y	
+006aff00	split_fixable	agree_pdb	y	
+009ba9d0	split_fixable	agree_pdb	y	
+00637b10	split_fixable	agree_pdb	y	
+00637e70	split_fixable	agree_pdb	y	
+00a5aca0	split_fixable	agree_pdb	y	
+004b1960	split_fixable	agree_pdb	y	
+004b19f0	split_fixable	agree_pdb	y	
+0077dbc0	split_fixable	agree_pdb	y	
+0063e3c0	split_fixable	agree_pdb	y	
+004bd420	split_fixable	agree_pdb	y	
+005fae90	split_fixable	agree_pdb	y	
+0083f9b0	split_fixable	agree_pdb	y	
+0082a390	split_fixable	agree_pdb	y	
+00734050	split_fixable	agree_pdb	y	
+005cd6b7	split_fixable	agree_pdb	y	
+00d80ba0	split_fixable	agree_pdb	y	
+00637fc0	agree_pdb	agree_pdb	y	
+00686af0	split_fixable	agree_pdb	callee: its GetThingManager@CTCInventoryMap stand-in binder line goes (0x005FAE90)
+00739b40	split_fixable	agree_pdb	callee: the CThingPointerVector::resize stand-in line goes (0x0077DBC0)
+00a5ae00	split_fixable	agree_pdb	callee: the BaseCopy stand-in line is replaced by the vector operator= spelling (0x00A5ACA0)
+005d86b2	split_unknown	agree_std	callee: the allocator-less push_back line is replaced (0x005CD6B7)
+009d20d0	split_unknown	agree_std	callee: the CKeyEntryVectorMap stand-in line is replaced (0x009CC410)
+0040f0a0	split_unknown	agree_std (measured; see note)	callee: measured with the Compare_Unsigned16Array line gone; HAND_TABLE_CHANGES rewitnesses that line to 0x0059A238 (R522-6), which the sandbox did not apply, so after landing 0x0040F0A0 may stay split_unknown
+00637da0	split_unknown	split_fixable	callee: the global-class InitPos stand-in line is replaced by the Ego_r NThingMap spelling; its own landed self is still a stand-in (open NF100 claim, F556-15)

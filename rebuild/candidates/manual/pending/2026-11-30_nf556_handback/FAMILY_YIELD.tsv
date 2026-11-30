@@ -1,0 +1,4 @@
+family	rows	probed	gated	ported	held	header_lane	no_time	not_naming	note
+NF553 no_time (third agent)	35	35	18	16	11	8	0	0	gated includes 0x00706800 and 0x0071DE20 (full gates, then held on the NF557 / NF532-4 pk gotcha)
+NF554 no_time	9	9	3	3	3	3	0	0	
+NF554 no_time (CBankFile pass_nodecl)	4	4	3	3	0	1	0	0	

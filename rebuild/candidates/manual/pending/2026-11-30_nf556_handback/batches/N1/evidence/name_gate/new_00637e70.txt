@@ -1,0 +1,5 @@
+00637e70 CThingMapManager::GetThingLayerCellPositions RELOCATION_MATCH
+OK   00637da0 +80    split_fixable    ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z   [landed: ?InitPos@CThingMapManager@@QAEXABVC2DCoordI@@PAUCMapCellPosInfo@@J@Z]
+OK   00637e70 self   agree_pdb        ?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z
+OK   00bfea70 +1f    agree_pdb        __ftol2
+NAME_GATE PASS

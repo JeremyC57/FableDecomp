@@ -1,0 +1,24 @@
+00da2a20 rc=0 00da2a20   RELOCATION_MATCH PASS   UpdateTarget
+009cbe10 rc=0 009cbe10   HEADER_POLICY    -      ConvertPathToFilename
+009cccd0 rc=0 009cccd0   HEADER_POLICY    -      InternalWriteEntryData
+009cc410 rc=0 009cc410   RELOCATION_MATCH PASS   FindIndexBySymbolCRC
+009cbc20 rc=0 009cbc20   MATCH            PASS   NotifyEntryAdded
+0059b79a rc=0 0059b79a   HEADER_POLICY    -      GetMenuBranchFromDefIndex
+006aff00 rc=0 006aff00   HEADER_POLICY    -      UpdateCollisionGroundIneractions
+009ba9d0 rc=0 009ba9d0   HEADER_POLICY    -      Init
+00637b10 rc=0 00637b10   HEADER_POLICY    -      GetCellsForThingLayerCellPositions
+00637e70 rc=0 00637e70   HEADER_POLICY    -      GetThingLayerCellPositions
+00a5aca0 rc=0 00a5aca0   HEADER_POLICY    -      Copy
+004b1960 rc=0 004b1960   HEADER_POLICY    -      GetAcceptedBoastsForScript
+004b19f0 rc=0 004b19f0   HEADER_POLICY    -      GetBoastsForScript
+00706800 rc=0 00706800   HEADER_POLICY    -      GetAppearanceModifierList
+0077dbc0 rc=0 0077dbc0   HEADER_POLICY    -      GetQuestCards
+0063e3c0 rc=0 0063e3c0   HEADER_POLICY    -      GetImpassabilityFactorAround
+004bd420 rc=0 004bd420   HEADER_POLICY    -      GetAllMeshes
+005fae90 rc=0 005fae90   HEADER_POLICY    -      RemapUIDsForLoading
+0083f9b0 rc=0 0083f9b0   HEADER_POLICY    -      Open
+0082a390 rc=0 0082a390   HEADER_POLICY    -      GetNonAutoMarkers
+00734050 rc=0 00734050   HEADER_POLICY    -      SetBlocked
+005cd6b7 rc=0 005cd6b7   HEADER_POLICY    -      ConvertMap
+00d80ba0 rc=0 00d80ba0   HEADER_POLICY    -      Alloc
+ALLDONE

@@ -1,0 +1,13 @@
+00d80ba0 NScript::CQ_HeroSoulsArenaScript::Alloc RELOCATION_MATCH
+OK   00bfea1a +a     agree_pdb        ??2@YAPAXI@Z
+OK   00cb8110 +1a    split_fixable    ??0CScriptBase@@QAE@XZ   [landed: ??0CScriptBaseNative@@QAE@XZ]
+FAIL 00d80ba0 self   split_fixable    ?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterface@@@Z   [landed: ?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z]
+OK   012d3994 +26    agree_pdb        ??_7CQ_HeroSoulsArenaScript@NScript@@6B@
+OK   0143e8f8 +2c    split_fixable    ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A   [landed: ?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A,?g_pScriptTimerManager@@3PAUCTimerManager@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CScriptBase: #include "engine/CScriptBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CQ_HeroSoulsArenaScript: #include "engine/CQ_HeroSoulsArenaScript.h"
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _STLP_alloc_proxy: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Vector_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

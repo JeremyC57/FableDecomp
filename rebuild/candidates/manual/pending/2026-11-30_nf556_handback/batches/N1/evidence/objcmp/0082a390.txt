@@ -1,0 +1,24 @@
+graded False ?GetNonAutoMarkers@CMiniMapDisplay@@QAEXAAUCMarkerPtrList@@@Z -> ?GetNonAutoMarkers@CMiniMapDisplay@@QBEXAAV?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 77 77
+DEF ??0?$_List_iterator@PBVCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Const_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0iterator@CMarkerPtrList@@QAE@PAUSMarkerPtrNode@@@Z pickany/code -> -
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??C?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Const_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QBEPBVCMarkerInfo@CMiniMapDisplay@@XZ - -> pickany/code
+DEF ??D?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Const_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QBEABVCMarkerInfo@CMiniMapDisplay@@XZ - -> pickany/code
+DEF ??E?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Const_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ?CreateNode@CMarkerPtrList@@QAEPAUSMarkerPtrNode@@ABQAUCMarkerInfo@@@Z pickany/code -> -
+DEF ?GetNonAutoMarkers@CMiniMapDisplay@@QAEXAAUCMarkerPtrList@@@Z strong/code -> -
+DEF ?GetNonAutoMarkers@CMiniMapDisplay@@QBEXAAV?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@@Z - -> strong/code
+DEF ?Insert@CMarkerPtrList@@QAEXUiterator@1@ABQAUCMarkerInfo@@@Z pickany/code -> -
+DEF ?_M_create_node@?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@IAEPAU?$_List_node@PBVCMarkerInfo@CMiniMapDisplay@@@2@ABQBVCMarkerInfo@CMiniMapDisplay@@@Z - -> pickany/code
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?allocate@?$allocator@U?$_List_node@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEPAU?$_List_node@PBVCMarkerInfo@CMiniMapDisplay@@@2@IPBX@Z - -> pickany/code
+DEF ?begin@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QBE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Const_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@2@XZ - -> pickany/code
+DEF ?end@?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@2@XZ - -> pickany/code
+DEF ?end@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QBE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Const_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@2@XZ - -> pickany/code
+DEF ?end@CMarkerPtrList@@QAE?AUiterator@1@XZ pickany/code -> -
+DEF ?insert@?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@PBVCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@2@U32@ABQBVCMarkerInfo@CMiniMapDisplay@@@Z - -> pickany/code
+DEF ?push_back@?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEXABQBVCMarkerInfo@CMiniMapDisplay@@@Z - -> pickany/code
+DEF ?push_back@CMarkerPtrList@@QAEXABQAUCMarkerInfo@@@Z pickany/code -> -

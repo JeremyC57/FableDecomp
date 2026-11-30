@@ -1,0 +1,3 @@
+009cbe10	CBankFile_Retail	-	-	CBankFile	-	-	NO_MEMBER (the body reads no member of this: SplitPath / CWideString operations on locals and the argument only)
+009cbc20	-	-	-	CBankFile	-	-	NO_MEMBER (empty body, `ret 0Ch`)
+0063e3c0	CWorldMap	-	-	CWorldMap	-	-	NO_MEMBER (the body calls PeekDefinitionManager / IsPosPassable on this and reads the global g_BlockNeighbourOffsets; no data member)

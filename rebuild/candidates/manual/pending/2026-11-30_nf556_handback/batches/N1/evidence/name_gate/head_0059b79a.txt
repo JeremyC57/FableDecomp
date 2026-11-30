@@ -1,0 +1,11 @@
+0059b79a CTCInventoryTrade::GetMenuBranchFromDefIndex RELOCATION_MATCH
+OK   0044c6b0 +110   split_fixable    ?Get@CGameDefinitionManager@@SIAAV1@XZ   [landed: ?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z,?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ]
+FAIL 0059b79a self   split_fixable    ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@QAEPAUCMenuBranch@@JPAUCMenuTree@@PAJ@Z   [landed: ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z]
+OK   005d96f0 +2a9   agree_pdb        ?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z
+OK   005d97b0 +1ee   agree_pdb        ?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z
+OK   0099eae0 +122   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +107   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009ad410 +117   split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryTrade: #include "engine/CTCInventoryTrade.h"
+FAIL LOCAL_CLASS CMenuTree: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

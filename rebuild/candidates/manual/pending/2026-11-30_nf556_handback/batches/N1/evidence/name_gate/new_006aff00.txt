@@ -1,0 +1,5 @@
+006aff00 CTCPhysicsBase::UpdateCollisionGroundIneractions RELOCATION_MATCH
+OK   0063ab10 +26    agree_pdb        ?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z
+OK   00686a70 +a     agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+OK   006aff00 self   agree_pdb        ?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+NAME_GATE PASS

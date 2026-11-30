@@ -1,0 +1,41 @@
+graded False ?GetBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAUCBoastList@@@Z -> ?GetBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 141 141
+DEF ??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0iterator@CBoastList@@QAE@PAUCBoastNode@@@Z pickany/code -> -
+DEF ??1CBoast@CQuestManager@@QAE@XZ - -> pickany/code
+DEF ??8?$CBasicString@D@@QBE_NABV0@@Z - -> pickany/code
+DEF ??8CCharString@@QBE_NABV0@@Z - -> pickany/code
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??C?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QBEPBVCBoast@CQuestManager@@XZ - -> pickany/code
+DEF ??D?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QBEABVCBoast@CQuestManager@@XZ - -> pickany/code
+DEF ??E?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??_GCBoast@CQuestManager@@QAEPAXI@Z - -> pickany/code
+DEF ?GetBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAUCBoastList@@@Z strong/code -> -
+DEF ?GetBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@@Z - -> strong/code
+DEF ?GetScriptName@CBoast@CQuestManager@@QBEABVCCharString@@XZ - -> pickany/code
+DEF ?SameString@@YA_NPAVCCharStringData@@0@Z pickany/code -> -
+DEF ?_M_create_node@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@IAEPAU?$_List_node@VCBoast@CQuestManager@@@2@ABVCBoast@CQuestManager@@@Z - -> pickany/code
+DEF ?_M_create_node@CBoastList@@QAEPAUCBoastNode@@ABUCBoast@@@Z pickany/code -> -
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?allocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEPAU?$_List_node@VCBoast@CQuestManager@@@2@IPBX@Z - -> pickany/code
+DEF ?begin@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@2@XZ - -> pickany/code
+DEF ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEXPAU?$_List_node@VCBoast@CQuestManager@@@2@I@Z - -> pickany/code
+DEF ?end@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@XZ - -> pickany/code
+DEF ?end@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@2@XZ - -> pickany/code
+DEF ?end@CBoastList@@QAE?AUiterator@1@XZ pickany/code -> -
+DEF ?insert@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@U32@ABVCBoast@CQuestManager@@@Z - -> pickany/code
+DEF ?insert@CBoastList@@QAEXUiterator@1@ABUCBoast@@@Z pickany/code -> -
+DEF ?push_back@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z - -> pickany/code
+DEF ?push_back@CBoastList@@QAEXABUCBoast@@@Z pickany/code -> -
+UND ??0CBoast@@QAE@ABU0@@Z head -
+UND ??0CBoast@CQuestManager@@QAE@ABV01@@Z - new
+UND ??1CCharString@@QAE@XZ - new
+UND ??1CWideString@@QAE@XZ - new
+UND ??3@YAXPAX@Z - new
+UND ?Compare@?$CBasicString@D@@KIJPBD0@Z - new
+UND ?Compare_00411570@@YIJPBD0@Z head -
+UND ?clear@CBoastList@@QAEXXZ head -
+UND _free - new

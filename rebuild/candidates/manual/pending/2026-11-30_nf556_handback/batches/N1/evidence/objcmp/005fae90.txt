@@ -1,0 +1,9 @@
+graded False ?RemapUIDsForLoading@CTCInventoryMap@@QAEXAAUCUIDVector@@@Z -> ?RemapUIDsForLoading@CTCInventoryMap@@ABEXAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 79 79
+DEF ?GetParentThing@CTCBase@@QBEABVCThing@@XZ - -> pickany/code
+DEF ?RemapUIDsForLoading@CTCInventoryMap@@ABEXAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z - -> strong/code
+DEF ?RemapUIDsForLoading@CTCInventoryMap@@QAEXAAUCUIDVector@@@Z strong/code -> -
+DEF ?begin@?$vector@_KV?$allocator@_K@std@@@std@@QAEPA_KXZ - -> pickany/code
+DEF ?end@?$vector@_KV?$allocator@_K@std@@@std@@QAEPA_KXZ - -> pickany/code
+UND ?GetThingManager@CTCBase@@IBEABVCThingManager@@XZ - new
+UND ?GetThingManager@CTCInventoryMap@@QAEPAVCThingManager@@XZ head -

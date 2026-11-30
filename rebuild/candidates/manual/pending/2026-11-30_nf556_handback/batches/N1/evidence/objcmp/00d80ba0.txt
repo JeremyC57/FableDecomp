@@ -1,0 +1,45 @@
+graded False ?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterface@@@Z -> ?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 92 92
+DEF ??$_Destroy@PAVCHeroSoulsRoundDef@@@std@@YAXPAVCHeroSoulsRoundDef@@0@Z - -> pickany/code
+DEF ??$_Destroy@VCHeroSoulsRoundDef@@@std@@YAXPAVCHeroSoulsRoundDef@@@Z - -> pickany/code
+DEF ??$__destroy@PAVCHeroSoulsRoundDef@@V1@@std@@YAXPAVCHeroSoulsRoundDef@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVCHeroSoulsRoundDef@@@std@@YAXPAVCHeroSoulsRoundDef@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterface@@@Z pickany/code -> -
+DEF ??0?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAVCHeroSoulsRoundDef@@V1@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsRoundDef@@@1@PAVCHeroSoulsRoundDef@@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@VCHeroSoulsRoundDef@@@@QAE@ABU?$allocator@VCHeroSoulsRoundDef@@@@PAVCHeroSoulsRoundDef@@@Z pickany/code -> -
+DEF ??0?$_Vector_base@VCHeroSoulsRoundDef@@@@QAE@ABU?$allocator@VCHeroSoulsRoundDef@@@@@Z pickany/code -> -
+DEF ??0?$_Vector_base@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsRoundDef@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@VCHeroSoulsRoundDef@@@@QAE@XZ pickany/code -> -
+DEF ??0?$allocator@VCHeroSoulsRoundDef@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@VCHeroSoulsRoundDef@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$vector@VCHeroSoulsRoundDef@@@@QAE@XZ pickany/code -> -
+DEF ??0?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsRoundDef@@@1@@Z - -> pickany/code
+DEF ??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterface@@@Z pickany/code -> -
+DEF ??0CQ_HeroSoulsArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ pickany/code -> -
+DEF ??1?$_STLP_alloc_proxy@PAVCHeroSoulsRoundDef@@V1@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VCHeroSoulsRoundDef@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@ - -> pickany/data
+DEF ??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z - -> pickany/code
+DEF ?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterface@@@Z strong/code -> -
+DEF ?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z - -> strong/code
+DEF ?deallocate@?$allocator@VCHeroSoulsRoundDef@@@std@@QAEXPAVCHeroSoulsRoundDef@@I@Z - -> pickany/code
+UND ??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ - new
+UND ??1CQ_HeroSoulsArenaScript@NScript@@UAE@XZ head -
+UND ??1CScriptBase@@UAE@XZ head -
+UND ??1CTimer@@QAE@XZ - new
+UND ??_G?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAEPAXI@Z - new
+UND ?Init@CQ_HeroSoulsArenaScript@NScript@@UAEXXZ - new
+UND ?Init@CScriptBase@@MAEXXZ - new
+UND ?Main@CQ_HeroSoulsArenaScript@NScript@@UAEXXZ - new
+UND ?Main@CScriptBase@@MAEXXZ - new
+UND ?OnPersist@CQ_HeroSoulsArenaScript@NScript@@UAEXAAVCPersistContext@@@Z - new
+UND ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z - new
+UND ?RegisterMain@CQ_HeroSoulsArenaScript@NScript@@UAEXXZ - new
+UND ?RegisterMain@CScriptBase@@MAEXXZ - new
+UND _free - new
+BODY_DIFF ??_GCQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z 30 48

@@ -1,5 +1,7 @@
 // LHNetworkLib::LHHttp2::Open() -- open the HTTP connection socket: 1 without a host name; otherwise create the socket and open it from ANY:0 to the proxy (when one is set) or the host, 0 on success, 3 on failure
-// Leaf: ?Open@LHHttp2@LHNetworkLib@@QAE
+// Leaf: ?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+// NF556 (2026-11-30): the Leaf line completed to the full spelling the object already defines (Ego_r ?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ,
+//   tabled here from 0x0083FB20); it was cut after `QAE`, so the tracker read a truncated self. No code change.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0083F9B0, 360 bytes (+ int3 padding), thiscall `ret`.
 // Identity: Ego_r.pdb ?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ (the no-argument overload; the debug build's
 //   0x0084E0B0). The catalog's "LHHttp_InitializeConnection" is descriptive.

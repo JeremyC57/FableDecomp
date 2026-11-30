@@ -1,0 +1,4 @@
+009ba9d0 CPersistContext::Init MATCH
+FAIL 009ba9d0 self   split_fixable    ?Init@CPersistContext@@QAEXPAVCStringParser@@P6AXPAVCCharString@@@Z_NPAVCDefinitionManager@@PAVCSymbolMap@@1@Z   [landed: ?Init@CPersistContext@@QAEXAAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV3@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+NAME_GATE FAIL (2)

@@ -1,0 +1,5 @@
+# leaf ?RemapUIDsForLoading@CTCInventoryMap@@ABEXAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?GetCurrentMapNumber@CThing@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetParentThing@CTCBase@@QBEABVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@_KV?$allocator@_K@std@@@std@@QAEPA_KXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@_KV?$allocator@_K@std@@@std@@QAEPA_KXZ

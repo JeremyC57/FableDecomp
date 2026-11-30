@@ -1,0 +1,2 @@
+# leaf ?UpdateCollisionGroundIneractions@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetThing@CTCPhysicsBase_Methods@@QAEPAVCThing@@XZ

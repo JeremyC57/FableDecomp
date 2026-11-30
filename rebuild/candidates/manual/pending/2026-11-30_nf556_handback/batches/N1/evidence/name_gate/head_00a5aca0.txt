@@ -1,0 +1,7 @@
+00a5aca0 CBuyHouseDef::Copy RELOCATION_MATCH
+FAIL 00a5aca0 self   split_fixable    ?Copy@CBuyHouseDef@@QAEXPAVCDefClassBase@@@Z   [landed: ?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointe]
+FAIL 00a5ae00 +a     split_fixable    ?BaseCopy@CBuyHouseBase@@QAEXPAVCDefClassBase@@@Z   [landed: ??4?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAEAAV01@ABV]
+FAIL RELOC_NAME: ?BaseCopy@CBuyHouseBase@@QAEXPAVCDefClassBase@@@Z -> 00a5ae00 labelled 'std::vector<std::pair<long, CCountedPointer<CContainmentVolume>>, std::allocator<std::pair<long, CCountedPointer<CContainmentVolume>>>>::operator='
+FAIL SHARED_HEADER_AVAILABLE (row) CBuyHouseDef: #include "engine/CBuyHouseDef.h"
+FAIL LOCAL_CLASS CBuyHouseBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

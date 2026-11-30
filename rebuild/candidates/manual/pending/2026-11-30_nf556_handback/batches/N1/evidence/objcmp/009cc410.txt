@@ -1,0 +1,11 @@
+graded False ?LookupValue@CDataBank@NGameText@@QAEPAXK@Z -> ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z
+leaf_raw_equal True leaf_masked_equal True 60 60
+DEF ?End@CKeyEntryVectorMap@NGameText@@QAEPAUSKeyEntry@2@XZ pickany/code -> -
+DEF ?Find@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QBEPBU?$pair@KK@std@@ABK@Z - -> pickany/code
+DEF ?Find@CKeyEntryVectorMap@NGameText@@QAEPAUSKeyEntry@2@ABK@Z pickany/code -> -
+DEF ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z - -> strong/code
+DEF ?LookupValue@CDataBank@NGameText@@QAEPAXK@Z strong/code -> -
+DEF ?LowerBound@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QBEPBU?$pair@KK@std@@ABK@Z - -> pickany/code
+DEF ?begin@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QBEPBU?$pair@KK@2@XZ - -> pickany/code
+DEF ?end@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QBEPBU?$pair@KK@2@XZ - -> pickany/code
+UND ?LowerBound@CKeyEntryVectorMap@NGameText@@QAEPAUSKeyEntry@2@ABK@Z head -

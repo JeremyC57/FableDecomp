@@ -1128,3 +1128,10 @@ Then pk stopped on NF532-4 for B2: 0x00BD27F0 and 0x00BA6EF0 (GetSupportedTypes)
 witness re-run. They go back to the pool: the fix is to compile their push_back as 0x00485FF3's TU does (optimize "y" off, "s" on).
 
 Container restart (2026-11-30, after the NF557 commit 3fd30d20a9): NF556 and NF558 were stopped mid-run and resumed from their transcripts, each told to treat every interrupted job as incomplete and re-run it, with "HEAD moved" (NF557) in the same message.
+
+**NF556 landed** (2026-11-30, NF556-1..4): 22 of 48 rows plus the owner edit 0x00637FC0; agree_pdb 32,515 -> 32,540, agree_std
+5,336 -> 5,338. Every pool row probed. Before landing: NF556 had skipped the clang layout gate on 17 rows ("leaves raw-equal") and was
+sent back (39 pairings, all SAME_OFFSET); 0x0071DE20 was pulled (NF532-4, gained NEQ push_back at 0x005B3325); the coordinator dropped
+two lines from EXPECTED_MOVES (a non-move and 0x0040F0A0, measured without the HAND rewitness). pk stopped by design on the thin rows'
+owner copies and 0x0083F9B0's HEAD-identical copy; witness was run by hand. NF556 departures: two scratch redirections wrote /tmp/x and
+/tmp/x1 (moved to the scratchpad by the coordinator); a read-only `git status` in one command (refused by the harness, did not run).

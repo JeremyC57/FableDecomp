@@ -1,0 +1,3 @@
+00637b10 CThingMapManager::GetCellsForThingLayerCellPositions MATCH
+OK   00637b10 self   agree_pdb        ?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z
+NAME_GATE PASS

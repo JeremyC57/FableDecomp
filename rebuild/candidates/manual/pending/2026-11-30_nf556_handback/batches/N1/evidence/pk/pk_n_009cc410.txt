@@ -1,0 +1,5 @@
+# leaf ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QBEPBU?$pair@KK@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QBEPBU?$pair@KK@2@XZ
+EQ        EQ                 009d20d0 a,o      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QBEPBU?$pair@KK@std@@ABK@Z
+NOADDR    NOADDR                    - -        pickany     34 leaf=n reach=n ?Find@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QBEPBU?$pair@KK@std@@ABK@Z

@@ -1,0 +1,272 @@
+graded False ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@QAEPAUCMenuBranch@@JPAUCMenuTree@@PAJ@Z -> ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
+leaf_raw_equal True leaf_masked_equal True 897 897
+DEF ??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCShop@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCShop@@@Z - -> pickany/code
+DEF ??$PeekTC@$$CBVCTCHeroStats@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHeroStats@@@Z - -> pickany/code
+DEF ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z - -> pickany/code
+DEF ??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCText@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z - -> pickany/code
+DEF ??$_Destroy@PAJ@std@@YAXPAJ0@Z - -> pickany/code
+DEF ??$_Destroy@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@YAXPAU?$pair@QAVCComponent@NUISystem@@J@0@@Z - -> pickany/code
+DEF ??$_Destroy@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@std@@YAXPAU?$pair@QAVCComponent@NUISystem@@PAVCList@2@@0@@Z - -> pickany/code
+DEF ??$_Destroy@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@std@@YAXPAU?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@0@@Z - -> pickany/code
+DEF ??$_Destroy@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@std@@YAXPAU?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@0@@Z - -> pickany/code
+DEF ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@1@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ??$__destroy@PAJJ@std@@YAXPAJ00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z - -> pickany/code
+DEF ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??0?$CCountedPointer@VCText@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??0?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@W4ENullDef@@@Z - -> pickany/code
+DEF ??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@ABU?$less@PAVCComponent@NUISystem@@@1@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@1@@Z - -> pickany/code
+DEF ??0?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@J@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@1@@Z - -> pickany/code
+DEF ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@QAE@ABU01@@Z - -> pickany/code
+DEF ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@1@@Z - -> pickany/code
+DEF ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@ABU01@@Z - -> pickany/code
+DEF ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@@Z - -> pickany/code
+DEF ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@ABU01@@Z - -> pickany/code
+DEF ??0?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@1@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@@1@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$pair@QAVCComponent@NUISystem@@J@std@@QAE@ABQAVCComponent@NUISystem@@ABJ@Z - -> pickany/code
+DEF ??0?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@QAE@ABQAVCComponent@NUISystem@@ABQAVCList@3@@Z - -> pickany/code
+DEF ??0?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAE@ABQAVCComponent@NUISystem@@ABU?$pair@VCWideString@@J@1@@Z - -> pickany/code
+DEF ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z - -> pickany/code
+DEF ??0?$pair@VCWideString@@J@std@@QAE@XZ - -> pickany/code
+DEF ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CCountedPointer@VCText@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ - -> pickany/code
+DEF ??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Rb_tree_base@U?$pair@QAVCComponent@NUISystem@@J@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@J@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$pair@VCWideString@@J@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??8?$CBasicString@D@@QBE_NPBD@Z - -> pickany/code
+DEF ??8CCharString@@QBE_NPBD@Z - -> pickany/code
+DEF ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??A?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAEAAJABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ??A?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAEAAPAVCList@NUISystem@@ABQAVCComponent@3@@Z - -> pickany/code
+DEF ??A?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAEAAU?$pair@VCWideString@@J@1@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ??A?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z - -> pickany/code
+DEF ??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ - -> pickany/code
+DEF ??C?$CCountedPointer@VCText@NUISystem@@@@QBEPAVCText@NUISystem@@XZ - -> pickany/code
+DEF ??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ - -> pickany/code
+DEF ??C?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@QBEPAU?$pair@QAVCComponent@NUISystem@@J@1@XZ - -> pickany/code
+DEF ??C?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QBEPAU?$pair@QAVCComponent@NUISystem@@PAVCList@2@@1@XZ - -> pickany/code
+DEF ??C?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QBEPAU?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@1@XZ - -> pickany/code
+DEF ??D?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QBEAAJXZ - -> pickany/code
+DEF ??D?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@QBEAAU?$pair@QAVCComponent@NUISystem@@J@1@XZ - -> pickany/code
+DEF ??D?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@std@@QBEAAU?$pair@QAVCComponent@NUISystem@@PAVCList@2@@1@XZ - -> pickany/code
+DEF ??D?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QBEAAU?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@1@XZ - -> pickany/code
+DEF ??E?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??E?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??R?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@QBEABQAVCComponent@NUISystem@@ABU?$pair@QAVCComponent@NUISystem@@J@1@@Z - -> pickany/code
+DEF ??R?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@std@@QBEABQAVCComponent@NUISystem@@ABU?$pair@QAVCComponent@NUISystem@@PAVCList@2@@1@@Z - -> pickany/code
+DEF ??R?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@std@@QBEABQAVCComponent@NUISystem@@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@1@@Z - -> pickany/code
+DEF ??R?$less@PAVCComponent@NUISystem@@@std@@QBE_NABQAVCComponent@NUISystem@@0@Z - -> pickany/code
+DEF ??_C@_00CNPNBAHC@?$AA@ - -> pickany/data
+DEF ??_C@_0BA@HGIFODFK@UI_TRADING_MENU?$AA@ - -> pickany/data
+DEF ??_C@_0BC@GNABNGLG@TEXT_GUI_MENU_BUY?$AA@ - -> pickany/data
+DEF ??_C@_0BC@POKNALDO@UI_TRADE_BUY_DESC?$AA@ - -> pickany/data
+DEF ??_C@_0BD@BMDMJLPO@UI_TRADE_BUY_TITLE?$AA@ - -> pickany/data
+DEF ??_C@_0BD@CBCPMNAG@UI_TRADE_SELL_DESC?$AA@ - -> pickany/data
+DEF ??_C@_0BD@GJNHJPFA@TEXT_GUI_MENU_SELL?$AA@ - -> pickany/data
+DEF ??_C@_0BD@HLIOEIDB@UI_MISC_THINGS_DEF?$AA@ - -> pickany/data
+DEF ??_C@_0BE@CGIODBDI@UI_ONE_OFF_SUBTITLE?$AA@ - -> pickany/data
+DEF ??_C@_0BE@DEOBKBKG@UI_TRADE_SELL_TITLE?$AA@ - -> pickany/data
+DEF ??_C@_0BE@HJJDDCIO@TEXT_GUI_MENU_ITEMS?$AA@ - -> pickany/data
+DEF ??_C@_0BE@INEHGALI@UI_TRADING_BUY_TEXT?$AA@ - -> pickany/data
+DEF ??_C@_0BE@NFLAMPGE@TEXT_GUI_MENU_TRADE?$AA@ - -> pickany/data
+DEF ??_C@_0BF@BOIONEHC@UI_TRADE_WANTED_DESC?$AA@ - -> pickany/data
+DEF ??_C@_0BF@IBAPMNOC@UI_TRADING_SELL_TEXT?$AA@ - -> pickany/data
+DEF ??_C@_0BF@LIPMDFGJ@TEXT_GUI_MENU_WANTED?$AA@ - -> pickany/data
+DEF ??_C@_0BF@MBFBMGCL@UI_LIST_SELL_ACTIONS?$AA@ - -> pickany/data
+DEF ??_C@_0BG@CPOAIGDG@UI_TRADING_ITEMS_TEXT?$AA@ - -> pickany/data
+DEF ??_C@_0BG@DHPDHOOK@TEXT_GUI_MENU_WEAPONS?$AA@ - -> pickany/data
+DEF ??_C@_0BG@DJPDAKCM@UI_TRADING_ITEMS_LIST?$AA@ - -> pickany/data
+DEF ??_C@_0BG@DOKKMKIA@UI_TRADING_GOODS_LIST?$AA@ - -> pickany/data
+DEF ??_C@_0BG@GDLGLFJK@UI_TRADE_WANTED_TITLE?$AA@ - -> pickany/data
+DEF ??_C@_0BH@JAGKHMLG@UI_TRADING_WANTED_TEXT?$AA@ - -> pickany/data
+DEF ??_C@_0BH@MBGCGMPB@UI_TRADING_MENU_SCREEN?$AA@ - -> pickany/data
+DEF ??_C@_0BH@OBBEMEEN@TEXT_GUI_MENU_CLOTHING?$AA@ - -> pickany/data
+DEF ??_C@_0BI@CMCDMDLJ@UI_TRADING_WEAPONS_LIST?$AA@ - -> pickany/data
+DEF ??_C@_0BI@DKDAEPKD@UI_TRADING_WEAPONS_TEXT?$AA@ - -> pickany/data
+DEF ??_C@_0BJ@IPFOHHGA@UI_TRADING_CLOTHING_LIST?$AA@ - -> pickany/data
+DEF ??_C@_0BJ@JJENPLHK@UI_TRADING_CLOTHING_TEXT?$AA@ - -> pickany/data
+DEF ??_C@_0BK@BHKOLHDE@UI_TRADING_MENU_BUY_ENTRY?$AA@ - -> pickany/data
+DEF ??_C@_0BL@LMGIBLFH@UI_TRADING_MENU_SELL_ENTRY?$AA@ - -> pickany/data
+DEF ??_C@_0BM@BFLHCFM@UI_TRADING_MENU_ITEMS_ENTRY?$AA@ - -> pickany/data
+DEF ??_C@_0BM@HMLDAGMC@UI_GOLD_AMOUNT_TRADE_SCREEN?$AA@ - -> pickany/data
+DEF ??_C@_0BN@HPGJKHIL@UI_TRADING_MENU_WANTED_ENTRY?$AA@ - -> pickany/data
+DEF ??_C@_0BO@GMDMFADC@UI_TRADING_MENU_WEAPONS_ENTRY?$AA@ - -> pickany/data
+DEF ??_C@_0BP@KJFLDEHB@UI_TRADING_MENU_CLOTHING_ENTRY?$AA@ - -> pickany/data
+DEF ??_C@_0CA@LPMOEJHA@UI_SCROLLING_VIEWPORT_TEXT_AREA?$AA@ - -> pickany/data
+DEF ??_C@_0M@HGIPBKAG@UI_SUB_LIST?$AA@ - -> pickany/data
+DEF ??_C@_0N@CPBNIALA@UI_TITLE_NEW?$AA@ - -> pickany/data
+DEF ??_G?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@QAEPAXI@Z - -> pickany/code
+DEF ?AddRef@CIVCountedPointeeBase@@QBEXXZ - -> pickany/code
+DEF ?Compare@?$CBasicString@D@@KIJPBD0@Z - -> pickany/code
+DEF ?ConstructNormalShopList@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@ABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@0@Z - -> strong/code
+DEF ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z - -> pickany/code
+DEF ?Get@?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ - -> pickany/code
+DEF ?Get@CMainGameComponent@@SIPAV1@XZ - -> pickany/code
+DEF ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z - -> strong/code
+DEF ?GetMenuBranchFromDefIndex@CTCInventoryTrade@@QAEPAUCMenuBranch@@JPAUCMenuTree@@PAJ@Z strong/code -> -
+DEF ?GetMoney@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ - -> pickany/code
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ - -> pickany/code
+DEF ?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ - -> pickany/code
+DEF ?IsNull@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBE_NXZ - -> pickany/code
+DEF ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?PeekPlayerManager@CMainGameComponent@@QBEABVCPlayerManager@@XZ - -> pickany/code
+DEF ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ - -> pickany/code
+DEF ?Release@?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAEXXZ - -> pickany/code
+DEF ?Release@CIVCountedPointeeBase@@QBEJXZ - -> pickany/code
+DEF ?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ - -> pickany/code
+DEF ?ReleaseData@?$CCountedPointer@VCText@NUISystem@@@@QAEXXZ - -> pickany/code
+DEF ?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?ShareData@?$CCountedPointer@VCText@NUISystem@@@@QAEXPAVCText@NUISystem@@PAVCCPPointerInfo@@@Z - -> pickany/code
+DEF ?_M_empty_initialize@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@AAEXXZ - -> pickany/code
+DEF ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@Z - -> pickany/code
+DEF ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@Z - -> pickany/code
+DEF ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@Z - -> pickany/code
+DEF ?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@Z - -> pickany/code
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z - -> pickany/code
+DEF ?_M_root@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@XZ - -> pickany/code
+DEF ?_M_root@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@XZ - -> pickany/code
+DEF ?_M_root@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@IBEAAPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@XZ - -> pickany/code
+DEF ?_S_key@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@KIABQAVCComponent@NUISystem@@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@Z - -> pickany/code
+DEF ?_S_key@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@KIABQAVCComponent@NUISystem@@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@Z - -> pickany/code
+DEF ?_S_key@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@KIABQAVCComponent@NUISystem@@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@Z - -> pickany/code
+DEF ?_S_left@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@PAU32@@Z - -> pickany/code
+DEF ?_S_left@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@PAU32@@Z - -> pickany/code
+DEF ?_S_left@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@PAU32@@Z - -> pickany/code
+DEF ?_S_right@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@PAU32@@Z - -> pickany/code
+DEF ?_S_right@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@PAU32@@Z - -> pickany/code
+DEF ?_S_right@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@PAU32@@Z - -> pickany/code
+DEF ?_S_value@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@KIAAU?$pair@QAVCComponent@NUISystem@@J@2@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@Z - -> pickany/code
+DEF ?_S_value@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@KIAAU?$pair@QAVCComponent@NUISystem@@PAVCList@2@@2@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@Z - -> pickany/code
+DEF ?_S_value@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@KIAAU?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@2@PAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@Z - -> pickany/code
+DEF ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@IPBX@Z - -> pickany/code
+DEF ?begin@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@XZ - -> pickany/code
+DEF ?begin@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@XZ - -> pickany/code
+DEF ?begin@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ - -> pickany/code
+DEF ?begin@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@XZ - -> pickany/code
+DEF ?begin@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ - -> pickany/code
+DEF ?begin@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBEPBU?$pair@JJ@2@XZ - -> pickany/code
+DEF ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@XZ - -> pickany/code
+DEF ?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAEXXZ - -> pickany/code
+DEF ?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAEXXZ - -> pickany/code
+DEF ?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEXXZ - -> pickany/code
+DEF ?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAEXXZ - -> pickany/code
+DEF ?clear@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAEXXZ - -> pickany/code
+DEF ?clear@?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAEXXZ - -> pickany/code
+DEF ?clear@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAEXXZ - -> pickany/code
+DEF ?deallocate@?$allocator@J@std@@QAEXPAJI@Z - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@I@Z - -> pickany/code
+DEF ?empty@?$list@JV?$allocator@J@std@@@std@@QBE_NXZ - -> pickany/code
+DEF ?empty@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBE_NXZ - -> pickany/code
+DEF ?end@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ - -> pickany/code
+DEF ?end@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ - -> pickany/code
+DEF ?end@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBEPBU?$pair@JJ@2@XZ - -> pickany/code
+DEF ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?find@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?find@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?find@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?insert@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@J@2@@Z - -> pickany/code
+DEF ?insert@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@PAVCList@2@@2@@Z - -> pickany/code
+DEF ?insert@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@2@@Z - -> pickany/code
+DEF ?key_comp@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ - -> pickany/code
+DEF ?key_comp@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ - -> pickany/code
+DEF ?key_comp@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ - -> pickany/code
+DEF ?key_comp@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ - -> pickany/code
+DEF ?key_comp@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ - -> pickany/code
+DEF ?key_comp@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QBE?AU?$less@PAVCComponent@NUISystem@@@2@XZ - -> pickany/code
+DEF ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?lower_bound@?$map@PAVCComponent@NUISystem@@JU?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?lower_bound@?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?lower_bound@?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@ABQAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?size@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QBEIXZ - -> pickany/code
+UND ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z - new
+UND ??0CWideString@@QAE@ABV0@@Z - new
+UND ??0CWideString@@QAE@XZ - new
+UND ??1CWideString@@QAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??3@YAXPAX@Z - new
+UND ??4CWideString@@QAEABV0@ABV0@@Z - new
+UND ??H@YI?AVCWideString@@ABV0@0@Z - new
+UND ??YCWideString@@QAEABV0@ABV0@@Z - new
+UND ?AddBuyItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z - new
+UND ?AddSellItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z - new
+UND ?AddWantedItemToList@CTCInventoryTrade@@QAEXJPAVCList@NUISystem@@PAVCViewport@3@@Z - new
+UND ?BUY_SUBTITLE@?A0xda190ff8@@3VCCharString@@A - new
+UND ?CATEGORY_CHILD_SELL_LIST_STRING@?A0xda190ff8@@3VCCharString@@A - new
+UND ?CLOTHES_SUBTITLE@?A0xda190ff8@@3VCCharString@@A - new
+UND ?ConstructSubtitles@CTCInventoryTrade@@AAEXPAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@@Z - new
+UND ?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z - new
+UND ?EntryExists@CBankFile@@QBE_NK@Z - new
+UND ?GFIntToWideString@@YI?AVCWideString@@J@Z - new
+UND ?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ - new
+UND ?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z - new
+UND ?GetInstance@CManager@NUISystem@@SIPAV12@XZ - new
+UND ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ - new
+UND ?GetName@CTCShop@@QBEKXZ - new
+UND ?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z - new
+UND ?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z - new
+UND ?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ - new
+UND ?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z - new
+UND ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z - new
+UND ?GetWantedItemsList@CTCShop@@QBE?AV?$vector@JV?$allocator@J@std@@@std@@XZ - new
+UND ?GetXString@CTCInventoryStats@@SI?AVCWideString@@XZ - new
+UND ?ITEMS_SUBTITLE@?A0xda190ff8@@3VCCharString@@A - new
+UND ?PMainGameComponent@CMainGameComponent@@1PAV1@A - new
+UND ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ - new
+UND ?SELL_SUBTITLE@?A0xda190ff8@@3VCCharString@@A - new
+UND ?WANTED_SUBTITLE@?A0xda190ff8@@3VCCharString@@A - new
+UND ?WEAPONS_SUBTITLE@?A0xda190ff8@@3VCCharString@@A - new
+UND ?insert_unique@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@J@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@J@2@@Z - new
+UND ?insert_unique@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@PAVCList@2@@2@@Z - new
+UND ?insert_unique@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@VCWideString@@J@std@@@2@@Z - new
+UND ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - new
+UND _free - new
+UND _malloc - new

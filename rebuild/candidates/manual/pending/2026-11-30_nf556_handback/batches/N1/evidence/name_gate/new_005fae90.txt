@@ -1,0 +1,6 @@
+005fae90 CTCInventoryMap::RemapUIDsForLoading RELOCATION_MATCH
+OK   004c7930 +25    agree_pdb        ?IsLevelLess@CThing@@QBE_NXZ
+OK   0051e210 +36    agree_pdb        ?RemapUIDForSerialisation@CThingManager@@QBE_K_N0K_K@Z
+OK   005fae90 self   agree_pdb        ?RemapUIDsForLoading@CTCInventoryMap@@ABEXAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+OK   00686af0 +2f    split_fixable    ?GetThingManager@CTCBase@@IBEABVCThingManager@@XZ   [landed: ?GetThingManager@CTCInventoryMap@@QAEPAVCThingManager@@XZ]
+NAME_GATE PASS

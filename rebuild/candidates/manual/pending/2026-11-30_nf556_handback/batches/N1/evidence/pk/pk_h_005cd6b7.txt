@@ -1,0 +1,16 @@
+# leaf ?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@@3@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ??8CWideString@@QBE_NABV0@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$pair@VCWideString@@J@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??Cconst_iterator@?$map@KJU?$less@K@std@@@std@@QBEPBU?$pair@$$CBKJ@2@XZ
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??Econst_iterator@?$map@KJU?$less@K@std@@@std@@QAEAAV012@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??9const_iterator@?$map@KJU?$less@K@std@@@std@@QBE_NABV012@@Z
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??Citerator@?$list@U?$pair@VCWideString@@J@std@@@std@@QBEPAU?$pair@VCWideString@@J@2@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??Eiterator@?$list@U?$pair@VCWideString@@J@std@@@std@@QAEAAV012@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??9iterator@?$list@U?$pair@VCWideString@@J@std@@@std@@QBE_NABV012@@Z
+EQ        EQ                 005d811a o        pickany     27 leaf=n reach=n ??0?$pair@VCWideString@@J@std@@QAE@ABVCWideString@@ABJ@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0const_iterator@?$map@KJU?$less@K@std@@@std@@QAE@PAU_Rb_tree_node_base@2@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0iterator@?$list@U?$pair@VCWideString@@J@std@@@std@@QAE@PAU?$_List_node@U?$pair@VCWideString@@J@std@@@2@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ?begin@?$map@KJU?$less@K@std@@@std@@QBE?AVconst_iterator@12@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@?$map@KJU?$less@K@std@@@std@@QBE?AVconst_iterator@12@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?begin@?$list@U?$pair@VCWideString@@J@std@@@std@@QAE?AViterator@12@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@?$list@U?$pair@VCWideString@@J@std@@@std@@QAE?AViterator@12@XZ

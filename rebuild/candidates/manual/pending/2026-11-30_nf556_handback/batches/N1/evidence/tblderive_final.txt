@@ -1,0 +1,56 @@
+009cccd0 GONE ?WritePadding@CBankFile_Retail@@QAEXK@Z 009ccb20
+009cccd0 NEWPAIR DUP_OTHER_WITNESS ?WritePadding@CBankFile@@AAEXK@Z 009ccb20
+009cccd0 LOSTPAIR ?WritePadding@CBankFile_Retail@@QAEXK@Z 009ccb20
+009cc410 GONE ?LowerBound@CKeyEntryVectorMap@NGameText@@QAEPAUSKeyEntry@2@ABK@Z 009d20d0
+009cc410 NEWPAIR MISSING ?LowerBound@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QBEPBU?$pair@KK@std@@ABK@Z 009d20d0
+009cc410 LOSTPAIR ?LowerBound@CKeyEntryVectorMap@NGameText@@QAEPAUSKeyEntry@2@ABK@Z 009d20d0
+0059b79a REPRODUCES ?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z 005d97b0
+00637e70 GONE ?InitPos@CThingMapManager@@QAEXABVC2DCoordI@@PAUCMapCellPosInfo@@J@Z 00637da0
+00637e70 NEWPAIR MISSING ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z 00637da0
+00637e70 LOSTPAIR ?InitPos@CThingMapManager@@QAEXABVC2DCoordI@@PAUCMapCellPosInfo@@J@Z 00637da0
+00a5aca0 GONE ?BaseCopy@CBuyHouseBase@@QAEXPAVCDefClassBase@@@Z 00a5ae00
+00a5aca0 NEWPAIR MISSING ??4?$vector@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z 00a5ae00
+00a5aca0 LOSTPAIR ?BaseCopy@CBuyHouseBase@@QAEXPAVCDefClassBase@@@Z 00a5ae00
+004b1960 GONE ??0CBoast@@QAE@ABU0@@Z 004b73a0
+004b1960 NEWPAIR DUP_OTHER_WITNESS ??0CBoast@CQuestManager@@QAE@ABV01@@Z 004b73a0
+004b1960 NEWPAIR DUP_OTHER_WITNESS ?Compare@?$CBasicString@D@@KIJPBD0@Z 00411570
+004b1960 NEWPAIR DUP_OTHER_WITNESS ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ 004b8c00
+004b1960 LOSTPAIR ??0CBoast@@QAE@ABU0@@Z 004b73a0
+004b1960 LOSTPAIR ?Compare_00411570@@YIJPBD0@Z 00411570
+004b1960 LOSTPAIR ?clear@CBoastList@@QAEXXZ 004b8c00
+004b19f0 NEWPAIR DUP_OTHER_WITNESS ??0CBoast@CQuestManager@@QAE@ABV01@@Z 004b73a0
+004b19f0 NEWPAIR DUP_OTHER_WITNESS ?Compare@?$CBasicString@D@@KIJPBD0@Z 00411570
+004b19f0 NEWPAIR DUP_OTHER_WITNESS ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ 004b8c00
+004b19f0 LOSTPAIR ??0CBoast@@QAE@ABU0@@Z 004b73a0
+004b19f0 LOSTPAIR ?Compare_00411570@@YIJPBD0@Z 00411570
+004b19f0 LOSTPAIR ?clear@CBoastList@@QAEXXZ 004b8c00
+0077dbc0 GONE ?erase@CThingPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV2@0@Z 004ac0f0
+0077dbc0 GONE ?resize@CThingPointerVector@@QAEXI@Z 00739b40
+0077dbc0 NEWPAIR DUP_OTHER_WITNESS ?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV3@0@Z 004ac0f0
+0077dbc0 NEWPAIR DUP_OTHER_WITNESS ?resize@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXI@Z 00739b40
+0077dbc0 LOSTPAIR ?erase@CThingPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV2@0@Z 004ac0f0
+0077dbc0 LOSTPAIR ?resize@CThingPointerVector@@QAEXI@Z 00739b40
+0063e3c0 REPRODUCES ?g_BlockNeighbourOffsets@@3QBVC2DCoordI@@B 01385978
+004bd420 GONE ?reserve@CMeshVector@@QAEXK@Z 004c46c0
+004bd420 NEWPAIR DUP_OTHER_WITNESS ?reserve@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEXI@Z 004c46c0
+004bd420 LOSTPAIR ?reserve@CMeshVector@@QAEXK@Z 004c46c0
+005fae90 GONE ?GetThingManager@CTCInventoryMap@@QAEPAVCThingManager@@XZ 00686af0
+005fae90 NEWPAIR DUP_OTHER_WITNESS ?GetThingManager@CTCBase@@IBEABVCThingManager@@XZ 00686af0
+005fae90 LOSTPAIR ?GetThingManager@CTCInventoryMap@@QAEPAVCThingManager@@XZ 00686af0
+0083f9b0 REPRODUCES ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z 00566ea0
+0083f9b0 REPRODUCES ??0LAddress@LHNetworkLib@@QAE@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z 00841ee0
+0083f9b0 REPRODUCES ??0LSocket@LHNetworkLib@@QAE@XZ 008f8a80
+0083f9b0 REPRODUCES ??4LAddress@LHNetworkLib@@QAEAAU01@ABU01@@Z 00841f60
+0083f9b0 REPRODUCES ?Open@LSocket@LHNetworkLib@@QAE_NABULAddress@2@0_N@Z 008f9820
+00734050 REPRODUCES ?SetAttackerAsBeenStruck@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z 006ea430
+005cd6b7 GONE ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z 0040f0a0
+005cd6b7 REPRODUCES ?GetCreatureGroupAsString@CTCInventoryStats@@QAE?AVCWideString@@K@Z 005cc9ad
+005cd6b7 GONE ?push_back@?$list@U?$pair@VCWideString@@J@std@@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z 005d86b2
+005cd6b7 NEWPAIR DUP_OTHER_WITNESS ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z 0040f0a0
+005cd6b7 NEWPAIR MISSING ?push_back@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z 005d86b2
+005cd6b7 LOSTPAIR ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z 0040f0a0
+005cd6b7 LOSTPAIR ?push_back@?$list@U?$pair@VCWideString@@J@std@@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z 005d86b2
+00d80ba0 REPRODUCES ??_7CQ_HeroSoulsArenaScript@NScript@@6B@ 012d3994
+00637fc0 REPRODUCES ?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z 00637b10
+00637fc0 REPRODUCES ?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z 00637e70
+00637fc0 REPRODUCES ?IsLocal@CThing@@QBE_NXZ 004c7e30

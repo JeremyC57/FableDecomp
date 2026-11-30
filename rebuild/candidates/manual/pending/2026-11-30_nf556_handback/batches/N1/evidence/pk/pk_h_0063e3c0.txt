@@ -1,0 +1,8 @@
+# leaf ?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAUCFloatVector@@_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0C2DCoordI@@QAE@JJ@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@CFloatVector@@QAEPAMXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CFloatVector@@QAEPAMXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??ACFloatVector@@QAEAAMK@Z
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ?CopyDown@CFloatVector@@SAPAMPAM00@Z
+NOADDR    NOADDR                    - -        pickany     55 leaf=n reach=n ?erase@CFloatVector@@QAEXPAM0@Z
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ?clear@CFloatVector@@QAEXXZ

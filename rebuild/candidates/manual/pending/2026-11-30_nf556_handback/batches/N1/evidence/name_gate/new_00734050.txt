@@ -1,0 +1,7 @@
+00734050 CTCCombat::SetBlocked RELOCATION_MATCH
+FAIL 0040f020 +2a    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   006ea430 +58    agree_pdb        ?SetAttackerAsBeenStruck@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z
+OK   00734050 self   agree_pdb        ?SetBlocked@CTCCombat@@QAEXAAVCThing@@@Z
+OK   00bfea70 +48    agree_pdb        __ftol2
+OK   01375550 +3e    split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+NAME_GATE FAIL (1)

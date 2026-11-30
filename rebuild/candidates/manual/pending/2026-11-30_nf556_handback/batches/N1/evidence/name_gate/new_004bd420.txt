@@ -1,0 +1,4 @@
+004bd420 NGraphicAppearance::CTCGraphicAppearance::GetAllMeshes RELOCATION_MATCH
+OK   004bd420 self   agree_pdb        ?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@@Z
+OK   004c46c0 +e     split_fixable    ?reserve@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEXI@Z   [landed: ?reserve@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAEXK@Z,?reserve@CMeshVector@@QAEXK@Z]
+NAME_GATE PASS

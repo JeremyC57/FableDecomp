@@ -1,0 +1,7 @@
+# leaf ?GetNonAutoMarkers@CMiniMapDisplay@@QAEXAAUCMarkerPtrList@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0iterator@CMarkerPtrList@@QAE@PAUSMarkerPtrNode@@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@CMarkerPtrList@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ?CreateNode@CMarkerPtrList@@QAEPAUSMarkerPtrNode@@ABQAUCMarkerInfo@@@Z
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ?Insert@CMarkerPtrList@@QAEXUiterator@1@ABQAUCMarkerInfo@@@Z
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ?push_back@CMarkerPtrList@@QAEXABQAUCMarkerInfo@@@Z

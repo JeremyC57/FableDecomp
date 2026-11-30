@@ -1,0 +1,375 @@
+graded False ?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@@3@@Z -> ?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z
+leaf_raw_equal True leaf_masked_equal True 176 176
+DEF ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z - -> pickany/code
+DEF ??$GetTC@VCTCHero@@@CThing@@QAE_NPAPAVCTCHero@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCHero@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHero@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCHeroExperience@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroExperience@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCHeroMorph@@@CThing@@QAE_NPAPAVCTCHeroMorph@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCHeroMorph@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroMorph@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCHeroStats@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroStats@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCInventoryExperience@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCInventoryExperience@@@Z - -> pickany/code
+DEF ??$PeekTC@$$CBVCTCInventory@@@CThing@@QBE_NPAPBVCTCInventory@@@Z - -> pickany/code
+DEF ??$PeekTC@$$CBVCTCInventory@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCInventory@@@Z - -> pickany/code
+DEF ??$_Construct@VCWideString@@V1@@std@@YAXPAVCWideString@@ABV1@@Z - -> pickany/code
+DEF ??$_Destroy@PAU?$pair@JJ@std@@@std@@YAXPAU?$pair@JJ@0@0@Z - -> pickany/code
+DEF ??$_Destroy@PAVCWideString@@@std@@YAXPAVCWideString@@0@Z - -> pickany/code
+DEF ??$_Destroy@U?$pair@JJ@std@@@std@@YAXPAU?$pair@JJ@0@@Z - -> pickany/code
+DEF ??$_Destroy@VCWideString@@@std@@YAXPAVCWideString@@@Z - -> pickany/code
+DEF ??$__destroy@PAU?$pair@JJ@std@@U12@@std@@YAXPAU?$pair@JJ@0@00@Z - -> pickany/code
+DEF ??$__destroy@PAVCWideString@@V1@@std@@YAXPAVCWideString@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAU?$pair@JJ@std@@@std@@YAXPAU?$pair@JJ@0@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVCWideString@@@std@@YAXPAVCWideString@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_copy@PAVCWideString@@PAV1@@std@@YAPAVCWideString@@PAV1@00ABU__false_type@0@@Z - -> pickany/code
+DEF ??$__uninitialized_fill_n@PAVCWideString@@IV1@@std@@YAPAVCWideString@@PAV1@IABV1@ABU__false_type@0@@Z - -> pickany/code
+DEF ??$max@I@std@@YAABIABI0@Z - -> pickany/code
+DEF ??$max@J@std@@YAABJABJ0@Z - -> pickany/code
+DEF ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??0?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCWideString@@J@std@@@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@U?$pair@VCWideString@@J@std@@U?$_Nonconst_traits@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@U?$pair@VCWideString@@J@std@@U?$_Nonconst_traits@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@1@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@VCWideString@@J@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@U?$pair@VCWideString@@J@std@@@std@@@1@PAU?$_List_node@U?$pair@VCWideString@@J@std@@@1@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAU?$pair@JJ@std@@U12@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@PAU?$pair@JJ@1@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@PAVCWideString@@@Z - -> pickany/code
+DEF ??0?$_Vector_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z - -> pickany/code
+DEF ??0?$_Vector_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_List_node@U?$pair@VCWideString@@J@std@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_List_node@U?$pair@VCWideString@@J@std@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$allocator@U?$pair@JJ@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@U?$pair@JJ@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$allocator@U?$pair@VCWideString@@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$allocator@VCWideString@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@VCWideString@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCWideString@@J@std@@@1@@Z - -> pickany/code
+DEF ??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z - -> pickany/code
+DEF ??0?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z - -> pickany/code
+DEF ??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z - -> pickany/code
+DEF ??0C2DCoordI@@QAE@JJ@Z - -> pickany/code
+DEF ??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z - -> pickany/code
+DEF ??0CActionParamState@NUISystem@@QAE@K@Z - -> pickany/code
+DEF ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z - -> pickany/code
+DEF ??0CRGBFloatColour@@QAE@MMMM@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@XZ - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??0const_iterator@?$map@KJU?$less@K@std@@@std@@QAE@PAU_Rb_tree_node_base@2@@Z pickany/code -> -
+DEF ??0iterator@?$list@U?$pair@VCWideString@@J@std@@@std@@QAE@PAU?$_List_node@U?$pair@VCWideString@@J@std@@@2@@Z pickany/code -> -
+DEF ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ - -> pickany/code
+DEF ??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@VCWideString@@J@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@VCWideString@@J@std@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$pair@JJ@std@@U12@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_List_node@U?$pair@VCWideString@@J@std@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$pair@JJ@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$pair@VCWideString@@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VCWideString@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CActionParam@NUISystem@@UAE@XZ - -> pickany/code
+DEF ??2@YAPAXIPAX@Z - -> pickany/code
+DEF ??8CWideStringData@@QBE_NABV0@@Z - -> pickany/code
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??9const_iterator@?$map@KJU?$less@K@std@@@std@@QBE_NABV012@@Z pickany/code -> -
+DEF ??9iterator@?$list@U?$pair@VCWideString@@J@std@@@std@@QBE_NABV012@@Z pickany/code -> -
+DEF ??A?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEAAU?$pair@JJ@1@I@Z - -> pickany/code
+DEF ??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAVCWideString@@I@Z - -> pickany/code
+DEF ??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ - -> pickany/code
+DEF ??C?$_List_iterator@U?$pair@VCWideString@@J@std@@U?$_Nonconst_traits@U?$pair@VCWideString@@J@std@@@2@@std@@QBEPAU?$pair@VCWideString@@J@1@XZ - -> pickany/code
+DEF ??C?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@std@@QBEPBU?$pair@$$CBKJ@1@XZ - -> pickany/code
+DEF ??Cconst_iterator@?$map@KJU?$less@K@std@@@std@@QBEPBU?$pair@$$CBKJ@2@XZ pickany/code -> -
+DEF ??Citerator@?$list@U?$pair@VCWideString@@J@std@@@std@@QBEPAU?$pair@VCWideString@@J@2@XZ pickany/code -> -
+DEF ??D?$_List_iterator@U?$pair@VCWideString@@J@std@@U?$_Nonconst_traits@U?$pair@VCWideString@@J@std@@@2@@std@@QBEAAU?$pair@VCWideString@@J@1@XZ - -> pickany/code
+DEF ??D?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@std@@QBEABU?$pair@$$CBKJ@1@XZ - -> pickany/code
+DEF ??E?$_List_iterator@U?$pair@VCWideString@@J@std@@U?$_Nonconst_traits@U?$pair@VCWideString@@J@std@@@2@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??E?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??Econst_iterator@?$map@KJU?$less@K@std@@@std@@QAEAAV012@XZ pickany/code -> -
+DEF ??Eiterator@?$list@U?$pair@VCWideString@@J@std@@@std@@QAEAAV012@XZ pickany/code -> -
+DEF ??_7CActionParam@NUISystem@@6B@ - -> pickany/data
+DEF ??_7CActionParamState@NUISystem@@6B@ - -> pickany/data
+DEF ??_C@_03FMIDPLO@AGE?$AA@ - -> pickany/data
+DEF ??_C@_04BPJFGPIA@PUBS?$AA@ - -> pickany/data
+DEF ??_C@_04OFENBKHB@HERO?$AA@ - -> pickany/data
+DEF ??_C@_04OKGDLNCL@NONE?$AA@ - -> pickany/data
+DEF ??_C@_05CMBKDONG@EXPER?$AA@ - -> pickany/data
+DEF ??_C@_05DKLEPMBK@MAGIC?$AA@ - -> pickany/data
+DEF ??_C@_05DMCAHJJE@TITLE?$AA@ - -> pickany/data
+DEF ??_C@_05DPJCMEKM@PAIRS?$AA@ - -> pickany/data
+DEF ??_C@_05EBLLAOEO@MONEY?$AA@ - -> pickany/data
+DEF ??_C@_05JGHCAIFB@CRIME?$AA@ - -> pickany/data
+DEF ??_C@_05LOMJECGD@TOWNS?$AA@ - -> pickany/data
+DEF ??_C@_05PPDFBCEC@GUESS?$AA@ - -> pickany/data
+DEF ??_C@_06FAOAKBJH@DRINKS?$AA@ - -> pickany/data
+DEF ??_C@_06FDIKEAHJ@METRES?$AA@ - -> pickany/data
+DEF ??_C@_06GAMEEHAB@VOMITS?$AA@ - -> pickany/data
+DEF ??_C@_06HNPBABEL@CALLED?$AA@ - -> pickany/data
+DEF ??_C@_06IPKKEEI@QUESTS?$AA@ - -> pickany/data
+DEF ??_C@_06JABKFCG@BOASTS?$AA@ - -> pickany/data
+DEF ??_C@_06NHIPIEDF@COMBAT?$AA@ - -> pickany/data
+DEF ??_C@_07BIMBPFJC@NUMDAYS?$AA@ - -> pickany/data
+DEF ??_C@_07FMMCHPGL@SORTING?$AA@ - -> pickany/data
+DEF ??_C@_07GFAFNMDI@FISHING?$AA@ - -> pickany/data
+DEF ??_C@_07GNNBBOCB@ROMANCE?$AA@ - -> pickany/data
+DEF ??_C@_07NKGGAMIM@TATTOOS?$AA@ - -> pickany/data
+DEF ??_C@_07PELGGICJ@REGIONS?$AA@ - -> pickany/data
+DEF ??_C@_08GHABADOP@NUMRENTS?$AA@ - -> pickany/data
+DEF ??_C@_08NCHAFHEK@MONEYMAX?$AA@ - -> pickany/data
+DEF ??_C@_08OLHINLEC@NUMSHOPS?$AA@ - -> pickany/data
+DEF ??_C@_08PGNOEHHE@TROPHIES?$AA@ - -> pickany/data
+DEF ??_C@_08PIHIPLFD@NUMCASTS?$AA@ - -> pickany/data
+DEF ??_C@_09CHFNFFLC@FAVREGION?$AA@ - -> pickany/data
+DEF ??_C@_09EJNBDMEI@NUMINLOVE?$AA@ - -> pickany/data
+DEF ??_C@_09FBDNFBHD@NUMHOUSES?$AA@ - -> pickany/data
+DEF ??_C@_09JCKKNJKO@SEXUALITY?$AA@ - -> pickany/data
+DEF ??_C@_09KMOBDILF@TOTALRENT?$AA@ - -> pickany/data
+DEF ??_C@_09NHDEJHKA@FAVWEAPON?$AA@ - -> pickany/data
+DEF ??_C@_09OGFMMICG@EXPERWILL?$AA@ - -> pickany/data
+DEF ??_C@_09ONBPADII@THROWNOUT?$AA@ - -> pickany/data
+DEF ??_C@_09PJKEEOOD@NUMCRIMES?$AA@ - -> pickany/data
+DEF ??_C@_0BA@JDOLGLHO@CREATURESKILLED?$AA@ - -> pickany/data
+DEF ??_C@_0BB@CJGOPFLM@QUESTS_COMPLETED?$AA@ - -> pickany/data
+DEF ??_C@_0BB@HIBEAGJN@EXPLORED_REGIONS?$AA@ - -> pickany/data
+DEF ??_C@_0BD@FJNEGDMK@NUMMURDEREDSPOUSES?$AA@ - -> pickany/data
+DEF ??_C@_0BG@OIHAPIHN@TEXT_GUI_STATS_LABEL_?$AA@ - -> pickany/data
+DEF ??_C@_0BJ@JLMJCBKP@UI_TOP_LEVEL_MENU_SCREEN?$AA@ - -> pickany/data
+DEF ??_C@_0BK@MJKNGJBG@UI_STATS_PERSONALITY_LIST?$AA@ - -> pickany/data
+DEF ??_C@_0BM@MLFELDLL@TEXT_GUI_STATS_LABEL_RENOWN?$AA@ - -> pickany/data
+DEF ??_C@_0BM@NFJFFOCN@UI_STATS_PERSONALITY_SCREEN?$AA@ - -> pickany/data
+DEF ??_C@_0BP@BGDHIHBP@UI_STATS_PERS_DUMMY_MENU_ENTRY?$AA@ - -> pickany/data
+DEF ??_C@_0BP@EDGONBCA@TEXT_GUI_STATS_LABEL_SCARINESS?$AA@ - -> pickany/data
+DEF ??_C@_0BP@FIJFALHE@TEXT_GUI_STATS_LABEL_ALIGNMENT?$AA@ - -> pickany/data
+DEF ??_C@_0CA@EODGLNKN@TEXT_GUI_SCOREBOARD_UNITS_GRAMS?$AA@ - -> pickany/data
+DEF ??_C@_0CB@DAEKGNA@TEXT_GUI_SCOREBOARD_UNITS_POINTS@ - -> pickany/data
+DEF ??_C@_0CC@IHIPIIJA@TEXT_GUI_SCOREBOARD_UNITS_SECOND@ - -> pickany/data
+DEF ??_C@_0CC@LILAFENB@TEXT_GUI_SCOREBOARD_UNITS_STROKE@ - -> pickany/data
+DEF ??_C@_0CD@NBPBCFDG@UI_PERSONALITY_COMPONENT_CONTAIN@ - -> pickany/data
+DEF ??_C@_0CE@CALCNDKK@TEXT_GUI_STATS_LABEL_ATTRACTIVEN@ - -> pickany/data
+DEF ??_C@_0DD@PAJBDMLD@UI_STATS_EXP_STATIC_SLIDER_CONTA@ - -> pickany/data
+DEF ??_C@_0L@BKIGLCBB@EXPERTOTAL?$AA@ - -> pickany/data
+DEF ??_C@_0L@DBLMHJJL@COINGOLFOV?$AA@ - -> pickany/data
+DEF ??_C@_0L@FIKIDIHI@EXPERSKILL?$AA@ - -> pickany/data
+DEF ??_C@_0L@FJPHNHMK@COINGOLFSS?$AA@ - -> pickany/data
+DEF ??_C@_0L@GCMDLDAJ@TOTALBRIBE?$AA@ - -> pickany/data
+DEF ??_C@_0L@GKGCMMGH@TOTALFINES?$AA@ - -> pickany/data
+DEF ??_C@_0L@GKPODMFB@BESTTROPHY?$AA@ - -> pickany/data
+DEF ??_C@_0L@IENBGNGE@EXPERSPENT?$AA@ - -> pickany/data
+DEF ??_C@_0L@JNGFNLKJ@MONEYSPENT?$AA@ - -> pickany/data
+DEF ??_C@_0L@KIFINBMG@NUMSPOUSES?$AA@ - -> pickany/data
+DEF ??_C@_0L@LPJCPGNE@FAVABILITY?$AA@ - -> pickany/data
+DEF ??_C@_0M@BIMHGFDF@NUMDIVORCES?$AA@ - -> pickany/data
+DEF ??_C@_0M@DICCAOIJ@MONEYEARNED?$AA@ - -> pickany/data
+DEF ??_C@_0M@HBFECNOD@QUESTREWARD?$AA@ - -> pickany/data
+DEF ??_C@_0M@JCPNBODJ@BODY_WEIGHT?$AA@ - -> pickany/data
+DEF ??_C@_0M@KGHNNJMK@NUMWEDDINGS?$AA@ - -> pickany/data
+DEF ??_C@_0M@NFBEIDFD@CHICKENKICK?$AA@ - -> pickany/data
+DEF ??_C@_0N@BBOCDGOL@TROPHIESUSED?$AA@ - -> pickany/data
+DEF ??_C@_0N@DBHCFDML@DRINKERCLASS?$AA@ - -> pickany/data
+DEF ??_C@_0N@EHLFIAGD@NUMBUILDINGS?$AA@ - -> pickany/data
+DEF ??_C@_0N@FFBIJMMC@FAVMELWEAPON?$AA@ - -> pickany/data
+DEF ??_C@_0N@KIACDJDM@NUMOPTQUESTS?$AA@ - -> pickany/data
+DEF ??_C@_0N@NOJOLIOC@NUMABILITIES?$AA@ - -> pickany/data
+DEF ??_C@_0N@OKGNMCNP@EXPERGENERAL?$AA@ - -> pickany/data
+DEF ??_C@_0N@PJDEGPCA@SHOVEHAPENNY?$AA@ - -> pickany/data
+DEF ??_C@_0O@FJAHKDBO@TITLE_BUILDER?$AA@ - -> pickany/data
+DEF ??_C@_0O@FNCLGEGP@EXPERSTRENGTH?$AA@ - -> pickany/data
+DEF ??_C@_0O@GJKEBEEG@NUMCOREQUESTS?$AA@ - -> pickany/data
+DEF ??_C@_0O@HBJOJLNK@MAXMULTIPLIER?$AA@ - -> pickany/data
+DEF ??_C@_0O@JEOEFJEP@DECAPITATIONS?$AA@ - -> pickany/data
+DEF ??_C@_0O@PELIFKGM@NUM_TELEPORTS?$AA@ - -> pickany/data
+DEF ??_C@_0P@CDCFJHDE@NUMTIMESHADSEX?$AA@ - -> pickany/data
+DEF ??_C@_0P@CLMKKAJP@FAVRANGEWEAPON?$AA@ - -> pickany/data
+DEF ??_C@_0P@DEANONCA@TOTALFINESPAID?$AA@ - -> pickany/data
+DEF ??_C@_11LOCGONAA@?$AA?$AA@ - -> pickany/data
+DEF ??_C@_13CGOKJPIL@?$AA?1?$AA?$AA@ - -> pickany/data
+DEF ??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@ - -> pickany/data
+DEF ??_C@_13LBAGMAIH@?$AA?6?$AA?$AA@ - -> pickany/data
+DEF ??_C@_15ELOONFKJ@?$AA?3?$AA?5?$AA?$AA@ - -> pickany/data
+DEF ??_G?$pair@VCWideString@@J@std@@QAEPAXI@Z - -> pickany/code
+DEF ??_GCActionParam@NUISystem@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCActionParamState@NUISystem@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCWideString@@QAEPAXI@Z - -> pickany/code
+DEF ?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z - -> strong/code
+DEF ?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@@3@@Z strong/code -> -
+DEF ?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z - -> strong/code
+DEF ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z - -> pickany/code
+DEF ?GFFloatToLongFloor@@YIJM@Z - -> pickany/code
+DEF ?GFFloatToLongNear@@YIJM@Z - -> pickany/code
+DEF ?GFRoundFloatNear@@YIMMJ@Z - -> pickany/code
+DEF ?Get@CMainGameComponent@@SIPAV1@XZ - -> pickany/code
+DEF ?GetAge@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetBestScoreCoinGolfOakVale@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetBestScoreCoinGolfSnowSpire@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetBestScoreShoveHaPenny@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetBestTimeGuessTheAddition@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetBestTimePairs@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetBestTimeSorting@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetBestTrophyWitnesses@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetBiggestFish@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetDayCount@CGameTimeManager@@QBEJXZ - -> pickany/code
+DEF ?GetFatness@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetFinePaid@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetMaxChickenThrow@CTCHeroStats@@QBEMXZ - -> pickany/code
+DEF ?GetMaxMoney@CTCHeroStats@@QAEJXZ - -> pickany/code
+DEF ?GetMaximumMultiplier@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumBoastsCompleted@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumBoastsTaken@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumCompletedACoreQuest@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumCompletedAQuest@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumCompletedAnOptionalQuest@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumMountedTrophies@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumTeleports@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumTrophyGamePlayed@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfBuildingsRented@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfCrimes@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfDecapitations@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfDivorces@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfDrinks@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfHousesOwned@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfLoversAcquired@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfShopsOwned@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfSpousesMurdered@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfTimesHadSex@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfVomits@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetNumberOfWeddings@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetOpinionReactionManager@CWorld@@QAEAAVCOpinionReactionManager@@XZ - -> pickany/code
+DEF ?GetRenownLevel@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetRenownLevelMaxLevel@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetRentMoney@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetRewardMoney@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetSpentExperience@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ - -> pickany/code
+DEF ?GetTimesThrownOut@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetTotalBribeAmount@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetTotalFine@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetTotalMoneyEarned@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?GetTotalMoneySpent@CTCHeroStats@@QBEJXZ - -> pickany/code
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?PeekGameTimeManager@CWorld@@QBEABVCGameTimeManager@@XZ - -> pickany/code
+DEF ?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ - -> pickany/code
+DEF ?ReleaseData@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXXZ - -> pickany/code
+DEF ?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z - -> pickany/code
+DEF ?StatGetInterfaceType@CTCHero@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCHeroMorph@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCHeroStats@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCInventory@@SA?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?_M_clear@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXXZ - -> pickany/code
+DEF ?_M_create_node@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@ABQAVCActionParam@NUISystem@@@Z - -> pickany/code
+DEF ?_M_create_node@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@VCWideString@@J@std@@@2@ABU?$pair@VCWideString@@J@2@@Z - -> pickany/code
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z - -> pickany/code
+DEF ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z - -> pickany/code
+DEF ?_M_set@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@00@Z - -> pickany/code
+DEF ?allocate@?$allocator@U?$_List_node@PAVCActionParam@NUISystem@@@std@@@std@@QAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@IPBX@Z - -> pickany/code
+DEF ?allocate@?$allocator@U?$_List_node@U?$pair@VCWideString@@J@std@@@std@@@std@@QAEPAU?$_List_node@U?$pair@VCWideString@@J@std@@@2@IPBX@Z - -> pickany/code
+DEF ?allocate@?$allocator@VCWideString@@@std@@QAEPAVCWideString@@IPBX@Z - -> pickany/code
+DEF ?begin@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@XZ - -> pickany/code
+DEF ?begin@?$list@U?$pair@VCWideString@@J@std@@@std@@QAE?AViterator@12@XZ pickany/code -> -
+DEF ?begin@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCWideString@@J@std@@U?$_Nonconst_traits@U?$pair@VCWideString@@J@std@@@2@@2@XZ - -> pickany/code
+DEF ?begin@?$map@KJU?$less@K@std@@@std@@QBE?AVconst_iterator@12@XZ pickany/code -> -
+DEF ?begin@?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@XZ - -> pickany/code
+DEF ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ - -> pickany/code
+DEF ?clear@?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXXZ - -> pickany/code
+DEF ?data@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEPBGXZ - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_List_node@U?$pair@VCWideString@@J@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@VCWideString@@J@std@@@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@U?$pair@JJ@std@@@std@@QAEXPAU?$pair@JJ@2@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z - -> pickany/code
+DEF ?end@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@XZ - -> pickany/code
+DEF ?end@?$list@U?$pair@VCWideString@@J@std@@@std@@QAE?AViterator@12@XZ pickany/code -> -
+DEF ?end@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCWideString@@J@std@@U?$_Nonconst_traits@U?$pair@VCWideString@@J@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$map@KJU?$less@K@std@@@std@@QBE?AVconst_iterator@12@XZ pickany/code -> -
+DEF ?end@?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@XZ - -> pickany/code
+DEF ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@ABQAVCActionParam@NUISystem@@@Z - -> pickany/code
+DEF ?insert@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCWideString@@J@std@@U?$_Nonconst_traits@U?$pair@VCWideString@@J@std@@@2@@2@U32@ABU?$pair@VCWideString@@J@2@@Z - -> pickany/code
+DEF ?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z - -> pickany/code
+DEF ?push_back@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z - -> pickany/code
+DEF ?push_back@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXABVCWideString@@@Z - -> pickany/code
+DEF ?size@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBEIXZ - -> pickany/code
+DEF ?size@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIXZ - -> pickany/code
+DEF ?size@?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBEIXZ - -> pickany/code
+DEF ?size@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBEIXZ - -> pickany/code
+DEF ?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ - -> pickany/code
+DEF __real@00000000 - -> pickany/data
+DEF __real@3dcccccd - -> pickany/data
+DEF __real@3f4ccccd - -> pickany/data
+DEF __real@40e00000 - -> pickany/data
+DEF __real@41200000 - -> pickany/data
+DEF __real@42c80000 - -> pickany/data
+DEF __real@43898000 - -> pickany/data
+DEF __real@438e8000 - -> pickany/data
+UND ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z - new
+UND ??0CAction@NUISystem@@QAE@XZ - new
+UND ??0CCharString@@QAE@PBDJ@Z - new
+UND ??0CWideString@@QAE@PBG@Z - new
+UND ??0CWideString@@QAE@XZ - new
+UND ??1CActionParamState@NUISystem@@UAE@XZ - new
+UND ??1CCharString@@QAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??3@YAXPAX@Z - new
+UND ??4CWideString@@QAEABV0@ABV0@@Z - new
+UND ??H@YI?AVCCharString@@ABV0@0@Z - new
+UND ??H@YI?AVCWideString@@ABV0@0@Z - new
+UND ??H@YI?AVCWideString@@ABV0@PBG@Z - new
+UND ??YCWideString@@QAEABV0@ABV0@@Z - new
+UND ??_GCActionParam@NUISystem@@UAEPAXI@Z - new
+UND ??_GCActionParamState@NUISystem@@UAEPAXI@Z - new
+UND ?BuildHeroClass@CTCInventoryStats@@QAE?AVCWideString@@XZ - new
+UND ?BuildRenownString@CTCInventoryStats@@QAE?AVCWideString@@XZ - new
+UND ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z head -
+UND ?ConstructString@NGameText@@YI_NAAVCWideString@@ABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z - new
+UND ?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z - new
+UND ?CreateStaticSliderBidirectional@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@MABVC2DCoordI@@@Z - new
+UND ?CreateTickSlider@CManager@NUISystem@@QAEPAVCComponent@2@ABVCWideString@@ABVC2DCoordI@@JJABVCRGBFloatColour@@MM_N32M@Z - new
+UND ?CreateTitle@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z - new
+UND ?GFFloatToWideString@@YI?AVCWideString@@N@Z - new
+UND ?GFIntToWideString@@YI?AVCWideString@@J@Z - new
+UND ?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z - new
+UND ?GetDrinkResistance@CTCHeroStats@@QBE?AVCWideString@@XZ - new
+UND ?GetExperienceAbilityName@CTCInventoryExperience@@QAE?AVCWideString@@J@Z - new
+UND ?GetFatnessAsString@CTCInventoryStats@@QAE?AVCWideString@@M@Z - new
+UND ?GetFavouriteAbility@CTCHeroStats@@QBEJXZ - new
+UND ?GetFavouriteRegion@CTCHeroStats@@QBE?AVCWideString@@AAJ@Z - new
+UND ?GetFavouriteWeapon@CTCHeroStats@@QBE?AVCWideString@@J@Z - new
+UND ?GetFrame@CWorld@@SIJXZ - new
+UND ?GetHeroSexuality@CTCHeroStats@@QBE?AW4EHeroSexuality@@XZ - new
+UND ?GetHeroSexualityAsString@CTCInventoryStats@@QAE?AVCWideString@@W4EHeroSexuality@@@Z - new
+UND ?GetHeroStatExperience@CTCHeroStats@@QBEJW4EHeroExperienceStatCategory@@@Z - new
+UND ?GetHeroStatsInOpinionFormat@COpinionReactionManager@@QBEMW4EOpinion@@@Z - new
+UND ?GetInstance@CManager@NUISystem@@SIPAV12@XZ - new
+UND ?GetLength@CWideString@@QBEJXZ - new
+UND ?GetNumRegionsExplored@CTCHeroStats@@QBEJXZ - new
+UND ?GetNumberOfAbilityCasts@CTCHeroStats@@QBEJXZ - new
+UND ?GetNumberOfAvailableAbilities@CTCHeroStats@@QBEJXZ - new
+UND ?GetNumberOfCurrentSpouses@CTCHeroStats@@QBEJXZ - new
+UND ?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ - new
+UND ?GetTattooNames@CTCHeroMorph@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z - new
+UND ?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z - new
+UND ?GetTimeSpentInGame@CTCInventoryStats@@SI?AVCWideString@@KPBVCDataBank@NGameText@@@Z - new
+UND ?GetTitleGuiText@CTCHero@@QBE?AVCWideString@@XZ - new
+UND ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ - new
+UND ?IsTrophy@CTCInventoryItem@@SI_NJ@Z - new
+UND ?NullString@CWideString@@2V1@A - new
+UND ?PMainGameComponent@CMainGameComponent@@1PAV1@A - new
+UND ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ - new
+UND ?UpdateAppearanceStats@CTCHeroStats@@QAEX_N@Z - new
+UND ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z head -
+UND ?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z - new
+UND ?push_back@?$list@U?$pair@VCWideString@@J@std@@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z head -
+UND ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - new
+UND __fltused - new
+UND __ftol2 - new
+UND _free - new
+UND _malloc - new

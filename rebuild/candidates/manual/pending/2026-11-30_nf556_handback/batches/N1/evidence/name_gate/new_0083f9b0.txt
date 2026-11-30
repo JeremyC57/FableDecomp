@@ -1,0 +1,23 @@
+0083f9b0 LHNetworkLib::LHHttp2::Open RELOCATION_MATCH
+FAIL 00566ea0 +6d    split_unknown    ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z   [landed: ??8@YA_NABULHString@@PBD@Z,??9@YA_NABULHString@@PBD@Z]
+OK   0083f9b0 self   agree_pdb        ?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+OK   00841e90 +5c    agree_pdb        ??0LAddress@LHNetworkLib@@QAE@XZ
+OK   00841ee0 +92    agree_std        ??0LAddress@LHNetworkLib@@QAE@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z
+OK   00841f60 +9c    split_fixable    ??4LAddress@LHNetworkLib@@QAEAAU01@ABU01@@Z   [landed: ??4LAddress@@QAEAAU0@ABU0@@Z]
+OK   008f8a80 +4d    split_fixable    ??0LSocket@LHNetworkLib@@QAE@XZ   [landed: ??0LSocket@@QAE@XZ]
+DEBT 008f9820 +10b   agree_unverified ?Open@LSocket@LHNetworkLib@@QAE_NABULAddress@2@0_N@Z
+OK   00bfea0e +b4    agree_std        _malloc
+OK   00bfea14 +11d   agree_std        _free
+OK   00bfea1a +3f    agree_pdb        ??2@YAPAXI@Z
+OK   00bfeae6 +ce    agree_std        _memmove
+FAIL RELOC_NAME: ??$?9DV?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z -> 00566ea0 labelled 'std::operator!='
+FAIL SHARED_HEADER_AVAILABLE (row) LSocket: #include "engine/LSocket.h"
+FAIL SHARED_HEADER_AVAILABLE (row) LHHttp2: #include "engine/LHHttp2.h"
+FAIL LOCAL_CLASS __false_type: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS char_traits: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _STLP_alloc_proxy: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _String_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS basic_string: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS LAddress: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

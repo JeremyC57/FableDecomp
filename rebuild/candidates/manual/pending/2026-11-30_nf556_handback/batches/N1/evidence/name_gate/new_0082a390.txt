@@ -1,0 +1,4 @@
+0082a390 CMiniMapDisplay::GetNonAutoMarkers RELOCATION_MATCH
+OK   0082a390 self   agree_pdb        ?GetNonAutoMarkers@CMiniMapDisplay@@QBEXAAV?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@@Z
+OK   00bfea0e +1f    agree_std        _malloc
+NAME_GATE PASS

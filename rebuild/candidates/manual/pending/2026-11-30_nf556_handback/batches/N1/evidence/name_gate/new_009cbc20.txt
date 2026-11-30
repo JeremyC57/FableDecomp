@@ -1,0 +1,3 @@
+009cbc20 CBankFile::NotifyEntryAdded MATCH
+OK   009cbc20 self   agree_pdb        ?NotifyEntryAdded@CBankFile@@MAEXKKABV?$CArray@D@@@Z
+NAME_GATE PASS

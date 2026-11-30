@@ -1,0 +1,8 @@
+0063e3c0 CWorldMap::GetImpassabilityFactorAround RELOCATION_MATCH
+OK   004fb310 +15    agree_pdb        ?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ
+OK   004fcbd0 +88    agree_pdb        ?IsPosPassable@CWorldMap@@QBE_NABVC2DCoordI@@@Z
+OK   0063e3c0 self   agree_pdb        ?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAV?$vector@MV?$allocator@M@std@@@std@@_N@Z
+OK   00bfea70 +45    agree_pdb        __ftol2
+OK   00bfeae6 +32    agree_std        _memmove
+DEBT 01385978 +5a    agree_unverified ?g_BlockNeighbourOffsets@@3QBVC2DCoordI@@B
+NAME_GATE PASS

@@ -550,3 +550,5 @@ NGraphicAppearance::CTCGraphicAppearance	0x004BD420	pick-any self	NF550-1 / D556
 CTCCombat	0x00734050	reach-only NEQ (HEAD debt)	R525-1 / D556-3	NF556: pick-any CThing::GetTC<CTCBase> reads NEQ at 0x005943A2 in HEAD and new objects alike
 CTCInventoryStats	0x005CE0E6	owner NEQ pick-any copies	NF556-3 / R525-1 / RHP13-2	Option S owner of thin row 0x005CD6B7: 18 NEQ pick-any copies, identical to its HEAD object (one leaf-referenced: basic_string<unsigned short> operator== at 0x0040F0A0)
 CTCInventoryTrade	0x005A04F7	owner NEQ pick-any copies	NF556-3 / R525-1	Option S owner of thin row 0x0059B79A: 12 NEQ pick-any copies, identical to its HEAD object
+LHNetworkLib::LHHttp2	0x0083F9B0	leaf-referenced NEQ (HEAD debt)	HP31-1 / RHP13-2	NF556: strong ??0LAddress@LHNetworkLib at 0x00841EE0 reads NEQ; the row change is its Leaf comment only and the object is identical to HEAD (non-debug sections)
+CTCInventoryTrade / CTCInventoryStats / CQuestManager	0x0059B79A 0x005CD6B7 0x004B2510	pre-existing duplicate strong definitions	F556-14	landed TU-mates already define the same PDB self strong (pending/2026-11-30_nf556_handback/FOLLOWUPS.tsv F556-14)

@@ -46317,7 +46317,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a5aca0'
-        Module = 'CBuyHouseDef'
+        Module = 'CCachedVolumes'
         Source = '00/a5/CBuyHouseDef_Copy_00a5aca0.cpp'
         TestSource = '00/a5/CBuyHouseDef_Copy_00a5aca0_test.cpp'
         PassPattern = 'COPY_OK_5A'
@@ -267427,7 +267427,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00da2a20'
-        Module = 'CBriarRose'
+        Module = 'NScript::CQ_MinionCampScript::CBriarRose'
         Source = '00/da/CBriarRose_UpdateTarget_00da2a20.cpp'
         TestSource = '00/da/CBriarRose_UpdateTarget_00da2a20_test.cpp'
         PassPattern = '00da2a20_TEST PASS'

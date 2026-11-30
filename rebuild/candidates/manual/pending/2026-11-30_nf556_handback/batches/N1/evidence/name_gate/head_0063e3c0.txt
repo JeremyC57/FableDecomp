@@ -1,0 +1,11 @@
+0063e3c0 CWorldMap::GetImpassabilityFactorAround RELOCATION_MATCH
+OK   004fb310 +15    agree_pdb        ?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ
+OK   004fcbd0 +88    agree_pdb        ?IsPosPassable@CWorldMap@@QBE_NABVC2DCoordI@@@Z
+FAIL 0063e3c0 self   split_fixable    ?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAUCFloatVector@@_N@Z   [landed: ?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAV?$vector@MV?$allocator@M@std@@@std@@_N@Z]
+OK   00bfea70 +45    agree_pdb        __ftol2
+OK   00bfeae6 +32    agree_std        _memmove
+DEBT 01385978 +5a    agree_unverified ?g_BlockNeighbourOffsets@@3QBVC2DCoordI@@B
+FAIL SHARED_HEADER_AVAILABLE (row) CGameDefinitionManager: #include "engine/CGameDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorldMap: #include "engine/CWorldMap.h"
+FAIL LOCAL_CLASS CFloatVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

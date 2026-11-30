@@ -1,6 +1,9 @@
 // 00637fc0 NThingMap::CThingMapManager::PlaceThing
 // Leaf: ?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z
 // Flags:
+// NF556 (2026-11-30): Option S owner of 0x00637B10 / 0x00637E70 (thin rows); the three bodies now sit in retail address order
+//   (GetCellsForThingLayerCellPositions 0x00637B10, GetThingLayerCellPositions 0x00637E70, PlaceThing 0x00637FC0) for s_unit_check;
+//   no code change (every leaf of this TU reads raw-equal to the previous order).
 #define FABLE_RETAIL_CTHINGMAPMANAGER_PLACE_PASS27
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
@@ -29,6 +32,36 @@ inline const C2DBoxI& NThingMap::CThingMap::GetArea() const { return Area; }
 
 namespace NThingMap {
 
+void CThingMapManager::GetCellsForThingLayerCellPositions(CMapCellPosInfoGroup& cells)
+{
+    cells.TLPos.PCell = 0;
+    if (cells.TLPos.PMapInfo)
+        cells.TLPos.PCell = &GetCell(cells.TLPos.PMapInfo,cells.Layer,cells.TLPos.LocalPos);
+    cells.TRPos.PCell = 0;
+    if (cells.TRPos.PMapInfo && (cells.TRPos.PMapInfo != cells.TLPos.PMapInfo || cells.TRPos.LocalPos != cells.TLPos.LocalPos))
+        cells.TRPos.PCell = &GetCell(cells.TRPos.PMapInfo,cells.Layer,cells.TRPos.LocalPos);
+    cells.BLPos.PCell = 0;
+    if (cells.BLPos.PMapInfo && (cells.BLPos.PMapInfo != cells.TLPos.PMapInfo || cells.BLPos.LocalPos != cells.TLPos.LocalPos))
+        cells.BLPos.PCell = &GetCell(cells.BLPos.PMapInfo,cells.Layer,cells.BLPos.LocalPos);
+    cells.BRPos.PCell = 0;
+    if (cells.BRPos.PMapInfo && (cells.BRPos.PMapInfo != cells.BLPos.PMapInfo || cells.BRPos.LocalPos != cells.BLPos.LocalPos) && (cells.BRPos.PMapInfo != cells.TRPos.PMapInfo || cells.BRPos.LocalPos != cells.TRPos.LocalPos))
+        cells.BRPos.PCell = &GetCell(cells.BRPos.PMapInfo,cells.Layer,cells.BRPos.LocalPos);
+}
+
+void CThingMapManager::GetThingLayerCellPositions(float radius, const C2DVector& in_pos, long level, CMapCellPosInfoGroup& cells) const
+{
+    long scale_shift = LayerInfo[level].ScaleShift;
+    cells.Layer = level;
+    C2DCoordI tlpos((long)(in_pos.X-radius),(long)(in_pos.Y-radius));
+    C2DCoordI brpos((long)(radius+in_pos.X),(long)(radius+in_pos.Y));
+    C2DCoordI blpos(tlpos.X,brpos.Y);
+    C2DCoordI trpos(brpos.X,tlpos.Y);
+    InitPos(tlpos,cells.TLPos,level);
+    InitPos(trpos,cells.TRPos,level);
+    InitPos(blpos,cells.BLPos,level);
+    InitPos(brpos,cells.BRPos,level);
+}
+
 void CThingMapManager::PlaceThing(CTCMapwho& mapwho,const C3DVector& pos)
 {
     CThing& thing = mapwho.GetParentThing();
@@ -51,36 +84,6 @@ void CThingMapManager::PlaceThing(CTCMapwho& mapwho,const C3DVector& pos)
         mapwho.SetInMap(true);
         ++NoThings;
     }
-}
-
-void CThingMapManager::GetThingLayerCellPositions(float radius, const C2DVector& in_pos, long level, CMapCellPosInfoGroup& cells) const
-{
-    long scale_shift = LayerInfo[level].ScaleShift;
-    cells.Layer = level;
-    C2DCoordI tlpos((long)(in_pos.X-radius),(long)(in_pos.Y-radius));
-    C2DCoordI brpos((long)(radius+in_pos.X),(long)(radius+in_pos.Y));
-    C2DCoordI blpos(tlpos.X,brpos.Y);
-    C2DCoordI trpos(brpos.X,tlpos.Y);
-    InitPos(tlpos,cells.TLPos,level);
-    InitPos(trpos,cells.TRPos,level);
-    InitPos(blpos,cells.BLPos,level);
-    InitPos(brpos,cells.BRPos,level);
-}
-
-void CThingMapManager::GetCellsForThingLayerCellPositions(CMapCellPosInfoGroup& cells)
-{
-    cells.TLPos.PCell = 0;
-    if (cells.TLPos.PMapInfo)
-        cells.TLPos.PCell = &GetCell(cells.TLPos.PMapInfo,cells.Layer,cells.TLPos.LocalPos);
-    cells.TRPos.PCell = 0;
-    if (cells.TRPos.PMapInfo && (cells.TRPos.PMapInfo != cells.TLPos.PMapInfo || cells.TRPos.LocalPos != cells.TLPos.LocalPos))
-        cells.TRPos.PCell = &GetCell(cells.TRPos.PMapInfo,cells.Layer,cells.TRPos.LocalPos);
-    cells.BLPos.PCell = 0;
-    if (cells.BLPos.PMapInfo && (cells.BLPos.PMapInfo != cells.TLPos.PMapInfo || cells.BLPos.LocalPos != cells.TLPos.LocalPos))
-        cells.BLPos.PCell = &GetCell(cells.BLPos.PMapInfo,cells.Layer,cells.BLPos.LocalPos);
-    cells.BRPos.PCell = 0;
-    if (cells.BRPos.PMapInfo && (cells.BRPos.PMapInfo != cells.BLPos.PMapInfo || cells.BRPos.LocalPos != cells.BLPos.LocalPos) && (cells.BRPos.PMapInfo != cells.TRPos.PMapInfo || cells.BRPos.LocalPos != cells.TRPos.LocalPos))
-        cells.BRPos.PCell = &GetCell(cells.BRPos.PMapInfo,cells.Layer,cells.BRPos.LocalPos);
 }
 inline CThingMapCell& CThingMapManager::GetCell(const CThingMapInfo* pmap, long layer, const C2DCoordI& pos)
 {

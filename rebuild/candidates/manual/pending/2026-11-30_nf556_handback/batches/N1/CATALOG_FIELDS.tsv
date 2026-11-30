@@ -1,0 +1,4 @@
+batch	address	field	catalog_now	catalog_new	note
+N1	00da2a20	module	CBriarRose	NScript::CQ_MinionCampScript::CBriarRose	rebuild/manifest/functions.tsv module and build_candidates.ps1 Module, the form of the landed sibling 0x00DA26B0 (name UpdateTarget unchanged); source file keeps its name
+N1	00a5aca0	module	CBuyHouseDef	CCachedVolumes	functions.tsv module and build_candidates.ps1 Module (identity relabel)
+N1	00a5aca0	name	Copy	InitialiseNavigationContainmentVolumes	functions.tsv name and build_candidates.ps1 Name (identity relabel); source file keeps its name

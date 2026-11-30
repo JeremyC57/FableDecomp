@@ -165,7 +165,9 @@ checks and rulings. In short:
 | 2026-11-30 | NF553-1 control | coordinator | - | ret N vs label parameter bytes: CGSI 907 / 907, the held rows' 159 classes 965 / 965, 0 mismatches; NF554-1 releases rows whose own ret N matches; the three rtti_conflict rows are NAME_FIXES |
 | 2026-11-30 | NF555 | naming (F553-1 + NF553 retype rows) | 9 | 8 rows (Open binder, 2 row-local retypes, 5 header ports) + 2 callees; probed 20 of 41; 10 type-model rows to HOLDS (third agent), 11 virtual class moves wait for a pilot |
 | 2026-11-30 | NF557 | naming (CGSI NAME_FIXES, pilot, slot-named engine rows) | 18 | 17 rows: 3 NAME_FIXES + 14 slot-named (19 ported, 2 pulled at landing on NF532-4); pilot 0x008A03F0 held with a needs list (F557-6) |
-| running | NF556 / NF558 | naming | - | NF556: 35 NF553 retype rows (third agent), 9 split_fixable, 4 CBankFile. NF558: 10 slot callee + 8 thunk-target NAME_FIXES, two virtual-class-move pilots |
+| 2026-11-30 | NF556 | naming (NF553 retype rows, split_fixable, CBankFile) | 25 | 22 rows + owner edit; 0x0071DE20 pulled (NF532-4); 14 held, 12 header lane |
+| 2026-11-30 | NF558 | naming (CGSI thunk NAME_FIXES, two pilots) | - | 10 ported (incl. pilots 0x008A0B10 / 0x00895ED0), 10 header lane; landing next |
+| running | NF559 / NF560 | naming | - | NF559: 22 rows (R499-2 reopened, push_back reissues, slot-named AI rows). NF560: CGSI family on NF558 B3's recipe, 0x00637DA0, slot-named rows |
 | next | naming | slot-named pool | - | NF553's 15 released virtual class moves + NF554's 120 released slot-named rows (each with its own ret N match), the three CGSI NAME_FIXES |
 | 2026-11-30 | NF525 | naming / 3 | 9 | I2 + I3 (NF524) and P1 (port_onto_header calibration, 4 of 4); PORT_SCREEN: 532 pairs -> 322 candidates, 118 T3, 64 inherited_slot; R525-1..3 |
 | 2026-11-30 | NF527 | P2 (port_onto_header) | 19 | 16 Transferable* slot selves (16 of 28), 0x004B6AA0 / 0x009A6B70 singleton twins, 0x0043B570 opt-in; R527-1..3 |

@@ -1,0 +1,24 @@
+address	verdict	detail
+00da2a20	PASS	pairs HEAD 6 new 6 added 0; 
+009cbe10	PASS	pairs HEAD 6 new 6 added 0; 
+009cccd0	FAIL	pairs HEAD 2 new 2 added 1; ?WritePadding@CBankFile@@AAEXK@Z->009ccb20 (self ?WritePadding@CBankFile_Retail@@QAEXK@Z)
+009cc410	PASS	pairs HEAD 1 new 1 added 1; 
+009cbc20	PASS	pairs HEAD 0 new 0 added 0; 
+0059b79a	PASS	pairs HEAD 6 new 6 added 0; 
+006aff00	PASS	pairs HEAD 2 new 2 added 0; 
+009ba9d0	PASS	pairs HEAD 0 new 0 added 0; 
+00637b10	PASS	pairs HEAD 0 new 0 added 0; 
+00637e70	FAIL	pairs HEAD 2 new 2 added 1; ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z->00637da0 (self ?InitPos@CThingMapManager@NThingMap@@QAEXABVC2DCoordI@@AAUCM)
+00a5aca0	PASS	pairs HEAD 1 new 1 added 1; 
+004b1960	FAIL	pairs HEAD 4 new 4 added 3; ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ->004b8c00 (self ?clear@CRetailList_StringRecord@@QAEXXZ)
+004b19f0	FAIL	pairs HEAD 4 new 4 added 3; ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ->004b8c00 (self ?clear@CRetailList_StringRecord@@QAEXXZ)
+00706800	PASS	pairs HEAD 1 new 1 added 0; 
+0077dbc0	PASS	pairs HEAD 4 new 4 added 2; 
+0063e3c0	PASS	pairs HEAD 6 new 6 added 0; 
+004bd420	FAIL	pairs HEAD 1 new 1 added 1; ?reserve@?$vector@VCMeshInfo@NGraphicAppearance@@V?$allocator@VCMeshInfo@NGraphicAppearance@@@std@@@std@@QAEXI@Z->004c46c0 (self ?reserve@?$vector@VCMeshInfo@NGraphicAppearance@@U?$allocato)
+005fae90	PASS	pairs HEAD 3 new 3 added 1; 
+0083f9b0	PASS	pairs HEAD 10 new 10 added 0; 
+0082a390	PASS	pairs HEAD 1 new 1 added 0; 
+00734050	PASS	pairs HEAD 4 new 4 added 0; 
+005cd6b7	PASS	pairs HEAD 6 new 6 added 2; 
+00d80ba0	PASS	pairs HEAD 4 new 4 added 0; 

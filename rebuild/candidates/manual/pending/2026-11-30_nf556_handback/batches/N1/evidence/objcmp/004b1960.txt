@@ -1,0 +1,116 @@
+graded False ?GetAcceptedBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAUCBoastList@@@Z -> ?GetAcceptedBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 141 141
+DEF ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCQuestCompletionUI@@@@YIPAVCTCQuestCompletionUI@@PAVCTCBase@@PAV0@@Z - -> pickany/code
+DEF ??$GetTC@VCTCQuestCompletionUI@@@CThing@@QAE_NPAPAVCTCQuestCompletionUI@@@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z - -> pickany/code
+DEF ??$__find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z - -> pickany/code
+DEF ??$find@PAVCCharString@@V1@@std@@YAPAVCCharString@@PAV1@0ABV1@@Z - -> pickany/code
+DEF ??0?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE@ABV?$allocator@VCBoast@CQuestManager@@@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAU?$_List_node@VCBoast@CQuestManager@@@std@@U12@V?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@1@PAU?$_List_node@VCBoast@CQuestManager@@@1@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$allocator@VCBoast@CQuestManager@@@std@@QAE@XZ - -> pickany/code
+DEF ??0?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE@ABV?$allocator@VCBoast@CQuestManager@@@1@@Z - -> pickany/code
+DEF ??0C3DVector@@QAE@MMM@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@XZ - -> pickany/code
+DEF ??0bidirectional_iterator_tag@std@@QAE@XZ - -> pickany/code
+DEF ??0forward_iterator_tag@std@@QAE@XZ - -> pickany/code
+DEF ??0iterator@CBoastList@@QAE@PAUCBoastNode@@@Z pickany/code -> -
+DEF ??0random_access_iterator_tag@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCBoast@CQuestManager@@@std@@U12@V?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VCBoast@CQuestManager@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CBoast@CQuestManager@@QAE@XZ - -> pickany/code
+DEF ??8?$CBasicString@D@@QBE_NABV0@@Z - -> pickany/code
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??C?$CCountedPointer@VCActiveQuest@CQuestManager@@@@QBEPAVCActiveQuest@CQuestManager@@XZ - -> pickany/code
+DEF ??C?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QBEPBVCBoast@CQuestManager@@XZ - -> pickany/code
+DEF ??C?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QBEPAVCBoast@CQuestManager@@XZ - -> pickany/code
+DEF ??D?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCActiveQuest@CQuestManager@@@@XZ - -> pickany/code
+DEF ??D?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QBEABVCBoast@CQuestManager@@XZ - -> pickany/code
+DEF ??D?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QBEAAVCBoast@CQuestManager@@XZ - -> pickany/code
+DEF ??E?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??E?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??E?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??F?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??_C@_06CBNGNPJL@bitset?$AA@ - -> pickany/data
+DEF ??_GCBoast@CQuestManager@@QAEPAXI@Z - -> pickany/code
+DEF ?Compare@?$CBasicString@D@@KIJPBD0@Z - -> pickany/code
+DEF ?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?Get@CMainGameComponent@@SIPAV1@XZ - -> pickany/code
+DEF ?GetAcceptedBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAUCBoastList@@@Z strong/code -> -
+DEF ?GetAcceptedBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@@Z - -> strong/code
+DEF ?GetID@CBoast@CQuestManager@@QBEJXZ - -> pickany/code
+DEF ?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ - -> pickany/code
+DEF ?GetName@CActiveQuest@CQuestManager@@QBEABVCCharString@@XZ - -> pickany/code
+DEF ?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ - -> pickany/code
+DEF ?GetScriptName@CBoast@CQuestManager@@QBEABVCCharString@@XZ - -> pickany/code
+DEF ?GetTC@CThing@@QAEAAVCTCBase@@W4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?IsCompleted@CBoast@CQuestManager@@QBE_NXZ - -> pickany/code
+DEF ?IsDead@CThing@@QBE_NXZ - -> pickany/code
+DEF ?IsFailed@CBoast@CQuestManager@@QBE_NXZ - -> pickany/code
+DEF ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?PostBoastTransfer@CQuestManager@@QAEXXZ - -> strong/code
+DEF ?SetAsCompleted@CBoast@CQuestManager@@QAEXXZ - -> pickany/code
+DEF ?SetAsFailed@CBoast@CQuestManager@@QAEXXZ - -> pickany/code
+DEF ?SetScriptName@CTCQuestCompletionUI@@QAEXABVCCharString@@@Z - -> pickany/code
+DEF ?StatGetInterfaceType@CTCQuestCompletionUI@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?_M_create_node@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@IAEPAU?$_List_node@VCBoast@CQuestManager@@@2@ABVCBoast@CQuestManager@@@Z - -> pickany/code
+DEF ?_M_create_node@CBoastList@@QAEPAUCBoastNode@@ABUCBoast@@@Z pickany/code -> -
+DEF ?_M_decr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z - -> pickany/code
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+DEF ?__stl_throw_out_of_range@std@@YAXPBD@Z - -> pickany/code
+DEF ?allocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEPAU?$_List_node@VCBoast@CQuestManager@@@2@IPBX@Z - -> pickany/code
+DEF ?back@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEAAVCBoast@CQuestManager@@XZ - -> pickany/code
+DEF ?begin@?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@2@XZ - -> pickany/code
+DEF ?begin@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@XZ - -> pickany/code
+DEF ?begin@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ - -> pickany/code
+DEF ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ - -> pickany/code
+DEF ?deallocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEXPAU?$_List_node@VCBoast@CQuestManager@@@2@I@Z - -> pickany/code
+DEF ?empty@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBE_NXZ - -> pickany/code
+DEF ?end@?$list@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@V?$allocator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCActiveQuest@CQuestManager@@@@@std@@@2@XZ - -> pickany/code
+DEF ?end@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@XZ - -> pickany/code
+DEF ?end@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@2@XZ - -> pickany/code
+DEF ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ - -> pickany/code
+DEF ?end@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ - -> pickany/code
+DEF ?end@CBoastList@@QBE?AUiterator@1@XZ pickany/code -> -
+DEF ?insert@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@U32@ABVCBoast@CQuestManager@@@Z - -> pickany/code
+DEF ?insert@CBoastList@@QAEXUiterator@1@ABUCBoast@@@Z pickany/code -> -
+DEF ?push_back@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z - -> pickany/code
+DEF ?push_back@CBoastList@@QAEXABUCBoast@@@Z pickany/code -> -
+DEF ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+UND ??0CBoast@@QAE@ABU0@@Z head -
+UND ??0CBoast@CQuestManager@@QAE@ABV01@@Z - new
+UND ??0CCharString@@QAE@ABV0@@Z - new
+UND ??1CCharString@@QAE@XZ - new
+UND ??1CWideString@@QAE@XZ - new
+UND ??3@YAXPAX@Z - new
+UND ??4CCharString@@QAEABV0@ABV0@@Z - new
+UND ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z - new
+UND ?Compare_00411570@@YIJPBD0@Z head -
+UND ?GetBoast@CQuestManager@@QAEPAVCBoast@1@JVCCharString@@@Z - new
+UND ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ - new
+UND ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ - new
+UND ?PMainGameComponent@CMainGameComponent@@1PAV1@A - new
+UND ?RemoveBoast@CQuestManager@@QAEXJVCCharString@@@Z - new
+UND ?clear@CBoastList@@QAEXXZ head -
+UND __fltused - new
+UND _abort - new
+UND _free - new
+UND _puts - new
+BODY_DIFF ??8CCharString@@QBE_NABV0@@Z 55 56

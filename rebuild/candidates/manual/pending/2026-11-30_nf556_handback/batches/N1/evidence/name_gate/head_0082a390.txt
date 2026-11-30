@@ -1,0 +1,11 @@
+0082a390 CMiniMapDisplay::GetNonAutoMarkers RELOCATION_MATCH
+FAIL 0082a390 self   split_fixable    ?GetNonAutoMarkers@CMiniMapDisplay@@QAEXAAUCMarkerPtrList@@@Z   [landed: ?GetNonAutoMarkers@CMiniMapDisplay@@QBEXAAV?$list@PBVCMarkerInfo@CMiniMapDisplay@@V?$allocator@PBVCMarkerInfo@CMiniMapDisplay@@@std@@@std@@@Z]
+OK   00bfea0e +1f    agree_std        _malloc
+FAIL SHARED_HEADER_AVAILABLE (row) CMarkerInfo: #include "engine/CMarkerInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMiniMapDisplay: #include "engine/CMiniMapDisplay.h"
+FAIL LOCAL_CLASS SMarkerNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMarkerList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SMarkerPtrNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMarkerPtrList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

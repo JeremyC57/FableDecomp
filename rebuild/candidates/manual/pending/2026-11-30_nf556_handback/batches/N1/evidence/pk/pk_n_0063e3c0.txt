@@ -1,0 +1,13 @@
+# leaf ?GetImpassabilityFactorAround@CWorldMap@@QBEXABVC3DVector@@AAV?$vector@MV?$allocator@M@std@@@std@@_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0C2DCoordI@@QAE@JJ@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__true_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ??$__copy_ptrs@PAMPAM@std@@YAPAMPAM00ABU__true_type@0@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$vector@MV?$allocator@M@std@@@std@@QAEAAMI@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy@PAMM@std@@YAXPAM00@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@PAM@std@@YAXPAM0@Z
+NOADDR    NOADDR                    - -        pickany     58 leaf=n reach=n ?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z
+EQ        EQ                 0049bae0 b,o      pickany     41 leaf=n reach=n ?clear@?$vector@MV?$allocator@M@std@@@std@@QAEXXZ

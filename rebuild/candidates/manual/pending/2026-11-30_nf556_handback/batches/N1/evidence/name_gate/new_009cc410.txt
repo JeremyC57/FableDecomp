@@ -1,0 +1,4 @@
+009cc410 CBankFile::FindIndexBySymbolCRC RELOCATION_MATCH
+OK   009cc410 self   agree_pdb        ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z
+FAIL 009d20d0 +12    split_unknown    ?LowerBound@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QBEPBU?$pair@KK@std@@ABK@Z   [landed: ?LowerBound@CKeyEntryVectorMap@NGameText@@QAEPAUSKeyEntry@2@ABK@Z]
+NAME_GATE FAIL (1)

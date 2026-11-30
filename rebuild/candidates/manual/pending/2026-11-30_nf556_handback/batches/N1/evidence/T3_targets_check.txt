@@ -1,0 +1,3 @@
+# NF556: each remaining T3_PULL pull_and_restore target v the UND symbols of the 23 rows' new objects (llvm-nm, work/N1/obj_n) mapped
+# through reloc_bindings / self_symbols; none of these targets is relocated by 0x0071DE20's object only.
+0099ec30 00a01b50 0099eae0 0099aed0 0099efb0 0099ebf0 004c7930 00a01b90 00cd4470 00cb8110 008ac970 009ad410 0044c6b0 0099b510 0099b720 00411570 004b73a0 004c46c0: each relocated by >=1 of the 23 rows (e.g. 0099ec30 004b1960; 00a01b50 0077dbc0; 004c7930 005fae90; 00a01b90 0077dbc0; 004c46c0 004bd420); _Methods 3288 names 0x00734050

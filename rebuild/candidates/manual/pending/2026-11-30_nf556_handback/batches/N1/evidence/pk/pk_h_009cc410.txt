@@ -1,0 +1,3 @@
+# leaf ?LookupValue@CDataBank@NGameText@@QAEPAXK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?End@CKeyEntryVectorMap@NGameText@@QAEPAUSKeyEntry@2@XZ
+NOADDR    NOADDR                    - -        pickany     34 leaf=n reach=n ?Find@CKeyEntryVectorMap@NGameText@@QAEPAUSKeyEntry@2@ABK@Z

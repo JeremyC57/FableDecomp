@@ -1,0 +1,5 @@
+009cccd0 CBankFile::InternalWriteEntryData RELOCATION_MATCH
+OK   009ccb20 +cd    split_fixable    ?WritePadding@CBankFile@@AAEXK@Z   [landed: ?WritePadding@CBankFile_Retail@@QAEXK@Z,?WriteZeros@CBankFile_Retail@@QAEXK@Z]
+OK   009cccd0 self   agree_pdb        ?InternalWriteEntryData@CBankFile@@QAEXKKPBXK@Z
+OK   00a629f0 +18    agree_pdb        ??ACPackedUIntArray@@QBEKK@Z
+NAME_GATE PASS

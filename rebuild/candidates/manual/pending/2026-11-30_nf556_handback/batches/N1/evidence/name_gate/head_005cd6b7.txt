@@ -1,0 +1,22 @@
+005cd6b7 CTCInventoryStats::ConvertMap RELOCATION_MATCH
+FAIL 0040f0a0 +4b    split_unknown    ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z   [landed: ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z]
+FAIL 004292c0 +8f    split_unknown    ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z   [landed: ?GetNoAllocatedAreas@@YAPAXPAX@Z,?Helper@@YAHPAX@Z,?Increment@SRbGlobal@@SAPAUSReactionNode@@PAU2@@Z,?RbIncrement@@YAPAUSRbNode@@PAU1@@Z,?RegionExitTextHelper@@]
+OK   005cc9ad +27    agree_pdb        ?GetCreatureGroupAsString@CTCInventoryStats@@QAE?AVCWideString@@K@Z
+FAIL 005cd6b7 self   split_fixable    ?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@@3@@Z   [landed: ?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pa]
+OK   005d86b2 +79    agree_std        ?push_back@?$list@U?$pair@VCWideString@@J@std@@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z
+OK   0099b510 +81    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b720 +67    split_fixable    ??0CWideString@@QAE@ABV0@@Z   [landed: ??0CWideString@@QAE@ABVCWideStringText@@@Z,??0CWideString@FableCopy_006be700@@QAE@ABU01@@Z,??0CWideString@N0047b5c0@@QAE@ABU01@@Z,??0CWideString@N00566180@@QAE@]
+FAIL RELOC_NAME: ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z -> 0040f0a0 labelled 'std::operator==<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryStats: #include "engine/CTCInventoryStats.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Rb_tree_node_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Rb_tree_node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Rb_global: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS less: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS map: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS const_iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS list: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (16)

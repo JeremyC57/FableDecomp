@@ -1,0 +1,24 @@
+# leaf ?GetBoastsForScript@CQuestManager@@QBEXABVCCharString@@AAV?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+EQ        EQ                 0041c780 b,o      pickany     11 leaf=n reach=n ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+EQ        EQ                 0041c7a0 b,o      pickany      7 leaf=n reach=n ?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ        EQ                 0041c7c0 b,o      pickany     22 leaf=n reach=n ??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetScriptName@CBoast@CQuestManager@@QBEABVCCharString@@XZ
+EQ        EQ                 004a93c0 b,c,o    pickany     34 leaf=n reach=n ??8?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??D?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QBEABVCBoast@CQuestManager@@XZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??C?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QBEPBVCBoast@CQuestManager@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??E?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QAEAAU01@XZ
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ??1CBoast@CQuestManager@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEXPAU?$_List_node@VCBoast@CQuestManager@@@2@I@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ?allocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEPAU?$_List_node@VCBoast@CQuestManager@@@2@IPBX@Z
+NOADDR    NOADDR                    - -        pickany     56 leaf=n reach=n ??8CCharString@@QBE_NABV0@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?begin@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@2@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@2@XZ
+NOADDR    NOADDR                    - -        pickany     49 leaf=n reach=n ??_GCBoast@CQuestManager@@QAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@XZ
+NOADDR    NOADDR                    - -        pickany     36 leaf=n reach=n ?_M_create_node@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@IAEPAU?$_List_node@VCBoast@CQuestManager@@@2@ABVCBoast@CQuestManager@@@Z
+EQ        EQ                 004b8c00 a,b,o    pickany     72 leaf=y reach=y ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     57 leaf=n reach=n ?insert@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@U32@ABVCBoast@CQuestManager@@@Z
+EQ        EQ                 004ba550 b,o      pickany     51 leaf=n reach=n ?push_back@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXABVCBoast@CQuestManager@@@Z
