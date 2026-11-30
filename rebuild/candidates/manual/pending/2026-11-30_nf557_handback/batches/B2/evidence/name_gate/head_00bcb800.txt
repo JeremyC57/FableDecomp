@@ -1,0 +1,39 @@
+00bcb800 CEnginePrimitiveManagerSpriteTrails::RenderSubPrimitive RELOCATION_MATCH
+OK   00987fe0 +3bd   agree_pdb        ?EnableVertexShaders@CShaderRenderManager@@QAEXXZ
+OK   00988020 +7a    agree_pdb        ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z
+OK   009880e0 +3c4   agree_pdb        ?DisableVertexShaders@CShaderRenderManager@@QAEXXZ
+OK   00988110 +3de   agree_pdb        ?EnablePixelShaders@CShaderRenderManager@@QAEXXZ
+OK   00988190 +3e5   agree_pdb        ?DisablePixelShaders@CShaderRenderManager@@QAEXXZ
+OK   00988290 +2e4   agree_pdb        ?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+OK   009fcba0 +36e   agree_pdb        ?Uninitialise@CGraphicFrameData@@QAEXXZ
+OK   009ff8d0 +1aa   agree_pdb        ?GetFrame@CGraphicInfo@@QBE_NAAVCGraphicFrame@@KKK@Z
+FAIL 00a05840 +3f0   split_fixable    ?RestoreCaptureBlock@CRenderManagerCoreView@@QAEXXZ   [landed: ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ,?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z]
+OK   00bca950 +353   agree_pdb        ?RenderSpriteTrail@CEnginePrimitiveManagerSpriteTrails@@QAEXABVCEngineInternalPrimitiveSpriteTrail@@_N@Z
+FAIL 00bcb800 self   agree_unverified ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@J@Z
+OK   00bfe9bc +38d   agree_pdb        ??3@YAXPAX@Z
+FAIL 01396dd0 +20e   split_unknown    ?g_renderStateDefault_01396dd0@@3KA   [landed: ?g_renderStateValue_01396dd0@@3KA]
+FAIL 01396fb8 +f6    standin          ?g_renderStateDefault_01396fb8@@3KA
+OK   013bc470 +3ad   agree_pdb        ?SingletonInstance@CShaderRenderManager@@0V1@A
+FAIL 013cb508 +3eb   split_fixable    ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A   [landed: ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A,?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A,?g_pRenderStateManager@@3PAVCRende]
+OK   01436e14 +2df   agree_pdb        ?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
+FAIL 01436e18 +1c0   split_fixable    ?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A   [landed: ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A,?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A,?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A]
+OK   01436e90 +80    agree_pdb        ?GPEngineStateBlocks@NEngineInternal@@3PAVCEngineStateBlocks@@A
+FAIL 01436e98 +15b   split_fixable    ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A   [landed: ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A]
+FAIL RELOC_NAME: ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A -> 01436e98 labelled 'g_pResourceManager'
+FAIL SHARED_HEADER_AVAILABLE (row) CRenderStateCaptureBlock: #include "engine/CRenderStateCaptureBlock.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTexture: #include "engine/CTexture.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicFrame: #include "engine/CGraphicFrame.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicInfo: #include "engine/CGraphicInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveSpriteTrail: #include "engine/CEngineInternalPrimitiveSpriteTrail.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineSubPrimitiveBase: #include "engine/CEngineSubPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveManagerSpriteTrails: #include "engine/CEnginePrimitiveManagerSpriteTrails.h"
+FAIL LOCAL_CLASS CTrackedRenderState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SCapturedRenderState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRenderManagerCoreView: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCountedPointer_CTexture: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGraphicFrameData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGraphicBank: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEngineGlobal_01436e98: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (24)

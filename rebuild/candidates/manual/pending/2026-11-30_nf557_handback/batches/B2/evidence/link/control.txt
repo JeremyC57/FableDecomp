@@ -1,0 +1,5 @@
+## set 0: 19 objects, duplicates 0 
+## set 1: 20 objects, duplicates 1 
+  DUP ?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ plant_00b24000.obj 00b24000.obj;
+## added by set 1: 1
+  NEWDUP ?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ plant_00b24000.obj 00b24000.obj;

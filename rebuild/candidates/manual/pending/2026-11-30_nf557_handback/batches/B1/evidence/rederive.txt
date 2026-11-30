@@ -1,0 +1,7 @@
+00891ac0 GONE ?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z 0064f7fc
+00891ac0 NEWPAIR ?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABVCRGBColour@@0ABVCCharString@@1M@Z 0064f7fc
+00891ac0 pairs 2
+00891bb0 GONE ?UpdateTick_00643f79@CDrawQuestInfo@NPlayerGui@@QAEXJ_N@Z 00643f79
+00891bb0 NEWPAIR ?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z 00643f79
+00891bb0 pairs 2
+00890040 pairs 3

@@ -1,0 +1,3 @@
+# leaf ?WorldFrameUpdate@CEngine@@QAEXABVCEngineComponentParams@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$CRetailVector@PAVCEngineComponent@@@@QBEPAPAVCEngineComponent@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$CRetailVector@PAVCEngineComponent@@@@QBEPAPAVCEngineComponent@@XZ

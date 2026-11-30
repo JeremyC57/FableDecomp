@@ -1,0 +1,4 @@
+00bbbf00 CEngineInternalPrimitiveParticleGroup::PrimTypeMatchesGroup MATCH
+FAIL 00bbbf00 self   agree_unverified ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@QAEJJ@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveParticleGroup: #include "engine/CEngineInternalPrimitiveParticleGroup.h"
+NAME_GATE FAIL (2)

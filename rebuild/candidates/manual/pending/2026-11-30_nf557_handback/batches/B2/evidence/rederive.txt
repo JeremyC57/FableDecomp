@@ -1,0 +1,32 @@
+00b24000 pairs 0
+00b23d00 REPRODUCES ?g_pRenderSettings_01436e20@@3PAUSRenderSettings_01436e20@@A 01436e20
+00b23d00 pairs 2
+00b23ec0 REPRODUCES ?g_pScreenEffectState_01436e40@@3PAUSScreenEffectState_01436e40@@A 01436e40
+00b23ec0 pairs 1
+00b24030 pairs 0
+00bbbf00 pairs 0
+00bbc430 pairs 0
+00bd7a00 GONE ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveBase@@J@Z 00bd7110
+00bd7a00 NEWPAIR ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z 00bd7110
+00bd7a00 pairs 1
+00b44eb0 REPRODUCES ??0CEngineInternalPrimitiveBase@@QAE@JK@Z 00b8ff00
+00b44eb0 REPRODUCES ??_7CEngineInternalPrimitiveLight@@6B@ 012a212c
+00b44eb0 REPRODUCES ??_7CEngineInternalPrimitiveShadowedSpotLight@@6B@ 012a21a4
+00b44eb0 pairs 4
+00baa820 REPRODUCES ??_7CEngineInternalPrimitiveRepeatedZSprite@@6B@ 012a524c
+00baa820 pairs 3
+00bca8b0 REPRODUCES ??_7CEngineInternalPrimitiveSpriteTrail@@6B@ 012a6a4c
+00bca8b0 pairs 3
+00bd27f0 pairs 1
+00ba6ef0 GONE ?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z 00440990
+00ba6ef0 pairs 1
+00ba7820 REPRODUCES ??_7CEngineInternalPrimitiveMorphedStaticMesh@@6B@ 012a51b4
+00ba7820 REPRODUCES ??_7CEngineInternalPrimitiveStaticMesh@@6B@ 012a425c
+00ba7820 REPRODUCES ??_7CEngineInternalPrimitiveStaticMeshFromFile@@6B@ 012a4374
+00ba7820 pairs 6
+00bd6b90 pairs 12
+00bd6df0 pairs 12
+00bcb800 REPRODUCES ?RenderSpriteTrail@CEnginePrimitiveManagerSpriteTrails@@QAEXABVCEngineInternalPrimitiveSpriteTrail@@_N@Z 00bca950
+00bcb800 REPRODUCES ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A 01436e98
+00bcb800 REPRODUCES ?g_renderStateDefault_01396fb8@@3KA 01396fb8
+00bcb800 pairs 19

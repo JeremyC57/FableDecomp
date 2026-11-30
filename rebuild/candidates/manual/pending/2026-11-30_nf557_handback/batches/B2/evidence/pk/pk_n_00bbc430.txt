@@ -1,0 +1,6 @@
+# leaf ?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??D?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QBEAAVCEnginePrimitiveHandle@@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CArray@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@@QAEAAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@I@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetData@CEnginePrimitiveHandle@@QBEAAVCEnginePersistentPrimitiveBase@@XZ

@@ -1,0 +1,6 @@
+00890040 CGameScriptInterface::SetEnvironmentThemeWeightAllInternals RELOCATION_MATCH
+OK   0044c6b0 +a     split_fixable    ?Get@CGameDefinitionManager@@SIAAV1@XZ   [landed: ?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z,?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ]
+OK   006b3600 +32    agree_pdb        ?SetThemeWeight@CEnvironment@@QAEXJJJM@Z
+OK   00890040 self   agree_pdb        ?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z
+OK   009ad410 +11    split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+NAME_GATE PASS

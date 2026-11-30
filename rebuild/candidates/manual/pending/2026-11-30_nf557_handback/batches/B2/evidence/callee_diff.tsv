@@ -1,0 +1,7 @@
+address	change	symbol	target
+00bd7a00	gained	?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bd7110
+00bd7a00	lost	?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveBase@@J@Z	00bd7110
+00bd27f0	gained	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990
+00bd27f0	lost	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00440990
+00ba6ef0	gained	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z	00440990
+00ba6ef0	lost	?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00440990

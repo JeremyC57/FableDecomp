@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00890040   RELOCATION_MATCH PASS   SetEnvironmentThemeWeightAllInternals
+00891ac0   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00891ac0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00891ac0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00891ac0   RELOCATION_MATCH PASS   AddQuestInfoBar
+00891bb0   WARN SHARED_HEADER_AVAILABLE CDrawQuestInfo (engine/NPlayerGui_CDrawQuestInfo.h)
+00891bb0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00891bb0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00891bb0   WARN RELOC_NAME: ?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z -> 00643f79 labelled 'sub_00643f79'
+00891bb0   RELOCATION_MATCH PASS   UpdateQuestInfoTimer
+
+WINS: 3
+  00890040 RELOCATION_MATCH CGameScriptInterface::?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z
+  00891ac0 RELOCATION_MATCH CGameScriptInterface::?AddQuestInfoBar@CGameScriptInterface@@UBEJMMABVCRGBColour@@0ABVCCharString@@1M@Z
+  00891bb0 RELOCATION_MATCH CGameScriptInterface::?UpdateQuestInfoTimer@CGameScriptInterface@@UBEXJM@Z

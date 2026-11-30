@@ -1,0 +1,17 @@
+00ba7820 CEnginePrimitiveManagerStaticMeshesBase::CreateInternalPrimitive RELOCATION_MATCH
+OK   00b8ff00 +3d    split_fixable    ??0CEngineInternalPrimitiveBase@@QAE@JK@Z   [landed: ??0CEngineInternalPrimitiveNative@@QAE@JK@Z]
+FAIL 00ba7820 self   agree_unverified ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z
+OK   00baa250 +af    agree_pdb        ??0CEngineInternalPrimitiveMorphInfo@@QAE@XZ
+OK   00bfea1a +23    agree_pdb        ??2@YAPAXI@Z
+OK   012a425c +f4    agree_pdb        ??_7CEngineInternalPrimitiveStaticMesh@@6B@
+OK   012a4374 +5b    agree_pdb        ??_7CEngineInternalPrimitiveStaticMeshFromFile@@6B@
+OK   012a51b4 +aa    agree_pdb        ??_7CEngineInternalPrimitiveMorphedStaticMesh@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveThemeChannelDesc: #include "engine/CEnginePrimitiveThemeChannelDesc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveStaticMesh: #include "engine/CEngineInternalPrimitiveStaticMesh.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveMorphInfo: #include "engine/CEngineInternalPrimitiveMorphInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveMorphedStaticMesh: #include "engine/CEngineInternalPrimitiveMorphedStaticMesh.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveStaticMeshFromFile: #include "engine/CEngineInternalPrimitiveStaticMeshFromFile.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveManagerStaticMeshesBase: #include "engine/CEnginePrimitiveManagerStaticMeshesBase.h"
+NAME_GATE FAIL (9)

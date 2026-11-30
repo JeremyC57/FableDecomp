@@ -1,0 +1,8 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$CIVCountedPointer@VCEngineMeshEffect@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ??0CEngineInternalPrimitiveStaticMeshBase@@QAE@JK@Z
+NOADDR    NOADDR                    - -        pickany     48 leaf=n reach=n ??0CEngineInternalPrimitiveStaticMesh@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     59 leaf=n reach=n ??0CEngineInternalPrimitiveMorphedStaticMesh@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     48 leaf=n reach=n ??0CEngineInternalPrimitiveStaticMeshFromFile@@QAE@XZ

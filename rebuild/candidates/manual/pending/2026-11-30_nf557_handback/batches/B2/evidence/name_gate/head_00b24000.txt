@@ -1,0 +1,4 @@
+00b24000 CEngine::Is2DSceneRenderingEnabled MATCH
+FAIL 00b24000 self   agree_unverified ?Is2DSceneRenderingEnabled@CEngine@@QAI_NPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngine: #include "engine/CEngine.h"
+NAME_GATE FAIL (2)

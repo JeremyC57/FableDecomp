@@ -1,0 +1,3 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00890040	CGameScriptInterfaceOverlay	m_pEnvironmentOwner	4	CGameScriptInterface	World	4	SAME_OFFSET
+00890040	CGameScriptInterfaceEnvironmentOwnerOverlay	m_pEnvironment	24	CWorld	PEnvironment_ptr	24	SAME_OFFSET

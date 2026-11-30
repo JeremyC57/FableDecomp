@@ -1,0 +1,3 @@
+00bbbf00 CEngineInternalPrimitiveParticleGroup::PrimTypeMatchesGroup MATCH
+OK   00bbbf00 self   agree_pdb        ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@UAE_NJ@Z
+NAME_GATE PASS

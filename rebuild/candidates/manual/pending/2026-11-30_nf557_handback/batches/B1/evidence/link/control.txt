@@ -1,0 +1,5 @@
+## set 0: 6 objects, duplicates 0 
+## set 1: 7 objects, duplicates 1 
+  DUP ?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z plant_00890040.obj 00890040.obj;
+## added by set 1: 1
+  NEWDUP ?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z plant_00890040.obj 00890040.obj;

@@ -1,0 +1,11 @@
+graded False ?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@QAEPAVCEngineInternalPrimitiveBase@@K@Z -> ?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+leaf_raw_equal True leaf_masked_equal True 44 44
+DEF ??A?$CArray@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@@QAEAAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@I@Z - -> pickany/code
+DEF ??ACIteratorArray@@QAEAAUCPrimitiveIterator@@K@Z pickany/code -> -
+DEF ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ - -> pickany/code
+DEF ??D?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QBEAAVCEnginePrimitiveHandle@@XZ - -> pickany/code
+DEF ?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@QAEPAVCEngineInternalPrimitiveBase@@K@Z strong/code -> -
+DEF ?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z - -> strong/code
+DEF ?GetCount@CIteratorArray@@QBEKXZ pickany/code -> -
+DEF ?GetData@CEnginePrimitiveHandle@@QBEAAVCEnginePersistentPrimitiveBase@@XZ - -> pickany/code
+DEF ?size@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QBEIXZ - -> pickany/code

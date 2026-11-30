@@ -1,6 +1,13 @@
+// Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+// NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManagerSpriteTrails.h (declaration line 14, virtual,
+//   slot 5; VertexShaderZSortedUnlit +0x0C, RenderSpriteTrail) with ERenderPassType from engine/CEngineRenderEnums.h; Ego_r.pdb / FableWin.pdb
+//   ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z. Second check (NF542-2):
+//   Ego_r's twin 0x00A81180 makes the same 17 calls in the same order (EnableVertexShaders, DisablePixelShaders, ApplyVertexShader, the
+//   state-block vcall, CGraphicInfo::GetFrame, the texture vcall, ResetWorldTransform, RenderSpriteTrail, CGraphicFrameData::Uninitialise,
+//   ..., RestoreCaptureBlock), `ret 8`. The other classes keep HEAD's row-local models (unchanged). Was the row-local
+//   ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@J@Z (a virtual on a row-local class).
 // Flags: 
 // CEnginePrimitiveManagerSpriteTrails::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass) -- draw one sprite trail: inside a render-state capture block with vertex shaders on and pixel shaders off, apply the trail vertex shader and the global state block, set the fixed tracked states, then when the trail's graphic frame is available bind its texture to stage 0, set the texture-stage states, reset the world transform and render the trail
-// Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@J@Z
 // Layout: local models -- render core / capture block / shader-enable saver as the matched ShowGlowTexture 0x00B61690; the
 //   counted CGraphicFrame and its frame-data release as the landed CGraphicFrame::operator= 0x0041C0E0; the D3D9 device's
 //   SetTexture (slot 65) through the core's stage-0 texture cache (+0x3D00, device +0x3CF0, active texture count +0x3CB8).
@@ -226,20 +233,15 @@ class CEngineSubPrimitiveBase { public:
     unsigned char _pad00[0xc];
     CEngineInternalPrimitiveSpriteTrail* m_pPrimitive;   // +0x0c
 };
-class CEnginePrimitiveManagerSpriteTrails { public:
-    void*         SceneList;                       // +0x04
-    bool          Enable;                          // +0x08
-    CVertexShader VertexShader;                    // +0x0c (engine/CVertexShader.h; was an anonymous {vptr, Data} pair)
-    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, long pass);
-    void RenderSpriteTrail(const CEngineInternalPrimitiveSpriteTrail& trail, bool textured);   // 0x00BCA950
-};
+#include "engine/CEngineRenderEnums.h"
+#include "engine/CEnginePrimitiveManagerSpriteTrails.h"   // VertexShaderZSortedUnlit +0x0C, RenderSpriteTrail 0x00BCA950
 
-void CEnginePrimitiveManagerSpriteTrails::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, long pass)
+void CEnginePrimitiveManagerSpriteTrails::RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType pass)
 {
     CEngineInternalPrimitiveSpriteTrail* trail = subPrimitive.m_pPrimitive;
     CRenderStateCaptureBlock capture;
     CScopedShadersEnable shaders(true, false);
-    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShader, false);
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(VertexShaderZSortedUnlit, false);
     NEngineInternal::GPEngineStateBlocks->AddSmoothAlphaMode.Apply();
     SetStateConst(g_pRenderManagerCore->m_state2854, 0, g_pRenderManagerCore);
     SetStateConst(g_pRenderManagerCore->m_state2890, g_renderStateDefault_01396fb8, g_pRenderManagerCore);

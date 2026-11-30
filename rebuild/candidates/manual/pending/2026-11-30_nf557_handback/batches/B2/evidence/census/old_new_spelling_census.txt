@@ -1,0 +1,37 @@
+?Is2DSceneRenderingEnabled@CEngine@@QAI_NPAX@Z | none
+?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ | 00b260b0:U 00b261d0:U
+?GetPrimitiveDrawDistanceFactor@CEngine@@SAMXZ | none
+?GetPrimitiveDrawDistanceFactor@CEngine@@UBEMXZ | 00b260b0:U 00b261d0:U
+?SetScreenColourFilter@CEngine@@QAEXABUSScreenColourFilter@@@Z | none
+?SetScreenColourFilter@CEngine@@UAEXABVCEngineColourFilterSettings@@@Z | 00b260b0:U 00b261d0:U
+?WorldFrameUpdate@CEngine@@QAEXABVCEngineComponentParams@@@Z | none
+?WorldFrameUpdate@CEngine@@UAEX_N@Z | 00b260b0:U 00b261d0:U
+?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@QAEJJ@Z | none
+?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@UAE_NJ@Z | 00bba1e0:U
+?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@QAEPAVCEngineInternalPrimitiveBase@@K@Z | none
+?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z | 00bba1e0:U
+?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXAAVCEngineSubPrimitiveBase@@J@Z | none
+?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z | none
+?CreateInternalPrimitive@CEngineLightingManager@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | none
+?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z | 00b482a0:U
+?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z | 00bca770:U
+?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAUCRetailVector_dword@@@Z | none
+?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z | none
+?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAUCRetailVector_dword@@@Z | none
+?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z | none
+?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@J@Z | none
+?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z | 00bca770:U
+?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z | 00bbea30:U 00bbcf30:U 00bbac20:U 00bb1600:U 00bb6be0:U
+?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveBase@@J@Z | none
+?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z | 00bd7110:T
+?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z | 00bd28a0:T 00b48220:T 00440990:T
+?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z | 00bd28a0:T 00b48220:T

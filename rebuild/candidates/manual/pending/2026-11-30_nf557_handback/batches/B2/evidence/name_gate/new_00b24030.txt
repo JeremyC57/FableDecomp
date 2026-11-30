@@ -1,0 +1,3 @@
+00b24030 CEngine::WorldFrameUpdate RELOCATION_MATCH
+OK   00b24030 self   agree_pdb        ?WorldFrameUpdate@CEngine@@UAEX_N@Z
+NAME_GATE PASS

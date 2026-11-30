@@ -1,0 +1,7 @@
+graded False ?UpdateQuestInfoTick@CGameScriptInterface@@UBEXJ_N@Z -> ?UpdateQuestInfoTimer@CGameScriptInterface@@UBEXJM@Z
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ?UpdateQuestInfoTick@CGameScriptInterface@@UBEXJ_N@Z strong/code -> -
+DEF ?UpdateQuestInfoTimer@CGameScriptInterface@@UBEXJM@Z - -> strong/code
+UND ?UpdateTick_00643f79@CDrawQuestInfo@NPlayerGui@@QAEXJ_N@Z head -
+UND ?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z - new
+UND __fltused - new

@@ -1,0 +1,9 @@
+00891bb0 CGameScriptInterface::UpdateQuestInfoTimer RELOCATION_MATCH
+OK   00643f79 +d     split_fixable    ?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z   [landed: ?UpdateTick_00643f79@CDrawQuestInfo@NPlayerGui@@QAEXJ_N@Z]
+OK   00891bb0 self   agree_pdb        ?UpdateQuestInfoTimer@CGameScriptInterface@@UBEXJM@Z
+OK   013b8790 +2     split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A,?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A,?g_MovieT]
+FAIL RELOC_NAME: ?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z -> 00643f79 labelled 'sub_00643f79'
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawQuestInfo: #include "engine/NPlayerGui_CDrawQuestInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+NAME_GATE FAIL (4)

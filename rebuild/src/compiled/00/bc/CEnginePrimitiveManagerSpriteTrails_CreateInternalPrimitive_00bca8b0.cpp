@@ -1,3 +1,9 @@
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManagerSpriteTrails.h (declaration line 12, virtual, slot 1) with the PDB
+//   parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
+//   ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check (NF542-2): Ego_r's
+//   twin calls operator new then ??0CEngineInternalPrimitiveBase@@QAE@JK@Z at the same points. The primitive class keeps HEAD's row-local
+//   model (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
 // CEnginePrimitiveManagerSpriteTrails::CreateInternalPrimitive(long type) -- only for type 0x14: allocate and construct a spritetrail primitive (0xb4 bytes: base type 0x14, flags 0x200000, the words at +0x68..+0x74 cleared); null when the allocation fails
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BCA8B0.
 // Callees: operator new @ 0x00BFEA1A (non-throwing), CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase @ 0x00B8FF00 (0x14, 0x200000). Vtable 0x012A6A4C =
@@ -26,13 +32,12 @@ class CEngineInternalPrimitiveSpriteTrail : public CEngineInternalPrimitiveBase 
     CEngineInternalPrimitiveSpriteTrail() : CEngineInternalPrimitiveBase(0x14, 0x200000), m_words68() { }
 };
 
-class CEnginePrimitiveManagerSpriteTrails { public:
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
-};
+#include "engine/EEnginePrimitiveType.h"
+#include "engine/CEnginePrimitiveManagerSpriteTrails.h"
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManagerSpriteTrails::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveManagerSpriteTrails::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
-    if (type != 0x14)
+    if (type != ENGINE_PRIMITIVE_SPRITE_TRAIL)
         return 0;
     return new CEngineInternalPrimitiveSpriteTrail;
 }

@@ -1,0 +1,8 @@
+NF557 B2 definer link, EXPECT written before the run (RHP8-6 / R504-8).
+X = HEAD objects of every landed row whose self / self_leaf is a symbol a B2 object gains (gained.txt :self hits: 0x00440080 _M_clear,
+  0x00440990 _M_insert_overflow, 0x00485FF3 push_back) -- all three are pick-any in the B2 objects.
+Unit (X+HEAD v X+new): HEAD has 1 duplicate strong definition inside the run (?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z,
+  strong in both 0x00BD27F0 and 0x00BA6EF0); new has 0 (neither object defines it); the 16 new selves are strong in one object each; the
+  unit adds 0 duplicates by symbol (gained std copies are pick-any).
+Control (X+new v X+new+plant copy of 0x00B24000's new object): +1 duplicate (?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ, the only strong
+  symbol in that object). Not vacuous: no other object in the set defines it.

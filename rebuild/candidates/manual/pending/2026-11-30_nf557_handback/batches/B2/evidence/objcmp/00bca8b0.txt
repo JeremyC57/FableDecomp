@@ -1,0 +1,4 @@
+graded False ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@QAEPAVCEngineInternalPrimitiveBase@@J@Z -> ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+leaf_raw_equal True leaf_masked_equal True 81 81
+DEF ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@QAEPAVCEngineInternalPrimitiveBase@@J@Z strong/code -> -
+DEF ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z - -> strong/code

@@ -1,0 +1,6 @@
+00b24030 CEngine::WorldFrameUpdate RELOCATION_MATCH
+FAIL 00b24030 self   agree_unverified ?WorldFrameUpdate@CEngine@@QAEXABVCEngineComponentParams@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineComponent: #include "engine/CEngineComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngine: #include "engine/CEngine.h"
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

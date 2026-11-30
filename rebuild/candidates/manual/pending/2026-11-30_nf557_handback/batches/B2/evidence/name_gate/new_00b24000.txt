@@ -1,0 +1,3 @@
+00b24000 CEngine::Is2DSceneRenderingEnabled MATCH
+OK   00b24000 self   agree_pdb        ?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ
+NAME_GATE PASS

@@ -1,0 +1,15 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00b24000	CEngine	flags_0xb8	184	CEngine	SceneFilterFlags	184	SAME_OFFSET
+00b24030	CEngine	IsInitialised	132	CEngine	IsInitialised	132	SAME_OFFSET
+00b24030	CEngine	CurrentRenderFrame	136	CEngine	CurrentRenderFrame	136	SAME_OFFSET
+00b24030	CEngine	CurrentWorldFrame	140	CEngine	CurrentWorldFrame	140	SAME_OFFSET
+00b24030	CEngine	NonInterpolatedWorldTime	152	CEngine	NonInterpolatedWorldTime	152	SAME_OFFSET
+00b24030	CEngine	WorldFramesPerSecond	176	CEngine	WorldFramesPerSecond	176	SAME_OFFSET
+00b24030	CEngine	SceneFilterFlags	184	CEngine	SceneFilterFlags	184	SAME_OFFSET
+00b24030	CEngine	EngineComponents	360	CEngine	EngineComponents	360	SAME_OFFSET
+00bbc430	CEngineInternalPrimitiveParticleGroup	PrimitiveIDToIterator	76	CEngineInternalPrimitiveParticleGroup	PrimitiveIDToIterator	76	SAME_OFFSET
+00bbc430	CPrimitiveIterator	m_used	0	CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator	Valid	0	SAME_OFFSET
+00bbc430	CPrimitiveIterator	m_pNode	4	CEngineInternalPrimitiveParticleGroup::CPrimitiveIterator	Iterator	4	SAME_OFFSET
+00bd7a00	CEngineSubPrimitiveBase	m_flags	4	CEngineSubPrimitiveBase	RenderFlags	4	SAME_OFFSET
+00bcb800	CEnginePrimitiveManagerSpriteTrails	VertexShader	12	CEnginePrimitiveManagerSpriteTrails	VertexShaderZSortedUnlit	12	SAME_OFFSET
+00b23ec0	SScreenEffectState_01436e40	m_filter	16	SScreenEffectState_01436e40	m_filter	16	SAME_OFFSET

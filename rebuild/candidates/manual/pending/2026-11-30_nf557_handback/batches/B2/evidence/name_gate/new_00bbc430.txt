@@ -1,0 +1,3 @@
+00bbc430 CEngineInternalPrimitiveParticleGroup::GetChildPrimitive MATCH
+OK   00bbc430 self   agree_pdb        ?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+NAME_GATE PASS

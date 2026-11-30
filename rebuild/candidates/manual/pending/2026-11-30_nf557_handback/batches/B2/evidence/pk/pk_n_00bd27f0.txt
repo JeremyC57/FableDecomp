@@ -1,0 +1,18 @@
+# leaf ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__true_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??$_Construct@JJ@std@@YAXPAJABJ@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     23 leaf=n reach=n ?_M_set@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJ00@Z
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??$max@I@std@@YAABIABI0@Z
+NOADDR    NOADDR                    - -        pickany     29 leaf=n reach=n ??$fill_n@PAJIJ@std@@YAPAJPAJIABJ@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+EQ        EQ                 00440080 b,o      pickany     14 leaf=n reach=n ?_M_clear@?$vector@JV?$allocator@J@std@@@std@@IAEXXZ
+EQ        EQ                 00440990 a,b,c,o  pickany    216 leaf=y reach=y ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+NEQ       NEQ                00485ff3 b,o      pickany     50 leaf=n reach=n ?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ?Add@CEnginePrimitiveTypeList@@QAEXW4EEnginePrimitiveType@@@Z

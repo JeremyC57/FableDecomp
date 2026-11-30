@@ -1,0 +1,2 @@
+# leaf ?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?PeekRenderFlags@CEngineSubPrimitiveBase@@QBEKXZ

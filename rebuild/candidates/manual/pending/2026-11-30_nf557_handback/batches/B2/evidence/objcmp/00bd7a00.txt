@@ -1,0 +1,7 @@
+graded False ?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXAAVCEngineSubPrimitiveBase@@J@Z -> ?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+leaf_raw_equal True leaf_masked_equal True 40 40
+DEF ?PeekRenderFlags@CEngineSubPrimitiveBase@@QBEKXZ - -> pickany/code
+DEF ?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXAAVCEngineSubPrimitiveBase@@J@Z strong/code -> -
+DEF ?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z - -> strong/code
+UND ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveBase@@J@Z head -
+UND ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z - new

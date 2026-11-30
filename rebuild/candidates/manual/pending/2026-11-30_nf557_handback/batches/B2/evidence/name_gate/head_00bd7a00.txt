@@ -1,0 +1,7 @@
+00bd7a00 CEnginePrimitiveManager2DAnimatedMeshes::RenderSubPrimitive RELOCATION_MATCH
+DEBT 00bd7110 +12    agree_unverified ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveBase@@J@Z
+FAIL 00bd7a00 self   agree_unverified ?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@QAEXAAVCEngineSubPrimitiveBase@@J@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineSubPrimitiveBase: #include "engine/CEngineSubPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveManagerAnimatedMeshesBase: #include "engine/CEnginePrimitiveManagerAnimatedMeshesBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveManager2DAnimatedMeshes: #include "engine/CEnginePrimitiveManager2DAnimatedMeshes.h"
+NAME_GATE FAIL (4)

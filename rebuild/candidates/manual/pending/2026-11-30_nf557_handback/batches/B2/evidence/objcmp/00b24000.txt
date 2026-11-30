@@ -1,0 +1,4 @@
+graded False ?Is2DSceneRenderingEnabled@CEngine@@QAI_NPAX@Z -> ?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 12 12
+DEF ?Is2DSceneRenderingEnabled@CEngine@@QAI_NPAX@Z strong/code -> -
+DEF ?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ - -> strong/code

@@ -1,0 +1,4 @@
+00bcb800 disasm EQUAL sections DIFF symbols EQUAL
+00b23d00 disasm EQUAL sections DIFF symbols EQUAL
+00b23ec0 disasm EQUAL sections DIFF symbols EQUAL
+Only .debug$S differs (source line table after the comment edit / the removed stale Leaf line); every code, data, .drectve and relocation section and the symbol table are equal: the gated objects (work/B2/obj_n) stand for the final rows.

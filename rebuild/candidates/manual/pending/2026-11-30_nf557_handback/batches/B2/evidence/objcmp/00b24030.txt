@@ -1,0 +1,8 @@
+graded False ?WorldFrameUpdate@CEngine@@QAEXABVCEngineComponentParams@@@Z -> ?WorldFrameUpdate@CEngine@@UAEX_N@Z
+leaf_raw_equal True leaf_masked_equal True 143 143
+DEF ?WorldFrameUpdate@CEngine@@QAEXABVCEngineComponentParams@@@Z strong/code -> -
+DEF ?WorldFrameUpdate@CEngine@@UAEX_N@Z - -> strong/code
+DEF ?begin@?$CRetailVector@PAVCEngineComponent@@@@QBEPAPAVCEngineComponent@@XZ pickany/code -> -
+DEF ?begin@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ - -> pickany/code
+DEF ?end@?$CRetailVector@PAVCEngineComponent@@@@QBEPAPAVCEngineComponent@@XZ pickany/code -> -
+DEF ?end@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ - -> pickany/code

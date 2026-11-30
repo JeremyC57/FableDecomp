@@ -1,0 +1,4 @@
+00bd7a00 CEnginePrimitiveManager2DAnimatedMeshes::RenderSubPrimitive RELOCATION_MATCH
+OK   00bd7110 +12    split_fixable    ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z   [landed: ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveBase@@J@Z]
+OK   00bd7a00 self   agree_pdb        ?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+NAME_GATE PASS

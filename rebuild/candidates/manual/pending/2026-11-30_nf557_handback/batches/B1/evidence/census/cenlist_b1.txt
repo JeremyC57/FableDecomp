@@ -1,0 +1,17 @@
+00891b20 00/89/CGameScriptInterface_AddQuestInfoTimer_00891b20.cpp
+00891bf0 00/89/CGameScriptInterface_UpdateQuestInfoTick_00891bf0.cpp
+0088ff30 00/88/CGameScriptInterface_TransitionToThemeAllInternals_0088ff30.cpp
+006e7740 00/6e/CGameScriptInterface_CGameScriptInterface_006e7740.cpp
+006e7d50 00/6e/CGameScriptInterface_scalardeletingdestructor_006e7d50.cpp
+0064f7fc 00/64/NPlayerGuiCDrawQuestInfo_AddBar_0064f7fc.cpp
+00890090 00/89/CGameScriptInterface_SetEnvironmentThemeWeightExternals_00890090.cpp
+006b3600 00/6b/CEnvironment_SetThemeWeight_006b3600.cpp
+0088ffb0 00/88/CGameScriptInterface_TransitionToThemeExternals_0088ffb0.cpp
+00891b30 00/89/CGameScriptInterface_AddQuestInfoCounter_00891b30.cpp
+00891b40 00/89/CGameScriptInterface_AddQuestInfoCounter_00891b40.cpp
+0064f93f 00/64/NPlayerGuiCDrawQuestInfo_AddTimer_0064f93f.cpp
+00644ec4 00/64/NPlayerGuiCDrawQuestInfo_UpdateTick_00644ec4.cpp
+005bc4d8 00/5b/global_E2_005bc4d8.cpp
+00c37a80 00/c3/gapscan_sub00c37a80_00c37a80.cpp
+00c37a20 00/c3/gapscan_sub00c37a20_00c37a20.cpp
+00554130 00/55/gapscan_sub00554130_00554130.cpp

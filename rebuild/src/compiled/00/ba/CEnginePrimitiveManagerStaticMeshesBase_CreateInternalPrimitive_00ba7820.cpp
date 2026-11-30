@@ -1,3 +1,9 @@
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManagerStaticMeshesBase.h (declaration line 18, virtual, slot 1;
+//   FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
+//   ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check (NF542-2): Ego_r's
+//   twin 0x00A5F8B0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z three times and the morph-info ctor ??0CEngineInternalPrimitiveMorphInfo@@QAE@XZ). The primitive classes keep HEAD's row-local models
+//   (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
 // CEnginePrimitiveManagerStaticMeshesBase::CreateInternalPrimitive(long type) -- allocate and construct the internal primitive for a static-mesh type: 8 = static mesh, 10 = morphed static mesh, 12 = static mesh from file; null for any other type or when the allocation fails
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BA7820, length 262 bytes (`ret 4`, `this` unused).
 // Callees: operator new @ 0x00BFEA1A, CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase(long type, unsigned long flags)
@@ -67,11 +73,11 @@ struct CEngineInternalPrimitiveStaticMeshFromFile : CEngineInternalPrimitiveStat
     FABLE_FORCEINLINE CEngineInternalPrimitiveStaticMeshFromFile() : CEngineInternalPrimitiveStaticMeshBase(0xc, 8) { }
 };
 
-struct CEnginePrimitiveManagerStaticMeshesBase {
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
-};
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#include "engine/EEnginePrimitiveType.h"
+#include "engine/CEnginePrimitiveManagerStaticMeshesBase.h"
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManagerStaticMeshesBase::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveManagerStaticMeshesBase::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
     switch (type) {
     case 8:

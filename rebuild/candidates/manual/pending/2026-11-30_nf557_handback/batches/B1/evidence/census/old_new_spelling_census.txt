@@ -1,0 +1,13 @@
+?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z | 00891b20:T
+?UpdateQuestInfoTick@CGameScriptInterface@@UBEXJ_N@Z | 00891bf0:T
+?TransitionToThemeAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z | 0088ff30:T
+?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z | none
+?UpdateTick_00643f79@CDrawQuestInfo@NPlayerGui@@QAEXJ_N@Z | none
+?TransitionToTheme@CEnvironment@@QAEXHHJM@Z | none
+?AddQuestInfoBar@CGameScriptInterface@@UBEJMMABVCRGBColour@@0ABVCCharString@@1M@Z | none
+?UpdateQuestInfoTimer@CGameScriptInterface@@UBEXJM@Z | none
+?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z | none
+?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABVCRGBColour@@0ABVCCharString@@1M@Z | none
+?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z | none
+?SetThemeWeight@CEnvironment@@QAEXJJJM@Z | 00890090:U 006b3600:T
+?Hook@T@@QAEXHH@Z | 005bc4d8:T 00c37a80:T 00c37a20:T 00554130:T

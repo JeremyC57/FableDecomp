@@ -1,0 +1,83 @@
+addr       parity           behav  name
+00b23d00   RELOCATION_MATCH PASS   GetPrimitiveDrawDistanceFactor
+00b23ec0   RELOCATION_MATCH PASS   SetScreenColourFilter
+00b24000   MATCH            PASS   Is2DSceneRenderingEnabled
+00b24030   RELOCATION_MATCH PASS   WorldFrameUpdate
+00b44eb0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b44eb0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveLight (engine/CEngineInternalPrimitiveLight.h)
+00b44eb0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveShadowedSpotLight (engine/CEngineInternalPrimitiveShadowedSpotLight.h)
+00b44eb0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00ba6ef0   RELOCATION_MATCH PASS   GetSupportedTypes
+00ba7820   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00ba7820   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00ba7820   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+00ba7820   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveStaticMesh (engine/CEngineInternalPrimitiveStaticMesh.h)
+00ba7820   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphInfo (engine/CEngineInternalPrimitiveMorphInfo.h)
+00ba7820   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphedStaticMesh (engine/CEngineInternalPrimitiveMorphedStaticMesh.h)
+00ba7820   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveStaticMeshFromFile (engine/CEngineInternalPrimitiveStaticMeshFromFile.h)
+00ba7820   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00baa820   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00baa820   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveRepeatedZSprite (engine/CEngineInternalPrimitiveRepeatedZSprite.h)
+00baa820   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bbbf00   MATCH            PASS   PrimTypeMatchesGroup
+00bbc430   MATCH            PASS   GetChildPrimitive
+00bca8b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bca8b0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSpriteTrail (engine/CEngineInternalPrimitiveSpriteTrail.h)
+00bca8b0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bcb800   WARN SHARED_HEADER_AVAILABLE CRenderStateCaptureBlock (engine/CRenderStateCaptureBlock.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CGraphicFrame (engine/CGraphicFrame.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSpriteTrail (engine/CEngineInternalPrimitiveSpriteTrail.h)
+00bcb800   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00bcb800   WARN RELOC_NAME: ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A -> 01436e98 labelled 'g_pResourceManager'
+00bcb800   RELOCATION_MATCH PASS   RenderSubPrimitive
+00bd27f0   RELOCATION_MATCH PASS   GetSupportedTypes
+00bd6b90   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE C3DAnimationInterpolator (engine/C3DAnimationInterpolator.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE CEngineRenderInfoAnimatedMesh (engine/CEngineRenderInfoAnimatedMesh.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveAnimatedMesh (engine/CEngineInternalPrimitiveAnimatedMesh.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DAnimatedMesh (engine/CEngineInternalPrimitive2DAnimatedMesh.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphInfo (engine/CEngineInternalPrimitiveMorphInfo.h)
+00bd6b90   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DMorphedAnimatedMesh (engine/CEngineInternalPrimitive2DMorphedAnimatedMesh.h)
+00bd6b90   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bd6df0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveThemeChannelDesc (engine/CEnginePrimitiveThemeChannelDesc.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE C3DAnimationInterpolator (engine/C3DAnimationInterpolator.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE CEngineRenderInfoAnimatedMesh (engine/CEngineRenderInfoAnimatedMesh.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveAnimatedMesh (engine/CEngineInternalPrimitiveAnimatedMesh.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphInfo (engine/CEngineInternalPrimitiveMorphInfo.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMorphedAnimatedMesh (engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h)
+00bd6df0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveAnimatedMeshFromFile (engine/CEngineInternalPrimitiveAnimatedMeshFromFile.h)
+00bd6df0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bd7a00   RELOCATION_MATCH PASS   RenderSubPrimitive
+
+WINS: 16
+  00b23d00 RELOCATION_MATCH CEngine::?GetPrimitiveDrawDistanceFactor@CEngine@@UBEMXZ
+  00b23ec0 RELOCATION_MATCH CEngine::?SetScreenColourFilter@CEngine@@UAEXABVCEngineColourFilterSettings@@@Z
+  00b24000 MATCH CEngine::?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ
+  00b24030 RELOCATION_MATCH CEngine::?WorldFrameUpdate@CEngine@@UAEX_N@Z
+  00b44eb0 RELOCATION_MATCH CEngineLightingManager::?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00ba6ef0 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+  00ba7820 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00baa820 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bbbf00 MATCH CEngineInternalPrimitiveParticleGroup::?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@UAE_NJ@Z
+  00bbc430 MATCH CEngineInternalPrimitiveParticleGroup::?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z
+  00bca8b0 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bcb800 RELOCATION_MATCH CEnginePrimitiveManagerSpriteTrails::?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+  00bd27f0 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshesBase::?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+  00bd6b90 RELOCATION_MATCH CEnginePrimitiveManager2DAnimatedMeshes::?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bd6df0 RELOCATION_MATCH CEnginePrimitiveManagerAnimatedMeshesBase::?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bd7a00 RELOCATION_MATCH CEnginePrimitiveManager2DAnimatedMeshes::?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z

@@ -1,0 +1,10 @@
+00b44eb0 CEngineLightingManager::CreateInternalPrimitive RELOCATION_MATCH
+OK   00b44eb0 self   agree_pdb        ?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+OK   00b8ff00 +21    split_fixable    ??0CEngineInternalPrimitiveBase@@QAE@JK@Z   [landed: ??0CEngineInternalPrimitiveNative@@QAE@JK@Z]
+OK   00bfea1a +39    agree_pdb        ??2@YAPAXI@Z
+OK   012a212c +27    agree_pdb        ??_7CEngineInternalPrimitiveLight@@6B@
+OK   012a21a4 +53    agree_pdb        ??_7CEngineInternalPrimitiveShadowedSpotLight@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveLight: #include "engine/CEngineInternalPrimitiveLight.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveShadowedSpotLight: #include "engine/CEngineInternalPrimitiveShadowedSpotLight.h"
+NAME_GATE FAIL (3)

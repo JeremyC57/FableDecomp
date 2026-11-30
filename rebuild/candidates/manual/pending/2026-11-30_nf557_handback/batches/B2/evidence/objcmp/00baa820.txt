@@ -1,0 +1,4 @@
+graded False ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z -> ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+leaf_raw_equal True leaf_masked_equal True 72 72
+DEF ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z strong/code -> -
+DEF ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z - -> strong/code

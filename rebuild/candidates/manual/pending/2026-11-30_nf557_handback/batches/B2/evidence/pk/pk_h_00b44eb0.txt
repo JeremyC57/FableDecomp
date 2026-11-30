@@ -1,0 +1,3 @@
+# leaf ?CreateInternalPrimitive@CEngineLightingManager@@QAEPAVCEngineInternalPrimitiveBase@@J@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ??0CEngineInternalPrimitiveLight@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ??0CEngineInternalPrimitiveShadowedSpotLight@@QAE@XZ

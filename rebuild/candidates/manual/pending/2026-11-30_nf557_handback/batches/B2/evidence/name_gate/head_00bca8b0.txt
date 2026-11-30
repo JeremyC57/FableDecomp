@@ -1,0 +1,10 @@
+00bca8b0 CEnginePrimitiveManagerSpriteTrails::CreateInternalPrimitive RELOCATION_MATCH
+OK   00b8ff00 +2d    split_fixable    ??0CEngineInternalPrimitiveBase@@QAE@JK@Z   [landed: ??0CEngineInternalPrimitiveNative@@QAE@JK@Z]
+FAIL 00bca8b0 self   agree_unverified ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@QAEPAVCEngineInternalPrimitiveBase@@J@Z
+OK   00bfea1a +14    agree_pdb        ??2@YAPAXI@Z
+OK   012a6a4c +33    agree_pdb        ??_7CEngineInternalPrimitiveSpriteTrail@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveSpriteTrail: #include "engine/CEngineInternalPrimitiveSpriteTrail.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveManagerSpriteTrails: #include "engine/CEnginePrimitiveManagerSpriteTrails.h"
+FAIL LOCAL_CLASS SZeroWords_68: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

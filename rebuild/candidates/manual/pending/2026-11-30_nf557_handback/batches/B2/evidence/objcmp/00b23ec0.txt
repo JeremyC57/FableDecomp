@@ -1,0 +1,4 @@
+graded False ?SetScreenColourFilter@CEngine@@QAEXABUSScreenColourFilter@@@Z -> ?SetScreenColourFilter@CEngine@@UAEXABVCEngineColourFilterSettings@@@Z
+leaf_raw_equal True leaf_masked_equal True 33 33
+DEF ?SetScreenColourFilter@CEngine@@QAEXABUSScreenColourFilter@@@Z strong/code -> -
+DEF ?SetScreenColourFilter@CEngine@@UAEXABVCEngineColourFilterSettings@@@Z - -> strong/code

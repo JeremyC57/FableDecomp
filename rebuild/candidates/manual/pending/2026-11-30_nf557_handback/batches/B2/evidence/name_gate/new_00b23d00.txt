@@ -1,0 +1,7 @@
+00b23d00 CEngine::GetPrimitiveDrawDistanceFactor RELOCATION_MATCH
+OK   00b23d00 self   agree_pdb        ?GetPrimitiveDrawDistanceFactor@CEngine@@UBEMXZ
+FAIL 01436e20 +1     split_unknown    ?g_pRenderSettings_01436e20@@3PAUSRenderSettings_01436e20@@A   [landed: ?g_pEngineDef_01436e20@@3PBVCEngineDef@@B,?g_pRenderSettings@@3PAUSRenderSettings@@A]
+OK   01436e80 +a     agree_pdb        ?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A
+FAIL LOCAL_CLASS SRenderSettings_01436e20: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SViewRecord_01436e80: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

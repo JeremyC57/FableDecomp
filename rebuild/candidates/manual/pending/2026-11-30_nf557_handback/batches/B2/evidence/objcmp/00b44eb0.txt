@@ -1,0 +1,4 @@
+graded False ?CreateInternalPrimitive@CEngineLightingManager@@QAEPAVCEngineInternalPrimitiveBase@@J@Z -> ?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+leaf_raw_equal True leaf_masked_equal True 99 99
+DEF ?CreateInternalPrimitive@CEngineLightingManager@@QAEPAVCEngineInternalPrimitiveBase@@J@Z strong/code -> -
+DEF ?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z - -> strong/code

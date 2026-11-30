@@ -1,0 +1,4 @@
+graded False ?GetPrimitiveDrawDistanceFactor@CEngine@@SAMXZ -> ?GetPrimitiveDrawDistanceFactor@CEngine@@UBEMXZ
+leaf_raw_equal True leaf_masked_equal True 24 24
+DEF ?GetPrimitiveDrawDistanceFactor@CEngine@@SAMXZ strong/code -> -
+DEF ?GetPrimitiveDrawDistanceFactor@CEngine@@UBEMXZ - -> strong/code

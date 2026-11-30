@@ -1,0 +1,5 @@
+00bd27f0 CEnginePrimitiveManagerAnimatedMeshesBase::GetSupportedTypes RELOCATION_MATCH
+FAIL 00440990 +38    split_unknown    ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z   [landed: ?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z]
+OK   00bd27f0 self   agree_pdb        ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+FAIL LOCAL_CLASS CEnginePrimitiveTypeList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

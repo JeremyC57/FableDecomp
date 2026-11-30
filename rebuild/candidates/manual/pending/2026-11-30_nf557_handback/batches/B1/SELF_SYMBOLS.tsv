@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00891ac0	?AddQuestInfoBar@CGameScriptInterface@@UBEJMMABVCRGBColour@@0ABVCCharString@@1M@Z	RELOCATION_MATCH	?AddQuestInfoBar@CGameScriptInterface@@UBEJMMABVCRGBColour@@0ABVCCharString@@1M@Z	00891ac0 | ?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z | RELOCATION_MATCH | AddQuestInfoBar
+00891bb0	?UpdateQuestInfoTimer@CGameScriptInterface@@UBEXJM@Z	RELOCATION_MATCH	?UpdateQuestInfoTimer@CGameScriptInterface@@UBEXJM@Z	00891bb0 | ?UpdateQuestInfoTick@CGameScriptInterface@@UBEXJ_N@Z | RELOCATION_MATCH | UpdateQuestInfoTimer
+00890040	?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z	RELOCATION_MATCH	?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z	00890040 | ?TransitionToThemeAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z | RELOCATION_MATCH | SetEnvironmentThemeWeightAllInternals

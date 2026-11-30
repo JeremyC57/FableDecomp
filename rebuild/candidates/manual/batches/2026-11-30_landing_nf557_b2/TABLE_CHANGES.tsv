@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveBase@@J@Z -> ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bd7110	00bd7a00	coordinator, NF557 B2: the agent rederive shows GONE + NEWPAIR for 0x00BD7A00 -> 0x00BD7110 but B2 TABLE_CHANGES carried no line; 0x00BD7110 self is the new spelling

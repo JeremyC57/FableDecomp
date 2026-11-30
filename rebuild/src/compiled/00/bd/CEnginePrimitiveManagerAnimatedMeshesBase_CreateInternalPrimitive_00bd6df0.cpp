@@ -1,3 +1,9 @@
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManagerAnimatedMeshesBase.h (declaration line 25, virtual, slot 1;
+//   FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
+//   ?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check (NF542-2): Ego_r's
+//   twin 0x00A8CAD0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z / five ??0CBaseClass@@QAE@XZ per mesh and the morph-info ctor). The primitive classes keep HEAD's row-local models
+//   (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
 // CEnginePrimitiveManagerAnimatedMeshesBase::CreateInternalPrimitive(long type) -- allocate and construct the internal primitive for an animated-mesh type: 9 = animated mesh, 0xb = morphed animated mesh, 0xd = animated mesh from file; null for any other type or when the allocation fails
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD6DF0, length 795 bytes (`ret 4`, `this` unused).
@@ -124,11 +130,11 @@ struct CEngineInternalPrimitiveAnimatedMeshFromFile : CEngineInternalPrimitiveAn
     FABLE_FORCEINLINE CEngineInternalPrimitiveAnimatedMeshFromFile() : CEngineInternalPrimitiveAnimatedMesh(0xd, 8) { }
 };
 
-struct CEnginePrimitiveManagerAnimatedMeshesBase {
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
-};
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#include "engine/EEnginePrimitiveType.h"
+#include "engine/CEnginePrimitiveManagerAnimatedMeshesBase.h"
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManagerAnimatedMeshesBase::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveManagerAnimatedMeshesBase::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
     switch (type) {
     case 9:

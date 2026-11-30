@@ -1,0 +1,4 @@
+graded False ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@QAEJJ@Z -> ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@UAE_NJ@Z
+leaf_raw_equal True leaf_masked_equal True 57 57
+DEF ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@QAEJJ@Z strong/code -> -
+DEF ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@UAE_NJ@Z - -> strong/code

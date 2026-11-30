@@ -1,3 +1,9 @@
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// NF557 (2026-11-30, NF554-1 slot-named row): the manager onto engine/CEnginePrimitiveManager2DAnimatedMeshes.h (declaration line 16, virtual, slot 1;
+//   FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
+//   ?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check (NF542-2): Ego_r's
+//   twin 0x00A8CEA0 makes the same calls at the same points (operator new / ??0CEngineInternalPrimitiveBase@@QAE@JK@Z / five ??0CBaseClass@@QAE@XZ per mesh and the morph-info ctor). The primitive classes keep HEAD's row-local models
+//   (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
 // CEnginePrimitiveManager2DAnimatedMeshes::CreateInternalPrimitive(long type) -- allocate and construct the internal primitive for a 2D animated-mesh type: 0x25 = 2D animated mesh, 0x26 = 2D morphed animated mesh; null for any other type or when the allocation fails
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD6B90, length 601 bytes (`ret 4`, `this` unused).
@@ -132,11 +138,11 @@ struct CEngineInternalPrimitive2DMorphedAnimatedMesh : CEngineInternalPrimitive2
     FABLE_FORCEINLINE CEngineInternalPrimitive2DMorphedAnimatedMesh() : CEngineInternalPrimitive2DAnimatedMesh(0x26) { }
 };
 
-class CEnginePrimitiveManager2DAnimatedMeshes { public:
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
-};
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#include "engine/EEnginePrimitiveType.h"
+#include "engine/CEnginePrimitiveManager2DAnimatedMeshes.h"
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManager2DAnimatedMeshes::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveManager2DAnimatedMeshes::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
     switch (type) {
     case 0x25:

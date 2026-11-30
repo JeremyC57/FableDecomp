@@ -1,0 +1,7 @@
+address	change	symbol	target
+00891ac0	gained	?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABVCRGBColour@@0ABVCCharString@@1M@Z	0064f7fc
+00891ac0	lost	?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z	0064f7fc
+00891bb0	gained	?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z	00643f79
+00891bb0	lost	?UpdateTick_00643f79@CDrawQuestInfo@NPlayerGui@@QAEXJ_N@Z	00643f79
+00890040	gained	?SetThemeWeight@CEnvironment@@QAEXJJJM@Z	006b3600
+00890040	lost	?TransitionToTheme@CEnvironment@@QAEXHHJM@Z	006b3600

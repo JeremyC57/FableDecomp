@@ -1,0 +1,6 @@
+tag	address	line	action	note
+nf374	0x00BD7110	2975	close	binder 0x00BD7A00 ("PDB RenderSubPrimitive is virtual with an ERenderPassType enum"): B2 ports 0x00BD7A00 onto engine/CEnginePrimitiveManager2DAnimatedMeshes.h and its call to 0x00BD7110 is now 0x00BD7110's own self ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z; 0x00BD7110 closes (split_fixable -> agree_pdb)
+nf374	0x00B8FF00	2972	pull_and_restore	names a relocation target of 0x00B44EB0 / 0x00BAA820 / 0x00BCA8B0 / 0x00BA7820 / 0x00BD6B90 / 0x00BD6DF0 (??0CEngineInternalPrimitiveBase@@QAE@JK@Z, unchanged); its binder 0x00BABA70 is not in the run; restore unchanged
+nf303	0x0099A2D0	605	pull_and_restore	names a relocation target of 0x00BD6B90 / 0x00BD6DF0 (??0CBaseClass@@QAE@XZ, unchanged pairs); restore unchanged
+nf301	0x00A05840	492	pull_and_restore	names a relocation target of 0x00BCB800 (RestoreCaptureBlock, unchanged pair); binders 0x00B870A0 / 0x00BAD2E0 are not in the run; restore unchanged
+nf304	0x00BF9FA0	1023	pull_and_restore	the line text names 0x01436E80 (GPPrimitiveRenderer), a data target of 0x00B23D00 (pair unchanged); restore unchanged

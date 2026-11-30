@@ -1,0 +1,56 @@
+00b24000.obj GAINED ?Is2DSceneRenderingEnabled@CEngine@@UAE_NXZ -
+00b23d00.obj GAINED ?GetPrimitiveDrawDistanceFactor@CEngine@@UBEMXZ -
+00b23ec0.obj GAINED ?SetScreenColourFilter@CEngine@@UAEXABVCEngineColourFilterSettings@@@Z -
+00b24030.obj GAINED ?WorldFrameUpdate@CEngine@@UAEX_N@Z -
+00b24030.obj GAINED ?begin@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ -
+00b24030.obj GAINED ?end@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ -
+00bbbf00.obj GAINED ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleGroup@@UAE_NJ@Z -
+00bbc430.obj GAINED ??A?$CArray@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@@QAEAAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@I@Z -
+00bbc430.obj GAINED ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ -
+00bbc430.obj GAINED ??D?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QBEAAVCEnginePrimitiveHandle@@XZ -
+00bbc430.obj GAINED ?GetChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEPAVCEnginePersistentPrimitiveBase@@K@Z -
+00bbc430.obj GAINED ?GetData@CEnginePrimitiveHandle@@QBEAAVCEnginePersistentPrimitiveBase@@XZ -
+00bbc430.obj GAINED ?size@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QBEIXZ -
+00bd7a00.obj GAINED ?PeekRenderFlags@CEngineSubPrimitiveBase@@QBEKXZ -
+00bd7a00.obj GAINED ?RenderSubPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z -
+00b44eb0.obj GAINED ?CreateInternalPrimitive@CEngineLightingManager@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z -
+00baa820.obj GAINED ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z -
+00bca8b0.obj GAINED ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z -
+00bd27f0.obj GAINED ??$_Construct@JJ@std@@YAXPAJABJ@Z -
+00bd27f0.obj GAINED ??$_Destroy@PAJ@std@@YAXPAJ0@Z -
+00bd27f0.obj GAINED ??$__destroy@PAJJ@std@@YAXPAJ00@Z -
+00bd27f0.obj GAINED ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z -
+00bd27f0.obj GAINED ??$fill_n@PAJIJ@std@@YAPAJPAJIABJ@Z -
+00bd27f0.obj GAINED ??$max@I@std@@YAABIABI0@Z -
+00bd27f0.obj GAINED ??0__true_type@std@@QAE@XZ -
+00bd27f0.obj GAINED ?Add@CEnginePrimitiveTypeList@@QAEXW4EEnginePrimitiveType@@@Z -
+00bd27f0.obj GAINED ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z -
+00bd27f0.obj GAINED ?_M_clear@?$vector@JV?$allocator@J@std@@@std@@IAEXXZ 00440080:binding 00440080:self_leaf
+00bd27f0.obj GAINED ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z 00440990:binding 00440990:self_leaf
+00bd27f0.obj GAINED ?_M_set@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJ00@Z -
+00bd27f0.obj GAINED ?__copy_trivial@std@@YAPAXPBX0PAX@Z -
+00bd27f0.obj GAINED ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z -
+00bd27f0.obj GAINED ?deallocate@?$allocator@J@std@@QAEXPAJI@Z -
+00bd27f0.obj GAINED ?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z 00485ff3:binding 00485ff3:self_leaf
+00bd27f0.obj GAINED ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ -
+00ba6ef0.obj GAINED ??$_Construct@JJ@std@@YAXPAJABJ@Z -
+00ba6ef0.obj GAINED ??$_Destroy@PAJ@std@@YAXPAJ0@Z -
+00ba6ef0.obj GAINED ??$__destroy@PAJJ@std@@YAXPAJ00@Z -
+00ba6ef0.obj GAINED ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z -
+00ba6ef0.obj GAINED ??$fill_n@PAJIJ@std@@YAPAJPAJIABJ@Z -
+00ba6ef0.obj GAINED ??$max@I@std@@YAABIABI0@Z -
+00ba6ef0.obj GAINED ??0__true_type@std@@QAE@XZ -
+00ba6ef0.obj GAINED ?Add@CEnginePrimitiveTypeList@@QAEXW4EEnginePrimitiveType@@@Z -
+00ba6ef0.obj GAINED ?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z -
+00ba6ef0.obj GAINED ?_M_clear@?$vector@JV?$allocator@J@std@@@std@@IAEXXZ 00440080:binding 00440080:self_leaf
+00ba6ef0.obj GAINED ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z 00440990:binding 00440990:self_leaf
+00ba6ef0.obj GAINED ?_M_set@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJ00@Z -
+00ba6ef0.obj GAINED ?__copy_trivial@std@@YAPAXPBX0PAX@Z -
+00ba6ef0.obj GAINED ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z -
+00ba6ef0.obj GAINED ?deallocate@?$allocator@J@std@@QAEXPAJI@Z -
+00ba6ef0.obj GAINED ?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z 00485ff3:binding 00485ff3:self_leaf
+00ba6ef0.obj GAINED ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ -
+00ba7820.obj GAINED ?CreateInternalPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z -
+00bd6b90.obj GAINED ?CreateInternalPrimitive@CEnginePrimitiveManager2DAnimatedMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z -
+00bd6df0.obj GAINED ?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z -
+00bcb800.obj GAINED ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z -

@@ -1,0 +1,4 @@
+# leaf ?CEnginePrimitiveManagerParticleGroup_GetSupportedTypes@@YGXPAUCRetailVector_dword@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0SScalarTag@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     50 leaf=n reach=n ?push_back@CRetailVector_dword@@QAEXABJ@Z

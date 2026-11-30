@@ -1,0 +1,8 @@
+NF557 B1 definer link, EXPECT written before the run (RHP8-6 / R504-8).
+X = HEAD objects of 0x00891B20 (self AddQuestInfoTimer), 0x00891BF0 (self UpdateQuestInfoTick), 0x0088FF30 (self TransitionToThemeAllInternals)
+  (XTRA: the landed rows that define the three old selves) + any gained-symbol self rows (gained.txt: none; the three new selves are no
+  landed row's self).
+Unit (X+HEAD v X+new): HEAD has 3 duplicate strong definitions (AddQuestInfoTimer, UpdateQuestInfoTick, TransitionToThemeAllInternals each
+  defined by the row and its neighbour); new has 0 of them; the unit adds 0 duplicates.
+Control (X+new v X+new+plant copy of 0x00890040's new object): +1 duplicate (?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z,
+  the only strong symbol in that object). Not vacuous: the set without the plant holds no definer of that symbol other than 0x00890040's.

@@ -1,0 +1,6 @@
+graded False ?TransitionToThemeAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z -> ?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z
+leaf_raw_equal True leaf_masked_equal True 67 67
+DEF ?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z - -> strong/code
+DEF ?TransitionToThemeAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z strong/code -> -
+UND ?SetThemeWeight@CEnvironment@@QAEXJJJM@Z - new
+UND ?TransitionToTheme@CEnvironment@@QAEXHHJM@Z head -

@@ -1,0 +1,17 @@
+00b24000 rc=0 00b24000   MATCH            PASS   Is2DSceneRenderingEnabled
+00b23d00 rc=0 00b23d00   RELOCATION_MATCH PASS   GetPrimitiveDrawDistanceFactor
+00b23ec0 rc=0 00b23ec0   RELOCATION_MATCH PASS   SetScreenColourFilter
+00b24030 rc=0 00b24030   RELOCATION_MATCH PASS   WorldFrameUpdate
+00bbbf00 rc=0 00bbbf00   MATCH            PASS   PrimTypeMatchesGroup
+00bbc430 rc=0 00bbc430   MATCH            PASS   GetChildPrimitive
+00bd7a00 rc=0 00bd7a00   RELOCATION_MATCH PASS   RenderSubPrimitive
+00b44eb0 rc=0 00b44eb0   HEADER_POLICY    -      CreateInternalPrimitive
+00baa820 rc=0 00baa820   HEADER_POLICY    -      CreateInternalPrimitive
+00bca8b0 rc=0 00bca8b0   HEADER_POLICY    -      CreateInternalPrimitive
+00bd27f0 rc=0 00bd27f0   RELOCATION_MATCH PASS   GetSupportedTypes
+00ba6ef0 rc=0 00ba6ef0   RELOCATION_MATCH PASS   GetSupportedTypes
+00ba7820 rc=0 00ba7820   HEADER_POLICY    -      CreateInternalPrimitive
+00bd6b90 rc=0 00bd6b90   HEADER_POLICY    -      CreateInternalPrimitive
+00bd6df0 rc=0 00bd6df0   HEADER_POLICY    -      CreateInternalPrimitive
+00bcb800 rc=0 00bcb800   HEADER_POLICY    -      RenderSubPrimitive
+ALLDONE

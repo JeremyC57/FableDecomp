@@ -2972,7 +2972,6 @@ nf374	0x00B3A910	standin_alias port	NF374 T1 binder respell skipped (skipped-por
 nf374	0x00B8FF00	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00BABA70: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x00B9D8E0	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00B9E570: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x00B480E0	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00B481E0: stand-in class/namespace in the binder (NF299 Q4)
-nf374	0x00BD7110	port	NF374 T1 binder respell skipped (skipped-port): binder 0x00BD7A00: PDB RenderSubPrimitive is virtual with an ERenderPassType enum (virtuality / vtable change)
 nf374	0x00B93290	standin_alias port	NF374 T1 binder respell skipped (skipped-held): binder 0x00B320A0: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x00BE04F0	standin_alias port	NF374 T1 binder respell skipped (skipped-held): binder 0x00BDED90: stand-in class/namespace in the binder (NF299 Q4); binder 0x00BDE160: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x0049BB90	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0042E3EE: stand-in class/namespace in the binder (NF299 Q4)

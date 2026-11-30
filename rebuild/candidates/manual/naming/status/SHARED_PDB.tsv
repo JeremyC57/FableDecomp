@@ -160,8 +160,6 @@ symbol	target
 ??_GCWideString@@QAEPAXI@Z	004852d1
 ??_GCWideString@@QAEPAXI@Z	005d8135
 ??_GCWideString@@QAEPAXI@Z	00a606f0
-?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z	00891ac0
-?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z	00891b20
 ?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	006d7490
 ?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	006d7550
 ?Clear@CScopedMemoryHandle@@QAEXXZ	00a03870
@@ -190,13 +188,9 @@ symbol	target
 ?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	00405f40
 ?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	004347d0
 ?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	00c46ed0
-?TransitionToThemeAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z	0088ff30
-?TransitionToThemeAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z	00890040
 ?UnInitialise@CGraphicFrame@@QAEXXZ	0041c150
 ?UnInitialise@CGraphicFrame@@QAEXXZ	0041c700
 ?UnInitialise@CGraphicFrame@@QAEXXZ	00a00b90
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70
 ?Uninitialise@CTexture@@QAEXXZ	00caa6e0
 ?Uninitialise@CTexture@@QAEXXZ	00cacd60
-?UpdateQuestInfoTick@CGameScriptInterface@@UBEXJ_N@Z	00891bb0
-?UpdateQuestInfoTick@CGameScriptInterface@@UBEXJ_N@Z	00891bf0

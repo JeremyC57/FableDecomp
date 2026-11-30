@@ -1,0 +1,12 @@
+00890040 CGameScriptInterface::SetEnvironmentThemeWeightAllInternals RELOCATION_MATCH
+OK   0044c6b0 +a     split_fixable    ?Get@CGameDefinitionManager@@SIAAV1@XZ   [landed: ?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z,?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ]
+FAIL 006b3600 +32    split_fixable    ?TransitionToTheme@CEnvironment@@QAEXHHJM@Z   [landed: ?SetThemeWeight@CEnvironment@@QAEXJJJM@Z]
+OK   00890040 self   agree_pdb        ?TransitionToThemeAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z
+OK   009ad410 +11    split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+FAIL RELOC_NAME: ?TransitionToTheme@CEnvironment@@QAEXHHJM@Z -> 006b3600 labelled 'CEnvironment::SetThemeWeight'
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameDefinitionManager: #include "engine/CGameDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnvironment: #include "engine/CEnvironment.h"
+FAIL LOCAL_CLASS CGameScriptInterfaceEnvironmentOwnerOverlay: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGameScriptInterfaceOverlay: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

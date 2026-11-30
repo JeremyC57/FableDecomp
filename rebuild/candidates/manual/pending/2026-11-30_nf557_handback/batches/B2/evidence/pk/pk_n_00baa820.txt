@@ -1,0 +1,3 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0SZeroWords_64@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     42 leaf=n reach=n ??0CEngineInternalPrimitiveRepeatedZSprite@@QAE@XZ

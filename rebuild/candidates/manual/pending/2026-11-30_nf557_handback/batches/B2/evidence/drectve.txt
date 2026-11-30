@@ -1,0 +1,16 @@
+00b24000 drectve EQUAL
+00b23d00 drectve EQUAL
+00b23ec0 drectve EQUAL
+00b24030 drectve EQUAL
+00bbbf00 drectve EQUAL
+00bbc430 drectve EQUAL
+00bd7a00 drectve EQUAL
+00b44eb0 drectve EQUAL
+00baa820 drectve EQUAL
+00bca8b0 drectve EQUAL
+00bd27f0 drectve EQUAL
+00ba6ef0 drectve EQUAL
+00ba7820 drectve EQUAL
+00bd6b90 drectve EQUAL
+00bd6df0 drectve EQUAL
+00bcb800 drectve EQUAL

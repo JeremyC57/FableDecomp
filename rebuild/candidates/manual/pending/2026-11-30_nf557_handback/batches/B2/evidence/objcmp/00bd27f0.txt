@@ -1,0 +1,27 @@
+graded False ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAUCRetailVector_dword@@@Z -> ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z
+leaf_raw_equal True leaf_masked_equal True 176 176
+DEF ??$_Construct@JJ@std@@YAXPAJABJ@Z - -> pickany/code
+DEF ??$_Destroy@PAJ@std@@YAXPAJ0@Z - -> pickany/code
+DEF ??$__destroy@PAJJ@std@@YAXPAJ00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$fill_n@PAJIJ@std@@YAPAJPAJIABJ@Z - -> pickany/code
+DEF ??$max@I@std@@YAABIABI0@Z - -> pickany/code
+DEF ??0SScalarTag@@QAE@XZ pickany/code -> -
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ?Add@CEnginePrimitiveTypeList@@QAEXW4EEnginePrimitiveType@@@Z - -> pickany/code
+DEF ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAUCRetailVector_dword@@@Z strong/code -> -
+DEF ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrimitiveTypeList@@@Z - -> strong/code
+DEF ?InsertGrow@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z strong/code -> -
+DEF ?_M_clear@?$vector@JV?$allocator@J@std@@@std@@IAEXXZ - -> pickany/code
+DEF ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z - -> pickany/code
+DEF ?_M_set@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJ00@Z - -> pickany/code
+DEF ?__copy_trivial@std@@YAPAXPBX0PAX@Z - -> pickany/code
+DEF ?allocate@?$allocator@J@std@@QAEPAJIPBX@Z - -> pickany/code
+DEF ?deallocate@?$allocator@J@std@@QAEXPAJI@Z - -> pickany/code
+DEF ?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z - -> pickany/code
+DEF ?push_back@CRetailVector_dword@@QAEXABJ@Z pickany/code -> -
+DEF ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ - -> pickany/code
+UND ?GrowVectorStorage_s7@@YAPAXPAXK@Z head -
+UND _free - new
+UND _malloc - new
+UND _memmove - new

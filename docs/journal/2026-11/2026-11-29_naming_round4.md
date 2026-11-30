@@ -1104,3 +1104,25 @@ corrected NF554-1: `ret N` has no power in a class whose slots share one N (52 o
 NF542-2 callee check. NF555 departures: screening compiles ran under NF554's landing marker (no base, copy or lock; regraded after
 "HEAD moved"); HEAD was read from `.git/refs/heads/FullDecomp` as a file (briefs now forbid reading `.git/`); name_gate ran without `-I`.
 NF557 launched (22 rows: three CGSI NAME_FIXES, the virtual-class-move pilot 0x008A03F0, 18 slot-named engine rows).
+
+**NF557 landed** (2026-11-30, NF557-1..3): 19 of 22 rows ported, every pool row probed; 17 landed, agree_pdb 32,497 -> 32,515
+(18 moves: 17 rows plus 0x00BD7110; 0x0064F7FC and 0x00643F79 narrow to split_fixable). 0x00BD27F0 / 0x00BA6EF0 were pulled at
+landing (below). B1 lands the three CGameScriptInterface NAME_FIXES the
+NF553-1 rerun found; B2 lands 14 slot-named engine rows on the amended NF554-1 (ret N + NF542-2, spot-checked by the coordinator).
+The virtual-class-move pilot 0x008A03F0 is held (201 B v 206) with a needs list (F557-6). The coordinator's thunk-callee audit
+found 9 more misbound slot callees and 7 more wrong thunk-target selves: NF558's 20-row pool. T3 nf374 2975 closed; six lines pulled
+and restored. NF557 departures: its copied setup script read `.git/refs` twice (the tools still carry the line in seven scripts; NF558's
+brief has it strip them); one `cp` to /dev/stdout.
+NF557 landing: the tracker stage stopped on one missing move (0x00BD7110): B2's TABLE_CHANGES was empty although its own rederive
+showed GONE + NEWPAIR for 0x00BD7A00 -> 0x00BD7110 (the agent's tracker spec re-derived the pair, so its dry run closed it). The
+coordinator applied the replace by hand (`batches/2026-11-30_landing_nf557_b2/TABLE_CHANGES.tsv`, dry run 0 misses, multi-target
+21 -> 21) and re-ran tracker / pk / witness by hand. **Coordinator departure:** that fix command ended with a stray
+`cp <file> /dev/null`, which the rules forbid; /dev/null was checked afterwards and is still the character device.
+Then B2's pk / witness stopped on "hand table lines: 1 of 1 not applied": NF557 wrote its InsertGrow rewitness as `replace A -> A`,
+which land_check reads as unapplied while A is still tabled. The table was already right; the landing copy's line was rewritten as
+action `rewitness` and pk / witness re-run (GOTCHAS).
+Then pk stopped on NF532-4 for B2: 0x00BD27F0 and 0x00BA6EF0 (GetSupportedTypes) each gain a NEQ pick-any
+`?push_back@?$vector@J...` copy at table address 0x00485FF3. My pre-landing reading ("a landed row defines it") was wrong: the
+0x00485FF3 row's own push_back is a template instance, pick-any too, so the linker could take the NEQ copy. Both rows were pulled
+(sources, self lines and the InsertGrow witness restored to HEAD; the HAND rewitness dropped; 2 moves removed) and tracker / B2 pk /
+witness re-run. They go back to the pool: the fix is to compile their push_back as 0x00485FF3's TU does (optimize "y" off, "s" on).

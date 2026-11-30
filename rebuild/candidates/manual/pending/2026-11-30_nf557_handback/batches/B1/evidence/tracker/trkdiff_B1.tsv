@@ -1,0 +1,6 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00643f79	split_unknown	split_fixable	2	2	unit:00891bb0	?Hook@T@@QAEXHH@Z (self) || ?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z (00891bb0)
+CHANGED	0064f7fc	split_unknown	split_fixable	2	2	unit:00891ac0	?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABUCRGBColour@2@0ABVCCharString@@1M@Z (self) || ?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABVCRGBColour@@0ABVCCharString@@1M@Z (00891ac0)
+CHANGED	00890040	rtti_conflict	agree_pdb	1	1	unit:00890040	?SetEnvironmentThemeWeightAllInternals@CGameScriptInterface@@UBEXABVCCharString@@M@Z (self)
+CHANGED	00891ac0	rtti_conflict	agree_pdb	1	1	unit:00891ac0	?AddQuestInfoBar@CGameScriptInterface@@UBEJMMABVCRGBColour@@0ABVCCharString@@1M@Z (self)
+CHANGED	00891bb0	rtti_conflict	agree_pdb	1	1	unit:00891bb0	?UpdateQuestInfoTimer@CGameScriptInterface@@UBEXJM@Z (self)

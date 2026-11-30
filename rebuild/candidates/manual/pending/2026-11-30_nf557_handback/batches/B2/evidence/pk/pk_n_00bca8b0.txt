@@ -1,0 +1,3 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0SZeroWords_68@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??0CEngineInternalPrimitiveSpriteTrail@@QAE@XZ

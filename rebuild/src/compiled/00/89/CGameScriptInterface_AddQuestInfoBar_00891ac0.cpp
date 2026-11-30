@@ -1,7 +1,11 @@
+// Leaf: ?AddQuestInfoBar@CGameScriptInterface@@UBEJMMABVCRGBColour@@0ABVCCharString@@1M@Z
+// NF557 (2026-11-30, NAME_FIX NF554-1): CGameScriptInterface::AddQuestInfoBar (slot 324; retail tail-jumps to CDrawQuestInfo::AddBar
+//   0x0064F7FC, whose body ends `ret 1Ch` = the seven label parameters; Ego_r 0x008CE8F0 / FableWin AddQuestInfoBar call AddBar). The
+//   self was AddQuestInfoTimer, which is 0x00891B20's (slot 326); the callee was the junk AddCounter(CTimer, ...) spelling.
 // Naming wave 18: the global stand-in CGSIAddQuestInfoTimer_Gui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
-class CTimer;
+class CRGBColour;
 class CCharString;
 
 namespace NPlayerGui
@@ -9,10 +13,14 @@ namespace NPlayerGui
 class CDrawQuestInfo
 {
 public:
-    long AddCounter(
-        const CTimer& timer,
-        const CCharString& labelText,
-        float fadeTime);
+    long AddBar(                                                     // retail 0x0064F7FC, Ego_r / FableWin
+        float value,                                                 //   ?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABVCRGBColour@@0ABVCCharString@@1M@Z
+        float maxValue,
+        const CRGBColour& colour,
+        const CRGBColour& fadeColour,
+        const CCharString& symbol1,
+        const CCharString& symbol2,
+        float scale);
 };
 }
 
@@ -34,11 +42,15 @@ class CPlayerGui
 #include "engine/CGameScriptInterface.h"
 
 
-long CGameScriptInterface::AddQuestInfoTimer(
-    const CTimer& timer,
-    const CCharString& labelText,
-    float fadeTime) const
+long CGameScriptInterface::AddQuestInfoBar(
+    float value,
+    float maxValue,
+    const CRGBColour& colour,
+    const CRGBColour& fadeColour,
+    const CCharString& symbol1,
+    const CCharString& symbol2,
+    float scale) const
 {
-    return CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().m_QuestInfo
-        ->AddCounter(timer, labelText, fadeTime);
+    NPlayerGui::CDrawQuestInfo* quest_info = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().m_QuestInfo;
+    return quest_info->AddBar(value, maxValue, colour, fadeColour, symbol1, symbol2, scale);
 }

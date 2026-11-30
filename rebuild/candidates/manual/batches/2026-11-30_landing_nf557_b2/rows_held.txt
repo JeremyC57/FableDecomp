@@ -1,0 +1,2 @@
+00bd27f0	pulled by the coordinator: gains a NEQ pick-any push_back copy at table address 0x00485FF3 (NF532-4); 0x00485FF3 own definition is pick-any too
+00ba6ef0	pulled by the coordinator: as 0x00BD27F0

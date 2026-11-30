@@ -1,0 +1,4 @@
+00891ac0 rc=0 00891ac0   RELOCATION_MATCH PASS   AddQuestInfoBar
+00891bb0 rc=0 00891bb0   RELOCATION_MATCH PASS   UpdateQuestInfoTimer
+00890040 rc=0 00890040   RELOCATION_MATCH PASS   SetEnvironmentThemeWeightAllInternals
+ALLDONE

@@ -1,0 +1,22 @@
+# leaf ?RenderSubPrimitive@CEnginePrimitiveManagerSpriteTrails@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?Get@CShaderRenderManager@@SIAAV1@XZ
+NOADDR    NOADDR                    - -        pickany     48 leaf=n reach=n ?SetVertexShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+NOADDR    NOADDR                    - -        pickany     48 leaf=n reach=n ?SetPixelShadersEnable@CShaderRenderManager@@QAEX_NPA_N@Z
+EQ        EQ                 009d8ad0 o        pickany    105 leaf=n reach=n ??0CScopedShadersEnable@@QAE@_N0@Z
+EQ        EQ                 009d8b40 o        pickany     66 leaf=n reach=n ??1CScopedShadersEnable@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     44 leaf=n reach=n ?OpenCaptureBlock@CRenderManagerCoreView@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     51 leaf=n reach=n ?SetTexture@CRenderManagerCoreView@@QAEXKPAUIDirect3DBaseTexture9@@@Z
+NOADDR    NOADDR                    - -        static      88 leaf=n reach=n ?SetStateConst@@YAXAAUCTrackedRenderState@@KPAUCRenderManagerCoreView@@@Z
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ??0CRenderStateCaptureBlock@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??1CRenderStateCaptureBlock@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ??1CCountedPointer_CTexture@@QAE@XZ
+EQ        EQ                 0041bdb0 o        pickany     60 leaf=n reach=n ??1CGraphicFrameData@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CGraphicFrame@@QAE@XZ
+EQ        EQ                 0041bdf0 b,o      pickany     85 leaf=n reach=n ??_GCGraphicFrameData@@QAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$CRetailVector@VCGraphicInfo@@@@QAEPAVCGraphicInfo@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$CRetailVector@VCGraphicInfo@@@@QAEPAVCGraphicInfo@@XZ
+NOADDR    NOADDR                    - -        pickany     94 leaf=n reach=n ??1CGraphicFrame@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ?size@?$CRetailVector@VCGraphicInfo@@@@QAEKXZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??A?$CRetailVector@VCGraphicInfo@@@@QAEAAVCGraphicInfo@@K@Z
+NOADDR    NOADDR                    - -        pickany     60 leaf=n reach=n ?Get@CGraphicBank@@QAEPAVCGraphicInfo@@K@Z
+NOADDR    NOADDR                    - -        pickany     80 leaf=n reach=n ?GetFrame@CGraphicBank@@QAE_NPAVCGraphicFrame@@KK@Z

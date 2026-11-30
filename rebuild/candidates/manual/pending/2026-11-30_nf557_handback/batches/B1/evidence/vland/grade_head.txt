@@ -1,0 +1,4 @@
+00891ac0 rc=0 00891ac0   HEADER_POLICY    -      AddQuestInfoBar
+00891bb0 rc=0 00891bb0   HEADER_POLICY    -      UpdateQuestInfoTimer
+00890040 rc=0 00890040   HEADER_POLICY    -      SetEnvironmentThemeWeightAllInternals
+ALLDONE

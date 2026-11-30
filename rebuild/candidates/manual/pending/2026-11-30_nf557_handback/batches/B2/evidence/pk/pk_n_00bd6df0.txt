@@ -1,0 +1,22 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ??0CRetailMap@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??0CEngineRenderInfoAnimatedMesh@@QAE@XZ
+EQ        EQ                 004c20d0 o        pickany     18 leaf=n reach=n ??0C3DPositionInterpolator@@QAE@XZ
+EQ        EQ                 004c2110 o        pickany     18 leaf=n reach=n ??0C3DOrientationInterpolator@@QAE@XZ
+EQ        EQ                 004c20f0 c,o      pickany     30 leaf=n reach=n ??_GC3DPositionInterpolator@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GC3DOrientationInterpolator@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     34 leaf=n reach=n ??1CEngineInternalPrimitiveAnimatedMesh@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$CIVCountedPointer@VCEnginePrimitiveSimulationInfo@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$CIVCountedPointer@VCEngineMeshEffect@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ??0CEngineInternalPrimitiveMeshBase@@QAE@JK@Z
+NEQ       ADDR_CONFLICT(EQ)  004c2dd0 c        pickany     25 leaf=n reach=n ??0C3DAnimationBlendState@@QAE@XZ
+NEQ       NEQ                00c59ba0 b,o      pickany     25 leaf=n reach=n ??0C3DAnimationBlendState@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GC3DAnimationBlendState@@UAEPAXI@Z
+EQ        EQ                 004c2e20 b,c,o    pickany     66 leaf=n reach=n ??0C3DAnimationInterpolator@@QAE@XZ
+EQ        EQ                 004c3d10 c,o      pickany     30 leaf=n reach=n ??_GC3DAnimationInterpolator@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany    230 leaf=n reach=n ??0CEngineInternalPrimitiveAnimatedMesh@@QAE@JK@Z
+EQ        EQ                 00bd9940 c,o      pickany    237 leaf=n reach=n ??0CEngineInternalPrimitiveMorphedAnimatedMesh@@QAE@XZ
+EQ        EQ                 00bd9830 c,o      pickany    226 leaf=n reach=n ??0CEngineInternalPrimitiveAnimatedMeshFromFile@@QAE@XZ

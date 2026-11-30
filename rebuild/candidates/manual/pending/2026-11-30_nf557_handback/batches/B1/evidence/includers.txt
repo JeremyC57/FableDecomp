@@ -1,0 +1,3 @@
+00891ac0 CGameScriptInterface_AddQuestInfoBar_00891ac0.cpp includers=0
+00891bb0 CGameScriptInterface_UpdateQuestInfoTimer_00891bb0.cpp includers=0
+00890040 CGameScriptInterface_SetEnvironmentThemeWeightAllInternals_00890040.cpp includers=0

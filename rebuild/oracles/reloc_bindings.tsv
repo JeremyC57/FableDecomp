@@ -3111,7 +3111,7 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?SetObjectiveAsFailed@CQuestManager@@QAEXK@Z	004af990	00891810
 ?GetRegion@CWorldMap@@QAEAAVCRegion@@J@Z	004fb490	00747110
 ?g_pGameUI_013b8790@@3PAUCGameUI_Retail@@A	013b8790	008918c0
-?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z	0064f7fc	00891ac0
+?AddBar@CDrawQuestInfo@NPlayerGui@@QAEJMMABVCRGBColour@@0ABVCCharString@@1M@Z	0064f7fc	00891ac0
 ?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCounter@@ABVCCharString@@M@Z	0064f9a7	00891b30
 ?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z	0064fa0f	00891b40
 ?AddCounterList@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z	0064fa77	00891b50
@@ -3119,7 +3119,7 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?AddTick@CDrawQuestInfo@NPlayerGui@@QAEJW4EGameAction@@_NM@Z	0064fb47	00891b70
 ?UpdateBar@CDrawQuestInfo@NPlayerGui@@QAEXJMMM@Z	00644d91	00891b80
 ?ChangeBarColour@CDrawQuestInfo@NPlayerGui@@QAEXJABVCRGBColour@@0@Z	00644df8	00891ba0
-?UpdateTick_00643f79@CDrawQuestInfo@NPlayerGui@@QAEXJ_N@Z	00643f79	00891bb0
+?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z	00643f79	00891bb0
 ?UpdateCounterList@CDrawQuestInfo@NPlayerGui@@QAEXJJJ@Z	00644e80	00891be0
 ?g_gameObj@@3PAUGameObj@@A	013b8790	00891c30
 ?method@Inner@@QAEXHHH@Z	00644efd	00891c80
@@ -15247,7 +15247,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4C3DOrientationInterpolator@@QAEAAV0@ABV0@@Z	006b0e00	00bcfc50
 ??0CEngineClothSimulationAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z	00b81ed0	00bcfcb0
 ??0CEngineClothSimulation2DAnimatedMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveAnimatedMesh@@@Z	00b81f00	00bcfde0
-?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@QAEXAAVCEngineSubPrimitiveBase@@J@Z	00bd7110	00bd7a00
+?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z	00bd7110	00bd7a00
 ?DiscardAsyncData@@YIXPAV?$CCountedPointer@VCBankFileAsyncData@@@@@Z	009d68a0	00bdc3c0
 ?ClipSphere@CEngineCamera@@QBE_NABVC3DVector@@MPAK@Z	00b30480	00bdda80
 ?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMPAVCEngineCamera@@K@Z	00bdda80	00bdda80
