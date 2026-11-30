@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009b05f0	ACCEPT	?CheckDependencies@CDefinitionManager@@QAEXABUCWideStringVector@@@Z	?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	NF540 P4 (F538-8; NF533-1): STLport vector<CWideString>, protected

@@ -1140,7 +1140,6 @@ T3	signature	CThingCreatureBase	4	5	engine/CThingCreatureBase.h	006619f0 00661ef
 T3	signature	CThingManager	4	5	engine/CThingManager.h	0051ebd0 00521ae0 00522600 00525cd0
 T3	signature	CAIStateGroupBase	3	6	engine/CAIStateGroupBase.h	0097dcb0 009804a0 009812c0
 T3	signature	CCreatureAction_PlayAnimation	3	6	engine/CCreatureAction_PlayAnimation.h	008424f0 00842570 008425e0
-T3	signature	CDefinitionManager	3	4	engine/CDefinitionManager.h	009b02e0 009b0470 009b05f0
 T3	signature	CGameCameraManager	3	5	engine/CGameCameraManager.h	00697ac0 00698840 0069ac90
 T3	signature	CHitParameters	3	3	engine/CHitParameters.h	00789238 00868640 0087ff60
 T3	signature	CMiniMapDisplay	3	3	engine/CMiniMapDisplay.h	00829d90 0082a390 0082ba00
@@ -1161,6 +1160,7 @@ T3	signature	CCreatureAction_CastAssassinRush	2	2	engine/CCreatureAction_CastAss
 T3	signature	CCreatureAction_CastWillEnflameSpell	2	3	engine/CCreatureAction_CastWillEnflameSpell.h	008bb450 008bb500
 T3	signature	CCreatureAction_FinishFireballSpell	2	2	engine/CCreatureAction_FinishFireballSpell.h	008bce10 008bce50
 T3	signature	CCreatureAction_SheatheItemToInventory	2	3	engine/CCreatureAction_SheatheItemToInventory.h	0069ef80 0069ffd0
+T3	signature	CDefinitionManager	2	3	engine/CDefinitionManager.h	009b02e0 009b0470
 T3	signature	CDrawMouseCursor	2	2		006571d0 00658240
 T3	signature	CDrawPerceivers	2	2		0064499c 0064ed06
 T3	signature	CEnginePrimitive2DSprite	2	3	engine/CEnginePrimitive2DSprite.h	0041bf60 0043fa20

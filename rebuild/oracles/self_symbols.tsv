@@ -17697,7 +17697,7 @@ address	symbol	status	leaf_given
 009b0170	?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z	RELOCATION_MATCH	?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z
 009b02e0	??1CDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??1CDefinitionManager@
 009b0470	??0CDefinitionManager@@QAE@ABVCWideString@@P6AXPAVCCharString@@@Z@Z	RELOCATION_MATCH	??0CDefinitionManager@
-009b05f0	?CheckDependencies@CDefinitionManager@@QAEXABUCWideStringVector@@@Z	RELOCATION_MATCH	CheckDependencies
+009b05f0	?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	RELOCATION_MATCH	?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
 009b0ac0	?AddDefClass@CDefinitionManager@@QAEXABVCDefClassInit@@@Z	RELOCATION_MATCH	AddDefClass
 009b1620	?Copy_SElement12_009b1620@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement12_009b1620
 009b1870	??$__unguarded_linear_insert@PAVCWideString@@V1@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@V1@U?$less@VCWideString@@@0@@Z	RELOCATION_MATCH	??$__unguarded_linear_insert@

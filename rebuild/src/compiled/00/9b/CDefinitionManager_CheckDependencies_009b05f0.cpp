@@ -12,12 +12,18 @@
 // Shape: the vector-map Add (push_back + NeedsSort) and push_back are __forceinline, otherwise Add goes out of line; the insert-grow is a
 //   same-TU noinline stand-in that reads Start/Finish before writing. The CRC is the table loop crc = (crc >> 8) ^ table[byte ^ (crc & 0xff)]
 //   inlined over a local copy of each checksum.
-// Leaf: CheckDependencies
+// Leaf: ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+// Naming (NF540, 2026-11-30; NF533-1): Ego_r.pdb / FableWin.pdb ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z (protected; the
+//   path list is the STLport std::vector<CWideString>), the spelling the landed 0x009B08C0 binds here. engine/CDefinitionManager.h does not
+//   declare CheckDependencies, so the row-local model is respelled: the local CWideStringVector stand-in becomes std::vector<CWideString>
+//   (stlport/fable_containers.h; only begin() / end() are used), the member protected. Was
+//   ?CheckDependencies@CDefinitionManager@@QAEXABUCWideStringVector@@@Z.
 // Naming wave 28 (family c697): the checksum file is CChecksumCacheFile (chunk 697: ~CChecksumCacheFile 0x00A60CE0, Ego_r
 //   0x00C00700 after Close; ctor 0x00A60C90 ??0CChecksumCacheFile@@QAE@J@Z and Open 0x00A60D40 as the landed binders). Was a
 //   separate CChecksumFile class (??0 / ??1 / ?Open@CChecksumFile@@).
 #include "fable_compiler.h"
 #include <new>
+#include "stlport/fable_containers.h"
 extern "C" void __cdecl free(void* block);                     // 0x00BFEA14
 void* GrowArrayStorage(unsigned long bytes);
 class CCharString { public:
@@ -129,13 +135,6 @@ inline unsigned long UpdateCRC(unsigned long crc, const void* data, unsigned lon
         crc = (crc >> 8) ^ CRC32TAB[bytes[i] ^ (crc & 0xff)];
     return crc;
 }
-struct CWideStringVector {
-    CWideString* _M_start;
-    CWideString* _M_finish;
-    CWideString* _M_end_of_storage;
-    const CWideString* begin() const { return _M_start; }
-    const CWideString* end() const { return _M_finish; }
-};
 extern bool g_bCheckDefDependencies;                    // 0x0138E189
 
 class CDefinitionManager {
@@ -143,10 +142,11 @@ public:
     unsigned char _pad000[0xb8];
     CWideString   CompiledFileName;                     // +0xb8
     unsigned long DependencyCheckCRC;                   // +0xbc
-    void CheckDependencies(const CWideStringVector& paths);
+protected:
+    void CheckDependencies(const std::vector<CWideString>& paths);
 };
 
-void CDefinitionManager::CheckDependencies(const CWideStringVector& paths)
+void CDefinitionManager::CheckDependencies(const std::vector<CWideString>& paths)
 {
     DependencyCheckCRC = 0;
     if (!g_bCheckDefDependencies)

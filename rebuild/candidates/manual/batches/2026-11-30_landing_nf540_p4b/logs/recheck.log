@@ -1,0 +1,11 @@
+addr       parity           behav  name
+009b05f0   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009b05f0   WARN SHARED_HEADER_AVAILABLE CChecksumCacheFile (engine/CChecksumCacheFile.h)
+009b05f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b05f0   WARN RELOC_NAME: ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z -> 00999c50 labelled 'CAFile::StartFileScan'
+009b05f0   WARN RELOC_NAME: ?InsertGrow@CFileChecksumMap@@QAEXPAUCFileChecksum@@ABU2@ABUSScalarTag@@K_N@Z -> 009b71b0 labelled 'std::vector<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long>>>::_M_insert_overflow'
+009b05f0   WARN RELOC_NAME: ?SortFileChecksums@@YIXPAUCFileChecksum@@0UCKeyPairCompareLess@@@Z -> 009b8ef0 labelled '_global::Sort_SElement8_009b8ef0'
+009b05f0   RELOCATION_MATCH PASS   CheckDependencies
+
+WINS: 1
+  009b05f0 RELOCATION_MATCH CDefinitionManager::?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
