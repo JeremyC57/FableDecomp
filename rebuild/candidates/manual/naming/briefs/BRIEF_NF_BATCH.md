@@ -1796,3 +1796,21 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     and the Ego_r twin's target found 9 more slot rows binding a wrong callee and 7 more targets with a wrong landed self
     (`pending/2026-11-30_nf553_1_control/thunk_audit.tsv`). They are NF558's pool. Placeholder spellings (`_<8 hex>@`) remain in
     up to 3,081 reloc_bindings lines and 4,263 self_symbols lines (a raw `_[0-9a-f]{8}@` count; not yet sorted from legitimate names).
+- **NF556 (2026-11-30; coordinator via the advisor), four rulings, each on coordinator checks:**
+  - **NF556-1 (R1): accepted. NF557-1 is general:** R499-2 reaches the spelling a row binds, not the callee's own self. Checks:
+    WritePadding and InitPos are in Ego_r and FableWin; `vector<CMeshInfo>::reserve` is FableWin-only (one PDB, used and noted); the
+    STLport `list<CBoast>::clear` is `@std@@`-scoped and reads EQ at 0x004B8C00; NF542-2 reproduced with pe.py: retail 0x009CCCD0's last
+    call is 0x009CCB20 and Ego_r's InternalWriteEntryData ends with WritePadding; 0x009CCB20 is WritePadding with MakeWritable inlined
+    (`ret 4`, the same virtual-call run as Ego_r's WritePadding), so the signature file's "MakeWritable" label there is wrong.
+  - **NF556-2 (R2): accepted.** 0x004B19F0 gains only a NOADDR non-virtual `??_GCBoast` (leafref n / reach n); 0x00D80BA0's gained
+    `??_G` reads EQ at 0x00CDD250 and its gained `??_7` of CLevelScriptBase<CQ_SunnyvaleMasterData> has the same five slots as the
+    landed TU-mates' copies (0x00D80C00, 0x00E81EB0); the definer link adds 0 (planted control +1).
+  - **NF556-3 (R3): accepted.** Each thin row's new object equals its owner's HEAD object in every non-debug section (bytes, flags,
+    relocations by name): 0x005CD6B7 = 0x005CE0E6 outright, 0x0059B79A = 0x005A04F7 up to the anonymous-namespace hash (it follows the
+    source file name). The owners' NEQ copies are the owners' debt (R525-1 / RHP13-2); the pk stage lists them by design.
+  - **NF556-4 (R4): yes**, the six R499-2 rows reopen as NF559 pool rows, each with its NF542-2 tie; not landed now.
+  - **Layout gate (R484-1) is not waivable:** NF556 skipped it on 17 rows ("leaves raw-equal" proves displacements, not fields); it was
+    sent back to run it.
+  - **0x0071DE20 pulled before landing** (NF532-4): its gained NEQ pick-any push_back at the table address 0x005B3325 is the NF557
+    case; D556-4's "accepted rider" is withdrawn. The coordinator's pre-landing NEQ scan now lists every gained NEQ copy at a table
+    address, not only leaf / reach ones.
