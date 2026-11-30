@@ -1126,3 +1126,5 @@ Then pk stopped on NF532-4 for B2: 0x00BD27F0 and 0x00BA6EF0 (GetSupportedTypes)
 0x00485FF3 row's own push_back is a template instance, pick-any too, so the linker could take the NEQ copy. Both rows were pulled
 (sources, self lines and the InsertGrow witness restored to HEAD; the HAND rewitness dropped; 2 moves removed) and tracker / B2 pk /
 witness re-run. They go back to the pool: the fix is to compile their push_back as 0x00485FF3's TU does (optimize "y" off, "s" on).
+
+Container restart (2026-11-30, after the NF557 commit 3fd30d20a9): NF556 and NF558 were stopped mid-run and resumed from their transcripts, each told to treat every interrupted job as incomplete and re-run it, with "HEAD moved" (NF557) in the same message.
