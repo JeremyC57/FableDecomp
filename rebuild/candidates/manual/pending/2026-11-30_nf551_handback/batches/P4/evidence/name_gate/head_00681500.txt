@@ -1,0 +1,6 @@
+00681500 COpinionReactionManager::GetAttitudeType RELOCATION_MATCH
+FAIL 00681500 self   split_fixable    ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@PBVCThing@@PAVCTCOpinionSource@@@Z   [landed: ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z]
+OK   00701010 +18    agree_pdb        ?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z
+OK   00701840 +25    agree_pdb        ?GetThingAttitudeToPlayer@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) COpinionReactionManager: #include "engine/COpinionReactionManager.h"
+NAME_GATE FAIL (2)

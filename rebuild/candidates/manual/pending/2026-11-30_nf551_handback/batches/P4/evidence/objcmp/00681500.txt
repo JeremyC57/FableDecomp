@@ -1,0 +1,5 @@
+graded False ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@PBVCThing@@PAVCTCOpinionSource@@@Z -> ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z
+leaf_raw_equal True leaf_masked_equal True 44 44
+DEF ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z - -> pickany/code
+DEF ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@PBVCThing@@PAVCTCOpinionSource@@@Z strong/code -> -
+DEF ?UseGetAttitudeType@?A0x8a4e59a0@@YA?AW4EOpinionAttitudeType@@ABVCOpinionReactionManager@@ABVCThing@@PBVCTCOpinionSource@@@Z - -> strong/code

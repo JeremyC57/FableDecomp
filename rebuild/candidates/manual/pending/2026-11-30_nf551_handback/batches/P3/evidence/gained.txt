@@ -1,0 +1,15 @@
+008685a0.obj GAINED ?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z 008685a0:binding
+00868640.obj GAINED ??1?$CDefPointer@$$CBVCMaterialDef@@@@QAE@XZ -
+00868640.obj GAINED ??4?$CDefPointer@$$CBVCMaterialDef@@@@QAEAAV0@ABV0@@Z -
+00868640.obj GAINED ?AddRef@CIVCountedPointeeBase@@QBEXXZ -
+00868640.obj GAINED ?Release@?$CDefPointer@$$CBVCMaterialDef@@@@QAEXXZ -
+00868640.obj GAINED ?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z 00868640:binding
+00a15420.obj GAINED ??0?$_List_iterator@U?$pair@JPBVCNavigatorBase@@@std@@U?$_Const_traits@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z -
+00a15420.obj GAINED ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z 0041c780:binding 0041c780:self_leaf
+00a15420.obj GAINED ??9_List_iterator_base@std@@QBE_NABU01@@Z 0041c7c0:binding 0041c7c0:self_leaf
+00a15420.obj GAINED ??D?$_List_iterator@U?$pair@JPBVCNavigatorBase@@@std@@U?$_Const_traits@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QBEABU?$pair@JPBVCNavigatorBase@@@1@XZ -
+00a15420.obj GAINED ??E?$_List_iterator@U?$pair@JPBVCNavigatorBase@@@std@@U?$_Const_traits@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEAAU01@XZ -
+00a15420.obj GAINED ?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QBE_NABVCNavigatorBase@@@Z 00a15420:binding
+00a15420.obj GAINED ?_M_incr@_List_iterator_base@std@@QAEXXZ 0041c7a0:binding 0041c7a0:self_leaf
+00a15420.obj GAINED ?begin@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QBE?AU?$_List_iterator@U?$pair@JPBVCNavigatorBase@@@std@@U?$_Const_traits@U?$pair@JPBVCNavigatorBase@@@std@@@2@@2@XZ -
+00a15420.obj GAINED ?end@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QBE?AU?$_List_iterator@U?$pair@JPBVCNavigatorBase@@@std@@U?$_Const_traits@U?$pair@JPBVCNavigatorBase@@@std@@@2@@2@XZ -

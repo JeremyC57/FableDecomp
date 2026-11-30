@@ -1,0 +1,5 @@
+00dc2170 NScript::CQ_OakValeBanditRaidScript::CanThingSeeAnythingInVector MATCH
+FAIL 00dc2170 self   split_fixable    ?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJABVCScriptThing@@AAU?$CRetailVector@VCScriptThing@@@@@Z   [landed: ?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJAAVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CQ_OakValeBanditRaidScript: #include "engine/CQ_OakValeBanditRaidScript.h"
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

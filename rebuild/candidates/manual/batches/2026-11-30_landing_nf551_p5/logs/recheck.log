@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006e3b60   RELOCATION_MATCH PASS   PlayAISpeech
+00dc2170   MATCH            PASS   CanThingSeeAnythingInVector
+
+WINS: 2
+  006e3b60 RELOCATION_MATCH CTCTalk::?PlayAISpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@K_NW4EDialogueLayer@NSpeechGainManager@@00@Z
+  00dc2170 MATCH NScript::CQ_OakValeBanditRaidScript::?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJAAVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z

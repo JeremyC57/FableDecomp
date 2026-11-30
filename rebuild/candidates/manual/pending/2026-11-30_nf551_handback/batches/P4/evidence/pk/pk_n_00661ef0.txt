@@ -1,0 +1,3 @@
+# leaf ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?IsFinished@CCreatureActionBase@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ

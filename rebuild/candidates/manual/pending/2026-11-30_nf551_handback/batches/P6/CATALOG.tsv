@@ -1,0 +1,2 @@
+batch	address	old_label	new_label	note
+P6	00445bd0	CGamePlayerInterface_Methods::IsEventGameAction	CGamePlayerInterface::IsEventGameAction	auto-re-candidates.tsv label relabel (RHP7-7); the label carried the stand-in class _Methods; the row now defines ?IsEventGameAction@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z (Ego_r + FableWin); with the manifest module in relabel.tsv

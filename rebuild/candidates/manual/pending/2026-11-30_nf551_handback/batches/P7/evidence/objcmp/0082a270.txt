@@ -1,0 +1,4 @@
+graded False ?IsPulsingOnMap@CMarkerInfo_Methods@@QAE_NXZ -> ?IsPulsingOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 44 44
+DEF ?IsPulsingOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ - -> strong/code
+DEF ?IsPulsingOnMap@CMarkerInfo_Methods@@QAE_NXZ strong/code -> -

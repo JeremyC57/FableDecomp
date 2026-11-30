@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+P6	00445bd0	module	CGamePlayerInterface_Methods	CGamePlayerInterface	rebuild/manifest/functions.tsv module (name IsEventGameAction unchanged; relabel.tsv); build_candidates.ps1 Module already CGamePlayerInterface; source file keeps its name
+P7	0082a270	module	CMarkerInfo	CMiniMapDisplay::CMarkerInfo	rebuild/manifest/functions.tsv module (name IsPulsingOnMap unchanged; relabel.tsv), as the landed sibling 0x0082A210 (functions.tsv CMiniMapDisplay::CMarkerInfo); build_candidates.ps1 Module CMarkerInfo kept (0x0082A210 keeps it too); source file keeps its name

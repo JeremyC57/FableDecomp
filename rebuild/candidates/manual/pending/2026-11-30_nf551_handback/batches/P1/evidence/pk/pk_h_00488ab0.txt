@@ -1,0 +1,3 @@
+# leaf ?Update@CPlayer_Methods@@QAEXXZ  source_a=yes  
+EQ        EQ                 00488a80 c,o      pickany     45 leaf=n reach=n ?InitialiseIfUninitialised@CPlayer_Methods@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?ControlledCreaturePointer@CPlayer_Methods@@QAEAAVCBaseIntelligentPointer@@XZ

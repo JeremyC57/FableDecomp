@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008685a0   RELOCATION_MATCH PASS   IsPlayGetHitResponse
+00868640   MATCH            PASS   SetPHitMaterialDef
+00a15420   MATCH            PASS   IsNavigatorAllowedToCalculateRoute
+
+WINS: 3
+  008685a0 RELOCATION_MATCH CHitParameters::?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z
+  00868640 MATCH CHitParameters::?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
+  00a15420 MATCH CNavigatorQueueManager::?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QBE_NABVCNavigatorBase@@@Z

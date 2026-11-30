@@ -1,0 +1,4 @@
+# leaf ?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJABVCScriptThing@@AAU?$CRetailVector@VCScriptThing@@@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?size@?$CRetailVector@VCScriptThing@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$CRetailVector@VCScriptThing@@@@QAEPAVCScriptThing@@XZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CRetailVector@VCScriptThing@@@@QAEAAVCScriptThing@@K@Z

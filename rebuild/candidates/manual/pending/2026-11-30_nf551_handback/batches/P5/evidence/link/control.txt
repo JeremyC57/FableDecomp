@@ -1,0 +1,5 @@
+## set 0: 20 objects, duplicates 0 
+## set 1: 21 objects, duplicates 1 
+  DUP ?PlayAISpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@K_NW4EDialogueLayer@NSpeechGainManager@@00@Z plant_006e3b60.obj 006e3b60.obj;
+## added by set 1: 1
+  NEWDUP ?PlayAISpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@K_NW4EDialogueLayer@NSpeechGainManager@@00@Z plant_006e3b60.obj 006e3b60.obj;

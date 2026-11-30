@@ -1,0 +1,6 @@
+006e3b60 CTCTalk::PlayAISpeech RELOCATION_MATCH
+FAIL 006e3890 +27    split_fixable    ?PlaySpeech@CTCTalk@@QAEJKABVCCharString@@J_N1@Z   [landed: ?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z]
+FAIL 006e3b60 self   split_fixable    ?PlayAISpeech@CTCTalk@@QAEJK_NJ00@Z   [landed: ?PlayAISpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@K_NW4EDialogueLayer@NSpeechGainManager@@00@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTalk: #include "engine/CTCTalk.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

@@ -1,0 +1,3 @@
+00681500 rc=0 00681500   HEADER_POLICY    -      GetAttitudeType
+00661ef0 rc=0 00661ef0   HEADER_POLICY    -      PerformBlockedReaction
+00e38290 rc=0 00e38290   HEADER_POLICY    -      GetRegionIdForRegion

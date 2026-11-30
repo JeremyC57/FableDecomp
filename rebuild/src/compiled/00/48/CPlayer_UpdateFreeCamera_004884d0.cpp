@@ -1,9 +1,12 @@
 // CPlayer::UpdateFreeCamera() -- per-frame free-camera update: remember last frame's camera, and while the free camera is in use with a controlled creature, either point the camera at the creature's graphic helper point (YZ tracking) or turn it to face that point in XY (plain tracking), then publish the working camera as the free camera
-// Leaf: ?UpdateFreeCamera@CPlayer_Methods@@QAEXXZ
+// Leaf: ?UpdateFreeCamera@CPlayer@@QAEXXZ
+// (Ego_r.pdb / FableWin.pdb ?UpdateFreeCamera@CPlayer@@QAEXXZ, public: the engine/CPlayer.h FABLE_RETAIL_PLAYER declaration. NF551 moved
+// the body off the CPlayer_Methods carrier onto the header class; the free-camera flags are the header's retail-offset members
+// UsingFreeCamera / FreeCameraTrackingPlayer / FreeCameraTrackingPlayerYZ +0x220..+0x222, the carrier's accessors file-local helpers.)
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004884D0, length 331 bytes (+ int3 padding), plain `ret`.
-// Identity: Ego_r.pdb `?UpdateFreeCamera@CPlayer@@AAEXXZ`.
+// Identity: Ego_r.pdb / FableWin.pdb `?UpdateFreeCamera@CPlayer@@QAEXXZ`.
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (twice on ControlledCreature), CVectorMap<ETCInterfaceType,
 // CTCBase*>::LowerBound 0x0040F020 (inline lookup of type 0x5B = CTCGraphicAppearance, bit 27 of +0x28),
 // NGraphicAppearance::CTCGraphicAppearance::GetStaticFocalPos() const 0x004C10E0 (Ego_r / FableWin
@@ -16,11 +19,12 @@
 // FreeCamera +0x78, OldFreeCamera +0xB0, 0x38 bytes each, copied with `rep movsd`). Retail's flag block sits 8 bytes
 // below the PDB (PlayerModes is a narrower list in retail, as the landed SetControlledCreature 0x00487CF0 shows:
 // InitialPlayerModeSet +0x216), so UsingFreeCamera / FreeCameraTrackingPlayer / FreeCameraTrackingPlayerYZ are read
-// at retail +0x220/+0x221/+0x222 through a retail-offset view.
+// at retail +0x220/+0x221/+0x222: the header's members.
 // Shape: the YZ-tracking arm (+0x222) is tested first and is an if/else-if with the XY arm (VC duplicates the tail
 // copy into the first arm); the camera position is a `const C3DVector&` local (retail reads Y as [esi+4]);
 // HasTC + the landed ternary GetTC with an uninitialised component pointer (the miss arm loads the dead key
 // slot); the angle is atan2 in turns wrapped into [0,1) by fmod.
+#define FABLE_RETAIL_PLAYER
 #include "engine/CPlayer.h"
 #include <math.h>
 
@@ -57,44 +61,33 @@ public:
     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
 };
 
-struct CPlayerRetailFreeCameraFlags {                   // retail view: the flag block 8 bytes below the PDB
-    unsigned char _pad00[0x220];
-    bool          UsingFreeCamera;                      // +0x220 (PDB +0x228)
-    bool          FreeCameraTrackingPlayer;             // +0x221 (PDB +0x229)
-    bool          FreeCameraTrackingPlayerYZ;           // +0x222 (PDB +0x22A)
-};
+static inline CIntelligentPointer<CThing>& ControlledCreaturePointer(CPlayer* player) { return *reinterpret_cast<CIntelligentPointer<CThing>*>(player->ControlledCreature); }
+static inline CCamera& CurrentCamera(CPlayer* player) { return *reinterpret_cast<CCamera*>(player->CurrentFreeCamera); }
+static inline CCamera& FreeCam(CPlayer* player) { return *reinterpret_cast<CCamera*>(player->FreeCamera); }
+static inline CCamera& OldCam(CPlayer* player) { return *reinterpret_cast<CCamera*>(player->OldFreeCamera); }
 
-struct CPlayer_Methods : CPlayer {
-    CIntelligentPointer<CThing>& ControlledCreaturePointer() { return *reinterpret_cast<CIntelligentPointer<CThing>*>(ControlledCreature); }
-    CPlayerRetailFreeCameraFlags& Flags() { return *reinterpret_cast<CPlayerRetailFreeCameraFlags*>(this); }
-    CCamera& CurrentCamera() { return *reinterpret_cast<CCamera*>(CurrentFreeCamera); }
-    CCamera& FreeCam() { return *reinterpret_cast<CCamera*>(FreeCamera); }
-    CCamera& OldCam() { return *reinterpret_cast<CCamera*>(OldFreeCamera); }
-    void UpdateFreeCamera();
-};
-
-void CPlayer_Methods::UpdateFreeCamera()
+void CPlayer::UpdateFreeCamera()
 {
-    OldCam() = FreeCam();
-    if (Flags().UsingFreeCamera && ControlledCreaturePointer().GetPItem()) {
-        CThing* creature = ControlledCreaturePointer().GetPItem();
+    OldCam(this) = FreeCam(this);
+    if (UsingFreeCamera && ControlledCreaturePointer(this).GetPItem()) {
+        CThing* creature = ControlledCreaturePointer(this).GetPItem();
         CTCGraphicAppearance* appearance;
         if (creature->HasTC(TCI_GRAPHIC_APPEARANCE_NEW))
             appearance = ((CTCGraphicAppearance*)&creature->GetTC(TCI_GRAPHIC_APPEARANCE_NEW));
-        if (Flags().FreeCameraTrackingPlayerYZ) {
+        if (FreeCameraTrackingPlayerYZ) {
             C3DVector target = appearance->GetStaticFocalPos();
-            CurrentCamera().PointAt(target);
-        } else if (Flags().FreeCameraTrackingPlayer) {
+            CurrentCamera(this).PointAt(target);
+        } else if (FreeCameraTrackingPlayer) {
             C3DVector target = appearance->GetStaticFocalPos();
-            const C3DVector& from = CurrentCamera().Position;
+            const C3DVector& from = CurrentCamera(this).Position;
             float angle = (float)(atan2(target.X - from.X, target.Y - from.Y) * 0.15915494f);
             if (angle < 0.0f || angle >= 1.0f) {
                 angle = (float)fmod((double)angle, 1.0);
                 if (angle < 0.0f)
                     angle += 1.0f;
             }
-            CurrentCamera().SetAngleXY(angle);
+            CurrentCamera(this).SetAngleXY(angle);
         }
     }
-    FreeCam() = CurrentCamera();
+    FreeCam(this) = CurrentCamera(this);
 }

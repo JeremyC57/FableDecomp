@@ -1,0 +1,4 @@
+# leaf ?SetPHitMaterialDef@CHitParameters@@QAEXUCIVCountedPointer@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@CIVCountedPointer@@QAEXXZ
+EQ        EQ                 006ca680 c,o      pickany     54 leaf=n reach=n ??4CIVCountedPointer@@QAEAAU0@ABU0@@Z
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??1CIVCountedPointer@@QAE@XZ

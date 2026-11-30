@@ -1,0 +1,2 @@
+0057fc71 rc=0 0057fc71   MATCH            PASS   GetTypeBalancedScariness
+0057fc9c rc=0 0057fc9c   MATCH            PASS   GetTypeBalancedGoodstrength

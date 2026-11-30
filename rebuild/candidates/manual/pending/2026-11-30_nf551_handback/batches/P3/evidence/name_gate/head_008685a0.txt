@@ -1,0 +1,8 @@
+008685a0 CHitParameters::IsPlayGetHitResponse RELOCATION_MATCH
+FAIL 00815270 +15    split_fixable    ?CanBeHitByMeleeStrike@CTCShotDefinitionBase@@QAE_NXZ   [landed: ?IsToPlayGetHitResponse@CHitLocation@NHitLocations@@QBE_NXZ]
+FAIL 0085ee90 +2f    standin          ?IsPlayHitResponse_0085ee90@@YI_NPAUCThing_008685a0@@@Z
+FAIL 008685a0 self   split_fixable    ?IsPlayGetHitResponse@CHitParameters@@QAE_NPAUCThing_008685a0@@@Z   [landed: ?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CHitParameters: #include "engine/CHitParameters.h"
+FAIL LOCAL_CLASS CThing_008685a0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCShotDefinitionBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,4 @@
+address	verdict	detail
+008685a0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00868640	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a15420	PASS	HEAD [] new [] expected []; planted control FLAGS

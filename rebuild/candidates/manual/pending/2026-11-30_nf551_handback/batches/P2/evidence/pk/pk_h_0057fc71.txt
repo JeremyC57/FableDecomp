@@ -1,0 +1,3 @@
+# leaf ?GetTypeBalancedScariness@CTattooDef_Methods@@QBEMABU?$CRetailVector@VCAppearanceModifierScalingDef@@@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?size@?$CRetailVector@VCAppearanceModifierScalingDef@@@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$CRetailVector@VCAppearanceModifierScalingDef@@@@QBEABVCAppearanceModifierScalingDef@@K@Z

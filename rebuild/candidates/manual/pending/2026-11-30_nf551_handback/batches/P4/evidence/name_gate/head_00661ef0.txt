@@ -1,0 +1,5 @@
+00661ef0 CThingCreatureBase::PerformBlockedReaction MATCH
+FAIL 00661ef0 self   split_fixable    ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAVCThing@@J@Z   [landed: ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+NAME_GATE FAIL (3)

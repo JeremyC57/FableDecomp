@@ -1,0 +1,20 @@
+family	package	rows	verdict	probed	gated	reasons
+item 2 / item 1 CPlayer class moves (F549-5 0x00488A80 + its emitters; the CPlayer_Methods pool rows with a header declaration)	P1	6	ported	6	6	FABLE_RETAIL_PLAYER (+ _SWITCHCHARACTERS / _INITIALISEIFUNINITIALISED / _REMOVEMODE) declares every self; the pad views become the header's +0x216 / +0x220..+0x223 members; unit 004887c0 with its two old-spelling emitters; leaf raw-equal 6/6; +6 measured
+item 1 CTattooDef GetTypeBalanced* (landed sibling 0x0057FC46 preamble)	P2	2	ported	2	2	copy of the sibling preamble; /Os after the includes; +2
+item 1 / 3 small type_model rows onto headers with asserted sizeof (CHitParameters x2, CNavigatorQueueManager)	P3	3	ported	3	3	NF531-2; 0x00A15420 needed the remove_if opt-in to keep .drectve equal; +3
+item 1 / 3 type_model rows (COpinionReactionManager pick-any, CThingCreatureBase, CV_AssassinAttacksScript)	P4	3	ported	3	3	0x00681500 in the pick-any form (HEAD census emitters already emit it EQ: NF543-3 / NF550-1, DEBT D551-2); enums from engine headers (R489-3); +3
+item 3 type_model rows (CTCTalk, CQ_OakValeBanditRaidScript)	P5	2	ported	2	2	enum from engine/NSpeechGainManager.h; callee respelled to its agree_pdb self; +2
+item 2 CGamePlayerInterface::IsEventGameAction (F549-5)	P6	1	ported	1	1	the _GAMEACTIONQUERIES declaration; catalog relabel (_Methods label / module); +1
+item 3 CMiniMapDisplay::CMarkerInfo::IsPulsingOnMap	P7	1	ported	1	1	nested header class (_MARKER_DRAW_PASS26); catalog relabel (outer class); +1
+F545-5 nodecl rows (NF545 screen/nodecl_followups.tsv)	-	33	header_lane	0	0	no declaration in the engine header (F545-5; CPlayer ones in F551-1)
+0x00A0D4F0 CInputProcessManager::AddInputProcess	-	1	header_lane	examined	0	CLinkedList InsertAtTail declaration-only, CLinkedListPosition undefined (F551-2)
+NF543 per-address dispositions (item1_2_dispositions)	-	19	held	0	0	NF543's reasons: nested-type moves (R522-7 / R489-3), other binders of the old spelling, R520-2 virtual on row-local models, NCameraModes::EMode forward-only
+examined and held	-	4	held	examined	0	0x00687D50 folded address (NF520); 0x00A23B00 callee gate R499-2 (F551-3); 0x009B9530 model disagreement (F551-4); 0x005DA680 dllexport .drectve (F551-5)
+examined, no time to finish	-	3	no_time	examined	0	0x00734050 CTCCombat retype through a row-local CTCBase pad (F549-5); 0x00789E60 header collision with row-local CThing / CPlayer; 0x0082A390 STLport list push_back node shape
+screen only: pass_hdr_new	-	62	no_time	0	0	screen551 says a header declares the PDB self; not probed (diffclass class_move / type_model / access / ret / const / callconv / virtual)
+screen only: manual_hdr_other	-	24	no_time	0	0	header declares a different spelling; not probed
+screen only: pass_nodecl	-	11	no_time	0	0	no header declaration, not in NF545's nodecl list; not probed
+screen only: manual_textblind	-	10	no_time	0	0	text-blind screen line; not probed
+screen only: manual_undemangled	-	2	no_time	0	0	undemangled PDB name; not probed
+screen only: hold_header_old	-	1	no_time	0	0	header carries the old spelling; not probed
+TOTAL	-	188	ported 18 / header_lane 34 / held 23 / no_time 113	18 probed + 8 examined	18	185 pool rows + 0x00734050 / 0x00445BD0 / 0x00488A80

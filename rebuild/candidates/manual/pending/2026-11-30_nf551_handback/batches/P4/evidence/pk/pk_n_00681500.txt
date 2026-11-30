@@ -1,0 +1,2 @@
+# leaf ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        strong      20 leaf=n reach=n ?UseGetAttitudeType@?A0x8a4e59a0@@YA?AW4EOpinionAttitudeType@@ABVCOpinionReactionManager@@ABVCThing@@PBVCTCOpinionSource@@@Z

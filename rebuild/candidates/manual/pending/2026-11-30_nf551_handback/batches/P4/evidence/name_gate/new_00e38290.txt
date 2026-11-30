@@ -1,0 +1,5 @@
+00e38290 NScript::CV_AssassinAttacksScript::GetRegionIdForRegion RELOCATION_MATCH
+OK   0099e900 +f     agree_pdb        ??9CCharString@@QBE_NABV0@@Z
+OK   0099eae0 +25    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   00e38290 self   agree_pdb        ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z
+NAME_GATE PASS

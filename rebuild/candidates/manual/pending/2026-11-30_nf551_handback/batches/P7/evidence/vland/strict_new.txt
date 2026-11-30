@@ -1,0 +1,1 @@
+0082a270 rc=0 0082a270   HEADER_POLICY    -      IsPulsingOnMap

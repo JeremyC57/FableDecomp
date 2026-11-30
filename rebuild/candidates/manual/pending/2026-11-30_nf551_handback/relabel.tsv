@@ -1,0 +1,2 @@
+00445bd0	CGamePlayerInterface	IsEventGameAction
+0082a270	CMiniMapDisplay::CMarkerInfo	IsPulsingOnMap

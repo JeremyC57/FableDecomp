@@ -1,0 +1,3 @@
+008685a0 FEWER 1 0 |  |- 008685a0 WARN SHARED_HEADER_AVAILABLE CHitParameters (engine/CHitParameters.h)
+00868640 FEWER 3 0 |  |- 00868640 WARN SHARED_HEADER_AVAILABLE CHitParameters (engine/CHitParameters.h); 00868640 WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h); 00868640 WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a15420 FEWER 1 0 |  |- 00a15420 WARN SHARED_HEADER_AVAILABLE CNavigatorQueueManager (engine/CNavigatorQueueManager.h)

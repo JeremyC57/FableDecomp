@@ -1,0 +1,9 @@
+00445bd0 CGamePlayerInterface_Methods::IsEventGameAction RELOCATION_MATCH
+FAIL 00445bd0 self   split_fixable    ?IsEventGameAction@CGamePlayerInterface_Methods@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z   [landed: ?IsEventGameAction@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z]
+FAIL 00447c80 +1f    split_unknown    ?LowerBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z   [landed: ?LowerBound@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEPAU?$pair@JV?$CIntelligentPointer@V]
+FAIL 00447ce0 +11    split_unknown    ?UpperBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z   [landed: ?UpperBound@?$CVectorMap@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$CKeyPairCompareLess@W4EGameAction@@V?$CCountedPointer@$$CBVCInputTypeBase@@]
+FAIL SHARED_HEADER_AVAILABLE (row) CInputTypeBase: #include "engine/CInputTypeBase.h"
+FAIL LOCAL_CLASS CControlsEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CControlsMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGamePlayerInterface_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

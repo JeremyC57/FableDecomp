@@ -1,0 +1,6 @@
+00681500.obj GAINED ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z 00681500:binding
+00681500.obj GAINED ?UseGetAttitudeType@?A0x8a4e59a0@@YA?AW4EOpinionAttitudeType@@ABVCOpinionReactionManager@@ABVCThing@@PBVCTCOpinionSource@@@Z -
+00661ef0.obj GAINED ?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ -
+00661ef0.obj GAINED ?IsFinished@CCreatureActionBase@@QBE_NXZ -
+00661ef0.obj GAINED ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z 00661ef0:binding
+00e38290.obj GAINED ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z 00e38290:binding

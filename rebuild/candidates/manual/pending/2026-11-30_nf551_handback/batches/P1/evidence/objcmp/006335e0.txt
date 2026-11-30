@@ -1,0 +1,5 @@
+graded False ?InitModeControlFreeCamera@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 100 100
+DEF ?ControllingFreeCameraRetail@CPlayer_Methods@@QAEAA_NXZ pickany/code -> -
+DEF ?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeControlFreeCamera@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

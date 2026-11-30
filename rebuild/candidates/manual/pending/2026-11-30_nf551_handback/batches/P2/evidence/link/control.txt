@@ -1,0 +1,5 @@
+## set 0: 5 objects, duplicates 0 
+## set 1: 6 objects, duplicates 1 
+  DUP ?GetTypeBalancedScariness@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z plant_0057fc71.obj 0057fc71.obj;
+## added by set 1: 1
+  NEWDUP ?GetTypeBalancedScariness@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z plant_0057fc71.obj 0057fc71.obj;

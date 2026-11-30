@@ -1,0 +1,2 @@
+0057fc71 FEWER 1 0 |  |- 0057fc71 WARN SHARED_HEADER_AVAILABLE CAppearanceModifierScalingDef (engine/CAppearanceModifierScalingDef.h)
+0057fc9c FEWER 1 0 |  |- 0057fc9c WARN SHARED_HEADER_AVAILABLE CAppearanceModifierScalingDef (engine/CAppearanceModifierScalingDef.h)

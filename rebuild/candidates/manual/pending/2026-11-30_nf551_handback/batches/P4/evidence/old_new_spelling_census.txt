@@ -1,0 +1,20 @@
+== 00683c10.obj
+         U ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z
+== 006d18a0.obj
+00000000 T ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z
+== 00734c60.obj
+         U ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
+== 00839940.obj
+         U ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
+== 00960120.obj
+00000000 T ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z
+== 00e37e40.obj
+         U ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z
+== 00e39140.obj
+         U ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z
+== 00661ef0.obj
+00000000 T ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
+== 00681500.obj
+00000000 T ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z
+== 00e38290.obj
+00000000 T ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z

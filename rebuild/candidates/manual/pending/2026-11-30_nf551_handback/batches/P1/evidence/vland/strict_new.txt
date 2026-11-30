@@ -1,0 +1,7 @@
+004887c0 rc=0 004887c0   HEADER_POLICY    -      SetupInitialPlayerMode
+00488a80 rc=0 00488a80   RELOCATION_MATCH PASS   InitialiseIfUninitialised
+00488ab0 rc=0 00488ab0   HEADER_POLICY    -      Update
+004884d0 rc=0 004884d0   HEADER_POLICY    -      UpdateFreeCamera
+006335e0 rc=0 006335e0   HEADER_POLICY    -      InitModeControlFreeCamera
+00636e90 rc=0 00636e90   HEADER_POLICY    -      InitModeViewHero
+ALLDONE

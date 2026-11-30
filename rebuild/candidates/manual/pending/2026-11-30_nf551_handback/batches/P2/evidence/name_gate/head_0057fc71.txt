@@ -1,0 +1,6 @@
+0057fc71 CTattooDef::GetTypeBalancedScariness MATCH
+FAIL 0057fc71 self   split_fixable    ?GetTypeBalancedScariness@CTattooDef_Methods@@QBEMABU?$CRetailVector@VCAppearanceModifierScalingDef@@@@@Z   [landed: ?GetTypeBalancedScariness@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CAppearanceModifierScalingDef: #include "engine/CAppearanceModifierScalingDef.h"
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTattooDef_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

@@ -1,0 +1,4 @@
+# leaf ?GetTypeBalancedGoodstrength@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?size@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEPBVCAppearanceModifierScalingDef@@XZ
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??A?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEABVCAppearanceModifierScalingDef@@I@Z

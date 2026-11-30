@@ -1,0 +1,3 @@
+address	reason
+006e3b60	NF551 item 3 (CTCTalk type_model, R489-3, NF531-2; full gates): PlayAISpeech onto engine/CTCTalk.h (FABLE_RETAIL_CTCTALK: the nested ESpeechPlaybackResult; _PLAYSPEECH_OVERLOADS) with EDialogueLayer from engine/NSpeechGainManager.h (_ACTIVEDIALOGUEINFO); IsPureAISpeaker +0x34 / DialogueVoice +0x38; the callee respells to 0x006E3890's agree_pdb self (already tabled, witness 0x006E3AB0).
+00dc2170	NF551 item 3 (CQ_OakValeBanditRaidScript type_model, NF531-2): CanThingSeeAnythingInVector(CScriptThing&, std::vector<CScriptThing>&) onto engine/CQ_OakValeBanditRaidScript.h on the landed 0x00DC08C0 preamble (Game, CLevelScriptBase +0x40; the same virtual slot 632).

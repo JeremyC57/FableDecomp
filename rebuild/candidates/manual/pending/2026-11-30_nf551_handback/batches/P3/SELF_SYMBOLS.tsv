@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+008685a0	?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z	RELOCATION_MATCH	?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z	008685a0 | ?IsPlayGetHitResponse@CHitParameters@@QAE_NPAUCThing_008685a0@@@Z | RELOCATION_MATCH | IsPlayGetHitResponse
+00868640	?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z	MATCH	?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z	00868640 | ?SetPHitMaterialDef@CHitParameters@@QAEXUCIVCountedPointer@@@Z | MATCH | SetPHitMaterialDef
+00a15420	?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QBE_NABVCNavigatorBase@@@Z	MATCH	?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QBE_NABVCNavigatorBase@@@Z	00a15420 | ?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QAE_NPAX@Z | MATCH | IsNavigatorAllowedToCalculateRoute

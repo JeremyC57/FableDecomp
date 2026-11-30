@@ -1,0 +1,4 @@
+== 0082a570.obj
+         U ?IsPulsingOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ
+== 0082a270.obj
+00000000 T ?IsPulsingOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ

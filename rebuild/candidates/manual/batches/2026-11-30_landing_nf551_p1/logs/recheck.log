@@ -1,0 +1,33 @@
+addr       parity           behav  name
+004884d0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+004884d0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004884d0   WARN RELOC_ALIAS: __CIfmod -> 00bfeb28 is the import thunk 'MSVCR71.DLL::_CIfmod'
+004884d0   RELOCATION_MATCH PASS   UpdateFreeCamera
+004887c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004887c0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+004887c0   WARN RELOC_NAME: ?GetAllThings@CThingSearchTools@@QAEXABJAAU?$vector@PAVCThing@@@@@Z -> 0048d400 labelled 'CThingSearchTools::GetAllThings<CThing,std::vector<CThing*>,CThingFilter_HasTC>'
+004887c0   RELOCATION_MATCH PASS   SetupInitialPlayerMode
+00488a80   WARN RELOC_NAME: ?IsLoading@CLoaderCalls@@QAE_NXZ -> 004349e0 labelled '_global::GetMember_byte0xec_004349e0'
+00488a80   RELOCATION_MATCH PASS   InitialiseIfUninitialised
+00488ab0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00488ab0   WARN RELOC_NAME: ?IsLoading@CLoaderCalls@@QAE_NXZ -> 004349e0 labelled '_global::GetMember_byte0xec_004349e0'
+00488ab0   RELOCATION_MATCH PASS   Update
+006335e0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+006335e0   MATCH            PASS   InitModeControlFreeCamera
+00636e90   WARN SHARED_HEADER_AVAILABLE CAInputProcess (engine/CAInputProcess.h)
+00636e90   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00636e90   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00636e90   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00636e90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00636e90   WARN RELOC_NAME: ?g_pPlayerGui@@3PAVCPlayerGui@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00636e90   WARN RELOC_NAME: ?ResetDrawSpiritsHealth@CPlayerGui@@QAEXXZ -> 004378e0 labelled '_global::Forward_Init_via0x160_004378e0'
+00636e90   WARN RELOC_NAME: ?Destroy_0056c0f0@@YIXPAX@Z -> 0056c0f0 labelled 'CCountedPointer<NCameraModes::CBase>::DeleteData'
+00636e90   RELOCATION_MATCH PASS   InitModeViewHero
+
+WINS: 6
+  004884d0 RELOCATION_MATCH CPlayer::?UpdateFreeCamera@CPlayer@@QAEXXZ
+  004887c0 RELOCATION_MATCH CPlayer::?SetupInitialPlayerMode@CPlayer@@AAEXXZ
+  00488a80 RELOCATION_MATCH CPlayer::?InitialiseIfUninitialised@CPlayer@@QAEXXZ
+  00488ab0 RELOCATION_MATCH CPlayer::?Update@CPlayer@@QAEXXZ
+  006335e0 MATCH CPlayer::?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00636e90 RELOCATION_MATCH CPlayer::?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z

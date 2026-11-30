@@ -1804,7 +1804,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00445ba0	GetMember_dword0x7a0_derefbyte0x4a_00445ba0	_global	__thiscall	bool	1	CTCShotDefinitionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCShotDefinitionBase_CanBeHitByMeleeStrike_00445ba0.cpp
 00445bb0	GetMember_dword0x7a0_derefbyte0x4c_00445bb0	_global	__thiscall	bool	1	CTCShotDefinitionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCShotDefinitionBase_CanBeHitByMeleeStrike_00445bb0.cpp
 00445bc0	GetMember_dword0x7a0_derefbyte0x4d_00445bc0	_global	__thiscall	bool	1	CTCShotDefinitionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCShotDefinitionBase_CanBeHitByMeleeStrike_00445bc0.cpp
-00445bd0	IsEventGameAction	CGamePlayerInterface_Methods	__thiscall	bool	3	CGamePlayerInterface *,EGameAction,CInputEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CGamePlayerInterface_IsEventGameAction_00445bd0.cpp
+00445bd0	IsEventGameAction	CGamePlayerInterface	__thiscall	bool	3	CGamePlayerInterface *,EGameAction,CInputEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CGamePlayerInterface_IsEventGameAction_00445bd0.cpp
 00445c30	GetControlMovementFromGameActionEvent	CGamePlayerInterface	__thiscall	bool	4	CGamePlayerInterface *,EGameAction,CInputEvent *,C2DVector *	1	yes	accepted									
 00445cb0	IsGameActionEventInQueue	CGamePlayerInterface	__thiscall	bool	5	CGamePlayerInterface *,EGameAction,EInputButtonEventType,long,float *	1	yes	accepted									
 00445e30	IsEventAssignableSpecialMoveButton	CGamePlayerInterface	__thiscall	bool	2	CGamePlayerInterface *,CInputEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CGamePlayerInterface_IsEventAssignableSpecialMoveButton_00445e30.cpp
@@ -24543,7 +24543,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0082a1d0	ClearPrimitiveHandles	CMiniMapDisplay	__thiscall	void	1	CWorldMap *	1	yes	accepted									
 0082a210	IsHeroMarker	CMiniMapDisplay::CMarkerInfo	__thiscall	bool	1	CMarkerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\CMarkerInfo_IsHeroMarker_0082a210.cpp
 0082a230	IsRotatedOnMap	CMarkerInfo	__thiscall	bool	1	CMarkerInfo *	1	yes	accepted									
-0082a270	IsPulsingOnMap	CMarkerInfo	__thiscall	bool	1	CMarkerInfo *	1	yes	accepted									
+0082a270	IsPulsingOnMap	CMiniMapDisplay::CMarkerInfo	__thiscall	bool	1	CMarkerInfo *	1	yes	accepted									
 0082a2a0	RemoveAllDeadMarkers	CMiniMapDisplay	__thiscall	void	1	CMiniMapDisplay *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\CMiniMapDisplay_RemoveAllDeadMarkers_0082a2a0.cpp
 0082a300	RemoveAllMarkers	CMiniMapDisplay	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
 0082a310	Initialise	CMiniMapDisplay	__thiscall	void	2	CMiniMapDisplay *,float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\82\CMiniMapDisplay_Initialise_0082a310.cpp

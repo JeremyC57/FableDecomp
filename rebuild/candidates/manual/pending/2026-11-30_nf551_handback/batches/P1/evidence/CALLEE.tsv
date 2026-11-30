@@ -1,0 +1,7 @@
+address	verdict	detail
+004887c0	PASS	pairs HEAD 9 new 9 added 0; 
+00488a80	PASS	pairs HEAD 2 new 2 added 1; 
+00488ab0	PASS	pairs HEAD 5 new 5 added 1; 
+004884d0	PASS	pairs HEAD 6 new 6 added 0; 
+006335e0	PASS	pairs HEAD 0 new 0 added 0; 
+00636e90	PASS	pairs HEAD 11 new 11 added 0; 

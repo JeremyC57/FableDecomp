@@ -1,0 +1,2 @@
+batch	address	old_label	new_label	note
+P7	0082a270	CMarkerInfo::IsPulsingOnMap	CMiniMapDisplay::CMarkerInfo::IsPulsingOnMap	auto-re-candidates.tsv label relabel (RHP7-7); the label lacked the outer class: the row now defines ?IsPulsingOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ (Ego_r + FableWin); same form as the landed siblings 0x0082A210 / 0x0082A3E0 labels (CMiniMapDisplay::CMarkerInfo::...)

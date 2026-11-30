@@ -1,0 +1,2 @@
+batch	address	field	catalog_now	catalog_new	note
+P6	00445bd0	module	CGamePlayerInterface_Methods	CGamePlayerInterface	rebuild/manifest/functions.tsv module (name IsEventGameAction unchanged; relabel.tsv); build_candidates.ps1 Module already CGamePlayerInterface; source file keeps its name

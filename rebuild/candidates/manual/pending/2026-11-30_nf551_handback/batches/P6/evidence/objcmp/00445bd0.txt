@@ -1,0 +1,5 @@
+graded False ?IsEventGameAction@CGamePlayerInterface_Methods@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z -> ?IsEventGameAction@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z
+leaf_raw_equal True leaf_masked_equal True 84 84
+DEF ?GetControls@CGamePlayerInterface_Methods@@QBEABVCControlsMap@@XZ pickany/code -> -
+DEF ?IsEventGameAction@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z - -> strong/code
+DEF ?IsEventGameAction@CGamePlayerInterface_Methods@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z strong/code -> -

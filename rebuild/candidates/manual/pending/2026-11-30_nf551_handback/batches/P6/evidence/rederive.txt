@@ -1,0 +1,3 @@
+00445bd0 REPRODUCES ?LowerBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z 00447c80
+00445bd0 REPRODUCES ?UpperBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z 00447ce0
+00445bd0 pairs 2

@@ -530,7 +530,6 @@ _FreeThing@4	00451b82	00453630
 ?resize@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEXIABVCDateAndTime@@@Z	004861f7	0048623f
 ?Kill@CThing@@QAEX_N@Z	004c9b80	00487bd0
 ?IsLoading@CLoaderCalls@@QAE_NXZ	004349e0	00488a80
-?SetupInitialPlayerMode@CPlayer_Methods@@QAEXXZ	004887c0	00488a80
 ?Reset@CHeroLogBookPointer@@QAEXPAUCHeroLogBookRetail@@@Z	0048d8b0	0048a1a0
 ??1CHitParametersBase_00a0d3d0@@QAE@XZ	00a0d3d0	0048cec0
 ?Erase@CRetailTree_erase0047c6a0@@QAEXPAUnode@1@@Z	0047c6a0	0048d6e0

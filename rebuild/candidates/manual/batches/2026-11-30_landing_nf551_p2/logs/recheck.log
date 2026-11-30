@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0057fc71   MATCH            PASS   GetTypeBalancedScariness
+0057fc9c   MATCH            PASS   GetTypeBalancedGoodstrength
+
+WINS: 2
+  0057fc71 MATCH CTattooDef::?GetTypeBalancedScariness@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z
+  0057fc9c MATCH CTattooDef::?GetTypeBalancedGoodstrength@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z

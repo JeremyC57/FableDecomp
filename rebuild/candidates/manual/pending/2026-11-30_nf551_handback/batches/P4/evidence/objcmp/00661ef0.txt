@@ -1,0 +1,6 @@
+graded False ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAVCThing@@J@Z -> ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
+leaf_raw_equal True leaf_masked_equal True 33 33
+DEF ?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ - -> pickany/code
+DEF ?IsFinished@CCreatureActionBase@@QBE_NXZ - -> pickany/code
+DEF ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z - -> strong/code
+DEF ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAVCThing@@J@Z strong/code -> -

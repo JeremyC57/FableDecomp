@@ -1,0 +1,27 @@
+== 004888c0.obj
+         U ?SetupInitialPlayerMode@CPlayer@@AAEXXZ
+== 004a5a40.obj
+         U ?Update@CPlayer@@QAEXXZ
+         U ?Update@CPlayerGui@@QAEX_N@Z
+         U ?UpdateFreeCamera@CPlayer@@QAEXXZ
+== 006345c0.obj
+         U ?InitialiseIfUninitialised@CPlayer@@QAEXXZ
+== 006e7630.obj
+         U ?InitialiseIfUninitialised@CPlayer@@QAEXXZ
+== 0121af20.obj
+         U ?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+         U ?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+== 004884d0.obj
+00000000 T ?UpdateFreeCamera@CPlayer@@QAEXXZ
+== 004887c0.obj
+00000000 T ?SetupInitialPlayerMode@CPlayer@@AAEXXZ
+== 00488a80.obj
+00000000 T ?InitialiseIfUninitialised@CPlayer@@QAEXXZ
+         U ?SetupInitialPlayerMode@CPlayer@@AAEXXZ
+== 00488ab0.obj
+         U ?SetupInitialPlayerMode@CPlayer@@AAEXXZ
+00000000 T ?Update@CPlayer@@QAEXXZ
+== 006335e0.obj
+00000000 T ?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+== 00636e90.obj
+00000000 T ?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z

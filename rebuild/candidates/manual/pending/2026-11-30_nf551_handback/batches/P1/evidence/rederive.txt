@@ -1,0 +1,17 @@
+004887c0 REPRODUCES ?GetAllThings@CThingSearchTools@@QAEXABJAAU?$vector@PAVCThing@@@@@Z 0048d400
+004887c0 REPRODUCES ?SetMaster@CTCCoopSpirit@@QAEXPAVCPlayer@@@Z 0066fa50
+004887c0 pairs 9
+00488a80 REPRODUCES ?IsLoading@CLoaderCalls@@QAE_NXZ 004349e0
+00488a80 GONE ?SetupInitialPlayerMode@CPlayer_Methods@@QAEXXZ 004887c0
+00488a80 pairs 2
+00488ab0 pairs 5
+004884d0 REPRODUCES ?PointAt@CCamera@@QAEXABVC3DVector@@@Z 00a0c2b0
+004884d0 REPRODUCES ?SetAngleXY@CCamera@@QAEXM@Z 00a0c570
+004884d0 pairs 6
+006335e0 pairs 0
+00636e90 REPRODUCES ??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z 0084e420
+00636e90 REPRODUCES ??0CCharString@@QAE@PBDJ@Z 0099ebf0
+00636e90 REPRODUCES ??_7CMoveOnCylinder@NCameraModes@@6B@ 0125a064
+00636e90 REPRODUCES ?PushCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z 006987a0
+00636e90 REPRODUCES ?ResetDrawSpiritsHealth@CPlayerGui@@QAEXXZ 004378e0
+00636e90 pairs 11

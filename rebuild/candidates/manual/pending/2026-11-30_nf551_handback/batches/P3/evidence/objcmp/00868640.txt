@@ -1,0 +1,11 @@
+graded False ?SetPHitMaterialDef@CHitParameters@@QAEXUCIVCountedPointer@@@Z -> ?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
+leaf_raw_equal True leaf_masked_equal True 67 67
+DEF ??1?$CDefPointer@$$CBVCMaterialDef@@@@QAE@XZ - -> pickany/code
+DEF ??1CIVCountedPointer@@QAE@XZ pickany/code -> -
+DEF ??4?$CDefPointer@$$CBVCMaterialDef@@@@QAEAAV0@ABV0@@Z - -> pickany/code
+DEF ??4CIVCountedPointer@@QAEAAU0@ABU0@@Z pickany/code -> -
+DEF ?AddRef@CIVCountedPointeeBase@@QBEXXZ - -> pickany/code
+DEF ?Release@?$CDefPointer@$$CBVCMaterialDef@@@@QAEXXZ - -> pickany/code
+DEF ?Release@CIVCountedPointer@@QAEXXZ pickany/code -> -
+DEF ?SetPHitMaterialDef@CHitParameters@@QAEXUCIVCountedPointer@@@Z strong/code -> -
+DEF ?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z - -> strong/code

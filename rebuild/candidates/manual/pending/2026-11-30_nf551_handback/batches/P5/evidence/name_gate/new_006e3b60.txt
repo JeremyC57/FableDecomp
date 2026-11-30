@@ -1,0 +1,4 @@
+006e3b60 CTCTalk::PlayAISpeech RELOCATION_MATCH
+OK   006e3890 +27    agree_pdb        ?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z
+OK   006e3b60 self   agree_pdb        ?PlayAISpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@K_NW4EDialogueLayer@NSpeechGainManager@@00@Z
+NAME_GATE PASS

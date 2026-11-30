@@ -1,0 +1,10 @@
+graded False ?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJABVCScriptThing@@AAU?$CRetailVector@VCScriptThing@@@@@Z -> ?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJAAVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 128 128
+DEF ??A?$CRetailVector@VCScriptThing@@@@QAEAAVCScriptThing@@K@Z pickany/code -> -
+DEF ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z - -> pickany/code
+DEF ?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJAAVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z - -> strong/code
+DEF ?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJABVCScriptThing@@AAU?$CRetailVector@VCScriptThing@@@@@Z strong/code -> -
+DEF ?begin@?$CRetailVector@VCScriptThing@@@@QAEPAVCScriptThing@@XZ pickany/code -> -
+DEF ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ - -> pickany/code
+DEF ?size@?$CRetailVector@VCScriptThing@@@@QBEKXZ pickany/code -> -
+DEF ?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ - -> pickany/code

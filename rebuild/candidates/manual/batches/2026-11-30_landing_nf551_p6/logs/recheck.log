@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00445bd0   WARN SHARED_HEADER_AVAILABLE CInputTypeBase (engine/CInputTypeBase.h)
+00445bd0   RELOCATION_MATCH PASS   IsEventGameAction
+
+WINS: 1
+  00445bd0 RELOCATION_MATCH CGamePlayerInterface::?IsEventGameAction@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z

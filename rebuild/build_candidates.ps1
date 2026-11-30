@@ -127620,7 +127620,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0082a270'
-        Module = 'CMarkerInfo'
+        Module = 'CMiniMapDisplay::CMarkerInfo'
         Source = '00/82/CMarkerInfo_IsPulsingOnMap_0082a270.cpp'
         TestSource = '00/82/CMarkerInfo_IsPulsingOnMap_0082a270_test.cpp'
         PassPattern = '0082a270_TEST PASS'

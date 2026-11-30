@@ -1,4 +1,9 @@
 // CPlayer::Update() -- per-frame player tick: set up the initial player mode once loading has finished, count the respawn delay down, and keep the world map's record of this player's position in step with the controlled creature
+// Leaf: ?Update@CPlayer@@QAEXXZ
+// (Ego_r.pdb / FableWin.pdb ?Update@CPlayer@@QAEXXZ: the engine/CPlayer.h FABLE_RETAIL_PLAYER declaration. NF551 moved the body off the
+// CPlayer_Methods carrier onto the header class. Retail inlines InitialiseIfUninitialised (out of line at 0x00488A80); its body is
+// spelled in place, so this object defines no copy of 0x00488A80's strong self. SetupInitialPlayerMode is the
+// FABLE_RETAIL_PLAYER_SWITCHCHARACTERS declaration.)
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00488AB0, length 111 bytes.
 // Callees: the component loader's IsLoading @ 0x004349E0, CPlayer::SetupInitialPlayerMode @ 0x004887C0,
@@ -6,9 +11,11 @@
 // (vtable slot 12, +0x30), CWorldMap::SetPlayerPos(long, const C3DVector&, ELoadType) @ 0x005063E0.
 // Layout: engine/CPlayer.h (Component +0x14, World +0x1C, Number +0x28, ControlledCreature +0x2C,
 // PlayerRespawnDelay +0x3C); InitialPlayerModeSet is retail +0x216 (PDB +0x21E: PlayerModes is 8 bytes narrower).
-// Shape: the landed CPlayer::InitialiseIfUninitialised body (0x00488A80) inlined first; the position update is
+// Shape: the landed CPlayer::InitialiseIfUninitialised body (0x00488A80) in place first; the position update is
 // `World->GetWorldMap()->SetPlayerPos(Number, creature->PeekPos(), 0)` (world in edi, its vtable read after the
 // argument pushes).
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_PLAYER_SWITCHCHARACTERS
 #include "engine/CPlayer.h"
 
 struct CLoaderCalls {
@@ -44,27 +51,21 @@ struct CWorldCalls {
     virtual CWorldMap* GetWorldMap();                       // slot 12 (+0x30)
 };
 
-struct CPlayer_Methods : CPlayer {
-    void SetupInitialPlayerMode();                          // 0x004887C0
-    void InitialiseIfUninitialised()                        // 0x00488A80 (landed), inlined here
-    {
-        bool* initialPlayerModeSet = (bool*)&this->_pad_0x20d[0x216 - 0x20D];   // +0x216 InitialPlayerModeSet (PDB +0x21E)
-        if (!*initialPlayerModeSet) {
-            if (!reinterpret_cast<CMainGameComponentCalls*>(this->Component)->Loader->IsLoading()) {
-                *initialPlayerModeSet = true;
-                SetupInitialPlayerMode();
-            }
+static inline CBaseIntelligentPointer& ControlledCreaturePointer(CPlayer* player)
+{
+    return *reinterpret_cast<CBaseIntelligentPointer*>(player->ControlledCreature);
+}
+
+void CPlayer::Update()
+{
+    if (!InitialPlayerModeSet) {                                  // CPlayer::InitialiseIfUninitialised (0x00488A80), in place
+        if (!reinterpret_cast<CMainGameComponentCalls*>(this->Component)->Loader->IsLoading()) {
+            InitialPlayerModeSet = true;
+            SetupInitialPlayerMode();
         }
     }
-    CBaseIntelligentPointer& ControlledCreaturePointer() { return *reinterpret_cast<CBaseIntelligentPointer*>(this->ControlledCreature); }
-    void Update();
-};
-
-void CPlayer_Methods::Update()
-{
-    InitialiseIfUninitialised();
     if (PlayerRespawnDelay > 0)
         --PlayerRespawnDelay;
-    if (ControlledCreaturePointer().GetPItem())
-        reinterpret_cast<CWorldCalls*>(World)->GetWorldMap()->SetPlayerPos(Number, ((CThingCalls*)ControlledCreaturePointer().GetPItem())->PeekPos(), CWorldMap::WAIT_FOR_LOAD);
+    if (ControlledCreaturePointer(this).GetPItem())
+        reinterpret_cast<CWorldCalls*>(World)->GetWorldMap()->SetPlayerPos(Number, ((CThingCalls*)ControlledCreaturePointer(this).GetPItem())->PeekPos(), CWorldMap::WAIT_FOR_LOAD);
 }

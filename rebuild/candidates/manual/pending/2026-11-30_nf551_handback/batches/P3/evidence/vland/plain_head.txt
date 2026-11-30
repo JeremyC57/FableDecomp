@@ -1,0 +1,3 @@
+008685a0 rc=0 008685a0   RELOCATION_MATCH PASS   IsPlayGetHitResponse
+00868640 rc=0 00868640   MATCH            PASS   SetPHitMaterialDef
+00a15420 rc=0 00a15420   MATCH            PASS   IsNavigatorAllowedToCalculateRoute

@@ -1,0 +1,3 @@
+00868640 CHitParameters::SetPHitMaterialDef MATCH
+OK   00868640 self   agree_pdb        ?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
+NAME_GATE PASS

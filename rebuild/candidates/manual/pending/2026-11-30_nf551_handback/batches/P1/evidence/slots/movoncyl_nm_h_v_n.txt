@@ -1,0 +1,14 @@
+== obj_h/00636e90.obj
+00000000 T ??0CMoveOnCylinder@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+         U ??1CMoveOnCylinder@NCameraModes@@UAE@XZ
+00000000 R ??_7CMoveOnCylinder@NCameraModes@@6B@
+         w ??_ECMoveOnCylinder@NCameraModes@@UAEPAXI@Z
+00000000 T ??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z
+         U ??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z
+== obj_n/00636e90.obj
+00000000 T ??0CMoveOnCylinder@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+         U ??1CMoveOnCylinder@NCameraModes@@UAE@XZ
+00000000 R ??_7CMoveOnCylinder@NCameraModes@@6B@
+         w ??_ECMoveOnCylinder@NCameraModes@@UAEPAXI@Z
+00000000 T ??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z
+         U ??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z

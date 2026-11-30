@@ -1,0 +1,4 @@
+graded False ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAEJVCCharString@@@Z -> ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 48 48
+DEF ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z - -> strong/code
+DEF ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAEJVCCharString@@@Z strong/code -> -

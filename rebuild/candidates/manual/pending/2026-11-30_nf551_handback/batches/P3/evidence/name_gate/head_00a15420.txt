@@ -1,0 +1,5 @@
+00a15420 CNavigatorQueueManager::IsNavigatorAllowedToCalculateRoute MATCH
+FAIL 00a15420 self   split_fixable    ?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QAE_NPAX@Z   [landed: ?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QBE_NABVCNavigatorBase@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CNavigatorQueueManager: #include "engine/CNavigatorQueueManager.h"
+FAIL LOCAL_CLASS SQueueNode_00a15420: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

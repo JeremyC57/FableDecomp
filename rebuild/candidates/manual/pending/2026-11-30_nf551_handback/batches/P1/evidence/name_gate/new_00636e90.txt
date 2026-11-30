@@ -1,0 +1,26 @@
+00636e90 CPlayer::InitModeViewHero RELOCATION_MATCH
+DEBT 004378e0 +3b    split_unknown    ?ResetDrawSpiritsHealth@CPlayerGui@@QAEXXZ   [landed: ?Run@T@@QAEXXZ]
+OK   0044c6b0 +6e    split_fixable    ?Get@CGameDefinitionManager@@SIAAV1@XZ   [landed: ?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z,?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ]
+FAIL 0056c0f0 +e4    split_fixable    ?Destroy_0056c0f0@@YIXPAX@Z   [landed: ?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z]
+OK   00636e90 self   agree_pdb        ?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+OK   00637650 +75    agree_pdb        ??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+OK   006987a0 +103   agree_pdb        ?PushCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z
+FAIL 0084e420 +b2    split_fixable    ??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z   [landed: ??0CBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z,??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABUCCameraModeDef]
+OK   0099eae0 +7e    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +5f    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00bfea1a +98    agree_pdb        ??2@YAPAXI@Z
+OK   0125a064 +b8    agree_pdb        ??_7CMoveOnCylinder@NCameraModes@@6B@
+FAIL 013b8790 +36    split_fixable    ?g_pPlayerGui@@3PAVCPlayerGui@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A,?g_GlobalCountedPointer@]
+FAIL RELOC_NAME: ?g_pPlayerGui@@3PAVCPlayerGui@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+FAIL RELOC_NAME: ?ResetDrawSpiritsHealth@CPlayerGui@@QAEXXZ -> 004378e0 labelled '_global::Forward_Init_via0x160_004378e0'
+FAIL RELOC_NAME: ?Destroy_0056c0f0@@YIXPAX@Z -> 0056c0f0 labelled 'CCountedPointer<NCameraModes::CBase>::DeleteData'
+FAIL SHARED_HEADER_AVAILABLE (row) CAInputProcess: #include "engine/CAInputProcess.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameCameraManager: #include "engine/CGameCameraManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMoveOnCylinder: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCameraManagerSource: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (15)

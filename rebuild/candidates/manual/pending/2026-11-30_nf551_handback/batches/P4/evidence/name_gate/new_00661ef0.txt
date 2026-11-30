@@ -1,0 +1,3 @@
+00661ef0 CThingCreatureBase::PerformBlockedReaction MATCH
+OK   00661ef0 self   agree_pdb        ?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
+NAME_GATE PASS

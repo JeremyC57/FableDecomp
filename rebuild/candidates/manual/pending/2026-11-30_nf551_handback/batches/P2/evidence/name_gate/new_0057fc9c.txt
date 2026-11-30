@@ -1,0 +1,3 @@
+0057fc9c CTattooDef::GetTypeBalancedGoodstrength MATCH
+OK   0057fc9c self   agree_pdb        ?GetTypeBalancedGoodstrength@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z
+NAME_GATE PASS

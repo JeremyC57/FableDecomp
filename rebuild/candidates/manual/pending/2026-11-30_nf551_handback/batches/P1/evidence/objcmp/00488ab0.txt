@@ -1,0 +1,8 @@
+graded False ?Update@CPlayer_Methods@@QAEXXZ -> ?Update@CPlayer@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 111 111
+DEF ?ControlledCreaturePointer@CPlayer_Methods@@QAEAAVCBaseIntelligentPointer@@XZ pickany/code -> -
+DEF ?InitialiseIfUninitialised@CPlayer_Methods@@QAEXXZ pickany/code -> -
+DEF ?Update@CPlayer@@QAEXXZ - -> strong/code
+DEF ?Update@CPlayer_Methods@@QAEXXZ strong/code -> -
+UND ?SetupInitialPlayerMode@CPlayer@@AAEXXZ - new
+UND ?SetupInitialPlayerMode@CPlayer_Methods@@QAEXXZ head -

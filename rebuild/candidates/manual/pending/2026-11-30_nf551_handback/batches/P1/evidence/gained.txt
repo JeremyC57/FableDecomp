@@ -1,0 +1,6 @@
+004887c0.obj GAINED ?SetupInitialPlayerMode@CPlayer@@AAEXXZ 004887c0:binding
+00488a80.obj GAINED ?InitialiseIfUninitialised@CPlayer@@QAEXXZ 00488a80:binding
+00488ab0.obj GAINED ?Update@CPlayer@@QAEXXZ 00488ab0:binding
+004884d0.obj GAINED ?UpdateFreeCamera@CPlayer@@QAEXXZ 004884d0:binding
+006335e0.obj GAINED ?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z 006335e0:binding
+00636e90.obj GAINED ?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z 00636e90:binding

@@ -1,0 +1,6 @@
+graded False ?PlayAISpeech@CTCTalk@@QAEJK_NJ00@Z -> ?PlayAISpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@K_NW4EDialogueLayer@NSpeechGainManager@@00@Z
+leaf_raw_equal True leaf_masked_equal True 43 43
+DEF ?PlayAISpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@K_NW4EDialogueLayer@NSpeechGainManager@@00@Z - -> strong/code
+DEF ?PlayAISpeech@CTCTalk@@QAEJK_NJ00@Z strong/code -> -
+UND ?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@KABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@_N2@Z - new
+UND ?PlaySpeech@CTCTalk@@QAEJKABVCCharString@@J_N1@Z head -

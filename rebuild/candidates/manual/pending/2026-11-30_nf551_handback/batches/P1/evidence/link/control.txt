@@ -1,0 +1,7 @@
+## set 0: 18 objects, duplicates 0 
+## set 1: 19 objects, duplicates 2 
+  DUP ?GetAllThings@CThingSearchTools@@QAEXABJAAU?$vector@PAVCThing@@@@@Z plant_004887c0.obj 004887c0.obj;
+  DUP ?SetupInitialPlayerMode@CPlayer@@AAEXXZ plant_004887c0.obj 004887c0.obj;
+## added by set 1: 2
+  NEWDUP ?GetAllThings@CThingSearchTools@@QAEXABJAAU?$vector@PAVCThing@@@@@Z plant_004887c0.obj 004887c0.obj;
+  NEWDUP ?SetupInitialPlayerMode@CPlayer@@AAEXXZ plant_004887c0.obj 004887c0.obj;

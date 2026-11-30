@@ -1,0 +1,2 @@
+address	reason
+0082a270	NF551 item 3 (CMiniMapDisplay::CMarkerInfo class move, R522-7; full gates): IsPulsingOnMap const off the CMarkerInfo_Methods carrier on the generated engine/CMarkerInfo.h onto the nested header class of engine/CMiniMapDisplay.h (FABLE_RETAIL_CMINIMAPDISPLAY + _MARKER_DRAW_PASS26, the declaration the landed caller 0x0082A570 binds); GraphicIndex +0x08, same offset; callee unchanged.

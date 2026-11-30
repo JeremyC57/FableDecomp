@@ -1,0 +1,6 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0057fc71	CTattooDef	Scariness	88	CTattooDef	Scariness	88	SAME_OFFSET
+0057fc9c	CTattooDef	Goodstrength	92	CTattooDef	Goodstrength	92	SAME_OFFSET
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0057fc71	CAppearanceModifierScalingDef	Scariness	64	CAppearanceModifierScalingDef	Scariness	64	SAME_OFFSET
+0057fc9c	CAppearanceModifierScalingDef	Goodstrength	68	CAppearanceModifierScalingDef	Goodstrength	68	SAME_OFFSET

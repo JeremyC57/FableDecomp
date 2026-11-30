@@ -1,0 +1,1 @@
+# leaf ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@PBVCThing@@PAVCTCOpinionSource@@@Z  source_a=yes  

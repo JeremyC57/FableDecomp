@@ -1,0 +1,3 @@
+tag	address	line	action	note
+nf313	0x0048D400	1394 at 805490510a (1395 at 65c673a72f; match by tag + address)	pull_and_restore	column 4 (reason text) names 0x004887C0 (its same-TU noinline GetAllThings stand-in, strong); P1 keeps that stand-in unchanged (HEAD debt, pk NEQ identical HEAD v new, HP31-1), so the line stays
+nf313	0x0084E420	1390 at 805490510a (1391 at 65c673a72f; match by tag + address)	pull_and_restore	column 4 names 0x00636E90 as an NF309 witness of the CBase ctor; P1 does not change that call, so the line stays

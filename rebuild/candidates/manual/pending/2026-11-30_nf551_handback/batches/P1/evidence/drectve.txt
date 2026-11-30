@@ -1,0 +1,6 @@
+004887c0 drectve EQUAL
+00488a80 drectve EQUAL
+00488ab0 drectve EQUAL
+004884d0 drectve EQUAL
+006335e0 drectve EQUAL
+00636e90 drectve EQUAL

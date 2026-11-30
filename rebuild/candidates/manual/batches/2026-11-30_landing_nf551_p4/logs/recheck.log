@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00661ef0   MATCH            PASS   PerformBlockedReaction
+00681500   RELOCATION_MATCH PASS   GetAttitudeType
+00e38290   RELOCATION_MATCH PASS   GetRegionIdForRegion
+
+WINS: 3
+  00661ef0 MATCH CThingCreatureBase::?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
+  00681500 RELOCATION_MATCH COpinionReactionManager::?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z
+  00e38290 RELOCATION_MATCH NScript::CV_AssassinAttacksScript::?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z

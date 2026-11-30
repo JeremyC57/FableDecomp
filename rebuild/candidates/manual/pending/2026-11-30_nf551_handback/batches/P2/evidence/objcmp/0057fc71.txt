@@ -1,0 +1,9 @@
+graded False ?GetTypeBalancedScariness@CTattooDef_Methods@@QBEMABU?$CRetailVector@VCAppearanceModifierScalingDef@@@@@Z -> ?GetTypeBalancedScariness@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 43 43
+DEF ??A?$CRetailVector@VCAppearanceModifierScalingDef@@@@QBEABVCAppearanceModifierScalingDef@@K@Z pickany/code -> -
+DEF ??A?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEABVCAppearanceModifierScalingDef@@I@Z - -> pickany/code
+DEF ?GetTypeBalancedScariness@CTattooDef@@QBEMABV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z - -> strong/code
+DEF ?GetTypeBalancedScariness@CTattooDef_Methods@@QBEMABU?$CRetailVector@VCAppearanceModifierScalingDef@@@@@Z strong/code -> -
+DEF ?begin@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEPBVCAppearanceModifierScalingDef@@XZ - -> pickany/code
+DEF ?size@?$CRetailVector@VCAppearanceModifierScalingDef@@@@QBEKXZ pickany/code -> -
+DEF ?size@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEIXZ - -> pickany/code

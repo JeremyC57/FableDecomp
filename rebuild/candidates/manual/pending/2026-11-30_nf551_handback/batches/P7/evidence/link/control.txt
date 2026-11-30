@@ -1,0 +1,5 @@
+## set 0: 2 objects, duplicates 0 
+## set 1: 3 objects, duplicates 1 
+  DUP ?IsPulsingOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ plant_0082a270.obj 0082a270.obj;
+## added by set 1: 1
+  NEWDUP ?IsPulsingOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ plant_0082a270.obj 0082a270.obj;

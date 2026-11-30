@@ -1,0 +1,2 @@
+# leaf ?Update@CPlayer@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        static       4 leaf=n reach=n ?ControlledCreaturePointer@@YAAAVCBaseIntelligentPointer@@PAVCPlayer@@@Z

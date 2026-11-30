@@ -1,0 +1,15 @@
+00488ab0 CPlayer::Update RELOCATION_MATCH
+DEBT 004349e0 +15    split_unknown    ?IsLoading@CLoaderCalls@@QAE_NXZ   [landed: ?Get@T@@QAEDXZ]
+FAIL 004887c0 +27    split_fixable    ?SetupInitialPlayerMode@CPlayer_Methods@@QAEXXZ   [landed: ?SetupInitialPlayerMode@CPlayer@@AAEXXZ]
+FAIL 00488ab0 self   split_fixable    ?Update@CPlayer_Methods@@QAEXXZ   [landed: ?Update@CPlayer@@QAEXXZ]
+OK   005063e0 +67    agree_pdb        ?SetPlayerPos@CWorldMap@@QAEXJABVC3DVector@@W4ELoadType@1@@Z
+OK   006a4d00 +54    agree_pdb        ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+OK   00a01b50 +3c    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL RELOC_NAME: ?IsLoading@CLoaderCalls@@QAE_NXZ -> 004349e0 labelled '_global::GetMember_byte0xec_004349e0'
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL LOCAL_CLASS CLoaderCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMainGameComponentCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWorldCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPlayer_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

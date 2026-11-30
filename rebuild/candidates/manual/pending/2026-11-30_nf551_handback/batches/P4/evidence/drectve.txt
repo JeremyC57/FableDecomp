@@ -1,0 +1,3 @@
+00681500 drectve EQUAL
+00661ef0 drectve EQUAL
+00e38290 drectve EQUAL

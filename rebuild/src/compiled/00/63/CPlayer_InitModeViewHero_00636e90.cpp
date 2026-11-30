@@ -1,4 +1,7 @@
 // CPlayer::InitModeViewHero(EPlayerMode, CProcessedInput*) -- attach the view-hero input processes, reset the GUI's spirit health display and hide its bottom half, then push a CMoveOnCylinder camera mode built from the CAMERA_MODE_PC_VIEW_HERO definition
+// Leaf: ?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+// (Ego_r.pdb / FableWin.pdb, private: the engine/CPlayer.h FABLE_RETAIL_PLAYER declaration, with EPlayerMode from engine/EPlayerMode.h
+// through the header. NF551 moved the body off the CPlayer_Methods carrier onto the header class.)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00636E90, length 299 bytes, `ret 8` (a CPlayer::PlayerModeInfo InitFunc).
 // Callees: CAInputProcess::AddToInterface(CGamePlayerInterface*) (virtual slot 1, x3), CPlayerGui forwarder 0x004378E0
 // (PDrawSpiritsHealth +0x160 -> 0x00643EA2; propagated labels) on g_pPlayerGui 0x013B8790, CCharString(const char*,
@@ -8,8 +11,7 @@
 // const CDefPointer<const CCameraModeDef>&) 0x0084E420 (CMoveOnCylinder vtable 0x0125A064 stored after it), the
 // counted pointer's destroy function 0x0056C0F0, CGameCameraManager::PushCameraMode(CCountedPointer<CBase>)
 // 0x006987A0, the def's virtual slot 1 (the long release). Literal "CAMERA_MODE_PC_VIEW_HERO" 0x0125A0C4.
-// Layout: engine/CPlayer.h (PlayerInterface +0x0C, World +0x1C, the scoped_ptr<CInputProcess*> members) through the
-// CPlayer_Methods carrier; retail CPlayerGui DisplayBottomHalfGUI +0x330 (PDB +0x35c less the 12/4-byte containers).
+// Layout: engine/CPlayer.h (PlayerInterface +0x0C, World +0x1C, the scoped_ptr<CInputProcess*> members); retail CPlayerGui DisplayBottomHalfGUI +0x330 (PDB +0x35c less the 12/4-byte containers).
 // Shape: the landed SetSnapToFirstCamPointMode (0x0069E5D0) by-value CCountedPointer built in the argument area and
 // the landed DecRef/GetRefCount pointee Release (0x00BBDCB0) for the CDefPointer destructor; the camera manager out
 // pointer is not initialised; the mode's constructor is __forceinline inside the new-expression.
@@ -34,9 +36,9 @@ class CCameraModeDef;                                  // (the header's default 
 #define CPlayerGui CPlayerGuiDonor
 #include "engine/CPlayerGui.h"
 #undef CPlayerGui
+#define FABLE_RETAIL_PLAYER
 #include "engine/CPlayer.h"
 
-typedef long EPlayerMode;
 class CProcessedInput;
 void* operator new(unsigned int size);                 // 0x00BFEA1A
 void __fastcall Destroy_0056c0f0(void* object);        // 0x0056C0F0
@@ -99,11 +101,7 @@ class CWorld { public:
     CCameraManagerSource* CameraSource;                // +0x34
 };
 
-struct CPlayer_Methods : CPlayer {
-    void InitModeViewHero(EPlayerMode mode, CProcessedInput* input);
-};
-
-void CPlayer_Methods::InitModeViewHero(EPlayerMode mode, CProcessedInput* input)
+void CPlayer::InitModeViewHero(EPlayerMode mode, CProcessedInput* input)
 {
     (void)mode; (void)input;
     reinterpret_cast<CAInputProcess*>(InputProcessLeftStickLookAround_ptr)->AddToInterface(PlayerInterface);

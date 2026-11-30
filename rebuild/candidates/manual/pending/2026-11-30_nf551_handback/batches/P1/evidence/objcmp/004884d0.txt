@@ -1,0 +1,9 @@
+graded False ?UpdateFreeCamera@CPlayer_Methods@@QAEXXZ -> ?UpdateFreeCamera@CPlayer@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 331 331
+DEF ?ControlledCreaturePointer@CPlayer_Methods@@QAEAAV?$CIntelligentPointer@VCThing@@@@XZ pickany/code -> -
+DEF ?CurrentCamera@CPlayer_Methods@@QAEAAVCCamera@@XZ pickany/code -> -
+DEF ?Flags@CPlayer_Methods@@QAEAAUCPlayerRetailFreeCameraFlags@@XZ pickany/code -> -
+DEF ?FreeCam@CPlayer_Methods@@QAEAAVCCamera@@XZ pickany/code -> -
+DEF ?OldCam@CPlayer_Methods@@QAEAAVCCamera@@XZ pickany/code -> -
+DEF ?UpdateFreeCamera@CPlayer@@QAEXXZ - -> strong/code
+DEF ?UpdateFreeCamera@CPlayer_Methods@@QAEXXZ strong/code -> -

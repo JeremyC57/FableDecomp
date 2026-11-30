@@ -1,0 +1,6 @@
+graded False ?InitialiseIfUninitialised@CPlayer_Methods@@QAEXXZ -> ?InitialiseIfUninitialised@CPlayer@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 45 45
+DEF ?InitialiseIfUninitialised@CPlayer@@QAEXXZ - -> strong/code
+DEF ?InitialiseIfUninitialised@CPlayer_Methods@@QAEXXZ strong/code -> -
+UND ?SetupInitialPlayerMode@CPlayer@@AAEXXZ - new
+UND ?SetupInitialPlayerMode@CPlayer_Methods@@QAEXXZ head -

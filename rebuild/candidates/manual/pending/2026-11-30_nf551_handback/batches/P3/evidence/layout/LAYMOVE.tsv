@@ -1,0 +1,5 @@
+008685a0	CHitParameters	m_overrideGetHitResponse	33	CHitParameters	PlayHitResponseOverrideSet	33	SAME_OFFSET
+008685a0	CHitParameters	m_playGetHitResponse	32	CHitParameters	PlayHitResponse	32	SAME_OFFSET
+008685a0	CHitParameters	m_pShotDef	72	CHitParameters	PHitLocation	72	SAME_OFFSET
+00868640	CHitParameters	m_hitMaterialDef	76	CHitParameters	PHitMaterialDef	76	SAME_OFFSET
+00a15420	CNavigatorQueueManager	m_pQueue	0	CNavigatorQueueManager	Navigators	0	SAME_OFFSET

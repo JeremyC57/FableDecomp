@@ -1,0 +1,189 @@
+address	verdict	reason
+0x00A64E70	held	NF543 item1_2_dispositions: nested type: the PDB self takes CMemoryAllocatorVariableSize::CMemoryArea (`@1@`), so the callee InsertFixup respells too (class move of a type, R522-7)
+0x008138E0	held	NF543 item1_2_dispositions: binders 0x00934100 (CheckValid) and 0x00934120 bind other spellings: not a self-only close
+0x0055FC90	held	NF543 item1_2_dispositions: return type CTexturePointer -> CCountedPointer<CTexture>: a stand-in type model change (R522-7)
+0x005EE288	held	NF543 item1_2_dispositions: R489-3: the PDB self takes an enum nested in the class (`W4...@1@` / `@12@`) and the row does not take that header
+0x0059C447	held	NF543 item1_2_dispositions: R489-3: the PDB self takes an enum nested in the class (`W4...@1@` / `@12@`) and the row does not take that header
+0x007FC820	held	NF543 item1_2_dispositions: nested EKrakenBossPhase@1@ (R489-3) and the old spelling is also bound by 0x007FC8E0
+0x0098EBC0	held	NF543 item1_2_dispositions: nested CThreadedFileManager::CFileObject (`@1@`): a type move, R522-7
+0x00E38290	ported	batches/P4: type-model port onto the engine header (NF531-2), full gates
+0x009E4420	held	NF543 item1_2_dispositions: score 1: `virtual` on a row-local model of a class with an engine header (R520-2); 0x00B22530 also has the 0x00B1AFC0 binder
+0x00A2D710	held	NF543 item1_2_dispositions: score 1: `virtual` on a row-local model of a class with an engine header (R520-2); 0x00B22530 also has the 0x00B1AFC0 binder
+0x00A472F0	held	NF543 item1_2_dispositions: score 1: `virtual` on a row-local model of a class with an engine header (R520-2); 0x00B22530 also has the 0x00B1AFC0 binder
+0x00B22530	held	NF543 item1_2_dispositions: score 1: `virtual` on a row-local model of a class with an engine header (R520-2); 0x00B22530 also has the 0x00B1AFC0 binder
+0x009F1870	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CGameEvent.h has no declaration of the PDB self ?InitFromCompressedBuffer@CGameEvent@@QAEJPBE@Z
+0x00704790	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_noheader; (no engine header for CGameScriptThingManager) has no declaration of the PDB self ?HasScriptThing@CGameScriptThingManager@@QAE_NABVCThing@@@Z
+0x009FE550	no_time	not probed; screen: pass_hdr_new, diffclass access,type_model,param_const, header CGraphicInfoFrame.h (6 decls), carrier derives header class n
+0x008685A0	ported	batches/P3: type-model port onto the engine header (NF531-2), full gates
+0x00868640	ported	batches/P3: type-model port onto the engine header (NF531-2), full gates
+0x009F52A0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CInputEventPackage.h has no declaration of the PDB self ?Save@CInputEventPackage@@QAEXAAVCAFile@@@Z
+0x00A0D4F0	header_lane	engine/CLinkedList.h declares CLinkedList<CAInputProcess>::InsertAtTail out of line only and CLinkedListPosition is undefined; retail 0x00A0D4F0 is InsertAtTail expanded inline on InputProcessList / InputProcessListPos, so the port needs a header body (F551-2)
+0x0066F060	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CInputTypeMouseButtonEvent.h has no declaration of the PDB self ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEvent@@ABE?AW4EInputEventType@@W4EInputButtonEventType@@@Z
+0x00941BE0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_noheader; (no engine header for CIsFreeHopscotchBoard) has no declaration of the PDB self ??RCIsFreeHopscotchBoard@@QBE_NABVCThingObject@@@Z
+0x009E4470	no_time	not probed; screen: pass_hdr_new, diffclass class_move,access, header CJoystick.h (2 decls), carrier derives header class n
+0x00BE6090	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CLandscapeBackgroundPatch.h has no declaration of the PDB self ??1CLandscapeBackgroundPatch@@UAE@XZ
+0x006C26B0	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header - (0 decls), carrier derives header class n
+0x00418C3B	no_time	not probed; screen: pass_hdr_new, diffclass callconv, header CMainGameComponent.h (1 decls), carrier derives header class n
+0x0041D03C	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header NUISystem_CManager.h (1 decls), carrier derives header class n
+0x00820F80	no_time	not probed; screen: pass_hdr_new, diffclass ret,type_model, header CMap.h (1 decls), carrier derives header class n
+0x0082A270	ported	batches/P7: class move onto the nested CMiniMapDisplay::CMarkerInfo (engine/CMiniMapDisplay.h), full gates
+0x00A23B00	held	callee gate (R499-2 / NF549-1): the port respells the queue callee to ?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z -> 0x009FC410, whose self is the stand-in ?Cons_val@OuterAlloc@@QAEXPAUAPair@@N@Z; route F551-3 (respell 0x009FC410 onto engine/CResourceBank.h first, then one unit)
+0x00829D90	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header CMiniMapDisplay.h (3 decls), carrier derives header class n
+0x006543AF	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header - (0 decls), carrier derives header class n
+0x00A77E80	no_time	not probed; screen: pass_hdr_new, diffclass const,ret,type_model, header CNavQuadTree.h (2 decls), carrier derives header class n
+0x00A15470	no_time	not probed; screen: pass_nodecl, diffclass nparams, header - (0 decls), carrier derives header class n
+0x00A15670	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header - (0 decls), carrier derives header class n
+0x00A15420	ported	batches/P3: type-model port onto the engine header (NF531-2), full gates
+0x0065F056	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_noheader; (no engine header for CNearestBuildingWithProperty) has no declaration of the PDB self ??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+0x0042DBFA	no_time	not probed; screen: pass_hdr_new, diffclass access,type_model, header CNewFrontendGameComponent.h (1 decls), carrier derives header class n
+0x00ADF760	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CParticleSimulation.h has no declaration of the PDB self ?ApplyForces@CParticleSimulation@@AAEXABVCParticleContext@@@Z
+0x00487180	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CPlayer.h has no declaration of the PDB self ?GetFreeCamera@CPlayer@@QBE?AVCCamera@@M@Z
+0x00487C20	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CPlayer.h has no declaration of the PDB self ?LoadPlayerCharacterFromGameState@CPlayer@@AAE_NABVCPlayerSave@NPlayerManager@@@Z
+0x00487FB0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CPlayer.h has no declaration of the PDB self ?InitPlayerGui@CPlayer@@AAEXXZ
+0x004884D0	ported	batches/P1: class move onto engine/CPlayer.h (header free-camera flag members), full gates, +1 agree_pdb
+0x004887C0	ported	batches/P1 (unit 004887c0 with 00488a80 / 00488ab0): class move onto engine/CPlayer.h, full gates, +1 agree_pdb
+0x00488AB0	ported	batches/P1 (unit 004887c0): class move onto engine/CPlayer.h, InitialiseIfUninitialised body in place, full gates, +1 agree_pdb
+0x0048A1A0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CPlayer.h has no declaration of the PDB self ?InitPlayerHeroLogBook@CPlayer@@AAEXXZ
+0x006335E0	ported	batches/P1: class move onto engine/CPlayer.h (EPlayerMode from engine/EPlayerMode.h), full gates, +1 agree_pdb
+0x00636E50	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CPlayer.h has no declaration of the PDB self ?InitModes@CPlayer@@AAEXXZ
+0x00636E90	ported	batches/P1: class move onto engine/CPlayer.h (EPlayerMode from engine/EPlayerMode.h), full gates, +1 agree_pdb
+0x004387F0	no_time	not probed; screen: pass_hdr_new, diffclass access,const,type_model, header CPlayerGui.h (2 decls), carrier derives header class n
+0x006BC510	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header CRegion.h (2 decls), carrier derives header class n
+0x0066CB00	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CRegionMinimap.h has no declaration of the PDB self ?InitialiseTexture@CRegionMinimap@@QAEXXZ
+0x009FC450	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CResource.h has no declaration of the PDB self ?SetAsLRU@CResource@@QAEXXZ
+0x00A873C0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CSBAgents.h has no declaration of the PDB self ??0CSBAgents@@QAE@ABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@PBVCSteeringAgent@@@Z
+0x0048DBA6	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CSubtitleRenderer.h has no declaration of the PDB self ?SetVWindowsForDeprecatedDrawInterface@CSubtitleRenderer@@QAEXABVC2DBoxF@@0@Z
+0x007AA9E0	no_time	not probed; screen: pass_hdr_new, diffclass access,type_model, header CTCAssassinRush.h (1 decls), carrier derives header class n
+0x00783380	no_time	not probed; screen: pass_hdr_new, diffclass access,ptr2ref,type_model, header CTCBoastingCrowdControl.h (1 decls), carrier derives header class n
+0x00813C50	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCBoastingPodium.h has no declaration of the PDB self ?OnHeroBoast@CTCBoastingPodium@@QAEXJAAVCThingCreatureBase@@@Z
+0x0079C660	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCBulletTime.h has no declaration of the PDB self ?CancelForCutscene@CTCBulletTime@@QAEXXZ
+0x0079D020	no_time	not probed; screen: pass_hdr_new, diffclass class_move, header CTCBulletTime.h (2 decls), carrier derives header class n
+0x0074A260	no_time	not probed; screen: pass_hdr_new, diffclass access,type_model,ptr2ref, header CTCCreatureGenerator.h (2 decls), carrier derives header class n
+0x00812F20	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header CTCCreatureGroup.h (2 decls), carrier derives header class n
+0x007509D0	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header CTCDiscovery.h (1 decls), carrier derives header class n
+0x006D4DB0	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header CTCFollowed.h (1 decls), carrier derives header class n
+0x006D8AD0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCHeroExperience.h has no declaration of the PDB self ?UpdateAbilitiesForAllStats@CTCHeroExperience@@AAEX_N@Z
+0x00789E60	no_time	not probed: FABLE_RETAIL_FIRE_RANGED_WEAPON pulls engine/CTCBase.h / CMainGameComponent.h, which collide with the row-local CThing / CPlayer / CTCWeapon / CVectorMap models; the port is a multi-class type_model job (and the self is private const, ABE)
+0x007CA9E0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCHeroReceiveItems.h has no declaration of the PDB self ?GiveItems@CTCHeroReceiveItems@@QAEXABV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAVCThing@@_N@Z
+0x0057BB8D	no_time	not probed; screen: pass_hdr_new, diffclass access,type_model, header CTCHeroStats.h (2 decls), carrier derives header class n
+0x0056E5DE	no_time	not probed; screen: pass_nodecl, diffclass callconv,ret, header - (0 decls), carrier derives header class n
+0x00702560	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCQuestCard.h has no declaration of the PDB self ?SetRegionName@CTCQuestCard@@QAEXABVCCharString@@@Z
+0x00712C20	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCScriptedControl.h has no declaration of the PDB self ?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScriptedThing@@W4EScriptAIPriority@@@Z
+0x00760870	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header CTCShapeManager.h (1 decls), carrier derives header class n
+0x00798D90	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header CTCShopKeeper.h (1 decls), carrier derives header class n
+0x008ABBF0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCStockItem.h has no declaration of the PDB self ?SetPrice@CTCStockItem@@QAEXJ@Z
+0x008EFA00	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header CTCTavernGameCoinBase.h (1 decls), carrier derives header class n
+0x0070A3E0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_noheader; (no engine header for CTCTextureDecal) has no declaration of the PDB self ?ChangeDecal@CTCTextureDecal@@QAEXJAAVCCompositeBlendDesc@@@Z
+0x00659C7E	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCVillage.h has no declaration of the PDB self ?AddCrateTasksFromAndTo@CTCVillage@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@0@Z
+0x0065AC0E	no_time	not probed; screen: pass_hdr_new, diffclass access,type_model, header CTCVillage.h (2 decls), carrier derives header class n
+0x005DA540	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCWeapon.h has no declaration of the PDB self ?GetUnsheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ
+0x005DA5A0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CTCWeapon.h has no declaration of the PDB self ?GetSheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ
+0x005DAD10	no_time	not probed; screen: pass_hdr_new, diffclass class_move, header CTCWeapon.h (2 decls), carrier derives header class n
+0x00661EF0	ported	batches/P4: type-model port onto the engine header (NF531-2), full gates
+0x0051EBD0	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CThingManager.h has no declaration of the PDB self ?RenderUpdateThings@CThingManager@@QAEXPBVCInterpolationInfo@@@Z
+0x00E54310	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CV_BookCollectingScript.h has no declaration of the PDB self ??0CV_BookCollectingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+0x0049E200	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CWorld.h has no declaration of the PDB self ?GetChecksum@CWorld@@QBEKXZ
+0x004FB330	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; engine/CWorldMap.h has no declaration of the PDB self ?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z
+0x00B80790	header_lane	F545-5 (NF545 screen/nodecl_followups.tsv): pass_nodecl; (no engine header for SimulationManagerNative) has no declaration of the PDB self ?WorldFrameUpdate@CEngineSimulationManager@@UAEX_N@Z
+0x00896D20	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x0089B110	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x0089F9E0	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,ret, header - (0 decls), carrier derives header class n
+0x008A7F60	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x009FCEF0	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x0094F730	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,access,virtual, header - (0 decls), carrier derives header class n
+0x00681500	ported	batches/P4: type-model port onto the engine header (NF531-2), full gates
+0x00BE63F0	no_time	not probed; screen: pass_nodecl, diffclass class_move,virtual, header - (0 decls), carrier derives header class n
+0x00881820	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header NScreenEffect_CScreenEffectPriorityStack.h (5 decls), carrier derives header class n
+0x009046A0	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x00904780	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x00B2B820	no_time	not probed; screen: pass_nodecl, diffclass class_move,virtual, header - (0 decls), carrier derives header class n
+0x006AF790	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header CTCPhysicsBase.h (6 decls), carrier derives header class y
+0x004C74B0	no_time	not probed; screen: pass_hdr_new, diffclass virtual,const,type_model, header CThing.h (2 decls), carrier derives header class n
+0x004FF490	no_time	not probed; screen: pass_hdr_new, diffclass class_move,virtual,const,ret, header - (0 decls), carrier derives header class n
+0x008C5FD0	no_time	not probed; screen: pass_hdr_new, diffclass class_move,virtual, header - (0 decls), carrier derives header class n
+0x00A66450	no_time	not probed; screen: pass_hdr_new, diffclass class_move,virtual, header - (0 decls), carrier derives header class n
+0x00954E30	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x00B4D2C0	no_time	not probed; screen: pass_nodecl, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x009547D0	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x00954B50	no_time	not probed; screen: pass_nodecl, diffclass class_move_Methods,virtual, header - (0 decls), carrier derives header class n
+0x008D92C0	held	NF543 item1_2_dispositions: the row models EConversationAttitude as `typedef long`: the real enum respells its GetAnimGroupName / GetAttitude callees too (callee table lines)
+0x009BAA10	held	NF543 item1_2_dispositions: other rows define the OLD spelling (inline comparator copies in three std sort rows; 0x009BAE10's inline Init): a respell leaves those emitters; their respell first
+0x008168B0	held	NF543 item1_2_dispositions: `long flags` -> float radius propagates into the IntersectFiniteLine call and the row-local volume model (more than a rename)
+0x006E3B60	ported	batches/P5: type-model port onto the engine header (NF531-2), full gates
+0x005DA680	held	the HEAD carrier declares IncrementNumThingsKilled __declspec(dllexport), so the object's .drectve carries an /EXPORT line for the stand-in spelling; any respell changes .drectve (NF531-1 / NF303 Q2: T3 work); also the CThing flag view (+0x6C bit 3, +0x91 bit 0) has no header members (F551-5)
+0x004C9030	held	NF543 item1_2_dispositions: the old spelling is also bound by 0x005296B0 / 0x008385B0 (and 0x00838530 binds a third spelling): not a self-only close
+0x007F9E70	held	NF543 item1_2_dispositions: other rows define the OLD spelling (inline comparator copies in three std sort rows; 0x009BAE10's inline Init): a respell leaves those emitters; their respell first
+0x00697AC0	held	NF543 item1_2_dispositions: NCameraModes::EMode has only MS forward declarations in the engine headers (R489-3)
+0x00895ED0	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+0x0089C560	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model,int2enum, header - (0 decls), carrier derives header class n
+0x0089CD70	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+0x0089F910	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,ret,type_model, header - (0 decls), carrier derives header class n
+0x008A03F0	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+0x008A08A0	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+0x008A0A20	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+0x008A0B10	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+0x008A9020	no_time	not probed; screen: pass_hdr_new, diffclass class_move_Methods,virtual,type_model, header - (0 decls), carrier derives header class n
+0x00BF73A0	held	NF543 item1_2_dispositions: `virtual` destructor on a row-local model (R520-2); 0x00BF73A0's old spelling also bound by 0x00BF8D10
+0x0073D860	held	NF543 item1_2_dispositions: `virtual` destructor on a row-local model (R520-2); 0x00BF73A0's old spelling also bound by 0x00BF8D10
+0x00A87580	no_time	not probed; screen: pass_nodecl, diffclass class_move,virtual,type_model, header - (0 decls), carrier derives header class n
+0x007C8660	no_time	not probed; screen: pass_nodecl, diffclass int2enum, header - (0 decls), carrier derives header class n
+0x00B819E0	no_time	not probed; screen: pass_nodecl, diffclass class_move,virtual,type_model, header - (0 decls), carrier derives header class n
+0x00687D50	held	folded address (NF520): 0x00687D50 binds five spellings, among them two other classes' PDB-shaped ?IsButtonHeld@CInputProcessTargetLockCycleTargets / CInputProcessZTarget@@QAE_NJJ@Z (0x00688A20 / 0x00688C40) and _JR_Helper@8 (0x006A40B0); a self respell does not close it, and the other names are left as NF520 says (listed in NOTES)
+0x00A646E0	no_time	not probed; screen: pass_nodecl, diffclass access,type_model, header - (0 decls), carrier derives header class n
+0x00D68F00	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header - (0 decls), carrier derives header class n
+0x00D80C30	no_time	not probed; screen: pass_nodecl, diffclass type_model, header - (0 decls), carrier derives header class n
+0x0047034B	no_time	not probed; screen: pass_hdr_new, diffclass const,type_model, header CSoundMap.h (1 decls), carrier derives header class n
+0x009B9570	no_time	not probed; screen: pass_hdr_new, diffclass access,callconv,const,nparams, header CStringParser.h (12 decls), carrier derives header class n
+0x0073ACC0	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header CTCCreatureModeManager.h (4 decls), carrier derives header class n
+0x0059B79A	no_time	not probed; screen: pass_hdr_new, diffclass access,ret,type_model, header CTCInventoryTrade.h (2 decls), carrier derives header class n
+0x00637B10	no_time	not probed; screen: pass_hdr_new, diffclass class_move,access,ptr2ref, header CThingMapManager.h (3 decls), carrier derives header class n
+0x00637E70	no_time	not probed; screen: pass_hdr_new, diffclass class_move,access,const,ptr2ref, header CThingMapManager.h (3 decls), carrier derives header class n
+0x00E62830	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header - (0 decls), carrier derives header class n
+0x00A39D80	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header - (0 decls), carrier derives header class n
+0x009A6610	no_time	not probed; screen: pass_hdr_new, diffclass ret,type_model, header CSystemManager.h (1 decls), carrier derives header class n
+0x0069AC90	no_time	not probed; screen: manual_hdr_other, diffclass param_const, header CGameCameraManager.h (3 decls), carrier derives header class n
+0x00890040	no_time	not probed; screen: manual_textblind, diffclass none, header CGameScriptInterface.h (2 decls), carrier derives header class n
+0x00891AC0	no_time	not probed; screen: manual_textblind, diffclass none, header CGameScriptInterface.h (2 decls), carrier derives header class n
+0x00891BB0	no_time	not probed; screen: manual_textblind, diffclass none, header CGameScriptInterface.h (2 decls), carrier derives header class n
+0x00789238	no_time	not probed; screen: manual_textblind, diffclass none, header - (0 decls), carrier derives header class n
+0x0087FF60	no_time	not probed; screen: manual_textblind, diffclass none, header - (0 decls), carrier derives header class n
+0x00A86EA0	no_time	not probed; screen: manual_hdr_other, diffclass const,type_model,builtin, header CIPhysicsFacesSegmentBase.h (1 decls), carrier derives header class n
+0x0082A390	no_time	not probed: the port needs the STLport list<const CMarkerInfo*> push_back node-allocation shape the row models by hand (malloc node, placement copy) on engine/CMiniMapDisplay.h
+0x0082BA00	no_time	not probed; screen: manual_hdr_other, diffclass ptr2ref, header CMiniMapDisplay.h (3 decls), carrier derives header class n
+0x00647457	no_time	not probed; screen: manual_textblind, diffclass none, header NPlayerGui_CMultiStatBar.h (1 decls), carrier derives header class n
+0x00A772D0	no_time	not probed; screen: manual_hdr_other, diffclass type_model, header - (0 decls), carrier derives header class n
+0x00B215A0	no_time	not probed; screen: manual_hdr_other, diffclass virtual,type_model, header CPSCSplineBase.h (2 decls), carrier derives header class n
+0x00AE1260	no_time	not probed; screen: manual_undemangled, diffclass , header - (0 decls), carrier derives header class n
+0x00AF4530	no_time	not probed; screen: manual_textblind, diffclass none, header CParticleSystem.h (1 decls), carrier derives header class n
+0x009BA9D0	no_time	not probed; screen: manual_hdr_other, diffclass ptr2ref,type_model,param_const, header CPersistContext.h (4 decls), carrier derives header class n
+0x009BADD0	no_time	not probed; screen: manual_hdr_other, diffclass ptr2ref,type_model,param_const, header - (0 decls), carrier derives header class n
+0x00A12CC0	no_time	not probed; screen: manual_hdr_other, diffclass param_const, header - (0 decls), carrier derives header class n
+0x00D80BA0	no_time	not probed; screen: manual_hdr_other, diffclass type_model, header CQ_HeroSoulsArenaScript.h (11 decls), carrier derives header class n
+0x00DC2170	ported	batches/P5: type-model port onto the engine header (NF531-2), full gates
+0x004B1960	no_time	not probed; screen: manual_hdr_other, diffclass type_model, header CQuestManager.h (2 decls), carrier derives header class n
+0x004B19F0	no_time	not probed; screen: manual_hdr_other, diffclass type_model, header CQuestManager.h (2 decls), carrier derives header class n
+0x004B2510	no_time	not probed; screen: manual_hdr_other, diffclass access,type_model, header CQuestManager.h (2 decls), carrier derives header class n
+0x00CD2757	no_time	not probed; screen: pass_hdr_new, diffclass type_model, header - (0 decls), carrier derives header class n
+0x009B9530	held	model disagreement: the PDB self ?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z takes the callback type twice (back-reference `1`), while the row copies a CCharString from its third argument into +0x0C; the row needs re-RE of that member and parameter before a header port (F551-4)
+0x004BD420	no_time	not probed; screen: manual_hdr_other, diffclass const,type_model, header NGraphicAppearance_CTCGraphicAppearance.h (1 decls), carrier derives header class n
+0x00706800	no_time	not probed; screen: manual_hdr_other, diffclass type_model,int2enum, header CTCHeroAttachableAppearanceModifiers.h (3 decls), carrier derives header class n
+0x0077DBC0	no_time	not probed; screen: manual_hdr_other, diffclass type_model, header CTCHeroCentre.h (4 decls), carrier derives header class n
+0x0071DE20	no_time	not probed; screen: hold_header_old, diffclass type_model, header CTCHeroMorph.h (2 decls), carrier derives header class n
+0x0057AE53	no_time	not probed; screen: manual_hdr_other, diffclass type_model,int2enum, header CTCHeroStats.h (2 decls), carrier derives header class n
+0x00584EDC	no_time	not probed; screen: manual_textblind, diffclass none, header CTCInventory.h (4 decls), carrier derives header class n
+0x005FAE90	no_time	not probed; screen: manual_hdr_other, diffclass access,const,type_model, header CTCInventoryMap.h (1 decls), carrier derives header class n
+0x005CD6B7	no_time	not probed; screen: manual_hdr_other, diffclass type_model, header CTCInventoryStats.h (1 decls), carrier derives header class n
+0x006AFF00	no_time	not probed; screen: manual_hdr_other, diffclass class_move_Methods, header CTCPhysicsBase.h (3 decls), carrier derives header class y
+0x00724240	no_time	not probed; screen: manual_hdr_other, diffclass class_move_Methods,access,type_model, header CTCPhysicsStandard.h (2 decls), carrier derives header class y
+0x006AEE40	no_time	not probed; screen: manual_hdr_other, diffclass type_model, header CTCRegionFollower.h (2 decls), carrier derives header class n
+0x0057FC71	ported	batches/P2: class move onto engine/CTattooDef.h (landed sibling 0x0057FC46 preamble), full gates
+0x0057FC9C	ported	batches/P2: class move onto engine/CTattooDef.h (landed sibling 0x0057FC46 preamble), full gates
+0x00A6AAA0	no_time	not probed; screen: manual_hdr_other, diffclass type_model, header CTextureManager.h (2 decls), carrier derives header class n
+0x007F9F00	no_time	not probed; screen: manual_hdr_other, diffclass const,param_const, header - (0 decls), carrier derives header class n
+0x00851700	no_time	not probed; screen: manual_textblind, diffclass none, header - (0 decls), carrier derives header class n
+0x0063E3C0	no_time	not probed; screen: manual_hdr_other, diffclass type_model, header CWorldMap.h (2 decls), carrier derives header class n
+0x0063E950	no_time	not probed; screen: manual_textblind, diffclass none, header CWorldMap.h (2 decls), carrier derives header class n
+0x0083F9B0	no_time	not probed; screen: manual_undemangled, diffclass , header LHHttp2.h (2 decls), carrier derives header class n
+0x00734050	no_time	F549-5: not probed. The component the body writes (+0x50, TCI_COMBAT) is a CTCCombat read through a row-local CTCBase with a +0x50 pad, and engine/CTCCombat.h derives the header CTCBase (the row defines its own CTCBase before the include); the port is a CTCCombat member retype plus the CThing& parameter (R489-3)
+0x00445BD0	ported	batches/P6 (item 2, F549-5): class move onto engine/CGamePlayerInterface.h (_GAMEACTIONQUERIES), full gates
+0x00488A80	ported	batches/P1 (item 2, F549-5; unit 004887c0): class move onto engine/CPlayer.h, header InitialPlayerModeSet member, full gates, +1 agree_pdb

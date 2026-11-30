@@ -1,0 +1,3 @@
+00a15420 CNavigatorQueueManager::IsNavigatorAllowedToCalculateRoute MATCH
+OK   00a15420 self   agree_pdb        ?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QBE_NABVCNavigatorBase@@@Z
+NAME_GATE PASS

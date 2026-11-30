@@ -1,0 +1,7 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+004887c0	CPlayer	Number	40	CPlayer	Number	40	SAME_OFFSET
+00488a80	CPlayer	InitialPlayerModeSet	534	CPlayer	InitialPlayerModeSet	534	SAME_OFFSET
+00488ab0	CPlayer	InitialPlayerModeSet	534	CPlayer	InitialPlayerModeSet	534	SAME_OFFSET
+004884d0	CPlayer	UsingFreeCamera	544	CPlayer	UsingFreeCamera	544	SAME_OFFSET
+006335e0	CPlayer	ControllingFreeCamera	547	CPlayer	ControllingFreeCamera	547	SAME_OFFSET
+00636e90	CPlayer	PlayerInterface	12	CPlayer	PlayerInterface	12	SAME_OFFSET

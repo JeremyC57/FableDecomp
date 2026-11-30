@@ -1,0 +1,2 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00445bd0	CGamePlayerInterface	Controls	1960	CGamePlayerInterface	Controls	1960	SAME_OFFSET

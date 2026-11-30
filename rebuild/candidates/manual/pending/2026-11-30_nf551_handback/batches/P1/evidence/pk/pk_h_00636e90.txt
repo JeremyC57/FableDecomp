@@ -1,0 +1,8 @@
+# leaf ?InitModeViewHero@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0SCountBlock@@QAE@PAX@Z
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CMoveOnCylinder@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@W4ENullDef@@@Z
+EQ        EQ                 0056c880 b,o      pickany     78 leaf=n reach=n ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@?$CDefPointer@$$CBVCCameraModeDef@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ

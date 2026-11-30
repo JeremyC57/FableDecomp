@@ -1,0 +1,5 @@
+## set 0: 10 objects, duplicates 0 
+## set 1: 11 objects, duplicates 1 
+  DUP ?UseGetAttitudeType@?A0x8a4e59a0@@YA?AW4EOpinionAttitudeType@@ABVCOpinionReactionManager@@ABVCThing@@PBVCTCOpinionSource@@@Z plant_00681500.obj 00681500.obj;
+## added by set 1: 1
+  NEWDUP ?UseGetAttitudeType@?A0x8a4e59a0@@YA?AW4EOpinionAttitudeType@@ABVCOpinionReactionManager@@ABVCThing@@PBVCTCOpinionSource@@@Z plant_00681500.obj 00681500.obj;

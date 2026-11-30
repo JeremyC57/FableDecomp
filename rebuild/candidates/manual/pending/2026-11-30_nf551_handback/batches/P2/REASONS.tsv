@@ -1,0 +1,3 @@
+address	reason
+0057fc71	NF551 item 1 (CTattooDef class move, R522-7; full gates): GetTypeBalancedScariness off the CTattooDef_Methods carrier and the row-local CRetailVector / scaling-def models onto engine/CTattooDef.h (FABLE_RETAIL_CTATTOODEF + _MEMBERS + _TYPEBALANCED), the STLport std::vector and engine/CAppearanceModifierScalingDef.h, the landed sibling 0x0057FC46 preamble; /Os pragma after the includes (F519-3).
+0057fc9c	NF551 item 1 (CTattooDef class move): GetTypeBalancedGoodstrength, as 0x0057FC71 (same preamble as the landed sibling 0x0057FC46).

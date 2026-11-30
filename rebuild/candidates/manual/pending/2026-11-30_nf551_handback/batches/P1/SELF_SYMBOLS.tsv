@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given	current_line
+004887c0	?SetupInitialPlayerMode@CPlayer@@AAEXXZ	RELOCATION_MATCH	?SetupInitialPlayerMode@CPlayer@@AAEXXZ	-
+00488a80	?InitialiseIfUninitialised@CPlayer@@QAEXXZ	RELOCATION_MATCH	?InitialiseIfUninitialised@CPlayer@@QAEXXZ	00488a80 | ?InitialiseIfUninitialised@CPlayer_Methods@@QAEXXZ | RELOCATION_MATCH | InitialiseIfUninitialised
+00488ab0	?Update@CPlayer@@QAEXXZ	RELOCATION_MATCH	?Update@CPlayer@@QAEXXZ	00488ab0 | ?Update@CPlayer_Methods@@QAEXXZ | RELOCATION_MATCH | Update
+004884d0	?UpdateFreeCamera@CPlayer@@QAEXXZ	RELOCATION_MATCH	?UpdateFreeCamera@CPlayer@@QAEXXZ	-
+006335e0	?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	MATCH	?InitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	006335e0 | ?InitModeControlFreeCamera@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z | MATCH | InitModeControlFreeCamera
+00636e90	?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	00636e90 | ?InitModeViewHero@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z | RELOCATION_MATCH | InitModeViewHero

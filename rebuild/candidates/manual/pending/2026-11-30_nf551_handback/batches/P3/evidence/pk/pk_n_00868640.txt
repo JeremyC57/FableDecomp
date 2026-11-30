@@ -1,0 +1,5 @@
+# leaf ?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@?$CDefPointer@$$CBVCMaterialDef@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??1?$CDefPointer@$$CBVCMaterialDef@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ??4?$CDefPointer@$$CBVCMaterialDef@@@@QAEAAV0@ABV0@@Z

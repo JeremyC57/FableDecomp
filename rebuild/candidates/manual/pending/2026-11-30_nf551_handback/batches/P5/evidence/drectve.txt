@@ -1,0 +1,2 @@
+006e3b60 drectve EQUAL
+00dc2170 drectve EQUAL

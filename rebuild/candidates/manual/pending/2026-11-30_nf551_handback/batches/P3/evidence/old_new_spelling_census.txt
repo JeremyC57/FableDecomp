@@ -1,0 +1,14 @@
+== 00667450.obj
+         U ?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z
+== 00734c60.obj
+         U ?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
+== 00839940.obj
+         U ?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
+== 00a1d290.obj
+         U ?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QBE_NABVCNavigatorBase@@@Z
+== 008685a0.obj
+00000000 T ?IsPlayGetHitResponse@CHitParameters@@QBE_NPBVCThing@@@Z
+== 00868640.obj
+00000000 T ?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z
+== 00a15420.obj
+00000000 T ?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QBE_NABVCNavigatorBase@@@Z

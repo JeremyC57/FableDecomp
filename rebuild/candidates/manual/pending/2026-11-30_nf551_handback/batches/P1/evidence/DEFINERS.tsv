@@ -1,0 +1,7 @@
+address	verdict	detail
+004887c0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00488a80	PASS	HEAD [] new [] expected []; planted control FLAGS
+00488ab0	PASS	HEAD [] new [] expected []; planted control FLAGS
+004884d0	PASS	HEAD [] new [] expected []; planted control FLAGS
+006335e0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00636e90	PASS	HEAD ['??_7CMoveOnCylinder@NCameraModes@@6B@', '??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z'] new ['??_7CMoveOnCylinder@NCameraModes@@6B@', '??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z'] expected ['??_7CMoveOnCylinder@NCameraModes@@6B@', '??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z']; planted control FLAGS

@@ -1,0 +1,6 @@
+00868640 CHitParameters::SetPHitMaterialDef MATCH
+FAIL 00868640 self   split_fixable    ?SetPHitMaterialDef@CHitParameters@@QAEXUCIVCountedPointer@@@Z   [landed: ?SetPHitMaterialDef@CHitParameters@@QAEXV?$CDefPointer@$$CBVCMaterialDef@@@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointeeBase: #include "engine/CIVCountedPointeeBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CHitParameters: #include "engine/CHitParameters.h"
+NAME_GATE FAIL (4)

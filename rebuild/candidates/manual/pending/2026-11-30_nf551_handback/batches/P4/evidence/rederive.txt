@@ -1,0 +1,4 @@
+00681500 REPRODUCES ?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z 00701010
+00681500 pairs 2
+00661ef0 pairs 0
+00e38290 pairs 2

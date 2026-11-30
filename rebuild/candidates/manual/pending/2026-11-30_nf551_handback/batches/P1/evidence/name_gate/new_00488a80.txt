@@ -1,0 +1,8 @@
+00488a80 CPlayer::InitialiseIfUninitialised RELOCATION_MATCH
+DEBT 004349e0 +14    split_unknown    ?IsLoading@CLoaderCalls@@QAE_NXZ   [landed: ?Get@T@@QAEDXZ]
+OK   004887c0 +27    split_fixable    ?SetupInitialPlayerMode@CPlayer@@AAEXXZ   [landed: ?SetupInitialPlayerMode@CPlayer_Methods@@QAEXXZ]
+OK   00488a80 self   agree_pdb        ?InitialiseIfUninitialised@CPlayer@@QAEXXZ
+FAIL RELOC_NAME: ?IsLoading@CLoaderCalls@@QAE_NXZ -> 004349e0 labelled '_global::GetMember_byte0xec_004349e0'
+FAIL LOCAL_CLASS CLoaderCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMainGameComponentCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

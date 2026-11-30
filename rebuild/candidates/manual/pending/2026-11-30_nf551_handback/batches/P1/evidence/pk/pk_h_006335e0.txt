@@ -1,0 +1,2 @@
+# leaf ?InitModeControlFreeCamera@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?ControllingFreeCameraRetail@CPlayer_Methods@@QAEAA_NXZ

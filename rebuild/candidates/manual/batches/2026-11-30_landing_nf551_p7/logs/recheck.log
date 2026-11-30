@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0082a270   WARN SHARED_HEADER_AVAILABLE CPlayerGuiDef (engine/CPlayerGuiDef.h)
+0082a270   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0082a270   RELOCATION_MATCH PASS   IsPulsingOnMap
+
+WINS: 1
+  0082a270 RELOCATION_MATCH CMarkerInfo::?IsPulsingOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ

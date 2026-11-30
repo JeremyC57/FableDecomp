@@ -1,0 +1,3 @@
+# leaf ?IsEventGameAction@CGamePlayerInterface@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        static       6 leaf=n reach=n ?GetControls@@YAABVCControlsMap@@PBVCGamePlayerInterface@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CCountedPointer@$$CBVCInputTypeBase@@@@QBEPBVCInputTypeBase@@XZ

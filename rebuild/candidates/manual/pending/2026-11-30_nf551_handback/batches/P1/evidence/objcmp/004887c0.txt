@@ -1,0 +1,4 @@
+graded False ?SetupInitialPlayerMode@CPlayer_Methods@@QAEXXZ -> ?SetupInitialPlayerMode@CPlayer@@AAEXXZ
+leaf_raw_equal True leaf_masked_equal True 251 251
+DEF ?SetupInitialPlayerMode@CPlayer@@AAEXXZ - -> strong/code
+DEF ?SetupInitialPlayerMode@CPlayer_Methods@@QAEXXZ strong/code -> -

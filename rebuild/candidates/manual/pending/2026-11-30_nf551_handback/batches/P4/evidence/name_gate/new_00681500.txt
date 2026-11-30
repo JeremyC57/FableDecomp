@@ -1,0 +1,5 @@
+00681500 COpinionReactionManager::GetAttitudeType RELOCATION_MATCH
+OK   00681500 self   agree_pdb        ?GetAttitudeType@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@PBVCTCOpinionSource@@@Z
+OK   00701010 +18    agree_pdb        ?GetAttitudeOrReactionType@COpinionReactionManager@@ABE?AW4EOpinionReactionType@@ABVCThing@@_NPB_NPBVCTCOpinionSource@@@Z
+OK   00701840 +25    agree_pdb        ?GetThingAttitudeToPlayer@COpinionReactionManager@@QBE?AW4EOpinionAttitudeType@@ABVCThing@@@Z
+NAME_GATE PASS

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?SetupInitialPlayerMode@CPlayer_Methods@@QAEXXZ	004887c0	00488a80	the unit respells the callee to its PDB self ?SetupInitialPlayerMode@CPlayer@@AAEXXZ (already tabled under witness 004888c0); rederive GONE; old-spelling census: no other landed object emits it (00488ab0, the other HEAD emitter, is in the unit)

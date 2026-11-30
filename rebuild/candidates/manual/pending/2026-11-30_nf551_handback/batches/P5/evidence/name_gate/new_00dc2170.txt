@@ -1,0 +1,3 @@
+00dc2170 NScript::CQ_OakValeBanditRaidScript::CanThingSeeAnythingInVector MATCH
+OK   00dc2170 self   agree_pdb        ?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJAAVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
+NAME_GATE PASS

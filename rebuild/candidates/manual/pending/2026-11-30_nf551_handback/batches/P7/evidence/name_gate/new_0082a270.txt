@@ -1,0 +1,7 @@
+0082a270 CMarkerInfo::IsPulsingOnMap RELOCATION_MATCH
+OK   00438570 +4     split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   0082a270 self   agree_pdb        ?IsPulsingOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGuiDef: #include "engine/CPlayerGuiDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL LOCAL_CLASS CMiniMapMarkerGraphics: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

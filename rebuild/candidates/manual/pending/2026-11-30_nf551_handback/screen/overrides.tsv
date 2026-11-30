@@ -1,0 +1,26 @@
+004887c0	ported	batches/P1 (unit 004887c0 with 00488a80 / 00488ab0): class move onto engine/CPlayer.h, full gates, +1 agree_pdb
+00488a80	ported	batches/P1 (item 2, F549-5; unit 004887c0): class move onto engine/CPlayer.h, header InitialPlayerModeSet member, full gates, +1 agree_pdb
+00488ab0	ported	batches/P1 (unit 004887c0): class move onto engine/CPlayer.h, InitialiseIfUninitialised body in place, full gates, +1 agree_pdb
+004884d0	ported	batches/P1: class move onto engine/CPlayer.h (header free-camera flag members), full gates, +1 agree_pdb
+006335e0	ported	batches/P1: class move onto engine/CPlayer.h (EPlayerMode from engine/EPlayerMode.h), full gates, +1 agree_pdb
+00636e90	ported	batches/P1: class move onto engine/CPlayer.h (EPlayerMode from engine/EPlayerMode.h), full gates, +1 agree_pdb
+0057fc71	ported	batches/P2: class move onto engine/CTattooDef.h (landed sibling 0x0057FC46 preamble), full gates
+0057fc9c	ported	batches/P2: class move onto engine/CTattooDef.h (landed sibling 0x0057FC46 preamble), full gates
+008685a0	ported	batches/P3: type-model port onto the engine header (NF531-2), full gates
+00868640	ported	batches/P3: type-model port onto the engine header (NF531-2), full gates
+00a15420	ported	batches/P3: type-model port onto the engine header (NF531-2), full gates
+00681500	ported	batches/P4: type-model port onto the engine header (NF531-2), full gates
+00661ef0	ported	batches/P4: type-model port onto the engine header (NF531-2), full gates
+00e38290	ported	batches/P4: type-model port onto the engine header (NF531-2), full gates
+006e3b60	ported	batches/P5: type-model port onto the engine header (NF531-2), full gates
+00dc2170	ported	batches/P5: type-model port onto the engine header (NF531-2), full gates
+00687d50	held	folded address (NF520): 0x00687D50 binds five spellings, among them two other classes' PDB-shaped ?IsButtonHeld@CInputProcessTargetLockCycleTargets / CInputProcessZTarget@@QAE_NJJ@Z (0x00688A20 / 0x00688C40) and _JR_Helper@8 (0x006A40B0); a self respell does not close it, and the other names are left as NF520 says (listed in NOTES)
+00a0d4f0	header_lane	engine/CLinkedList.h declares CLinkedList<CAInputProcess>::InsertAtTail out of line only and CLinkedListPosition is undefined; retail 0x00A0D4F0 is InsertAtTail expanded inline on InputProcessList / InputProcessListPos, so the port needs a header body (F551-2)
+00a23b00	held	callee gate (R499-2 / NF549-1): the port respells the queue callee to ?ProcessLoadingQueue@CResourceBank@@QAEX_NN@Z -> 0x009FC410, whose self is the stand-in ?Cons_val@OuterAlloc@@QAEXPAUAPair@@N@Z; route F551-3 (respell 0x009FC410 onto engine/CResourceBank.h first, then one unit)
+009b9530	held	model disagreement: the PDB self ?Init@CStringParser@@QAEXPBDP6IXABVCCharString@@@Z1J@Z takes the callback type twice (back-reference `1`), while the row copies a CCharString from its third argument into +0x0C; the row needs re-RE of that member and parameter before a header port (F551-4)
+005da680	held	the HEAD carrier declares IncrementNumThingsKilled __declspec(dllexport), so the object's .drectve carries an /EXPORT line for the stand-in spelling; any respell changes .drectve (NF531-1 / NF303 Q2: T3 work); also the CThing flag view (+0x6C bit 3, +0x91 bit 0) has no header members (F551-5)
+00734050	no_time	F549-5: not probed. The component the body writes (+0x50, TCI_COMBAT) is a CTCCombat read through a row-local CTCBase with a +0x50 pad, and engine/CTCCombat.h derives the header CTCBase (the row defines its own CTCBase before the include); the port is a CTCCombat member retype plus the CThing& parameter (R489-3)
+00789e60	no_time	not probed: FABLE_RETAIL_FIRE_RANGED_WEAPON pulls engine/CTCBase.h / CMainGameComponent.h, which collide with the row-local CThing / CPlayer / CTCWeapon / CVectorMap models; the port is a multi-class type_model job (and the self is private const, ABE)
+0082a390	no_time	not probed: the port needs the STLport list<const CMarkerInfo*> push_back node-allocation shape the row models by hand (malloc node, placement copy) on engine/CMiniMapDisplay.h
+00445bd0	ported	batches/P6 (item 2, F549-5): class move onto engine/CGamePlayerInterface.h (_GAMEACTIONQUERIES), full gates
+0082a270	ported	batches/P7: class move onto the nested CMiniMapDisplay::CMarkerInfo (engine/CMiniMapDisplay.h), full gates
