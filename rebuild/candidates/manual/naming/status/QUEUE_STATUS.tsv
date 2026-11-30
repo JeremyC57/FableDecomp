@@ -1702,7 +1702,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1919	c613	004197b0	?IsEditorActive@CMainGameComponent@@UBE_NXZ	closed	
 1920	c613	0049d810	?GetWorldSeed@CWorld@@QBEPAKXZ	partial	?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ || GetWorldSeed
 1921	c613	00a14440	?AccurateNormalise@C3DVector@@QAEAAV1@XZ	closed	
-1922	c613	006b0210	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	partial	ApplyAcceleration
+1922	c613	006b0210	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	closed	
 1923	c613	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	partial	?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ || ?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ
 1930	c612	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	partial	?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ || ?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ
 1931	c612	00a55a30	?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ	closed	
@@ -5134,7 +5134,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7057	land1011v	00686d20	?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ	closed	
 7058	land1011v	006a4d00	?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	closed	
 7059	land1011v	006a7380	??RCThingFilter_IsInFOV@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z	partial	??RCThingFilter_IsInFOV@N00809d60@@QBE_NABUCTargetPoint@NPlayerTargeting@1@@Z
-7060	land1011v	006b0130	?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z	partial	?SetAsMoving@CTCPhysicsBase_Methods@@QAEX_N@Z
+7060	land1011v	006b0130	?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z	closed	
 7061	land1011v	006b67a0	??$__destroy_aux@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@YIXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@0ABU__false_type@0@@Z	partial	??$DestroyRange@UInner500@N0088a860@@@N0088a860@@YIXPAUInner500@0@0ABU__false_type@0@@Z || ??$__destroy_aux@PAUCBlendedEnvironmentTheme@@@std@@YIXPAUCBlendedEnvironmentTheme@@0ABU__false_type@@@Z || ?DestroyRange@@YIXPAUElement_0088a070@@0ABUTag_0088a070@@@Z || ?FixUpMarkers_006b67a0@@YIXPAX0PAI@Z || ?__destroy_aux@std@@YIXPAUSThemeBlock@@0ABU__false_type@1@@Z
 7062	land1011v	006cade0	??4?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEAAV01@ABV01@@Z	partial	??4?$CRetailVector@UCCompositeBlendDesc@N00bee420@@@N00bee420@@QAEAAU01@ABU01@@Z || ??4?$CRetailVector@VCCompositeBlendDesc@@@@QAEAAU0@ABU0@@Z || ??4?$vector@UCCompositeBlendDesc@FableAssign_006cade0@@@FableAssign_006cade0@@QAEAAU01@ABU01@@Z || ??4CSurfaceList@@QAEAAU0@ABU0@@Z
 7063	land1011v	006cb6e0	?GetNearbyWanderPosition@CTCCreatureNavigation@@QBE_NABVC3DVector@@MAAV2@_N@Z	closed	
@@ -10584,7 +10584,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13423	land1123nf313	0097e330	?SetPushableByHero@CAIStateGroupBase@@IAEX_N@Z	closed	
 13424	land1123nf312	006af640	?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z	closed	
 13425	land1123nf312	00497890	?GFROR13@@YIJK@Z	partial	?GFROR13@@YIKK@Z || GFROR13
-13427	land1123nf316	006b0210	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	partial	ApplyAcceleration
+13427	land1123nf316	006b0210	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	closed	
 13428	land1123nf314	0070b460	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	partial	?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ || ?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ || ?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ || ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ
 13429	land1123nf314	00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	partial	?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ || ?GetSub@@YIPAVCThingCreatureBase@@PAVCTCCombat@@@Z
 13430	land1123nf314	005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	partial	??1CAggregate_005cc091@ || ??1CBase_005cc091@@QAE@XZ || ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ

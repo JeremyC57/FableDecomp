@@ -1,0 +1,5 @@
+# leaf ?ApplyAcceleration@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     33 leaf=n reach=n ??YC3DVector@@QAEABV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetThing@CTCPhysicsBase_Methods@@QAEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?VelocityVector@CTCPhysicsBase_Methods@@QAEAAVC3DVector@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?Flags@CTCPhysicsBase_Methods@@QAEAAUSPhysicsBaseFlags@@XZ

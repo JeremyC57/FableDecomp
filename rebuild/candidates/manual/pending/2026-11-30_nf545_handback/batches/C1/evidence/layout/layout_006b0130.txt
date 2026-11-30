@@ -1,0 +1,50 @@
+== HEAD CTCPhysicsBase
+         0 | class CTCPhysicsBase
+         0 |   void * __vftable
+         4 |   long sub
+         8 |   unsigned char[4] _pad_0x08
+        12 |   float Position_X
+        16 |   float Position_Y
+        20 |   float Position_Z
+        24 |   float OldPosition_X
+        28 |   float OldPosition_Y
+        32 |   float OldPosition_Z
+        36 |   long OldPositionLastFrameSet
+        40 |   float Velocity_X
+        44 |   float Velocity_Y
+        48 |   float Velocity_Z
+        52 |   float Radius
+        56 |   CDefPointeeBase * PhysicsDef_Object
+        60 |   unsigned char[4] OldMoving
+           | [sizeof=64, align=1,
+           |  nvsize=64, nvalign=1]
+
+== NEW
+         0 | class CTCPhysicsBase
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   class C3DVector Position
+        12 |     float X
+        16 |     float Y
+        20 |     float Z
+        24 |   class C3DVector OldPosition
+        24 |     float X
+        28 |     float Y
+        32 |     float Z
+        36 |   long OldPositionLastFrameSet
+        40 |   class C3DVector Velocity
+        40 |     float X
+        44 |     float Y
+        48 |     float Z
+        52 |   float Radius
+        56 |   unsigned char[4] PhysicsDef
+    60:0-0 |   _Bool Moving
+    60:1-1 |   _Bool OldMoving
+           | [sizeof=64, align=4,
+           |  nvsize=64, nvalign=4]
+

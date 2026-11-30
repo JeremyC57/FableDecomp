@@ -1,0 +1,60 @@
+== HEAD CTCHeroRangedAttacks
+         0 | class CTCHeroRangedAttacks
+         0 |   void * __vftable
+         4 |   unsigned char[4] _pad_0x04
+         8 |   unsigned char[4] _pad_0x08
+        12 |   CThingCreatureBase * PParentCreature
+        16 |   CDefPointeeBase * PHeroCombatDef_Object
+        20 |   _Bool FireCycleInProgress
+        21 |   _Bool Aiming
+        22 |   _Bool FireQueued
+        23 |   _Bool Loading
+        24 |   long AimingTimer
+        28 |   long PullBackTimer
+        32 |   float PullBackAmount
+        36 |   float Accuracy
+        40 |   float DamageMultiplier
+        44 |   _Bool Decapitate
+        45 |   unsigned char[3] _pad_0x2d
+        48 |   long ButtonReleaseCancelTimer
+        52 |   float ButtonPressure
+        56 |   float LastButtonPressure
+        60 |   float ProjectileWeaponZLockPressure
+        64 |   float ProjectileWeaponZoomParameter
+        68 |   long ProjectileWeaponFirstPersonZoomModeIndex
+        72 |   unsigned long BowDrawbackSoundID
+           | [sizeof=76, align=1,
+           |  nvsize=76, nvalign=1]
+
+== NEW
+         0 | class CTCHeroRangedAttacks
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   CThingCreatureBase * PParentCreature
+        16 |   class CDefPointer<const class CHeroCombatDef> PHeroCombatDef
+        16 |     CDefPointeeBase * Object
+        20 |   _Bool FireCycleInProgress
+        21 |   _Bool Aiming
+        22 |   _Bool FireQueued
+        23 |   _Bool Loading
+        24 |   long AimingTimer
+        28 |   long PullBackTimer
+        32 |   float PullBackAmount
+        36 |   float Accuracy
+        40 |   float DamageMultiplier
+        44 |   _Bool Decapitate
+        48 |   long ButtonReleaseCancelTimer
+        52 |   float ButtonPressure
+        56 |   float LastButtonPressure
+        60 |   float ProjectileWeaponZLockPressure
+        64 |   float ProjectileWeaponZoomParameter
+        68 |   long ProjectileWeaponFirstPersonZoomModeIndex
+        72 |   unsigned long BowDrawbackSoundID
+           | [sizeof=76, align=4,
+           |  nvsize=76, nvalign=4]
+

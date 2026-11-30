@@ -1,0 +1,16 @@
+00633420 rc=0 00633420   RELOCATION_MATCH PASS   UninitModeControlCreature
+00633700 rc=0 00633700   MATCH            PASS   InitModeChargeQuickAccess
+006337c0 rc=0 006337c0   MATCH            PASS   InitModeParalysed
+006338d0 rc=0 006338d0   MATCH            PASS   InitModeBerserk
+006339b0 rc=0 006339b0   RELOCATION_MATCH PASS   UninitModeBerserk
+00633b10 rc=0 00633b10   RELOCATION_MATCH PASS   InitModeQuestCompletionUI
+00633b40 rc=0 00633b40   RELOCATION_MATCH PASS   UninitModeQuestCompletionUI
+006b0130 rc=0 006b0130   RELOCATION_MATCH PASS   SetAsMoving
+006b0210 rc=0 006b0210   RELOCATION_MATCH PASS   ApplyAcceleration
+006d6470 rc=0 006d6470   MATCH            PASS   ForceSpendableExperienceTo
+007448b0 rc=0 007448b0   RELOCATION_MATCH PASS   IsPlayerIgnoreFOVLineOfSight
+00744950 rc=0 00744950   RELOCATION_MATCH PASS   GetExtendedSightRadius
+007899e0 rc=0 007899e0   RELOCATION_MATCH PASS   SetButtonPressure
+00789b00 rc=0 00789b00   MATCH            PASS   ResetProjectileTargetingZoomParameter
+00789c90 rc=0 00789c90   RELOCATION_MATCH PASS   IncrementProjectileWeaponMode
+ALLDONE

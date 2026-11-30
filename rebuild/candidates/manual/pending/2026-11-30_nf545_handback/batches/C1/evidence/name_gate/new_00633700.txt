@@ -1,0 +1,3 @@
+00633700 CPlayer::InitModeChargeQuickAccess MATCH
+OK   00633700 self   agree_pdb        ?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+NAME_GATE PASS

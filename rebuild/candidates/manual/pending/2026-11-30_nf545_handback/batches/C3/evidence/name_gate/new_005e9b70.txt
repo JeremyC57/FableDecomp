@@ -1,0 +1,4 @@
+005e9b70 CTCTavernGame::SetStateAfterTime RELOCATION_MATCH
+OK   005e9b70 self   agree_pdb        ?SetStateAfterTime@CTCTavernGame@@QAEXW4ETavernGameStates@1@M@Z
+DEBT 013bae1c +1     split_unknown    ?g_bTavernGameQuitRequested@@3_NA   [landed: ?g_QuitTavernGame@@3_NA,?g_bTavernSkipYesNo@@3_NA,?g_quitTavernGame@@3EA]
+NAME_GATE PASS

@@ -1,0 +1,3 @@
+# leaf ?InitModeQuestCompletionUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessMain@@@boost@@QBEPAVCInputProcessMain@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessQuestCompletionUI@@@boost@@QBEPAVCInputProcessQuestCompletionUI@@XZ

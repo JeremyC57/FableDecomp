@@ -1,0 +1,4 @@
+address	kind	note
+0x00744950	link duplicate (RHP29-1)	pick-any GetTimeBasedVisibilityMultiplier EQ at 0x00744580 v its strong definer, as HEAD's twin 0x007448F0 (NF545-2: RHP29-1 debt if ruled so; NF531-3 would hold the row).
+0x00789B00 0x00789C90	row-local view	CHeroCombatDefCalls (and 0x00789C90's CRetailVector) stay row-local call-surface views of the def (name_gate LOCAL_CLASS 1 / 3, HEAD 3 / 6); the def pointer is now PHeroCombatDef.InternalGetObject().
+tests (15 + 1)	self-contained HEAD tests	the C1 / C3 rows' tests copy the old _Methods / local models and include no row source (RHP30-2): kept as debt, no edited test.

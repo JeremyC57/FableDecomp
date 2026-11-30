@@ -1,0 +1,40 @@
+00633420 0xc HEAD: CGamePlayerInterface * PlayerInterface | NEW: CGamePlayerInterface * PlayerInterface
+00633420 0x104 HEAD: CInputProcessControlCreature * InputProcessControlCreature_ptr | NEW: class CInputProcessControlCreature * ptr
+00633420 0x188 HEAD: CInputProcessControlCreatureActivateZTarget * InputProcessControlCreat | NEW: class CInputProcessControlCreatureActivateZTarget * ptr
+00633420 0x16c HEAD: CInputProcessControlCreatureRightStick * InputProcessControlCreatureRi | NEW: class CInputProcessControlCreatureRightStick * ptr
+00633420 0x170 HEAD: CInputProcessCameraLookAround * InputProcessRightStickLookAround_ptr | NEW: class CInputProcessCameraLookAround * ptr
+00633420 0x174 HEAD: CInputProcessCycleSpecialCameraModes * InputProcessCycleSpecialCameraM | NEW: class CInputProcessCycleSpecialCameraModes * ptr
+00633420 0x150 HEAD: CInputProcessCreatureMovement * InputProcessCreatureMovement_ptr | NEW: class CInputProcessCreatureMovement * ptr
+00633420 0x154 HEAD: CInputProcessUseEnvironment * InputProcessUseEnvironment_ptr | NEW: class CInputProcessUseEnvironment * ptr
+00633420 0x158 HEAD: CInputProcessBlock * InputProcessBlock_ptr | NEW: class CInputProcessBlock * ptr
+00633420 0x15c HEAD: CInputProcessDebugControls * InputProcessDebugControls_ptr | NEW: class CInputProcessDebugControls * ptr
+00633420 0x160 HEAD: CInputProcessQuickAccessItems * InputProcessQuickAccessItems_ptr | NEW: class CInputProcessQuickAccessItems * ptr
+00633420 0x164 HEAD: CInputProcessCombat * InputProcessCombat_ptr | NEW: class CInputProcessCombat * ptr
+00633420 0x168 HEAD: CInputProcessSpecialAbilities * InputProcessSpecialAbilities_ptr | NEW: class CInputProcessSpecialAbilities * ptr
+00633420 0x17c HEAD: CInputProcessJumpingAndRolling * InputProcessJumpingAndRolling_ptr | NEW: class CInputProcessJumpingAndRolling * ptr
+00633420 0x1a0 HEAD: CInputProcessSetRangedWeaponMode * InputProcessSetRangedWeaponMode_ptr | NEW: class CInputProcessSetRangedWeaponMode * ptr
+00633420 0x1b8 HEAD: CInputProcessSetRangedWeaponThirdPersonMode * InputProcessSetRangedWea | NEW: class CInputProcessSetRangedWeaponThirdPersonMode * ptr
+00633420 0x1cc HEAD: CInputProcessQuickAccessMenu * InputProcessQuickAccessMenu_ptr | NEW: class CInputProcessQuickAccessMenu * ptr
+00633420 0x1e8 HEAD: CInputProcessCreatureMovementWatchForControlAngleChange * InputProcess | NEW: class CInputProcessCreatureMovementWatchForControlAngleChange * ptr
+00633420 0x204 HEAD: CInputProcessToggleViewHeroMode * InputProcessToggleViewHeroMode_ptr | NEW: class CInputProcessToggleViewHeroMode * ptr
+006338d0 0xc HEAD: CGamePlayerInterface * PlayerInterface | NEW: CGamePlayerInterface * PlayerInterface
+006338d0 0x184 HEAD: CInputProcessUseRangedWeapon * InputProcessUseRangedWeapon_ptr | NEW: class CInputProcessUseRangedWeapon * ptr
+006337c0 0x1b0 HEAD: CInputProcessParalysed * InputProcessParalysed_ptr | NEW: class CInputProcessParalysed * ptr
+00633b10 0x100 HEAD: CInputProcessMain * InputProcessMain_ptr | NEW: class CInputProcessMain * ptr
+00633b10 0x1d0 HEAD: CInputProcessQuestCompletionUI * InputProcessQuestCompletionUI_ptr | NEW: class CInputProcessQuestCompletionUI * ptr
+006b0130 0x4 HEAD: long sub | NEW: CThing * ParentThing
+006b0130 0x3c HEAD: unsigned char[4] OldMoving | NEW: _Bool OldMoving
+006b0210 0x4 HEAD: long sub | NEW: CThing * ParentThing
+006b0210 0x28 HEAD: float Velocity_X | NEW: float X
+006b0210 0x3c HEAD: unsigned char[4] OldMoving | NEW: _Bool OldMoving
+006d6470 0x10 HEAD: long TotalExperiencePoints | NEW: long TotalExperiencePoints
+006d6470 0x14 HEAD: long ExperiencePointsAvailableToSpend | NEW: long ExperiencePointsAvailableToSpend
+007448b0 0xc HEAD: unsigned char[8] PerceivedThing | NEW: class CBaseIntelligentPointer (primary base)
+007448b0 0x2f HEAD: _Bool IgnoreFOVLineOfSight | NEW: _Bool IgnoreFOVLineOfSight
+00744950 0x34 HEAD: CDefPointeeBase * PDef_Object | NEW: CDefPointeeBase * Object
+00744950 0x44 HEAD: float ExtendedSightRadius | NEW: float ExtendedSightRadius
+007899e0 0x34 HEAD: float ButtonPressure | NEW: float ButtonPressure
+00789b00 0x10 HEAD: CDefPointeeBase * PHeroCombatDef_Object | NEW: CDefPointeeBase * Object
+00789b00 0x40 HEAD: float ProjectileWeaponZoomParameter | NEW: float ProjectileWeaponZoomParameter
+00789c90 0x10 HEAD: CDefPointeeBase * PHeroCombatDef_Object | NEW: CDefPointeeBase * Object
+00789c90 0x44 HEAD: long ProjectileWeaponFirstPersonZoomModeIndex | NEW: long ProjectileWeaponFirstPersonZoomModeIndex

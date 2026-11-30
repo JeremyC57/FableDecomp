@@ -1,0 +1,3 @@
+# leaf ?GetExtendedSightRadius@CTCPerceiveThing_Methods@@QBEMXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetDef@CTCPerceiveThing_Methods@@QBEPBVCPerceivedThingDef@@XZ
+NOADDR    NOADDR                    - -        pickany     72 leaf=n reach=n ?GetVisibilityMultiplier@CTCPerceiveThing_Methods@@QBEMXZ

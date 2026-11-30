@@ -1,0 +1,34 @@
+addr       parity           behav  name
+00633420   RELOCATION_MATCH PASS   UninitModeControlCreature
+00633700   MATCH            PASS   InitModeChargeQuickAccess
+006337c0   MATCH            PASS   InitModeParalysed
+006338d0   MATCH            PASS   InitModeBerserk
+006339b0   RELOCATION_MATCH PASS   UninitModeBerserk
+00633b10   RELOCATION_MATCH PASS   InitModeQuestCompletionUI
+00633b40   RELOCATION_MATCH PASS   UninitModeQuestCompletionUI
+006b0130   RELOCATION_MATCH PASS   SetAsMoving
+006b0210   RELOCATION_MATCH PASS   ApplyAcceleration
+006d6470   MATCH            PASS   ForceSpendableExperienceTo
+007448b0   RELOCATION_MATCH PASS   IsPlayerIgnoreFOVLineOfSight
+00744950   RELOCATION_MATCH PASS   GetExtendedSightRadius
+007899e0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+007899e0   RELOCATION_MATCH PASS   SetButtonPressure
+00789b00   MATCH            PASS   ResetProjectileTargetingZoomParameter
+00789c90   RELOCATION_MATCH PASS   IncrementProjectileWeaponMode
+
+WINS: 15
+  00633420 RELOCATION_MATCH CPlayer::?UninitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633700 MATCH CPlayer::?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006337c0 MATCH CPlayer::?InitModeParalysed@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006338d0 MATCH CPlayer::?InitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006339b0 RELOCATION_MATCH CPlayer::?UninitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633b10 RELOCATION_MATCH CPlayer::?InitModeQuestCompletionUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633b40 RELOCATION_MATCH CPlayer::?UninitModeQuestCompletionUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006b0130 RELOCATION_MATCH CTCPhysicsBase::?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z
+  006b0210 RELOCATION_MATCH CTCPhysicsBase::?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+  006d6470 MATCH CTCHeroExperience::?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z
+  007448b0 RELOCATION_MATCH CTCPerceiveThing::?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing@@QBE_NXZ
+  00744950 RELOCATION_MATCH CTCPerceiveThing::?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ
+  007899e0 RELOCATION_MATCH CTCHeroRangedAttacks::?SetButtonPressure@CTCHeroRangedAttacks@@QAEXM@Z
+  00789b00 MATCH CTCHeroRangedAttacks::?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QAEXXZ
+  00789c90 RELOCATION_MATCH CTCHeroRangedAttacks::?IncrementProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ

@@ -1,4 +1,7 @@
 // CTCHeroExperience::ForceSpendableExperienceTo(long)
+// Leaf: ?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z
+// NF545 (2026-11-30; item 1, NF542 screen score 2, port_onto_header R522-7): was ?ForceSpendableExperienceTo@CTCHeroExperience_Methods@@QAEXJ@Z (the row-local
+//   _Methods carrier); now defined on the real class of engine/CTCHeroExperience.h (FABLE_RETAIL_CTCHEROEXPERIENCE + _FORCEEXPERIENCE, the landed 0x0056F4BA preamble without its pragmas).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D6470, oracle length 38 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
 //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
@@ -11,6 +14,12 @@
 //
 // Lane feedback: the self-store and the re-read of the just-written member are the signature of a
 // const-reference max template (std::max); a macro or `?:` on the members forwards. MATCH.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE
+#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_FORCEEXPERIENCE
+#include "engine/ETCInterfaceType.h"
 #include "engine/CTCHeroExperience.h"
 
 // std::max as Dinkumware VC7.1 spells it: const-reference parameters, `left < right ? right : left`.
@@ -19,11 +28,7 @@
 // both visible in the retail bytes (`mov eax,[ecx+10h] ; mov [ecx+10h],eax`).
 template<class T> inline const T& Max(const T& left, const T& right) { return (left < right) ? right : left; }
 
-struct CTCHeroExperience_Methods : CTCHeroExperience {
-    void ForceSpendableExperienceTo(long points);
-};
-
-void CTCHeroExperience_Methods::ForceSpendableExperienceTo(long points)
+void CTCHeroExperience::ForceSpendableExperienceTo(long points)
 {
     if (points < 0)
         points = 0;

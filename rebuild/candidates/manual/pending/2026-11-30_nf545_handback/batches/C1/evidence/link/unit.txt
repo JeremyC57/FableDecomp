@@ -1,0 +1,10 @@
+## set 0: 102 objects, duplicates 3 
+  DUP ?GetFOV@CTCPerceiveThing@@QBEMXZ 00745120.obj 007445d0.obj;
+  DUP ?GetTimeBasedVisibilityMultiplier@CTCPerceiveThing@@ABEMXZ 007448f0.obj 00744580.obj;
+  DUP ?SetVelocity@CTCPhysicsBase@@QAEXABVC3DVector@@@Z 007c1000.obj 0066f9b0.obj;
+## set 1: 102 objects, duplicates 4 
+  DUP ?GetFOV@CTCPerceiveThing@@QBEMXZ 00745120.obj 007445d0.obj;
+  DUP ?GetTimeBasedVisibilityMultiplier@CTCPerceiveThing@@ABEMXZ 007448f0.obj 00744580.obj;
+  DUP ?GetTimeBasedVisibilityMultiplier@CTCPerceiveThing@@ABEMXZ 00744950.obj 00744580.obj;
+  DUP ?SetVelocity@CTCPhysicsBase@@QAEXABVC3DVector@@@Z 007c1000.obj 0066f9b0.obj;
+## added by set 1: 0

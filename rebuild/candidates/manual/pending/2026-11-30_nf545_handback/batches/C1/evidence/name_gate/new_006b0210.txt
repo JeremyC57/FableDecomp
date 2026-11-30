@@ -1,0 +1,4 @@
+006b0210 CTCPhysicsBase::ApplyAcceleration RELOCATION_MATCH
+OK   004c7c40 +25    agree_pdb        ?SetAsFrameUpdated@CThing@@QAEXXZ
+OK   006b0210 self   agree_pdb        ?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z
+NAME_GATE PASS

@@ -1,0 +1,5 @@
+graded False ?SetAsMoving@CTCPhysicsBase_Methods@@QAEX_N@Z -> ?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z
+leaf_raw_equal True leaf_masked_equal True 32 32
+DEF ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ - -> pickany/code
+DEF ?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z - -> strong/code
+DEF ?SetAsMoving@CTCPhysicsBase_Methods@@QAEX_N@Z strong/code -> -

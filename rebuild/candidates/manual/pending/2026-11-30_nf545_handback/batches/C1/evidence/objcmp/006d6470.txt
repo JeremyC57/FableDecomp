@@ -1,0 +1,4 @@
+graded False ?ForceSpendableExperienceTo@CTCHeroExperience_Methods@@QAEXJ@Z -> ?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z
+leaf_raw_equal True leaf_masked_equal True 38 38
+DEF ?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z - -> strong/code
+DEF ?ForceSpendableExperienceTo@CTCHeroExperience_Methods@@QAEXJ@Z strong/code -> -

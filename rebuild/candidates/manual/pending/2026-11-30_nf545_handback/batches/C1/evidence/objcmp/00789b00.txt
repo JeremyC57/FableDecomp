@@ -1,0 +1,5 @@
+graded False ?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks_Methods@@QAEXXZ -> ?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 33 33
+DEF ?InternalGetObject@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPAVCDefPointeeBase@@XZ - -> pickany/code
+DEF ?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QAEXXZ - -> strong/code
+DEF ?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks_Methods@@QAEXXZ strong/code -> -

@@ -1,0 +1,21 @@
+## set 0: 42 objects, duplicates 9 
+  DUP ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z 005eb9e0.obj 005ea250.obj;
+  DUP ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z 005ec270.obj 005ea250.obj;
+  DUP ??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z 007d8e20.obj 007d80c0.obj;
+  DUP ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z 008f2280.obj 008f0eb0.obj;
+  DUP ?IsCurrentOrUpcomingState@CTCTavernGame@@QAE_NW4ETavernGameStates@1@@Z 005eca50.obj 005e9bf0.obj;
+  DUP ?Move@CCard@@QAEXABVC3DVector@@_N@Z 008f2280.obj 008f0eb0.obj;
+  DUP ?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z 005eb180.obj 005e9b20.obj;
+  DUP ?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z 005eb9e0.obj 005e9b20.obj;
+  DUP ?SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@1@@Z 01229150.obj 005eb180.obj;
+## set 1: 42 objects, duplicates 9 
+  DUP ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z 005eb9e0.obj 005ea250.obj;
+  DUP ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z 005ec270.obj 005ea250.obj;
+  DUP ??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z 007d8e20.obj 007d80c0.obj;
+  DUP ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z 008f2280.obj 008f0eb0.obj;
+  DUP ?IsCurrentOrUpcomingState@CTCTavernGame@@QAE_NW4ETavernGameStates@1@@Z 005eca50.obj 005e9bf0.obj;
+  DUP ?Move@CCard@@QAEXABVC3DVector@@_N@Z 008f2280.obj 008f0eb0.obj;
+  DUP ?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z 005eb180.obj 005e9b20.obj;
+  DUP ?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z 005eb9e0.obj 005e9b20.obj;
+  DUP ?SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@1@@Z 01229150.obj 005eb180.obj;
+## added by set 1: 0

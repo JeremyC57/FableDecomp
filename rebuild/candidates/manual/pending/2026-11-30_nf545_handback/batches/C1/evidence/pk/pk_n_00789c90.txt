@@ -1,0 +1,3 @@
+# leaf ?IncrementProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?InternalGetObject@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPAVCDefPointeeBase@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$CRetailVector@J@@QBEKXZ

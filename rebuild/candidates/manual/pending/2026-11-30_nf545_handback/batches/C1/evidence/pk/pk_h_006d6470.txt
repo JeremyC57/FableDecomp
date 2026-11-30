@@ -1,0 +1,2 @@
+# leaf ?ForceSpendableExperienceTo@CTCHeroExperience_Methods@@QAEXJ@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??$Max@J@@YAABJABJ0@Z

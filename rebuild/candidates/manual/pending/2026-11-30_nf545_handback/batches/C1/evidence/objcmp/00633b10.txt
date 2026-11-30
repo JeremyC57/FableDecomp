@@ -1,0 +1,6 @@
+graded False ?InitModeQuestCompletionUI@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeQuestCompletionUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 33 33
+DEF ??C?$scoped_ptr@VCInputProcessMain@@@boost@@QBEPAVCInputProcessMain@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessQuestCompletionUI@@@boost@@QBEPAVCInputProcessQuestCompletionUI@@XZ - -> pickany/code
+DEF ?InitModeQuestCompletionUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeQuestCompletionUI@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

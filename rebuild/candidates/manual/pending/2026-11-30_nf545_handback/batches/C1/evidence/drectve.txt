@@ -1,0 +1,15 @@
+00633420 drectve EQUAL
+00633700 drectve EQUAL
+006337c0 drectve EQUAL
+006338d0 drectve EQUAL
+006339b0 drectve EQUAL
+00633b10 drectve EQUAL
+00633b40 drectve EQUAL
+006b0130 drectve EQUAL
+006b0210 drectve EQUAL
+006d6470 drectve EQUAL
+007448b0 drectve EQUAL
+00744950 drectve EQUAL
+007899e0 drectve EQUAL
+00789b00 drectve EQUAL
+00789c90 drectve EQUAL

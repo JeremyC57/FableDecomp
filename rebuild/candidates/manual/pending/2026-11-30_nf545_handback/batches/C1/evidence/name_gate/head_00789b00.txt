@@ -1,0 +1,5 @@
+00789b00 CTCHeroRangedAttacks::ResetProjectileTargetingZoomParameter MATCH
+FAIL 00789b00 self   split_fixable    ?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks_Methods@@QAEXXZ   [landed: ?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QAEXXZ]
+FAIL LOCAL_CLASS CHeroCombatDefCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCHeroRangedAttacks_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

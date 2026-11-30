@@ -6,46 +6,26 @@
 //   (DayTimeVisibilityMultiplier +0x48, NightTimeVisibilityMultiplier +0x4c).
 // Shape: the inline visibility multiplier (landed standalone at 0x00744580) times the radius, multiplier loaded first; each
 //   arm returns on its own (`fmul [esi+0x44] ; pop esi ; ret` three times).
-// Leaf: GetExtendedSightRadius
-#define CTCPerceiveThing CTCPerceiveThingLayout
+// Leaf: ?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ
+// NF545 (2026-11-30; item 1, NF542 screen score 2, port_onto_header R522-7): was ?GetExtendedSightRadius@CTCPerceiveThing_Methods@@QBEMXZ
+//   (the row-local _Methods carrier over a CTCBase / layout pair, with local CWorld / CGameTimeManager views and a row-carried
+//   visibility multiplier); now defined on the real class of engine/CTCPerceiveThing.h in the form of its landed twin GetSightRadius
+//   0x007448F0 (FABLE_RETAIL_CTCPERCEIVETHING_TIMEVISIBILITY_INLINE: the header's inline GetTimeBasedVisibilityMultiplier, PDef +0x34).
+#define FABLE_RETAIL_HEARING
+#define FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+#define FABLE_RETAIL_CTCPERCEIVETHING_TIMEVISIBILITY_INLINE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CGAMETIMEMANAGER_FULL
 #include "engine/CTCPerceiveThing.h"
-#undef CTCPerceiveThing
-class CWorld;
 
-class CTCBase
+float CTCPerceiveThing::GetExtendedSightRadius() const
 {
-protected:
-    const CWorld& PeekWorld() const;   // 0x00686A80
-};
-class CTCPerceiveThing : public CTCBase, public CTCPerceiveThingLayout
-{
-};
-#include "engine/CPerceivedThingDef.h"
-
-class CGameTimeManager { public:
-    bool IsDay() const;                     // 0x006BB2C0
-    bool IsNightTime() const;               // 0x006BB210
-};
-
-class CWorld { public:
-    unsigned char     _pad00[0x1c];
-    CGameTimeManager* GameTimeManager;      // +0x1c
-};
-
-struct CTCPerceiveThing_Methods : CTCPerceiveThing {
-    const CPerceivedThingDef* GetDef() const { return reinterpret_cast<const CPerceivedThingDef*>(PDef_Object); }
-    float GetVisibilityMultiplier() const
-    {
-        if (PeekWorld().GameTimeManager->IsDay())
-            return GetDef()->DayTimeVisibilityMultiplier;
-        if (PeekWorld().GameTimeManager->IsNightTime())
-            return GetDef()->NightTimeVisibilityMultiplier;
-        return (GetDef()->NightTimeVisibilityMultiplier + GetDef()->DayTimeVisibilityMultiplier) * 0.5f;
-    }
-    float GetExtendedSightRadius() const;
-};
-
-float CTCPerceiveThing_Methods::GetExtendedSightRadius() const
-{
-    return GetVisibilityMultiplier() * ExtendedSightRadius;
+    return GetTimeBasedVisibilityMultiplier() * ExtendedSightRadius;
 }

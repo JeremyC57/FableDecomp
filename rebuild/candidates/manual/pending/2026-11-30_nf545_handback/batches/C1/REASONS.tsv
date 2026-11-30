@@ -1,0 +1,16 @@
+address	reason
+00633420	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): the CPlayer_Methods carrier moves onto engine/CPlayer.h (FABLE_RETAIL_PLAYER + _INPUTPROCESSES), scoped_ptr members through operator->, the landed 0x00633A60 / 0x00633830 form; private EPlayerMode spelling the PlayerModeInfo initialiser 0x0121AF20 binds.
+00633700	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): as 0x006338D0 (InitModeChargeQuickAccess).
+006337c0	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): as 0x006338D0 (InitModeParalysed).
+006338d0	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): as 0x00633420; AddToInterface is CAInputProcess.h slot 1 (FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE) with *PlayerInterface (CGamePlayerInterface.h FABLE_RETAIL_EXPRESSION_FRAME, the landed 0x004457F0 preamble).
+006339b0	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): as 0x00633420 (UninitModeBerserk).
+00633b10	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): as 0x006338D0 (InitModeQuestCompletionUI).
+00633b40	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): as 0x006338D0 (UninitModeQuestCompletionUI: AddToInterface + RemoveFromInterface).
+006b0130	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): the CTCPhysicsBase_Methods carrier moves onto engine/CTCPhysicsBase.h (FABLE_RETAIL_CTCPHYSICSBASE + _SETASMOVING): GetParentThing(), the PDB bool:1 Moving.
+006b0210	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): as 0x006B0130 (FABLE_RETAIL_CTCPHYSICSBASE_APPLYACCELERATION): Velocity += acceleration on the header C3DVector.
+006d6470	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): the carrier moves onto engine/CTCHeroExperience.h (FABLE_RETAIL_CTCHEROEXPERIENCE + _FORCEEXPERIENCE, the landed 0x0056F4BA preamble); body unchanged.
+007448b0	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): onto engine/CTCPerceiveThing.h (FABLE_RETAIL_CTCPERCEIVETHING_SMELL): PerceivedThing is CIntelligentPointer<const CThing>; bool result as the PDB (`return a && b && c;` keeps retail mov eax,1 / xor eax,eax).
+00744950	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): onto engine/CTCPerceiveThing.h in the form of the landed twin GetSightRadius 0x007448F0 (FABLE_RETAIL_CTCPERCEIVETHING_TIMEVISIBILITY_INLINE); the gained pick-any GetTimeBasedVisibilityMultiplier reads EQ at 0x00744580.
+007899e0	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): onto engine/CTCHeroRangedAttacks.h (FABLE_RETAIL_FIRE_RANGED_WEAPON, the landed 0x00789A50 preamble); body unchanged.
+00789b00	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): as 0x007899E0; the def word is PHeroCombatDef.InternalGetObject().
+00789c90	NF545 item 1 (NF542 screen score 2, port_onto_header R522-7; full gates): as 0x00789B00; ResetProjectileWeaponMode is the class declaration (was a subclass trick).

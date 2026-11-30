@@ -1,0 +1,3 @@
+# leaf ?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing_Methods@@QBEJXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetType@CClass@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

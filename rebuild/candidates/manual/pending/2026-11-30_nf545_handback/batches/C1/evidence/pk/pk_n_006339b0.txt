@@ -1,0 +1,15 @@
+# leaf ?UninitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessControlCreature@@@boost@@QBEPAVCInputProcessControlCreature@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessCreatureMovement@@@boost@@QBEPAVCInputProcessCreatureMovement@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessBlock@@@boost@@QBEPAVCInputProcessBlock@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessDebugControls@@@boost@@QBEPAVCInputProcessDebugControls@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessQuickAccessItems@@@boost@@QBEPAVCInputProcessQuickAccessItems@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessCombat@@@boost@@QBEPAVCInputProcessCombat@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessSpecialAbilities@@@boost@@QBEPAVCInputProcessSpecialAbilities@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessControlCreatureRightStick@@@boost@@QBEPAVCInputProcessControlCreatureRightStick@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessCameraLookAround@@@boost@@QBEPAVCInputProcessCameraLookAround@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessCycleSpecialCameraModes@@@boost@@QBEPAVCInputProcessCycleSpecialCameraModes@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessJumpingAndRolling@@@boost@@QBEPAVCInputProcessJumpingAndRolling@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessUseRangedWeapon@@@boost@@QBEPAVCInputProcessUseRangedWeapon@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessControlCreatureActivateZTarget@@@boost@@QBEPAVCInputProcessControlCreatureActivateZTarget@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCInputProcessSetRangedWeaponMode@@@boost@@QBEPAVCInputProcessSetRangedWeaponMode@@XZ

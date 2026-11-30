@@ -1,0 +1,6 @@
+006b0210 CTCPhysicsBase::ApplyAcceleration RELOCATION_MATCH
+OK   004c7c40 +25    agree_pdb        ?SetAsFrameUpdated@CThing@@QAEXXZ
+FAIL 006b0210 self   split_fixable    ?ApplyAcceleration@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z   [landed: ?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z]
+FAIL LOCAL_CLASS SPhysicsBaseFlags: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCPhysicsBase_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

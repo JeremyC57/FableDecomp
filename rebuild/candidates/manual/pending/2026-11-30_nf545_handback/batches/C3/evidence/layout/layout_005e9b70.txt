@@ -1,0 +1,76 @@
+== HEAD CTCTavernGame
+         0 | class CTCTavernGame
+         0 |   (CTCTavernGame vftable pointer)
+         4 |   unsigned char[188] _pad_0x04
+       192 |   ETavernGameStates TavernGameState
+       196 |   ETavernGameStates PreviousTavernGameState
+       200 |   ETavernGameStates NextTavernGameState
+       204 |   float StateTimer
+           | [sizeof=208, align=4,
+           |  nvsize=208, nvalign=4]
+
+== NEW
+         0 | class CTCTavernGame
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   unsigned char[12] UIComponents
+        24 |   double LastRenderTime
+        32 |   _Bool IsBeingPlayed
+        33 |   _Bool GameWon
+        36 |   long NumRounds
+        40 |   _Bool GameFinished
+        41 |   _Bool GameInSession
+        44 |   float Score
+        48 |   float Target
+        52 |   long BaseBet
+        56 |   long LastBet
+        60 |   long TotalWinnings
+        64 |   long CurrentMoney
+        68 |   unsigned char[12] Handles
+        80 |   unsigned char[12] BoxHandles
+        92 |   unsigned char[12] BetHandles
+       104 |   unsigned char[12] MoneyHandles
+       116 |   unsigned char[12] WinningsHandles
+       128 |   class CCountedPointer<class CFontBank> PScoreFont
+       128 |     class CFontBank * Data
+       132 |     CCPPointerInfo * Info
+       136 |   class CCountedPointer<class CFontBank> PTargetFont
+       136 |     class CFontBank * Data
+       140 |     CCPPointerInfo * Info
+       144 |   class CCountedPointer<class CFontBank> PStatsFont
+       144 |     class CFontBank * Data
+       148 |     CCPPointerInfo * Info
+       152 |   float TargetTime
+       156 |   long TargetRound
+       160 |   _Bool NewBestScore
+       161 |   _Bool Draw
+       162 |   _Bool GameStarted
+       164 |   long NumConsecutiveRoundsWon
+       168 |   ETavernGameStates YesState
+       172 |   ETavernGameStates NoState
+       176 |   ETavernGameStates AltState
+       180 |   _func___cdecl_void * YesFunc
+       184 |   _func___cdecl_void * NoFunc
+       188 |   _func___cdecl_void * AltFunc
+       192 |   ETavernGameStates TavernGameState
+       196 |   ETavernGameStates PreviousTavernGameState
+       200 |   ETavernGameStates NextTavernGameState
+       204 |   float StateTimer
+       208 |   class CIntelligentPointer<class CThingAICreature> PGameMaster
+       208 |     class CBaseIntelligentPointer (primary base)
+       208 |       (CBaseIntelligentPointer vftable pointer)
+       212 |       CBaseObjectPointer * PData
+       216 |   _Bool GamePlayed
+       220 |   long FrameBetWasLastChanged
+       224 |   long FrameBetChangeStarted
+       228 |   long Mult
+       232 |   _Bool BetIncreasing
+       233 |   _Bool HasPrizeBeenGiven
+           | [sizeof=240, align=8,
+           |  nvsize=240, nvalign=8]
+

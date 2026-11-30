@@ -1,0 +1,4 @@
+graded False ?SetButtonPressure@CTCHeroRangedAttacks_Methods@@QAEXM@Z -> ?SetButtonPressure@CTCHeroRangedAttacks@@QAEXM@Z
+leaf_raw_equal True leaf_masked_equal True 43 43
+DEF ?SetButtonPressure@CTCHeroRangedAttacks@@QAEXM@Z - -> strong/code
+DEF ?SetButtonPressure@CTCHeroRangedAttacks_Methods@@QAEXM@Z strong/code -> -

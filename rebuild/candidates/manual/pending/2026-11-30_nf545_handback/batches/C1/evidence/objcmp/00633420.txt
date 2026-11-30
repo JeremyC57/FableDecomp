@@ -1,0 +1,22 @@
+graded False ?UninitModeControlCreature@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z -> ?UninitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 205 205
+DEF ??C?$scoped_ptr@VCInputProcessBlock@@@boost@@QBEPAVCInputProcessBlock@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessCameraLookAround@@@boost@@QBEPAVCInputProcessCameraLookAround@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessCombat@@@boost@@QBEPAVCInputProcessCombat@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessControlCreature@@@boost@@QBEPAVCInputProcessControlCreature@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessControlCreatureActivateZTarget@@@boost@@QBEPAVCInputProcessControlCreatureActivateZTarget@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessControlCreatureRightStick@@@boost@@QBEPAVCInputProcessControlCreatureRightStick@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessCreatureMovement@@@boost@@QBEPAVCInputProcessCreatureMovement@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessCreatureMovementWatchForControlAngleChange@@@boost@@QBEPAVCInputProcessCreatureMovementWatchForControlAngleChange@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessCycleSpecialCameraModes@@@boost@@QBEPAVCInputProcessCycleSpecialCameraModes@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessDebugControls@@@boost@@QBEPAVCInputProcessDebugControls@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessJumpingAndRolling@@@boost@@QBEPAVCInputProcessJumpingAndRolling@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessQuickAccessItems@@@boost@@QBEPAVCInputProcessQuickAccessItems@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessQuickAccessMenu@@@boost@@QBEPAVCInputProcessQuickAccessMenu@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessSetRangedWeaponMode@@@boost@@QBEPAVCInputProcessSetRangedWeaponMode@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessSetRangedWeaponThirdPersonMode@@@boost@@QBEPAVCInputProcessSetRangedWeaponThirdPersonMode@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessSpecialAbilities@@@boost@@QBEPAVCInputProcessSpecialAbilities@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessToggleViewHeroMode@@@boost@@QBEPAVCInputProcessToggleViewHeroMode@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessUseEnvironment@@@boost@@QBEPAVCInputProcessUseEnvironment@@XZ - -> pickany/code
+DEF ?UninitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?UninitModeControlCreature@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

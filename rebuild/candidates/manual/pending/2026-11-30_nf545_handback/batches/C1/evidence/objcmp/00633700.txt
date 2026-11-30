@@ -1,0 +1,9 @@
+graded False ?InitModeChargeQuickAccess@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 82 82
+DEF ??C?$scoped_ptr@VCInputProcessCameraLookAround@@@boost@@QBEPAVCInputProcessCameraLookAround@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessControlCreatureRightStick@@@boost@@QBEPAVCInputProcessControlCreatureRightStick@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessCycleSpecialCameraModes@@@boost@@QBEPAVCInputProcessCycleSpecialCameraModes@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessDebugControls@@@boost@@QBEPAVCInputProcessDebugControls@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessQuickAccessItems@@@boost@@QBEPAVCInputProcessQuickAccessItems@@XZ - -> pickany/code
+DEF ?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeChargeQuickAccess@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

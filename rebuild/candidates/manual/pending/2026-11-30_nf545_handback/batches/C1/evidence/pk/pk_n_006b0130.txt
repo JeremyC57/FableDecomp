@@ -1,0 +1,2 @@
+# leaf ?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ

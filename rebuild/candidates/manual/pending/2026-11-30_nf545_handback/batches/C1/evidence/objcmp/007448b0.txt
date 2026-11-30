@@ -1,0 +1,6 @@
+graded False ?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing_Methods@@QBEJXZ -> ?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 51 51
+DEF ?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing@@QBE_NXZ - -> strong/code
+DEF ?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing_Methods@@QBEJXZ strong/code -> -

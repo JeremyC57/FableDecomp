@@ -1,0 +1,10 @@
+graded False ?InitModeParalysed@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z -> ?InitModeParalysed@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+leaf_raw_equal True leaf_masked_equal True 97 97
+DEF ??C?$scoped_ptr@VCInputProcessCameraLookAround@@@boost@@QBEPAVCInputProcessCameraLookAround@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessControlCreatureRightStick@@@boost@@QBEPAVCInputProcessControlCreatureRightStick@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessCreatureMovement@@@boost@@QBEPAVCInputProcessCreatureMovement@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessCycleSpecialCameraModes@@@boost@@QBEPAVCInputProcessCycleSpecialCameraModes@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessDebugControls@@@boost@@QBEPAVCInputProcessDebugControls@@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCInputProcessParalysed@@@boost@@QBEPAVCInputProcessParalysed@@XZ - -> pickany/code
+DEF ?InitModeParalysed@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z - -> strong/code
+DEF ?InitModeParalysed@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z strong/code -> -

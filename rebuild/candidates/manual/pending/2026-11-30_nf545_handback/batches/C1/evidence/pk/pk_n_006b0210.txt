@@ -1,0 +1,3 @@
+# leaf ?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany     33 leaf=n reach=n ??YC3DVector@@QAEABV0@ABV0@@Z

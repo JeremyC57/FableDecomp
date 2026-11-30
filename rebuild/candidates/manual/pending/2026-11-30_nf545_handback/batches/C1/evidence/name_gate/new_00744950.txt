@@ -1,0 +1,6 @@
+00744950 CTCPerceiveThing::GetExtendedSightRadius RELOCATION_MATCH
+OK   00686a80 +22    agree_pdb        ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+OK   006bb210 +2a    agree_pdb        ?IsNightTime@CGameTimeManager@@QBE_NXZ
+OK   006bb2c0 +c     agree_pdb        ?IsDay@CGameTimeManager@@QBE_NXZ
+OK   00744950 self   agree_pdb        ?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ
+NAME_GATE PASS

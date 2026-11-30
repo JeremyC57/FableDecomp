@@ -1,0 +1,4 @@
+006d6470 CTCHeroExperience::ForceSpendableExperienceTo MATCH
+FAIL 006d6470 self   split_fixable    ?ForceSpendableExperienceTo@CTCHeroExperience_Methods@@QAEXJ@Z   [landed: ?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z]
+FAIL LOCAL_CLASS CTCHeroExperience_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

@@ -1,0 +1,5 @@
+00633700 CPlayer::InitModeChargeQuickAccess MATCH
+FAIL 00633700 self   split_fixable    ?InitModeChargeQuickAccess@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z   [landed: ?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z]
+FAIL LOCAL_CLASS CInputProcessVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPlayer_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

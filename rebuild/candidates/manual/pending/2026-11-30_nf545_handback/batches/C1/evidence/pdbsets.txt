@@ -1,0 +1,16 @@
+?UninitModeControlCreature@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	Ego_r,FableWin
+?InitModeChargeQuickAccess@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	Ego_r,FableWin
+?InitModeParalysed@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	Ego_r,FableWin
+?InitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	Ego_r,FableWin
+?UninitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	Ego_r,FableWin
+?InitModeQuestCompletionUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	Ego_r,FableWin
+?UninitModeQuestCompletionUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	Ego_r,FableWin
+?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z	Ego_r,FableWin
+?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	Ego_r,FableWin
+?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z	Ego_r,FableWin
+?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing@@QBE_NXZ	Ego_r,FableWin
+?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ	Ego_r,FableWin
+?SetButtonPressure@CTCHeroRangedAttacks@@QAEXM@Z	Ego_r,FableWin
+?ResetProjectileTargetingZoomParameter@CTCHeroRangedAttacks@@QAEXXZ	Ego_r,FableWin
+?IncrementProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ	Ego_r,FableWin
+?SetStateAfterTime@CTCTavernGame@@QAEXW4ETavernGameStates@1@M@Z	Ego_r,FableWin

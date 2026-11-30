@@ -1,0 +1,6 @@
+006b0130 CTCPhysicsBase::SetAsMoving RELOCATION_MATCH
+OK   004c7c40 +7     agree_pdb        ?SetAsFrameUpdated@CThing@@QAEXXZ
+FAIL 006b0130 self   split_fixable    ?SetAsMoving@CTCPhysicsBase_Methods@@QAEX_N@Z   [landed: ?SetAsMoving@CTCPhysicsBase@@QAEX_N@Z]
+FAIL LOCAL_CLASS CPhysicsMovingFlags: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCPhysicsBase_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

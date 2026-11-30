@@ -1,0 +1,7 @@
+00633b40 CPlayer::UninitModeQuestCompletionUI RELOCATION_MATCH
+FAIL 00633b40 self   split_fixable    ?UninitModeQuestCompletionUI@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z   [landed: ?UninitModeQuestCompletionUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z]
+OK   00a0d2d0 +19    agree_pdb        ?RemoveFromInterface@CAInputProcess@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CAInputProcess: #include "engine/CAInputProcess.h"
+FAIL LOCAL_CLASS CInputProcessVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPlayer_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

@@ -1,0 +1,13 @@
+family	package	rows	probed	gated	held	reasons
+item 1 CPlayer mode handlers (score 2, FABLE_RETAIL_PLAYER + _INPUTPROCESSES)	P4	11 pass_hdr_new	7	7 (C1)	0	Uninit rows: the landed 0x00633A60 form; Init rows: AddToInterface slot 1 + *PlayerInterface through CGamePlayerInterface.h (EXPRESSION_FRAME); not probed: 0x006335E0 / 0x00636E90 / 0x004884D0 / 0x00488AB0 / 0x00488A80 / 0x004887C0 (bodies with local camera / world / creature models: more than the carrier move)
+item 1 CTCHeroRangedAttacks (FIRE_RANGED_WEAPON)	P4	4	3	3 (C1)	0	0x00789E60 (142 lines of local CThing / interface-map models, private ABE) not probed
+item 1 CTCPerceiveThing (SMELL)	P4	2	2	2 (C1)	0	0x007448B0 bool result needs `return a && b && c;`; 0x00744950 = the landed twin 0x007448F0's TIMEVISIBILITY_INLINE form (NF545-2 link line)
+item 1 CTCPhysicsBase (+ _SETASMOVING / _APPLYACCELERATION)	P4	2	2	2 (C1)	0	the declaration opt-ins HP6 missed (its ASSERT_FAILS verdict was the flat branch)
+item 1 CTCHeroExperience (FORCEEXPERIENCE)	P4	1	1	1 (C1)	0	-
+item 1 CMemoryDataInputStream	P4	1	1	0	1	base members private in engine/CDataInputStream.h (F545-1)
+item 1 other score-2 header passes (local D3D / def / string / UI models, row-carried inline owners, nested types)	P4/P6	60	0	0	-	not probed in this round (screen/item1_screen2.tsv ranks them; F545-3 / F545-4)
+item 1 score-2 pass_nodecl / pass_noheader	P4/P6	33	0	0	-	header declarations first (F545-5, screen/nodecl_followups.tsv); 3 arity/callconv rows excluded (NF543 paper)
+item 2 R489-3 nested enum / type drops (NF543)	P6	14	1	1 (C3)	0	0x005E9B70 onto engine/CTCTavernGame.h (the landed SetState form; NF531-1 /alternatename, NF531-2 sizeof 0xD0 -> asserted 0xF0); SetStateAfterOK / YesNo / YesNoAlt need their string / UI models moved first (F545-6); others not probed
+item 3 other-definer units (F542-5's 61)	P4/P6	61	0	0	-	not reached this round (the score-6 class moves share headers with item 1: CRenderManagerCore, CSurface, CTCPerceiveThing, CTCPhysicsBase, CHandleBasedMemoryPool, CWorld)
+item 4 F543-4 (0x00581DDB)	P6	1	1	1 (C2)	1	held: the respelled inline copy is emitted pick-any (63 B under the row's optimize("y",off)) and reads NEQ at 0x00581E33 (60 B); definer link adds a duplicate against 0x00581E33's strong body; also T3 line nf307 names 0x00581DDB
+item 4 F543-5 (0x009BA170)	P6	1	0	0	1	no retail caller or reference exists (NF545-1)

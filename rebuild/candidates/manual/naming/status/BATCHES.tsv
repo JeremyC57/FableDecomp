@@ -882,11 +882,11 @@ T2	other	CThingGameObject	1	5	engine/CThingGameObject.h	00838a40
 T2	other	CThingPlayerCreature	1	3	engine/CThingPlayerCreature.h	006a9640
 T3	standin_alias	CCountedPointer	71	71	engine/CCountedPointer.h	00403db0 0041956c 00443540 00444600 004447c0 00444910 004449f0 00444bb0 00444c90 0048524c 004ab300 004ab370 004bb9d0 0050cdd0 0050cde0 0050ceb0 0050cec0 0050cf90 0050cfa0 0050d030 0050d040 0050d0a0 0050d120 0050d180 0050d230 00618660 006570bc 00657138 0065e198 0065e1db 0065e25a 0065e29d 0065e2e0 0065e33b 00676840 00695a00 006c3ac0 006d6260 00704430 00718a00 007374f0 0073d180 00822bf0 00822c00 00822ca0 00822cb0 00822d10 00822d90 00822e60 00822ea0 00834d30 0085a840 0085b250 00863090 008ab230 008c5980 008ebdd0 00a47060 00a52ce0 00a52d90 00a5fc30 00a6e9a0 00a7c0a0 00a8cb70 00a9a420 00a9ced0 00aecc30 00aeccc0 00b23170 00b23240 00b95a30
 T3	standin_alias	GetDef	42	43		00415890 0042aeda 0042b144 004ab920 004ab990 004d0910 00513160 0057ff30 005f89f2 005f8a57 005f8ab9 005f8b1b 00637650 006697e0 00685d90 00685e70 006b2660 006f0e80 00737f80 00737ff0 0074f760 0078da50 00792350 007923c0 00798c10 0079bd10 0079dbb0 0079f0e0 007a5080 007a90f0 007ab530 007c4f80 007c6600 007cc8e0 007ce100 007cec90 007cf2e0 0082e1e0 0083b000 0083b970 0083bd10 0083d630
-T3	standin_alias	CPlayer	23	23	engine/CPlayer.h	00487180 00487b80 00487c20 00487cf0 00487fb0 004884d0 004887c0 00488a80 00488ab0 0048a070 0048a1a0 00633420 006335e0 00633670 00633700 006337c0 006338d0 006339b0 00633b10 00633b40 006359c0 00636e50 00636e90
 T3	standin_alias	vector	23	24		004121d0 0041971e 00429a79 0045cfde 004942c3 004dcfbb 005156d0 0051d200 00543c90 0056d490 0056dce0 005bc237 005e1eb0 0066c4d0 0074d120 0074fae0 00841a70 00a44c20 00cd2d0b 00cd3a79 00cdb960 00dfde30 00f26e60
 T3	standin_alias	GFSerialiseMapBinaryOut	19	19		00431277 0045da9a 0045f31f 00461695 004618c9 00463cdb 004645e0 00466848 0046fa57 004e507f 004e52b3 004e5636 004e5a39 004e628d 004e67c0 004e6a5b 004e7a62 004e9356 004ec62f
 T3	standin_alias	CTCHeroStats	17	17	engine/CTCHeroStats.h	0057a730 0057a774 0057a82a 0057a8af 0057a90b 0057a962 0057aa5b 0057aaa8 0057aad9 0057ab6a 0057ac4b 0057acc4 0057ad1d 0057adb8 0057adf7 0057b3e2 0057cb4b
 T3	standin_alias	list	17	17		0042ac25 004ac4b0 004cc220 005939ee 005f8f6f 00656197 00660505 00660fc9 0075f6c0 007e6dc0 0090b7d0 0091ad70 00936910 009c6730 009c67d0 00a16cb0 00a17570
+T3	standin_alias	CPlayer	16	16	engine/CPlayer.h	00487180 00487b80 00487c20 00487cf0 00487fb0 004884d0 004887c0 00488a80 00488ab0 0048a070 0048a1a0 006335e0 00633670 006359c0 00636e50 00636e90
 T3	standin_alias	GetAllThings	15	18		004acd70 004acf90 00518850 005198b0 005ed860 00617b20 00617bb0 00617ca0 00618e60 0066e5a0 006c1dd0 008266e0 008ac5d0 008adba0 008adc30
 T3	standin_alias	map	15	15		0042bf35 0042d191 0045338b 00453447 00453465 004534c4 00453536 004dd5ad 004dd5ee 004df8ad 004ebab0 00594803 005bb3d1 00cd3640 00cd365e
 T3	standin_alias	GetPBestThing	11	11		004a9da0 004a9e50 004ac2c0 0065f6da 00782670 00783110 009223a0 0093b640 0093f930 00941450 00986d90
@@ -896,14 +896,12 @@ T3	standin_alias	CTCInventoryBase	9	9		005bc4b6 005bc4df 005bc505 005bc6b3 005bc
 T3	standin_alias	CBankFile	8	9	engine/CBankFile.h	009cbe10 009cbf10 009cc210 009cc350 009cc3b0 009ccb20 009cccd0 009d0380
 T3	standin_alias	CWorldMap	7	7	engine/CWorldMap.h	004fb310 004fb330 004fb4d0 004fcbb0 004fcfc0 004fe630 004ff390
 T3	standin_alias	fill	7	7		00526d70 00819280 008192b0 0086a3f0 0086a4f0 0086ef60 009fff90
-T3	standin_alias	CTCPhysicsBase	6	6	engine/CTCPhysicsBase.h	006af790 006afcb0 006afe20 006aff00 006b0130 006b0210
 T3	standin_alias	GetAllLeafThings	6	6		00516830 00617970 006186f0 00618790 006d4600 00947780
 T3	standin_alias	GetEvent	6	6		006c7f30 0094f890 00953000 00953090 0095d920 0096bb70
 T3	standin_alias	CCategory	5	7	engine/CCategory.h	005bc934 005bcf61 005bdec1 005bf2c6 005bfcd9
 T3	standin_alias	CDisplayEngine	5	5	engine/CDisplayEngine.h	004349f0 00434a00 00434ba0 00434f60 004364c0
 T3	standin_alias	CGamePlayerInterface	5	5	engine/CGamePlayerInterface.h	00445920 00445ba0 00445bb0 00445bc0 00445bd0
 T3	standin_alias	CManager	5	5	engine/CManager.h	0041cd89 0041cf1f 0041cf33 0041cf40 006f9b20
-T3	standin_alias	CTCPerceiveThing	5	5	engine/CTCPerceiveThing.h	00643b3b 00744500 00744540 007448b0 00744950
 T3	standin_alias	CUserProfileManager	5	5	engine/CUserProfileManager.h	00548630 00548650 00548690 00548740 0054a570
 T3	standin_alias	GetPBestLeafThing	5	5		0048cb50 0048cbd0 007461c0 00939af0 00982450
 T3	standin_alias	pair	5	8		004d6902 005bc277 00a7faf0 00cb9c20 00cd27b4
@@ -912,8 +910,8 @@ T3	standin_alias	CAppearanceModifierGraphics	4	4	engine/CAppearanceModifierGraph
 T3	standin_alias	CConsole	4	4	engine/CConsole.h	009eac80 009eb260 009eb590 009ec710
 T3	standin_alias	CPersistTraits	4	4	engine/CPersistTraits.h	00632470 006db0f0 00e1e040 00e38eb0
 T3	standin_alias	CSurface	4	4	engine/CSurface.h	009f2f60 009f3470 009f35d0 009f3ff0
-T3	standin_alias	CTCHeroRangedAttacks	4	4	engine/CTCHeroRangedAttacks.h	007899e0 00789b00 00789c90 00789e60
 T3	standin_alias	CTCInventoryClothing	4	4	engine/CTCInventoryClothing.h	005b406d 005b4771 005b4ea8 005b6881
+T3	standin_alias	CTCPhysicsBase	4	4	engine/CTCPhysicsBase.h	006af790 006afcb0 006afe20 006aff00
 T3	standin_alias	CWorld	4	4	engine/CWorld.h	0049d4b0 0049ddd0 0049dec0 0049e200
 T3	standin_alias	(none)	3	5		00401377 00405c10 00864250
 T3	standin_alias	CBusyResourceManager	3	3	engine/CBusyResourceManager.h	00a61880 00a61a80 00a61b10
@@ -929,9 +927,9 @@ T3	standin_alias	CPlayerGui	3	3	engine/CPlayerGui.h	004378b0 004379f0 00438000
 T3	standin_alias	CTCBerserk	3	3	engine/CTCBerserk.h	0078be70 0078bec0 0078bf00
 T3	standin_alias	CTCCoopSpirit	3	3		0066fae0 0066fb00 0066fb20
 T3	standin_alias	CTCDoor	3	3	engine/CTCDoor.h	007305f0 00730c00 00730dd0
-T3	standin_alias	CTCHeroExperience	3	3	engine/CTCHeroExperience.h	006d6470 006d6810 006d8ad0
 T3	standin_alias	CTCInventoryAbilities	3	3	engine/CTCInventoryAbilities.h	005edea3 005ee146 005eedcf
 T3	standin_alias	CTCInventoryTrade	3	3	engine/CTCInventoryTrade.h	0042d437 0042d44a 0059c8ae
+T3	standin_alias	CTCPerceiveThing	3	3	engine/CTCPerceiveThing.h	00643b3b 00744500 00744540
 T3	standin_alias	CTCShotDefinitionBase	3	3		007bed70 007bed80 007bed90
 T3	standin_alias	CTCTrapBase	3	3	engine/CTCTrapBase.h	00787c1b 00787c23 00788388
 T3	standin_alias	CTCTurncoat	3	4	engine/CTCTurncoat.h	007c76d0 007c7810 007c7890
@@ -962,6 +960,7 @@ T3	standin_alias	CSimpleMemoryPool	2	2	engine/CSimpleMemoryPool.h	00a5c790 00a5c
 T3	standin_alias	CTCBulletTime	2	2	engine/CTCBulletTime.h	0079c640 0079c660
 T3	standin_alias	CTCCombat	2	2	engine/CTCCombat.h	007332d0 00734050
 T3	standin_alias	CTCGift	2	2	engine/CTCGift.h	008fa2f0 008fa300
+T3	standin_alias	CTCHeroExperience	2	2	engine/CTCHeroExperience.h	006d6810 006d8ad0
 T3	standin_alias	CTCHeroOpinionDeedLog	2	2	engine/CTCHeroOpinionDeedLog.h	006c5a50 006c6010
 T3	standin_alias	CTCHeroSpecialMovement	2	2	engine/CTCHeroSpecialMovement.h	007e0670 007e0700
 T3	standin_alias	CTCInventoryExperience	2	2	engine/CTCInventoryExperience.h	00572672 00572689
@@ -1096,6 +1095,7 @@ T3	standin_alias	CTCGhostSword	1	1	engine/CTCGhostSword.h	007c5440
 T3	standin_alias	CTCGraphicAppearance	1	1		004bbfd0
 T3	standin_alias	CTCHaste	1	1	engine/CTCHaste.h	007fffa0
 T3	standin_alias	CTCHero	1	1	engine/CTCHero.h	004ab270
+T3	standin_alias	CTCHeroRangedAttacks	1	1	engine/CTCHeroRangedAttacks.h	00789e60
 T3	standin_alias	CTCInventory	1	1	engine/CTCInventory.h	0041ca3e
 T3	standin_alias	CTCMapwho	1	1	engine/CTCMapwho.h	0071a6d0
 T3	standin_alias	CTCNymph	1	1	engine/CTCNymph.h	0091c080
@@ -1134,7 +1134,6 @@ T3	signature	GFSerialiseMapBinaryOut	5	5		00469309 004e910f 004ec85a 00756540 00
 T3	signature	CAnimateThing	4	4	engine/CAnimateThing.h	0070d0a0 0070d390 0070e650 0070e6a0
 T3	signature	CQuestManager	4	5	engine/CQuestManager.h	004b1960 004b19f0 004b2510 004b3a20
 T3	signature	CTCHeroStats	4	6	engine/CTCHeroStats.h	0057a6b8 0057ae53 0057bb8d 0057bc6e
-T3	signature	CTCTavernGame	4	4	engine/CTCTavernGame.h	005e9b70 005eadc0 005eaf30 005eb080
 T3	signature	CThingManager	4	5	engine/CThingManager.h	0051ebd0 00521ae0 00522600 00525cd0
 T3	signature	CAIStateGroupBase	3	6	engine/CAIStateGroupBase.h	0097dcb0 009804a0 009812c0
 T3	signature	CCreatureAction_PlayAnimation	3	6	engine/CCreatureAction_PlayAnimation.h	008424f0 00842570 008425e0
@@ -1145,6 +1144,7 @@ T3	signature	CPersistContext	3	3	engine/CPersistContext.h	009ba9d0 009baa10 009b
 T3	signature	CPlayerGui	3	3	engine/CPlayerGui.h	004387f0 00438cb0 00438ff0
 T3	signature	CTCGraphicAppearance	3	3		004bd420 004bf9e0 004c0240
 T3	signature	CTCInventoryExperience	3	3	engine/CTCInventoryExperience.h	0056e5de 0056e674 0056ef6f
+T3	signature	CTCTavernGame	3	3	engine/CTCTavernGame.h	005eadc0 005eaf30 005eb080
 T3	signature	CTCVillage	3	4	engine/CTCVillage.h	00658620 00659c7e 0065ac0e
 T3	signature	TransferVectorOfSubComponents	3	3		00f33b90 00f349f0 00f351f0
 T3	signature	C3DAnimationTransitionState	2	3	engine/C3DAnimationTransitionState.h	007105a0 00a3be70

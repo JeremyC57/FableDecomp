@@ -1,0 +1,10 @@
+graded False ?GetExtendedSightRadius@CTCPerceiveThing_Methods@@QBEMXZ -> ?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ
+leaf_raw_equal True leaf_masked_equal True 81 81
+DEF ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ - -> pickany/code
+DEF ?GetDef@CTCPerceiveThing_Methods@@QBEPBVCPerceivedThingDef@@XZ pickany/code -> -
+DEF ?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ - -> strong/code
+DEF ?GetExtendedSightRadius@CTCPerceiveThing_Methods@@QBEMXZ strong/code -> -
+DEF ?GetTimeBasedVisibilityMultiplier@CTCPerceiveThing@@ABEMXZ - -> pickany/code
+DEF ?GetVisibilityMultiplier@CTCPerceiveThing_Methods@@QBEMXZ pickany/code -> -
+DEF ?PeekGameTimeManager@CWorld@@QBEABVCGameTimeManager@@XZ - -> pickany/code

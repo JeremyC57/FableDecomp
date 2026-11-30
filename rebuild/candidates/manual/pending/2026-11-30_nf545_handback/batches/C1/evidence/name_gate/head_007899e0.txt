@@ -1,0 +1,6 @@
+007899e0 CTCHeroRangedAttacks::SetButtonPressure RELOCATION_MATCH
+FAIL 007899e0 self   split_fixable    ?SetButtonPressure@CTCHeroRangedAttacks_Methods@@QAEXM@Z   [landed: ?SetButtonPressure@CTCHeroRangedAttacks@@QAEXM@Z]
+OK   0129ba3c +f     agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL LOCAL_CLASS CTCHeroRangedAttacks_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

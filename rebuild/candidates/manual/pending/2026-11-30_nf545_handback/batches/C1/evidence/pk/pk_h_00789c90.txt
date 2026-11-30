@@ -1,0 +1,2 @@
+# leaf ?IncrementProjectileWeaponMode@CTCHeroRangedAttacks_Methods@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$CRetailVector@J@@QBEKXZ

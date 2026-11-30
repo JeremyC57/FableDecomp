@@ -1,0 +1,3 @@
+006d6470 CTCHeroExperience::ForceSpendableExperienceTo MATCH
+OK   006d6470 self   agree_pdb        ?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z
+NAME_GATE PASS

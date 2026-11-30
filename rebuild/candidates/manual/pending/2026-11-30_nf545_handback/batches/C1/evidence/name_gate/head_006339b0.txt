@@ -1,0 +1,6 @@
+006339b0 CPlayer::UninitModeBerserk RELOCATION_MATCH
+FAIL 006339b0 self   split_fixable    ?UninitModeBerserk@CPlayer_Methods@@QAEXJPAVCProcessedInput@@@Z   [landed: ?UninitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z]
+OK   00a0d2d0 +15    agree_pdb        ?RemoveFromInterface@CAInputProcess@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CAInputProcess: #include "engine/CAInputProcess.h"
+FAIL LOCAL_CLASS CPlayer_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

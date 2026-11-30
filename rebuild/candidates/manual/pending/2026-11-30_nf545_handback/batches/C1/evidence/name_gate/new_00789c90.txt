@@ -1,0 +1,7 @@
+00789c90 CTCHeroRangedAttacks::IncrementProjectileWeaponMode RELOCATION_MATCH
+OK   00789b30 +22    agree_pdb        ?ResetProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ
+OK   00789c90 self   agree_pdb        ?IncrementProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CHeroCombatDefCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

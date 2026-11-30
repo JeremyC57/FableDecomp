@@ -1,0 +1,4 @@
+00633b10 CPlayer::InitModeQuestCompletionUI RELOCATION_MATCH
+OK   00633b10 self   agree_pdb        ?InitModeQuestCompletionUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+OK   00a0d2d0 +a     agree_pdb        ?RemoveFromInterface@CAInputProcess@@QAEXXZ
+NAME_GATE PASS

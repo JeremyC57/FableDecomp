@@ -1,0 +1,5 @@
+# leaf ?GetExtendedSightRadius@CTCPerceiveThing@@QBEMXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?PeekGameTimeManager@CWorld@@QBEABVCGameTimeManager@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@$$CBVCPerceivedThingDef@@@@QBEPBVCPerceivedThingDef@@XZ
+EQ        EQ                 00744580 o        pickany     72 leaf=n reach=n ?GetTimeBasedVisibilityMultiplier@CTCPerceiveThing@@ABEMXZ

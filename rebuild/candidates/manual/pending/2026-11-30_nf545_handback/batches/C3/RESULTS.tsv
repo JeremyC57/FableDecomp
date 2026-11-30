@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005e9b70	ACCEPT	?SetStateAfterTime@CTCTavernGame@@QAEXJM@Z	?SetStateAfterTime@CTCTavernGame@@QAEXW4ETavernGameStates@1@M@Z	NF545 item 2 (NF543 R489-3 drop; full gates): the row takes engine/CTCTavernGame.h (FABLE_RETAIL_CTCTAVERNGAME, the landed SetState 0x005E9B20 preamble), whose class defines the nested ETavernGameStates; the row-local class and `typedef long` go. 0x007DB6A0 binds the PDB spelling.

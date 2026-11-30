@@ -4,29 +4,21 @@
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (twice, on PerceivedThing +0x0c).
 // Layout: engine/CTCPerceiveThing.h (PerceivedThing +0x0c, IgnoreFOVLineOfSight +0x2f); CThing +0x10 = the thing type byte.
 // Shape: nested ifs with a long 0/1 result; the pointer object's address kept in esi across both GetPItem calls.
-// Leaf: IsPlayerIgnoreFOVLineOfSight
+// Leaf: ?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing@@QBE_NXZ
+// NF545 (2026-11-30; item 1, NF542 screen score 2, port_onto_header R522-7): was ?IsPlayerIgnoreFOVLineOfSight@CTCPerceiveThing_Methods@@QBEJXZ
+//   (the row-local _Methods carrier, a long result and a reinterpret_cast view of PerceivedThing); now defined on the real class of
+//   engine/CTCPerceiveThing.h (FABLE_RETAIL_CTCPERCEIVETHING_SMELL: PerceivedThing is CIntelligentPointer<const CThing>), bool as the PDB;
+//   `return a && b && c;` keeps retail's `mov eax,1` / `xor eax,eax` (nested ifs returning true give `mov al,1`).
+#define FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CTCPerceiveThing.h"
 
-#include "engine/CThing.h"
-
-class CBaseObject;
-class CBaseObjectPointer;
-#include "engine/CIntelligentPointer.h"
-
-
-struct CTCPerceiveThing_Methods : CTCPerceiveThing {
-    long IsPlayerIgnoreFOVLineOfSight() const;
-};
-
-long CTCPerceiveThing_Methods::IsPlayerIgnoreFOVLineOfSight() const
+bool CTCPerceiveThing::IsPlayerIgnoreFOVLineOfSight() const
 {
-    const CIntelligentPointer<CThing>* perceived = reinterpret_cast<const CIntelligentPointer<CThing>*>(PerceivedThing);
-    if (perceived->Get()) {
-        if (perceived->Get()->GetType() == 2) {
-            if (IgnoreFOVLineOfSight)
-                return 1;
-        }
-    }
-    return 0;
+    return PerceivedThing.Get() && PerceivedThing.Get()->GetType() == 2 && IgnoreFOVLineOfSight;
 }

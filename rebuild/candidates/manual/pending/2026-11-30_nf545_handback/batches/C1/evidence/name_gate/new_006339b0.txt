@@ -1,0 +1,4 @@
+006339b0 CPlayer::UninitModeBerserk RELOCATION_MATCH
+OK   006339b0 self   agree_pdb        ?UninitModeBerserk@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+OK   00a0d2d0 +15    agree_pdb        ?RemoveFromInterface@CAInputProcess@@QAEXXZ
+NAME_GATE PASS

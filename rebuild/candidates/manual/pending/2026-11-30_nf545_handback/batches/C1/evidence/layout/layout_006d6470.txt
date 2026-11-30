@@ -1,0 +1,53 @@
+== HEAD CTCHeroExperience
+         0 | class CTCHeroExperience
+         0 |   void * __vftable
+         4 |   unsigned char[8] _base_0x04
+        12 |   long FishingLevel
+        16 |   long TotalExperiencePoints
+        20 |   long ExperiencePointsAvailableToSpend
+        24 |   unsigned char[12] StatExperiencePoints
+        36 |   unsigned char[12] TrainableStatLevels
+        48 |   float ExperienceMultiplierParam
+        52 |   float LastExperienceMultiplierParam
+        56 |   long ExperienceAttenuationTimer
+        60 |   _Bool AbleToGainExperience
+        61 |   unsigned char[3] _pad_0x3d
+        64 |   unsigned char[4] Pickups
+        68 |   unsigned char[12] ExperienceSpentOnStats
+        80 |   unsigned char[4] AttackHistory
+        84 |   CDefPointeeBase * PDef_Object
+        88 |   CDefPointeeBase * PHeroCombatDef_Object
+        92 |   unsigned char[4] PHeroStatsDef
+           | [sizeof=96, align=1,
+           |  nvsize=96, nvalign=1]
+
+== NEW
+         0 | class CTCHeroExperience
+         0 |   class CTCBase (primary base)
+         0 |     class CBaseClassNonCopyable (primary base)
+         0 |       class CBaseClass (primary base)
+         0 |         (CBaseClass vftable pointer)
+         4 |     CThing * ParentThing
+         8 |     _Bool ToBeRemoved
+         9 |     _Bool IsInGlobalUpdateTCs
+        12 |   long FishingLevel
+        16 |   long TotalExperiencePoints
+        20 |   long ExperiencePointsAvailableToSpend
+        24 |   unsigned char[12] StatExperiencePoints
+        36 |   unsigned char[12] TrainableStatLevels
+        48 |   float ExperienceMultiplierParam
+        52 |   float LastExperienceMultiplierParam
+        56 |   long ExperienceAttenuationTimer
+        60 |   _Bool AbleToGainExperience
+        64 |   unsigned long Pickups
+        68 |   unsigned char[12] ExperienceSpentOnStats
+        80 |   unsigned long AttackHistory
+        84 |   class CDefPointer<const class CHeroExperienceDef> PDef
+        84 |     CDefPointeeBase * Object
+        88 |   class CDefPointer<const class CHeroCombatDef> PHeroCombatDef
+        88 |     CDefPointeeBase * Object
+        92 |   class CDefPointer<const class CHeroStatsDef> PHeroStatsDef
+        92 |     CDefPointeeBase * Object
+           | [sizeof=96, align=4,
+           |  nvsize=96, nvalign=4]
+

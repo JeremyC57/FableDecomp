@@ -1,0 +1,5 @@
+graded False ?IncrementProjectileWeaponMode@CTCHeroRangedAttacks_Methods@@QAEXXZ -> ?IncrementProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 39 39
+DEF ?IncrementProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ - -> strong/code
+DEF ?IncrementProjectileWeaponMode@CTCHeroRangedAttacks_Methods@@QAEXXZ strong/code -> -
+DEF ?InternalGetObject@?$CDefPointer@$$CBVCHeroCombatDef@@@@QBEPAVCDefPointeeBase@@XZ - -> pickany/code

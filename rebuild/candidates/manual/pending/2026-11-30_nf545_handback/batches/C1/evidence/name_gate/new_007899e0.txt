@@ -1,0 +1,5 @@
+007899e0 CTCHeroRangedAttacks::SetButtonPressure RELOCATION_MATCH
+OK   007899e0 self   agree_pdb        ?SetButtonPressure@CTCHeroRangedAttacks@@QAEXM@Z
+OK   0129ba3c +f     agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+NAME_GATE FAIL (1)
