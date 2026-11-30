@@ -1,0 +1,32 @@
+# PLAN2 (2026-11-30): the whole naming queue, fastest fixes first
+
+The owner asked for "a full comprehensive updated plan based on fastest naming fixes first", written by a Fable agent framed as an
+expert game reverse engineer. The coordinator adopted it on 2026-11-30, after the checks below. It replaces sections 3 to 6 of
+`docs/pipeline/NAMING_QUEUE_PLAN.md`.
+
+- `PLAN.md` is the plan: packages P0 to P14 and H, the schedule for two agents, tooling, and rulings RP-1..9 as ruled.
+- `INVENTORY.md` has the arithmetic, and `SAMPLES.md` the measurements behind the yields.
+- `FUNCLET_PARENTS.tsv` is RP-1's expected address list. `T3_STALE_CANDIDATES.tsv` is P0c's list.
+- **`tools/`:** `classify.py`, `package.py`, `report.py`, `mkinv.py` and `common.py`.
+  - Run them in that order on a fresh `naming_status.py --dump-rec` to rebuild INVENTORY.tsv. Its `package` column (column 3) is the
+    selector for every brief.
+  - INVENTORY.tsv itself (6 MB) is not committed: it goes stale at every landing.
+- **Pinned:** the counts are from commit `0b668bb5c9` (agree_pdb 32,040, open 21,087).
+
+## The coordinator's checks before adoption
+- The packages partition OPEN.tsv exactly: 21,087 addresses, each once, and none is TBD.
+- Each package names a selector, recipe, yield basis, depends-on, stop rule and byte risk.
+- **The 1,031 unlanded open addresses need no new row.** Each closes by editing landed emitter, binder or caller rows (PLAN.md section
+  2).
+- RP-1's PDB grep: `__ehhandler$` and `__unwindfunclet$` occur 0 times in each of the three name sets.
+
+## Rulings (coordinator via the advisor)
+- **RP-1 yes, with a parent condition:** 92 funclets close now; the rest close with their parents.
+- **RP-2 yes:** the slot-honest line is a lower bound.
+- **RP-3 deferred** to phase 7.
+- **RP-4 yes,** with a name screen.
+- **RP-5 deferred** to phase 6.
+- **RP-6 yes.**
+- **RP-7 yes,** from phase 2.
+- **RP-8 yes,** after the five-pair sample.
+- **RP-9 no:** the NUISystem branch goes to HEADER_QUEUE.

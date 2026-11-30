@@ -922,3 +922,6 @@ to the naming lane (56 yes, 161 opt-in). NF526 replaced HP30, so both agents are
 **NF525 landed** (2026-11-30, rulings R525-1..3): 11 rows; agree_pdb 32,045 -> 32,054. Its port_onto_header screen cut HP28's
 532 pairs to 322 candidates, now NF527's pool. Calibration (R521-2) 6 of 10. PLAN2 (the full plan) handed back an inventory that
 partitions all 21,087 open addresses; it is filling the missing package fields before adoption.
+
+**PLAN2 adopted** (2026-11-30): its missing package fields were filled, and the 1,031 unlanded open addresses need no new row. Rulings
+RP-1..9 are in `naming/plan2/README.md`. RP-1 closes 92 funclets now, not 1,332.

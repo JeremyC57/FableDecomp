@@ -1,0 +1,425 @@
+line	tag	addresses	unit
+57	nf285	007ff7d0	standin_alias port
+79	nf287	0064b668	entry 44: binder(s) opened (tri3): free 
+86	nf287	00bdc450	entry 51: binder(s) opened (tri3): free 
+103	nf287	008688f0	entry 68: binder(s) opened (tri3): free 
+119	nf289	00415fbc	entry 4: binder(s) opened (tri3): stand-
+124	nf289	0082a890	entry 11: binder(s) opened (tri3): stand
+146	nf289	008ed040	entry 41: binder(s) opened (tri3): stand
+147	nf289	008ed1f0	entry 42: binder(s) opened (tri3): stand
+148	nf289	00779e10	entry 43: binder(s) opened (tri3): stand
+149	nf289	006c3b70	entry 45: binder(s) opened (tri3): stand
+151	nf289	00780410	entry 47: binder(s) opened (tri3): stand
+152	nf289	006d4d70	entry 48: binder(s) opened (tri3): stand
+156	nf289	005bf3f1	entry 52: binder(s) opened (tri3): stand
+157	nf289	005bf91a	entry 53: binder(s) opened (tri3): stand
+159	nf289	005b4a95	entry 55: binder(s) opened (tri3): stand
+163	nf289	00640bb0	entry 59: binder(s) opened (tri3): stand
+167	nf291	0072acf0	entry 6: binder(s) opened: local CTCSpec
+168	nf291	007f5890	entry 7: binder(s) opened: local CTCTarg
+169	nf291	008abb50	entry 8: binder(s) opened: local CTCTarg
+170	nf291	00787bfe	entry 10: binder(s) opened: local CTCTra
+173	nf291	0065bffa	entry 13: binder(s) opened: local CTCVil
+181	nf291	00830eb0	entry 21: binder(s) opened: local CThing
+182	nf291	00663610	entry 22: binder(s) opened: local CThing
+184	nf291	00666830	entry 24: binder(s) opened: local CThing
+185	nf291	0051efc0	entry 25: binder(s) opened: local CThing
+194	nf291	004fc970	entry 36: binder(s) opened: local CWorld
+330	nf292	00a99110	entry 14: order 2. The binder defines a 
+458	nf298	00d81c00	defines an owner Alloc PDB symbol as a s
+459	nf298	00d81c30	defines an owner Alloc PDB symbol as a s
+460	nf298	00d83f00	defines an owner Alloc PDB symbol as a s
+461	nf298	00d84470	defines an owner Alloc PDB symbol as a s
+462	nf298	00d9eb20	defines an owner Alloc PDB symbol as a s
+463	nf298	00d9edf0	defines an owner Alloc PDB symbol as a s
+464	nf298	00d9ee00	defines an owner Alloc PDB symbol as a s
+465	nf298	00d9f150	defines an owner Alloc PDB symbol as a s
+466	nf298	00d9f250	defines an owner Alloc PDB symbol as a s
+467	nf298	00d9ffa0	defines an owner Alloc PDB symbol as a s
+468	nf298	00dc0150	defines an owner Alloc PDB symbol as a s
+469	nf298	00dcf5e0	defines an owner Alloc PDB symbol as a s
+470	nf298	00dcf5f0	defines an owner Alloc PDB symbol as a s
+471	nf298	00dcf6b0	defines an owner Alloc PDB symbol as a s
+472	nf298	00dcf6c0	defines an owner Alloc PDB symbol as a s
+473	nf298	00e5e090	defines an owner Alloc PDB symbol as a s
+474	nf298	00e5e0a0	defines an owner Alloc PDB symbol as a s
+496	nf301	00a0af40	port
+501	nf301	005ed070	port
+503	nf301	004582d6	port
+510	nf299	008fa9f0	identity research
+512	nf299	00662410	port
+515	nf299	00416225	port
+535	nf300	0041db1d	port
+548	nf302	006868f0	port
+549	nf302	00686d30	port
+550	nf302	00686fa0	port
+552	nf302	008128f0	port
+554	nf302	00870bb0	port
+563	nf302	006d63a0	port
+565	nf302	005bc58f	port
+567	nf302	005bc65c	port
+576	nf302	006412b0	local-model debt
+585	nf303	007325d0	drectve unit
+586	nf303	00748900	drectve unit
+587	nf303	007afa90	drectve unit
+588	nf303	007b2540	drectve unit
+589	nf303	007b2600	drectve unit
+590	nf303	007e6e00	drectve unit
+591	nf303	007e7d80	drectve unit
+593	nf303	0080fe60	drectve unit
+834	nf303	00780400	port (census)
+852	nf303	004537e9	port (census)
+1061	nf305	0072b940	port
+1062	nf305	007b8aa0	port
+1063	nf305	007e4040	port
+1066	nf305	009fa620	port
+1069	nf305	004c7a60	port
+1071	nf305	0082d000	port
+1072	nf305	00661cd0	port
+1074	nf305	00661f70	port
+1075	nf305	006624f0	port
+1076	nf305	00662650	port
+1079	nf305	00663990	port
+1098	nf306	006daa90	drectve unit
+1099	nf306	00702930	drectve unit
+1102	nf306	007ad9c0	drectve unit
+1107	nf306	007fcd50	drectve unit
+1113	nf307	006d4e60	port
+1121	nf307	00584b86	port
+1122	nf307	005f0dc5	port
+1123	nf307	005f1320	port
+1131	nf307	007cd390	pick-any scaffolding
+1133	nf308	00686a70	port
+1134	nf308	00686d40	port
+1139	nf308	006e0e80	port
+1147	nf308	005ea9b0	port
+1163	nf308	00ab3740	port
+1165	nf308	004faff0	port
+1175	nf308	006f2c00	port
+1178	nf308	008565e0	port
+1180	nf308	008f7860	port
+1181	nf308	00864840	port
+1185	nf308	0085ef70	port
+1187	nf308	0085f0c0	port
+1189	nf308	0085f200	port
+1190	nf308	0085f2b0	port
+1191	nf308	0085f470	port
+1192	nf308	0085f560	port
+1194	nf308	0085f8d0	port
+1196	nf308	007f59f0	port
+1205	nf310	00772120	port
+1207	nf310	007751a0	port
+1235	nf310	0099b800	port
+1240	nf310	009fb750	pick-any scaffolding
+1248	nf311	004c7950	port
+1250	nf311	00661b40	port
+1254	nf311	00409730	port
+1287	nf311	009b4030	port
+1300	nf311	00c006a0	port
+1301	nf311	00c021c0	port
+1302	nf311	00c021f0	port
+1305	nf311	008091a0	port
+1306	nf311	0078b7c0	port
+1309	nf311	00870c90	port
+1311	nf311	009a3640	port
+1325	nf311	0082a500	port
+1476	nf313	0065a8ee	port
+1505	nf312	007aebe0	port (census)
+1517	nf312	006689e0	pick-any scaffolding
+1519	nf316	00ad89b0	port
+1521	nf314	004c79f0	port
+1542	nf314	00f08590	port
+1554	nf315	00430300	port
+1556	nf315	007122c0	port
+1563	flatten1	00662090	identity research
+1582	flatten2	00528440	shared-name cluster ?CTCCarryable_OnKill
+1597	flatten2	0056cfd0	shared-name cluster ?CTCCarryable_OnKill
+1601	flatten2	005e2460	shared-name cluster ?CTCCarryable_OnKill
+1605	flatten2	00615610	shared-name cluster ?CTCCarryable_OnKill
+1623	flatten2	00696af0	shared-name cluster ?CTCCarryable_OnKill
+1628	flatten2	006c75a0	shared-name cluster ?CTCCarryable_OnKill
+1630	flatten2	006dc970	shared-name cluster ?CTCCarryable_OnKill
+1631	flatten2	006dc9b0	shared-name cluster ?CTCCarryable_OnKill
+1634	flatten2	006f0bc0	shared-name cluster ?CTCCarryable_OnKill
+1635	flatten2	006f1cb0	shared-name cluster ?CTCCarryable_OnKill
+1663	flatten2	00835140	shared-name cluster ?CTCCarryable_OnKill
+1664	flatten2	00869900	shared-name cluster ?CTCCarryable_OnKill
+1675	flatten2	00990120	shared-name cluster ?CTCCarryable_OnKill
+1678	flatten2	009aaca0	shared-name cluster ?CTCCarryable_OnKill
+1684	flatten2	009c22e0	shared-name cluster ?CTCCarryable_OnKill
+1697	flatten2	00a215d0	shared-name cluster ?CTCCarryable_OnKill
+1705	flatten2	00a7f640	shared-name cluster ?CTCCarryable_OnKill
+1706	flatten2	00a7f6b0	shared-name cluster ?CTCCarryable_OnKill
+1714	flatten2	00adb200	shared-name cluster ?CTCCarryable_OnKill
+1716	flatten2	00b3e750	shared-name cluster ?CTCCarryable_OnKill
+1724	flatten2	004cd650	shared-name cluster ?CGuiVarTransferBool
+1733	flatten2	0077f4c0	shared-name cluster ?CGuiVarTransferBool
+1734	flatten2	0081e190	shared-name cluster ?CGuiVarTransferBool
+1735	flatten2	009b89b0	shared-name cluster ?CGuiVarTransferBool
+1767	flatten2	0071a7c0	shared-name cluster ?CTCMapwho_OnDie@@YI
+1772	flatten2	004f9cfc	shared-name cluster ?CTCInventoryItem_On
+1778	flatten2	00be5c30	shared-name cluster ?CLandscapeBackgroun
+1779	flatten2	00c5e480	shared-name cluster ?CLandscapeBackgroun
+1785	flatten2	008fcf60	shared-name cluster ?CPixelShader_CountR
+1787	flatten2	00744870	shared-name cluster ?CTCPerceiveThing_Is
+1810	access2	00581d8e	self respell
+1821	access2	009c32c0	self respell
+1828	access3	00751fc0	self respell
+1835	access3	00a57a40	self respell
+1860	access4	00803b20	self respell
+1971	route4-identity	00bfe96b	identity research
+1984	nf317	00581d8e	held
+1990	nf317	009c32c0	port
+1996	nf317	00751fc0	port
+2003	nf317	00a57a40	port
+2006	nf317	00803b20	port
+2193	nf322	00bbddb0	class-model defect
+2194	nf322	00900d3d	class-model defect
+2243	nf321	009c32c0	port
+2335	nF327	0085ff10	held
+2336	nF327	00860150	held
+2780	nf326	00df6010	debt
+2783	pickany_d2inlS15	00d13580	debt
+2784	pickany_d2inlS15	00d19bd0	debt
+2785	pickany_d2inlS15	00d1a740	debt
+2786	pickany_d2inlS15	00d1b200	debt
+2787	pickany_d2inlS15	00d22f30	debt
+2788	pickany_d2inlS15	00d2d930	debt
+2789	pickany_d2inlS15	00ec4a00	debt
+2790	nf328	00d1f610	debt
+2791	nf328	00da6740	debt
+2792	nf328	00dc8030	debt
+2793	nf328	00dcc140	debt
+2794	nf328	00dde940	debt
+2795	nf328	00e0d6a0	debt
+2796	nf328	00e33b00	debt
+2797	nf328	00e399d0	debt
+2798	nf328	00e6f040	debt
+2800	nf328	00e82010	debt
+2801	nf328	00e9d800	debt
+2803	nf328	00ed45a0	debt
+2806	nf328	00def6a0	debt
+2807	nf328	00e9a5c0	debt
+2808	nf328	00af69d0	debt
+2810	nf328	00cf68c0	debt
+2812	nf331	00ce0600	debt
+2814	nf331	00cf8a70	debt
+2816	nf331	00cfe030	debt
+2817	nf331	00d17470	debt
+2818	nf331	00d1fd30	debt
+2819	nf331	00d23dc0	debt
+2820	nf331	00d2d930	debt
+2821	nf331	00d30030	debt
+2822	nf331	00d35090	debt
+2823	nf331	00d36620	debt
+2824	nf331	00d374a0	debt
+2825	nf331	00d41d00	debt
+2826	nf331	00d52e90	debt
+2827	nf331	00d643a0	debt
+2828	nf331	00d67270	debt
+2829	nf331	00d6d670	debt
+2830	nf331	00e12580	debt
+2831	nf331	00e2ff00	debt
+2833	nf333	008fdb27	table
+2834	nf333	00b16eb0	table
+2835	nf333	00b1b350	table
+2836	nf333	00b0c9c0	table
+2839	nf334	009017f2	port
+2842	nf334	004e3cb3	port
+2845	nf334	00458b9d	port
+2858	nf334	004e160c	port
+2862	nf334	005b40e6	identity research
+2867	nf334	005c39f0	port
+2870	nf334	004e33bb	port
+2871	nf334	004e2bc7	port
+2872	nf334	007bd80a	port
+2873	nf334	007bd7ca	port
+2874	nf334	00747560	identity research
+2875	nf334	004de44d	port
+2876	nf334	007876d0	port
+2878	nf334	004d7fad	port
+2884	nf336	00e96c30	port
+2885	acctB_b24C8	0070c900	port
+2886	nf337	0045d2fc	port
+2887	nf337	0045e55a	port
+2888	nf337	004604cf	port
+2889	nf337	00464536	debt
+2894	nf340	00afe910	pick-any debt (copy)
+2895	nf340	00b439c0	pick-any debt (copy)
+2896	nf340	00429c53	pick-any debt (copy)
+2899	nf340	00429f43	pick-any debt (copy)
+2900	nf340	00433530	pick-any debt (copy)
+2903	nf340	00b43720	pick-any debt (copy)
+2904	nf340	00436d60	pick-any debt (copy)
+2909	nf340	0047662a	pick-any debt (copy)
+2910	nf340	00476acf	pick-any debt (copy)
+2913	nf340	00479595	pick-any debt (copy)
+2914	nf340	004799c6	pick-any debt (copy)
+2915	nf340	00479ff3	pick-any debt (copy)
+2916	nf340	0047a407	pick-any debt (copy)
+2918	nf340	004fa1a8	pick-any debt (copy)
+2919	nf340	005bade1	pick-any debt (copy)
+2920	nf340	0042d5b1	pick-any debt (copy)
+2922	nf340	0065edba	pick-any debt (copy)
+2923	nf340	007525c0	pick-any debt (copy)
+2927	nf340	0042b1a6	pick-any debt (copy)
+2928	nf340	004676ef	pick-any debt (copy)
+2931	nf340	006a7270	pick-any debt (copy)
+2933	nf340	00807f20	pick-any debt (copy)
+2936	nf340	0080a910	pick-any debt (copy)
+2937	nf340	00807a90	pick-any debt (copy)
+2938	nf340	00807c30	pick-any debt (copy)
+2942	nf340	00809f80	pick-any debt (copy)
+2944	nf340	00569330	pick-any debt (copy)
+2948	nf340	004ac940	pick-any debt (copy)
+2950	nf340	0090e4a0	pick-any debt (copy)
+2951	nf340	00404440	pick-any debt (copy)
+2952	nf340	00a70490	pick-any debt (copy)
+2954	nf340	00a93a60	pick-any debt (copy)
+2957	nf340	00a982d0	pick-any debt (copy)
+2959	nf340	00b43870	pick-any debt (copy)
+2962	nf340	004ab130	pick-any debt (copy)
+2963	nf340	008adf10	pick-any debt (copy)
+2965	nf340	00428905	pick-any debt (copy)
+2971	nf340	00882ef0	pick-any debt (copy)
+2973	nf340	00429950	pick-any debt (copy)
+2974	nf340	00ad76e0	pick-any debt (copy)
+2976	nf340	00ad7dc0	pick-any debt (copy)
+2980	nf340	00cd20ce	pick-any debt (copy)
+2981	nf340	00cd36c2	pick-any debt (copy)
+2982	nf340	009ac700	pick-any debt (copy)
+2983	nf340	00cdd4c0	pick-any debt (copy)
+2987	pickany_d2inlS15	00b03ca0	debt
+2994	nf345	006c4560	identity research
+3001	nf346	006d3e80	pick-any debt (copy)
+3005	nf349	0042b040	port (owner onto opt-in)
+3006	nf349	0042b312	port (owner onto opt-in)
+3007	nf349	005f81be	port (owner onto opt-in)
+3008	nf350	00cd3cae	pick-any debt (copy)
+3009	nf351	00e1a990	port (shared header)
+3010	nf352	00429c6f	port (owner onto opt-in)
+3015	nf334	0045c5f6	port
+3017	nf357	0042b1a6	port (same-TU body)
+3019	nf357	005bade1	port (same-TU body)
+3021	nf357	0042b1a6	owner port
+3023	nf357	00779ef0,0077bec0	port (same-TU body)
+3024	nf357	005bade1	declaration
+3025	nf358	00429c6f	pick-any debt (copy, REOPENED)
+3026	nf358	0042b312	pick-any debt (copy, REOPENED)
+3027	nf358	0042b040	pick-any debt (copy, REOPENED)
+3028	nf359	0044c1bb	debt (pick-any copy, PRIORITY)
+3030	nf359	004304e0	debt (pick-any copy)
+3032	nf359	00432c40	debt (strong duplicate)
+3033	nf359	00749a70	debt (strong duplicate, different bodies
+3034	nf360	0042af3c	debt (strong same-TU copies)
+3035	nf360	0042af3c	pick-any debt (copy)
+3036	nf360	00428b10	pick-any debt (copy)
+3037	nf365	005ff190	port (same-TU body)
+3038	nf367	01268a74	debt (pick-any vftable copy)
+3048	nf372	00739df0	held
+3052	nf372	009eb430	standin_alias port
+3056	nf372	009f8200	standin_alias port
+3058	nf372	00bf6ac0	standin_alias port
+3066	nf370	00c3f600,00c596a0	0x00C3F600 0x00C596A0
+3067	nf370	00c5d550	0x00C5D550
+3068	nf370	004133a0,004509f8,004b75e0,004b77e0,006f8fa0,0073d7a0,0077e0a0,009a9940,00a3f730,00a6e570,00cd22a4	0x004133A0 0x004509F8 0x004B75E0 0x004B7
+3069	nf370	0041c150	0x0041C150
+3070	nf370	004b86b0,006fb460	0x006FB460 0x004B86B0
+3073	nf370	0040ec50,0043dd40,0043f960,004852d1,005d8135,00a606f0	0x0043DD40 0x0043F960 0x004852D1 0x005D8
+3074	nf370	009bde90,009bdfa0	0x009BDE90 0x009BDFA0
+3075	nf370	00a6f390,00a70130	0x00A70130 0x00A6F390
+3079	nf374	00a9b740	port
+3084	nf374	0097e330	standin_alias port
+3089	nf374	009425f0	identity
+3093	nf374	00469345	standin_alias port
+3095	nf374	00a371f0	standin_alias port
+3098	nf374	006ea2c0	standin_alias port
+3110	nf374	0099a350	standin_alias port
+3120	nf374	006dfda0	standin_alias port
+3124	nf374	009bc120	standin_alias port
+3135	nf374	00492ed1	standin_alias port
+3136	nf374	00492fb4	standin_alias port
+3138	nf374	007ebdd0	standin_alias port
+3139	nf374	007f8160	standin_alias port
+3141	nf374	007331c0	standin_alias port
+3142	nf374	007338a0	standin_alias port
+3151	nf374	00582a16	standin_alias port
+3156	nf374	0061ac60	standin_alias port
+3162	nf374	00788229	standin_alias port
+3168	nf374	00a696d0	standin_alias port
+3171	nf374	00450ba0	standin_alias port
+3173	nf374	0051e530	standin_alias port
+3179	nf374	004e2170	standin_alias port
+3180	nf374	004fc210	standin_alias port
+3181	nf374	004fcb30	standin_alias port
+3183	nf374	0063b7f0	standin_alias port
+3184	nf374	0063d4a0	port
+3235	nf376	00b80fe0	test retext (name only)
+3278	nf378	00445ae0	port
+3292	nf382	0066c000	identity
+3297	nf385	008d6960	shared header
+3304	nf387	00625340	debt (pick-any copy)
+3313	nf390	009b5a60	identity
+3314	nf392	00709a30	identity
+3315	nf391	0058578b	identity
+3323	nf391	006ce220	identity
+3324	nf393	009b4a90	port
+3326	nf394	006a4f10	shared-header port
+3328	nf394	004b87d0	tests
+3333	nf397	00763060	port
+3336	nf397	00763060	ruling
+3341	nf396	006ce220	identity
+3346	nf399	00579887	identity
+3348	nf399	006cc1e0	debt
+3349	nf399	004df507	port
+3350	nf398	004dd6f3	catalog
+3351	nf398	004e409b	catalog
+3355	nf400	004df507	debt
+3356	nf401	009e15e0	reauthor
+3357	nf401	00cac300	identity
+3358	nf403	004df365	port
+3359	nf403	004df507	port
+3360	nf403	004df4ca	port
+3361	nf403	006cb510	row
+3363	nf403	004df532	comment
+3364	nf403	0057fefb	ruling
+3367	nf406	004d31c0	done
+3368	nf406	0066122e	identity
+3369	nf406	0076c3b0	identity
+3371	nf404	004af220	identity
+3377	nf404	00c5e2c0	catalog
+3379	nf404	00c5e4e0	catalog
+3384	nf404	00c5e1c0	identity
+3389	nf407	004d4a86	self
+3390	nf407	004d4249	test
+3397	nf404	00c3c890,00c5d550,00c5e0e0,00c5e170,00c5ec40	catalog
+3401	nf408	004d3ef9	dup
+3402	nf408	004d5853	name
+3406	nf409	004da6a9	catalog
+3407	nf409	004e41a1	catalog
+3408	nf409	004e7772	catalog
+3409	nf409	005c1390	catalog
+3410	nf409	00656ead	catalog
+3422	nf411	004d4249	test
+3423	nf411	004d5853	name
+3430	nf414	004d2c42,004d4369	header
+3431	nf414	004d2b8d,004d2c7b,004d66c3	header
+3432	nf414	004d2a91,004d2b17	tools
+3435	nf412	004debff	identity
+3439	nf412	004db072	note
+3451	nf416	005c149e,005c1937,005c1996	catalog
+3453	nf418	006cfec0	hygiene
+3455	nf418	0129b004	data
+3459	nf417	00b1ae00	note
+3463	nf419	00000000,ffffffff	audit
+3466	nf420	00d1eae0	names
+3467	nf422	00a98ab0,00a999b0	port
+3468	nf422	00a9a8c0	port
+3483	nf423	00a63c00	name
+3595	nf481	007fc6f0	R481-10 | header debt
+3596	nf481	007fc710	R481-10 | header debt
+3599	nf491	00408c90	header edit
+3602	nf491	005dc020	header edit
+3603	nf491	0083fce0	header edit
+3604	nf491	00bdd0e0	header edit
+3606	nf491	00bebed0	header edit

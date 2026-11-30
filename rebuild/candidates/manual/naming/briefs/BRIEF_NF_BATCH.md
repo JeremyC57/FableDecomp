@@ -1339,3 +1339,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     The count is now 6 of 10.
   - **Post on a self respell:** land_check's rename-only stage applies to rename-only rows. A row whose defined self changes (a
     full-gate port or respell) fails it by design, so post runs pk, then witness, for such batches.
+- **PLAN2 adopted (2026-11-30; coordinator via the advisor):** `naming/plan2/PLAN.md` replaces the old plan's sections 3 to 6.
+  Rulings:
+  - **RP-1:** a funclet thin row closes as agree_std (kind funclet, on its own SUMMARY line) only when its parent is closed.
+  - **RP-2:** the slot-honest count is printed as a lower bound beside the plain one, and RHP25-5 stands.
+  - **RP-3:** deferred to phase 7.
+  - **RP-4:** a no-hint unverified name is registered after the scripted search and a name screen (placeholders go to P13), with a
+    read of a random 30 first.
+  - **RP-5:** deferred to phase 6.
+  - **RP-6:** near-PDB unverified addresses join the queue.
+  - **RP-7:** the `CF` header split between the two naming agents starts in phase 2.
+  - **RP-8:** a derived `??_G` folded onto its base is a fold_list line after the five-pair sample, and each name must be in a PDB set.
+  - **RP-9:** no local-model respell for the NUISystem emitters; it is a HEADER_QUEUE item.
