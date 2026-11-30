@@ -20,6 +20,10 @@ a case needs it. The coordinator keeps this page current.
   header lane.
 - A declaration-only explicit specialization of a std destructor may keep a NEQ shared body out of a row's object (RHP23-2).
 - Size-optimised rows put `#pragma optimize` after the includes (F519-3).
+- A slot respell on a row-local model of a class with no engine header: `virtual` with the pad shrunk so sizeof and every offset stay (i), or
+  the R488-2 drop of an unreferenced field (iii), each with a DEBT line. Putting the vfptr in a row-local model of a class that HAS a header
+  needs a checkable reason the header cannot serve, else the row goes to port_onto_header (R520-2).
+- A ctor that needs an override its header lacks waits for a header-lane opt-in; read the override row's own Leaf first (R520-1).
 
 ## Gates (every unit)
 - vland HEAD = new; leaf raw-equal; `.drectve` equal; name_gate no worse.

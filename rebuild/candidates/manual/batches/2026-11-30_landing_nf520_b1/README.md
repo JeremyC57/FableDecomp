@@ -21,7 +21,8 @@ The landing's common checks are in `../2026-11-30_landing_nf520_a1/README.md`.
 - **NF520's gates:**
   - vland HEAD = new; objgate ALL_EQ under the self renames; `.drectve` equal; name_gate no worse.
   - No `??_7` / `??_G` / `??_E` emitted. Strict unchanged HEAD v new.
-  - Definer link: the six PDB slot names go from unresolved to resolved, with 0 duplicates.
+  - Definer link (NF520's six-row run, including the held 0x00477288): the six PDB slot names go from unresolved to resolved, with 0
+    duplicates.
 - **Table:**
   - HAND_TABLE_CHANGES.tsv: the five slot lines, each witnessed by its vftable emitter. They were confirmed with the slot reader by
     NF520, and REPRODUCED_SLOT in the coordinator's control.
