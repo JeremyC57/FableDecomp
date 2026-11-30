@@ -1,0 +1,5 @@
+00764f70 NShape::CShape::~CShape RELOCATION_MATCH
+OK   00764f70 self   split_fixable    ??1CShape@NShape@@UAE@XZ   [landed: ??1CBase_00764f70@@QAE@XZ]
+OK   00bfea14 +12    agree_std        _free
+OK   0126a208 +5     agree_pdb        ??_7CShape@NShape@@6B@
+NAME_GATE PASS

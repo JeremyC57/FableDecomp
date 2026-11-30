@@ -1,0 +1,28 @@
+NF534 I0 census (R522-6 / R522-8 / NF514; R507-3 for the new spellings), HEAD 25fd5af672.
+Object census: work/cen0 (every landed source naming CCameraPointModeBase, 18), work/cen0b (every other landed source naming CSnapToPoint or CFixedDolly,
+13), compiled HEAD compile-only (tools/job_cen0.sh / job_cen0b.sh), llvm-nm DEF lines (cen0 ran ~12:49, inside the coordinator's reverted-landing window: of
+its objects only 0x0056E2F0 could differ, and it read HEAD's UAE spelling; the unit's six rows were recompiled from 25fd5af672 in work/I0/obj_h); for NShape the NF532 I1 object census (work/cen1 of
+agentNF532: 148 sources naming CCameraPointModeBase / NShape / CGenericVar / FableGenericVar / CBase_00764f70, HEAD 02f0f67a16): none of those 148
+sources is newer than that census (checked against HEAD 25fd5af672).
+
+Old spellings the unit drops:
+??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z: 0x0056E2F0 only (its own HEAD object) -> no other emitter; no table line binds it.
+??_ECCameraPointModeBase@NCameraModes@@UAEPAXI@Z: 0x0056E2F0 only.
+??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z (NEQ copies): HEAD 0x0056E2D0 (28 B), 0x0056E3E0 (30 B), 0x0069DF50 (30 B) -> new: 0x0056E2D0
+  (49 B, pk EQ at 0x0056E2F0) and 0x0056E2F0 (leaf); 0x0056E3E0 / 0x0069DF50 no longer emit it.
+??_7CCameraPointModeBase@NCameraModes@@6B@: HEAD 0x0056E2D0 / 0x0056E2F0 / 0x0056E330 / 0x0056E3E0 / 0x0069DF50 / 0x0069DF80 -> new: 0x0056E2D0,
+  0x0056E2F0, 0x0056E330, 0x0069DF80 (the last two read slot 0 ?v00@CCameraPointModeBase: emitter-model debt, FOLLOWUPS F534-1).
+??0CCameraPointModeBase@NCameraModes@@QAE@XZ / ??0CSnapToPoint@NCameraModes@@QAE@XZ / ??0CFixedDolly@NCameraModes@@QAE@XZ / ?MakeOne@@YAPAXXZ:
+  pick-any / strong helpers of the HEAD harnesses, NOADDR, no table line; MakeOne's HEAD duplicates (0x0056E3E0 v 0x0069DF50 v 0x007650D0) go.
+??1CBase_00764f70@@QAE@XZ: none besides 0x007650D0's HEAD object (NF532 census) -> TABLE replace.
+??_7CTrack@@6B@: none besides 0x007650D0's HEAD object -> TABLE delete (0x0126A288 keeps ??_7CTrack@NShape@@6B@, witness 0x00761F40).
+??_GCTrack@@UAEPAXI@Z: none besides 0x007650D0.
+??1CShape@NShape@@QAE@XZ: still the self of 0x00761BD0 / 0x00765050 (and emitted by 0x00762480 / 0x00762AB0): no reloc_bindings line binds it; untouched.
+??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@...: NF532's harness copy is gone (0x007650D0 declares no ctor); the table line
+  (target 0x00761F40, witness 0x007624E0) keeps 0x007624E0 as its only reference; no object of this unit defines it.
+
+New spellings (sources only, R508-2): ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z / ??_E...MAE: the unit rows only. ??1CSnapToPoint@NCameraModes@@UAE@XZ,
+??1CFixedDolly@NCameraModes@@UAE@XZ, ??1CTrack@NShape@@UAE@XZ (gained pick-any, NOADDR leaf n reach n): no landed object, reloc_bindings or self_symbols
+line names them. ??1CShape@NShape@@UAE@XZ: 0x00765080 / 0x00765370 (pick-any, EQ 43 v 43 at 0x00764F70, coordinator), U in 0x007634E0.
+Gained copies named in reloc_bindings.tsv (coordinator check): ??1?$vector@VC3DVector@@... (EQ at 0x004DCFBB), ??_GCShape@NShape@@UAEPAXI@Z (EQ at
+0x00764FC0), ??_7CTrack@NShape@@6B@ (data, 0x0126A288; landed definer 0x00761F40). No other gained copy is named in the table.

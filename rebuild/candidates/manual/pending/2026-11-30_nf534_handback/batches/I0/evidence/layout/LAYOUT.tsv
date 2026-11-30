@@ -1,0 +1,6 @@
+0056e2f0	SAME	NCameraModes::CCameraPointModeBase	192	192	
+0056e2d0	SAME	NCameraModes::CCameraPointModeBase	172	172	
+0056e3e0	SAME	NCameraModes::CSnapToPoint	4	4	
+0069df50	SAME	NCameraModes::CFixedDolly	4	4	
+00764f70	DIFF	NShape::CShape	32	32	
+007650d0	NO_DUMP	NShape::CTrack	?	40	18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF534/batches/I0/evidence/layout/_lay_007650d0_H.cpp:27:39: error: use of undeclared identifier 'NShape'

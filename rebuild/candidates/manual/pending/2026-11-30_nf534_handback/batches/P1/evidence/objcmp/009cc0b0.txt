@@ -1,0 +1,4 @@
+graded False ?GetRandomValidationValue@CBankFile@@SAKXZ -> ?GetRandomValidationValue@CBankFile@@AAEKXZ
+leaf_raw_equal True leaf_masked_equal True 163 163
+DEF ?GetRandomValidationValue@CBankFile@@AAEKXZ - -> strong/code
+DEF ?GetRandomValidationValue@CBankFile@@SAKXZ strong/code -> -

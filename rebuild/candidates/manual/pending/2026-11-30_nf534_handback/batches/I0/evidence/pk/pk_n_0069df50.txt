@@ -1,0 +1,3 @@
+# leaf ??_GCFixedDolly@NCameraModes@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??1CFixedDolly@NCameraModes@@UAE@XZ
+NOADDR    NOADDR                    - -        strong      15 leaf=n reach=n ?DestroyOne@?A0x9d3626f4@@YAXPAVCFixedDolly@NCameraModes@@@Z

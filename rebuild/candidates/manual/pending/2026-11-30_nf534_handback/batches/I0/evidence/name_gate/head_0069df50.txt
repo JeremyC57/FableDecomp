@@ -1,0 +1,8 @@
+0069df50 NCameraModes::CFixedDolly::`scalar deleting destructor' RELOCATION_MATCH
+OK   0056e2d0 +a     agree_pdb        ??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+OK   0069df50 self   agree_pdb        ??_GCFixedDolly@NCameraModes@@UAEPAXI@Z
+OK   00bfe9bc +17    agree_pdb        ??3@YAXPAX@Z
+OK   0125c48c +5     agree_pdb        ??_7CFixedDolly@NCameraModes@@6B@
+FAIL LOCAL_CLASS CCameraPointModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFixedDolly: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

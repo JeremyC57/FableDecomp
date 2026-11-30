@@ -1,0 +1,14 @@
+== HEAD NCameraModes::CFixedDolly
+         0 | class NCameraModes::CFixedDolly
+         0 |   class NCameraModes::CCameraPointModeBase (primary base)
+         0 |     (CCameraPointModeBase vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class NCameraModes::CFixedDolly
+         0 |   class NCameraModes::CCameraPointModeBase (primary base)
+         0 |     (CCameraPointModeBase vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

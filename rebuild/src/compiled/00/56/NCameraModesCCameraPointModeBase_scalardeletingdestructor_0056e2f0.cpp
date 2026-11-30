@@ -1,5 +1,12 @@
 // NCameraModes::CCameraPointModeBase::`scalar deleting destructor'(unsigned int) -- its vtable, ~PCameraPoint, the camera-mode base destructor, free for flag bit 0
-// Leaf: ??_GCCameraPointModeBase
+// Leaf: ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
+// Name (NF532, 2026-11-30; NF529-2, F529-7): FableWin.pdb ??1CCameraPointModeBase@NCameraModes@@MAE@XZ / ??_ECCameraPointModeBase@NCameraModes@@MAEPAXI@Z
+//   and Ego_d carved ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z: the destructor is protected virtual, so the deleting destructor spells MAE
+//   (the landed binders 0x0056E3E0 / 0x0069DF50 already call ??1CCameraPointModeBase@NCameraModes@@MAE@XZ, and their emitted base vftable's slot 0
+//   reads ??_E...MAEPAXI@Z). The row-local model's destructor moves from public to protected (a rename inside the row-local model, R522-7: no new
+//   member, vfptr or layout change; no engine header models CCameraPointModeBase). Was self ??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z.
+// Unit (NF534 item 0, 2026-11-30; RHP5-9 / RHP18-1): lands with 0x0056E2D0 (its TU now emits this same 49-byte body, pk EQ here) and
+//   0x0056E3E0 / 0x0069DF50 (they no longer emit this class's vftable or deleting destructor): every landed copy of this spelling reads EQ.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe 0x0056E2F0, 49 bytes; NCameraModes::CCameraPointModeBase vtable 0x0124DDDC slot 0
 // (rtti-vtables.tsv). The manifest label "CThingTrackNode::`vector_deleting_destructor'" is propagated.
@@ -39,6 +46,7 @@ struct CCameraPointModeBase : CBase {
     float               FOV;                             // +0xb8
     bool                CutInto;                         // +0xbc
     bool                CutOutOf;                        // +0xbd
+protected:
     virtual ~CCameraPointModeBase() {}
 };
 

@@ -2388,8 +2388,9 @@ address	set	witnessed_by_other_row	symbol
 00763a10	fablewin	y	?DeleteData@?$CCountedPointer@VCShape@NShape@@@@SIXPAX@Z
 007642c0	fablewin	y	?Reset@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@@Z
 00764f60	fablewin	y	?UpdateSubdivisions@CShape@NShape@@UAEXXZ
+00764f70	fablewin	y	??1CShape@NShape@@UAE@XZ
 00765040	fablewin	y	?GetType@CClosedShapeBase@NShape@@UBE?AW4EShape@2@XZ
-007650c0	fablewin	n	?GetType@CTrack@NShape@@UBE?AW4EShape@2@XZ
+007650c0	fablewin	y	?GetType@CTrack@NShape@@UBE?AW4EShape@2@XZ
 00765610	fablewin	n	?GetInterfaceType@CTCShapeManager@@UBE?AW4ETCInterfaceType@@XZ
 00765640	fablewin	n	?IsComponentSerialisable@CTCShapeManager@@UBE_NXZ
 00765650	fablewin	n	?HasFrameUpdate@CTCShapeManager@@UBE_NXZ
@@ -7420,6 +7421,7 @@ address	set	witnessed_by_other_row	symbol
 0126a0bc	egod	y	??_7CTCCameraPointScriptedSpline@@6B@
 0126a208	egod	y	??_7CShape@NShape@@6B@
 0126a240	egod	y	??_7CSubdivisionTriangle@NShape@@6B@
+0126a288	egod	y	??_7CTrack@NShape@@6B@
 0126a2a4	egod	y	??_7CTCShapeManager@@6B@
 0126a31c	egod	y	??_7CBasicShape@NShape@@6B@
 0126a3a4	egod	y	??_7CTCObjectAugmentations@@6B@

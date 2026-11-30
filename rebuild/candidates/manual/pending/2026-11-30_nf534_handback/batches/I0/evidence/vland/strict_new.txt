@@ -1,0 +1,7 @@
+0056e2f0 rc=0 0056e2f0   HEADER_POLICY    -      `scalar_deleting_destructor'
+0056e2d0 rc=0 0056e2d0   RELOCATION_MATCH PASS   ~CCameraPointModeBase
+0056e3e0 rc=0 0056e3e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0069df50 rc=0 0069df50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00764f70 rc=0 00764f70   RELOCATION_MATCH PASS   ~CShape
+007650d0 rc=0 007650d0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+ALLDONE

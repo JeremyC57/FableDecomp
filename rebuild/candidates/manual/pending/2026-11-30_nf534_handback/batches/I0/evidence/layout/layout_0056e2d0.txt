@@ -1,0 +1,22 @@
+== HEAD NCameraModes::CCameraPointModeBase
+         0 | class NCameraModes::CCameraPointModeBase
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     unsigned char[160] _pad_0x04
+       164 |   class CBaseIntelligentPointer PCameraPoint
+       164 |     (CBaseIntelligentPointer vftable pointer)
+       168 |     CBaseObjectPointer * PData
+           | [sizeof=172, align=4,
+           |  nvsize=172, nvalign=4]
+
+== NEW
+         0 | class NCameraModes::CCameraPointModeBase
+         0 |   class NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     unsigned char[160] _pad_0x04
+       164 |   class CBaseIntelligentPointer PCameraPoint
+       164 |     (CBaseIntelligentPointer vftable pointer)
+       168 |     CBaseObjectPointer * PData
+           | [sizeof=172, align=4,
+           |  nvsize=172, nvalign=4]
+

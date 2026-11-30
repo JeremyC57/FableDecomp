@@ -1,0 +1,4 @@
+# leaf ??_GCTrack@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CBase_00764f70@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CTrack@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      24 leaf=n reach=n ?MakeOne@@YAPAXXZ

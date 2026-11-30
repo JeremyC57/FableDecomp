@@ -1,0 +1,112 @@
+== HEAD CBankFile
+         0 | class CBankFile (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+== NEW
+         0 | class CBankFile
+         0 |   class CBaseClassNonCopyable (primary base)
+         0 |     class CBaseClass (primary base)
+         0 |       (CBaseClass vftable pointer)
+         4 |   unsigned long Size
+         8 |   class CArray<class CCharString> Symbols
+         8 |     class std::vector<class CCharString> (base)
+         8 |       class std::_Vector_base<class CCharString, class std::allocator<class CCharString> > (base)
+         8 |         class CCharString * _M_start
+        12 |         class CCharString * _M_finish
+        16 |         class std::_STLP_alloc_proxy<class CCharString *, class CCharString, class std::allocator<class CCharString> > _M_end_of_storage
+        16 |           class std::allocator<class CCharString> (base) (empty)
+        16 |           class CCharString * _M_data
+        20 |   class CArray<unsigned long> Checksums
+        20 |     class std::vector<unsigned long> (base)
+        20 |       class std::_Vector_base<unsigned long, class std::allocator<unsigned long> > (base)
+        20 |         unsigned long * _M_start
+        24 |         unsigned long * _M_finish
+        28 |         class std::_STLP_alloc_proxy<unsigned long *, unsigned long, class std::allocator<unsigned long> > _M_end_of_storage
+        28 |           class std::allocator<unsigned long> (base) (empty)
+        28 |           unsigned long * _M_data
+        32 |   class CArray<struct CBankFile::CRuntimeData> RuntimeData
+        32 |     class std::vector<struct CBankFile::CRuntimeData> (base)
+        32 |       class std::_Vector_base<struct CBankFile::CRuntimeData, class std::allocator<struct CBankFile::CRuntimeData> > (base)
+        32 |         struct CBankFile::CRuntimeData * _M_start
+        36 |         struct CBankFile::CRuntimeData * _M_finish
+        40 |         class std::_STLP_alloc_proxy<struct CBankFile::CRuntimeData *, struct CBankFile::CRuntimeData, class std::allocator<struct CBankFile::CRuntimeData> > _M_end_of_storage
+        40 |           class std::allocator<struct CBankFile::CRuntimeData> (base) (empty)
+        40 |           struct CBankFile::CRuntimeData * _M_data
+        44 |   class CArray<class CBankFileEntryUpdateData *> UpdateData
+        44 |     class std::vector<class CBankFileEntryUpdateData *> (base)
+        44 |       class std::_Vector_base<class CBankFileEntryUpdateData *, class std::allocator<class CBankFileEntryUpdateData *> > (base)
+        44 |         class CBankFileEntryUpdateData ** _M_start
+        48 |         class CBankFileEntryUpdateData ** _M_finish
+        52 |         class std::_STLP_alloc_proxy<class CBankFileEntryUpdateData **, class CBankFileEntryUpdateData *, class std::allocator<class CBankFileEntryUpdateData *> > _M_end_of_storage
+        52 |           class std::allocator<class CBankFileEntryUpdateData *> (base) (empty)
+        52 |           class CBankFileEntryUpdateData ** _M_data
+        56 |   class CPackedUIntArray PackedDataOffset
+        56 |     unsigned long * PackedInts
+        60 |     unsigned long Size
+        64 |     unsigned char Bits
+        68 |     unsigned long Bias
+        72 |   class CPackedUIntArray PackedDataSize
+        72 |     unsigned long * PackedInts
+        76 |     unsigned long Size
+        80 |     unsigned char Bits
+        84 |     unsigned long Bias
+        88 |   class CPackedUIntArray PackedDataType
+        88 |     unsigned long * PackedInts
+        92 |     unsigned long Size
+        96 |     unsigned char Bits
+       100 |     unsigned long Bias
+       104 |   class CPackedUIntArray PackedValid
+       104 |     unsigned long * PackedInts
+       108 |     unsigned long Size
+       112 |     unsigned char Bits
+       116 |     unsigned long Bias
+       120 |   unsigned long OpenFlags
+       124 |   class CCountedPointer<class CDiskFileWin32> BankFile
+       124 |     class CDiskFileWin32 * Data
+       128 |     CCPPointerInfo * Info
+       132 |   class CWideString Filename
+       132 |     CWideStringData * PStringData
+       136 |   CCharStringData * BankHandle_PStringData
+       140 |   _Bool RetailMode
+       141 |   _Bool ReadOnly
+       142 |   _Bool WrittenToFile
+       143 |   _Bool Solid
+       144 |   unsigned long ChangeCount
+       148 |   _Bool FileValid
+       149 |   _Bool UpdatingFlag
+       150 |   unsigned char[2] _pad_0x96
+       152 |   unsigned long Alignment
+       156 |   unsigned long BankFormatVersion
+       160 |   unsigned long HeaderSize
+       164 |   unsigned long FileInformationSize
+       168 |   unsigned long FileSize
+       172 |   unsigned char[12] SymbolIndices
+       184 |   class std::map<class CCharString, unsigned long> OldSymbolIndices
+       184 |     class std::_Rb_tree<class CCharString, struct std::pair<const class CCharString, unsigned long>, struct std::_Select1st<struct std::pair<const class CCharString, unsigned long> >, struct std::less<class CCharString>, class std::allocator<struct std::pair<const class CCharString, unsigned long> > > _M_t
+       184 |       struct std::_Rb_tree_base<struct std::pair<const class CCharString, unsigned long>, class std::allocator<struct std::pair<const class CCharString, unsigned long> > > (base)
+       184 |         class std::_STLP_alloc_proxy<struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> > *, struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> >, class std::allocator<struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> > > > _M_header
+       184 |           class std::allocator<struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> > > (base) (empty)
+       184 |           struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> > * _M_data
+       188 |       size_t _M_node_count
+       192 |       struct std::less<class CCharString> _M_key_compare (empty)
+       192 |         struct std::binary_function<class CCharString, class CCharString, _Bool> (base) (empty)
+       196 |   class std::multimap<class CCharString, unsigned long> FilenameIndices
+       196 |     class std::_Rb_tree<class CCharString, struct std::pair<const class CCharString, unsigned long>, struct std::_Select1st<struct std::pair<const class CCharString, unsigned long> >, struct std::less<class CCharString>, class std::allocator<struct std::pair<const class CCharString, unsigned long> > > _M_t
+       196 |       struct std::_Rb_tree_base<struct std::pair<const class CCharString, unsigned long>, class std::allocator<struct std::pair<const class CCharString, unsigned long> > > (base)
+       196 |         class std::_STLP_alloc_proxy<struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> > *, struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> >, class std::allocator<struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> > > > _M_header
+       196 |           class std::allocator<struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> > > (base) (empty)
+       196 |           struct std::_Rb_tree_node<struct std::pair<const class CCharString, unsigned long> > * _M_data
+       200 |       size_t _M_node_count
+       204 |       struct std::less<class CCharString> _M_key_compare (empty)
+       204 |         struct std::binary_function<class CCharString, class CCharString, _Bool> (base) (empty)
+       208 |   unsigned char[16] SymbolCRCIndices
+       224 |   unsigned char[12] BlockOrder
+       236 |   CProgressCallback * ProgressCallback
+       240 |   CCharStringData * HeaderEnumerationType_PStringData
+       244 |   _Bool WarningFlag
+       245 |   unsigned char[3] _pad_0xf5
+       248 |   unsigned char[24] ChecksumCache
+           | [sizeof=272, align=1,
+           |  nvsize=272, nvalign=1]
+

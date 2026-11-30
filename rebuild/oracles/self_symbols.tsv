@@ -4137,7 +4137,7 @@ address	symbol	status	leaf_given
 004fa7f0	?ConvertFrom@COldFileFormatMapHeader8@@QAEXABVCOldFileFormatMapHeader7@@@Z	RELOCATION_MATCH	ConvertFrom@COldFileFormatMapHeader8
 004fa860	??4CTwoLayerPolyMap@@QAEAAU0@ABU0@@Z	MATCH	??4CTwoLayerPolyMap@
 004fa9a0	?GFFloatToLongCeil@@YIJM@Z	MATCH	GFFloatToLongCeil
-004fab10	?ContainsPoint@C2DBoxI@@QBEHPBUC2DPointI@@@Z	MATCH	ContainsPoint
+004fab10	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z	MATCH	?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z
 004fab40	?Overlapping@C2DBoxI@@QBEHABV1@@Z	MATCH	Overlapping
 004fac70	?M@C004fac70@@QAEPAU1@H@Z	MATCH	??0CFourierAnalysis@
 004facd0	??0CThingAICreatureInit@@QAE@PAVCThingPhysical@@0_NABVCCharString@@21@Z	RELOCATION_MATCH	??0CThingAICreatureInit@
@@ -5183,7 +5183,7 @@ address	symbol	status	leaf_given
 0056dfe0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 0056e1e0	?OnReset@CBase@@QAEXXZ	MATCH	OnReset
 0056e1f0	?ScalarDeletingDestructor@CBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0056e2f0	??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCameraPointModeBase
+0056e2f0	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z	RELOCATION_MATCH	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
 0056e330	??0CSnapToPoint@NCameraModes@@QAE@PAVCGameCameraManager@@PBVCCameraModeDef@@PBVCThing@@@Z	RELOCATION_MATCH	??0CSnapToPoint
 0056e3e0	??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
 0056e410	?ScalarDeletingDestructor@CTCBoastUI@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -10393,9 +10393,9 @@ address	symbol	status	leaf_given
 00764bc0	?Move_CountedPointer_00764bc0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_00764bc0
 00764e50	??_GCBufferOwner_00764e50@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00764e50
 00764e90	?Copy_CElement12_0075b8d0_00764e90@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	RELOCATION_MATCH	Copy_CElement12_0075b8d0_00764e90
-00764f70	??1CShape@NShape@@QAE@XZ	RELOCATION_MATCH	??1CShape@NShape
+00764f70	??1CShape@NShape@@UAE@XZ	RELOCATION_MATCH	??1CShape@NShape@@UAE@XZ
 00765050	??1CShape@NShape@@QAE@XZ	RELOCATION_MATCH	??1CShape@NShape
-007650d0	??_GCTrack@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+007650d0	??_GCTrack@NShape@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTrack@NShape@@UAEPAXI@Z
 00765620	?GetClassTypeName@CTCShapeManager@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCShapeManager@@UBE?AVCCharString@@XZ
 007656d0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCShape@NShape@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
 00765810	?ScalarDeletingDestructor@CTCShapeManager@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -17992,7 +17992,7 @@ address	symbol	status	leaf_given
 009cbf10	?GetBankPathname@CBankFile_Retail@@QAE?AVCWideString@@XZ	MATCH	GetBankPathname
 009cbf60	?OpenMapDialog@CMapsAndRegionsDialog@@QAEXJJJ@Z	MATCH	OpenMapDialog
 009cbf90	?MakeWritable@CBankFile_Retail@@QAEXXZ	MATCH	MakeWritable
-009cc0b0	?GetRandomValidationValue@CBankFile@@SAKXZ	RELOCATION_MATCH	GetRandomValidationValue
+009cc0b0	?GetRandomValidationValue@CBankFile@@AAEKXZ	RELOCATION_MATCH	?GetRandomValidationValue@CBankFile@@AAEKXZ
 009cc190	?EntryExists@CBankFile_Retail@@QBE_NK@Z	RELOCATION_MATCH	EntryExists
 009cc1d0	?GetEntrySymbol@CBankFile_Retail@@QBE?AVCCharString@@K@Z	RELOCATION_MATCH	GetEntrySymbol
 009cc210	?GetEntryDataType@CBankFile_Retail@@QBEKK@Z	RELOCATION_MATCH	GetEntryDataType
@@ -28696,3 +28696,4 @@ address	symbol	status	leaf_given
 00635a50	?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeFirstPersonTargeting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 00635bf0	?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	RELOCATION_MATCH	?InitModeUseProjectileWeapon@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
 006a7410	??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z	MATCH	??RCThingFilter_MinAllowedRadius@@QBE_NABVCThing@@@Z
+0056e2d0	??1CCameraPointModeBase@NCameraModes@@MAE@XZ	RELOCATION_MATCH	??1CCameraPointModeBase@NCameraModes@@MAE@XZ

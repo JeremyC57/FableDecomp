@@ -1,0 +1,3 @@
+# leaf ??_GCTrack@NShape@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??1CTrack@NShape@@UAE@XZ
+NOADDR    NOADDR                    - -        strong      15 leaf=n reach=n ?DestroyTrack@?A0xde71efce@@YAXPAVCTrack@NShape@@@Z

@@ -1,0 +1,4 @@
+# leaf ??1CShape@NShape@@QAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1CRetailVector_pod@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     63 leaf=n reach=n ??_GCShape@NShape@@QAEPAXI@Z
+NOADDR    NOADDR                    - -        strong      45 leaf=n reach=n ?Destroy_CShape_00764f70@@YAXPAVCShape@NShape@@@Z

@@ -1,0 +1,9 @@
+NF534 I0 expected tracker moves (stated before the run; base2 = HEAD 25fd5af672 tree (ref later 5c7808cba6, no src / include / tests / oracle
+file newer than base2), REPO_STABLE, agree_pdb 32,156):
+- 0x0056E2F0 agree_std -> agree_pdb (self ??_G MAE, Ego_d carved; ??_E MAE slot line, FableWin)
+- 0x00764F70 split_unknown -> agree_pdb (??1CBase_00764f70 binding replaced by ??1CShape@NShape@@UAE@XZ; self QAE -> UAE, FableWin.pdb)
+- 0x007650D0 agree_std -> agree_pdb (Ego_d carved ??_GCTrack@NShape@@UAEPAXI@Z)
+- 0x0126A288 split_fixable -> agree_pdb (??_7CTrack@@6B@ deleted)
+- 0x0056E2D0 / 0x0056E3E0 / 0x0069DF50 stay agree_pdb (selves unchanged); 0x0124DDDC stays agree_pdb; slot targets 0x007650C0 / 0x00761620 /
+  0x00761740 stay agree_pdb (one more witness each).
+Expected: +4 agree_pdb (32,156 -> 32,160), 0 NEW_SPLIT.

@@ -1,0 +1,2 @@
+line	tag	address	action	note
+-	T3_PORT_QUEUE	-	none	no T3_PORT_QUEUE, HEADER_QUEUE or HOLDS line names 0x004FAB10 / 0x009CC0B0 (screen534: t3 / header_queue / holds clean)

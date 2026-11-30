@@ -1,0 +1,5 @@
+## set 0: 15 objects, duplicates 0 
+## set 1: 16 objects, duplicates 1 
+  DUP ??1CCameraPointModeBase@NCameraModes@@MAE@XZ plant_0056e2d0.obj 0056e2d0.obj;
+## added by set 1: 1
+  NEWDUP ??1CCameraPointModeBase@NCameraModes@@MAE@XZ plant_0056e2d0.obj 0056e2d0.obj;

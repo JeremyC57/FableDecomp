@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0056e2f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0056e2f0   WARN STANDIN_LEAF ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z (catalog NCameraModes::CCameraPointModeBase::`scalar_deleting_destructor'; names another function)
+0056e2f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  0056e2f0 RELOCATION_MATCH NCameraModes::CCameraPointModeBase::??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z

@@ -1,0 +1,27 @@
+== HEAD NShape::CTrack
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF534/batches/I0/evidence/layout/_lay_007650d0_H.cpp:27:39: error: use of undeclared identifier 'NShape'
+== NEW
+         0 | class NShape::CTrack
+         0 |   class NShape::CShape (primary base)
+         0 |     (CShape vftable pointer)
+         4 |     CTCShapeManager & Owner
+         8 |     class std::vector<class C3DVector> Points
+         8 |       class std::_Vector_base<class C3DVector, class std::allocator<class C3DVector> > (base)
+         8 |         class C3DVector * _M_start
+        12 |         class C3DVector * _M_finish
+        16 |         class std::_STLP_alloc_proxy<class C3DVector *, class C3DVector, class std::allocator<class C3DVector> > _M_end_of_storage
+        16 |           class std::allocator<class C3DVector> (base) (empty)
+        16 |           class C3DVector * _M_data
+        20 |     class std::vector<class C3DVector *> SelectedPoints
+        20 |       class std::_Vector_base<class C3DVector *, class std::allocator<class C3DVector *> > (base)
+        20 |         class C3DVector ** _M_start
+        24 |         class C3DVector ** _M_finish
+        28 |         class std::_STLP_alloc_proxy<class C3DVector **, class C3DVector *, class std::allocator<class C3DVector *> > _M_end_of_storage
+        28 |           class std::allocator<class C3DVector *> (base) (empty)
+        28 |           class C3DVector ** _M_data
+        32 |   long TrackTraverser
+        36 |   float TrackLength
+           | [sizeof=40, align=4,
+           |  nvsize=40, nvalign=4]
+

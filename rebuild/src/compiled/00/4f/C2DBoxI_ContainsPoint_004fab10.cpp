@@ -1,22 +1,11 @@
+// Port (NF534 P6, 2026-11-30): the row-local C2DBoxI / C2DPointI views move onto engine/C2DBoxI.h (FABLE_RETAIL_UPDATE_NEAREST_INTERESTING declares
+// Leaf: ?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z
+//   the out-of-line member; landed siblings 0x00434740 / 0x0049C810 include the header); self ?ContainsPoint@C2DBoxI@@QBEHPBUC2DPointI@@@Z ->
+//   Ego_r / FableWin ?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z (reference, bool). Upper bounds excluded on both axes.
+#define FABLE_RETAIL_UPDATE_NEAREST_INTERESTING
+#include "engine/C2DBoxI.h"
 
-struct C2DPointI { int x; int y; };
-
-class C2DBoxI { public:
-    int minX; // +0x0
-    int minY; // +0x4
-    int maxX; // +0x8
-    int maxY; // +0xc
-    int ContainsPoint(const C2DPointI* coordI) const;
-};
-
-int C2DBoxI::ContainsPoint(const C2DPointI* coordI) const
+bool C2DBoxI::ContainsPoint(const C2DCoordI& point) const
 {
-    int x = coordI->x;
-    if (x >= minX && x < maxX)
-    {
-        int y = coordI->y;
-        if (y >= minY && y < maxY)
-            return 1;
-    }
-    return 0;
+    return point.X >= TLX && point.X < BRX && point.Y >= TLY && point.Y < BRY;
 }

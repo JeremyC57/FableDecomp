@@ -1,0 +1,11 @@
+graded True ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ??0CCameraPointModeBase@NCameraModes@@QAE@XZ pickany/code -> -
+DEF ??0CSnapToPoint@NCameraModes@@QAE@XZ pickany/code -> -
+DEF ??1CSnapToPoint@NCameraModes@@UAE@XZ - -> pickany/code
+DEF ??_7CCameraPointModeBase@NCameraModes@@6B@ pickany/data -> -
+DEF ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z pickany/code -> -
+DEF ?DestroyOne@?A0xdcb71b2e@@YAXPAVCSnapToPoint@NCameraModes@@@Z - -> strong/code
+DEF ?MakeOne@@YAPAXXZ strong/code -> -
+UND ??2@YAPAXI@Z head -
+UND ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z head -

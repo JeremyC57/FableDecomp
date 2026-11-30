@@ -1,0 +1,33 @@
+graded False ??_GCShape@NShape@@QAEPAXI@Z -> ??1CShape@NShape@@UAE@XZ
+leaf_raw_equal False leaf_masked_equal False 63 43
+DEF ??$_Destroy@PAPAVC3DVector@@@std@@YAXPAPAVC3DVector@@0@Z - -> pickany/code
+DEF ??$_Destroy@PAVC3DVector@@@std@@YAXPAVC3DVector@@0@Z - -> pickany/code
+DEF ??$_Destroy@VC3DVector@@@std@@YAXPAVC3DVector@@@Z - -> pickany/code
+DEF ??$__destroy@PAPAVC3DVector@@PAV1@@std@@YAXPAPAVC3DVector@@00@Z - -> pickany/code
+DEF ??$__destroy@PAVC3DVector@@V1@@std@@YAXPAVC3DVector@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAPAVC3DVector@@@std@@YAXPAPAVC3DVector@@0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__destroy_aux@PAVC3DVector@@@std@@YAXPAVC3DVector@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??0__false_type@std@@QAE@XZ - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAPAVC3DVector@@PAV1@V?$allocator@PAVC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@PAVC3DVector@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@VC3DVector@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@PAVC3DVector@@V?$allocator@PAVC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CRetailVector_pod@@QAE@XZ pickany/code -> -
+DEF ??1CShape@NShape@@QAE@XZ pickany/code -> -
+DEF ??1CShape@NShape@@UAE@XZ - -> pickany/code
+DEF ??_GCShape@NShape@@QAEPAXI@Z pickany/code -> -
+DEF ??_GCShape@NShape@@UAEPAXI@Z - -> pickany/code
+DEF ?Destroy_CShape_00764f70@@YAXPAVCShape@NShape@@@Z strong/code -> -
+DEF ?EmitCShapeDestructor@?A0x487ef2e6@@YAXPAVCShape@NShape@@@Z - -> strong/code
+DEF ?deallocate@?$allocator@PAVC3DVector@@@std@@QAEXPAPAVC3DVector@@I@Z - -> pickany/code
+DEF ?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z - -> pickany/code
+UND ??_GCShape@NShape@@UAEPAXI@Z - new
+UND ?OnSerialise@CShape@NShape@@UAEXAAVCPersistContext@@JABVC2DCoordI@@@Z - new
+UND ?UpdateSubdivisions@CShape@NShape@@UAEXXZ - new
+UND ?v00@CShape@NShape@@UAEXXZ head -
+UND __purecall - new

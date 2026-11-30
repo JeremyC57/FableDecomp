@@ -1,0 +1,6 @@
+NF534 P1 census (R522-6 / R522-8, R508-2), HEAD 25fd5af672. Text census of rebuild/src/compiled and rebuild/tests:
+?ContainsPoint@C2DBoxI@@QBEHPBUC2DPointI@@@Z (C2DPointI): only 0x004FAB10's row and its self-contained test (defines its own local class; not a landed
+  object in any link); no reloc_bindings line. New spelling ?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z: table line target 0x004FAB10 witness 0x007F5AE0.
+?GetRandomValidationValue@CBankFile@@SAKXZ: only 0x009CC0B0's row (0x009D4DB0 names it in a comment only; the test defines a free function); no
+  reloc_bindings line. New spelling ?GetRandomValidationValue@CBankFile@@AAEKXZ: table line target 0x009CC0B0 witness 0x009CE370.
+Gained copies named in reloc_bindings.tsv: only each row's own leaf (bound to the row's own address).

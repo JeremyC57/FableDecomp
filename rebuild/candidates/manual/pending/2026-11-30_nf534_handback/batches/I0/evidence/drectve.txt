@@ -1,0 +1,6 @@
+0056e2f0 drectve EQUAL
+0056e2d0 drectve EQUAL
+0056e3e0 drectve EQUAL
+0069df50 drectve EQUAL
+00764f70 drectve EQUAL
+007650d0 drectve EQUAL

@@ -1,0 +1,18 @@
+== HEAD C2DBoxI
+         0 | class C2DBoxI
+         0 |   int minX
+         4 |   int minY
+         8 |   int maxX
+        12 |   int maxY
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+== NEW
+         0 | class C2DBoxI
+         0 |   long TLX
+         4 |   long TLY
+         8 |   long BRX
+        12 |   long BRY
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+

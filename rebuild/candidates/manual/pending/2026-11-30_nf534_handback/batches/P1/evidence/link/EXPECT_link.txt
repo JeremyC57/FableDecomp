@@ -1,0 +1,7 @@
+NF534 P1 definer link (RHP8-6, R504-8), stated before the run (2026-11-30).
+X = the landed callers that bind the new spellings (XTRA): 0x007F5AE0 (?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z) and 0x009CE370
+(?GetRandomValidationValue@CBankFile@@AAEKXZ), plus every landed row whose self / Leaf is a symbol the batch gains (gained.txt :self hits; none expected:
+both new objects define only their leaf). No vftable is emitted (EMITTERS.tsv empty).
+unit (X + HEAD rows v X + new rows): 0 duplicates both sides, "added by set 1: 0".
+control (X + new v X + new + a byte copy of 0x009CC0B0's new object): exactly +1, the planted strong ?GetRandomValidationValue@CBankFile@@AAEKXZ
+(non-COMDAT member definition: not vacuous).

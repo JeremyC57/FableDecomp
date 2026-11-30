@@ -1,0 +1,5 @@
+# leaf ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CCameraPointModeBase@NCameraModes@@QAE@XZ
+NEQ       NEQ                0056e2f0 o        pickany     30 leaf=n reach=n ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CSnapToPoint@NCameraModes@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      24 leaf=n reach=n ?MakeOne@@YAPAXXZ

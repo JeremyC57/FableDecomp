@@ -1,7 +1,11 @@
-#pragma optimize("s",on)
 // NCameraModes::CCameraPointModeBase::~CCameraPointModeBase() -- stores the class vtable, destroys the camera-point
 // pointer at +0xa4, then chains to the NCameraModes::CBase destructor (tail jump)
 // Leaf: ??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+// Item 0 (NF534, 2026-11-30; RHP5-9 / RHP18-1; the F529-2 pattern): retail compiled the deleting destructor 0x0056E2F0 (49 bytes,
+//   directly after this body) in this destructor's translation unit, the user destructor inlined into it. This TU emits the vftable
+//   0x0124DDDC, so it emits that ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z too: under the former `#pragma optimize("s",on)` the
+//   copy was 28 bytes (a call to this destructor, NEQ at 0x0056E2F0); at the lane's /O2 it is the inlined 49-byte body, pk EQ at
+//   0x0056E2F0. This leaf is raw-equal either way (28 bytes + padding, vland RELOCATION_MATCH), so the pragma is dropped.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe @ 0x0056E2D0, 32 bytes: push esi ; mov esi,ecx ; lea ecx,[esi+0A4h] ; mov [esi],0x0124DDDC ;
 //   call 0x00A01C10 ; mov ecx,esi ; pop esi ; jmp 0x0056E0E0.

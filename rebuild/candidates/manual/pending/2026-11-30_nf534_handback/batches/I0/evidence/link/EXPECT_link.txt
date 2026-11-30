@@ -1,0 +1,12 @@
+NF534 I0 definer link (RHP8-6, R504-8), stated before the run (2026-11-30; restated when unit 00764f70 joined, before any link run).
+X = HEAD objects of the other ??_7 emitters 0x0056E330 and 0x0069DF80 (??_7CCameraPointModeBase@NCameraModes@@6B@, slot 0 ?v00@..., FOLLOWUPS)
+and 0x00761F40 (??_7CTrack@NShape@@6B@; the landed CTrack ctor), every landed row whose self / Leaf is a symbol the unit gains (gained.txt :self
+hits, if any), plus (XTRA) the pick-any ~CShape emitters 0x00765080 / 0x00765370, the other ~CShape rows 0x00761BD0 / 0x00765050 and the binder
+0x007624E0 (calls the PDB CTrack ctor spelling bound to 0x00761F40).
+Object census (work/cen0, work/cen0b): no landed object defines ??1CSnapToPoint@NCameraModes@@UAE@XZ, ??1CFixedDolly@NCameraModes@@UAE@XZ or
+??1CTrack@NShape@@UAE@XZ (the gained pick-any copies; none is in reloc_bindings.tsv or self_symbols.tsv); only the unit rows define
+??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z / ??_E...MAE.
+unit (X + HEAD rows v X + new rows): HEAD carries strong ?MakeOne@@YAPAXXZ in 0x0056E3E0, 0x0069DF50 and 0x007650D0 (duplicates inside the
+unit); the new rows define no MakeOne (TU-local DestroyOne / DestroyTrack helpers): the new set reads 0 duplicates, "added by set 1: 0".
+control (X + new v X + new + a byte copy of 0x0056E2D0's new object): exactly +1, the planted strong ??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+(non-COMDAT out-of-line destructor: not vacuous); the planted pick-any ??_G / ??_7 add nothing.

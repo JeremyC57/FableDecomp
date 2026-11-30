@@ -2502,8 +2502,7 @@ __CIfmod	00bfeb28	006f99b0
 ?erase@CShapeVector@@QAEPAUCShapePointer@@PAU2@@Z	00764d10	00762d80
 ?UpdateSplit@CShape@NShape@@QAE_NXZ	007622c0	00762f50
 ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z	0075b8d0	00764e90
-??1CBase_00764f70@@QAE@XZ	00764f70	007650d0
-??_7CTrack@@6B@	0126a288	007650d0
+??1CShape@NShape@@UAE@XZ	00764f70	007650d0
 ?Erase@CRetailTree_erase00769650@@QAEXPAUnode@1@@Z	00769650	0076a6b0
 ??4CElement12_0076b1e0@@QAEAAU0@ABU0@@Z	0076b1e0	0076ba70
 ??4CElement12_0076b320@@QAEAAU0@ABU0@@Z	0076b320	0076bac0
@@ -40799,3 +40798,7 @@ __purecall	00bfea08	00418b7a
 ?Init@CGenericVar@@UAEXABK@Z	009ea1d0	009ea230
 ?Init@CGenericVar@@UAEXABJ@Z	009ea1b0	009ea230
 ?Init@CGenericVar@@UAEXABM@Z	009ea190	009ea230
+??_ECCameraPointModeBase@NCameraModes@@MAEPAXI@Z	0056e2f0	0056e2d0
+?GetType@CTrack@NShape@@UBE?AW4EShape@2@XZ	007650c0	007650d0
+?EditorDrawPreparePrimitivesForRendering@CTrack@NShape@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@ABVCRGBColour@@@Z	00761620	007650d0
+?IsPosInShape@CTrack@NShape@@UBE_NABVC3DVector@@@Z	00761740	007650d0

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004fab10   MATCH            PASS   ContainsPoint
+009cc0b0   RELOCATION_MATCH PASS   GetRandomValidationValue
+
+WINS: 2
+  004fab10 MATCH C2DBoxI::?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z
+  009cc0b0 RELOCATION_MATCH CBankFile::?GetRandomValidationValue@CBankFile@@AAEKXZ

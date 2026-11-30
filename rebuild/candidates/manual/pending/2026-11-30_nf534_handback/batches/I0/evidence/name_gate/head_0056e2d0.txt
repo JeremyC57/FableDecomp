@@ -1,0 +1,8 @@
+0056e2d0 NCameraModes::CCameraPointModeBase::~CCameraPointModeBase RELOCATION_MATCH
+OK   0056e0e0 +18    agree_pdb        ??1CBase@NCameraModes@@UAE@XZ
+OK   0056e2d0 self   agree_pdb        ??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+OK   00a01c10 +10    split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   0124dddc +b     agree_pdb        ??_7CCameraPointModeBase@NCameraModes@@6B@
+FAIL LOCAL_CLASS CBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCameraPointModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

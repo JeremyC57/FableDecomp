@@ -1,0 +1,7 @@
+line	tag	address	action	note
+50	HEADER_QUEUE	0x007650D0	close	HEADER_QUEUE.tsv line 50 ("NShape::CTrack model on NShape_CClosedShapeBase.h ... NF532 tries it as naming first") is answered by I0's unit 00764f70: 0x007650D0 models only NShape::CTrack over the header's NShape::CShape with the retail vftable overrides (as NF532 I1 stated; carried here with the NF532-4 harness fix)
+55	HEADER_QUEUE	0x00764F70	stays	F532-9 (inline ~CShape body in engine/NShape_CClosedShapeBase.h) is a header-lane item: the row carries `inline NShape::CShape::~CShape()` until it lands; not answered, not pulled
+-	T3_PORT_QUEUE	-	none	no T3_PORT_QUEUE line names any I0 address, slot target (0x007650C0 / 0x00761620 / 0x00761740 / 0x0126A288 / 0x0124DDDC) in any column (searched by address, case-insensitive)
+114	HOLDS	0x0056E3E0 0x0069DF50 0x007650D0	close	HOLDS.tsv line 114 (NF523 item 3, row self wrong: namespaces missing): NF529 landed the namespace selves; I0 changes only their harnesses
+136	HOLDS	0x0056E2F0	close	HOLDS.tsv line 136 (NF532 I1, RHP5-9: the 30-byte NEQ pick-any ??_G copies): answered by unit 0056e2f0 (copies gone or EQ)
+141	HOLDS	0x00764F70 0x007650D0	close	HOLDS.tsv line 141 (NF532-4, the 40-byte pick-any ??0CTrack@NShape@@QAE@AAV... from the new-CTrack harness): answered: 0x007650D0 declares no CTrack constructor and its helper only destroys; the new object defines no ??0CTrack (evidence/gained.txt, census.txt)

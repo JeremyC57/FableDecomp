@@ -1,0 +1,6 @@
+009cc0b0 CBankFile::GetRandomValidationValue RELOCATION_MATCH
+OK   009cc0b0 self   agree_pdb        ?GetRandomValidationValue@CBankFile@@AAEKXZ
+OK   0129a168 +32    split_fixable    ?CRC32TAB@@3QBKB   [landed: ?g_CRCTable@@3PAKA]
+FAIL 0143fe18 +6     split_unknown    __imp__GetSystemTime@4   [landed: __imp__GetLocalTime@4]
+FAIL LOCAL_CLASS SYSTEMTIME_: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

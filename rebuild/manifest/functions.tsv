@@ -20592,7 +20592,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00765050	~CShape	NShape::CShape	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
 00765080	`scalar deleting destructor'	NShape::CClosedShapeBase	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
 007650c0	GetType	NShape::CTrack	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007650d0	ScalarDeletingDestructor	CTrack	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
+007650d0	`scalar deleting destructor'	NShape::CTrack	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 00765130	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00765210	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 00765370	`scalar deleting destructor'	NShape::CSubdivisionTriangle	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									

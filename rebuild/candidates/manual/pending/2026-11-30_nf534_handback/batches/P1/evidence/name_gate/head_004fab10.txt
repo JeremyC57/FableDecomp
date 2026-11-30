@@ -1,0 +1,5 @@
+004fab10 C2DBoxI::ContainsPoint MATCH
+FAIL 004fab10 self   split_fixable    ?ContainsPoint@C2DBoxI@@QBEHPBUC2DPointI@@@Z   [landed: ?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL LOCAL_CLASS C2DPointI: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

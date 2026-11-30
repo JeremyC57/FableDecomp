@@ -1,0 +1,3 @@
+# leaf ??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??1CSnapToPoint@NCameraModes@@UAE@XZ
+NOADDR    NOADDR                    - -        strong      15 leaf=n reach=n ?DestroyOne@?A0xdcb71b2e@@YAXPAVCSnapToPoint@NCameraModes@@@Z

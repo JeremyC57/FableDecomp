@@ -1,0 +1,2 @@
+004fab10 status h=MATCH n=MATCH leafpairs old=[] new=[] witnessed_lines=[] not_reproduced=[] new_pairs_not_in_table=[]
+009cc0b0 status h=RELOCATION_MATCH n=RELOCATION_MATCH leafpairs old=[('?CRC32TAB@@3QBKB', '0129a168'), ('__imp__GetSystemTime@4', '0143fe18')] new=[('?CRC32TAB@@3QBKB', '0129a168'), ('__imp__GetSystemTime@4', '0143fe18')] witnessed_lines=[('__imp__GetSystemTime@4', '0143fe18')] not_reproduced=[] new_pairs_not_in_table=[]

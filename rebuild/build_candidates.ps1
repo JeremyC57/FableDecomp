@@ -147661,7 +147661,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007650d0'
-        Module = 'CTrack'
+        Module = 'NShape::CTrack'
         Source = '00/76/CTrack_ScalarDeletingDestructor_007650d0.cpp'
         TestSource = '00/76/CTrack_ScalarDeletingDestructor_007650d0_test.cpp'
         PassPattern = '007650d0_TEST PASS'

@@ -1,0 +1,7 @@
+00764f70 NShape::CShape::~CShape RELOCATION_MATCH
+FAIL 00764f70 self   split_unknown    ??1CShape@NShape@@QAE@XZ   [landed: ??1CBase_00764f70@@QAE@XZ]
+OK   00bfea14 +12    agree_std        _free
+OK   0126a208 +5     agree_pdb        ??_7CShape@NShape@@6B@
+FAIL LOCAL_CLASS CRetailVector_pod: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CShape: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

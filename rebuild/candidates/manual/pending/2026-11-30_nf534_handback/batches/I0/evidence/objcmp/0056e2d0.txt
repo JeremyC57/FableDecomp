@@ -1,0 +1,3 @@
+graded True ??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+leaf_raw_equal True leaf_masked_equal True 28 28
+BODY_DIFF ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z 28 49

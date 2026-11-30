@@ -1,0 +1,2 @@
+# leaf ??1CCameraPointModeBase@NCameraModes@@MAE@XZ  source_a=yes  
+NEQ       NEQ                0056e2f0 o        pickany     28 leaf=n reach=n ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z

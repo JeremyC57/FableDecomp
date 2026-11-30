@@ -1,0 +1,6 @@
+NF534 P1 expected tracker moves (stated before the run; base2 = HEAD 25fd5af672 tree, REPO_STABLE, agree_pdb 32,156):
+- 0x004FAB10 split_fixable -> agree_pdb (self ?ContainsPoint@C2DBoxI@@QBEHPBUC2DPointI@@@Z -> ?ContainsPoint@C2DBoxI@@QBE_NABVC2DCoordI@@@Z, the spelling
+  0x007F5AE0 already binds; Ego_r + FableWin)
+- 0x009CC0B0 split_fixable -> agree_pdb (self ?GetRandomValidationValue@CBankFile@@SAKXZ -> ?GetRandomValidationValue@CBankFile@@AAEKXZ, the spelling
+  0x009CE370 already binds)
+Expected: +2 agree_pdb (32,156 -> 32,158), 0 NEW_SPLIT, both SPLIT_CLOSED.
