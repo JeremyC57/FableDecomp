@@ -4,17 +4,9 @@
 //   FLOAT_LOOKUP (libpk's statically linked Xiph libvorbis, "Xiph.Org libVorbis I 20030909"); `__fastcall` with the float on
 //   the stack (`ret 4`), called by vorbis_lsp_to_curve 0x00CA46B2.
 // Callee: vorbis_ftoi 0x00CA3B10 (os.h inline-asm rounding helper; landed as `extern "C" long __stdcall vorbis_ftoi(double)`).
-// Data: INVSQ_LOOKUP @ 0x013AC468 (lookup_data.h); constants 2.f*32 @ 0x0126973C and 32.f @ 0x01230894 (float), .5 (double,
-//   `d-.5f` promotes) @ 0x012316F0.
-// Shape: the shipped source; `a*64.f-32.f` is float arithmetic stored to the double `d` with `fst qword`.
 // Label: manifest "Math_InterpolateAngleLookup" is a descriptive placeholder; the real name is the libvorbis vorbis_invsqlook.
-#define INVSQ_LOOKUP_SZ 32
-extern "C" float INVSQ_LOOKUP[INVSQ_LOOKUP_SZ + 1];  // 0x013AC468
-extern "C" long __stdcall vorbis_ftoi(double f);     // 0x00CA3B10
-
-extern "C" float __fastcall vorbis_invsqlook(float a)
-{
-    double d = a * (2.f * (float)INVSQ_LOOKUP_SZ) - (float)INVSQ_LOOKUP_SZ;
-    int i = vorbis_ftoi(d - .5f);
-    return INVSQ_LOOKUP[i] + (d - i) * (INVSQ_LOOKUP[i + 1] - INVSQ_LOOKUP[i]);
-}
+// TU (Option S, owner 0x00CA4570; NF511, F509-2 / R509-1 route a): libvorbis lsp.c #includes os.h and lookup.c (FLOAT_LOOKUP),
+//   so vorbis_ftoi 0x00CA3B10, the lookup.c bodies 0x00CA3E50 / 0x00CA3EA0 / 0x00CA3EF0 / 0x00CA3F00 and vorbis_lsp_to_curve
+//   0x00CA4570 are one retail translation unit. The owner row defines vorbis_invsqlook (extern "C" __fastcall, `__declspec(noinline)`, the HEAD text of this row),
+//   in retail address order; this row is a thin member that includes the owner below with no code of its own.
+#include "../src/compiled/00/ca/libvorbis_vorbislsptocurve_00ca4570.cpp"

@@ -1,0 +1,8 @@
+planted copy: 00ca4570.obj (row 00ca4570)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 6
+  @vorbis_coslook@4
+  @vorbis_fromdBlook@4
+  @vorbis_invsq2explook@4
+  @vorbis_invsqlook@4
+  @vorbis_lsp_to_curve@32
+  _vorbis_ftoi@8

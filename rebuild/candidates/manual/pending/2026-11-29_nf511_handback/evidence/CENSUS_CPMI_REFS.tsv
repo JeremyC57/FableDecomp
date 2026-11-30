@@ -1,0 +1,6 @@
+symbol	status	addresses	locked_not_compiled
+??1CPhysicsMeshInfo@@QAE@XZ	REFS	0062da90,0078af00,007ed830,0084aae0,0084b270,0084b2b0,0084b3e0,008abaa0,0092e3e0,00a24f30	
+??1CPhysicsMeshInfo@@UAE@XZ	REFS	00a2ae80	
+??_7CPhysicsMeshInfo@@6B@	REFS	00a24f30,00a2b740,00a26d40,00a2ae80,00a2aed0,00a2c2b0,00a2d190,00a2c960	
+??_GCPhysicsMeshInfo@@UAEPAXI@Z	REFS	00a2b740,00a2ae80,00a2c960	
+??0CPhysicsMeshInfo@@QAE@XZ	REFS	00a2b740	

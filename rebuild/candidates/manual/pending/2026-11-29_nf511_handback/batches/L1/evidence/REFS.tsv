@@ -1,0 +1,7 @@
+symbol	status	addresses	locked_not_compiled
+_vorbis_ftoi@8	REFS	00c89be0,00c8bb20,00c8bee0	
+@vorbis_coslook@4	NONE		
+@vorbis_invsqlook@4	NONE		
+@vorbis_fromdBlook@4	NONE		
+@vorbis_invsq2explook@4	REFS	00ca3ef0	
+@vorbis_lsp_to_curve@32	REFS	00ca36e0,00ca39c0	

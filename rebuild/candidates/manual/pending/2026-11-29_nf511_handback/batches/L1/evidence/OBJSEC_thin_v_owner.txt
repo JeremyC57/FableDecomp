@@ -1,0 +1,24 @@
+## thin 00ca3b10 v owner (new)
+LEAF A _vorbis_ftoi@8 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 15}
+LEAF B _vorbis_ftoi@8 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 15}
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0
+## thin 00ca3e50 v owner (new)
+LEAF A @vorbis_coslook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 71}
+LEAF B @vorbis_coslook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 71}
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0
+## thin 00ca3ea0 v owner (new)
+LEAF A @vorbis_invsqlook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 77}
+LEAF B @vorbis_invsqlook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 77}
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0
+## thin 00ca3f00 v owner (new)
+LEAF A @vorbis_fromdBlook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 81}
+LEAF B @vorbis_fromdBlook@4 {'name': '.text', 'ch': '60501020', 'sel': 1, 'size': 81}
+DRECTVE - [] + []
+LEAFCMP data_eq=True relocs_eq=True ch_eq=True
+VERDICT OTHER_SAME symdelta=0

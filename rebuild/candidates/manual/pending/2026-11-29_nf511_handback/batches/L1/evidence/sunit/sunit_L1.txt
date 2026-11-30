@@ -1,0 +1,2 @@
+OK   owner 00ca4570 00/ca/libvorbis_vorbislsptocurve_00ca4570.cpp members 00ca3b10 00ca3e50 00ca3ea0 00ca3f00 implicit 00ca4570 00ca3b10 00ca3e50 00ca3ea0 00ca3f00 (DEF ok) (objects: DEF checked)
+s units: 245 checked, 0 failed, 2 unchecked (inline members, no --objdir), 401 implicit members (5 verified)

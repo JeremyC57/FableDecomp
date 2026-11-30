@@ -41237,9 +41237,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ca3b10'
-        Module = '_global'
+        Module = 'libvorbis'
         Source = '00/ca/global_FtoL_00ca3b10.cpp'
         TestSource = '00/ca/global_FtoL_00ca3b10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /QIfist'
         PassPattern = '00ca3b10_TEST PASS'
     }
     [pscustomobject]@{
@@ -308569,6 +308570,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_vorbiscoslook_00ca3e50.cpp'
         TestSource = '00/ca/libvorbis_vorbiscoslook_00ca3e50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /QIfist'
         PassPattern = '00ca3e50_TEST PASS'
     }
     [pscustomobject]@{
@@ -308576,6 +308578,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_vorbisinvsqlook_00ca3ea0.cpp'
         TestSource = '00/ca/libvorbis_vorbisinvsqlook_00ca3ea0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /QIfist'
         PassPattern = '00ca3ea0_TEST PASS'
     }
     [pscustomobject]@{
@@ -308583,6 +308586,7 @@ $catalog = @(
         Module = 'libvorbis'
         Source = '00/ca/libvorbis_vorbisfromdBlook_00ca3f00.cpp'
         TestSource = '00/ca/libvorbis_vorbisfromdBlook_00ca3f00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /QIfist'
         PassPattern = '00ca3f00_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,2 @@
+FAIL owner 00ca4570 00/ca/libvorbis_vorbislsptocurve_00ca4570.cpp members 00ca3b10 00ca3e50 00ca3ea0 00ca3f00 implicit 00ca4570 00ca3e50 00ca3ea0 00ca3f00 (not verified) :: 00ca3b10 leaf '_vorbis_ftoi@8' is not a full symbol
+s units: 245 checked, 1 failed, 2 unchecked (inline members, no --objdir), 400 implicit members (0 verified)

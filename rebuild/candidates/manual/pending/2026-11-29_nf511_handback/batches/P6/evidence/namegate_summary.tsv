@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+0049e740	11	1	FAIL X self   split_fixable    ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ   [landed: ?DeleteCheckPointSave@CWorld@@SIXXZ] | FAIL X +25    split_fixable    ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A   [landed: ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V? | FAIL SHARED_HEADER_AVAILABLE (row) CAFile: #include "engine/CAFile.h" | FAIL SHARED_HEADER_AVAILABLE (row) CUser	NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?DeleteCheckPointSave@CWorld_Methods@@SIXXZ))	NO_WORSE

@@ -1001,3 +1001,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **RHP17-3:** a new `NPlayerGui_<Class>.h` header lands with its rows even though r449d cannot see it. Teaching r449d the mapping
     waits for a count of what it would newly flag.
   - **Agents write only to absolute paths under their folder:** env.sh changes directory into the repo (GOTCHAS).
+- **NF511 (2026-11-29; coordinator via the advisor):**
+  - **R511-1:** before respelling the binders of an address whose catalog label may be propagated (0x00693EF0), build an identity
+    table: label_trust.py, every PDB name at the address, and the destroyed member's type from each binder's class layout.
+  - **R511-2:** an inherited slot whose name is in one set only satisfies R508-3 when its retail target is a landed row whose Leaf is
+    that exact spelling. One-set status does not gate a slot.
+  - **R511-3:** no standing extension of R509-3. A class with several local-model `??_7` emitters goes to the header lane first.
+  - **R511-4:** a class with no PDB names (CLHFile) waits; HOLDS line.
+  - **R511-5:** an ungraded variant row is never in a landing; 0x00CA3EF0 goes to NF512 with the full gates.
+  - **R511-6:** a row whose TU now defines a shared asm helper's body grades `retail_asm`. Its `// Retail-asm:` line cites its own
+    copy's instruction addresses.
+  - **R511-7 (and R510-2's third condition, reworded):** a row driver retires when portable_twins_check shows it failing on the owner's
+    unresolved callees after the landing, and the helper's dual-path test passes in both runs. No row loses `retail_asm`, and a row that
+    gains it carries its citation line.

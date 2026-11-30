@@ -1,0 +1,13 @@
+address	symbol	target	class	target_self
+00ca4570	@vorbis_coslook@4	00ca3e50	SELF	@vorbis_coslook@4
+00ca4570	@vorbis_fromdBlook@4	00ca3f00	SELF	@vorbis_fromdBlook@4
+00ca4570	@vorbis_invsq2explook@4	00ca3ef0	SELF	@vorbis_invsq2explook@4
+00ca4570	@vorbis_invsqlook@4	00ca3ea0	SELF	@vorbis_invsqlook@4
+00ca4570	__imp__frexp	01440018	DEBT	
+00ca3e50	_COS_LOOKUP	013ac260	DEBT	
+00ca3e50	_vorbis_ftoi@8	00ca3b10	SELF	_vorbis_ftoi@8
+00ca3ea0	_INVSQ_LOOKUP	013ac468	DEBT	
+00ca3ea0	_vorbis_ftoi@8	00ca3b10	SELF	_vorbis_ftoi@8
+00ca3f00	_FROMdB2_LOOKUP	013ac688	DEBT	
+00ca3f00	_FROMdB_LOOKUP	013ac5f8	DEBT	
+00ca3f00	_vorbis_ftoi@8	00ca3b10	SELF	_vorbis_ftoi@8

@@ -629,3 +629,17 @@ agree_pdb 31,900.
   1. TransferIn on the shared headers, with the owner's respell;
   2. the GetSubDef family rest and 0x007498E0;
   3. the CDrawStatUpdates rest plus 0x00437920, and an r449d mapping count.
+
+**NF511 landed** (just after midnight, 2026-11-30; `batches/2026-11-29_landing_nf511_{l1,p6}/`, rulings R511-1..7): 6 rows, 0 held;
+agree_pdb stays 31,903.
+- **P6:** 0x0049E740 reads the CDriveManager datum through PClass. Only 0x009A60D0 still binds `g_DriveManager`.
+- **L1:** the lsp.c Option S unit. The owner 0x00CA4570 takes the shared VORBIS_FTOI body, external, and four thin rows join it.
+  - The owner now grades retail_asm, citing its own copy's addresses.
+  - The 0x00CA3B10 row driver retires: it link-fails on the owner's lookup data. `test_vorbis_ftoi.cpp` is now the helper's only
+    dual-path test.
+- **Item 2:** the destructor census found no class that needs no header, so destructor letters are header-lane work. CENSUS_DTOR.tsv
+  goes to the next header brief.
+- **NF512 launched** (beside HP18):
+  1. 0x0049E740's respell to CWorld;
+  2. 0x00CA3EF0 as L1's fourth thin row;
+  3. the 0x00693EF0 identity table.

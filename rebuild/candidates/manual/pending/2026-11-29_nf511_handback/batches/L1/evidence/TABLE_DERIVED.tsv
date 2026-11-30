@@ -1,0 +1,13 @@
+address	verdict	symbol	target	other_witnesses
+00ca4570	REPRODUCED	@vorbis_coslook@4	00ca3e50	
+00ca4570	REPRODUCED	@vorbis_fromdBlook@4	00ca3f00	
+00ca4570	REPRODUCED	@vorbis_invsq2explook@4	00ca3ef0	
+00ca4570	REPRODUCED	@vorbis_invsqlook@4	00ca3ea0	
+00ca4570	REPRODUCED	__imp__frexp	01440018	
+00ca3e50	REPRODUCED	_COS_LOOKUP	013ac260	
+00ca3e50	REPRODUCED	_vorbis_ftoi@8	00ca3b10	
+00ca3ea0	REPRODUCED	_INVSQ_LOOKUP	013ac468	
+00ca3ea0	sidecar	_vorbis_ftoi@8	00ca3b10	00ca3e50
+00ca3f00	REPRODUCED	_FROMdB2_LOOKUP	013ac688	
+00ca3f00	REPRODUCED	_FROMdB_LOOKUP	013ac5f8	
+00ca3f00	sidecar	_vorbis_ftoi@8	00ca3b10	00ca3e50

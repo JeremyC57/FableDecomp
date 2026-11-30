@@ -1,0 +1,5 @@
+00ca4570	H copies=8 neq=2 | N copies=8 neq=0	OK	leaf @vorbis_lsp_to_curve@32
+00ca3b10	H copies=0 neq=0 | N copies=7 neq=0	COPIES 0->7	leaf _vorbis_ftoi@8
+00ca3e50	H copies=0 neq=0 | N copies=8 neq=0	COPIES 0->8	leaf @vorbis_coslook@4
+00ca3ea0	H copies=0 neq=0 | N copies=8 neq=0	COPIES 0->8	leaf @vorbis_invsqlook@4
+00ca3f00	H copies=0 neq=0 | N copies=8 neq=0	COPIES 0->8	leaf @vorbis_fromdBlook@4

@@ -1,0 +1,2 @@
+conflicts=0 of 1; includers=0
+0049e740	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	clean

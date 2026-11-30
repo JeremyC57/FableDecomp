@@ -1,0 +1,8 @@
+NF511 P6 definer link (RHP8-6), stated BEFORE the run (R504-8):
+- set: HEAD = HEAD 0x0049E740 object + the 24 landed text namers of CDriveManager / g_DriveManager (R508-2: no header in rebuild/include
+  names CDriveManager outside engine/CDriveManager.h itself, which every includer names by its include line) compiled at today's HEAD;
+  new = the new 0x0049E740 object + the same 24.
+- expected: duplicates new <= HEAD (0 over HEAD); the PClass datum resolves (definer 0x01224160 in the set); g_DriveManager stays
+  unresolved on both sides (0x009A60D0 still names it; no object defines that stand-in), HEAD's second namer (0x0049E740) goes.
+- planted copy = the new 0x0049E740 object: its strong non-COMDAT external definitions are exactly
+  ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ, so the plant adds exactly +1 duplicate.

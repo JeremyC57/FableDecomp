@@ -1,6 +1,6 @@
 # Full-decompilation coverage dashboard
 
-Generated: `2026-11-29T23:36:26+00:00`
+Generated: `2026-11-30T00:09:10+00:00`
 
 ## Landed reconstruction (live)
 
@@ -12,7 +12,7 @@ From `rebuild/oracles/auto-re-candidates.tsv` and `rebuild/build_candidates.ps1`
 | All known functions landed, genuine C++ | 57,377 | 57,855 | 99.174% | Adds the gap-scan and boundary functions found later |
 | Retail function bytes reproduced, genuine C++ | 9,577,314 | 10,037,101 | 95.419% | Landed row lengths over landed + unlanded (unlanded sized to the next function start, capped at 64 KB) |
 | Retail `.text` bytes reproduced, genuine C++ | 9,577,314 | 14,858,408 | 64.457% | Against the whole `.text` section (includes padding and inline data) |
-| Landed rows using retail inline asm (grade `retail_asm`) | 351 | 57,425 | — | Counted as genuine: the original used asm (docs/pipeline/ASM_RULES.md); retail itself ran the asm (owner rule 2026-10-24) |
+| Landed rows using retail inline asm (grade `retail_asm`) | 352 | 57,425 | — | Counted as genuine: the original used asm (docs/pipeline/ASM_RULES.md); retail itself ran the asm (owner rule 2026-10-24) |
 | Landed rows that are toolchain/vendor library bytes (grade `toolchain_library`) | 451 | 57,425 | — | Counted as genuine: the bytes are a VC7.1 library member's (msvcrt.lib CRT object or linker import thunk) and the build links that library (owner rule 2026-10-30; `docs/pipeline/LIBRARY_SIGNATURES.md`) |
 | Landed rows that are VC7.1 compiles of vendor CRT source (`// Library:` line) | 8 | 57,425 | — | Genuine compiles whose bytes equal the library object retail linked (crtexew, atonexit, initsect, fp8, ehvecdtr); vendor code, not Fable logic |
 | — of which third-party vendor code compiled from unmodified source (`// Vendor-library:` stub) | 9 | 451 | — | zlib 1.2.1 / LZO 1.08 / libogg 1.1.1 / libvorbis 1.0.1 TUs rebuilt from the fetched vendor tree with the recorded flags (`tools/decomp_pipeline/libsig/vendor_libs.tsv`; owner direction 2026-11-08) |

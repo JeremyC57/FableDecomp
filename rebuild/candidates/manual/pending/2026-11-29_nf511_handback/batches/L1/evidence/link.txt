@@ -1,0 +1,34 @@
+## HEAD set (5 objects): 00ca4570/work 00ca3b10/work 00ca3e50/work 00ca3ea0/work 00ca3f00/work
+duplicates 4
+  DUP 00ca3b10.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+## new set (5 objects): 00ca4570/work 00ca3b10/work 00ca3e50/work 00ca3ea0/work 00ca3f00/work
+duplicates 24
+  DUP 00ca3b10.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_lsp_to_curve@32 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_lsp_to_curve@32 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_lsp_to_curve@32 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_lsp_to_curve@32 already defined in 00ca4570.obj; second definition ignored
+## diff HEAD -> new
+LK_DONE

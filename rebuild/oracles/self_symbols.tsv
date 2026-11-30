@@ -2266,7 +2266,7 @@ address	symbol	status	leaf_given
 0049e350	?DrawGetEnvironment@CWorld@@QAEPBVCIDrawEnvironment@@XZ	MATCH	DrawGetEnvironment
 0049e370	?UpdateEnvironmentCameraPos@CWorld@@IAEXABVC3DVector@@@Z	RELOCATION_MATCH	?UpdateEnvironmentCameraPos@CWorld@@IAEXABVC3DVector@@@Z
 0049e620	?InitMeshBank@CWorld@@IAE_NXZ	RELOCATION_MATCH	?InitMeshBank@CWorld@@IAE_NXZ
-0049e740	?DeleteCheckPointSave@CWorld_Methods@@SIXXZ	RELOCATION_MATCH	DeleteCheckPointSave
+0049e740	?DeleteCheckPointSave@CWorld_Methods@@SIXXZ	RELOCATION_MATCH	?DeleteCheckPointSave@CWorld_Methods@@SIXXZ
 0049e7c0	?AutoSave_StartProgress@@YAXXZ	RELOCATION_MATCH	AutoSave_StartProgress
 0049e9f0	?IsDisplayingMiniMapOnRegionLoad@CWorld@@QBE_NXZ	RELOCATION_MATCH	IsDisplayingMiniMapOnRegionLoad
 0049ea40	?IsCreatureGenerationEnabled@CWorld@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	IsCreatureGenerationEnabled
@@ -24578,7 +24578,7 @@ address	symbol	status	leaf_given
 00ca2010	_render_line0@20	MATCH	_render_line0
 00ca36e0	@floor0_map_lazy_init@12	RELOCATION_MATCH	@floor0_map_lazy_init@12
 00ca3a40	_cheby	RELOCATION_MATCH	_cheby
-00ca3b10	_vorbis_ftoi@8	MATCH	vorbis_ftoi
+00ca3b10	_vorbis_ftoi@8	MATCH	_vorbis_ftoi@8
 00ca4700		LIBRARY_MISMATCH	TimeDiff
 00ca4780	?NonDelegatingQueryInterface@CBaseRenderer@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CBaseRenderer@@
 00ca47d0	?WaitForReceiveToComplete@CBaseRenderer@@QAEXXZ	RELOCATION_MATCH	?WaitForReceiveToComplete@CBaseRenderer@@
@@ -28636,3 +28636,7 @@ address	symbol	status	leaf_given
 00c8bee0	@ov_read_float@16	RELOCATION_MATCH	@ov_read_float@16
 007086f0	??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z	RELOCATION_MATCH	??$GetSubDef@VCTextureReplacementDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTextureReplacementDef@@@@@Z
 0064e0a1	??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+00ca3e50	@vorbis_coslook@4	RELOCATION_MATCH	@vorbis_coslook@4
+00ca3ea0	@vorbis_invsqlook@4	RELOCATION_MATCH	@vorbis_invsqlook@4
+00ca3f00	@vorbis_fromdBlook@4	RELOCATION_MATCH	@vorbis_fromdBlook@4
+00ca4570	@vorbis_lsp_to_curve@32	RELOCATION_MATCH	@vorbis_lsp_to_curve@32

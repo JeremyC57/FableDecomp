@@ -1,0 +1,10 @@
+# leaf @vorbis_invsqlook@4
+# leaf @vorbis_invsqlook@4  source_a=yes  
+NOADDR	NOADDR	-	-	static	1	-	n	n	?vorbis_fpu_setround@@YAXPAF@Z
+NOADDR	NOADDR	-	-	static	1	-	n	n	?vorbis_fpu_restore@@YAXF@Z
+EQ	ADDR_CONFLICT(EQ)	00c89be0	b,c	strong	15	15	y	y	_vorbis_ftoi@8
+EQ	EQ	00ca3b10	a,a2,b,c	strong	15	15	y	y	_vorbis_ftoi@8
+EQ	EQ	00ca3e50	a2,b	strong	71	71	n	n	@vorbis_coslook@4
+EQ	EQ	00ca3ef0	a2,b	strong	8	8	n	n	@vorbis_invsq2explook@4
+EQ	EQ	00ca3f00	a2,b	strong	81	81	n	n	@vorbis_fromdBlook@4
+EQ	EQ	00ca4570	b	strong	398	398	n	n	@vorbis_lsp_to_curve@32

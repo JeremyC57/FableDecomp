@@ -1,0 +1,6 @@
+batch	address	field	catalog_now	catalog_new	note
+L1	00ca3b10	CompilerFlags	-	/O2 /Oy /W3 /O2 /Oy /QIfist	Option S thin member: one object, one flag set (the owner 0x00CA4570 flags, character for character; s_unit_check)
+L1	00ca3e50	CompilerFlags	-	/O2 /Oy /W3 /O2 /Oy /QIfist	Option S thin member: one object, one flag set (the owner 0x00CA4570 flags, character for character; s_unit_check)
+L1	00ca3ea0	CompilerFlags	-	/O2 /Oy /W3 /O2 /Oy /QIfist	Option S thin member: one object, one flag set (the owner 0x00CA4570 flags, character for character; s_unit_check)
+L1	00ca3f00	CompilerFlags	-	/O2 /Oy /W3 /O2 /Oy /QIfist	Option S thin member: one object, one flag set (the owner 0x00CA4570 flags, character for character; s_unit_check)
+L1	00ca3b10	Module	_global	libvorbis	the lsp.c TU (owner 0x00CA4570 Module libvorbis); source file keeps its name (RHP6-7)

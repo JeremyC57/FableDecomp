@@ -5851,7 +5851,7 @@ address	name	length	bytes
 00bb6dc0	CEngineInternalPrimitiveParticleDecalGroup::PrimTypeMatchesGroup	15	8b4c240433c083f9190f94c0c20400
 00c623f0	_global::FableRet_c623f0	14	8b4424048b088b51048b02c20400
 0085b8a0	CCreatureActionHeroJump::IsPreventingNormalMovement	13	8b411c8b5110403bc20f9cc0c3
-00ca3b10	vorbis_ftoi	15	51dd442408db1c248b042459c20800
+00ca3b10	libvorbis::vorbis_ftoi	15	51dd442408db1c248b042459c20800
 00922fa0	CAIStateGroup_ServeFood::InitStateGroup	19	83c8ffc741140000000089411c894144c20800
 00c3b690	CWADFile::Close	19	8bc18b0d00c93901890833c9894804894808c3
 00a00940	CGraphicBankStateBlock::CreateCRC	12	6a608d410450e805000000c3

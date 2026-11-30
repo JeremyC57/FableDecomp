@@ -1,0 +1,20 @@
+== h
+      2 DISP32	??1CWideString@@QAE@XZ	0099b510
+      1 DISP32	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30
+      2 DISP32	?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	009e4bc0
+      1 DISP32	?Get@CUserProfileManager@@SIAAV1@XZ	0040d2a0
+      1 DISP32	?GetAutoSaveCheckPointPathName@CUserProfileManager@@QBE?AVCWideString@@XZ	00408040
+      2 DISP32	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230
+      2 dir32	?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A	013caa28
+      1 hard []
+      1 warn []
+== n
+      2 DISP32	??1CWideString@@QAE@XZ	0099b510
+      1 DISP32	??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30
+      2 DISP32	?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	009e4bc0
+      1 DISP32	?Get@CUserProfileManager@@SIAAV1@XZ	0040d2a0
+      1 DISP32	?GetAutoSaveCheckPointPathName@CUserProfileManager@@QBE?AVCWideString@@XZ	00408040
+      2 DISP32	?PathExists@CAFile@@SI_NABVCWideString@@@Z	00999230
+      2 dir32	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	013caa28
+      1 hard []
+      1 warn []

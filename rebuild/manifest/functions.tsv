@@ -48148,7 +48148,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ca3890	floor0_inverse1	_global	unknown	undefined	0		0	yes	accepted									
 00ca39c0	floor0_inverse2	libvorbis	unknown	undefined	0		0	yes	accepted									
 00ca3a40	cheby	libvorbis	unknown	undefined	0		0	yes	accepted									
-00ca3b10	vorbis_ftoi	_global	__cdecl	long	1	float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\global_FtoL_00ca3b10.cpp
+00ca3b10	vorbis_ftoi	libvorbis	__cdecl	long	1	float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\global_FtoL_00ca3b10.cpp
 00ca3b30	comp	libvorbis	unknown	undefined	0		0	unmeasured	accepted									
 00ca3b80	Laguerre_With_Deflation	libvorbis	unknown	undefined	0		0	yes	accepted									
 00ca3e50	vorbis_coslook	libvorbis	unknown	undefined	0		0	yes	accepted									

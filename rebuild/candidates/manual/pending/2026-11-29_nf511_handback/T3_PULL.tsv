@@ -1,0 +1,2 @@
+tag	address	action	note
+-	-	none	no T3_PORT_QUEUE line names any P6 or L1 row, in any column (grep of the address and unit columns); nothing pulled or restored

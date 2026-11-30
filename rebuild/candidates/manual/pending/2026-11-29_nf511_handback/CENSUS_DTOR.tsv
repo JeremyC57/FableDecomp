@@ -1,0 +1,46 @@
+blockers	dtor_row	class	decision	reason
+3	009439d0	CAIFilter_ShouldStillBeWorkingInWarehouse	SKIP_HEADER	the class is declared by a shared header (engine/CAIFilter_ShouldStillBeWorkingInWarehouse.h): a header-lane unit (R507-2)
+3	00a752f0	CContainmentVolume	SKIP_HEADER	the class is declared by a shared header (engine/CContainmentVolume.h): a header-lane unit (R507-2)
+6	004e108c	CAIStateGroup_HoverWanderAroundThing	SKIP_HEADER	the class is declared by a shared header (engine/CAIStateGroup_HoverWanderAroundThing.h): a header-lane unit (R507-2)
+6	004e1437	CTCKraken	SKIP_HEADER	the class is declared by a shared header (engine/CTCKraken.h;engine/_quarantine/CTCKraken.h): a header-lane unit (R507-2)
+6	0077ee70	CTCHeroCentre	SKIP_HEADER	the class is declared by a shared header (engine/CTCHeroCentre.h): a header-lane unit (R507-2)
+6	00a2d710	CMeshBankStateBlock	SKIP_HEADER	the class is declared by a shared header (engine/CMeshBankStateBlock.h): a header-lane unit (R507-2)
+6	00c57310	CDisplayManager	SKIP_HEADER	the class is declared by a shared header (fable_display_viewport.h;engine/CDisplayManager.h): a header-lane unit (R507-2)
+8	012162b0	CDisplayManager	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class fable_display_viewport.h;engine/CDisplayManager.h
+9	00c5d790	CCreatureAction_SummonerFlameSlice	SKIP_HEADER	the class is declared by a shared header (engine/CCreatureAction_SummonerFlameSlice.h): a header-lane unit (R507-2)
+10	004dcd2b	CTCKrakenTentacle	SKIP_HEADER	the class is declared by a shared header (engine/CTCKrakenTentacle.h): a header-lane unit (R507-2)
+10	00add1f0	CLHFile	SKIP_NO_PDB_NAME	no CLHFile symbol in Ego_r, FableWin or Ego_d; the dtor self is a registered best guess (descriptive_names one-source:caller-binding); R508-3 needs its 5 slots named in both PDB sets and the one-set lines are suspended; a UAE respell would be a new best-guess spelling (ruling R511-4)
+10	01216310	CCreatureAction_SummonerFlameSlice	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CCreatureAction_SummonerFlameSlice.h
+10	01216318	CCreatureAction_SummonerFlameSlice	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CCreatureAction_SummonerFlameSlice.h
+11	006c1be0	CTCBuyableHouse	SKIP_HEADER	the class is declared by a shared header (engine/CTCBuyableHouse.h): a header-lane unit (R507-2)
+12	004e3ee1	CTCDExplosion	SKIP_HEADER	the class is declared by a shared header (engine/CTCDExplosion.h): a header-lane unit (R507-2)
+12	00c3cf40	CAIStateGroup_CreatureUseCoverBase	SKIP_HEADER	the class is declared by a shared header (engine/CAIStateGroup_CreatureUseCoverBase.h): a header-lane unit (R507-2)
+13	00a65690	CMemoryAllocatorVariableSize	SKIP_HEADER	the class is declared by a shared header (engine/CMemoryAllocatorVariableSize.h): a header-lane unit (R507-2)
+13	00c3cb30	CTCFishingSpot	SKIP_HEADER	the class is declared by a shared header (engine/CTCFishingSpot.h): a header-lane unit (R507-2)
+13	01214f80	CAIStateGroup_CreatureUseCoverBase	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CAIStateGroup_CreatureUseCoverBase.h
+13	01214f88	CAIStateGroup_CreatureUseCoverBase	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CAIStateGroup_CreatureUseCoverBase.h
+14	01214f00	CTCFishingSpot	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CTCFishingSpot.h
+14	01214f08	CTCFishingSpot	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CTCFishingSpot.h
+14	01214f13	CTCFishingSpot	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CTCFishingSpot.h
+14	01214f1e	CTCFishingSpot	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CTCFishingSpot.h
+14	01214f29	CTCFishingSpot	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CTCFishingSpot.h
+18	00bf73a0	CLandscapeBackgroundTreeNode	SKIP_HEADER	the class is declared by a shared header (engine/CLandscapeBackgroundTreeNode.h;candidates/background_tree_node_compiled.h;candidates/background_tree_static_lod_compiled.h;candidates/landscape_background_lod_compiled.h;candidates/landscape_background_patch_load_compiled.h): a header-lane unit (R507-2)
+18	00c55130	CLandscapeBackgroundTreeNode	SKIP_HEADER	the class is declared by a shared header (engine/CLandscapeBackgroundTreeNode.h;candidates/background_tree_node_compiled.h;candidates/background_tree_static_lod_compiled.h;candidates/landscape_background_lod_compiled.h;candidates/landscape_background_patch_load_compiled.h): a header-lane unit (R507-2)
+19	009e4420	CJoystick	SKIP_HEADER	the class is declared by a shared header (engine/CJoystick.h): a header-lane unit (R507-2)
+19	01216160	CLandscapeBackgroundTreeNode	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CLandscapeBackgroundTreeNode.h;candidates/background_tree_node_compiled.h;candidates/background_tree_static_lod_compiled.h;candidates/landscape_background_lod_compiled.h;candidates/landscape_background_patch_load_compiled.h
+19	01216168	CLandscapeBackgroundTreeNode	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CLandscapeBackgroundTreeNode.h;candidates/background_tree_node_compiled.h;candidates/background_tree_static_lod_compiled.h;candidates/landscape_background_lod_compiled.h;candidates/landscape_background_patch_load_compiled.h
+20	009b02e0	CDefinitionManager	SKIP_HEADER	the class is declared by a shared header (engine/CDefinitionManager.h): a header-lane unit (R507-2)
+23	00446be0	CGamePlayerInterface	SKIP_HEADER	the class is declared by a shared header (engine/CGamePlayerInterface.h): a header-lane unit (R507-2)
+24	00a24930	C3DMeshInfo	SKIP_HEADER	the class is declared by a shared header (engine/C3DMeshInfo.h): a header-lane unit (R507-2)
+27	00a24f30	CPhysicsMeshInfo	CENSUS_STOP	first headerless class with PDB names; compiled census (evidence/CENSUS_CPMI_REFS.tsv): old ??1CPhysicsMeshInfo@@QAE@XZ in 10 objects (the dtor row + 9 outside, all binding it at 0x00693EF0 ~CCreatureActionBase, not 0x00A24F30: evidence/CPMI_NAMER_RI.txt), new ??1 UAE in 0x00A2AE80, ??_7 in 8 (the two unit rows + 6 copy-construction rows), ??_G in 3, ??0 in 1; unit not built: R511-1 (the 9 wrong-address binders would go resolved -> unresolved), R511-2 (slot 1 FreeDeviceSpecificResources and ??1CMeshDataBankEntry@@UAE@XZ are FableWin-only, so R508-3 cannot complete the 4-slot list), R511-3 (6 non-ctor stand-in ??_7 emitters)
+31	009fc5c0	CResourceList	SKIP_HEADER	the class is declared by a shared header (engine/CResourceList.h;candidates/preload_bump_texture_compiled.h): a header-lane unit (R507-2)
+32	00450bff	CGameDefinitionManager	SKIP_HEADER	the class is declared by a shared header (engine/CGameDefinitionManager.h;engine/_quarantine/CGameDefinitionManager.h): a header-lane unit (R507-2)
+32	00a2f190	C3DMeshStats	SKIP_HEADER	the class is declared by a shared header (engine/C3DMeshStats.h): a header-lane unit (R507-2)
+54	00987e20	CPixelShader	SKIP_HEADER	the class is declared by a shared header (engine/CPixelShader.h): a header-lane unit (R507-2)
+58	00c17b10	CPixelShaderData	SKIP_HEADER	the class is declared by a shared header (engine/CPixelShader.h): a header-lane unit (R507-2)
+59	01211f10	CPixelShaderData	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CPixelShader.h
+74	00c4f220	CBankFile	SKIP_HEADER	the class is declared by a shared header (engine/CBankFile.h): a header-lane unit (R507-2)
+75	012160e0	CBankFile	SKIP_SHAPE	an atexit thunk row whose self is a class ??1 (not a destructor row); also header class engine/CBankFile.h
+85	009be1e0	CVertexShader	SKIP_HEADER	the class is declared by a shared header (engine/CVertexShader.h;candidates/landscape_shader_accessors.h): a header-lane unit (R507-2)
+130	00b59730	CEngineComponent	SKIP_HEADER	the class is declared by a shared header (engine/CEngineComponent.h): a header-lane unit (R507-2)
+186	0073d860	CModeStandBase	SKIP_HEADER	the class is declared by a shared header (engine/CModeStandBase.h): a header-lane unit (R507-2)

@@ -1,0 +1,1 @@
+L1: NF511 F509-2 (R509-1 route a): the lsp.c TU as one Option S unit owned by 0x00CA4570 (its vorbis_ftoi copy respelled to the VORBIS_FTOI form, EQ at 0x00CA3B10), with 0x00CA3B10 vorbis_ftoi and the lookup.c rows 0x00CA3E50 / 0x00CA3EA0 / 0x00CA3F00 as thin rows

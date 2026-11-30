@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0049e740   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+0049e740   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0049e740   WARN SHARED_HEADER_AVAILABLE CTBaseSingleton (engine/CTBaseSingleton.h)
+0049e740   WARN SHARED_HEADER_AVAILABLE CDriveManager (engine/CDriveManager.h)
+0049e740   RELOCATION_MATCH PASS   DeleteCheckPointSave
+
+WINS: 1
+  0049e740 RELOCATION_MATCH CWorld::?DeleteCheckPointSave@CWorld_Methods@@SIXXZ

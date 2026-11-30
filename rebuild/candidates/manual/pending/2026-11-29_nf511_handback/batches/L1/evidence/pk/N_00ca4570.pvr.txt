@@ -1,0 +1,6 @@
+EQ  00c89be0 15 _vorbis_ftoi@8 
+EQ  00ca3b10 15 _vorbis_ftoi@8 
+EQ  00ca3e50 71 @vorbis_coslook@4 
+EQ  00ca3ea0 77 @vorbis_invsqlook@4 
+EQ  00ca3ef0 8 @vorbis_invsq2explook@4 
+EQ  00ca3f00 81 @vorbis_fromdBlook@4 

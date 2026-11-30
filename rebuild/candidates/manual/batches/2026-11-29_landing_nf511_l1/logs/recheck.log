@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00ca4570   RELOCATION_MATCH PASS   vorbis_lsp_to_curve
+
+WINS: 1
+  00ca4570 RELOCATION_MATCH libvorbis::@vorbis_lsp_to_curve@32
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00ca3b10   MATCH            PASS   vorbis_ftoi
+00ca3e50   RELOCATION_MATCH PASS   vorbis_coslook
+00ca3ea0   RELOCATION_MATCH PASS   vorbis_invsqlook
+00ca3f00   RELOCATION_MATCH PASS   vorbis_fromdBlook
+
+WINS: 4
+  00ca3b10 MATCH libvorbis::_vorbis_ftoi@8
+  00ca3e50 RELOCATION_MATCH libvorbis::@vorbis_coslook@4
+  00ca3ea0 RELOCATION_MATCH libvorbis::@vorbis_invsqlook@4
+  00ca3f00 RELOCATION_MATCH libvorbis::@vorbis_fromdBlook@4

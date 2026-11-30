@@ -1,0 +1,12 @@
+== 0062da90 leaf ??_GCPhysicsMeshInfo_Derived_0062da90@@QAEPAXI@Z
+DISP32	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10
+DISP32	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10
+DISP32	??1CPhysicsMeshInfo@@QAE@XZ	00693ef0
+DISP32	??3@YAXPAX@Z	00bfe9bc
+hard []
+warn ["RELOC_NAME: ??1CPhysicsMeshInfo@@QAE@XZ -> 00693ef0 labelled 'CCreatureActionBase::~CCreatureActionBase'"]
+== 008abaa0 leaf ??1CPhysicsMeshInfo_Derived_008abaa0@@QAE@XZ
+DISP32	??3@YAXPAX@Z	00bfe9bc
+DISP32	??1CPhysicsMeshInfo@@QAE@XZ	00693ef0
+hard []
+warn ["RELOC_NAME: ??1CPhysicsMeshInfo@@QAE@XZ -> 00693ef0 labelled 'CCreatureActionBase::~CCreatureActionBase'"]

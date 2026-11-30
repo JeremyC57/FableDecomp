@@ -1,0 +1,13 @@
+NF511 L1 definer link (RHP8-6, and R509-1's gate), stated BEFORE the run (R504-8):
+- sets, one object per TU: HEAD = the HEAD objects of the five unit rows (0x00CA4570, 0x00CA3B10, 0x00CA3E50, 0x00CA3EA0, 0x00CA3F00:
+  five TUs at HEAD) + the census objects of every other landed row naming a unit symbol: 0x00CA3EF0 (defines @vorbis_invsq2explook@4),
+  0x00CA36E0 and 0x00CA39C0 (floor0.c callers of @vorbis_lsp_to_curve@32), 0x00C8BB20 and 0x00C8BEE0 (the vorbisfile TUs with their
+  static vorbis_ftoi; 0x00C89BE0 is 0x00C8BB20's thin row, so not linked twice). new = the new owner object (the four thin objects are
+  the same TU) + the same five census objects.
+- expected: external definers of _vorbis_ftoi@8 HEAD 2 (00ca3b10, 00ca4570) -> new 1 (the owner TU); the vorbisfile copies are static
+  on both sides. Duplicates new = HEAD - 4: the HEAD LNK4006 lines for _vorbis_ftoi@8, @vorbis_coslook@4, @vorbis_invsqlook@4 and
+  @vorbis_fromdBlook@4 (standalone row v owner) go; @vorbis_invsq2explook@4 (0x00CA3EF0 v owner) stays (0x00CA3EF0 is not in the unit,
+  R511-5). No reference HEAD resolves goes unresolved (the floor0 callers' @vorbis_lsp_to_curve@32 resolves to the owner on both sides;
+  the lookup tables are defined outside the set on both sides).
+- planted copy = the new owner object: strong external definitions 6 (strongdefs505: _vorbis_ftoi@8, @vorbis_coslook@4,
+  @vorbis_invsqlook@4, @vorbis_invsq2explook@4, @vorbis_fromdBlook@4, @vorbis_lsp_to_curve@32), so the plant adds exactly +6.

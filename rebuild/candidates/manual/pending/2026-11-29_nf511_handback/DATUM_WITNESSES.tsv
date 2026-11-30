@@ -1,0 +1,2 @@
+row	datum_target	symbol	row_sha1	note
+0049e740	013caa28	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	de483494932dcd1027eaca2b925025e74f0113f4	NF511 P6 (F510-1, P4 / P5 form): the row reads CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass through the header inline Get (reloc_identity on the new object: the leaf datum relocations bind this symbol at 0x013CAA28; HEAD bound the stand-in ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A there, a binding reloc_bindings never recorded)

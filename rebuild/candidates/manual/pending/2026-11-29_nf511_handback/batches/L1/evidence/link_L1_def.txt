@@ -1,0 +1,104 @@
+## HEAD set (10 objects): 00ca4570/work 00ca3b10/work 00ca3e50/work 00ca3ea0/work 00ca3f00/work 00c8bb20/rs_L1 00c8bee0/rs_L1 00ca36e0/rs_L1 00ca39c0/rs_L1 00ca3ef0/rs_L1
+duplicates 13
+  DUP 00ca3b10.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_halfrate@8 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_test_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_raw_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek_page@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read@28 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read_float@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_open_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00ca3ef0.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+UNRESOLVED 2 @vorbis_block_clear@4
+UNRESOLVED 2 @vorbis_block_init@8
+UNRESOLVED 2 @vorbis_comment_clear@4
+UNRESOLVED 2 @vorbis_comment_init@4
+UNRESOLVED 2 @vorbis_dsp_clear@4
+UNRESOLVED 2 @vorbis_info_blocksize@8
+UNRESOLVED 2 @vorbis_info_clear@4
+UNRESOLVED 2 @vorbis_info_init@4
+UNRESOLVED 2 @vorbis_packet_blocksize@8
+UNRESOLVED 2 @vorbis_synthesis@8
+UNRESOLVED 2 @vorbis_synthesis_blockin@8
+UNRESOLVED 2 @vorbis_synthesis_halfrate@8
+UNRESOLVED 2 @vorbis_synthesis_headerin@12
+UNRESOLVED 2 @vorbis_synthesis_init@8
+UNRESOLVED 2 @vorbis_synthesis_pcmout@8
+UNRESOLVED 2 @vorbis_synthesis_read@8
+UNRESOLVED 2 @vorbis_synthesis_restart@4
+UNRESOLVED 2 @vorbis_synthesis_trackonly@8
+DEFINED ?vorbis_fpu_restore@@YAXF@Z in 00ca4570.obj
+DEFINED ?vorbis_fpu_setround@@YAXPAF@Z in 00ca4570.obj
+DEFINED @vorbis_coslook@4 in 00ca4570.obj
+DEFINED @vorbis_fromdBlook@4 in 00ca4570.obj
+DEFINED @vorbis_invsq2explook@4 in 00ca4570.obj
+DEFINED @vorbis_invsqlook@4 in 00ca4570.obj
+DEFINED @vorbis_lsp_to_curve@32 in 00ca4570.obj
+DEFINED _vorbis_ftoi@8 in 00c8bee0.obj
+## new set (10 objects): 00ca4570/work 00ca3b10/work 00ca3e50/work 00ca3ea0/work 00ca3f00/work 00c8bb20/rs_L1 00c8bee0/rs_L1 00ca36e0/rs_L1 00ca39c0/rs_L1 00ca3ef0/rs_L1
+duplicates 33
+  DUP 00ca3b10.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3b10.obj : warning LNK4006: @vorbis_lsp_to_curve@32 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3e50.obj : warning LNK4006: @vorbis_lsp_to_curve@32 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3ea0.obj : warning LNK4006: @vorbis_lsp_to_curve@32 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: _vorbis_ftoi@8 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_coslook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_invsqlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_fromdBlook@4 already defined in 00ca4570.obj; second definition ignored
+  DUP 00ca3f00.obj : warning LNK4006: @vorbis_lsp_to_curve@32 already defined in 00ca4570.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_halfrate@8 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_test_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_raw_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek_page@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_pcm_seek@12 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read@28 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_read_float@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00c8bee0.obj : warning LNK4006: @ov_open_callbacks@16 already defined in 00c8bb20.obj; second definition ignored
+  DUP 00ca3ef0.obj : warning LNK4006: @vorbis_invsq2explook@4 already defined in 00ca4570.obj; second definition ignored
+UNRESOLVED 2 @vorbis_block_clear@4
+UNRESOLVED 2 @vorbis_block_init@8
+UNRESOLVED 2 @vorbis_comment_clear@4
+UNRESOLVED 2 @vorbis_comment_init@4
+UNRESOLVED 2 @vorbis_dsp_clear@4
+UNRESOLVED 2 @vorbis_info_blocksize@8
+UNRESOLVED 2 @vorbis_info_clear@4
+UNRESOLVED 2 @vorbis_info_init@4
+UNRESOLVED 2 @vorbis_packet_blocksize@8
+UNRESOLVED 2 @vorbis_synthesis@8
+UNRESOLVED 2 @vorbis_synthesis_blockin@8
+UNRESOLVED 2 @vorbis_synthesis_halfrate@8
+UNRESOLVED 2 @vorbis_synthesis_headerin@12
+UNRESOLVED 2 @vorbis_synthesis_init@8
+UNRESOLVED 2 @vorbis_synthesis_pcmout@8
+UNRESOLVED 2 @vorbis_synthesis_read@8
+UNRESOLVED 2 @vorbis_synthesis_restart@4
+UNRESOLVED 2 @vorbis_synthesis_trackonly@8
+DEFINED ?vorbis_fpu_restore@@YAXF@Z in 00ca3f00.obj
+DEFINED ?vorbis_fpu_setround@@YAXPAF@Z in 00ca3f00.obj
+DEFINED @vorbis_coslook@4 in 00ca4570.obj
+DEFINED @vorbis_fromdBlook@4 in 00ca4570.obj
+DEFINED @vorbis_invsq2explook@4 in 00ca4570.obj
+DEFINED @vorbis_invsqlook@4 in 00ca4570.obj
+DEFINED @vorbis_lsp_to_curve@32 in 00ca4570.obj
+DEFINED _vorbis_ftoi@8 in 00c8bee0.obj
+## diff HEAD -> new
+LK_DONE

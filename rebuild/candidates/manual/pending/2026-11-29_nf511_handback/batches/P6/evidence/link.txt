@@ -1,0 +1,10 @@
+## HEAD set (1 objects): 0049e740/work
+duplicates 0
+UNRESOLVED 1 ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A
+## new set (1 objects): 0049e740/work
+duplicates 0
+UNRESOLVED 1 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+## diff HEAD -> new
+NEW_UNRESOLVED ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A (not at HEAD)
+GONE_UNRESOLVED ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A 
+LK_DONE

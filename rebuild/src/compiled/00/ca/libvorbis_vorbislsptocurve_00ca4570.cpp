@@ -1,6 +1,7 @@
 // libvorbis::vorbis_lsp_to_curve(float* curve, int* map, int n, int ln, float* lsp, int m, float amp, float ampoffset) -- libvorbis lsp.c: LSP to filter curve with the FLOAT_LOOKUP tables (cos/invsq/invsq2exp/fromdB), side effect: lsp[] becomes cos(lsp)
 // Leaf: @vorbis_lsp_to_curve@32
 // Flags: /O2 /Oy /QIfist
+// Retail-asm: 0x00CA3B11 `fld qword ptr [esp+8]` + 0x00CA3B15 `fistp dword ptr [esp]` -- os.h vorbis_ftoi (0x00CA3B10, the first function of this lsp.c TU), whose body this TU defines through VORBIS_FTOI so c2 sees its eax-only clobber set at the lookup.c callers (as the vorbisfile owner 0x00C8BB20); VC7.1 C++ `(long)f` calls _ftol2 and /QIfist emits `fistp qword` into an 8-byte slot, so the bare dword fistp is the original inline asm.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA4570, 398 bytes. libvorbis 1.0.1 lib/lsp.c (libpk's statically linked Xiph decoder,
 //   "Xiph.Org libVorbis I 20030909" @0x012BF240), the FLOAT_LOOKUP build of vorbis_lsp_to_curve.
 // Identity (proven): the one caller is 0x00CA39FF inside the landed floor0_inverse2 0x00CA39C0 (floor0.c, which declares it
@@ -20,12 +21,15 @@ typedef short vorbis_fpu_control;                                         // os.
 static __inline void vorbis_fpu_setround(vorbis_fpu_control *fpu){ }
 static __inline void vorbis_fpu_restore(vorbis_fpu_control fpu){ }
 
-/* os.h (_MSC_VER): vorbis_ftoi is the out-of-line 0x00CA3B10 (landed retail_asm: `fld f ; fistp i`, inline asm VC7.1 keeps
-   out of line). It is in this TU, so VC7.1 knows it touches only eax: the lsp_to_curve loop index stays in edx across the
-   vorbis_coslook call. Here it is the same conversion in C++ under /QIfist (fistp in the current rounding mode). */
-extern "C" __declspec(noinline) long __stdcall vorbis_ftoi(double f){
-	int i;
-	i=(int)f;
+#include "libvorbis/vorbis_ftoi.h"
+extern "C" {
+/* os.h (_MSC_VER): vorbis_ftoi is the out-of-line 0x00CA3B10 (retail_asm: `fld f ; fistp i`, the os.h inline asm VC7.1 keeps
+   out of line), the first function of this TU. NF511 (F509-2, R509-1 route a): the body is os.h's asm through the shared
+   libvorbis/vorbis_ftoi.h helper (VORBIS_FTOI: byte-matching path + FABLE_PORTABLE twin), as the landed 0x00CA3B10 row had it;
+   0x00CA3B10 is now this TU's thin row. It stays external (`_vorbis_ftoi@8`): the lookup bodies below call it. */
+__declspec(noinline) long __stdcall vorbis_ftoi(double f){
+	long i;
+	VORBIS_FTOI(i, f);
 	return i;
 }
 
@@ -44,7 +48,6 @@ extern "C" float INVSQ2EXP_LOOKUP[65];                 // 0x013AC4F0
 extern "C" float FROMdB_LOOKUP[FROMdB_LOOKUP_SZ];      // 0x013AC5F8
 extern "C" float FROMdB2_LOOKUP[FROMdB2_LOOKUP_SZ];    // 0x013AC688
 
-extern "C" {
 /* interpolated lookup based cos function, domain 0 to PI only */
 __declspec(noinline) float __fastcall vorbis_coslook(float a){                                   // 0x00CA3E50
   double d=a*(.31830989*(float)COS_LOOKUP_SZ);

@@ -1,0 +1,32 @@
+## HEAD set (24 objects): 0049e740/work 00406e30/tc_dlP6 00407040/tc_dlP6 004a05c0/tc_dlP6 004a21f0/tc_dlP6 004a2d70/tc_dlP6 004a34f0/tc_dlP6 004a5a40/tc_dlP6 00997800/tc_dlP6 00997880/tc_dlP6 009a60d0/rs_P6 009a6610/rs_P6 009a6c20/tc_dlP6 009a6e80/tc_dlP6 009a73d0/tc_dlP6 009e4ad0/tc_dlP6 009e4ae0/tc_dlP6 009e4b70/tc_dlP6 009e4bc0/tc_dlP6 009e4c70/tc_dlP6 009e4cb0/tc_dlP6 009e4da0/tc_dlP6 01224160/tc_dlP6 01224190/tc_dlP6
+duplicates 1
+  DUP 009e4da0.obj : warning LNK4006: "private: unsigned short __thiscall CDriveManager::GetDriveFromPath(unsigned short const *)" (?GetDriveFromPath@CDriveManager@@AAEGPBG@Z) already defined in 009e4c70.obj; second definition ignored
+UNRESOLVED 2 ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A
+DEFINED ??0?$CCountedPointer@VCDriveManager@@@@QAE@XZ in 01224160.obj
+DEFINED ??1?$CCountedPointer@VCDriveManager@@@@QAE@XZ in 01224160.obj
+DEFINED ??C?$CCountedPointer@VCDriveManager@@@@QBEPAVCDriveManager@@XZ in 0049e740.obj
+DEFINED ??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ in 00406e30.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDriveManager@@@@SIXPAX@Z in 009a6c20.obj
+DEFINED ?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ in 00406e30.obj
+DEFINED ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A in 01224160.obj
+DEFINED ?Release@?$CCountedPointer@VCDriveManager@@@@QAEXXZ in 009a60d0.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDriveManager@@@@QAEXXZ in 009a73d0.obj
+DEFINED ?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z in 009a73d0.obj
+DEFINED ?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z in 009a6610.obj
+## new set (24 objects): 0049e740/work 00406e30/tc_dlP6 00407040/tc_dlP6 004a05c0/tc_dlP6 004a21f0/tc_dlP6 004a2d70/tc_dlP6 004a34f0/tc_dlP6 004a5a40/tc_dlP6 00997800/tc_dlP6 00997880/tc_dlP6 009a60d0/rs_P6 009a6610/rs_P6 009a6c20/tc_dlP6 009a6e80/tc_dlP6 009a73d0/tc_dlP6 009e4ad0/tc_dlP6 009e4ae0/tc_dlP6 009e4b70/tc_dlP6 009e4bc0/tc_dlP6 009e4c70/tc_dlP6 009e4cb0/tc_dlP6 009e4da0/tc_dlP6 01224160/tc_dlP6 01224190/tc_dlP6
+duplicates 1
+  DUP 009e4da0.obj : warning LNK4006: "private: unsigned short __thiscall CDriveManager::GetDriveFromPath(unsigned short const *)" (?GetDriveFromPath@CDriveManager@@AAEGPBG@Z) already defined in 009e4c70.obj; second definition ignored
+UNRESOLVED 1 ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A
+DEFINED ??0?$CCountedPointer@VCDriveManager@@@@QAE@XZ in 01224160.obj
+DEFINED ??1?$CCountedPointer@VCDriveManager@@@@QAE@XZ in 01224160.obj
+DEFINED ??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ in 0049e740.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDriveManager@@@@SIXPAX@Z in 009a6c20.obj
+DEFINED ?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ in 0049e740.obj
+DEFINED ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A in 01224160.obj
+DEFINED ?Release@?$CCountedPointer@VCDriveManager@@@@QAEXXZ in 009a60d0.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDriveManager@@@@QAEXXZ in 009a73d0.obj
+DEFINED ?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z in 009a73d0.obj
+DEFINED ?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z in 009a6610.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??C?$CCountedPointer@VCDriveManager@@@@QBEPAVCDriveManager@@XZ
+LK_DONE

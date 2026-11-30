@@ -1,0 +1,1 @@
+P6: NF511 F510-1 (P4 / P5 form): 0x0049E740 CWorld::DeleteCheckPointSave reads CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass through the shared header's inline Get in place of the stand-in extern g_DriveManager

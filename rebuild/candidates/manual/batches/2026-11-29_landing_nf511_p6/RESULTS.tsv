@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0049e740	ACCEPT	?DeleteCheckPointSave@CWorld_Methods@@SIXXZ	?DeleteCheckPointSave@CWorld_Methods@@SIXXZ	P6 NF511 F510-1 (P4 / P5 form): the stand-in extern g_DriveManager (CCountedPointer<CDriveManager>, an unrecorded binder of 0x013CAA28) replaced by engine/CTBaseSingletonNoDefaultAlloc.h (inline Get reads CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass); self unchanged, Leaf completed

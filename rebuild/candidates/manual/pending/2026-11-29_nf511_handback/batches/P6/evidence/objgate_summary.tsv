@@ -1,0 +1,1 @@
+0049e740	NOT_EQ	DROPPED ('COMDAT', '??C?$CCountedPointer@VCDriveManager@@@@QBEPAVCDriveManager@@XZ', '.text'); ADDED ('COMDAT', '??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ', '.text'); ADDED ('COMDAT', '?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ', '.text'); DEF 

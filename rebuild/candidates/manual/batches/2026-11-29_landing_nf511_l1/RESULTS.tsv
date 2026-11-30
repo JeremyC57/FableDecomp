@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+00ca4570	ACCEPT	@vorbis_lsp_to_curve@32	@vorbis_lsp_to_curve@32	L1 NF511 F509-2 (R509-1 route a): Option S owner of the lsp.c TU; its own vorbis_ftoi copy respelled from `(int)f` under /QIfist to the VORBIS_FTOI body (pk EQ at 0x00CA3B10, leaf raw-equal), inside the extern "C" block; Retail-asm line added (purity genuine -> retail_asm)
+00ca3b10	ACCEPT	_vorbis_ftoi@8	_vorbis_ftoi@8	L1 NF511 F509-2: Option S thin row of 0x00CA4570 (kind S): the row includes the owner TU, self unchanged; CatalogFields CompilerFlags = the owner's
+00ca3e50	ACCEPT	@vorbis_coslook@4	@vorbis_coslook@4	L1 NF511 F509-2: Option S thin row of 0x00CA4570 (kind S): the row includes the owner TU, self unchanged; CatalogFields CompilerFlags = the owner's
+00ca3ea0	ACCEPT	@vorbis_invsqlook@4	@vorbis_invsqlook@4	L1 NF511 F509-2: Option S thin row of 0x00CA4570 (kind S): the row includes the owner TU, self unchanged; CatalogFields CompilerFlags = the owner's
+00ca3f00	ACCEPT	@vorbis_fromdBlook@4	@vorbis_fromdBlook@4	L1 NF511 F509-2: Option S thin row of 0x00CA4570 (kind S): the row includes the owner TU, self unchanged; CatalogFields CompilerFlags = the owner's

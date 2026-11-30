@@ -1,0 +1,10 @@
+# leaf @vorbis_lsp_to_curve@32
+# leaf @vorbis_lsp_to_curve@32  source_a=yes  
+NOADDR	NOADDR	-	-	static	1	-	n	n	?vorbis_fpu_setround@@YAXPAF@Z
+NOADDR	NOADDR	-	-	static	1	-	n	n	?vorbis_fpu_restore@@YAXF@Z
+NEQ	ADDR_CONFLICT(NEQ)	00c89be0	b,c	strong	15	15	n	y	_vorbis_ftoi@8
+NEQ	NEQ	00ca3b10	a2,b,c	strong	15	15	n	y	_vorbis_ftoi@8
+EQ	EQ	00ca3e50	a,b	strong	71	71	y	y	@vorbis_coslook@4
+EQ	EQ	00ca3ea0	a,b	strong	77	77	y	y	@vorbis_invsqlook@4
+EQ	EQ	00ca3ef0	a,b	strong	8	8	y	y	@vorbis_invsq2explook@4
+EQ	EQ	00ca3f00	a,b	strong	81	81	y	y	@vorbis_fromdBlook@4

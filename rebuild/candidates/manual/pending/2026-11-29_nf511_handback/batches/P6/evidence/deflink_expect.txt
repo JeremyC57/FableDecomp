@@ -1,0 +1,3 @@
+planted copy: 0049e740.obj (row 0049e740)
+expected added duplicates (its strong non-COMDAT external definitions, R504-8): 1
+  ?DeleteCheckPointSave@CWorld_Methods@@SIXXZ
