@@ -26,6 +26,7 @@ address	set	witnessed_by_other_row	symbol
 0040f950	fablewin	y	?TransferIn@?$CPersistContext_TransferableComponent@K@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
 0040f970	fablewin	y	?TransferOut@?$CPersistContext_TransferableComponent@K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 0040f9b0	fablewin	y	?Size@?$CPersistContext_TransferableVector@VCActionInputControl@@@@EAEJXZ
+0040fb60	fablewin	y	?Size@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEJXZ
 0040fb70	fablewin	y	?TransferIn@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 00410550	fablewin	n	?pop_front@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEXXZ
 004107c0	fablewin	y	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z
@@ -543,6 +544,7 @@ address	set	witnessed_by_other_row	symbol
 004a9a10	fablewin	y	?Reset@?$CCountedPointer@VCQuestManager@@@@QAEXPAVCQuestManager@@@Z
 004a9a80	fablewin	y	?Reset@?$CCountedPointer@VCSkeletalMorphResourceManager@@@@QAEXPAVCSkeletalMorphResourceManager@@@Z
 004aa320	fablewin	y	?TransferIn@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+004aa340	fablewin	y	?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 004ab7f0	fablewin	n	??$Transfer@W4ESaveType@CWorld@@@CPersistContext@@QAEXPBDAAW4ESaveType@CWorld@@@Z
 004ab810	fablewin	n	??$Transfer@N@CPersistContext@@QAEXPBDAAN@Z
 004ab840	fablewin	y	??$GetDef@VCThingBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBuildingDef@@@@@Z
@@ -1475,6 +1477,7 @@ address	set	witnessed_by_other_row	symbol
 00564b20	fablewin	y	??0?$pair@MVCWideString@@@std@@QAE@ABU01@@Z
 00564d50	fablewin	n	?copy@?$char_traits@D@std@@SAPADPADPBDI@Z
 00566360	fablewin	n	?TransferOut@?$CPersistContext_TransferableVector@H@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
+005663b0	fablewin	y	?Size@?$CPersistContext_TransferableVector@M@@EAEJXZ
 00567eb0	fablewin	n	??0?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@MU?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@std@@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@M@std@@@4@@std@@QAE@XZ
 00569220	fablewin	n	??0?$map@JV?$CCountedPointer@VCTexture@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@3@@std@@QAE@XZ
 0056a580	fablewin	n	??0?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE@XZ
@@ -1507,6 +1510,8 @@ address	set	witnessed_by_other_row	symbol
 0057a4fc	fablewin	y	?OnAdd@CEventBase@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
 0057a4ff	fablewin	y	?IsReadyToDie@CEventBase@NEntityEvents@@UBE_NXZ
 0057f279	fablewin	n	??$fill@PAVCHeroMarriageInfo@@V1@@std@@YIXPAVCHeroMarriageInfo@@0ABV1@@Z
+0057f6dd	fablewin	y	?Size@?$CPersistContext_TransferableVector@J@@EAEJXZ
+0057f6e9	fablewin	y	?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 0057f93e	fablewin	n	?TransferIn@?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
 0057fcdd	fablewin	y	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@I@Z
 00581353	fablewin	y	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ
@@ -1540,6 +1545,7 @@ address	set	witnessed_by_other_row	symbol
 005c0511	fablewin	y	?ReleaseData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXXZ
 005c0563	fablewin	y	?ReleaseData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXXZ
 005c05d5	fablewin	y	??0?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@ABV0@@Z
+005c0923	fablewin	y	?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ
 005c1390	fablewin	n	??_GCItem@NInventory@@QAEPAXI@Z
 005c14a6	fablewin	y	??0CPerItemData@NInventory@@QAE@XZ
 005c1537	fablewin	n	??_GCPerItemData@NInventory@@QAEPAXI@Z
@@ -1574,6 +1580,8 @@ address	set	witnessed_by_other_row	symbol
 005e2fb0	fablewin	y	??$sort_heap@PAU?$pair@KVCAnimationEntry@@@std@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@std@@YIXPAU?$pair@KVCAnimationEntry@@@0@0V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@Z
 005e3080	fablewin	n	??0?$map@VCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@@4@@std@@QAE@XZ
 005e38c0	fablewin	n	?Insert@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXABKABVCAnimationEntry@@@Z
+005e8cb0	fablewin	y	?Size@?$CPersistContext_TransferableVector@K@@EAEJXZ
+005e8cc0	fablewin	y	?TransferIn@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 005e8cf0	fablewin	y	?TransferOut@?$CPersistContext_TransferableVector@K@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
 005e9320	fablewin	n	??0?$map@JKU?$less@J@std@@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAE@XZ
 005e9750	fablewin	n	?IsComponentSerialisable@CTCQuestCompletionUI@@UBE_NXZ
@@ -1977,6 +1985,7 @@ address	set	witnessed_by_other_row	symbol
 006ce300	fablewin	n	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
 006ce530	fablewin	y	?push_back@?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@QAEXABQBVCThingCreatureBase@@@Z
 006ceae0	fablewin	y	?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ
+006d3800	fablewin	y	?Size@?$CPersistContext_TransferableVector@U?$pair@VCCharString@@J@std@@@@EAEJXZ
 006d3c40	fablewin	y	?SetWifeLivingHere@CTCBuyableHouse@@QAEXPAVCThing@@@Z
 006d3e80	fablewin	y	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCBrainDef@@@@@Z
 006d4570	fablewin	n	?IsSerialiseCreatable@CTCWife@@UBE_NXZ
@@ -2437,6 +2446,7 @@ address	set	witnessed_by_other_row	symbol
 0077fcf0	fablewin	n	?HasFrameUpdate@CTCHeroCentreDoorMarker@@UBE_NXZ
 0077fd10	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EHeroCentreDoorType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHeroCentreDoorType@@@Z
 0077fda0	fablewin	y	?TransferIn@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+0077fdc0	fablewin	y	?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroCentreDoorType@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 007803d0	fablewin	n	??1CFirePoint@NFire@@QAE@XZ
 007810b0	fablewin	n	?Release@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXXZ
 00781260	fablewin	n	??1?$CDefPointer@$$CBVCFlammableDef@@@@QAE@XZ
@@ -8267,6 +8277,7 @@ address	set	witnessed_by_other_row	symbol
 0129a7cc	egod	y	??_7CInitBaseClass@@6B@
 0129a7d8	egod	y	??_7CBaseObject@@6B@
 0129ab54	egod	y	??_7CStreamingFontBank@@6B@
+0129afec	egod	y	??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@
 0129aff4	egod	y	??_7CDriveManager@@6B@
 0129affc	egod	y	??_7CSystemManager@@6B@
 0129b010	egod	y	??_7CRetailBank@NBankFileManager@@6B@

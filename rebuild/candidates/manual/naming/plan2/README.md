@@ -38,3 +38,13 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
 - **P2 port_onto_header candidates (NF527):** 16 of 28 ported on the CPersistContext_Transferable* family, against the plan's 82%.
   The 12 misses needed a callee respell (6), a CItem default ctor (2) or STLport Resize calibration (4). 173 of the remaining candidates
   are `??_E` / `??_G` destructor rows that need their own pilot (R507-2), and NF528's NF526-1 probe decides whether they are ready.
+
+## P0a run (2026-11-30, coordinator)
+- **The rule:** `naming_status.py` closes an EH funclet / `__ehhandler` thin row as agree_std (kind funclet) when its parent is closed.
+  - The row's only code is one `#include` of the parent named in its `(parent @ 0x...)` header.
+  - The parent counts as closed at agree_pdb, agree_std or agree_descriptive.
+  - The rule writes `FUNCLETS_DONE.tsv` and its own SUMMARY line.
+- **Expected moves**, written before the run: `P0A_EXPECTED_MOVES.tsv`, 106 rows (92 agree_unverified, 14 agree_descriptive).
+- **Result:** exactly those 106 moved, with 0 unexpected moves.
+  - 1,245 of the 1,355 funclet rows wait on open parents.
+  - agree_std 5,235 -> 5,341, and agree_pdb is unchanged at 32,081.

@@ -1593,7 +1593,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1774	sec6b	00bfb210	?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z	open	?Load@CLocalDetailPrimitiveMeshZSpriteBatch
 1783	c605	009e2560	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	partial	?AppendIntegerText_009e2560@@YIXPAVCPersistContext@@AAVCCharString@@ABH@Z || ?TransferOutLong@@YIXAAVCPersistContext@@AAVCCharString@@PAJ@Z || ?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z || ?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z || ?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z || @Transfer_9e2560@12 || AppendLongToString
 1784	c605	0057f70f	?TransferOut@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z	closed	
-1785	c605	0057f6e9	?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	open	TransferIn
+1785	c605	0057f6e9	?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	closed	
 1786	c605	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	closed	
 1787	c605	0041cf47	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	closed	
 1788	c605	0052e580	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	partial	?ConvertToScreen@@YI?AVC2DVector@@V1@@Z
@@ -7808,7 +7808,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9914	land1115gb	0040e8f0	?TransferIn@?$CPersistContext_TransferableComponent@J@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	closed	
 9915	land1115gb	0040e910	?TransferOut@?$CPersistContext_TransferableComponent@J@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	closed	
 9916	land1115gb	0040f7b0	?TransferIn@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	closed	
-9917	land1115gb	0040f870	?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	open	TransferOut
+9917	land1115gb	0040f870	?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	closed	
 9918	land1115gb	0040f950	?TransferIn@?$CPersistContext_TransferableComponent@K@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	closed	
 9919	land1115gb	0040f970	?TransferOut@?$CPersistContext_TransferableComponent@K@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	closed	
 9920	land1115gb	0042951b	?_Rotate_left@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z	partial	?_Rotate_left@?$_Rb_global@_N@@SAXPAU_Rb_tree_node_base@@AAPAU2@@Z

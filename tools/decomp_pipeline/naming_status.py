@@ -687,6 +687,31 @@ def main():
             r2.update(status="rtti_conflict", tier="T3", fix="RTTI names " + rn[:80]); status[t2] = "rtti_conflict"
         elif r2["status"] in ("agree_unverified", "agree_descriptive", "standin", "split_unknown"):
             r2.update(status="rtti_identified", tier="T3", fix="emit " + rn[:80]); status[t2] = "rtti_identified"
+    # RP-1 (PLAN2, coordinator via the advisor, 2026-11-30): an EH unwind funclet or __ehhandler thin row has no public symbol of its own
+    # (0 `__ehhandler$` / `__unwindfunclet$` names in the three PDB sets); VC7.1 emits it in the parent's TU and the row only includes
+    # the parent's source. Such a row is done (agree_std, kind funclet) when its parent is closed (agree_pdb / agree_std /
+    # agree_descriptive); otherwise it stays open and closes with its parent. The parent comes from the row's header comment
+    # `(parent @ 0x...)` and must be the row the include names. Counted on its own SUMMARY line.
+    _fl_head = re.compile(r"^// EH (?:unwind )?funclet @ 0x[0-9A-Fa-f]+\b[^\n]*(?:\n//[^\n]*)*?\(parent @ 0x([0-9A-Fa-f]+)\)")
+    funclet_done = []
+    for t2, r2 in rec.items():
+        e2 = ent.get(t2)
+        if not e2 or r2["status"] in ("agree_pdb", "agree_std"): continue
+        try:
+            with open(P("rebuild", "src", "compiled", e2["Source"]), encoding="utf-8", errors="replace") as fh: txt = fh.read()
+        except OSError:
+            continue
+        m = _fl_head.match(txt)
+        if not m: continue
+        code_lines = [x.strip() for x in re.sub(r"//[^\n]*", "", txt).splitlines() if x.strip()]
+        incs = _COMPILED_INC.findall(re.sub(r"//[^\n]*", "", txt))
+        if len(code_lines) != 1 or len(incs) != 1: continue      # thin: one #include of the parent, nothing else
+        par = m.group(1).lower().zfill(8)
+        if par not in ent or os.path.normpath(incs[0]) != os.path.normpath(ent[par]["Source"]): continue
+        if rec.get(par, {}).get("status") in ("agree_pdb", "agree_std", "agree_descriptive"):
+            r2.update(status="agree_std", tier="", fix="", kind="funclet"); status[t2] = "agree_std"; funclet_done.append((t2, par))
+    with open(os.path.join(a.out, "FUNCLETS_DONE.tsv"), "w") as o:
+        o.write("funclet\tparent\n" + "".join("%s\t%s\n" % x for x in sorted(funclet_done)))
     # One-PDB note (owner 2026-11-30): every agree_pdb record names the PDB sets that hold its spelling; one-set rows are listed in
     # ONE_PDB.tsv with whether a landed row other than the address itself witnesses a binding of that spelling (a retail call site).
     psets = pdb_sets(); one_pdb = []
@@ -767,6 +792,8 @@ def main():
                   "rtti_conflict", "rtti_identified", "unmeasured"]:
             o.write("| %s | %d | %.2f%% | %s |\n" % (k, c[k], 100.0 * c[k] / max(total, 1), mean[k]))
         o.write("| **total** | **%d** | | done (agree_pdb + agree_std): **%d (%.2f%%)**; named incl. best-guess (+ agree_descriptive): **%d (%.2f%%)** |\n\n" % (total, done, 100.0 * done / max(total, 1), done + c["agree_descriptive"], 100.0 * (done + c["agree_descriptive"]) / max(total, 1)))
+        o.write("agree_std includes %d EH funclet thin rows closed with their parent (RP-1, `FUNCLETS_DONE.tsv`); a funclet whose parent is "
+                "open stays open.\n\n" % len(funclet_done))
         nset = collections.Counter(len(r["pdb_sets"].split(",")) if r.get("pdb_sets") else 0 for r in rec.values() if r["status"] == "agree_pdb")
         oneby = collections.Counter(x[1] for x in one_pdb); onew = sum(1 for x in one_pdb if x[2] == "n")
         o.write("agree_pdb by the number of PDB sets holding the spelling (owner 2026-11-30: a one-PDB name is used and noted, "
