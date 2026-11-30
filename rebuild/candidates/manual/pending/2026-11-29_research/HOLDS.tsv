@@ -133,3 +133,9 @@ nf530 item 2 rows	see NF530 HOLDS.tsv / held_rows/I2	copy-harness definer-link c
 00456da4 00456eed 0045887f 00458a33 00458b81 004592ec 00459732 004e26d5 004e391d 008ffa16 009008e9 00902352 004016b0 004c2130 0098c390 0098de90 009c7900 009d8180 009e7bd0 00a0a8a0 00a62f90 00a9a7a0 00aa4150 00aa4a20 00ab3550 00ae8520 00b29760 00b66e70 00b6cab0 00b7ee60 00bacde0 00bb17b0 00bb6710 00bbf1a0 00bc5400 00bcbe80 00b9c170 00ba7be0	NF529 B1 pool	no ??_7 / ??_G emission: the header declares the class's ctors out of line, so no harness emits the vftable (38 rows)	P7 ctor ports	NF529
 009f2ec0 009f2f10	NF531 P4m	definer link: the header inline Uninitialise is emitted as a pick-any copy (EQ, leaf n reach n) duplicating the landed strong 0x009F2E20 (unit +2)	HEADER_QUEUE NF531-3	NF531-3
 0046244c 0045324f	NF531 item 1	header operator= declaration (F531-1); ctor unit (F531-2)	HEADER_QUEUE F531-1 / F531-2	NF531
+0056e2f0	NF532 I1	RHP5-9: NF529 rows 0x0056E3E0 / 0x0069DF50 emit a pick-any ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z of 30 bytes, NEQ v retail 49 at 0x0056E2F0	NF534 item 0 (the three-row unit)	NF532-3
+008bd0b0 00953370 00977100 0097c760 0097c830 0097c920	NF532 P6c	vftable slot compare: the header puts base members where retail has the class override	HEADER_QUEUE F532-12	NF532
+00a37360	NF532 P6	definer link: landed 0x00A38080 defines ~CClassFactory strong	F532-15	NF532
+00aa8360	NF532 P6	old-spelling census too wide (330 sources)	F532-13	NF532
+00aa7440 00b38870 00ba92b0	NF532 P3	not folds (rerouted from NF529-3): the derived dtor must be implicit	HEADER_QUEUE F532-11	NF532
+00764f70 007650d0	NF532 I1	NF532-4: the new-CTrack harness gains a 40-byte pick-any ??0CTrack@NShape@@QAE@AAV... that would be the only definer of the spelling binder 0x007624E0 binds to 0x00761F40 (retail 208 bytes)	NF534 (harness that does not define the ctor)	NF532-4

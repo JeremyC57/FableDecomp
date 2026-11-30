@@ -1453,3 +1453,21 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Measured:** the P4 `_Methods` shape is dead as a rename (0 of 16 compiled without the class's retail opt-in); those rows go to P5a.
     P6 slot forwarders on a family whose landed siblings are on the header gave 9 of 9 (P6a). Name gate: 0x009F9DE0 keeps a LOCAL_CLASS
     (IDirect3DTexture9) HEAD also had, FAIL(3) -> FAIL(1), "no worse" (R489-2); DEBT.
+- **NF532 (2026-11-30; coordinator via the advisor):**
+  - **NF532-1:** the row-carried inline `~CShape` on 0x00764F70 passes RHP5-9: the census emitters 0x00765080 / 0x00765370 define the same
+    symbol, and pk with `--addrs` reads both EQ (43 v 43) at 0x00764F70. It is still held with 0x007650D0 (NF532-4).
+  - **NF532-2:** not needed.
+  - **NF532-4 (coordinator; the advisor timed out):** unit 00764f70 (0x00764F70 + 0x007650D0) is held. 0x007650D0's `new CTrack` harness
+    gains a 40-byte pick-any `??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@...@Z`. The table binds that spelling to
+    0x00761F40 (retail 208 bytes) through binder 0x007624E0, which only declares the ctor, and the landed 0x00761F40 defines another
+    spelling. So the harness copy would become that symbol's only definer and the binder's call would link to the wrong body. pk lists it
+    `leafref n, reach n`, which R524-1 passes, because reach counts only from the row's own leaf. A gained copy that is the sole definer of
+    a symbol another landed row binds is a hold whatever its reach. The first landing run was reverted before commit and the unit went to
+    NF534 (a harness that does not define the ctor). 0x00764F70 stays with it: the stand-in line it replaces is witnessed by 0x007650D0.
+  - **NF532-3:** 0x0056E2F0 is held under RHP5-9 / RHP18-1. NF529's landed 0x0056E3E0 / 0x0069DF50 emit a pick-any
+    `??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z` of 30 bytes against retail's 49, and the respell would make that name the self, so
+    a link could pick either body. R525-1 covers copies of a name the run does not touch, not a name the run makes a self. The unit
+    (0x0056E2F0 + the two NF529 rows) is NF534's item 0.
+  - **Measured:** P3 fold proofs gave 0 of 5 and leave the naming lane. The three NF529-3 rows are header items (F532-11: the derived
+    dtor must be implicit), and the two G2 rows are respells to their own class's FinishAction (F532-10). The CCreatureAction / CCombatAction
+    ctor family gave 3 of 53 (P7 shape).

@@ -75,3 +75,6 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
 - **NF531:** P6a (slot forwarders whose landed siblings already sit on the engine header) gave 9 of 9, so the selector for P6 is now
   "a landed sibling on the header", largest family first. The P4 `_Methods` shape gave 0 of 16 as a rename; those rows (F531-4, 12
   listed) move to P5a. NF531 stopped on budget, not the stop rule, so the `klass >= "CF"` half continues with NF533.
+- **P3 fold proofs (NF532 sample):** 0 of 5 equal, stop rule met. P3 leaves the naming lane: its rows are header items (F532-11) or
+  respells to their own class (F532-10). The CCreatureAction ctor family gave 3 of 53 (P7). Below `CF`, about 85 P6 retypes on
+  sibling-on-header families remain unprobed: NF534.

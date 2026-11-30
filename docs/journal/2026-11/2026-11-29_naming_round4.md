@@ -951,3 +951,10 @@ NF532 took the second naming slot; NF531 keeps the P6 / P4 families at `CF` and 
 already use the engine header went 9 of 9. The P4 `_Methods` shape is dead as a rename (0 of 16). NF531 stopped on budget, so NF533
 took over its half. NF531-1 narrows NF303 Q2: a full-gate port may gain the compiler's `/alternatename` line when nothing defines or binds
 its right-hand side.
+
+**NF532 landed** (2026-11-30, NF532-1..4): 8 rows; agree_pdb 32,148 -> 32,156. The P3 fold sample gave 0 of 5, so fold proofs leave the
+naming lane. Two units were held at landing because a pick-any copy would have changed another landed row's link:
+- 0x0056E2F0: NF529's rows emit a NEQ copy of its new self;
+- 0x00764F70 + 0x007650D0: the harness ctor copy would be the only definer of a spelling 0x007624E0 binds.
+The first run of the second unit landed and was reverted before commit; the advisor timed out on it, so NF532-4 is the coordinator's call.
+NF534 took the second slot: those units first, then P6 retypes below `CF` (about 85 unprobed).
