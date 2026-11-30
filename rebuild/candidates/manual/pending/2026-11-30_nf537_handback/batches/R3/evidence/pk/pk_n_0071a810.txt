@@ -1,0 +1,4 @@
+# leaf ??_GCTCMapwho@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CMapwhoNode@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     94 leaf=n reach=n ??0CTCMapwho@@QAE@PAVCThing@@@Z
+NOADDR    NOADDR                    - -        strong      30 leaf=n reach=n ?CreateMapwho@@YAPAVCTCMapwho@@PAVCThing@@@Z

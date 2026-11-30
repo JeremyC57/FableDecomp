@@ -1,0 +1,15 @@
+0093c4e0 CAIStateGroup_StealthSeekEnemy::IsStillRunnable RELOCATION_MATCH
+FAIL 004365b0 +99    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   007446a0 +68    agree_pdb        ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+OK   0076d2f0 +d3    split_fixable    ?AreThingsEnemies@CTCEnemy@@SI_NABVCThing@@0@Z   [landed: ?AreThingsEnemies@@YI_NPBVCThing@@0@Z,?AreThingsEnemies@CTCEnemy@N00807b70@@SI_NPAUCThing@2@0@Z]
+OK   007f6170 +b9    split_fixable    ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z   [landed: ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z]
+FAIL 008648a0 +ed    split_fixable    ?IsWillingToAttackTarget@@YI_NPAVCThing@@0@Z   [landed: ?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z]
+FAIL 008fd010 +2f    split_fixable    ?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ   [landed: ?IsStopping@CAIStateGroupBase@@IBE_NXZ,?IsStopping@DragonMethods@@QAE_NXZ]
+FAIL 0093c4e0 self   split_fixable    ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z   [landed: ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@ABE_NABVCTCPerceiveThing@@@Z,?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@QAE_NPAVCTCPerceiveThing@@@Z,?IsS]
+OK   00a01b50 +1b    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL RELOC_NAME: ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z -> 007f6170 labelled 'CTCTargetingAI::IsThingAttackable'
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTargetingAI: #include "engine/CTCTargetingAI.h"
+FAIL LOCAL_CLASS CTCPerceiveThingMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIStateGroup_StealthSeekEnemy_Adapter: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

@@ -1,0 +1,4 @@
+graded False ??$PeekTC@$$CBUCTCInterface36@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBUCTCInterface36@@@Z -> ??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z
+leaf_raw_equal False leaf_masked_equal False 112 94
+DEF ??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z - -> strong/code
+DEF ??RCThingFilter_IsPerceptible@@QBE_NPAVCThing@@@Z strong/code -> -

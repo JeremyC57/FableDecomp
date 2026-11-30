@@ -1,0 +1,3 @@
+0050ef30.obj GAINED ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z 0050ef30:binding
+0050ef30.obj GAINED ?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ -
+0050ef30.obj GAINED ?UseOverlappingArea@?A0x6f2832d5@@YA_NABVCThingFilter_OverlappingArea@@ABVCThing@@@Z -

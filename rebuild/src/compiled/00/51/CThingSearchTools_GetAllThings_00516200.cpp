@@ -127,26 +127,31 @@ public:
 };
 // the engine's inline-assembly ceil helper (the landed CTCShop::GetMaxStock 0x00772720 / CThingPhysical::ModifyHealth 0x006A68F0 CeilToLong, verbatim)
 #include "engine/GFFloatToLongCeil.h"
+// NF537 (2026-11-30; F535-2 / NF533 C2h, R491-6): the inline filter body takes the if-wrapped form (`if (physics) { ... } return false;`, the
+//   false exit laid out last) of the landed sibling emitters 0x00511710 / 0x00511810 / 0x00511910 / 0x005163B0 / 0x00516530 / 0x005166B0, so
+//   this object's pick-any ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z copy reads EQ at 0x0050EF30 (242 bytes; the early-return
+//   form emitted 238). The inlined leaf is unchanged (raw-equal).
 class CThingFilter_OverlappingArea {
 public:
     const C2DBoxI* Area;                              // +0x00
     FABLE_FORCEINLINE bool operator()(const CThing& thing) const
     {
         const CTCPhysicsBase* physics = thing.PhysicsTC;
-        if (!physics)
-            return false;
-        C3DVector centre;
-        float radius;
-        physics->GetBoundingInfo(centre, radius);
-        radius = (float)GFFloatToLongCeil(radius);
-        C2DBoxI area(*Area);
-        area.X1 = (long)((float)area.X1 + radius);
-        area.X0 = (long)((float)area.X0 - radius);
-        area.Y0 = (long)((float)area.Y0 - radius);
-        area.Y1 = (long)((float)area.Y1 + radius);
-        long x = (long)centre.X;
-        long y = (long)centre.Y;
-        return x >= area.X0 && x < area.X1 && y >= area.Y0 && y < area.Y1;
+        if (physics) {
+            C3DVector centre;
+            float radius;
+            physics->GetBoundingInfo(centre, radius);
+            radius = (float)GFFloatToLongCeil(radius);
+            C2DBoxI area(*Area);
+            area.X1 = (long)((float)area.X1 + radius);
+            area.X0 = (long)((float)area.X0 - radius);
+            area.Y0 = (long)((float)area.Y0 - radius);
+            area.Y1 = (long)((float)area.Y1 + radius);
+            long x = (long)centre.X;
+            long y = (long)centre.Y;
+            return x >= area.X0 && x < area.X1 && y >= area.Y0 && y < area.Y1;
+        }
+        return false;
     }
 };
 // The thing's navigation query (virtual slot 55, +0xdc) reached through two inline paths (physics obstacle or not)

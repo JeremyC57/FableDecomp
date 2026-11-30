@@ -1,0 +1,6 @@
+# leaf ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?Brain@CAIStateGroup_StealthSeekEnemy_Adapter@@QAEPAVCAIBrain@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?Enemy@CAIStateGroup_StealthSeekEnemy_Adapter@@QAEAAVCBaseIntelligentPointer@@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ?AreEnemies@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ?WillAttack@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@VCTCTargetingAI@@@CThing@@QAE_NPAPAVCTCTargetingAI@@J@Z

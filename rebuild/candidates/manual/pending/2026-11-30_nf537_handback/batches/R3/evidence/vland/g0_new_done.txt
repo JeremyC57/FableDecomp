@@ -1,0 +1,12 @@
+0071a810 rc=0 0071a810   RELOCATION_MATCH PASS   ~CTCMapwho
+006bb1e0 rc=0 006bb1e0   RELOCATION_MATCH PASS   IsDay
+006bb790 rc=0 006bb790   RELOCATION_MATCH PASS   IsNightSounds
+00a03bf0 rc=0 00a03bf0   MATCH            PASS   SetAsKeyboardKeyHeld
+00a03c20 rc=0 00a03c20   MATCH            PASS   SetAsKeyboardKeyPressed
+00a04000 rc=0 00a04000   MATCH            PASS   SetAsMouseWheel
+00a040d0 rc=0 00a040d0   MATCH            PASS   SetAsJoystickButtonHeld
+004fa7f0 rc=0 004fa7f0   RELOCATION_MATCH PASS   ConvertFrom
+007f6170 rc=0 007f6170   RELOCATION_MATCH PASS   IsThingAttackable
+007f61b0 rc=0 007f61b0   RELOCATION_MATCH PASS   AddThingToNotAttack
+0093c4e0 rc=0 0093c4e0   RELOCATION_MATCH PASS   IsStillRunnable
+ALLDONE

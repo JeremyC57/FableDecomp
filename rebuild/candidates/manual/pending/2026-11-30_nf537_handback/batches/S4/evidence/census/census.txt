@@ -1,0 +1,13 @@
+# S4 census (HEAD objects at cc46e1dde1). Sources: rows naming CVersion, CThingFilter_IsPerceptible, CTestQuestNameCompare, CGlyph, SetAsKeyboardKeyReleased, CPreallocTexturePool, SetAiming + every table witness (recall control).
+??0CVersion@@QAE@EEJJ@Z	T	 009ea080
+??0CVersion@@QAE@EEKK@Z	U	 01219f40
+??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z	U	 007f5ae0 007f5d20
+??RCThingFilter_IsPerceptible@@QBE_NPAVCThing@@@Z	T	 006a8450
+?Initialise@CPreallocTexturePool@@QAEXJKK@Z	T	 00a6a540
+?Initialise@CPreallocTexturePool@@QAEXKKK@Z	U	 00a6aaa0
+?Read@CGlyph@@QAEXAAVCDataInputStream@@@Z	U	 00ab8e10
+?Read@CGlyph@@QAEXPAVCDataInputStream@@@Z	T	 00ab96b0
+?SetAiming@CTCWeapon@@QAEXXZ	U	 008bf740
+?SetAiming@CTCWeapon@@QAIXXZ	T	 005da4d0
+?SetAsKeyboardKeyReleased@CInputEvent@@QAEXJNN@Z	T	 00a03c50
+?SetAsKeyboardKeyReleased@CInputEvent@@QAEXW4EInputKey@@NN@Z	U	 009f50a0 00ab6240

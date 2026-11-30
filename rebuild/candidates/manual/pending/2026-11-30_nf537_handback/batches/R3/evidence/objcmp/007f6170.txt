@@ -1,0 +1,4 @@
+graded False ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z -> ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 53 53
+DEF ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z strong/code -> -
+DEF ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z - -> strong/code

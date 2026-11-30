@@ -1,5 +1,10 @@
 // CThingFilter_OverlappingArea::operator()(CThing* thing) const -- true when the thing's bounding centre lies in the filter area grown by the thing's radius (rounded up)
-// Leaf: ??RCThingFilter_OverlappingArea@@QBE_NPAVCThing@@@Z
+// Leaf: ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z
+// NF537 (2026-11-30; F535-2, NF533 held_rows/C2h + RHP5-9 EQ branch / NF535-1 form): ten landed objects define this operator() inline in their
+//   row-local filter models and emit it as a pick-any COMDAT (0x005115E0 0x00511710 0x00511810 0x00511910 0x00511A10 0x00516200 0x005163B0
+//   0x00516530 0x005166B0 0x00516830; retail inlines it there and keeps this out-of-line copy). With the four early-return emitters moved to the
+//   if-wrapped body in the same unit, every copy reads EQ here (pk --addrs). So this row defines the operator() `inline` (row-carried, the
+//   NF532-1 / NF535-1 form; the header declares it) and emits it as a pick-any COMDAT too, not a strong copy: one symbol at link.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0050EF30, length 242 bytes, `ret 4`, ebp frame.
 // Callees: CTCPhysicsBase::GetBoundingInfo(C3DVector*, float*) @ 0x006AF640, __ftol2 @ 0x00BFEA70 (six times).
@@ -25,32 +30,44 @@ class C2DBoxI { public:
 };
 class CTCPhysicsBase {
 public:
-    void GetBoundingInfo(C3DVector* centre, float* radius);    // 0x006AF640
+    void GetBoundingInfo(C3DVector& centre, float& radius) const;   // 0x006AF640 Ego_r / FableWin ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z (NF533: was the pointer stand-in)
 };
 #include "engine/CThing.h"
-class CThingFilter_OverlappingArea {
-public:
-    const C2DBoxI* Area;                                       // +0x00
-    bool operator()(CThing* thing) const;
-};
+// NF533 (2026-11-30): the row-local filter class ported onto engine/CThingFilter_OverlappingArea.h under its opt-in
+//   FABLE_RETAIL_MINIMAP_AREA_FILTER_PASS31 (Ego_r / FableWin ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z, the spelling the
+//   landed caller 0x006437D0 binds; Area +0x00 as const C2DBoxI&).
+#define FABLE_RETAIL_MINIMAP_AREA_FILTER_PASS31
+#include "engine/CThingFilter_OverlappingArea.h"
 
 // the engine's inline-assembly FPU ceiling helper (0x004FA9A0 is its standalone copy): VC7.1 expands the __forceinline body in
 // place; the by-value parameter and the four locals become frame words, which is why the function carries an ebp frame.
 // The whole 10-instruction block is asm (the bit compare and the memory decrement included: rasm1 family (b)); the result
 // is read back by C++ after the block.
 #include "engine/GFFloatToLongCeil.h"
-bool CThingFilter_OverlappingArea::operator()(CThing* thing) const
+inline bool CThingFilter_OverlappingArea::operator()(const CThing& thing) const
 {
-    if (thing->GetPhysicsTC()) {
+    if (thing.GetPhysicsTC()) {
         float radius;
         C3DVector centre;
-        thing->GetPhysicsTC()->GetBoundingInfo(&centre, &radius);
+        thing.GetPhysicsTC()->GetBoundingInfo(centre, radius);
         radius = (float)GFFloatToLongCeil(radius);          // rounded up in place: the address-taken out-value stays a memory operand
-        C2DBoxI box = *Area;
+        C2DBoxI box = Area;
         box.Grow(radius);
         long x = (long)centre.X;
         long y = (long)centre.Y;
         return x >= box.X0 && x < box.X1 && y >= box.Y0 && y < box.Y1;
     }
     return false;
+}
+
+namespace {
+// Fidelity: scaffolding, not retail: the smallest out-of-line use of the inline operator(), compiled with inline expansion off, so this object
+//   emits ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z as a pick-any COMDAT (an anonymous-namespace function, the NF535-1 form). Internal
+//   to this TU.
+#pragma inline_depth(0)
+bool UseOverlappingArea(const CThingFilter_OverlappingArea& filter, const CThing& thing)
+{
+    return filter(thing);
+}
+#pragma inline_depth()
 }

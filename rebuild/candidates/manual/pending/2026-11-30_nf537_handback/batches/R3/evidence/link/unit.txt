@@ -1,0 +1,5 @@
+## set 0: 25 objects, duplicates 1 
+  DUP ?RemoveFromMapwho@CTCMapwho@@QAEXXZ 0071a790.obj 0071a730.obj;
+## set 1: 25 objects, duplicates 1 
+  DUP ?RemoveFromMapwho@CTCMapwho@@QAEXXZ 0071a790.obj 0071a730.obj;
+## added by set 1: 0

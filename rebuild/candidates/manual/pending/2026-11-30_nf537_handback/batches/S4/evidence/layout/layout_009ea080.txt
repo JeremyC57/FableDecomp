@@ -1,0 +1,18 @@
+== HEAD CVersion
+         0 | class CVersion
+         0 |   unsigned char m_major
+         1 |   unsigned char m_minor
+         4 |   long m_build
+         8 |   long m_revision
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | class CVersion
+         0 |   unsigned char m_major
+         1 |   unsigned char m_minor
+         4 |   long m_build
+         8 |   long m_revision
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+

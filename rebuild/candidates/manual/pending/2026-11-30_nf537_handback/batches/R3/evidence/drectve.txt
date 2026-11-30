@@ -1,0 +1,11 @@
+0071a810 drectve EQUAL
+006bb1e0 drectve EQUAL
+006bb790 drectve EQUAL
+00a03bf0 drectve EQUAL
+00a03c20 drectve EQUAL
+00a04000 drectve EQUAL
+00a040d0 drectve EQUAL
+004fa7f0 drectve EQUAL
+007f6170 drectve EQUAL
+007f61b0 drectve EQUAL
+0093c4e0 drectve EQUAL

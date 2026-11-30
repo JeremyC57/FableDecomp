@@ -1,0 +1,9 @@
+004fa7f0 COldFileFormatMapHeader8::ConvertFrom RELOCATION_MATCH
+FAIL 004fa7f0 self   split_fixable    ?ConvertFrom@COldFileFormatMapHeader8@@QAEXABVCOldFileFormatMapHeader7@@@Z   [landed: ?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z]
+OK   00bfeb10 +57    agree_std        _sprintf
+FAIL LOCAL_CLASS CFileLargeThemePaletteEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileLargeThemePalette: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CReplaceSerialise: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS COldFileFormatMapHeader7: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS COldFileFormatMapHeader8: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

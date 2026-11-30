@@ -1,0 +1,6 @@
+006bb1e0	CGameTimeManager	CGameTimeManager::IsDaySounds
+00a03bf0	CInputEvent	CInputEvent::SetAsKeyboardKeyPressed
+00a03c20	CInputEvent	CInputEvent::SetAsKeyboardKeyHeld
+00a04000	CInputEvent	CInputEvent::SetAsMouseWheelMovement
+004fa7f0	COldFileFormatMapHeader8	COldFileFormatMapHeader8::ConvertFromOld
+007f6170	CTCTargetingAI	CTCTargetingAI::IsThingValidTarget

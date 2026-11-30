@@ -1,0 +1,18 @@
+00a6a540 CPreallocTexturePool::Initialise RELOCATION_MATCH
+OK   005669c0 +e4    split_fixable    ?Reset@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@@Z   [landed: ?Reset@CCountedPointer_0041bd80@@QAEXPAX@Z,?Reset@CTexturePointer@@QAEXPAVCTexture@@@Z]
+OK   009fbec0 +5b    split_fixable    ??0CResource@@QAE@XZ   [landed: ??0CResourceNative@@QAE@XZ]
+OK   009fbfe0 +101   agree_pdb        ?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+OK   00a6a540 self   agree_pdb        ?Initialise@CPreallocTexturePool@@QAEXKKK@Z
+FAIL 00a6c020 +31    split_unknown    ?resize@?$CArray@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAEXIABV?$CIVCountedPointer@VCManagedTextureData@@@@@Z   [landed: ?resize@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXIABV?$CIVCountedPointer@]
+OK   00bfea1a +4b    agree_pdb        ??2@YAPAXI@Z
+OK   0129dc24 +61    agree_pdb        ??_7CManagedTextureData@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CResourceList: #include "engine/CResourceList.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CResource: #include "engine/CResource.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTexture: #include "engine/CTexture.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CManagedTextureData: #include "engine/CManagedTextureData.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CArray: #include "engine/CArray.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPreallocTexturePool: #include "engine/CPreallocTexturePool.h"
+FAIL LOCAL_CLASS scoped_ptr: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

@@ -1,0 +1,8 @@
+# G2 census (HEAD objects at cc46e1dde1, compile-only; T = defined, U = referenced). Sources: every landed row naming CThingFilter_OverlappingArea or GetBoundingInfo + every table witness of the spellings (recall control: all witnesses in the set).
+??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z	T	 005115e0 00511710 00511810 00511910 00511a10 00516200 005163b0 00516530 005166b0 00516830
+??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z	U	 0050a650 006437d0
+??RCThingFilter_OverlappingArea@@QBE_NPAVCThing@@@Z	T	 0050ef30
+?GetBoundingInfo@CTCPhysicsBase@@QAEXPAVC3DVector@@PAM@Z	U	 0050ef30
+?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z	T	 006af640
+?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z	U	 0050a650 005115e0 00511710 00511810 00511910 00511a10 00516200 005163b0 00516530 005166b0 00516830 005eb590 00642aa0 006689e0 00669110 006698d0 0066cf00 006a7050 006a7390 006a7fb0 006fe5b0 006fe7c0 00815200 00877eb0 00877f40 008780d0 00878430 008e6030 008e60d0 00917520 009175e0 00917a10 0092ace0 0092ae70 0092afe0 0097f870
+# objects: 40

@@ -1,0 +1,10 @@
+NF537 tracker expectations (stated before the runs), base1 = cc46e1dde1 (agree_pdb 32,226)
+G2 (5 rows): 0x0050EF30 split_fixable -> agree_pdb (old NPAV self leaves; the NAB pick-any self = the binder 0x006437D0's spelling). The four
+  emitters' selfs are unchanged: no move. 0 NEW_SPLIT. +1.
+R3 (11 rows): 0x006BB1E0 0x006BB790 0x00A03BF0 0x00A03C20 0x00A04000 0x00A040D0 0x004FA7F0 0x007F6170 split_fixable -> agree_pdb (8).
+  0x0071A810 / 0x007F61B0 agree_pdb unchanged; 0x0093C4E0 split_fixable unchanged (its own 4-spelling split is not touched). 0x00637A10
+  agree_pdb unchanged (the stand-in had no table line). 0 NEW_SPLIT. +8.
+S4 (6 rows): 0x005DA4D0 0x006A8450 0x009EA080 0x00A03C50 0x00A6A540 0x00AB96B0 split_fixable -> agree_pdb (6). 0 NEW_SPLIT. +6.
+ALL: 15 moves, 32,226 -> 32,241, 0 NEW_SPLIT.
+Table: the line ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z -> 007f6170 (witness 007f61b0) stops reproducing (no landed object emits it
+  after unit 007f6170) -> TABLE_CHANGES remove (its PDB pair is tabled under 0x0093C2F0, NF517). Every other witnessed line re-derives.

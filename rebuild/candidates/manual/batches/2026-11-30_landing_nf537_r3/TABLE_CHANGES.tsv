@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z	007f6170	007f61b0	unit 007f6170: the witness 0x007F61B0 now calls ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z (that pair is tabled under witness 0x0093C2F0, NF517); no landed object emits the old spelling after the unit (census: 0x007F6170 defined it, 0x007F61B0 / 0x0093C4E0 referenced it, all three in the unit)

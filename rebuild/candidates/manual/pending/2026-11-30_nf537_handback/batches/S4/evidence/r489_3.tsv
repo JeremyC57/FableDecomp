@@ -1,0 +1,4 @@
+address	parameter	null_test	reassigned	indexed	note
+006a8450	thing (CThing* -> const CThing&)	n	n	n	used only as thing.PeekTC(TCI_STEALTH, &component)
+00ab96b0	in (CDataInputStream* -> CDataInputStream&)	n	n	n	used only as in.Read(&value, size) (seven times)
+00a6a540	call site (AddResource)	-	-	-	passes *Textures[i].Object (was the pointer) to the PDB reference parameter: the same pushed address

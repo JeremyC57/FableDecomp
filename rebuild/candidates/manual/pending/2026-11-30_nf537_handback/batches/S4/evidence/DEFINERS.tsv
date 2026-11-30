@@ -1,0 +1,7 @@
+address	verdict	detail
+005da4d0	PASS	HEAD [] new [] expected []; planted control FLAGS
+006a8450	PASS	HEAD [] new [] expected []; planted control FLAGS
+009ea080	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a03c50	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a6a540	PASS	HEAD ['??_7CManagedTextureData@@6B@'] new ['??_7CManagedTextureData@@6B@'] expected ['??_7CManagedTextureData@@6B@']; planted control FLAGS
+00ab96b0	PASS	HEAD [] new [] expected []; planted control FLAGS

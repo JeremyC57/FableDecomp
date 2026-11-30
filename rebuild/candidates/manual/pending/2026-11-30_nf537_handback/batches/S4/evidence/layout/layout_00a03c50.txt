@@ -1,0 +1,42 @@
+== HEAD CInputEvent
+         0 | class CInputEvent
+         0 |   long m_key
+         4 |   long m_4
+         8 |   _Bool m_8
+         9 |   unsigned char[3] _pad09
+        12 |   class C3DVector m_movement
+        12 |     float X
+        16 |     float Y
+        20 |     float Z
+        24 |   class C2DVector m_position
+        24 |     float X
+        28 |     float Y
+        32 |   long m_device
+        36 |   long m_24
+        40 |   long m_kind
+        44 |   float m_time
+        48 |   float m_time2
+           | [sizeof=52, align=4,
+           |  nvsize=52, nvalign=4]
+
+== NEW
+         0 | class CInputEvent
+         0 |   long m_key
+         4 |   long m_4
+         8 |   _Bool m_8
+         9 |   unsigned char[3] _pad09
+        12 |   class C3DVector m_movement
+        12 |     float X
+        16 |     float Y
+        20 |     float Z
+        24 |   class C2DVector m_position
+        24 |     float X
+        28 |     float Y
+        32 |   long m_device
+        36 |   long m_24
+        40 |   long m_kind
+        44 |   float m_time
+        48 |   float m_time2
+           | [sizeof=52, align=4,
+           |  nvsize=52, nvalign=4]
+

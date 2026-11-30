@@ -1,0 +1,5 @@
+0050ef30 drectve EQUAL
+005115e0 drectve EQUAL
+00511a10 drectve EQUAL
+00516200 drectve EQUAL
+00516830 drectve EQUAL

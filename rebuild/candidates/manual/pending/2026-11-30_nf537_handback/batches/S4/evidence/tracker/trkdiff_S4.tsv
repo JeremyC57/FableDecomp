@@ -1,0 +1,7 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	005da4d0	split_fixable	agree_pdb	2	1	unit:005da4d0	?SetAiming@CTCWeapon@@QAEXXZ (008bf740,self)
+SPLIT_CLOSED	006a8450	split_fixable	agree_pdb	2	1	unit:006a8450	??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z (007f5d20,self)
+SPLIT_CLOSED	009ea080	split_fixable	agree_pdb	2	1	unit:009ea080	??0CVersion@@QAE@EEKK@Z (01219f40,self)
+SPLIT_CLOSED	00a03c50	split_fixable	agree_pdb	2	1	unit:00a03c50	?SetAsKeyboardKeyReleased@CInputEvent@@QAEXW4EInputKey@@NN@Z (009f50a0,self)
+SPLIT_CLOSED	00a6a540	split_fixable	agree_pdb	2	1	unit:00a6a540	?Initialise@CPreallocTexturePool@@QAEXKKK@Z (00a6aaa0,self)
+SPLIT_CLOSED	00ab96b0	split_fixable	agree_pdb	2	1	unit:00ab96b0	?Read@CGlyph@@QAEXAAVCDataInputStream@@@Z (00ab8e10,self)

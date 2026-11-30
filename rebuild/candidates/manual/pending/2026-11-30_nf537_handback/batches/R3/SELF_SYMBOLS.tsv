@@ -1,0 +1,12 @@
+address	symbol	status	leaf_given	current_line
+0071a810	??_GCTCMapwho@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCMapwho	0071a810 | ??_GCTCMapwho@@UAEPAXI@Z | RELOCATION_MATCH | ??_GCTCMapwho
+006bb1e0	?IsDaySounds@CGameTimeManager@@QBE_NXZ	RELOCATION_MATCH	?IsDaySounds@CGameTimeManager@@QBE_NXZ	006bb1e0 | ?IsDay@CGameTimeManager@@QAE_NXZ | RELOCATION_MATCH | IsDay
+006bb790	?IsNightSounds@CGameTimeManager@@QBE_NXZ	RELOCATION_MATCH	?IsNightSounds@CGameTimeManager@@QBE_NXZ	006bb790 | ?IsNotDay_006bb790@CGameTimeManager@@QAE_NXZ | RELOCATION_MATCH | IsNightSounds
+00a03bf0	?SetAsKeyboardKeyPressed@CInputEvent@@QAEXW4EInputKey@@N@Z	MATCH	?SetAsKeyboardKeyPressed@CInputEvent@@QAEXW4EInputKey@@N@Z	00a03bf0 | ?SetAsKeyboardKeyHeld@CInputEvent@@QAEXJN@Z | MATCH | SetAsKeyboardKeyHeld
+00a03c20	?SetAsKeyboardKeyHeld@CInputEvent@@QAEXW4EInputKey@@NN@Z	MATCH	?SetAsKeyboardKeyHeld@CInputEvent@@QAEXW4EInputKey@@NN@Z	00a03c20 | ?SetAsKeyboardKeyPressed@CInputEvent@@QAEXJNN@Z | MATCH | SetAsKeyboardKeyPressed
+00a04000	?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z	MATCH	?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z	00a04000 | ?SetAsMouseWheel@CInputEvent@@QAEXJN@Z | MATCH | SetAsMouseWheel
+00a040d0	?SetAsJoystickButtonHeld@CInputEvent@@QAEXJMABVC2DVector@@N@Z	MATCH	?SetAsJoystickButtonHeld@CInputEvent@@QAEXJMABVC2DVector@@N@Z	00a040d0 | ?SetAsJoystickButton2@CInputEvent@@QAEX_NJABVC2DVector@@N@Z | MATCH | SetAsJoystickButton2
+004fa7f0	?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z	RELOCATION_MATCH	?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z	004fa7f0 | ?ConvertFrom@COldFileFormatMapHeader8@@QAEXABVCOldFileFormatMapHeader7@@@Z | RELOCATION_MATCH | ConvertFrom@COldFileFormatMapHeader8
+007f6170	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z	007f6170 | ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z | RELOCATION_MATCH | IsThingAttackable
+007f61b0	?AddThingToNotAttack@CTCTargetingAI@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	AddThingToNotAttack	007f61b0 | ?AddThingToNotAttack@CTCTargetingAI@@QAEXAAVCThing@@@Z | RELOCATION_MATCH | AddThingToNotAttack
+0093c4e0	?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z	RELOCATION_MATCH	?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z	0093c4e0 | ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z | RELOCATION_MATCH | IsStillRunnable

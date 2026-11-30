@@ -1,0 +1,4 @@
+graded False ?SetAsMouseWheel@CInputEvent@@QAEXJN@Z -> ?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z
+leaf_raw_equal True leaf_masked_equal True 34 34
+DEF ?SetAsMouseWheel@CInputEvent@@QAEXJN@Z strong/code -> -
+DEF ?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z - -> strong/code

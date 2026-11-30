@@ -1,0 +1,62 @@
+== HEAD CTCMapwho
+         0 | class CTCMapwho
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * m_pThing
+         8 |     long m_baseWord
+        12 |   struct CMapwhoNode TLNode
+        12 |     CTCMapwho * PMapwho
+        16 |     CMapwhoNode * PNext
+        20 |     CMapwhoNode * PPrevious
+        24 |     CThingMapCell * PCell
+        28 |   struct CMapwhoNode TRNode
+        28 |     CTCMapwho * PMapwho
+        32 |     CMapwhoNode * PNext
+        36 |     CMapwhoNode * PPrevious
+        40 |     CThingMapCell * PCell
+        44 |   struct CMapwhoNode BLNode
+        44 |     CTCMapwho * PMapwho
+        48 |     CMapwhoNode * PNext
+        52 |     CMapwhoNode * PPrevious
+        56 |     CThingMapCell * PCell
+        60 |   struct CMapwhoNode BRNode
+        60 |     CTCMapwho * PMapwho
+        64 |     CMapwhoNode * PNext
+        68 |     CMapwhoNode * PPrevious
+        72 |     CThingMapCell * PCell
+        76 |   unsigned long SearchID
+    80:0-0 |   unsigned char InMapwho
+           | [sizeof=84, align=4,
+           |  nvsize=84, nvalign=4]
+
+== NEW
+         0 | class CTCMapwho
+         0 |   class CTCBase (primary base)
+         0 |     (CTCBase vftable pointer)
+         4 |     CThing * m_pThing
+         8 |     long m_baseWord
+        12 |   struct CMapwhoNode TLNode
+        12 |     CTCMapwho * PMapwho
+        16 |     CMapwhoNode * PNext
+        20 |     CMapwhoNode * PPrevious
+        24 |     CThingMapCell * PCell
+        28 |   struct CMapwhoNode TRNode
+        28 |     CTCMapwho * PMapwho
+        32 |     CMapwhoNode * PNext
+        36 |     CMapwhoNode * PPrevious
+        40 |     CThingMapCell * PCell
+        44 |   struct CMapwhoNode BLNode
+        44 |     CTCMapwho * PMapwho
+        48 |     CMapwhoNode * PNext
+        52 |     CMapwhoNode * PPrevious
+        56 |     CThingMapCell * PCell
+        60 |   struct CMapwhoNode BRNode
+        60 |     CTCMapwho * PMapwho
+        64 |     CMapwhoNode * PNext
+        68 |     CMapwhoNode * PPrevious
+        72 |     CThingMapCell * PCell
+        76 |   unsigned long SearchID
+    80:0-0 |   unsigned char InMapwho
+           | [sizeof=84, align=4,
+           |  nvsize=84, nvalign=4]
+

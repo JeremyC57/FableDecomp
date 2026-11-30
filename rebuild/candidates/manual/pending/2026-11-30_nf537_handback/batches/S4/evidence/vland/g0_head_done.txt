@@ -1,0 +1,7 @@
+005da4d0 rc=0 005da4d0   MATCH            PASS   SetAiming
+006a8450 rc=0 006a8450   RELOCATION_MATCH PASS   operator()
+009ea080 rc=0 009ea080   MATCH            PASS   CVersion
+00a03c50 rc=0 00a03c50   MATCH            PASS   SetAsKeyboardKeyReleased
+00a6a540 rc=0 00a6a540   RELOCATION_MATCH PASS   Initialise
+00ab96b0 rc=0 00ab96b0   RELOCATION_MATCH PASS   Read
+ALLDONE

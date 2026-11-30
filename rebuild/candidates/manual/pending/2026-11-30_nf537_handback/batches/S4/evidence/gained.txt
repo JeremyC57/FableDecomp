@@ -1,0 +1,6 @@
+005da4d0.obj GAINED ?SetAiming@CTCWeapon@@QAEXXZ 005da4d0:binding
+006a8450.obj GAINED ??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z 006a8450:binding
+009ea080.obj GAINED ??0CVersion@@QAE@EEKK@Z 009ea080:binding
+00a03c50.obj GAINED ?SetAsKeyboardKeyReleased@CInputEvent@@QAEXW4EInputKey@@NN@Z 00a03c50:binding
+00a6a540.obj GAINED ?Initialise@CPreallocTexturePool@@QAEXKKK@Z 00a6a540:binding
+00ab96b0.obj GAINED ?Read@CGlyph@@QAEXAAVCDataInputStream@@@Z 00ab96b0:binding

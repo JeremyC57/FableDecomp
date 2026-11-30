@@ -1,0 +1,8 @@
+G2 definer link (stated before the run, RHP8-6 / R504-8). X = the EMITTERS HEAD objects (binders 0x006437D0 / 0x0050A650, target 0x006AF640, the six
+landed EQ pick-any emitters 0x00511710 0x00511810 0x00511910 0x005163B0 0x00516530 0x005166B0) + every landed definer of a gained self.
+- unit (X + HEAD five v X + new five): added 0. HEAD: the NPAV self is strong in 0x0050EF30 only, the NAB copies are pick-any; new: all ten +
+  the owner pick-any.
+- control (X + new v X + new + byte copy of the new 0x0050EF30 object): exactly +1, the strong TU-local helper
+  ?UseOverlappingArea@?A0x6f2832d5@@YA_NABVCThingFilter_OverlappingArea@@ABVCThing@@@Z; the self copy is pick-any and adds nothing (by design).
+- control 2 (X + new v X + new + NF533's strong C2h form of 0x0050EF30): exactly +1, ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z
+  (a strong owner beside the pick-any copies: why the row takes the pick-any form).

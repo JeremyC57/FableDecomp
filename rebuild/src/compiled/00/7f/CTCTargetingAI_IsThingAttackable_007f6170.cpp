@@ -1,5 +1,9 @@
-// CTCTargetingAI::IsThingAttackable(const CThing* thing) const -- true unless the thing is on the "things to not attack" list
-// Leaf: IsThingAttackable
+// CTCTargetingAI::IsThingValidTarget(const CThing& thing) const -- true unless the thing is on the "things to not attack" list
+// Leaf: ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z
+// NF537 (2026-11-30; F535 P6 candidate): the made-up self ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z respelled to Ego_r.pdb /
+//   FableWin.pdb ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z, the spelling the table binds here (witness 0x0093C2F0);
+//   engine/CTCTargetingAI.h declares it. R489-3: `const T*` -> `const T&`, the argument only compared by address (no null test,
+//   reassignment or index). Its caller 0x007F61B0 is respelled in the same unit.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F6170, length 53 bytes.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50.
 // Callers: CTCTargetingAI::AddThingToNotAttack @ 0x007F61B0 (adds the thing only when this returns true; labelled
@@ -43,13 +47,14 @@ class CTCTargetingAI { public:
     CIntelligentPointer<CThing> PBestEnemyCreatureForAttack;   // +0x38
     CIntelligentPointer<CThing> PScriptTargetOverride;         // +0x40
     CThingPointerList       ThingsToNotAttack;   // +0x48
-    bool IsThingAttackable(const CThing* thing) const;
+    bool IsThingValidTarget(const CThing& thing) const;
 };
 
-bool CTCTargetingAI::IsThingAttackable(const CThing* thing) const
+bool CTCTargetingAI::IsThingValidTarget(const CThing& thing) const
 {
     for (CThingPointerList::node* n = ThingsToNotAttack.head->next; n != ThingsToNotAttack.head; n = n->next) {
-        if (n->value.GetPItem() == thing)
+        if (n->value.GetPItem() == &thing)
+
             return false;
     }
     return true;

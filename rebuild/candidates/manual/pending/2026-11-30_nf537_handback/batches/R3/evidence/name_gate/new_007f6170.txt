@@ -1,0 +1,9 @@
+007f6170 CTCTargetingAI::IsThingAttackable RELOCATION_MATCH
+OK   007f6170 self   split_fixable    ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z   [landed: ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z]
+OK   00a01b50 +16    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTargetingAI: #include "engine/CTCTargetingAI.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingPointerList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

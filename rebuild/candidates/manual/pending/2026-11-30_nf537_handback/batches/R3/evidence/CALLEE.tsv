@@ -1,0 +1,12 @@
+address	verdict	detail
+0071a810	PASS	pairs HEAD 5 new 5 added 1; 
+006bb1e0	PASS	pairs HEAD 2 new 2 added 0; 
+006bb790	PASS	pairs HEAD 2 new 2 added 0; 
+00a03bf0	PASS	pairs HEAD 0 new 0 added 0; 
+00a03c20	PASS	pairs HEAD 0 new 0 added 0; 
+00a04000	PASS	pairs HEAD 0 new 0 added 0; 
+00a040d0	PASS	pairs HEAD 0 new 0 added 0; 
+004fa7f0	PASS	pairs HEAD 1 new 1 added 0; 
+007f6170	PASS	pairs HEAD 1 new 1 added 0; 
+007f61b0	PASS	pairs HEAD 6 new 6 added 1; 
+0093c4e0	PASS	pairs HEAD 7 new 7 added 1; 

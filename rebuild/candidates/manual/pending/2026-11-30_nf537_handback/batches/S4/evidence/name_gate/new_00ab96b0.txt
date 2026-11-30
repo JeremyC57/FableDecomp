@@ -1,0 +1,6 @@
+00ab96b0 CGlyph::Read RELOCATION_MATCH
+OK   00993ca0 +151   agree_pdb        ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z
+OK   00ab96b0 self   agree_pdb        ?Read@CGlyph@@QAEXAAVCDataInputStream@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CDataInputStream: #include "engine/CDataInputStream.h"
+FAIL LOCAL_CLASS CGlyph: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

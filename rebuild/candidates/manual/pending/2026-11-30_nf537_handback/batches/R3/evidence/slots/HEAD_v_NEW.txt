@@ -1,0 +1,3 @@
+007f61b0 0071a810 00a6a540: witness501s slots_obj of the HEAD objects (rv/work/ch2) v the new objects (rv/work/cn_R3 / cn_S4): emitted vftables and slot symbols identical.
+0071a810: ??_7CTCMapwho@@6B@ slot 0 = ??_ECTCMapwho@@UAEPAXI@Z -> 0x0071A810 (self_target; retail vftable 0x01265A3C).
+00a6a540: ??_7CManagedTextureData@@6B@ slots ?v00@CManagedTextureData@@UAEXXZ (0x00A6B590) / ?DeleteThis@CResource@@UAEXXZ (0x0042D930): other_spelling, untabled, identical at HEAD (row-local vftable model debt, not touched).

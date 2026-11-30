@@ -8207,7 +8207,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004fa434	_M_insert_overflow	std::vector<CCardDef,std::allocator<CCardDef> >	unknown	undefined	0		0	yes	accepted									
 004fa516	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 004fa550	ScalarDeletingDestructor	CIDrawWorldMap	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-004fa7f0	ConvertFrom	COldFileFormatMapHeader8	__thiscall	undefined	2	CRadialBlurEntry *,CRadialBlurEntry *	0	yes	accepted									
+004fa7f0	ConvertFromOld	COldFileFormatMapHeader8	__thiscall	undefined	2	CRadialBlurEntry *,CRadialBlurEntry *	0	yes	accepted									
 004fa860	ConvertFromOld	CFileFormatMapHeader	__thiscall	CRigidBodyConfig *	2	CRigidBodyConfig *,CRigidBodyConfig *	1	yes	accepted									
 004fa9a0	GFFloatToLongCeil	_global	__thiscall	long	1	CTCBulletTime *	1	yes	accepted									
 004fab10	ContainsPoint	C2DBoxI	__thiscall	bool	2	C2DBoxI *,C2DCoordI *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4f\C2DBoxI_ContainsPoint_004fab10.cpp
@@ -16689,7 +16689,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006bb140	Sort_SElement12_006bb140	_global	unknown	undefined	0		0	yes	accepted									
 006bb1a0	CVectorMap_Sort_006bb1a0	_global	__thiscall	void	1	CGuiVarTransferBool *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CGuiVarTransferBool_TransferToGui_006bb1a0.cpp
 006bb1c0	CVectorMap_SortIfDirty_006bb1c0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CTCVillage_OnInitialActivate_006bb1c0.cpp
-006bb1e0	IsDay	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
+006bb1e0	IsDaySounds	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
 006bb210	IsNightTime	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
 006bb2c0	IsDay	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
 006bb2f0	CXMVPlaybackInfo	CXMVPlaybackInfo	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CXMVPlaybackInfo_CXMVPlaybackInfo_006bb2f0.cpp
@@ -23553,7 +23553,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f5d20	GetPBestThingInRoughArea	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CFilter_Bind3<CThingFilter_IsAICreatureAwareOf,CThingFilter_IsUnconscious,CThingFilter_IsAnAlly> *,CThingCompare_Nearest *,CThingCreatureBase * *	1	yes	accepted									
 007f6150	IsActionPointFree	CTCUserActionPointBase	__thiscall	bool	1	CTCUserActionPointBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7f\CTCUserActionPointBase_IsActionPointFree_007f6150.cpp
 007f6160	ClearAllThingsToNotAttack	CTCTargetingAI	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
-007f6170	IsThingAttackable	CTCTargetingAI	__thiscall	bool	2	CTCFollowed *,CThingAICreature *	1	yes	accepted									
+007f6170	IsThingValidTarget	CTCTargetingAI	__thiscall	bool	2	CTCFollowed *,CThingAICreature *	1	yes	accepted									
 007f61b0	AddThingToNotAttack	CTCTargetingAI	__thiscall	void	2	CTCSolidToThing *,CThing *	1	yes	accepted									
 007f6200	UpdatePBestEnemyCreatureForAttack	CTCTargetingAI	__thiscall	void	2	CTCTargetingAI *,bool	1	yes	accepted									
 007f67c0	GetPBestCreatureForInteractionTypeWithinRangeLimit	CTCTargetingAI	__thiscall	CThingCreatureBase *	4	CTCTargetingAI *,ECreatureInteractionType,float,float	1	yes	accepted									
@@ -35696,8 +35696,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a03ba0	GetJoystickButtonPressureFraction	CInputEvent	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\DrawGetSeaLevel_DrawGetSeaLevel_00a03ba0.cpp
 00a03bb0	GetMouseWheel	CInputEvent	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\DrawGetSeaLevel_DrawGetSeaLevel_00a03bb0.cpp
 00a03be0	SetAsNull	CInputEvent	__thiscall	void	1	CWADFile *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\Close_Close_00a03be0.cpp
-00a03bf0	SetAsKeyboardKeyHeld	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
-00a03c20	SetAsKeyboardKeyPressed	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
+00a03bf0	SetAsKeyboardKeyPressed	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
+00a03c20	SetAsKeyboardKeyHeld	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
 00a03c50	SetAsKeyboardKeyReleased	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
 00a03c80	SetAsLeftMouseButtonPressed	CInputEvent	__thiscall	void	3	CInputEvent *,C2DVector *,double	1	yes	accepted									
 00a03cb0	SetAsCharPressed	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
@@ -35714,7 +35714,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a03f20	SetAsExtraMouseButtonHeld	CInputEvent	__thiscall	void	6	CInputEvent *,C2DVector *,C3DVector *,double,double,long	1	yes	accepted									
 00a03f70	SetAsExtraMouseButtonReleased	CInputEvent	__thiscall	void	5	CInputEvent *,C2DVector *,double,double,long	1	yes	accepted									
 00a03fb0	SetAsMouseMovement	CInputEvent	__thiscall	void	4	CInputEvent *,C2DVector *,C3DVector *,double	1	yes	accepted									
-00a04000	SetAsMouseWheel	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
+00a04000	SetAsMouseWheelMovement	CInputEvent	__thiscall	void	4	CInputEvent *,EInputKey,double,double	1	yes	accepted									
 00a04030	SetAsJoystickPosition	CInputEvent	__thiscall	void	3	CInputEvent *,C2DVector *,double	1	yes	accepted									
 00a04060	SetAsJoystickPosition2	CInputEvent	__thiscall	void	3	CInputEvent *,C2DVector *,double	1	yes	accepted									
 00a04090	SetAsJoystickButtonPressed	CInputEvent	__thiscall	void	3	CInputEvent *,C2DVector *,double	1	yes	accepted									

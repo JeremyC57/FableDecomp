@@ -1,0 +1,5 @@
+00a03c20 CInputEvent::SetAsKeyboardKeyPressed MATCH
+OK   00a03c20 self   agree_pdb        ?SetAsKeyboardKeyHeld@CInputEvent@@QAEXW4EInputKey@@NN@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputEvent: #include "engine/CInputEvent.h"
+NAME_GATE FAIL (2)

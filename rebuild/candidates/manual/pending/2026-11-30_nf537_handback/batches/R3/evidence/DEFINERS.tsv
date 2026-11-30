@@ -1,0 +1,12 @@
+address	verdict	detail
+0071a810	PASS	HEAD ['??_7CTCMapwho@@6B@', '??_GCTCMapwho@@UAEPAXI@Z'] new ['??_7CTCMapwho@@6B@', '??_GCTCMapwho@@UAEPAXI@Z'] expected ['??_7CTCMapwho@@6B@', '??_GCTCMapwho@@UAEPAXI@Z']; planted control FLAGS
+006bb1e0	PASS	HEAD [] new [] expected []; planted control FLAGS
+006bb790	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a03bf0	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a03c20	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a04000	PASS	HEAD [] new [] expected []; planted control FLAGS
+00a040d0	PASS	HEAD [] new [] expected []; planted control FLAGS
+004fa7f0	PASS	HEAD [] new [] expected []; planted control FLAGS
+007f6170	PASS	HEAD [] new [] expected []; planted control FLAGS
+007f61b0	PASS	HEAD ['??_7CIntelligentPointer@@6B@', '??_GCIntelligentPointer@@UAEPAXI@Z'] new ['??_7CIntelligentPointer@@6B@', '??_GCIntelligentPointer@@UAEPAXI@Z'] expected ['??_7CIntelligentPointer@@6B@', '??_GCIntelligentPointer@@UAEPAXI@Z']; planted control FLAGS
+0093c4e0	PASS	HEAD [] new [] expected []; planted control FLAGS

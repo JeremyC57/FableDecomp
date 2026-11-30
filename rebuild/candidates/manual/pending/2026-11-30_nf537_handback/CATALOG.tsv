@@ -1,0 +1,7 @@
+address	catalog_name	module	note
+006bb1e0	CGameTimeManager::IsDaySounds	CGameTimeManager	was CGameTimeManager::IsDay (the const IsDay is 0x006BB2C0); the self respelled to the PDB name the table binds here (NF537 R3)
+00a03bf0	CInputEvent::SetAsKeyboardKeyPressed	CInputEvent	was CInputEvent::SetAsKeyboardKeyHeld (swapped with 0x00A03C20: Pressed takes two arguments, Held three); NF537 R3
+00a03c20	CInputEvent::SetAsKeyboardKeyHeld	CInputEvent	was CInputEvent::SetAsKeyboardKeyPressed (swapped with 0x00A03BF0); NF537 R3
+00a04000	CInputEvent::SetAsMouseWheelMovement	CInputEvent	was CInputEvent::SetAsMouseWheel (in no PDB name set); NF537 R3
+004fa7f0	COldFileFormatMapHeader8::ConvertFromOld	COldFileFormatMapHeader8	was COldFileFormatMapHeader8::ConvertFrom (in no PDB name set); NF537 R3
+007f6170	CTCTargetingAI::IsThingValidTarget	CTCTargetingAI	was CTCTargetingAI::IsThingAttackable (made-up, in no PDB name set); NF537 R3

@@ -1,0 +1,5 @@
+00a04000 CInputEvent::SetAsMouseWheel MATCH
+OK   00a04000 self   agree_pdb        ?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputEvent: #include "engine/CInputEvent.h"
+NAME_GATE FAIL (2)

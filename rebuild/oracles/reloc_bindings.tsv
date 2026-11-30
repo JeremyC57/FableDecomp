@@ -14391,7 +14391,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCAbilityDef@@@@@Z	005936c2	007f4d50
 ?GetPBuildingDef@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingDef@@@@XZ	0082d2d0	007f50b0
 ?GetTargetingPositionOnThing@NTargeting@@YI?AVC3DVector@@ABVCWorld@@ABVCThing@@M@Z	007ea2f0	007f5950
-?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z	007f6170	007f61b0
 ??$GetCompareValueForThing@VCThingCreatureBase@@@CThingCompare_BestCreatureToAttack@@QBEMPAVCThingCreatureBase@@@Z	007f6bf0	007f6f20
 ??$GetCompareValueForThing@VCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEMPAVCThingAICreature@@@Z	007f6cb0	007f6fd0
 ??$?RVCThingAICreature@@@CThingCompare_BestCreatureToAttack@@QBEPAVCThingAICreature@@PAV1@0@Z	007f6fd0	007f7040

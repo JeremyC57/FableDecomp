@@ -1,0 +1,3 @@
+R3 definer link (stated before the run). X = the EMITTERS HEAD objects (binders / targets) + every landed definer of a gained self.
+- unit: added 0 (no new self is defined by any census object, evidence/census).
+- control (X + new v X + new + byte copy of the new 0x006BB1E0 object, strong ?IsDaySounds@CGameTimeManager@@QBE_NXZ): exactly +1.

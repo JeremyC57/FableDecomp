@@ -1,0 +1,14 @@
+== HEAD CGameTimeManager
+         0 | class CGameTimeManager
+         0 |   unsigned char[8] _pad
+         8 |   float m_timeOfDay
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | class CGameTimeManager
+         0 |   unsigned char[8] _pad
+         8 |   float m_timeOfDay
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+

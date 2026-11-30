@@ -1,0 +1,10 @@
+== HEAD CThingFilter_IsPerceptible
+         0 | class CThingFilter_IsPerceptible (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+== NEW
+         0 | class CThingFilter_IsPerceptible (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+

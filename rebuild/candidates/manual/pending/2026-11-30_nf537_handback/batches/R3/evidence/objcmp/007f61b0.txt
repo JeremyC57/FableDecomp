@@ -1,0 +1,4 @@
+graded True ?AddThingToNotAttack@CTCTargetingAI@@QAEXAAVCThing@@@Z
+leaf_raw_equal True leaf_masked_equal True 78 78
+UND ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z head -
+UND ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z - new

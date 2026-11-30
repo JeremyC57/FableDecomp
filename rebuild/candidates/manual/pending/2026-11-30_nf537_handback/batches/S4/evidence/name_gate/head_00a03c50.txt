@@ -1,0 +1,5 @@
+00a03c50 CInputEvent::SetAsKeyboardKeyReleased MATCH
+FAIL 00a03c50 self   split_fixable    ?SetAsKeyboardKeyReleased@CInputEvent@@QAEXJNN@Z   [landed: ?SetAsKeyboardKeyReleased@CInputEvent@@QAEXW4EInputKey@@NN@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputEvent: #include "engine/CInputEvent.h"
+NAME_GATE FAIL (3)

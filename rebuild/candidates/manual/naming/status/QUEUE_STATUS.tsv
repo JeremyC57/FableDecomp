@@ -1707,7 +1707,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1930	c612	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	partial	?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ || ?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ
 1931	c612	00a55a30	?ToC2DBoxI@C2DBoxF@@QBE?AVC2DBoxI@@XZ	closed	
 1932	c612	007446a0	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	closed	
-1933	c612	007f6170	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z	partial	?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z || IsThingAttackable
+1933	c612	007f6170	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z	closed	
 1934	c612	0076d2f0	?AreThingsEnemies@CTCEnemy@@SI_NABVCThing@@0@Z	partial	?AreThingsEnemies@@YI_NPBVCThing@@0@Z || ?AreThingsEnemies@CTCEnemy@N00807b70@@SI_NPAUCThing@2@0@Z
 1935	c612	008648a0	?IsWillingToAttackTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z	partial	?IsWillingToAttackTarget@@YI_NPAVCThing@@0@Z
 1936	c612	004a96f0	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	partial	??0?$CIntelligentPointer@ || ??0CIntelligentPointer@@QAE@PAVCThing@@@Z || ??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z || ??0CIntelligentPointerConstThing@N_004a96f0@@QAE@PBVCThing@@@Z || ??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z || ??0CIntelligentPointer_CThing@@QAE@PAVCThing@@@Z || ??0CIntelligentPointer_CThing@NThingShot@@QAE@PAVCThing@@@Z
@@ -1724,7 +1724,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1947	c612	00760a70	?GetUpDirection@CSubdivisionTriangle@NShape@@AAEXXZ	partial	GetUpDirection
 1948	c612	0058301a	?CreateEditBoxActions@CTCInventory@@QAEXPAVCComponent@NUISystem@@ABVCCharString@@1ABVCWideString@@_N2@Z	closed	
 1949	c612	009852c0	?FollowUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NM_N@Z	partial	?Method@CClass_00985420@@QAEXJJ@Z
-1950	c612	007f6170	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z;	open	?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z || ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z || IsThingAttackable
+1950	c612	007f6170	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z;	open	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z
 1955	c614	00783a30	?GetCrowd@CTCBoastingCrowdControl@@AAE_NAAVCThing@@PAPAV2@PAPAVCTCCreatureGroupBoastingCrowd@@_N@Z	closed	
 1956	c614	00747020	?GetSneakingSpeed@CTCStealth@@QBEMXZ	closed	
 1957	c614	009fc440	?RemoveFromResourceList@CResource@@QAEXXZ	partial	?CompleteLoad@CFrameData@@QAEXXZ || ?CompleteLoad@CFrameData_009ff6b0@@QAEXXZ || ?RemoveFromList@C3DMeshLODInfo_Methods@@QAEXXZ

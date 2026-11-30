@@ -1,0 +1,5 @@
+0050ef30	NF537 item 2 (F535-2, NF533 held_rows/C2h + RHP5-9 EQ branch, NF535-1 form): ported onto engine/CThingFilter_OverlappingArea.h (FABLE_RETAIL_MINIMAP_AREA_FILTER_PASS31), `T*` -> `const T&` (R489-3), the GetBoundingInfo callee respelled from the pointer stand-in (last binder) to the PDB ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z; the operator() defined `inline` in the row and emitted pick-any through an anonymous-namespace inline_depth(0) use, beside the ten landed pick-any emitters (all EQ at 0x0050EF30 after this unit)
+005115e0	NF537 item 2 (R491-6, unit 0050ef30): the row-local inline OverlappingArea body moved to the if-wrapped form of its six sibling emitters, so its pick-any copy reads EQ at 0x0050EF30 (242 B; was 238 NEQ); leaf raw-equal; self unchanged
+00511a10	NF537 item 2 (R491-6, unit 0050ef30): as 0x005115E0
+00516200	NF537 item 2 (R491-6, unit 0050ef30): as 0x005115E0
+00516830	NF537 item 2 (R491-6, unit 0050ef30): as 0x005115E0

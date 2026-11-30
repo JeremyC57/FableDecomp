@@ -1,0 +1,2 @@
+004fa7f0   RELOCATION_MATCH PASS   ConvertFromOld
+  004fa7f0 RELOCATION_MATCH COldFileFormatMapHeader8::?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z

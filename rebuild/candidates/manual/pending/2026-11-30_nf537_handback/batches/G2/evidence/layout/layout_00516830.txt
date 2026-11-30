@@ -1,0 +1,12 @@
+== HEAD CThingFilter_OverlappingArea
+         0 | class CThingFilter_OverlappingArea
+         0 |   const C2DBoxI * Area
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+== NEW
+         0 | class CThingFilter_OverlappingArea
+         0 |   const C2DBoxI * Area
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+

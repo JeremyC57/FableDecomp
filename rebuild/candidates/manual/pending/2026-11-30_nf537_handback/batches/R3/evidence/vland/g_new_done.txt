@@ -1,0 +1,12 @@
+0071a810 rc=0 0071a810   HEADER_POLICY    -      ~CTCMapwho
+006bb1e0 rc=0 006bb1e0   HEADER_POLICY    -      IsDay
+006bb790 rc=0 006bb790   HEADER_POLICY    -      IsNightSounds
+00a03bf0 rc=0 00a03bf0   HEADER_POLICY    -      SetAsKeyboardKeyHeld
+00a03c20 rc=0 00a03c20   HEADER_POLICY    -      SetAsKeyboardKeyPressed
+00a04000 rc=0 00a04000   HEADER_POLICY    -      SetAsMouseWheel
+00a040d0 rc=0 00a040d0   HEADER_POLICY    -      SetAsJoystickButtonHeld
+004fa7f0 rc=0 004fa7f0   RELOCATION_MATCH PASS   ConvertFrom
+007f6170 rc=0 007f6170   HEADER_POLICY    -      IsThingAttackable
+007f61b0 rc=0 007f61b0   HEADER_POLICY    -      AddThingToNotAttack
+0093c4e0 rc=0 0093c4e0   HEADER_POLICY    -      IsStillRunnable
+ALLDONE

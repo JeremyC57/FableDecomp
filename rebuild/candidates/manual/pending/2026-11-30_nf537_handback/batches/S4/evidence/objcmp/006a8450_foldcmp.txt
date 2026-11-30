@@ -1,0 +1,5 @@
+A ??RCThingFilter_IsPerceptible@@QBE_NPAVCThing@@@Z 94 c29bdcb25fcf
+B ??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z 94 c29bdcb25fcf
+A_reloc 33 20 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 004365b0
+B_reloc 33 20 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 004365b0
+VERDICT EQUAL

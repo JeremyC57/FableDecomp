@@ -1,5 +1,7 @@
-// CThingFilter_IsPerceptible::operator()(CThing* thing) -- true when the thing has no interface-0x36 component, else when any of that component's three flag bytes (+0x0C, +0x0D, +0x0E) is set
-// Leaf: ??RCThingFilter_IsPerceptible
+// CThingFilter_IsPerceptible::operator()(const CThing& thing) const -- true when the thing has no interface-0x36 component, else when any of that component's three flag bytes (+0x0C, +0x0D, +0x0E) is set
+// Leaf: ??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z
+// NF537 (2026-11-30; item 4, NF533-1 screen): the parameter retyped `T*` -> `const T&` inside the row-local filter model
+//   (NF533-2 / R489-3: no null test, reassignment or index; the filter class has no engine header); the self is now its Ego_r.pdb + FableWin.pdb spelling.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A8450, length 94 bytes (+ int3 padding).
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0.
@@ -21,13 +23,14 @@ struct CTCInterface36 {                             // interface 0x36 component 
 };
 
 class CThingFilter_IsPerceptible { public:
-    bool operator()(CThing* thing) const;
+    bool operator()(const CThing& thing) const;
 };
 
-bool CThingFilter_IsPerceptible::operator()(CThing* thing) const
+bool CThingFilter_IsPerceptible::operator()(const CThing& thing) const
 {
     const CTCInterface36* component;
-    if (thing->PeekTC(TCI_STEALTH, &component))
+    if (thing.PeekTC(TCI_STEALTH, &component))
+
         return component->m_flagA || component->m_flagB || component->m_flagC;
     return true;
 }

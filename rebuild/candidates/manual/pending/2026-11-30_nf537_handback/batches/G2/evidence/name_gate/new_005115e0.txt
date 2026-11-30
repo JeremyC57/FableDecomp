@@ -1,0 +1,2 @@
+005115e0 CFilter_Bind3<CThingFilter_OverlappingArea,CThingFilter_HasNavigationInformation,CThingFilter_IsInQuestOrNullQuest>::operator() LEAF_MISMATCH(??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_OverlappingArea)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_OverlappingArea))

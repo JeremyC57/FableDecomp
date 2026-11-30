@@ -1,0 +1,7 @@
+address	symbol	status	leaf_given	current_line
+005da4d0	?SetAiming@CTCWeapon@@QAEXXZ	MATCH	?SetAiming@CTCWeapon@@QAEXXZ	005da4d0 | ?SetAiming@CTCWeapon@@QAIXXZ | MATCH | SetAiming
+006a8450	??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z	006a8450 | ??RCThingFilter_IsPerceptible@@QBE_NPAVCThing@@@Z | RELOCATION_MATCH | ??RCThingFilter_IsPerceptible
+009ea080	??0CVersion@@QAE@EEKK@Z	MATCH	??0CVersion@@QAE@EEKK@Z	009ea080 | ??0CVersion@@QAE@EEJJ@Z | MATCH | ??0CVersion@
+00a03c50	?SetAsKeyboardKeyReleased@CInputEvent@@QAEXW4EInputKey@@NN@Z	MATCH	?SetAsKeyboardKeyReleased@CInputEvent@@QAEXW4EInputKey@@NN@Z	00a03c50 | ?SetAsKeyboardKeyReleased@CInputEvent@@QAEXJNN@Z | MATCH | SetAsKeyboardKeyReleased
+00a6a540	?Initialise@CPreallocTexturePool@@QAEXKKK@Z	RELOCATION_MATCH	?Initialise@CPreallocTexturePool@@QAEXKKK@Z	00a6a540 | ?Initialise@CPreallocTexturePool@@QAEXJKK@Z | RELOCATION_MATCH | Initialise
+00ab96b0	?Read@CGlyph@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	?Read@CGlyph@@QAEXAAVCDataInputStream@@@Z	00ab96b0 | ?Read@CGlyph@@QAEXPAVCDataInputStream@@@Z | RELOCATION_MATCH | Read

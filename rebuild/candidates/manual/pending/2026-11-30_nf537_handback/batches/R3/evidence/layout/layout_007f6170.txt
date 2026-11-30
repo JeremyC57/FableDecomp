@@ -1,0 +1,32 @@
+== HEAD CTCTargetingAI
+         0 | class CTCTargetingAI
+         0 |   unsigned char[56] _base
+        56 |   class CIntelligentPointer<class CThing> PBestEnemyCreatureForAttack
+        56 |     class CBaseIntelligentPointer (primary base)
+        56 |       (CBaseIntelligentPointer vftable pointer)
+        60 |       CBaseObjectPointer * PData
+        64 |   class CIntelligentPointer<class CThing> PScriptTargetOverride
+        64 |     class CBaseIntelligentPointer (primary base)
+        64 |       (CBaseIntelligentPointer vftable pointer)
+        68 |       CBaseObjectPointer * PData
+        72 |   struct CThingPointerList ThingsToNotAttack
+        72 |     node * head
+           | [sizeof=76, align=4,
+           |  nvsize=76, nvalign=4]
+
+== NEW
+         0 | class CTCTargetingAI
+         0 |   unsigned char[56] _base
+        56 |   class CIntelligentPointer<class CThing> PBestEnemyCreatureForAttack
+        56 |     class CBaseIntelligentPointer (primary base)
+        56 |       (CBaseIntelligentPointer vftable pointer)
+        60 |       CBaseObjectPointer * PData
+        64 |   class CIntelligentPointer<class CThing> PScriptTargetOverride
+        64 |     class CBaseIntelligentPointer (primary base)
+        64 |       (CBaseIntelligentPointer vftable pointer)
+        68 |       CBaseObjectPointer * PData
+        72 |   struct CThingPointerList ThingsToNotAttack
+        72 |     node * head
+           | [sizeof=76, align=4,
+           |  nvsize=76, nvalign=4]
+

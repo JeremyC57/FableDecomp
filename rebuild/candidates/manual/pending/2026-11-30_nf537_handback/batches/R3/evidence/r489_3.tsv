@@ -1,0 +1,5 @@
+address	parameter	null_test	reassigned	indexed	note
+007f6170	thing (const CThing* -> const CThing&)	n	n	n	used only as &thing in the list-walk compare
+007f61b0	call site	-	-	-	passes its own CThing& (was &thing): the same pushed address
+0093c4e0	call site	-	-	-	passes *(CThing*)Enemy().GetPItem() (was the pointer): the same pushed address; the PDB callee takes a reference
+004fa7f0	old (const T& -> const T*)	-	-	-	reference -> pointer (the PDB direction); the body only reads fields through it

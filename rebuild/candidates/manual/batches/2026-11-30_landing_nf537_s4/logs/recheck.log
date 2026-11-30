@@ -1,0 +1,27 @@
+addr       parity           behav  name
+005da4d0   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+005da4d0   MATCH            PASS   SetAiming
+006a8450   RELOCATION_MATCH PASS   operator()
+009ea080   MATCH            PASS   CVersion
+00a03c50   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a03c50   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a03c50   MATCH            PASS   SetAsKeyboardKeyReleased
+00a6a540   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a6a540   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a6a540   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00a6a540   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a6a540   WARN SHARED_HEADER_AVAILABLE CManagedTextureData (engine/CManagedTextureData.h)
+00a6a540   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a6a540   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a6a540   WARN SHARED_HEADER_AVAILABLE CPreallocTexturePool (engine/CPreallocTexturePool.h)
+00a6a540   RELOCATION_MATCH PASS   Initialise
+00ab96b0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00ab96b0   RELOCATION_MATCH PASS   Read
+
+WINS: 6
+  005da4d0 MATCH CTCWeapon::?SetAiming@CTCWeapon@@QAEXXZ
+  006a8450 RELOCATION_MATCH CThingFilter_IsPerceptible::??RCThingFilter_IsPerceptible@@QBE_NABVCThing@@@Z
+  009ea080 MATCH CVersion::??0CVersion@@QAE@EEKK@Z
+  00a03c50 MATCH CInputEvent::?SetAsKeyboardKeyReleased@CInputEvent@@QAEXW4EInputKey@@NN@Z
+  00a6a540 RELOCATION_MATCH CPreallocTexturePool::?Initialise@CPreallocTexturePool@@QAEXKKK@Z
+  00ab96b0 RELOCATION_MATCH CGlyph::?Read@CGlyph@@QAEXAAVCDataInputStream@@@Z

@@ -1,0 +1,4 @@
+graded False ?SetAsJoystickButton2@CInputEvent@@QAEX_NJABVC2DVector@@N@Z -> ?SetAsJoystickButtonHeld@CInputEvent@@QAEXJMABVC2DVector@@N@Z
+leaf_raw_equal True leaf_masked_equal True 55 55
+DEF ?SetAsJoystickButton2@CInputEvent@@QAEX_NJABVC2DVector@@N@Z strong/code -> -
+DEF ?SetAsJoystickButtonHeld@CInputEvent@@QAEXJMABVC2DVector@@N@Z - -> strong/code

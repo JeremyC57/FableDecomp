@@ -1,0 +1,14 @@
+007f61b0 CTCTargetingAI::AddThingToNotAttack RELOCATION_MATCH
+FAIL 004ba4e0 +39    split_fixable    ?push_back@CThingPointerList@@QAEXABUCIntelligentPointer@@@Z   [landed: ?push_back@?$CResultList@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z,?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@U?$a]
+OK   007f6170 +d     split_fixable    ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z   [landed: ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z]
+OK   007f61b0 self   agree_pdb        ?AddThingToNotAttack@CTCTargetingAI@@QAEXAAVCThing@@@Z
+OK   00a01b10 +1a    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b90 +2c    split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   00a01c10 +42    split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+FAIL 01238c6c +27    split_fixable    ??_7CIntelligentPointer@@6B@   [landed: ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@,??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@,??_7?$CIntelligentPointer@VCTh]
+FAIL RELOC_NAME: ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z -> 007f6170 labelled 'CTCTargetingAI::IsThingAttackable'
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTargetingAI: #include "engine/CTCTargetingAI.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingPointerList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

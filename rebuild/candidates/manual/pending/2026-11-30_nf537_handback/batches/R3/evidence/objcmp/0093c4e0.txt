@@ -1,0 +1,4 @@
+graded True ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z
+leaf_raw_equal True leaf_masked_equal True 275 275
+UND ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z head -
+UND ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z - new

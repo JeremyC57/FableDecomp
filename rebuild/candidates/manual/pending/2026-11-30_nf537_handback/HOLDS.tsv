@@ -1,0 +1,6 @@
+address	batch	reason	evidence
+0x00744FB0	I1 (held_rows/I1)	F535-1 unit owner: its NEQ pick-any filter copies come from engine/CThingNoiseFilters.h's inline operator() bodies; the fix is a header change (F537-1, RULINGS_NEEDED NF537-2). Without it any edit to the row also keeps the leaf-referenced NEQ GetPBestLeafThing copy at 0x007461C0 (R502-2), which FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE clears.	held_rows/I1/evidence
+0x006A81F0	I1 (held_rows/I1)	unchanged from NF535 F1h: lands with 0x00744FB0 after F537-1.	held_rows/I1/rows/006a81f0.cpp
+0x006A8240	I1 (held_rows/I1)	as 0x006A81F0.	held_rows/I1/rows/006a8240.cpp
+0x006238A0	item 4 probe	the new self ??RCTestQuestNameCompare@@QBE_NABVCTestQuest@@0@Z is already defined by the landed 0x006251C0 (pick-any, 62 B) and 0x00625440 (strong, 223 B), both NEQ at 0x006238A0, leaf-referenced (F537-3).	held_rows/P4/006238a0.cpp; held_rows/P4/pk_census_006251c0.txt, pk_census_00625440.txt
+0x0055EF00	item 3 probe	R502-2 / RHP18-4: the respelled object keeps a leaf-referenced NEQ ??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z at 0x0042AA29 (HEAD has it too) (F537-4).	held_rows/P3/pk_n_0055ef00.txt (row: held_rows/P3/0055ef00.cpp)

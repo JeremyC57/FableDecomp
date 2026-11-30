@@ -1,0 +1,5 @@
+0050ef30 HEAD: NAME_GATE FAIL (5) NEW: NAME_GATE FAIL (2)
+005115e0 HEAD: NAME_GATE FAIL (8) NEW: NAME_GATE FAIL (row does not match: LEAF_MISMATCH(??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_OverlappingArea))
+00511a10 HEAD: NAME_GATE FAIL (6) NEW: NAME_GATE FAIL (row does not match: LEAF_MISMATCH(??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_IsInQuestOrNull))
+00516200 HEAD: NAME_GATE FAIL (18) NEW: NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')
+00516830 HEAD: NAME_GATE FAIL (18) NEW: NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')

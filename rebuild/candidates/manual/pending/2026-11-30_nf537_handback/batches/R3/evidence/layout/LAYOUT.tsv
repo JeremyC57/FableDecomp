@@ -1,0 +1,11 @@
+0071a810	SAME	CTCMapwho	84	84	
+006bb1e0	SAME	CGameTimeManager	12	12	
+006bb790	SAME	CGameTimeManager	12	12	
+00a03bf0	SAME	CInputEvent	52	52	
+00a03c20	SAME	CInputEvent	52	52	
+00a04000	SAME	CInputEvent	52	52	
+00a040d0	DIFF	CInputEvent	52	52	
+004fa7f0	SAME	COldFileFormatMapHeader8	67614	67614	
+007f6170	SAME	CTCTargetingAI	76	76	
+007f61b0	SAME	CTCTargetingAI	76	76	
+0093c4e0	SAME	CTCTargetingAI	1	1	

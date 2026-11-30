@@ -1,0 +1,5 @@
+00a04000 CInputEvent::SetAsMouseWheel MATCH
+FAIL 00a04000 self   split_fixable    ?SetAsMouseWheel@CInputEvent@@QAEXJN@Z   [landed: ?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputEvent: #include "engine/CInputEvent.h"
+NAME_GATE FAIL (3)

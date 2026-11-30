@@ -1,0 +1,5 @@
+## set 0: 14 objects, duplicates 0 
+## set 1: 15 objects, duplicates 1 
+  DUP ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z 0050ef30.obj 00511710.obj;
+## added by set 1: 1
+  NEWDUP ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z 0050ef30.obj 00511710.obj;

@@ -1,0 +1,9 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	004fa7f0	split_fixable	agree_pdb	2	1	unit:004fa7f0	?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z (0051b940,self)
+SPLIT_CLOSED	006bb1e0	split_fixable	agree_pdb	2	1	unit:006bb1e0	?IsDaySounds@CGameTimeManager@@QBE_NXZ (006b1a20,self)
+SPLIT_CLOSED	006bb790	split_fixable	agree_pdb	2	1	unit:006bb790	?IsNightSounds@CGameTimeManager@@QBE_NXZ (006b1a20,self)
+SPLIT_CLOSED	007f6170	split_fixable	agree_pdb	2	1	unit:007f6170,unit:007f61b0,unit:0093c4e0	?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z (0093c2f0,self)
+SPLIT_CLOSED	00a03bf0	split_fixable	agree_pdb	2	1	unit:00a03bf0	?SetAsKeyboardKeyPressed@CInputEvent@@QAEXW4EInputKey@@N@Z (009f50a0,self)
+SPLIT_CLOSED	00a03c20	split_fixable	agree_pdb	2	1	unit:00a03c20	?SetAsKeyboardKeyHeld@CInputEvent@@QAEXW4EInputKey@@NN@Z (009f50a0,self)
+SPLIT_CLOSED	00a04000	split_fixable	agree_pdb	2	1	unit:00a04000	?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z (00ab5420,self)
+SPLIT_CLOSED	00a040d0	split_fixable	agree_pdb	2	1	unit:00a040d0	?SetAsJoystickButtonHeld@CInputEvent@@QAEXJMABVC2DVector@@N@Z (009e42e0,self)

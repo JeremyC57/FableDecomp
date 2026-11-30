@@ -1,0 +1,6 @@
+graded False ?Initialise@CPreallocTexturePool@@QAEXJKK@Z -> ?Initialise@CPreallocTexturePool@@QAEXKKK@Z
+leaf_raw_equal True leaf_masked_equal True 292 292
+DEF ?Initialise@CPreallocTexturePool@@QAEXJKK@Z strong/code -> -
+DEF ?Initialise@CPreallocTexturePool@@QAEXKKK@Z - -> strong/code
+UND ?AddResource@CResourceList@@QAEXAAVCResource@@@Z - new
+UND ?AddResource@CResourceList@@QAEXPAVCResource@@@Z head -

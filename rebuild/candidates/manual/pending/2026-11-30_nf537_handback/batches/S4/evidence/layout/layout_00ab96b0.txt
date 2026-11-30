@@ -1,0 +1,24 @@
+== HEAD CGlyph
+         0 | class CGlyph
+         0 |   float Left
+         4 |   float Top
+         8 |   float Right
+        12 |   float Bottom
+        16 |   short Offset
+        18 |   short Width
+        20 |   short Advance
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+
+== NEW
+         0 | class CGlyph
+         0 |   float Left
+         4 |   float Top
+         8 |   float Right
+        12 |   float Bottom
+        16 |   short Offset
+        18 |   short Width
+        20 |   short Advance
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+

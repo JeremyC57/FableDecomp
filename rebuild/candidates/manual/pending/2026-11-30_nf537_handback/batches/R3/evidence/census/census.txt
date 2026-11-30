@@ -1,0 +1,21 @@
+# R3 census (HEAD objects at cc46e1dde1). Sources: rows naming IsDaySounds|IsNightSounds|IsNotDay|IsDay( ; SetAsKeyboardKey|SetAsMouseWheel|SetAsJoystickButton ; ConvertFromOld|COldFileFormatMapHeader8 ; DestroyMapwhoNode|CThingMapManager ; class CTCTargetingAI (unscoped for the T3 pull: every row naming the class + the includer closure of engine/CTCTargetingAI.h) + every table witness (recall control).
+?ConvertFrom@COldFileFormatMapHeader8@@QAEXABVCOldFileFormatMapHeader7@@@Z	T	 004fa7f0
+?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z	U	 0051b940
+?DestroyMapwhoNode@CThingMapManager@@QAEXPAVCTCMapwho@@@Z	U	 0071a810
+?IsDay@CGameTimeManager@@QAE_NXZ	T	 006bb1e0
+?IsDaySounds@CGameTimeManager@@QBE_NXZ	U	 006b1a20
+?IsNightSounds@CGameTimeManager@@QBE_NXZ	U	 006b1a20
+?IsNotDay_006bb790@CGameTimeManager@@QAE_NXZ	T	 006bb790
+?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z	T	 007f6170
+?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z	U	 007f61b0 0093c4e0
+?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z	U	 0093c2f0
+?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z	T	 00637a10
+?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z	U	 0071a730 0071a750 0071a790 0071a7c0
+?SetAsJoystickButton2@CInputEvent@@QAEX_NJABVC2DVector@@N@Z	T	 00a040d0
+?SetAsJoystickButtonHeld@CInputEvent@@QAEXJMABVC2DVector@@N@Z	U	 009e42e0 009e4470
+?SetAsKeyboardKeyHeld@CInputEvent@@QAEXJN@Z	T	 00a03bf0
+?SetAsKeyboardKeyHeld@CInputEvent@@QAEXW4EInputKey@@NN@Z	U	 009f50a0 00a669e0
+?SetAsKeyboardKeyPressed@CInputEvent@@QAEXJNN@Z	T	 00a03c20
+?SetAsKeyboardKeyPressed@CInputEvent@@QAEXW4EInputKey@@N@Z	U	 009f50a0 00ab6240
+?SetAsMouseWheel@CInputEvent@@QAEXJN@Z	T	 00a04000
+?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z	U	 00ab5420

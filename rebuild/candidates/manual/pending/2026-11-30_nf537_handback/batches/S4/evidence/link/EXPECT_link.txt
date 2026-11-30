@@ -1,0 +1,3 @@
+S4 definer link (stated before the run). X = the EMITTERS HEAD objects + every landed definer of a gained self.
+- unit: added 0 (no new self is defined by any census object, evidence/census).
+- control (X + new v X + new + byte copy of the new 0x009EA080 object, strong ??0CVersion@@QAE@EEKK@Z): exactly +1.

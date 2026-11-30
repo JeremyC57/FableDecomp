@@ -1,0 +1,30 @@
+== HEAD CPreallocTexturePool
+         0 | struct CPreallocTexturePool
+         0 |   class CResourceList (base) (empty)
+         0 |   void * vfptr
+         4 |   unsigned char[56] _pad04
+        60 |   unsigned long Count
+        64 |   unsigned long MaxSize
+        68 |   long PoolIndex
+        72 |   class CArray<class CIVCountedPointer<class CManagedTextureData> > Textures
+        72 |     class CIVCountedPointer<class CManagedTextureData> * _M_start
+        76 |     class CIVCountedPointer<class CManagedTextureData> * _M_finish
+        80 |     class CIVCountedPointer<class CManagedTextureData> * _M_end_of_storage
+           | [sizeof=84, align=4,
+           |  nvsize=84, nvalign=4]
+
+== NEW
+         0 | struct CPreallocTexturePool
+         0 |   class CResourceList (base) (empty)
+         0 |   void * vfptr
+         4 |   unsigned char[56] _pad04
+        60 |   unsigned long Count
+        64 |   unsigned long MaxSize
+        68 |   long PoolIndex
+        72 |   class CArray<class CIVCountedPointer<class CManagedTextureData> > Textures
+        72 |     class CIVCountedPointer<class CManagedTextureData> * _M_start
+        76 |     class CIVCountedPointer<class CManagedTextureData> * _M_finish
+        80 |     class CIVCountedPointer<class CManagedTextureData> * _M_end_of_storage
+           | [sizeof=84, align=4,
+           |  nvsize=84, nvalign=4]
+

@@ -1,0 +1,2 @@
+address	parameter	null_test	reassigned	indexed	note
+0050ef30	thing (CThing* -> const CThing&)	n	n	n	used only as thing.GetPhysicsTC() (NF533 C2h form)

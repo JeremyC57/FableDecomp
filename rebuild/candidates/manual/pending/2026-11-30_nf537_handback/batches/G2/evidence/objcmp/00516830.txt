@@ -1,0 +1,3 @@
+graded True ??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PBVCThingPhysical@@@@V?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@AAU?$CResultList@PBVCThingPhysical@@@@@Z
+leaf_raw_equal True leaf_masked_equal True 370 370
+BODY_DIFF ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z 238 242

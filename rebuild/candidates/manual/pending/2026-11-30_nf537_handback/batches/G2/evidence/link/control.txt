@@ -1,0 +1,5 @@
+## set 0: 14 objects, duplicates 0 
+## set 1: 15 objects, duplicates 1 
+  DUP ?UseOverlappingArea@?A0x6f2832d5@@YA_NABVCThingFilter_OverlappingArea@@ABVCThing@@@Z plant_0050ef30.obj 0050ef30.obj;
+## added by set 1: 1
+  NEWDUP ?UseOverlappingArea@?A0x6f2832d5@@YA_NABVCThingFilter_OverlappingArea@@ABVCThing@@@Z plant_0050ef30.obj 0050ef30.obj;

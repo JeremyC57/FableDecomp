@@ -1,0 +1,10 @@
+# S4 AddResource census (HEAD objects at cc46e1dde1, the 24 landed rows naming AddResource): llvm-nm T / U of the CResourceList / CResourceList_Methods spellings
+009ad6e0	U	?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+009fbfe0	T	?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+009fc380	T	?AddResource@CResourceList_Methods@@QAEXPAVCResource@@@Z
+009fc3d0	T	?AddResource@CResourceList_Methods@@QAEXPAVCResource@@@Z
+00a24870	U	?AddResource@CResourceList@@QAEXAAVCResource@@@Z
+00a25d20	U	?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+00a42ea0	U	?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+00a6a540	U	?AddResource@CResourceList@@QAEXPAVCResource@@@Z
+00a6a670	U	?AddResource@CResourceList@@QAEXAAVCResource@@@Z

@@ -1,0 +1,11 @@
+0071a810 FEWER 4 3 |  |- 0071a810 WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+006bb1e0 SAME 1 1 |  |- 
+006bb790 SAME 1 1 |  |- 
+00a03bf0 SAME 2 2 |  |- 
+00a03c20 SAME 2 2 |  |- 
+00a04000 SAME 2 2 |  |- 
+00a040d0 SAME 2 2 |  |- 
+004fa7f0 MORE 0 1 | 004fa7f0 WARN STANDIN_LEAF ?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z (catalog COldFileFormatMapHeader8::ConvertFrom; names another function) |- 
+007f6170 SAME 2 2 |  |- 
+007f61b0 SAME 2 2 |  |- 
+0093c4e0 SAME 2 2 |  |- 

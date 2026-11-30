@@ -1,0 +1,4 @@
+005da4d0 CTCWeapon::SetAiming MATCH
+OK   005da4d0 self   agree_pdb        ?SetAiming@CTCWeapon@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCWeapon: #include "engine/CTCWeapon.h"
+NAME_GATE FAIL (1)

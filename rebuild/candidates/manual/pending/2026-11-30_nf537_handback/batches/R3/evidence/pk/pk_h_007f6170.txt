@@ -1,0 +1,2 @@
+# leaf ?IsThingAttackable@CTCTargetingAI@@QBE_NPBVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

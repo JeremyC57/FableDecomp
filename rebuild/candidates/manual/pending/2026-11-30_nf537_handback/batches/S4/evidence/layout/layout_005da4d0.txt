@@ -1,0 +1,14 @@
+== HEAD CTCWeapon
+         0 | class CTCWeapon
+         0 |   char[20] pad
+        20 |   int m_aiming
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+
+== NEW
+         0 | class CTCWeapon
+         0 |   char[20] pad
+        20 |   int m_aiming
+           | [sizeof=24, align=4,
+           |  nvsize=24, nvalign=4]
+

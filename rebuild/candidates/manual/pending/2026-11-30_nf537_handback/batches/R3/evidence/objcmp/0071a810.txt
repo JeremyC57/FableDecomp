@@ -1,0 +1,4 @@
+graded True ??_GCTCMapwho@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 58 58
+UND ?DestroyMapwhoNode@CThingMapManager@@QAEXPAVCTCMapwho@@@Z head -
+UND ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z - new

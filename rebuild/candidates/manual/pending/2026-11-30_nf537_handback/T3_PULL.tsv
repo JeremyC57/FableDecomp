@@ -1,0 +1,7 @@
+batch	line	tag	address	action	note
+R3	376	T3_PORT_QUEUE	0x0093C4E0	pull_restore	nf295 (column 2 names 0x0093C4E0): the flat engine/CAIStateGroup_StealthSeekEnemy.h has no CAIStateGroupBase base (a port). Unit 007f6170 only respells the row's one-line local CTCTargetingAI callee declaration (IsThingAttackable -> IsThingValidTarget, by reference); the reason is not touched (R505-1): pulled for the run and restored unchanged. New-spelling census unscoped (class CTCTargetingAI rows + includer closure of the headers naming it, evidence/census).
+R3	1199	T3_PORT_QUEUE	0x0093C4E0	pull_restore	nf311 (column 2 names 0x0093C4E0): binders 0x0093C6D0 / 0x0093C7B0 wait for the owner's port; not touched by unit 007f6170 (R505-1): pulled for the run and restored unchanged.
+R3	349	T3_PORT_QUEUE	0x008FD010	stays	nf295 names 0x0093C4E0 in its reason column only (columns 2 / 3 name 0x008FD010): no hold; the unit does not answer it.
+R3	1139	T3_PORT_QUEUE	0x008648A0	stays	nf308 names binder 0x0093C4E0 in its reason column only (the NCreatureAI IsWillingToAttackTarget stand-in): R3 does not touch that callee; no hold.
+G2	143	HOLDS	0x0050EF30	close	HOLDS line 143 (NF533 C2h: ten landed pick-any emitters, four NEQ): answered by unit 0050ef30 (the four emitters' copies read EQ at 0x0050EF30, the owner emits its self pick-any; link added 0)
+S4	-	T3_PORT_QUEUE	-	none	no T3_PORT_QUEUE, HOLDS or HEADER_QUEUE line names any S4 row

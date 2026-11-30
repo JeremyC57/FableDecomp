@@ -1,0 +1,53 @@
+addr       parity           behav  name
+004fa7f0   WARN STANDIN_LEAF ?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z (catalog COldFileFormatMapHeader8::ConvertFrom; names another function)
+004fa7f0   RELOCATION_MATCH PASS   ConvertFrom
+006bb1e0   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+006bb1e0   WARN STANDIN_LEAF ?IsDaySounds@CGameTimeManager@@QBE_NXZ (catalog CGameTimeManager::IsDay; names another function)
+006bb1e0   RELOCATION_MATCH PASS   IsDay
+006bb790   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+006bb790   RELOCATION_MATCH PASS   IsNightSounds
+0071a810   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0071a810   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0071a810   WARN SHARED_HEADER_AVAILABLE CTCMapwho (engine/CTCMapwho.h)
+0071a810   WARN STANDIN_LEAF ??_GCTCMapwho@@UAEPAXI@Z (catalog CTCMapwho::~CTCMapwho; names another function)
+0071a810   RELOCATION_MATCH PASS   ~CTCMapwho
+007f6170   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007f6170   WARN SHARED_HEADER_AVAILABLE CTCTargetingAI (engine/CTCTargetingAI.h)
+007f6170   WARN STANDIN_LEAF ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z (catalog CTCTargetingAI::IsThingAttackable; names another function)
+007f6170   RELOCATION_MATCH PASS   IsThingAttackable
+007f61b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007f61b0   WARN SHARED_HEADER_AVAILABLE CTCTargetingAI (engine/CTCTargetingAI.h)
+007f61b0   WARN RELOC_NAME: ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z -> 007f6170 labelled 'CTCTargetingAI::IsThingAttackable'
+007f61b0   RELOCATION_MATCH PASS   AddThingToNotAttack
+0093c4e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0093c4e0   WARN SHARED_HEADER_AVAILABLE CTCTargetingAI (engine/CTCTargetingAI.h)
+0093c4e0   WARN RELOC_NAME: ?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z -> 007f6170 labelled 'CTCTargetingAI::IsThingAttackable'
+0093c4e0   RELOCATION_MATCH PASS   IsStillRunnable
+00a03bf0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a03bf0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a03bf0   WARN STANDIN_LEAF ?SetAsKeyboardKeyPressed@CInputEvent@@QAEXW4EInputKey@@N@Z (catalog CInputEvent::SetAsKeyboardKeyHeld; names another function)
+00a03bf0   MATCH            PASS   SetAsKeyboardKeyHeld
+00a03c20   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a03c20   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a03c20   WARN STANDIN_LEAF ?SetAsKeyboardKeyHeld@CInputEvent@@QAEXW4EInputKey@@NN@Z (catalog CInputEvent::SetAsKeyboardKeyPressed; names another function)
+00a03c20   MATCH            PASS   SetAsKeyboardKeyPressed
+00a04000   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a04000   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a04000   WARN STANDIN_LEAF ?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z (catalog CInputEvent::SetAsMouseWheel; names another function)
+00a04000   MATCH            PASS   SetAsMouseWheel
+00a040d0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a040d0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00a040d0   MATCH            PASS   SetAsJoystickButtonHeld
+
+WINS: 11
+  004fa7f0 RELOCATION_MATCH COldFileFormatMapHeader8::?ConvertFromOld@COldFileFormatMapHeader8@@QAEXPBVCOldFileFormatMapHeader7@@@Z
+  006bb1e0 RELOCATION_MATCH CGameTimeManager::?IsDaySounds@CGameTimeManager@@QBE_NXZ
+  006bb790 RELOCATION_MATCH CGameTimeManager::?IsNightSounds@CGameTimeManager@@QBE_NXZ
+  0071a810 RELOCATION_MATCH CTCMapwho::??_GCTCMapwho
+  007f6170 RELOCATION_MATCH CTCTargetingAI::?IsThingValidTarget@CTCTargetingAI@@QBE_NABVCThing@@@Z
+  007f61b0 RELOCATION_MATCH CTCTargetingAI::AddThingToNotAttack
+  0093c4e0 RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z
+  00a03bf0 MATCH CInputEvent::?SetAsKeyboardKeyPressed@CInputEvent@@QAEXW4EInputKey@@N@Z
+  00a03c20 MATCH CInputEvent::?SetAsKeyboardKeyHeld@CInputEvent@@QAEXW4EInputKey@@NN@Z
+  00a04000 MATCH CInputEvent::?SetAsMouseWheelMovement@CInputEvent@@QAEXMN@Z
+  00a040d0 MATCH CInputEvent::?SetAsJoystickButtonHeld@CInputEvent@@QAEXJMABVC2DVector@@N@Z

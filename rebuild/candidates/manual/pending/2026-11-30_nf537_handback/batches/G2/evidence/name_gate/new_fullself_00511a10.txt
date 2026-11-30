@@ -1,0 +1,11 @@
+00511a10 CFilter_Bind2<CThingFilter_IsInQuestOrNullQuest,CThingFilter_OverlappingArea>::operator() RELOCATION_MATCH
+FAIL 00511a10 self   agree_unverified ??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_OverlappingArea@@@@QBE_NABVCThing@@@Z
+OK   006a7c60 +12    agree_pdb        ??RCThingFilter_IsInQuestOrNullQuest@@QBE_NABVCThing@@@Z
+OK   006af640 +35    agree_pdb        ?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z
+OK   00bfea70 +90    agree_pdb        __ftol2
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_OverlappingArea: #include "engine/CThingFilter_OverlappingArea.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsInQuestOrNullQuest: #include "engine/CThingFilter_IsInQuestOrNullQuest.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFilter_Bind2: #include "engine/CFilter_Bind2.h"
+NAME_GATE FAIL (6)

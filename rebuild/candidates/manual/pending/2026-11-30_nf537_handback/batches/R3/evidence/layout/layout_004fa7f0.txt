@@ -1,0 +1,36 @@
+== HEAD COldFileFormatMapHeader8
+         0 | class COldFileFormatMapHeader8
+         0 |   struct CReplaceSerialise<class COldFileFormatMapHeader8, class COldFileFormatMapHeader7> (base)
+         0 |     unsigned long ByteLength
+         4 |     unsigned char SerialiseVersionNumber
+         5 |   unsigned long long ThingUIDCount
+        13 |   unsigned long WorldSizeX
+        17 |   unsigned long WorldSizeY
+        21 |   _Bool UsingExtraMapCells
+        22 |   struct CFileLargeThemePalette LargeThemePalette
+        22 |     CFileLargeThemePaletteEntry[256] FileThemePaletteEntry
+     33814 |   unsigned long VersionNumber
+     33818 |   unsigned long NoSoundThemeEntries
+     33822 |   struct CFileLargeThemePalette AtmosThemePalette
+     33822 |     CFileLargeThemePaletteEntry[256] FileThemePaletteEntry
+           | [sizeof=67614, align=1,
+           |  nvsize=67614, nvalign=1]
+
+== NEW
+         0 | class COldFileFormatMapHeader8
+         0 |   struct CReplaceSerialise<class COldFileFormatMapHeader8, class COldFileFormatMapHeader7> (base)
+         0 |     unsigned long ByteLength
+         4 |     unsigned char SerialiseVersionNumber
+         5 |   unsigned long long ThingUIDCount
+        13 |   unsigned long WorldSizeX
+        17 |   unsigned long WorldSizeY
+        21 |   _Bool UsingExtraMapCells
+        22 |   struct CFileLargeThemePalette LargeThemePalette
+        22 |     CFileLargeThemePaletteEntry[256] FileThemePaletteEntry
+     33814 |   unsigned long VersionNumber
+     33818 |   unsigned long NoSoundThemeEntries
+     33822 |   struct CFileLargeThemePalette AtmosThemePalette
+     33822 |     CFileLargeThemePaletteEntry[256] FileThemePaletteEntry
+           | [sizeof=67614, align=1,
+           |  nvsize=67614, nvalign=1]
+

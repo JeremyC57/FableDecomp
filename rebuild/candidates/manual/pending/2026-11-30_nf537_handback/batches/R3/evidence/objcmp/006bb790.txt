@@ -1,0 +1,4 @@
+graded False ?IsNotDay_006bb790@CGameTimeManager@@QAE_NXZ -> ?IsNightSounds@CGameTimeManager@@QBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 56 56
+DEF ?IsNightSounds@CGameTimeManager@@QBE_NXZ - -> strong/code
+DEF ?IsNotDay_006bb790@CGameTimeManager@@QAE_NXZ strong/code -> -

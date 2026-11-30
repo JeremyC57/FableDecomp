@@ -1,0 +1,21 @@
+# leaf ??$GetAllThings@VCThingPhysical@@U?$CResultList@PBVCThingPhysical@@@@V?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@@CThingSearchToolsMethods@@QAEXABV?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@AAU?$CResultList@PBVCThingPhysical@@@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NEQ       NEQ                0048bc40 b,o      pickany     33 leaf=n reach=n ?IsIncludedInThingScans@CThing@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??Diterator@CThingList@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??Eiterator@CThingList@@QAEAAU01@XZ
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ??9iterator@CThingList@@QBE_NABU01@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?begin@CThingList@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@CThingList@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??0C2DBoxI@@QAE@ABV0@@Z
+EQ        EQ                 004fa9a0 c,o      pickany     58 leaf=n reach=n ?GFFloatToLongCeil@@YIJM@Z
+EQ        EQ                 0050ef30 b,o      pickany    242 leaf=n reach=n ??RCThingFilter_OverlappingArea@@QBE_NABVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ??RCThingFilter_HasNavigationInformation@@QBE_NABVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ?_M_create_node@?$CResultList@PBVCThingPhysical@@@@QAEPAUSNode@1@ABQBVCThingPhysical@@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0iterator@?$CResultList@PBVCThingPhysical@@@@QAE@PAUSNode@1@@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??$IsThingOfType@VCThingPhysical@@@@YA_NPBVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany    299 leaf=n reach=n ??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_OverlappingArea@@VCThingFilter_HasNavigationInformation@@VCThingFilter_IsInQuestOrNullQuest@@@@QBE_NABVCThingPhysical@@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@?$CResultList@PBVCThingPhysical@@@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ?insert@?$CResultList@PBVCThingPhysical@@@@QAE?AUiterator@1@U21@ABQBVCThingPhysical@@@Z
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ?push_back@?$CResultList@PBVCThingPhysical@@@@QAEXABQBVCThingPhysical@@@Z

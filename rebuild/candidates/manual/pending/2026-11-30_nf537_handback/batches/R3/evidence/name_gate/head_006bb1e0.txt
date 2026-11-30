@@ -1,0 +1,6 @@
+006bb1e0 CGameTimeManager::IsDay RELOCATION_MATCH
+FAIL 006bb1e0 self   split_fixable    ?IsDay@CGameTimeManager@@QAE_NXZ   [landed: ?IsDaySounds@CGameTimeManager@@QBE_NXZ]
+FAIL 0124f6f4 +15    standin          ?g_dayEnd_0124f6f4@@3MB
+FAIL 0125d640 +5     split_unknown    ?g_dayStart_0125d640@@3MB   [landed: _kLevelScale]
+FAIL SHARED_HEADER_AVAILABLE (row) CGameTimeManager: #include "engine/CGameTimeManager.h"
+NAME_GATE FAIL (4)

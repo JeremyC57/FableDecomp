@@ -1,0 +1,10 @@
+# leaf ?Initialise@CPreallocTexturePool@@QAEXKKK@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?Release@CResource@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CTexture@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0?$CCountedPointer@VCTexture@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0?$CCountedPointer@VCVolumeTexture@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$scoped_ptr@UIDirect3DVolumeTexture9@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CArray@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAEAAV?$CIVCountedPointer@VCManagedTextureData@@@@K@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$CIVCountedPointer@VCManagedTextureData@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     49 leaf=n reach=n ??4?$CIVCountedPointer@VCManagedTextureData@@@@QAEAAV0@PAVCManagedTextureData@@@Z
+EQ        EQ                 00a69980 c,o      pickany     67 leaf=n reach=n ??0CManagedTextureData@@QAE@XZ

@@ -1039,7 +1039,6 @@ T3	standin_alias	CFishingRodDef	1	1		004e15a0
 T3	standin_alias	CFontDataBank	1	1	engine/CFontDataBank.h	00a635e0
 T3	standin_alias	CFrontendGameComponent	1	1	engine/CFrontendGameComponent.h	00494380
 T3	standin_alias	CGameScriptThingManager	1	1		00704790
-T3	standin_alias	CGameTimeManager	1	1	engine/CGameTimeManager.h	006bb790
 T3	standin_alias	CHeroAbilityStatPackage	1	2	engine/CHeroAbilityStatPackage.h	0045324f
 T3	standin_alias	CHeroAbilityStatWeight	1	2	engine/CHeroAbilityStatWeight.h	0045326d
 T3	standin_alias	CHeroSpecialMovementDef	1	1	engine/CHeroSpecialMovementDef.h	004e1367
@@ -1360,10 +1359,8 @@ T3	signature	CFileInstaller	1	2	engine/CFileInstaller.h	009c3a60
 T3	signature	CGPUScratchBufferTextureManager	1	1	engine/CGPUScratchBufferTextureManager.h	00f37390
 T3	signature	CGameEventPackage	1	1	engine/CGameEventPackage.h	009f1650
 T3	signature	CGamePlayerInterface	1	1	engine/CGamePlayerInterface.h	00445c30
-T3	signature	CGlyph	1	1		00ab96b0
 T3	signature	CIPhysicsFacesSegmentBase	1	1	engine/CIPhysicsFacesSegmentBase.h	00a86ea0
 T3	signature	CIndexBuffer	1	1	engine/CIndexBuffer.h	00ac2010
-T3	signature	CInputEvent	1	1	engine/CInputEvent.h	00a03c50
 T3	signature	CInputEventPackage	1	1	engine/CInputEventPackage.h	009f52a0
 T3	signature	CInputManager	1	3	engine/CInputManager.h	009f4c60
 T3	signature	CInputProcessManager	1	1	engine/CInputProcessManager.h	00a0d4f0
@@ -1391,7 +1388,6 @@ T3	signature	CParticleSimulation	1	1	engine/CParticleSimulation.h	00adf760
 T3	signature	CParticleSystem	1	1	engine/CParticleSystem.h	00af4530
 T3	signature	CPhysicsMeshObject	1	2	engine/CPhysicsMeshObject.h	00a12cc0
 T3	signature	CPlayer	1	1	engine/CPlayer.h	00488b20
-T3	signature	CPreallocTexturePool	1	1	engine/CPreallocTexturePool.h	00a6a540
 T3	signature	CQ_HangingTreeEvilScript	1	1	engine/CQ_HangingTreeEvilScript.h	00d68f00
 T3	signature	CQ_HeroSoulsArenaScript	1	1	engine/CQ_HeroSoulsArenaScript.h	00d80ba0
 T3	signature	CQ_HeroSoulsBriarScript	1	1	engine/CQ_HeroSoulsBriarScript.h	00d80c30
@@ -1446,17 +1442,14 @@ T3	signature	CTCSpecialAbilities	1	1	engine/CTCSpecialAbilities.h	0072ac90
 T3	signature	CTCTavernGameCoinBase	1	1	engine/CTCTavernGameCoinBase.h	008efa00
 T3	signature	CTCTextureDecal	1	1		0070a3e0
 T3	signature	CTCVolumeContainmentTracker	1	1	engine/CTCVolumeContainmentTracker.h	00785c80
-T3	signature	CTCWeapon	1	1	engine/CTCWeapon.h	005da4d0
 T3	signature	CTCWife	1	1	engine/CTCWife.h	006cf900
 T3	signature	CTestQuestNameCompare	1	1		006238a0
 T3	signature	CTextureManager	1	1	engine/CTextureManager.h	00a6aaa0
 T3	signature	CThing	1	1	engine/CThing.h	004c74b0
 T3	signature	CThingFilter_IsEligibleWitness	1	1	engine/CThingFilter_IsEligibleWitness.h	006c8de0
 T3	signature	CThingFilter_IsNotList	1	2	engine/CThingFilter_IsNotList.h	006a7eb0
-T3	signature	CThingFilter_IsPerceptible	1	1		006a8450
 T3	signature	CThingFilter_NoiseCameFromThing	1	1		006a81f0
 T3	signature	CThingFilter_NoiseCanBeHeardFromPosition	1	1		006a8240
-T3	signature	CThingFilter_OverlappingArea	1	1	engine/CThingFilter_OverlappingArea.h	0050ef30
 T3	signature	CThingSwitch	1	1	engine/CThingSwitch.h	0083bd80
 T3	signature	CThingTrackNode	1	1	engine/CThingTrackNode.h	00836da0
 T3	signature	CThreadedFileManager	1	1	engine/CThreadedFileManager.h	0098ebc0
@@ -1464,7 +1457,6 @@ T3	signature	CTrack	1	1		00761f40
 T3	signature	CV_AssassinAttacksScript	1	1	engine/CV_AssassinAttacksScript.h	00e38290
 T3	signature	CV_BookCollectingScript	1	1	engine/CV_BookCollectingScript.h	00e54310
 T3	signature	CV_ChickenKickingScript	1	1		00e62830
-T3	signature	CVersion	1	1		009ea080
 T3	signature	CVideoSys	1	2	engine/CVideoSys.h	00a3b0f0
 T3	signature	CVillageTaskPatrol	1	1	engine/CVillageTaskPatrol.h	0065ee66
 T3	signature	CVirtualKeyboard	1	1	engine/CVirtualKeyboard.h	00851700
@@ -1500,7 +1492,6 @@ T3	other	CShaderRenderManager	9	9	engine/CShaderRenderManager.h	00988110 0098819
 T3	other	CTCInventoryBase	9	24		005bc4c0 005bc6ed 005bcae3 005bcf4c 005bcf51 005bd597 005bdb4d 005bdd39 005be119
 T3	other	Transfer	9	9		00411010 004110b0 00485b44 005806c4 00e257c0 00e75840 00e759f0 00eb65a0 00eb6750
 T3	other	iter_swap	9	9		00448450 004da6fc 006b8e70 008250e0 00827fd0 009e6480 00a7fe70 00ae9970 00bed690
-T3	other	CInputEvent	8	11	engine/CInputEvent.h	00a03b60 00a03b90 00a03ba0 00a03bb0 00a03bf0 00a03c20 00a04000 00a040d0
 T3	other	CPersistTraits	8	14	engine/CPersistTraits.h	0040fe60 00452335 004aa270 004b85d0 004cbd50 004ea2bb 005d8185 00755f40
 T3	other	GetDef	8	18		0043ff30 005c0c99 006a3060 0078b230 007a35d0 007c3a60 007cd760 0083cfa0
 T3	other	CHitLocation	7	8		00815230 00815240 00815270 00815280 00815290 008152a0 008152b0
@@ -1527,6 +1518,7 @@ T3	other	CCombatRing	4	5		006e8790 006e87d0 006e8b60 006ebee0
 T3	other	CDefinitionManager	4	5	engine/CDefinitionManager.h	009acca0 009ad2e0 009ad9e0 009ada10
 T3	other	CEdgeStipVertexArray	4	4	engine/CEdgeStipVertexArray.h	00bfbe40 00bfbf40 00bfc040 00bfc140
 T3	other	CGameCameraManager	4	8	engine/CGameCameraManager.h	00697710 00697e20 00698b20 00699560
+T3	other	CInputEvent	4	7	engine/CInputEvent.h	00a03b60 00a03b90 00a03ba0 00a03bb0
 T3	other	CIntelligentPointer	4	6	engine/CIntelligentPointer.h	0050f3d0 00655180 00668b80 007b82c0
 T3	other	CManager	4	6	engine/CManager.h	0041ce6a 0066e73d 006f9720 006f9790
 T3	other	CParticleEmitterDatabase	4	6	engine/CParticleEmitterDatabase.h	00ae85b0 00ae8980 00ae89e0 00ae8bf0
@@ -1770,7 +1762,6 @@ T3	other	CGameDefinitionManager	1	1	engine/CGameDefinitionManager.h	0044c71f
 T3	other	CGameEvent	1	1	engine/CGameEvent.h	009f1870
 T3	other	CGameScriptInterface	1	2	engine/CGameScriptInterface.h	006e7270
 T3	other	CGameScriptThing	1	2	engine/CGameScriptThing.h	008cffe0
-T3	other	CGameTimeManager	1	1	engine/CGameTimeManager.h	006bb1e0
 T3	other	CGraphicHeader	1	1		009fd1e0
 T3	other	CHeroAbilityStatPackage	1	2	engine/CHeroAbilityStatPackage.h	00451763
 T3	other	CHeroMarriageInfo	1	1	engine/CHeroMarriageInfo.h	0057a3a2
@@ -1832,7 +1823,6 @@ T3	other	CObjectAugmentationsDef	1	1	engine/CObjectAugmentationsDef.h	004ec526
 T3	other	CObjectTypeCollection	1	1		00bde680
 T3	other	CObservable	1	1		0042bec0
 T3	other	COccupiableDef	1	1	engine/COccupiableDef.h	004d88fc
-T3	other	COldFileFormatMapHeader8	1	1		004fa7f0
 T3	other	COpenCloseHelper	1	1		00a55c00
 T3	other	COpinionDeedReactionDef	1	1	engine/COpinionDeedReactionDef.h	0047955b
 T3	other	COpinionSet	1	2		00477428
@@ -1952,7 +1942,6 @@ T3	other	CTCSimpleAppearanceMorph	1	1		004d2a14
 T3	other	CTCSoundAtmosphereVillage	1	1		004df1cc
 T3	other	CTCSpotLight	1	1	engine/CTCSpotLight.h	00731be0
 T3	other	CTCSummonSpell	1	2	engine/CTCSummonSpell.h	0079a610
-T3	other	CTCTargetingAI	1	2	engine/CTCTargetingAI.h	007f6170
 T3	other	CTCTargetingPlayer	1	1	engine/CTCTargetingPlayer.h	008023a0
 T3	other	CTCTavernBar	1	3		007ba4f0
 T3	other	CTCTavernGameCardSorting	1	1		004d5a11

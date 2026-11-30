@@ -1,0 +1,4 @@
+009ea080 CVersion::CVersion MATCH
+FAIL 009ea080 self   split_fixable    ??0CVersion@@QAE@EEJJ@Z   [landed: ??0CVersion@@QAE@EEKK@Z]
+FAIL LOCAL_CLASS CVersion: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)
