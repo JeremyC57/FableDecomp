@@ -1486,3 +1486,17 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **NF533-3:** C2's layout DIFFs land: 0x00A66B60's view grows to CMouse's asserted 0x3414 bytes (NF531-2, no `sizeof` use); the rest
     are names and types only (NF530-5).
   - **land_check `stage_pk` (NF532-4 made mechanical):** a gained copy that reads NEQ at a table address is a finding, not a note.
+- **NF534 (2026-11-30; coordinator via the advisor):**
+  - **NF534-1:** 0x0056E2D0 drops its `#pragma optimize("s",on)`. This is RHP5-9 / R491-6 (port the NEQ emitters first), so no new
+    ruling.
+    - With the pragma, its file emitted a third 28-byte NEQ copy of `??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z`. Without it, the
+      leaf is still byte-equal (28 bytes) and the file emits the 49-byte copy that reads EQ at 0x0056E2F0: retail compiled 0x0056E2F0 in
+      the destructor's own TU.
+    - Leaving the 28-byte copy as R525-1 debt was not available (NF532-3).
+    - No reason for the pragma was recorded (GOTCHAS, batch READMEs).
+    - The census of the 14 other landed rows that model CCameraPointModeBase (pk `--addrs`) found no other emitter of the MAE
+      `??_G` / `??_E`.
+  - **The camera case, root cause:** a size-optimisation pragma on the destructor row made its copy call the destructor instead of
+    inlining it.
+  - **The NF532-4 fix:** 0x007650D0's harness only destroys (a qualified `p->X::~X()` in an anonymous namespace), so no ctor copy is
+    emitted. The two NF529 rows use the same helper, which also removes HEAD's two strong `MakeOne` duplicates.

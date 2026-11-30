@@ -963,3 +963,7 @@ NF534 took the second slot: those units first, then P6 retypes below `CF` (about
 screened, 363 passed the screen, 22 gated). NF535 runs one more naming round on an explicit list (16 filter retypes, RHP5-9 EQ units,
 F533-5's binders, a different-name probe); under 15 rows, that half goes to header rounds. land_check's pk stage now fails a gained copy
 that reads NEQ at a table address (NF532-4).
+
+**NF534 landed** (2026-11-30, NF534-1): 8 rows; agree_pdb 32,178 -> 32,184. Both units NF532 held came back fixed. The camera case's root
+cause was a size-optimisation pragma on the destructor row 0x0056E2D0: without it, the file emits the 49-byte `??_G` retail has at
+0x0056E2F0. The CTrack unit's harness now only destroys, so it emits no ctor copy. NF536 took the slot below `CF` on an explicit list.
