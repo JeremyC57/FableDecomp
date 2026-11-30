@@ -1,0 +1,20 @@
+== i2head on rb_ctl
+REPRODUCED_SLOT 0064e83f ?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ 00643de5
+{'reproduced': 4, 'reproduced_leaf': 3, 'reproduced_slot': 1, 'table_lines': 4}
+== i2new on rb_ctl
+NOT_REPRODUCED 0064e83f ?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ 00643de5
+{'reproduced': 3, 'reproduced_leaf': 3, 'not_reproduced': 1, 'table_lines': 4}
+== i2new on rb_i2_prop
+REPRODUCED_SLOT 0064e83f ?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ 00644660
+REPRODUCED_SLOT 0064e83f ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ 00643de5
+{'reproduced': 5, 'reproduced_leaf': 3, 'reproduced_slot': 2, 'table_lines': 5}
+== i2new on rb_i2_plant
+NOT_REPRODUCED 0064e83f ?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ 00643de5
+REPRODUCED_SLOT 0064e83f ?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ 00644660
+REPRODUCED_SLOT 0064e83f ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ 00643de5
+NOT_REPRODUCED 0064e83f ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ 00644660
+{'reproduced': 5, 'reproduced_leaf': 3, 'not_reproduced': 2, 'reproduced_slot': 2, 'table_lines': 7}
+== i2head on rb_i2_prop
+NOT_REPRODUCED 0064e83f ?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ 00644660
+NOT_REPRODUCED 0064e83f ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ 00643de5
+{'reproduced': 3, 'reproduced_leaf': 3, 'not_reproduced': 2, 'table_lines': 5}

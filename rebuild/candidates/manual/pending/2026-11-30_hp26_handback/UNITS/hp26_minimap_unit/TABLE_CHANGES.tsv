@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?Clear@MiniMapPrimitiveStorage@@QAEXXZ -> ?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ	0082a1d0	00643de5	HP26: 0x00643DE5 on the typed class calls CMiniMapDisplay::ClearPrimitiveHandles at the same reloc target (Ego_r + FableWin; the target's landed self); was the stand-in
+delete	?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	0064e83f	HP26: re-derived GONE (the ctor's vftable slot 0 now binds ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ); the PDB pair goes in HAND_TABLE_CHANGES.tsv (R495-2, NF517 K1 form)

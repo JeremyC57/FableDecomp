@@ -1,0 +1,34 @@
+--- a/rebuild/include/engine/NPlayerGui_CDrawDamage.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawDamage.h
+@@ -23,6 +23,9 @@
+         float Change;                                                    // +0x04
+         bool Hero;                                                       // +0x08
+     };
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWDAMAGE_HP26_DECLS
++    CDrawDamage(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators);   // 0x0064D3DA
++#endif
+     void Update();                                                       // 0x00644CE2
+     void AddDamageChange(float change, bool hero);                       // 0x006472B2
+     void Draw(const CEnginePrimitivePrepareInfo& info);                  // 0x0064ED4F
+@@ -30,5 +33,8 @@
+     std::list<SDamageValue> DamageValues;                                // +0x28
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawDamage) == 0x2c);
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWDAMAGE_HP26_DECLS
++namespace std { template<> _List_base<NPlayerGui::CDrawDamage::SDamageValue, allocator<NPlayerGui::CDrawDamage::SDamageValue> >::~_List_base(); }   // 0x0043FCF0
++#endif
++FABLE_STATIC_ASSERT_AT(33, sizeof(NPlayerGui::CDrawDamage) == 0x2c);
+ #endif
+--- a/rebuild/include/engine/NPlayerGui_CDrawHighlightingTargetingCursor.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawHighlightingTargetingCursor.h
+@@ -49,6 +49,9 @@
+ #else
+ class CDrawHighlightingTargetingCursor : public CDrawBase {
+ public:
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWHIGHLIGHTINGTARGETINGCURSOR_HP26_DECLS
++    CDrawHighlightingTargetingCursor(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators);   // 0x006542A4
++#endif
+     void Draw(const CEnginePrimitivePrepareInfo& info);                  // 0x0064BFBA ?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWHIGHLIGHTINGTARGETINGCURSOR_CLEAR
+     // Retail opt-in (wfA2, row 0x00439070 CPlayerGui::DrawPreparePrimitivesForEngine): Ego_r.pdb / FableWin.pdb

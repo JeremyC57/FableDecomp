@@ -1,0 +1,6 @@
+graded True ?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 23 23
+DEF ?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ - -> pickany/code
+DEF ?begin@CRetailHandleVector@NPlayerGui@@QAEPAVCEnginePrimitiveHandle@@XZ pickany/code -> -
+DEF ?end@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ - -> pickany/code
+DEF ?end@CRetailHandleVector@NPlayerGui@@QAEPAVCEnginePrimitiveHandle@@XZ pickany/code -> -

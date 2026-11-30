@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	0064e83f	HP26 slot witness: ??_7CDrawMiniMap@NPlayerGui@@6B@ slot 0 emitted by landed row 0064e83f (other_spelling; target split_unknown)
+add	?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ	00644660	0064e83f	HP26 slot witness: ??_7CDrawMiniMap@NPlayerGui@@6B@ slot 1 emitted by landed row 0064e83f (self; target agree_pdb)

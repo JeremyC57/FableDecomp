@@ -1,0 +1,6 @@
+== 0064da8a llvm-objdump -r .rdata blocks: 1
+  equal (2 slots)
+== 008c74f0 llvm-objdump -r .rdata blocks: 1
+  equal (81 slots)
+== 0064e83f llvm-objdump -r .rdata blocks: 1
+  equal (1 slots)

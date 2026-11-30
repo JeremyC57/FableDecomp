@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ	0082a1d0	00643de5	NF501 witness: leaf relocation of landed row 00643de5 (func, self; target split_fixable)

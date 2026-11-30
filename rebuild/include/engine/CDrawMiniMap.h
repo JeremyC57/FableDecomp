@@ -146,6 +146,14 @@ public:
     // (out of line at 0x0064E83F). Declaration only.
     CDrawMiniMap(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators);   // 0x0064E83F
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP26_VIRTUALS
+    // HP26 opt-in (2026-11-30, RHP25 / R495-2; for the ctor 0x0064E83F's ??_7CDrawMiniMap@NPlayerGui@@6B@, retail 0x0125A634): the two
+    // CDrawBase virtuals the class overrides, Ego_r.pdb / FableWin.pdb ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ (retail
+    // vftable slot 0 = 0x00643DE5) and ?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ (slot 1 = 0x00644660; rtti-vtables-full.tsv). The
+    // slot order is CDrawBase's: define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS for retail's. Declarations only; no layout change.
+    virtual void ClearPrimitivesIfNecessary();                                         // 0x00643DE5 (slot 0)
+    virtual void ClearPrimitives();                                                    // 0x00644660 (slot 1)
+#endif
     void Update(const CEnginePrimitivePrepareInfo& interpolation);                     // 0x0064401C
     void Draw(const CEnginePrimitivePrepareInfo& interpolation, bool drawing_hud);     // 0x00648820
 protected:

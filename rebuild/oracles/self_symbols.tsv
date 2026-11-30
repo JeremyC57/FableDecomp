@@ -6837,7 +6837,7 @@ address	symbol	status	leaf_given
 00643b3b	?IsAwareOfThing@CTCPerceiveThing_Methods@@QAEJXZ	RELOCATION_MATCH	IsAwareOfThing
 00643b9f	?GFGetGraphicFrame@?A0xd789928e@@YIKMKKK@Z	RELOCATION_MATCH	?GFGetGraphicFrame@?A
 00643bef	?operator_And@@YIPAUCPredicate_And@@PAU1@PAUCIsThingAlive@@@Z	RELOCATION_MATCH	CIsThingAlive>
-00643de5	?ClearPrimitivesIfNecessary@CDrawMiniMap_Methods@@QAEXXZ	RELOCATION_MATCH	ClearPrimitivesIfNecessary
+00643de5	?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ
 00643e2e	?SetAsActive@CDrawMiniMap@@QAEX_N@Z	MATCH	SetAsActive
 00643e52	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ	RELOCATION_MATCH	?GetRingAlpha@CDrawMiniMap@NPlayerGui@@QBEEXZ
 00643e9a	?GetTarget_00643e9a@CClass_00643e9a@@UAEPAVCBaseObject@@XZ	RELOCATION_MATCH	UpdateMarkers
@@ -6856,7 +6856,7 @@ address	symbol	status	leaf_given
 00644424	?Draw@DrawSpiritScoresNative@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	Draw
 00644526	?OnEventUnsheatheWeapon@CDrawTargetInfo@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	OnEventUnsheatheWeapon
 00644627	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	ClearPrimitivesIfNecessary
-00644660	?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	ClearPrimitives
+00644660	?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ
 0064483d	?Draw@CDrawRenown@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	Draw
 006448a4	?Draw@DrawMoralityNative@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	Draw
 0064499c	?Draw@CDrawPerceivers@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	Draw
@@ -6930,7 +6930,7 @@ address	symbol	status	leaf_given
 0064e0da	?AddMessage@CDrawGuildSeal@NPlayerGui@@QAEXABVCCharString@@J_N@Z	RELOCATION_MATCH	AddMessage
 0064e1e4	??0CDrawHealth@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawHealth@
 0064e24f	??0CDrawStamina@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawStamina@
-0064e83f	??0CDrawMiniMap@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawMiniMap@
+0064e83f	??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 0064e8dc	??0CDrawScreenFade@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawScreenFade@
 0064e978	?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 0064ed06	??0CDrawPerceivers@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawPerceivers@

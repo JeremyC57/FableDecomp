@@ -1,0 +1,4 @@
+?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	00442760	0064da8a
+?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	00646567	0064da8a
+?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	006923a0	008c74f0
+??_GCEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	004439c0

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00643de5   RELOCATION_MATCH PASS   ClearPrimitivesIfNecessary
+00644660   RELOCATION_MATCH PASS   ClearPrimitives
+0064e83f   RELOCATION_MATCH PASS   CDrawMiniMap
+
+WINS: 3
+  00643de5 RELOCATION_MATCH CDrawMiniMap::?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ
+  00644660 RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ
+  0064e83f RELOCATION_MATCH NPlayerGui::CDrawMiniMap::??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

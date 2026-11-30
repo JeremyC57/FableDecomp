@@ -752,5 +752,6 @@ date	account	item	kind	status	note
 2026-11-30	A	NF518 AbilityButtons/GuildSeal DeleteData + Reset rows, std list self respells 0x00440770 / 0x00655B4E, 0x0043E420 Option S thin row of 0x00438230	naming	done	agent NF518
 2026-11-30	A	HP25 CDrawQuestInfo pair, 0x0043B570 unit (RHP19-3), ??_7 slot-derive pilot (count only)	headers	done	agent HP25, the only agent editing rebuild/include
 2026-11-30	A	NF519 Melee/MiniMap DeleteData + Reset rows, MiniMap ctor 0x0064E83F on _TYPED_PASS26, then F518-1 0x006541D1	naming	done	agent NF519; item 2 (MiniMap ctor) moved to HP26
-2026-11-30	A	HP26 witness501 vftable-slot reader (tool), MiniMap typed-class overrides + ctor 0x0064E83F, Damage / HTC drawers	headers	claimed	agent HP26, the only agent editing rebuild/include
+2026-11-30	A	HP26 witness501 vftable-slot reader (tool), MiniMap typed-class overrides + ctor 0x0064E83F, Damage / HTC drawers	headers	done	agent HP26, the only agent editing rebuild/include; item 3 (Damage / HTC) probed, port to HP27
 2026-11-30	A	NF520 QuestInfo DeleteData / Reset 0x00445370 / 0x00445470 and ctor 0x0064F659; first batch of same_scope PDB-name vftable-slot respells	naming	claimed	agent NF520
+2026-11-30	A	HP27 Damage / HTC drawers in 0x0043B570 (+0x0043FCF0), the four stat-bar DeleteData copies, fresh bulk vftable-slot derive (output only)	headers	claimed	agent HP27, the only agent editing rebuild/include

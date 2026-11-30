@@ -832,3 +832,12 @@ three add-only opt-ins; agree_pdb 31,982 -> 31,982 net.
 - **B1:** 0x006541D1 CDraw2DText::Draw is on its header. 0x00440770 goes to 3 spellings, leaving only the held `list_T_` binders.
 - **Item 2** (the MiniMap ctor) moved to HP26. NF519's F519-1 found that 0x00643DE5's own self is a stand-in, so HP26 now ports
   0x00643DE5 / 0x00644660 with the ctor.
+
+**HP26 landed** (2026-11-30; `batches/2026-11-30_landing_hp26_minimap_unit/`, rulings RHP26-1..4): 3 rows plus three add-only
+opt-ins; agree_pdb 31,985 -> 31,988.
+- **MiniMap unit:** the ctor 0x0064E83F and both vftable overrides (0x00643DE5 respelled from its `_Methods` stand-in). The v00 hand line
+  goes, and T3 nf378 / nf303 close.
+- **The witness501 slot reader is adopted** (`witness501s.py`), after the coordinator's own old / new / plant control. Its first landing
+  run found two older unrecorded 0x0043B570 slots that expose made-up `??_G` selves (0x0043CB60, 0x00444F20). Both are now
+  split_fixable and queued for the naming lane.
+- **Launched:** HP27 (the Damage / HTC port, the stat bars, a fresh bulk slot derive) beside NF520.

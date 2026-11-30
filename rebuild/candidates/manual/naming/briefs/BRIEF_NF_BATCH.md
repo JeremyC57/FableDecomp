@@ -1196,3 +1196,21 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     - Group (a) and the 450 base-name pairs (the -1,230) go in only from a full witness pass with the slot reader, with the before /
       after in HANDOFF first and `apply_table --dry` on a table copy.
     - The 235 unclassified (b) pairs need classifying.
+- **HP26 (2026-11-30; coordinator via the advisor):**
+  - **The slot reader is adopted.** It is HP26's witness501 patch, installed beside the old tool as `witness501s.py`; the coordinator's
+    re-witness driver now calls it. The coordinator's own control:
+    - identical leaf pairs;
+    - the known R495-2 slot lines NOT_REPRODUCED with the old tool and REPRODUCED_SLOT with the new;
+    - a planted wrong slot line NOT_REPRODUCED.
+  - **RHP26-1:** slot pairs land through two channels only.
+    - At a landing: a missing slot pair of a listed row is an R495-2 repair, classified with its expected moves stated before applying.
+    - In bulk: only pairs whose symbol equals the target's self after the `??_E` fold, from fresh HEAD compiles and a rec dump taken at
+      apply time, in their own batch dir, with multi-target 21 -> 21 and 0 tracker moves.
+    - Everything else waits (RHP25-5).
+  - **RHP26-2:** a slot whose target is the emitting row itself is skipped only when the slot symbol equals the row's own Leaf;
+    otherwise the pair is emitted.
+  - **RHP26-3:** a declaration-only explicit specialization of a std destructor in a shared header is allowed as an add-only opt-in
+    under RHP23-2's conditions. Try the plain STLport instantiation first, and apply NF518's guard (the FableWin spelling, and a census
+    of the retail call sites).
+  - **RHP26-4:** equiv_check's HEAD tree is a per-entry mirror, never a symlink to the repo include tree, so `__FILE__` expands the
+    same on both sides. A comparator patch is acceptable only if a planted change in a `__FILE__`-bearing includer still flags.

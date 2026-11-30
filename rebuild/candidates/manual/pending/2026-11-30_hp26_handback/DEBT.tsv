@@ -1,0 +1,2 @@
+address	class	kind	note
+0043b570	NPlayerGui::CDrawDamage / CDrawHighlightingTargetingCursor	neq_pickany_reach_not_leafref	RHP25-2 line narrowed, not closed: header form proven (scratch probe EQ 76 v 76 at 0x00443840 / 0x00443930, evidence/i3); the port to land it is open (HP26 item 3, see NOTES)

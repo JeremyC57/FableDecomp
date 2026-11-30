@@ -1,0 +1,1 @@
+Moved out of the repo copy (kept in the coordinator scratchpad at r29/hp26land/excluded_from_repo/): rv/ (HP26 witness work dir, 5.9 MB) and the two derive PAIRS.tsv dumps (3.4 MB each). The reconciliation results are in evidence/i1/reconcile_*.txt and each derive dir's summary.txt.

@@ -1,0 +1,9 @@
+REPRODUCED_SLOT 004439c0 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z 0041c500
+REPRODUCED_SLOT 004439c0 ??_GCEnginePrimitiveHandle@@UAEPAXI@Z 0041c500
+NOT_REPRODUCED 0064da8a ?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ 00646567
+NOT_REPRODUCED 0064da8a ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ 00442760
+REPRODUCED_SLOT 0064da8a ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ 00646567
+REPRODUCED_SLOT 0064e83f ?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ 00643de5
+REPRODUCED_SLOT 008c74f0 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ 006923a0
+NOT_REPRODUCED 008c74f0 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ 006923a0
+{'reproduced': 12, 'reproduced_slot': 5, 'table_lines': 15, 'reproduced_leaf': 7, 'not_reproduced': 3}

@@ -1,0 +1,14 @@
+graded True ??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z
+leaf_raw_equal True leaf_masked_equal True 3661 3661
+DEF ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ - -> pickany/code
+DEF ??1?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+UND ??1?$_List_base@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE@XZ - new
+UND ??1CBaseIntelligentPointer@@UAE@XZ - new
+UND ?GUI_FONT_NAME@?A0x12fd8c98@@3VCCharString@@A - new
+UND ?GUI_FONT_NAME@?A0x4533b417@@3VCCharString@@A head -
+BODY_DIFF ??1CDrawDamage@NPlayerGui@@QAE@XZ 51 58
+BODY_DIFF ??1CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@XZ 51 58
+BODY_DIFF ??_GCDrawDamage@NPlayerGui@@QAEPAXI@Z 71 78
+BODY_DIFF ??_GCDrawHighlightingTargetingCursor@NPlayerGui@@QAEPAXI@Z 71 78
+BODY_DIFF ?DeleteData@?$CCountedPointer@VCDrawDamage@NPlayerGui@@@@SIXPAX@Z 63 76
+BODY_DIFF ?DeleteData@?$CCountedPointer@VCDrawHighlightingTargetingCursor@NPlayerGui@@@@SIXPAX@Z 63 76

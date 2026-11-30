@@ -203,8 +203,10 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | NF518 | 8 / 9 / 12 | 6 (+1 agree_std, +1 narrowing) | AbilityButtons / GuildSeal DeleteData + Reset (both drawer `??1` close); 0x00440770 std self (R518-1 / R518-2); 0x00655B4E agree_std; 0x0043E420 Option S thin row of 0x00438230 |
 | 2026-11-30 | HP25 | header lane / 3 | 1 (net 0 after the R495-2 split) | 0x0043B570 on all twelve drawer headers (VSLOTS, COUNTREF dropped; 13 DEBT lines and HOLDS 68 close); QuestInfo pair; slot-derive pilot (count only, RHP25-5) |
 | 2026-11-30 | NF519 | 8 / 9 / 12 | 3 | Melee / MiniMap DeleteData + Reset (0x00443CF0 split closes, T3 nf334 / 0x004420D0 closes); 0x006541D1 on the 2DText header (0x00440770 4 -> 3 spellings); item 2 moved to HP26 |
-| running | HP26 | header lane / 3 | - | witness501 vftable-slot reader (controls: the known R495-2 slot lines); MiniMap typed-class overrides + ctor 0x0064E83F (+ 0x00643DE5 / 0x00644660 selves, F519-1) (v00 hand line goes); Damage / HTC drawers (retail DeleteData 76 B), then the four stat-bar copies |
+| 2026-11-30 | HP26 | header lane / 3 | 3 | witness501 slot reader (adopted as witness501s.py); MiniMap overrides + ctor 0x0064E83F (v00 hand line goes, T3 nf378 / nf303 close); Damage / HTC probed (EQ 76), port to HP27 |
+| running | HP27 | header lane / 3 | - | Damage / HTC drawers in 0x0043B570 (+0x0043FCF0 spelling); the four stat-bar copies; fresh bulk slot derive (output only: SLOT_SELF_SAME / SLOT_OTHER) |
 | running | NF520 | 8 / 9 / 12 | - | QuestInfo DeleteData / Reset 0x00445370 / 0x00445470 (Cleanup_00443d70 line goes) and ctor 0x0064F659; first batch of same_scope PDB-name slot respells (69; folded-address and header-needing targets go to SLOT_QUEUE.tsv) (SLOT_NAME_FIXES.tsv, each with its own slot line) |
+| next | NF521 | 8 / 9 / 12 | - | the 0x0043CB60 / 0x00444F20 made-up `??_G` self respells (HOLDS); the CFadeInFadeOutBase ctor duplicate (HOLDS 00436560); next same_scope slot batch |
 | later | slot apply | tools | - | after the slot reader: SELF_SAME + alias pairs (0 NEW_SPLIT proof incl. alias-only targets), then group (a) / base-name pairs from a full witness pass with before / after in HANDOFF (pilot: -1,230); classify the 235 unassigned (b) pairs |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved

@@ -138,6 +138,12 @@ public:
     // byte Closing +0x0C tested in place: `mov al,[esi+0C8h]` on the display engine's ScreenFadeOutInfo +0xBC, 0x004A477E). No layout change.
     bool IsClosing() const { return Closing; }
 #endif // FABLE_RETAIL_CFADEINFADEOUTBASE_ISCLOSING
+#ifdef FABLE_RETAIL_CFADEINFADEOUTBASE_HP26_CTOR
+    // HP26 opt-in (2026-11-30; for the CDrawMiniMap ctor 0x0064E83F, which builds its three fades +0x100 / +0x11c / +0x138 by out-of-line
+    // calls): Ego_r.pdb / FableWin.pdb ??0CFadeInFadeOutBase@@QAE@XZ, retail 0x00436560 (table line witnessed by 0x0078918D). Declaration
+    // only; no layout change.
+    CFadeInFadeOutBase();                                    // 0x00436560
+#endif
 };
 #pragma pack(pop)
 

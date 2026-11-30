@@ -1,0 +1,7 @@
+hp25 distinct 4135 derive adds 4081 both 4081
+54 hp25_only: self_target (target = witness row: derive skips it as leaf pairs do)
+  e.g. self_target (target = witness  ??_ECAEnvironmentInteraction@@UAEPAXI@Z 00415d10
+  e.g. self_target (target = witness  ??_ECActionParam@@UAEPAXI@Z 0041c88f
+  e.g. self_target (target = witness  ??_ECActionParamString@NUISystem@@UAEPAXI@Z 0054db10
+  e.g. self_target (target = witness  ??_ECCameraPointModeBase@NCameraModes@@UAEPAXI@Z 0056e2f0
+RESIDUAL 0

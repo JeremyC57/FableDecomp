@@ -74,6 +74,14 @@ public:
         CThing* PThing;                                      // +0x00
     };
     virtual ~CMiniMapDisplay();
+#ifdef FABLE_RETAIL_CMINIMAPDISPLAY_HP26_DECLS
+    // HP26 opt-in (2026-11-30; for NPlayerGui::CDrawMiniMap's ctor 0x0064E83F, which builds its MiniMap member +0x28 by an out-of-line call,
+    // and its ClearPrimitivesIfNecessary 0x00643DE5, which calls it through `lea ecx,[esi+28h] ; call`): Ego_r.pdb / FableWin.pdb ??0CMiniMapDisplay@@QAE@XZ
+    // (retail 0x0082A460, table line witnessed by 0x0064E83F) and ?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ (retail 0x0082A1D0, its
+    // landed self). Declarations only; no layout change.
+    CMiniMapDisplay();                                       // 0x0082A460
+    void ClearPrimitiveHandles();                            // 0x0082A1D0
+#endif
 #ifdef FABLE_RETAIL_CMINIMAPDISPLAY_INITIALISEONREGIONLOAD
     // Opt-in (agentNF47, row 0x0082A180): Ego_r.pdb / FableWin.pdb ?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXABVCCharString@@@Z (retail
     // 0x0082A180; its caller NPlayerGui::CDrawMiniMap::SetRegion 0x0064DFDE binds it) and ?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@

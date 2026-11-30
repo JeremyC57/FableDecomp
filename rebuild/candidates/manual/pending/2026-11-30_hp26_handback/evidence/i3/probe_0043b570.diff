@@ -1,0 +1,9 @@
+112a113,116
+> #define FABLE_RETAIL_NPLAYERGUI_CDRAWDAMAGE_HP26_DECLS
+> #define FABLE_RETAIL_NPLAYERGUI_CDRAWHIGHLIGHTINGTARGETINGCURSOR_HP26_DECLS
+> #include "engine/NPlayerGui_CDrawDamage.h"
+> #include "engine/NPlayerGui_CDrawHighlightingTargetingCursor.h"
+134d137
+< class CDrawDamage : public CDrawBase { public: CDrawDamage(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x2c - 0x28]; };   // 0x0064D3DA
+138d140
+< class CDrawHighlightingTargetingCursor : public CDrawBase { public: CDrawHighlightingTargetingCursor(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x48 - 0x28]; };   // 0x006542A4

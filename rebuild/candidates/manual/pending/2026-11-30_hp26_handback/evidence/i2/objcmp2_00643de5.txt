@@ -1,0 +1,6 @@
+graded False ?ClearPrimitivesIfNecessary@CDrawMiniMap_Methods@@QAEXXZ -> ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ - -> strong/code
+DEF ?ClearPrimitivesIfNecessary@CDrawMiniMap_Methods@@QAEXXZ strong/code -> -
+UND ?Clear@MiniMapPrimitiveStorage@@QAEXXZ head -
+UND ?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ - new

@@ -1,0 +1,4 @@
+address	verdict	unit	note
+0064e83f	ACCEPT	hp26_minimap_unit	ctor on the typed class, PDB self
+00643de5	ACCEPT	hp26_minimap_unit	slot 0 override, PDB self (F519-1)
+00644660	ACCEPT	hp26_minimap_unit	slot 1 override on the typed class

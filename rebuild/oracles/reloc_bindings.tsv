@@ -1706,7 +1706,7 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?Destroy_006409a0@@YIXPAX@Z	006409a0	00641eb0
 ?InsertN@CRetailVector_006426a0@@QAEXPAJKABJ@Z	00642440	006426a0
 ?helper@CPredicate_And@@QAEXPAUCIsThingAlive@@@Z	0041a7c0	00643bef
-?Clear@MiniMapPrimitiveStorage@@QAEXXZ	0082a1d0	00643de5
+?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ	0082a1d0	00643de5
 ?g_framesPerSecond@@3JA	01375550	00643f13
 ?IsScreenFullyFadedOut@CDisplayEngine@@QAE_NXZ	004a9210	00644179
 ?GetSpiritScoreText@PlayerManagerMethods@@QBE_NJAAVCWideString@@@Z	0044a2a0	00644424
@@ -38779,9 +38779,12 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	006923a0	008c74f0
 ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	00646567	0064da8a
 ??1CDrawMiniMap@NPlayerGui@@QAE@XZ	00443cf0	00444e90
-?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	0064e83f
 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	004439c0
 ?clear@list_T_00440ec0@std@@QAEXXZ	00440770	00440ec0
 ?clear@list_T_004422f0@std@@QAEXXZ	00440770	004422f0
 ??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	00443d70	00444eb0
 ?Cleanup_00443d70@T@@QAEXXZ	00443d70	00445370
+?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	0064e83f
+?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ	00644660	0064e83f
+??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	0043cb60	0043b570
+??_ECPlayerGui@@UAEPAXI@Z	00444f20	0043b570

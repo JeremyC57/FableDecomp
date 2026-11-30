@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+0064e83f	??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+00643de5	?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ
+00644660	?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ

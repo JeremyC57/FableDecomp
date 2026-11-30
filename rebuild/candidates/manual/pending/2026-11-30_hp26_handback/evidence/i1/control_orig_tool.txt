@@ -1,0 +1,5 @@
+NOT_REPRODUCED 004439c0 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z 0041c500
+NOT_REPRODUCED 0064da8a ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ 00646567
+NOT_REPRODUCED 0064e83f ?v00@CDrawMiniMap@NPlayerGui@@UAEXXZ 00643de5
+NOT_REPRODUCED 008c74f0 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ 006923a0
+{'table_lines': 11, 'reproduced': 7, 'not_reproduced': 4}

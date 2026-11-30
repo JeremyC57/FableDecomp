@@ -1,0 +1,49 @@
+--- a/rebuild/include/engine/CDrawMiniMap.h
++++ b/rebuild/include/engine/CDrawMiniMap.h
+@@ -146,6 +146,14 @@
+     // (out of line at 0x0064E83F). Declaration only.
+     CDrawMiniMap(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators);   // 0x0064E83F
+ #endif
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP26_VIRTUALS
++    // HP26 opt-in (2026-11-30, RHP25 / R495-2; for the ctor 0x0064E83F's ??_7CDrawMiniMap@NPlayerGui@@6B@, retail 0x0125A634): the two
++    // CDrawBase virtuals the class overrides, Ego_r.pdb / FableWin.pdb ?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ (retail
++    // vftable slot 0 = 0x00643DE5) and ?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ (slot 1 = 0x00644660; rtti-vtables-full.tsv). The
++    // slot order is CDrawBase's: define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS for retail's. Declarations only; no layout change.
++    virtual void ClearPrimitivesIfNecessary();                                         // 0x00643DE5 (slot 0)
++    virtual void ClearPrimitives();                                                    // 0x00644660 (slot 1)
++#endif
+     void Update(const CEnginePrimitivePrepareInfo& interpolation);                     // 0x0064401C
+     void Draw(const CEnginePrimitivePrepareInfo& interpolation, bool drawing_hud);     // 0x00648820
+ protected:
+--- a/rebuild/include/engine/CMiniMapDisplay.h
++++ b/rebuild/include/engine/CMiniMapDisplay.h
+@@ -74,6 +74,14 @@
+         CThing* PThing;                                      // +0x00
+     };
+     virtual ~CMiniMapDisplay();
++#ifdef FABLE_RETAIL_CMINIMAPDISPLAY_HP26_DECLS
++    // HP26 opt-in (2026-11-30; for NPlayerGui::CDrawMiniMap's ctor 0x0064E83F, which builds its MiniMap member +0x28 by an out-of-line call,
++    // and its ClearPrimitivesIfNecessary 0x00643DE5, which calls it through `lea ecx,[esi+28h] ; call`): Ego_r.pdb / FableWin.pdb ??0CMiniMapDisplay@@QAE@XZ
++    // (retail 0x0082A460, table line witnessed by 0x0064E83F) and ?ClearPrimitiveHandles@CMiniMapDisplay@@QAEXXZ (retail 0x0082A1D0, its
++    // landed self). Declarations only; no layout change.
++    CMiniMapDisplay();                                       // 0x0082A460
++    void ClearPrimitiveHandles();                            // 0x0082A1D0
++#endif
+ #ifdef FABLE_RETAIL_CMINIMAPDISPLAY_INITIALISEONREGIONLOAD
+     // Opt-in (agentNF47, row 0x0082A180): Ego_r.pdb / FableWin.pdb ?InitialiseOnRegionLoad@CMiniMapDisplay@@QAEXABVCCharString@@@Z (retail
+     // 0x0082A180; its caller NPlayerGui::CDrawMiniMap::SetRegion 0x0064DFDE binds it) and ?InitialiseMiniMapFileLoading_Region@CMiniMapDisplay@@
+--- a/rebuild/include/engine/CFadeInFadeOutBase.h
++++ b/rebuild/include/engine/CFadeInFadeOutBase.h
+@@ -138,6 +138,12 @@
+     // byte Closing +0x0C tested in place: `mov al,[esi+0C8h]` on the display engine's ScreenFadeOutInfo +0xBC, 0x004A477E). No layout change.
+     bool IsClosing() const { return Closing; }
+ #endif // FABLE_RETAIL_CFADEINFADEOUTBASE_ISCLOSING
++#ifdef FABLE_RETAIL_CFADEINFADEOUTBASE_HP26_CTOR
++    // HP26 opt-in (2026-11-30; for the CDrawMiniMap ctor 0x0064E83F, which builds its three fades +0x100 / +0x11c / +0x138 by out-of-line
++    // calls): Ego_r.pdb / FableWin.pdb ??0CFadeInFadeOutBase@@QAE@XZ, retail 0x00436560 (table line witnessed by 0x0078918D). Declaration
++    // only; no layout change.
++    CFadeInFadeOutBase();                                    // 0x00436560
++#endif
+ };
+ #pragma pack(pop)
+ 

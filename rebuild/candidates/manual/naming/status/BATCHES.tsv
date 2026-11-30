@@ -448,7 +448,6 @@ T1	other	CEngineInternalPrimitiveBase	3	10	engine/CEngineInternalPrimitiveBase.h
 T1	other	CEngineStaticMapFileBlockManager	3	5	engine/CEngineStaticMapFileBlockManager.h	00be0400 00be04f0 00be06b0
 T1	other	CFileInstaller	3	2	engine/CFileInstaller.h	009c3590 009c3ae0 009c4120
 T1	other	CKeyRedefiner	3	2		0124ad90 0124ad98 0124adbc
-T1	other	CMiniMapDisplay	3	4	engine/CMiniMapDisplay.h	0082a1d0 0082a300 0082b7c0
 T1	other	CObjectCacheGroupCollection	3	2		00bde190 00bdeb50 012a7ddc
 T1	other	CParentDefClassBase	3	7	engine/CParentDefClassBase.h	00430370 00431ed0 0046ee98
 T1	other	CPlayer	3	3	engine/CPlayer.h	00487510 00487dd0 00634160
@@ -503,6 +502,7 @@ T1	other	CMainGameComponent	2	4	engine/CMainGameComponent.h	01375550 013b86a0
 T1	other	CManager	2	2	engine/CManager.h	006f90d0 006f96c0
 T1	other	CMap	2	3	engine/CMap.h	00820b80 00821850
 T1	other	CMemoryAllocatorBase	2	5	engine/CMemoryAllocatorBase.h	013d28d4 013d28d8
+T1	other	CMiniMapDisplay	2	3	engine/CMiniMapDisplay.h	0082a300 0082b7c0
 T1	other	CModeStandBase	2	8	engine/CModeStandBase.h	00861d00 008621a0
 T1	other	CMusicManager	2	1	engine/CMusicManager.h	006bdea0 006bdf40
 T1	other	COptimisedPrimitive	2	2	engine/COptimisedPrimitive.h	00ac7300 00acd0e0
@@ -1324,7 +1324,6 @@ T3	signature	CDrawGuildSeal	1	1		00651904
 T3	signature	CDrawHealth	1	1		0064e1e4
 T3	signature	CDrawHighlightingTargetingCursor	1	1		006542a4
 T3	signature	CDrawMeleeActionButtonEffects	1	1		00654258
-T3	signature	CDrawMiniMap	1	1	engine/CDrawMiniMap.h	0064e83f
 T3	signature	CDrawMoney	1	1		006441f6
 T3	signature	CDrawQuickAccessIconsPC	1	1		00657d60
 T3	signature	CDrawRenown	1	1		0064483d
@@ -1652,6 +1651,7 @@ T3	other	CNetworkClient	2	2	engine/CNetworkClient.h	00419352 004ae9d0
 T3	other	CPhysicsForceModelBase	2	2		00850410 008fa7e0
 T3	other	CPixelFormat	2	3	engine/CPixelFormat.h	009e3800 009e3820
 T3	other	CPlayer	2	2	engine/CPlayer.h	006334f0 00633510
+T3	other	CPlayerGui	2	6	engine/CPlayerGui.h	00437ce0 00444f20
 T3	other	CProcessedInput	2	2	engine/CProcessedInput.h	00a0d3b0 00a0d3c0
 T3	other	CProng	2	2		006e7fd0 006e9140
 T3	other	CRedefinerList	2	2		00556520 00556540
@@ -1896,7 +1896,6 @@ T3	other	CParticleUpdateParameters	1	1	engine/CParticleUpdateParameters.h	006e25
 T3	other	CPersistContext	1	2	engine/CPersistContext.h	009baa70
 T3	other	CPersistTraitsSLONG	1	7		009e2560
 T3	other	CPlane	1	1	engine/CPlane.h	0063ec80
-T3	other	CPlayerGui	1	4	engine/CPlayerGui.h	00437ce0
 T3	other	CPlayerManager	1	1	engine/CPlayerManager.h	00449b40
 T3	other	CProfileManager	1	1		009f8d60
 T3	other	CProgressDisplay	1	1	engine/CProgressDisplay.h	00497f80
@@ -1941,6 +1940,7 @@ T3	other	CSymbolMap	1	3	engine/CSymbolMap.h	006fd040
 T3	other	CSystemManager	1	1	engine/CSystemManager.h	009a52c0
 T3	other	CTB_Bard	1	1		00ed99d0
 T3	other	CTBaseSingleton	1	1	engine/CTBaseSingleton.h	00414ce0
+T3	other	CTBaseSingletonNoDefaultAlloc	1	2	engine/CTBaseSingletonNoDefaultAlloc.h	0043cb60
 T3	other	CTCActivationReceptorBase	1	2	engine/CTCActivationReceptorBase.h	007f76e0
 T3	other	CTCAppearanceMorphBase	1	3	engine/CTCAppearanceMorphBase.h	006ca7f0
 T3	other	CTCAtmosPlayer	1	1		007e35f0
@@ -4925,7 +4925,6 @@ T3	-	CDisplayEngine_Methods	1	2		00434d60
 T3	-	CDisplayViewManager	1	3	engine/CDisplayViewManager.h	00640050
 T3	-	CDistanceFalloff_00c1bda0	1	3		00c1bda0
 T3	-	CDrawAutoPickups	1	2		00c43fd0
-T3	-	CDrawMiniMap_Methods	1	2		00643de5
 T3	-	CDriveManager	1	2	engine/CDriveManager.h	009e4ae0
 T3	-	CDriveManager_Methods	1	2		009e4ad0
 T3	-	CDspGain	1	3		00c69680
@@ -8116,7 +8115,6 @@ T3	emit ??_ECCreatureAction_LearnExpression@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_
 T3	emit ??_ECCreatureAction_Drink@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_0084b2b0	1	1		0084b2b0
 T3	emit ??_ECCreatureAction_DowseFire@@UAEPAXI@Z	CPhysicsMeshInfo_Derived_0084b3e0	1	1		0084b3e0
 T3	RTTI names ??_ECPixelShaderData@@EAEPAXI@Z	CPixelShaderData	1	1		00a5ed00
-T3	emit ??_GCPlayerGui@@UAEPAXI@Z	CPlayerGui	1	1	engine/CPlayerGui.h	00444f20
 T3	emit ??_GCPlayerManager@@UAEPAXI@Z	CPlayerManager	1	1	engine/CPlayerManager.h	0044c030
 T3	emit ?IsActive@CProgressDisplay@@UBE_NXZ	CProgressDisplay	1	1	engine/CProgressDisplay.h	0049b460
 T3	emit ?LogReaction@CReactionFrequencyTraits_ControlledCount@@UAEXABVCThingAICreature@@	CReactionFrequencyTraits_ControlledCount_LogReaction	1	1		006feed0

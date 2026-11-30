@@ -1,0 +1,12 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0064e83f	13	DISP32	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	other_witness	other_spelling	func	split_fixable	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAUCRetailDrawList@1@@Z	leaf	-
+0064e83f	24	dir32	??_7CDrawMiniMap@NPlayerGui@@6B@	0125a634	same_witness	self	vftable	agree_pdb	??_7CDrawMiniMap@NPlayerGui@@6B@	leaf	-
+0064e83f	29	DISP32	??0CMiniMapDisplay@@QAE@XZ	0082a460	same_witness	self	func	agree_pdb	??0CMiniMapDisplay@@QAE@XZ	leaf	-
+0064e83f	75	DISP32	??0CFadeInFadeOutBase@@QAE@XZ	00436560	other_witness	self	func	split_fixable	??0CFadeInFadeOutBase@@QAE@XZ	leaf	-
+0064e83f	86	DISP32	??0CFadeInFadeOutBase@@QAE@XZ	00436560	other_witness	self	func	split_fixable	??0CFadeInFadeOutBase@@QAE@XZ	leaf	-
+0064e83f	97	DISP32	??0CFadeInFadeOutBase@@QAE@XZ	00436560	other_witness	self	func	split_fixable	??0CFadeInFadeOutBase@@QAE@XZ	leaf	-
+0064e83f	119	DISP32	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	00438570	other_witness	self	func	split_fixable	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ	leaf	-
+0064e83f	136	DISP32	?Initialise@CMiniMapDisplay@@QAEXM@Z	0082a310	same_witness	self	func	agree_pdb	?Initialise@CMiniMapDisplay@@QAEXM@Z	leaf	-
+0064e83f	146	DISP32	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	00443f90	other_witness	self	func	agree_pdb	?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z	leaf	-
+0064e83f	-	slot	?ClearPrimitivesIfNecessary@CDrawMiniMap@NPlayerGui@@UAEXXZ	00643de5	missing	other_spelling	slot	split_unknown	?ClearPrimitivesIfNecessary@CDrawMiniMap_Methods@@QAEXXZ	slot	??_7CDrawMiniMap@NPlayerGui@@6B@#0
+0064e83f	-	slot	?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ	00644660	missing	self	slot	agree_pdb	?ClearPrimitives@CDrawMiniMap@NPlayerGui@@UAEXXZ	slot	??_7CDrawMiniMap@NPlayerGui@@6B@#1
