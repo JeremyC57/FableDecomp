@@ -1,0 +1,2 @@
+00977060   RELOCATION_MATCH PASS   CCreatureAction_JackShotFar
+  00977060 RELOCATION_MATCH CCreatureAction_JackShotFar::??0CCreatureAction_JackShotFar@@QAE@AAVCThingCreatureBase@@0@Z

@@ -1,0 +1,3 @@
+NF532 P6c definer link (run 2, the 3 graded rows; run 1 with 0x00A37360 is evidence/link_run1_4rows: +1 as stated, the row is held).
+X = HEAD objects of the callers 0x00734C60 / 0x00975BB0 (UND the new ctor spellings) and the sibling ??_7 definers 0x00739D80 / 0x00977560 / 0x00977590 (pick-any vftables of the three classes; census); no landed object defines a new ctor spelling (no gained :self). unit: 0.
+control (X + new + byte copy of 0x00739A00's new object): exactly +1, the planted strong ??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z.

@@ -1,0 +1,4 @@
+00739a00 drectve EQUAL
+00976fc0 drectve EQUAL
+00977060 drectve EQUAL
+00a37360 drectve EQUAL

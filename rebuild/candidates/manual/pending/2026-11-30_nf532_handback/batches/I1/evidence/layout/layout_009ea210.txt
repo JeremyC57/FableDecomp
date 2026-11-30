@@ -1,0 +1,22 @@
+== HEAD CGenericVar
+         0 | class CGenericVar
+         0 |   int m_pad0
+         4 |   int m_type
+         8 |   class CCharString m_value
+         8 |     char * m_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+== NEW
+         0 | class CGenericVar
+         0 |   (CGenericVar vftable pointer)
+         4 |   EGenericVarType Type
+         8 |   class CCharString ValString
+         8 |     CCharStringData * storage_
+        12 |   long ValSLONG
+        16 |   unsigned long ValULONG
+        20 |   _Bool ValBool
+        24 |   float ValFloat
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

@@ -1,0 +1,3 @@
+009ea190   WARN STANDIN_LEAF ?Init@FableGenericVar_009ea190@@QAEXPBX@Z (catalog CGenericVar::Init; address-only name)
+009ea190   MATCH            PASS   Init
+  009ea190 MATCH CGenericVar::Init

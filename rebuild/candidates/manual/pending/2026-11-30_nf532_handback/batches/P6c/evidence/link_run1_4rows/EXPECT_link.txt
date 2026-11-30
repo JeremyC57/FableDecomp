@@ -1,0 +1,7 @@
+NF532 P6c definer link (run 1, 4 rows), stated before the run (RHP8-6, R504-8).
+X = gained :self rows (0x00A38080: ??_GCClassFactory@@MAEPAXI@Z), plus 0x00A373B0 (defines ??_GCClassFactory@@MAEPAXI@Z pick-any; census).
+unit: the three constructor rows add 0 (their new strong ctor spellings are defined by no landed object, census evidence/census.txt).
+0x00A37360's new strong ??1CClassFactory@@MAE@XZ (COMDAT select 1) meets 0x00A38080's strong (select 1) definition of the same symbol: expected +1,
+which holds 0x00A37360 (HEAD had no clash: its self was the UAE spelling).
+control (X + new + byte copy of 0x00739A00's new object): +1 for ??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (strong, select 1)
+on top of the unit's count (not vacuous).

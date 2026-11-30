@@ -1,0 +1,7 @@
+## set 0: 6 objects, duplicates 1 
+  DUP ??0CClassFactory@@IAE@E@Z 00a38080.obj 00a373b0.obj;
+## set 1: 6 objects, duplicates 2 
+  DUP ??0CClassFactory@@IAE@E@Z 00a38080.obj 00a373b0.obj;
+  DUP ??1CClassFactory@@MAE@XZ 00a37360.obj 00a38080.obj;
+## added by set 1: 1
+  NEWDUP ??1CClassFactory@@MAE@XZ 00a37360.obj 00a38080.obj;

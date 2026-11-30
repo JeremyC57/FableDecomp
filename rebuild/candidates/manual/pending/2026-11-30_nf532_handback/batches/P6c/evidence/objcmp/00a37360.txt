@@ -1,0 +1,8 @@
+graded False ??_GCClassFactory@@UAEPAXI@Z -> ??1CClassFactory@@MAE@XZ
+leaf_raw_equal False leaf_masked_equal False 80 60
+DEF ??1CClassFactory@@MAE@XZ - -> strong/code
+DEF ??1CClassFactory@@UAE@XZ strong/code -> -
+DEF ??_GCClassFactory@@MAEPAXI@Z - -> pickany/code
+DEF ??_GCClassFactory@@UAEPAXI@Z pickany/code -> -
+UND ??_GCClassFactory@@MAEPAXI@Z - new
+UND ??_GCClassFactory@@UAEPAXI@Z head -

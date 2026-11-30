@@ -1,0 +1,4 @@
+00739a00   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00739a00   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00739a00   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BlockBroken (engine/CCreatureAction_BlockBroken.h)
+00739a00   HEADER_POLICY    -      CCreatureAction_BlockBroken

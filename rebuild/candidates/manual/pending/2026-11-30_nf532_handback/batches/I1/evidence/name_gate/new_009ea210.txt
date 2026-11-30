@@ -1,0 +1,4 @@
+009ea210 CGenericVar::Init RELOCATION_MATCH
+OK   0099efb0 +c     split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4SymbolString@@QAEAAU0@ABU0@@Z]
+OK   009ea210 self   agree_pdb        ?Init@CGenericVar@@UAEXABVCCharString@@@Z
+NAME_GATE PASS

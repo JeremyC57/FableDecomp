@@ -1,0 +1,13 @@
+addr       parity           behav  name
+009ea190   MATCH            PASS   Init
+009ea1b0   MATCH            PASS   Init
+009ea1d0   MATCH            PASS   Init
+009ea1f0   MATCH            PASS   Init
+009ea210   RELOCATION_MATCH PASS   Init
+
+WINS: 5
+  009ea190 MATCH CGenericVar::?Init@CGenericVar@@UAEXABM@Z
+  009ea1b0 MATCH CGenericVar::?Init@CGenericVar@@UAEXABJ@Z
+  009ea1d0 MATCH CGenericVar::?Init@CGenericVar@@UAEXABK@Z
+  009ea1f0 MATCH CGenericVar::?Init@CGenericVar@@UAEXAB_N@Z
+  009ea210 RELOCATION_MATCH CGenericVar::?Init@CGenericVar@@UAEXABVCCharString@@@Z

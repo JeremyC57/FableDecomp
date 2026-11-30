@@ -1259,7 +1259,6 @@ T3	signature	CCreatureAction_BanditKingThrowWeapons	1	1	engine/CCreatureAction_B
 T3	signature	CCreatureAction_BeStunned	1	1		00865940
 T3	signature	CCreatureAction_BeingForcePushed	1	1	engine/CCreatureAction_BeingForcePushed.h	008bd0b0
 T3	signature	CCreatureAction_BlockBase	1	1	engine/CCreatureAction_BlockBase.h	00855af0
-T3	signature	CCreatureAction_BlockBroken	1	1	engine/CCreatureAction_BlockBroken.h	00739a00
 T3	signature	CCreatureAction_BlockRespond	1	1	engine/CCreatureAction_BlockRespond.h	00855b50
 T3	signature	CCreatureAction_BlowHorn	1	1	engine/CCreatureAction_BlowHorn.h	00842ec0
 T3	signature	CCreatureAction_BriarRoseShotFarOutof	1	1	engine/CCreatureAction_BriarRoseShotFarOutof.h	008c39a0
@@ -1277,9 +1276,7 @@ T3	signature	CCreatureAction_GetOutOfBed	1	1	engine/CCreatureAction_GetOutOfBed.
 T3	signature	CCreatureAction_GoUnderground	1	1	engine/CCreatureAction_GoUnderground.h	008b8110
 T3	signature	CCreatureAction_JackFloatUp	1	1	engine/CCreatureAction_JackFloatUp.h	00977290
 T3	signature	CCreatureAction_JackScream	1	1	engine/CCreatureAction_JackScream.h	00977100
-T3	signature	CCreatureAction_JackShotFar	1	1	engine/CCreatureAction_JackShotFar.h	00977060
 T3	signature	CCreatureAction_JackShotFloat	1	1	engine/CCreatureAction_JackShotFloat.h	00976f30
-T3	signature	CCreatureAction_JackShotNear	1	1	engine/CCreatureAction_JackShotNear.h	00976fc0
 T3	signature	CCreatureAction_OnGenerate	1	1	engine/CCreatureAction_OnGenerate.h	0074dbb0
 T3	signature	CCreatureAction_OpenChest	1	1	engine/CCreatureAction_OpenChest.h	007ee7e0
 T3	signature	CCreatureAction_PerformExpression	1	1	engine/CCreatureAction_PerformExpression.h	008430b0
@@ -7861,7 +7858,6 @@ T3	emit ?MsgWhoHitMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	CGameScriptThingMe
 T3	emit ?MsgWhoTalkedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	CGameScriptThingMethods	1	1		008d1b80
 T3	emit ?MsgWhoExpressedToMe@CGameScriptThing@@UBE?AVCScriptThing@@XZ	CGameScriptThingMethods	1	1		008d1dd0
 T3	emit ?MsgWhoKnockedMeOut@CGameScriptThing@@UBE?AVCScriptThing@@XZ	CGameScriptThingMethods	1	1		008d21b0
-T3	emit ?Init@CGenericVar@@UAEXABVCCharString@@@Z	CGenericVar	1	1	engine/CGenericVar.h	009ea210
 T3	emit ?Copy@CGiftDef@@UAEXPBVCDefClassBase@@@Z	CGiftDef	1	1	engine/CGiftDef.h	004e077d
 T3	emit ?Set@CGraphicBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	CGraphicBankStateBlock	1	1	engine/CGraphicBankStateBlock.h	009fd020
 T3	emit ?GetDefault@CGraphicBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	CGraphicBankStateBlockMethods	1	1		009fcef0
@@ -8191,10 +8187,6 @@ T3	emit ?PeekRenderInfoMeshBase@CEngineInternalPrimitiveStaticMesh@@UBEPBVCEngin
 T3	emit ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveRepeatedZSprite@@UAE_NAAVC3DBo	C_00baa430	1	1		00baa430
 T3	emit ?RenderPrimitive@CEnginePrimitiveManager2DSprites@@UAE?AW4ERendered@@AAVCEngineI	C_00bb18d0	1	1		00bb18d0
 T3	emit ?GetBoundingSphereWorldSpace@CEngineInternalPrimitiveParticleGroup@@UAE_NAAVC3DB	C_00bbbe10	1	1		00bbbe10
-T3	emit ?Init@CGenericVar@@UAEXABM@Z	FableGenericVar_009ea190	1	1		009ea190
-T3	emit ?Init@CGenericVar@@UAEXABJ@Z	FableGenericVar_009ea1b0	1	1		009ea1b0
-T3	emit ?Init@CGenericVar@@UAEXABK@Z	FableGenericVar_009ea1d0	1	1		009ea1d0
-T3	emit ?Init@CGenericVar@@UAEXAB_N@Z	FableGenericVar_009ea1f0	1	1		009ea1f0
 T3	emit ?Initialise@CCreatureAction_TrollWhackGroundBase@@UAEXXZ	Fable_TrollInit_008c5fd0	1	1		008c5fd0
 T3	emit ?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z	FixedSizeAllocator	1	1		00a662a0
 T3	emit ?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z	FixedSizeAllocator	1	1		00a66450

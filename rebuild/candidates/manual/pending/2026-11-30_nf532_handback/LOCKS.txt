@@ -1,0 +1,37 @@
+# NF532 locks (owner NF532), 2026-11-30
+LOCKED 00764f70
+LOCKED 007650d0
+LOCKED 0056e2f0
+LOCKED 009ea210
+LOCKED 009ea1f0
+LOCKED 009ea1d0
+LOCKED 009ea1b0
+LOCKED 009ea190
+LOCKED 00739a00
+LOCKED 008bd0b0
+LOCKED 00953370
+LOCKED 00976fc0
+LOCKED 00977060
+LOCKED 00977100
+LOCKED 0097c760
+LOCKED 0097c830
+LOCKED 0097c920
+LOCKED 00a37360
+RELEASED 008bd0b0 (held: the emitted vftable lacks overrides the header's live branch does not declare, R520-1; F532-12)
+RELEASED 00953370 (held: the emitted vftable lacks overrides the header's live branch does not declare, R520-1; F532-12)
+RELEASED 00977100 (held: the emitted vftable lacks overrides the header's live branch does not declare, R520-1; F532-12)
+RELEASED 0097c760 (held: the emitted vftable lacks overrides the header's live branch does not declare, R520-1; F532-12)
+RELEASED 0097c830 (held: the emitted vftable lacks overrides the header's live branch does not declare, R520-1; F532-12)
+RELEASED 0097c920 (held: the emitted vftable lacks overrides the header's live branch does not declare, R520-1; F532-12)
+RELEASED 00a37360 (held: definer link +1, ??1CClassFactory@@MAE@XZ v the strong definition in landed 0x00A38080; F532-15)
+RELEASED 00764f70 (hand-back; row in a ready batch)
+RELEASED 007650d0 (hand-back; row in a ready batch)
+RELEASED 0056e2f0 (hand-back; row in a ready batch)
+RELEASED 009ea210 (hand-back; row in a ready batch)
+RELEASED 009ea1f0 (hand-back; row in a ready batch)
+RELEASED 009ea1d0 (hand-back; row in a ready batch)
+RELEASED 009ea1b0 (hand-back; row in a ready batch)
+RELEASED 009ea190 (hand-back; row in a ready batch)
+RELEASED 00739a00 (hand-back; row in a ready batch)
+RELEASED 00976fc0 (hand-back; row in a ready batch)
+RELEASED 00977060 (hand-back; row in a ready batch)

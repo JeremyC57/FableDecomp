@@ -1,0 +1,6 @@
+graded False ?NewCameraPointModeBase@@YAPAUCCameraPointModeBase@NCameraModes@@XZ -> ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
+leaf_raw_equal False leaf_masked_equal False 62 49
+DEF ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z - -> pickany/code
+DEF ??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z pickany/code -> -
+UND ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z - new
+UND ??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z head -

@@ -1,0 +1,7 @@
+## set 0: 16 objects, duplicates 1 
+  DUP ?MakeOne@@YAPAXXZ 0069df50.obj 0056e3e0.obj;
+## set 1: 17 objects, duplicates 2 
+  DUP ?Init@CGenericVar@@UAEXAB_N@Z plant_009ea1f0.obj 009ea1f0.obj;
+  DUP ?MakeOne@@YAPAXXZ 0069df50.obj 0056e3e0.obj;
+## added by set 1: 1
+  NEWDUP ?Init@CGenericVar@@UAEXAB_N@Z plant_009ea1f0.obj 009ea1f0.obj;

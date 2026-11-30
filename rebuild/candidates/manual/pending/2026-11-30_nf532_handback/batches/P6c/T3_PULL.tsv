@@ -1,0 +1,2 @@
+line	tag	address	action	note
+1060	nf306	0x008571A0	none	T3 line 1060 (unit 0x005E0280, drectve) names 0x008571A0 only as a binder in its note; batch P6c does not edit 0x008571A0, it adds the slot line ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ -> 0x008571A0 (the target's own landed self, witness 0x00739A00). No pull needed unless the lander reads R499-8 as covering a table target: then pull / restore (R505-1)

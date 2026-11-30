@@ -1,0 +1,9 @@
+A ??1CEnginePrimitiveOcclusionGroupManager@@UAE@XZ 11 fda4704fce0c
+B ??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ 92 db470036a624
+A_reloc 2 6 ??_7CEnginePrimitiveOcclusionGroupManager@@6B@ 012a1308
+A_reloc 7 20 ??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ 00b38590
+B_reloc 31 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 60 6 ??_7CVertexShader@@6B@ 0129b3d0
+B_reloc 80 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 88 20 ??1CBaseClassNonCopyable@@MAE@XZ 0099a300
+VERDICT NOT_EQUAL

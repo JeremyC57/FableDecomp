@@ -1,0 +1,5 @@
+STRICT=0 (non-strict headers) vland of 0x0056E2F0, HEAD v new payloads (root_head):
+0056e2f0 rc=0 0056e2f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+ALLDONE
+0056e2f0 rc=0 0056e2f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+ALLDONE

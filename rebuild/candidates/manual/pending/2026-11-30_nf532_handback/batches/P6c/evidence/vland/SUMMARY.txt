@@ -1,0 +1,12 @@
+== HEAD (strict, root_head)
+00739a00 rc=0 00739a00   HEADER_POLICY    -      CCreatureAction_BlockBroken
+00976fc0 rc=0 00976fc0   HEADER_POLICY    -      CCreatureAction_JackShotNear
+00977060 rc=0 00977060   HEADER_POLICY    -      CCreatureAction_JackShotFar
+00a37360 rc=0 00a37360   HEADER_POLICY    -      ~CClassFactory
+ALLDONE
+== NEW (strict, root_head)
+00739a00 rc=0 00739a00   RELOCATION_MATCH PASS   CCreatureAction_BlockBroken
+00976fc0 rc=0 00976fc0   RELOCATION_MATCH PASS   CCreatureAction_JackShotNear
+00977060 rc=0 00977060   RELOCATION_MATCH PASS   CCreatureAction_JackShotFar
+00a37360 rc=0 00a37360   HEADER_POLICY    -      ~CClassFactory
+ALLDONE

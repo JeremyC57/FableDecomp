@@ -1,0 +1,13 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	0056e2f0	agree_std	agree_pdb	1	1	unit:0056e2f0	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z (0056e3e0,self)
+CHANGED	00761620	agree_pdb	agree_pdb	1	1	-	?EditorDrawPreparePrimitivesForRendering@CTrack@NShape@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@ABVCRGBColour@@@Z (007650d0,self)
+CHANGED	00761740	agree_pdb	agree_pdb	1	1	-	?IsPosInShape@CTrack@NShape@@UBE_NABVC3DVector@@@Z (007650d0,self)
+SPLIT_CLOSED	00764f70	split_unknown	agree_pdb	2	1	unit:00764f70,unit:007650d0	??1CShape@NShape@@UAE@XZ (007650d0,self)
+CHANGED	007650c0	agree_pdb	agree_pdb	1	1	-	?GetType@CTrack@NShape@@UBE?AW4EShape@2@XZ (007650d0,self)
+CHANGED	007650d0	agree_std	agree_pdb	1	1	unit:007650d0	??_GCTrack@NShape@@UAEPAXI@Z (self)
+CHANGED	009ea190	rtti_identified	agree_pdb	1	1	unit:009ea190	?Init@CGenericVar@@UAEXABM@Z (009ea230,self)
+CHANGED	009ea1b0	rtti_identified	agree_pdb	1	1	unit:009ea1b0	?Init@CGenericVar@@UAEXABJ@Z (009ea230,self)
+CHANGED	009ea1d0	rtti_identified	agree_pdb	1	1	unit:009ea1d0	?Init@CGenericVar@@UAEXABK@Z (009ea230,self)
+CHANGED	009ea1f0	rtti_identified	agree_pdb	1	1	unit:009ea1f0	?Init@CGenericVar@@UAEXAB_N@Z (009ea230,self)
+CHANGED	009ea210	rtti_identified	agree_pdb	1	1	unit:009ea210	?Init@CGenericVar@@UAEXABVCCharString@@@Z (009ea230,self)
+SPLIT_CLOSED	0126a288	split_fixable	agree_pdb	2	1	unit:007650d0	??_7CTrack@NShape@@6B@ (00761f40)

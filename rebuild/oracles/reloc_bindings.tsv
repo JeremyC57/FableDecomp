@@ -40786,3 +40786,16 @@ __purecall	00bfea08	00418b7a
 ?GetUnloadableMemory@CResource@@UBEKXZ	009fbef0	00456851
 ?GetDebugMemoryInUse@CResource@@UBEKXZ	009fbf00	00456851
 ?Transfer@CAbilityTrackLevelDef@@UAEXAAVCPersistContext@@@Z	00478827	00478855
+?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ	008571a0	00739a00
+?Clone@CCreatureAction_BlockBroken@@UBEPAVCCreatureActionBase@@XZ	00739d80	00739a00
+?Initialise@CCreatureAction_BlockBroken@@UAEXXZ	008559e0	00739a00
+?IsActionReadyForInterruption@CCreatureAction_BlockBroken@@UBE_NXZ	00739a40	00739a00
+?Clone@CCreatureAction_JackShotNear@@UBEPAVCCreatureActionBase@@XZ	00977560	00976fc0
+?IsToFaceTarget@CCreatureAction_JackShotNear@@UBE_NXZ	00977040	00976fc0
+?Clone@CCreatureAction_JackShotFar@@UBEPAVCCreatureActionBase@@XZ	00977590	00977060
+?IsToFaceTarget@CCreatureAction_JackShotFar@@UBE_NXZ	009770e0	00977060
+?Init@CGenericVar@@UAEXABVCCharString@@@Z	009ea210	009ea230
+?Init@CGenericVar@@UAEXAB_N@Z	009ea1f0	009ea230
+?Init@CGenericVar@@UAEXABK@Z	009ea1d0	009ea230
+?Init@CGenericVar@@UAEXABJ@Z	009ea1b0	009ea230
+?Init@CGenericVar@@UAEXABM@Z	009ea190	009ea230

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00739a00   RELOCATION_MATCH PASS   CCreatureAction_BlockBroken
+00976fc0   RELOCATION_MATCH PASS   CCreatureAction_JackShotNear
+00977060   RELOCATION_MATCH PASS   CCreatureAction_JackShotFar
+
+WINS: 3
+  00739a00 RELOCATION_MATCH CCreatureAction_BlockBroken::??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00976fc0 RELOCATION_MATCH CCreatureAction_JackShotNear::??0CCreatureAction_JackShotNear@@QAE@AAVCThingCreatureBase@@0@Z
+  00977060 RELOCATION_MATCH CCreatureAction_JackShotFar::??0CCreatureAction_JackShotFar@@QAE@AAVCThingCreatureBase@@0@Z

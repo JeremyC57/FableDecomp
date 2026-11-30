@@ -9817,7 +9817,7 @@ address	symbol	status	leaf_given
 00739760	??0CCombatAbilityBlockingData_Retail@@QAE@ABU0@@Z	RELOCATION_MATCH	??0CCombatAbilityBlockingData@
 007397c0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00739910	??1CRetailTree_erase00738eb0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00738eb0@
-00739a00	??0CCreatureAction_BlockBroken@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_BlockBroken@
+00739a00	??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 00739a40	?IsActionReadyForInterruption@CCreatureAction_BlockBroken@@UBE_NXZ	MATCH	?IsActionReadyForInterruption@CCreatureAction_BlockBroken@@UBE_NXZ
 00739ab0	??1CRetailTree_erase00738eb0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00738eb0@
 00739bc0	?_M_insert_overflow@?$vector@U?$CIVCountedPointer@VCIVCountedPointeeBase@@@FableIVVector_00739bc0@@@FableIVVector_00739bc0@@QAEXPAU?$CIVCountedPointer@VCIVCountedPointeeBase@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
@@ -17131,8 +17131,8 @@ address	symbol	status	leaf_given
 00975bb0	?Update@CAIStateGroup_JackOfBladesStage1@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_JackOfBladesStage1@@UAEXXZ
 00976f00	?IsToEvadeAllHits@CCreatureAction_JackFlash@@UBE_NXZ	MATCH	?IsToEvadeAllHits@CCreatureAction_JackFlash@@UBE_NXZ
 00976f30	??0CCreatureAction_JackShotFloat@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	RELOCATION_MATCH	??0CCreatureAction_JackShotFloat@
-00976fc0	??0CCreatureAction_JackShotNear@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_JackShotNear@
-00977060	??0CCreatureAction_JackShotFar@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_JackShotFar@
+00976fc0	??0CCreatureAction_JackShotNear@@QAE@AAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	??0CCreatureAction_JackShotNear@@QAE@AAVCThingCreatureBase@@0@Z
+00977060	??0CCreatureAction_JackShotFar@@QAE@AAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	??0CCreatureAction_JackShotFar@@QAE@AAVCThingCreatureBase@@0@Z
 00977100	??0CCreatureAction_JackScream@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_JackScream@
 00977190	?IsToEvadeAllHits@CCreatureAction_JackScream@@UBE_NXZ	MATCH	IsToEvadeAllHits
 00977290	??0CCreatureAction_JackFloatUp@@QAE@PAVCThingCreatureBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_JackFloatUp@
@@ -18262,11 +18262,11 @@ address	symbol	status	leaf_given
 009e9fb0	?fn_009e9fb0@@YIDXZ	RELOCATION_MATCH	IsActive
 009e9fd0	?SetProgressDisplay@@YIXPAUCCountedProgressDisplay@@@Z	RELOCATION_MATCH	SetProgressDisplay
 009ea080	??0CVersion@@QAE@EEJJ@Z	MATCH	??0CVersion@
-009ea190	?Init@FableGenericVar_009ea190@@QAEXPBX@Z	MATCH	Init
-009ea1b0	?Init@FableGenericVar_009ea1b0@@QAEXPBX@Z	MATCH	Init
-009ea1d0	?Init@FableGenericVar_009ea1d0@@QAEXPBX@Z	MATCH	Init
-009ea1f0	?Init@FableGenericVar_009ea1f0@@QAEXPBX@Z	MATCH	Init
-009ea210	?Init@CGenericVar@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	Init
+009ea190	?Init@CGenericVar@@UAEXABM@Z	MATCH	?Init@CGenericVar@@UAEXABM@Z
+009ea1b0	?Init@CGenericVar@@UAEXABJ@Z	MATCH	?Init@CGenericVar@@UAEXABJ@Z
+009ea1d0	?Init@CGenericVar@@UAEXABK@Z	MATCH	?Init@CGenericVar@@UAEXABK@Z
+009ea1f0	?Init@CGenericVar@@UAEXAB_N@Z	MATCH	?Init@CGenericVar@@UAEXAB_N@Z
+009ea210	?Init@CGenericVar@@UAEXABVCCharString@@@Z	RELOCATION_MATCH	?Init@CGenericVar@@UAEXABVCCharString@@@Z
 009ea2b0	??0CConsoleCommandLine@@QAE@XZ	RELOCATION_MATCH	??0CConsoleCommandLine@
 009ea2e0	??0CConsoleCommandLine@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CConsoleCommandLine
 009ea320	?DestroyMembers@CObject_009ea320@@QAEXXZ	RELOCATION_MATCH	DestroyMembers

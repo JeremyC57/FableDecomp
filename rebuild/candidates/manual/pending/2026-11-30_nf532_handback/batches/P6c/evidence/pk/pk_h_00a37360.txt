@@ -1,0 +1,4 @@
+# leaf ??1CClassFactory@@UAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0SScalarTag@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     37 leaf=n reach=n ??1SClassTypeInfoVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     80 leaf=n reach=n ??_GCClassFactory@@UAEPAXI@Z

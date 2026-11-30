@@ -1,0 +1,8 @@
+NF532 I1 expected tracker moves (stated before the run; base1 = HEAD 02f0f67a16, agree_pdb 32,134):
+- 0x00764F70 split_unknown -> agree_pdb (??1CBase_00764f70 binding replaced, self QAE -> UAE: one spelling, FableWin.pdb)
+- 0x007650D0 agree_std -> agree_pdb (Ego_d carved ??_GCTrack@NShape@@UAEPAXI@Z)
+- 0x0126A288 split_fixable -> agree_pdb (??_7CTrack@@6B@ deleted)
+- 0x0056E2F0 agree_std -> agree_pdb (??_G MAE Ego_d carved, ??_E MAE FableWin slot line)
+- 0x009EA210 / 0x009EA1F0 / 0x009EA1D0 / 0x009EA1B0 / 0x009EA190 rtti_identified -> agree_pdb (Ego_r + FableWin)
+- slot targets 0x007650C0 / 0x00761620 / 0x00761740 stay agree_pdb (witness count +1)
+Expected: +9 agree_pdb, 0 NEW_SPLIT.

@@ -1,0 +1,2 @@
+line	tag	address	action	note
+50	HEADER_QUEUE	0x007650D0	close	HEADER_QUEUE.tsv line 50 ("NShape::CTrack model on NShape_CClosedShapeBase.h ... NF532 tries it as naming first", status "with NF532") is answered by batch I1: 0x007650D0 models only NShape::CTrack over the header's NShape::CShape with the retail vftable overrides; no T3_PORT_QUEUE line names any I1 address or slot target (searched by address, any column)

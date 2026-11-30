@@ -1,0 +1,5 @@
+## set 0: 10 objects, duplicates 1 
+  DUP ??0CClassFactory@@IAE@E@Z 00a38080.obj 00a373b0.obj;
+## set 1: 10 objects, duplicates 1 
+  DUP ??0CClassFactory@@IAE@E@Z 00a38080.obj 00a373b0.obj;
+## added by set 1: 0

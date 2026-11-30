@@ -1,0 +1,2 @@
+009ea210   WARN SHARED_HEADER_AVAILABLE CGenericVar (engine/CGenericVar.h)
+009ea210   HEADER_POLICY    -      Init

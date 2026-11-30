@@ -1,0 +1,2 @@
+009ea210   RELOCATION_MATCH PASS   Init
+  009ea210 RELOCATION_MATCH CGenericVar::?Init@CGenericVar@@UAEXABVCCharString@@@Z

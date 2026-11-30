@@ -1,0 +1,5 @@
+00764f70	DIFF	NShape::CShape	32	32	
+007650d0	NO_DUMP	NShape::CTrack	?	40	18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF532/batches/I1/evidence/layout/_lay_007650d0_H.cpp:27:39: error: use of undeclared identifier 'NShape'
+0056e2f0	SAME	NCameraModes::CCameraPointModeBase	192	192	
+009ea210	DIFF	CGenericVar	12	28	
+009ea1f0	NO_DUMP	CGenericVar	?	28	5f-8649-a32d96bb1c2d/scratchpad/w22/agentNF532/batches/I1/evidence/layout/_lay_009ea1f0_H.cpp:16:39: error: use of undeclared identifier 'CGenericVar'

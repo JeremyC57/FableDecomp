@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00739a00	??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00739a00 | ??0CCreatureAction_BlockBroken@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z | RELOCATION_MATCH | ??0CCreatureAction_BlockBroken@
+00976fc0	??0CCreatureAction_JackShotNear@@QAE@AAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	??0CCreatureAction_JackShotNear@@QAE@AAVCThingCreatureBase@@0@Z	00976fc0 | ??0CCreatureAction_JackShotNear@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z | RELOCATION_MATCH | ??0CCreatureAction_JackShotNear@
+00977060	??0CCreatureAction_JackShotFar@@QAE@AAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	??0CCreatureAction_JackShotFar@@QAE@AAVCThingCreatureBase@@0@Z	00977060 | ??0CCreatureAction_JackShotFar@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z | RELOCATION_MATCH | ??0CCreatureAction_JackShotFar@

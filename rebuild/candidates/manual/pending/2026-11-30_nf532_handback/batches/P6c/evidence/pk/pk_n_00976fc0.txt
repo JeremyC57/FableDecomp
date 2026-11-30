@@ -1,0 +1,2 @@
+# leaf ??0CCreatureAction_JackShotNear@@QAE@AAVCThingCreatureBase@@0@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCCreatureAction_JackShotNear@@UAEPAXI@Z

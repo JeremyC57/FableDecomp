@@ -1,0 +1,2 @@
+009ea1f0   MATCH            PASS   Init
+  009ea1f0 MATCH CGenericVar::?Init@CGenericVar@@UAEXAB_N@Z

@@ -1,0 +1,5 @@
+00739a00 CCreatureAction_BlockBroken::CCreatureAction_BlockBroken RELOCATION_MATCH
+OK   00739a00 self   agree_pdb        ??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+OK   00857f30 +27    split_fixable    ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z   [landed: ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z]
+OK   01267104 +2d    agree_pdb        ??_7CCreatureAction_BlockBroken@@6B@
+NAME_GATE PASS

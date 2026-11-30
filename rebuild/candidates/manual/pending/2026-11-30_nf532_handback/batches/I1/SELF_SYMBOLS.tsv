@@ -1,0 +1,9 @@
+address	symbol	status	leaf_given	current_line
+00764f70	??1CShape@NShape@@UAE@XZ	RELOCATION_MATCH	??1CShape@NShape@@UAE@XZ	00764f70 | ??1CShape@NShape@@QAE@XZ | RELOCATION_MATCH | ??1CShape@NShape
+007650d0	??_GCTrack@NShape@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTrack@NShape@@UAEPAXI@Z	007650d0 | ??_GCTrack@@UAEPAXI@Z | RELOCATION_MATCH | ScalarDeletingDestructor
+0056e2f0	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z	RELOCATION_MATCH	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z	0056e2f0 | ??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z | RELOCATION_MATCH | ??_GCCameraPointModeBase
+009ea210	?Init@CGenericVar@@UAEXABVCCharString@@@Z	RELOCATION_MATCH	?Init@CGenericVar@@UAEXABVCCharString@@@Z	009ea210 | ?Init@CGenericVar@@QAEXABVCCharString@@@Z | RELOCATION_MATCH | Init
+009ea1f0	?Init@CGenericVar@@UAEXAB_N@Z	MATCH	?Init@CGenericVar@@UAEXAB_N@Z	009ea1f0 | ?Init@FableGenericVar_009ea1f0@@QAEXPBX@Z | MATCH | Init
+009ea1d0	?Init@CGenericVar@@UAEXABK@Z	MATCH	?Init@CGenericVar@@UAEXABK@Z	009ea1d0 | ?Init@FableGenericVar_009ea1d0@@QAEXPBX@Z | MATCH | Init
+009ea1b0	?Init@CGenericVar@@UAEXABJ@Z	MATCH	?Init@CGenericVar@@UAEXABJ@Z	009ea1b0 | ?Init@FableGenericVar_009ea1b0@@QAEXPBX@Z | MATCH | Init
+009ea190	?Init@CGenericVar@@UAEXABM@Z	MATCH	?Init@CGenericVar@@UAEXABM@Z	009ea190 | ?Init@FableGenericVar_009ea190@@QAEXPBX@Z | MATCH | Init

@@ -1,0 +1,4 @@
+009ea1b0 CGenericVar::Init MATCH
+FAIL 009ea1b0 self   standin          ?Init@FableGenericVar_009ea1b0@@QAEXPBX@Z
+FAIL LOCAL_CLASS FableGenericVar_009ea1b0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

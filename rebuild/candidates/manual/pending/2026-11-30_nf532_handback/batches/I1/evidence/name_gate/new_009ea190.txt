@@ -1,0 +1,3 @@
+009ea190 CGenericVar::Init MATCH
+OK   009ea190 self   agree_pdb        ?Init@CGenericVar@@UAEXABM@Z
+NAME_GATE PASS

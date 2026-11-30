@@ -1,0 +1,17 @@
+NF532 I1 old-spelling census (R522-6 / R522-8 / NF514), HEAD 02f0f67a16: text census of rebuild/src/compiled for CCameraPointModeBase | NShape | CGenericVar | FableGenericVar | CBase_00764f70 (148 sources besides the 8 rows), every hit compiled HEAD (tools/job_cen1.sh, work/cen1) and its llvm-nm DEF/UND read.
+
+??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z: none
+??_ECCameraPointModeBase@NCameraModes@@UAEPAXI@Z: none
+??1CCameraPointModeBase@NCameraModes@@UAE@XZ: none
+??1CShape@NShape@@QAE@XZ: 00761bd0(T) 00762480(T) 00762ab0(T) 00765050(T) 
+??1CBase_00764f70@@QAE@XZ: none
+??_7CTrack@@6B@: none
+??_GCTrack@@UAEPAXI@Z: none
+?Init@CGenericVar@@QAEXABVCCharString@@@Z: none
+FableGenericVar_009ea1f0: none
+FableGenericVar_009ea1d0: none
+FableGenericVar_009ea1b0: none
+FableGenericVar_009ea190: none
+??1CShape@NShape@@UAE@XZ: 007634e0(U) 00765080(T) 00765370(T) 
+
+Reading: the old selves / leaf callees of the 8 rows (UAE CCameraPointModeBase ??_G / ??_E / ??1, ??1CBase_00764f70, ??_7CTrack@@6B@, ??_GCTrack@@, the QAE / stand-in Init spellings) are emitted by no other landed object: their table lines go (TABLE_CHANGES) and nothing needs a rewitness. ??1CShape@NShape@@QAE@XZ stays the self of 0x00761BD0 / 0x00765050 (and is defined by 0x00762480 / 0x00762AB0): unchanged, no table line names it. ??1CShape@NShape@@UAE@XZ (the new spelling) is defined pick-any by 0x00765080 / 0x00765370 (link set X) and UND in 0x007634E0.

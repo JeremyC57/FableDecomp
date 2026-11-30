@@ -1,0 +1,38 @@
+== HEAD NCameraModes::CCameraPointModeBase
+         0 | struct NCameraModes::CCameraPointModeBase
+         0 |   struct NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     unsigned char[160] _body
+       164 |   struct CIntelligentPointer PCameraPoint
+       164 |     struct CBaseIntelligentPointer (primary base)
+       164 |       (CBaseIntelligentPointer vftable pointer)
+       168 |       void * PItem
+       172 |   class C3DVector Pos
+       172 |     float X
+       176 |     float Y
+       180 |     float Z
+       184 |   float FOV
+       188 |   _Bool CutInto
+       189 |   _Bool CutOutOf
+           | [sizeof=192, align=4,
+           |  nvsize=192, nvalign=4]
+
+== NEW
+         0 | struct NCameraModes::CCameraPointModeBase
+         0 |   struct NCameraModes::CBase (primary base)
+         0 |     (CBase vftable pointer)
+         4 |     unsigned char[160] _body
+       164 |   struct CIntelligentPointer PCameraPoint
+       164 |     struct CBaseIntelligentPointer (primary base)
+       164 |       (CBaseIntelligentPointer vftable pointer)
+       168 |       void * PItem
+       172 |   class C3DVector Pos
+       172 |     float X
+       176 |     float Y
+       180 |     float Z
+       184 |   float FOV
+       188 |   _Bool CutInto
+       189 |   _Bool CutOutOf
+           | [sizeof=192, align=4,
+           |  nvsize=192, nvalign=4]
+

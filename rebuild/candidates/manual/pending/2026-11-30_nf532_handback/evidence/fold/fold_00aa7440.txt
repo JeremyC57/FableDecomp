@@ -1,0 +1,29 @@
+A ??1C3DMeshFileXLoader@@UAE@XZ 11 fda4704fce0c
+B ??1C3DMeshFileLoader@@UAE@XZ 1021 4899886ab666
+A_reloc 2 6 ??_7C3DMeshFileXLoader@@6B@ 0129e450
+A_reloc 7 20 ??1C3DMeshFileLoader@@UAE@XZ 00a9a900
+B_reloc 6 6 ??_7C3DMeshFileLoader@@6B@ 0129e0d0
+B_reloc 48 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 103 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 158 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 213 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 268 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 323 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 378 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 433 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 479 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 519 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 559 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 599 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 639 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 679 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 719 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 759 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 799 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 839 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 879 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 919 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 959 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 999 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 1017 20 ??1CChunkedFileLoader@@UAE@XZ 00aa7540
+VERDICT NOT_EQUAL

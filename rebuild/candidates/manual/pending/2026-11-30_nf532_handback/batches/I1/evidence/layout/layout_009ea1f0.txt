@@ -1,0 +1,16 @@
+== HEAD CGenericVar
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF532/batches/I1/evidence/layout/_lay_009ea1f0_H.cpp:16:39: error: use of undeclared identifier 'CGenericVar'
+== NEW
+         0 | class CGenericVar
+         0 |   (CGenericVar vftable pointer)
+         4 |   EGenericVarType Type
+         8 |   class CCharString ValString
+         8 |     CCharStringData * storage_
+        12 |   long ValSLONG
+        16 |   unsigned long ValULONG
+        20 |   _Bool ValBool
+        24 |   float ValFloat
+           | [sizeof=28, align=4,
+           |  nvsize=28, nvalign=4]
+

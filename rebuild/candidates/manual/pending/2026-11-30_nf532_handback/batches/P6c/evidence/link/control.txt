@@ -1,0 +1,7 @@
+## set 0: 10 objects, duplicates 1 
+  DUP ??0CClassFactory@@IAE@E@Z 00a38080.obj 00a373b0.obj;
+## set 1: 11 objects, duplicates 2 
+  DUP ??0CClassFactory@@IAE@E@Z 00a38080.obj 00a373b0.obj;
+  DUP ??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z plant_00739a00.obj 00739a00.obj;
+## added by set 1: 1
+  NEWDUP ??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z plant_00739a00.obj 00739a00.obj;

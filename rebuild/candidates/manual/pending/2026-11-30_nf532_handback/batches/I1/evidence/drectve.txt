@@ -1,0 +1,8 @@
+00764f70 drectve EQUAL
+007650d0 drectve EQUAL
+0056e2f0 drectve EQUAL
+009ea210 drectve EQUAL
+009ea1f0 drectve EQUAL
+009ea1d0 drectve EQUAL
+009ea1b0 drectve EQUAL
+009ea190 drectve EQUAL

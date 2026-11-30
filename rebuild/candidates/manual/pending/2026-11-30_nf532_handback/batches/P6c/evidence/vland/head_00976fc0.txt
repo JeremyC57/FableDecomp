@@ -1,0 +1,4 @@
+00976fc0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00976fc0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00976fc0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_JackShotNear (engine/CCreatureAction_JackShotNear.h)
+00976fc0   HEADER_POLICY    -      CCreatureAction_JackShotNear

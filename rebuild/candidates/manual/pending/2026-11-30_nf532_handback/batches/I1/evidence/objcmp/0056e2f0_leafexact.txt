@@ -1,0 +1,11 @@
+A ??_GCCameraPointModeBase@NCameraModes@@UAEPAXI@Z 49 41503a0193cc
+B ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z 49 41503a0193cc
+A_reloc 11 6 ??_7CCameraPointModeBase@NCameraModes@@6B@ 0124dddc
+A_reloc 16 20 ??1CBaseIntelligentPointer@@UAE@XZ 00a01c10
+A_reloc 23 20 ??1CBase@NCameraModes@@UAE@XZ 0056e0e0
+A_reloc 36 20 ??3@YAXPAX@Z 00bfe9bc
+B_reloc 11 6 ??_7CCameraPointModeBase@NCameraModes@@6B@ 0124dddc
+B_reloc 16 20 ??1CBaseIntelligentPointer@@UAE@XZ 00a01c10
+B_reloc 23 20 ??1CBase@NCameraModes@@UAE@XZ 0056e0e0
+B_reloc 36 20 ??3@YAXPAX@Z 00bfe9bc
+VERDICT EQUAL

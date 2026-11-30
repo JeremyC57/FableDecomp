@@ -1,0 +1,7 @@
+NF532 I1 definer link (run 2, the graded form), stated before the run (RHP8-6, R504-8).
+X = HEAD objects of the emitters 0x0056E3E0, 0x0069DF50, 0x009EA230 (EMITTERS.tsv), every landed row whose self / Leaf is a symbol the unit gains
+(gained.txt :self: 0x00764FC0, ??_GCShape@NShape@@UAEPAXI@Z), plus the landed objects that define ??1CShape@NShape@@UAE@XZ pick-any (0x00765080,
+0x00765370; object census) and the other ~CShape copies (0x00761BD0, 0x00765050, self ??1CShape@NShape@@QAE@XZ).
+unit (X + HEAD rows v X + new rows): 0 new duplicates. 0x00764F70 now defines ??1CShape@NShape@@UAE@XZ inline (COMDAT select 2, pick-any, as
+0x00765080 / 0x00765370 do); run 1 (work/I1_run1, out-of-line select 1) read +1 on that symbol, which is why the row changed.
+control (X + new v X + new + byte copy of 0x009EA1F0's new object): exactly +1, the planted strong ?Init@CGenericVar@@UAEXAB_N@Z (select 1: not vacuous).

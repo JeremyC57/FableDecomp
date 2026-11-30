@@ -1,0 +1,2 @@
+00739a00   RELOCATION_MATCH PASS   CCreatureAction_BlockBroken
+  00739a00 RELOCATION_MATCH CCreatureAction_BlockBroken::??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

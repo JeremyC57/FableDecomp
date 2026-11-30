@@ -1,0 +1,4 @@
+graded False ?Init@CGenericVar@@QAEXABVCCharString@@@Z -> ?Init@CGenericVar@@UAEXABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 27 27
+DEF ?Init@CGenericVar@@QAEXABVCCharString@@@Z strong/code -> -
+DEF ?Init@CGenericVar@@UAEXABVCCharString@@@Z - -> strong/code

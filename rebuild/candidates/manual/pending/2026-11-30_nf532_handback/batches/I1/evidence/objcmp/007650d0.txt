@@ -1,0 +1,24 @@
+graded False ??_GCTrack@@UAEPAXI@Z -> ??_GCTrack@NShape@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 36 36
+DEF ??0CBase_00764f70@@QAE@XZ pickany/code -> -
+DEF ??0CTrack@@QAE@XZ pickany/code -> -
+DEF ??0CTrack@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z - -> pickany/code
+DEF ??_7CBase_00764f70@@6B@ pickany/data -> -
+DEF ??_7CTrack@@6B@ pickany/data -> -
+DEF ??_7CTrack@NShape@@6B@ - -> pickany/data
+DEF ??_GCTrack@@UAEPAXI@Z pickany/code -> -
+DEF ??_GCTrack@NShape@@UAEPAXI@Z - -> pickany/code
+DEF ?MakeOne@@YAPAXXZ strong/code -> -
+DEF ?MakeTrack@?A0x58df016b@@YAPAVCTrack@NShape@@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z - -> strong/code
+UND ??0CShape@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z - new
+UND ??1CBase_00764f70@@QAE@XZ head -
+UND ??1CShape@NShape@@UAE@XZ - new
+UND ??_GCTrack@@UAEPAXI@Z head -
+UND ??_GCTrack@NShape@@UAEPAXI@Z - new
+UND ?EditorDrawPreparePrimitivesForRendering@CTrack@NShape@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@ABVCRGBColour@@@Z - new
+UND ?GetType@CTrack@NShape@@UBE?AW4EShape@2@XZ - new
+UND ?IsPosInShape@CTrack@NShape@@UBE_NABVC3DVector@@@Z - new
+UND ?OnSerialise@CShape@NShape@@UAEXAAVCPersistContext@@JABVC2DCoordI@@@Z - new
+UND ?UpdateSubdivisions@CShape@NShape@@UAEXXZ - new
+UND ?v00@CBase_00764f70@@UAEXXZ head -
+UND __fltused - new

@@ -1,0 +1,9 @@
+A ??1CShape@NShape@@QAE@XZ 43 6753dac0bbe3
+B ??1CShape@NShape@@UAE@XZ 43 6753dac0bbe3
+A_reloc 5 6 ??_7CShape@NShape@@6B@ 0126a208
+A_reloc 18 20 _free 00bfea14
+A_reloc 34 20 _free 00bfea14
+B_reloc 5 6 ??_7CShape@NShape@@6B@ 0126a208
+B_reloc 18 20 _free 00bfea14
+B_reloc 34 20 _free 00bfea14
+VERDICT EQUAL

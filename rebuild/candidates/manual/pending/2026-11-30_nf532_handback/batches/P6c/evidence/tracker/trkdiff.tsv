@@ -1,0 +1,12 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00739a00	split_fixable	agree_pdb	2	1	unit:00739a00	??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (00734c60,self)
+CHANGED	00739a40	agree_pdb	agree_pdb	1	1	-	?IsActionReadyForInterruption@CCreatureAction_BlockBroken@@UBE_NXZ (00739a00,self)
+CHANGED	00739d80	agree_pdb	agree_pdb	1	1	-	?Clone@CCreatureAction_BlockBroken@@UBEPAVCCreatureActionBase@@XZ (00739a00,self)
+CHANGED	008559e0	agree_pdb	agree_pdb	1	1	-	?Initialise@CCreatureAction_BlockBroken@@UAEXXZ (00739a00,self)
+CHANGED	008571a0	agree_pdb	agree_pdb	1	1	-	?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ (00739a00,self)
+SPLIT_CLOSED	00976fc0	split_fixable	agree_pdb	2	1	unit:00976fc0	??0CCreatureAction_JackShotNear@@QAE@AAVCThingCreatureBase@@0@Z (00975bb0,self)
+CHANGED	00977040	agree_pdb	agree_pdb	1	1	-	?IsToFaceTarget@CCreatureAction_JackShotNear@@UBE_NXZ (00976fc0,self)
+SPLIT_CLOSED	00977060	split_fixable	agree_pdb	2	1	unit:00977060	??0CCreatureAction_JackShotFar@@QAE@AAVCThingCreatureBase@@0@Z (00975bb0,self)
+CHANGED	009770e0	agree_pdb	agree_pdb	1	1	-	?IsToFaceTarget@CCreatureAction_JackShotFar@@UBE_NXZ (00977060,self)
+CHANGED	00977560	agree_pdb	agree_pdb	1	1	-	?Clone@CCreatureAction_JackShotNear@@UBEPAVCCreatureActionBase@@XZ (00976fc0,self)
+CHANGED	00977590	agree_pdb	agree_pdb	1	1	-	?Clone@CCreatureAction_JackShotFar@@UBEPAVCCreatureActionBase@@XZ (00977060,self)

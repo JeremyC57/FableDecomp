@@ -1,0 +1,36 @@
+== HEAD NShape::CShape
+         0 | class NShape::CShape
+         0 |   (CShape vftable pointer)
+         4 |   long m_id
+         8 |   struct CRetailVector_pod m_points
+         8 |     void * m_pFirst
+        12 |     void * m_pLast
+        16 |     void * m_pEnd
+        20 |   struct CRetailVector_pod m_edges
+        20 |     void * m_pFirst
+        24 |     void * m_pLast
+        28 |     void * m_pEnd
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+== NEW
+         0 | class NShape::CShape
+         0 |   (CShape vftable pointer)
+         4 |   CTCShapeManager & Owner
+         8 |   class std::vector<class C3DVector> Points
+         8 |     class std::_Vector_base<class C3DVector, class std::allocator<class C3DVector> > (base)
+         8 |       class C3DVector * _M_start
+        12 |       class C3DVector * _M_finish
+        16 |       class std::_STLP_alloc_proxy<class C3DVector *, class C3DVector, class std::allocator<class C3DVector> > _M_end_of_storage
+        16 |         class std::allocator<class C3DVector> (base) (empty)
+        16 |         class C3DVector * _M_data
+        20 |   class std::vector<class C3DVector *> SelectedPoints
+        20 |     class std::_Vector_base<class C3DVector *, class std::allocator<class C3DVector *> > (base)
+        20 |       class C3DVector ** _M_start
+        24 |       class C3DVector ** _M_finish
+        28 |       class std::_STLP_alloc_proxy<class C3DVector **, class C3DVector *, class std::allocator<class C3DVector *> > _M_end_of_storage
+        28 |         class std::allocator<class C3DVector *> (base) (empty)
+        28 |         class C3DVector ** _M_data
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+

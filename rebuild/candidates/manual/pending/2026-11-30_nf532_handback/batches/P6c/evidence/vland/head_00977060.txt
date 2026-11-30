@@ -1,0 +1,4 @@
+00977060   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00977060   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00977060   WARN SHARED_HEADER_AVAILABLE CCreatureAction_JackShotFar (engine/CCreatureAction_JackShotFar.h)
+00977060   HEADER_POLICY    -      CCreatureAction_JackShotFar

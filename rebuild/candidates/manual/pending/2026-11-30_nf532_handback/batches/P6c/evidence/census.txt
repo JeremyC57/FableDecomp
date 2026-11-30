@@ -1,0 +1,11 @@
+NF532 P6c old-spelling census (R522-6 / R522-8 / NF514), HEAD as base1: text census of rebuild/src/compiled for the batch classes (CCreatureAction_BlockBroken / _JackShotNear / _JackShotFar, ~CClassFactory: 20 sources besides the rows, work/cen2_files.txt), every hit compiled HEAD (tools/job_cen2.sh) and llvm-nm read.
+??0CCreatureAction_BlockBroken@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 
+??0CCreatureAction_JackShotNear@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 
+??0CCreatureAction_JackShotFar@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 
+??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 00734c60(U) 
+??0CCreatureAction_JackShotNear@@QAE@AAVCThingCreatureBase@@0@Z: 00975bb0(U) 
+??0CCreatureAction_JackShotFar@@QAE@AAVCThingCreatureBase@@0@Z: 00975bb0(U) 
+??_7CCreatureAction_BlockBroken@@6B@: 00739d80(R) 
+??_7CCreatureAction_JackShotNear@@6B@: 00977560(R) 
+??_7CCreatureAction_JackShotFar@@6B@: 00977590(R) 
+Reading: the old (PAV) self spellings are emitted by no other landed object and no table line names them (rec spellings: self only); the new spellings are UND in the landed callers 0x00734C60 / 0x00975BB0 (whose table lines already bind them: the split closes) and defined by no other object. The vftables are pick-any in the sibling Clone rows.

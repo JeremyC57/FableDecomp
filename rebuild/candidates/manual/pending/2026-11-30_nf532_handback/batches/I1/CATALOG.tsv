@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+007650d0	NShape::CTrack::`scalar deleting destructor'	NShape::CTrack	was CTrack::ScalarDeletingDestructor (module CTrack): RTTI .?AVCTrack@NShape@@ (vftable 0x0126A288), Ego_d carved ??_GCTrack@NShape@@UAEPAXI@Z, FableWin.pdb ??_ECTrack@NShape@@UAEPAXI@Z (NF529 I1 CATALOG line, carried with the row)

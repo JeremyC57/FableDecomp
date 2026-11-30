@@ -1,0 +1,20 @@
+== HEAD (strict, root_head)
+00764f70 rc=0 00764f70   RELOCATION_MATCH PASS   ~CShape
+007650d0 rc=0 007650d0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0056e2f0 rc=0 0056e2f0   HEADER_POLICY    -      `scalar_deleting_destructor'
+009ea210 rc=0 009ea210   HEADER_POLICY    -      Init
+009ea1f0 rc=0 009ea1f0   MATCH            PASS   Init
+009ea1d0 rc=0 009ea1d0   MATCH            PASS   Init
+009ea1b0 rc=0 009ea1b0   MATCH            PASS   Init
+009ea190 rc=0 009ea190   MATCH            PASS   Init
+ALLDONE
+== NEW (strict, root_head)
+00764f70 rc=0 00764f70   RELOCATION_MATCH PASS   ~CShape
+007650d0 rc=0 007650d0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+0056e2f0 rc=0 0056e2f0   HEADER_POLICY    -      `scalar_deleting_destructor'
+009ea210 rc=0 009ea210   RELOCATION_MATCH PASS   Init
+009ea1f0 rc=0 009ea1f0   MATCH            PASS   Init
+009ea1d0 rc=0 009ea1d0   MATCH            PASS   Init
+009ea1b0 rc=0 009ea1b0   MATCH            PASS   Init
+009ea190 rc=0 009ea190   MATCH            PASS   Init
+ALLDONE

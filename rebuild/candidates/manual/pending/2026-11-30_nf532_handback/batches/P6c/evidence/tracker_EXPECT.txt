@@ -1,0 +1,1 @@
+NF532 P6c expected tracker moves (stated before the run; base1): 0x00739A00 / 0x00976FC0 / 0x00977060 split_fixable -> agree_pdb (the callers already bind the PDB spelling; the PAV self goes); slot targets of the adds stay agree_pdb (witness +1). Expected +3 agree_pdb, 0 NEW_SPLIT.

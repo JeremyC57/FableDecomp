@@ -1,0 +1,35 @@
+A ??1CEnginePrimitiveManager2DStaticMeshes@@UAE@XZ 11 fda4704fce0c
+B ??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ 1307 6906b12bfbc7
+A_reloc 2 6 ??_7CEnginePrimitiveManager2DStaticMeshes@@6B@ 012a5160
+A_reloc 7 20 ??1CEnginePrimitiveManagerStaticMeshesBase@@UAE@XZ 00ba8c70
+B_reloc 15 6 ??_7CVertexShader@@6B@ 0129b3d0
+B_reloc 39 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 162 6 ??_7CPixelShader@@6B@ 0129a054
+B_reloc 185 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 226 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 269 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 314 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 362 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 410 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 458 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 497 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 534 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 571 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 608 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 645 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 682 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 730 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 778 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 826 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 874 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 922 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 970 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 1018 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 1066 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 1114 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 1162 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 1210 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 1250 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 1290 6 ??_7CShaderBase@@6B@ 0129a030
+B_reloc 1303 20 ??1CEnginePrimitiveManagerOcclusionBase@@UAE@XZ 00b38590
+VERDICT NOT_EQUAL

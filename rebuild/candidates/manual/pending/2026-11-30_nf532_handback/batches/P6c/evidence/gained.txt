@@ -1,0 +1,8 @@
+00739a00.obj GAINED ??0CCreatureAction_BlockBroken@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 00739a00:binding
+00739a00.obj GAINED ??_GCCreatureAction_BlockBroken@@UAEPAXI@Z -
+00976fc0.obj GAINED ??0CCreatureAction_JackShotNear@@QAE@AAVCThingCreatureBase@@0@Z 00976fc0:binding
+00976fc0.obj GAINED ??_GCCreatureAction_JackShotNear@@UAEPAXI@Z -
+00977060.obj GAINED ??0CCreatureAction_JackShotFar@@QAE@AAVCThingCreatureBase@@0@Z 00977060:binding
+00977060.obj GAINED ??_GCCreatureAction_JackShotFar@@UAEPAXI@Z -
+00a37360.obj GAINED ??1CClassFactory@@MAE@XZ 00a37360:binding
+00a37360.obj GAINED ??_GCClassFactory@@MAEPAXI@Z 00a38080:binding 00a38080:self_leaf

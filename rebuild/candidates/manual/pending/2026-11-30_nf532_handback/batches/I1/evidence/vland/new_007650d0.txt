@@ -1,0 +1,3 @@
+007650d0   WARN STANDIN_LEAF ??_GCTrack@NShape@@UAEPAXI@Z (catalog CTrack::ScalarDeletingDestructor; names another function)
+007650d0   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+  007650d0 RELOCATION_MATCH CTrack::??_GCTrack@NShape@@UAEPAXI@Z

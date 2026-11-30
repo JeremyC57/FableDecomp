@@ -1,0 +1,4 @@
+graded False ?Init@FableGenericVar_009ea1f0@@QAEXPBX@Z -> ?Init@CGenericVar@@UAEXAB_N@Z
+leaf_raw_equal True leaf_masked_equal True 19 19
+DEF ?Init@CGenericVar@@UAEXAB_N@Z - -> strong/code
+DEF ?Init@FableGenericVar_009ea1f0@@QAEXPBX@Z strong/code -> -
