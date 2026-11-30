@@ -1,0 +1,25 @@
+item	addresses	what	source	status
+0x00436560 CFadeInFadeOutBase ctor	00436560	port onto FABLE_RETAIL_CFADEINFADEOUTBASE_HP29_INLINE_CTOR with an emission harness; expected link duplicate 1 -> 0 (R522-5, RHP29-1)	HP30 NOTES.md item 3	queued
+0x00548790 CUserProfileManager accessors	00548790	14 accessors to declare on engine/CUserProfileManager.h	NF524 ITEM1_YIELD.tsv	queued
+header_lane no	00a47020	??_EC3DSkeletalMorph@@UAEPAXI@Z (C3DSkeletalMorph.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane inconclusive	008ffaaa	??_ECAIStateGroup_VillageTaskSecuritySweep@@UAEPAXI@Z (CAIStateGroup_VillageTaskSecuritySweep.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+header_lane no	00a399e0	??_ECCRCSymbolMap@@UAEPAXI@Z (CCRCSymbolMap.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane no	004567bf	??_ECCameraManagerDef@@UAEPAXI@Z (CCameraManagerDef.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane no	0045d500	?Copy@CCameraManagerDef@@UAEXPBVCDefClassBase@@@Z (CCameraManagerDef.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane no	008c3910	?IsToFaceTarget@CCombatAction_WillForcePushInto@@UBE_NXZ (CCombatAction_WillForcePushInto.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane no	008c6b20	?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ (CCreatureAction_TrollGroundPound.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane no	00b84070	??_ECEnginePrimitiveSimulationInfo@@UAEPAXI@Z (CEnginePrimitiveSimulationInfo.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane inconclusive	00456515	??_ECFactionDef@@UAEPAXI@Z (CFactionDef.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+header_lane inconclusive	009f8af0	??_ECGraphicBankManager@@UAEPAXI@Z (CGraphicBankManager.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+header_lane no	00827850	?DrawGetHeightMapSizeX@CMap@@UBEJXZ (CMap.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane no	00827860	?DrawGetHeightMapSizeY@CMap@@UBEJXZ (CMap.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane inconclusive	00455d28	??_ECMaterialDef@@UAEPAXI@Z (CMaterialDef.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+header_lane inconclusive	0067c570	??_ECOpinionReactionManagerDef@@UAEPAXI@Z (COpinionReactionManagerDef.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+header_lane no	0045c549	?Copy@CSoundThemeDef@@UAEXPBVCDefClassBase@@@Z (CSoundThemeDef.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane inconclusive	007cf390	??_ECTCCreatureTintEffect@@UAEPAXI@Z (CTCCreatureTintEffect.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+header_lane inconclusive	004dcde1	??_ECTCDRumble@@UAEPAXI@Z (CTCDRumble.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+header_lane nocompile	004d96b7	??_ECTCFlourishTarget@@UAEPAXI@Z (CTCFlourishTarget.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+header_lane no	0045951b	?Transfer@CThingPhysicalSwitchDef@@UAEXAAVCPersistContext@@@Z (CThingPhysicalSwitchDef.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane no	00406800	?OnPostDeviceReset@CUserProfileManager@@MAE_NXZ (CUserProfileManager.h)	HP30 HEADER_LANE_SCREEN.tsv	queued
+header_lane inconclusive	00873b20	??_ECSimplePointBase@NCameraModes@@UAEPAXI@Z (NCameraModes_CSimplePointBase.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
+header_lane inconclusive	00811ec0	??_ECEventKilledCreature@NEntityEvents@@UAEPAXI@Z (NEntityEvents_CEventKilledCreature.h)	HP30 HEADER_LANE_SCREEN.tsv	queued (inconclusive / nocompile: hand-read first)
