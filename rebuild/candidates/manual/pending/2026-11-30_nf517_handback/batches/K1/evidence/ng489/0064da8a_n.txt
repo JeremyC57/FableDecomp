@@ -1,0 +1,9 @@
+0064da8a CDraw2DText::CDraw2DText RELOCATION_MATCH
+OK   0064cc65 +d     split_fixable    ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z   [landed: ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z,??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z]
+OK   0064da8a self   agree_pdb        ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+FAIL 00655b4e +1f    split_unknown    ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z   [landed: ??0CRetailList_node0x34@@QAE@ABUCRetailAllocator@@@Z]
+FAIL 0125a5d0 +1a    split_fixable    ??_7CDraw2DText@NPlayerGui@@6B@   [landed: ??_7CDraw2DText@@6B@]
+FAIL RELOC_NAME: ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z -> 00655b4e labelled 'std_list_allocate_sentinel_0x34'
+FAIL SHARED_HEADER_AVAILABLE (test) CDrawBase: #include "engine/NPlayerGui_CDrawBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDraw2DText: #include "engine/NPlayerGui_CDraw2DText.h"
+NAME_GATE FAIL (5)

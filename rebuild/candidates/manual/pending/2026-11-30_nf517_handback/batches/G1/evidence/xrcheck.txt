@@ -1,0 +1,4 @@
+008c74f0	BAD	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ -> none	006923a0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+008c74f0	BAD	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ -> none	00856240	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+008c74f0	BAD	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ -> none	00859ef0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+008c74f0	BAD	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z -> none	009ada10	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

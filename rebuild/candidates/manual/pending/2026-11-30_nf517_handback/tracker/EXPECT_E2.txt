@@ -1,0 +1,4 @@
+E2 tracker dry run, expectation written before the run (A = tree after HP21, B = overlay with batches/E2: rows, SELF_SYMBOLS, TABLE_CHANGES):
+- exactly 4 moves to agree_pdb: 0x00692870, 0x00692960, 0x00692C80 rtti_identified -> agree_pdb (selves = the RTTI slot names, both PDBs);
+  0x006627F0 split_fixable -> agree_pdb (its last stand-in binder ?Convert@TimeConverter@@QAEMH@Z deleted with 0x00692960's respell).
+- 0x00692DB0 stays agree_pdb (self unchanged; the dropped QAE copy was in no table line). 0 new splits; agree_pdb 31,942 -> 31,946.

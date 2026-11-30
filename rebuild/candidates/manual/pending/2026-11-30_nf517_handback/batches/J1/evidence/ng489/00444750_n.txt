@@ -1,0 +1,7 @@
+00444750 CCountedPointer<NPlayerGui::CDrawQuickAccessIcons>::Reset RELOCATION_MATCH
+OK   00443890 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00443890@@YIXPAX@Z]
+OK   00444750 self   agree_pdb        ?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z -> 00443890 labelled '_global::DeleteObject_00443890'
+NAME_GATE FAIL (1)

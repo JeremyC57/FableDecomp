@@ -1,0 +1,1 @@
+0064da8a	H copies=1 neq=0 | N copies=13 neq=0	COPIES 1->13	leaf ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

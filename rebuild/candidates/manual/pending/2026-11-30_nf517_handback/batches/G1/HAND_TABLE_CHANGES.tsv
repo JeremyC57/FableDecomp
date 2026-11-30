@@ -1,0 +1,2 @@
+action	symbol	target	witness	note	apply_table_dry
+add	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	006923a0	008c74f0	R495-2 (R515 vftable form): the new 0x008C74F0 object binds the MBE name from its emitted ??_7CCreatureAction_RockTrollShakeAndExplode@@6B@ slot 64; retail vftable 0x0128154C slot 64 = 0x006923A0 (rtti-vtables-full.tsv); no line records the pair	{'add': 1} misses 0 multi-target before 21 after 21 new [] 

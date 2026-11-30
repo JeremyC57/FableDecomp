@@ -1,0 +1,24 @@
+## HEAD set (3 objects): 00443890/work 00444750/work 00445120/work
+duplicates 0
+UNRESOLVED 1 ?Cleanup_00441cb0@T@@QAEXXZ
+UNRESOLVED 1 ?Destroy_00443890@@YIXPAX@Z
+UNRESOLVED 1 ?Destroy_00444d70@@YIXPAX@Z
+DEFINED ?Reset@CCountedPointer_00443890@@QAEXPAX@Z in 00444750.obj
+DEFINED ?Reset@CCountedPointer_00444d70@@QAEXPAX@Z in 00445120.obj
+DEFINED @OnDie@4 in 00443890.obj
+## new set (3 objects): 00443890/work 00444750/work 00445120/work
+duplicates 0
+UNRESOLVED 1 ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z
+DEFINED ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ in 00443890.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z in 00443890.obj
+DEFINED ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z in 00445120.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z in 00444750.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00443890@@QAEXPAX@Z
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00444d70@@QAEXPAX@Z
+RESOLVED_TO_GONE @OnDie@4
+NEW_UNRESOLVED ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z (not at HEAD)
+GONE_UNRESOLVED ?Cleanup_00441cb0@T@@QAEXXZ 
+GONE_UNRESOLVED ?Destroy_00443890@@YIXPAX@Z 
+GONE_UNRESOLVED ?Destroy_00444d70@@YIXPAX@Z 
+LK_DONE

@@ -1,0 +1,5 @@
+G1 definer link (RHP8-6), stated before the run. One object per TU: the owner 0x008C74F0's object stands for the Option S unit (the thin
+row 0x008C7D30's object is the same TU). The unit gains no self name (none of the 7 gained pick-any names is a landed self in the base rec
+dump), so no definer row joins. Expected: HEAD 0 duplicates -> new 0; the four respelled UNDs (3 letters + the manager call) unresolved on
+both sides under their HEAD / new spelling (externals outside the set). Plant: a copy of the new owner object, strongdefs505 = 2
+(FinishAction, GetTrollBattle) -> +2 LNK4006, exactly on those two names.

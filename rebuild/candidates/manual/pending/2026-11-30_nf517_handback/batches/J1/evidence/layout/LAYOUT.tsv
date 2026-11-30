@@ -1,0 +1,3 @@
+00443890	NO_DUMP	4	?	?	
+00444750	NO_DUMP	CCountedPointer_00443890	8	?	6bb1c2d/scratchpad/w22/agentNF517/batches/J1/evidence/layout/_lay_00444750_N.cpp:17:39: error: use of undeclared identifier 'CCountedPointer_00443890'
+00445120	NO_DUMP	CCountedPointer_00444d70	8	?	6bb1c2d/scratchpad/w22/agentNF517/batches/J1/evidence/layout/_lay_00445120_N.cpp:17:39: error: use of undeclared identifier 'CCountedPointer_00444d70'

@@ -93251,7 +93251,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443890'
-        Module = '_global'
+        Module = 'CCountedPointer<NPlayerGui::CDrawQuickAccessIcons>'
         Source = '00/44/CTCMapwho_OnDie_00443890.cpp'
         TestSource = '00/44/CTCMapwho_OnDie_00443890_test.cpp'
         PassPattern = 'PASS_00443890'
@@ -192610,7 +192610,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0064da8a'
-        Module = 'CDraw2DText'
+        Module = 'NPlayerGui::CDraw2DText'
         Source = '00/64/CDraw2DText_CDraw2DText_0064da8a.cpp'
         TestSource = '00/64/CDraw2DText_CDraw2DText_0064da8a_test.cpp'
         PassPattern = '0064da8a_TEST PASS'

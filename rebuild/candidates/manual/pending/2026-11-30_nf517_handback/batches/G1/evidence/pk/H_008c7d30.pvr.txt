@@ -1,0 +1,1 @@
+NEQ 008c78f0 157 ?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z not referenced by the leaf

@@ -1,0 +1,20 @@
+addr       parity           behav  name
+008c74f0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008c74f0   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+008c74f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008c74f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008c74f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c74f0   WARN SHARED_HEADER_AVAILABLE CTrollBattleDef (engine/CTrollBattleDef.h)
+008c74f0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008c74f0   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+008c74f0   WARN RELOC_NAME: ?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z -> 008c78f0 labelled 'CDefClassBase::GetSubDef<CTrollBattleDef>'
+008c74f0   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 1
+  008c74f0 RELOCATION_MATCH CCreatureAction_RockTrollFallToDeath::?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+008c7d30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  008c7d30 RELOCATION_MATCH CCreatureAction_RockTrollShakeAndExplode::??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z

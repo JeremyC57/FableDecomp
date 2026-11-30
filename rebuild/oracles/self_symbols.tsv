@@ -672,7 +672,7 @@ address	symbol	status	leaf_given
 004437c0	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z
 004437e0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
 00443820	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z
-00443890	@OnDie@4	RELOCATION_MATCH	OnDie
+00443890	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z
 004438b0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
 00443980	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
 004439c0	@OnDie@4	RELOCATION_MATCH	OnDie
@@ -689,7 +689,7 @@ address	symbol	status	leaf_given
 00444590	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z
 00444600	?Reset@CCountedPointer_004437e0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00444670	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@QAEXPAVCDrawPerceivers@NPlayerGui@@@Z
-00444750	?Reset@CCountedPointer_00443890@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00444750	?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z
 004447c0	?Reset@CCountedPointer_004438b0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00444910	?Reset@CCountedPointer_00443980@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00444980	?Reset@CCountedPointer_004439c0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
@@ -702,7 +702,7 @@ address	symbol	status	leaf_given
 00444e50	?CGuiControlTreePane_Destructor_5@@YIXPAUGuiControlTreePaneOverlay5@@@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_5
 00444ed0	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ
 00444f20	?ScalarDeletingDestructor@CPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00445120	?Reset@CCountedPointer_00444d70@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00445120	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z
 00445270	?Reset@CCountedPointer_00444e10@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 004452e0	?Reset@CCountedPointer_00444e50@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00445350	@OnDie@4	RELOCATION_MATCH	OnDie
@@ -6922,7 +6922,7 @@ address	symbol	status	leaf_given
 0064d6a8	?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	Update
 0064da5c	?fn_0064da5c@@YIXPAUOH@@@Z	RELOCATION_MATCH	OnHeroHit
 0064da6e	??0CDrawScriptScreenText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDrawScriptScreenText@
-0064da8a	??0CDraw2DText@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDraw2DText@
+0064da8a	??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	RELOCATION_MATCH	??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 0064dab4	??0CDrawTargetInfo@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	RELOCATION_MATCH	??0CDrawTargetInfo@
 0064dae0	?AddChangeText@CStatBar@NPlayerGui@@QAEXABVCRGBColour@@ABVCWideString@@J_N@Z	RELOCATION_MATCH	AddChangeText
 0064dfde	?SetRegion@CDrawMiniMap@NPlayerGui@@QAEXABVCRegion@@@Z	RELOCATION_MATCH	SetRegion
@@ -14800,14 +14800,14 @@ address	symbol	status	leaf_given
 008c64f0	?Initialise@CCreatureAction_TrollThrowProjectile@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_TrollThrowProjectile@@UAEXXZ
 008c6860	?PerformAction@CCreatureAction_TrollThrowProjectile@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_TrollThrowProjectile@@UAEXXZ
 008c6b20	?PerformAction@CCreatureAction_TrollGroundPound@@QAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_TrollGroundPound
-008c74f0	?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ	RELOCATION_MATCH	FinishAction
+008c74f0	?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ
 008c7c00	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@PAVCThing@@0@Z	RELOCATION_MATCH	??0CModeIceTrollGroundSmashIcicleAssault
 008c7cc0	?HasFrameUpdate@CCreatureAction_TrollThrowProjectile@@UBE_NXZ	MATCH	HasFrameUpdate
 008c7cd0	?IsToFaceTarget@CCreatureAction_TrollThrowProjectile@@UBE_NXZ	MATCH	IsToFaceTarget
 008c7ce0	?GetIsToFaceTargetCone@CCreatureAction_TrollThrowProjectile@@UBEMXZ	RELOCATION_MATCH	GetIsToFaceTargetCone
 008c7cf0	?GetAnimationTransitionInTime@CCreatureAction_TrollThrowProjectile@@UBEJXZ	MATCH	?GetAnimationTransitionInTime@CCreatureAction_TrollThrowProjectile@@UBEJXZ
 008c7d00	?CCreatureAction_TrollThrowProjectile_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008c7d30	??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008c7d30	??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z
 008c7d50	?Clone@CCreatureAction_TrollThrowProjectile@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008c7e00	?Clone@CCreatureAction_RockTrollShakeAndExplode@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	Clone
 008c7e50	?CompareActorRotations@@YI_NPAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	?CompareActorRotations@@

@@ -1,0 +1,5 @@
+K1 definer link (RHP8-6), stated before the run: 0x0064DA8A + the one landed binder of the new self, 0x0043B570 (census REFS: the only
+other object naming ??0CDraw2DText@NPlayerGui@@...; no landed object names ??_7CDraw2DText@NPlayerGui@@6B@). Expected: duplicates 0 -> 0;
+the PDB ctor name, UND in 0x0043B570, unresolved at HEAD -> NOW_RESOLVED in the new set; the stand-in ctor RESOLVED_TO_GONE; no new
+unresolved name beyond the respelled externals (CDrawBase ctor, ClearPrimitivesIfNecessary, already outside the set). Plant: a copy of the new
+0x0064DA8A object, strongdefs505 = 1 (the ctor) -> exactly +1 LNK4006, on the ctor.

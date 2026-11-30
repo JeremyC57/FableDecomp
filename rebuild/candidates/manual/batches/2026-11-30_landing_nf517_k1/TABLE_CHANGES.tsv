@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+replace	??_7CDraw2DText@@6B@ -> ??_7CDraw2DText@NPlayerGui@@6B@	0125a5d0	0064da8a	NF517 K1: the ctor on HP22's header stores the class's own vftable (Ego_d carved ??_7CDraw2DText@NPlayerGui@@6B@; retail RTTI .?AVCDraw2DText@NPlayerGui@@)
+replace	??0CRetailList_node0x34@@QAE@ABUCRetailAllocator@@@Z -> ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z	00655b4e	0064da8a	NF517 K1: the leaf calls STLport's _List_base<CEnginePrimitive2DText> ctor at the same reloc target; its pick-any copy is EQ 27 v 27 at 0x00655B4E (pk_all --leaf); a compiler-derived std spelling (HP21-4)
+delete	?v00@CDraw2DText@@UAEXXZ	00646567	0064da8a	NF517 K1: re-derived GONE (the slot now binds ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ); the PDB pair goes in HAND_TABLE_CHANGES.tsv (R495-2, NF516 I1 form)

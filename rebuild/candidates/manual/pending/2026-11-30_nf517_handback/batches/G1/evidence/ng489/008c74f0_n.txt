@@ -1,0 +1,47 @@
+008c74f0 CCreatureAction_RockTrollFallToDeath::FinishAction RELOCATION_MATCH
+OK   004c73d0 +6e    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   0062e900 +e4    agree_pdb        ??1CCombatActionBase@@UAE@XZ
+OK   006644f0 +db    split_fixable    ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z   [landed: ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z]
+OK   0080c460 +78    split_fixable    ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z   [landed: ?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z,?CreateThing@@YIPAVCThing@@JPBVC3DVector@@@Z]
+OK   0080cbf0 +94    split_fixable    ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z   [landed: ?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z]
+OK   00858030 +c0    agree_pdb        ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+OK   00859a20 +9d    split_fixable    ?FinishAction@CCombatActionBase@@MAEXXZ   [landed: ?BaseFinishAction@CCreatureAction_Base@@QAEXXZ,?CreatureAction_FinishAction_Base@@YIXPAVCCreatureAction_ForcePushOutOf@@@Z,?FinishAction@CCombatActionBase@@QAEX]
+OK   008c74f0 self   agree_pdb        ?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ
+FAIL 008c78f0 +34    split_fixable    ?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z   [landed: ??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z,?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollThrowDef@]
+OK   00a01b50 +1e    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   0128154c +cf    agree_pdb        ??_7CCreatureAction_RockTrollShakeAndExplode@@6B@
+FAIL RELOC_NAME: ?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z -> 008c78f0 labelled 'CDefClassBase::GetSubDef<CTrollBattleDef>'
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBaseObjectPointer: #include "engine/CBaseObjectPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTrollBattleDef: #include "engine/CTrollBattleDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDExplosion: #include "engine/CTCDExplosion.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTrollBattleDef: #include "engine/CTrollBattleDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CBaseObject: #include "engine/CBaseObject.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CBaseObjectPointer: #include "engine/CBaseObjectPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCDExplosion: #include "engine/CTCDExplosion.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInterfaceMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Entry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS AnimationVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS NativeCountedDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS NativeCountedDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS DefPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS DefinitionSubDefInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS DefinitionString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefLookup: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS DefinitionVTable: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreatureAction_RockTrollFallToDeath: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreatureAction_RockTrollShakeAndExplode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (35)

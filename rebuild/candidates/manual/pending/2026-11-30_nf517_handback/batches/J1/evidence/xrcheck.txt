@@ -1,0 +1,6 @@
+00443890	BAD	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z -> none	00443890	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00443890	OK	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ -> 00441cb0	00441cb0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444750	BAD	?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z -> none	00444750	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444750	OK	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z -> 00443890	00443890
+00445120	BAD	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z -> none	00445120	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445120	OK	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z -> 00444d70	00444d70

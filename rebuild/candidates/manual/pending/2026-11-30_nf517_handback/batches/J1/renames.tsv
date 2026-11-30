@@ -1,0 +1,6 @@
+00443890	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	00443890
+00443890	?Cleanup_00441cb0@T@@QAEXXZ	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	00441cb0
+00444750	?Reset@CCountedPointer_00443890@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z	00444750
+00444750	?Destroy_00443890@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	00443890
+00445120	?Reset@CCountedPointer_00444d70@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z	00445120
+00445120	?Destroy_00444d70@@YIXPAX@Z	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	00444d70

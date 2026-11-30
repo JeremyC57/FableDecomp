@@ -1,0 +1,4 @@
+file	line	address	closed_by
+rebuild/candidates/manual/pending/2026-11-29_research/HOLDS.tsv	84	008c74f0 008c7d30	NF517 G1 (the GetTrollBattle copy EQ 182 at 0x008C78F0 by R516-1 route b; the E3_hold letters land with it; pending R517-1)
+rebuild/candidates/manual/pending/2026-11-29_research/HOLDS.tsv	87	00856240	NF517 G1 (0x008C74F0 now binds the MAE spelling; the UAE line is deleted; expected agree_pdb)
+rebuild/candidates/manual/pending/2026-11-29_research/HOLDS.tsv	85	00646567 0064da8a	NF517 K1 (0x0064DA8A on NPlayerGui_CDraw2DText.h; its vftable slot 0 binds the PDB ClearPrimitivesIfNecessary; the v00 hand line replaced)

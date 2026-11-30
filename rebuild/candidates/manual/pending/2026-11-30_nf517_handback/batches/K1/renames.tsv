@@ -1,0 +1,5 @@
+0064da8a	??0CDraw2DText@@QAE@PAVCPlayerGui@@PAX@Z	??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064da8a
+0064da8a	??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65
+0064da8a	??0CRetailList_node0x34@@QAE@ABUCRetailAllocator@@@Z	??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z	00655b4e
+0064da8a	??_7CDraw2DText@@6B@	??_7CDraw2DText@NPlayerGui@@6B@	0125a5d0
+0064da8a	?v00@CDraw2DText@@UAEXXZ	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	00646567

@@ -1,0 +1,4 @@
+conflicts=0 of 3; includers=0
+00443890	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	UNREAD 2532 sources
+00444750	?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z	UNREAD 1658 sources
+00445120	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z	UNREAD 1658 sources

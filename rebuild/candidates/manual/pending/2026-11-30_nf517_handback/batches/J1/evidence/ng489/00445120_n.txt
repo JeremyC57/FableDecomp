@@ -1,0 +1,6 @@
+00445120 CCountedPointer<NPlayerGui::CDraw2DText>::Reset RELOCATION_MATCH
+OK   00444d70 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00444d70@@YIXPAX@Z]
+OK   00445120 self   agree_pdb        ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+NAME_GATE PASS

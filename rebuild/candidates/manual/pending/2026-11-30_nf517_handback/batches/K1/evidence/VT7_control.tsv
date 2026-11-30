@@ -1,0 +1,3 @@
+K1ctl	NPlayerGui::CDraw2DText	??_7NPlayerGui::CDraw2DText@@6B@	-	-	-	NOT_EMITTED	-
+K1ctl	NPlayerGui::CDraw2DText	??_7FableVt7Probe@@6B@	0	00646567	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	DIFF	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+K1ctl	NPlayerGui::CDraw2DText	??_7FableVt7Probe@@6B@	1	00442760	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	EQ	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ

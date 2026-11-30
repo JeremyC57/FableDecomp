@@ -158,7 +158,7 @@ _helper_5b155a	0042a8bd	0042b44a
 ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	004437c0	00444590
 ?Destroy_004437e0@@YIXPAX@Z	004437e0	00444600
 ?DeleteData@?$CCountedPointer@VCDrawPerceivers@NPlayerGui@@@@SIXPAX@Z	00443820	00444670
-?Destroy_00443890@@YIXPAX@Z	00443890	00444750
+?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	00443890	00444750
 ?Destroy_004438b0@@YIXPAX@Z	004438b0	004447c0
 ?Destroy_00443980@@YIXPAX@Z	00443980	00444910
 ?Destroy_004439c0@@YIXPAX@Z	004439c0	00444980
@@ -169,7 +169,7 @@ _helper_5b155a	0042a8bd	0042b44a
 ?Destroy_00443b20@@YIXPAX@Z	00443b20	00444c90
 ?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ	0043fd40	00444e10
 ?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ	004407b0	00444e10
-?Destroy_00444d70@@YIXPAX@Z	00444d70	00445120
+?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	00444d70	00445120
 ?Destroy_00444e10@@YIXPAX@Z	00444e10	00445270
 ?Destroy_00444e50@@YIXPAX@Z	00444e50	004452e0
 ?Destroy_00445350@@YIXPAX@Z	00445350	00445400
@@ -1741,8 +1741,8 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ??0CRetailList_node0x14@@QAE@ABUCRetailAllocator@@@Z	00655b18	0064d3da
 ??_7CDrawDamage@@6B@	0125a5a4	0064d3da
 ??_7CDrawScriptScreenText@NPlayerGui@@6B@	0125a5c4	0064da6e
-??0CRetailList_node0x34@@QAE@ABUCRetailAllocator@@@Z	00655b4e	0064da8a
-??_7CDraw2DText@@6B@	0125a5d0	0064da8a
+??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z	00655b4e	0064da8a
+??_7CDraw2DText@NPlayerGui@@6B@	0125a5d0	0064da8a
 ??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ	00436560	0064dab4
 ??_7CDrawTargetInfo@NPlayerGui@@6B@	0125a5dc	0064dab4
 ?push_front@CChangeTextList@@QAEXABUCChangeText@@@Z	006567ec	0064dae0
@@ -3758,7 +3758,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?g_flag_013bb68c@@3_NA	013bb68c	009224e0
 ??_7CCreatureAction_RemoveFoodFromTable@@6B@	0129007c	00922ee0
 ?NotifyFoodServed@CTCTable@@QAEXJJ@Z	007b85f0	009239c0
-?OnAnimationLoaded@CCombatActionBase@@UAEXXZ	00859ef0	008c74f0
 ?GetShouldStrike@CTCKrakenTentacle@@QBE_NXZ	007f1410	009244d0
 ??_7CCreatureAction_KrakenRiseUp@@6B@	01290594	00925330
 ??_7CCreatureAction_KrakenLowPoseInto@@6B@	01290854	00925440
@@ -38775,11 +38774,10 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ??1CDrawStamina@NPlayerGui@@QAE@XZ	00441870	00442980
 ??1CDrawHealth@NPlayerGui@@QAE@XZ	00441800	00442960
 ??1CDrawPerceivers@NPlayerGui@@QAE@XZ	00441c20	00442d30
-?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ	006923a0	008c74f0
-?InitialiseActionMovement@CCombatActionBase@@UAEXXZ	00856240	008c74f0
 ??1CDraw2DText@NPlayerGui@@QAE@XZ	00443140	00443bb0
-?v00@CDraw2DText@@UAEXXZ	00646567	0064da8a
 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	00856240	00908a20
 ??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	00444ed0	00445390
 ?Cleanup_00441ee0@T@@QAEXXZ	00441ee0	004439c0
 ?Cleanup_00444ed0@T@@QAEXXZ	00444ed0	004454e0
+?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	006923a0	008c74f0
+?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	00646567	0064da8a

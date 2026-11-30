@@ -1,0 +1,23 @@
+## HEAD set (1 objects): 0064da8a/work
+duplicates 0
+UNRESOLVED 1 ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z
+UNRESOLVED 1 ??0CRetailList_node0x34@@QAE@ABUCRetailAllocator@@@Z
+UNRESOLVED 1 ?v00@CDraw2DText@@UAEXXZ
+DEFINED ??0CDraw2DText@@QAE@PAVCPlayerGui@@PAX@Z in 0064da8a.obj
+DEFINED ??_7CDraw2DText@@6B@ in 0064da8a.obj
+## new set (1 objects): 0064da8a/work
+duplicates 0
+UNRESOLVED 1 ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ
+DEFINED ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z in 0064da8a.obj
+DEFINED ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z in 0064da8a.obj
+DEFINED ??_7CDraw2DText@NPlayerGui@@6B@ in 0064da8a.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??0CDraw2DText@@QAE@PAVCPlayerGui@@PAX@Z
+RESOLVED_TO_GONE ??_7CDraw2DText@@6B@
+NEW_UNRESOLVED ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z (not at HEAD)
+NEW_UNRESOLVED ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ (not at HEAD)
+GONE_UNRESOLVED ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z 
+GONE_UNRESOLVED ??0CRetailList_node0x34@@QAE@ABUCRetailAllocator@@@Z 
+GONE_UNRESOLVED ?v00@CDraw2DText@@UAEXXZ 
+LK_DONE

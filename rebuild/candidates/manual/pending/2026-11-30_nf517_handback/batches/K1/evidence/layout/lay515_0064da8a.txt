@@ -1,0 +1,2 @@
+0064da8a CDraw2DText -> NPlayerGui::CDraw2DText: HEAD sizeof 44 vfptr True fields 1 | new sizeof 44 vfptr True fields 1 
+common named fields 0, moved 0: 

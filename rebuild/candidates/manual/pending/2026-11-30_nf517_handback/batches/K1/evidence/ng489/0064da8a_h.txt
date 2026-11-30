@@ -1,0 +1,13 @@
+0064da8a CDraw2DText::CDraw2DText RELOCATION_MATCH
+FAIL 0064cc65 +d     split_fixable    ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z   [landed: ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z,??0CDrawBase@NPlayerGui@@Q]
+FAIL 0064da8a self   split_fixable    ??0CDraw2DText@@QAE@PAVCPlayerGui@@PAX@Z   [landed: ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z]
+DEBT 00655b4e +1f    agree_unverified ??0CRetailList_node0x34@@QAE@ABUCRetailAllocator@@@Z
+OK   0125a5d0 +1a    agree_std        ??_7CDraw2DText@@6B@
+FAIL RELOC_NAME: ??0CRetailList_node0x34@@QAE@ABUCRetailAllocator@@@Z -> 00655b4e labelled 'std_list_allocate_sentinel_0x34'
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawBase: #include "engine/NPlayerGui_CDrawBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDraw2DText: #include "engine/NPlayerGui_CDraw2DText.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDrawBase: #include "engine/NPlayerGui_CDrawBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDraw2DText: #include "engine/NPlayerGui_CDraw2DText.h"
+FAIL LOCAL_CLASS CRetailAllocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailList_node0x34: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

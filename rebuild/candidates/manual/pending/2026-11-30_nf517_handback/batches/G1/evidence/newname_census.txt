@@ -1,0 +1,2 @@
+conflicts=0 of 0; includers=1
+INCLUDER 008c7d30 includes 008c74f0 (src/compiled/00/8c/CCreatureActionRockTrollShakeAndExplode_scalardeletingdestructor_008c7d30.cpp)

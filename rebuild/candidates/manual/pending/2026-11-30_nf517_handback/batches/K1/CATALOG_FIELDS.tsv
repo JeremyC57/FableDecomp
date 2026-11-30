@@ -1,0 +1,2 @@
+batch	address	field	catalog_now	catalog_new	note
+K1	0064da8a	Module	CDraw2DText	NPlayerGui::CDraw2DText	RHP6-7 relabel to the real class (as the sibling 0x0064DA6E NPlayerGui::CDrawScriptScreenText); source file keeps its name

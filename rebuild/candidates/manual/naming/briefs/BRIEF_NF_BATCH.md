@@ -1145,3 +1145,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     The header body gets a DEBT line.
   - **A body change to an existing header** (an `#ifndef` around a user declaration) lands only after the coordinator recompiles every
     includer on HEAD and on the landed tree, with equal grades and objeq equal.
+- **NF517 (2026-11-30; coordinator via the advisor):**
+  - **R517-1:** a row whose copy needs the row-local CDefinitionManager declaration (protected GetPDefFromGlobalIndex, friend of the
+    caller) lands with the one strict `SHARED_HEADER_AVAILABLE CDefinitionManager` line booked as class debt (RHP17-2 / RHP6-1), not
+    held. This needs strict HEADER_POLICY on both sides and name_gate not worse. (0x008C74F0, the 0x008C78F0 form; it retires with the
+    GetSubDef family respell, F517-1.)
+  - **RHP18-4 is lifted for 0x008C74F0:** its GetTrollBattle copy reads EQ 182 by route (b), leaf-referenced, with 0 NEQ in both
+    objects of the unit.
+  - **Vftable slots a row's new form adds** (K1, slot 1 of `??_7CDraw2DText@NPlayerGui@@6B@`): a slot whose (symbol, target) pair the
+    table already records under another witness needs no hand line. apply_table keys a binding on (symbol, target) and reports the add
+    as a duplicate.

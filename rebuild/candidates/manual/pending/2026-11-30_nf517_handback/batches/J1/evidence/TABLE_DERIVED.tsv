@@ -1,0 +1,11 @@
+address	verdict	symbol	target	other_witnesses
+00443890	sidecar	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	00441cb0	00442da0
+00443890	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444750	GONE	?Destroy_00443890@@YIXPAX@Z	00443890	
+00444750	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00444750	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444750	add	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	00443890	
+00445120	GONE	?Destroy_00444d70@@YIXPAX@Z	00444d70	
+00445120	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00445120	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00445120	add	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	00444d70	

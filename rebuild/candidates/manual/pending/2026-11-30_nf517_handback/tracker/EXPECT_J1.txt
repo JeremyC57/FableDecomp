@@ -1,0 +1,7 @@
+NF517 J1 tracker expectation (stated before the run). A = work/trk_base0 (post-HP23); B = overlay (mkovl515.py: batches/J1/CATALOG.tsv first,
+then rows, SELF_SYMBOLS, TABLE_CHANGES). Expected moves:
+- 0x00443890 split_unknown -> agree_pdb (self DeleteData<QAI>; the Destroy_00443890 line becomes that name);
+- 0x00444750 split_fixable -> agree_pdb (self = 0x0043B570's binding);
+- 0x00445120 split_fixable -> agree_pdb (same);
+- 0x00444D70 split_fixable -> agree_pdb (its rival ?Destroy_00444d70 line becomes its PDB self).
+No other rec; 0 new splits; agree_pdb 31,964 -> 31,968.

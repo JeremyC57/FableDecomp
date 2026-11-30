@@ -1,0 +1,6 @@
+008c74f0 CDefLookup -> CDefLookup: HEAD sizeof 40 vfptr False fields 4 | new sizeof 40 vfptr False fields 4 
+common named fields 4, moved 0: 
+  ResourceState                   8 ->    8
+  PDefManager                    28 ->   28
+  GlobalIndex                    32 ->   32
+  DefaultValsApplied             36 ->   36

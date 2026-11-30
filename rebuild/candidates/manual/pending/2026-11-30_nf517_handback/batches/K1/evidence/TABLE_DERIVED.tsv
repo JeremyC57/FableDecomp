@@ -1,0 +1,5 @@
+address	verdict	symbol	target	other_witnesses
+0064da8a	REPRODUCED	??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z	00655b4e	
+0064da8a	REPRODUCED	??_7CDraw2DText@NPlayerGui@@6B@	0125a5d0	
+0064da8a	GONE	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	00646567	
+0064da8a	sidecar	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	0064cc65	0064e1be

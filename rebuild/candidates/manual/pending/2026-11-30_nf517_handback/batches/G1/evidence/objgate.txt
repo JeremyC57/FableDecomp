@@ -1,0 +1,25 @@
+##### 008c74f0 NOT_EQ sections=27 renames=?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ -> ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ | ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ -> ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ | ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ -> ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ | ?GetPDefFromGlobalIndex@DefinitionManagerAPI@@QAE?AU?$DefPointer@VCTrollBattleDef@@@@J@Z -> ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+  ADDED ('COMDAT', '??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z', '.text')
+  ADDED ('COMDAT', '??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '?AddRef@CIVCountedPointeeBase@@QBEXXZ', '.text')
+  DROPPED ('COMDAT', '?Assign@?$DefPointer@VCTrollBattleDef@@@@QAEXABU1@@Z', '.text')
+  DATA ('COMDAT', '?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z', '.text')
+  ADDED ('COMDAT', '?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ', '.text')
+  ADDED ('COMDAT', '?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ', '.text')
+  ADDED ('COMDAT', '?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ', '.text')
+  DEF delta -['?Assign@?$DefPointer@VCTrollBattleDef@@@@QAEXABU1@@Z'] +['??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z', '??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ', '??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ', '?AddRef@CIVCountedPointeeBase@@QBEXXZ', '?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ', '?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ', '?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ']
+##### 008c7d30 NOT_EQ sections=27 renames=
+  ADDED ('COMDAT', '??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z', '.text')
+  ADDED ('COMDAT', '??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ', '.text')
+  RELOC ('COMDAT', '??_7CCreatureAction_RockTrollShakeAndExplode@@6B@', '.rdata')
+  ADDED ('COMDAT', '?AddRef@CIVCountedPointeeBase@@QBEXXZ', '.text')
+  DROPPED ('COMDAT', '?Assign@?$DefPointer@VCTrollBattleDef@@@@QAEXABU1@@Z', '.text')
+  DATA ('COMDAT', '?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z', '.text')
+  RELOC ('COMDAT', '?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z', '.text')
+  ADDED ('COMDAT', '?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ', '.text')
+  ADDED ('COMDAT', '?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ', '.text')
+  ADDED ('COMDAT', '?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ', '.text')
+  DEF delta -['?Assign@?$DefPointer@VCTrollBattleDef@@@@QAEXABU1@@Z'] +['??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z', '??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ', '??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ', '?AddRef@CIVCountedPointeeBase@@QBEXXZ', '?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ', '?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ', '?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ']
+  UND delta -['?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ', '?GetPDefFromGlobalIndex@DefinitionManagerAPI@@QAE?AU?$DefPointer@VCTrollBattleDef@@@@J@Z', '?InitialiseActionMovement@CCombatActionBase@@UAEXXZ', '?OnAnimationLoaded@CCombatActionBase@@UAEXXZ'] +['?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ', '?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z', '?InitialiseActionMovement@CCombatActionBase@@MAEXXZ', '?OnAnimationLoaded@CCombatActionBase@@MAEXXZ'] (expected -[] +[])

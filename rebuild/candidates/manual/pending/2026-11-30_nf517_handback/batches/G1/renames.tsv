@@ -1,0 +1,4 @@
+008c74f0	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ	006923a0
+008c74f0	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	00856240
+008c74f0	?OnAnimationLoaded@CCombatActionBase@@UAEXXZ	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ	00859ef0
+008c74f0	?GetPDefFromGlobalIndex@DefinitionManagerAPI@@QAE?AU?$DefPointer@VCTrollBattleDef@@@@J@Z	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	009ada10

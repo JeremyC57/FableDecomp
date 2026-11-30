@@ -1,0 +1,2 @@
+008c74f0	H copies=17 neq=1 | N copies=23 neq=0	COPIES 17->23	leaf ?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ
+008c7d30	H copies=17 neq=1 | N copies=23 neq=0	COPIES 17->23	leaf ??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z

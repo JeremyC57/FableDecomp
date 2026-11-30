@@ -7122,6 +7122,7 @@ address	set	witnessed_by_other_row	symbol
 0125a580	egod	y	??_7CDrawFishingGame@NPlayerGui@@6B@
 0125a598	egod	y	??_7CDrawSpiritScores@NPlayerGui@@6B@
 0125a5c4	egod	y	??_7CDrawScriptScreenText@NPlayerGui@@6B@
+0125a5d0	egod	y	??_7CDraw2DText@NPlayerGui@@6B@
 0125a5dc	egod	y	??_7CDrawTargetInfo@NPlayerGui@@6B@
 0125a5e8	egod	y	??_7CDrawSpiritTargetingCursor@NPlayerGui@@6B@
 0125a5f4	egod	y	??_7CDrawStatUpdates@NPlayerGui@@6B@

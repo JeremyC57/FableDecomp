@@ -1,0 +1,12 @@
+full rec diff: changed recs 11
+  00443890 split_unknown -> agree_pdb
+  00444750 split_fixable -> agree_pdb
+  00444d70 split_fixable -> agree_pdb
+  00445120 split_fixable -> agree_pdb
+  00646567 split_fixable -> agree_pdb
+  0064da8a split_fixable -> agree_pdb
+  00655b4e split_unknown -> split_unknown
+  006923a0 split_fixable -> agree_pdb
+  00856240 split_fixable -> agree_pdb
+  00859ef0 split_fixable -> split_fixable
+  0125a5d0 agree_std -> agree_pdb

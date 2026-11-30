@@ -1,0 +1,38 @@
+## HEAD set (2 objects): 0064da8a/work 0043b570/rs_K1
+duplicates 0
+UNRESOLVED 1 ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z
+UNRESOLVED 1 ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??1CDrawBase@NPlayerGui@@QAE@XZ
+UNRESOLVED 1 ?v00@CDraw2DText@@UAEXXZ
+DEFINED ??0?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0CDraw2DText@@QAE@PAVCPlayerGui@@PAX@Z in 0064da8a.obj
+DEFINED ??1?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDraw2DText@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??_7CDraw2DText@@6B@ in 0064da8a.obj
+DEFINED ??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z in 0043b570.obj
+## new set (2 objects): 0064da8a/work 0043b570/rs_K1
+duplicates 0
+UNRESOLVED 2 ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??1CDrawBase@NPlayerGui@@QAE@XZ
+UNRESOLVED 1 ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ
+DEFINED ??0?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z in 0064da8a.obj
+DEFINED ??1?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDraw2DText@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??_7CDraw2DText@NPlayerGui@@6B@ in 0064da8a.obj
+DEFINED ??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z in 0043b570.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ??0CDraw2DText@@QAE@PAVCPlayerGui@@PAX@Z
+RESOLVED_TO_GONE ??_7CDraw2DText@@6B@
+NEW_UNRESOLVED ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ (not at HEAD)
+NOW_RESOLVED ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z 0064da8a.obj
+GONE_UNRESOLVED ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z 
+GONE_UNRESOLVED ?v00@CDraw2DText@@UAEXXZ 
+LK_DONE

@@ -1,0 +1,3 @@
+address	head_fail	new_fail	gone	added	verdict
+008c74f0	35	35	FAIL LOCAL_CLASS DefinitionManagerAPI: a local model; put the class in a header in the overlay (or --local-ok with evidence)	FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"	NO_WORSE
+008c7d30	0	0			NO_WORSE

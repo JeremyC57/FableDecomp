@@ -1,0 +1,5 @@
+008c7d30 CCreatureAction_RockTrollShakeAndExplode::`scalar deleting destructor' RELOCATION_MATCH
+OK   0062e900 +4     agree_pdb        ??1CCombatActionBase@@UAE@XZ
+OK   008c7d30 self   agree_pdb        ??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

@@ -1,0 +1,13 @@
+address	symbol	target	class	target_self
+008c74f0	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z	00858030	SELF	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+008c74f0	??1CCombatActionBase@@UAE@XZ	0062e900	SELF	??1CCombatActionBase@@UAE@XZ
+008c74f0	??_7CCreatureAction_RockTrollShakeAndExplode@@6B@	0128154c	SELF	??_7CCreatureAction_RockTrollShakeAndExplode@@6B@
+008c74f0	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z	0080c460	SELF	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z
+008c74f0	?FinishAction@CCombatActionBase@@MAEXXZ	00859a20	SELF	?FinishAction@CCombatActionBase@@MAEXXZ
+008c74f0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	SELF	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+008c74f0	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	SELF	?GetPos@CThing@@QBEABVC3DVector@@XZ
+008c74f0	?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z	008c78f0	DEBT	??$GetSubDef@VCTrollBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrollBattleDef@@@@@Z
+008c74f0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	006644f0	SELF	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+008c74f0	?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z	0080cbf0	SELF	?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+008c7d30	??1CCombatActionBase@@UAE@XZ	0062e900	SELF	??1CCombatActionBase@@UAE@XZ
+008c7d30	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z

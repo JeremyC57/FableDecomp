@@ -1,0 +1,31 @@
+## HEAD set (2 objects): 0064da8a/work 0043b570/rs_K1
+duplicates 0
+UNRESOLVED 2 ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??1CDrawBase@NPlayerGui@@QAE@XZ
+UNRESOLVED 1 ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ
+DEFINED ??0?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z in 0064da8a.obj
+DEFINED ??1?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDraw2DText@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??_7CDraw2DText@NPlayerGui@@6B@ in 0064da8a.obj
+DEFINED ??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z in 0043b570.obj
+## new set (3 objects): 0064da8a/work 0043b570/rs_K1 d/plant_K1
+duplicates 1
+  DUP ase *,class std::allocator<class NPlayerGui::CDrawBase *> > &)" (??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z) already defined in 0064da8a.obj; second definition ignored
+UNRESOLVED 3 ??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??1CDrawBase@NPlayerGui@@QAE@XZ
+UNRESOLVED 2 ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ
+DEFINED ??0?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z in 0064da8a.obj
+DEFINED ??1?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDraw2DText@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??_7CDraw2DText@NPlayerGui@@6B@ in 0064da8a.obj
+DEFINED ??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z in 0043b570.obj
+## diff HEAD -> new
+LK_DONE

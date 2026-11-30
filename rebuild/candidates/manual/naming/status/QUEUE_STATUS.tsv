@@ -10215,7 +10215,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12968	land1122nf253	006649c0	?UnsheatheMeleeWeapon@CThingCreatureBase@@QAEXXZ	closed	
 12969	land1122nf253	006a15a0	?IsThingCarryingMeleeWeapon@CTCCarrying@@SI_NABVCThing@@@Z	partial	?IsThingCarryingMeleeWeapon@@YI_NPBUThingNative@@@Z || IsThingCarryingMeleeWeapon
 12970	land1122nf253	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial	?BaseFinishAction@CCreatureAction_Base@@QAEXXZ || ?CreatureAction_FinishAction_Base@@YIXPAVCCreatureAction_ForcePushOutOf@@@Z || ?FinishAction@CCombatActionBase@@QAEXXZ || ?FinishAction@CCombatActionBase@@UAEXXZ || ?FinishAction_00859a20@Base@@UAEXXZ || ?UnsheatheWeapons_BaseFinishAction@@YIXPAUCCreatureAction_UnsheatheWeapons_Methods@@@Z
-12971	land1122nf253	00859ef0	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ	partial	?OnAnimationLoaded@CCombatActionBase@@UAEXXZ || ?oal_sub@@YIXPAVCCreatureAction_GenericAimProjectileWeapon@@@Z || @FableBase_8c9dd0@4
+12971	land1122nf253	00859ef0	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ	partial	?oal_sub@@YIXPAVCCreatureAction_GenericAimProjectileWeapon@@@Z || @FableBase_8c9dd0@4
 12974	land1122nf254	00b61cd0	?BuildBaseBandMesh@CEngineSkyRenderer@@AAEXPAPAVCTVertexColTex1@@PAPAGJJ@Z	closed	
 12975	land1122nf254	00b61ff0	?BuildStarFieldVB@CEngineSkyRenderer@@AAEXXZ	closed	
 12976	land1122nf254	004da68a	??_G?$pair@JVCCharString@@@std@@	open	??_G?$pair@JVCCharString@@@std@@QAEPAXI@Z
@@ -10634,7 +10634,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13474	nf323	00865a80	?GetAnimationTransitionInTime@CCreatureAction_BeDazed@@UBEJXZ	closed	
 13475	nf323	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	open	GetWeaponTrailUsedInStrikeAction
 13476	nf323	008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	open	?CCreatureAction_SpiritReturnToHero_Initialise@@YIXPAVCCreatureAction_SpiritReturnToHero@@@Z
-13477	nf323	00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	partial	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+13477	nf323	00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	closed	
 13478	nf323	00856170	?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ	closed	
 13479	nf323	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	no_binding	
 13480	nf323	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	no_binding	

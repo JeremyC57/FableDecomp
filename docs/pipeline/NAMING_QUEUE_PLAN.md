@@ -198,6 +198,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | HP22 | header lane / 3 | 5 (net, after the R495-2 split) | CDraw2DText pair on a new header (+DeleteData, ClearPrimitivesIfNecessary); CDrawQuickAccessIcons pair; F514-5 mapping proven (port to HP23) |
 | 2026-11-30 | NF516 | 8 / 9 / 12 | 3 (+1 narrowing) | Health/Perceivers DeleteData + Reset; 0x00644644 ClearEffects duplicate closed; 0x00856240 PDB self; 0x008C74F0 held (route b) |
 | 2026-11-30 | HP23 | header lane / 3 | 3 (net, after two R495-2 splits) | CTCPhysicsStandard force helpers (F514-5); AbilityButtons + GuildSeal pairs on implicit-dtor opt-ins; row-local ~deque declaration (RHP23-2) |
+| 2026-11-30 | NF517 | 8 / 9 / 12 | 9 | 0x008C74F0 GetTrollBattle copy EQ (route b) + Option S letters (RHP18-4 lifted, R517-1 debt); CDraw2DText ctor on its header; 2DText / QAI DeleteData + Reset |
 | next | census | 12 | - | count-only: landed `??_7` slot symbols v rtti-vtables-full.tsv and reloc_bindings.tsv (two R495-2 repairs came from vftable slots) |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved

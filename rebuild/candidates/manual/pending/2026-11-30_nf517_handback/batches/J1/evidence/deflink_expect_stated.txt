@@ -1,0 +1,8 @@
+J1 definer link (RHP8-6), stated before the run. Set: the three unit objects + the landed definers of every landed self the unit objects gain
+(0x0041BE70 ?Clear@CEnginePrimitiveHandle, 0x0041C4A0 ??1CEnginePrimitiveHandle, 0x0041C500 ??_GCEnginePrimitiveHandle, 0x00441CB0
+??1CDrawQuickAccessIcons, 0x00442DA0 ??_GCDrawQuickAccessIcons) + the census emitters / binders of the three new names (0x0043B570; 0x00441CB0
+/ 0x00442DA0 again) + the stored deleter 0x00444D70. 0x0043E420 / 0x00438230 kept out (F516-2). strongdefs505: HEAD unit objects 1 each
+(@OnDie@4, the two stand-in Resets), new 0 each (explicit instantiations are pick-any); definers 0041be70 / 0041c4a0 / 0041c500 1 each,
+0043b570 2, the others 0. Expected: HEAD 0 duplicates (no other object in the set defines @OnDie@4 or a stand-in Reset) -> new 0; the
+stand-in UNDs (Destroy_00443890 / Destroy_00444d70 / Cleanup_00441cb0) GONE_UNRESOLVED; no new unresolved name. Plant (work/plantJ1/plant_j1.cpp:
+three strong explicit specializations of the new names, strongdefs505 = 3): exactly +3 LNK4006, on DeleteData<QAI>, Reset<QAI>, Reset<2DText>.

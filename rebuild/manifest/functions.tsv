@@ -1692,7 +1692,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004437e0	Catch@0047e8cc	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x004437E0_global_Catch_0047e8cc.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_Catch0047e8cc_004437e0.cpp
 00443820	DeleteData	CCountedPointer<NPlayerGui::CDrawPerceivers>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443820.cpp
 00443840	DeleteData	CCountedPointer<NPlayerGui::CDrawDamage>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00443840_global_CGuiControlTreePane_Destructor_1.cpp				
-00443890	DeleteObject_00443890	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443890.cpp
+00443890	DeleteData	CCountedPointer<NPlayerGui::CDrawQuickAccessIcons>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443890.cpp
 004438b0	Catch@0047e8cc	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x004438B0_global_Catch_0047e8cc.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_Catch0047e8cc_004438b0.cpp
 004438f0	DeleteData	CCountedPointer<NPlayerGui::CDrawTargetInfo>	unknown	undefined	0		0			discovered	gapscan							
 00443930	DeleteData	CCountedPointer<NPlayerGui::CDrawHighlightingTargetingCursor>	unknown	undefined	0		0			discovered	gapscan							
@@ -13911,7 +13911,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0064d92a	ToggleCharge	NPlayerGui::CDrawQuickAccessIcons	__thiscall	void	3	CDrawQuickAccessIcons *,long,bool	1	yes	accepted									
 0064da5c	OnHeroHit	NPlayerGui::CDrawQuickAccessIcons	__thiscall	void	1	CDrawQuickAccessIcons *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\64\CDrawQuickAccessIcons_OnHeroHit_0064da5c.cpp
 0064da6e	CDrawScriptScreenText	NPlayerGui::CDrawScriptScreenText	__thiscall	undefined	3	CDrawAutoPickups *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
-0064da8a	CDraw2DText	CDraw2DText	__thiscall	undefined	2	CCardPositionsDef *,CCardPositionsDef *	0	yes	accepted									
+0064da8a	CDraw2DText	NPlayerGui::CDraw2DText	__thiscall	undefined	2	CCardPositionsDef *,CCardPositionsDef *	0	yes	accepted									
 0064dab4	CDrawTargetInfo	NPlayerGui::CDrawTargetInfo	__thiscall	undefined	3	CDrawTargetInfo *,CPlayerGui *,vector<NPlayerGui::CDrawBase*,std::allocator<NPlayerGui::CDrawBase*>_> *	0	yes	accepted									
 0064dae0	AddChangeText	NPlayerGui::CStatBar	__thiscall	void	5	CStatBar *,CRGBColour *,CWideString *,long,bool	1	yes	accepted									
 0064db2b	DrawAbilityList	NPlayerGui::CDrawAbilityButtons	__thiscall	void	3	CDrawAbilityButtons *,CEnginePrimitivePrepareInfo *,float	1	yes	accepted									

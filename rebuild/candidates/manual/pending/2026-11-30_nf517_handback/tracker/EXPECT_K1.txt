@@ -1,0 +1,9 @@
+NF517 K1 tracker expectation (stated before the run). A = work/trk_base0 (post-HP23); B = overlay (tracker/mkovl515.py: batches/K1/CATALOG.tsv
+first, then the row, SELF_SYMBOLS, TABLE_CHANGES). Expected moves:
+- 0x0064DA8A split_fixable -> agree_pdb (self = the PDB ctor, = 0x0043B570's binding);
+- 0x00646567 split_fixable -> agree_pdb (the v00 hand line becomes the PDB slot name = its self);
+- 0x0125A5D0 agree_std -> agree_pdb (??_7CDraw2DText@NPlayerGui@@6B@, Ego_d carved; as the sibling 0x0125A5C4);
+- 0x00655B4E stays split_unknown (2 spellings: the stand-in self || the std _List_base ctor in place of CRetailList_node0x34);
+- 0x0064CC65 stays split_fixable (the stand-in ??0CDrawBase@@ spelling is still bound by 0x0064D2C5 (line 13879); 0x0064DA8A bound it
+  through that line as a sidecar).
+No other rec changes; 0 new splits; agree_pdb 31,964 -> 31,967.

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?Destroy_00444d70@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	00444d70	00445120	NF517 J1: Reset<CDraw2DText> in the landed NF428 form stores the PDB DeleteData (DELETEDATA_DECL_ONLY; re-derived from the new object)
+replace	?Destroy_00443890@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	00443890	00444750	NF517 J1: Reset<CDrawQuickAccessIcons> in the landed NF428 form stores the PDB DeleteData (re-derived from the new object)

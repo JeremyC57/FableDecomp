@@ -1,0 +1,3 @@
+symbol	status	addresses	locked_not_compiled
+?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	TOO_MANY	425 sources	
+?GetPDefFromGlobalIndex@DefinitionManagerAPI@@QAE?AU?$DefPointer@VCTrollBattleDef@@@@J@Z	REFS	008c74f0	

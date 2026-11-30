@@ -1,0 +1,2 @@
+conflicts=0 of 1; includers=0
+0064da8a	??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	UND 0043b570

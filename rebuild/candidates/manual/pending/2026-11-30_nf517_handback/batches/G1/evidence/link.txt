@@ -1,0 +1,26 @@
+## HEAD set (2 objects): 008c74f0/work 008c7d30/work
+duplicates 2
+  DUP 0.obj : warning LNK4006: "public: bool __thiscall CDefLookup::GetTrollBattle(struct DefPointer<class CTrollBattleDef> *)const " (?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z) already defined in 008c74f0.obj; second definition ignored
+  DUP 008c7d30.obj : warning LNK4006: "public: virtual void __thiscall CCreatureAction_RockTrollFallToDeath::FinishAction(void)" (?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ) already defined in 008c74f0.obj; second definition ignored
+UNRESOLVED 2 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 2 ?GetPDefFromGlobalIndex@DefinitionManagerAPI@@QAE?AU?$DefPointer@VCTrollBattleDef@@@@J@Z
+UNRESOLVED 2 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+UNRESOLVED 2 ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ
+## new set (2 objects): 008c74f0/work 008c7d30/work
+duplicates 2
+  DUP 0.obj : warning LNK4006: "public: bool __thiscall CDefLookup::GetTrollBattle(struct DefPointer<class CTrollBattleDef> *)const " (?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z) already defined in 008c74f0.obj; second definition ignored
+  DUP 008c7d30.obj : warning LNK4006: "public: virtual void __thiscall CCreatureAction_RockTrollFallToDeath::FinishAction(void)" (?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ) already defined in 008c74f0.obj; second definition ignored
+UNRESOLVED 2 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ
+UNRESOLVED 2 ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+UNRESOLVED 2 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+UNRESOLVED 2 ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+## diff HEAD -> new
+NEW_UNRESOLVED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ (not at HEAD)
+NEW_UNRESOLVED ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z (not at HEAD)
+NEW_UNRESOLVED ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ (not at HEAD)
+NEW_UNRESOLVED ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ (not at HEAD)
+GONE_UNRESOLVED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ 
+GONE_UNRESOLVED ?GetPDefFromGlobalIndex@DefinitionManagerAPI@@QAE?AU?$DefPointer@VCTrollBattleDef@@@@J@Z 
+GONE_UNRESOLVED ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ 
+GONE_UNRESOLVED ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ 
+LK_DONE

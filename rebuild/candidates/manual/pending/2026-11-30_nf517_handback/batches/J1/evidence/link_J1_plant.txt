@@ -1,0 +1,85 @@
+## HEAD set (10 objects): 00443890/work 00444750/work 00445120/work 0041be70/tc_defJ1 0041c4a0/tc_defJ1 0041c500/tc_defJ1 00441cb0/tc_cenJ1 00442da0/tc_cenJ1 0043b570/tc_cenJ1 00444d70/tc_cenJ1
+duplicates 2
+  DUP 0041be70.obj : warning LNK4006: "public: void __thiscall CEnginePrimitiveHandle::Clear(void)" (?Clear@CEnginePrimitiveHandle@@QAEXXZ) already defined in 00443890.obj; second definition ignored
+  DUP 0041c4a0.obj : warning LNK4006: "public: virtual __thiscall CEnginePrimitiveHandle::~CEnginePrimitiveHandle(void)" (??1CEnginePrimitiveHandle@@UAE@XZ) already defined in 00443890.obj; second definition ignored
+UNRESOLVED 1 ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawQuickAccessIconsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+DEFINED ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z in 00443890.obj
+DEFINED ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z in 00443890.obj
+DEFINED ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z in 00443890.obj
+DEFINED ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z in 00443890.obj
+DEFINED ??0?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@PAVCEnginePrimitiveHandle@@@Z in 0043b570.obj
+DEFINED ??0?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@@Z in 0043b570.obj
+DEFINED ??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@ABV01@@Z in 0043b570.obj
+DEFINED ??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@@Z in 0043b570.obj
+DEFINED ??0CEnginePrimitiveHandle@@QAE@XZ in 0041c500.obj
+DEFINED ??1?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 00443890.obj
+DEFINED ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 00443890.obj
+DEFINED ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ in 00443890.obj
+DEFINED ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 00443890.obj
+DEFINED ??1CDraw2DText@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ in 00443890.obj
+DEFINED ??1CEnginePrimitiveHandle@@UAE@XZ in 00443890.obj
+DEFINED ??_7CEnginePrimitiveHandle@@6B@ in 00443890.obj
+DEFINED ??_ECEnginePrimitiveHandle@@UAEPAXI@Z in 00443890.obj
+DEFINED ??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z in 00443890.obj
+DEFINED ??_GCEnginePrimitiveHandle@@UAEPAXI@Z in 00443890.obj
+DEFINED ?Clear@CEnginePrimitiveHandle@@QAEXXZ in 00443890.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z in 00443890.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXXZ in 00445120.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXXZ in 00444750.obj
+DEFINED ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z in 00445120.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z in 00444750.obj
+DEFINED ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z in 00443890.obj
+## new set (11 objects): 00443890/work 00444750/work 00445120/work 0041be70/tc_defJ1 0041c4a0/tc_defJ1 0041c500/tc_defJ1 00441cb0/tc_cenJ1 00442da0/tc_cenJ1 0043b570/tc_cenJ1 00444d70/tc_cenJ1 d/plant_J1
+duplicates 5
+  DUP 0041be70.obj : warning LNK4006: "public: void __thiscall CEnginePrimitiveHandle::Clear(void)" (?Clear@CEnginePrimitiveHandle@@QAEXXZ) already defined in 00443890.obj; second definition ignored
+  DUP 0041c4a0.obj : warning LNK4006: "public: virtual __thiscall CEnginePrimitiveHandle::~CEnginePrimitiveHandle(void)" (??1CEnginePrimitiveHandle@@UAE@XZ) already defined in 00443890.obj; second definition ignored
+  DUP ning LNK4006: "public: static void __fastcall CCountedPointer<class NPlayerGui::CDrawQuickAccessIcons>::DeleteData(void *)" (?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z) already defined in 00443890.obj; second definition ignored
+  DUP r<class NPlayerGui::CDrawQuickAccessIcons>::Reset(class NPlayerGui::CDrawQuickAccessIcons *)" (?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z) already defined in 00444750.obj; second definition ignored
+  DUP  "public: void __thiscall CCountedPointer<class NPlayerGui::CDraw2DText>::Reset(class NPlayerGui::CDraw2DText *)" (?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z) already defined in 00445120.obj; second definition ignored
+UNRESOLVED 1 ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawQuickAccessIconsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+DEFINED ??$_Destroy@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z in 00443890.obj
+DEFINED ??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z in 00443890.obj
+DEFINED ??$__destroy@PAVCEnginePrimitiveHandle@@V1@@std@@YAXPAVCEnginePrimitiveHandle@@00@Z in 00443890.obj
+DEFINED ??$__destroy_aux@PAVCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0ABU__false_type@0@@Z in 00443890.obj
+DEFINED ??0?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@PAVCEnginePrimitiveHandle@@@Z in 0043b570.obj
+DEFINED ??0?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@@Z in 0043b570.obj
+DEFINED ??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@ABV01@@Z in 0043b570.obj
+DEFINED ??0?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitiveHandle@@@1@@Z in 0043b570.obj
+DEFINED ??0CEnginePrimitiveHandle@@QAE@XZ in 0041c500.obj
+DEFINED ??1?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAVCEnginePrimitiveHandle@@V1@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 00443890.obj
+DEFINED ??1?$_Vector_base@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 00443890.obj
+DEFINED ??1?$allocator@VCEnginePrimitiveHandle@@@std@@QAE@XZ in 00443890.obj
+DEFINED ??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ in 00443890.obj
+DEFINED ??1CDraw2DText@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ in 00443890.obj
+DEFINED ??1CEnginePrimitiveHandle@@UAE@XZ in 00443890.obj
+DEFINED ??_7CEnginePrimitiveHandle@@6B@ in 00443890.obj
+DEFINED ??_ECEnginePrimitiveHandle@@UAEPAXI@Z in 00443890.obj
+DEFINED ??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z in 00443890.obj
+DEFINED ??_GCEnginePrimitiveHandle@@UAEPAXI@Z in 00443890.obj
+DEFINED ?Clear@CEnginePrimitiveHandle@@QAEXXZ in 00443890.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z in 00443890.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXXZ in 00445120.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXXZ in 00444750.obj
+DEFINED ?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z in 00445120.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QAEXPAVCDrawQuickAccessIcons@NPlayerGui@@@Z in 00444750.obj
+DEFINED ?deallocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEXPAVCEnginePrimitiveHandle@@I@Z in 00443890.obj
+## diff HEAD -> new
+LK_DONE

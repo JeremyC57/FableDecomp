@@ -1,0 +1,16 @@
+address	verdict	symbol	target	other_witnesses
+008c74f0	GONE	?OnAnimationLoaded@CCombatActionBase@@UAEXXZ	00859ef0	
+008c74f0	REPRODUCED	??_7CCreatureAction_RockTrollShakeAndExplode@@6B@	0128154c	
+008c74f0	REPRODUCED	?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z	008c78f0	
+008c74f0	GONE	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ	006923a0	
+008c74f0	GONE	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ	00856240	
+008c74f0	sidecar	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z	00858030	0085ff10
+008c74f0	sidecar	??1CCombatActionBase@@UAE@XZ	0062e900	006ebdd0
+008c74f0	sidecar	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z	0080c460	00788229
+008c74f0	sidecar	?FinishAction@CCombatActionBase@@MAEXXZ	00859a20	008ba140
+008c74f0	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+008c74f0	sidecar	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+008c74f0	sidecar	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	006644f0	007e80c0
+008c74f0	sidecar	?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z	0080cbf0	00788229
+008c7d30	sidecar	??1CCombatActionBase@@UAE@XZ	0062e900	006ebdd0
+008c7d30	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0

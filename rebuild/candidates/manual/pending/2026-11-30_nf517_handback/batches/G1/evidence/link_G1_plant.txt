@@ -1,0 +1,24 @@
+## HEAD set (1 objects): 008c74f0/work
+duplicates 0
+UNRESOLVED 1 ?FinishAction@CCombatActionBase@@MAEXXZ
+UNRESOLVED 1 ?FinishAction@CCreatureAction_RockTrollShakeAndExplode@@UAEXXZ
+UNRESOLVED 1 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ
+UNRESOLVED 1 ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+UNRESOLVED 1 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+UNRESOLVED 1 ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+DEFINED ?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ in 008c74f0.obj
+DEFINED ?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z in 008c74f0.obj
+## new set (2 objects): 008c74f0/work d/plant_G1
+duplicates 2
+  DUP y.obj : warning LNK4006: "public: bool __thiscall CDefLookup::GetTrollBattle(struct DefPointer<class CTrollBattleDef> *)const " (?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z) already defined in 008c74f0.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: "public: virtual void __thiscall CCreatureAction_RockTrollFallToDeath::FinishAction(void)" (?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ) already defined in 008c74f0.obj; second definition ignored
+UNRESOLVED 2 ?FinishAction@CCombatActionBase@@MAEXXZ
+UNRESOLVED 2 ?FinishAction@CCreatureAction_RockTrollShakeAndExplode@@UAEXXZ
+UNRESOLVED 2 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ
+UNRESOLVED 2 ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+UNRESOLVED 2 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+UNRESOLVED 2 ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+DEFINED ?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ in 008c74f0.obj
+DEFINED ?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z in 008c74f0.obj
+## diff HEAD -> new
+LK_DONE

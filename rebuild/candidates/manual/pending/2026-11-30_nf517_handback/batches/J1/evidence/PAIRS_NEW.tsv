@@ -1,0 +1,9 @@
+address	symbol	target	class	target_self
+00443890	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	00441cb0	SELF	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ
+00443890	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444750	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00444750	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444750	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z	00443890	SELF	?DeleteData@?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@SIXPAX@Z
+00445120	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00445120	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00445120	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	00444d70	SELF	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z

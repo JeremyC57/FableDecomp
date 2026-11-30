@@ -1,0 +1,8 @@
+NF517 G1 tracker expectation (stated before the run). A = work/trk_base0 (ns512.py, post-HP23 tree, no overlay); B = the same tracker with
+the G1 overlay (tracker/mkovl515.py: no catalog lines; rows, TABLE_CHANGES). Expected moves:
+- 0x006923A0 split_fixable -> agree_pdb (its UBE line becomes MBE = its self);
+- 0x00856240 split_fixable -> agree_pdb (the UAE line goes; MAE self + the 0x00908A20 hand line);
+- 0x00859EF0 stays split_fixable (the UAE line goes, but ?oal_sub@@... (0x008BEDC0) and @FableBase_8c9dd0@4 (0x008C9DD0) still bind it);
+- 0x008C78F0 stays split_fixable (the GetTrollBattle stand-in line stays; GetSubDef family not ours);
+- 0x009ADA10 unchanged (the stand-in DefinitionManagerAPI spelling had no table line);
+- 0x008C74F0 / 0x008C7D30 stay agree_pdb. No other rec changes; 0 new splits; agree_pdb 31,964 -> 31,966.

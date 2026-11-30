@@ -1,0 +1,3 @@
+NF517 G1 + K1 + J1 together (stated before the run), final table form (TABLE_CHANGES + HAND_TABLE_CHANGES), CATALOG.tsv (K1 + J1 lines) first.
+Expected: the union of the three single runs: 0x006923A0, 0x00856240 (G1); 0x0064DA8A, 0x00646567, 0x0125A5D0 (K1); 0x00443890, 0x00444750,
+0x00445120, 0x00444D70 (J1) -> agree_pdb; 0x00859EF0 and 0x00655B4E change spellings only. 11 recs; 0 new splits; agree_pdb 31,964 -> 31,973.

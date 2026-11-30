@@ -1,0 +1,3 @@
+tag	line	address	column	action	reason
+nf303	943	0x008C78F0	2	pull-and-restore (G1)	G1 binds 0x008C78F0 through the unchanged stand-in ?GetTrollBattle@CDefLookup copy (line REPRODUCED); the line's reason (stand-in table lines through a made-up scope) is the GetSubDef family respell, not this unit
+nf295	366	0x0064CC65	2	pull-and-restore (K1)	K1 drops 0x0064DA8A's stand-in ??0CDrawBase@@QAE@PAVCPlayerGui@@PAX@Z call (it now binds the PDB ctor), but 0x0064D2C5 still binds the stand-in (table line 13879), so the parameter-type port the line books is not answered

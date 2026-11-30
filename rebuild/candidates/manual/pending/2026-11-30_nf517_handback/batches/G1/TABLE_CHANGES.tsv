@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?OnAnimationLoaded@CCombatActionBase@@UAEXXZ	00859ef0	008c74f0	NF517 G1: the owner's vftable ??_7CCreatureAction_RockTrollShakeAndExplode (slot 68) now binds the PDB MAE spelling (E3_hold letters); re-derived: TABLE_DERIVED GONE; the MAE pair already has line witness 0x00923CD0
+delete	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ	00856240	008c74f0	NF517 G1: slot 61 now binds the PDB MAE spelling; re-derived GONE; the MAE pair already has the NF516 I1 hand line witness 0x00908A20
+delete	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ	006923a0	008c74f0	NF517 G1: re-derived GONE (the slot now binds ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ); the PDB pair goes in HAND_TABLE_CHANGES.tsv (R495-2, NF516 I1 form)

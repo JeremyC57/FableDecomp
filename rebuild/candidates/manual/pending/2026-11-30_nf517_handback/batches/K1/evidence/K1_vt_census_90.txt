@@ -1,0 +1,2 @@
+00646567.obj 00000000 T ?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ
+0043b570.obj U ??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

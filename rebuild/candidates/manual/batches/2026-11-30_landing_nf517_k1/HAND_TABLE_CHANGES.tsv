@@ -1,0 +1,2 @@
+action	symbol	target	witness	note	apply_table_dry
+add	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ	00646567	0064da8a	R495-2 (R515 vftable form): the new 0x0064DA8A object binds the PDB slot name from its emitted ??_7CDraw2DText@NPlayerGui@@6B@ slot 0; retail vftable 0x0125A5D0 slot 0 = 0x00646567 (rtti-vtables-full.tsv); no line records the pair	{'add': 1} misses 0 multi-target before 21 after 21 new [] 

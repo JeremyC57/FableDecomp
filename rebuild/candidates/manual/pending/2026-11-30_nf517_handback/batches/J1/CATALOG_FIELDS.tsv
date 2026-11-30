@@ -1,0 +1,2 @@
+batch	address	field	catalog_now	catalog_new	note
+J1	00443890	Module	_global	CCountedPointer<NPlayerGui::CDrawQuickAccessIcons>	RHP6-7 relabel to the real class (as 0x00443520 / 0x00443820 / 0x004437C0); source file keeps its name

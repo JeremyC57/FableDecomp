@@ -1,0 +1,1 @@
+EQ  008c78f0 182 ?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z 

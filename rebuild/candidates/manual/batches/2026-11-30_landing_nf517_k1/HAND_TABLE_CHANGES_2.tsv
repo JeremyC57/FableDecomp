@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	00442760	0064da8a	R495-2 (R515 vftable form): the header-form 0x0064DA8A object emits a two-slot ??_7CDraw2DText@NPlayerGui@@6B@ (HEAD local model had one slot); slot 1 DIR32 = 0x00442760 landed self (its Leaf line); retail vftable 0x0125A5D0 slot 1 = 0x00442760 (rtti-vtables-full.tsv); no line under witness 0x0064DA8A

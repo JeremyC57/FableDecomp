@@ -1,0 +1,8 @@
+NF516 H1 + I1 tracker expectation (stated before the runs). A = tree (ns512.py, post-HP22), B = overlay (tracker/mkovl515.py: catalog lines
+first (none), the row, SELF_SYMBOLS, TABLE_CHANGES + HAND_TABLE_CHANGES).
+- H1 alone: no rec changes (0x00644644's self, spelling and status are unchanged: agree_pdb; the duplicate is a link fact the tracker does
+  not read). 0 new splits.
+- I1 alone: 1 move, 0x00856240 rtti_identified -> split_fixable (a narrowing): the self becomes the PDB MAE spelling (with the R495-2 hand line
+  of 0x00908A20 at the same spelling), and the held 0x008C74F0's UAE line keeps a second spelling. It goes agree_pdb only when 0x008C74F0's
+  letters land and line 38779 is deleted. 0 new splits.
+- F1 + H1 + I1 together: the 3 F1 moves + the I1 move; agree_pdb 31,958 -> 31,961.

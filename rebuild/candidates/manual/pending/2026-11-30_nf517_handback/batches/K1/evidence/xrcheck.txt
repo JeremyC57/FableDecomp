@@ -1,0 +1,5 @@
+0064da8a	BAD	??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z -> none	0064da8a	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0064da8a	OK	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z -> 0064cc65	0064cc65
+0064da8a	OK	??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z -> 00655b4e	00655b4e
+0064da8a	OK	??_7CDraw2DText@NPlayerGui@@6B@ -> 0125a5d0	0125a5d0
+0064da8a	BAD	?ClearPrimitivesIfNecessary@CDraw2DText@NPlayerGui@@UAEXXZ -> none	00646567	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

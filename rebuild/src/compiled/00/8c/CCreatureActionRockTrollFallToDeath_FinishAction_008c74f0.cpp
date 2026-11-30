@@ -148,7 +148,7 @@ class __declspec(novtable) CCreatureActionBase { public:
     virtual void InitialiseActionMovement();
     virtual float GetFrameUpdateTime() const;
     virtual float GetActionSpeedParameter() const;
-    virtual float GetActionStartRunningTimeSeconds() const;
+    protected: virtual float GetActionStartRunningTimeSeconds() const; public:   // ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ (Ego_r + FableWin; the self of 0x006923A0; NF515 F514-1, was public)
     virtual bool OverrideFaceWithDefault() const;
     virtual bool AllowsCombinationAnims() const;
     virtual bool CanAnimationTransitionOut() const;
@@ -226,10 +226,10 @@ struct __declspec(novtable) CCombatActionBase:CCreatureActionBase {
     virtual bool IsUsingAnimationMovement() const;
     virtual bool IsMovementUsingPhysics() const;
     virtual void UpdateActionMoveToPos();
-    virtual void InitialiseActionMovement();
+    protected: virtual void InitialiseActionMovement(); public:   // ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ (Ego_r + FableWin; NF515, was public: the F514-1 shape)
     virtual float GetFrameUpdateTime() const;
     virtual bool AllowsCombinationAnims() const;
-    virtual void OnAnimationLoaded();
+    protected: virtual void OnAnimationLoaded(); public:   // ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ (Ego_r + FableWin; NF515 item 3, was public: the vftable bound UAE)
     virtual C3DVector GetNextPos() const;
     virtual bool IsToUseRotationInAnimation() const;
     virtual bool IsToAlignWithGroundNormal() const;
@@ -293,12 +293,29 @@ struct DefinitionVTable:NativeCountedDef::VTable {
  DefinitionString(CDefLookup::*GetInstantiationName)()const;void(CDefLookup::*SetInstantiationName)(DefinitionString);void(CDefLookup::*AddSubDef)(const CCharString&,long,long);void(CDefLookup::*RemoveSubDef)(const CCharString&);
  const DefinitionSubDefInfo*(CDefLookup::*GetPSubDefInfo)(const CCharString&)const;
 };
-struct DefinitionManagerAPI {DefPointer<CTrollBattleDef> GetPDefFromGlobalIndex(long);}; //009ADA10
+// NF517 (R516-1 route b): the copy's manager call and its converting local on the shared retail def handle, in the landed
+//   0x008C78F0 GetSubDef<CTrollBattleDef> form: the manager's CDefPointer<CDefClassBase> temporary converts (template ctor, addref)
+//   into a CDefPointer<const CDefClassBase> local and is released; *out is assigned from the local; the local's destructor releases.
+//   0x009ADA10 = ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z (Ego_r / FableWin; was the
+//   stand-in ?GetPDefFromGlobalIndex@DefinitionManagerAPI@@QAE?AU?$DefPointer@VCTrollBattleDef@@@@J@Z).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+class CDefClassBase;
+class CDefinitionManager {
+    friend struct CDefLookup;
+protected:
+    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
+};
 #pragma auto_inline(off)
 bool CDefLookup::GetTrollBattle(DefPointer<CTrollBattleDef>* out)const {
  const DefinitionSubDefInfo* info;
  {CCharString type("CTrollBattleDef",-1);info=(this->*static_cast<const DefinitionVTable*>(VPtr)->GetPSubDefInfo)(type);}
- if(info){DefPointer<CTrollBattleDef> def=static_cast<DefinitionManagerAPI*>(PDefManager)->GetPDefFromGlobalIndex(info->GlobalIndex);out->Assign(def);return true;}
+ if(info){
+  CDefPointer<const CDefClassBase> def=static_cast<CDefinitionManager*>(PDefManager)->GetPDefFromGlobalIndex(info->GlobalIndex);
+  CTrollBattleDef* battle=reinterpret_cast<CTrollBattleDef*>(def.Object);   // Assign's body on the local's pointee
+  if(out->Object!=battle){if(out->Object){out->Object->Release();out->Object=0;}out->Object=battle;if(battle)++battle->IVRefCount;}
+  return true;
+ }
  return false;
 }
 #pragma auto_inline(on)

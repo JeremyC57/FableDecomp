@@ -1,0 +1,30 @@
+## HEAD set (1 objects): 008c74f0/work
+duplicates 0
+UNRESOLVED 1 ?FinishAction@CCombatActionBase@@MAEXXZ
+UNRESOLVED 1 ?FinishAction@CCreatureAction_RockTrollShakeAndExplode@@UAEXXZ
+UNRESOLVED 1 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 1 ?GetPDefFromGlobalIndex@DefinitionManagerAPI@@QAE?AU?$DefPointer@VCTrollBattleDef@@@@J@Z
+UNRESOLVED 1 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+UNRESOLVED 1 ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ
+DEFINED ?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ in 008c74f0.obj
+DEFINED ?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z in 008c74f0.obj
+## new set (1 objects): 008c74f0/work
+duplicates 0
+UNRESOLVED 1 ?FinishAction@CCombatActionBase@@MAEXXZ
+UNRESOLVED 1 ?FinishAction@CCreatureAction_RockTrollShakeAndExplode@@UAEXXZ
+UNRESOLVED 1 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ
+UNRESOLVED 1 ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+UNRESOLVED 1 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+UNRESOLVED 1 ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+DEFINED ?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ in 008c74f0.obj
+DEFINED ?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z in 008c74f0.obj
+## diff HEAD -> new
+NEW_UNRESOLVED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ (not at HEAD)
+NEW_UNRESOLVED ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z (not at HEAD)
+NEW_UNRESOLVED ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ (not at HEAD)
+NEW_UNRESOLVED ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ (not at HEAD)
+GONE_UNRESOLVED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ 
+GONE_UNRESOLVED ?GetPDefFromGlobalIndex@DefinitionManagerAPI@@QAE?AU?$DefPointer@VCTrollBattleDef@@@@J@Z 
+GONE_UNRESOLVED ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ 
+GONE_UNRESOLVED ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ 
+LK_DONE

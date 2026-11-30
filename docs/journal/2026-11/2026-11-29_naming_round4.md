@@ -786,3 +786,11 @@ plus three headers; agree_pdb 31,961 -> 31,964.
   the landed tree. GuildSeal uses a row-local `~deque` declaration.
 - **Re-witness:** found two DeleteData rows binding the drawer `??1` through local stand-ins the table never recorded. Both lines
   were added, so 0x00441EE0 and 0x00444ED0 show split until NF518.
+
+**NF517 landed** (2026-11-30; `batches/2026-11-30_landing_nf517_{g1,k1,j1}/`, ruling R517-1): 6 rows; agree_pdb 31,964 -> 31,973.
+- **G1:** 0x008C74F0's GetTrollBattle copy reads EQ 182 by route (b). Its letters land as an Option S unit with 0x008C7D30, which lifts
+  RHP18-4. 0x006923A0 and 0x00856240 move to agree_pdb.
+- **K1:** the CDraw2DText ctor 0x0064DA8A is now on its header. 0x00646567 and 0x0125A5D0 move to agree_pdb.
+- **J1:** the 2DText and QuickAccessIcons DeleteData / Reset rows. 0x00443890, 0x00444750, 0x00444D70 and 0x00445120 move to agree_pdb.
+- **Records:** research HOLDS lines 84, 85 and 87 are closed. DEBT line 431 is closed and line 429 narrowed, and R517-1's
+  CDefinitionManager line is added.

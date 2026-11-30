@@ -1,0 +1,6 @@
+symbol	status	addresses	locked_not_compiled
+??0CDraw2DText@@QAE@PAVCPlayerGui@@PAX@Z	REFS	0064da8a	
+??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	REFS	0043b570	
+??_7CDraw2DText@@6B@	REFS	0064da8a	
+??_7CDraw2DText@NPlayerGui@@6B@	NONE		
+?v00@CDraw2DText@@UAEXXZ	REFS	0064da8a	

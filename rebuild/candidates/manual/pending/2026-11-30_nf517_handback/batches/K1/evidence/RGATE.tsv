@@ -1,0 +1,2 @@
+address	callee_differential	callee_absolute	definers	detail	absolute_counts
+0064da8a	FAIL	FAIL	FAIL/control FLAGS	pairs HEAD 3 new 3 added 3 ??0?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE@ABV?$allocator@VCEnginePrimitive2DText@@@1@@Z->00655b4e; ??_7CDraw2DText@NPlayerGui@@6B@->0125a5d0	{'NEW_BAD': 2, 'SELF': 1}
