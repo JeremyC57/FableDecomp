@@ -27,10 +27,9 @@ The hand-back is in `pending/2026-11-30_nf540_handback/`, and rulings NF540-1..6
 - **U2** (0x00657037, 0x0064E1E4, 0x0064E24F): held, NF540-2. No landed object defines the two-argument STLport `resize` callee at
   0x00656F6D. NF541 item 1 has the probe.
 - **0x00B50C80 + 0x00BB6B50:** pulled, NF540-4 refused (header lane). 0x00BB6B50's own respell goes to NF541 item 2.
-- **0x009B05F0:** pulled after run 1. pk stopped on its leaf-referenced NEQ strong `?InsertGrow@CFileChecksumMap` copy (0x009B71B0).
-  The coordinator's objdump compare shows its callees changed too (`begin` / `end` move from the CWideStringVector stand-in to
-  `std::vector<CWideString>`), so HP31-1 does not apply (R502-2). Run 1 was reverted with `git checkout` and re-run without it
-  (`run1/` in the coordinator's scratch).
+- **0x009B05F0:** pulled after run 1's pk stop on its leaf-referenced NEQ strong `?InsertGrow@CFileChecksumMap` copy (0x009B71B0). Run 1
+  was reverted with `git checkout` and re-run without it. A corrected compare later showed HP31-1 applies (only two swapped pick-any helpers,
+  `leafref n / reach n`), so it landed alone: `../2026-11-30_landing_nf540_p4b/README.md`.
 
 ## Before landing
 - **T3:** `t3_mentions()` finds no line naming any row.
