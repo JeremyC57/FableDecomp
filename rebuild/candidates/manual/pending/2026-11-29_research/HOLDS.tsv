@@ -164,3 +164,5 @@ nf530 item 2 rows	see NF530 HOLDS.tsv / held_rows/I2	copy-harness definer-link c
 00a64c10 007ba4f0 0099bdb0	NF537 R3 / F539-5	left unprobed by NF537, NF539 and NF542	no longer re-issued; a later round picks them up only with a new lead	NF542 (F539-5)
 007e50c0 007e5680	F539-8 / F542-2	the data spelling is ?BettingActive@CTCAIScratchpad@@2_NA; the rows reach it only by moving onto the headers 0x007E5570 uses, with T3 1077 / 1187	header move as one unit with the T3 lines	F542-2
 00449b40	NF543 R3	RemovePlayerCharacter (NF543-1) probes leaf raw-equal, but the row-local CPlayerManager / CPlayer models add two SHARED_HEADER_AVAILABLE warnings: the header declarations come first	header lane F543-2, then R3	NF543-1
+00b98a50	NF544 F544-12	five landed objects define the PDB ctor spelling pick-any from the header inline branch, so a strong self would duplicate it (NF531-3)	NF540-3 form or a header change	NF531-3
+00aa9ad0 00abfbf0	NF544 F544-13	probe clean, but six vftable emitters still use the old slot spelling	one unit with the emitters (NF546 item 2)	R527-1

@@ -1020,3 +1020,9 @@ queued `rm -f` stopped before it ran, `sleep 0`, a shell `&`.
 SwapInPlayerToMainPlayer candidate drawn from NF539-1's leftover address is withdrawn (the elimination test does not name a leftover
 address). NF543 also showed the `?A0x` anonymous-namespace hash does not follow file content (NF537-1 narrows to path / basename).
 NF545 (P5a class moves at `CF` and above) and NF546 (P5a below `CF`) started; both halves have hundreds of header-test passes left.
+
+**NF544 landed** (2026-11-30, NF544-1): 21 rows; agree_pdb 32,352 -> 32,362 (10 moves). The GetTimeToBlendIn unit grew from 5 to 12 rows
+once the compiled census found every binder of the old spellings. NF544-1: a row-local retype that agrees with the engine header is a
+respell. NF544's P5a screen below `CF` (963 rows after exclusions, 269 header-new passes, a planted control flipping 249) feeds NF546.
+Departures recorded for NF544: one throwaway file written to /tmp outside its folder (moved to the coordinator's scratch), one refused
+`sleep 0`.
