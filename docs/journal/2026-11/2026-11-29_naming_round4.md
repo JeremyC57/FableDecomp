@@ -976,3 +976,9 @@ exhausted, so NF537 continues it.
 destructor is out of line in another TU gains a base `??_G` copy that retail's linker discarded. The current rule cannot land such a row,
 and P7 needs a design item first: owner-first definer-link resolution. `land_all.sh` now writes `$S/LANDING_IN_PROGRESS`, and agents take
 no tracker base while it exists. NF538 took the slot below `CF`.
+
+**NF537 landed** (2026-11-30, NF537-1..3): 22 rows; agree_pdb 32,226 -> 32,241 (exactly 15 moves). Both NF537 and NF538 gated while
+the scratch volume was full (0 MB); the coordinator re-ran their table-change and new-self censuses by source text before landing, and
+cleared the `work/` dirs of 130 landed agents with `clean.py` (21 GB -> 37 GB free). T3 lines 349 / 376 / 1199 were pulled and restored.
+Departures recorded: NF537 one `cp` to /dev/stdout, one `sleep 0`, one shell `&` chain; NF538 one read-only `pgrep -f`. NF539 (`CF` and
+above) and NF540 (below `CF`) started, screening until HEAD moves.
