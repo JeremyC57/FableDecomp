@@ -156,3 +156,8 @@ nf530 item 2 rows	see NF530 HOLDS.tsv / held_rows/I2	copy-harness definer-link c
 007bba50 00798dd0	NF537	probes did not port: long -> bool body form; const operator[]	NF539 item 4	-
 00b50c80	NF538	0x00BB6B50 has a strong stand-in body of the new self	NF540 item 3	R491-6 / NF538-1
 00550a70	NF538	0x005502E0 defines the new self strongly, 0x0064E978 pick-any	NF540 item 3	R491-6 / NF538-1
+009b05f0	NF540 P4	R502-2: the respelled object keeps a leaf-referenced NEQ strong ?InsertGrow@CFileChecksumMap copy (0x009B71B0, 203 v 248) and its leaf callees also change (CWideStringVector -> std::vector<CWideString> begin / end), so HP31-1 does not apply; pulled after the landing run 1 pk stop	port the InsertGrow copy to EQ first (R491-6), then the row	R502-2 / HP31-1
+00bb6b50	NF540 W3	NF540-4 refused: growing the row-local CEngineWeatherRenderer is header-lane work; its own self respell goes to NF541 item 2	NF541 item 2; 0x00B50C80 after the header opt-in	NF540-4
+009c5110 009c5310	NF539 D2	NF539-1 elimination test fails: two unbound CFileInstaller names with signature QAEXXZ (ClearBuffers, ResetTotalNumberOfBytesWritten), one address	NF542 item 3	NF539-1
+00449cb0 0066ff20	NF539 D2	NF539-1 elimination test fails: two unbound names (SwapInPlayerToMainPlayer, UpgradePlayerToMainPlayer) and two unproven addresses (0x00449B40, 0x00449CB0)	NF542 item 3	NF539-1
+006c59a0 00684050	NF539 D1	NF539-1 elimination test fails: one unbound name (Decriminalise), five unproven CTCHeroOpinionDeedLog QAEXJ addresses	NF542 item 3	NF539-1

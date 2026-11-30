@@ -1556,3 +1556,34 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     `CF` and above, to hand back if its copy passes HP31-1.
   - **Disk-full gates:** both agents ran gates while the disk was at 0 MB, and a census compile that failed to write reads as "no definer".
     The coordinator re-runs the censuses behind a table change or a new pick-any self before landing.
+- **NF540 (2026-11-30; coordinator via the advisor):**
+  - **NF540-1 / NF540-6: deferred with U2.** If 0x00657037's leaf stays raw-equal without `optimize("y", off)`, drop it (NF419 /
+    NF534-1); otherwise the trailing `optimize("y", on)` restore has 48 landed precedents. U2's 5-byte `??1` jmp thunk (NEQ at the
+    fold address 0x00A01C10, leafref n / reach n) is debt, not an NF532-4 hold: fifteen landed objects already define the identical
+    copy, so U2 does not make it a sole definer.
+  - **NF540-2: U2 holds.** NF536-3 applies as written: the respelled two-argument STLport `resize` callee at the folded 0x00656F6D lands
+    only when a landed object defines that spelling and pk reads it EQ there; U2's object only declares it. Route (NF541): make
+    0x00657037's object define it from the STLport header and pk it at 0x00656F6D. HOLDS line 150 stays open.
+  - **NF540-3: accepted.** A strong same-TU owner copy whose demotion moves the owner's leaf (0x005502E0: 1300 v 1288) takes NF535-1 /
+    NF537-3's pick-any form, with the owner's body `__declspec(noinline) inline`: landed practice in six rows (0x00E158F0's
+    `CTimer` ctor has the same shape). The failed demote is the evidence that retail's TU saw the body. The owner object may change
+    only from strong to pick-any for that symbol. 0x0064E978 keeps the same ctor out of line with plain `inline`, so NF541 probes that
+    form for 0x005502E0.
+  - **NF540-4: refused.** Growing 0x00BB6B50's row-local CEngineWeatherRenderer beyond a rename while `engine/CEngineWeatherRenderer.h`
+    exists is header-lane work (R522-7, NF537-2). The 0x00B50C80 unit is pulled; 0x00BB6B50's own respell on HEAD's body goes to NF541
+    with the enum from an engine header (R489-3). HOLDS line 157 stays open.
+  - **NF540-5: accepted by NF533-1's header test.** `engine/CAIStateGroup_EnemyCreatureBase.h` declares `Initialise` virtual in the PDB
+    spelling and the HoverHornetQueen header does not declare it, so `virtual` on the row-local declarations is a qualifier respell;
+    layout SAME.
+- **NF539 (2026-11-30; coordinator via the advisor):**
+  - **NF539-1: the elimination test.** Ego_r object order and size is a layout predictor: one source, which keeps a descriptive line.
+    What the body does is judgment. The independent second source for a registered self respelled to a PDB name is elimination: within
+    the class, exactly one unbound PDB name with that signature and exactly one address with that signature that lacks a proven name.
+    Rows that pass land with their descriptive REMOVE line; the others are pulled. (b) A PDB field name the member names, whose offset a
+    landed agree_pdb accessor pins, is retail-side evidence (0x00802650 lands). Where the field only shows what the body does
+    (0x0077F7E0, 0x006C59A0), the elimination test decides.
+  - **NF539-2: confirmed** (NF537-3, NF540-3): all three copies must read EQ at 0x006238A0 in the landing's own pk.
+  - **NF539-3: confirmed** for 0x00548590 (header-emitted pick-any copy, EQ). 0x005485D0 stays strong; the latent strong + pick-any
+    duplicate with `engine/CUserProfileManager.h` joins F539-6 in the header queue.
+  - **NF539-4:** (a) the stale GetPlayer line is deleted only on the coordinator's own token census of every source that declares
+    `GetPlayer` on CPlayerManager. (b) T3 1028 closes if HEAD's 0x00449CB0 object binds the `AAVCPlayer` form.
