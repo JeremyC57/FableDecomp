@@ -123,6 +123,20 @@ def entries(p):
         if isinstance(v, list): return {str(x.get("address", "")).lower().replace("0x", ""): x for x in v if isinstance(x, dict)}
     return {}
 
+def stage_results(rep, run):
+    """RESULTS.tsv: one header, one line per rows.txt address, an ACCEPT line's new symbol non-empty (HP28 handed back a file with a
+    second, shifted section; land_scripted keeps the last line per address and graded the wrong symbol)"""
+    ls = [l.split("\t") for l in open(f"{run}/RESULTS.tsv").read().splitlines() if l.strip()]
+    A = addrs(run); bad = []
+    hdr = [i for i, x in enumerate(ls) if x[0] == "address"]
+    if hdr != [0]: bad.append(f"{len(hdr)} header lines (at {hdr})")
+    c = collections.Counter(x[0].lower() for x in ls[1:])
+    bad += [f"{a}: {c[a]} lines" for a in A if c[a] != 1]
+    bad += [f"{x[0]}: not in rows.txt" for x in ls[1:] if x[0].lower() not in A and x[0] != "address"]
+    bad += [f"{x[0]}: ACCEPT with an empty new symbol" for x in ls[1:] if len(x) > 3 and x[1] == "ACCEPT" and not x[3].strip()]
+    if bad: rep.bad(f"results: RESULTS.tsv malformed ({len(bad)} finding(s))", bad)
+    rep.ok(f"results: RESULTS.tsv has one header and one line per row ({len(A)})")
+
 def stage_stale(rep, run, work):
     bad = []; n = 0
     have = {f.stem for f in Path(run, "orig").rglob("*.cpp")}
@@ -327,7 +341,7 @@ def main():
             if not tag: print("--claim TAG is required"); sys.exit(2)
             stage_screen(rep, run)
             if arg("--handback"): stage_screen(rep, arg("--handback"))
-            stage_holds(rep, run, tag); stage_stale(rep, run, work)
+            stage_holds(rep, run, tag); stage_results(rep, run); stage_stale(rep, run, work)
         elif cmd == "land":
             batch, tag = sys.argv[3], sys.argv[4]
             extra = [x for x in sys.argv[5:] if x not in ("--work", work)]
