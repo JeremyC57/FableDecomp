@@ -1,0 +1,4 @@
+engine/CDrawMiniMap.h                              pinned 0
+engine/NPlayerGui_CDrawHealth.h                    pinned 0
+engine/NPlayerGui_CDrawSpiritTargetingCursor.h     pinned 0
+total pinned 0

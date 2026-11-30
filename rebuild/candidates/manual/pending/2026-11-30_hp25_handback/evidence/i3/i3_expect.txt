@@ -1,0 +1,5 @@
+HP25 item 3 sandbox tracker, expected (stated before the run): the 4,136 candidate pairs are added as table lines (witness = the first
+emitting census row). SELF_SAME pairs (343) add a same-spelling witness: no move. NOT_LANDED pairs (1,776) bind unlanded targets: the tracker
+only reads landed rows, so no move. A_PLACEHOLDER (914) and B_NAME_FIX (1,103) pairs add a second spelling at a landed target: agree_* rows
+there become split_* (NEW_SPLIT), and split rows gain a spelling. So agree_pdb falls, by at most the number of distinct agree_pdb targets
+among the A / B pairs; no row moves to agree_pdb.

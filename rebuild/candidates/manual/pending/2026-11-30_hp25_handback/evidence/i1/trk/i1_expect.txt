@@ -1,0 +1,6 @@
+HP25 item 1 tracker dry run, expected (stated before the run):
+- 0x00444EB0 standin -> agree_pdb (self ?VecDel@T@@QAEPAXI@Z -> ??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z, FableWin one PDB; catalog relabel first).
+- 0x00443D70 stays agree_pdb (the add line ??1CDrawQuestInfo 00443d70 witness 00444eb0 names its self).
+- 0x00441140 stays split_unknown (2 spellings -> 2: the clear line is respelled to the header nesting, self is the stand-in
+  ?clear@CRetailList_CountedPointer@@QAEXXZ).
+- 0 NEW_SPLIT; agree_pdb +1.

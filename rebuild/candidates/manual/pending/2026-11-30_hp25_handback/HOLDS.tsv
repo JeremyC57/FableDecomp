@@ -1,0 +1,2 @@
+address	source	reason	route	ruling
+0043b570	HP25 item 2	closed when hp25_cplayergui_ctor lands (HOLDS line 68): the eleven drawers on their headers, every drawer DeleteData / ??1 / ??_G copy EQ, 0 leaf-referenced NEQ, nothing EQ -> NEQ; 6 reach-y NEQ copies stay as DEBT (RHP25-2)	land with HEADERS/ (RHP25-1)	RHP19-3 / RHP20-1

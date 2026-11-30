@@ -1,0 +1,21 @@
+## set 0: 149 objects, duplicates 8 
+  DUP ?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z 00891b20.obj 00891ac0.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?GetElementByIndex@CDrawQuestInfo@NPlayerGui@@QBEPAVCQuestInfoElement@12@J@Z 0064d404.obj 00644fc5.obj;
+  DUP ?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z 0048fab6.obj 0048e78e.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+  DUP ?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z 006de280.obj 006de080.obj;
+  DUP ?UpdateMiniGame@CDrawQuestInfo@NPlayerGui@@QAEXABVCRGBColour@@@Z 00649e8b.obj 00644f85.obj;
+  DUP ?UpdateQuestInfoTick@CGameScriptInterface@@UBEXJ_N@Z 00891bf0.obj 00891bb0.obj;
+## set 1: 150 objects, duplicates 9 
+  DUP ??1CDrawQuestInfo@NPlayerGui@@QAE@XZ qi_plant.obj 0043b570.obj;
+  DUP ?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z 00891b20.obj 00891ac0.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?GetElementByIndex@CDrawQuestInfo@NPlayerGui@@QBEPAVCQuestInfoElement@12@J@Z 0064d404.obj 00644fc5.obj;
+  DUP ?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z 0048fab6.obj 0048e78e.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+  DUP ?PlaySoundW@CTCTrophy@@AAEKABVCCharString@@@Z 006de280.obj 006de080.obj;
+  DUP ?UpdateMiniGame@CDrawQuestInfo@NPlayerGui@@QAEXABVCRGBColour@@@Z 00649e8b.obj 00644f85.obj;
+  DUP ?UpdateQuestInfoTick@CGameScriptInterface@@UBEXJ_N@Z 00891bf0.obj 00891bb0.obj;
+## added by set 1: 1
+  NEWDUP ??1CDrawQuestInfo@NPlayerGui@@QAE@XZ qi_plant.obj 0043b570.obj;

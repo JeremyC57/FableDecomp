@@ -1,0 +1,78 @@
+{
+ "units": [
+  {
+   "addr": "00443d70",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP25/rows/i1/00443d70.cpp",
+   "relpairs_old": [
+    [
+     "??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ",
+     "0042ab73"
+    ],
+    [
+     "??1CWideString@@QAE@XZ",
+     "0099b510"
+    ],
+    [
+     "?clear@?$_List_base@V?$CCountedPointer@UCQuestInfoElement@@@@V?$allocator@V?$CCountedPointer@UCQuestInfoElement@@@@@std@@@std@@QAEXXZ",
+     "00441140"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ",
+     "0042ab73"
+    ],
+    [
+     "??1CWideString@@QAE@XZ",
+     "0099b510"
+    ],
+    [
+     "?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ",
+     "00441140"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "head_symbol": "??1CDrawQuestInfo@NPlayerGui@@QAE@XZ",
+   "new_symbol": "??1CDrawQuestInfo@NPlayerGui@@QAE@XZ"
+  },
+  {
+   "addr": "00444eb0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP25/rows/i1/00444eb0.cpp",
+   "relpairs_old": [
+    [
+     "??3@YAXPAX@Z",
+     "00bfe9bc"
+    ],
+    [
+     "?Dtor_00443d70@T@@QAEXXZ",
+     "00443d70"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CDrawQuestInfo@NPlayerGui@@QAE@XZ",
+     "00443d70"
+    ],
+    [
+     "??3@YAXPAX@Z",
+     "00bfe9bc"
+    ]
+   ],
+   "head_symbol": "?VecDel@T@@QAEPAXI@Z",
+   "new_symbol": "??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z"
+  }
+ ],
+ "catalog": [
+  [
+   "00444eb0",
+   "NPlayerGui::CDrawQuestInfo::`scalar deleting destructor'"
+  ]
+ ]
+}

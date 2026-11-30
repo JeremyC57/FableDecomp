@@ -69923,7 +69923,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00444eb0'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawQuestInfo'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00444eb0.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00444eb0_test.cpp'
         PassPattern = 'PASS_00444eb0'

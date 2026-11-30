@@ -814,3 +814,14 @@ add-only header opt-in; agree_pdb 31,973 -> 31,976.
 - **C1:** 0x0043E420 becomes an Option S thin row of 0x00438230 (the ClearGui duplicate closes).
 - **Lander:** the first run held B1, B2 and C1 on the open NF518 claim (GOTCHAS line added).
 - **NF519 launched:** the Melee / MiniMap DeleteData and Reset rows, and the MiniMap ctor; then 0x006541D1 once B1 is committed.
+
+**HP25 landed** (2026-11-30; `batches/2026-11-30_landing_hp25_{cplayergui_ctor,questinfo_dtor}/`, rulings RHP25-1..5): 3 rows plus
+three add-only opt-ins; agree_pdb 31,982 -> 31,982 net.
+- **0x0043B570:** CPlayerGui::CPlayerGui puts all twelve drawers on their headers, adds VSLOTS and drops COUNTREF.
+  - Every drawer `??1` copy is EQ (32 NEQ -> EQ, 0 EQ -> NEQ). CDrawNPCName's vftable takes retail's slot order.
+  - Thirteen DEBT lines close, and HOLDS line 68 (RHP19-3) closes.
+- **QuestInfo pair:** 0x00444EB0 goes to agree_pdb. The re-witness adds 0x00445370's `Cleanup_` stand-in, so 0x00443D70 is split until
+  NF520.
+- **Slot-derive pilot (count only):** 4,135 candidate pairs over 1,400 objects. Applied blindly, they would take agree_pdb 31,982 ->
+  30,752. RHP25-5: nothing is applied until the witness tool reads vftable slots.
+- **NF519 item 2 (the MiniMap ctor)** moves to the header lane: the typed class lacks both virtual overrides.

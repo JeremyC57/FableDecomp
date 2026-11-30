@@ -1179,3 +1179,20 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     `list_T_` clear -> 0x00440770: 4 spellings, split_unknown either way.)
   - **land_scripted holds a row whose address appears in an open COORDINATION_CLAIMS line.** Set the agent's claim to done before
     running the lander. (B1, B2 and C1 held "open claim" on the first run; A1's addresses were not in the claim text.)
+- **HP25 (2026-11-30; coordinator via the advisor):**
+  - **RHP25-1:** opt-ins that waited for a first definer land with it when that unit lands (RHP20-2). The coordinator checks that the
+    header diff is insertions only (plus `FABLE_STATIC_ASSERT_AT(<HEAD line>)` pins), and that each waiting block equals its original
+    hand-back. (HP20_DECLS, HP21_DECLS, HP25_DECLS with 0x0043B570.)
+  - **RHP25-2:** "leaf-referenced NEQ" is pk_all column 8 (leafref), per R502-2. A NEQ copy reachable from the leaf but not referenced
+    by it is debt when HEAD's object carries it NEQ too, and a hold when it is new to the object. Each gets a DEBT line with its route.
+  - **RHP25-3:** a table line whose symbol hashes the source path (`?A0x<hash>` anonymous namespaces) is accepted when the lander's
+    re-witness control reproduces it both before and after landing. If it fails both times, the cause is the tool's compile path. If it
+    fails only after, compare the hash with llvm-nm before touching the line.
+  - **RHP25-4:** when RHP10-7's override probe has nothing to drop, HEAD's object with the old slot order is an accepted negative
+    control. The coordinator also reads the landed slots with llvm-objdump and lists every `??_7` the object defines.
+  - **RHP25-5:** nothing from the slot-derive pilot is applied yet. SELF_SAME and `??_E` / `??_G` alias pairs land only with a
+    witness-tool slot reader, which the leaf-only control lacks, plus a 0 NEW_SPLIT proof that covers alias-only targets.
+    - The 752 PDB-name pairs are a naming queue (each respell unit adds its own slot line).
+    - Group (a) and the 450 base-name pairs (the -1,230) go in only from a full witness pass with the slot reader, with the before /
+      after in HANDOFF first and `apply_table --dry` on a table copy.
+    - The 235 unclassified (b) pairs need classifying.

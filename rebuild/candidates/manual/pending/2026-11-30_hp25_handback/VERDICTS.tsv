@@ -1,0 +1,4 @@
+address	unit	verdict	note
+00443d70	hp25_questinfo_dtor	READY	??1CDrawQuestInfo (self unchanged) on engine/NPlayerGui_CDrawQuestInfo.h, no header change; strict HEADER_POLICY -> PASS
+00444eb0	hp25_questinfo_dtor	READY	?VecDel@T stand-in -> ??_GCDrawQuestInfo (FableWin, one PDB); standin -> agree_pdb
+0043b570	hp25_cplayergui_ctor	READY	CPlayerGui ctor on the retail CDrawBase branch with the eleven drawers on their headers; needs HEADERS/ (three headers) and rulings RHP25-1..3

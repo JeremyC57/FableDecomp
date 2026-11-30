@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00444eb0	NPlayerGui::CDrawQuestInfo::`scalar deleting destructor'	NPlayerGui::CDrawQuestInfo	unit hp25_questinfo_dtor: was _global::ScalarDeletingDtor_00444eb0 / _global (the 0x00444E90 form)

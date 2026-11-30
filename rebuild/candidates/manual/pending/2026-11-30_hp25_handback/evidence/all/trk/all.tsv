@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00441140	split_unknown	split_unknown	2	2	unit:00443d70	?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayer (00443d70) || ?clear@CRetailList_CountedPointer@@QAEXXZ (self)
+CHANGED	00443d70	agree_pdb	agree_pdb	1	1	unit:00443d70,unit:00444eb0	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ (00444eb0,self)
+CHANGED	00444eb0	standin	agree_pdb	1	1	unit:00444eb0	??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z (self)

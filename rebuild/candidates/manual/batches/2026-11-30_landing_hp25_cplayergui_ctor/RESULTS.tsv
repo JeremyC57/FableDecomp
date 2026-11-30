@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0043b570	ACCEPT	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z	CPlayerGui ctor on CDrawBase's retail branch (RHP19-3): the twelve emitted drawers on their shared headers (incl. Health HP21_DECLS, STC HP20_DECLS, MiniMap CDrawMiniMap.h TYPED_PASS26 + HP25_DECLS, QuestInfo), VSLOTS slot order, COUNTREF dropped (RHP24-1)

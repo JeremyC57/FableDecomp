@@ -201,8 +201,11 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | NF517 | 8 / 9 / 12 | 9 | 0x008C74F0 GetTrollBattle copy EQ (route b) + Option S letters (RHP18-4 lifted, R517-1 debt); CDraw2DText ctor on its header; 2DText / QAI DeleteData + Reset |
 | 2026-11-30 | HP24 | header lane / 3 | 3 (net, after the R495-2 repairs) | CDrawMeleeActionButtonEffects pair (HP24 opt-in); MiniMap pair on CDrawMiniMap.h _TYPED_PASS26 (RHP24-2), 0x00442610 closes; `??_7` census partial (1,200 rows) |
 | 2026-11-30 | NF518 | 8 / 9 / 12 | 6 (+1 agree_std, +1 narrowing) | AbilityButtons / GuildSeal DeleteData + Reset (both drawer `??1` close); 0x00440770 std self (R518-1 / R518-2); 0x00655B4E agree_std; 0x0043E420 Option S thin row of 0x00438230 |
-| running | NF519 | 8 / 9 / 12 | - | Melee / MiniMap DeleteData + Reset (0x00443AA0, 0x00445350, 0x00445400, Melee Reset); 0x0064E83F ctor onto _TYPED_PASS26 (both slots), delete the v00 and Cleanup_ hand lines |
-| next | slot derive | tools | - | mechanical `??_7` slot derive in the witness tool (RHP24 census: the table never recorded vftable slots), piloted on HP24's 1,200 objects; state the before / after agree_pdb in HANDOFF before applying; 4,676 slots name a symbol other than the target's self |
+| 2026-11-30 | HP25 | header lane / 3 | 1 (net 0 after the R495-2 split) | 0x0043B570 on all twelve drawer headers (VSLOTS, COUNTREF dropped; 13 DEBT lines and HOLDS 68 close); QuestInfo pair; slot-derive pilot (count only, RHP25-5) |
+| running | NF519 | 8 / 9 / 12 | - | Melee / MiniMap DeleteData + Reset (0x00443AA0, 0x00445350, 0x00445400, Melee Reset); delete the Cleanup_00443cf0 hand line; then 0x006541D1 (F518-1). The 0x0064E83F ctor moved to HP26 |
+| next | HP26 | header lane / 3 | - | witness501 vftable-slot reader (controls: the known R495-2 slot lines); MiniMap typed-class overrides + ctor 0x0064E83F (v00 hand line goes); Damage / HTC drawers (retail DeleteData 76 B), then the four stat-bar copies |
+| next | NF520 | 8 / 9 / 12 | - | QuestInfo DeleteData / Reset 0x00445370 / 0x00445470 (Cleanup_00443d70 line goes) and ctor 0x0064F659; first batch of the 752 PDB-name slot respells (SLOT_NAME_FIXES.tsv, each with its own slot line) |
+| later | slot apply | tools | - | after the slot reader: SELF_SAME + alias pairs (0 NEW_SPLIT proof incl. alias-only targets), then group (a) / base-name pairs from a full witness pass with before / after in HANDOFF (pilot: -1,230); classify the 235 unassigned (b) pairs |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

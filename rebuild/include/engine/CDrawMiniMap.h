@@ -140,6 +140,12 @@ class CEnginePrimitivePrepareInfo;
 namespace NPlayerGui {
 class CDrawMiniMap : public CDrawBase {
 public:
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP25_DECLS
+    // HP25 opt-in (2026-11-30, RHP15-6 / RHP24-2; for 0x0043B570's `new CDrawMiniMap(gui, illustrators)`): Ego_r.pdb / FableWin.pdb
+    // ??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+    // (out of line at 0x0064E83F). Declaration only.
+    CDrawMiniMap(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators);   // 0x0064E83F
+#endif
     void Update(const CEnginePrimitivePrepareInfo& interpolation);                     // 0x0064401C
     void Draw(const CEnginePrimitivePrepareInfo& interpolation, bool drawing_hud);     // 0x00648820
 protected:

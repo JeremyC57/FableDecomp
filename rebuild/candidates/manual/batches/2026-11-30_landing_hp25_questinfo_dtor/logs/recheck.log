@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00443d70   RELOCATION_MATCH PASS   ~CDrawQuestInfo
+00444eb0   RELOCATION_MATCH PASS   ScalarDeletingDtor_00444eb0
+
+WINS: 2
+  00443d70 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::??1CDrawQuestInfo@NPlayerGui@@QAE@XZ
+  00444eb0 RELOCATION_MATCH _global::??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z

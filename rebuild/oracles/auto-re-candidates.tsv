@@ -9947,7 +9947,7 @@ address	name	length	bytes
 00442d30	NPlayerGui::CDrawPerceivers::`scalar deleting destructor'	30	568bf1e8e8eefffff644240801740956e877bc7b0083c4048bc65ec20400
 00443bb0	NPlayerGui::CDraw2DText::`scalar deleting destructor'	30	568bf1e888f5fffff644240801740956e8f7ad7b0083c4048bc65ec20400
 00444e90	NPlayerGui::CDrawMiniMap::`scalar deleting destructor'	30	568bf1e858eefffff644240801740956e8179b7b0083c4048bc65ec20400
-00444eb0	_global::ScalarDeletingDtor_00444eb0	30	568bf1e8b8eefffff644240801740956e8f79a7b0083c4048bc65ec20400
+00444eb0	NPlayerGui::CDrawQuestInfo::`scalar deleting destructor'	30	568bf1e8b8eefffff644240801740956e8f79a7b0083c4048bc65ec20400
 00449420	CGamePlayerInterface::`scalar_deleting_destructor'	30	568bf1e8b8d7fffff644240801740956e887557b0083c4048bc65ec20400
 004477c0	std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>	50	3bca8b4424047427568da4240000000085c074108b3189308b710485f68970047402ff0683c10883c0083bca75e25ec20800
 00534760	std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>	50	3bca8b4424047427568da4240000000085c074108b3189308b710485f68970047402ff0683c10883c0083bca75e25ec20800

@@ -1,0 +1,6 @@
+row	vftable	slot	symbol	retail_address	table_status	vftable_va	vt_source	self_match	bound_at
+0043b570	??_7?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@6B@	0	??_E?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAEPAXI@Z	0043cb60	NO_LINE	01231720	table	-	-
+0043b570	??_7CDrawNPCName@NPlayerGui@@6B@	0	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	00644627	BOUND_ELSEWHERE	01231770	table_row	n	00442760
+0043b570	??_7CDrawNPCName@NPlayerGui@@6B@	1	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00442760	BOUND_ELSEWHERE	01231770	table_row	n	00644627
+0043b570	??_7CEnginePrimitiveHandle@@6B@	0	??_ECEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	NO_LINE	0122f598	table	n	-
+0043b570	??_7CPlayerGui@@6B@	0	??_ECPlayerGui@@UAEPAXI@Z	00444f20	NO_LINE	0123177c	table	n	-

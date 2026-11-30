@@ -1,0 +1,2 @@
+address	symbol	catalog_name	module	note
+00444eb0	??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	NPlayerGui::CDrawQuestInfo::`scalar deleting destructor'	NPlayerGui::CDrawQuestInfo	unit hp25_questinfo_dtor (UNITS/hp25_questinfo_dtor/CATALOG.tsv)

@@ -1,0 +1,12 @@
+00441800	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h engine/NPlayerGui_CDrawHealth.h engine/CCountedPointer.h
+00441800	test	NOT_INCLUDED	fable_compiler.h
+00442960	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h engine/NPlayerGui_CDrawHealth.h engine/CCountedPointer.h
+00442960	test	NOT_INCLUDED	
+00443500	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h engine/NPlayerGui_CDrawHealth.h engine/CCountedPointer.h
+00443500	test	NOT_INCLUDED	
+00444050	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h engine/NPlayerGui_CDrawHealth.h engine/CCountedPointer.h
+00444050	test	NOT_INCLUDED	engine/CCountedPointer.h
+00644644	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h engine/NPlayerGui_CDrawHealth.h
+00644644	test	NOT_INCLUDED	
+00647ab4	src	INCLUDED	fable_string.h stlport/fable_containers.h stlport/fable_map.h engine/CThing.h engine/CThingBaseDef.h engine/CThingPlayerCreature.h engine/ThingAlive.h engine/CPlayerManager.h engine/CPlayer.h engine/CEnginePrimitive2DSprite.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CMainGameComponent.h engine/CWorld.h engine/CGameDefinitionManager.h engine/CFontBank.h engine/CEnginePrimitivePrepareInfo.h engine/CIEngine.h engine/CTCHaste.h engine/CTCInventory.h engine/CRightHandedSet.h engine/CParticleEmitterManager.h engine/CParticleEmitter.h engine/CGraphicDataBank.h engine/C2DExtentsF.h engine/NPlayerGui_CDrawHealth.h engine/NPlayerGui_Graphics.h
+00647ab4	test	NOT_INCLUDED	

@@ -1,0 +1,28 @@
+00437830	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h engine/CDrawMiniMap.h
+00437830	test	NOT_INCLUDED	
+00437840	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h engine/CDrawMiniMap.h
+00437840	test	NOT_INCLUDED	
+00437860	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h engine/CDrawMiniMap.h
+00437860	test	NOT_INCLUDED	
+00437870	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h engine/CDrawMiniMap.h
+00437870	test	NOT_INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h
+00437880	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h engine/CDrawMiniMap.h
+00437880	test	NOT_INCLUDED	
+004378c0	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h engine/CDrawMiniMap.h
+004378c0	test	NOT_INCLUDED	
+004378d0	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h engine/CDrawMiniMap.h
+004378d0	test	NOT_INCLUDED	
+00439070	src	INCLUDED	stlport/fable_containers.h fable_string.h stlport/fable_algorithm.h engine/C2DVector.h engine/CRGBColour.h engine/CRGBFloatColour.h engine/CIntelligentPointer.h engine/CThing.h engine/CThingCreatureBase.h engine/CThingPlayerCreature.h engine/ThingAlive.h engine/ETCInterfaceType.h engine/CTCQuickAccessMenu.h engine/CTCVolumeContainmentTracker.h engine/CPlayer.h engine/CPlayerManager.h engine/EPlayerMode.h engine/CUserProfileManager.h engine/CInterpolationInfo.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CDefinitionManager.h engine/CGameDefinitionManager.h engine/CGameScriptInterface.h engine/CWorld.h engine/CFadeInFadeOutBase.h engine/CMainGameComponent.h engine/CDisplayEngine.h engine/CIEngine.h engine/CEnginePrimitivePrepareInfo.h engine/CEnginePrimitive2DSprite.h engine/CEnginePrimitiveHandle.h engine/CTexture.h engine/NPlayerGui_CDrawBase.h engine/NPlayerGui_CStatBar.h engine/NPlayerGui_CCrimeStatBar.h engine/NPlayerGui_CDrawDamage.h engine/NPlayerGui_CDrawNPCName.h engine/NPlayerGui_CDrawQuestInfo.h engine/NPlayerGui_CDrawHighlightingTargetingCursor.h engine/NPlayerGui_CDrawSpiritTargetingCursor.h engine/CDrawMiniMap.h engine/NPlayerGui_CDrawStatUpdates.h
+00439070	test	INCLUDED	stlport/fable_containers.h fable_string.h stlport/fable_algorithm.h engine/C2DVector.h engine/CRGBColour.h engine/CRGBFloatColour.h engine/CIntelligentPointer.h engine/CThing.h engine/CThingCreatureBase.h engine/CThingPlayerCreature.h engine/ThingAlive.h engine/ETCInterfaceType.h engine/CTCQuickAccessMenu.h engine/CTCVolumeContainmentTracker.h engine/CPlayer.h engine/CPlayerManager.h engine/EPlayerMode.h engine/CUserProfileManager.h engine/CInterpolationInfo.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CDefinitionManager.h engine/CGameDefinitionManager.h engine/CGameScriptInterface.h engine/CWorld.h engine/CFadeInFadeOutBase.h engine/CMainGameComponent.h engine/CDisplayEngine.h engine/CIEngine.h engine/CEnginePrimitivePrepareInfo.h engine/CEnginePrimitive2DSprite.h engine/CEnginePrimitiveHandle.h engine/CTexture.h engine/NPlayerGui_CDrawBase.h engine/NPlayerGui_CStatBar.h engine/NPlayerGui_CCrimeStatBar.h engine/NPlayerGui_CDrawDamage.h engine/NPlayerGui_CDrawNPCName.h engine/NPlayerGui_CDrawQuestInfo.h engine/NPlayerGui_CDrawHighlightingTargetingCursor.h engine/NPlayerGui_CDrawSpiritTargetingCursor.h engine/CDrawMiniMap.h
+00443cf0	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h fable_string.h engine/CDrawMiniMap.h engine/CCountedPointer.h
+00443cf0	test	NOT_INCLUDED	
+00444e90	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h fable_string.h engine/CDrawMiniMap.h engine/CCountedPointer.h
+00444e90	test	NOT_INCLUDED	
+00643de5	src	INCLUDED	engine/CDrawMiniMap.h
+00643de5	test	NOT_INCLUDED	
+00643e52	src	INCLUDED	engine/CRGBColour.h engine/CFadeInFadeOutBase.h engine/CDrawMiniMap.h
+00643e52	test	NOT_INCLUDED	
+00648820	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/C2DVector.h engine/C2DBoxF.h engine/C2DExtentsF.h engine/C2DExtentsI.h engine/C3DVector.h engine/CRGBColour.h engine/CIntelligentPointer.h engine/CVectorMap.h engine/ETCInterfaceType.h engine/CThing.h engine/CThingCreatureBase.h engine/CThingPlayerCreature.h engine/ThingAlive.h engine/CTCRegionDisplay.h engine/CEnginePrimitive2DSprite.h engine/CPlayer.h engine/CPlayerManager.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CWorld.h engine/CMainGameComponent.h engine/CDisplayEngine.h engine/Direct3D9Types.h engine/CDisplayManager.h engine/CFadeInFadeOutBase.h engine/CGraphicDataBank.h engine/CFontBank.h engine/NGameText_CDataBank.h engine/CIEngine.h engine/CEnginePrimitivePrepareInfo.h engine/CEnginePrimitiveHandle.h engine/NPlayerGui_Graphics.h engine/NPlayerGui_CDrawBase.h engine/CMiniMapDisplay.h engine/CDrawMiniMap.h
+00648820	test	NOT_INCLUDED	engine/C2DVector.h engine/C2DBoxF.h engine/C2DExtentsF.h engine/C2DExtentsI.h engine/C3DVector.h engine/CRGBColour.h stlport/fable_containers.h
+0064dd9a	src	INCLUDED	stlport/fable_containers.h stlport/fable_map.h fable_string.h engine/C2DVector.h engine/C3DVector.h engine/CRegion.h engine/CWorldMap.h engine/CWorld.h engine/CThing.h engine/CThingSearchTools.h engine/CThingFilter_HasTC.h engine/CThingFilter_HasTCOfLeafType.h engine/CTCDRegionExit.h engine/CTCActionUseScriptedHook.h engine/CDrawMiniMap.h
+0064dd9a	test	NOT_INCLUDED	

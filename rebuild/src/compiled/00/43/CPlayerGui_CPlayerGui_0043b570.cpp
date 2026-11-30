@@ -17,6 +17,13 @@
 //   vector<float>::resize 0x00442770, operator new 0x00BFEA1A, CManager(CWorld&) 0x0066EAB7, free 0x00BFEA14, operator delete 0x00BFE9BC,
 //   CGameDefinitionManager::Get 0x0044C6B0, CDefinitionManager::GetDef<CPlayerGuiDef> 0x0043FF30, CCharString 0x0099EBF0 / ~ 0x0099EAE0,
 //   the stat bar / illustrator ctors and Reset COMDATs listed at each line, CDrawBase ctor 0x0064CC65, CWideString() 0x0099AED0.
+// Shape (HP25, 2026-11-30, RHP19-3): the eleven drawers whose DeleteData / `??1` / `??_G` copies this TU emits are their real
+//   shared-header classes on CDrawBase's retail branch (_HANDLES + _IMPLICIT_DTOR): Health, Stamina, StatUpdates, Perceivers, 2DText,
+//   QuickAccessIcons, AbilityButtons, GuildSeal, MeleeActionButtonEffects, MiniMap (engine/CDrawMiniMap.h TYPED_PASS26, RHP24-2) and
+//   QuestInfo; SpiritTargetingCursor too. The other drawers keep one-line models (their DeleteData copies inline only the base teardown).
+//   FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS gives the inline CDrawNPCName ctor's ??_7CDrawNPCName@NPlayerGui@@6B@ retail's slot order
+//   (0x01231770: slot 0 ClearPrimitivesIfNecessary 0x00644627, slot 1 ClearPrimitives 0x00442760). FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF
+//   (chunk 853's ~CPlayerGui form) is not defined: in this TU it only reshaped the Melee ??1 / CDefPointer copies (RHP24-1).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_MEMBERS
@@ -27,9 +34,16 @@
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_CTOR
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
+// HP19 (2026-11-30, the HP17 implicit-destructor sub-shape): CDrawBase in its retail form (no destructor declared, real handle
+//   elements), as the DeleteData / ??_G rows 0x00443640 / 0x00442D50 / 0x00441B90 model it, and CDrawStatUpdates from its shared header.
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
+// HP25: CDrawBase's two virtuals in retail slot order (??_7CDrawNPCName slots 0 / 1 = 0x00644627 / 0x00442760)
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWSTATUPDATES
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWNPCNAME_CTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF
+// HP25: FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF dropped (RHP24-1: it reshapes only the Melee ??1 / CDefPointer copies)
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
@@ -53,6 +67,41 @@
 #include "engine/CDefinitionManager.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CMainGameComponent.h"
+#include "engine/NPlayerGui_CDrawStatUpdates.h"
+namespace NParticleEngine { class CParticleEmitter; }
+#include "engine/NPlayerGui_CDrawStamina.h"
+// HP21: CDrawHealth from its header (the ctor declaration from the HP21_DECLS opt-in)
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWHEALTH_PASS28
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWHEALTH_HP21_DECLS
+#include "engine/NPlayerGui_CDrawHealth.h"
+#include "engine/NPlayerGui_CDrawPerceivers.h"            // HP21: the new header
+#include "engine/NPlayerGui_CDraw2DText.h"                // HP22: the new header
+enum EXboxControllerButton;
+#include "engine/NPlayerGui_CDrawQuickAccessIcons.h"      // HP22: QAI from its header (real members)
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_IMPLICIT_DTOR
+enum EEngine2DLayer;
+#include "engine/NPlayerGui_CDrawAbilityButtons.h"     // HP23: AbilityButtons from its header (implicit dtor opt-in)
+#define FABLE_RETAIL_STLP_QUEUE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWGUILDSEAL_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWGUILDSEAL_IMPLICIT_DTOR
+#include "engine/NPlayerGui_CDrawGuildSeal.h"          // HP23: GuildSeal from its header (implicit dtor opt-in)
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMELEEACTIONBUTTONEFFECTS_HP24
+#include "engine/NPlayerGui_CDrawMeleeActionButtonEffects.h"   // HP24: MeleeActionButtonEffects from its header (HP24 opt-in: ctor + sizeof 0x48)
+#define FABLE_RETAIL_CMINIMAPDISPLAY
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_PASS26
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_HP25_DECLS
+#include "engine/CDrawMiniMap.h"                     // HP25: MiniMap from engine/CDrawMiniMap.h's TYPED_PASS26 class (RHP24-2) + the HP25 ctor opt-in
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWSPIRITTARGETINGCURSOR_HP20_DECLS
+#include "engine/NPlayerGui_CDrawSpiritTargetingCursor.h"   // HP25: STC from its header (HP20's waiting ctor opt-in)
+#define FABLE_RETAIL_CDRAWQUESTINFO_CTOR_PASS23
+#include "engine/NPlayerGui_CDrawQuestInfo.h"         // HP25: QuestInfo from its header (real members, sizeof 0x5c)
+// HP25: retail calls the list<long> base destructor out of line (0x0042AB73, from ~CDrawQuestInfo 0x00443D70); declared only (RHP23-2).
+template<> std::_List_base<long, std::allocator<long> >::~_List_base();
+// HP23: the queue's deque destructor is retail's out-of-line 0x004432B0 (landed on its own fitted model, 150 bytes); declaring the explicit
+// specialization (the landed `template<> ...::~_List_base();` form) keeps this TU from emitting a second copy from the shared STLport body
+// (154 bytes, NEQ: its __destroy_aux call is not retail's fastcall form). The call names the same symbol either way.
+template<> std::deque<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long> > >::~deque();
 
 class CFontManager {
 public:
@@ -71,11 +120,8 @@ class CCrimeStatBar { public: CCrimeStatBar(const CPlayerGuiDef& def); unsigned 
 class CMultiStatBar { public: CMultiStatBar(const CPlayerGuiDef& def); unsigned char _body[0x84]; };      // 0x006543AF
 class CAutoPickupBar { public: CAutoPickupBar(const CPlayerGuiDef& def); unsigned char _body[0x7c]; };    // 0x006543FF
 // Illustrators: ??0<draw>@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@...@std@@@Z, sizes from the `new` here.
-class CDrawHealth : public CDrawBase { public: CDrawHealth(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x6c - 0x28]; };   // 0x0064E1E4
-class CDrawStamina : public CDrawBase { public: CDrawStamina(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x64 - 0x28]; };   // 0x0064E24F
 class CDrawCombatMultiplier : public CDrawBase { public: CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064E2A6
 class CDrawSpiritsHealth : public CDrawBase { public: CDrawSpiritsHealth(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D2A9
-class CDrawMiniMap : public CDrawBase { public: CDrawMiniMap(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x160 - 0x28]; };   // 0x0064E83F
 class CDrawScreenFade : public CDrawBase { public: CDrawScreenFade(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x2c - 0x28]; };   // 0x0064E8DC
 class CDrawMoney : public CDrawBase { public: CDrawMoney(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D2C5
 class CDrawRenown : public CDrawBase { public: CDrawRenown(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D2E1
@@ -84,27 +130,18 @@ class CDrawExperience : public CDrawBase { public: CDrawExperience(CPlayerGui& g
 class CDrawCrime : public CDrawBase { public: CDrawCrime(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D319
 class CDrawReceivedItems : public CDrawBase { public: CDrawReceivedItems(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D335
 class CDrawFishingGame : public CDrawBase { public: CDrawFishingGame(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D351
-class CDrawStatUpdates : public CDrawBase { public: CDrawStatUpdates(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x40 - 0x28]; };   // 0x0064E0A1
 class CDrawAutoPickups : public CDrawBase { public: CDrawAutoPickups(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D36D
-class CDrawPerceivers : public CDrawBase { public: CDrawPerceivers(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x40 - 0x28]; };   // 0x0064ED06
 class CDrawDamage : public CDrawBase { public: CDrawDamage(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x2c - 0x28]; };   // 0x0064D3DA
-class CDrawQuestInfo : public CDrawBase { public: CDrawQuestInfo(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x5c - 0x28]; };   // 0x0064F659
-class CDrawGuildSeal : public CDrawBase { public: CDrawGuildSeal(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x90 - 0x28]; };   // 0x00651904
-class CDrawQuickAccessIcons : public CDrawBase { };
-class CDrawQuickAccessIconsPC : public CDrawQuickAccessIcons { public: CDrawQuickAccessIconsPC(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0xa0 - 0x28]; };   // 0x00657D60
+class CDrawQuickAccessIconsPC : public CDrawQuickAccessIcons { public: CDrawQuickAccessIconsPC(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0xa0 - 0x94]; };   // 0x00657D60 (HP22: the QAI base from its header)
 class CDrawScriptScreenText : public CDrawBase { public: CDrawScriptScreenText(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064DA6E
 class CDrawTargetInfo : public CDrawBase { public: CDrawTargetInfo(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x60 - 0x28]; };   // 0x0064DAB4
 class CDrawHighlightingTargetingCursor : public CDrawBase { public: CDrawHighlightingTargetingCursor(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x48 - 0x28]; };   // 0x006542A4
 class CDrawWorldTime : public CDrawBase { public: CDrawWorldTime(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x006542F7
-class CDrawAbilityButtons : public CDrawBase { };
-class CDrawAbilityButtonsPC : public CDrawAbilityButtons { public: CDrawAbilityButtonsPC(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x54 - 0x28]; };   // 0x006579B0
+class CDrawAbilityButtonsPC : public CDrawAbilityButtons { public: CDrawAbilityButtonsPC(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x006579B0 (HP23: the base from its header, sizeof 0x54)
 class CDrawLetterBoxBlackBars : public CDrawBase { public: CDrawLetterBoxBlackBars(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064E906
 class CDrawBettingHUD : public CDrawBase { public: CDrawBettingHUD(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064E92C
 class CDrawProjectileTargetingCentre : public CDrawBase { public: CDrawProjectileTargetingCentre(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064E1BE
-class CDrawMeleeActionButtonEffects : public CDrawBase { public: CDrawMeleeActionButtonEffects(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x48 - 0x28]; };   // 0x00654258
 class CDrawSpiritScores : public CDrawBase { public: CDrawSpiritScores(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); };   // 0x0064D389
-class CDrawSpiritTargetingCursor : public CDrawBase { public: CDrawSpiritTargetingCursor(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x34 - 0x28]; };   // 0x0064DD4D
-class CDraw2DText : public CDrawBase { public: CDraw2DText(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x2c - 0x28]; };   // 0x0064DA8A
 class CDrawMouseCursor : public CDrawBase { public: CDrawMouseCursor(CPlayerGui& gui, std::vector<CDrawBase*>& illustrators); unsigned char _body[0x30 - 0x28]; };   // 0x00658240
 }
 using namespace NPlayerGui;
@@ -143,7 +180,7 @@ CPlayerGui::CPlayerGui(const CMainGameComponent& component, CWorld& world, CGame
     PDrawStamina.Reset(new CDrawStamina(*this, Illustrators));
     PDrawCombatMultiplier.Reset(new CDrawCombatMultiplier(*this, Illustrators));
     PDrawSpiritsHealth.Reset(new CDrawSpiritsHealth(*this, Illustrators));
-    PDrawMiniMap.Reset(new CDrawMiniMap(*this, Illustrators));
+    PDrawMiniMap.Reset(new NPlayerGui::CDrawMiniMap(*this, Illustrators));   // qualified: engine/CDrawMiniMap.h also defines the flat global struct
     PDrawScreenFade.Reset(new CDrawScreenFade(*this, Illustrators));
     PDrawMoney.Reset(new CDrawMoney(*this, Illustrators));
     PDrawRenown.Reset(new CDrawRenown(*this, Illustrators));

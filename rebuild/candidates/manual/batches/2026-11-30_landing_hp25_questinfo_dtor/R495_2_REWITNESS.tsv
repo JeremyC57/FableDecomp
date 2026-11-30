@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?Cleanup_00443d70@T@@QAEXXZ	00443d70	00445370	R495-2 / RHP23-1 (HP25 landing re-witness): DeleteData<CDrawQuestInfo> 0x00445370 binds ~CDrawQuestInfo through its local stand-in; no line recorded the pair; retires when NF520 lands 0x00445370

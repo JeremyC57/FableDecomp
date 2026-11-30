@@ -1,0 +1,4 @@
+address	owner	state
+00443d70	HP25	released (item 1 unit ready)
+00444eb0	HP25	released (item 1 unit ready)
+0043b570	HP25	released (item 2 unit ready)

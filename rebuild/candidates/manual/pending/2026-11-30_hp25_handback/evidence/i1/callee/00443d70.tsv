@@ -1,0 +1,5 @@
+00443d70	00443d70	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ	0042ab73	-	closed	NO_SELF
+00443d70	00443d70	??1CWideString@@QAE@XZ	0099b510	-	split_fixable	NO_SELF
+00443d70	00443d70	?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ	00441140	?clear@CRetailList_CountedPointer@@QAEXXZ	split_unknown	DIFF_AT_LANDED
+00443d70	00443d70	_free	00bfea14	-	closed	NO_SELF
+00443d70	00443d70	-	-	-	-	pairs_differ hard_new=0

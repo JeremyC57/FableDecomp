@@ -23975,7 +23975,7 @@ __vsnwprintf	00bfed9a	0099bb80
 ?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z	00ba95d0	00ba48f0
 ?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCCompositeSurfaceInfo@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@@KAA_NPBVCGraphicDataBank@@_N@Z	00ba9360	00ba48f0
 ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ	0042a168	0042ab73
-?clear@?$_List_base@V?$CCountedPointer@UCQuestInfoElement@@@@V?$allocator@V?$CCountedPointer@UCQuestInfoElement@@@@@std@@@std@@QAEXXZ	00441140	00443d70
+?clear@?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAEXXZ	00441140	00443d70
 ?Initialise@CScrollableList@NUISystem@@UAEXXZ	00555eb0	005566a0
 ?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z	0056e674	0057238f
 ?IsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	005edf08	0057238f
@@ -38785,3 +38785,5 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	004439c0
 ?clear@list_T_00440ec0@std@@QAEXXZ	00440770	00440ec0
 ?clear@list_T_004422f0@std@@QAEXXZ	00440770	004422f0
+??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	00443d70	00444eb0
+?Cleanup_00443d70@T@@QAEXXZ	00443d70	00445370

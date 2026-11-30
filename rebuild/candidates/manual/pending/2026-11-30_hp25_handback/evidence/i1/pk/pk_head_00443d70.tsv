@@ -1,0 +1,11 @@
+# leaf ??1CDrawQuestInfo@NPlayerGui@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@V?$CCountedPointer@UCQuestInfoElement@@@@V?$allocator@V?$CCountedPointer@UCQuestInfoElement@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@V?$CCountedPointer@UCQuestInfoElement@@@@V?$allocator@V?$CCountedPointer@UCQuestInfoElement@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1CDrawBase@NPlayerGui@@QAE@XZ
+EQ	EQ	00444eb0	o	pickany	30	30	n	n	??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	23	-	n	n	?DestroyDrawQuestInfo@@YIXPAVCDrawQuestInfo@NPlayerGui@@@Z

@@ -684,7 +684,7 @@ address	symbol	status	leaf_given
 00443bd0	?CGuiControlTreePane_Destructor_2@GuiControlTreePaneOverlay@@QAEPAU1@E@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_2
 00443c10	?CGuiControlTreePane_Destructor_3@GuiControlTreePaneOverlay@@QAEPAU1@E@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_3
 00443cf0	??1CDrawMiniMap@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawMiniMap@NPlayerGui@@QAE@XZ
-00443d70	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawQuestInfo
+00443d70	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ
 004440c0	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z
 00444590	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z
 00444600	?Reset@CCountedPointer_004437e0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
@@ -28661,3 +28661,5 @@ address	symbol	status	leaf_given
 00445390	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z
 00444e90	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawMiniMap@NPlayerGui@@QAEPAXI@Z
 0043e420	??_9@$BA@AE	MATCH	??_9@$BA@AE
+00444eb0	??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawQuestInfo@NPlayerGui@@QAEPAXI@Z
+0043b570	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z	RELOCATION_MATCH	??0CPlayerGui@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCGamePlayerInterface@@AAVCPlayerManager@@ABVCGraphicDataBank@@@Z

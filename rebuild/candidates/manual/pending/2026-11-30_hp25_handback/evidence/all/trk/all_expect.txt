@@ -1,0 +1,5 @@
+HP25 items 1 + 2 tracker dry run, expected (stated before the run):
+- item 1 exactly as i1_expect.txt: 0x00444EB0 standin -> agree_pdb; 0x00443D70 agree_pdb; 0x00441140 split_unknown 2 -> 2.
+- item 2 (0x0043B570): no move. Its self is unchanged and its new object reproduces every table line it witnesses (callee pairs equal but
+  for the path-dependent ?A0x hash of GUI_FONT_NAME, so the unit's relpairs are the table's own 80 lines (count corrected from 78 before the run finished)).
+- 0 NEW_SPLIT; agree_pdb +1 over the base.
