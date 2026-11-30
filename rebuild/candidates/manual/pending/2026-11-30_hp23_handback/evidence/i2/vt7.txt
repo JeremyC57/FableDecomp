@@ -1,0 +1,3 @@
+head_00441ee0.obj ??_7CEnginePrimitiveHandle@@6B@
+new_00441ee0.obj ??_7CEnginePrimitiveHandle@@6B@
+new_00442f00.obj ??_7CEnginePrimitiveHandle@@6B@

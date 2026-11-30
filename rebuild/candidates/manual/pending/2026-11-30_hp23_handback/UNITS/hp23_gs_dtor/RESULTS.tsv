@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00444ed0	ACCEPT	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	CDrawGuildSeal destructor pair on the existing header (real members, sizeof 144) with the new IMPLICIT_DTOR opt-in
+00445390	ACCEPT	?VecDel@T@@QAEPAXI@Z	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z	CDrawGuildSeal destructor pair on the existing header (real members, sizeof 144) with the new IMPLICIT_DTOR opt-in

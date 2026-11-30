@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""mkunitdir.py <unit name> <reason> <addr>=<src>,<test> ...: a land_scripted run dir UNITS/<name>/ (rows/, tests/, orig/, head/payload.json,
+RESULTS.tsv, UNITS.tsv, SELF_SYMBOLS.tsv) from work/units/<addr>/{head,new} and the HEAD / new objects' graded symbols (objcmp evidence).
+orig/ holds the current landed source and test (HEAD), for diff and restore. No bytes are written."""
+import sys, os, json, re, shutil
+W = '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP23'
+name, reason = sys.argv[1], sys.argv[2]; D = f'{W}/UNITS/{name}'
+for s in ('rows', 'tests', 'orig', 'head'): os.makedirs(f'{D}/{s}', exist_ok=True)
+heads, res, units, ss = [], [], [], []
+sys.path.insert(0, '/home/user/FableDecomp/tools/decomp_pipeline'); argv0 = sys.argv; sys.argv = ['x']
+import naming_status as ns
+sys.argv = argv0; ent = ns.landed_rows()
+for arg in sys.argv[3:]:
+    a, f = arg.split('=', 1); src, tst = f.split(',')
+    shutil.copy(src, f'{D}/rows/{a}.cpp'); shutil.copy(tst, f'{D}/tests/{a}_test.cpp')
+    e = ent[a]; shutil.copy('/home/user/FableDecomp/rebuild/src/compiled/' + e['Source'], f'{D}/orig/{a}.cpp')
+    if e.get('TestSource'): shutil.copy('/home/user/FableDecomp/rebuild/tests/' + e['TestSource'], f'{D}/orig/{a}_test.cpp')
+    h = json.load(open(f'{W}/work/units/{a}/head/payload.json'))['result']['authored'][0]
+    assert h['source_cpp'] == open('/home/user/FableDecomp/rebuild/src/compiled/' + e['Source'], encoding='utf-8').read(), 'stale ' + a
+    heads.append(h)
+    first = open(f'{W}/evidence/units/objcmp_{a}.txt').readline().strip().split(' ', 2)
+    if first[1] == 'True': old = new = first[2]
+    else: old, new = first[2].split(' -> ')
+    res.append((a, 'ACCEPT', old, new, reason)); units.append((a, name)); ss.append((a, new, 'RELOCATION_MATCH', new))
+json.dump({'result': {'authored': heads}}, open(f'{D}/head/payload.json', 'w'))
+open(f'{D}/RESULTS.tsv', 'w').write('address\tverdict\told\tnew\treason\n' + ''.join('\t'.join(r) + '\n' for r in res))
+open(f'{D}/UNITS.tsv', 'w').write('address\tunit\n' + ''.join('\t'.join(r) + '\n' for r in units))
+open(f'{D}/SELF_SYMBOLS.tsv', 'w').write('address\tsymbol\tstatus\tleaf_given\n' + ''.join('\t'.join(r) + '\n' for r in ss))
+print(D, len(res))

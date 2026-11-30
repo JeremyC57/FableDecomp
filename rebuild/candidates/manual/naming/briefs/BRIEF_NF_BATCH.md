@@ -1133,3 +1133,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     leaf-referenced NEQ copy.
   - **Next census (plan):** two R495-2 repairs came from vftable slots. A count-only census of landed `??_7` slot symbols against
     rtti-vtables-full.tsv and reloc_bindings.tsv finds the rest.
+- **HP23 (2026-11-30; coordinator via the advisor):**
+  - **RHP23-1:** a drawer's DeleteData row stays in the naming lane, but a local stand-in binding it carries is a table repair
+    (R495-2), not "no split". The coordinator's re-witness adds it, and the drawer's `??1` shows split until that row lands.
+    (0x004439C0, 0x004454E0.)
+  - **RHP23-2:** a row-local declaration-only explicit specialization of a std destructor (`template<> std::deque<...>::~deque();`,
+    the 0x00846410 form) is accepted to keep a NEQ shared-header body out of a row's object. The conditions:
+    - the link set includes the definer row, with no new non-CRT unresolved references;
+    - the landed objects carry the name as UND only.
+
+    The header body gets a DEBT line.
+  - **A body change to an existing header** (an `#ifndef` around a user declaration) lands only after the coordinator recompiles every
+    includer on HEAD and on the landed tree, with equal grades and objeq equal.

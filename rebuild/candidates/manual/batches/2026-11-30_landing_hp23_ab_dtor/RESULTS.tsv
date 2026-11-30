@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00441ee0	ACCEPT	??1CPrimitiveHandleSet_00441ee0@@QAE@XZ	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	CDrawAbilityButtons destructor pair on the existing header (real members, sizeof 84) with the new IMPLICIT_DTOR opt-in
+00442f00	ACCEPT	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z	CDrawAbilityButtons destructor pair on the existing header (real members, sizeof 84) with the new IMPLICIT_DTOR opt-in

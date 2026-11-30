@@ -1,0 +1,4 @@
+HP23 all three units together (written before the run): exactly the union of i1/i2/i3's stated moves:
+0x008E5F00 agree_unverified -> agree_pdb; 0x008E5FB0 agree_pdb -> agree_pdb (self respelled); 0x00441EE0 split_unknown -> agree_pdb;
+0x00442F00 standin -> agree_pdb; 0x00445390 standin -> agree_pdb; 0x004432B0 split_fixable -> agree_pdb; 0x00444ED0 unchanged.
+0 NEW_SPLIT; agree_pdb 31,958 -> 31,963.

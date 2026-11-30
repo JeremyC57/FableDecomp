@@ -1,0 +1,6 @@
+address	catalog_name	module	note
+008e5f00	CTCPhysicsStandard::ApplyGravitationalForces	CTCPhysicsStandard	unit hp23_force_helpers: was CTCPhysicsStandard::PerformForceUpdates / CTCPhysicsStandard (the gravity-only twin of 0x008E5670; F514-5, FableWin one PDB); the source file keeps its name (RHP6-7)
+008e5fb0	CTCPhysicsStandard::ApplyEnvironmentalForces	CTCPhysicsStandard	unit hp23_force_helpers: was CThing::AddToRenderList / CThing (a propagated label; 0x004C7AC0 keeps it; F514-5, FableWin one PDB); the source file keeps its name (RHP6-7)
+00441ee0	NPlayerGui::CDrawAbilityButtons::~CDrawAbilityButtons	NPlayerGui::CDrawAbilityButtons	unit hp23_ab_dtor: was CPSCDecalRenderer::~CPSCDecalRenderer / CPrimitiveHandleSet_00441ee0 (a propagated label over an address-named stand-in); the source file keeps its name (RHP6-7)
+00442f00	NPlayerGui::CDrawAbilityButtons::`scalar deleting destructor'	NPlayerGui::CDrawAbilityButtons	unit hp23_ab_dtor: was _global::ScalarDeletingDtor_00442f00 / _global (the 0x00442DA0 form)
+00445390	NPlayerGui::CDrawGuildSeal::`scalar deleting destructor'	NPlayerGui::CDrawGuildSeal	unit hp23_gs_dtor: was _global::ScalarDeletingDtor_00445390 / _global (the 0x00442DA0 form)

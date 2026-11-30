@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00445390	NPlayerGui::CDrawGuildSeal::`scalar deleting destructor'	NPlayerGui::CDrawGuildSeal	unit hp23_gs_dtor: was _global::ScalarDeletingDtor_00445390 / _global (the 0x00442DA0 form)

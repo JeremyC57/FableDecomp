@@ -1,0 +1,6 @@
+HP23 item 1 tracker expectation (written before the run):
+- 0x008E5F00 agree_unverified -> agree_pdb (new self ?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ, FableWin one PDB; pdb_sets fablewin)
+- 0x008E5FB0 agree_pdb -> agree_pdb (self ?AddToRenderList@CThing@@QAEXXZ -> ?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ; pdb_sets egor,fablewin -> fablewin)
+- 0x004C7AC0 agree_pdb unchanged (keeps ?AddToRenderList@CThing@@QAEXXZ; its spelling list loses nothing it had: 004bf9e0,self)
+- 0x008E5670 / 0x006AFDE0 / 0x006B0210 / 0x006AF620 / 0x0063AB10: unchanged (same relocation pairs)
+- 0 NEW_SPLIT; agree_pdb +1

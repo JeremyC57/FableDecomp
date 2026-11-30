@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	??1?$deque@U?$pair@VCCharString@@J@std@@@std@@QAE@XZ -> ??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	004432b0	00444ed0	HP23 item 3: the new 0x00444ED0 object binds the full STLport spelling (with the allocator argument; 0x004432B0's self) at the same target (callee pair diff); the one-parameter stand-in line (13177) had no other witness; answers the T3 line nf374 / 0x004432B0
+add	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	00444ed0	00445390	HP23 item 3: the new 0x00445390 object binds ~CDrawGuildSeal at 0x00444ED0 (callee pair diff; HEAD bound the stand-in ?Dtor_00444ed0@T@@QAEXXZ, which had no table line); the hp22 2DText ??_G form

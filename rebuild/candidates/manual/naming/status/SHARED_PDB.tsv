@@ -162,8 +162,6 @@ symbol	target
 ?AddQuestInfoTimer@CGameScriptInterface@@UBEJABVCTimer@@ABVCCharString@@M@Z	00891b20
 ?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	006d7490
 ?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	006d7550
-?AddToRenderList@CThing@@QAEXXZ	004c7ac0
-?AddToRenderList@CThing@@QAEXXZ	008e5fb0
 ?Clear@CScopedMemoryHandle@@QAEXXZ	00a03870
 ?Clear@CScopedMemoryHandle@@QAEXXZ	00a8d190
 ?FinishAction@CCreatureAction_Die@@UAEXXZ	00865e20

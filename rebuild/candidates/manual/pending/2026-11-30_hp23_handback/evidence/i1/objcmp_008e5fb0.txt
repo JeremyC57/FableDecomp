@@ -1,0 +1,4 @@
+graded False ?AddToRenderList@CThing@@QAEXXZ -> ?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ
+leaf_raw_equal True leaf_masked_equal True 52 52
+DEF ?AddToRenderList@CThing@@QAEXXZ strong/code -> -
+DEF ?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ - -> strong/code

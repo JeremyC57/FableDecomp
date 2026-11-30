@@ -1,0 +1,7 @@
+# HP23 locks (all released at hand-back, 2026-11-30)
+008e5f00 released
+008e5fb0 released
+00441ee0 released
+00442f00 released
+00444ed0 released
+00445390 released

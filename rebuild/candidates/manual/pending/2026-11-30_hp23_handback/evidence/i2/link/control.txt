@@ -1,0 +1,23 @@
+## set 0: 46 objects, duplicates 9 
+  DUP ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0.obj 0043b570.obj;
+  DUP ?Clear@CEnginePrimitiveHandle@@QAEXXZ 0041be70.obj 00439070.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?DrawButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJ_NW4EEngine2DLayer@@@Z 0064ae80.obj 00645099.obj;
+  DUP ?DrawButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJ_NW4EEngine2DLayer@@@Z 00651b04.obj 00645099.obj;
+  DUP ?GFAnchorToBottomRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 00651b04.obj 0064ae80.obj;
+  DUP ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 0064ae80.obj 00643d7c.obj;
+  DUP ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 0064b1ac.obj 00643d7c.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## set 1: 47 objects, duplicates 10 
+  DUP ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ ab_plant.obj 0043b570.obj;
+  DUP ??1CEnginePrimitiveHandle@@UAE@XZ 0041c4a0.obj 0043b570.obj;
+  DUP ?Clear@CEnginePrimitiveHandle@@QAEXXZ 0041be70.obj 00439070.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?DrawButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJ_NW4EEngine2DLayer@@@Z 0064ae80.obj 00645099.obj;
+  DUP ?DrawButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJ_NW4EEngine2DLayer@@@Z 00651b04.obj 00645099.obj;
+  DUP ?GFAnchorToBottomRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 00651b04.obj 0064ae80.obj;
+  DUP ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 0064ae80.obj 00643d7c.obj;
+  DUP ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 0064b1ac.obj 00643d7c.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+## added by set 1: 1
+  NEWDUP ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ ab_plant.obj 0043b570.obj;

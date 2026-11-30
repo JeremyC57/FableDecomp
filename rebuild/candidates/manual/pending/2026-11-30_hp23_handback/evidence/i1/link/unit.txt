@@ -1,0 +1,4 @@
+## set 0: 8 objects, duplicates 1 
+  DUP ?AddToRenderList@CThing@@QAEXXZ head_008e5fb0.obj 004c7ac0.obj;
+## set 1: 8 objects, duplicates 0 
+## added by set 1: 0

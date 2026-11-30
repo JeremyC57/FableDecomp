@@ -1,0 +1,31 @@
+84a85
+> EQ	EQ	00444ed0	pickany	74	74	n	y	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ
+89a91
+> EQ	EQ	00445390	pickany	30	30	n	n	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z
+91a94
+> EQ	EQ	004454e0	pickany	23	23	n	y	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z
+110d112
+< NEQ	NEQ	00444ed0	pickany	51	74	n	n	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ
+113,114d114
+< NEQ	NEQ	00445390	pickany	71	30	n	n	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z
+< NEQ	NEQ	004454e0	pickany	63	23	n	y	?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z
+119a120
+> NOADDR	NOADDR	-	pickany	1	-	n	n	??$_Destroy@PAVC2DVector@@@std@@YAXPAVC2DVector@@0@Z
+120a122
+> NOADDR	NOADDR	-	pickany	1	-	n	n	??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z
+125a128
+> NOADDR	NOADDR	-	pickany	1	-	n	n	??$__destroy@PAVC2DVector@@V1@@std@@YAXPAVC2DVector@@00@Z
+130a134
+> NOADDR	NOADDR	-	pickany	1	-	n	n	??$__destroy_aux@PAVC2DVector@@@std@@YAXPAVC2DVector@@0ABU__false_type@0@@Z
+140a145
+> NOADDR	NOADDR	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVC2DVector@@V1@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+151a157
+> NOADDR	NOADDR	-	pickany	1	-	n	n	??1?$allocator@VC2DVector@@@std@@QAE@XZ
+171a178
+> NOADDR	NOADDR	-	pickany	14	-	n	n	??1?$_Vector_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+175a183
+> NOADDR	NOADDR	-	pickany	14	-	n	n	??1?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+233a242
+> NOADDR	NOADDR	-	pickany	18	-	n	n	?deallocate@?$allocator@VC2DVector@@@std@@QAEXPAVC2DVector@@I@Z
+289a299
+> NOADDR	NOADDR	-	pickany	5	-	n	n	??1?$queue@U?$pair@VCCharString@@J@std@@V?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@2@@std@@QAE@XZ

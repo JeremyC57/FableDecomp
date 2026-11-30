@@ -1,0 +1,3 @@
+address	catalog_name	module	note
+00441ee0	NPlayerGui::CDrawAbilityButtons::~CDrawAbilityButtons	NPlayerGui::CDrawAbilityButtons	unit hp23_ab_dtor: was CPSCDecalRenderer::~CPSCDecalRenderer / CPrimitiveHandleSet_00441ee0 (a propagated label over an address-named stand-in); the source file keeps its name (RHP6-7)
+00442f00	NPlayerGui::CDrawAbilityButtons::`scalar deleting destructor'	NPlayerGui::CDrawAbilityButtons	unit hp23_ab_dtor: was _global::ScalarDeletingDtor_00442f00 / _global (the 0x00442DA0 form)

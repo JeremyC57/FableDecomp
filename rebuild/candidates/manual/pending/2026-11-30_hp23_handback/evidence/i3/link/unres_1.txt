@@ -1,0 +1,287 @@
+00436560.obj : error LNK2001: unresolved external symbol __fltused
+00437820.obj : error LNK2001: unresolved external symbol __fltused
+00439070.obj : error LNK2001: unresolved external symbol "public: void __thiscall NPlayerGui::CDrawAbilityButtons::ClearEffects(void)" (?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ)
+00439070.obj : error LNK2001: unresolved external symbol "public: void __thiscall NPlayerGui::CDrawHealth::ClearEffects(void)" (?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ)
+00439070.obj : error LNK2001: unresolved external symbol "public: void __thiscall NPlayerGui::CDrawMeleeActionButtonEffects::ClearEffects(void)" (?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ)
+00439070.obj : error LNK2001: unresolved external symbol "public: void __thiscall NPlayerGui::CDrawQuickAccessIcons::ClearEffects(void)" (?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ)
+00439070.obj : error LNK2001: unresolved external symbol "public: void __thiscall NPlayerGui::CDrawStamina::ClearEffects(void)" (?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ)
+00439070.obj : error LNK2001: unresolved external symbol __fltused
+00439070.obj : error LNK2019: unresolved external symbol __ftol2 referenced in function "public: unsigned char __thiscall CDisplayEngine::GetScreenFadeOutAlpha(void)const " (?GetScreenFadeOutAlpha@CDisplayEngine@@QBEEXZ)
+00439070.obj : error LNK2019: unresolved external symbol _abort referenced in function "void __cdecl std::__stl_throw_out_of_range(char const *)" (?__stl_throw_out_of_range@std@@YAXPBD@Z)
+00439070.obj : error LNK2019: unresolved external symbol _puts referenced in function "void __cdecl std::__stl_throw_out_of_range(char const *)" (?__stl_throw_out_of_range@std@@YAXPBD@Z)
+0043a080.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::CCharString(char const *,long)" (??0CCharString@@QAE@PBDJ@Z)
+0043a080.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::~CCharString(void)" (??1CCharString@@QAE@XZ)
+0043a080.obj : error LNK2001: unresolved external symbol "public: class CBaseObject * __thiscall CBaseIntelligentPointer::GetPItem(void)const " (?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ)
+0043a080.obj : error LNK2001: unresolved external symbol "public: class CPlayer & __thiscall CPlayerManager::GetMainPlayer(void)" (?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ)
+0043a080.obj : error LNK2001: unresolved external symbol "public: static class CGameDefinitionManager & __fastcall CGameDefinitionManager::Get(void)" (?Get@CGameDefinitionManager@@SIAAV1@XZ)
+0043a080.obj : error LNK2019: unresolved external symbol __fltused referenced in function "class CPlayerGuiDef const * __cdecl GetPlayerGuiDef(void)" (?GetPlayerGuiDef@@YAPBVCPlayerGuiDef@@XZ)
+0043a080.obj : error LNK2019: unresolved external symbol _free referenced in function "public: struct SListNode<class NPlayerGui::CScriptScreenText> * __thiscall CList<class NPlayerGui::CScriptScreenText>::erase(struct SListNode<class NPlayerGui::CScriptScreenText> *)" (?erase@?$CList@VCScriptScreenText@NPlayerGui@@@@QAEPAU?$SListNode@VCScriptScreenText@NPlayerGui@@@@PAU2@@Z)
+0043a4d0.obj : error LNK2001: unresolved external symbol "float const DELTA_NOTIONAL_ZERO" (?DELTA_NOTIONAL_ZERO@@3MB)
+0043a4d0.obj : error LNK2001: unresolved external symbol __fltused
+0043b570.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::CCharString(char const *,long)" (??0CCharString@@QAE@PBDJ@Z)
+0043b570.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::~CCharString(void)" (??1CCharString@@QAE@XZ)
+0043b570.obj : error LNK2001: unresolved external symbol "public: __thiscall CWideString::~CWideString(void)" (??1CWideString@@QAE@XZ)
+0043b570.obj : error LNK2001: unresolved external symbol "public: bool __thiscall CDefinitionManager::GetDef<class CPlayerGuiDef>(class CCharString const &,class CDefPointer<class CPlayerGuiDef const> *)const " (??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z)
+0043b570.obj : error LNK2001: unresolved external symbol "public: static class CDefPointer<class CPlayerGuiDef const> CPlayerGui::PGuiDef" (?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A)
+0043b570.obj : error LNK2001: unresolved external symbol "public: static class CGameDefinitionManager & __fastcall CGameDefinitionManager::Get(void)" (?Get@CGameDefinitionManager@@SIAAV1@XZ)
+0043b570.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall NPlayerGui::CDrawBase::ClearPrimitives(void)" (?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ)
+0043b570.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall NPlayerGui::CDrawBase::ClearPrimitivesIfNecessary(void)" (?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ)
+0043b570.obj : error LNK2001: unresolved external symbol "void __cdecl operator delete(void *)" (??3@YAXPAX@Z)
+0043b570.obj : error LNK2001: unresolved external symbol __fltused
+0043b570.obj : error LNK2001: unresolved external symbol _free
+0043b570.obj : error LNK2019: unresolved external symbol _malloc referenced in function "public: struct std::_List_node<class NPlayerGui::CScriptScreenText> * __thiscall std::allocator<struct std::_List_node<class NPlayerGui::CScriptScreenText> >::allocate(unsigned int,void const *)" (?allocate@?$allocator@U?$_List_node@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VCScriptScreenText@NPlayerGui@@@2@IPBX@Z)
+0043b570.obj : error LNK2019: unresolved external symbol _memmove referenced in function "void * __cdecl std::__copy_trivial(void const *,void const *,void *)" (?__copy_trivial@std@@YAPAXPBX0PAX@Z)
+0043e420.obj : error LNK2001: unresolved external symbol "public: void __thiscall CSubtitleRenderer::Clear(bool)" (?Clear@CSubtitleRenderer@@QAEX_N@Z)
+0043f560.obj : error LNK2001: unresolved external symbol _free
+00440c00.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::~CCharString(void)" (??1CCharString@@QAE@XZ)
+00440c00.obj : error LNK2001: unresolved external symbol "void __cdecl operator delete(void *)" (??3@YAXPAX@Z)
+00440c40.obj : error LNK2001: unresolved external symbol _free
+004432b0.obj : error LNK2001: unresolved external symbol _free
+004454e0.obj : error LNK2001: unresolved external symbol "void __cdecl operator delete(void *)" (??3@YAXPAX@Z)
+00445520.obj : error LNK2001: unresolved external symbol "void * __cdecl operator new(unsigned int)" (??2@YAPAXI@Z)
+00445520.obj : error LNK2001: unresolved external symbol "void __cdecl operator delete(void *)" (??3@YAXPAX@Z)
+00643f7c.obj : error LNK2001: unresolved external symbol __fltused
+00643f9e.obj : error LNK2001: unresolved external symbol __fltused
+0064a639.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::CCharString(char const *,long)" (??0CCharString@@QAE@PBDJ@Z)
+0064a639.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::~CCharString(void)" (??1CCharString@@QAE@XZ)
+0064a639.obj : error LNK2001: unresolved external symbol "public: bool __thiscall CThingCreatureBase::IsChild(void)const " (?IsChild@CThingCreatureBase@@QBE_NXZ)
+0064a639.obj : error LNK2001: unresolved external symbol "public: class CPlayer & __thiscall CPlayerManager::GetMainPlayer(void)" (?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ)
+0064a639.obj : error LNK2001: unresolved external symbol __fltused
+0064a639.obj : error LNK2001: unresolved external symbol __ftol2
+0064e0da.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::CCharString(char const *,long)" (??0CCharString@@QAE@PBDJ@Z)
+0064e0da.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::~CCharString(void)" (??1CCharString@@QAE@XZ)
+0064e0da.obj : error LNK2001: unresolved external symbol "public: bool __thiscall CThingCreatureBase::IsChild(void)const " (?IsChild@CThingCreatureBase@@QBE_NXZ)
+0064e0da.obj : error LNK2001: unresolved external symbol "public: class CPlayer & __thiscall CPlayerManager::GetMainPlayer(void)" (?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ)
+0064e0da.obj : error LNK2001: unresolved external symbol "public: class CThingPlayerCreature const * __thiscall CPlayer::PeekPControlledCreature(void)const " (?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ)
+0064e0da.obj : error LNK2001: unresolved external symbol "public: long __thiscall CDefinitionManager::GetDefGlobalIndexFromName(class CCharString const &)const " (?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z)
+0064e0da.obj : error LNK2001: unresolved external symbol "public: long __thiscall NInventory::CTCInventoryBase::GetNumberOfItemsOfTypeInInventory(long)const " (?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z)
+00651904.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall NPlayerGui::CDrawGuildSeal::v00(void)" (?v00@CDrawGuildSeal@NPlayerGui@@UAEXXZ)
+00651904.obj : error LNK2001: unresolved external symbol __fltused
+00651904.obj : error LNK2001: unresolved external symbol _free
+0065196c.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::CCharString(char const *,long)" (??0CCharString@@QAE@PBDJ@Z)
+0065196c.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::~CCharString(void)" (??1CCharString@@QAE@XZ)
+0065196c.obj : error LNK2001: unresolved external symbol "public: bool __thiscall CThingCreatureBase::IsChild(void)const " (?IsChild@CThingCreatureBase@@QBE_NXZ)
+0065196c.obj : error LNK2001: unresolved external symbol "public: class CPlayer & __thiscall CPlayerManager::GetMainPlayer(void)" (?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ)
+0065196c.obj : error LNK2001: unresolved external symbol "public: class CThingPlayerCreature const * __thiscall CPlayer::PeekPControlledCreature(void)const " (?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ)
+0065196c.obj : error LNK2001: unresolved external symbol "public: static long __fastcall CWorld::GetFrame(void)" (?GetFrame@CWorld@@SIJXZ)
+00655ca7.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::~CCharString(void)" (??1CCharString@@QAE@XZ)
+00655ca7.obj : error LNK2001: unresolved external symbol "void __cdecl operator delete(void *)" (??3@YAXPAX@Z)
+00655ca7.obj : error LNK2001: unresolved external symbol _free
+00656082.obj : error LNK2001: unresolved external symbol _free
+00656082.obj : error LNK2001: unresolved external symbol _malloc
+006569da.obj : error LNK2001: unresolved external symbol "public: __thiscall CCharString::~CCharString(void)" (??1CCharString@@QAE@XZ)
+006569da.obj : error LNK2001: unresolved external symbol _malloc
+00a65690.obj : error LNK2001: unresolved external symbol "public: virtual void __thiscall CMemoryAllocatorVariableSize::v00(void)" (?v00@CMemoryAllocatorVariableSize@@UAEXXZ)
+00c60410.obj : error LNK2019: unresolved external symbol _CodaFree referenced in function "public: void __thiscall CEAXListener::ClearEvents(void)" (?ClearEvents@CEAXListener@@QAEXXZ)
+00c60930.obj : error LNK2001: unresolved external symbol _CodaFree
+00c60930.obj : error LNK2019: unresolved external symbol ___CxxFrameHandler referenced in function __ehhandler$??1CEAXListener@@UAE@XZ
+00c60930.obj : error LNK2019: unresolved external symbol __except_list referenced in function "public: virtual __thiscall CEAXListener::~CEAXListener(void)" (??1CEAXListener@@UAE@XZ)
+00c630d0.obj : error LNK2001: unresolved external symbol __fltused
+00c630d0.obj : error LNK2019: unresolved external symbol _EAX_REVERB_EFFECT referenced in function "public: long __thiscall CEAXListener::SetSlotEnabled(unsigned long,long)" (?SetSlotEnabled@CEAXListener@@QAEJKJ@Z)
+00c631e0.obj : error LNK2001: unresolved external symbol __fltused
+00c67720.obj : error LNK2019: unresolved external symbol _EAX_REVERB_EFFECT referenced in function "public: long __thiscall CEAXListener::SetSlotVolume(unsigned long,long)" (?SetSlotVolume@CEAXListener@@QAEJKJ@Z)
+00c683c0.obj : error LNK2019: unresolved external symbol __fltused referenced in function "public: long __thiscall CEAXListener::SetContextProperty(unsigned long,void const *,unsigned long,struct _CHANGES * *)" (?SetContextProperty@CEAXListener@@QAEJKPBXKPAPAU_CHANGES@@@Z)
+00c68a50.obj : error LNK2001: unresolved external symbol __ftol2
+00c68a50.obj : error LNK2019: unresolved external symbol __fltused referenced in function "public: long __thiscall CEAXListener::SetDecayTime(unsigned long,float,bool,bool)" (?SetDecayTime@CEAXListener@@QAEJKM_N0@Z)
+00c68a50.obj : error LNK2019: unresolved external symbol __isnan referenced in function "bool __cdecl IsAnyNaN(struct _EAXVECTOR const &)" (?IsAnyNaN@@YA_NABU_EAXVECTOR@@@Z)
+??$GetDef@VCPlayerGuiDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCPlayerGuiDef@@@@@Z
+??$__destroy_aux@U?$_Deque_iterator@U?$pair@VCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@J@std@@@2@@std@@@std@@YIXU?$_Deque_iterator@U?$pair@VCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@J@std@@@2@@0@0ABU__false_type@0@@Z
+??$for_each@PAPAVCDrawBase@NPlayerGui@@V?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@@@YI?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@@PAPAVCDrawBase@NPlayerGui@@0V0@@Z
+??$for_each@PAPAVCDrawBase@NPlayerGui@@V?$mem_fun_t@XVCDrawBase@NPlayerGui@@@std@@@std@@YI?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@0@PAPAVCDrawBase@NPlayerGui@@0V10@@Z
+??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+??0CBaseClass@@QAE@XZ
+??0CCharString@@QAE@ABV0@@Z
+??0CCharString@@QAE@PBDJ@Z
+??0CCrimeStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+??0CDraw2DText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawAutoPickups@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
+??0CDrawBettingHUD@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawCombatMultiplier@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawCrime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawDamage@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawExperience@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawFishingGame@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawGuildSeal@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawHighlightingTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawLetterBoxBlackBars@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawMiniMap@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawMoney@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawMorality@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawMouseCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawProjectileTargetingCentre@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawQuestInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawQuickAccessIconsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawReceivedItems@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawRenown@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawScreenFade@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawScriptScreenText@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawSpiritScores@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawSpiritsHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawTargetInfo@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ
+??0CManager@NHeroInformationScreens@@QAE@AAVCWorld@@@Z
+??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+??0CRetailMessageQueue@NPlayerGui@@QAE@XZ
+??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+??0CSubtitleRenderer@@QAE@ABVCGraphicDataBank@@@Z
+??0CWideString@@QAE@XZ
+??1?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@UAE@XZ
+??1CBaseClass@@UAE@XZ
+??1CCharString@@QAE@XZ
+??1CPlayerGui@@UAE@XZ
+??1CWideString@@QAE@XZ
+??2@YAPAXI@Z
+??3@YAXPAX@Z
+??MCCharString@@QBE_NABV0@@Z
+?ClampFloatProperty@CEAXListener@@QAEJPAMMMH@Z
+?Cleanup_00444ed0@T@@QAEXXZ
+?Clear@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXXZ
+?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ
+?Clear@CSubtitleRenderer@@QAEX_N@Z
+?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ
+?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ
+?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ
+?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ
+?CommitDeferredSettings@CEAXListener@@QAEJXZ
+?Create@CListenerStateFactory@@QAEPAUCListenerState@@XZ
+?DELTA_NOTIONAL_ZERO@@3MB
+?Deactivate@CTCQuickAccessMenu@@QAEXXZ
+?Destroy_004454e0@@YIXPAX@Z
+?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ
+?Draw@CDraw2DText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawAutoPickups@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawCrime@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawDamage@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawExperience@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawFishingGame@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawHighlightingTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawLetterBoxBlackBars@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawMiniMap@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
+?Draw@CDrawMoney@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawMorality@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawMouseCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawNPCName@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawPerceivers@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawProjectileTargetingCentre@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@_N@Z
+?Draw@CDrawReceivedItems@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawRenown@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawScreenFade@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawSpiritScores@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawSpiritTargetingCursor@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawSpiritsHealth@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawStatUpdates@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawTargetInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Draw@CDrawWorldTime@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?DrawMiniGameInfo@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?GFVXToAX@@YIMM@Z
+?GFVYToAY@@YIMM@Z
+?GPDisplayManager@@3PAVCDisplayManager@@A
+?GUI_FONT_NAME@?A0x4533b417@@3VCCharString@@A
+?GainToMillibels@@YAMM@Z
+?Get@CGameDefinitionManager@@SIAAV1@XZ
+?Get@CUserProfileManager@@SIAAV1@XZ
+?GetCurrentMode@CPlayer@@QBE?AW4EPlayerMode@@XZ
+?GetDef@CDefinitionManager@@QAE_NABVCCharString@@PAUCPlayerGuiDefPointer@@@Z
+?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+?GetDimensions@CTexture@@QBE?AVC2DExtentsI@@K@Z
+?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z
+?GetFrame@CWorld@@SIJXZ
+?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+?GetMiniGameType@CDrawQuestInfo@NPlayerGui@@QBE?AW4EMiniGameType@@XZ
+?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z
+?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ
+?IsChild@CThingCreatureBase@@QBE_NXZ
+?IsMultiplayerGameActive@CPlayerManager@@QBE_NXZ
+?IsOpen@CFadeInFadeOutBase@@QBE_NXZ
+?IsReadyToLevelUp@CTCHeroExperience@@QBE_NXZ
+?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+?PFontManager@@3PAVCFontManager@@A
+?PGuiDef@CPlayerGui@@2V?$CDefPointer@$$CBVCPlayerGuiDef@@@@A
+?PMainGameComponent@CMainGameComponent@@1PAV1@A
+?PeekGuiDef@@YIPAUCGuiDef@@XZ
+?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ
+?PrepareForLoad@CDrawGuildSeal@NPlayerGui@@QAEXXZ
+?PrepareForLoad@CSubtitleRenderer@@QAEXXZ
+?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z
+?Refresh@CListenerState@@QAEXXZ
+?ReleaseChunk@CMemoryAllocatorVariableSize@@QAEXPAUCMemoryAreaChunk@@@Z
+?Remove@CQueueOwner_00c0ec60@@QAEXPAX@Z
+?RenderUpdateGuiTimers@CPlayerGui@@ABEXABVCInterpolationInfoSet@CInterpolationInfo@@@Z
+?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z
+?Set3DBuffer@CEAXBuffer@@AAEHKPAXK@Z
+?SetAirAbsorptionHF@CEAXListener@@QAEJM@Z
+?SetAllParameters@CEAXListener@@QAEJPBU_EAXCONTEXTPROPERTIES@@@Z
+?SetAsActive@CDrawMiniMap@NPlayerGui@@QAEX_N@Z
+?SetBlock@CListenerState@@QAEXPBUSListenerBlock@@@Z
+?SetCrimeAsDisplaying@CPlayerGui@@QAEXXZ
+?SetDistanceFactor@CEAXListener@@QAEJM@Z
+?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
+?SetHFReference@CEAXListener@@QAEJM@Z
+?SetMoneyAsDisplaying@CPlayerGui@@QAEXXZ
+?SetPrimaryFXSlotID@CEAXListener@@QAEJU_GUID@@@Z
+?SetProperty@CHardwareEAX@@QAEJPBXKPAXK@Z
+?SetSlotLoadEffect@CEAXListener@@QAEJKU_GUID@@@Z
+?SetSourceProperty_00c68510@CEAXBuffer@@QAEJKPBXKPAPAU_CHANGES@@@Z
+?ToggleLiveGui@CPlayerGui@@QAEXXZ
+?Uninitialise@CTexture@@QAEXXZ
+?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ
+?Update@CDrawDamage@NPlayerGui@@QAEXXZ
+?Update@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ
+?Update@CDrawMiniMap@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ
+?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ
+?Update@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ
+?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ
+?Update@CFadeInFadeOutBase@@QAEXM@Z
+?Update@CManager@NHeroInformationScreens@@QAEXXZ
+?Update@CScreenMessage@NPlayerGui@@QAEXXZ
+?Update@CSubtitleRenderer@@QAEX_N@Z
+?UpdateCrime@CPlayerGui@@AAEXXZ
+?UpdateMoney@CPlayerGui@@AAEXXZ
+?UpdateMorality@CPlayerGui@@AAEXXZ
+?UpdateRenown@CPlayerGui@@AAEXXZ
+?VIRTUAL_SCREEN_HEIGHT@@3NA
+?VIRTUAL_SCREEN_WIDTH@@3NA
+?_M_destroy_nodes@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAPAU?$pair@VCCharString@@J@2@0@Z
+?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+?_M_fill_insert@?$vector@MV?$allocator@M@std@@@std@@QAEXPAMIABM@Z
+?_M_initialize_map@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z
+?_M_insert_overflow@C2DVectorVector@@QAEXPAVC2DVector@@ABV2@ABU__true_type@@I_N@Z
+?_M_reserve_map_at_back@?$deque@U?$pair@VCCharString@@J@std@@@std@@IAEXI@Z
+?__copy_trivial@std@@YIPAXPBX0PAX@Z
+?__copy_trivial_backward@std@@YIPAXPBX0PAX@Z
+?clear@?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAEXXZ
+?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAEXXZ
+?g_EaxReverbPresets@@3QBUSEaxReverbPreset@@B
+?g_LastAllocatorChunkCounter_013d28d8@@3PAUCMemoryAreaChunk@@A
+?g_LastAllocatorUsage_013d28d4@@3JA
+?g_PlayerGuiDef@@3UCPlayerGuiDefPointer@@A
+?g_listenerStateFactory@@3UCListenerStateFactory@@A
+?g_pHardwareEAX@@3PAUCHardwareEAX@@A
+?push_back@CMessageDeque@NPlayerGui@@QAEXABUSGuildSealMessage@2@@Z
+?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z
+LINK : error LNK2001: unresolved external symbol __load_config_used
+new_00444ed0.obj : error LNK2001: unresolved external symbol "void __cdecl operator delete(void *)" (??3@YAXPAX@Z)
+new_00444ed0.obj : error LNK2001: unresolved external symbol _free
+new_00445390.obj : error LNK2001: unresolved external symbol "void __cdecl operator delete(void *)" (??3@YAXPAX@Z)
+new_00445390.obj : error LNK2001: unresolved external symbol _free

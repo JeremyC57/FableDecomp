@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?CLandscapeBackgroundPatch_dtor_00441ee0@@YIXPAVCLandscapeBackgroundPatch@@@Z -> ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	00441ee0	00442f00	HP23 item 2: the new 0x00442F00 object binds ~CDrawAbilityButtons at the same target (callee pair diff); the stand-in line (15683) had no other witness

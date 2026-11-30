@@ -1,0 +1,16 @@
+graded False ??1CPrimitiveHandleSet_00441ee0@@QAE@XZ -> ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ
+leaf_raw_equal True leaf_masked_equal True 297 297
+DEF ??$_Destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0@Z - -> pickany/code
+DEF ??$_Destroy@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@Z - -> pickany/code
+DEF ??$__destroy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0ABU__false_type@0@@Z - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CDrawBase@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CPrimitiveHandleSet_00441ee0@@QAE@XZ strong/code -> -
+DEF ??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z - -> pickany/code
+DEF ?deallocate@?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@I@Z - -> pickany/code

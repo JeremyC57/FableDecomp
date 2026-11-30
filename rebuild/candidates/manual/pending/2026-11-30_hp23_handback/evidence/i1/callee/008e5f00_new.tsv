@@ -1,0 +1,4 @@
+008e5f00	008e5f00	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	006b0210	?ApplyAcceleration@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z	split_fixable	DIFF_AT_LANDED
+008e5f00	008e5f00	?DELTA_NOTIONAL_ZERO@@3MB	0129ba3c	-	closed	NO_SELF
+008e5f00	008e5f00	?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z	0063ab10	?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z	closed	SELF
+008e5f00	008e5f00	?GetWorldMap@CTCPhysicsBase@@IAEAAVCWorldMap@@XZ	006af620	-	closed	NO_SELF

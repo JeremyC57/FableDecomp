@@ -1,0 +1,3 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	008e5f00	agree_unverified	agree_pdb	1	1	unit:008e5f00	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ (self)
+CHANGED	008e5fb0	agree_pdb	agree_pdb	1	1	unit:008e5fb0	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ (self)

@@ -1,0 +1,4 @@
+graded False ?PerformForceUpdates@CTCPhysicsStandard@@QAEXXZ -> ?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ
+leaf_raw_equal True leaf_masked_equal True 168 168
+DEF ?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ - -> strong/code
+DEF ?PerformForceUpdates@CTCPhysicsStandard@@QAEXXZ strong/code -> -

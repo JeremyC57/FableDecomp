@@ -778,3 +778,11 @@ NPlayerGui_CDraw2DText.h; agree_pdb 31,953 -> 31,958.
 - **I1:** 0x00856240 takes the PDB InitialiseActionMovement, as a narrowing.
 - **Held:** 0x008C74F0. Two copy spellings failed. Its letters stay held under RHP18-4, and route (b) goes to NF517.
 - **New HOLDS lines:** F516-2 (0x0043E420's ClearGui copy), 0x00440770's std `clear` self, and 0x00856240.
+
+**HP23 landed** (2026-11-30; `batches/2026-11-30_landing_hp23_{force_helpers,ab_dtor,gs_dtor}/`, rulings RHP23-1 / RHP23-2): 6 rows
+plus three headers; agree_pdb 31,961 -> 31,964.
+- **The force helpers:** both FableWin names land on a new CTCPhysicsStandard.h opt-in, and the AddToRenderList duplicate closes.
+- **The AbilityButtons and GuildSeal pairs:** they land on `#ifndef ..._IMPLICIT_DTOR` header edits; the includer proof was redone on
+  the landed tree. GuildSeal uses a row-local `~deque` declaration.
+- **Re-witness:** found two DeleteData rows binding the drawer `??1` through local stand-ins the table never recorded. Both lines
+  were added, so 0x00441EE0 and 0x00444ED0 show split until NF518.

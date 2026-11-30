@@ -1639,7 +1639,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00441b90	~CDrawStatUpdates	NPlayerGui::CDrawStatUpdates	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00441B90_global_Catch_0047e8cc.cpp				
 00441c20	~CDrawPerceivers	NPlayerGui::CDrawPerceivers	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00441C20_global_TreePane_DestructorHelper.cpp				
 00441cb0	~CDrawQuickAccessIcons	NPlayerGui::CDrawQuickAccessIcons	__thiscall	void	1	CObject *	1	yes	accepted									
-00441ee0	~CPSCDecalRenderer	CPSCDecalRenderer	__thiscall	void	1	CPSCDecalRenderer *	1	yes	accepted									
+00441ee0	~CDrawAbilityButtons	NPlayerGui::CDrawAbilityButtons	__thiscall	void	1	CPSCDecalRenderer *	1	yes	accepted									
 004420d0	~CDrawMeleeActionButtonEffects	NPlayerGui::CDrawMeleeActionButtonEffects	__fastcall	void	2	allocator<std::pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase>_>_> *,pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase>_> *	1	yes	accepted									
 00442190	~CDrawSpiritTargetingCursor	NPlayerGui::CDrawSpiritTargetingCursor	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00442190_global_Catch_0047e8cc.cpp				
 00442280	~CStatBase	NPlayerGui::CStatBase	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00442280_global_Catch_0047e8cc.cpp				
@@ -1663,7 +1663,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00442d50	`scalar deleting destructor'	NPlayerGui::CDrawDamage	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00442D50_global_Catch_0047e8cc.cpp				
 00442da0	`scalar deleting destructor'	NPlayerGui::CDrawQuickAccessIcons	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CLandscapeBackgroundPatch_vectordeletingdestructor_00442da0.cpp
 00442e60	`scalar deleting destructor'	NPlayerGui::CDrawHighlightingTargetingCursor	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00442E60_global_Catch_0047e8cc.cpp				
-00442f00	ScalarDeletingDtor_00442f00	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CLandscapeBackgroundPatch_vectordeletingdestructor_00442f00.cpp
+00442f00	`scalar deleting destructor'	NPlayerGui::CDrawAbilityButtons	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CLandscapeBackgroundPatch_vectordeletingdestructor_00442f00.cpp
 00443010	`scalar deleting destructor'	NPlayerGui::CDrawMeleeActionButtonEffects	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CLandscapeBackgroundPatch_vectordeletingdestructor_00443010.cpp
 00443080	`scalar deleting destructor'	NPlayerGui::CDrawSpiritTargetingCursor	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CLandscapeBackgroundPatch_vectordeletingdestructor_00443080.cpp
 004430f0	`scalar deleting destructor'	NPlayerGui::CDrawNPCName	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x004430F0_global_Catch_0047e8cc.cpp				
@@ -1761,7 +1761,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004452e0	Reset	CCountedPointer<NPlayerGui::CAutoPickupBar>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 00445350	DeleteObject_00445350	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00445350.cpp
 00445370	DeleteObject_00445370	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00445370.cpp
-00445390	ScalarDeletingDtor_00445390	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CLandscapeBackgroundPatch_vectordeletingdestructor_00445390.cpp
+00445390	`scalar deleting destructor'	NPlayerGui::CDrawGuildSeal	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CLandscapeBackgroundPatch_vectordeletingdestructor_00445390.cpp
 004453e0	sub_004453e0	_global	unknown	undefined	0		0			discovered	gapscan							
 00445400	Reset	CCountedPointer<NPlayerGui::CDrawMiniMap>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 00445470	Reset	CCountedPointer<NPlayerGui::CDrawQuestInfo>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
@@ -29486,8 +29486,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008e57d0	GetPossibleInteractedWithList	CTCPhysicsStandard	__thiscall	void	4	CTCPhysicsStandard *,C2DBoxI *,vector<CThing*,std::allocator<CThing*>_> *,float	1	yes	accepted									
 008e5880	PerformStepBasedMovement	CTCPhysicsStandard	__thiscall	void	3	CTCPhysicsStandard *,vector<CThing*,std::allocator<CThing*>_> *,C3DVector *	1	yes	accepted									
 008e5d40	Move	CTCPhysicsStandard	__thiscall	void	1	CTCPhysicsStandard *	1	yes	accepted									
-008e5f00	PerformForceUpdates	CTCPhysicsStandard	__thiscall	void	1	CTCPhysicsStandard *	1	yes	accepted									
-008e5fb0	AddToRenderList	CThing	__thiscall	void	1	CThing *	1	yes	accepted									
+008e5f00	ApplyGravitationalForces	CTCPhysicsStandard	__thiscall	void	1	CTCPhysicsStandard *	1	yes	accepted									
+008e5fb0	ApplyEnvironmentalForces	CTCPhysicsStandard	__thiscall	void	1	CThing *	1	yes	accepted									
 008e6030	operator()	CFilter_Bind3	unknown	undefined	0		0	yes	accepted									
 008e60d0	GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>	_global	__thiscall	void	4	CThingSearchTools *,C2DBoxI *,CThingFilter_None *,vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_> *	1	yes	accepted									
 008e6390	FrameUpdate	CCreatureAction_CastStrengthMultiStrike	__thiscall	void	1	CCreatureAction_CastStrengthMultiStrike *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8e\CCreatureActionCastStrengthMultiStrike_FrameUpdateCCreatureActionCastStrengthMultiStrik_008e6390.cpp

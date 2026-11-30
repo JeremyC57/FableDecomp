@@ -1,0 +1,33 @@
+## set 0: 48 objects, duplicates 14 
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+  DUP ?SetDecayHFLimit@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetDecayTimeScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetEchoTimeScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetEnvironmentDiffusion@CEAXListener@@QAEJKM@Z 00c68a50.obj 00c631e0.obj;
+  DUP ?SetModulationTimeScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReflectionsDelayScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReflectionsScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReverbDelayScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReverbFlags@CEAXListener@@QAEJKK@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReverbScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetRoom@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c63270.obj;
+  DUP ?SetSlotLock@CEAXListener@@QAEJKJ@Z 00c689b0.obj 00c67470.obj;
+## set 1: 49 objects, duplicates 15 
+  DUP ??1CDrawGuildSeal@NPlayerGui@@QAE@XZ gs_plant.obj 0043b570.obj;
+  DUP ?ClearGui@CPlayerGui@@QAEXXZ 0043e420.obj 00438230.obj;
+  DUP ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ 0043b570.obj 00439070.obj;
+  DUP ?SetDecayHFLimit@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetDecayTimeScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetEchoTimeScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetEnvironmentDiffusion@CEAXListener@@QAEJKM@Z 00c68a50.obj 00c631e0.obj;
+  DUP ?SetModulationTimeScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReflectionsDelayScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReflectionsScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReverbDelayScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReverbFlags@CEAXListener@@QAEJKK@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetReverbScale@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c67a10.obj;
+  DUP ?SetRoom@CEAXListener@@QAEJKJ@Z 00c68a50.obj 00c63270.obj;
+  DUP ?SetSlotLock@CEAXListener@@QAEJKJ@Z 00c689b0.obj 00c67470.obj;
+## added by set 1: 1
+  NEWDUP ??1CDrawGuildSeal@NPlayerGui@@QAE@XZ gs_plant.obj 0043b570.obj;

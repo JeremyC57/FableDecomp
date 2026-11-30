@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008e5f00	ACCEPT	?PerformForceUpdates@CTCPhysicsStandard@@QAEXXZ	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ	F514-5: the two CTCPhysicsStandard force helpers on the shared retail headers (FableWin one-PDB names, three-source identity)
+008e5fb0	ACCEPT	?AddToRenderList@CThing@@QAEXXZ	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ	F514-5: the two CTCPhysicsStandard force helpers on the shared retail headers (FableWin one-PDB names, three-source identity)

@@ -1,0 +1,108 @@
+007235e0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+007235e0	test	NOT_INCLUDED	
+007236a0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+007236a0	test	NOT_INCLUDED	
+007236c0	src	INCLUDED	engine/CTCPhysicsStandard.h engine/C3DVector.h
+007236c0	test	NOT_INCLUDED	
+007236e0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h engine/CWorld.h
+007236e0	test	NOT_INCLUDED	
+00723730	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00723730	test	NOT_INCLUDED	
+00723750	src	INCLUDED	fable_compiler.h engine/CTCPhysicsStandard.h engine/C3DVector.h engine/CBaseClass.h
+00723750	test	NOT_INCLUDED	fable_compiler.h
+00723a10	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h engine/CWorldMap.h
+00723a10	test	NOT_INCLUDED	
+00723a60	src	INCLUDED	engine/CTCPhysicsStandard.h
+00723a60	test	NOT_INCLUDED	
+00723b30	src	INCLUDED	fable_compiler.h engine/CTCPhysicsStandard.h engine/C3DVector.h
+00723b30	test	NOT_INCLUDED	fable_compiler.h
+00723b90	src	INCLUDED	fable_compiler.h engine/CTCPhysicsStandard.h engine/C3DVector.h
+00723b90	test	NOT_INCLUDED	fable_compiler.h
+00723c00	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00723c00	test	NOT_INCLUDED	
+00724240	src	INCLUDED	engine/CTCPhysicsStandard.h
+00724240	test	NOT_INCLUDED	
+007243c0	src	INCLUDED	engine/C3DVector.h engine/CWorldMap.h engine/CTCPhysicsBase.h engine/CTCPhysicsStandard.h
+007243c0	test	NOT_INCLUDED	
+00724630	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h engine/CThing.h engine/NGraphicAppearance_CTCGraphicAppearance.h engine/CTCMapwho.h engine/CWorld.h engine/CMeshDataBank.h engine/CPhysicsMesh.h engine/CIVCountedPointer.h engine/CMatrix3x4.h engine/C3DMeshObject.h engine/CCircle.h
+00724630	test	NOT_INCLUDED	
+00724ba0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724ba0	test	NOT_INCLUDED	
+00724bb0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724bb0	test	NOT_INCLUDED	
+00724bc0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724bc0	test	NOT_INCLUDED	
+00724bd0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724bd0	test	NOT_INCLUDED	
+00724be0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724be0	test	NOT_INCLUDED	
+00724bf0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724bf0	test	NOT_INCLUDED	
+00724c00	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724c00	test	NOT_INCLUDED	
+00724c10	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724c10	test	NOT_INCLUDED	
+00724c20	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h engine/CWorld.h
+00724c20	test	NOT_INCLUDED	
+00724c30	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724c30	test	NOT_INCLUDED	
+00724c40	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724c40	test	NOT_INCLUDED	
+00724c50	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724c50	test	NOT_INCLUDED	
+00724c70	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724c70	test	NOT_INCLUDED	
+00724c80	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724c80	test	NOT_INCLUDED	
+00724c90	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724c90	test	NOT_INCLUDED	
+00724ca0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724ca0	test	NOT_INCLUDED	
+00724cb0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724cb0	test	NOT_INCLUDED	
+00724cc0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724cc0	test	NOT_INCLUDED	
+00724cd0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724cd0	test	NOT_INCLUDED	
+00724ce0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724ce0	test	NOT_INCLUDED	
+00724cf0	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724cf0	test	NOT_INCLUDED	
+00724d00	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724d00	test	NOT_INCLUDED	
+00724d20	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h
+00724d20	test	NOT_INCLUDED	
+00724d30	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsStandard.h engine/C2DVector.h
+00724d30	test	NOT_INCLUDED	
+00725000	src	INCLUDED	engine/CTCPhysicsStandard.h engine/C3DVector.h
+00725000	test	NOT_INCLUDED	
+00725250	src	INCLUDED	engine/CTCPhysicsStandard.h engine/C3DVector.h
+00725250	test	NOT_INCLUDED	
+007254b0	src	INCLUDED	engine/CThing.h engine/C3DVector.h engine/CTCPhysicsBase.h engine/CTCPhysicsStandard.h engine/CTCPhysicsControlled.h engine/CPlayerManager.h
+007254b0	test	NOT_INCLUDED	
+00725500	src	INCLUDED	engine/CThing.h engine/C3DVector.h engine/CPhysicsCollideResponse.h engine/CTCPhysicsBase.h engine/CTCPhysicsStandard.h engine/CTCPhysicsControlled.h
+00725500	test	NOT_INCLUDED	
+00725c40	src	INCLUDED	engine/CThing.h engine/C3DVector.h engine/CTCPhysicsBase.h engine/CTCPhysicsStandard.h engine/CTCPhysicsControlled.h
+00725c40	test	NOT_INCLUDED	fable_compiler.h
+00725e60	src	INCLUDED	engine/CTCPhysicsStandard.h
+00725e60	test	NOT_INCLUDED	
+00726700	src	NOT_INCLUDED	engine/CTCPhysicsNavigator.h engine/C3DVector.h
+00726700	test	NOT_INCLUDED	
+00726780	src	NOT_INCLUDED	engine/CTCPhysicsNavigator.h engine/C3DVector.h
+00726780	test	NOT_INCLUDED	
+00726960	src	NOT_INCLUDED	engine/CTCPhysicsNavigator.h engine/C3DVector.h
+00726960	test	NOT_INCLUDED	
+00726980	src	INCLUDED	fable_assert.h engine/CThing.h engine/CPhysicsCollideResponse.h engine/C3DVector.h engine/C2DVector.h engine/CWorld.h engine/CTCPhysicsNavigator.h engine/GFSqr.h
+00726980	test	INCLUDED	fable_assert.h engine/CThing.h engine/CPhysicsCollideResponse.h engine/C3DVector.h engine/C2DVector.h engine/CWorld.h engine/CTCPhysicsNavigator.h engine/GFSqr.h
+00726ce0	src	INCLUDED	fable_assert.h engine/C3DVector.h engine/C2DVector.h engine/CWorld.h engine/CTCPhysicsNavigator.h engine/GFSqr.h
+00726ce0	test	NOT_INCLUDED	fable_assert.h engine/C3DVector.h engine/C2DVector.h engine/GFSqr.h
+00727100	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsNavigator.h
+00727100	test	NOT_INCLUDED	
+00727110	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsNavigator.h
+00727110	test	NOT_INCLUDED	
+00727120	src	INCLUDED	engine/ETCInterfaceType.h engine/CTCPhysicsNavigator.h
+00727120	test	NOT_INCLUDED	
+008e57d0	src	INCLUDED	engine/CThing.h engine/C3DVector.h engine/C2DBoxI.h engine/CTCPhysicsBase.h engine/CTCPhysicsStandard.h engine/CThingSearchTools.h engine/CThingFilter_OverlappingSphere.h engine/CThingFilter_HasTC.h engine/CFilter_Bind3.h
+008e57d0	test	NOT_INCLUDED	
+008e5d40	src	INCLUDED	engine/CThing.h engine/C3DVector.h engine/CPhysicsDef.h engine/CTCPhysicsBase.h engine/CTCPhysicsStandard.h
+008e5d40	test	NOT_INCLUDED	

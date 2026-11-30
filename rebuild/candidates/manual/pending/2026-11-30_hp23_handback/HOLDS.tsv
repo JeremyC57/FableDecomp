@@ -1,0 +1,4 @@
+address	item	reason	route	ruling
+008e5fb0 004c7ac0	1	CLOSES research HOLDS line 65 (NF513 F513-2, one name at two addresses): 0x008E5FB0 now defines ?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ; 0x004C7AC0 keeps ?AddToRenderList@CThing@@QAEXXZ and is its only definer (link: HEAD duplicate gone)	remove research HOLDS line 65 at landing	F513-2
+008e5f00 008e5fb0	1	CLOSES research HOLDS line 86 (HP22 item 3, F514-5): unit hp23_force_helpers lands both FableWin names with the new opt-in	remove research HOLDS line 86 at landing	F514-5
+0043b570	2-3	still held (RHP19-3): Melee, MiniMap and QuestInfo still have one-line models; AbilityButtons and GuildSeal now read EQ in rows/i3/0043b570_gs.cpp (with HP21's waiting Health ctor opt-in, both HP23 IMPLICIT_DTOR opt-ins and the ~deque declaration of RHP23-2)	port the remaining drawers; the 0x0043B570 unit needs the same ~deque declaration (or the header-lane fable_deque.h form)	RHP19-3 / RHP20-1 / RHP23-2

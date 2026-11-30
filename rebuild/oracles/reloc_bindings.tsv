@@ -13174,7 +13174,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	009bece0	00438aa0
 ?_M_insert_overflow@C2DVectorVector@@QAEXPAVC2DVector@@ABV2@ABU__true_type@@I_N@Z	004416e0	0043a4d0
 ?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	0043f230	00441c20
-??1?$deque@U?$pair@VCCharString@@J@std@@@std@@QAE@XZ	004432b0	00444ed0
+??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	004432b0	00444ed0
 ?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z	00a0d3c0	00446a30
 ?DestroyRange@@YIXPAV?$CCountedPointer@VCInputTypeBase@@@@0ABUSNonscalarPtrIteratorTag@@@Z	00448860	00446be0
 ??$__unguarded_linear_insert@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z	00448520	00448910
@@ -15680,7 +15680,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CActionWaitForThingToFinishPerformingTasks_Destruct@@YIXPAX@Z	0099a300	00905470
 ?CActionFollowCreature_Destruct@@YIXPAX@Z	0099a300	009054a0
 ??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	00441cb0	00442da0
-?CLandscapeBackgroundPatch_dtor_00441ee0@@YIXPAVCLandscapeBackgroundPatch@@@Z	00441ee0	00442f00
+??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	00441ee0	00442f00
 ??1CPodList@N_0043fd80@@QAE@XZ	0043fd80	00443220
 ?RealDtor@CPlayerManager@@QAEXXZ	0044a140	0044c030
 ?real_dtor@CHeroMarriageDef@@QAEXXZ	0044f81a	0044f7fe
@@ -38780,3 +38780,6 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ??1CDraw2DText@NPlayerGui@@QAE@XZ	00443140	00443bb0
 ?v00@CDraw2DText@@UAEXXZ	00646567	0064da8a
 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	00856240	00908a20
+??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	00444ed0	00445390
+?Cleanup_00441ee0@T@@QAEXXZ	00441ee0	004439c0
+?Cleanup_00444ed0@T@@QAEXXZ	00444ed0	004454e0

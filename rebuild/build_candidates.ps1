@@ -5384,7 +5384,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00442f00'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawAbilityButtons'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442f00.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00442f00_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00442f00_TEST PASS'
@@ -79156,7 +79156,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00445390'
-        Module = '_global'
+        Module = 'NPlayerGui::CDrawGuildSeal'
         Source = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00445390.cpp'
         TestSource = '00/44/CLandscapeBackgroundPatch_vectordeletingdestructor_00445390_test.cpp'
         PassPattern = 'PASS_00445390'
@@ -218139,7 +218139,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e5fb0'
-        Module = 'CThing'
+        Module = 'CTCPhysicsStandard'
         Source = '00/8e/CThing_AddToRenderList_008e5fb0.cpp'
         TestSource = '00/8e/CThing_AddToRenderList_008e5fb0_test.cpp'
         PassPattern = '008e5fb0_TEST PASS'
@@ -383163,7 +383163,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00441ee0'
-        Module = 'CPrimitiveHandleSet_00441ee0'
+        Module = 'NPlayerGui::CDrawAbilityButtons'
         Source = '00/44/CPrimitiveHandleSet00441ee0_CPrimitiveHandleSet00441ee0_00441ee0.cpp'
         TestSource = '00/44/CPrimitiveHandleSet00441ee0_CPrimitiveHandleSet00441ee0_00441ee0_test.cpp'
         PassPattern = '00441ee0_TEST PASS'

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+008e5f00   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+008e5f00   WARN STANDIN_LEAF ?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ (catalog CTCPhysicsStandard::PerformForceUpdates; names another function)
+008e5f00   RELOCATION_MATCH PASS   PerformForceUpdates
+008e5fb0   WARN STANDIN_LEAF ?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ (catalog CThing::AddToRenderList; names another function)
+008e5fb0   RELOCATION_MATCH PASS   AddToRenderList
+
+WINS: 2
+  008e5f00 RELOCATION_MATCH CTCPhysicsStandard::?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ
+  008e5fb0 RELOCATION_MATCH CThing::?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ

@@ -1,0 +1,13 @@
+# leaf ??1CDrawGuildSeal@NPlayerGui@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$queue@U?$pair@VCCharString@@J@std@@U?$deque@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VC2DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1?$vector@VCEnginePrimitiveHandle@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VC2DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1CDrawBase@NPlayerGui@@QAE@XZ
+EQ	EQ	00445390	o	pickany	30	30	n	n	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	23	-	n	n	?DestroyDrawGuildSeal@@YIXPAVCDrawGuildSeal@NPlayerGui@@@Z

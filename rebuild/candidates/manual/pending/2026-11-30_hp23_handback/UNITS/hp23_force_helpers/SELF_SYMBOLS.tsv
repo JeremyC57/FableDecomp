@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+008e5f00	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ
+008e5fb0	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ

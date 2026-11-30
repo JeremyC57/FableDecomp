@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00441ee0   WARN STANDIN_LEAF ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ (catalog CPSCDecalRenderer::~CPSCDecalRenderer; names another function)
+00441ee0   RELOCATION_MATCH PASS   ~CPSCDecalRenderer
+00442f00   WARN RELOC_NAME: ??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ -> 00441ee0 labelled 'CPSCDecalRenderer::~CPSCDecalRenderer'
+00442f00   RELOCATION_MATCH PASS   ScalarDeletingDtor_00442f00
+
+WINS: 2
+  00441ee0 RELOCATION_MATCH CPrimitiveHandleSet_00441ee0::??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ
+  00442f00 RELOCATION_MATCH _global::??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z

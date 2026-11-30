@@ -11,7 +11,9 @@ namespace NPlayerGui {
 class CDrawGuildSeal:public CDrawBase {
 public:
  CDrawGuildSeal(CPlayerGui&,std::vector<CDrawBase*>&);
+#ifndef FABLE_RETAIL_NPLAYERGUI_CDRAWGUILDSEAL_IMPLICIT_DTOR
  ~CDrawGuildSeal();
+#endif // HP23 opt-in: retail 0x00444ED0 is the implicit destructor (no vptr store); rows 0x00444ED0 / 0x00445390 define the macro
  void Draw(const CEnginePrimitivePrepareInfo&);
  void SetEnabled(bool);
  bool IsEnabled()const;

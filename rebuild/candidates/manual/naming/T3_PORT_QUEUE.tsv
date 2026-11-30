@@ -3191,7 +3191,6 @@ nf374	0x0063D4A0	port	NF374 T1 binder respell skipped (skipped-port): binder 0x0
 nf374	0x004CC340	standin_alias port	NF374 T1 binder respell skipped (skipped-held): binder 0x0096FCD0: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x004859AD	port	NF374 T1 binder respell skipped (skipped-port): binder 0x00485B44: batches/b1_hold (compiled, port): port per NF303 Q2: the PDB spelling is a member-template Transfer; declaring it emits a new /alternatename line in .drectve
 nf374	0x00800B90	port	NF374 T1 binder respell skipped (skipped-port): binder 0x00800D30: batches/b1_hold (compiled, port): port per NF303 Q2: the PDB spelling is a member-template Transfer; declaring it emits a new /alternatename line in .drectve
-nf374	0x004432B0	port	NF374 T1 binder respell skipped (skipped-port): binder 0x00444ED0: STL deque stand-in lacks the allocator argument
 nf374	0x0048D520	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0048D680: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x00527C10	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0052B9D0: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x0085D680	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0085E570: stand-in class/namespace in the binder (NF299 Q4)

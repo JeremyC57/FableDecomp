@@ -1,0 +1,6 @@
+0064528a	src	DIFF		rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_ClearEffects_0064528a.cpp
+0064db2b	src	DIFF		rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityList_0064db2b.cpp
+0064ae80	src	DIFF		rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80.cpp
+0064ae80	test	DIFF		rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+0064b1ac	src	DIFF		rebuild/src/compiled/00/64/NPlayerGuiCDrawAbilityButtons_UpdateWeaponAbilities_0064b1ac.cpp
+0064b1ac	test	DIFF		rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_UpdateWeaponAbilities_0064b1ac_test.cpp

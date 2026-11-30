@@ -651,7 +651,7 @@ address	symbol	status	leaf_given
 00441870	??1CDrawStamina@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawStamina@NPlayerGui@@QAE@XZ
 00441c20	??1CDrawPerceivers@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawPerceivers@NPlayerGui@@QAE@XZ
 00441cb0	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawQuickAccessIcons@NPlayerGui@@QAE@XZ
-00441ee0	??1CPrimitiveHandleSet_00441ee0@@QAE@XZ	RELOCATION_MATCH	??1CPrimitiveHandleSet_00441ee0
+00441ee0	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ
 004420d0	??1CDrawMeleeActionButtonEffects@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawMeleeActionButtonEffects
 004422f0	??1list_T_004422f0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004422f0@std@@
 00442310	??1list_T_00442310@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00442310@std@@
@@ -700,7 +700,7 @@ address	symbol	status	leaf_given
 00444d70	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z
 00444e10	?CGuiControlTreePane_Destructor_4@@YIXPAUGuiControlTreePaneOverlay5@@@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_4
 00444e50	?CGuiControlTreePane_Destructor_5@@YIXPAUGuiControlTreePaneOverlay5@@@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_5
-00444ed0	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawGuildSeal
+00444ed0	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ
 00444f20	?ScalarDeletingDestructor@CPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00445120	?Reset@CCountedPointer_00444d70@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00445270	?Reset@CCountedPointer_00444e10@@QAEXPAX@Z	RELOCATION_MATCH	Reset
@@ -15314,8 +15314,8 @@ address	symbol	status	leaf_given
 008e55e0	?UpdateOnSurface@CTCPhysicsStandard@@QAEXABUCThingVector@@ABVC3DVector@@@Z	RELOCATION_MATCH	UpdateOnSurface
 008e5670	?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	?GetAirResistance@CTCPhysicsBase@@QBEMXZ
 008e5750	?IsCollisionWithThingToCauseResponse@CTCPhysicsStandard@@QAE_NPAVCTCPhysicsBase@@@Z	RELOCATION_MATCH	IsCollisionWithThingToCauseResponse
-008e5f00	?PerformForceUpdates@CTCPhysicsStandard@@QAEXXZ	RELOCATION_MATCH	PerformForceUpdates
-008e5fb0	?AddToRenderList@CThing@@QAEXXZ	RELOCATION_MATCH	?GetAirResistance@CTCPhysicsBase@@QBEMXZ
+008e5f00	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ
+008e5fb0	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ	RELOCATION_MATCH	?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ
 008e6030	??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_CanCollideOrInteractWithThing@@VCThingFilter_OverlappingSphere@@VCThingFilter_HasTC@@@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??$?RVCThing@@@?$CFilter_Bind3@
 008e60d0	?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z	RELOCATION_MATCH	allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>
 008e6780	?Initialise@CCreatureAction_CastStrengthMultiStrike@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_CastStrengthMultiStrike
@@ -28657,3 +28657,5 @@ address	symbol	status	leaf_given
 00443bb0	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z
 00442da0	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawQuickAccessIcons@NPlayerGui@@QAEPAXI@Z
 00644644	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ
+00442f00	??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z
+00445390	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z

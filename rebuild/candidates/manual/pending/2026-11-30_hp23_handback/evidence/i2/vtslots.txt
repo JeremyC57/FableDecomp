@@ -1,0 +1,9 @@
+== head_00441ee0
+SLOTS 1 max 0
+0 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z
+== new_00441ee0
+SLOTS 1 max 0
+0 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z
+== new_00442f00
+SLOTS 1 max 0
+0 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z

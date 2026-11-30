@@ -1,0 +1,12 @@
+15a16
+> EQ	EQ	00441ee0	pickany	297	297	n	y	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ
+22a24
+> EQ	EQ	00442f00	pickany	30	30	n	n	??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z
+43a46
+> EQ	EQ	004439c0	pickany	23	23	n	y	?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z
+91d93
+< NEQ	NEQ	00441ee0	pickany	51	297	n	n	??1CDrawAbilityButtons@NPlayerGui@@QAE@XZ
+94d95
+< NEQ	NEQ	00442f00	pickany	71	30	n	n	??_GCDrawAbilityButtons@NPlayerGui@@QAEPAXI@Z
+99d99
+< NEQ	NEQ	004439c0	pickany	63	23	n	y	?DeleteData@?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@SIXPAX@Z

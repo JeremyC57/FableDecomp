@@ -1,0 +1,5 @@
+## set 0: 8 objects, duplicates 0 
+## set 1: 9 objects, duplicates 1 
+  DUP ?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ agf_plant.obj new_008e5f00.obj;
+## added by set 1: 1
+  NEWDUP ?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ agf_plant.obj new_008e5f00.obj;

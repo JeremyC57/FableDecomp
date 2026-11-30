@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	004432b0	split_fixable	agree_pdb	2	1	unit:00444ed0	??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ (00444ed0,self)
+CHANGED	00444ed0	agree_pdb	agree_pdb	1	1	unit:00444ed0,unit:00445390	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ (00445390,self)
+CHANGED	00445390	standin	agree_pdb	1	1	unit:00445390	??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z (self)

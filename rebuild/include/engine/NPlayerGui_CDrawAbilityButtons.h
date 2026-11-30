@@ -11,7 +11,9 @@ namespace NPlayerGui {
 class CDrawAbilityButtons:public CDrawBase {
 public:
  CDrawAbilityButtons(CPlayerGui&,std::vector<CDrawBase*>&);
+#ifndef FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_IMPLICIT_DTOR
  ~CDrawAbilityButtons();
+#endif // HP23 opt-in: retail 0x00441EE0 is the implicit destructor (no vptr store); rows 0x00441EE0 / 0x00442F00 define the macro
  virtual void Draw(const CEnginePrimitivePrepareInfo&);
  void ClearEffects();
  virtual void ClearPrimitivesIfNecessary();
@@ -32,6 +34,6 @@ protected:
  std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> > Effects;
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CDrawAbilityButtons)==84);
+FABLE_STATIC_ASSERT_AT(35, sizeof(NPlayerGui::CDrawAbilityButtons)==84);
 #endif
 #endif

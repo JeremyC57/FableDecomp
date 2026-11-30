@@ -1,0 +1,3 @@
+address	catalog_name	module	note
+008e5f00	CTCPhysicsStandard::ApplyGravitationalForces	CTCPhysicsStandard	unit hp23_force_helpers: was CTCPhysicsStandard::PerformForceUpdates / CTCPhysicsStandard (the gravity-only twin of 0x008E5670; F514-5, FableWin one PDB); the source file keeps its name (RHP6-7)
+008e5fb0	CTCPhysicsStandard::ApplyEnvironmentalForces	CTCPhysicsStandard	unit hp23_force_helpers: was CThing::AddToRenderList / CThing (a propagated label; 0x004C7AC0 keeps it; F514-5, FableWin one PDB); the source file keeps its name (RHP6-7)

@@ -1,0 +1,10 @@
+004bf9e0.obj          U ?AddToRenderList@CThing@@QAEXXZ
+004c7ac0.obj 00000000 T ?AddToRenderList@CThing@@QAEXXZ
+00725c40.obj          U ?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ
+00726ce0.obj          U ?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ
+008e5670.obj 00000000 T ?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ
+008e5d40.obj          U ?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ
+head_008e5f00.obj 00000000 T ?PerformForceUpdates@CTCPhysicsStandard@@QAEXXZ
+head_008e5fb0.obj 00000000 T ?AddToRenderList@CThing@@QAEXXZ
+new_008e5f00.obj 00000000 T ?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ
+new_008e5fb0.obj 00000000 T ?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ

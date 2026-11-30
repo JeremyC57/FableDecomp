@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00444ed0   WARN RELOC_NAME: ??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ -> 004432b0 labelled 'CBankFileAsyncData::FreeBuffer'
+00444ed0   RELOCATION_MATCH PASS   ~CDrawGuildSeal
+00445390   RELOCATION_MATCH PASS   ScalarDeletingDtor_00445390
+
+WINS: 2
+  00444ed0 RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::??1CDrawGuildSeal@NPlayerGui@@QAE@XZ
+  00445390 RELOCATION_MATCH _global::??_GCDrawGuildSeal@NPlayerGui@@QAEPAXI@Z

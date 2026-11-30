@@ -79,6 +79,16 @@ protected:
     void UpdateCollisionGameInteractions(CThing& thing, const CPhysicsCollideResponse& response);         // 0x00723AC0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCPHYSICSSTANDARD_FORCE_HELPERS
+    // Add-only opt-in (HP23, 2026-11-30, F514-5; rows 0x008E5F00 / 0x008E5FB0): FableWin.pdb (tc_physics_standard_movement.obj,
+    // 0x02AE28A0 / 0x02AE2990, right after PerformForceUpdates 0x02AE2870, which calls them environmental first)
+    // ?ApplyGravitationalForces@CTCPhysicsStandard@@IAEXXZ and ?ApplyEnvironmentalForces@CTCPhysicsStandard@@IAEXXZ: protected,
+    // non-virtual, out of line in retail (PerformForceUpdates 0x008E5670 inlines both). Ego_r.pdb has neither name (one PDB). Declarations only.
+protected:
+    void ApplyGravitationalForces();                                                         // 0x008E5F00
+    void ApplyEnvironmentalForces();                                                         // 0x008E5FB0
+public:
+#endif
 protected:
     CThingPhysicsMeshInfo* PPhysicsMeshInfo;                 // +0x40
     C3DVector              OffsetVector3D;                   // +0x44

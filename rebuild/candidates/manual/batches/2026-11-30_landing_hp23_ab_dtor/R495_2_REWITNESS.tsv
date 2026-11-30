@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?Cleanup_00441ee0@T@@QAEXXZ	00441ee0	004439c0	NF501 witness: leaf relocation of landed row 004439c0 (func, other_spelling; target agree_pdb)
+add	?Cleanup_00444ed0@T@@QAEXXZ	00444ed0	004454e0	NF501 witness: leaf relocation of landed row 004454e0 (func, other_spelling; target agree_pdb)

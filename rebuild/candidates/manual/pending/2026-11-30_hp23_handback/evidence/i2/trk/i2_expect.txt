@@ -1,0 +1,5 @@
+HP23 item 2 tracker expectation (written before the run):
+- 0x00441EE0 split_unknown -> agree_pdb (SPLIT_CLOSED): the rival ?CLandscapeBackgroundPatch_dtor_00441ee0 (witness 0x00442F00) goes; 0x004439C0's ?Cleanup_00441ee0@T has no table line (the 0x00441CB0 / 0x00443890 case)
+- 0x00442F00 standin -> agree_pdb (??_GCDrawAbilityButtons, FableWin one PDB)
+- 0x004439C0 unchanged (split_unknown, @OnDie@4: naming lane)
+- 0 NEW_SPLIT; agree_pdb +2
