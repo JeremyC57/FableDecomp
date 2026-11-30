@@ -1,0 +1,6 @@
+conflicts=0 of 5; includers=0
+00444590	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z	clean
+00443520	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	clean
+004440c0	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z	clean
+00443b00	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z	clean
+00444c20	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z	clean

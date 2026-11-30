@@ -1,0 +1,2 @@
+00692870 CCreatureActionBase: HEAD sizeof 120 vfptr False fields 2 | new sizeof 168 vfptr True fields 28 
+common named fields 0, moved 0: 

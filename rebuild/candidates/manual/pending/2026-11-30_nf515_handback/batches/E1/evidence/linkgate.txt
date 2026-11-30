@@ -1,0 +1,1 @@
+E1: 5 rows + 0 definers; duplicates HEAD 1 -> new 0; NEW_UNRESOLVED 1; new names defined 7/8; HEAD unresolved stand-ins 5 -> new 0; FAIL

@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf384	0x00908A20	T1 binder respell	NF384: 00908a20 (T3 already) still binds ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ (0x00859EF0; compiled, UND; the new table witness). Its siblings 00908b50 / 00906380 moved to the protected PDB spelling in b1. engine/CCombatActionBase.h line 100 (default block) still declares it public, so every user of that block binds UAE: a header access opt-in closes it.

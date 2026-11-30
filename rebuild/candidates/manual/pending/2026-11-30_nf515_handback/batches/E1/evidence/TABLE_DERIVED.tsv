@@ -1,0 +1,18 @@
+address	verdict	symbol	target	other_witnesses
+00444590	GONE	?Destroy_004437c0@@YIXPAX@Z	004437c0	
+00444590	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00444590	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444590	add	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	004437c0	
+00443520	sidecar	??1CDrawStamina@NPlayerGui@@QAE@XZ	00441870	00442980
+00443520	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+004440c0	GONE	?Destroy_00443520@@YIXPAX@Z	00443520	
+004440c0	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+004440c0	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+004440c0	add	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	00443520	
+00443b00	GONE	?Cleanup_00442190@T@@QAEXXZ	00442190	
+00443b00	sidecar	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ	00442190	00443080
+00443b00	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444c20	GONE	?Destroy_00443b00@@YIXPAX@Z	00443b00	
+00444c20	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00444c20	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444c20	add	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z	00443b00	

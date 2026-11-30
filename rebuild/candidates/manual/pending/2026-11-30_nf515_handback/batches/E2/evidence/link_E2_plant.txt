@@ -1,0 +1,17 @@
+## HEAD set (7 objects): 00692870/work 00692960/work 00692c80/work 00692db0/work 00693b30/tc_cen2 00693dc0/tc_cen2 00868390/tc_cen2
+duplicates 0
+UNRESOLVED 1 ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z
+UNRESOLVED 3 ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ
+DEFINED ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ in 00692870.obj
+DEFINED ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ in 00692960.obj
+DEFINED ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ in 00692c80.obj
+## new set (8 objects): 00692870/work 00692960/work 00692c80/work 00692db0/work 00693b30/tc_cen2 00693dc0/tc_cen2 00868390/tc_cen2 d/plant_E2
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "public: virtual long __thiscall CCreatureActionBase::GetAnimationIndex(void)const " (?GetAnimationIndex@CCreatureActionBase@@UBEJXZ) already defined in 00692870.obj; second definition ignored
+UNRESOLVED 1 ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z
+UNRESOLVED 3 ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ
+DEFINED ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ in 00692870.obj
+DEFINED ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ in 00692960.obj
+DEFINED ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ in 00692c80.obj
+## diff HEAD -> new
+LK_DONE

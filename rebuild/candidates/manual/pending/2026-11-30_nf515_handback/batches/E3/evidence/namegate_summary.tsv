@@ -1,0 +1,5 @@
+address	head_fail	new_fail	gone	added	verdict
+00906380	29	29			NO_WORSE
+00908a20	26	26			NO_WORSE
+00908b50	24	24			NO_WORSE
+0056fad7	18	17	FAIL X self   agree_unverified ?OpenInventory@CTCInventoryExperience@@QAEXXZ		NO_WORSE

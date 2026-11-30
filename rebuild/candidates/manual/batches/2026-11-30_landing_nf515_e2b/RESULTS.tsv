@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00692c80	ACCEPT	?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ	?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ	E2: letters on the local model (protected virtual); ALL_EQ; strict HEADER_POLICY both (same lines, RHP6-1); Ego_r + FableWin; slot 61
+00692db0	ACCEPT	?EditUpdate@CCreatureActionBase@@UAEXM@Z	?EditUpdate@CCreatureActionBase@@UAEXM@Z	E2 (F514-2): the local inline UpdateActionRunningTime helper dropped, its statement written out; leaf RAW_EQUAL; objgate's only delta the DROPPED pick-any QAE stand-in copy (R515-1); strict HEADER_POLICY both; closes DEBT_BY_CLASS line 421

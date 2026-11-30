@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+E1	00443520	Module	_global	CCountedPointer<NPlayerGui::CDrawStamina>	RHP6-7 relabel to the real class (as 0x004437C0 / 0x00443640); source file keeps its name
+E1	00443b00	Module	_global	CCountedPointer<NPlayerGui::CDrawSpiritTargetingCursor>	RHP6-7 relabel to the real class (as 0x004437C0 / 0x00443640); source file keeps its name

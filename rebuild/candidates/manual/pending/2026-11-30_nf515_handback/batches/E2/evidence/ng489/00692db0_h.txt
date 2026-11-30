@@ -1,0 +1,14 @@
+00692db0 CCreatureActionBase::EditUpdate RELOCATION_MATCH
+OK   006633a0 +1b    agree_pdb        ?ClearCurrentAction@CThingCreatureBase@@QAEXXZ
+OK   00692aa0 +50    agree_pdb        ?UpdateActionMovement@CCreatureActionBase@@IAEXXZ
+OK   00692db0 self   agree_pdb        ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+OK   00a01b50 +14    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00bfea70 +7e    agree_pdb        __ftol2
+OK   01375550 +76    split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

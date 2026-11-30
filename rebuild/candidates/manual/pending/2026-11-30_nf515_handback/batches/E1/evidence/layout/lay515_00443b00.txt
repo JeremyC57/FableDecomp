@@ -1,0 +1,2 @@
+00443b00 T -> NPlayerGui::CDrawSpiritTargetingCursor: HEAD sizeof None vfptr None fields 0 | new sizeof 52 vfptr True fields 1 
+common named fields 0, moved 0: 

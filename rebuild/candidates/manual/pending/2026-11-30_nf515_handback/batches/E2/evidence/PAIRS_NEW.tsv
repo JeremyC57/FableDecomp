@@ -1,0 +1,16 @@
+address	symbol	target	class	target_self
+00692960	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z	006627f0	SELF	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z
+00692960	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	SELF	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00692c80	??0CRetailString@@QAE@ABU0@@Z	0099ec30	DEBT	??0CCharString@@QAE@ABV0@@Z
+00692c80	??0CRetailString@@QAE@PBDJ@Z	0099ebf0	DEBT	??0CCharString@@QAE@PBDJ@Z
+00692c80	??1CCharString@@QAE@XZ	0099eae0	SELF	??1CCharString@@QAE@XZ
+00692c80	?GetAnimMovementVector@CThingCreatureBase@@QBE?AVC3DVector@@J@Z	006626e0	SELF	?GetAnimMovementVector@CThingCreatureBase@@QBE?AVC3DVector@@J@Z
+00692c80	?GetEntrySymbol@CBankFile@@QBE?AUCRetailString@@K@Z	009cc1d0	DEBT	?GetEntrySymbol@CBankFile@@QBE?AVCCharString@@K@Z
+00692c80	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	00a01b50	DEBT	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00692c80	?GetWorld@CThingCreatureBase@@QBEPAVCWorld@@XZ	004c7ab0	DEBT	?PeekWorld@CThing@@IBEABVCWorld@@XZ
+00692c80	?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z	00a242c0	SELF	?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z
+00692db0	?ClearCurrentAction@CThingCreatureBase@@QAEXXZ	006633a0	SELF	?ClearCurrentAction@CThingCreatureBase@@QAEXXZ
+00692db0	?ConstantFPS@CMainGameComponent@@1JA	01375550	SELF	?ConstantFPS@CMainGameComponent@@1JA
+00692db0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	SELF	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00692db0	?UpdateActionMovement@CCreatureActionBase@@IAEXXZ	00692aa0	SELF	?UpdateActionMovement@CCreatureActionBase@@IAEXXZ
+00692db0	__ftol2	00bfea70	SELF	__ftol2

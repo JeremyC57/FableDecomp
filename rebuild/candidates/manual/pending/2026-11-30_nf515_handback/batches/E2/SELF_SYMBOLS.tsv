@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00692870	?GetAnimationIndex@CCreatureActionBase@@UBEJXZ	MATCH	?GetAnimationIndex@CCreatureActionBase@@UBEJXZ	00692870 | ?GetAnimationIndex@CCreatureActionBase@@QAEPAXXZ | MATCH | GetAnimationIndex
+00692960	?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ	RELOCATION_MATCH	?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ	00692960 | ?CCreatureActionBase_GetTotalTimeSeconds@@YIMPBVCCreatureActionBase@@@Z | RELOCATION_MATCH | GetTotalTimeSeconds
+00692c80	?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ	RELOCATION_MATCH	?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ	00692c80 | ?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ | RELOCATION_MATCH | InitialiseActionMovement

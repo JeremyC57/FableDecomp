@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Convert@TimeConverter@@QAEMH@Z	006627f0	00692960	NF515 E2: GetTotalTimeSeconds now calls the PDB ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z (the landed self of 0x006627F0); that pair is already a table line (witness 0x008C3E90), so the new object's pair is a sidecar, not a second line (R501-1); re-derived from the new object: TABLE_DERIVED GONE

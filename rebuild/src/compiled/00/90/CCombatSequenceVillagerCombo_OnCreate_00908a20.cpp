@@ -94,7 +94,7 @@ class CCreatureActionBase { public:
     virtual void InitialiseActionMovement();
     virtual float GetFrameUpdateTime() const;
     virtual float GetActionSpeedParameter() const;
-    virtual float GetActionStartRunningTimeSeconds() const;
+    protected: virtual float GetActionStartRunningTimeSeconds() const; public:   // ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ (Ego_r + FableWin; the self of 0x006923A0; NF515 F514-1, was public)
     virtual bool OverrideFaceWithDefault() const;
     virtual bool AllowsCombinationAnims() const;
     virtual bool CanAnimationTransitionOut() const;
@@ -132,9 +132,9 @@ class CCombatActionBase : public CCreatureActionBase { public:
     virtual bool IsUsingAnimationMovement() const;
     virtual bool IsMovementUsingPhysics() const;
     virtual void UpdateActionMoveToPos();
-    virtual void InitialiseActionMovement();
+    protected: virtual void InitialiseActionMovement(); public:   // ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ (Ego_r + FableWin; NF515, was public: the F514-1 shape)
     virtual bool AllowsCombinationAnims() const;
-    virtual void OnAnimationLoaded();
+    protected: virtual void OnAnimationLoaded(); public:   // ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ (Ego_r + FableWin; NF515 item 3, was public: the vftable bound UAE)
     virtual C3DVector GetNextPos() const;
     virtual bool IsToUseRotationInAnimation() const;
     virtual bool IsToAlignWithGroundNormal() const;

@@ -1,0 +1,36 @@
+addr       parity           behav  name
+0056fad7   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0056fad7   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0056fad7   WARN RELOC_NAME: ?PrepareScreen@CTCInventoryExperience@@QAEXXZ -> 005bc6ed labelled 'CTCInventoryBase::ScreenHook_5bc6ed'
+0056fad7   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+0056fad7   RELOCATION_MATCH PASS   OpenInventory
+00906380   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00906380   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00906380   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00906380   WARN SHARED_HEADER_AVAILABLE CCreatureAction_LeapBack (engine/CCreatureAction_LeapBack.h)
+00906380   WARN SHARED_HEADER_AVAILABLE CCreatureAction_CombatIdle (engine/CCreatureAction_CombatIdle.h)
+00906380   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UnblockableMidAttack (engine/CCreatureAction_UnblockableMidAttack.h)
+00906380   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00906380   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00906380   WARN SHARED_HEADER_AVAILABLE CCombatSequence_BanditUnblockableAttack (engine/CCombatSequence_BanditUnblockableAttack.h)
+00906380   WARN RELOC_NAME: ?AddAction@CCombatSequence_BanditUnblockableAttack_NativeView@@QAEXABUCCountedPointer@@@Z -> 008b0b10 labelled 'CCombatSequenceBase::PushAction'
+00906380   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@QAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00906380   RELOCATION_MATCH PASS   OnCreate
+00908b50   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_VillagerAttackKnockdown (engine/CCreatureAction_VillagerAttackKnockdown.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_InterruptableMidAttack (engine/CCreatureAction_InterruptableMidAttack.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCombatSequence_VillagerComboUnblockable (engine/CCombatSequence_VillagerComboUnblockable.h)
+00908b50   WARN RELOC_NAME: ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z -> 008b0b10 labelled 'CCombatSequenceBase::PushAction'
+00908b50   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00908b50   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 3
+  0056fad7 RELOCATION_MATCH CTCInventoryExperience::?OpenInventory@CTCInventoryExperience@@UAEXXZ
+  00906380 RELOCATION_MATCH CCombatSequence_BanditUnblockableAttack::OnCreate
+  00908b50 RELOCATION_MATCH CCombatSequence_VillagerComboUnblockable::?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ

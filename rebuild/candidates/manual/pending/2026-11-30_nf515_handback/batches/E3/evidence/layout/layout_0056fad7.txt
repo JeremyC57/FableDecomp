@@ -1,0 +1,38 @@
+== HEAD CTCInventoryExperience
+         0 | class CTCInventoryExperience
+         0 |   (CTCInventoryExperience vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[300] _pad_0x08
+       308 |   struct CTutorialSoundHandleMap TutorialSoundHandles
+       308 |     void * _M_header
+       312 |     long _M_node_count
+       316 |     long _M_compare
+       320 |   unsigned char[108] _pad_0x140
+       428 |   long OrigGeneral
+       432 |   long OrigStrength
+       436 |   long OrigSkill
+       440 |   long OrigWill
+       444 |   unsigned char[152] _pad_0x1bc
+       596 |   float AccumFadeTime
+           | [sizeof=600, align=4,
+           |  nvsize=600, nvalign=4]
+
+== NEW
+         0 | class CTCInventoryExperience
+         0 |   (CTCInventoryExperience vftable pointer)
+         4 |   CThing * ParentThing
+         8 |   unsigned char[300] _pad_0x08
+       308 |   struct CTutorialSoundHandleMap TutorialSoundHandles
+       308 |     void * _M_header
+       312 |     long _M_node_count
+       316 |     long _M_compare
+       320 |   unsigned char[108] _pad_0x140
+       428 |   long OrigGeneral
+       432 |   long OrigStrength
+       436 |   long OrigSkill
+       440 |   long OrigWill
+       444 |   unsigned char[152] _pad_0x1bc
+       596 |   float AccumFadeTime
+           | [sizeof=600, align=4,
+           |  nvsize=600, nvalign=4]
+

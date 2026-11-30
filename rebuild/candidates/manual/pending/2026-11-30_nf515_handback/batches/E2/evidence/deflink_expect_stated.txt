@@ -1,0 +1,12 @@
+E2 definer link (RHP8-6), stated before the run (R504-8). One object per TU.
+HEAD set: the HEAD objects of the four unit rows (work/wd_E2h) + the HEAD census objects (work/tc_cen2) of the landed rows that bind the
+three new self names (no landed row defines any of them: census 2): 0x00693B30, 0x00693DC0 (CCreatureActionBase ctors, ??_7 slots 7 / 44 /
+61) and 0x00868390. No landed row's Leaf is a symbol the unit gains (the gained pick-any ??C?$CCountedPointer@VCAnimationEntry@@ and
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@ have no row). New set: the four new objects (work/wd_E2n) + the same three.
+Expected: duplicates HEAD 0 -> new 0. The three new selves (?GetAnimationIndex@CCreatureActionBase@@UBEJXZ, ?GetTotalTimeSeconds@...UBEMXZ,
+?InitialiseActionMovement@...MAEXXZ) go from unresolved (bound by the three binders) to resolved by the unit rows; the HEAD stand-in selves
+are gone; ?Convert@TimeConverter@@QAEMH@Z (unresolved at HEAD) is replaced by ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z, unresolved in
+this set (its owner 0x006627F0 is not in it): one new unresolved name, the rename of a HEAD-unresolved one. The dropped QAE
+UpdateActionRunningTime copy is referenced by no object in the set.
+Plant: a copy of 0x00692870's new object, whose strong external definitions (strongdefs505) are 1, the self
+?GetAnimationIndex@CCreatureActionBase@@UBEJXZ (a /Gy no-duplicates COMDAT) -> duplicates +1 on that symbol.

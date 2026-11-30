@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00906380	ACCEPT	-	-	E3 (F514-1): local CCreatureActionBase slot 64 and CCombatActionBase::InitialiseActionMovement declared protected; its vftables now bind ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ / ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ (were UBE / UAE, in no PDB set); ALL_EQ under the renames; strict HEADER_POLICY both, same lines
+00908a20	ACCEPT	-	-	E3 (F514-1 + the OnAnimationLoaded letter): as 0x00906380, plus CCombatActionBase::OnAnimationLoaded protected (MAE): the UAE spelling came from its ??_7CCreatureAction_InterruptableMidAttack slot 68; table line 3762 rewitnessed to the held 0x008C74F0; ALL_EQ
+00908b50	ACCEPT	-	-	E3 (F514-1): as 0x00906380; ALL_EQ
+0056fad7	ACCEPT	?OpenInventory@CTCInventoryExperience@@QAEXXZ	?OpenInventory@CTCInventoryExperience@@UAEXXZ	E3 (research HOLDS line 27): the held NF505 S1 virtual letter re-landed on HP20's fixed row; ALL_EQ; leaf RAW_EQUAL; pk 0 leaf-referenced NEQ (the HasTC copy pick-any, not leaf-referenced, HEAD-identical); Ego_r + FableWin

@@ -1,0 +1,3 @@
+00692870 CCreatureActionBase::GetAnimationIndex MATCH
+OK   00692870 self   agree_pdb        ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ
+NAME_GATE PASS

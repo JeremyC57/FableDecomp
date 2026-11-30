@@ -1,0 +1,5 @@
+00692960 CCreatureActionBase::GetTotalTimeSeconds RELOCATION_MATCH
+OK   006627f0 +19    split_fixable    ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z   [landed: ?Convert@TimeConverter@@QAEMH@Z]
+OK   00692960 self   agree_pdb        ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ
+OK   00a01b50 +8     split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE PASS

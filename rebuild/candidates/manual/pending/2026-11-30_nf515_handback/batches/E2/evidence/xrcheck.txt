@@ -1,0 +1,4 @@
+00692870	BAD	?GetAnimationIndex@CCreatureActionBase@@UBEJXZ -> none	00692870	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00692960	BAD	?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ -> none	00692960	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00692960	OK	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z -> 006627f0	006627f0
+00692c80	BAD	?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ -> none	00692c80	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

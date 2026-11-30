@@ -1,0 +1,5 @@
+00692870 CCreatureActionBase::GetAnimationIndex MATCH
+FAIL 00692870 self   agree_unverified ?GetAnimationIndex@CCreatureActionBase@@QAEPAXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL LOCAL_CLASS CTarget: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

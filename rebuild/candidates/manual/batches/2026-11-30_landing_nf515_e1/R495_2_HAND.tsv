@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ	006923a0	008c74f0	R495-2 (NF515 landing): 0x008C74F0 HEAD vftable slot 64 binds the wrong-letter UBE spelling (llvm-nm U); retail vftable 0x0128154C slot 64 = 0x006923A0 (rtti-vtables-full.tsv)
+add	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ	00856240	008c74f0	R495-2 (NF515 landing): 0x008C74F0 HEAD vftable slot 61 binds the wrong-letter UAE spelling; retail vftable 0x0128154C slot 61 = 0x00856240

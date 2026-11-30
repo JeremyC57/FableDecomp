@@ -1,5 +1,8 @@
 // CTCInventoryExperience::OpenInventory() -- opens the experience screen: menu bookkeeping, front-end notification, fade reset, HUD hook, sound category refresh, then snapshots the hero's experience values and opens the base inventory view
-// Leaf: ?OpenInventory@CTCInventoryExperience@@QAEXXZ
+// Leaf: ?OpenInventory@CTCInventoryExperience@@UAEXXZ
+// NF515 (research HOLDS line 27, the held NF505 S1 letter respell re-landed on HP20's fixed row): OpenInventory is the public
+//   virtual slot 30 of CTCInventoryExperience's vftable 0x0124F11C (hand1005), ?OpenInventory@CTCInventoryExperience@@UAEXXZ in
+//   Ego_r + FableWin; the local model already has its vptr (slots 0..87), the TU emits no table, so only the self's letter changes.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -272,7 +275,7 @@ class CTCInventoryExperience { public:
     unsigned char _pad_0x1bc[0x254 - 0x1bc];
     float AccumFadeTime;                             // +0x254
     void PrepareScreen();                            // 0x005BC6ED (CTCInventoryBase)
-    void OpenInventory();
+    virtual void OpenInventory();                    // slot 30 in retail (UAE); declared last here: the TU only defines it
 };
 
 void CTCInventoryExperience::OpenInventory()

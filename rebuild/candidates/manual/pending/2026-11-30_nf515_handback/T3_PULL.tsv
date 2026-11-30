@@ -1,0 +1,6 @@
+batch	queue_line	tag	address	action	why
+E2	2485	nf324	0x00692960	close (R504-3) with E2	the self's form: the earlier retail-branch attempt failed clang inside CCreatureActionBase.h (flat branch); E2 uses the retail branch with FULL_MEMBERS and the PDB callee
+E2	877	nf303	0x006627F0	close (R504-3 / RHP15-3) with E2: the E2 dry run shows 0x006627F0 agree_pdb	its last stand-in binder ?Convert@TimeConverter@@QAEMH@Z (0x00692960) is respelled to the PDB GetAnimDuration by E2
+E3	3301	nf384	0x00908A20	close (R504-3) with E3	the binder respell it asks for: 0x00908A20's local CCombatActionBase declares OnAnimationLoaded protected (MAE), the table line 3762 goes
+-	283	nf290	0x009CC1D0	untouched	names 0x00692C80 in reason text only (not reserved, R493 T3 reason text)
+-	356	nf295	0x00905FD0	untouched	names 0x00908A20 in reason text only (not reserved)

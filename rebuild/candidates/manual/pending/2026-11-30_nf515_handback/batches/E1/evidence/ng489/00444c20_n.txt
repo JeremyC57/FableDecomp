@@ -1,0 +1,7 @@
+00444c20 CCountedPointer<NPlayerGui::CDrawSpiritTargetingCursor>::Reset RELOCATION_MATCH
+OK   00443b00 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00443b00@@YIXPAX@Z]
+OK   00444c20 self   agree_pdb        ?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z -> 00443b00 labelled '_global::DeleteObject_00443b00'
+NAME_GATE FAIL (1)

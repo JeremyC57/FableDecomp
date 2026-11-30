@@ -1,5 +1,10 @@
 // CCreatureActionBase::InitialiseActionMovement() -- divide animation displacement over usable frames or resolve diagnostic name and zero movement.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Leaf: ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ
+// Name fix (NF515, F514-3 / SLOTS_CAB slot 61): the local model declared the member public non-virtual (QAE); retail vftable
+//   0x01259D24 slot 61 (one index in all 102 tables that hold 0x00692C80, all CCreatureActionBase descendants) and both PDBs give the
+//   protected virtual ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ. The local model already has its vptr; the TU defines no
+//   ctor / dtor, so no table is emitted and only the self's letters change.
 // Retail00692C80 length301. Actual actionVT1259D24 slots6 GetAnimDelayTime692460/7 GetAnimationIndex692870.
 // World+3C is PMainMeshBank (not AnimationManager); A242C0 is CMeshDataBank::PeekAnimation PDBB60570.
 #define CCreatureActionBase CCreatureActionBase_PDB
@@ -47,7 +52,7 @@ class CCreatureActionBase { public:
  long TotalTime,ActionTime,AnimDelayTime,FramesRunning,InterruptionGroupID,InterruptionPriority,ActionID;
  CBaseIntelligentPointer PItemRemoved;long FirstSound,LastSound;unsigned long PlayingSoundID;
  float RunningTimeSeconds,LastRunningTimeSeconds;long StartFrame,PauseFrame,PauseTimer;C3DVector AnimMovementStep;
- void InitialiseActionMovement();
+ protected: virtual void InitialiseActionMovement(); //00692C80 slot 61: ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ (Ego_r + FableWin)
 };
 FABLE_STATIC_ASSERT(offsetof(CCreatureActionBase,AnimMovementStep)==0x54);
 void CCreatureActionBase::InitialiseActionMovement(){

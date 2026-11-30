@@ -1,0 +1,2 @@
+action	class	address	note
+close	CCreatureActionBase	00692db0	DEBT_BY_CLASS line 421 (F514-2): E2 drops the local QAE helper; the pick-any copy is gone (R515-1)

@@ -1,0 +1,1 @@
+E2: NF515 item 2: 0x00692870 / 0x00692960 onto the CCreatureActionBase retail branch (FULL_MEMBERS), 0x00692C80 local letters, 0x00692DB0 inline helper dropped (F514-2). Tests unchanged.

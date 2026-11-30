@@ -1101,3 +1101,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **HP21-4:** a callee respelled to a compiler-derived std spelling at the same reloc target needs no descriptive line.
   - **After a new drawer header lands,** count the landed rows that `shared_header_redefinitions` flags for it, on the landed tree. Any
     flip beyond the unit's own DEBT line is a hold.
+- **NF515 (2026-11-30; coordinator via the advisor):**
+  - **R515-1:** removing a pick-any copy stands in for ALL_EQ when nothing is gained, the copy is in no PDB set, and no table line or
+    landed object names it. (0x00692DB0.)
+  - **R515-2:** a sizeof change is fine when the HEAD model was a truncated stand-in and the new one is the PDB-sized header class, with
+    the leaf raw-equal, 0 named fields moved, and the gained copies pick-any EQ or NOADDR. (0x00692870.)
+  - **R515-3:** a letter respell of an inherited member, bound only from a row's emitted vftable, may ride a letter unit when the object
+    is ALL_EQ and the spelling is in a PDB set. (InitialiseActionMovement MAE.)
+  - **R514-1 covers NF428's Reset form too**, when the form has a landed agree_pdb sibling (0x004441A0).
+  - **Rows whose self does not change** put the self in RESULTS.tsv's old and new columns, not `-`; land_scripted checks the graded
+    symbol against `new`.
+  - **A vftable binding the table never recorded** (R495-2) gets a hand line, with the target from rtti-vtables-full.tsv, and the split
+    shows. (0x008C74F0's slots 61 / 64.)

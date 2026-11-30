@@ -1,0 +1,5 @@
+00443b00 _global::DeleteObject_00443b00 RELOCATION_MATCH
+OK   00442190 +8     split_fixable    ??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ   [landed: ?Cleanup_00442190@T@@QAEXXZ]
+OK   00443b00 self   split_fixable    ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00443b00@@YIXPAX@Z]
+OK   00bfe9bc +e     agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

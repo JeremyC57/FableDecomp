@@ -1,0 +1,13 @@
+E1 tracker dry run, expectation written before the run (A = tree, B = overlay: CATALOG.tsv first, then batches/E1 rows / SELF_SYMBOLS /
+TABLE_CHANGES, then DESCRIPTIVE.tsv's delete of 0x00442190's one-source line):
+- exactly 7 moves to agree_pdb:
+  0x00444590 split_fixable -> agree_pdb (self = the PDB Reset<CDrawStatUpdates> that 0x0043B570 binds)
+  0x004437C0 split_fixable -> agree_pdb (its last stand-in binder ?Destroy_004437c0 respelled by 0x00444590; closes HOLDS 004437c0)
+  0x004440C0 split_fixable -> agree_pdb
+  0x00443520 split_unknown -> agree_pdb (self DeleteData<CDrawStamina>; binder 0x004440C0 respelled)
+  0x00444C20 split_fixable -> agree_pdb
+  0x00443B00 split_unknown -> agree_pdb (FableWin, one PDB)
+  0x00442190 split_fixable -> agree_pdb (the rival ?Cleanup_00442190 binding gone; its descriptive line deleted, so not agree_descriptive)
+- no other rec changes; 0 new splits; agree_pdb 31,939 -> 31,946 (pre-HP21 base; rerun after HP21: base 31,942 -> 31,949); split_fixable -5, split_unknown -2.
+- the other @OnDie@4 rows (0x00443500 / 0x00443820 HP21, 0x004454E0, 0x00445350, 0x00443890, 0x004439C0, 0x00445370) do not move:
+  they keep the shared self.

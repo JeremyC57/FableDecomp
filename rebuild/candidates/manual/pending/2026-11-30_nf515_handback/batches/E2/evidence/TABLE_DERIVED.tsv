@@ -1,0 +1,17 @@
+address	verdict	symbol	target	other_witnesses
+00692960	GONE	?Convert@TimeConverter@@QAEMH@Z	006627f0	
+00692960	sidecar	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z	006627f0	008c3e90
+00692960	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+00692c80	REPRODUCED	??0CRetailString@@QAE@ABU0@@Z	0099ec30	
+00692c80	REPRODUCED	??0CRetailString@@QAE@PBDJ@Z	0099ebf0	
+00692c80	REPRODUCED	?GetEntrySymbol@CBankFile@@QBE?AUCRetailString@@K@Z	009cc1d0	
+00692c80	REPRODUCED	?GetAnimMovementVector@CThingCreatureBase@@QBE?AVC3DVector@@J@Z	006626e0	
+00692c80	REPRODUCED	?GetWorld@CThingCreatureBase@@QBEPAVCWorld@@XZ	004c7ab0	
+00692c80	sidecar	??1CCharString@@QAE@XZ	0099eae0	00433530,008fd2ca
+00692c80	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	00a01b50	00891720
+00692c80	sidecar	?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z	00a242c0	00861950
+00692db0	REPRODUCED	?UpdateActionMovement@CCreatureActionBase@@IAEXXZ	00692aa0	
+00692db0	sidecar	?ClearCurrentAction@CThingCreatureBase@@QAEXXZ	006633a0	008916a0
+00692db0	sidecar	?ConstantFPS@CMainGameComponent@@1JA	01375550	008e72d0
+00692db0	sidecar	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	00487ef0
+00692db0	sidecar	__ftol2	00bfea70	00405f40

@@ -1,0 +1,9 @@
+00444c20 CCountedPointer<NPlayerGui::CDrawSpiritTargetingCursor>::Reset RELOCATION_MATCH
+FAIL 00443b00 +50    standin          ?Destroy_00443b00@@YIXPAX@Z
+FAIL 00444c20 self   split_fixable    ?Reset@CCountedPointer_00443b00@@QAEXPAX@Z   [landed: ?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z]
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?Destroy_00443b00@@YIXPAX@Z -> 00443b00 labelled '_global::DeleteObject_00443b00'
+FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCountedPointer_00443b00: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

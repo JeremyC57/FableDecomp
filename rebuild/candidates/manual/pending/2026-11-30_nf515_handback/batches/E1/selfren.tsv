@@ -1,0 +1,5 @@
+00444590	?Reset@CCountedPointer_004437c0@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z
+00443520	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z
+004440c0	?Reset@CCountedPointer_00443520@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z
+00443b00	@OnDie@4	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z
+00444c20	?Reset@CCountedPointer_00443b00@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z

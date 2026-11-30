@@ -1,0 +1,10 @@
+00444590	BAD	?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z -> none	00444590	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444590	OK	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z -> 004437c0	004437c0
+00443520	BAD	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z -> none	00443520	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00443520	OK	??1CDrawStamina@NPlayerGui@@QAE@XZ -> 00441870	00441870	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004440c0	BAD	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z -> none	004440c0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004440c0	OK	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z -> 00443520	00443520
+00443b00	BAD	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z -> none	00443b00	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00443b00	OK	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ -> 00442190	00442190	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444c20	BAD	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z -> none	00444c20	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444c20	OK	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z -> 00443b00	00443b00

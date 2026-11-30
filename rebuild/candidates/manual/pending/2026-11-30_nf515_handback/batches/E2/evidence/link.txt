@@ -1,0 +1,19 @@
+## HEAD set (4 objects): 00692870/work 00692960/work 00692c80/work 00692db0/work
+duplicates 0
+UNRESOLVED 1 ?Convert@TimeConverter@@QAEMH@Z
+DEFINED ?CCreatureActionBase_GetTotalTimeSeconds@@YIMPBVCCreatureActionBase@@@Z in 00692960.obj
+DEFINED ?GetAnimationIndex@CCreatureActionBase@@QAEPAXXZ in 00692870.obj
+DEFINED ?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ in 00692c80.obj
+## new set (4 objects): 00692870/work 00692960/work 00692c80/work 00692db0/work
+duplicates 0
+UNRESOLVED 1 ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z
+DEFINED ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ in 00692870.obj
+DEFINED ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ in 00692960.obj
+DEFINED ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ in 00692c80.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CCreatureActionBase_GetTotalTimeSeconds@@YIMPBVCCreatureActionBase@@@Z
+RESOLVED_TO_GONE ?GetAnimationIndex@CCreatureActionBase@@QAEPAXXZ
+RESOLVED_TO_GONE ?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ
+NEW_UNRESOLVED ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z (not at HEAD)
+GONE_UNRESOLVED ?Convert@TimeConverter@@QAEMH@Z 
+LK_DONE

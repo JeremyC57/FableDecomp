@@ -1,0 +1,2 @@
+004440c0 CCountedPointer_00443520 -> CCountedPointer<NPlayerGui::CDrawStamina>: HEAD sizeof 8 vfptr False fields 2 | new sizeof 8 vfptr False fields 2 
+common named fields 0, moved 0: 

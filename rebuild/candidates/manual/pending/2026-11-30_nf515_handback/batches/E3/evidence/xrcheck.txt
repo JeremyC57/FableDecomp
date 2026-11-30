@@ -1,0 +1,8 @@
+0056fad7	BAD	?OpenInventory@CTCInventoryExperience@@UAEXXZ -> none	0056fad7	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00906380	BAD	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ -> none	006923a0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00906380	BAD	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ -> none	00856240	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00908a20	BAD	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ -> none	006923a0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00908a20	BAD	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ -> none	00856240	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00908a20	BAD	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ -> none	00859ef0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00908b50	BAD	?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ -> none	006923a0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00908b50	BAD	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ -> none	00856240	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)

@@ -1,0 +1,14 @@
+E1 definer link (RHP8-6), stated before the run (R504-8). One object per TU.
+HEAD set: the HEAD objects of the five unit rows (work/wd_E1h) + the HEAD census objects (work/tc_cen1) of every landed row that defines
+a symbol the unit gains, or whose Leaf is such a symbol: 0x0043B570 (pick-any DeleteData / Reset / ??_G / ??1 copies of all three
+drawers), 0x00441870 (Leaf ??1CDrawStamina), 0x00442980 (Leaf ??_GCDrawStamina), 0x00442190 (Leaf ??1CDrawSpiritTargetingCursor; also
+Reset<STC> / DeleteData<STC> copies), 0x00443080 (Leaf ??_GCDrawSpiritTargetingCursor), 0x00441B90 (Leaf ??1CDrawStatUpdates; Reset<DSU>
+copy), 0x00442CC0 (Leaf ??_GCDrawStatUpdates), 0x004437C0 (Leaf DeleteData<DSU>, the deleter 0x00444590 now binds). New set: the five new
+objects (work/wd_E1n) + the same eight.
+Expected: duplicates HEAD 1 -> new 0: the one HEAD duplicate is @OnDie@4 (0x00443520 and 0x00443B00 both define it strongly); every
+symbol the new objects define is pick-any, as are the eight others' copies. HEAD unresolved stand-ins ?Destroy_004437c0@@YIXPAX@Z,
+?Destroy_00443520@@YIXPAX@Z, ?Destroy_00443b00@@YIXPAX@Z, ?Cleanup_00441870@T@@QAEXXZ, ?Cleanup_00442190@T@@QAEXXZ: gone in new (each
+replaced by a PDB name the set defines). No new unresolved name.
+Plant: work/plantE1/plant_e1.obj, two STRONG external definitions (explicit specializations, strongdefs505: 2) of
+?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z and ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z
+-> duplicates +2 (one on each symbol) over the new set.

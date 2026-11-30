@@ -1,0 +1,2 @@
+EQ  008ae160 58 ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 
+NEQ 0048c5c0 40 ??1CCountedPointer@@QAE@XZ not referenced by the leaf

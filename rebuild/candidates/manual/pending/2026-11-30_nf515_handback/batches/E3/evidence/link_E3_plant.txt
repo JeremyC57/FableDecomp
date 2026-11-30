@@ -1,0 +1,15 @@
+## HEAD set (6 objects): 00906380/work 00908a20/work 00908b50/work 0056fad7/work 006923a0/tc_cen2 00859ef0/tc_cen2
+duplicates 0
+UNRESOLVED 3 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+DEFINED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ in 006923a0.obj
+DEFINED ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ in 00859ef0.obj
+DEFINED ?OpenInventory@CTCInventoryExperience@@UAEXXZ in 0056fad7.obj
+## new set (7 objects): 00906380/work 00908a20/work 00908b50/work 0056fad7/work 006923a0/tc_cen2 00859ef0/tc_cen2 d/plant_E3
+duplicates 1
+  DUP planted_copy.obj : warning LNK4006: "public: virtual void __thiscall CTCInventoryExperience::OpenInventory(void)" (?OpenInventory@CTCInventoryExperience@@UAEXXZ) already defined in 0056fad7.obj; second definition ignored
+UNRESOLVED 3 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+DEFINED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ in 006923a0.obj
+DEFINED ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ in 00859ef0.obj
+DEFINED ?OpenInventory@CTCInventoryExperience@@UAEXXZ in 0056fad7.obj
+## diff HEAD -> new
+LK_DONE

@@ -1,0 +1,2 @@
+00443520 T -> NPlayerGui::CDrawStamina: HEAD sizeof None vfptr None fields 0 | new sizeof 100 vfptr True fields 5 
+common named fields 0, moved 0: 

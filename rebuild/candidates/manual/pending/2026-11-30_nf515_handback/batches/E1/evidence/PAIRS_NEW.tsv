@@ -1,0 +1,14 @@
+address	symbol	target	class	target_self
+00444590	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00444590	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444590	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	004437c0	SELF	?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z
+00443520	??1CDrawStamina@NPlayerGui@@QAE@XZ	00441870	SELF	??1CDrawStamina@NPlayerGui@@QAE@XZ
+00443520	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+004440c0	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+004440c0	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+004440c0	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	00443520	SELF	?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z
+00443b00	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ	00442190	SELF	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ
+00443b00	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444c20	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00444c20	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444c20	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z	00443b00	SELF	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z

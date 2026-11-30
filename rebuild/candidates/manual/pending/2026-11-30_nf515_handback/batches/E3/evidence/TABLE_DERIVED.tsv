@@ -1,0 +1,36 @@
+address	verdict	symbol	target	other_witnesses
+00906380	REPRODUCED	?AddAction@CCombatSequence_BanditUnblockableAttack_NativeView@@QAEXABUCCountedPointer@@@Z	008b0b10	
+00906380	REPRODUCED	?OnCreate@CCombatSequenceBase@@QAEXXZ	008b0650	
+00906380	REPRODUCED	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	00857f30	
+00906380	REPRODUCED	??0CCreatureAction_UnblockableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfbe0	
+00906380	REPRODUCED	?Reset@CCountedPointer@@QAEXPAVCCreatureActionBase@@@Z	00905fd0	
+00906380	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00906380	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00906380	sidecar	??_7CCreatureAction_CombatIdle@@6B@	012632b4	006f86e0
+00906380	sidecar	??_7CCreatureAction_LeapBack@@6B@	01263024	006f8680
+00908a20	REPRODUCED	?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z	008b0b10	
+00908a20	REPRODUCED	?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z	00905fd0	
+00908a20	GONE	?OnAnimationLoaded@CCombatActionBase@@UAEXXZ	00859ef0	
+00908a20	REPRODUCED	??0CCreatureAction_VillagerAttackKnockdown@@QAE@AAVCThingCreatureBase@@0_N@Z	0097cf90	
+00908a20	sidecar	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	00857f30	00906380
+00908a20	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00908a20	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00908a20	sidecar	??_7CCreatureAction_InterruptableMidAttack@@6B@	01262edc	006f8640
+00908a20	sidecar	?OnCreate@CCombatSequenceBase@@QAEXXZ	008b0650	00906380
+00908b50	sidecar	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	00857f30	00906380
+00908b50	sidecar	??0CCreatureAction_VillagerAttackKnockdown@@QAE@AAVCThingCreatureBase@@0_N@Z	0097cf90	00908a20
+00908b50	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00908b50	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00908b50	sidecar	??_7CCreatureAction_InterruptableMidAttack@@6B@	01262edc	006f8640
+00908b50	sidecar	?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z	008b0b10	00908a20
+00908b50	sidecar	?OnCreate@CCombatSequenceBase@@UAEXXZ	008b0650	009067b0
+00908b50	sidecar	?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z	00905fd0	00908a20
+0056fad7	REPRODUCED	?PrepareScreen@CTCInventoryExperience@@QAEXXZ	005bc6ed	
+0056fad7	REPRODUCED	?clear@CTutorialSoundHandleMap@@QAEXXZ	005795c3	
+0056fad7	sidecar	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	0041e5f2	00587847
+0056fad7	sidecar	?GetStatExperience@CTCHeroExperience@@QBEJW4EHeroExperienceStatCategory@@@Z	006d6510	00570161,0064a060
+0056fad7	sidecar	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	00635080
+0056fad7	sidecar	?OnOpenMenus@CManager@NUISystem@@SIXXZ	0041d122	004830a1
+0056fad7	sidecar	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	00929650
+0056fad7	sidecar	?PSoundManager@@3PAVCASoundManager@@A	013b8394	004022b0
+0056fad7	sidecar	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	005943a2

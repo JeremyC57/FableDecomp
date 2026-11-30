@@ -3369,7 +3369,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3857	c707	006925a0	?HasPerformedAction@CCreatureActionBase@@QBE_NXZ	partial	?Check@CCreatureAction_SummonerLightningOrbInto@@QAE_NXZ || ?CreatureForcePush_Check@@YI_NPAVCCreatureAction_ForcePushOutOf@@@Z || ?HasPerformedAction@CCombatActionBase@@QBE_NXZ || ?IsChestOpen@CCreatureAction_OpenChest@@QAE_NXZ || ?UnsheatheWeapons_CheckPredicate@@YI_NPAUCCreatureAction_UnsheatheWeapons_Methods@@@Z
 3858	c708	005567b0	?ClearList@CRedefinerList@NUISystem@@IAEXXZ	closed	
 3859	c708	00557840	?ResetButtonCounts@CKeyRedefiner@NUISystem@@SIXXZ	closed	
-3860	c708	006627f0	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z	partial	?Convert@TimeConverter@@QAEMH@Z
+3860	c708	006627f0	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z	closed	
 3861	c708	009e4710	?clear@?$_List_base@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEXXZ	partial	?clear@list_T_009e4830@std@@QAEXXZ
 3862	c708	00a03b30	??1CInputEvent@@QAE@XZ	closed	
 3863	c708	00a37160	?Unregister@CClass@@QAEXAAVCClassFactory@@@Z	closed	
@@ -3387,7 +3387,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3875	c708	00a66ae0	??_GCKeyboard@@UAEPAXI@Z	closed	
 3876	c708	00a673b0	??_GCMouse@@UAEPAXI@Z	closed	
 3877	c708	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
-3878	c708	006627f0	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z	partial	?Convert@TimeConverter@@QAEMH@Z
+3878	c708	006627f0	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z	closed	
 3879	c708	009d58a0	?Close@CBankFileAsync@@UAEXXZ	closed	
 3880	c708	009e4710	?clear@?$_List_base@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEXXZ	partial	?clear@list_T_009e4830@std@@QAEXXZ
 3881	c706	00c77470	?ReleaseBlock@CVtable_012bf0c8@@QAEXXZ	closed	
@@ -5208,7 +5208,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7136	land1011w	00579114	??$_M_find@W4EHeroTrainableStatType@@@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@1@ABW4EHeroTrainableStatType@@@Z	closed	
 7137	land1011w	00579ea3	?clear@?$_Rb_tree@W4EHeroTrainableStatType@@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroTrainableStatType@@@3@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@3@@std@@QAEXXZ	closed	
 7138	land1011w	00579ecc	?clear@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@3@@std@@QAEXXZ	partial	OnKill
-7139	land1011w	0056fad7	?OpenInventory@CTCInventoryExperience@@UAEXXZ	open	?OpenInventory@CTCInventoryExperience@@QAEXXZ
+7139	land1011w	0056fad7	?OpenInventory@CTCInventoryExperience@@UAEXXZ	closed	
 7140	land1011w	0057770a	?CloseInventoryInternal@CTCInventoryExperience@@UAEX_N@Z	closed	
 7141	land1011w	005778ca	?CloseInventoryInternalPC@CTCInventoryExperience@@UAEX_N@Z	closed	
 7142	land1011w	00577ac0	?OpenInventoryInternalPC@CTCInventoryExperience@@UAEX_N@Z	closed	
@@ -10634,7 +10634,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13474	nf323	00865a80	?GetAnimationTransitionInTime@CCreatureAction_BeDazed@@UBEJXZ	closed	
 13475	nf323	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	open	GetWeaponTrailUsedInStrikeAction
 13476	nf323	008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	open	?CCreatureAction_SpiritReturnToHero_Initialise@@YIXPAVCCreatureAction_SpiritReturnToHero@@@Z
-13477	nf323	00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	no_binding	
+13477	nf323	00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	open	?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
 13478	nf323	00856170	?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ	closed	
 13479	nf323	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	no_binding	
 13480	nf323	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	no_binding	

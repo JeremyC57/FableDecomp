@@ -1,0 +1,30 @@
+00692c80 CCreatureActionBase::InitialiseActionMovement RELOCATION_MATCH
+FAIL 004c7ab0 +a6    split_fixable    ?GetWorld@CThingCreatureBase@@QBEPAVCWorld@@XZ   [landed: ?CThingCreatureBase_GetCombatManagerHelper@@YIPAUCThingCreatureHelperResult@@PAX@Z,?Call_004c7ab0@CThingCreatureBase_Calls@@QAEPAXXZ,?GFGetDisplayEngine@@YAPAUC]
+OK   006626e0 +40    agree_pdb        ?GetAnimMovementVector@CThingCreatureBase@@QBE?AVC3DVector@@J@Z
+FAIL 00692c80 self   agree_unverified ?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ
+OK   0099eae0 +101   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+FAIL 0099ebf0 +e6    split_fixable    ??0CRetailString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@@QAE@PBDJ@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@]
+FAIL 0099ec30 +f0    split_fixable    ??0CRetailString@@QAE@ABU0@@Z   [landed: ??0CCharString@@QAE@ABV0@@Z,??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@Q]
+FAIL 009cc1d0 +cb    split_fixable    ?GetEntrySymbol@CBankFile@@QBE?AUCRetailString@@K@Z   [landed: ?GetEntrySymbol@CBankFile@@QBE?AVCCharString@@K@Z]
+FAIL 00a01b50 +39    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a242c0 +b1    agree_pdb        ?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z
+FAIL RELOC_NAME: ?GetWorld@CThingCreatureBase@@QBEPAVCWorld@@XZ -> 004c7ab0 labelled 'CThing::PeekWorld'
+FAIL RELOC_NAME: ??0CRetailString@@QAE@PBDJ@Z -> 0099ebf0 labelled 'CCharString::CCharString'
+FAIL RELOC_NAME: ??0CRetailString@@QAE@ABU0@@Z -> 0099ec30 labelled 'CCharString::CCharString'
+FAIL SHARED_HEADER_AVAILABLE (row) CBankFile: #include "engine/CBankFile.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationInfo: #include "engine/C3DAnimationInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMeshDataBank: #include "engine/CMeshDataBank.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMeshDataBank: #include "engine/CMeshDataBank.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CBankFile: #include "engine/CBankFile.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DAnimationInfo: #include "engine/C3DAnimationInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMeshDataBankEntry: #include "engine/CMeshDataBankEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL LOCAL_CLASS CRetailString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (25)

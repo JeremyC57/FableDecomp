@@ -13,6 +13,10 @@
 // Shape: `fild g ; fmul [RunningTimeSeconds]` is `RunningTimeSeconds * g` (the right operand is loaded first, GOTCHAS); TotalTime
 // is read once into edi and kept across the __ftol2 helper; the recomputed FramesRunning is stored, then clamped to TotalTime
 // through the register copy (`cmp eax,edi ; jle`).
+// NF515 (F514-2 / DEBT): the local model's non-virtual inline helper `void UpdateActionRunningTime()` is gone. It emitted a pick-any
+//   ?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ (the old binder stand-in, no PDB set has it; no landed object references it
+//   since NF514 C1), and the header's member is the virtual UAE whose strong owner is the landed 0x00692480 (an inline UAE copy here
+//   would be R495-1). Retail inlines the base body here, so the statement is written out in place.
 // Layout: engine/CCreatureActionBase.h (PDB) agrees on every member used (TotalTime +0x10, AnimDelayTime +0x18, FramesRunning
 // +0x1c, RunningTimeSeconds +0x40, LastRunningTimeSeconds +0x44, StartFrame +0x48, Finished +0x61); a local model carries the virtual slots.
 class CThing;
@@ -70,7 +74,6 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
     unsigned char _pad4c[0x61 - 0x4c];      // +0x4c
     bool  Finished;                         // +0x61
     unsigned char _pad62[0xa8 - 0x62];      // +0x62
-    void UpdateActionRunningTime() { RunningTimeSeconds += GetFrameTimeStep(); }   // 0x00692480, inlined here
     protected: void UpdateActionMovement(); public:            // 0x00692AA0
     virtual void EditUpdate(float timeStep);
 };
@@ -82,7 +85,7 @@ void CCreatureActionBase::EditUpdate(float timeStep)
         PCreature.GetPItem()->ClearCurrentAction();
         return;
     }
-    UpdateActionRunningTime();
+    RunningTimeSeconds += GetFrameTimeStep();   // the inlined base UpdateActionRunningTime (0x00692480), written out
     if (FramesRunning >= GetStartDelayFrames() + StartFrame) {
         if (!Finished)
             UpdateActionMovement();

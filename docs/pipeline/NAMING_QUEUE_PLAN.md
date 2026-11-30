@@ -194,6 +194,7 @@ passes) and the T1 targets the header ports surfaced.
 | 2026-11-30 | HP20 | header lane / 3 | 2 | Stamina + STC dtor pairs on CDrawBase retail branch; 0x0056FAD7 LowerBound EQ; DRAWERS.tsv 11-drawer table; 0x00444050 DeleteData copy NEQ (HP21) |
 | 2026-11-30 | NF514 | 8 / 9 / 12 | 5 (+1 narrowing) | CCreatureActionBase slots SetHitDirection / SetHitPosition / GetActionStartRunningTimeSeconds / UpdateActionRunningTime (+ binder 0x008579D0); 0x004437C0 DeleteData<CDrawStatUpdates> (R514-1); AddToRenderList identity table |
 | 2026-11-30 | HP21 | header lane / 3 | 3 | GetAirResistance opt-in (0x006AFDE0 closes); CDrawHealth pair + 0x00444050 copy EQ; CDrawPerceivers pair on a new header (+2 identical rows) |
+| 2026-11-30 | NF515 | 8 / 9 / 12 | 11 (net, after the R495-2 split) | drawer DeleteData/Reset rows (0x004437C0, 0x00442190 close); CCreatureActionBase rest (+0x006627F0); F514-1 letters + 0x0056FAD7; 0x008C74F0 held |
 
 ## 7. Outside the plan: the 28 Codex pass 31 rows still reserved
 They are listed in `pending/2026-11-28_codex_pass31/RESERVED.tsv`, each with its gate:

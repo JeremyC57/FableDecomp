@@ -1,0 +1,16 @@
+00443520	1	.text 00444110 in 004440c0
+# target 00443520: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+00443b00	1	.text 00444c70 in 00444c20
+# target 00443b00: 0 rel32 sites (E8 call / E9 jmp) in 0 functions
+004440c0	0	
+# target 004440c0: 2 rel32 sites (E8 call / E9 jmp) in 2 functions
+not_a_vftable_slot	1	0043b570
+slot_of_other:CPlayerGui	1	00444f20
+00444c20	0	
+# target 00444c20: 2 rel32 sites (E8 call / E9 jmp) in 2 functions
+not_a_vftable_slot	1	0043b570
+slot_of_other:CPlayerGui	1	00444f20
+00444590	0	
+# target 00444590: 2 rel32 sites (E8 call / E9 jmp) in 2 functions
+not_a_vftable_slot	1	0043b570
+slot_of_other:CPlayerGui	1	00444f20

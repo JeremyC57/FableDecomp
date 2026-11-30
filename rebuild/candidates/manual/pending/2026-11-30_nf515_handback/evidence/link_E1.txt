@@ -1,0 +1,34 @@
+## HEAD set (5 objects): 00444590/work 00443520/work 004440c0/work 00443b00/work 00444c20/work
+duplicates 1
+  DUP 00443b00.obj : warning LNK4006: @OnDie@4 already defined in 00443520.obj; second definition ignored
+UNRESOLVED 1 ?Cleanup_00441870@T@@QAEXXZ
+UNRESOLVED 1 ?Cleanup_00442190@T@@QAEXXZ
+UNRESOLVED 1 ?Destroy_00443520@@YIXPAX@Z
+UNRESOLVED 1 ?Destroy_004437c0@@YIXPAX@Z
+UNRESOLVED 1 ?Destroy_00443b00@@YIXPAX@Z
+DEFINED ?Reset@CCountedPointer_00443520@@QAEXPAX@Z in 004440c0.obj
+DEFINED ?Reset@CCountedPointer_004437c0@@QAEXPAX@Z in 00444590.obj
+DEFINED ?Reset@CCountedPointer_00443b00@@QAEXPAX@Z in 00444c20.obj
+DEFINED @OnDie@4 in 00443520.obj
+## new set (5 objects): 00444590/work 00443520/work 004440c0/work 00443b00/work 00444c20/work
+duplicates 0
+UNRESOLVED 1 ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z
+DEFINED ??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ in 00443b00.obj
+DEFINED ??1CDrawStamina@NPlayerGui@@QAE@XZ in 00443520.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z in 00443b00.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z in 00443520.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z in 00444c20.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z in 004440c0.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z in 00444590.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00443520@@QAEXPAX@Z
+RESOLVED_TO_GONE ?Reset@CCountedPointer_004437c0@@QAEXPAX@Z
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00443b00@@QAEXPAX@Z
+RESOLVED_TO_GONE @OnDie@4
+NEW_UNRESOLVED ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z (not at HEAD)
+GONE_UNRESOLVED ?Cleanup_00441870@T@@QAEXXZ 
+GONE_UNRESOLVED ?Cleanup_00442190@T@@QAEXXZ 
+GONE_UNRESOLVED ?Destroy_00443520@@YIXPAX@Z 
+GONE_UNRESOLVED ?Destroy_004437c0@@YIXPAX@Z 
+GONE_UNRESOLVED ?Destroy_00443b00@@YIXPAX@Z 
+LK_DONE

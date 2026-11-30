@@ -1,0 +1,4 @@
+address	action	with	why
+004437c0	close	E1 (0x00444590)	its last stand-in binder ?Destroy_004437c0 is respelled to the PDB DeleteData; dry run agree_pdb
+00442190	close	E1 (0x00443B00) + DESCRIPTIVE.tsv delete	the rival ?Cleanup_00442190 binding is gone and the one-source line is deleted; dry run agree_pdb
+0x0056FAD7 (line 27)	close	E3 (0x0056FAD7)	the held letter respell is re-landed on HP20's fixed row; dry run agree_pdb

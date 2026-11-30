@@ -1,0 +1,10 @@
+E3 definer link (RHP8-6), stated before the run (R504-8). One object per TU.
+HEAD set: the HEAD objects of the four unit rows (work/wd_E3h) + the HEAD census objects (work/tc_cen2) of the landed owners of the PDB
+spellings the respelled vftable slots now bind: 0x006923A0 (Leaf ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ) and
+0x00859EF0 (Leaf ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ). No landed row defines the new self ?OpenInventory@CTCInventoryExperience@@UAEXXZ
+or binds it (census 2). New set: the four new objects + the same two.
+Expected: duplicates HEAD 0 -> new 0. The wrong-letter UBE / UAE names (unresolved at HEAD: no object defines them) are gone; the MBE / MAE
+names they become are resolved by 0x006923A0 / 0x00859EF0; ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ stays unresolved (its
+address 0x00856240 has a free stand-in self, rtti_identified): a rename of a HEAD-unresolved name. ?OpenInventory@...QAEXXZ -> UAE, defined once.
+Plant: a copy of 0x0056FAD7's new object, strong external definitions (strongdefs505) 1, the self ?OpenInventory@CTCInventoryExperience@@UAEXXZ
+-> duplicates +1 on that symbol.

@@ -1,0 +1,6 @@
+00444590 CCountedPointer<NPlayerGui::CDrawStatUpdates>::Reset RELOCATION_MATCH
+OK   004437c0 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_004437c0@@YIXPAX@Z]
+OK   00444590 self   agree_pdb        ?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+NAME_GATE PASS

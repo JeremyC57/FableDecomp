@@ -1,0 +1,1 @@
+E3: NF515 item 3: F514-1 letters on 0x00906380 / 0x00908A20 / 0x00908B50 (slot 64 MBE, CCombatActionBase InitialiseActionMovement / OnAnimationLoaded MAE) and 0x0056FAD7 virtual OpenInventory (HOLDS line 27). 0x008C74F0 held (batches/E3_hold). Tests unchanged.

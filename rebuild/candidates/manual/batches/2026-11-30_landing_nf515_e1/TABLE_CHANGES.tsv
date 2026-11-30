@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+replace	?Destroy_004437c0@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	004437c0	00444590	NF515 E1: Reset<CDrawStatUpdates> in the landed NF428 form stores the PDB DeleteData (DELETEDATA_DECL_ONLY; re-derived from the new object: TABLE_DERIVED GONE + add)
+replace	?Destroy_00443520@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	00443520	004440c0	NF515 E1: Reset<CDrawStamina> in the landed NF428 form stores the PDB DeleteData (re-derived from the new object: GONE + add)
+replace	?Destroy_00443b00@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z	00443b00	00444c20	NF515 E1: Reset<CDrawSpiritTargetingCursor> in the landed NF428 form stores the PDB DeleteData (re-derived from the new object: GONE + add)
+delete	?Cleanup_00442190@T@@QAEXXZ	00442190	00443b00	NF515 E1: DeleteData<CDrawSpiritTargetingCursor> now calls the pick-any ??1CDrawSpiritTargetingCursor copy (pk EQ 99 at 0x00442190); that pair is already a table line (witness 0x00443080), so the new object's pair is a sidecar, not a second line (R501-1)

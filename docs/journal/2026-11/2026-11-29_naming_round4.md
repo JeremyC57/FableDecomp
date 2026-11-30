@@ -750,3 +750,14 @@ opt-ins; agree_pdb 31,903 -> 31,906.
 - **Held:** the Health ctor opt-in waits for 0x0043B570. The ClearEffects duplicate (0x00647AB4 / 0x00644644) has a HOLDS line.
 - **Next agents:** HP22 gets 2DText, QuickAccessIcons and F514-5. AbilityButtons, GuildSeal and MiniMap go to HP23. NF516 gets HP21's
   NAME_FIXES (0x00443500, 0x00443820, 0x00444670).
+
+**NF515 landed** (2026-11-30; `batches/2026-11-30_landing_nf515_e{1,2,2b,3,3b}/`, rulings R515-1..3): 13 rows; agree_pdb 31,942 ->
+31,954, then 31,953 after a table repair.
+- **E1:** the StatUpdates, Stamina and SpiritTargetingCursor DeleteData / Reset rows. 0x004437C0 and 0x00442190 close.
+- **E2:** the CCreatureActionBase rest. 0x006627F0 closes, because GetTotalTimeSeconds now calls the PDB GetAnimDuration.
+- **E3:** the F514-1 protected letters, plus 0x0056FAD7's OpenInventory.
+- **The lander held 5 rows at first** (unchanged-self rows with `-` in RESULTS; two T3 lines naming rows in reason text). The rerun
+  landed them, with those two lines pulled and restored.
+- **R495-2:** 0x008C74F0 (held: a NEQ GetTrollBattle copy) binds two vftable slots the table never recorded. Both are added as hand
+  lines from rtti-vtables-full, so 0x006923A0 shows split until NF516 lands 0x008C74F0's letters.
+- **Re-witness:** 13 / 13, 0 missing pairs, control 19 / 19.

@@ -1,0 +1,5 @@
+address	head_fail	new_fail	gone	added	verdict
+00692870	3	0	FAIL X self   agree_unverified ?GetAnimationIndex@CCreatureActionBase@@QAEPAXXZ | FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h" | FAIL LOCAL_CLASS CTarget: a local model; put the class in a header in the overlay (or --local-ok with evidence)		NO_WORSE
+00692960	5	0	FAIL X +19    split_fixable    ?Convert@TimeConverter@@QAEMH@Z   [landed: ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z] | FAIL X self   agree_unverified ?CCreatureActionBase_GetTotalTimeSeconds@@YIMPBVCCreatureActionBase@@@Z | FAIL RELOC_NAME: ?Convert@TimeConverter@@QAEMH@Z -> X labelled 'CThingCreatureBase::GetAnimDuration' | FAIL LOCAL_CLASS TimeConverter: a local model; put the class in a head		NO_WORSE
+00692c80	25	24	FAIL X self   agree_unverified ?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ		NO_WORSE
+00692db0	6	6			NO_WORSE

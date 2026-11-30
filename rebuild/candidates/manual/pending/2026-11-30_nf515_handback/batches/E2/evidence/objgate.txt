@@ -1,0 +1,11 @@
+##### 00692870 NOT_EQ sections=3 renames=?GetAnimationIndex@CCreatureActionBase@@QAEPAXXZ -> ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ
+  ADDED ('COMDAT', '??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ', '.text')
+  DEF delta -[] +['??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ']
+##### 00692960 NOT_EQ sections=3 renames=?CCreatureActionBase_GetTotalTimeSeconds@@YIMPBVCCreatureActionBase@@@Z -> ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ | ?Convert@TimeConverter@@QAEMH@Z -> ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z
+  ADDED ('COMDAT', '?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ', '.text')
+  DEF delta -[] +['?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ']
+##### 00692c80 ALL_EQ sections=8 renames=?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ -> ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ
+
+##### 00692db0 NOT_EQ sections=4 renames=
+  DROPPED ('COMDAT', '?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ', '.text')
+  DEF delta -['?UpdateActionRunningTime@CCreatureActionBase@@QAEXXZ'] +[]

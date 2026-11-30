@@ -1,0 +1,4 @@
+conflicts=0 of 3; includers=0
+00692870	?GetAnimationIndex@CCreatureActionBase@@UBEJXZ	clean
+00692960	?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ	clean
+00692c80	?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ	clean

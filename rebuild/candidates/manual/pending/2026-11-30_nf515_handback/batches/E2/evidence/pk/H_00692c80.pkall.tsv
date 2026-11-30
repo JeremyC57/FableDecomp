@@ -1,0 +1,6 @@
+# leaf ?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ
+# leaf ?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CRetailString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetName@C3DAnimationInfo@@QBE?AUCRetailString@@XZ

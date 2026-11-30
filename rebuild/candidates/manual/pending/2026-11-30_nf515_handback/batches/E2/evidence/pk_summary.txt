@@ -1,0 +1,4 @@
+00692870	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?GetAnimationIndex@CCreatureActionBase@@UBEJXZ
+00692960	H copies=0 neq=0 | N copies=1 neq=0	COPIES 0->1	leaf ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ
+00692c80	H copies=4 neq=0 | N copies=4 neq=0	OK	leaf ?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ
+00692db0	H copies=3 neq=0 | N copies=2 neq=0	COPIES 3->2	leaf ?EditUpdate@CCreatureActionBase@@UAEXM@Z

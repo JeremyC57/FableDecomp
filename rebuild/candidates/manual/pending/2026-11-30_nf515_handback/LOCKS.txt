@@ -1,0 +1,15 @@
+address	owner	state	note
+00444590	NF515	released	batch E1
+00443520	NF515	released	batch E1
+004440c0	NF515	released	batch E1
+00443b00	NF515	released	batch E1
+00444c20	NF515	released	batch E1
+00692870	NF515	released	batch E2
+00692960	NF515	released	batch E2
+00692c80	NF515	released	batch E2
+00692db0	NF515	released	batch E2
+008c74f0	NF515	released	E3 hold (R502-2: leaf-referenced NEQ strong GetTrollBattle copy); route in batches/E3_hold
+00906380	NF515	released	batch E3
+00908a20	NF515	released	batch E3
+00908b50	NF515	released	batch E3
+0056fad7	NF515	released	batch E3

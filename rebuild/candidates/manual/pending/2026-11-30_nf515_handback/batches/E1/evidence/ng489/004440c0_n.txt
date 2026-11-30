@@ -1,0 +1,7 @@
+004440c0 CCountedPointer<NPlayerGui::CDrawStamina>::Reset RELOCATION_MATCH
+OK   00443520 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00443520@@YIXPAX@Z]
+OK   004440c0 self   agree_pdb        ?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z -> 00443520 labelled '_global::DeleteObject_00443520'
+NAME_GATE FAIL (1)

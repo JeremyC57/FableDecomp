@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00692870   MATCH            PASS   GetAnimationIndex
+00692960   RELOCATION_MATCH PASS   GetTotalTimeSeconds
+00692db0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00692db0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00692db0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00692db0   RELOCATION_MATCH PASS   EditUpdate
+
+WINS: 3
+  00692870 MATCH CCreatureActionBase::?GetAnimationIndex@CCreatureActionBase@@UBEJXZ
+  00692960 RELOCATION_MATCH CCreatureActionBase::?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ
+  00692db0 RELOCATION_MATCH CCreatureActionBase::EditUpdate

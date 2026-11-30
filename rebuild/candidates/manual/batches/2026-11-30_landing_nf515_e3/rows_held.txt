@@ -1,0 +1,3 @@
+00906380	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ?OnCreate@CCombatSequence_BanditUnblockableAttack@@QAEXXZ
+00908a20	T3_PORT_QUEUE
+00908b50	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ

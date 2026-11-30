@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	00442190	??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ	one-source:fablewin-pdb	E1 (brief item 1): the rival binder 0x00443B00 now binds the PDB ??1 (pick-any copy, pk EQ 99 at 0x00442190), so the row reads agree_pdb; the line only said "in one PDB set" (owner one-PDB ruling 2026-11-30: no descriptive line for a one-PDB self). Research HOLDS line for 0x00442190 closes with it

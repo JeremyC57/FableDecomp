@@ -1,0 +1,21 @@
+## HEAD set (6 objects): 00906380/work 00908a20/work 00908b50/work 0056fad7/work 006923a0/tc_cen2 00859ef0/tc_cen2
+duplicates 0
+UNRESOLVED 3 ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ
+UNRESOLVED 3 ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ
+UNRESOLVED 1 ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ
+DEFINED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ in 006923a0.obj
+DEFINED ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ in 00859ef0.obj
+DEFINED ?OpenInventory@CTCInventoryExperience@@QAEXXZ in 0056fad7.obj
+## new set (6 objects): 00906380/work 00908a20/work 00908b50/work 0056fad7/work 006923a0/tc_cen2 00859ef0/tc_cen2
+duplicates 0
+UNRESOLVED 3 ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ
+DEFINED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ in 006923a0.obj
+DEFINED ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ in 00859ef0.obj
+DEFINED ?OpenInventory@CTCInventoryExperience@@UAEXXZ in 0056fad7.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?OpenInventory@CTCInventoryExperience@@QAEXXZ
+NEW_UNRESOLVED ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ (not at HEAD)
+GONE_UNRESOLVED ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@UBEMXZ 
+GONE_UNRESOLVED ?InitialiseActionMovement@CCombatActionBase@@UAEXXZ 
+GONE_UNRESOLVED ?OnAnimationLoaded@CCombatActionBase@@UAEXXZ 
+LK_DONE

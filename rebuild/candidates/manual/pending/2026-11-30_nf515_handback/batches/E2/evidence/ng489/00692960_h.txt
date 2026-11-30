@@ -1,0 +1,8 @@
+00692960 CCreatureActionBase::GetTotalTimeSeconds RELOCATION_MATCH
+FAIL 006627f0 +19    split_fixable    ?Convert@TimeConverter@@QAEMH@Z   [landed: ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z]
+FAIL 00692960 self   agree_unverified ?CCreatureActionBase_GetTotalTimeSeconds@@YIMPBVCCreatureActionBase@@@Z
+OK   00a01b50 +8     split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL RELOC_NAME: ?Convert@TimeConverter@@QAEMH@Z -> 006627f0 labelled 'CThingCreatureBase::GetAnimDuration'
+FAIL LOCAL_CLASS TimeConverter: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreatureActionBaseVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

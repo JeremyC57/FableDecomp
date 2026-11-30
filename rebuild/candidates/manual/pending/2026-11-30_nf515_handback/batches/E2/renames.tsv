@@ -1,0 +1,4 @@
+00692870	?GetAnimationIndex@CCreatureActionBase@@QAEPAXXZ	?GetAnimationIndex@CCreatureActionBase@@UBEJXZ	00692870
+00692960	?CCreatureActionBase_GetTotalTimeSeconds@@YIMPBVCCreatureActionBase@@@Z	?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ	00692960
+00692960	?Convert@TimeConverter@@QAEMH@Z	?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z	006627f0
+00692c80	?InitialiseActionMovement@CCreatureActionBase@@QAEXXZ	?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ	00692c80

@@ -1,0 +1,19 @@
+# leaf ?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ
+# leaf ?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetDelete@NativeCountedDef@@QBEP81@BEXXZXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CCreatureAction_RockTrollShakeAndExplode@@QAE@PAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_RockTrollShakeAndExplode@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??B?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$DefPointer@VCTrollBattleDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$DefPointer@VCTrollBattleDef@@@@QBEPAVCTrollBattleDef@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$DefPointer@UCDefLookup@@@@QAE@PAUCDefLookup@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$DefPointer@UCDefLookup@@@@QBEPAUCDefLookup@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@NativeCountedDef@@QAEXXZ
+EQ	EQ	008c7d30	c	pickany	30	30	n	n	??_GCCreatureAction_RockTrollShakeAndExplode@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?Assign@?$DefPointer@VCTrollBattleDef@@@@QAEXABU1@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$DefPointer@VCTrollBattleDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$DefPointer@UCDefLookup@@@@QAE@XZ
+NEQ	NEQ	008c78f0	a,b	strong	157	182	y	y	?GetTrollBattle@CDefLookup@@QBE_NPAU?$DefPointer@VCTrollBattleDef@@@@@Z

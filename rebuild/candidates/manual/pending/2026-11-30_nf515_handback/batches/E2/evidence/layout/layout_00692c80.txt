@@ -1,0 +1,64 @@
+== HEAD CCreatureActionBase
+         0 | class CCreatureActionBase
+         0 |   (CCreatureActionBase vftable pointer)
+         4 |   void * IntelligentPointer
+         8 |   struct CBaseIntelligentPointer PCreature
+         8 |     (CBaseIntelligentPointer vftable pointer)
+        12 |     void * PData
+        16 |   long TotalTime
+        20 |   long ActionTime
+        24 |   long AnimDelayTime
+        28 |   long FramesRunning
+        32 |   long InterruptionGroupID
+        36 |   long InterruptionPriority
+        40 |   long ActionID
+        44 |   struct CBaseIntelligentPointer PItemRemoved
+        44 |     (CBaseIntelligentPointer vftable pointer)
+        48 |     void * PData
+        52 |   long FirstSound
+        56 |   long LastSound
+        60 |   unsigned long PlayingSoundID
+        64 |   float RunningTimeSeconds
+        68 |   float LastRunningTimeSeconds
+        72 |   long StartFrame
+        76 |   long PauseFrame
+        80 |   long PauseTimer
+        84 |   class C3DVector AnimMovementStep
+        84 |     float X
+        88 |     float Y
+        92 |     float Z
+           | [sizeof=96, align=4,
+           |  nvsize=96, nvalign=4]
+
+== NEW
+         0 | class CCreatureActionBase
+         0 |   (CCreatureActionBase vftable pointer)
+         4 |   void * IntelligentPointer
+         8 |   struct CBaseIntelligentPointer PCreature
+         8 |     (CBaseIntelligentPointer vftable pointer)
+        12 |     void * PData
+        16 |   long TotalTime
+        20 |   long ActionTime
+        24 |   long AnimDelayTime
+        28 |   long FramesRunning
+        32 |   long InterruptionGroupID
+        36 |   long InterruptionPriority
+        40 |   long ActionID
+        44 |   struct CBaseIntelligentPointer PItemRemoved
+        44 |     (CBaseIntelligentPointer vftable pointer)
+        48 |     void * PData
+        52 |   long FirstSound
+        56 |   long LastSound
+        60 |   unsigned long PlayingSoundID
+        64 |   float RunningTimeSeconds
+        68 |   float LastRunningTimeSeconds
+        72 |   long StartFrame
+        76 |   long PauseFrame
+        80 |   long PauseTimer
+        84 |   class C3DVector AnimMovementStep
+        84 |     float X
+        88 |     float Y
+        92 |     float Z
+           | [sizeof=96, align=4,
+           |  nvsize=96, nvalign=4]
+

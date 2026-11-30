@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00692c80   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00692c80   WARN SHARED_HEADER_AVAILABLE C3DAnimationInfo (engine/C3DAnimationInfo.h)
+00692c80   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00692c80   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00692c80   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00692c80   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00692c80   WARN RELOC_NAME: ?GetWorld@CThingCreatureBase@@QBEPAVCWorld@@XZ -> 004c7ab0 labelled 'CThing::PeekWorld'
+00692c80   WARN RELOC_NAME: ??0CRetailString@@QAE@PBDJ@Z -> 0099ebf0 labelled 'CCharString::CCharString'
+00692c80   WARN RELOC_NAME: ??0CRetailString@@QAE@ABU0@@Z -> 0099ec30 labelled 'CCharString::CCharString'
+00692c80   RELOCATION_MATCH PASS   InitialiseActionMovement
+00692db0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00692db0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00692db0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00692db0   RELOCATION_MATCH PASS   EditUpdate
+
+WINS: 2
+  00692c80 RELOCATION_MATCH CCreatureActionBase::?InitialiseActionMovement@CCreatureActionBase@@MAEXXZ
+  00692db0 RELOCATION_MATCH CCreatureActionBase::EditUpdate

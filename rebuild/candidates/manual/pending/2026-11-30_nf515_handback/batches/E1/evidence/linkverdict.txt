@@ -1,0 +1,1 @@
+E1: duplicates 1 -> 0; new unresolved 1 (all renames of HEAD-unresolved old names: yes); new names defined 7; PASS

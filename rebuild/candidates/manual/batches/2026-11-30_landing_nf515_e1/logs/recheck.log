@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00443520   RELOCATION_MATCH PASS   DeleteObject_00443520
+00443b00   RELOCATION_MATCH PASS   DeleteObject_00443b00
+004440c0   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z -> 00443520 labelled '_global::DeleteObject_00443520'
+004440c0   RELOCATION_MATCH PASS   Reset
+00444590   RELOCATION_MATCH PASS   Reset
+00444c20   WARN RELOC_NAME: ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z -> 00443b00 labelled '_global::DeleteObject_00443b00'
+00444c20   RELOCATION_MATCH PASS   Reset
+
+WINS: 5
+  00443520 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z
+  00443b00 RELOCATION_MATCH _global::?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z
+  004440c0 RELOCATION_MATCH CCountedPointer<NPlayerGui::CDrawStamina>::?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z
+  00444590 RELOCATION_MATCH CCountedPointer<NPlayerGui::CDrawStatUpdates>::?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z
+  00444c20 RELOCATION_MATCH CCountedPointer<NPlayerGui::CDrawSpiritTargetingCursor>::?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z

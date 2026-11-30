@@ -1,0 +1,117 @@
+## HEAD set (13 objects): 00444590/work 00443520/work 004440c0/work 00443b00/work 00444c20/work 0043b570/tc_cen1 00441870/tc_cen1 00442980/tc_cen1 00442190/tc_cen1 00443080/tc_cen1 00441b90/tc_cen1 00442cc0/tc_cen1 004437c0/tc_cen1
+duplicates 1
+  DUP 00443b00.obj : warning LNK4006: @OnDie@4 already defined in 00443520.obj; second definition ignored
+UNRESOLVED 1 ??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ?Cleanup_00441870@T@@QAEXXZ
+UNRESOLVED 1 ?Cleanup_00442190@T@@QAEXXZ
+UNRESOLVED 1 ?Destroy_00443520@@YIXPAX@Z
+UNRESOLVED 1 ?Destroy_004437c0@@YIXPAX@Z
+UNRESOLVED 1 ?Destroy_00443b00@@YIXPAX@Z
+DEFINED ??0?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAE@ABV0@@Z in 00442190.obj
+DEFINED ??0?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAE@PAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z in 00442190.obj
+DEFINED ??0?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@ABV0@@Z in 00441b90.obj
+DEFINED ??0?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@PAVCDrawStatUpdates@NPlayerGui@@@Z in 00441b90.obj
+DEFINED ??0?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDrawStamina@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDrawStatUpdates@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??4?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEAAV0@ABV0@@Z in 00442190.obj
+DEFINED ??4?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEAAV0@ABV0@@Z in 00441b90.obj
+DEFINED ??C?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEPAVCDrawSpiritTargetingCursor@NPlayerGui@@XZ in 00442190.obj
+DEFINED ??C?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEPAVCDrawStatUpdates@NPlayerGui@@XZ in 00441b90.obj
+DEFINED ??D?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEAAVCDrawSpiritTargetingCursor@NPlayerGui@@XZ in 00442190.obj
+DEFINED ??D?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEAAVCDrawStatUpdates@NPlayerGui@@XZ in 00441b90.obj
+DEFINED ??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ??_GCDrawStamina@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?Get@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEPAVCDrawSpiritTargetingCursor@NPlayerGui@@XZ in 00442190.obj
+DEFINED ?Get@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEPAVCDrawStatUpdates@NPlayerGui@@XZ in 00441b90.obj
+DEFINED ?GetReferenceCount@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEKXZ in 00442190.obj
+DEFINED ?GetReferenceCount@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEKXZ in 00441b90.obj
+DEFINED ?IsNull@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBE_NXZ in 00442190.obj
+DEFINED ?IsNull@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBE_NXZ in 00441b90.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?Reset@CCountedPointer_00443520@@QAEXPAX@Z in 004440c0.obj
+DEFINED ?Reset@CCountedPointer_004437c0@@QAEXPAX@Z in 00444590.obj
+DEFINED ?Reset@CCountedPointer_00443b00@@QAEXPAX@Z in 00444c20.obj
+DEFINED ?ShareData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@PAVCCPPointerInfo@@@Z in 00442190.obj
+DEFINED ?ShareData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@PAVCCPPointerInfo@@@Z in 00441b90.obj
+DEFINED ?get@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEPAVCDrawSpiritTargetingCursor@NPlayerGui@@XZ in 00442190.obj
+DEFINED ?get@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEPAVCDrawStatUpdates@NPlayerGui@@XZ in 00441b90.obj
+DEFINED ?reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z in 00442190.obj
+DEFINED ?reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z in 00441b90.obj
+DEFINED @OnDie@4 in 00443520.obj
+## new set (13 objects): 00444590/work 00443520/work 004440c0/work 00443b00/work 00444c20/work 0043b570/tc_cen1 00441870/tc_cen1 00442980/tc_cen1 00442190/tc_cen1 00443080/tc_cen1 00441b90/tc_cen1 00442cc0/tc_cen1 004437c0/tc_cen1
+duplicates 0
+UNRESOLVED 1 ??0CDrawSpiritTargetingCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawStamina@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+UNRESOLVED 1 ??0CDrawStatUpdates@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+DEFINED ??0?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAE@ABV0@@Z in 00442190.obj
+DEFINED ??0?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAE@PAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z in 00442190.obj
+DEFINED ??0?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@ABV0@@Z in 00441b90.obj
+DEFINED ??0?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@PAVCDrawStatUpdates@NPlayerGui@@@Z in 00441b90.obj
+DEFINED ??0?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1CDrawSpiritTargetingCursor@NPlayerGui@@QAE@XZ in 00443b00.obj
+DEFINED ??1CDrawStamina@NPlayerGui@@QAE@XZ in 00443520.obj
+DEFINED ??1CDrawStatUpdates@NPlayerGui@@QAE@XZ in 0043b570.obj
+DEFINED ??4?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEAAV0@ABV0@@Z in 00442190.obj
+DEFINED ??4?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEAAV0@ABV0@@Z in 00441b90.obj
+DEFINED ??C?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEPAVCDrawSpiritTargetingCursor@NPlayerGui@@XZ in 00442190.obj
+DEFINED ??C?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEPAVCDrawStatUpdates@NPlayerGui@@XZ in 00441b90.obj
+DEFINED ??D?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEAAVCDrawSpiritTargetingCursor@NPlayerGui@@XZ in 00442190.obj
+DEFINED ??D?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEAAVCDrawStatUpdates@NPlayerGui@@XZ in 00441b90.obj
+DEFINED ??_GCDrawSpiritTargetingCursor@NPlayerGui@@QAEPAXI@Z in 00443b00.obj
+DEFINED ??_GCDrawStamina@NPlayerGui@@QAEPAXI@Z in 00443520.obj
+DEFINED ??_GCDrawStatUpdates@NPlayerGui@@QAEPAXI@Z in 0043b570.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z in 00443b00.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z in 00443520.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z in 0043b570.obj
+DEFINED ?Get@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEPAVCDrawSpiritTargetingCursor@NPlayerGui@@XZ in 00442190.obj
+DEFINED ?Get@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEPAVCDrawStatUpdates@NPlayerGui@@XZ in 00441b90.obj
+DEFINED ?GetReferenceCount@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEKXZ in 00442190.obj
+DEFINED ?GetReferenceCount@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEKXZ in 00441b90.obj
+DEFINED ?IsNull@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBE_NXZ in 00442190.obj
+DEFINED ?IsNull@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBE_NXZ in 00441b90.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXXZ in 00444c20.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXXZ in 004440c0.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXXZ in 00444590.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z in 00444c20.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z in 004440c0.obj
+DEFINED ?Reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z in 00444590.obj
+DEFINED ?ShareData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@PAVCCPPointerInfo@@@Z in 00442190.obj
+DEFINED ?ShareData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@PAVCCPPointerInfo@@@Z in 00441b90.obj
+DEFINED ?get@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QBEPAVCDrawSpiritTargetingCursor@NPlayerGui@@XZ in 00442190.obj
+DEFINED ?get@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QBEPAVCDrawStatUpdates@NPlayerGui@@XZ in 00441b90.obj
+DEFINED ?reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z in 00442190.obj
+DEFINED ?reset@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@QAEXPAVCDrawStatUpdates@NPlayerGui@@@Z in 00441b90.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00443520@@QAEXPAX@Z
+RESOLVED_TO_GONE ?Reset@CCountedPointer_004437c0@@QAEXPAX@Z
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00443b00@@QAEXPAX@Z
+RESOLVED_TO_GONE @OnDie@4
+GONE_UNRESOLVED ?Cleanup_00441870@T@@QAEXXZ 
+GONE_UNRESOLVED ?Cleanup_00442190@T@@QAEXXZ 
+GONE_UNRESOLVED ?Destroy_00443520@@YIXPAX@Z 
+GONE_UNRESOLVED ?Destroy_004437c0@@YIXPAX@Z 
+GONE_UNRESOLVED ?Destroy_00443b00@@YIXPAX@Z 
+LK_DONE

@@ -1,0 +1,4 @@
+# leaf ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+# leaf ?EditUpdate@CCreatureActionBase@@UAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ

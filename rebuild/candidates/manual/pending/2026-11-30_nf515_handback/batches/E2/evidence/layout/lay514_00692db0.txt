@@ -1,0 +1,15 @@
+00692db0 CCreatureActionBase: HEAD sizeof 168 vfptr True fields 13 | new sizeof 168 vfptr True fields 13 
+common named fields 13, moved 0: 
+  _pad04                          4 ->    4
+  PCreature                       8 ->    8
+  TotalTime                      16 ->   16
+  ActionTime                     20 ->   20
+  AnimDelayTime                  24 ->   24
+  FramesRunning                  28 ->   28
+  _pad20                         32 ->   32
+  RunningTimeSeconds             64 ->   64
+  LastRunningTimeSeconds         68 ->   68
+  StartFrame                     72 ->   72
+  _pad4c                         76 ->   76
+  Finished                       97 ->   97
+  _pad62                         98 ->   98

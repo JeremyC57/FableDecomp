@@ -1677,7 +1677,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00443350	DeleteRecordWithThreeVectors	_global	__fastcall	bool	1	CMemoryArea *	1	yes	accepted									
 004433f0	resize	std::vector<long, std::allocator<long>>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted									
 00443500	DeleteData	CCountedPointer<NPlayerGui::CDrawHealth>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443500.cpp
-00443520	DeleteObject_00443520	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443520.cpp
+00443520	DeleteData	CCountedPointer<NPlayerGui::CDrawStamina>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443520.cpp
 00443540	Catch@0047e8cc	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00443540_global_Catch_0047e8cc.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_Catch0047e8cc_00443540.cpp
 00443580	DeleteData	CCountedPointer<NPlayerGui::CDrawSpiritsHealth>	unknown	undefined	0		0			discovered	gapscan							
 004435c0	DeleteData	CCountedPointer<NPlayerGui::CDrawScreenFade>	unknown	undefined	0		0			discovered	gapscan							
@@ -1703,7 +1703,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00443a60	DeleteData	CCountedPointer<NPlayerGui::CDrawProjectileTargetingCentre>	unknown	undefined	0		0			discovered	gapscan							
 00443aa0	DeleteData	CCountedPointer<NPlayerGui::CDrawMeleeActionButtonEffects>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443aa0.cpp
 00443ac0	Catch@0047e8cc	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00443AC0_global_Catch_0047e8cc.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_Catch0047e8cc_00443ac0.cpp
-00443b00	DeleteObject_00443b00	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443b00.cpp
+00443b00	DeleteData	CCountedPointer<NPlayerGui::CDrawSpiritTargetingCursor>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CTCMapwho_OnDie_00443b00.cpp
 00443b20	Catch@0047e8cc	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\44\0x00443B20_global_Catch_0047e8cc.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\global_Catch0047e8cc_00443b20.cpp
 00443b60	DeleteData	CCountedPointer<NPlayerGui::CDrawNPCName>	unknown	undefined	0		0			discovered	gapscan							
 00443bb0	ScalarDeletingDtor_00443bb0	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\44\CLandscapeBackgroundPatch_vectordeletingdestructor_00443bb0.cpp
