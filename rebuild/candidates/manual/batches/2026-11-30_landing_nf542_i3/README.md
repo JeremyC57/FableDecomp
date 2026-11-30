@@ -12,7 +12,8 @@ BRIEF_NF_BATCH.md. The batches are `_i3/` (this one) and `../2026-11-30_landing_
   - 0x009C5110 -> `?ClearBuffers@CFileInstaller@@QAEXXZ`.
   - 0x00449CB0 -> `?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z`, not NF539's SwapInPlayerToMainPlayer
     (`../../pending/2026-11-30_nf539_handback/CORRECTION.md`). SwapToHero calls Upgrade at this point in Ego_r and FableWin, and the body
-    calls Kill and GetPControlledCreature twice, as Ego_r's Upgrade does. The Swap side of the tie (0x00449B40) goes to NF543.
+    calls Kill and GetPControlledCreature twice, as Ego_r's Upgrade does. (0x00449B40 turned out to be RemovePlayerCharacter, NF543-1,
+    so SwapInPlayerToMainPlayer has no retail candidate.)
   - 0x006C59A0 -> `?Decriminalise@CTCHeroOpinionDeedLog@@QAEXJ@Z`. It keeps HEAD's leaf-referenced NEQ `?find@CDeedMap` copy
     (0x006C77E0). The coordinator's objdump compare of the lander's objects reads them identical HEAD against new apart from the self's
     name (HP31-1).

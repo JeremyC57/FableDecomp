@@ -1594,8 +1594,8 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **NF542-2: a call target read in the PDB builds (Ego_r.exe, FableWin.exe) is the listed call-target kind**, per unit, when the
     retail caller is itself proven (agree_pdb) and the call sits at the same point in a matching callee sequence. 0x00449CB0 is
     `?UpgradePlayerToMainPlayer@CPlayerManager@@QAEXJ@Z` (CTCCoopSpirit::SwapToHero's call; the body calls Kill and
-    GetPControlledCreature twice, as Ego_r's Upgrade does), not NF539's SwapInPlayerToMainPlayer. By elimination 0x00449B40 is then the
-    SwapInPlayerToMainPlayer candidate (NF543).
+    GetPControlledCreature twice, as Ego_r's Upgrade does), not NF539's SwapInPlayerToMainPlayer. (Withdrawn by NF543-1: 0x00449B40 is
+    RemovePlayerCharacter, so SwapInPlayerToMainPlayer has no retail candidate; the elimination test never licensed naming a leftover address.)
   - **NF542-3: accepted under NF540-3**, on three checks: each owner object differs from HEAD only by the ctor going from strong to pick-any
     and the anonymous placement-new helper; no gained `??_G` / `??1` / `??_7` reads NEQ at a table address (else NF536-1: pull); and no
     owner's `// Leaf:` is the same ctor spelling as its partner's new self (one name, one address).
@@ -1613,3 +1613,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     answer is pulled and restored (R505-1).
   - **The below-`CF` half is not exhausted:** NF541's header-tested screen ported 21 of 23, so the owner's test (no candidates, or a batch
     under 15) is not met. The 40-row screen line in NF541 / NF542's briefs is withdrawn; the stop rule is the owner's.
+- **NF543 (2026-11-30; coordinator via the advisor):**
+  - **NF543-1: confirmed.** 0x00449B40 is `?RemovePlayerCharacter@CPlayerManager@@QAEXJ@Z`: the table binds it from the agree_pdb caller
+    0x0087C580, whose Ego_r / FableWin twins call RemovePlayerCharacter at the same point, and the body (GetPlayer, then UninitCharacter)
+    matches Ego_r's. The SwapInPlayerToMainPlayer candidate is withdrawn: an unbound PDB name need not have a retail body (F543-3), and
+    NF539-1's elimination test never names a leftover address. 0x00449CB0's Upgrade stands (Ego_r's Upgrade, like Swap, calls
+    SwitchPlayerCharactersWith; only Upgrade calls Kill and GetPControlledCreature). R3 holds for F543-2 (header declarations).
+  - **NF543-2: lands (NF535-5).** 0x00A762F0's row-local +0x10 / +0x14 become float, as `engine/CNavQuadTree.h` declares MapWidth /
+    MapHeight; same size and offset.
+  - **NF543-3: accepted.** HEAD's owner 0x007AAC50 already emits FinishMove pick-any, EQ at 0x007AA840 (coordinator's pk `--addrs` on HEAD's
+    object), so the row's pick-any form adds no strong copy. The name_gate swap (self FAIL for a TU-local helper class's LOCAL_CLASS FAIL)
+    is like for like.
+  - **NF537-1 progress:** NF543's same-path, two-content compile shows the `?A0x` hash does not follow the content. Two compiles remain:
+    the same file in two directories, and two basenames in one directory.
