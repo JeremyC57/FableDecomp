@@ -904,3 +904,9 @@ R523-1..4): 7 rows plus five header changes; agree_pdb 31,997 -> 32,003.
 - The coordinator ran the includer proof on NF523's headers: 8 includers, all object-equal.
 - **Agents:** HP29 handed back 19 rows, to land next; one of them, 0x00BE8920, lands by hand. HP30 replaces HP29, so the agents running
   are HP30 and NF524.
+
+**HP29 landed** (2026-11-30; `batches/2026-11-30_landing_hp29_{ip,defsize,fade,tempbuf}/`, rulings RHP29-1..3, R524-1..3): 19 rows
+plus four header opt-ins; agree_pdb 32,007 -> 32,025.
+- 0x00BE8920 was landed by hand: DIFFER on both sides, with the object diff limited to the dtor symbol.
+- T3 nf324 (two lines) and nf377 close.
+- **Agents:** NF524 handed back I1 (14 rows, to land next). NF525 replaces it, so the agents running are HP30 and NF525.

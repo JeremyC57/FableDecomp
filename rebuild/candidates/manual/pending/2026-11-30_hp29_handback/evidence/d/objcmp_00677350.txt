@@ -1,0 +1,4 @@
+graded False ?CThingBaseDef_GetSizeofClass@@YIHXZ -> ?GetSizeofClass@CThingBaseDef@@UAEKXZ
+leaf_raw_equal True leaf_masked_equal True 6 6
+DEF ?CThingBaseDef_GetSizeofClass@@YIHXZ strong/code -> -
+DEF ?GetSizeofClass@CThingBaseDef@@UAEKXZ - -> strong/code

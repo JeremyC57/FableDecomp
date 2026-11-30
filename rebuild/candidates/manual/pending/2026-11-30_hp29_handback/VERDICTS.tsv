@@ -1,0 +1,20 @@
+address	unit_dir	verdict	old	new	note
+006548a5	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z	item 1a; no header edit
+0065d7ba	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z	item 1a
+0065d863	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z	item 1a
+0065e117	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z	item 1a
+00668c50	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_scalar_deleting_destructor@@YIPAXPAUCIntelligentPointer@@HI@Z	??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z	item 1a; was a row-local model
+007189e0	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_scalar_deleting_destructor@@YIPAXPAUCIntelligentPointer@@HI@Z	??_G?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z	item 1a; was a row-local model
+008fea41	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z	item 1a
+008fea5d	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCVillageTaskTorch@@@@UAEPAXI@Z	item 1a
+008fea79	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z	item 1a
+008fea95	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@UAEPAXI@Z	item 1a
+008feab1	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z	item 1a
+008feacd	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z	item 1a
+008feae9	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@UAEPAXI@Z	item 1a
+008feb21	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$CIntelligentPointer@$$CBVCMessageEvent@@@@UAEPAXI@Z	item 1a
+00945d60	UNITS/hp29_ip_unit	GATED	?CIntelligentPointer_scalar_deleting_destructor@@YIPAXPAUCIntelligentPointer@@HI@Z	??_G?$CIntelligentPointer@$$CBVCThingBuilding@@@@UAEPAXI@Z	item 1a; was a row-local model
+0045853a	UNITS/hp29_defsize_unit	GATED	?CObjectFamilyDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CObjectFamilyDef@@UAEKXZ	item 1b; header engine/CObjectFamilyDef.h _HP29_DECLS
+00677350	UNITS/hp29_defsize_unit	GATED	?CThingBaseDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CThingBaseDef@@UAEKXZ	item 1b; header engine/CThingBaseDef.h _HP29_DECLS
+0082a460	UNITS/hp29_fade_unit	GATED	??0CMiniMapDisplay@@QAE@XZ	??0CMiniMapDisplay@@QAE@XZ	item 2; header engine/CFadeInFadeOutBase.h _HP29_INLINE_CTOR; the duplicate stays (RULINGS HR1)
+00be8920	UNITS/hp29_tempbuf_unit	GATED	?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z	(unchanged)	item 3; header candidates/landscape_background_patch_compressed.h _HP29_VIRTUAL_DTOR; table delete of the QAE line

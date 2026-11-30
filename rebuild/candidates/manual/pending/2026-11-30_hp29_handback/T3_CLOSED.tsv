@@ -1,0 +1,4 @@
+tag	address	line_at_read	answered_by
+nf324	0x0045853A	2370	UNITS/hp29_defsize_unit (the header opt-in it asked for + the port)
+nf324	0x00677350	2480	UNITS/hp29_defsize_unit (the header opt-in it asked for + the port)
+nf377	0x00A98910	3240	UNITS/hp29_tempbuf_unit (0x00BE8920, the last QAE binder, now binds UAE; the QAE table line deleted)

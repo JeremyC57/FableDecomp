@@ -1,0 +1,5 @@
+## set 0: 3 objects, duplicates 1 
+  DUP ??0CFadeInFadeOutBase@@QAE@XZ 0082a460.obj 00436560.obj;
+## set 1: 3 objects, duplicates 1 
+  DUP ??0CFadeInFadeOutBase@@QAE@XZ 0082a460.obj 00436560.obj;
+## added by set 1: 0

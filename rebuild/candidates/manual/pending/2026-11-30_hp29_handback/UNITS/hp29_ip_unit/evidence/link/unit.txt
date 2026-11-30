@@ -1,0 +1,16 @@
+## set 0: 30 objects, duplicates 13 
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 0065d7ba.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 0065d863.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 0065e117.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 008fea41.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 008fea5d.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 008fea79.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 008fea95.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 008feab1.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 008feacd.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 008feae9.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 008feb21.obj 006548a5.obj;
+  DUP ?CIntelligentPointer_scalar_deleting_destructor@@YIPAXPAUCIntelligentPointer@@HI@Z 007189e0.obj 00668c50.obj;
+  DUP ?CIntelligentPointer_scalar_deleting_destructor@@YIPAXPAUCIntelligentPointer@@HI@Z 00945d60.obj 00668c50.obj;
+## set 1: 30 objects, duplicates 0 
+## added by set 1: 0

@@ -1,3 +1,6 @@
+// HP29 (2026-11-30, R522-6 / nf377): FABLE_RETAIL_CTEMPORARYBUFFER_HP29_VIRTUAL_DTOR declares the PDB's virtual destructor, so the local
+//   `output` buffer's destructor call binds ??1CTemporaryBuffer@@UAE@XZ (Ego_r.pdb / FableWin.pdb, retail 0x00A98910) instead of QAE.
+#define FABLE_RETAIL_CTEMPORARYBUFFER_HP29_VIRTUAL_DTOR
 #include "candidates/landscape_background_patch_compressed.h"
 
 bool CLandscapeBackgroundPatch::LoadCompressed(

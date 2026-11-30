@@ -1,0 +1,5 @@
+address	debt	note
+00436560 0082a460	??0CFadeInFadeOutBase@@QAE@XZ link duplicate (R522-5), HEAD 1 = new 1	HR1
+0082a460	strict r449d WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable / CRegionMinimap / CMiniMapDisplay remain (5 -> 3)	the rest of the row-local model; not in scope
+00be8920	the ctor call still spells ??0CTemporaryBuffer@@QAE@KPAX0@Z (PDB: ??0CTemporaryBuffer@@QAE@KPAVCHandleBasedMemoryPool@@PAVCScratchBuffer@@@Z); DIFFER row	a separate respell (parameter types), not item 3
+008feb05 00655164 0065e17c	still define the CIntelligentPointer stand-in spellings (other SLOT_PDB_CLASSES buckets)	naming lane; same 0x004A9710 form likely applies

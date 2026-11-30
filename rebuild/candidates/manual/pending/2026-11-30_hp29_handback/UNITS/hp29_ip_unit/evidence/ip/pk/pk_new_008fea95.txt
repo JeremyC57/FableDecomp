@@ -1,0 +1,3 @@
+# leaf ??_G?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@UAEPAXI@Z  source_a=yes  
+EQ        EQ                 008fe9b9 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      46 leaf=n reach=n ?EmitIntelligentPointerDeletingDestructor@?A0x800a1b19@@YAXXZ

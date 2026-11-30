@@ -1,0 +1,8 @@
+# leaf ??0CMiniMapDisplay@@QAE@XZ  source_a=yes  
+EQ        EQ                 004048e0 b        pickany      3 leaf=n reach=n ??0CRGBColour@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ??0CRGBColour@@QAE@EEEE@Z
+EQ        EQ                 00436560 b        pickany     43 leaf=n reach=n ??0CFadeInFadeOutBase@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??0CMarkerList@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CRetailVector@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CRetailVector@VCMinimapData@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCMiniMapDisplay@@UAEPAXI@Z

@@ -1,0 +1,10 @@
+graded False ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??0?$CIntelligentPointer@VCVillageTaskHorn@@@@QAE@XZ - -> pickany/code
+DEF ??_7?$CIntelligentPointer@VCVillageTaskHorn@@@@6B@ - -> pickany/data
+DEF ??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z - -> pickany/code
+DEF ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z strong/code -> -
+DEF ?EmitIntelligentPointerDeletingDestructor@?A0xc07d76b2@@YAXXZ - -> strong/code
+UND ??0CBaseIntelligentPointer@@QAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z - new

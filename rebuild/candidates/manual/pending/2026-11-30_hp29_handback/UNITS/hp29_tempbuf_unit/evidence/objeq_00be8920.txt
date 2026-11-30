@@ -1,0 +1,4 @@
+SYMS_DIFF 2
+< ??1CTemporaryBuffer@@QAE@XZ
+> ??1CTemporaryBuffer@@UAE@XZ
+SECTIONS_DIFF 2

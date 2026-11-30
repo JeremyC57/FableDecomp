@@ -1,0 +1,48 @@
+addr       parity           behav  name
+006548a5   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z (catalog CIntelligentPointer<NParticleEngine::CParticleEmitter>::`scalar_deleting_destructor'; names another function)
+006548a5   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0065d7ba   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z (catalog CIntelligentPointer<CThingObject>::`scalar_deleting_destructor'; names another function)
+0065d7ba   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0065d863   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z (catalog CIntelligentPointer<CThingMarker>::`scalar_deleting_destructor'; names another function)
+0065d863   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0065e117   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z (catalog CIntelligentPointer<CThingTrackNode const>::`scalar_deleting_destructor'; names another function)
+0065e117   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00668c50   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z (catalog CIntelligentPointer<CThingCreatureBase const>::`scalar_deleting_destructor'; names another function)
+00668c50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007189e0   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z (catalog CIntelligentPointer<NTCScriptedControl::CScriptConversation>::`scalar_deleting_destructor'; names another function)
+007189e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fea41   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z (catalog CIntelligentPointer<CThingDeadCreature>::`scalar_deleting_destructor'; names another function)
+008fea41   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fea5d   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCVillageTaskTorch@@@@UAEPAXI@Z (catalog CIntelligentPointer<CVillageTaskTorch>::`scalar_deleting_destructor'; names another function)
+008fea5d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fea79   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z (catalog CIntelligentPointer<CVillageTaskPatrol>::`scalar_deleting_destructor'; names another function)
+008fea79   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fea95   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@UAEPAXI@Z (catalog CIntelligentPointer<CVillageTaskSecuritySweep>::`scalar_deleting_destructor'; names another function)
+008fea95   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008feab1   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z (catalog CIntelligentPointer<CVillageTaskPickCrops>::`scalar_deleting_destructor'; names another function)
+008feab1   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008feacd   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z (catalog CIntelligentPointer<CVillageTaskHorn>::`scalar_deleting_destructor'; names another function)
+008feacd   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008feae9   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@UAEPAXI@Z (catalog CIntelligentPointer<CVillageTaskCarryCrate>::`scalar_deleting_destructor'; names another function)
+008feae9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008feb21   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@$$CBVCMessageEvent@@@@UAEPAXI@Z (catalog CIntelligentPointer<CMessageEvent const>::`scalar_deleting_destructor'; names another function)
+008feb21   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00945d60   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@$$CBVCThingBuilding@@@@UAEPAXI@Z (catalog CIntelligentPointer<CThingBuilding const>::`scalar_deleting_destructor'; names another function)
+00945d60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 15
+  006548a5 RELOCATION_MATCH CIntelligentPointer<NParticleEngine::CParticleEmitter>::??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
+  0065d7ba RELOCATION_MATCH CIntelligentPointer<CThingObject>::??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+  0065d863 RELOCATION_MATCH CIntelligentPointer<CThingMarker>::??_G?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z
+  0065e117 RELOCATION_MATCH CIntelligentPointer<CThingTrackNode const>::??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z
+  00668c50 RELOCATION_MATCH CIntelligentPointer<CThingCreatureBase const>::??_G?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@UAEPAXI@Z
+  007189e0 RELOCATION_MATCH CIntelligentPointer<NTCScriptedControl::CScriptConversation>::??_G?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z
+  008fea41 RELOCATION_MATCH CIntelligentPointer<CThingDeadCreature>::??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z
+  008fea5d RELOCATION_MATCH CIntelligentPointer<CVillageTaskTorch>::??_G?$CIntelligentPointer@VCVillageTaskTorch@@@@UAEPAXI@Z
+  008fea79 RELOCATION_MATCH CIntelligentPointer<CVillageTaskPatrol>::??_G?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z
+  008fea95 RELOCATION_MATCH CIntelligentPointer<CVillageTaskSecuritySweep>::??_G?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@UAEPAXI@Z
+  008feab1 RELOCATION_MATCH CIntelligentPointer<CVillageTaskPickCrops>::??_G?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAEPAXI@Z
+  008feacd RELOCATION_MATCH CIntelligentPointer<CVillageTaskHorn>::??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z
+  008feae9 RELOCATION_MATCH CIntelligentPointer<CVillageTaskCarryCrate>::??_G?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@UAEPAXI@Z
+  008feb21 RELOCATION_MATCH CIntelligentPointer<CMessageEvent const>::??_G?$CIntelligentPointer@$$CBVCMessageEvent@@@@UAEPAXI@Z
+  00945d60 RELOCATION_MATCH CIntelligentPointer<CThingBuilding const>::??_G?$CIntelligentPointer@$$CBVCThingBuilding@@@@UAEPAXI@Z

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??1CTemporaryBuffer@@QAE@XZ	00a98910	00be8920	R522-6 / nf377: the witness 0x00BE8920 (DIFFER row; line carried over, not re-derived) now binds ??1CTemporaryBuffer@@UAE@XZ (UND QAE absent in its new object, objcmp); census: no other landed object emits the QAE spelling (0x00A98910 / 0x00BDE860 / 0x00A9AD80 / 0x00A98E60 declare the virtual dtor); the UAE pair (00a98910) is in the table under witness 0x00A99510, so no add

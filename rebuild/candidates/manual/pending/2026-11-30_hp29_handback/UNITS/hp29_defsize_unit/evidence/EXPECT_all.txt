@@ -1,0 +1,6 @@
+HP29 combined tracker expectation (stated before the run; base29 = HEAD fe6059dcc9 v spec_all.json = all four units, 17 HAND adds):
+- the 15 CIntelligentPointer targets standin -> agree_pdb (as the ip-only run);
+- 0x0045853A / 0x00677350: their status now (rtti_identified or standin) -> agree_pdb (PDB self, slot-20 table line folds to it);
+- 0x0082A460: unchanged (same self, same pairs); 0x00BE8920: unchanged status; 0x00A98910 may change only by losing the QAE spelling
+  (a narrowing / CHANGED, not a new split);
+- 0 NEW_SPLIT; agree_pdb 32,003 -> 32,020.

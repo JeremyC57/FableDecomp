@@ -1,0 +1,4 @@
+graded False ?CObjectFamilyDef_GetSizeofClass@@YIHXZ -> ?GetSizeofClass@CObjectFamilyDef@@UAEKXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?CObjectFamilyDef_GetSizeofClass@@YIHXZ strong/code -> -
+DEF ?GetSizeofClass@CObjectFamilyDef@@UAEKXZ - -> strong/code

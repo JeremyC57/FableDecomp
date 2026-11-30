@@ -1,0 +1,5 @@
+## set 0: 30 objects, duplicates 0 
+## set 1: 31 objects, duplicates 1 
+  DUP ?EmitIntelligentPointerDeletingDestructor@?A0xb2a014fa@@YAXXZ plant_0065d7ba.obj 0065d7ba.obj;
+## added by set 1: 1
+  NEWDUP ?EmitIntelligentPointerDeletingDestructor@?A0xb2a014fa@@YAXXZ plant_0065d7ba.obj 0065d7ba.obj;

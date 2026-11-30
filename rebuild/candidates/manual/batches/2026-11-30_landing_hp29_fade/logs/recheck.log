@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0082a460   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0082a460   WARN SHARED_HEADER_AVAILABLE CRegionMinimap (engine/CRegionMinimap.h)
+0082a460   WARN SHARED_HEADER_AVAILABLE CMiniMapDisplay (engine/CMiniMapDisplay.h)
+0082a460   WARN RELOC_NAME: ??0CEnginePrimitiveHandleVector@@QAE@K@Z -> 00485d30 labelled 'std::vector::vector'
+0082a460   RELOCATION_MATCH PASS   CMiniMapDisplay
+
+WINS: 1
+  0082a460 RELOCATION_MATCH CMiniMapDisplay::??0CMiniMapDisplay

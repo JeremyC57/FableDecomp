@@ -1,0 +1,21 @@
+# HP29 locks (owner HP29), taken 2026-11-30
+006548a5	released	CIntelligentPointer unit
+0065d7ba	released	CIntelligentPointer unit
+0065d863	released	CIntelligentPointer unit
+0065e117	released	CIntelligentPointer unit
+00668c50	released	CIntelligentPointer unit
+007189e0	released	CIntelligentPointer unit
+008fea41	released	CIntelligentPointer unit
+008fea5d	released	CIntelligentPointer unit
+008fea79	released	CIntelligentPointer unit
+008fea95	released	CIntelligentPointer unit
+008feab1	released	CIntelligentPointer unit
+008feacd	released	CIntelligentPointer unit
+008feae9	released	CIntelligentPointer unit
+008feb21	released	CIntelligentPointer unit
+00945d60	released	CIntelligentPointer unit
+0082a460	released	item 2
+00be8920	released	item 3
+0045853a	released	Def GetSizeofClass unit
+00677350	released	Def GetSizeofClass unit
+# all released 2026-11-30 at hand-back (the coordinator re-claims for the landing)

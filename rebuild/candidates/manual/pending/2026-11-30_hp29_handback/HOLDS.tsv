@@ -1,0 +1,3 @@
+address	reason	next
+0045951b	advisor flag: SLOT_PDB_CLASSES pairs ?Transfer@CThingPhysicalSwitchDef@@UAEXAAVCPersistContext@@@Z (slot 0 of witness 0x00454F7C's vftable) with a deleting-dtor stand-in self: a slot-order problem in the emitter's model, not a respell. Not touched.	read the witness 0x00454F7C model's slot order first
+00436560	HR1: the strong ??0CFadeInFadeOutBase definer; T3 nf295 (column 2). Not locked or edited.	port onto _HP29_INLINE_CTOR with a harness after a ruling

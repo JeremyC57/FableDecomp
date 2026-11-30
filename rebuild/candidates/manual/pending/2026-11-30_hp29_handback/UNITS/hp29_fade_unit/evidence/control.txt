@@ -1,0 +1,7 @@
+## set 0: 3 objects, duplicates 1 
+  DUP ??0CFadeInFadeOutBase@@QAE@XZ 0082a460.obj 00436560.obj;
+## set 1: 4 objects, duplicates 2 
+  DUP ??0CFadeInFadeOutBase@@QAE@XZ 0082a460.obj 00436560.obj;
+  DUP ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z plant_00be8920.obj 00be8920.obj;
+## added by set 1: 1
+  NEWDUP ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z plant_00be8920.obj 00be8920.obj;

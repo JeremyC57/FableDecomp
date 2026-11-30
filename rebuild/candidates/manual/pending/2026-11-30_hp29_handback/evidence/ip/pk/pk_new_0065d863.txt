@@ -1,0 +1,3 @@
+# leaf ??_G?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z  source_a=yes  
+EQ        EQ                 006b2500 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThingMarker@@@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      46 leaf=n reach=n ?EmitIntelligentPointerDeletingDestructor@?A0xfd5c620e@@YAXXZ

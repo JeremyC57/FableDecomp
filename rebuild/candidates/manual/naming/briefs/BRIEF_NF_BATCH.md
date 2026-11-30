@@ -1294,3 +1294,24 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     header-to-header includes, every includer compiled before and after, and a grep for another definition of a new class.
   - **R523-3:** moving a class into a namespace changes defined symbols, so it is a port under full gates.
   - **R523-4:** a batch may land before a header port when the copies it leaves NEQ are NEQ in HEAD too (RHP25-2).
+- **HP29 / NF524 (2026-11-30; coordinator via the advisor):**
+  - **RHP29-1:** porting a row onto a header that still leaves a pick-any copy in its object lands as is. The duplicate stays as debt
+    until the strong definer is ported (0x00436560, HP30).
+  - **RHP29-2:** the vptr may replace an opaque `UnknownNN` / dummy field at +0x00 in an opt-in branch when all of these hold:
+    - the default branch is HEAD's text;
+    - the size and offset asserts hold in both branches;
+    - the PDB gives the virtual.
+  - **RHP29-3:** asserts are pinned to their HEAD lines when an opt-in shifts them.
+  - **A DIFFER row lands by hand** (the lander holds anything not MATCH / RELOCATION_MATCH), when:
+    - the grade counts are identical HEAD v new;
+    - the object diff is only the intended symbol, its relocations and renumbered compiler labels;
+    - the coordinator applies the table lines itself.
+  - **R524-1:** pick-any copies a unit gains are decided by pk's reach column, not by objgate. `leafref n, reach n` may land, NOADDR
+    included. A gained `reach y` copy must read EQ (give pk its address with `--addrs`) or the row is held. `__fltused` needs no line.
+  - **R524-2:** the table keys on (symbol, target). Delete a line unless a landed object still binds that spelling to that target; read
+    the candidates' targets with the slot reader.
+  - **R524-3:** a namespace move may replace the base's `v00` with a virtual dtor in the same unit (NF522's 0x00BDE860 form: no new
+    vfptr, same size and offsets), when:
+    - PDB / RTTI shows slot 0 is a virtual destructor;
+    - the slot reader reads slot 0 as the namespaced `??_E`;
+    - no other table line of the row reads NOT_REPRODUCED.

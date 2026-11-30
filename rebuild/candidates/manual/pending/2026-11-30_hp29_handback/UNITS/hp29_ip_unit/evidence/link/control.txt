@@ -1,0 +1,5 @@
+## set 0: 30 objects, duplicates 0 
+## set 1: 32 objects, duplicates 1 
+  DUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 006548a5.obj 0065d7ba.obj;
+## added by set 1: 1
+  NEWDUP ?CIntelligentPointer_ScalarDeletingDestructor@@YIPAXPAXHI@Z 006548a5.obj 0065d7ba.obj;

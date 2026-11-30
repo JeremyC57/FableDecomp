@@ -1,0 +1,2 @@
+tag	address	line_at_read	action
+nf374	0x00485D30	3217	names binder 0x0082A460 in its reason ("stand-in class/namespace in the binder"): pull and restore unchanged; the fade unit leaves CMiniMapDisplay's binder model as it was (CEnginePrimitiveHandleVector stays)

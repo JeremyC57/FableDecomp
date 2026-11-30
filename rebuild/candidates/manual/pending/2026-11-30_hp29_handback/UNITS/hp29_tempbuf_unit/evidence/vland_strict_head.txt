@@ -1,0 +1,3 @@
+0082a460 rc=0 0082a460   HEADER_POLICY    -      CMiniMapDisplay
+00be8920 rc=0 00be8920   DIFFER(328v365)  PASS   LoadCompressed
+ALLDONE

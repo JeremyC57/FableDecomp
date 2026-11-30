@@ -1,0 +1,4 @@
+graded True ?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z
+leaf_raw_equal True leaf_masked_equal True 328 328
+UND ??1CTemporaryBuffer@@QAE@XZ head -
+UND ??1CTemporaryBuffer@@UAE@XZ - new

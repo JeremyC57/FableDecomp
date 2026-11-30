@@ -1,0 +1,3 @@
+source	address	fix	reason
+nf324	0x0045853A	port	0045853a skipped-port ?GetSizeofClass@CObjectFamilyDef@@UAEKXZ triage (header): model: engine/CObjectFamilyDef.h does not declare GetSizeofClass (add-only opt-in)
+nf324	0x00677350	port	00677350 skipped-port ?GetSizeofClass@CThingBaseDef@@UAEKXZ triage (header): model: engine/CThingBaseDef.h does not declare GetSizeofClass (add-only opt-in)

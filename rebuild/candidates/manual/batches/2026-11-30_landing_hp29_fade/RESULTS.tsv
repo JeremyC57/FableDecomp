@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0082a460	ACCEPT	??0CMiniMapDisplay@@QAE@XZ	??0CMiniMapDisplay@@QAE@XZ	HP29 item 2 (R522-5): row-local CRGBColour / CFadeInFadeOutBase replaced by engine/CFadeInFadeOutBase.h (_OPEN + new _HP29_INLINE_CTOR); RELOCATION_MATCH both, leaf raw-equal, same DEF / UND set; strict HEADER_POLICY both, WARN 5 -> 3 (not worse); self unchanged; does NOT clear the ??0CFadeInFadeOutBase duplicate (HEAD copy already pick-any; 0x00436560 is the strong definer)

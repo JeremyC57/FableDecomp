@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00be8920	ACCEPT	?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z	?LoadCompressed@CLandscapeBackgroundPatch@@QAE_NAAVCMemoryDataInputStream@@MM@Z	HP29 item 3 (R522-6): new _HP29_VIRTUAL_DTOR opt-in on candidates/landscape_background_patch_compressed.h; DIFFER(328v365) both (DIFFER row), leaf raw-equal HEAD v new; the only symbol change is UND ??1CTemporaryBuffer@@QAE@XZ -> @@UAE@XZ; self unchanged

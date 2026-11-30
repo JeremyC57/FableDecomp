@@ -1,0 +1,6 @@
+HP29 item 1 CIntelligentPointer unit, tracker expectation stated before the run (written while job_iptrk.sh compiled the HEAD grades):
+- the 15 targets (rows.txt) move standin -> agree_pdb: new self ??_G?$CIntelligentPointer@<T>@@UAEPAXI@Z (one PDB set each), the HAND slot line
+  ??_E... folds to it (normsym), as the landed precedents 0x0065E3A3 / 0x004A9710 / 0x0048A4F0 (agree_pdb in base1).
+- no other address changes status (no catalog line; the rows witness no table line HEAD or new; the leaf pairs ??1CBaseIntelligentPointer /
+  ??3 are table lines of other witnesses), except possibly the witnesses' own records gaining a binding (CHANGED, not a split).
+- 0 NEW_SPLIT; agree_pdb +15.

@@ -1,0 +1,2 @@
+source	address	fix	reason
+nf377	0x00A98910	T1 binder respell	NF377: landed binders still binding the non-virtual ??1CTemporaryBuffer@@QAE@XZ (PDB UAE): 0x00BE8920 through include/candidates/landscape_background_patch_compressed.h (the one binder left; 0x00BDE860 respelled in nf522_t1, R522-6)

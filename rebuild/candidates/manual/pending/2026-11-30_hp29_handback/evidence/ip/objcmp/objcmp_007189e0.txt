@@ -1,0 +1,10 @@
+graded False ?CIntelligentPointer_scalar_deleting_destructor@@YIPAXPAUCIntelligentPointer@@HI@Z -> ??_G?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@XZ - -> pickany/code
+DEF ??_7?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@6B@ - -> pickany/data
+DEF ??_G?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z - -> pickany/code
+DEF ?CIntelligentPointer_scalar_deleting_destructor@@YIPAXPAUCIntelligentPointer@@HI@Z strong/code -> -
+DEF ?EmitIntelligentPointerDeletingDestructor@?A0xf95c2ecc@@YAXXZ - -> strong/code
+UND ??0CBaseIntelligentPointer@@QAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_G?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@UAEPAXI@Z - new

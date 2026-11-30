@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0045853a   MATCH            PASS   GetSizeofClass
+00677350   MATCH            PASS   GetSizeofClass
+
+WINS: 2
+  0045853a MATCH CObjectFamilyDef::?GetSizeofClass@CObjectFamilyDef@@UAEKXZ
+  00677350 MATCH CThingBaseDef::?GetSizeofClass@CThingBaseDef@@UAEKXZ

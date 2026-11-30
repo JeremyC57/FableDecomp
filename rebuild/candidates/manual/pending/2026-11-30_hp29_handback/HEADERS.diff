@@ -1,0 +1,90 @@
+--- a/rebuild/include/engine/CFadeInFadeOutBase.h
++++ b/rebuild/include/engine/CFadeInFadeOutBase.h
+@@ -144,6 +144,22 @@
+     // only; no layout change.
+     CFadeInFadeOutBase();                                    // 0x00436560
+ #endif
++#ifdef FABLE_RETAIL_CFADEINFADEOUTBASE_HP29_INLINE_CTOR
++    // HP29 opt-in (2026-11-30, R522-5; for row 0x0082A460 CMiniMapDisplay::CMiniMapDisplay, which retail builds MarkerFlashFade +0x24 in
++    // place, no call to 0x00436560): Ego_r.pdb / FableWin.pdb ??0CFadeInFadeOutBase@@QAE@XZ with the body of the landed out-of-line copy
++    // 0x00436560 (Active, CloseTimer, OpenTimer, Opening, Closing, then ToColour from an opaque-black CRGBColour temporary copied as one
++    // dword). Inline: an includer that emits it emits the pick-any COMDAT, never a strong definition. Needs the typed ToColour
++    // (FABLE_RETAIL_CFADEINFADEOUTBASE_OPEN or _FADE). Exclusive with _HP26_CTOR. No layout change.
++    CFadeInFadeOutBase()
++    {
++        Active = false;
++        CloseTimer = 0.0f;
++        OpenTimer = 0.0f;
++        Opening = false;
++        Closing = false;
++        ToColour = CRGBColour(0, 0, 0, 255);
++    }
++#endif
+ };
+ #pragma pack(pop)
+ 
+--- a/rebuild/include/candidates/landscape_background_patch_compressed.h
++++ b/rebuild/include/candidates/landscape_background_patch_compressed.h
+@@ -37,16 +37,30 @@
+ class CTemporaryBuffer
+ {
+ public:
++#ifdef FABLE_RETAIL_CTEMPORARYBUFFER_HP29_VIRTUAL_DTOR
++    // HP29 opt-in (2026-11-30, R522-6 / nf377; for row 0x00BE8920 CLandscapeBackgroundPatch::LoadCompressed): the destructor is virtual, as
++    // Ego_r.pdb / FableWin.pdb ??1CTemporaryBuffer@@UAE@XZ (retail 0x00A98910; the one slot of ??_7CTemporaryBuffer@@6B@ 0x0129DFD8 is
++    // its ??_G 0x00A98980, rtti-vtables-full.tsv). The vptr takes +0x00, which the default branch spells as the opaque Unknown00
++    // (Ego_r.pdb struct_layouts_egor.tsv: CTemporaryBuffer 24 bytes, +0x00 unnamed = the CBaseClassNonCopyable vptr, Data +0x04; the landed
++    // 0x00A98910 / 0x00BDE860 models agree). The row never names Unknown00. Same size and offsets: the asserts below hold in both branches.
++    // The constructor keeps the default branch's spelling (its PDB parameter types are a separate respell).
++    virtual ~CTemporaryBuffer();
++    unsigned char* Data;
++    fable_u8 Unknown08[0x10];
++
++    CTemporaryBuffer(unsigned long size, void* memoryPool, void* allocationTag);
++#else
+     fable_u32 Unknown00;
+     unsigned char* Data;
+     fable_u8 Unknown08[0x10];
+ 
+     CTemporaryBuffer(unsigned long size, void* memoryPool, void* allocationTag);
+     ~CTemporaryBuffer();
++#endif
+ };
+ 
+-FABLE_STATIC_ASSERT(sizeof(CTemporaryBuffer) == 0x18);
+-FABLE_STATIC_ASSERT(offsetof(CTemporaryBuffer, Data) == 0x04);
++FABLE_STATIC_ASSERT_AT(48, sizeof(CTemporaryBuffer) == 0x18);
++FABLE_STATIC_ASSERT_AT(49, offsetof(CTemporaryBuffer, Data) == 0x04);
+ 
+ extern fable_u8* DAT_01436ea8;
+ extern fable_u8 DAT_013cb498;
+--- a/rebuild/include/engine/CObjectFamilyDef.h
++++ b/rebuild/include/engine/CObjectFamilyDef.h
+@@ -16,6 +16,12 @@
+     // ??_7CObjectFamilyDef@@6B@ 0x01234A84 slot 18 = 0x0046C294, rtti-vtables-full.tsv). Declaration only; no layout change.
+     virtual void Transfer(CPersistContext& context);                    // 0x0046C294 (slot 18)
+ #endif
++#ifdef FABLE_RETAIL_COBJECTFAMILYDEF_HP29_DECLS
++    // HP29 opt-in (2026-11-30, SLOT_PDB_CLASSES header_lane, row 0x0045853A; T3 nf324): FableWin.pdb ?GetSizeofClass@CObjectFamilyDef@@UAEKXZ
++    // (one PDB), the def's override of CDefClassBase::GetSizeofClass (virtual slot 20; retail ??_7CObjectFamilyDef@@6B@ 0x01234A84 slot 20 =
++    // 0x0045853A, rtti-vtables-full.tsv). Declaration only; no layout change.
++    virtual unsigned long GetSizeofClass();                             // 0x0045853A (slot 20)
++#endif
+ private:
+     std::vector<CObjectFamilyEntry> Objects;
+ };
+--- a/rebuild/include/engine/CThingBaseDef.h
++++ b/rebuild/include/engine/CThingBaseDef.h
+@@ -15,6 +15,12 @@
+ // of +0x42 (`shr dl,6 ; and dl,1`), 0x006A5DC0 / 0x006A609C. CThingComponentSet / CDefString stay opaque (no shared header).
+ class CThingBaseDef : public CParentDefClassBase {
+ public:
++#ifdef FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS
++    // HP29 opt-in (2026-11-30, SLOT_PDB_CLASSES header_lane, row 0x00677350; T3 nf324): FableWin.pdb ?GetSizeofClass@CThingBaseDef@@UAEKXZ
++    // (one PDB), the def's override of CDefClassBase::GetSizeofClass (virtual slot 20; retail ??_7CThingBaseDef@@6B@ 0x0125B664 slot 20 = 0x00677350,
++    // rtti-vtables-full.tsv). Declaration only; no layout change. In the FABLE_RETAIL_CTHINGBASEDEF branch (the retail member model).
++    virtual unsigned long GetSizeofClass();                             // 0x00677350 (slot 20)
++#endif
+ #ifdef FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
+     virtual void Transfer(class CPersistContext& persist);
+ #endif

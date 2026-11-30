@@ -1,0 +1,3 @@
+0045853a rc=0 0045853a   MATCH            PASS   GetSizeofClass
+00677350 rc=0 00677350   MATCH            PASS   GetSizeofClass
+ALLDONE

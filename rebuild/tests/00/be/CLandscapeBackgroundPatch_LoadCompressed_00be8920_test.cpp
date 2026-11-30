@@ -1,6 +1,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
+#define FABLE_RETAIL_CTEMPORARYBUFFER_HP29_VIRTUAL_DTOR   // HP29: the row's model (virtual destructor; the vptr takes +0x00)
 #include "candidates/landscape_background_patch_compressed.h"
 
 static fable_u8 g_memoryRoot[0x700];
@@ -64,7 +65,6 @@ void CMemoryDataInputStream::SetPositionAssumeWithinSourceChunk(long position)
 
 CTemporaryBuffer::CTemporaryBuffer(unsigned long size, void* pool, void* tag)
 {
-    Unknown00 = 0;
     Data = new unsigned char[size];
     g_allocationSize = size;
     g_seenPool = pool;

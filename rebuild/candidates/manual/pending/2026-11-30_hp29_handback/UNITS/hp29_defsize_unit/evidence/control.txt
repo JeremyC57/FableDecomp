@@ -1,0 +1,5 @@
+## set 0: 4 objects, duplicates 0 
+## set 1: 5 objects, duplicates 1 
+  DUP ?GetSizeofClass@CObjectFamilyDef@@UAEKXZ plant_0045853a.obj 0045853a.obj;
+## added by set 1: 1
+  NEWDUP ?GetSizeofClass@CObjectFamilyDef@@UAEKXZ plant_0045853a.obj 0045853a.obj;

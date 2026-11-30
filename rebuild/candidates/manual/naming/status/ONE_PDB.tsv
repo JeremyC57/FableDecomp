@@ -395,6 +395,7 @@ address	set	witnessed_by_other_row	symbol
 004582d6	fablewin	y	??1CSpecialAbilitiesUnholyPowerDef@@UAE@XZ
 004583da	fablewin	y	?GetSizeofClass@CSpecialAbilitiesCreatureTintDef@@UAEKXZ
 004584e4	fablewin	y	?GetSizeofClass@CAttackPatternDef@@UAEKXZ
+0045853a	fablewin	y	?GetSizeofClass@CObjectFamilyDef@@UAEKXZ
 004585fa	fablewin	y	?GetSizeofClass@CHitLocationDef@@UAEKXZ
 0045872c	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EActionRegisteredType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EActionRegisteredType@@@Z
 004587d0	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EHitLocationCodelet@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHitLocationCodelet@@@Z
@@ -1758,6 +1759,7 @@ address	set	witnessed_by_other_row	symbol
 00673500	fablewin	y	?Reset@?$CCountedPointer@VCCreatureStatsDef@@@@QAEXPAVCCreatureStatsDef@@@Z
 00674e50	fablewin	y	?DeleteData@?$CCountedPointer@VCWoundMorphs@@@@SIXPAX@Z
 00674e80	fablewin	y	?DeleteData@?$CCountedPointer@VCExpressionSet@@@@SIXPAX@Z
+00677350	fablewin	y	?GetSizeofClass@CThingBaseDef@@UAEKXZ
 006775a0	fablewin	y	?GetMatchType@CReactionMatch_SecondaryAxisMRShifted@@UBE?AW4EReactionMatchType@@XZ
 00677610	fablewin	y	?GetMatchType@CReactionMatch_SecondaryAxisCentredMRShifted@@UBE?AW4EReactionMatchType@@XZ
 006776b0	fablewin	y	?GetMatchType@CReactionMatch_AsymmetricPyramid@@UBE?AW4EReactionMatchType@@XZ

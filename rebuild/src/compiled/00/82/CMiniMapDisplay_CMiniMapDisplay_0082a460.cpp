@@ -13,6 +13,12 @@
 // RegionMinimap +0x54, PRegion +0xb8, UpdateRequired +0xbc.
 // Shape: the list sentinel is the inlined VC6 list constructor (head zeroed, malloc, self-linked); the fade's
 // colour is a CRGBColour(R, G, B, A) frame temporary (stored R, G, B, then A) copied as one word.
+// HP29 (2026-11-30, R522-5): CRGBColour / CFadeInFadeOutBase from the shared headers (was a row-local model with an inline ctor that
+//   defined ??0CFadeInFadeOutBase@@QAE@XZ beside retail's row 0x00436560): engine/CFadeInFadeOutBase.h, opt-ins _OPEN (typed ToColour,
+//   engine/CRGBColour.h) and _HP29_INLINE_CTOR (the 0x00436560 body, inline). Same layout (sizeof 0x1c, ToColour +0x18).
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_OPEN
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_HP29_INLINE_CTOR
+#include "engine/CFadeInFadeOutBase.h"
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 
 class CBaseClassNonCopyable {
@@ -43,30 +49,6 @@ struct CMarkerList {                               // retail list<CMiniMapDispla
         node->m_next = node;
         node->m_prev = node;
         m_head = node;
-    }
-};
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    CRGBColour() {}
-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-};
-class CFadeInFadeOutBase { public:
-    bool       Active;                             // +0x00
-    float      FadeInTime;                         // +0x04
-    float      FadeOutTime;                        // +0x08
-    bool       Closing;                            // +0x0c
-    bool       Opening;                            // +0x0d
-    float      OpenTimer;                          // +0x10
-    float      CloseTimer;                         // +0x14
-    CRGBColour ToColour;                           // +0x18
-    CFadeInFadeOutBase()
-    {
-        Active = false;
-        CloseTimer = 0;
-        OpenTimer = 0;
-        Opening = false;
-        Closing = false;
-        ToColour = CRGBColour(0, 0, 0, 0xff);
     }
 };
 struct CRegionMinimap {

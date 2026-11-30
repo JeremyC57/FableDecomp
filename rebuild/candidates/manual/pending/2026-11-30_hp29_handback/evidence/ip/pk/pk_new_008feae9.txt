@@ -1,0 +1,3 @@
+# leaf ??_G?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@UAEPAXI@Z  source_a=yes  
+EQ        EQ                 008fe9ef c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      46 leaf=n reach=n ?EmitIntelligentPointerDeletingDestructor@?A0x13bd58a1@@YAXXZ

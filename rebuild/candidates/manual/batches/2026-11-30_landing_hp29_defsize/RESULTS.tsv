@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0045853a	ACCEPT	?CObjectFamilyDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CObjectFamilyDef@@UAEKXZ	HP29 item 1b (SLOT_PDB_CLASSES header_lane, self_free_function): onto engine/CObjectFamilyDef.h with the new _HP29_DECLS opt-in (slot 20); MATCH both, leaf raw-equal HEAD v new; strict PASS both; FableWin name (one PDB); closes T3 nf324
+00677350	ACCEPT	?CThingBaseDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@CThingBaseDef@@UAEKXZ	HP29 item 1b (SLOT_PDB_CLASSES header_lane, self_free_function): onto engine/CThingBaseDef.h (FABLE_RETAIL_CTHINGBASEDEF + new _HP29_DECLS, slot 20); MATCH both, leaf raw-equal HEAD v new; strict PASS both; FableWin name (one PDB); closes T3 nf324
