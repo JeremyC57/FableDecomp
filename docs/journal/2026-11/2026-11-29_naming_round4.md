@@ -925,3 +925,6 @@ partitions all 21,087 open addresses; it is filling the missing package fields b
 
 **PLAN2 adopted** (2026-11-30): its missing package fields were filled, and the 1,031 unlanded open addresses need no new row. Rulings
 RP-1..9 are in `naming/plan2/README.md`. RP-1 closes 92 funclets now, not 1,332.
+
+**NF526 landed** (2026-11-30, NF526-1..3): 8 rows; agree_pdb 32,054 -> 32,062. Its "yes" pairs measured 5 of 41 against
+PLAN2's 38. The first A1 landing held 3 rows because the lander copies tests only from `tests/` (GOTCHA). NF528 replaced it.

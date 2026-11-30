@@ -197,6 +197,7 @@ address	set	witnessed_by_other_row	symbol
 004430f0	fablewin	n	??_GCDrawNPCName@NPlayerGui@@QAEPAXI@Z
 00443140	fablewin	y	??1CDraw2DText@NPlayerGui@@QAE@XZ
 00443190	fablewin	n	??1CStatBar@NPlayerGui@@QAE@XZ
+004431c0	fablewin	n	??1CCrimeStatBar@NPlayerGui@@QAE@XZ
 004431f0	fablewin	n	??1CMultiStatBar@NPlayerGui@@QAE@XZ
 004432b0	fablewin	y	??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ
 00443580	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawSpiritsHealth@NPlayerGui@@@@SIXPAX@Z
@@ -212,6 +213,8 @@ address	set	witnessed_by_other_row	symbol
 00443a60	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawProjectileTargetingCentre@NPlayerGui@@@@SIXPAX@Z
 00443b00	fablewin	y	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z
 00443bb0	fablewin	n	??_GCDraw2DText@NPlayerGui@@QAEPAXI@Z
+00443bd0	fablewin	n	??_GCStatBar@NPlayerGui@@QAEPAXI@Z
+00443c10	fablewin	n	??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z
 00443c50	fablewin	n	??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z
 00443ca0	fablewin	n	??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z
 00444130	fablewin	y	?Reset@?$CCountedPointer@VCDrawCombatMultiplier@NPlayerGui@@@@QAEXPAVCDrawCombatMultiplier@NPlayerGui@@@Z
@@ -464,13 +467,13 @@ address	set	witnessed_by_other_row	symbol
 0046c8e9	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECombatSequenceIsValidType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECombatSequenceIsValidType@@@Z
 0046c98d	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECombatSequenceOnStartModuleType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECombatSequenceOnStartModuleType@@@Z
 0046ca31	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECombatSequenceOnStopModuleType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECombatSequenceOnStopModuleType@@@Z
-0046ee66	fablewin	n	?GetSizeofClass@CQuickAccessItemButtonGuiDef@@UAEKXZ
-0046ef87	fablewin	n	?Copy@CQuickAccessItemButtonGuiDef@@UAEXPBVCDefClassBase@@@Z
-0046f1ff	fablewin	n	?GetSizeofClass@CAbilityButtonGuiDef@@UAEKXZ
+0046ee66	fablewin	y	?GetSizeofClass@CQuickAccessItemButtonGuiDef@@UAEKXZ
+0046ef87	fablewin	y	?Copy@CQuickAccessItemButtonGuiDef@@UAEXPBVCDefClassBase@@@Z
+0046f1ff	fablewin	y	?GetSizeofClass@CAbilityButtonGuiDef@@UAEKXZ
 0046f293	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EControllerType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EControllerType@@@Z
 0046f337	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EXboxControllerButton@@@@QAEXAAVCMemoryDataInputStream@@AAW4EXboxControllerButton@@@Z
 0046f3db	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EMouseButtonControl@@@@QAEXAAVCMemoryDataInputStream@@AAW4EMouseButtonControl@@@Z
-0046f723	fablewin	n	?GetSizeofClass@CLensFlareElementDef@@UAEKXZ
+0046f723	fablewin	y	?GetSizeofClass@CLensFlareElementDef@@UAEKXZ
 0046f91b	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECombatCreatureType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECombatCreatureType@@@Z
 0046f9bf	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECombatStrikeRecoilStyle@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECombatStrikeRecoilStyle@@@Z
 0046fa94	fablewin	y	??$GFSerialiseMapBinaryIn@JW4ECombatCreatureType@@U?$less@W4ECombatCreatureType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ECombatCreatureType@@JU?$less@W4ECombatCreatureType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@@Z
@@ -482,8 +485,8 @@ address	set	witnessed_by_other_row	symbol
 00477424	fablewin	y	?GetSizeofClass@CEngineLocalDetailLayerDef@@UAEKXZ
 00477698	fablewin	y	?GetSizeofClass@CEngineLocalDetailObjectDef@@UAEKXZ
 0047848c	fablewin	y	??4CAppearanceModifierScalingDef@@QAEAAV0@ABV0@@Z
-004784e0	fablewin	n	?GetSizeofClass@CAppearanceModifierScalingDef@@UAEKXZ
-0047852e	fablewin	n	?Copy@CAppearanceModifierScalingDef@@UAEXPBVCDefClassBase@@@Z
+004784e0	fablewin	y	?GetSizeofClass@CAppearanceModifierScalingDef@@UAEKXZ
+0047852e	fablewin	y	?Copy@CAppearanceModifierScalingDef@@UAEXPBVCDefClassBase@@@Z
 00478702	fablewin	n	?GetSizeofClass@CAbilityTrackDef@@UAEKXZ
 00478722	fablewin	y	??1CAbilityTrackDef@@UAE@XZ
 00478823	fablewin	n	?GetSizeofClass@CAbilityTrackLevelDef@@UAEKXZ

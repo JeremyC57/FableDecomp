@@ -1,0 +1,12 @@
+# leaf ??1CSpellContainerList@NUISystem@@UAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??0?$CActionList@PAVCActionParam@NUISystem@@@NUISystem@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??0?$CActionList@J@NUISystem@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$CRetailVector@PAVCComponent@NUISystem@@@NUISystem@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ??1?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@QBEPAVCAction@1@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCAction@NUISystem@@QAEPAXI@Z
+NEQ       NEQ                0042be50 b        pickany     64 leaf=n reach=n ??0CAction@NUISystem@@QAE@XZ
+NEQ       NEQ                00429f43 a,b      pickany     23 leaf=y reach=y ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0SCountBlock@NUISystem@@QAE@PAX@Z
+NOADDR    NOADDR                    - -        pickany     78 leaf=n reach=n ??0?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@QAE@PAVCAction@1@@Z
+EQ        EQ                 005455f0 o        pickany     30 leaf=n reach=n ??_GCSpellContainerList@NUISystem@@UAEPAXI@Z

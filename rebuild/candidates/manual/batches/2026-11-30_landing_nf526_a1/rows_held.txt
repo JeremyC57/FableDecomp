@@ -1,0 +1,3 @@
+0046ef6b	landing recheck ('RELOCATION_MATCH', 'LINK_FAIL') symbol ??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z
+0046f483	landing recheck ('RELOCATION_MATCH', 'LINK_FAIL') symbol ??_GCAbilityButtonGuiDef@@UAEPAXI@Z
+0046f760	landing recheck ('RELOCATION_MATCH', 'LINK_FAIL') symbol ??_GCLensFlareElementDef@@UAEPAXI@Z

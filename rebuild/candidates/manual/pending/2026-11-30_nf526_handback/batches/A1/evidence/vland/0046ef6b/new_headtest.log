@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0046ef6b   WARN STANDIN_LEAF ??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z (catalog CQuickAccessItemButtonGuiDef::`scalar_deleting_destructor'; names another function)
+0046ef6b   RELOCATION_MATCH LINK_FAIL `scalar_deleting_destructor'
+
+WINS: 0

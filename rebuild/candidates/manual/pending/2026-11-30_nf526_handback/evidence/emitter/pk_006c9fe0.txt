@@ -1,0 +1,7 @@
+# leaf ??0CTCHero@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CDefPointer@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG  EQ                 004b6830 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG  EQ                 006c4ce0 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ       NEQ                006ca740 o        pickany     48 leaf=n reach=n ??_GCTCHero@@UAEPAXI@Z

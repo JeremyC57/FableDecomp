@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00477943   WARN STANDIN_LEAF ??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z (catalog CEngineLocalDetailObjectDef::`scalar_deleting_destructor'; names another function)
+00477943   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00477943 RELOCATION_MATCH CEngineLocalDetailObjectDef::??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z

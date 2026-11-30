@@ -1,0 +1,6 @@
+# leaf ??0CTCWallMount@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG  EQ                 004b6830 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG  EQ                 006c4ce0 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ        EQ                 007df2e0 o        pickany     40 leaf=n reach=n ??_GCTCWallMount@@UAEPAXI@Z

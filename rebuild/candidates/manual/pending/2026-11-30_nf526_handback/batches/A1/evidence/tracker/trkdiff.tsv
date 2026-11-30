@@ -1,0 +1,10 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	004407b0	split_unknown	agree_std	3	1	unit:004431c0,unit:00443bd0,unit:00443c10	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ (00444d90,self)
+CHANGED	004431c0	agree_unverified	agree_pdb	1	1	unit:004431c0	??1CCrimeStatBar@NPlayerGui@@QAE@XZ (self)
+CHANGED	00443bd0	agree_unverified	agree_pdb	1	1	unit:00443bd0	??_GCStatBar@NPlayerGui@@QAEPAXI@Z (self)
+CHANGED	00443c10	agree_unverified	agree_pdb	1	1	unit:00443c10	??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z (self)
+CHANGED	0046ef6b	rtti_identified	agree_pdb	1	1	unit:0046ef6b	??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z (0046ee2d,self)
+CHANGED	0046f483	rtti_identified	agree_pdb	1	1	unit:0046f483	??_GCAbilityButtonGuiDef@@UAEPAXI@Z (0046f1b4,self)
+CHANGED	0046f760	rtti_identified	agree_pdb	1	1	unit:0046f760	??_GCLensFlareElementDef@@UAEPAXI@Z (0046f6dc,self)
+CHANGED	00477943	rtti_identified	agree_pdb	1	1	unit:00477943	??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z (00477cd2,self)
+CHANGED	00478512	rtti_identified	agree_pdb	1	1	unit:00478512	??_GCAppearanceModifierScalingDef@@UAEPAXI@Z (004784b3,self)

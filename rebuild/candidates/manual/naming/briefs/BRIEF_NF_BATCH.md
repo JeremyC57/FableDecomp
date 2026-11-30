@@ -1351,3 +1351,19 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **RP-7:** the `CF` header split between the two naming agents starts in phase 2.
   - **RP-8:** a derived `??_G` folded onto its base is a fold_list line after the five-pair sample, and each name must be in a PDB set.
   - **RP-9:** no local-model respell for the NUISystem emitters; it is a HEADER_QUEUE item.
+- **NF526 (2026-11-30; coordinator via the advisor):**
+  - **NF526-1:** for a class whose only constructor is out of line, the `??_G` harness may use the implicit copy constructor
+    (`new T(*p)` in the anonymous namespace) only if:
+    - the leaf stays raw-equal;
+    - every gained copy reads `leafref n` / `reach n` or EQ (R524-1);
+    - the definer link adds 0;
+    - the harness never defines a constructor the header only declares.
+
+    Probe one row first. Otherwise the row waits for its constructor row's port (PLAN2 P7).
+  - **NF526-2:** a test that no longer links must change with its row (RHP30-2), in the test form of HP29's landed harness rows. A
+    self-contained test that no longer touches its row is a DEBT line.
+  - **NF526-3:** a slot pair whose target's self is a stand-in is not added (RHP25-5). It lands with that target's respell
+    (0x004784E4 is NF528's first row).
+  - **Measured:** P1's "yes" pairs gated 5 of 41, against PLAN2's estimate of about 38. Of the 41: 14 abstract on the screen config,
+    15 with no vftable emission (out-of-line ctor), 3 with a differing leaf, 3 held, 1 false pair. Screen yields must be measured
+    with VC7.1 before they are priced.

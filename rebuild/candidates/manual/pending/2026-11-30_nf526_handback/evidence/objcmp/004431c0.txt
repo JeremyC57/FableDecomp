@@ -1,0 +1,16 @@
+graded False ?DestroyRecordWithEntryList@@YAXPAVCRecordWithEntryList@@@Z -> ??1CCrimeStatBar@NPlayerGui@@QAE@XZ
+leaf_raw_equal False leaf_masked_equal False 40 38
+DEF ??1?$_List_base@UCListEntry@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@UCListEntry@@@std@@QAE@XZ pickany/code -> -
+DEF ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CCrimeStatBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CRecordWithEntryList@@QAE@XZ pickany/code -> -
+DEF ??1CStatBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ?DestroyRecordWithEntryList@@YAXPAVCRecordWithEntryList@@@Z strong/code -> -
+DEF ?EmitCCrimeStatBarDestructor@?A0x5b2bd3bb@@YAXPAVCCrimeStatBar@NPlayerGui@@@Z - -> strong/code
+DEF ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z - -> pickany/code
+UND ?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ head -
+UND ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ - new

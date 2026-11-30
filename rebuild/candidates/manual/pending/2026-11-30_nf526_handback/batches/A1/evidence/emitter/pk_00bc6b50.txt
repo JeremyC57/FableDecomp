@@ -1,0 +1,19 @@
+# leaf ??0CEnginePrimitiveManagerText@@QAE@PAUCEngineSceneArray@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CShaderBase@@UAE@XZ
+EQ        EQ                 00987d10 c        pickany     31 leaf=n reach=n ??_GCShaderBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?AddReference@CVertexShaderData@@AAEXXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?CountReferences@CVertexShaderData@@ABEKXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?Release@CVertexShaderData@@AAEXXZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ??4CVertexShader@@QAEABV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??1CVertexShader@@UAE@XZ
+EQ        EQ                 009c1ae0 c        pickany     55 leaf=n reach=n ??_GCVertexShader@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?AddReference@CPixelShaderData@@AAEXXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?CountReferences@CPixelShaderData@@ABEKXZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?Release@CPixelShaderData@@AAEXXZ
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ??4CPixelShader@@QAEXABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??1CPixelShader@@UAE@XZ
+EQ        EQ                 0098c3d0 c        pickany     55 leaf=n reach=n ??_GCPixelShader@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ?GetVShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@W4EShaderBankNo@@@Z
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetPShaderResource@CEngineResourceManager@@QBEPBVCShaderResource@@XZ
+EQ        EQ                 00bc7b00 o        pickany     30 leaf=n reach=n ??_GCEnginePrimitiveManagerText@@UAEPAXI@Z

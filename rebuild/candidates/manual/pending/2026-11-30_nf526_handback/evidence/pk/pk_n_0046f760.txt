@@ -1,0 +1,4 @@
+# leaf ??_GCLensFlareElementDef@@UAEPAXI@Z  source_a=yes  
+EQ        EQ                 004048e0 b        pickany      3 leaf=n reach=n ??0CRGBColour@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CLensFlareElementDef@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      46 leaf=n reach=n ?EmitCLensFlareElementDefDeletingDestructor@?A0x1a57bea4@@YAXXZ

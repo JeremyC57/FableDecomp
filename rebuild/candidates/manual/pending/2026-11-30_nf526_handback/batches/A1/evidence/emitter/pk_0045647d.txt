@@ -1,0 +1,15 @@
+# leaf ??0CEntitySoundDef@@QAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$allocator@U?$pair@KVCSoundPair@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$allocator@U?$pair@KVCDefString@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_STLP_alloc_proxy@PAU?$pair@KVCSoundPair@@@std@@U12@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSoundPair@@@std@@@1@PAU?$pair@KVCSoundPair@@@1@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_STLP_alloc_proxy@PAU?$pair@KVCDefString@@@std@@U12@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCDefString@@@std@@@1@PAU?$pair@KVCDefString@@@1@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$_Vector_base@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSoundPair@@@std@@@1@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$_Vector_base@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCDefString@@@std@@@1@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCSoundPair@@@std@@@1@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@KVCDefString@@@std@@@1@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CArray@U?$pair@KVCSoundPair@@@std@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CArray@U?$pair@KVCDefString@@@std@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0?$CVectorMap@KVCDefString@@V?$CKeyPairCompareLess@KVCDefString@@@@@@QAE@XZ
+EQ        EQ                 0047040e b        pickany     28 leaf=n reach=n ??0CSoundMap@@QAE@XZ
+NEQ       NEQ                0045ce06 o        pickany     38 leaf=n reach=n ??_GCEntitySoundDef@@UAEPAXI@Z

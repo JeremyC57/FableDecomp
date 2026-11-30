@@ -660,7 +660,7 @@ address	symbol	status	leaf_given
 00442610	??1CMiniMapDisplay@@UAE@XZ	RELOCATION_MATCH	??1CMiniMapDisplay
 004426e0	?ScalarDeletingDestructor@CMiniMapDisplay@@QAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 00443190	??1CStatBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CStatBar@NPlayerGui@@QAE@XZ
-004431c0	??1CRecordWithEntryList@@QAE@XZ	RELOCATION_MATCH	??1CRecordWithEntryList
+004431c0	??1CCrimeStatBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CCrimeStatBar@NPlayerGui@@QAE@XZ
 004431f0	??1CMultiStatBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CMultiStatBar@NPlayerGui@@QAE@XZ
 00443220	??1CAutoPickupBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CAutoPickupBar@NPlayerGui@@QAE@XZ
 00443290	??1list_T_00443290@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00443290@std@@
@@ -681,8 +681,8 @@ address	symbol	status	leaf_given
 00443ac0	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
 00443b00	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z
 00443b20	?Catch_0047e8cc@@YIXPAUCatchCleanupOverlay@@@Z	RELOCATION_MATCH	Catch@0047e8cc
-00443bd0	?CGuiControlTreePane_Destructor_2@GuiControlTreePaneOverlay@@QAEPAU1@E@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_2
-00443c10	?CGuiControlTreePane_Destructor_3@GuiControlTreePaneOverlay@@QAEPAU1@E@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_3
+00443bd0	??_GCStatBar@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCStatBar@NPlayerGui@@QAEPAXI@Z
+00443c10	??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z
 00443cf0	??1CDrawMiniMap@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawMiniMap@NPlayerGui@@QAE@XZ
 00443d70	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawQuestInfo@NPlayerGui@@QAE@XZ
 004440c0	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QAEXPAVCDrawStamina@NPlayerGui@@@Z
@@ -1699,21 +1699,21 @@ address	symbol	status	leaf_given
 0046ee98	??0CParentDefClassBase@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CParentDefClassBase
 0046eecf	??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@
 0046ef33	??0?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAE@IABV?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@
-0046ef6b	?CQuickAccessItemButtonGuiDef_scalar_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0046ef6b	??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z
 0046ef87	?Copy@CQuickAccessItemButtonGuiDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
 0046efb8	??$__copy_ptrs@PAVCQuickAccessItemButtonGuiDef@@PAV1@@std@@YIPAVCQuickAccessItemButtonGuiDef@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	__copy_ptrs
 0046f191	?OnReadFinished_0046f191@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 0046f1b4	??0CAbilityButtonGuiDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CAbilityButtonGuiDef@
 0046f1ff	?GetSizeofClass@CAbilityButtonGuiDef@@UAEKXZ	MATCH	?GetSizeofClass@CAbilityButtonGuiDef@@UAEKXZ
 0046f43e	??4CAbilityButtonGuiDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CAbilityButtonGuiDef@@QAEAAV0@ABV0@@Z
-0046f483	?CAbilityButtonGuiDef_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0046f483	??_GCAbilityButtonGuiDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAbilityButtonGuiDef@@UAEPAXI@Z
 0046f49f	?Copy@CAbilityButtonGuiDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CAbilityButtonGuiDef@@UAEXPBVCDefClassBase@@@Z
 0046f4eb	?Copy@CSkyDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CSkyDef@@UAEXPBVCDefClassBase@@@Z
 0046f4f0	??4CSkyDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CSkyDef@
 0046f68c	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 0046f6af	??4CLensFlareElementDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CLensFlareElementDef@@QAEAAV0@ABV0@@Z
 0046f723	?GetSizeofClass@CLensFlareElementDef@@UAEKXZ	MATCH	?GetSizeofClass@CLensFlareElementDef@@UAEKXZ
-0046f760	?CLensFlareElementDef_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0046f760	??_GCLensFlareElementDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLensFlareElementDef@@UAEPAXI@Z
 0046f77c	?Copy@CLensFlareElementDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CLensFlareElementDef@@UAEXPBVCDefClassBase@@@Z
 0046fa22	??$TransferMap@JW4ECombatCreatureType@@@CPersistContext@@QAEXAAV?$map@W4ECombatCreatureType@@JU?$less@W4ECombatCreatureType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@JW4ECombatCreatureType@@@CPersistContext@@QAEXAAV?$map@
 0046fa57	?WriteState_0046fa57@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	RELOCATION_MATCH	less<ECombatCreatureType>>
@@ -1834,7 +1834,7 @@ address	symbol	status	leaf_given
 00477530	??0?$_Vector_base@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAE@IABV?$allocator@VCEngineLocalDetailObjectDef@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base
 0047756c	??0CEngineLocalDetailObjectDef@@QAE@ABV0@@Z	RELOCATION_MATCH	CEngineLocalDetailObjectDef
 00477698	?GetSizeofClass@CEngineLocalDetailObjectDef@@UAEKXZ	MATCH	?GetSizeofClass@CEngineLocalDetailObjectDef@@UAEKXZ
-00477943	?CEngineLocalDetailObjectDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00477943	??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z
 0047795f	?Copy@CEngineLocalDetailObjectDef@@UAEXPBVCDefClassBase@@@Z	MATCH	Copy
 00477964	??4CEngineLocalDetailObjectDef@@QAEPAV0@AAV0@@Z	RELOCATION_MATCH	operator=
 00477ab7	??4?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@VCEngineLocalDetailObjectDef@@
@@ -1848,7 +1848,7 @@ address	symbol	status	leaf_given
 00478469	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 004784b3	??0CAppearanceModifierScalingDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CAppearanceModifierScalingDef@
 004784e0	?GetSizeofClass@CAppearanceModifierScalingDef@@UAEKXZ	MATCH	?GetSizeofClass@CAppearanceModifierScalingDef@@UAEKXZ
-00478512	?CAppearanceModifierScalingDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00478512	??_GCAppearanceModifierScalingDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAppearanceModifierScalingDef@@UAEPAXI@Z
 0047857d	?Assign@?$Vector@VCAbilityTrackDef@@@@QAEAAV1@ABV1@@Z	RELOCATION_MATCH	Assign
 004786ac	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 004786cf	??0CAbilityTrackDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CAbilityTrackDef@

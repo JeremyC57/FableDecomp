@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0046f483   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+0046f483   HEADER_POLICY    -      `scalar_deleting_destructor'
+
+WINS: 0

@@ -1,0 +1,6 @@
+# leaf ??0CTavernGameShoveHaPennyDef@@QAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$allocator@VCShoveHaPennyRegionDef@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_STLP_alloc_proxy@PAVCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@ABV?$allocator@VCShoveHaPennyRegionDef@@@1@PAVCShoveHaPennyRegionDef@@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$_Vector_base@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@ABV?$allocator@VCShoveHaPennyRegionDef@@@1@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@ABV?$allocator@VCShoveHaPennyRegionDef@@@1@@Z
+NEQ       NEQ                004e2d89 o        pickany     28 leaf=n reach=n ??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z

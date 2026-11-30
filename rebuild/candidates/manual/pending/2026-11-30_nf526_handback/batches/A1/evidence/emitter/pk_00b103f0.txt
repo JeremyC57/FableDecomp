@@ -1,0 +1,9 @@
+# leaf ??0CPSCEmitterGeneric@NParticleEngine@@QAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ?GFFloatToLongNear@@YIJM@Z
+NOADDR    NOADDR                    - -        pickany     59 leaf=n reach=n ?GFRoundFloatNear@@YIMMJ@Z
+NOADDR    NOADDR                    - -        pickany    110 leaf=n reach=n ?GFPackFloat@@YIKMKMMK@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0?$CCountedPointer@VCCardinalSpline@@@@QAE@XZ
+EQ        EQ                 0075f2b0 a2       pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCCardinalSpline@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z
+EQ        EQ                 00b15b20 o        pickany     48 leaf=n reach=n ??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z

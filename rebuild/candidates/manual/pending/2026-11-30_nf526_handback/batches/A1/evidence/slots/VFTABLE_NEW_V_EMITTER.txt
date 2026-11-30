@@ -1,0 +1,5 @@
+0046ef6b ??_7CQuickAccessItemButtonGuiDef@@6B@ emitter 0046ee2d DIFF 25 26 [(18, '?Transfer@CQuickAccessItemButtonGuiDef@@UAEXAAVCPersistContext@@@Z'), (19, '?Copy@CQuickAccessItemButtonGuiDef@@UAEXPBVCDefClassBase@@@Z'), (20, '?GetSizeofClass@CQuickAccessItemButtonGuiDef@@UAEKXZ')]
+0046f483 ??_7CAbilityButtonGuiDef@@6B@ emitter 0046f1b4 DIFF 25 26 [(18, '?Transfer@CAbilityButtonGuiDef@@UAEXAAVCPersistContext@@@Z'), (19, '?Copy@CAbilityButtonGuiDef@@UAEXPBVCDefClassBase@@@Z'), (20, '?GetSizeofClass@CAbilityButtonGuiDef@@UAEKXZ')]
+0046f760 ??_7CLensFlareElementDef@@6B@ emitter 0046f6dc DIFF 25 25 [(18, '?Transfer@CLensFlareElementDef@@UAEXAAVCPersistContext@@@Z'), (19, '?Copy@CLensFlareElementDef@@UAEXPBVCDefClassBase@@@Z'), (20, '?GetSizeofClass@CLensFlareElementDef@@UAEKXZ')]
+00477943 ??_7CEngineLocalDetailObjectDef@@6B@ emitter 00477cd2 IDENTICAL 25 25 []
+00478512 ??_7CAppearanceModifierScalingDef@@6B@ emitter 004784b3 DIFF 25 26 [(18, '?Transfer@CAppearanceModifierScalingDef@@UAEXAAVCPersistContext@@@Z'), (19, '?Copy@CAppearanceModifierScalingDef@@UAEXPBVCDefClassBase@@@Z'), (20, '?GetSizeofClass@CAppearanceModifierScalingDef@@UAEKXZ')]

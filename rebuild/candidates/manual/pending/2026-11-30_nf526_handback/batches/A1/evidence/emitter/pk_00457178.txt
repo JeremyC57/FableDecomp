@@ -1,0 +1,6 @@
+# leaf ??0CSpecialAbilitiesMultiStrikeDef@@QAE@XZ  source_a=yes  
+NEQ       NEQ                004038c0 a,b      pickany     34 leaf=y reach=y ??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CRetailVector@J@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CRetailVector@M@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CRetailVector@VCCharString@@@@QAE@XZ
+EQ        EQ                 004571ee o        pickany     28 leaf=n reach=n ??_GCSpecialAbilitiesMultiStrikeDef@@UAEPAXI@Z

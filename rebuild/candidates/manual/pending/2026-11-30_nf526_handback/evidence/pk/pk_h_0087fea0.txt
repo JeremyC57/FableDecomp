@@ -1,0 +1,3 @@
+# leaf ??_GCEventBase@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CEventBase@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      24 leaf=n reach=n ?MakeOne@@YAPAXXZ

@@ -1,0 +1,59 @@
+graded False ?CBossDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCBossDef@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??$_Destroy@PAJ@std@@YAXPAJ0@Z - -> pickany/code
+DEF ??$__destroy@PAJJ@std@@YAXPAJ00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z - -> pickany/code
+DEF ??0?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z - -> pickany/code
+DEF ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z - -> pickany/code
+DEF ??0?$allocator@J@std@@QAE@ABV01@@Z - -> pickany/code
+DEF ??0?$allocator@J@std@@QAE@XZ - -> pickany/code
+DEF ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z - -> pickany/code
+DEF ??0CBossDef@@QAE@XZ - -> pickany/code
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@J@std@@QAE@XZ - -> pickany/code
+DEF ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CBossDef@@UAE@XZ - -> pickany/code
+DEF ??1CDefClassBase@@UAE@XZ - -> pickany/code
+DEF ??1CDefPointeeBase@@UAE@XZ - -> pickany/code
+DEF ??1CSubDefClassBase@@UAE@XZ - -> pickany/code
+DEF ??_7CBossDef@@6B@ - -> pickany/data
+DEF ??_7CDefPointeeBase@@6B@ - -> pickany/data
+DEF ??_GCBossDef@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCDefPointeeBase@@UAEPAXI@Z - -> pickany/code
+DEF ?CBossDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z strong/code -> -
+DEF ?EmitCBossDefDeletingDestructor@?A0xdf5dee3d@@YAXXZ - -> strong/code
+DEF ?deallocate@?$allocator@J@std@@QAEXPAJI@Z - -> pickany/code
+UND ??0CSubDefClassBase@@QAE@XZ - new
+UND ??1CResource@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCBossDef@@UAEPAXI@Z - new
+UND ??_GCDefPointeeBase@@UAEPAXI@Z - new
+UND ?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z - new
+UND ?CBossDef_Destruct@@YIXPAX@Z head -
+UND ?CanAbortResourceLoad@CResource@@UBE_NJ@Z - new
+UND ?Copy@CBossDef@@UAEXPBVCDefClassBase@@@Z - new
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND ?GetDebugMemoryInUse@CResource@@UBEKXZ - new
+UND ?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ - new
+UND ?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - new
+UND ?GetSizeofClass@CBossDef@@UAEKXZ - new
+UND ?GetUnloadableMemory@CResource@@UBEKXZ - new
+UND ?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z - new
+UND ?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z - new
+UND ?IsParentDef@CDefClassBase@@UBE_NXZ - new
+UND ?IsResourceLoaded@CResource@@UBE_NXZ - new
+UND ?OnResourceLoadAborted@CResource@@UAEXXZ - new
+UND ?OnResourceLoaded@CResource@@UAEXXZ - new
+UND ?PostTransfer@CDefClassBase@@UAEXXZ - new
+UND ?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z - new
+UND ?ResetDebugMemoryInUse@CResource@@UAEXXZ - new
+UND ?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z - new
+UND ?Transfer@CBossDef@@UAEXAAVCPersistContext@@@Z - new
+UND ?UnloadResource@CDefClassBase@@UAE_NXZ - new
+UND ?UnloadResource@CResource@@UAE_NXZ - new
+UND ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z - new
+UND _free - new

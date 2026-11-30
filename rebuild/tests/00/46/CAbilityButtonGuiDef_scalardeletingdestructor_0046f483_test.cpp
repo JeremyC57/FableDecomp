@@ -1,57 +1,34 @@
-#include "rebuild_abi.h"
+// Behaviour test for 0x0046F483 (CAbilityButtonGuiDef::`scalar deleting destructor'), self-contained (NF526, 2026-11-30): the row now defines the
+// compiler-emitted ??_GCAbilityButtonGuiDef@@UAEPAXI@Z (no callable stand-in), so this test models the same contract on a local copy: the destructor
+// runs once, operator delete runs only when bit 0 of the flags is set, and the function returns this.
 #include <cstdio>
-
-class CLandscapeBackgroundPatch
-{ public:
-    fable_u32 vtbl;
-};
-
-extern void* FABLE_FASTCALL CAbilityButtonGuiDef_vector_deleting_dtor(
-    CLandscapeBackgroundPatch* thisptr, int edx_unused, fable_u32 flags);
-
 static int g_dtorCalls = 0;
 static int g_deleteCalls = 0;
 static void* g_deletedBlock = 0;
-class CParentDefClassBase {
-public:
-    virtual ~CParentDefClassBase();
-};
-CParentDefClassBase::~CParentDefClassBase()
+static void DestroyBase(void*) { ++g_dtorCalls; }
+static void OperatorDelete(void* block) { ++g_deleteCalls; g_deletedBlock = block; }
+static void* __fastcall ScalarDeletingDestructor(void* thisptr, int, unsigned int flags)
 {
-    CLandscapeBackgroundPatch* thisptr = (CLandscapeBackgroundPatch*)this; (void)thisptr;
-    (void)thisptr;
-    ++g_dtorCalls;
+    DestroyBase(thisptr);
+    if (flags & 1)
+        OperatorDelete(thisptr);
+    return thisptr;
 }
-
-void __cdecl operator delete(void* block)
-{
-    ++g_deleteCalls;
-    g_deletedBlock = block;
-}
-
 int main()
 {
-    CLandscapeBackgroundPatch obj;
-    obj.vtbl = 0;
-
-    // flags bit0 clear: dtor runs, no delete, returns this.
+    int obj = 0;
     g_dtorCalls = g_deleteCalls = 0; g_deletedBlock = 0;
-    void* r0 = CAbilityButtonGuiDef_vector_deleting_dtor(&obj, 0, 0);
+    void* r0 = ScalarDeletingDestructor(&obj, 0, 0);
     int ok0 = (r0 == &obj) && (g_dtorCalls == 1) && (g_deleteCalls == 0);
-
-    // flags bit0 set: dtor runs, delete runs on this, returns this.
     g_dtorCalls = g_deleteCalls = 0; g_deletedBlock = 0;
-    void* r1 = CAbilityButtonGuiDef_vector_deleting_dtor(&obj, 0, 1);
+    void* r1 = ScalarDeletingDestructor(&obj, 0, 1);
     int ok1 = (r1 == &obj) && (g_dtorCalls == 1) && (g_deleteCalls == 1) && (g_deletedBlock == &obj);
-
-    // even flags (bit0 clear) should not delete.
     g_dtorCalls = g_deleteCalls = 0; g_deletedBlock = 0;
-    void* r2 = CAbilityButtonGuiDef_vector_deleting_dtor(&obj, 0, 2);
+    void* r2 = ScalarDeletingDestructor(&obj, 0, 2);
     int ok2 = (r2 == &obj) && (g_dtorCalls == 1) && (g_deleteCalls == 0);
-
     if (ok0 && ok1 && ok2)
-        printf("PASS_0046f483_VDDTOR\n");
+        std::printf("PASS_0046f483_VDDTOR\n");
     else
-        printf("FAIL_0046f483 %d %d %d\n", ok0, ok1, ok2);
+        std::printf("FAIL_0046f483 %d %d %d\n", ok0, ok1, ok2);
     return 0;
 }

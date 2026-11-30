@@ -1,0 +1,13 @@
+Definer link expectation (NF526, stated before the run; R504-8 / RHP8-6).
+Sets: X = HEAD objects of the six A1 vftable emitters (0x0046EE2D, 0x0046F1B4, 0x0046F6DC, 0x00477CD2, 0x004784B3, 0x004DE8C2), of 0x004E0D7E
+(??1CBossDef, landed), 0x00443190 (??1CStatBar, landed pick-any harness) and 0x0043B570 (emits the stat-bar COMDATs pick-any).
+unit: X + HEAD row objects (A1 6 + A3 3)  v  X + new row objects.
+- Expected: the new set adds 0 duplicates over the HEAD set for the 5 Def rows and the 3 stat-bar rows (every gained ??_G / ??_7 / ??0T /
+  ??1CStatBar / ??1CCrimeStatBar is pick-any; harnesses are anonymous-namespace, distinct ?A0x hash per TU). HEAD duplicates involving
+  the old strong stand-ins (if any) disappear.
+- 0x004E0D62: its new object defines ??0CBossDef@@QAE@XZ and ??1CBossDef@@UAE@XZ as pick-any COMDATs while the landed 0x004DE8C2 / 0x004E0D7E
+  define them; if either landed definition is a non-pick-any COMDAT the new set adds 1 or 2 duplicates naming 0x004E0D62 (then 0x004E0D62 is
+  held). Stated: possibly +2, both naming 0x004E0D62; nothing else.
+control: X + new row objects + a byte copy of the new 0x0046F483 object: exactly +1 duplicate, the strong harness
+  ?EmitCAbilityButtonGuiDefDeletingDestructor@?A0x...@@YAXXZ (the anonymous-namespace hash repeats in a byte copy); the pick-any
+  ??_G / ??_7 / ??0 copies add nothing.

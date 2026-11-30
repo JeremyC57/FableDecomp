@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+004431c0	??1CCrimeStatBar@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CCrimeStatBar@NPlayerGui@@QAE@XZ	004431c0 | ??1CRecordWithEntryList@@QAE@XZ | RELOCATION_MATCH | ??1CRecordWithEntryList
+00443bd0	??_GCStatBar@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCStatBar@NPlayerGui@@QAEPAXI@Z	00443bd0 | ?CGuiControlTreePane_Destructor_2@GuiControlTreePaneOverlay@@QAEPAU1@E@Z | RELOCATION_MATCH | CGuiControlTreePane_Destructor_2
+00443c10	??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z	00443c10 | ?CGuiControlTreePane_Destructor_3@GuiControlTreePaneOverlay@@QAEPAU1@E@Z | RELOCATION_MATCH | CGuiControlTreePane_Destructor_3

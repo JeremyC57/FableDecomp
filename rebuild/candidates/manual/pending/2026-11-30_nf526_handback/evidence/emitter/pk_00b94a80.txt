@@ -1,0 +1,12 @@
+# leaf ??0CEngineScene@@QAE@MKMMABVCCharString@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0CLess@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CEngineSceneUpdateStats@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$CAllocator@U?$SRbTreeNode@$0BA@@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$CAllocator@U?$SRbTreeNode@$0CA@@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$CAllocProxy@U?$SRbTreeNode@$0BA@@@@@QAE@ABU?$CAllocator@U?$SRbTreeNode@$0BA@@@@@PAU?$SRbTreeNode@$0BA@@@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$CAllocProxy@U?$SRbTreeNode@$0CA@@@@@QAE@ABU?$CAllocator@U?$SRbTreeNode@$0CA@@@@@PAU?$SRbTreeNode@$0CA@@@@Z
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??0?$CRbTreeBase@$0BA@@@QAE@ABU?$CAllocator@U?$SRbTreeNode@$0BA@@@@@@Z
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??0?$CRbTreeBase@$0CA@@@QAE@ABU?$CAllocator@U?$SRbTreeNode@$0CA@@@@@@Z
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ??0?$CRbTree@$0BA@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ??0?$CRbTree@$0CA@@@QAE@XZ
+EQ        EQ                 00b98a10 o        pickany     30 leaf=n reach=n ??_GCEngineScene@@UAEPAXI@Z

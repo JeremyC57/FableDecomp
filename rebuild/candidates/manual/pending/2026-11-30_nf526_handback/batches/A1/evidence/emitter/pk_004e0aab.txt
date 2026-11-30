@@ -1,0 +1,3 @@
+# leaf ??0CTCGatherPointBase@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CRetailVector@UCIntelligentPointerThing@@@@QAE@XZ
+EQ        EQ                 004e28d5 o        pickany     28 leaf=n reach=n ??_GCTCGatherPointBase@@UAEPAXI@Z

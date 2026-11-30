@@ -151,7 +151,6 @@ _helper_5b155a	0042a8bd	0042b44a
 @CActiveFile_Helper_0043f230@4	0043f230	0043fcd0
 ?Release@T@@QAEXPAX0@Z	0043f510	0043fdc0
 ?CActiveFile_Base_OnReadFinished@@YIXPAUCActiveFile@@@Z	00440730	00441670
-?SortTreeRecursively@GuiTreeStorageOverlay@@QAEXXZ	004407b0	00443bd0
 ?DeleteData@?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@SIXPAX@Z	00443520	004440c0
 ?DeleteData@?$CCountedPointer@VCDrawStatUpdates@NPlayerGui@@@@SIXPAX@Z	004437c0	00444590
 ?Destroy_004437e0@@YIXPAX@Z	004437e0	00444600
@@ -7485,7 +7484,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ?Update@CDrawQuestInfo@NPlayerGui@@QAEXXZ	0064a32e	004383d0
 ?ClearGui@CPlayerGui@@QAEXXZ	00438230	00438400
 ?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	00440770	00443140
-?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ	004407b0	004431c0
 ?LowerBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z	00447c80	00445bd0
 ?UpperBound@CControlsMap@@QBEPBUCControlsEntry@@ABW4EGameAction@@@Z	00447ce0	00445bd0
 ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z	004498c0	00449b20
@@ -40664,3 +40662,19 @@ __purecall	00bfea08	00418b7a
 ?TransferOut@?$CPersistContext_TransferableComponent@E@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	00405a10	00405a60
 ?TransferOut@?$CPersistContext_TransferableComponent@C@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	004cbe00	004cc5c0
 ?Size@?$CPersistContext_TransferableVector@U?$pair@JPAVCOpinionDeed@@@std@@@@EAEJXZ	006c5080	006c9ee0
+?Copy@CAppearanceModifierScalingDef@@UAEXPBVCDefClassBase@@@Z	0047852e	00478512
+?GetSizeofClass@CAppearanceModifierScalingDef@@UAEKXZ	004784e0	00478512
+?Transfer@CQuickAccessItemButtonGuiDef@@UAEXAAVCPersistContext@@@Z	0046ee6a	0046ef6b
+?Copy@CQuickAccessItemButtonGuiDef@@UAEXPBVCDefClassBase@@@Z	0046ef87	0046ef6b
+?GetSizeofClass@CQuickAccessItemButtonGuiDef@@UAEKXZ	0046ee66	0046ef6b
+?Transfer@CAbilityButtonGuiDef@@UAEXAAVCPersistContext@@@Z	0046f203	0046f483
+?Copy@CAbilityButtonGuiDef@@UAEXPBVCDefClassBase@@@Z	0046f49f	0046f483
+?GetSizeofClass@CAbilityButtonGuiDef@@UAEKXZ	0046f1ff	0046f483
+?Transfer@CLensFlareElementDef@@UAEXAAVCPersistContext@@@Z	0046f727	0046f760
+?Copy@CLensFlareElementDef@@UAEXPBVCDefClassBase@@@Z	0046f77c	0046f760
+?GetSizeofClass@CLensFlareElementDef@@UAEKXZ	0046f723	0046f760
+??_ECQuickAccessItemButtonGuiDef@@UAEPAXI@Z	0046ef6b	0046ee2d
+??_ECAbilityButtonGuiDef@@UAEPAXI@Z	0046f483	0046f1b4
+??_ECLensFlareElementDef@@UAEPAXI@Z	0046f760	0046f6dc
+??_ECEngineLocalDetailObjectDef@@UAEPAXI@Z	00477943	00477cd2
+??_ECAppearanceModifierScalingDef@@UAEPAXI@Z	00478512	004784b3

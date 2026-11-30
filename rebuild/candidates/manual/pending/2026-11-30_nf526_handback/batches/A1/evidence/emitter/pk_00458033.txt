@@ -1,0 +1,4 @@
+# leaf ??0CSpecialAbilitiesDivineWrathDef@@QAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CRetailVector@VCDefString@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CRetailVector@M@@QAE@XZ
+EQ        EQ                 004580f5 o        pickany     28 leaf=n reach=n ??_GCSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z

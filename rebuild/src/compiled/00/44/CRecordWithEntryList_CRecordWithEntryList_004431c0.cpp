@@ -1,50 +1,23 @@
-// CRecordWithEntryList::~CRecordWithEntryList() -- destroy the entry list at +0x64 (clear, free the sentinel), then the out-of-line base destructor
-// Leaf: ??1CRecordWithEntryList
-// Retail: Fable.exe @ 0x004431C0, 38 bytes, unreferenced; 0x00443190 and 0x004431C0 are byte-identical. Catalog label
-// CTCAssassinRush::FinishMove is wrong: the body is an implicit destructor -- STLport ~_List_base on the member at +0x64
-// (out-of-line clear 0x004407B0, which frees each node after ~CWideString on node +0x18 = value +0x10, then
-// `if (sentinel) free(sentinel)` through 0x00BFEA14) and a tail jump to the base destructor 0x00442280 (vectors at
-// +0x30/+0x3c, ...). The same inline pattern appears in the unreferenced deleting destructors 0x00443BD0..0x00443CA0
-// and in 0x00444D90/0x00444DD0 (referenced only from code at 0x004451E0/0x00445250), all over the same base, so this is
-// a family of list-owning records; the real class names are not recoverable from the bytes, hence the behavioural name.
-// Layout: base 0x64 bytes (destructor out of line), std::list<entry> sentinel pointer at +0x64; entry = 16 bytes then a
-// CWideString (+0x10).
-// Shape: the destructor is implicit (no vptr store); DestroyRecordWithEntryList's qualified call emits it out of line.
-// Naming (NF451, 2026-11-25; r450b done through the shared header): this record derives from NPlayerGui::CStatBase
-//   (engine/NPlayerGui_CStatBase.h, add-only no-containers view: +0x00..+0x30, the vptr and the scalar members), so the implicit
-//   base-destructor call names 0x00442280 ??1CStatBase@NPlayerGui@@QAE@XZ (FableWin.pdb only, r449c best guess); was ??1CRecordBase@@QAE@XZ.
-//   The derived model pads +0x30..+0x64 itself (the base's two STLport vectors +0x30/+0x3C, left out of the view, and the
-//   derived scalar members).
+// NPlayerGui::CCrimeStatBar::~CCrimeStatBar() -- the implicit destructor: the inherited ~CStatBar expanded (the ChangeTexts list: clear 0x004407B0 out of line,
+//   then free of its node), then ~CStatBase 0x00442280
+// Leaf: ??1CCrimeStatBar@NPlayerGui@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004431C0, 38 bytes, no code reference (a stat-bar COMDAT the PlayerGui TU keeps); byte-identical to ~CStatBar 0x00443190.
+// Identity: FableWin.pdb ??1CCrimeStatBar@NPlayerGui@@QAE@XZ (one PDB set: used as proven; FableWin's stat-bar order, NF523). HP30's 0x0043B570 object emits this
+//   COMDAT pick-any EQ to 0x004431C0 (HP30 evidence/i2).
+// Shape (NF526, 2026-11-30, HP30's binder form, R523-1): the class from its shared header with the implicit-destructor opt-ins (HP30's
+//   FABLE_RETAIL_NPLAYERGUI_CCRIMESTATBAR_IMPLICIT_DTOR); the compiler emits the destructor as a pick-any COMDAT from the harness below (an emission
+//   helper in an anonymous namespace, not a retail function). Was the row-local stand-in ??1CRecordWithEntryList@@QAE@XZ.
+// Callees: std::_List_base<CChangeText>::clear 0x004407B0, free 0x00BFEA14, ~CStatBase 0x00442280.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_GUIMODE
-#define FABLE_RETAIL_NPLAYERGUI_CSTATBASE_NO_CONTAINERS
-#include "engine/NPlayerGui_CStatBase.h"                // ~CStatBase 0x00442280 (FableWin.pdb ??1CStatBase@NPlayerGui@@QAE@XZ)
-#include <stdlib.h>
-class CWideString {
-public:
-    void* PData;
-    ~CWideString();                                      // 0x0099B510
-};
-struct CListEntry {
-    long        Key[4];                                  // +0x00
-    CWideString Name;                                    // +0x10
-};
-namespace std {
-template <class T> struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
-template <class T> class _List_base {
-public:
-    _List_node_base<T>* _M_node;                         // sentinel
-    ~_List_base() { clear(); if (_M_node) free(_M_node); }
-    void clear();                                        // 0x004407B0
-};
-template <class T> class list : public _List_base<T> {};
-}
-class CRecordWithEntryList : public NPlayerGui::CStatBase {
-public:
-    unsigned char _body[0x64 - 0x30];                    // +0x30 (base vectors, derived scalars)
-    std::list<CListEntry> Entries;                       // +0x64
-};
-void DestroyRecordWithEntryList(CRecordWithEntryList* p)  // emission helper, not a retail function
-{
-    p->CRecordWithEntryList::~CRecordWithEntryList();
-}
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_IMPLICIT_DTOR
+#define FABLE_RETAIL_NPLAYERGUI_CCRIMESTATBAR_IMPLICIT_DTOR
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "fable_string.h"
+#include "engine/CRGBColour.h"
+#include "engine/NPlayerGui_CCrimeStatBar.h"
+
+namespace { void EmitCCrimeStatBarDestructor(NPlayerGui::CCrimeStatBar* p) { p->NPlayerGui::CCrimeStatBar::~CCrimeStatBar(); } }

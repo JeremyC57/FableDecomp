@@ -1,0 +1,11 @@
+# leaf ??0CTCMultiArrow@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0SAllocator@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CDefPointerMultiArrow@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$SAllocProxy@V?$CIntelligentPointer@VCThing@@@@@@QAE@ABUSAllocator@@PAV?$CIntelligentPointer@VCThing@@@@@Z
+EQ        EQ                 004a96f0 b,c      pickany     32 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$CVectorBase@V?$CIntelligentPointer@VCThing@@@@@@QAE@ABUSAllocator@@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+NEQ       NEQ                007cc990 o        pickany     40 leaf=n reach=n ??_GCTCMultiArrow@@UAEPAXI@Z

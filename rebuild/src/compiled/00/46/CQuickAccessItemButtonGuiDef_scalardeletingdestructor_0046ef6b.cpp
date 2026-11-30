@@ -1,23 +1,19 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// CQuickAccessItemButtonGuiDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of the header class: the implicit
+//   ~CQuickAccessItemButtonGuiDef, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046EF6B, 28 bytes, thiscall, `ret 4`. Identity: slot 0 of vtable 0x012360A4, whose RTTI type
+//   descriptor is .?AVCQuickAccessItemButtonGuiDef@@ (rtti-vtables-full.tsv; its only slot).
+// Name (NF526, 2026-11-30, HP30 header_lane screen "yes"): FableWin.pdb ??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z; Ego_d carved names ??_ECQuickAccessItemButtonGuiDef@@UAEPAXI@Z, the vftable slot spelling.
+//   Was ?CQuickAccessItemButtonGuiDef_scalar_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z on a row-local model; now the member VC7.1 emits for the shared
+//   header class (engine/CQuickAccessItemButtonGuiDef.h; no header declaration needed: the destructor is implicit and virtual through the base).
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-class CLandscapeBackgroundPatch;
-
-// scalar destructor (this-only member), relocation-masked call target
-// operator delete (cdecl), relocation-masked call target
-
-// `vector_deleting_destructor' @ 0x0046ef6b
-// __fastcall void* dtor(unsigned int flags) modeled as __fastcall(this, edx, flags)
-void* __fastcall CQuickAccessItemButtonGuiDef_scalar_deleting_destructor(
-    CLandscapeBackgroundPatch* thisptr, int /*edx*/, unsigned int flags)
+#include "engine/CQuickAccessItemButtonGuiDef.h"
+#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf).
+// Internal to this TU (anonymous namespace, so no two rows define the same harness symbol); never called.
+void EmitCQuickAccessItemButtonGuiDefDeletingDestructor()
 {
-    ((CParentDefClassBase*)(thisptr))->CParentDefClassBase::~CParentDefClassBase();
-    if (flags & 1)
-        operator delete(thisptr);
-    return thisptr;
+    delete new CQuickAccessItemButtonGuiDef;
+}
 }

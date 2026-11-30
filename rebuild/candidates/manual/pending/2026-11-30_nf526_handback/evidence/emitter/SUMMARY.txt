@@ -1,0 +1,32 @@
+004e0529 004de1df EQ        EQ                 004e0529 o        pickany     28 leaf=n reach=n ??_GCCreatureGeneratorDef@@UAEPAXI@Z
+00bbd660 00bbbf40 EQ        EQ                 00bbd660 o        pickany     30 leaf=n reach=n ??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z
+00bc7b00 00bc6b50 EQ        EQ                 00bc7b00 o        pickany     30 leaf=n reach=n ??_GCEnginePrimitiveManagerText@@UAEPAXI@Z
+00b98a10 00b94a80 EQ        EQ                 00b98a10 o        pickany     30 leaf=n reach=n ??_GCEngineScene@@UAEPAXI@Z
+0045ce06 0045647d NEQ       NEQ                0045ce06 o        pickany     38 leaf=n reach=n ??_GCEntitySoundDef@@UAEPAXI@Z
+004d83ef 004d3f83 # leaf ??_GCOpinionOfHeroDef@@UAEPAXI@Z  source_a=yes  
+00b15b20 00b103f0 EQ        EQ                 00b15b20 o        pickany     48 leaf=n reach=n ??_GCPSCEmitterGeneric@NParticleEngine@@UAEPAXI@Z
+00455899 00455876 NEQ       NEQ                00455899 o        pickany     40 leaf=n reach=n ??_GCSkyDef@@UAEPAXI@Z
+004580f5 00458033 EQ        EQ                 004580f5 o        pickany     28 leaf=n reach=n ??_GCSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z
+0045773e 00457716 EQ        EQ                 0045773e o        pickany     28 leaf=n reach=n ??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z
+00457b56 00457b35 # leaf ??_GCSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z  source_a=yes  
+004571ee 00457178 EQ        EQ                 004571ee o        pickany     28 leaf=n reach=n ??_GCSpecialAbilitiesMultiStrikeDef@@UAEPAXI@Z
+00457ac8 00457a83 NEQ       NEQ                00457ac8 o        pickany     30 leaf=n reach=n ??_GCSpecialAbilitiesTurncoatSpellDef@@UAEPAXI@Z
+00a0a920 00a0afe0 EQ        EQ                 00a0a920 o        pickany     30 leaf=n reach=n ??_GCSystemFont@@UAEPAXI@Z
+004d833e 004d3d0e EQ        EQ                 004d833e o        pickany     28 leaf=n reach=n ??_GCTCCarryable@@UAEPAXI@Z
+004e74dc 004e748a NEQ       NEQ                004e74dc o        pickany     31 leaf=n reach=n ??_GCTCCarrying@@UAEPAXI@Z
+004e28d5 004e0aab EQ        EQ                 004e28d5 o        pickany     28 leaf=n reach=n ??_GCTCGatherPointBase@@UAEPAXI@Z
+006ca740 006c9fe0 NEQ       NEQ                006ca740 o        pickany     48 leaf=n reach=n ??_GCTCHero@@UAEPAXI@Z
+007cc990 007cc7d0 NEQ       NEQ                007cc990 o        pickany     40 leaf=n reach=n ??_GCTCMultiArrow@@UAEPAXI@Z
+004d7e90 004d7e46 EQ        EQ                 004d7e90 o        pickany     38 leaf=n reach=n ??_GCTCOwnedEntity@@UAEPAXI@Z
+0079a4b0 00798e70 NEQ       NEQ                0079a4b0 o        pickany     48 leaf=n reach=n ??_GCTCShopKeeper@@UAEPAXI@Z
+004d88d6 004d8896 EQ        EQ                 004d88d6 o        pickany     38 leaf=n reach=n ??_GCTCSinglePersonOccupiable@@UAEPAXI@Z
+007eef60 007eebe0 EQ        EQ                 007eef60 o        pickany     30 leaf=n reach=n ??_GCTCSmashableBase@@UAEPAXI@Z
+008f2ac0 008f1cd0 EQ        EQ                 008f2ac0 o        pickany     30 leaf=n reach=n ??_GCTCTavernGameCardBase@@UAEPAXI@Z
+004d8b82 004d8b3c EQ        EQ                 004d8b82 o        pickany     38 leaf=n reach=n ??_GCTCTavernTankard@@UAEPAXI@Z
+004dc63d 004daee9 EQ        EQ                 004dc63d o        pickany     28 leaf=n reach=n ??_GCTCVillageMember@@UAEPAXI@Z
+007df2e0 007de4a0 EQ        EQ                 007df2e0 o        pickany     40 leaf=n reach=n ??_GCTCWallMount@@UAEPAXI@Z
+007dfad0 007df610 NEQ       NEQ                007dfad0 o        pickany     40 leaf=n reach=n ??_GCTCWallMountEffects@@UAEPAXI@Z
+004e2d89 004e1105 NEQ       NEQ                004e2d89 o        pickany     28 leaf=n reach=n ??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z
+009e2b20 00b52250 EQ        EQ                 009e2b20 o        pickany     30 leaf=n reach=n ??_GCVertexBufferBase@@UAEPAXI@Z
+007b3e50 007b3120 EQ        EQ                 007b3e50 o        pickany     31 leaf=n reach=n ??_GCEventApologyReceived@NEntityEvents@@UAEPAXI@Z
+005455f0 00544c10 EQ        EQ                 005455f0 o        pickany     30 leaf=n reach=n ??_GCSpellContainerList@NUISystem@@UAEPAXI@Z

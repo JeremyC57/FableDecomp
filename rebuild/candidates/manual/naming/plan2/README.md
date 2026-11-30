@@ -30,3 +30,8 @@ expert game reverse engineer. The coordinator adopted it on 2026-11-30, after th
 - **RP-7 yes,** from phase 2.
 - **RP-8 yes,** after the five-pair sample.
 - **RP-9 no:** the NUISystem branch goes to HEADER_QUEUE.
+
+## Measured against the plan
+- **P1 "yes" pairs (NF526):** 5 of 41 gated, against the plan's about 38 (14 abstract on the screen config, 15 with no vftable
+  emission because the only constructor is out of line, 3 leaf differs, 3 held, 1 false pair). P1's opt-in rate is measured by NF528's
+  `MACRO_YIELD.tsv`.

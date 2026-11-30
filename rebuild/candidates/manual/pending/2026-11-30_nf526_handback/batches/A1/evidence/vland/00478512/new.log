@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00478512   WARN STANDIN_LEAF ??_GCAppearanceModifierScalingDef@@UAEPAXI@Z (catalog CAppearanceModifierScalingDef::`scalar_deleting_destructor'; names another function)
+00478512   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00478512 RELOCATION_MATCH CAppearanceModifierScalingDef::??_GCAppearanceModifierScalingDef@@UAEPAXI@Z

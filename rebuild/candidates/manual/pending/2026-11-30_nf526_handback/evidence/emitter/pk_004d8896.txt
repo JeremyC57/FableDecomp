@@ -1,0 +1,5 @@
+# leaf ??0CTCSinglePersonOccupiable@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ        EQ                 004d67a6 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+EQ        EQ                 004d88d6 o        pickany     38 leaf=n reach=n ??_GCTCSinglePersonOccupiable@@UAEPAXI@Z

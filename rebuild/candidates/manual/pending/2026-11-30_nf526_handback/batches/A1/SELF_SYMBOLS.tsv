@@ -1,0 +1,6 @@
+address	symbol	status	leaf_given	current_line
+0046ef6b	??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z	0046ef6b | ?CQuickAccessItemButtonGuiDef_scalar_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
+0046f483	??_GCAbilityButtonGuiDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAbilityButtonGuiDef@@UAEPAXI@Z	0046f483 | ?CAbilityButtonGuiDef_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
+0046f760	??_GCLensFlareElementDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLensFlareElementDef@@UAEPAXI@Z	0046f760 | ?CLensFlareElementDef_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
+00477943	??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z	00477943 | ?CEngineLocalDetailObjectDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
+00478512	??_GCAppearanceModifierScalingDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAppearanceModifierScalingDef@@UAEPAXI@Z	00478512 | ?CAppearanceModifierScalingDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'

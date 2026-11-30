@@ -1,0 +1,35 @@
+graded False ?CLensFlareElementDef_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z -> ??_GCLensFlareElementDef@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+DEF ??0CLensFlareElementDef@@QAE@XZ - -> pickany/code
+DEF ??0CRGBColour@@QAE@XZ - -> pickany/code
+DEF ??_7CLensFlareElementDef@@6B@ - -> pickany/data
+DEF ??_GCLensFlareElementDef@@UAEPAXI@Z - -> pickany/code
+DEF ?CLensFlareElementDef_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z strong/code -> -
+DEF ?EmitCLensFlareElementDefDeletingDestructor@?A0x1a57bea4@@YAXXZ - -> strong/code
+UND ??0CParentDefClassBase@@QAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_GCLensFlareElementDef@@UAEPAXI@Z - new
+UND ?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z - new
+UND ?CanAbortResourceLoad@CResource@@UBE_NJ@Z - new
+UND ?Copy@CLensFlareElementDef@@UAEXPBVCDefClassBase@@@Z - new
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND ?GetDebugMemoryInUse@CResource@@UBEKXZ - new
+UND ?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - new
+UND ?GetSizeofClass@CLensFlareElementDef@@UAEKXZ - new
+UND ?GetUnloadableMemory@CResource@@UBEKXZ - new
+UND ?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z - new
+UND ?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z - new
+UND ?IsParentDef@CParentDefClassBase@@UBE_NXZ - new
+UND ?IsResourceLoaded@CResource@@UBE_NXZ - new
+UND ?OnResourceLoadAborted@CResource@@UAEXXZ - new
+UND ?OnResourceLoaded@CResource@@UAEXXZ - new
+UND ?PostTransfer@CDefClassBase@@UAEXXZ - new
+UND ?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z - new
+UND ?ResetDebugMemoryInUse@CResource@@UAEXXZ - new
+UND ?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z - new
+UND ?Transfer@CLensFlareElementDef@@UAEXAAVCPersistContext@@@Z - new
+UND ?UnloadResource@CDefClassBase@@UAE_NXZ - new
+UND ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z - new

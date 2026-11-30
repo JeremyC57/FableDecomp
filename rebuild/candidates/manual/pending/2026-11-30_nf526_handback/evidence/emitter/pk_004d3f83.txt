@@ -1,0 +1,5 @@
+# leaf ??_GCOpinionOfHeroDef@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??0CDefIndex@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CDefClassBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CSubDefClassBase@@UAE@XZ
+NOADDR    NOADDR                    - -        strong      22 leaf=n reach=n ??0COpinionOfHeroDef@@QAE@XZ

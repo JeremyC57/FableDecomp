@@ -66,6 +66,8 @@ a case needs it. The coordinator keeps this page current.
 - UNITS.tsv: rows that need each other (a ctor and the callee it newly defines) share one unit value.
 - A TABLE_CHANGES line must be witnessed by a row of the run. A rewitness or add witnessed outside the run goes in HAND_TABLE_CHANGES.tsv:
   the lander drops it otherwise.
+- An edited test goes in `<run>/tests/<addr>_test.cpp`. The lander copies tests only from there: a test in `rows/` is not copied, and the
+  row is held on the HEAD test (NF526: LINK_FAIL).
 - Pick-any copies a unit gains: `leafref n, reach n` may land, NOADDR included. A gained `reach y` copy must read EQ (give pk its address
   with `--addrs`) or the row is held (R524-1).
 

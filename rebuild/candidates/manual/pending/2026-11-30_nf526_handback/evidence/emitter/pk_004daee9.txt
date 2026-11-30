@@ -1,0 +1,3 @@
+# leaf ??0CTCVillageMember@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??0CDefPointerVillageMemberDef@@QAE@XZ
+EQ        EQ                 004dc63d o        pickany     28 leaf=n reach=n ??_GCTCVillageMember@@UAEPAXI@Z

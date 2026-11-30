@@ -1,0 +1,4 @@
+address	catalog_name	module	note
+004431c0	NPlayerGui::CCrimeStatBar::~CCrimeStatBar	NPlayerGui::CCrimeStatBar	was _global::StdList_Dtor_004431c0 / _global (auto-re-candidates name + functions.tsv module)
+00443bd0	NPlayerGui::CStatBar::`scalar deleting destructor'	NPlayerGui::CStatBar	was CGuiControlTreePane_Destructor_2 / _global
+00443c10	NPlayerGui::CCrimeStatBar::`scalar deleting destructor'	NPlayerGui::CCrimeStatBar	was CGuiControlTreePane_Destructor_3 / _global

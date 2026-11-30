@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0046f760   WARN STANDIN_LEAF ??_GCLensFlareElementDef@@UAEPAXI@Z (catalog CLensFlareElementDef::`scalar_deleting_destructor'; names another function)
+0046f760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  0046f760 RELOCATION_MATCH CLensFlareElementDef::??_GCLensFlareElementDef@@UAEPAXI@Z

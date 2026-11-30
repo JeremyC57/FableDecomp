@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0046f483   WARN STANDIN_LEAF ??_GCAbilityButtonGuiDef@@UAEPAXI@Z (catalog CAbilityButtonGuiDef::`scalar_deleting_destructor'; names another function)
+0046f483   RELOCATION_MATCH LINK_FAIL `scalar_deleting_destructor'
+
+WINS: 0

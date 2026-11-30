@@ -134,7 +134,8 @@ checks and rulings. In short:
 | 2026-11-30 | NF523 | 8 / 9 / 12 | 4 (+1 agree_std) | stat-bar list selves 0x004407B0 / 0x0043FD40 / 0x0043FD80; DeleteData / Reset for CMultiStatBar / CAutoPickupBar; new NPlayerGui_CAutoPickupBar.h + implicit-dtor opt-ins (includer proof by the coordinator, R523-2); 11 self-target verdicts |
 | 2026-11-30 | HP29 | header lane / 3 | 18 | 15 CIntelligentPointer ??_G rows (header already emits them; label was a heuristic miss); Def GetSizeofClass 0x0045853A / 0x00677350; 0x0082A460 on CFadeInFadeOutBase inline-ctor opt-in; 0x00BE8920 virtual CTemporaryBuffer dtor (landed by hand, DIFFER both sides; 0x00A98910 split closes) |
 | 2026-11-30 | HP30 | header lane / 3 | 5 | stat-bar binders 0x00443190..0x00443CA0 + four 0x0043B570 copies EQ (CCrimeStatBar implicit-dtor opt-in); header_lane screen: yes 56 / opt-in 161 -> naming, no 12 + 10 hand-read -> HEADER_QUEUE |
-| running | NF526 | naming (second) | - | HP30 screen yes (41 new ??_G) + opt-in (161, by macro); 0x004431C0 / 0x00443BD0 / 0x00443C10; 0x00454F7C |
+| 2026-11-30 | NF526 | P1 (HP30 screen) | 8 | five Def ??_G (yes pairs 5 of 41: 14 abstract, 15 no vftable emission, 3 leaf differs, 3 held, 1 false) + three stat-bar binders; NF526-1..3 |
+| running | NF528 | P1 (opt-in pairs) | - | 0x004784E4; NF526-1 probe; HP30 opt-in pairs (161) by macro |
 | 2026-11-30 | NF525 | naming / 3 | 9 | I2 + I3 (NF524) and P1 (port_onto_header calibration, 4 of 4); PORT_SCREEN: 532 pairs -> 322 candidates, 118 T3, 64 inherited_slot; R525-1..3 |
 | running | NF527 | naming (second) | - | NF525 PORT_SCREEN candidates by header; 0x004B6AA0 / 0x009A6B70; 0x0043B570 singleton opt-in; ??_E rows; namespace rows |
 | 2026-11-30 | NF524 | 8 / 9 / 12 | - | I1 14 port_onto_header rows gated (to land; 7 ALL_EQ, 7 by R524-1); I2 / I3 partly gated (NF525 finishes); 0x00548790 needs 14 accessors; 0x0052EEC0 held |

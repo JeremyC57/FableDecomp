@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0046ef6b   WARN STANDIN_LEAF ??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z (catalog CQuickAccessItemButtonGuiDef::`scalar_deleting_destructor'; names another function)
+0046ef6b   RELOCATION_MATCH LINK_FAIL `scalar_deleting_destructor'
+0046f483   WARN STANDIN_LEAF ??_GCAbilityButtonGuiDef@@UAEPAXI@Z (catalog CAbilityButtonGuiDef::`scalar_deleting_destructor'; names another function)
+0046f483   RELOCATION_MATCH LINK_FAIL `scalar_deleting_destructor'
+0046f760   WARN STANDIN_LEAF ??_GCLensFlareElementDef@@UAEPAXI@Z (catalog CLensFlareElementDef::`scalar_deleting_destructor'; names another function)
+0046f760   RELOCATION_MATCH LINK_FAIL `scalar_deleting_destructor'
+00477943   WARN STANDIN_LEAF ??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z (catalog CEngineLocalDetailObjectDef::`scalar_deleting_destructor'; names another function)
+00477943   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00478512   WARN STANDIN_LEAF ??_GCAppearanceModifierScalingDef@@UAEPAXI@Z (catalog CAppearanceModifierScalingDef::`scalar_deleting_destructor'; names another function)
+00478512   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00477943 RELOCATION_MATCH CEngineLocalDetailObjectDef::??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z
+  00478512 RELOCATION_MATCH CAppearanceModifierScalingDef::??_GCAppearanceModifierScalingDef@@UAEPAXI@Z

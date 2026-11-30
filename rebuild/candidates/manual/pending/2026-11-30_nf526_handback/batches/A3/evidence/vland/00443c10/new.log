@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00443c10   WARN STANDIN_LEAF ??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z (catalog CGuiControlTreePane_Destructor_3; names another function)
+00443c10   RELOCATION_MATCH PASS   CGuiControlTreePane_Destructor_3
+
+WINS: 1
+  00443c10 RELOCATION_MATCH _global::??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z

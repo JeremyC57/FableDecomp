@@ -123557,7 +123557,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443bd0'
-        Module = '_global'
+        Module = 'NPlayerGui::CStatBar'
         Source = '00/44/global_CGuiControlTreePaneDestructor2_00443bd0.cpp'
         TestSource = '00/44/global_CGuiControlTreePaneDestructor2_00443bd0_test.cpp'
         PassPattern = 'GUI_TREE_DTOR2_PASS'
@@ -123949,7 +123949,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00443c10'
-        Module = '_global'
+        Module = 'NPlayerGui::CCrimeStatBar'
         Source = '00/44/global_CGuiControlTreePaneDestructor3_00443c10.cpp'
         TestSource = '00/44/global_CGuiControlTreePaneDestructor3_00443c10_test.cpp'
         PassPattern = 'GUI_TREE_DTOR2_PASS'
@@ -260303,7 +260303,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004431c0'
-        Module = '_global'
+        Module = 'NPlayerGui::CCrimeStatBar'
         Source = '00/44/CRecordWithEntryList_CRecordWithEntryList_004431c0.cpp'
         TestSource = '00/44/CRecordWithEntryList_CRecordWithEntryList_004431c0_test.cpp'
         PassPattern = '004431c0_TEST PASS'

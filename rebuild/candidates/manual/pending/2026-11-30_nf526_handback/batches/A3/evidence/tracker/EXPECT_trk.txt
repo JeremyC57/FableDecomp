@@ -1,0 +1,7 @@
+Tracker expectation (NF526, stated before the run). Base = HEAD tree (trk_sandbox25 "-"), unit = spec_all.json (A1 + A3: rows, A3 CATALOG
+lines first, A1 HAND slot adds, relpairs HEAD -> new, i.e. A3's two TABLE_CHANGES deletes), same tree, REPO_STABLE both.
+- 0x0046EF6B / 0x0046F483 / 0x0046F760 / 0x00477943 / 0x00478512: rtti_identified -> agree_pdb (self ??_G<T>, ??_E<T> slot add folded).
+- 0x004431C0 / 0x00443BD0 / 0x00443C10: agree_unverified -> agree_pdb (FableWin one-PDB names).
+- 0x004407B0: split_unknown 3 -> agree_* 1 (the SortTreeRecursively and clear<UCListEntry> spellings gone; the CChangeText clear stays):
+  SPLIT_CLOSED; its status becomes agree_std or agree_unverified (a std:: template member with no PDB spelling check), not agree_pdb.
+- Nothing else moves; 0 NEW_SPLIT. agree_pdb 32,045 -> 32,053 (+8).

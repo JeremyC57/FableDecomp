@@ -1,0 +1,17 @@
+# leaf ??_GCSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__true_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$allocator@M@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$allocator@M@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??0?$allocator@M@std@@QAE@ABV01@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@PAM@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy@PAMM@std@@YAXPAM00@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@PAM@std@@YAXPAM0@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$vector@MV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@@Z
+EQ        EQ                 0041971e b        pickany     14 leaf=n reach=n ??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      29 leaf=n reach=n ??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=y reach=y ??1CSpecialAbilitiesFireballSpellDef@@UAE@XZ

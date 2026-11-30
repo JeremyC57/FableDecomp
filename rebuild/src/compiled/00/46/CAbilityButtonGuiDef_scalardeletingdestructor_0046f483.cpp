@@ -1,42 +1,19 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-
-// CAbilityButtonGuiDef::`scalar deleting destructor' @ 0x0046f483
-//
-// Standard MSVC vector-deleting-destructor thunk. Retail:
-//   push esi ; mov esi,ecx        ; esi = this
-//   call <scalar destructor>      ; this in ecx (thiscall)
-//   test [esp+8],1                ; (flags & 1) -> should free backing block
-//   je  skip
-//   push esi ; call operator delete ; pop ecx
-//   mov eax,esi ; pop esi ; ret 4
-//
-// Modeled __fastcall so 'this' arrives in ecx exactly as the thiscall passes it;
-// the second (edx) slot is an unused placeholder, the 'flags' word is the single
-// stack parameter (at [esp+8] after the push esi), matching the retail test.
-
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// CAbilityButtonGuiDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of the header class: the implicit
+//   ~CAbilityButtonGuiDef, then operator delete when bit 0 of the flags is set; returns this
+// Leaf: ??_GCAbilityButtonGuiDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0046F483, 28 bytes, thiscall, `ret 4`. Identity: slot 0 of vtable 0x0123610C, whose RTTI type
+//   descriptor is .?AVCAbilityButtonGuiDef@@ (rtti-vtables-full.tsv; its only slot).
+// Name (NF526, 2026-11-30, HP30 header_lane screen "yes"): Ego_d carved names ??_GCAbilityButtonGuiDef@@UAEPAXI@Z; FableWin.pdb ??_ECAbilityButtonGuiDef@@UAEPAXI@Z, the vftable slot spelling.
+//   Was ?CAbilityButtonGuiDef_vector_deleting_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z on a row-local model; now the member VC7.1 emits for the shared
+//   header class (engine/CAbilityButtonGuiDef.h; no header declaration needed: the destructor is implicit and virtual through the base).
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-class CLandscapeBackgroundPatch
-{ public:
-    fable_u32 vtbl; // this+0x00 (layout inferred; only 'this' is used)
-};
-
-// Scalar (ordinary) destructor; thisptr in ecx -> modeled __fastcall.
-
-// operator delete (engine allocator free), __cdecl argument pushed.
-
-void* FABLE_FASTCALL CAbilityButtonGuiDef_vector_deleting_dtor(
-    CLandscapeBackgroundPatch* thisptr, int edx_unused, fable_u32 flags)
+#include "engine/CAbilityButtonGuiDef.h"
+#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf).
+// Internal to this TU (anonymous namespace, so no two rows define the same harness symbol); never called.
+void EmitCAbilityButtonGuiDefDeletingDestructor()
 {
-    (void)edx_unused;
-    ((CParentDefClassBase*)(thisptr))->CParentDefClassBase::~CParentDefClassBase();
-    if (flags & 1)
-    {
-        operator delete(thisptr);
-    }
-    return thisptr;
+    delete new CAbilityButtonGuiDef;
+}
 }

@@ -1,0 +1,5 @@
+# leaf ??0CThingPhysicalSwitchDef@@QAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0CEngineGraphic@@QAE@XZ
+NEQ       NEQ                00454b4c b        pickany      5 leaf=n reach=n ??1CThingBaseDef@@UAE@XZ
+EQ        EQ                 0045951b o        pickany     28 leaf=n reach=n ??_GCThingPhysicalSwitchDef@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        strong      39 leaf=n reach=n ?EmitCThingPhysicalSwitchDefConstructor@?A0x0eee7c01@@YAXXZ

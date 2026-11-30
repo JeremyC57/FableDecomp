@@ -1,0 +1,14 @@
+graded False ?CGuiControlTreePane_Destructor_3@GuiControlTreePaneOverlay@@QAEPAU1@E@Z -> ??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 59 59
+DEF ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ - -> pickany/code
+DEF ??1CCrimeStatBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??1CStatBar@NPlayerGui@@QAE@XZ - -> pickany/code
+DEF ??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z - -> pickany/code
+DEF ?CGuiControlTreePane_Destructor_3@GuiControlTreePaneOverlay@@QAEPAU1@E@Z strong/code -> -
+DEF ?EmitCCrimeStatBarDeletingDestructor@?A0xf862df9e@@YAXPAVCCrimeStatBar@NPlayerGui@@@Z - -> strong/code
+DEF ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z - -> pickany/code
+UND ?SortTreeRecursively@GuiTreeStorageOverlay@@QAEXXZ head -
+UND ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ - new

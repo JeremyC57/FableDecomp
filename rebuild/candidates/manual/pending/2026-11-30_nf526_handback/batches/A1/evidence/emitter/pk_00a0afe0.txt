@@ -1,0 +1,5 @@
+# leaf ??0CRenderManagerCore@@QAE@AAVCDisplayManager@@K@Z  source_a=yes  
+EQ        EQ                 00a0a8f0 c        pickany     18 leaf=n reach=n ??0CSystemFont@@QAE@XZ
+EQ        EQ                 00a0a920 o        pickany     30 leaf=n reach=n ??_GCSystemFont@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CPixelFormat@@QAE@XZ
+NEQ       NEQ                00a0b590 c        pickany     30 leaf=n reach=n ??_GCRenderManagerCore@@UAEPAXI@Z

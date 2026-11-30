@@ -1,0 +1,6 @@
+== A3 (table: repo HEAD de8e00603e)
+-- TABLE_CHANGES
+{'delete': 2} misses 0
+multi-target before 21 after 21 new []
+-- HAND_TABLE_CHANGES
+(header only: no lines)

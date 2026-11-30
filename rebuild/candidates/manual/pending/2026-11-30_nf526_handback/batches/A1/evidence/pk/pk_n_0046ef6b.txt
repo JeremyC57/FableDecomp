@@ -1,0 +1,4 @@
+# leaf ??_GCQuickAccessItemButtonGuiDef@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C2DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CQuickAccessItemButtonGuiDef@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      46 leaf=n reach=n ?EmitCQuickAccessItemButtonGuiDefDeletingDestructor@?A0xfb10d8c5@@YAXXZ

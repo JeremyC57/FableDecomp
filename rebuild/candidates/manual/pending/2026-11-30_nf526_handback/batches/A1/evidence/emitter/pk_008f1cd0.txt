@@ -1,0 +1,10 @@
+# leaf ??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$CAllocator@PAVCCard@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$CAllocator@UCIntelligentPointerThing@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$CAllocProxy@PAVCCard@@@@QAE@ABU?$CAllocator@PAVCCard@@@@PAPAVCCard@@@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$CAllocProxy@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@PAUCIntelligentPointerThing@@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$CVectorBase@PAVCCard@@@@QAE@ABU?$CAllocator@PAVCCard@@@@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$CVectorBase@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CVector@PAVCCard@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0?$CVector@UCIntelligentPointerThing@@@@QAE@XZ
+EQ        EQ                 008f2ac0 o        pickany     30 leaf=n reach=n ??_GCTCTavernGameCardBase@@UAEPAXI@Z

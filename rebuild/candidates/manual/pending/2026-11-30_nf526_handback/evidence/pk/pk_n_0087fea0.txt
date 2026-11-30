@@ -1,0 +1,6 @@
+# leaf ??_GCEventKicked@NEntityEvents@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CEventBase@NEntityEvents@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CEventBase@NEntityEvents@@UAE@XZ
+NEQ       NEQ                0057a502 o        pickany     31 leaf=n reach=n ??_GCEventBase@NEntityEvents@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CEventKicked@NEntityEvents@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      36 leaf=n reach=n ?EmitCEventKickedDeletingDestructor@?A0x0efe64df@@YAXXZ

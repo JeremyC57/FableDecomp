@@ -1,0 +1,5 @@
+# leaf ??0CTCTavernTankard@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+EQ        EQ                 004d67e3 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+EQ        EQ                 004d8b82 o        pickany     38 leaf=n reach=n ??_GCTCTavernTankard@@UAEPAXI@Z

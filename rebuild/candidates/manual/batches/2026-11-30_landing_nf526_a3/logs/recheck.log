@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004431c0   RELOCATION_MATCH PASS   StdList_Dtor_004431c0
+00443bd0   WARN STANDIN_LEAF ??_GCStatBar@NPlayerGui@@QAEPAXI@Z (catalog CGuiControlTreePane_Destructor_2; names another function)
+00443bd0   RELOCATION_MATCH PASS   CGuiControlTreePane_Destructor_2
+00443c10   WARN STANDIN_LEAF ??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z (catalog CGuiControlTreePane_Destructor_3; names another function)
+00443c10   RELOCATION_MATCH PASS   CGuiControlTreePane_Destructor_3
+
+WINS: 3
+  004431c0 RELOCATION_MATCH _global::??1CCrimeStatBar@NPlayerGui@@QAE@XZ
+  00443bd0 RELOCATION_MATCH _global::??_GCStatBar@NPlayerGui@@QAEPAXI@Z
+  00443c10 RELOCATION_MATCH _global::??_GCCrimeStatBar@NPlayerGui@@QAEPAXI@Z

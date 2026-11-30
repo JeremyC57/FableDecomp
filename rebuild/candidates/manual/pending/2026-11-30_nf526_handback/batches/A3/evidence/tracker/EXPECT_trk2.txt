@@ -1,0 +1,5 @@
+Tracker expectation, rerun 2 (NF526, stated before the run; HEAD de8e00603e after NF525 landed). Base base2 = tree; unit u2 = spec_all2.json =
+spec_all.json + the 11 A1 TABLE_CHANGES slot adds (each the target's own landed self spelling) in its table_add_file. Same moves as run 1:
+5 A1 rows rtti_identified -> agree_pdb, 3 A3 rows agree_unverified -> agree_pdb, 0x004407B0 SPLIT_CLOSED (-> agree_std); the 11 slot adds change
+no status (spelling count 1 -> 1 at 0x0046EE6A, 0x0046EF87, 0x0046EE66, 0x0046F203, 0x0046F49F, 0x0046F1FF, 0x0046F727, 0x0046F77C, 0x0046F723,
+0x0047852E, 0x004784E0). 0 NEW_SPLIT; agree_pdb = base2 + 8.

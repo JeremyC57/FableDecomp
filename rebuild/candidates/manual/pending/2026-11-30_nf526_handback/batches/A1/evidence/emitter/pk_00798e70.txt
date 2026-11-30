@@ -1,0 +1,18 @@
+# leaf ??0CTCShopKeeper@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b        pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0SCustomerAllocProxy@@QAE@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0CEngineGraphic@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ        EQ                 004d67a6 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+EQ_AMBIG  EQ                 004b6830 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG  EQ                 006c4ce0 c        pickany     18 leaf=n reach=n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?SetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QAEXPAVCThingCreatureBase@@@Z
+EQ_AMBIG  EQ                 006ef410 b,c      pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z
+EQ_AMBIG  EQ                 0078e5b0 c        pickany     37 leaf=n reach=n ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     65 leaf=n reach=n ?uninitialized_fill_n@CCustomerVector@@SAPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV2@KABV2@@Z
+NOADDR    NOADDR                    - -        pickany    144 leaf=n reach=n ??0CCustomerVector@@QAE@K@Z
+NEQ       NEQ                0079a4b0 o        pickany     48 leaf=n reach=n ??_GCTCShopKeeper@@UAEPAXI@Z

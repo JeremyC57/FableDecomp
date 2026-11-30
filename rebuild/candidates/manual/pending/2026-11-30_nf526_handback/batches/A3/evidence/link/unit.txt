@@ -1,0 +1,7 @@
+## set 0: 18 objects, duplicates 0 
+## set 1: 18 objects, duplicates 2 
+  DUP ??0CBossDef@@QAE@XZ 004e0d62.obj 004de8c2.obj;
+  DUP ??1CBossDef@@UAE@XZ 004e0d62.obj 004e0d7e.obj;
+## added by set 1: 2
+  NEWDUP ??0CBossDef@@QAE@XZ 004e0d62.obj 004de8c2.obj;
+  NEWDUP ??1CBossDef@@UAE@XZ 004e0d62.obj 004e0d7e.obj;

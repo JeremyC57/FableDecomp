@@ -1,0 +1,3 @@
+# leaf ??_GCAppearanceModifierScalingDef@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CAppearanceModifierScalingDef@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      46 leaf=n reach=n ?EmitCAppearanceModifierScalingDefDeletingDestructor@?A0x854fd786@@YAXXZ

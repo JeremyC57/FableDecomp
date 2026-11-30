@@ -1,0 +1,26 @@
+# leaf ??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__false_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0forward_iterator_tag@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany    100 leaf=n reach=n ?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR    NOADDR                    - -        pickany     90 leaf=n reach=n ??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ?size@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CEngineLocalDetailObjectDef@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CEngineLocalDetailObjectDef@@UAE@XZ
+NEQ       NEQ                00477943 o        pickany     31 leaf=n reach=n ??_GCEngineLocalDetailObjectDef@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??$_Destroy@VCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     90 leaf=n reach=n ?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??A?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEAAVCEngineLocalDetailObjectDef@@I@Z
+NOADDR    NOADDR                    - -        pickany     55 leaf=n reach=n ??$__copy@PAVCEngineLocalDetailObjectDef@@PAV1@H@std@@YIPAVCEngineLocalDetailObjectDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??$__destroy_aux@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0ABU__false_type@0@@Z
+NOADDR    NOADDR                    - -        pickany     62 leaf=n reach=n ??$__copy_ptrs@PAVCEngineLocalDetailObjectDef@@PAV1@@std@@YAPAVCEngineLocalDetailObjectDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??$__destroy@PAVCEngineLocalDetailObjectDef@@V1@@std@@YAXPAVCEngineLocalDetailObjectDef@@00@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??$_Destroy@PAVCEngineLocalDetailObjectDef@@@std@@YAXPAVCEngineLocalDetailObjectDef@@0@Z
+NEQ       NEQ                00477e36 c        pickany    111 leaf=n reach=n ?erase@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEPAVCEngineLocalDetailObjectDef@@PAV3@0@Z
+NOREAD    ADDR_CONFLICT(NEQ) 00477dea b        pickany    137 leaf=n reach=n ?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z
+NOREAD    NOREAD             7bb8f522 a        pickany    137 leaf=n reach=n ?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXIABVCEngineLocalDetailObjectDef@@@Z
+NOADDR    NOADDR                    - -        pickany     66 leaf=n reach=n ?resize@?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@QAEXI@Z
+SELF      SELF                      - -        pickany    280 leaf=n reach=n ??$TransferVectorOfSubComponents@VCEngineLocalDetailObjectDef@@@CPersistContext@@QAEXAAV?$vector@VCEngineLocalDetailObjectDef@@V?$allocator@VCEngineLocalDetailObjectDef@@@std@@@std@@@Z

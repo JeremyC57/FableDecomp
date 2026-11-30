@@ -1,0 +1,7 @@
+# leaf ??0CCreatureGeneratorDef@@QAE@XZ  source_a=yes  
+NEQ       NEQ                0042d9d0 b        pickany      6 leaf=n reach=n ??0CDefString@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$allocator@J@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_STLP_alloc_proxy@PAJV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@PAJ@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+EQ        EQ                 004e0529 o        pickany     28 leaf=n reach=n ??_GCCreatureGeneratorDef@@UAEPAXI@Z

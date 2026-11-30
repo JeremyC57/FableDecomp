@@ -1,0 +1,4 @@
+# leaf ?DestroyRecordWithEntryList@@YAXPAVCRecordWithEntryList@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??1?$_List_base@UCListEntry@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??1?$list@UCListEntry@@@std@@QAE@XZ
+SELF      SELF                      - -        pickany     38 leaf=n reach=n ??1CRecordWithEntryList@@QAE@XZ

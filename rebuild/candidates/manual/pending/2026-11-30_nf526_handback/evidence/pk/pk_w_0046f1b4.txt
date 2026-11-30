@@ -1,0 +1,2 @@
+# leaf ??0CAbilityButtonGuiDef@@QAE@ABV0@@Z  source_a=yes  
+EQ        EQ                 0046f483 o        pickany     28 leaf=n reach=n ??_GCAbilityButtonGuiDef@@UAEPAXI@Z

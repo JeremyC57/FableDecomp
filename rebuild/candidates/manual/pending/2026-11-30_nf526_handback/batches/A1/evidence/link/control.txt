@@ -1,0 +1,9 @@
+## set 0: 18 objects, duplicates 2 
+  DUP ??0CBossDef@@QAE@XZ 004e0d62.obj 004de8c2.obj;
+  DUP ??1CBossDef@@UAE@XZ 004e0d62.obj 004e0d7e.obj;
+## set 1: 19 objects, duplicates 3 
+  DUP ??0CBossDef@@QAE@XZ 004e0d62.obj 004de8c2.obj;
+  DUP ??1CBossDef@@UAE@XZ 004e0d62.obj 004e0d7e.obj;
+  DUP ?EmitCAbilityButtonGuiDefDeletingDestructor@?A0x4273b0b4@@YAXXZ plant_0046f483.obj 0046f483.obj;
+## added by set 1: 1
+  NEWDUP ?EmitCAbilityButtonGuiDefDeletingDestructor@?A0x4273b0b4@@YAXXZ plant_0046f483.obj 0046f483.obj;

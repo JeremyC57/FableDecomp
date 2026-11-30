@@ -1,0 +1,4 @@
+# leaf ??_GCAbilityButtonGuiDef@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C2DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0CAbilityButtonGuiDef@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      46 leaf=n reach=n ?EmitCAbilityButtonGuiDefDeletingDestructor@?A0x4273b0b4@@YAXXZ
