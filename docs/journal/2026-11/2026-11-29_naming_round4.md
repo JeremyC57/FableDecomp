@@ -1063,3 +1063,9 @@ and restored. NF549 departures: one `sed -i` line named /dev/null as its file (s
 `timeout 1800` around a probe wrapper (each compile under 900); the +11 tracker expectation written after the runs and labelled so.
 Below CF: the screen is exhausted, not the half; NF552 takes F548-1's 33 rows without a verdict. NF551 / NF552 briefs ask for a verdict
 per pool row instead of a count.
+
+**NF552 landed** (2026-11-30, no ruling): 14 rows; agree_pdb 32,447 -> 32,455 (8 moves). Binder respells close three of the four rows
+NF548 / NF550 left split (IsScreenFullyFadedOut, WriteUBYTE, EndLetterBoxMode; one HAND delete); 0x009CBB80 stays (F552-2). T3 404 / 1352
+pulled and restored; T3 11 closed into T3_CLOSED_NF552.tsv. Below CF is exhausted (14 rows, every pool row given a verdict). NF552
+departures: a hung foreground cl.exe stopped with TaskStop (retry compiled at once); four bare Leaf lines replaced by full selves
+(comment only, regraded); a tracker-only unit to simulate the HAND delete.

@@ -1,0 +1,2 @@
+source	address	unit	reason	closed
+nf285	0x009852C0	standin_alias port	binder source read; identity not verified: stand-in CClass_00985420::Method(long,long) v PDB FollowUpdate(float,bool) (the binder passes 0x40000000 = 2.0f and 1): stand-in class and signature, port	NF552 B1 (2026-11-30): 0x00985420 now calls FollowUpdate; the stand-in Method line deleted, 0x009852C0 agree_pdb

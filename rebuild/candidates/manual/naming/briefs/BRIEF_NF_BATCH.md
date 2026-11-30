@@ -1701,3 +1701,6 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     left with an unresolved reference. The two TU-mate strong definers (F549-3) and 0x009F3390's old self (F549-4) are debt, issued to NF552.
   - **Agent briefs from NF551 on** drop the count: every pool row gets a verdict in VERDICTS.tsv, and the coordinator applies the
     owner's under-15 test. NF547, NF548 and NF549 each handed back exactly 15 rows with rows left unprobed.
+- **NF552 (2026-11-30; coordinator via the advisor):** no ruling needed. **Below `CF`, naming is exhausted as of NF552**: 14 rows ported
+  and all 33 pool rows have a verdict. The 21 no_time rows are 16 `??0` / `??1` rows (R523-1, the base-dtor design item; not naming-only)
+  and 5 method rows, which go to NF553 with NF551's no_time rows.
