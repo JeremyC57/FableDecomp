@@ -1,0 +1,6 @@
+NF546 P1 layout reading (layout541 FIELD-WISE, LAYOUT490.tsv): every FIELD_MOVED is the base chain only.
+- Clone rows (13): sizeof equal HEAD v new (0x114 / 0x118: `new X(*this)` depends on it, and it is unchanged); HEAD's opaque base `_body` is
+  replaced by the header's named base fields; 0x006F8640 / 0x008CEEE0's `m_extra` +0x114 is the header's InterruptTime / HasteKey +0x114
+  (same offset, renamed). No other field dropped or moved.
+- GetName rows (9): HEAD's views are empty / one-int stand-ins (sizeof 1 or 4) and become the header class (sizeof 0x28, asserted:
+  CCombatSequenceBase.h / the class headers). The bodies read no member and use no sizeof (NF531-2: truncated view becomes the class).

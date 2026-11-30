@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_TrollAngryGroundPound@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CCreatureAction_TrollWhackGroundBase@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CCreatureAction_TrollWhackGroundBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CCreatureAction_TrollAngryGroundPound@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCCreatureAction_TrollAngryGroundPound@@UAEPAXI@Z

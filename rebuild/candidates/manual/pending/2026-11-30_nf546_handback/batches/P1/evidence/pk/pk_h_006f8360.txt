@@ -1,0 +1,2 @@
+# leaf ?Clone@CCreatureAction_ScreamerBackOff@@QAEPAVCCombatActionBase@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CCreatureAction_ScreamerBackOff@@QAE@ABV0@@Z

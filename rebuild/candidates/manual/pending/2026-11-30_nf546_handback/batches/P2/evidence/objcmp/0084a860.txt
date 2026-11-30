@@ -1,0 +1,4 @@
+graded False ?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@QAEEXZ -> ?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@QAEEXZ strong/code -> -
+DEF ?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ - -> strong/code

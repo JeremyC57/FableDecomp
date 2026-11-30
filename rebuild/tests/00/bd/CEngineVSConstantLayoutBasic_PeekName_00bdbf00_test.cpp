@@ -15,7 +15,7 @@ public:
 
 class CEngineVSConstantLayoutBasic {
 public:
-    CCharString PeekName();
+    virtual CCharString PeekName() const;   // NF546: the row now defines the virtual const (header) member
 };
 
 // The fixed literal the engine passes (address 0x012a7d48 in retail).

@@ -1,0 +1,6 @@
+00bdb580 CEngineVSConstantLayoutLights::PeekName RELOCATION_MATCH
+OK   0099ebf0 +f     split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+FAIL 00bdb580 self   agree_unverified ?PeekName@CEngineVSConstantLayoutLights@@QAE?AVCCharString@@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineVSConstantLayoutLights: #include "engine/CEngineVSConstantLayoutLights.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

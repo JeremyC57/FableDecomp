@@ -1,0 +1,8 @@
+008263f0 drectve EQUAL
+0084a860 drectve EQUAL
+00bdb580 drectve EQUAL
+00bdbf00 drectve EQUAL
+00bdb2f0 drectve EQUAL
+00bdb040 drectve EQUAL
+008b6530 drectve EQUAL
+008c7f40 drectve EQUAL

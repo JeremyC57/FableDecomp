@@ -7267,7 +7267,6 @@ T3	emit ?Copy@CBoastingPodiumDef@@UAEXPBVCDefClassBase@@@Z	CBoastingPodiumDef	1	
 T3	emit ??_GCBonusItemDef@@UAEPAXI@Z	CBonusItemDef	1	1	engine/CBonusItemDef.h	0044f9d3
 T3	emit ??_ECBriarRoseDef@@UAEPAXI@Z	CBriarRoseDef	1	1	engine/CBriarRoseDef.h	00450003
 T3	emit ?Write@CBufferedFileDataOutputStream@@UAEXPBXJ@Z	CBufferedFileDataOutputStream_Methods	1	1		00994870
-T3	emit ?IsOpen@CCachedFile@@UBE_NXZ	CCachedFile	1	1	engine/CCachedFile.h	008263f0
 T3	emit ??_ECCachedFile@@UAEPAXI@Z	CCachedFile	1	1	engine/CCachedFile.h	00826420
 T3	emit ?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	CCachedFile	1	1	engine/CCachedFile.h	00a5b260
 T3	emit ??_GCCameraManagerDef@@UAEPAXI@Z	CCameraManagerDef	1	1	engine/CCameraManagerDef.h	004567bf
@@ -7311,7 +7310,6 @@ T3	emit ?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@EBEPAVCCreatureActio
 T3	emit ?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ	CCombatAction_StrikeResponseScorpionKing	1	1	engine/CCombatAction_StrikeResponseScorpionKing.h	006f8500
 T3	emit ??_GCCombatManager@@UAEPAXI@Z	CCombatManager	1	1	engine/CCombatManager.h	006f5120
 T3	emit ??_ECCombatSequence2StrikeCombo@@UAEPAXI@Z	CCombatSequence2StrikeCombo	1	1	engine/CCombatSequence2StrikeCombo.h	008b4f50
-T3	emit ?GetName@CCombatSequenceJacksCombo@@UBE?AVCCharString@@XZ	CCombatSequenceJacksCombo	1	1	engine/CCombatSequenceJacksCombo.h	008b4e90
 T3	emit ??_ECCombatSequenceJacksCombo@@UAEPAXI@Z	CCombatSequenceJacksCombo	1	1	engine/CCombatSequenceJacksCombo.h	008b4ed0
 T3	emit ??_ECCombatSequenceNonInterruptable2StrikeCombo@@UAEPAXI@Z	CCombatSequenceNonInterruptable2StrikeCombo	1	1	engine/CCombatSequenceNonInterruptable2StrikeCombo.h	008b5050
 T3	emit ??_GCCombatSequenceUnblockableFacing@@UAEPAXI@Z	CCombatSequenceUnblockableFacing	1	1	engine/CCombatSequenceUnblockableFacing.h	008b4fd0
@@ -7319,7 +7317,6 @@ T3	emit ??_GCCombatSequenceWhisperAdvance@@UAEPAXI@Z	CCombatSequenceWhisperAdvan
 T3	emit ?OnCreate@CCombatSequenceWhisperAdvance@@UAEXXZ	CCombatSequenceWhisperAdvance	1	1	engine/CCombatSequenceWhisperAdvance.h	00909ba0
 T3	emit ??_ECCombatSequenceWhisperAttack360@@UAEPAXI@Z	CCombatSequenceWhisperAttack360	1	1	engine/CCombatSequenceWhisperAttack360.h	008b4b60
 T3	emit ??_GCCombatSequenceWhisperAttackBigCombo@@UAEPAXI@Z	CCombatSequenceWhisperAttackBigCombo	1	1	engine/CCombatSequenceWhisperAttackBigCombo.h	008b4ae0
-T3	emit ?GetName@CCombatSequenceWhisperAttackCombo@@UBE?AVCCharString@@XZ	CCombatSequenceWhisperAttackCombo	1	1	engine/CCombatSequenceWhisperAttackCombo.h	008b4a20
 T3	emit ??_ECCombatSequenceWhisperAttackCombo@@UAEPAXI@Z	CCombatSequenceWhisperAttackCombo	1	1	engine/CCombatSequenceWhisperAttackCombo.h	008b4a60
 T3	emit ??_ECCombatSequenceWhisperBoast@@UAEPAXI@Z	CCombatSequenceWhisperBoast	1	1	engine/CCombatSequenceWhisperBoast.h	008b4ce0
 T3	emit ??_GCCombatSequenceWhisperIdles@@UAEPAXI@Z	CCombatSequenceWhisperIdles	1	1	engine/CCombatSequenceWhisperIdles.h	008b4e50
@@ -7331,7 +7328,6 @@ T3	emit ??_ECCombatSequenceWhisperTooCloseLeapBack@@UAEPAXI@Z	CCombatSequenceWhi
 T3	emit ??_ECCombatSequence_BanditAdvanceFar@@UAEPAXI@Z	CCombatSequence_BanditAdvanceFar	1	1	engine/CCombatSequence_BanditAdvanceFar.h	008b36d0
 T3	emit ??_GCCombatSequence_BanditAttackFar@@UAEPAXI@Z	CCombatSequence_BanditAttackFar	1	1	engine/CCombatSequence_BanditAttackFar.h	008b3750
 T3	emit ??_ECCombatSequence_BanditAttackMiddle@@UAEPAXI@Z	CCombatSequence_BanditAttackMiddle	1	1	engine/CCombatSequence_BanditAttackMiddle.h	008b37d0
-T3	emit ?GetName@CCombatSequence_BanditAttackNear@@UBE?AVCCharString@@XZ	CCombatSequence_BanditAttackNear	1	1	engine/CCombatSequence_BanditAttackNear.h	008b3890
 T3	emit ??_GCCombatSequence_BanditAttackNear@@UAEPAXI@Z	CCombatSequence_BanditAttackNear	1	1	engine/CCombatSequence_BanditAttackNear.h	008b38d0
 T3	emit ??_ECCombatSequence_BanditAttackSide@@UAEPAXI@Z	CCombatSequence_BanditAttackSide	1	1	engine/CCombatSequence_BanditAttackSide.h	008b3850
 T3	emit ??_ECCombatSequence_BanditBoast@@UAEPAXI@Z	CCombatSequence_BanditBoast	1	1	engine/CCombatSequence_BanditBoast.h	008b3a30
@@ -7339,10 +7335,8 @@ T3	emit ??_GCCombatSequence_BanditIdleMiddle@@UAEPAXI@Z	CCombatSequence_BanditId
 T3	emit ??_GCCombatSequence_BanditIdleNear@@UAEPAXI@Z	CCombatSequence_BanditIdleNear	1	1	engine/CCombatSequence_BanditIdleNear.h	008b3940
 T3	emit ??_ECCombatSequence_BanditKingAdvance@@UAEPAXI@Z	CCombatSequence_BanditKingAdvance	1	1	engine/CCombatSequence_BanditKingAdvance.h	008b3b40
 T3	emit ??_ECCombatSequence_BanditKingAttack@@UAEPAXI@Z	CCombatSequence_BanditKingAttack	1	1	engine/CCombatSequence_BanditKingAttack.h	008b3ac0
-T3	emit ?GetName@CCombatSequence_BanditKingBackOff@@UBE?AVCCharString@@XZ	CCombatSequence_BanditKingBackOff	1	1	engine/CCombatSequence_BanditKingBackOff.h	008b3b80
 T3	emit ??_GCCombatSequence_BanditKingBackOff@@UAEPAXI@Z	CCombatSequence_BanditKingBackOff	1	1	engine/CCombatSequence_BanditKingBackOff.h	008b3bc0
 T3	emit ??_ECCombatSequence_BanditKingSpinAround@@UAEPAXI@Z	CCombatSequence_BanditKingSpinAround	1	1	engine/CCombatSequence_BanditKingSpinAround.h	008b3c40
-T3	emit ?GetName@CCombatSequence_BanditUnblockableAttack@@UBE?AVCCharString@@XZ	CCombatSequence_BanditUnblockableAttack	1	1	engine/CCombatSequence_BanditUnblockableAttack.h	008b35b0
 T3	emit ??_ECCombatSequence_BanditUnblockableAttack@@UAEPAXI@Z	CCombatSequence_BanditUnblockableAttack	1	1	engine/CCombatSequence_BanditUnblockableAttack.h	008b35f0
 T3	emit ?OnCreate@CCombatSequence_BanditUnblockableAttack@@UAEXXZ	CCombatSequence_BanditUnblockableAttack	1	1	engine/CCombatSequence_BanditUnblockableAttack.h	00906380
 T3	emit ?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ	CCombatSequence_BanditUnblockableAttack_Retail	1	1		00906330
@@ -7350,7 +7344,6 @@ T3	emit ??_ECCombatSequence_BattleCharge@@UAEPAXI@Z	CCombatSequence_BattleCharge
 T3	emit ??_GCCombatSequence_FodderCombatIdle@@UAEPAXI@Z	CCombatSequence_FodderCombatIdle	1	1	engine/CCombatSequence_FodderCombatIdle.h	008b3e60
 T3	emit ??_GCCombatSequence_FodderMainAttack@@UAEPAXI@Z	CCombatSequence_FodderMainAttack	1	1	engine/CCombatSequence_FodderMainAttack.h	008b3cc0
 T3	emit ??_ECCombatSequence_FodderSecondaryAttack@@UAEPAXI@Z	CCombatSequence_FodderSecondaryAttack	1	1	engine/CCombatSequence_FodderSecondaryAttack.h	008b3dc0
-T3	emit ?GetName@CCombatSequence_FodderUnblockableMainAttack@@UBE?AVCCharString@@XZ	CCombatSequence_FodderUnblockableMainAttack	1	1	engine/CCombatSequence_FodderUnblockableMainAttack.h	008b3d00
 T3	emit ??_GCCombatSequence_FodderUnblockableMainAttack@@UAEPAXI@Z	CCombatSequence_FodderUnblockableMainAttack	1	1	engine/CCombatSequence_FodderUnblockableMainAttack.h	008b3d40
 T3	emit ??_GCCombatSequence_GenericLeader@@UAEPAXI@Z	CCombatSequence_GenericLeader	1	1	engine/CCombatSequence_GenericLeader.h	008b3570
 T3	emit ??_ECCombatSequence_GenericRangedAttack@@UAEPAXI@Z	CCombatSequence_GenericRangedAttack	1	1	engine/CCombatSequence_GenericRangedAttack.h	008b3500
@@ -7363,7 +7356,6 @@ T3	emit ??_ECCombatSequence_TrollBurrowPursueNoZone@@UAEPAXI@Z	CCombatSequence_T
 T3	emit ??_GCCombatSequence_TrollDoubleSwipe@@UAEPAXI@Z	CCombatSequence_TrollDoubleSwipe	1	1	engine/CCombatSequence_TrollDoubleSwipe.h	008b4030
 T3	emit ??_ECCombatSequence_TrollDoubleSwipeNonMelee@@UAEPAXI@Z	CCombatSequence_TrollDoubleSwipeNonMelee	1	1	engine/CCombatSequence_TrollDoubleSwipeNonMelee.h	008b40b0
 T3	emit ??_ECCombatSequence_TrollOpeningGroundPound@@UAEPAXI@Z	CCombatSequence_TrollOpeningGroundPound	1	1	engine/CCombatSequence_TrollOpeningGroundPound.h	008b4140
-T3	emit ?GetName@CCombatSequence_TrollProjectileAttack@@UBE?AVCCharString@@XZ	CCombatSequence_TrollProjectileAttack	1	1	engine/CCombatSequence_TrollProjectileAttack.h	008b4180
 T3	emit ??_ECCombatSequence_TrollProjectileAttack@@UAEPAXI@Z	CCombatSequence_TrollProjectileAttack	1	1	engine/CCombatSequence_TrollProjectileAttack.h	008b41c0
 T3	emit ??_ECCombatSequence_TrollRockAdvance@@UAEPAXI@Z	CCombatSequence_TrollRockAdvance	1	1	engine/CCombatSequence_TrollRockAdvance.h	008b4400
 T3	emit ??_ECCombatSequence_TrollRockIdle@@UAEPAXI@Z	CCombatSequence_TrollRockIdle	1	1	engine/CCombatSequence_TrollRockIdle.h	008b4500
@@ -7372,10 +7364,8 @@ T3	emit ??_ECCombatSequence_TrollRockPursueNoZone@@UAEPAXI@Z	CCombatSequence_Tro
 T3	emit ??_ECCombatSequence_TrollRockShuffleBack@@UAEPAXI@Z	CCombatSequence_TrollRockShuffleBack	1	1	engine/CCombatSequence_TrollRockShuffleBack.h	008b4570
 T3	emit ??_ECCombatSequence_TrollRockThrowRock@@UAEPAXI@Z	CCombatSequence_TrollRockThrowRock	1	1	engine/CCombatSequence_TrollRockThrowRock.h	008b4490
 T3	emit ??_ECCombatSequence_VillagerAdvance@@UAEPAXI@Z	CCombatSequence_VillagerAdvance	1	1	engine/CCombatSequence_VillagerAdvance.h	008b4760
-T3	emit ?GetName@CCombatSequence_VillagerAttack@@UBE?AVCCharString@@XZ	CCombatSequence_VillagerAttack	1	1	engine/CCombatSequence_VillagerAttack.h	008b45b0
 T3	emit ??_GCCombatSequence_VillagerAttack@@UAEPAXI@Z	CCombatSequence_VillagerAttack	1	1	engine/CCombatSequence_VillagerAttack.h	008b45f0
 T3	emit ??_ECCombatSequence_VillagerBackOff@@UAEPAXI@Z	CCombatSequence_VillagerBackOff	1	1	engine/CCombatSequence_VillagerBackOff.h	008b4660
-T3	emit ?GetName@CCombatSequence_VillagerCombo@@UBE?AVCCharString@@XZ	CCombatSequence_VillagerCombo	1	1	engine/CCombatSequence_VillagerCombo.h	008b47a0
 T3	emit ??_GCCombatSequence_VillagerCombo@@UAEPAXI@Z	CCombatSequence_VillagerCombo	1	1	engine/CCombatSequence_VillagerCombo.h	008b47e0
 T3	emit ?OnCreate@CCombatSequence_VillagerCombo@@UAEXXZ	CCombatSequence_VillagerCombo	1	1	engine/CCombatSequence_VillagerCombo.h	00908a20
 T3	emit ??_ECCombatSequence_VillagerComboUnblockable@@UAEPAXI@Z	CCombatSequence_VillagerComboUnblockable	1	1	engine/CCombatSequence_VillagerComboUnblockable.h	008b4860
@@ -7410,13 +7400,10 @@ T3	emit ?Transfer@CCoopSpiritDef@@UAEXAAVCPersistContext@@@Z	CCoopSpiritDef	1	1	
 T3	emit ?Update@CAIStateGroup_BalverineCornered@@MAEXXZ	CCorneredMethods	1	1		0094f640
 T3	emit ?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	CCreatureAbilityDef	1	1		00459353
 T3	emit ??_GCCreatureAbilityDef@@UAEPAXI@Z	CCreatureAbilityDef	1	1		00459407
-T3	emit ?Clone@CCreatureAction_BanditKingAdvance@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingAdvance	1	1	engine/CCreatureAction_BanditKingAdvance.h	00906f40
 T3	emit ?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ	CCreatureAction_BanditKingAttack	1	1	engine/CCreatureAction_BanditKingAttack.h	008c8080
 T3	emit ?Clone@CCreatureAction_BanditKingAttack@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingAttack	1	1	engine/CCreatureAction_BanditKingAttack.h	008c97e0
 T3	emit ?IsToFaceTarget@CCreatureAction_BanditKingAttack@@UBE_NXZ	CCreatureAction_BanditKingAttack_Methods	1	1		008c94b0
-T3	emit ?Clone@CCreatureAction_BanditKingBackOff@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingBackOff	1	1	engine/CCreatureAction_BanditKingBackOff.h	00906f70
 T3	emit ?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingGetHit	1	1	engine/CCreatureAction_BanditKingGetHit.h	006f8830
-T3	emit ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ	CCreatureAction_BanditKingLunge	1	1	engine/CCreatureAction_BanditKingLunge.h	008c7f40
 T3	emit ?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ	CCreatureAction_BanditKingLunge	1	1	engine/CCreatureAction_BanditKingLunge.h	008c8180
 T3	emit ?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ	CCreatureAction_BanditKingStuck	1	1	engine/CCreatureAction_BanditKingStuck.h	008c80e0
 T3	emit ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ	CCreatureAction_BanditKingStuck	1	1	engine/CCreatureAction_BanditKingStuck.h	008c8f70
@@ -7429,10 +7416,8 @@ T3	emit ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ	CCreatureAction_B
 T3	emit ??_ECCreatureAction_BlockBroken@@UAEPAXI@Z	CCreatureAction_BlockBroken	1	1	engine/CCreatureAction_BlockBroken.h	00739cc0
 T3	emit ?IsToFaceTargetAtStart@CCreatureAction_BlockRespond@@UBE_NXZ	CCreatureAction_BlockRespond_Methods	1	1		00855d50
 T3	emit ?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BriarRoseConcentrateOutof	1	1		008c3d60
-T3	emit ?Clone@CCreatureAction_BriarRoseShotFarInto@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BriarRoseShotFarInto	1	1	engine/CCreatureAction_BriarRoseShotFarInto.h	009573a0
 T3	emit ?Clone@CCreatureAction_CastTimeSpell@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_CastTimeSpell	1	1	engine/CCreatureAction_CastTimeSpell.h	008cee70
 T3	emit ?PerformAction@CCreatureAction_CastWillTurncoatSpell@@UAEXXZ	CCreatureAction_CastWillTurncoatSpell	1	1		008b95a0
-T3	emit ?Clone@CCreatureAction_CombatIdle@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_CombatIdle	1	1	engine/CCreatureAction_CombatIdle.h	006f86e0
 T3	emit ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ	CCreatureAction_DeclarePlayerACriminal	1	1	engine/CCreatureAction_DeclarePlayerACriminal.h	008492b0
 T3	RTTI names ?FinishAction@CCombatAction_GenericResponseToDecapitation@@UAEXXZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	00865e20
 T3	RTTI names ?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	0087e840
@@ -7443,15 +7428,12 @@ T3	emit ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase
 T3	emit ?Clone@CCreatureAction_DragonFireBlastLeft@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_DragonFireBlastLeft	1	1	engine/CCreatureAction_DragonFireBlastLeft.h	00953d30
 T3	emit ?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ	CCreatureAction_DragonFlight	1	1	engine/CCreatureAction_DragonFlight.h	008f2e00
 T3	emit ?IsToFaceTarget@CCreatureAction_DragonFlight@@UBE_NXZ	CCreatureAction_DragonFlight_Methods	1	1		008f55f0
-T3	emit ?Clone@CCreatureAction_DragonHoverOutOf@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_DragonHoverOutOf	1	1	engine/CCreatureAction_DragonHoverOutOf.h	00953cc0
 T3	emit ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ	CCreatureAction_DragonTakeOffIntoFlying	1	1	engine/CCreatureAction_DragonTakeOffIntoFlying.h	008f47e0
 T3	emit ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ	CCreatureAction_FinishFireballSpell	1	1	engine/CCreatureAction_FinishFireballSpell.h	008bac40
 T3	emit ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ	CCreatureAction_GenericAimProjectileWeapon_Methods	1	1		008bedc0
 T3	emit ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	CCreatureAction_GetInBed	1	1	engine/CCreatureAction_GetInBed.h	00848db0
 T3	emit ?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_GetUpFromSitting	1	1	engine/CCreatureAction_GetUpFromSitting.h	00860290
-T3	emit ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	CCreatureAction_GetUpFromSitting	1	1	engine/CCreatureAction_GetUpFromSitting.h	008b6530
 T3	emit ?Clone@CCreatureAction_HobbeSpellcasterFire@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_HobbeSpellcasterFire	1	1		006f88e0
-T3	emit ?Clone@CCreatureAction_InterruptableMidAttack@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_InterruptableMidAttack	1	1	engine/CCreatureAction_InterruptableMidAttack.h	006f8640
 T3	emit ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ	CCreatureAction_InterruptableMidAttackAutoTurn	1	1	engine/CCreatureAction_InterruptableMidAttackAutoTurn.h	0087c8b0
 T3	emit ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ	CCreatureAction_InterruptableMidAttackAutoTurn	1	1	engine/CCreatureAction_InterruptableMidAttackAutoTurn.h	0087cd50
 T3	emit ?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ	CCreatureAction_JackFloatUp	1	1	engine/CCreatureAction_JackFloatUp.h	008c0fb0
@@ -7473,20 +7455,14 @@ T3	emit ?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ	CCre
 T3	emit ??_ECCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z	CCreatureAction_PlayAnimationWithLookTurning	1	1	engine/CCreatureAction_PlayAnimationWithLookTurning.h	0084ac70
 T3	emit ?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@	CCreatureAction_PlayAnimationWithLookTurning	1	1	engine/CCreatureAction_PlayAnimationWithLookTurning.h	0084c4e0
 T3	emit ?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@UBEPAVCCreatureActionBase	CCreatureAction_PlayCombatAnimationWithLooking	1	1	engine/CCreatureAction_PlayCombatAnimationWithLooking.h	008b88a0
-T3	emit ?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ	CCreatureAction_PlayIntoLoopOutOfAnimation	1	1	engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h	0084a860
 T3	emit ?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ	CCreatureAction_PlayerInteractionGreet	1	1	engine/CCreatureAction_PlayerInteractionGreet.h	00845900
 T3	emit ?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ	CCreatureAction_PutDownJugFromFilling	1	1	engine/CCreatureAction_PutDownJugFromFilling.h	0084a4a0
-T3	emit ?Clone@CCreatureAction_ReleaseAndLoopDivineWrathSpell@@UBEPAVCCreatureActionBase	CCreatureAction_ReleaseAndLoopDivineWrathSpell	1	1	engine/CCreatureAction_ReleaseAndLoopDivineWrathSpell.h	008bec00
-T3	emit ?Clone@CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UBEPAVCCreatureActionBase	CCreatureAction_ReleaseAndLoopUnholyPowerSpell	1	1	engine/CCreatureAction_ReleaseAndLoopUnholyPowerSpell.h	008becc0
-T3	emit ?Clone@CCreatureAction_ReleaseTimeSpell@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_ReleaseTimeSpell	1	1	engine/CCreatureAction_ReleaseTimeSpell.h	008ceee0
 T3	emit ?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_RemoveFoodFromTable	1	1		00923bb0
 T3	emit ?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ	CCreatureAction_RiseUp	1	1	engine/CCreatureAction_RiseUp.h	0074db70
 T3	emit ?Clone@CCreatureAction_RockTrollShakeAndExplode@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_RockTrollShakeAndExplode	1	1		008c7e00
 T3	emit ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ	CCreatureAction_ScorpionCharge	1	1	engine/CCreatureAction_ScorpionCharge.h	008c55b0
 T3	emit ?Initialise@CCreatureAction_ScorpionRecover@@UAEXXZ	CCreatureAction_ScorpionRecover_Methods	1	1		008c3ee0
 T3	emit ?PerformAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ	CCreatureAction_ScorpionTailPlunge	1	1		008c4810
-T3	emit ?Clone@CCreatureAction_ScreamerAdvance@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_ScreamerAdvance	1	1	engine/CCreatureAction_ScreamerAdvance.h	006f8330
-T3	emit ?Clone@CCreatureAction_ScreamerBackOff@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_ScreamerBackOff	1	1	engine/CCreatureAction_ScreamerBackOff.h	006f8360
 T3	RTTI names ??_ECCreatureAction_SendMessage@@UAEPAXI@Z	CCreatureAction_SendMessage	1	1		00982550
 T3	emit ?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ	CCreatureAction_SheatheItemToInventory	1	1	engine/CCreatureAction_SheatheItemToInventory.h	0069f4f0
 T3	emit ?Clone@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@EBEPAVCCreatureAct	CCreatureAction_SheatheItemToInventory_ForDivineWrath	1	1	engine/CCreatureAction_SheatheItemToInventory_ForDivineWrath.h	006a0cc0
@@ -7506,12 +7482,10 @@ T3	emit ?PerformAction@CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAE
 T3	emit ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ	CCreatureAction_TentacleRise	1	1	engine/CCreatureAction_TentacleRise.h	008cf610
 T3	emit ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ	CCreatureAction_TentacleStrikeInto	1	1	engine/CCreatureAction_TentacleStrikeInto.h	008cf700
 T3	emit ??_GCCreatureAction_ThrowGameObject@@UAEPAXI@Z	CCreatureAction_ThrowGameObject	1	1		0062d920
-T3	emit ?Clone@CCreatureAction_TrollAngryGroundPound@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_TrollAngryGroundPound	1	1	engine/CCreatureAction_TrollAngryGroundPound.h	00908750
 T3	emit ?PerformAction@CCreatureAction_TrollAngryGroundPound@@UAEXXZ	CCreatureAction_TrollAngryGroundPound_Methods	1	1		008c63a0
 T3	emit ?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ	CCreatureAction_TrollGroundPound	1	1	engine/CCreatureAction_TrollGroundPound.h	008c6b20
 T3	emit ?Clone@CCreatureAction_TrollProjectileAttack@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_TrollProjectileAttack	1	1	engine/CCreatureAction_TrollProjectileAttack.h	009085b0
 T3	emit ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	CCreatureAction_TrollThrowProjectile	1	1	engine/CCreatureAction_TrollThrowProjectile.h	008c67a0
-T3	emit ?Clone@CCreatureAction_TrollTunnel@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_TrollTunnel	1	1	engine/CCreatureAction_TrollTunnel.h	00908600
 T3	emit ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ	CCreatureAction_UndeadReturnToEarth	1	1	engine/CCreatureAction_UndeadReturnToEarth.h	008ec700
 T3	emit ?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	0074df80
 T3	emit ?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	008ec470
@@ -7664,13 +7638,9 @@ T3	emit ??_ECEngineSubPrimitiveStaticMesh@@UAEPAXI@Z	CEngineSubPrimitiveStaticMe
 T3	emit ??_ECEngineSubPrimitiveWeaponTrail@@UAEPAXI@Z	CEngineSubPrimitiveWeaponTrail	1	1		00bcc4f0
 T3	emit ??_ECEngineSubPrimitiveWeatherMask@@UAEPAXI@Z	CEngineSubPrimitiveWeatherMask	1	1		00bb6c20
 T3	emit ?LoadNewScene@CEngineSurfaceCompositionManager@@UAE_NABVCEngineComponentLoadNewS	CEngineSurfaceCompositionManager_Methods	1	1		00b2aee0
-T3	emit ?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ	CEngineVSConstantLayoutBasic	1	1	engine/CEngineVSConstantLayoutBasic.h	00bdbf00
 T3	emit ??_ECEngineVSConstantLayoutBasic@@UAEPAXI@Z	CEngineVSConstantLayoutBasic	1	1	engine/CEngineVSConstantLayoutBasic.h	00bdbf20
-T3	emit ?PeekName@CEngineVSConstantLayoutLights@@UBE?AVCCharString@@XZ	CEngineVSConstantLayoutLights	1	1	engine/CEngineVSConstantLayoutLights.h	00bdb580
 T3	emit ??_GCEngineVSConstantLayoutLights@@UAEPAXI@Z	CEngineVSConstantLayoutLights	1	1	engine/CEngineVSConstantLayoutLights.h	00bdb5a0
-T3	emit ?PeekName@CEngineVSConstantLayoutLightsBones@@UBE?AVCCharString@@XZ	CEngineVSConstantLayoutLightsBones	1	1	engine/CEngineVSConstantLayoutLightsBones.h	00bdb2f0
 T3	emit ??_GCEngineVSConstantLayoutLightsBones@@UAEPAXI@Z	CEngineVSConstantLayoutLightsBones	1	1	engine/CEngineVSConstantLayoutLightsBones.h	00bdb310
-T3	emit ?PeekName@CEngineVSConstantLayoutParticles@@UBE?AVCCharString@@XZ	CEngineVSConstantLayoutParticles	1	1	engine/CEngineVSConstantLayoutParticles.h	00bdb040
 T3	emit ??_ECEngineVSConstantLayoutRepeatedMesh@@UAEPAXI@Z	CEngineVSConstantLayoutRepeatedMesh	1	1	engine/CEngineVSConstantLayoutRepeatedMesh.h	00bdb220
 T3	emit ?SetEffectQuality@CEngineWaterRenderer@@UAE_NABVCEngineVideoOptionsDef@@@Z	CEngineWaterRenderer	1	1	engine/CEngineWaterRenderer.h	00b6d6a0
 T3	emit ??_ECEngineWaterRenderer@@UAEPAXI@Z	CEngineWaterRenderer	1	1	engine/CEngineWaterRenderer.h	00b7ee60

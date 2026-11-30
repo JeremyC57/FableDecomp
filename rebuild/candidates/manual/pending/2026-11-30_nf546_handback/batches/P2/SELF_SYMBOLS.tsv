@@ -1,0 +1,9 @@
+address	symbol	status	leaf_given	current_line
+008263f0	?IsOpen@CCachedFile@@UBE_NXZ	MATCH	?IsOpen@CCachedFile@@UBE_NXZ	-
+0084a860	?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ	MATCH	?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ	-
+00bdb580	?PeekName@CEngineVSConstantLayoutLights@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?PeekName@CEngineVSConstantLayoutLights@@UBE?AVCCharString@@XZ	00bdb580 | ?PeekName@CEngineVSConstantLayoutLights@@QAE?AVCCharString@@XZ | RELOCATION_MATCH | PeekName
+00bdbf00	?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ	00bdbf00 | ?PeekName@CEngineVSConstantLayoutBasic@@QAE?AVCCharString@@XZ | RELOCATION_MATCH | PeekName
+00bdb2f0	?PeekName@CEngineVSConstantLayoutLightsBones@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?PeekName@CEngineVSConstantLayoutLightsBones@@UBE?AVCCharString@@XZ	00bdb2f0 | ?PeekName@CEngineVSConstantLayoutLightsBones@@QAE?AVCCharString@@XZ | RELOCATION_MATCH | PeekName
+00bdb040	?PeekName@CEngineVSConstantLayoutParticles@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?PeekName@CEngineVSConstantLayoutParticles@@UBE?AVCCharString@@XZ	00bdb040 | ?PeekName@CEngineVSConstantLayoutParticles@@QAE?AVCCharString@@XZ | RELOCATION_MATCH | PeekName
+008b6530	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	RELOCATION_MATCH	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	-
+008c7f40	?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ	RELOCATION_MATCH	?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ	008c7f40 | ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@QAEXXZ | RELOCATION_MATCH | OnAnimationLoaded

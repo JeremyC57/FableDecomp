@@ -1,0 +1,7 @@
+008c7f40 CCreatureAction_BanditKingLunge::OnAnimationLoaded RELOCATION_MATCH
+OK   00859ef0 +4     split_fixable    ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ   [landed: ?oal_sub@@YIXPAVCCreatureAction_GenericAimProjectileWeapon@@@Z,@FableBase_8c9dd0@4]
+FAIL 008c7f40 self   agree_unverified ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_BanditKingLunge: #include "engine/CCreatureAction_BanditKingLunge.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL LOCAL_CLASS CCreatureAction_Base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

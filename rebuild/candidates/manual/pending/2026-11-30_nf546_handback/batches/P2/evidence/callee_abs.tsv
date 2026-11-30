@@ -1,0 +1,7 @@
+address	symbol	target	verdict
+00bdb580	??0CCharString@@QAE@PBDJ@Z	0099ebf0	TABLE
+00bdbf00	??0CCharString@@QAE@PBDJ@Z	0099ebf0	TABLE
+00bdb2f0	??0CCharString@@QAE@PBDJ@Z	0099ebf0	TABLE
+00bdb040	??0CCharString@@QAE@PBDJ@Z	0099ebf0	TABLE
+008b6530	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ	00859ef0	TABLE
+008c7f40	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ	00859ef0	TABLE

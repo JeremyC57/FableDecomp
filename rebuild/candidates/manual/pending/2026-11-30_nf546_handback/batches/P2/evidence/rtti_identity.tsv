@@ -1,0 +1,9 @@
+batch	address	leaf	rec_rtti	labels_rtti_port	verdict
+P2	008263f0	?IsOpen@CCachedFile@@UBE_NXZ	?IsOpen@CCachedFile@@UBE_NXZ	?IsOpen@CCachedFile@@UBE_NXZ	EQUAL
+P2	0084a860	?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ	?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ	?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ	EQUAL
+P2	00bdb580	?PeekName@CEngineVSConstantLayoutLights@@UBE?AVCCharString@@XZ	?PeekName@CEngineVSConstantLayoutLights@@UBE?AVCCharString@@XZ	?PeekName@CEngineVSConstantLayoutLights@@UBE?AVCCharString@@XZ	EQUAL
+P2	00bdbf00	?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ	?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ	?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ	EQUAL
+P2	00bdb2f0	?PeekName@CEngineVSConstantLayoutLightsBones@@UBE?AVCCharString@@XZ	?PeekName@CEngineVSConstantLayoutLightsBones@@UBE?AVCCharString@@XZ	?PeekName@CEngineVSConstantLayoutLightsBones@@UBE?AVCCharString@@XZ	EQUAL
+P2	00bdb040	?PeekName@CEngineVSConstantLayoutParticles@@UBE?AVCCharString@@XZ	?PeekName@CEngineVSConstantLayoutParticles@@UBE?AVCCharString@@XZ	?PeekName@CEngineVSConstantLayoutParticles@@UBE?AVCCharString@@XZ	EQUAL
+P2	008b6530	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	EQUAL
+P2	008c7f40	?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ	?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ	?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ	EQUAL

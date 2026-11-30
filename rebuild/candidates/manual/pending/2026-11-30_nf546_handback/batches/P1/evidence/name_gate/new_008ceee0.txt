@@ -1,0 +1,6 @@
+008ceee0 CCreatureAction_ReleaseTimeSpell::Clone RELOCATION_MATCH
+OK   0062f3b0 +1b    split_fixable    ??0CCombatActionBase@@QAE@ABV0@@Z   [landed: ??0CBase_0062f3b0@@QAE@ABU0@@Z]
+OK   008ceee0 self   agree_pdb        ?Clone@CCreatureAction_ReleaseTimeSpell@@UBEPAVCCreatureActionBase@@XZ
+OK   00bfea1a +a     agree_pdb        ??2@YAPAXI@Z
+OK   012840f4 +21    agree_pdb        ??_7CCreatureAction_ReleaseTimeSpell@@6B@
+NAME_GATE PASS

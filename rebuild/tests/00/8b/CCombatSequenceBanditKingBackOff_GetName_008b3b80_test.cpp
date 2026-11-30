@@ -4,13 +4,13 @@
 #include <cstdio>
 #include <cstring>
 class CCharString { public: int d; CCharString(const char* s, long n); };
-struct CCombatSequence_BanditKingBackOff { int x; CCharString GetName(); };
+struct CCombatSequence_BanditKingBackOff { int x; virtual CCharString GetName() const; };   // NF546: the row now defines the virtual const (header) member
 static const char* g_s = 0; static long g_n = 0; static int g_calls = 0; static const void* g_this = 0;
 CCharString::CCharString(const char* s, long n) { d = 0x55; g_s = s; g_n = n; ++g_calls; g_this = this; }
 int main()
 {
     CCombatSequence_BanditKingBackOff obj; obj.x = 3;
-    CCharString r = obj.GetName();
+    CCharString r = obj.CCombatSequence_BanditKingBackOff::GetName();   // NF546: qualified (direct) call of the row's member
     if (r.d == 0x55 && g_calls == 1 && g_n == -1 && g_this == &r && g_s != 0 && std::strcmp(g_s, "COMBAT_SEQUENCE_BANDIT_KING_BACK_OFF") == 0) {
         std::printf("008b3b80_TEST PASS\n"); return 0;
     }

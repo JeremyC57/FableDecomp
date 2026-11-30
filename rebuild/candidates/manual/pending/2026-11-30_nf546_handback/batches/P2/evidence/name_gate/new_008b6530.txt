@@ -1,0 +1,4 @@
+008b6530 CCreatureAction_GetUpFromSitting::OnAnimationLoaded RELOCATION_MATCH
+OK   00859ef0 +4     split_fixable    ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ   [landed: ?oal_sub@@YIXPAVCCreatureAction_GenericAimProjectileWeapon@@@Z,@FableBase_8c9dd0@4]
+OK   008b6530 self   agree_pdb        ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ
+NAME_GATE PASS

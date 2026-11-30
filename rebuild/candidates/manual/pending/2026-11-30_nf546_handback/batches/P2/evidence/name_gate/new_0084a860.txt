@@ -1,0 +1,3 @@
+0084a860 CCreatureAction_PlayIntoLoopOutOfAnimation::IsUsingAnimationMovement MATCH
+OK   0084a860 self   agree_pdb        ?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ
+NAME_GATE PASS

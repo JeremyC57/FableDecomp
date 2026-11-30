@@ -1,0 +1,4 @@
+graded False ?GetName@CCombatSequence_BanditKingBackOff@@QAE?AVCCharString@@XZ -> ?GetName@CCombatSequence_BanditKingBackOff@@UBE?AVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?GetName@CCombatSequence_BanditKingBackOff@@QAE?AVCCharString@@XZ strong/code -> -
+DEF ?GetName@CCombatSequence_BanditKingBackOff@@UBE?AVCCharString@@XZ - -> strong/code

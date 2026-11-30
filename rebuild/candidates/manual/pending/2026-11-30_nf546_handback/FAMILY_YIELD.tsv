@@ -1,0 +1,7 @@
+family	item	looked	probed	ported	held_or_not_probed	note
+P5a CCreatureAction / CCombatAction Clone (VIRTUAL_MODEL headers, 0x00961A70 prelude)	1	26	26	13	13	P1: 13 ported; held 0x0066A880 (wrong slots 12 / 47, F546-7), 0x00868500 (leaf-referenced NEQ base copy ctor, F546-1), 0x006A0CC0 / 0x006A0CF0 (F546-2), 0x008C97E0 / 0x008C98E0 / 0x008CEE70 / 0x008B8900 / 0x0097D1C0 (padding members, F546-3), 0x009085B0 (F546-4), 0x0084C4E0 (F546-5), 0x00953EB0 / 0x00953D30 (compile, F546-6)
+P5a CCombatSequence GetName (VIRTUAL_MODEL headers + fable_string.h)	1	9	9	9	0	P1: all 9; three linked tests edited (tests/)
+P5a CEngineVSConstantLayout PeekName	1	4	4	4	0	P2; three linked tests edited
+P5a single members (CCachedFile::IsOpen, PlayIntoLoopOutOfAnimation::IsUsingAnimationMovement, GetUpFromSitting / BanditKingLunge::OnAnimationLoaded)	1	4	4	4	0	P2
+P5a GetMorphInfo (mesh primitives)	1	3	3	0	3	F546-8 (prelude)
+F544 item-1 ports (F544-1..11, F544-13)	2	0	0	0	16	not reached (budget: item 1 first, as the brief orders)

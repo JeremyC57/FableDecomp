@@ -1,0 +1,8 @@
+00908600 CCreatureAction_TrollTunnel::Clone RELOCATION_MATCH
+OK   0062f3b0 +1b    split_fixable    ??0CCombatActionBase@@QAE@ABV0@@Z   [landed: ??0CBase_0062f3b0@@QAE@ABU0@@Z]
+FAIL 00908600 self   agree_unverified ?Clone@CCreatureAction_TrollTunnel@@QAEPAVCCombatActionBase@@XZ
+OK   00bfea1a +a     agree_pdb        ??2@YAPAXI@Z
+OK   0128e504 +22    agree_pdb        ??_7CCreatureAction_TrollTunnel@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_TrollTunnel: #include "engine/CCreatureAction_TrollTunnel.h"
+NAME_GATE FAIL (3)

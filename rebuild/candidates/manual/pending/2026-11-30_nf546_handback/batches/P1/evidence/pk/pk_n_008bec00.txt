@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_ReleaseAndLoopDivineWrathSpell@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CCreatureAction_BuildUpDivineWrathSpell@@UAE@XZ
+EQ        EQ                 008be1b0 c,o      pickany     30 leaf=n reach=n ??_GCCreatureAction_BuildUpDivineWrathSpell@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCCreatureAction_ReleaseAndLoopDivineWrathSpell@@UAEPAXI@Z

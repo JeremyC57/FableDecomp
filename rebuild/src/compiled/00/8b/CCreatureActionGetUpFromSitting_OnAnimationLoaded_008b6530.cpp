@@ -1,12 +1,47 @@
-// Leaf: ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@QAEXXZ
-#include "rebuild_abi.h"
-// OnAnimationLoaded @ 0x008b6530  : [this+0x14] = [this+0x10] / 2 (signed) after helper()
-struct CCreatureAction_GetUpFromSitting { char pad[0x10]; int m_a; int m_b; void OnAnimationLoaded(); };
-// Naming (NF481 gen): 0x00859EF0 ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ (was @FableBase_8b6530@4, MEMBER)
-struct CCreatureAction_GetUpFromSitting;  // NF481: forward declaration
-class CCombatActionBase { friend struct ::CCreatureAction_GetUpFromSitting; protected: virtual void OnAnimationLoaded(void); };  /* NF481: PDB declaration (bodiless, r3) */
+// Leaf: ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ
+// Header port (NF546, 2026-11-30; PLAN2 P5a, NF524 port_onto_header / R522-7): the row-local model replaced by the shared
+//   engine/CCreatureAction_GetUpFromSitting.h (opt-ins FABLE_RETAIL_CCHARSTRING FABLE_RETAIL_BASE_OBJECT FABLE_RETAIL_CTHING FABLE_RETAIL_CTHINGPHYSICAL FABLE_RETAIL_CTHINGGAMEOBJECT FABLE_RETAIL_CTHINGCREATUREBASE FABLE_RETAIL_CTCBASE FABLE_RETAIL_CINTELLIGENTPOINTER FABLE_RETAIL_C3DVECTOR FABLE_RETAIL_C3DVECTOR_PACKED FABLE_RETAIL_CTCPHYSICSBASE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27 FABLE_RETAIL_CCOMBATACTIONBASE_MELEE FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_KRAKEN_ROAR FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_RTTI_DECLS); the member is defined on the real class as the header declares it (NF533-1), the PDB
+//   spelling ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_RTTI_DECLS
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_GetUpFromSitting.h"
+
 void CCreatureAction_GetUpFromSitting::OnAnimationLoaded(){
-    reinterpret_cast<CCombatActionBase*>(this)->CCombatActionBase::OnAnimationLoaded();
-    m_b = m_a / 2;
+    CCombatActionBase::OnAnimationLoaded();
+    ActionTime = TotalTime / 2;
 }
-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ); evidence: RTTI vtable slot + PDB name set.

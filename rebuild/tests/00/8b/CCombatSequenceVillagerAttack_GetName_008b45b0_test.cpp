@@ -14,7 +14,7 @@ private:
 
 class CCombatSequence_VillagerAttack {
 public:
-    CCharString GetName() const;
+    virtual CCharString GetName() const;   // NF546: the row now defines the virtual (header) member
 };
 
 

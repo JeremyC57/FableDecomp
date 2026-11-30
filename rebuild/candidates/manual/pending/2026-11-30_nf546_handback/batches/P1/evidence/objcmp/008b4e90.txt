@@ -1,0 +1,4 @@
+graded False ?GetName@CCombatSequenceJacksCombo@@QBE?AVCCharString@@XZ -> ?GetName@CCombatSequenceJacksCombo@@UBE?AVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?GetName@CCombatSequenceJacksCombo@@QBE?AVCCharString@@XZ strong/code -> -
+DEF ?GetName@CCombatSequenceJacksCombo@@UBE?AVCCharString@@XZ - -> strong/code

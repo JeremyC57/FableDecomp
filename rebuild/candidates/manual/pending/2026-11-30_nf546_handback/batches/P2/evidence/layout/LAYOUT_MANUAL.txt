@@ -1,0 +1,7 @@
+NF546 P2 layout reading (layout541 FIELD-WISE, LAYOUT490.tsv): HEAD's row-local views are truncated short of the header class; each becomes
+the class (NF531-2): header sizeof asserted, every member the body reads at its HEAD offset, no sizeof use.
+- 0x008263F0: f +0x24 -> Opened +0x24 (CCachedFile.h asserts 0x28).
+- 0x0084A860: f +0xB8 -> UseAnimationMovement +0xB8 (asserted 0xC4).
+- 0x00BDB580 / 0x00BDBF00 / 0x00BDB2F0 / 0x00BDB040: no member read (empty / one-int views -> 0x14C asserted).
+- 0x008B6530 / 0x008C7F40: m_a / field10 +0x10 -> CCreatureActionBase::TotalTime +0x10, m_b / field14 +0x14 -> ActionTime +0x14
+  (asserted 0x11C / 0x114).

@@ -1,3 +1,4 @@
+// Leaf: ?Clone@CCreatureAction_DragonHoverOutOf@@UBEPAVCCreatureActionBase@@XZ
 // CCreatureAction_DragonHoverOutOf::Clone() -- new CCreatureAction_DragonHoverOutOf(*this) with the implicit copy constructor inlined
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00953CC0, oracle length 47 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -7,18 +8,50 @@
 // Virtual clone of a class that adds no data to its base: the implicit copy constructor is
 // inlined as the base copy constructor @ 0x0062F3B0 plus this class's vtable store
 // (0x01293D0C, named through rtti-vtables.tsv). sizeof = 0x114. One of 196 bodies of this shape.
-class CCombatActionBase { public:
-    virtual void v00();
-    unsigned char _body[0x114 - 4];    // sizeof(CCombatActionBase) = sizeof(CCreatureAction_DragonHoverOutOf) = 0x114
-    CCombatActionBase(const CCombatActionBase& other);     // 0x0062F3B0
-};
+// Header port (NF546, 2026-11-30; PLAN2 P5a, NF524 port_onto_header / R522-7): the row-local model (stand-in base, non-virtual
+//   non-const Clone returning CCombatActionBase*) replaced by the shared engine/CCreatureAction_DragonHoverOutOf.h, opt-ins FABLE_RETAIL_CCREATUREACTION_DRAGONHOVEROUTOF_VIRTUAL_MODEL FABLE_RETAIL_BASE_OBJECT FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_KRAKEN_ROAR
+//   on the landed 0x00961A70 Clone prelude (NF425 / NF427); defined on the real class as the header declares it (virtual const, returns
+//   CCreatureActionBase*: the RTTI slot name of this address, PDB spelling ?Clone@CCreatureAction_DragonHoverOutOf@@UBEPAVCCreatureActionBase@@XZ).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_DRAGONHOVEROUTOF_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_DragonHoverOutOf.h"
 
-class CCreatureAction_DragonHoverOutOf : public CCombatActionBase { public:
-    virtual void v00();                    // own vtable; copy constructor implicit
-    CCombatActionBase* Clone();
-};
-
-CCombatActionBase* CCreatureAction_DragonHoverOutOf::Clone()
+CCreatureActionBase* CCreatureAction_DragonHoverOutOf::Clone() const
 {
     return new CCreatureAction_DragonHoverOutOf(*this);
 }

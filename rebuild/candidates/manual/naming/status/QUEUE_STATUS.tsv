@@ -10649,7 +10649,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13489	nf323	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	open	?virtual_tgt@GS@@QAEDXZ
 13490	nf323	00941bb0	?IsUsingAnimationMovement@CCreatureAction_PlayHopscotch@@UBE_NXZ	closed	
 13491	nf323	008562e0	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	no_binding	
-13492	nf323	008b6530	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	open	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@QAEXXZ
+13492	nf323	008b6530	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	closed	
 13493	nf323	0062e9f0	?PerformAction@CCombatActionBase@@UAEXXZ	closed	
 13494	nf323	00849320	?PerformAction@CCreatureAction_AlertToPlayer@@UAEXXZ	closed	
 13495	nf323	00865a70	?PerformAction@CCreatureAction_BeDazed@@UAEXXZ	closed	

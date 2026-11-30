@@ -1,0 +1,4 @@
+graded False ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@QAEXXZ -> ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 21 21
+DEF ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@QAEXXZ strong/code -> -
+DEF ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ - -> strong/code

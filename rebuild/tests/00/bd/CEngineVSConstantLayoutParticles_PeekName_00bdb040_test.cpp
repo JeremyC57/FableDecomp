@@ -26,7 +26,7 @@ private:
 
 class CEngineVSConstantLayoutParticles {
 public:
-    CCharString PeekName();
+    virtual CCharString PeekName() const;   // NF546: the row now defines the virtual const (header) member
 };
 
 

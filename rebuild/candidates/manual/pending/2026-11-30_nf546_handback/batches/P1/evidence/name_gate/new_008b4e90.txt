@@ -1,0 +1,4 @@
+008b4e90 CCombatSequenceJacksCombo::GetName RELOCATION_MATCH
+OK   008b4e90 self   agree_pdb        ?GetName@CCombatSequenceJacksCombo@@UBE?AVCCharString@@XZ
+OK   0099ebf0 +f     split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+NAME_GATE PASS

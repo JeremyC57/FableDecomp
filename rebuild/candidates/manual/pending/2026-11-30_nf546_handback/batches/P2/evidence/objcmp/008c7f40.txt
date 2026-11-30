@@ -1,0 +1,4 @@
+graded False ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@QAEXXZ -> ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 26 26
+DEF ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@QAEXXZ strong/code -> -
+DEF ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ - -> strong/code

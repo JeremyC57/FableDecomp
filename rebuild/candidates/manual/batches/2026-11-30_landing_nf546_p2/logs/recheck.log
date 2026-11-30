@@ -1,0 +1,19 @@
+addr       parity           behav  name
+008263f0   MATCH            PASS   IsOpen
+0084a860   MATCH            PASS   IsUsingAnimationMovement
+008b6530   RELOCATION_MATCH PASS   OnAnimationLoaded
+008c7f40   RELOCATION_MATCH PASS   OnAnimationLoaded
+00bdb040   RELOCATION_MATCH PASS   PeekName
+00bdb2f0   RELOCATION_MATCH PASS   PeekName
+00bdb580   RELOCATION_MATCH PASS   PeekName
+00bdbf00   RELOCATION_MATCH PASS   PeekName
+
+WINS: 8
+  008263f0 MATCH CCachedFile::?IsOpen@CCachedFile@@UBE_NXZ
+  0084a860 MATCH CCreatureAction_PlayIntoLoopOutOfAnimation::?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@UBE_NXZ
+  008b6530 RELOCATION_MATCH CCreatureAction_GetUpFromSitting::?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ
+  008c7f40 RELOCATION_MATCH CCreatureAction_BanditKingLunge::?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ
+  00bdb040 RELOCATION_MATCH CEngineVSConstantLayoutParticles::?PeekName@CEngineVSConstantLayoutParticles@@UBE?AVCCharString@@XZ
+  00bdb2f0 RELOCATION_MATCH CEngineVSConstantLayoutLightsBones::?PeekName@CEngineVSConstantLayoutLightsBones@@UBE?AVCCharString@@XZ
+  00bdb580 RELOCATION_MATCH CEngineVSConstantLayoutLights::?PeekName@CEngineVSConstantLayoutLights@@UBE?AVCCharString@@XZ
+  00bdbf00 RELOCATION_MATCH CEngineVSConstantLayoutBasic::?PeekName@CEngineVSConstantLayoutBasic@@UBE?AVCCharString@@XZ

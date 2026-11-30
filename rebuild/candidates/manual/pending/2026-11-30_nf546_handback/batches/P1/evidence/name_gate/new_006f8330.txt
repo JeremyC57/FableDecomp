@@ -1,0 +1,6 @@
+006f8330 CCreatureAction_ScreamerAdvance::Clone RELOCATION_MATCH
+OK   0062f3b0 +1b    split_fixable    ??0CCombatActionBase@@QAE@ABV0@@Z   [landed: ??0CBase_0062f3b0@@QAE@ABU0@@Z]
+OK   006f8330 self   agree_pdb        ?Clone@CCreatureAction_ScreamerAdvance@@UBEPAVCCreatureActionBase@@XZ
+OK   00bfea1a +a     agree_pdb        ??2@YAPAXI@Z
+OK   01262354 +22    agree_pdb        ??_7CCreatureAction_ScreamerAdvance@@6B@
+NAME_GATE PASS

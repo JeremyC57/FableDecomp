@@ -1,0 +1,4 @@
+008c7f40 CCreatureAction_BanditKingLunge::OnAnimationLoaded RELOCATION_MATCH
+OK   00859ef0 +4     split_fixable    ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ   [landed: ?oal_sub@@YIXPAVCCreatureAction_GenericAimProjectileWeapon@@@Z,@FableBase_8c9dd0@4]
+OK   008c7f40 self   agree_pdb        ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ
+NAME_GATE PASS

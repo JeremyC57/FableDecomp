@@ -1,0 +1,67 @@
+00906f40.obj GAINED ??0CCreatureAction_StrafeForward@@QAE@ABV0@@Z -
+00906f40.obj GAINED ??1CCreatureAction_StrafeForward@@UAE@XZ -
+00906f40.obj GAINED ??_7CCreatureAction_StrafeForward@@6B@ 0127fc84:binding
+00906f40.obj GAINED ??_GCCreatureAction_BanditKingAdvance@@UAEPAXI@Z -
+00906f40.obj GAINED ??_GCCreatureAction_StrafeForward@@UAEPAXI@Z -
+00906f40.obj GAINED ?Clone@CCreatureAction_BanditKingAdvance@@UBEPAVCCreatureActionBase@@XZ -
+00906f70.obj GAINED ??0CCreatureAction_StrafeBackward@@QAE@ABV0@@Z -
+00906f70.obj GAINED ??1CCreatureAction_StrafeBackward@@UAE@XZ -
+00906f70.obj GAINED ??_7CCreatureAction_StrafeBackward@@6B@ 0127fdcc:binding
+00906f70.obj GAINED ??_GCCreatureAction_BanditKingBackOff@@UAEPAXI@Z -
+00906f70.obj GAINED ??_GCCreatureAction_StrafeBackward@@UAEPAXI@Z -
+00906f70.obj GAINED ?Clone@CCreatureAction_BanditKingBackOff@@UBEPAVCCreatureActionBase@@XZ -
+009573a0.obj GAINED ??_GCCreatureAction_BriarRoseShotFarInto@@UAEPAXI@Z 00957320:binding 00957320:self_leaf
+009573a0.obj GAINED ?Clone@CCreatureAction_BriarRoseShotFarInto@@UBEPAVCCreatureActionBase@@XZ -
+006f86e0.obj GAINED ??_GCCreatureAction_CombatIdle@@UAEPAXI@Z 006f8010:binding 006f8010:self_leaf
+006f86e0.obj GAINED ?Clone@CCreatureAction_CombatIdle@@UBEPAVCCreatureActionBase@@XZ -
+00953cc0.obj GAINED ??_GCCreatureAction_DragonHoverOutOf@@UAEPAXI@Z 009539a0:binding 009539a0:self_leaf
+00953cc0.obj GAINED ?Clone@CCreatureAction_DragonHoverOutOf@@UBEPAVCCreatureActionBase@@XZ -
+006f8640.obj GAINED ??_GCCreatureAction_InterruptableMidAttack@@UAEPAXI@Z -
+006f8640.obj GAINED ?Clone@CCreatureAction_InterruptableMidAttack@@UBEPAVCCreatureActionBase@@XZ -
+008bec00.obj GAINED ??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@ABV0@@Z -
+008bec00.obj GAINED ??1CCreatureAction_BuildUpDivineWrathSpell@@UAE@XZ -
+008bec00.obj GAINED ??_7CCreatureAction_BuildUpDivineWrathSpell@@6B@ 0127e8d4:binding
+008bec00.obj GAINED ??_GCCreatureAction_BuildUpDivineWrathSpell@@UAEPAXI@Z 008be1b0:binding 008be1b0:self_leaf
+008bec00.obj GAINED ??_GCCreatureAction_ReleaseAndLoopDivineWrathSpell@@UAEPAXI@Z -
+008bec00.obj GAINED ?Clone@CCreatureAction_ReleaseAndLoopDivineWrathSpell@@UBEPAVCCreatureActionBase@@XZ -
+008becc0.obj GAINED ??0CCreatureAction_BuildUpUnholyPowerSpell@@QAE@ABV0@@Z -
+008becc0.obj GAINED ??1CCreatureAction_BuildUpUnholyPowerSpell@@UAE@XZ -
+008becc0.obj GAINED ??_7CCreatureAction_BuildUpUnholyPowerSpell@@6B@ 0127ee44:binding
+008becc0.obj GAINED ??_GCCreatureAction_BuildUpUnholyPowerSpell@@UAEPAXI@Z 008be230:binding 008be230:self_leaf
+008becc0.obj GAINED ??_GCCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UAEPAXI@Z -
+008becc0.obj GAINED ?Clone@CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UBEPAVCCreatureActionBase@@XZ -
+008ceee0.obj GAINED ??_GCCreatureAction_ReleaseTimeSpell@@UAEPAXI@Z -
+008ceee0.obj GAINED ?Clone@CCreatureAction_ReleaseTimeSpell@@UBEPAVCCreatureActionBase@@XZ -
+006f8330.obj GAINED ??0CCreatureAction_StrafeForward@@QAE@ABV0@@Z -
+006f8330.obj GAINED ??1CCreatureAction_StrafeForward@@UAE@XZ -
+006f8330.obj GAINED ??_7CCreatureAction_StrafeForward@@6B@ 0127fc84:binding
+006f8330.obj GAINED ??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z 006f7e80:binding 006f7e80:self_leaf
+006f8330.obj GAINED ??_GCCreatureAction_StrafeForward@@UAEPAXI@Z -
+006f8330.obj GAINED ?Clone@CCreatureAction_ScreamerAdvance@@UBEPAVCCreatureActionBase@@XZ -
+006f8360.obj GAINED ??0CCreatureAction_StrafeBackward@@QAE@ABV0@@Z -
+006f8360.obj GAINED ??1CCreatureAction_StrafeBackward@@UAE@XZ -
+006f8360.obj GAINED ??_7CCreatureAction_StrafeBackward@@6B@ 0127fdcc:binding
+006f8360.obj GAINED ??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z 006f7ea0:binding 006f7ea0:self_leaf
+006f8360.obj GAINED ??_GCCreatureAction_StrafeBackward@@UAEPAXI@Z -
+006f8360.obj GAINED ?Clone@CCreatureAction_ScreamerBackOff@@UBEPAVCCreatureActionBase@@XZ -
+00908750.obj GAINED ??0CCreatureAction_TrollWhackGroundBase@@QAE@ABV0@@Z -
+00908750.obj GAINED ??1CCreatureAction_TrollWhackGroundBase@@UAE@XZ -
+00908750.obj GAINED ??_7CCreatureAction_TrollWhackGroundBase@@6B@ 0128e0ec:binding
+00908750.obj GAINED ??_GCCreatureAction_TrollAngryGroundPound@@UAEPAXI@Z -
+00908750.obj GAINED ??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z -
+00908750.obj GAINED ?Clone@CCreatureAction_TrollAngryGroundPound@@UBEPAVCCreatureActionBase@@XZ -
+00908600.obj GAINED ??0CCreatureAction_TrollWhackGroundBase@@QAE@ABV0@@Z -
+00908600.obj GAINED ??1CCreatureAction_TrollWhackGroundBase@@UAE@XZ -
+00908600.obj GAINED ??_7CCreatureAction_TrollWhackGroundBase@@6B@ 0128e0ec:binding
+00908600.obj GAINED ??_GCCreatureAction_TrollTunnel@@UAEPAXI@Z -
+00908600.obj GAINED ??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z -
+00908600.obj GAINED ?Clone@CCreatureAction_TrollTunnel@@UBEPAVCCreatureActionBase@@XZ -
+008b35b0.obj GAINED ?GetName@CCombatSequence_BanditUnblockableAttack@@UBE?AVCCharString@@XZ -
+008b45b0.obj GAINED ?GetName@CCombatSequence_VillagerAttack@@UBE?AVCCharString@@XZ -
+008b3b80.obj GAINED ?GetName@CCombatSequence_BanditKingBackOff@@UBE?AVCCharString@@XZ -
+008b3890.obj GAINED ?GetName@CCombatSequence_BanditAttackNear@@UBE?AVCCharString@@XZ -
+008b3d00.obj GAINED ?GetName@CCombatSequence_FodderUnblockableMainAttack@@UBE?AVCCharString@@XZ -
+008b4180.obj GAINED ?GetName@CCombatSequence_TrollProjectileAttack@@UBE?AVCCharString@@XZ -
+008b47a0.obj GAINED ?GetName@CCombatSequence_VillagerCombo@@UBE?AVCCharString@@XZ -
+008b4a20.obj GAINED ?GetName@CCombatSequenceWhisperAttackCombo@@UBE?AVCCharString@@XZ -
+008b4e90.obj GAINED ?GetName@CCombatSequenceJacksCombo@@UBE?AVCCharString@@XZ -

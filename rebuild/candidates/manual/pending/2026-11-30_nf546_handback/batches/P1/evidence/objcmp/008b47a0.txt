@@ -1,0 +1,4 @@
+graded False ?GetName@CCombatSequence_VillagerCombo@@QBE?AVCCharString@@XZ -> ?GetName@CCombatSequence_VillagerCombo@@UBE?AVCCharString@@XZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?GetName@CCombatSequence_VillagerCombo@@QBE?AVCCharString@@XZ strong/code -> -
+DEF ?GetName@CCombatSequence_VillagerCombo@@UBE?AVCCharString@@XZ - -> strong/code

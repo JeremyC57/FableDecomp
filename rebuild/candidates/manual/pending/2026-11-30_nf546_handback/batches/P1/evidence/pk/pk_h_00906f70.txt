@@ -1,0 +1,2 @@
+# leaf ?Clone@CCreatureAction_BanditKingBackOff@@QAEPAVCCombatActionBase@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CCreatureAction_BanditKingBackOff@@QAE@ABV0@@Z

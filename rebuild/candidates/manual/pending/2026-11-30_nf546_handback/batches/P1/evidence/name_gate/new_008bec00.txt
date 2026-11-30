@@ -1,0 +1,6 @@
+008bec00 CCreatureAction_ReleaseAndLoopDivineWrathSpell::Clone RELOCATION_MATCH
+OK   0062f3b0 +1b    split_fixable    ??0CCombatActionBase@@QAE@ABV0@@Z   [landed: ??0CBase_0062f3b0@@QAE@ABU0@@Z]
+OK   008bec00 self   agree_pdb        ?Clone@CCreatureAction_ReleaseAndLoopDivineWrathSpell@@UBEPAVCCreatureActionBase@@XZ
+OK   00bfea1a +a     agree_pdb        ??2@YAPAXI@Z
+OK   0127eb7c +22    agree_pdb        ??_7CCreatureAction_ReleaseAndLoopDivineWrathSpell@@6B@
+NAME_GATE PASS

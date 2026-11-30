@@ -1,0 +1,6 @@
+008b6530 CCreatureAction_GetUpFromSitting::OnAnimationLoaded RELOCATION_MATCH
+OK   00859ef0 +4     split_fixable    ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ   [landed: ?oal_sub@@YIXPAVCCreatureAction_GenericAimProjectileWeapon@@@Z,@FableBase_8c9dd0@4]
+FAIL 008b6530 self   agree_unverified ?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_GetUpFromSitting: #include "engine/CCreatureAction_GetUpFromSitting.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+NAME_GATE FAIL (3)

@@ -1,0 +1,5 @@
+## set 0: 8 objects, duplicates 0 
+## set 1: 9 objects, duplicates 1 
+  DUP ?IsOpen@CCachedFile@@UBE_NXZ planted_copy.obj 008263f0.obj;
+## added by set 1: 1
+  NEWDUP ?IsOpen@CCachedFile@@UBE_NXZ planted_copy.obj 008263f0.obj;

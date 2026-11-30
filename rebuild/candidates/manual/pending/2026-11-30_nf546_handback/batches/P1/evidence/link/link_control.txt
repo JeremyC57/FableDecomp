@@ -1,0 +1,37 @@
+## set 0: 54 objects, duplicates 16 
+  DUP ??0CCreatureAction_BriarRoseShotFarInto@@QAE@AAVCThingCreatureBase@@0@Z 00957320.obj 00957170.obj;
+  DUP ??0CCreatureAction_CombatIdle@@QAE@AAVCThingCreatureBase@@0@Z 00906ac0.obj 006f8010.obj;
+  DUP ??0CCreatureAction_DragonHoverOutOf@@QAE@AAVCThingCreatureBase@@@Z 00953530.obj 0094fbb0.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 009066c0.obj 008ae160.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 00908a20.obj 008ae160.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 00908b50.obj 008ae160.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 00909ba0.obj 008ae160.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 00909cb0.obj 008ae160.obj;
+  DUP ??0CCreatureAction_ScreamerAdvance@@QAE@XZ 006f5c10.obj 006f5610.obj;
+  DUP ??0CCreatureAction_ScreamerAdvance@@QAE@XZ 006f7e80.obj 006f5610.obj;
+  DUP ??0CCreatureAction_ScreamerAdvance@@QAE@XZ 006f7ea0.obj 006f5610.obj;
+  DUP ??0CCreatureAction_ScreamerBackOff@@QAE@XZ 006f5c10.obj 006f5650.obj;
+  DUP ??0CCreatureAction_ScreamerBackOff@@QAE@XZ 006f7e80.obj 006f5650.obj;
+  DUP ??0CCreatureAction_ScreamerBackOff@@QAE@XZ 006f7ea0.obj 006f5650.obj;
+  DUP ?StatRegisterClass@CCreatureActionBase@@SIXXZ 006f7e80.obj 006f5c10.obj;
+  DUP ?StatRegisterClass@CCreatureActionBase@@SIXXZ 006f7ea0.obj 006f5c10.obj;
+## set 1: 55 objects, duplicates 17 
+  DUP ??0CCreatureAction_BriarRoseShotFarInto@@QAE@AAVCThingCreatureBase@@0@Z 00957320.obj 00957170.obj;
+  DUP ??0CCreatureAction_CombatIdle@@QAE@AAVCThingCreatureBase@@0@Z 00906ac0.obj 006f8010.obj;
+  DUP ??0CCreatureAction_DragonHoverOutOf@@QAE@AAVCThingCreatureBase@@@Z 00953530.obj 0094fbb0.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 009066c0.obj 008ae160.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 00908a20.obj 008ae160.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 00908b50.obj 008ae160.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 00909ba0.obj 008ae160.obj;
+  DUP ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z 00909cb0.obj 008ae160.obj;
+  DUP ??0CCreatureAction_ScreamerAdvance@@QAE@XZ 006f5c10.obj 006f5610.obj;
+  DUP ??0CCreatureAction_ScreamerAdvance@@QAE@XZ 006f7e80.obj 006f5610.obj;
+  DUP ??0CCreatureAction_ScreamerAdvance@@QAE@XZ 006f7ea0.obj 006f5610.obj;
+  DUP ??0CCreatureAction_ScreamerBackOff@@QAE@XZ 006f5c10.obj 006f5650.obj;
+  DUP ??0CCreatureAction_ScreamerBackOff@@QAE@XZ 006f7e80.obj 006f5650.obj;
+  DUP ??0CCreatureAction_ScreamerBackOff@@QAE@XZ 006f7ea0.obj 006f5650.obj;
+  DUP ?Clone@CCreatureAction_BanditKingAdvance@@UBEPAVCCreatureActionBase@@XZ planted_copy.obj 00906f40.obj;
+  DUP ?StatRegisterClass@CCreatureActionBase@@SIXXZ 006f7e80.obj 006f5c10.obj;
+  DUP ?StatRegisterClass@CCreatureActionBase@@SIXXZ 006f7ea0.obj 006f5c10.obj;
+## added by set 1: 1
+  NEWDUP ?Clone@CCreatureAction_BanditKingAdvance@@UBEPAVCCreatureActionBase@@XZ planted_copy.obj 00906f40.obj;

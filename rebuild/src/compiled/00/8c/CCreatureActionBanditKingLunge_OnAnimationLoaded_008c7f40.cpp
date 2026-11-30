@@ -1,25 +1,50 @@
+// Leaf: ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ
 // CCreatureAction_BanditKingLunge::OnAnimationLoaded  @ 0x008c7f40
+// Header port (NF546, 2026-11-30; PLAN2 P5a, NF524 port_onto_header / R522-7): the row-local model replaced by the shared
+//   engine/CCreatureAction_BanditKingLunge.h (opt-ins FABLE_RETAIL_CCHARSTRING FABLE_RETAIL_BASE_OBJECT FABLE_RETAIL_CTHING FABLE_RETAIL_CTHINGPHYSICAL FABLE_RETAIL_CTHINGGAMEOBJECT FABLE_RETAIL_CTHINGCREATUREBASE FABLE_RETAIL_CTCBASE FABLE_RETAIL_CINTELLIGENTPOINTER FABLE_RETAIL_C3DVECTOR FABLE_RETAIL_C3DVECTOR_PACKED FABLE_RETAIL_CTCPHYSICSBASE FABLE_RETAIL_CCREATUREACTIONBASE FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27 FABLE_RETAIL_CCOMBATACTIONBASE_MELEE FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR FABLE_RETAIL_DEF_CLASS_BASE FABLE_RETAIL_KRAKEN_ROAR FABLE_RETAIL_CCREATUREACTION_BANDITKINGLUNGE_VIRTUAL_MODEL); the member is defined on the real class as the header declares it (NF533-1), the PDB
+//   spelling ?OnAnimationLoaded@CCreatureAction_BanditKingLunge@@UAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGLUNGE_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_BanditKingLunge.h"
 
-struct CCreatureAction_Base
-{
-    char pad[0x10];   // 0x00 .. 0x0f
-    int field10;      // 0x10
-    int field14;      // 0x14
-};
-
-class CCreatureAction_BanditKingLunge : public CCreatureAction_Base
-{ public:
-    void OnAnimationLoaded();
-};
-
-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3; q1: the PDB member keeps its protected / private access and a friend line gives the caller access):
-//   0x00859EF0 ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ (was ?BaseOnAnimationLoaded@CCreatureAction_Base@@QAEXXZ)
-class CCreatureAction_BanditKingLunge;
-class CCombatActionBase { protected: virtual void OnAnimationLoaded(); friend class CCreatureAction_BanditKingLunge; };
 void CCreatureAction_BanditKingLunge::OnAnimationLoaded()
 {
-    reinterpret_cast<CCombatActionBase*>(this)->CCombatActionBase::OnAnimationLoaded();
-    if (field14 < 0)
-        field14 = field10 - 5;
+    CCombatActionBase::OnAnimationLoaded();
+    if (ActionTime < 0)
+        ActionTime = TotalTime - 5;
 }

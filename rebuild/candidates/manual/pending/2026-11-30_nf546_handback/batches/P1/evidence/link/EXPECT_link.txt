@@ -1,0 +1,2 @@
+planted control: new set + a byte copy of 00906f40's new object; expected added duplicates = its strong definitions: 1 line(s) in strongdefs.txt (stated before the control link)
+rerun (46 emitters: work/p1_linkcen.txt + p1_linkcen2.txt): planted control = new set + the byte copy of 00906f40's new object; expected added duplicates = 1 (strongdefs.txt: its strong self), stated before the control link

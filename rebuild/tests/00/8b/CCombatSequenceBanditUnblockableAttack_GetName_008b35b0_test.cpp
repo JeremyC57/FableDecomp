@@ -14,7 +14,7 @@ private:
 
 class CCombatSequence_BanditUnblockableAttack {
 public:
-    CCharString GetName() const;
+    virtual CCharString GetName() const;   // NF546: the row now defines the virtual (header) member
 };
 
 

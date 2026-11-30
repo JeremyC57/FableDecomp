@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_CombatIdle@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CCreatureAction_CombatIdle@@QAE@ABV0@@Z
+EQ        EQ                 006f8010 o        pickany     30 leaf=n reach=n ??_GCCreatureAction_CombatIdle@@UAEPAXI@Z

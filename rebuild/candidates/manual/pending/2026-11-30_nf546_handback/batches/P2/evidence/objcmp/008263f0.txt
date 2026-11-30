@@ -1,0 +1,4 @@
+graded False ?IsOpen@CCachedFile@@QAEEXZ -> ?IsOpen@CCachedFile@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?IsOpen@CCachedFile@@QAEEXZ strong/code -> -
+DEF ?IsOpen@CCachedFile@@UBE_NXZ - -> strong/code

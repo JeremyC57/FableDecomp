@@ -1,0 +1,96 @@
+graded False ?Clone@CCreatureAction_ScreamerBackOff@@QAEPAVCCombatActionBase@@XZ -> ?Clone@CCreatureAction_ScreamerBackOff@@UBEPAVCCreatureActionBase@@XZ
+leaf_raw_equal True leaf_masked_equal True 47 47
+DEF ??0CCreatureAction_StrafeBackward@@QAE@ABV0@@Z - -> pickany/code
+DEF ??1CCreatureAction_StrafeBackward@@UAE@XZ - -> pickany/code
+DEF ??_7CCreatureAction_StrafeBackward@@6B@ - -> pickany/data
+DEF ??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCCreatureAction_StrafeBackward@@UAEPAXI@Z - -> pickany/code
+DEF ?Clone@CCreatureAction_ScreamerBackOff@@QAEPAVCCombatActionBase@@XZ strong/code -> -
+DEF ?Clone@CCreatureAction_ScreamerBackOff@@UBEPAVCCreatureActionBase@@XZ - -> strong/code
+UND ??1CCombatActionBase@@UAE@XZ - new
+UND ??3@YAXPAX@Z - new
+UND ??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z - new
+UND ??_GCCreatureAction_StrafeBackward@@UAEPAXI@Z - new
+UND ?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ - new
+UND ?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ - new
+UND ?Clone@CCreatureAction_StrafeBackward@@UBEPAVCCreatureActionBase@@XZ - new
+UND ?EditUpdate@CCreatureActionBase@@UAEXM@Z - new
+UND ?FinishAction@CCombatActionBase@@MAEXXZ - new
+UND ?FrameUpdate@CCombatActionBase@@UAEXXZ - new
+UND ?GetActionMovementVector@CCombatActionBase@@UBE?AVC3DVector@@XZ - new
+UND ?GetActionSpeedParameter@CCreatureActionBase@@MBEMXZ - new
+UND ?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ - new
+UND ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ - new
+UND ?GetAnimExtraFlags@CCombatActionBase@@UBEKXZ - new
+UND ?GetAnimationIndex@CCombatActionBase@@UBEJXZ - new
+UND ?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ - new
+UND ?GetAnimationTransitionInTime@CCreatureAction_ScreamerBackOff@@UBEJXZ - new
+UND ?GetAnimationTransitionOutTime@CCreatureActionBase@@UBEJXZ - new
+UND ?GetDamageMultiplier@CCombatActionBase@@UBEMXZ - new
+UND ?GetFrameUpdateTime@CCombatActionBase@@UBEMXZ - new
+UND ?GetIsToFaceTargetCone@CCombatActionBase@@UBEMXZ - new
+UND ?GetIsToFaceTargetMinDist@CCombatActionBase@@UBEMXZ - new
+UND ?GetNextPos@CCombatActionBase@@UBE?AVC3DVector@@XZ - new
+UND ?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ - new
+UND ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ - new
+UND ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z - new
+UND ?Initialise@CCreatureAction_StrafeBackward@@UAEXXZ - new
+UND ?InitialiseActionMovement@CCombatActionBase@@MAEXXZ - new
+UND ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ - new
+UND ?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z - new
+UND ?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ - new
+UND ?IsAffectedByHaste@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsAffectedByHeroStats@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsAllowingAnimationMovementToMoveSpeakAndWaitCameras@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsAlwaysUseAnimationMovement@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsBlockCounter@CCombatActionBase@@MBE_NXZ - new
+UND ?IsBlockable@CCombatActionBase@@MBE_NXZ - new
+UND ?IsClearingMovementVector@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ - new
+UND ?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ - new
+UND ?IsMeleeFlourish@CCombatActionBase@@MBE_NXZ - new
+UND ?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ - new
+UND ?IsOverrideableByActionOfSamePriority@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPhysicsPushableByHero@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPreventingLookTurning@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsPreventingQuickAccessItemUsage@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsQueuable@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsStrikeAction@CCombatActionBase@@UBE_NXZ - new
+UND ?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z - new
+UND ?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ - new
+UND ?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ - new
+UND ?IsToAlignWithGroundNormal@CCombatActionBase@@UBE_NXZ - new
+UND ?IsToCauseRecoil@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsToFaceTarget@CCreatureAction_ScreamerBackOff@@UBE_NXZ - new
+UND ?IsToFaceTarget@CCreatureAction_StrafeBackward@@UBE_NXZ - new
+UND ?IsToFaceTargetAtStart@CCombatActionBase@@UBE_NXZ - new
+UND ?IsToHaveEmptyHands@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsToHitProneThings@CCombatActionBase@@UBE_NXZ - new
+UND ?IsToPerformActionOnStrike@CCombatActionBase@@UBE_NXZ - new
+UND ?IsToReplaceItemIfRemoved@CCreatureActionBase@@UBE_NXZ - new
+UND ?IsToUseRotationInAnimation@CCombatActionBase@@UBE_NXZ - new
+UND ?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ - new
+UND ?IsUsingForcedMovement@CCreatureActionBase@@MBE_NXZ - new
+UND ?IsVitalStrike@CCombatActionBase@@MBE_NXZ - new
+UND ?OnAnimationLoaded@CCombatActionBase@@MAEXXZ - new
+UND ?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z - new
+UND ?OnFollowUpActionFailedToAdd@CCreatureActionBase@@UAEXXZ - new
+UND ?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z - new
+UND ?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ - new
+UND ?PerformAction@CCombatActionBase@@UAEXXZ - new
+UND ?PreventSneaking@CCreatureActionBase@@UBE_NXZ - new
+UND ?SetHitDirection@CCreatureActionBase@@UAEXVC3DVector@@@Z - new
+UND ?SetHitPosition@CCreatureActionBase@@UAEXVC3DVector@@@Z - new
+UND ?SetHitter@CCreatureActionBase@@UAEXABVCThing@@@Z - new
+UND ?UpdateActionMoveToPos@CCombatActionBase@@MAEXXZ - new
+UND ?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ - new
+UND ?Validate@CBaseObject@@UBEXXZ - new
+UND ?WaitForMeshToLoad@CCreatureActionBase@@MBE_NXZ - new
+UND ?v00@CCreatureAction_ScreamerBackOff@@UAEXXZ head -

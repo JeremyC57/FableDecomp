@@ -1,0 +1,4 @@
+0084a860 CCreatureAction_PlayIntoLoopOutOfAnimation::IsUsingAnimationMovement MATCH
+FAIL 0084a860 self   agree_unverified ?IsUsingAnimationMovement@CCreatureAction_PlayIntoLoopOutOfAnimation@@QAEEXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_PlayIntoLoopOutOfAnimation: #include "engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h"
+NAME_GATE FAIL (2)

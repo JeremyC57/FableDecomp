@@ -1,0 +1,4 @@
+008263f0 CCachedFile::IsOpen MATCH
+FAIL 008263f0 self   agree_unverified ?IsOpen@CCachedFile@@QAEEXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CCachedFile: #include "engine/CCachedFile.h"
+NAME_GATE FAIL (2)
