@@ -1818,3 +1818,24 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     0x00A5ACA0's first spec paired HEAD's `field_d` with the container and read CHECK; HEAD passes its +0 base subobject (the
     container) to BaseCopy and `field_d` (+0x0D) is that container's CVectorMap Dirty flag, so +0 pairs with
     NavigationContainmentVolumes (SAME_OFFSET) and Dirty reads 13 / 13 on its own line.
+- **NF558 (2026-11-30; coordinator via the advisor), five rulings, each on coordinator checks:**
+  - **Identity (pe.py, the thunk audit is only a pointer):** 0x008901E0 (slot 674) tail-calls 0x006B8390, which sits where Ego_r's
+    DisplacementMonochromeEffectColourFadeOut does in CEnvironmentSpellEffectInterpolator's run (retail 0x006B8310 61 B, 0x006B8350
+    28, 0x006B8370 29, 0x006B8390 24, 0x006B83E0 11, 0x006B83F0 24 = Ego_r RadialBlurSetCenterWorldPos 61, GetRadialBlurParam 28,
+    ...FadeTo 32, ...FadeOut 27, ScreenFilterSetFlags 11, ScreenFilterFadeOut 27; the three FadeOuts share one shape); 0x006BD890 is a
+    bare `ret 4` like Ego_r's `CMusicManager::CacheMusicSet` (0x006FA110), called from the CacheMusicSet slot as in Ego_r, bound by one
+    table line and in no fold_list line; retail 0x008907D0 and Ego_r's CGSI IsConversationActive both tail-jump straight to the callee
+    (Ego_r: `CScriptConversationManager::IsConversationActive`).
+  - **NF558-1 (B2, 0x008907D0): accepted** (NF557-1 + NF557-3): the callee spelling is in Ego_r; the row keeps HEAD's row-local
+    model (DEBT line).
+  - **NF558-2: accepted** (0x004AFDB0 / 0x004B14F0 to the header lane, not new row-local std models).
+  - **NF558-3: accepted.** 0x008901E0's swapped RELOC_NAME names the same target with the PDB spelling. 0x00892030's HEAD line was
+    a stand-in global (`?g_obj@@3PAUCObj@@A`); its new line is a label mismatch on 0x00437CE0, a folded getter already bound as
+    `?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ` from 0x00603000 (retail 0x00892030: load the PClass, call 0x00437CE0, jump
+    0x0082A300). 0x00891310's new line is the label `sub_006bd890`.
+  - **NF558-4: accepted.** No family row calls only CScriptThing virtuals (all call LowerBound); F557-6(b) is met row-locally (HEAD's
+    CThing view with LowerBound out of line), and B3's callee spellings are all real classes, all tabled. Family rows without F557-6
+    (a) / (c) are issuable on B3's recipe (NF560).
+  - **NF558-5: the gated 0x00891310 lands.** R524-1 (a gained pick-any copy reading leafref n / reach n may land) supersedes NF320 Q2
+    for such copies; `?GetMusicManager@CWorld@@QAEAAVCMusicManager@@XZ` is FableWin-only (one PDB). The direct-read sibling form
+    (0x00891320's, which also retires F558-11) is a follow-up; an ungated draft cannot land (R521-2).
