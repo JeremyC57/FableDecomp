@@ -1,0 +1,4 @@
+graded False ?OnSerialise@CTCStockItem_Methods@@QAEXAAVCPersistContext@@_N@Z -> ?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z
+leaf_raw_equal True leaf_masked_equal True 100 100
+DEF ?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z - -> strong/code
+DEF ?OnSerialise@CTCStockItem_Methods@@QAEXAAVCPersistContext@@_N@Z strong/code -> -

@@ -1,0 +1,4 @@
+source	address	unit	reason
+nf309	0x00730C00	port	binder 00731170: census (tools/census309.py, NF299 Q4): every stand-in binder binds through a class / scope in neither PDB name set, the wrong class, or a free stand-in where the PDB has a member: 00731170:NOTPDB. Sample opened (HDR_HIT): binder self CTCDoor_Methods; the PDB protected Open is declared only under FABLE_RETAIL_CTCDOOR + FABLE_RETAIL_CTCDOOR_OPENCLOSE, while the row uses the header's flat view: enabling the model view is a port
+nf324	0x00827850	port	00827850 skipped-port ?DrawGetHeightMapSizeX@CMap@@UBEJXZ triage (-): this: the body uses self typed `const unsigned char*` (another class)
+nf324	0x00827860	port	00827860 skipped-port ?DrawGetHeightMapSizeY@CMap@@UBEJXZ triage (-): this: the body uses self typed `const unsigned char*` (another class)

@@ -1,0 +1,7 @@
+## set 0: 14 objects, duplicates 0 
+## set 1: 16 objects, duplicates 2 
+  DUP ?OnCreate@CTCDoor@@UAEXXZ plant_00730580.obj 00730580.obj;
+  DUP ?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ plant_0053d130.obj 0053d130.obj;
+## added by set 1: 2
+  NEWDUP ?OnCreate@CTCDoor@@UAEXXZ plant_00730580.obj 00730580.obj;
+  NEWDUP ?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ plant_0053d130.obj 0053d130.obj;

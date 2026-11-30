@@ -1,0 +1,12 @@
+address	verdict	unit	reason
+00730580	ready	hp31_tc_overrides	MATCH both, leaf raw-equal, all gates
+007f4ed0	ready	hp31_tc_overrides	RELOCATION_MATCH both, leaf raw-equal, all gates
+007f5050	ready	hp31_tc_overrides	RELOCATION_MATCH both, leaf raw-equal, all gates; stand-in callee line deleted
+00827850	ready	hp31_cmap_sizes	MATCH both, leaf raw-equal, all gates; T3 nf324 closed
+00827860	ready	hp31_cmap_sizes	MATCH both, leaf raw-equal, all gates; T3 nf324 closed
+00731170	held (ruling HP31-2)	hp31_door_onserialise	every gate passes except the absolute callee check (0x00730C00's self is still the _Methods stand-in)
+007f4e80	held (ruling HP31-1)	hp31_stockitem_oncreate_held	R502-2: HEAD's own strong GetSubDef stand-in NEQ (leafref y) both sides
+0053d130	ready	hp31_clickable_guard	MATCH both, leaf raw-equal, all gates
+0053d140	ready	hp31_clickable_guard	MATCH both, leaf raw-equal, all gates
+0054db40	ready	hp31_clickable_guard	MATCH both, leaf raw-equal, all gates
+007b5010	ready	hp31_clickable_guard	MATCH both, leaf raw-equal, all gates (second probe: the first lacked engine/ETCInterfaceType.h); catalog relabel

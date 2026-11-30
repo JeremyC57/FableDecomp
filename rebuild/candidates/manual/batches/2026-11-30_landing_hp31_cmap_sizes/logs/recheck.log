@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00827850   MATCH            PASS   DrawGetHeightMapSizeX
+00827860   MATCH            PASS   DrawGetHeightMapSizeY
+
+WINS: 2
+  00827850 MATCH CMap::?DrawGetHeightMapSizeX@CMap@@UBEJXZ
+  00827860 MATCH CMap::?DrawGetHeightMapSizeY@CMap@@UBEJXZ

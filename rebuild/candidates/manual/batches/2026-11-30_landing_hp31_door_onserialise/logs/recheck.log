@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00731170   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00731170   RELOCATION_MATCH PASS   OnSerialise
+
+WINS: 1
+  00731170 RELOCATION_MATCH CTCDoor::?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z

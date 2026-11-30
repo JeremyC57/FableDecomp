@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00730580   MATCH            PASS   OnCreate
+007f4ed0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007f4ed0   RELOCATION_MATCH PASS   OnSerialise
+007f5050   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 3
+  00730580 MATCH CTCDoor::?OnCreate@CTCDoor@@UAEXXZ
+  007f4ed0 RELOCATION_MATCH CTCStockItem::?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z
+  007f5050 RELOCATION_MATCH CTCStockItem::?OnInitialActivate@CTCStockItem@@UAEXXZ

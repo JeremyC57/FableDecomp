@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00827850	ACCEPT	?CMap_DrawGetHeightMapSizeX@@YIHPBE@Z	?DrawGetHeightMapSizeX@CMap@@UBEJXZ	HP31 item 3 (HEADER_QUEUE header_lane no; HP30 screen): onto engine/CMap.h + new FABLE_RETAIL_CMAP_HP31_DECLS (CIDrawMap slot 1 override); MATCH 7 both sides, leaf raw-equal (built sha1 equal); Ego_r + FableWin; answers T3 nf324
+00827860	ACCEPT	?CMap_DrawGetHeightMapSizeY@@YIHPBE@Z	?DrawGetHeightMapSizeY@CMap@@UBEJXZ	HP31 item 3: same, CIDrawMap slot 2 override; MATCH 7 both, leaf raw-equal; Ego_r + FableWin; answers T3 nf324

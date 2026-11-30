@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+0053d130	?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ	MATCH	?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ
+0053d140	?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ	MATCH	?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ
+0054db40	?OnRightUnclicked@CFrontEndButton@NUISystem@@MAEXXZ	MATCH	?OnRightUnclicked@CFrontEndButton@NUISystem@@MAEXXZ
+007b5010	?HasFrameUpdate@CTCGuard@@UBE_NXZ	MATCH	?HasFrameUpdate@CTCGuard@@UBE_NXZ

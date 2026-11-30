@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00730580	?OnCreate@CTCDoor@@UAEXXZ	MATCH	?OnCreate@CTCDoor@@UAEXXZ
+007f4ed0	?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z
+007f5050	?OnInitialActivate@CTCStockItem@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCStockItem@@UAEXXZ

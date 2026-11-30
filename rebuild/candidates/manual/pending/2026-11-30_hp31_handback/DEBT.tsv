@@ -1,0 +1,4 @@
+address	kind	detail
+00731170	strict WARN (HEAD debt, unchanged)	SHARED_HEADER_AVAILABLE CPersistContext: the row-local CPersistContext model (Mode +0x18, member template Transfer) is kept as in HEAD; 1 WARN both sides
+007f4ed0	strict WARN (HEAD debt, unchanged)	SHARED_HEADER_AVAILABLE CPersistContext: row-local CPersistContext kept as in HEAD; 1 WARN both sides
+007f4e80	pk leafref NEQ (HEAD debt, unchanged; row held)	row-local strong stand-in GetSubDef<CStockItemDef> NEQ to 0x0059350C; 4 strict WARNs (CDefPointer / CStockItemDef / CDefClassBase / CThing local models) both sides

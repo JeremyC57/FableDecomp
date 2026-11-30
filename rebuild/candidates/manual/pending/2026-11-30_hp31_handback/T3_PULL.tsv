@@ -1,0 +1,5 @@
+tag	column2	line_at_HEAD	unit_rows_named_in_col2_3	action
+nf309	0x00730C00	1339	none (0x00731170 only in column 4)	no pull needed; closed by hp31_door_onserialise if it lands (T3_CLOSED.tsv)
+nf303	0x007F4FC0	841	none (binder -)	no pull; hp31_tc_overrides removes one of its stand-in lines (?Check@CTCStockItem_Methods, witness 0x007F5050); the N00809d60 and GetStockHolder lines remain, so the line stays open
+nf377	0x005DC340	3100	none (0x00730C00 in column 4)	not touched
+nf324	0x00827850 / 0x00827860	2429 / 2430	both CMap rows in column 2	closed by hp31_cmap_sizes (T3_CLOSED.tsv); the lander closes them with the unit rather than holding it

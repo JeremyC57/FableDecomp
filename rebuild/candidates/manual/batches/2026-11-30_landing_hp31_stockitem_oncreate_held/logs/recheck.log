@@ -1,0 +1,9 @@
+addr       parity           behav  name
+007f4e80   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007f4e80   WARN SHARED_HEADER_AVAILABLE CStockItemDef (engine/CStockItemDef.h)
+007f4e80   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007f4e80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007f4e80   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 1
+  007f4e80 RELOCATION_MATCH CTCStockItem::?OnCreate@CTCStockItem@@UAEXXZ

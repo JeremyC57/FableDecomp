@@ -15658,7 +15658,7 @@ address	name	length	bytes
 007b2910	NEntityEvents::CEventApologyReceived::GetType	6	b804000000c3
 007b29a0	CTCGuard::IsComponentSerialisable	3	b001c3
 007b4fe0	CTCGuard::GetInterfaceType	6	b8b4000000c3
-007b5010	CTCGuard::vfunc_8	3	b001c3
+007b5010	CTCGuard::HasFrameUpdate	3	b001c3
 007b62a0	CTCWaterWader::GetInterfaceType	6	b8b6000000c3
 007b62d0	CTCWaterWader::HasFrameUpdate	3	b001c3
 007b6c60	CTCCrateStack::GetInterfaceType	6	b8b5000000c3

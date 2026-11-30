@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Open@CTCDoor_Methods@@QAEX_N@Z	00730c00	00731170	0x00731170's new object binds the PDB ?Open@CTCDoor@@IAEX_N@Z (table line under witness 0x007310C0); census: the HEAD objects of 0x00730C00 (DEF, its own self) and 0x007310C0 (U the PDB spelling) read; text census of rebuild/src + rebuild/tests: only 0x00730C00's own source, 0x00731170's HEAD source and the self-contained tests of 0x00730C00 / 0x007310C0 / 0x00731170; no landed object references it after the unit

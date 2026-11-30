@@ -1,0 +1,6 @@
+graded False ?OnInitialActivate@CTCStockItem_Methods@@QAEXXZ -> ?OnInitialActivate@CTCStockItem@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?OnInitialActivate@CTCStockItem@@UAEXXZ - -> strong/code
+DEF ?OnInitialActivate@CTCStockItem_Methods@@QAEXXZ strong/code -> -
+UND ?Check@CTCStockItem_Methods@@QAEHXZ head -
+UND ?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ - new

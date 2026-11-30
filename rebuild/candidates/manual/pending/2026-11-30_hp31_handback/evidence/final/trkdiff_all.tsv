@@ -1,0 +1,13 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	0053d130	agree_unverified	agree_pdb	1	1	unit:0053d130	?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ (self)
+CHANGED	0053d140	agree_unverified	agree_pdb	1	1	unit:0053d140	?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ (self)
+CHANGED	0054db40	agree_unverified	agree_pdb	1	1	unit:0054db40	?OnRightUnclicked@CFrontEndButton@NUISystem@@MAEXXZ (self)
+CHANGED	00730580	standin	agree_pdb	1	1	unit:00730580	?OnCreate@CTCDoor@@UAEXXZ (self)
+CHANGED	00730c00	split_fixable	split_fixable	2	2	unit:00731170	?Open@CTCDoor@@IAEX_N@Z (007310c0) || ?Open@CTCDoor_Methods@@QAEX_N@Z (self)
+CHANGED	00731170	standin	agree_pdb	1	1	unit:00731170	?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z (self)
+CHANGED	007b5010	standin	agree_pdb	1	1	unit:007b5010	?HasFrameUpdate@CTCGuard@@UBE_NXZ (self)
+CHANGED	007f4ed0	standin	agree_pdb	1	1	unit:007f4ed0	?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z (self)
+SPLIT_NARROWED	007f4fc0	split_fixable	split_fixable	4	3	unit:007f5050	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ (00809270,self) || ?GetShopTC@CTCStockItem@N00809d60@@QBEPAUCTCShop@2@XZ (00809d60) || ?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ (007f5070)
+CHANGED	007f5050	standin	agree_pdb	1	1	unit:007f5050	?OnInitialActivate@CTCStockItem@@UAEXXZ (self)
+CHANGED	00827850	rtti_identified	agree_pdb	1	1	unit:00827850	?DrawGetHeightMapSizeX@CMap@@UBEJXZ (self)
+CHANGED	00827860	rtti_identified	agree_pdb	1	1	unit:00827860	?DrawGetHeightMapSizeY@CMap@@UBEJXZ (self)

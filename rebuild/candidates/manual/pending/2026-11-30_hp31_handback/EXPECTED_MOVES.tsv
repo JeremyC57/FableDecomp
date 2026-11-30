@@ -1,0 +1,14 @@
+address	head_status	new_status	condition	note
+0053d130	agree_unverified	agree_pdb	ready (u_ready)	CHANGED 1->1 spellings
+0053d140	agree_unverified	agree_pdb	ready (u_ready)	CHANGED 1->1 spellings
+0054db40	agree_unverified	agree_pdb	ready (u_ready)	CHANGED 1->1 spellings
+00730580	standin	agree_pdb	ready (u_ready)	CHANGED 1->1 spellings
+007b5010	standin	agree_pdb	ready (u_ready)	CHANGED 1->1 spellings
+007f4ed0	standin	agree_pdb	ready (u_ready)	CHANGED 1->1 spellings
+007f4fc0	split_fixable	split_fixable	ready (u_ready)	SPLIT_NARROWED 4->3 spellings
+007f5050	standin	agree_pdb	ready (u_ready)	CHANGED 1->1 spellings
+00827850	rtti_identified	agree_pdb	ready (u_ready)	CHANGED 1->1 spellings
+00827860	rtti_identified	agree_pdb	ready (u_ready)	CHANGED 1->1 spellings
+00730c00	split_fixable	split_fixable	only if HP31-2 lands 0x00731170 (u_all)	CHANGED 2->2 spellings
+00731170	standin	agree_pdb	only if HP31-2 lands 0x00731170 (u_all)	CHANGED 1->1 spellings
+TOTAL	agree_pdb 32081	32090 (ready) / 32091 (with 0x00731170)	base_f / u_ready / u_all at efb12c507c, REPO_STABLE	0 NEW_SPLIT in both

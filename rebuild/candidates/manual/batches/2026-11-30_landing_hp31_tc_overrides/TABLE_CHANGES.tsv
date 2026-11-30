@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Check@CTCStockItem_Methods@@QAEHXZ	007f4fc0	007f5050	0x007F5050's new object binds the PDB ?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ (table line under witness 0x00809270; 0x007F4FC0's self); census: the spelling is only in 0x007F5050's HEAD source (text census of rebuild/src + rebuild/tests); 0x007F4FC0's HEAD object defines only its PDB self

@@ -1,0 +1,8 @@
+HP31 item 1 batch A tracker expectation, stated before the runs (base31 = HEAD tree, u31 = spec_p1.json: the four ready units 0x00730580,
+0x00731170, 0x007F4ED0, 0x007F5050; the held 0x007F4E80 is not in the spec; catalog lines: none needed, names already right).
+- 0x00730580, 0x00731170, 0x007F4ED0, 0x007F5050: standin (self a CTC*_Methods scope) -> agree_pdb (Ego_r + FableWin each).
+- 0x00730C00 (CTCDoor::Open): the _Methods table line (witness 0x00731170) goes; its spellings narrow by one (self stand-in + PDB
+  table line under 0x007310C0 remain); a narrowing, not a new split.
+- 0x007F4FC0 (CTCStockItem::GetShopTC): the ?Check@CTCStockItem_Methods line (witness 0x007F5050) goes; the PDB self and table line stay,
+  the N00809d60 stand-in line stays: narrows by one, or closes if the tracker ignores that line.
+- Nothing else changes except RP-1 funclet moves common to both runs (same tree). 0 NEW_SPLIT. agree_pdb +4.

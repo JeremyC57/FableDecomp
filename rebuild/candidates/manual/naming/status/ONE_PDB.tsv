@@ -2549,6 +2549,7 @@ address	set	witnessed_by_other_row	symbol
 007b3c80	fablewin	y	??$fill@PAVCCrimeWaitingForBribe@@V1@@std@@YIXPAVCCrimeWaitingForBribe@@0ABV1@@Z
 007b3e70	fablewin	n	??1?$CDefPointer@$$CBVCGuardDef@@@@QAE@XZ
 007b4180	fablewin	n	?TransferIn@?$CPersistContext_TransferableComponent@W4ECrimeSeverity@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+007b5010	fablewin	n	?HasFrameUpdate@CTCGuard@@UBE_NXZ
 007b62d0	fablewin	n	?HasFrameUpdate@CTCWaterWader@@UBE_NXZ
 007b8080	fablewin	n	?HasFrameUpdate@CTCOverheadDisplay@@UBE_NXZ
 007bba10	fablewin	n	?HasFrameUpdate@CTCDrunkenness@@UBE_NXZ

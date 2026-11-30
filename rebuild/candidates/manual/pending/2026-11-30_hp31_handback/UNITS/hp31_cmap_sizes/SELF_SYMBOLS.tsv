@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+00827850	?DrawGetHeightMapSizeX@CMap@@UBEJXZ	MATCH	?DrawGetHeightMapSizeX@CMap@@UBEJXZ
+00827860	?DrawGetHeightMapSizeY@CMap@@UBEJXZ	MATCH	?DrawGetHeightMapSizeY@CMap@@UBEJXZ

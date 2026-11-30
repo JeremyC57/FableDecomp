@@ -10565,7 +10565,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13402	land1123nf304	009f36e0	?CopyFromUnsignedDataToSignedSurface@CSurface@@AAEXPBXABVCPixelFormat@@J@Z	closed	
 13403	land1123nf304	0082e780	??1CScriptedMapBrush@@UAE@XZ	partial	?CScriptedMapBrush_dtor@@YIXPAVCScriptedMapBrush@@@Z
 13405	land1123nf305	0048da30	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ	partial	?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ
-13406	land1123nf305	00730c00	?Open@CTCDoor@@IAEX_N@Z	partial	?Open@CTCDoor_Methods@@QAEX_N@Z || Open
+13406	land1123nf305	00730c00	?Open@CTCDoor@@IAEX_N@Z	partial	Open
 13407	land1123nf305	00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	partial	?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ || ?GetSub@@YIPAVCThingCreatureBase@@PAVCTCCombat@@@Z
 13408	land1123nf306	00b8d0b0	?GetResult@CEngineOcclusionManager@@QAEKK_N@Z	partial	?GetQueryResult@CEngineOcclusionManager@@QAEKJ_N@Z || ?IsQueryVisible@CEngineOcclusionManager@@QAEJK_N@Z || AddChildPrimitive
 13409	land1123nf306	00bacdd0	?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	partial	?RegisterPrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXPAUCEngineInternalPrimitiveNative@@_N@Z

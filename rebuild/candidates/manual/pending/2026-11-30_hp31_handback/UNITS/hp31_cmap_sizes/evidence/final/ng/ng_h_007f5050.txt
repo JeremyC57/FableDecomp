@@ -1,0 +1,6 @@
+007f5050 CTCStockItem::OnInitialActivate RELOCATION_MATCH
+FAIL 007f4fc0 +4     split_fixable    ?Check@CTCStockItem_Methods@@QAEHXZ   [landed: ?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ,?GetShopTC@CTCStockItem@N00809d60@@QBEPAUCTCShop@2@XZ,?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ]
+FAIL 007f5050 self   standin          ?OnInitialActivate@CTCStockItem_Methods@@QAEXXZ
+FAIL RELOC_NAME: ?Check@CTCStockItem_Methods@@QAEHXZ -> 007f4fc0 labelled 'CTCStockItem::GetShopTC'
+FAIL LOCAL_CLASS CTCStockItem_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

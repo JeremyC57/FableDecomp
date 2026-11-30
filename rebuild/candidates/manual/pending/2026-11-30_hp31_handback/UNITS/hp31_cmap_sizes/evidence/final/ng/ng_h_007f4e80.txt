@@ -1,0 +1,10 @@
+007f4e80 CTCStockItem::OnCreate RELOCATION_MATCH
+OK   0059350c +1f    agree_pdb        ??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+FAIL 007f4e80 self   standin          ?OnCreate@CTCStockItem_Methods@@QAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CStockItemDef: #include "engine/CStockItemDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL LOCAL_CLASS CDefNonConst: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCStockItem_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

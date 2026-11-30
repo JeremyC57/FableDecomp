@@ -2346,7 +2346,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCActionUseBuyHouse@@6B@	01266a7c	0072e690
 ?Sub@BObj@@QAEXPAUField14@@@Z	0072ef60	0072e7f0
 ??_7CTCDummyVillager@@6B@	01266cdc	0072f0f0
-?Open@CTCDoor_Methods@@QAEX_N@Z	00730c00	00731170
 ?UpdateAnimation@CTCDoor_Methods@@QAEXXZ	007308f0	007311f0
 ?UpdateOpenStatusTriggerTypePerson@CTCDoor_Methods@@QAEXXZ	00730f90	007311f0
 ??_7CTCJackPillar@@6B@	01266e84	007315f0
@@ -2728,7 +2727,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@6B@	01271a64	007f06d0
 ?ReturnToDesiredPos@CTCKrakenTentacle@@AAEX_N@Z	007f0f40	007f15d0
 @Mapwho_Cleanup@4	007f2360	007f3f00
-?Check@CTCStockItem_Methods@@QAEHXZ	007f4fc0	007f5050
 ?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ	007f4fc0	007f5070
 ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z	007f5560	007f53a0
 ??_7CTCTargetingBase@@6B@	01271e74	007f58e0

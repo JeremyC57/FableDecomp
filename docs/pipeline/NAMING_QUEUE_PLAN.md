@@ -138,7 +138,8 @@ checks and rulings. In short:
 | running | NF528 | P1 (opt-in pairs) | - | 0x004784E4; NF526-1 probe; HP30 opt-in pairs (161) by macro |
 | 2026-11-30 | NF525 | naming / 3 | 9 | I2 + I3 (NF524) and P1 (port_onto_header calibration, 4 of 4); PORT_SCREEN: 532 pairs -> 322 candidates, 118 T3, 64 inherited_slot; R525-1..3 |
 | 2026-11-30 | NF527 | P2 (port_onto_header) | 19 | 16 Transferable* slot selves (16 of 28), 0x004B6AA0 / 0x009A6B70 singleton twins, 0x0043B570 opt-in; R527-1..3 |
-| running | HP31 | header round | - | INHERITED_ROUTING header_queue (34), CItem ctor + Resize rows, HEADER_QUEUE |
+| 2026-11-30 | HP31 | header round | 11 | six header opt-ins; 11 of 11 attempted overrides (CTCDoor, CTCStockItem, CMap, CMenuEntry, CFrontEndButton, CTCGuard); HP31-1 / HP31-2 |
+| running | NF529 | naming | - | carried rows (??_E x8, 0x0069B790 / 0x008571A0, namespace rows, 0x00B1DB00), then ??_E / ??_G port_onto_header candidates |
 | 2026-11-30 | NF524 | 8 / 9 / 12 | - | I1 14 port_onto_header rows gated (to land; 7 ALL_EQ, 7 by R524-1); I2 / I3 partly gated (NF525 finishes); 0x00548790 needs 14 accessors; 0x0052EEC0 held |
 | rule | agents | - | - | owner 2026-11-30: back to two agents (one naming, one header) when the next of NF522 / NF523 / HP28 finishes; that finisher is not replaced |
 | 2026-11-30 | NF522 | 8 / 9 / 12 | 1 (+1 narrowing) | T1 census finished (955 needs_port lines under 361 headers; T1 yielded 3 rows over two rounds); T1 batch 0x00646010 / 0x00BDE860 / 0x008E6940 (rename-only, full gates; calibration 3 of 10); R522-1..8; not replaced (owner: back to two agents) |

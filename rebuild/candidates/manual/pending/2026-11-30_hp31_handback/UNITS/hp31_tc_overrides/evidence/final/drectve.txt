@@ -1,0 +1,18 @@
+EQUAL 00730580.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 00731170.obj 1 b'/alternatename:??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z=?Transfer@CPers'
+EQUAL 007f4e80.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 007f4ed0.obj 1 b'/alternatename:??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z=?Transfer@CPersist'
+EQUAL 007f5050.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 00827850.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 00827860.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 0053d130.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 0053d140.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 0054db40.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP31/tools/drectve.py", line 12, in <module>
+    h, n = drect(a[i]), drect(a[i + 1]); print('EQUAL' if h == n else 'DIFF', a[i + 1].split('/')[-1], len(h), repr(h[0][:80]) if h else '')
+                        ~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP31/tools/drectve.py", line 5, in drect
+    b = open(p, 'rb').read(); n = struct.unpack_from('<H', b, 2)[0]; oh = struct.unpack_from('<H', b, 16)[0]; out = []
+        ~~~~^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentHP31/work/obj_fn/007b5010.obj'

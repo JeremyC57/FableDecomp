@@ -16,5 +16,5 @@
   - 0x00931390 (CTCDoor.h), 0x00772BB0 (CTCStockItem.h, names CTCShop), 0x00642AA0 (CMap.h), 0x0056AD40 (CMenuEntry.h) and 0x0054E1B0
     (CFrontEndButton.h): SYMS_EQUAL / SECTIONS_EQUAL.
   - 0x00839940 (CTCGuard.h): the only difference is its anonymous-namespace hash, `?hit_pos` / `?hit_dir@?A0x3e45f567` ->
-    `?A0x886a974d`. VC7.1 derives that hash from the TU's text. With the hash masked, symbols and sections are equal (0 diff lines).
+    `?A0x886a974d`. The hash comes from the source path (GOTCHAS: `?A0x` hashes the path, and the two compiles used different work dirs). With the hash masked, symbols and sections are equal (0 diff lines).
     No table or oracle line names either hash, the tracker merges `?A0x` hashes, and neither hash is retail's.

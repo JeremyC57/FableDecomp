@@ -1,0 +1,3 @@
+007b5010 CTCGuard::vfunc_8 MATCH
+OK   007b5010 self   agree_pdb        ?HasFrameUpdate@CTCGuard@@UBE_NXZ
+NAME_GATE PASS

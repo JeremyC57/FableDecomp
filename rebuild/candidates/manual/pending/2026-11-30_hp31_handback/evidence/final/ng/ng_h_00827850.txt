@@ -1,0 +1,3 @@
+00827850 CMap::DrawGetHeightMapSizeX MATCH
+FAIL 00827850 self   agree_unverified ?CMap_DrawGetHeightMapSizeX@@YIHPBE@Z
+NAME_GATE FAIL (1)

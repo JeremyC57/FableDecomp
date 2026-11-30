@@ -1,0 +1,4 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf309	0x00730C00	1339	UNITS/hp31_door_onserialise (0x00731170)	the binder 0x00731170 moves onto the retail model view (FABLE_RETAIL_CTCDOOR + _OPENCLOSE) and binds the PDB protected ?Open@CTCDoor@@IAEX_N@Z; its stand-in table line is deleted. Close only if that unit lands (ruling HP31-2); 0x00730C00's own self stays the _Methods stand-in (its port is separate work)
+nf324	0x00827850	2429	UNITS/hp31_cmap_sizes	the row is now CMap::DrawGetHeightMapSizeX on engine/CMap.h (this typed; the PDB name the line names); answered (R504-3)
+nf324	0x00827860	2430	UNITS/hp31_cmap_sizes	the row is now CMap::DrawGetHeightMapSizeY on engine/CMap.h; answered (R504-3)

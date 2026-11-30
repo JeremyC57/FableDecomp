@@ -1,0 +1,4 @@
+graded False ?OnCreate@CTCDoor_Methods@@QAEXXZ -> ?OnCreate@CTCDoor@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 17 17
+DEF ?OnCreate@CTCDoor@@UAEXXZ - -> strong/code
+DEF ?OnCreate@CTCDoor_Methods@@QAEXXZ strong/code -> -

@@ -1,0 +1,127 @@
+--- a/rebuild/include/engine/CMap.h
++++ b/rebuild/include/engine/CMap.h
+@@ -65,6 +65,14 @@
+ // (ghidra_out/rtti_bases.tsv); every Ego_r.pdb data member in order (struct_layouts_egor.tsv), composites without a shared header
+ // opaque at retail STLport sizes; sizeof 0x1D40.
+ class CMap:public CIDrawMap,public CBaseClassNonCopyable {
++#ifdef FABLE_RETAIL_CMAP_HP31_DECLS
++    // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x00827850 / 0x00827860): the CIDrawMap overrides of slots 1 and 2 of CMap's
++    // retail vtable 0x0127252C (rtti-vtables-full: each address in that one slot only), Ego_r.pdb / FableWin.pdb
++    // ?DrawGetHeightMapSizeX@CMap@@UBEJXZ / ?DrawGetHeightMapSizeY@CMap@@UBEJXZ (public). Declarations only: no layout change, no new slot.
++public:
++    virtual long DrawGetHeightMapSizeX() const;                          // 1 0x00827850
++    virtual long DrawGetHeightMapSizeY() const;                          // 2 0x00827860
++#endif
+ protected:
+ #ifdef FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
+     boost::scoped_ptr<CCachedVolumes> CachedVolumes;
+--- a/rebuild/include/engine/CTCDoor.h
++++ b/rebuild/include/engine/CTCDoor.h
+@@ -50,6 +50,13 @@
+     void UpdateOpenStatusTriggerTypeScript();                            // 0x007310C0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCDOOR_HP31_DECLS
++    // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x00730580 / 0x00731170): the CTCBase overrides of slots 4 and 1 of the
++    // retail vtable 0x01266DE4 (rtti-vtables-full: each address in that one slot only), Ego_r.pdb / FableWin.pdb ?OnCreate@CTCDoor@@UAEXXZ
++    // and ?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z (both public). Declarations only: no layout change, no new slot.
++    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x00731170
++    virtual void OnCreate();                                             //  4 0x00730580
++#endif
+     long                     Jammed;                                     // +0x0c
+     bool                     CurrentOpen;                                // +0x10
+     bool                     OldOpen;                                    // +0x11
+--- a/rebuild/include/engine/CTCGuard.h
++++ b/rebuild/include/engine/CTCGuard.h
+@@ -23,6 +23,11 @@
+ // Declared callable interface only; no instance is constructed or sized by this row.
+ class CTCGuard:public CTCBase {public:
+  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_GUARD;}
++#ifdef FABLE_RETAIL_CTCGUARD_HP31_DECLS
++ // Add-only opt-in (header agent HP31, 2026-11-30, row 0x007B5010): the CTCBase override of slot 8 of the retail vtable 0x0126D80C
++ // (rtti-vtables-full: that one slot only), FableWin.pdb ?HasFrameUpdate@CTCGuard@@UBE_NXZ (one PDB set: used as proven). Declaration only.
++ virtual bool HasFrameUpdate() const; // slot 8, 0x007B5010
++#endif
+ #ifdef FABLE_RETAIL_GUARD_BRIBE_FIXTURE_PASS27
+     CTCGuard(CThing&);
+ #endif
+--- a/rebuild/include/engine/CTCStockItem.h
++++ b/rebuild/include/engine/CTCStockItem.h
+@@ -36,6 +36,9 @@
+ // `mov cl,[eax+0Ch] ; test cl,cl`, 0x006ACAA6). Ego_r.pdb member names; Price / PrimHandle kept opaque.
+ #include "engine/CTCBase.h"
+ #include "engine/ETCInterfaceType.h"
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
++class CTCShop;
++#endif
+ class CTCStockItem : public CTCBase {
+ public:
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_STOCK_ITEM; }
+@@ -46,6 +49,19 @@
+ #ifdef FABLE_RETAIL_CTCSTOCKITEM_SETASFORSALE
+     void SetAsForSale(bool for_sale) { ForSale = for_sale; }    // ?SetAsForSale@CTCStockItem@@QAEX_N@Z (inline)
+ #endif
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
++    // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x007F4E80 / 0x007F4ED0 / 0x007F5050): the CTCBase overrides of slots 4, 6
++    // and 1 of the retail vtable 0x01240C1C (rtti-vtables-full: each address in that one slot only) and the public const GetShopTC
++    // 0x007F4FC0 (the landed row's self), Ego_r.pdb / FableWin.pdb ?OnCreate@CTCStockItem@@UAEXXZ, ?OnInitialActivate@CTCStockItem@@UAEXXZ,
++    // ?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ and the protected ?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z.
++    // Declarations only: no layout change, no new slot.
++    virtual void OnCreate();                                             //  4 0x007F4E80
++    virtual void OnInitialActivate();                                    //  6 0x007F5050
++    CTCShop* GetShopTC() const;                                          // 0x007F4FC0
++protected:
++    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007F4ED0
++public:
++#endif
+ private:
+     bool          ForSale;                                   // +0x0c
+     bool          Stealable;                                 // +0x0d
+--- a/rebuild/include/engine/NUISystem_CFrontEndButton.h
++++ b/rebuild/include/engine/NUISystem_CFrontEndButton.h
+@@ -18,6 +18,14 @@
+     CFrontEndButton(const CFrontEndButton&);
+     virtual ~CFrontEndButton();
+     void GetDataFromDef();
++#ifdef FABLE_RETAIL_CFRONTENDBUTTON_HP31_DECLS
++    // Add-only opt-in (header agent HP31, 2026-11-30, row 0x0054DB40): the CClickable override of slot 149 of the retail vtable
++    // 0x01249554 (rtti-vtables-full: that one slot only), Ego_r.pdb / FableWin.pdb ?OnRightUnclicked@CFrontEndButton@NUISystem@@MAEXXZ
++    // (protected). Declaration only.
++protected:
++    virtual void OnRightUnclicked();                                // slot 149, 0x0054DB40
++public:
++#endif
+ #ifdef FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
+     // Retail opt-in (chunk 849, row 0x0041D21B NUISystem::CManager::CreateComponent: `push 0x1b4 ; call operator new` before the
+     // constructor 0x0054E0B0): the Ego_r.pdb data members (struct_layouts_egor.tsv) 0x30 lower in retail (STLport 4.6 container sizes),
+@@ -31,6 +39,6 @@
+ };
+ }
+ #ifdef FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
+-FABLE_STATIC_ASSERT(sizeof(NUISystem::CFrontEndButton) == 0x1b4);
++FABLE_STATIC_ASSERT_AT(34, sizeof(NUISystem::CFrontEndButton) == 0x1b4);
+ #endif
+ #endif
+--- a/rebuild/include/engine/NUISystem_CMenuEntry.h
++++ b/rebuild/include/engine/NUISystem_CMenuEntry.h
+@@ -16,6 +16,13 @@
+     CMenuEntry(long);
+     CMenuEntry(const CMenuEntry&);
+     virtual ~CMenuEntry();
++#ifdef FABLE_RETAIL_CMENUENTRY_HP31_DECLS
++    // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x0053D130 / 0x0053D140): the CClickable overrides of slots 146 / 149 of the
++    // retail vtable 0x0124662C (rtti-vtables-full: each address in that one slot only), Ego_r.pdb / FableWin.pdb
++    // ?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ / ?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ (public). Declarations only.
++    virtual void OnLeftClicked();                                   // slot 146, 0x0053D130
++    virtual void OnRightUnclicked();                                // slot 149, 0x0053D140
++#endif
+ #ifdef FABLE_RETAIL_CMENUENTRY_VSLOTS
+ // agentFAM04 (2026-11-11): retail CComponent override missing here (vtable 0x0124662C slot 64, Ego_r / FableWin ?RemoveChild@CMenuEntry@NUISystem@@UAEXK@Z). Declaration only.
+ public:
+@@ -87,5 +94,5 @@
+     std::list<CCountedPointer<CAction> >* PActionsOnVisible;        // +0x1b8
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NUISystem::CMenuEntry) == 0x1bc);
++FABLE_STATIC_ASSERT_AT(90, sizeof(NUISystem::CMenuEntry) == 0x1bc);
+ #endif

@@ -1,0 +1,4 @@
+0053d130 NUISystem::CMenuEntry::OnLeftClicked MATCH
+FAIL 0053d130 self   agree_unverified ?OnLeftClicked@CMenuEntry@@QAEXXZ
+FAIL LOCAL_CLASS CMenuEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

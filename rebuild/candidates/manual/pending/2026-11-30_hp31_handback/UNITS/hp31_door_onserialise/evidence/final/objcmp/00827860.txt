@@ -1,0 +1,4 @@
+graded False ?CMap_DrawGetHeightMapSizeY@@YIHPBE@Z -> ?DrawGetHeightMapSizeY@CMap@@UBEJXZ
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ?CMap_DrawGetHeightMapSizeY@@YIHPBE@Z strong/code -> -
+DEF ?DrawGetHeightMapSizeY@CMap@@UBEJXZ - -> strong/code

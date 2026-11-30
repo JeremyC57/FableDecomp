@@ -1,0 +1,7 @@
+007f4ed0 CTCStockItem::OnSerialise RELOCATION_MATCH
+OK   004045c0 +1f    agree_pdb        ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z
+OK   00410be0 +56    agree_pdb        ??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z
+FAIL 007f4ed0 self   standin          ?OnSerialise@CTCStockItem_Methods@@QAEXAAVCPersistContext@@_N@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL LOCAL_CLASS CTCStockItem_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

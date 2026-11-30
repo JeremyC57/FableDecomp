@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007f4e80	ACCEPT	?OnCreate@CTCStockItem_Methods@@QAEXXZ	?OnCreate@CTCStockItem@@UAEXXZ	HP31 item 1 (slot ??_7CTCStockItem@@6B@#4): RELOCATION_MATCH 68 both, leaf raw-equal, but pk_all --leaf reads the row-local strong stand-in ??$GetSubDef@VCStockItemDef@@@CDefClassBase@@... NEQ to 0x0059350C (leafref y) on BOTH sides; the new object is not symbol-identical (self renamed), so R502-2 holds it (ruling HP31-1). A declaration-only GetSubDef grades DIFFER(79v68) (probe p1x)

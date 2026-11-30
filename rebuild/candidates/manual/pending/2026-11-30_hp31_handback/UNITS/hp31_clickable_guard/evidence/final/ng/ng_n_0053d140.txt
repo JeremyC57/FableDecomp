@@ -1,0 +1,3 @@
+0053d140 NUISystem::CMenuEntry::OnRightUnclicked MATCH
+OK   0053d140 self   agree_pdb        ?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ
+NAME_GATE PASS

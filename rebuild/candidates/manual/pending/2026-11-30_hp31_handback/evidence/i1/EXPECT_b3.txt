@@ -1,0 +1,6 @@
+HP31 batch 3 (0x0053D130 / 0x0053D140 CMenuEntry, 0x0054DB40 CFrontEndButton, 0x007B5010 CTCGuard), stated before the run.
+Probe: MATCH each (1 / 1 / 1 / 3 bytes), leaf raw-equal HEAD v new; objcmp: only the self changes (strong stand-in -> strong PDB); no UND, no copies,
+no ??_7. Strict not worse. equiv over the closure of the three headers: real 0 differing (asserts pinned: CMenuEntry 1, CFrontEndButton 1), token
+flags every closure row (the 4 rows' HEAD sources include none of the three headers). Definer link: the four rows HEAD v new: 0 -> 0, added 0;
+control + a byte copy of the new 0x0053D130: exactly 1 added, ?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ. Table: no line witnessed. Tracker:
+each of the four -> agree_pdb (0x007B5010 noted one-PDB), 0 NEW_SPLIT. Catalog: 0x007B5010 CTCGuard::vfunc_8 -> CTCGuard::HasFrameUpdate.

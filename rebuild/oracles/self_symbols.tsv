@@ -4711,8 +4711,8 @@ address	symbol	status	leaf_given
 0053ceae	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
 0053ced4	?SetActionOnScrollDown@CList@NUISystem@@UAEXAAUCActionPointer@2@@Z	RELOCATION_MATCH	SetActionOnScrollDown
 0053cfa6	?CList_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0053d130	?OnLeftClicked@CMenuEntry@@QAEXXZ	MATCH	OnLeftClicked
-0053d140	?OnRightUnclicked@CMenuEntry@@QAEXXZ	MATCH	OnRightUnclicked
+0053d130	?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ	MATCH	?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ
+0053d140	?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ	MATCH	?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ
 0053d150	?AddChild@CMenuEntry@NUISystem@@UAEXAAUCComponentPointer@2@@Z	RELOCATION_MATCH	AddChild
 0053d170	?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAUCComponentPointer@2@@Z	RELOCATION_MATCH	AddChildDynamically
 0053d190	?Initialise@CMenuEntry@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
@@ -4852,7 +4852,7 @@ address	symbol	status	leaf_given
 0054c4c0	?ScrollUp@CFrontEndList@NUISystem@@MAEXXZ	RELOCATION_MATCH	?ScrollUp@CFrontEndList@NUISystem@@
 0054c810	?ScrollDown@CFrontEndList@NUISystem@@MAEXXZ	RELOCATION_MATCH	?ScrollDown@CFrontEndList@NUISystem
 0054dae0	??0CActionParamString@@QAE@ABVCWideString@@@Z	RELOCATION_MATCH	??0CActionParamString@
-0054db40	?OnRightUnclicked@CFrontEndButton@@QAEXXZ	MATCH	OnRightUnclicked
+0054db40	?OnRightUnclicked@CFrontEndButton@NUISystem@@MAEXXZ	MATCH	?OnRightUnclicked@CFrontEndButton@NUISystem@@MAEXXZ
 0054db50	?Initialise@CFrontEndButton@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
 0054dbc0	?ProcessEvent@CFrontEndButton@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	ProcessEvent
 0054dc30	?OnHovered@CFrontEndButton@NUISystem@@MAEXXZ	MATCH	OnHovered
@@ -9723,7 +9723,7 @@ address	symbol	status	leaf_given
 00730420	?CTCDummyVillager_scalar_deleting_destructor@@YIPAXPAVCTCDummyVillager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00730440	??1CAggregate_00730440@@QAE@XZ	RELOCATION_MATCH	??1CAggregate_00730440@
 007304f0	??$random_shuffle@PAPAVCUnprovenElement_007304f0@@@std@@YIXPAPAVCUnprovenElement_007304f0@@0@Z	RELOCATION_MATCH	??$random_shuffle@PAPAVCUnprovenElement_007304f0@@
-00730580	?OnCreate@CTCDoor_Methods@@QAEXXZ	MATCH	OnCreate
+00730580	?OnCreate@CTCDoor@@UAEXXZ	MATCH	?OnCreate@CTCDoor@@UAEXXZ
 007305f0	?PostVandalismCrimeIfDestroyed@CTCDoor_Methods@@QAE_NXZ	MATCH	PostVandalismCrimeIfDestroyed
 00730610	?CTCDoor_IsLockableByOwner@@YI_NPAVCTCDoor@@@Z	MATCH	IsLockableByOwner
 007306c0	?OnInitialActivate@CTCDoor_Methods@@QAEXXZ	RELOCATION_MATCH	OnInitialActivate
@@ -9733,7 +9733,7 @@ address	symbol	status	leaf_given
 00730c00	?Open@CTCDoor_Methods@@QAEX_N@Z	RELOCATION_MATCH	Open
 00730dd0	?Close@CTCDoor_Methods@@QAEXXZ	RELOCATION_MATCH	Close
 00730f90	?UpdateOpenStatusTriggerTypePerson@CTCDoor@@IAEXXZ	RELOCATION_MATCH	?UpdateOpenStatusTriggerTypePerson@CTCDoor@@IAEXXZ
-00731170	?OnSerialise@CTCDoor_Methods@@QAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise
+00731170	?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z
 007311f0	?FrameUpdate@CTCDoor_Methods@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
 007312c0	?GetClassTypeName@CTCDoor@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCDoor@@UBE?AVCCharString@@XZ
 00731310	?CTCDoor_scalar_deleting_destructor@@YIPAXPAVCTCDoor@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -11161,7 +11161,7 @@ address	symbol	status	leaf_given
 007b4f20	??4?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@std@@QAEAAV01@ABVCCrimeWaitingForBribe@@@Z	RELOCATION_MATCH	??4?$back_insert_iterator@
 007b4f70	?_M_push_back_aux_v@?$deque@VCCrimeWaitingForBribe@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z	RELOCATION_MATCH	?_M_push_back_aux_v@
 007b4ff0	?GetClassTypeName@CTCGuard@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCGuard@@UBE?AVCCharString@@XZ
-007b5010	?Get@T@@QAE_NXZ	MATCH	vfunc_8
+007b5010	?HasFrameUpdate@CTCGuard@@UBE_NXZ	MATCH	?HasFrameUpdate@CTCGuard@@UBE_NXZ
 007b5030	??$__copy@U?$_Deque_iterator@VCCrimeWaitingForBribe@@@std@@V?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@2@H@std@@YI?AV?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@0@U?$_Deque_iterator@VCCrimeWaitingForBribe@@@0@0V10@ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@
 007b5110	?CTCGuard_scalar_deleting_destructor@@YIPAXPAVCTCGuard@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007b5130	??1CTCCountedComponent_007b5130@@UAE@XZ	RELOCATION_MATCH	??1CTCCountedComponent_007b5130@
@@ -11781,11 +11781,11 @@ address	symbol	status	leaf_given
 007f47f0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@
 007f4b60	?GetNPCNameAndFullTitle@CTCHasName@@QAE?AVCWideString@@XZ	RELOCATION_MATCH	GetNPCNameAndFullTitle
 007f4c80	?OnCreate@CTCHasName@@QAEXXZ	RELOCATION_MATCH	OnCreate
-007f4e80	?OnCreate@CTCStockItem_Methods@@QAEXXZ	RELOCATION_MATCH	OnCreate
-007f4ed0	?OnSerialise@CTCStockItem_Methods@@QAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise
+007f4e80	?OnCreate@CTCStockItem@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCStockItem@@UAEXXZ
+007f4ed0	?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z
 007f4f40	?GetSellersBanter@CTCStockItem_Methods@@QAEKXZ	RELOCATION_MATCH	GetSellersBanter
 007f4fc0	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ	RELOCATION_MATCH	GetShopTC
-007f5050	?OnInitialActivate@CTCStockItem_Methods@@QAEXXZ	RELOCATION_MATCH	OnInitialActivate
+007f5050	?OnInitialActivate@CTCStockItem@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCStockItem@@UAEXXZ
 007f5070	?FrameUpdate@CTCStockItem_Methods@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
 007f50b0	?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ	RELOCATION_MATCH	vfunc_6
 007f5860	?GetPNearestInterestingThing@CTCTargetingBase@@QBEPAVCThing@@XZ	RELOCATION_MATCH	GetPNearestInterestingThing
@@ -12302,8 +12302,8 @@ address	symbol	status	leaf_given
 00827350	?FinalInsertionSort_SElement12_00827350@@YIXPAUSElement12@@0USCompare@@@Z	RELOCATION_MATCH	FinalInsertionSort_SElement12_00827350
 008275b0	?ReadFromFile@?$CReplaceSerialise@VCFileFormatHeightMapCell@@VCOldFileFormatHeightMapCell6@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z	RELOCATION_MATCH	ReadFromFile
 00827830	?Sort@CVectorMap_T_00827830@@QAEXXZ	RELOCATION_MATCH	?Sort@CVectorMap_T_00827830@
-00827850	?CMap_DrawGetHeightMapSizeX@@YIHPBE@Z	MATCH	DrawGetHeightMapSizeX
-00827860	?CMap_DrawGetHeightMapSizeY@@YIHPBE@Z	MATCH	DrawGetHeightMapSizeY
+00827850	?DrawGetHeightMapSizeX@CMap@@UBEJXZ	MATCH	?DrawGetHeightMapSizeX@CMap@@UBEJXZ
+00827860	?DrawGetHeightMapSizeY@CMap@@UBEJXZ	MATCH	?DrawGetHeightMapSizeY@CMap@@UBEJXZ
 00827890	?DrawGetHeightMapExtents@CMap@@UBE?AVC2DExtentsI@@XZ	MATCH	?DrawGetHeightMapExtents@CMap@@UBE?AVC2DExtentsI@@XZ
 008278b0	?ScalarDeletingDestructor@CMap@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00827e20	?ListHead_InitCircular_0xc_00827e20@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListHead_InitCircular_0xc_00827e20

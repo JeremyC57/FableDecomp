@@ -1,0 +1,8 @@
+HP31 final pass (all 11 rows on fresh include mirrors at the HEAD recorded in work/f.head), stated before the run.
+- grade_src new = the earlier probes (built sha1 unchanged for the 7 already probed); HEAD v new built sha1 equal for all 11.
+- Strict vland HEAD v new as before (batch A / CMap) and batch 3 MATCH; STRICT=0 for 0x00731170 / 0x007F4ED0 / 0x007F4E80: RELOCATION_MATCH both.
+- equiv over the closure of the six HP31 headers: real 0 differing; token: every closure row flags.
+- Definer link: siblings (0x00730C00, 0x007310C0, 0x007F4FC0) + the 11 rows HEAD v new: duplicates 0 -> 0, added 0. Control (+ byte copies of
+  the new 0x00730580 and 0x0053D130 objects): exactly 2 added, ?OnCreate@CTCDoor@@UAEXXZ and ?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ.
+- Tracker base_f v u_ready (the 9 ready rows + the 0x007B5010 catalog name): +9 agree_pdb, 0x007F4FC0 SPLIT_NARROWED 4 -> 3, 0 NEW_SPLIT.
+  base_f v u_all (+ 0x00731170): +10 agree_pdb, 0x00730C00 witness change only (2 -> 2), 0 NEW_SPLIT.

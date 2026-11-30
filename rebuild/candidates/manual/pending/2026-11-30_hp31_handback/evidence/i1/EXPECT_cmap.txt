@@ -1,0 +1,7 @@
+HP31 item 3 (HEADER_QUEUE header_lane no: CMap DrawGetHeightMapSizeX / Y), stated before the run.
+Probe: 0x00827850 / 0x00827860 MATCH 4 bytes each side, leaf raw-equal; objcmp: only the self changes (strong ?CMap_DrawGetHeightMapSize?@@YIHPBE@Z ->
+strong ?DrawGetHeightMapSize?@CMap@@UBEJXZ), no UND change, no copies. Strict vland not worse. equiv over the CMap.h closure (real 0 differing; token flags
+every row whose preprocessed text includes CMap.h; the 2 rows themselves flag only through the new source). No ??_7 emitted by either object.
+Definer link: set = the two rows HEAD v new: duplicates 0 -> 0, added 0; control + a byte copy of the new 0x00827850: exactly 1 added,
+?DrawGetHeightMapSizeX@CMap@@UBEJXZ. Table: no line is witnessed by either row (no relocations). Tracker: both standin (free stand-in self) -> agree_pdb,
+0 NEW_SPLIT, agree_pdb +2 over the batch-A run.

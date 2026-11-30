@@ -1,0 +1,4 @@
+graded False ?Get@T@@QAE_NXZ -> ?HasFrameUpdate@CTCGuard@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 3 3
+DEF ?Get@T@@QAE_NXZ strong/code -> -
+DEF ?HasFrameUpdate@CTCGuard@@UBE_NXZ - -> strong/code

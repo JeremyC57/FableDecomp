@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0053d130   MATCH            PASS   OnLeftClicked
+0053d140   MATCH            PASS   OnRightUnclicked
+0054db40   MATCH            PASS   OnRightUnclicked
+007b5010   MATCH            PASS   vfunc_8
+
+WINS: 4
+  0053d130 MATCH NUISystem::CMenuEntry::?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ
+  0053d140 MATCH NUISystem::CMenuEntry::?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ
+  0054db40 MATCH NUISystem::CFrontEndButton::?OnRightUnclicked@CFrontEndButton@NUISystem@@MAEXXZ
+  007b5010 MATCH _gapscan::?HasFrameUpdate@CTCGuard@@UBE_NXZ

@@ -1384,3 +1384,9 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   naming agents. Header items wait in `naming/HEADER_QUEUE.tsv`, and a header round runs only when the owner asks for one. HP31 ran and
   is landing; HP32 was stopped at its start, holding no locks, and NF529 (naming) took the slot. PLAN2's schedule line "a header round
   every 6 to 8 naming rounds" is overridden.
+- **HP31 (2026-11-30; coordinator via the advisor):**
+  - **HP31-1:** a row may land with HEAD's own NEQ stand-in copy as debt when nothing the leaf references or reaches changed except the
+    self's name, and that copy's bytes and relocations are identical HEAD v new. A swapped pick-any helper reading `leafref n, reach n`
+    passes (R524-1), as does a COMDAT reorder. The pk stage stops on it by design; witness runs by hand.
+  - **HP31-2:** a port whose callee spelling is already in the table, bound by another landed row, may land while the callee's own
+    self is still a stand-in. No line is added, and the callee's respell goes to the next naming agent (0x00730C00 `Open`, NF529).

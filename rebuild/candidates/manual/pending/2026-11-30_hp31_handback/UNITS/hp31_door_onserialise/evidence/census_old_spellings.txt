@@ -1,0 +1,6 @@
+== obj_sib/00730c00.obj
+00000000 T ?Open@CTCDoor_Methods@@QAEX_N@Z
+== obj_sib/007310c0.obj
+         U ?Open@CTCDoor@@IAEX_N@Z
+== obj_sib/007f4fc0.obj
+00000000 T ?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ

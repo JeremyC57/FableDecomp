@@ -1,0 +1,4 @@
+graded False ?OnLeftClicked@CMenuEntry@@QAEXXZ -> ?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 1 1
+DEF ?OnLeftClicked@CMenuEntry@@QAEXXZ strong/code -> -
+DEF ?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ - -> strong/code

@@ -1,0 +1,7 @@
+00730580 no pairs
+00731170 present ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z 004045c0 witness=007f7600 
+00731170 present ?Open@CTCDoor@@IAEX_N@Z 00730c00 witness=007310c0 
+007f4e80 present ??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z 0059350c witness=005d98b0 
+007f4ed0 present ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z 004045c0 witness=007f7600 
+007f4ed0 present ??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z 00410be0 witness=00d87c60 
+007f5050 present ?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ 007f4fc0 witness=00809270 

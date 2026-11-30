@@ -1,0 +1,6 @@
+graded False ?OnCreate@CTCStockItem_Methods@@QAEXXZ -> ?OnCreate@CTCStockItem@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 68 68
+DEF ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ - -> pickany/code
+DEF ?GetThing@CTCStockItem_Methods@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?OnCreate@CTCStockItem@@UAEXXZ - -> strong/code
+DEF ?OnCreate@CTCStockItem_Methods@@QAEXXZ strong/code -> -

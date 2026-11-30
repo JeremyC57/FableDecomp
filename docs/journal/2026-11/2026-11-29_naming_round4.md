@@ -932,3 +932,6 @@ PLAN2's 38. The first A1 landing held 3 rows because the lander copies tests onl
 **NF527 landed** (2026-11-30, R527-1..3): 19 rows; agree_pdb 32,062 -> 32,081. P2 ported 16 of 28 (the plan priced 82%). The owner
 asked whether the fastest work runs first. Partly: P0, the coordinator's tracker rules, had not started, so it runs now. HP31 (header
 round) replaced NF527.
+
+**HP31 landed** (2026-11-30, HP31-1 / HP31-2): 11 of 11 attempted rows; agree_pdb 32,081 -> 32,092. This was the first run of `land_all.sh`.
+The owner restated the rule: two naming agents. HP32 was stopped at its start and NF529 took the slot. Header items wait in HEADER_QUEUE.

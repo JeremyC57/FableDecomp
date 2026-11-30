@@ -1,0 +1,3 @@
+00827860 CMap::DrawGetHeightMapSizeY MATCH
+OK   00827860 self   agree_pdb        ?DrawGetHeightMapSizeY@CMap@@UBEJXZ
+NAME_GATE PASS

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00731170	ACCEPT	?OnSerialise@CTCDoor_Methods@@QAEXAAVCPersistContext@@_N@Z	?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z	HP31 item 1 (slot ??_7CTCDoor@@6B@#1): retail branch + _OPENCLOSE + _HP31_DECLS; RELOCATION_MATCH 95 both, leaf raw-equal; callee Open respelled to the PDB ?Open@CTCDoor@@IAEX_N@Z (table line under 0x007310C0); answers T3 nf309; Ego_r + FableWin; HELD until ruling HP31-2 (absolute callee check: 0x00730C00 rec self is still ?Open@CTCDoor_Methods@@QAEX_N@Z)

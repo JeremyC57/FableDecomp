@@ -1,0 +1,4 @@
+engine/CTCDoor.h                                   pinned 0
+engine/CTCStockItem.h                              pinned 0
+engine/CMap.h                                      pinned 0
+total pinned 0

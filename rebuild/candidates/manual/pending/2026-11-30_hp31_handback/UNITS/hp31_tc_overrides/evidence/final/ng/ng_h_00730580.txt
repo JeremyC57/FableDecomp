@@ -1,0 +1,4 @@
+00730580 CTCDoor::OnCreate MATCH
+FAIL 00730580 self   standin          ?OnCreate@CTCDoor_Methods@@QAEXXZ
+FAIL LOCAL_CLASS CTCDoor_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

@@ -1,0 +1,6 @@
+graded False ?OnSerialise@CTCDoor_Methods@@QAEXAAVCPersistContext@@_N@Z -> ?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z
+leaf_raw_equal True leaf_masked_equal True 95 95
+DEF ?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z - -> strong/code
+DEF ?OnSerialise@CTCDoor_Methods@@QAEXAAVCPersistContext@@_N@Z strong/code -> -
+UND ?Open@CTCDoor@@IAEX_N@Z - new
+UND ?Open@CTCDoor_Methods@@QAEX_N@Z head -

@@ -22199,7 +22199,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007b4f70	_M_push_back_aux_v	std::deque<CCrimeWaitingForBribe>	unknown	undefined	0		0	yes	accepted									
 007b4fe0	GetInterfaceType	CTCGuard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007b4ff0	GetClassTypeName	CTCGuard	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
-007b5010	vfunc_8	CTCGuard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007b5010	HasFrameUpdate	CTCGuard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007b5030	__copy	std	unknown	undefined	0		0	yes	accepted									
 007b5110	`scalar_deleting_destructor'	CTCGuard	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7b\CLandscapeBackgroundPatch_vectordeletingdestructor_007b5110.cpp
 007b5130	~CTCCountedComponent_007b5130	CTCCountedComponent_007b5130	__thiscall	void	1	CCreatureAction_PerformExpressionExtended *	1	yes	accepted									

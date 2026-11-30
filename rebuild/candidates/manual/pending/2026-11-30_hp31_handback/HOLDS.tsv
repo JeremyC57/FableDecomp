@@ -1,0 +1,3 @@
+address	item	reason
+007f4e80	item 1 (CTCStockItem OnCreate)	R502-2: HEAD's row-local strong GetSubDef<CStockItemDef> stand-in reads NEQ (leafref y) both sides; ruling HP31-1
+00731170	item 1 (CTCDoor OnSerialise)	absolute callee check vs 0x00730C00's stand-in self; ruling HP31-2 (all other gates pass)

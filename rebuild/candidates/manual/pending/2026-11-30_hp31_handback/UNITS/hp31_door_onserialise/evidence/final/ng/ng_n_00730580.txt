@@ -1,0 +1,3 @@
+00730580 CTCDoor::OnCreate MATCH
+OK   00730580 self   agree_pdb        ?OnCreate@CTCDoor@@UAEXXZ
+NAME_GATE PASS

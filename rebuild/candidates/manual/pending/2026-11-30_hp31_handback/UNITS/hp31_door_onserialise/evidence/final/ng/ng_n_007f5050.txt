@@ -1,0 +1,4 @@
+007f5050 CTCStockItem::OnInitialActivate RELOCATION_MATCH
+OK   007f4fc0 +4     split_fixable    ?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ   [landed: ?Check@CTCStockItem_Methods@@QAEHXZ,?GetShopTC@CTCStockItem@N00809d60@@QBEPAUCTCShop@2@XZ,?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ]
+OK   007f5050 self   agree_pdb        ?OnInitialActivate@CTCStockItem@@UAEXXZ
+NAME_GATE PASS

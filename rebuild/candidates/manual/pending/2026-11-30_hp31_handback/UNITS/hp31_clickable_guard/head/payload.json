@@ -1,0 +1,42 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "0053d130",
+    "module": "NUISystem::CMenuEntry",
+    "name": "OnLeftClicked",
+    "source_cpp": "// Empty member hook. __fastcall this=ecx.\nstruct CMenuEntry { void OnLeftClicked(); };\nvoid CMenuEntry::OnLeftClicked() {}",
+    "test_cpp": "#include <stdio.h>\nint main(void){ printf(\"PASS_0053d130\\n\"); return 0; }",
+    "pass_pattern": "PASS_0053d130",
+    "leaf": "OnLeftClicked"
+   },
+   {
+    "address": "0053d140",
+    "module": "NUISystem::CMenuEntry",
+    "name": "OnRightUnclicked",
+    "source_cpp": "// Empty member hook. __fastcall this=ecx.\nstruct CMenuEntry { void OnRightUnclicked(); };\nvoid CMenuEntry::OnRightUnclicked() {}",
+    "test_cpp": "#include <stdio.h>\nint main(void){ printf(\"PASS_0053d140\\n\"); return 0; }",
+    "pass_pattern": "PASS_0053d140",
+    "leaf": "OnRightUnclicked"
+   },
+   {
+    "address": "0054db40",
+    "module": "NUISystem::CFrontEndButton",
+    "name": "OnRightUnclicked",
+    "source_cpp": "// Empty member hook. __fastcall this=ecx.\nstruct CFrontEndButton { void OnRightUnclicked(); };\nvoid CFrontEndButton::OnRightUnclicked() {}",
+    "test_cpp": "#include <stdio.h>\nint main(void){ printf(\"PASS_0054db40\\n\"); return 0; }",
+    "pass_pattern": "PASS_0054db40",
+    "leaf": "OnRightUnclicked"
+   },
+   {
+    "address": "007b5010",
+    "module": "_gapscan",
+    "name": "vfunc_8",
+    "source_cpp": "// Constant-return member: returns true. __fastcall this=ecx.\nstruct T { bool Get(); };\nbool T::Get() { return true; }",
+    "test_cpp": "#include <stdio.h>\nint main(void){ printf(\"PASS_007b5010\\n\"); return 0; }",
+    "pass_pattern": "PASS_007b5010",
+    "leaf": "vfunc_8"
+   }
+  ]
+ }
+}

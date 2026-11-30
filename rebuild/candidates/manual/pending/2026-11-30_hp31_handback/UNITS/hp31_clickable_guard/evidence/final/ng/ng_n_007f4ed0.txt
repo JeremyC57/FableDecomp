@@ -1,0 +1,6 @@
+007f4ed0 CTCStockItem::OnSerialise RELOCATION_MATCH
+OK   004045c0 +1f    agree_pdb        ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z
+OK   00410be0 +56    agree_pdb        ??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z
+OK   007f4ed0 self   agree_pdb        ?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+NAME_GATE FAIL (1)

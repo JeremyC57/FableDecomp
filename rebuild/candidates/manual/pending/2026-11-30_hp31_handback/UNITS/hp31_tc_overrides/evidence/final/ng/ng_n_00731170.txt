@@ -1,0 +1,6 @@
+00731170 CTCDoor::OnSerialise RELOCATION_MATCH
+OK   004045c0 +20    agree_pdb        ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z
+OK   00730c00 +54    split_fixable    ?Open@CTCDoor@@IAEX_N@Z   [landed: ?Open@CTCDoor_Methods@@QAEX_N@Z]
+OK   00731170 self   agree_pdb        ?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+NAME_GATE FAIL (1)

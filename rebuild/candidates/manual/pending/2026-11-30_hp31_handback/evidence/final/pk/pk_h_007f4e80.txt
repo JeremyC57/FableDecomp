@@ -1,0 +1,4 @@
+# leaf ?OnCreate@CTCStockItem_Methods@@QAEXXZ  source_a=yes  
+NEQ       NEQ                0059350c a,b      strong      25 leaf=y reach=y ??$GetSubDef@VCStockItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCStockItemDef@@@@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetThing@CTCStockItem_Methods@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$CDefPointer@$$CBVCStockItemDef@@@@QAE@XZ

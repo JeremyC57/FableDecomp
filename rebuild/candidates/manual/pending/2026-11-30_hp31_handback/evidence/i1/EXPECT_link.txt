@@ -1,0 +1,9 @@
+HP31 item 1 batch A (CTCDoor 0x00730580 / 0x00731170, CTCStockItem 0x007F4E80 / 0x007F4ED0 / 0x007F5050): definer link, stated before the run.
+Set: HEAD objects of the callee / sibling rows 0x00730C00 (CTCDoor::Open), 0x007310C0 (CTCDoor::UpdateOpenStatusTriggerTypeScript, binds the PDB
+Open spelling), 0x007F4FC0 (CTCStockItem::GetShopTC), plus the five rows: HEAD objects in the first link, new objects in the second.
+Expected: duplicates HEAD 0 -> new 0; added 0 (no landed row defines ?OnCreate@CTCDoor@@UAEXXZ, ?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z,
+?OnCreate@CTCStockItem@@UAEXXZ, ?OnSerialise@CTCStockItem@@MAEXAAVCPersistContext@@_N@Z or ?OnInitialActivate@CTCStockItem@@UAEXXZ: self_symbols 0,
+table 0, source text only comments). Gained pick-any ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ (0x007F4E80 only) is select-any: no duplicate.
+Control: the new set plus a byte copy of the new 0x00730580 object: exactly 1 added duplicate, ?OnCreate@CTCDoor@@UAEXXZ.
+Census objects: the HEAD objects of 0x00730C00 and 0x007310C0 are read for ?Open@CTCDoor_Methods@@QAEX_N@Z as UND (expected: 0x00730C00 DEF
+(its self), 0x007310C0 none: it binds ?Open@CTCDoor@@IAEX_N@Z); 0x007F4FC0 for ?Check@CTCStockItem_Methods@@QAEHXZ (expected none).

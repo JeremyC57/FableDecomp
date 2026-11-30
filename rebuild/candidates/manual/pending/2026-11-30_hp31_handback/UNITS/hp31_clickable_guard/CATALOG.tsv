@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+007b5010	CTCGuard::HasFrameUpdate	CTCGuard	was CTCGuard::vfunc_8 / _gapscan (auto-re-candidates name + catalog Module); FableWin.pdb ?HasFrameUpdate@CTCGuard@@UBE_NXZ, CTCGuard vtable 0x0126D80C slot 8
