@@ -1,0 +1,7 @@
+symbol	status	addresses	locked_not_compiled
+??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ	TOO_MANY	no identifier	
+??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ	TOO_MANY	no identifier	
+?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAEXXZ	TOO_MANY	3777 sources	0064f659,00dc0300,00444d90,00444dd0
+?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	TOO_MANY	3777 sources	0064f659,00dc0300,00444d90,00444dd0
+?CGuiControlTreePane_SortTreeRecursively@@YIXPAUCGuiControlTreePane@@@Z	NONE		004407b0
+?Destroy@List@@QAEXXZ	NONE		0043fd40,0043fd80,00444d90,00444dd0

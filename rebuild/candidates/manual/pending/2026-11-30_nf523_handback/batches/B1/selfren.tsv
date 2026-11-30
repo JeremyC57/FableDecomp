@@ -1,0 +1,4 @@
+00444e10	?CGuiControlTreePane_Destructor_4@@YIXPAUGuiControlTreePaneOverlay5@@@Z	?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z
+00444e50	?CGuiControlTreePane_Destructor_5@@YIXPAUGuiControlTreePaneOverlay5@@@Z	?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z
+00445270	?Reset@CCountedPointer_00444e10@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z
+004452e0	?Reset@CCountedPointer_00444e50@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z

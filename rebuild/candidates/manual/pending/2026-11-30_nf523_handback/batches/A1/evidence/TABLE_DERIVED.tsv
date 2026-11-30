@@ -1,0 +1,14 @@
+address	verdict	symbol	target	other_witnesses
+004407b0	sidecar	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+004407b0	sidecar	_free	00bfea14	00408900
+0043fd40	sidecar	_free	00bfea14	00408900
+0043fd80	sidecar	_free	00bfea14	00408900
+00444d90	REPRODUCED	??1CStatBase@NPlayerGui@@QAE@XZ	00442280	
+00444d90	GONE	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAEXXZ	004407b0	
+00444d90	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444d90	add	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	004407b0	
+00444d90	sidecar	_free	00bfea14	00408900
+00444dd0	sidecar	??1CStatBase@NPlayerGui@@QAE@XZ	00442280	00444d90
+00444dd0	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444dd0	add	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	004407b0	
+00444dd0	sidecar	_free	00bfea14	00408900

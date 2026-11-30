@@ -1,0 +1,2 @@
+# leaf ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 23 bytes v retail 60; no single object block of the retail length)
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z

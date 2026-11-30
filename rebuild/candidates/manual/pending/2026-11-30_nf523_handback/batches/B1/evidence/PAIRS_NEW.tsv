@@ -1,0 +1,17 @@
+address	symbol	target	class	target_self
+00444e10	??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ	0043fd40	SELF	??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+00444e10	??1CStatBase@NPlayerGui@@QAE@XZ	00442280	SELF	??1CStatBase@NPlayerGui@@QAE@XZ
+00444e10	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444e10	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	004407b0	SELF	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+00444e10	_free	00bfea14	SELF	_free
+00444e50	??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ	0043fd80	SELF	??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+00444e50	??1CStatBase@NPlayerGui@@QAE@XZ	00442280	SELF	??1CStatBase@NPlayerGui@@QAE@XZ
+00444e50	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444e50	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	004407b0	SELF	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+00444e50	_free	00bfea14	SELF	_free
+00445270	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+00445270	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00445270	?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z	00444e10	SELF	?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z
+004452e0	??2@YAPAXI@Z	00bfea1a	SELF	??2@YAPAXI@Z
+004452e0	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+004452e0	?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z	00444e50	SELF	?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z

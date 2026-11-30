@@ -1,0 +1,9 @@
+00445270 CCountedPointer<NPlayerGui::CMultiStatBar>::Reset RELOCATION_MATCH
+FAIL 00444e10 +50    standin          ?Destroy_00444e10@@YIXPAX@Z
+FAIL 00445270 self   split_fixable    ?Reset@CCountedPointer_00444e10@@QAEXPAX@Z   [landed: ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z]
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?Destroy_00444e10@@YIXPAX@Z -> 00444e10 labelled 'CGuiControlTreePane_Destructor_4'
+FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCountedPointer_00444e10: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

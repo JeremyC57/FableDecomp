@@ -1,0 +1,6 @@
+0043fd40 _global::StdList_Clear_0043fd40 RELOCATION_MATCH
+FAIL 0043fd40 self   split_unknown    ?Destroy@List@@QAEXXZ   [landed: ?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ]
+OK   00bfea14 +16    agree_std        _free
+FAIL LOCAL_CLASS Node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS List: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

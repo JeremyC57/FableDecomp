@@ -1,0 +1,44 @@
+00444d90 CCountedPointer<NPlayerGui::CStatBar>::DeleteData RELOCATION_MATCH
+FAIL 004407b0 +e     split_unknown    ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAEXXZ   [landed: ?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ,?SortTreeRecursively@GuiTreeStorageOverlay@@QAEXXZ,?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ,?clear@CStr]
+OK   00442280 +24    agree_pdb        ??1CStatBase@NPlayerGui@@QAE@XZ
+OK   00444d90 self   agree_pdb        ?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z
+OK   00bfe9bc +2a    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea14 +1a    agree_std        _free
+FAIL RELOC_NAME: ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAEXXZ -> 004407b0 labelled 'CGuiControlTreePane::SortTreeRecursively'
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFadeInFadeOutBase: #include "engine/CFadeInFadeOutBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawBase: #include "engine/NPlayerGui_CDrawBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawHealth: #include "engine/NPlayerGui_CDrawHealth.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CStatBase: #include "engine/NPlayerGui_CStatBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CStatBar: #include "engine/NPlayerGui_CStatBar.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCrimeStatBar: #include "engine/NPlayerGui_CCrimeStatBar.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CBaseClass: #include "engine/CBaseClass.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRGBColour: #include "engine/CRGBColour.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CFadeInFadeOutBase: #include "engine/CFadeInFadeOutBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDrawBase: #include "engine/NPlayerGui_CDrawBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDrawHealth: #include "engine/NPlayerGui_CDrawHealth.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CStatBase: #include "engine/NPlayerGui_CStatBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CStatBar: #include "engine/NPlayerGui_CStatBar.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCrimeStatBar: #include "engine/NPlayerGui_CCrimeStatBar.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _STLP_alloc_proxy: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Vector_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_node_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS list: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CChangeText: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (38)

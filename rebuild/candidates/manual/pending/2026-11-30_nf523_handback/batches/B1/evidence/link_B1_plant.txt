@@ -1,0 +1,102 @@
+## HEAD set (9 objects): 00444e10/work 00444e50/work 00445270/work 004452e0/work 004407b0/work 0043fd40/work 0043fd80/work 00444d90/work 0043b570/work
+duplicates 0
+UNRESOLVED 1 ??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+UNRESOLVED 1 ??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+UNRESOLVED 1 ??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+DEFINED ??0?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd80.obj
+DEFINED ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAE@XZ in 00444d90.obj
+DEFINED ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd40.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ in 0043fd80.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ in 0043fd40.obj
+DEFINED ??1?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd80.obj
+DEFINED ??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd40.obj
+DEFINED ??1?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e50.obj
+DEFINED ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1CAutoPickupBar@NPlayerGui@@QAE@XZ in 00444e50.obj
+DEFINED ??1CChangeText@CStatBar@NPlayerGui@@QAE@XZ in 004407b0.obj
+DEFINED ??1CMultiStatBar@NPlayerGui@@QAE@XZ in 00444e10.obj
+DEFINED ??1CStatBar@NPlayerGui@@QAE@XZ in 00444e10.obj
+DEFINED ??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z in 00444e50.obj
+DEFINED ??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z in 004407b0.obj
+DEFINED ??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z in 00444e10.obj
+DEFINED ??_GCStatBar@NPlayerGui@@QAEPAXI@Z in 00444d90.obj
+DEFINED ?DefineOwnerDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z in 00444d90.obj
+DEFINED ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z in 00444d90.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z in 00444e50.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z in 00444e10.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z in 00444d90.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXXZ in 004452e0.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXXZ in 00445270.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z in 004452e0.obj
+DEFINED ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z in 00445270.obj
+DEFINED ?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?clear@?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXXZ in 0043fd80.obj
+DEFINED ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ in 004407b0.obj
+DEFINED ?clear@?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXXZ in 0043fd40.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@I@Z in 0043fd80.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z in 00444e10.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@2@I@Z in 0043fd40.obj
+## new set (10 objects): 00444e10/work 00444e50/work 00445270/work 004452e0/work 004407b0/work 0043fd40/work 0043fd80/work 00444d90/work 0043b570/work d/plant_B1
+duplicates 2
+  DUP planted_copy.obj : warning LNK4006: "void __cdecl DefineOwnerDestructor(class NPlayerGui::CStatBar *)" (?DefineOwnerDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z) already defined in 00444d90.obj; second definition ignored
+  DUP planted_copy.obj : warning LNK4006: "void __cdecl DefineStatBarDestructor(class NPlayerGui::CStatBar *)" (?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z) already defined in 00444d90.obj; second definition ignored
+UNRESOLVED 1 ??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+UNRESOLVED 1 ??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+UNRESOLVED 1 ??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+DEFINED ??0?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??0?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAE@XZ in 0043b570.obj
+DEFINED ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd80.obj
+DEFINED ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAE@XZ in 00444d90.obj
+DEFINED ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd40.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ in 0043fd80.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ in 0043fd40.obj
+DEFINED ??1?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd80.obj
+DEFINED ??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd40.obj
+DEFINED ??1?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e50.obj
+DEFINED ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444e10.obj
+DEFINED ??1CAutoPickupBar@NPlayerGui@@QAE@XZ in 00444e50.obj
+DEFINED ??1CChangeText@CStatBar@NPlayerGui@@QAE@XZ in 004407b0.obj
+DEFINED ??1CMultiStatBar@NPlayerGui@@QAE@XZ in 00444e10.obj
+DEFINED ??1CStatBar@NPlayerGui@@QAE@XZ in 00444e10.obj
+DEFINED ??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z in 00444e50.obj
+DEFINED ??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z in 004407b0.obj
+DEFINED ??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z in 00444e10.obj
+DEFINED ??_GCStatBar@NPlayerGui@@QAEPAXI@Z in 00444d90.obj
+DEFINED ?DefineOwnerDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z in 00444d90.obj
+DEFINED ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z in 00444d90.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z in 00444e50.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z in 00444e10.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z in 00444d90.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXXZ in 004452e0.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXXZ in 00445270.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXXZ in 0043b570.obj
+DEFINED ?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z in 004452e0.obj
+DEFINED ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z in 00445270.obj
+DEFINED ?Reset@?$CCountedPointer@VCStatBar@NPlayerGui@@@@QAEXPAVCStatBar@NPlayerGui@@@Z in 0043b570.obj
+DEFINED ?clear@?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXXZ in 0043fd80.obj
+DEFINED ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ in 004407b0.obj
+DEFINED ?clear@?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXXZ in 0043fd40.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@I@Z in 0043fd80.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z in 00444e10.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@2@I@Z in 0043fd40.obj
+## diff HEAD -> new
+LK_DONE

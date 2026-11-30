@@ -1,0 +1,7 @@
+NF523 B1 definer link (RHP8-6), stated BEFORE the run (R504-8). B1 lands with (or after) A1, so A1's NEW objects are the base on both sides.
+HEAD = the four HEAD B1 objects; new = the four new B1 objects. Extras on both sides (unchanged): A1 new 0x004407B0 / 0x0043FD40 / 0x0043FD80
+  (define the three list selves the new DeleteData objects reference), A1 new 0x00444D90 (strong-def control carrier), and 0x0043B570
+  (census object; it emits pick-any DeleteData / Reset copies under the B1 names).
+Expected: duplicates HEAD 0 -> new 0 (every B1 symbol is a pick-any COMDAT); new unresolved: none of the B1 / A1 names
+  (HEAD unresolved stand-ins ?Destroy_00444e10 / ?Destroy_00444e50 / the overlay SortTreeRecursively names go away).
+Plant: a second copy of A1's new 0x00444D90 object (strongdefs505 = 2): +2 exactly.

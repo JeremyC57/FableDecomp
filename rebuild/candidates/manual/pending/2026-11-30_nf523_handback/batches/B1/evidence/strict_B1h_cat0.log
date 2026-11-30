@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00444e10   WARN RELOC_NAME: ?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ -> 0043fd40 labelled '_global::StdList_Clear_0043fd40'
+00444e10   RELOCATION_MATCH PASS   CGuiControlTreePane_Destructor_4
+00444e50   WARN RELOC_NAME: ?SortTreeRecursively_0043fd80@GuiSortStateOverlay@@QAEXXZ -> 0043fd80 labelled '_global::StdList_Clear_0043fd80'
+00444e50   RELOCATION_MATCH PASS   CGuiControlTreePane_Destructor_5
+00445270   WARN RELOC_NAME: ?Destroy_00444e10@@YIXPAX@Z -> 00444e10 labelled 'CGuiControlTreePane_Destructor_4'
+00445270   WARN STANDIN_LEAF ?Reset@CCountedPointer_00444e10@@QAEXPAX@Z (catalog CCountedPointer<NPlayerGui::CMultiStatBar>::Reset; address-only name)
+00445270   RELOCATION_MATCH PASS   Reset
+004452e0   WARN RELOC_NAME: ?Destroy_00444e50@@YIXPAX@Z -> 00444e50 labelled 'CGuiControlTreePane_Destructor_5'
+004452e0   WARN STANDIN_LEAF ?Reset@CCountedPointer_00444e50@@QAEXPAX@Z (catalog CCountedPointer<NPlayerGui::CAutoPickupBar>::Reset; address-only name)
+004452e0   RELOCATION_MATCH PASS   Reset
+
+WINS: 4
+  00444e10 RELOCATION_MATCH _global::CGuiControlTreePane_Destructor_4
+  00444e50 RELOCATION_MATCH _global::CGuiControlTreePane_Destructor_5
+  00445270 RELOCATION_MATCH CCountedPointer<NPlayerGui::CMultiStatBar>::Reset
+  004452e0 RELOCATION_MATCH CCountedPointer<NPlayerGui::CAutoPickupBar>::Reset

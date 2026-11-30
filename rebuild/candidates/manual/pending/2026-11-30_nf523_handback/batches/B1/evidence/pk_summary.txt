@@ -1,0 +1,4 @@
+00444e10	H copies=0 neq=0 | N copies=9 neq=0	COPIES 0->9	leaf ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z
+00444e50	H copies=0 neq=0 | N copies=9 neq=0	COPIES 0->9	leaf ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z
+00445270	H copies=1 neq=0 | N copies=2 neq=0	COPIES 1->2	leaf ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z
+004452e0	H copies=1 neq=0 | N copies=2 neq=0	COPIES 1->2	leaf ?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z

@@ -1,0 +1,5 @@
+004407b0	BAD	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ -> none	004407b0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0043fd40	BAD	??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ -> none	0043fd40	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+0043fd80	BAD	??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ -> none	0043fd80	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444d90	OK	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ -> 004407b0	004407b0
+00444dd0	OK	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ -> 004407b0	004407b0

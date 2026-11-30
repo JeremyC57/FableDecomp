@@ -1,0 +1,5 @@
+A1 004407b0 drectve EQUAL (3 dump lines)
+A1 0043fd40 drectve EQUAL (3 dump lines)
+A1 0043fd80 drectve EQUAL (3 dump lines)
+A1 00444d90 drectve EQUAL (3 dump lines)
+A1 00444dd0 drectve EQUAL (3 dump lines)

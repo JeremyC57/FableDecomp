@@ -1,0 +1,10 @@
+== HEAD CCountedPointer_00444e50
+         0 | struct CCountedPointer_00444e50
+         0 |   void * m_pObject
+         4 |   SCountBlock * m_pCount
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+== NEW
+None
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF523/batches/B1/evidence/layout/_lay_004452e0_N.cpp:16:39: error: use of undeclared identifier 'CCountedPointer_00444e50'

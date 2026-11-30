@@ -1,0 +1,32 @@
+##### 00444e10 NOT_EQ sections=11 renames=?CGuiControlTreePane_Destructor_4@@YIXPAUGuiControlTreePaneOverlay5@@@Z -> ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z | ?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ -> ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ | ?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ -> ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+  ADDED ('COMDAT', '??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1CMultiStatBar@NPlayerGui@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1CStatBar@NPlayerGui@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z', '.text')
+  DEF delta -[] +['??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ', '??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '??1?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '??1CMultiStatBar@NPlayerGui@@QAE@XZ', '??1CStatBar@NPlayerGui@@QAE@XZ', '??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z', '?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z']
+##### 00444e50 NOT_EQ sections=11 renames=?CGuiControlTreePane_Destructor_5@@YIXPAUGuiControlTreePaneOverlay5@@@Z -> ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z | ?SortTreeRecursively_0043fd80@GuiSortStateOverlay@@QAEXXZ -> ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ | ?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ -> ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+  ADDED ('COMDAT', '??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1CAutoPickupBar@NPlayerGui@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1CStatBar@NPlayerGui@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z', '.text')
+  DEF delta -[] +['??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ', '??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '??1?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ', '??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '??1CAutoPickupBar@NPlayerGui@@QAE@XZ', '??1CStatBar@NPlayerGui@@QAE@XZ', '??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z', '?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z']
+##### 00445270 NOT_EQ sections=4 renames=?Reset@CCountedPointer_00444e10@@QAEXPAX@Z -> ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z | ?Destroy_00444e10@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z
+  ADDED ('COMDAT', '??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z', '.text')
+  DROPPED ('COMDAT', '??0SCountBlock@@QAE@PAX@Z', '.text')
+  ADDED ('COMDAT', '?ReleaseData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXXZ', '.text')
+  DEF delta -['??0SCountBlock@@QAE@PAX@Z'] +['??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z', '?ReleaseData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXXZ']
+##### 004452e0 NOT_EQ sections=4 renames=?Reset@CCountedPointer_00444e50@@QAEXPAX@Z -> ?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z | ?Destroy_00444e50@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z
+  ADDED ('COMDAT', '??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z', '.text')
+  DROPPED ('COMDAT', '??0SCountBlock@@QAE@PAX@Z', '.text')
+  ADDED ('COMDAT', '?ReleaseData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXXZ', '.text')
+  DEF delta -['??0SCountBlock@@QAE@PAX@Z'] +['??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z', '?ReleaseData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXXZ']

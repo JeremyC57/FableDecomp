@@ -1,0 +1,4 @@
+00444e10	NO_DUMP		?	?	Decomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF523/batches/B1/evidence/layout/_lay_00444e10_H.cpp:45:39: error: expected expression
+00444e50	NO_DUMP		?	?	Decomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF523/batches/B1/evidence/layout/_lay_00444e50_H.cpp:45:39: error: expected expression
+00445270	NO_DUMP	CCountedPointer_00444e10	8	?	6bb1c2d/scratchpad/w22/agentNF523/batches/B1/evidence/layout/_lay_00445270_N.cpp:16:39: error: use of undeclared identifier 'CCountedPointer_00444e10'
+004452e0	NO_DUMP	CCountedPointer_00444e50	8	?	6bb1c2d/scratchpad/w22/agentNF523/batches/B1/evidence/layout/_lay_004452e0_N.cpp:16:39: error: use of undeclared identifier 'CCountedPointer_00444e50'

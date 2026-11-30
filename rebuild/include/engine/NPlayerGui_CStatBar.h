@@ -14,7 +14,10 @@ public:
  unsigned long GraphicFrame,OldGraphicFrame;
  long GraphicIndex,BorderGraphicIndex,EffectIndex,OldEffectIndex;
  const CFontBank& FontBank;
- CStatBar(const CPlayerGuiDef&); CStatBar(const CStatBar&); ~CStatBar();
+ CStatBar(const CPlayerGuiDef&); CStatBar(const CStatBar&);
+#ifndef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_IMPLICIT_DTOR
+ ~CStatBar();
+#endif
  virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo&,const CGraphicDataBank&,const C2DVector&,const C2DVector&,const CRGBColour&,unsigned char,bool);
  virtual void ClearPrimitiveHandles();
 #ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGETEXTS

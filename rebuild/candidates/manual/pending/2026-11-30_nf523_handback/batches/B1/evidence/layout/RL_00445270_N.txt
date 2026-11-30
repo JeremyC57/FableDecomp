@@ -1,0 +1,15 @@
+
+*** Dumping AST Record Layout
+         0 | class CCPPointerInfo
+         0 |   unsigned long RefCount
+         4 |   void (*)(void *) __attribute__((fastcall)) DeleteFunc
+         8 |   void * Data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CCountedPointer<class NPlayerGui::CMultiStatBar>
+         0 |   class NPlayerGui::CMultiStatBar * Data
+         4 |   CCPPointerInfo * Info
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]

@@ -1,0 +1,4 @@
+0043fd80 _global::StdList_Clear_0043fd80 RELOCATION_MATCH
+FAIL 0043fd80 self   split_unknown    ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ   [landed: ??1CPodList@N_0043fd80@@QAE@XZ,??1CPodListB@@QAE@XZ]
+OK   00bfea14 +16    agree_std        _free
+NAME_GATE FAIL (1)

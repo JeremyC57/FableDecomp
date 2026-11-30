@@ -1,0 +1,5 @@
+004407b0	H copies=0 neq=0 | N copies=3 neq=0	COPIES 0->3	leaf ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+0043fd40	H copies=0 neq=0 | N copies=4 neq=0	COPIES 0->4	leaf ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+0043fd80	H copies=0 neq=0 | N copies=4 neq=0	COPIES 0->4	leaf ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+00444d90	H copies=6 neq=0 | N copies=6 neq=0	OK	leaf ?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z
+00444dd0	H copies=7 neq=0 | N copies=7 neq=0	OK	leaf ?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z

@@ -1,0 +1,4 @@
+B1 00444e10 drectve EQUAL (3 dump lines)
+B1 00444e50 drectve EQUAL (3 dump lines)
+B1 00445270 drectve EQUAL (3 dump lines)
+B1 004452e0 drectve EQUAL (3 dump lines)

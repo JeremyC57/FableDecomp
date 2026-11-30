@@ -1,0 +1,11 @@
+# leaf ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z
+# leaf ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??1CStatBar@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??1CMultiStatBar@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??_GCMultiStatBar@NPlayerGui@@QAEPAXI@Z

@@ -1,0 +1,40 @@
+## HEAD set (7 objects): 004407b0/work 0043fd40/work 0043fd80/work 00444d90/work 00444dd0/work 0043f750/work 00655a52/work
+duplicates 2
+  DUP 0043fd80.obj : warning LNK4006: "public: void __thiscall List::Destroy(void)" (?Destroy@List@@QAEXXZ) already defined in 0043fd40.obj; second definition ignored
+  DUP 00444dd0.obj : warning LNK4006: "void __cdecl DefineStatBarDestructor(class NPlayerGui::CStatBar *)" (?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z) already defined in 00444d90.obj; second definition ignored
+UNRESOLVED 2 ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAEXXZ
+DEFINED ??$_Destroy@VCChangeText@CStatBar@NPlayerGui@@@std@@YAXPAVCChangeText@CStatBar@NPlayerGui@@@Z in 00655a52.obj
+DEFINED ??0?$_List_iterator@VCChangeText@CStatBar@NPlayerGui@@@std@@QAE@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@1@@Z in 00655a52.obj
+DEFINED ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAE@XZ in 00444d90.obj
+DEFINED ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444d90.obj
+DEFINED ??1CChangeText@CStatBar@NPlayerGui@@QAE@XZ in 00655a52.obj
+DEFINED ??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z in 00655a52.obj
+DEFINED ?Destroy@List@@QAEXXZ in 0043fd40.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z in 00655a52.obj
+DEFINED ?erase@?$list@VCChangeText@CStatBar@NPlayerGui@@@std@@QAE?AU?$_List_iterator@VCChangeText@CStatBar@NPlayerGui@@@2@U32@@Z in 00655a52.obj
+## new set (7 objects): 004407b0/work 0043fd40/work 0043fd80/work 00444d90/work 00444dd0/work 0043f750/work 00655a52/work
+duplicates 1
+  DUP 00444dd0.obj : warning LNK4006: "void __cdecl DefineStatBarDestructor(class NPlayerGui::CStatBar *)" (?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z) already defined in 00444d90.obj; second definition ignored
+DEFINED ??$_Destroy@VCChangeText@CStatBar@NPlayerGui@@@std@@YAXPAVCChangeText@CStatBar@NPlayerGui@@@Z in 00655a52.obj
+DEFINED ??0?$_List_iterator@VCChangeText@CStatBar@NPlayerGui@@@std@@QAE@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@1@@Z in 00655a52.obj
+DEFINED ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd80.obj
+DEFINED ??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAE@XZ in 00444d90.obj
+DEFINED ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd40.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ in 0043fd80.obj
+DEFINED ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ in 0043fd40.obj
+DEFINED ??1?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd80.obj
+DEFINED ??1?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 0043fd40.obj
+DEFINED ??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ in 00444d90.obj
+DEFINED ??1CChangeText@CStatBar@NPlayerGui@@QAE@XZ in 004407b0.obj
+DEFINED ??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z in 004407b0.obj
+DEFINED ?clear@?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXXZ in 0043fd80.obj
+DEFINED ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ in 004407b0.obj
+DEFINED ?clear@?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXXZ in 0043fd40.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@I@Z in 0043fd80.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z in 004407b0.obj
+DEFINED ?deallocate@?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@2@I@Z in 0043fd40.obj
+DEFINED ?erase@?$list@VCChangeText@CStatBar@NPlayerGui@@@std@@QAE?AU?$_List_iterator@VCChangeText@CStatBar@NPlayerGui@@@2@U32@@Z in 00655a52.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?Destroy@List@@QAEXXZ
+GONE_UNRESOLVED ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAEXXZ 
+LK_DONE

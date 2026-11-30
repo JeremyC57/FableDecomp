@@ -1,0 +1,10 @@
+00444e10 CGuiControlTreePane_Destructor_4 RELOCATION_MATCH
+FAIL 0043fd40 +c     split_unknown    ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ   [landed: ?Destroy@List@@QAEXXZ,?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ]
+FAIL 004407b0 +16    split_unknown    ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ   [landed: ?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ,?SortTreeRecursively@GuiTreeStorageOverlay@@QAEXXZ,?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ,?clear@?$_L]
+OK   00442280 +2c    agree_pdb        ??1CStatBase@NPlayerGui@@QAE@XZ
+OK   00444e10 self   split_fixable    ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00444e10@@YIXPAX@Z]
+OK   00bfe9bc +32    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea14 +22    agree_std        _free
+FAIL RELOC_NAME: ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ -> 0043fd40 labelled '_global::StdList_Clear_0043fd40'
+FAIL RELOC_NAME: ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ -> 004407b0 labelled 'CGuiControlTreePane::SortTreeRecursively'
+NAME_GATE FAIL (4)

@@ -1,0 +1,7 @@
+004452e0 CCountedPointer<NPlayerGui::CAutoPickupBar>::Reset RELOCATION_MATCH
+OK   00444e50 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00444e50@@YIXPAX@Z]
+OK   004452e0 self   agree_pdb        ?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z -> 00444e50 labelled 'CGuiControlTreePane_Destructor_5'
+NAME_GATE FAIL (1)

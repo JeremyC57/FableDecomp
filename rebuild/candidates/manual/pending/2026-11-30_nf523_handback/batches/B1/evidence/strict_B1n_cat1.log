@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00444e10   WARN STANDIN_LEAF ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z (catalog CGuiControlTreePane_Destructor_4; names another function)
+00444e10   RELOCATION_MATCH PASS   CGuiControlTreePane_Destructor_4
+00444e50   WARN STANDIN_LEAF ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z (catalog CGuiControlTreePane_Destructor_5; names another function)
+00444e50   RELOCATION_MATCH PASS   CGuiControlTreePane_Destructor_5
+00445270   RELOCATION_MATCH PASS   Reset
+004452e0   RELOCATION_MATCH PASS   Reset
+
+WINS: 4
+  00444e10 RELOCATION_MATCH CCountedPointer<NPlayerGui::CMultiStatBar>::?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z
+  00444e50 RELOCATION_MATCH CCountedPointer<NPlayerGui::CAutoPickupBar>::?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z
+  00445270 RELOCATION_MATCH CCountedPointer<NPlayerGui::CMultiStatBar>::?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z
+  004452e0 RELOCATION_MATCH CCountedPointer<NPlayerGui::CAutoPickupBar>::?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z

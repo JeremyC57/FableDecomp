@@ -1,0 +1,1195 @@
+
+*** Dumping AST Record Layout
+         0 | class CWideStringData
+         0 |   wchar_t * text
+         4 |   fable_u32 unknown04
+         8 |   fable_u32 unknown08
+        12 |   fable_i32 owners
+           | [sizeof=16, align=4,
+           |  nvsize=16, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CCharStringData
+         0 |   char * text
+         4 |   fable_u32 unknown04
+         8 |   fable_u32 unknown08
+        12 |   fable_u8 flags0C
+        13 |   fable_i32 owners
+           | [sizeof=17, align=1,
+           |  nvsize=17, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class CWideString
+         0 |   CWideStringData * storage_
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CCharString
+         0 |   CCharStringData * storage_
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:56:9)
+         0 |   unsigned char B
+         1 |   unsigned char G
+         2 |   unsigned char R
+         3 |   unsigned char A
+           | [sizeof=4, align=1,
+           |  nvsize=4, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | union CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:55:5)
+         0 |   struct CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:56:9) 
+         0 |     unsigned char B
+         1 |     unsigned char G
+         2 |     unsigned char R
+         3 |     unsigned char A
+         0 |   unsigned long IntValue
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CRGBColour
+         0 |   union CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:55:5) 
+         0 |     struct CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:56:9) 
+         0 |       unsigned char B
+         1 |       unsigned char G
+         2 |       unsigned char R
+         3 |       unsigned char A
+         0 |     unsigned long IntValue
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CCPPointerInfo
+         0 |   unsigned long RefCount
+         4 |   void (*)(void *) __attribute__((fastcall)) DeleteFunc
+         8 |   void * Data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CSubtitleRenderer
+         0 |   void * __vftable
+         4 |   float VWindow_TLX
+         8 |   float VWindow_TLY
+        12 |   float VWindow_BRX
+        16 |   float VWindow_BRY
+        20 |   float VTelevisionWindow_TLX
+        24 |   float VTelevisionWindow_TLY
+        28 |   float VTelevisionWindow_BRX
+        32 |   float VTelevisionWindow_BRY
+        36 |   long TextCharactersShowing
+        40 |   _Bool TextGroupHasEntriesRemaining
+        41 |   unsigned char[3] _pad_0x29
+        44 |   long TextGroupIndex
+        48 |   CWideStringData * TextGroupTag_PStringData
+        52 |   unsigned char[40] TextInfoQueue
+        92 |   CWideStringData * Text_PStringData
+        96 |   CWideStringData * NameText_PStringData
+       100 |   CWideStringData * Button1Text_PStringData
+       104 |   CWideStringData * Button2Text_PStringData
+       108 |   CWideStringData * Button3Text_PStringData
+       112 |   CWideStringData * Button1OverrideText_PStringData
+       116 |   CWideStringData * Button2OverrideText_PStringData
+       120 |   unsigned char Button1Alpha
+       121 |   unsigned char Button2Alpha
+       122 |   unsigned char[2] _pad_0x7a
+       124 |   unsigned long DisplayFlags
+       128 |   CFontBank * PFont
+       132 |   CGraphicDataBank * Graphics
+       136 |   float MaxDisplayTime
+       140 |   float TextTimer
+       144 |   unsigned char[4] PlayerModeAdded
+       148 |   unsigned char[12] PrimitiveHandles
+       160 |   unsigned char[12] ButtonPrimitiveHandles
+       172 |   unsigned char[12] EmbeddedPrimitiveHandles
+       184 |   unsigned char[12] EmbeddedGraphics
+       196 |   unsigned char[12] EmbeddedHighlights
+       208 |   unsigned char[12] EmbeddedHighlightActionNames
+       220 |   _Bool PausedGame
+       221 |   _Bool AllCharactersDisplayed
+       222 |   _Bool InCutscene
+       223 |   _Bool CutsceneSkipped
+       224 |   _Bool CutsceneSkippable
+       225 |   _Bool CutsceneSkippableWhilePaused
+       226 |   _Bool CutsceneActionMode
+       227 |   _Bool Button1TextOverridden
+       228 |   _Bool Button2TextOverridden
+       229 |   _Bool DisplayingText
+       230 |   _Bool UpdateWhilePaused
+       231 |   _Bool UpdateTimer
+       232 |   unsigned char[28] SkipCutsceneTimer
+       260 |   unsigned char[28] ButtonPulseTimer
+           | [sizeof=288, align=1,
+           |  nvsize=288, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class CTBaseSingletonNoDefaultAlloc<class CPlayerGui>
+         0 |   (CTBaseSingletonNoDefaultAlloc vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPlayerGui
+         0 |   class CTBaseSingletonNoDefaultAlloc<class CPlayerGui> (primary base)
+         0 |     (CTBaseSingletonNoDefaultAlloc vftable pointer)
+         4 |   unsigned char[20] _pad_0x04
+        24 |   class CSubtitleRenderer SubtitleRenderer
+        24 |     void * __vftable
+        28 |     float VWindow_TLX
+        32 |     float VWindow_TLY
+        36 |     float VWindow_BRX
+        40 |     float VWindow_BRY
+        44 |     float VTelevisionWindow_TLX
+        48 |     float VTelevisionWindow_TLY
+        52 |     float VTelevisionWindow_BRX
+        56 |     float VTelevisionWindow_BRY
+        60 |     long TextCharactersShowing
+        64 |     _Bool TextGroupHasEntriesRemaining
+        65 |     unsigned char[3] _pad_0x29
+        68 |     long TextGroupIndex
+        72 |     CWideStringData * TextGroupTag_PStringData
+        76 |     unsigned char[40] TextInfoQueue
+       116 |     CWideStringData * Text_PStringData
+       120 |     CWideStringData * NameText_PStringData
+       124 |     CWideStringData * Button1Text_PStringData
+       128 |     CWideStringData * Button2Text_PStringData
+       132 |     CWideStringData * Button3Text_PStringData
+       136 |     CWideStringData * Button1OverrideText_PStringData
+       140 |     CWideStringData * Button2OverrideText_PStringData
+       144 |     unsigned char Button1Alpha
+       145 |     unsigned char Button2Alpha
+       146 |     unsigned char[2] _pad_0x7a
+       148 |     unsigned long DisplayFlags
+       152 |     CFontBank * PFont
+       156 |     CGraphicDataBank * Graphics
+       160 |     float MaxDisplayTime
+       164 |     float TextTimer
+       168 |     unsigned char[4] PlayerModeAdded
+       172 |     unsigned char[12] PrimitiveHandles
+       184 |     unsigned char[12] ButtonPrimitiveHandles
+       196 |     unsigned char[12] EmbeddedPrimitiveHandles
+       208 |     unsigned char[12] EmbeddedGraphics
+       220 |     unsigned char[12] EmbeddedHighlights
+       232 |     unsigned char[12] EmbeddedHighlightActionNames
+       244 |     _Bool PausedGame
+       245 |     _Bool AllCharactersDisplayed
+       246 |     _Bool InCutscene
+       247 |     _Bool CutsceneSkipped
+       248 |     _Bool CutsceneSkippable
+       249 |     _Bool CutsceneSkippableWhilePaused
+       250 |     _Bool CutsceneActionMode
+       251 |     _Bool Button1TextOverridden
+       252 |     _Bool Button2TextOverridden
+       253 |     _Bool DisplayingText
+       254 |     _Bool UpdateWhilePaused
+       255 |     _Bool UpdateTimer
+       256 |     unsigned char[28] SkipCutsceneTimer
+       284 |     unsigned char[28] ButtonPulseTimer
+       312 |   unsigned char[512] _pad_0x138
+           | [sizeof=824, align=4,
+           |  nvsize=824, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CPlayerGuiDef
+         0 |   void * __vftable
+         4 |   unsigned char[4] _pad_0x04
+         8 |   unsigned char[4] _pad_0x08
+        12 |   unsigned char[4] _pad_0x0c
+        16 |   unsigned char[4] _pad_0x10
+        20 |   unsigned char[4] _pad_0x14
+        24 |   unsigned char[4] _pad_0x18
+        28 |   unsigned char[4] _pad_0x1c
+        32 |   unsigned char[4] _pad_0x20
+        36 |   unsigned char[4] _pad_0x24
+        40 |   unsigned char[1] _pad_0x28
+        41 |   unsigned char[19] _pad_0x29
+        60 |   long InventoryNoMovementSound
+        64 |   float SecondsToFadeWholeGui
+        68 |   float AlphaValueToFadeWholeGui
+        72 |   unsigned char[4] AmbientColour
+        76 |   unsigned char[4] DiffuseColour
+        80 |   unsigned char[4] BacklightColour
+        84 |   float DiffuseVector_X
+        88 |   float DiffuseVector_Y
+        92 |   float DiffuseVector_Z
+        96 |   float GuildSealPos_X
+       100 |   float GuildSealPos_Y
+       104 |   long GuildSealFlashCycles
+       108 |   float GuildSealFlashCycleSeconds
+       112 |   float GuildSealReminderTimeSeconds
+       116 |   float HealthBarPos_X
+       120 |   float HealthBarPos_Y
+       124 |   long HealthBarLeftGraphic
+       128 |   float HealthBarMiddleOffset_X
+       132 |   float HealthBarMiddleOffset_Y
+       136 |   float HealthBarMiddleLength
+       140 |   long HealthBarMiddleGraphic
+       144 |   long HealthBarRightGraphic
+       148 |   float HealthBarHealthOffset_X
+       152 |   float HealthBarHealthOffset_Y
+       156 |   long HealthBarHealthGraphic
+       160 |   long HealthBarHealthEvilGraphic
+       164 |   long HealthBarHealthGoodGraphic
+       168 |   float HealthBarHealthEffectOffset_X
+       172 |   float HealthBarHealthEffectOffset_Y
+       176 |   float HealthBarHealthIncreaseEffectOffset_X
+       180 |   float HealthBarHealthIncreaseEffectOffset_Y
+       184 |   long HealthBarHealthDefaultEffect
+       188 |   long HealthBarHealthIncreaseEffect
+       192 |   long HealthBarHealthLevelUpEffect
+       196 |   long HealthBarHealthAdrenalineEffect
+       200 |   long HealthBarHealthBerserkEffect
+       204 |   long HealthBarHealthLowHealthEffect
+       208 |   float HealthBarHealthLowPercentage
+       212 |   float HealthBarHealthInnerOffset_X
+       216 |   float HealthBarHealthInnerOffset_Y
+       220 |   long HealthBarHealthInnerGraphic
+       224 |   long HealthBarHealthEndGraphic
+       228 |   float HealthBarResurrectionOffset_X
+       232 |   float HealthBarResurrectionOffset_Y
+       236 |   unsigned char[4] HealthBarResurrectionColour
+       240 |   float HealthBarStaminaBackOffset_X
+       244 |   float HealthBarStaminaBackOffset_Y
+       248 |   float HealthBarStaminaOffset_X
+       252 |   float HealthBarStaminaOffset_Y
+       256 |   long HealthBarStaminaGraphic
+       260 |   float HealthBarStaminaInnerOffset_X
+       264 |   float HealthBarStaminaInnerOffset_Y
+       268 |   long HealthBarStaminaInnerGraphic
+       272 |   long HealthBarStaminaEndGraphic
+       276 |   float HealthBarStaminaEffectOffset_X
+       280 |   float HealthBarStaminaEffectOffset_Y
+       284 |   float HealthBarStaminaIncreaseEffectOffset_X
+       288 |   float HealthBarStaminaIncreaseEffectOffset_Y
+       292 |   float HealthBarStaminaIncreaseEffectWidth
+       296 |   float HealthBarStaminaIncreaseEffectSegmentWidth
+       300 |   long HealthBarStaminaDefaultEffect
+       304 |   long HealthBarStaminaIncreaseEffect
+       308 |   long HealthBarStaminaIncreaseSegmentEffect
+       312 |   float StealthEyePos_X
+       316 |   float StealthEyePos_Y
+       320 |   long StealthEyeFriendGraphic
+       324 |   long StealthEyeNeutralGraphic
+       328 |   long StealthEyeEnemyGraphic
+       332 |   long StealthEyeQuestionMarkGraphic
+       336 |   unsigned char[12] StealthEyeGraphicFrames
+       348 |   float StealthEyeTextOffset_X
+       352 |   float StealthEyeTextOffset_Y
+       356 |   float StealthEyeSecondsToOpen
+       360 |   float StealthEyeSecondsToThrob
+       364 |   float StealthEyeThrobScale
+       368 |   long DPadRingsGraphic
+       372 |   float DPadRingsPos_X
+       376 |   float DPadRingsPos_Y
+       380 |   long DPadRingsTopGraphic
+       384 |   float DPadRingsTopOffset_X
+       388 |   float DPadRingsTopOffset_Y
+       392 |   long DPadRingsExtendGraphic
+       396 |   unsigned char[12] DPadRingsChargeGraphics
+       408 |   unsigned char[12] DPadRingsChargeOffsets
+       420 |   unsigned char[12] DPadRingsChargeAngles
+       432 |   long DPadRingsFavouriteGraphic
+       436 |   long DPadRingsTopFavouriteGraphic
+       440 |   long DPadRingsTopAggressiveGraphic
+       444 |   long DPadGuildSealLevelUpGraphic
+       448 |   float DPadGuildSealTooltipOffset_X
+       452 |   float DPadGuildSealTooltipOffset_Y
+       456 |   float DPadMiddleOffset_X
+       460 |   float DPadMiddleOffset_Y
+       464 |   long DPadArrowUpGraphic
+       468 |   long DPadArrowUpDepGraphic
+       472 |   long DPadArrowRightGraphic
+       476 |   long DPadArrowRightDepGraphic
+       480 |   long DPadArrowDownGraphic
+       484 |   long DPadArrowDownDepGraphic
+       488 |   long DPadArrowLeftGraphic
+       492 |   long DPadArrowLeftDepGraphic
+       496 |   long DPadGuildSealRecallGraphic
+       500 |   long GuildSealLevelUpGraphic
+       504 |   long GuildSealQuestGraphic
+       508 |   long GuildSealRecallGraphic
+       512 |   float GuildSealLevelUpOffset_X
+       516 |   float GuildSealLevelUpOffset_Y
+       520 |   float GuildSealMainLevelUpOffset_X
+       524 |   float GuildSealMainLevelUpOffset_Y
+       528 |   long ABXYRingsGraphic
+       532 |   float ABXYRingsPos_X
+       536 |   float ABXYRingsPos_Y
+       540 |   long ABXYRingsAlpha
+       544 |   long ABXYRingsTopGraphic
+       548 |   float ABXYRingsTopOffset_X
+       552 |   float ABXYRingsTopOffset_Y
+       556 |   long ABXYMiddleGraphic
+       560 |   float ABXYMiddleOffset_X
+       564 |   float ABXYMiddleOffset_Y
+       568 |   long ABXYMiddleUpGraphic
+       572 |   long ABXYMiddleRightGraphic
+       576 |   long ABXYMiddleDownGraphic
+       580 |   long ABXYMiddleLeftGraphic
+       584 |   long ABXYRingsFavouriteGraphic
+       588 |   long ABXYRingsTopFavouriteGraphic
+       592 |   long WhiteButtonGraphic
+       596 |   float WhiteButtonPos_X
+       600 |   float WhiteButtonPos_Y
+       604 |   float WhiteButtonIconOffset_X
+       608 |   float WhiteButtonIconOffset_Y
+       612 |   float WhiteButtonTooltipOffset_X
+       616 |   float WhiteButtonTooltipOffset_Y
+       620 |   long BlackButtonGraphic
+       624 |   float BlackButtonPos_X
+       628 |   float BlackButtonPos_Y
+       632 |   float BlackButtonIconOffset_X
+       636 |   float BlackButtonIconOffset_Y
+       640 |   float BlackButtonTooltipOffset_X
+       644 |   float BlackButtonTooltipOffset_Y
+       648 |   long TextBoxTLGraphic
+       652 |   long TextBoxTMGraphic
+       656 |   long TextBoxTRGraphic
+       660 |   long TextBoxMLGraphic
+       664 |   long TextBoxMRGraphic
+       668 |   long TextBoxBLGraphic
+       672 |   long TextBoxBMGraphic
+       676 |   long TextBoxBRGraphic
+       680 |   long TextBoxBackGraphic
+       684 |   float TextBoxMaxWidth
+       688 |   float TextBoxMinWidth
+       692 |   float TextBoxMaxHeight
+       696 |   float TextBoxMinHeight
+       700 |   float TextBoxBorderWidth
+       704 |   float TextBoxBorderHeight
+       708 |   float TextBoxCutsceneSecondsBeforeSkip
+       712 |   float StatBoxMaxWidth
+       716 |   long StatBoxMiddleGraphic
+       720 |   float StatBoxLeftOffset_X
+       724 |   float StatBoxLeftOffset_Y
+       728 |   float StatBoxRightOffset_X
+       732 |   float StatBoxRightOffset_Y
+       736 |   long StatBoxStartGraphic
+       740 |   long StatBoxEndGraphic
+       744 |   long StatBoxGoldGraphic
+       748 |   long StatBoxGoldGainEffect
+       752 |   long StatBoxGoldLossEffect
+       756 |   float ClockPos_X
+       760 |   float ClockPos_Y
+       764 |   long ClockFaceGraphic
+       768 |   long ClockHandGraphic
+       772 |   float ClockRingPos_X
+       776 |   float ClockRingPos_Y
+       780 |   long ClockRingGraphic
+       784 |   float ModePos_X
+       788 |   float ModePos_Y
+       792 |   float ModeOffset_X
+       796 |   float ModeOffset_Y
+       800 |   float ModeInnerOffset_X
+       804 |   float ModeInnerOffset_Y
+       808 |   long ModeBorderGraphic
+       812 |   long ModeLockOffGraphic
+       816 |   long ModeLockOnGraphic
+       820 |   long ModeSneakOffGraphic
+       824 |   long ModeSneakOnGraphic
+       828 |   long ModeSafetyOffGraphic
+       832 |   long ModeSafetyOnGraphic
+       836 |   float ModeTextOffset_X
+       840 |   float ModeTextOffset_Y
+       844 |   float CombatPos_X
+       848 |   float CombatPos_Y
+       852 |   float CombatLockedOffset_X
+       856 |   float CombatLockedOffset_Y
+       860 |   unsigned char[12] CombatLockedGraphics
+       872 |   float CombatRingOffset_X
+       876 |   float CombatRingOffset_Y
+       880 |   long CombatRingGraphic
+       884 |   float CombatCurrentOffset_X
+       888 |   float CombatCurrentOffset_Y
+       892 |   float CombatCurrentTextOffset_X
+       896 |   float CombatCurrentTextOffset_Y
+       900 |   unsigned char[12] CombatCountOffsets
+       912 |   long CombatCountEmptyGraphic
+       916 |   unsigned char[12] CombatCountGraphics
+       928 |   unsigned char[12] CombatRingGraphics
+       940 |   long CombatRingBlackGraphic
+       944 |   long CombatRingWhiteGraphic
+       948 |   long CombatCrossGraphic
+       952 |   float CombatCrossOffset_X
+       956 |   float CombatCrossOffset_Y
+       960 |   float CombatMiddleOffset_X
+       964 |   float CombatMiddleOffset_Y
+       968 |   float CombatMiddleMinWidth
+       972 |   long CombatMiddleGraphic
+       976 |   long CombatEndGraphic
+       980 |   float ExperiencePos_X
+       984 |   float ExperiencePos_Y
+       988 |   long ExperienceGraphic
+       992 |   long ExperienceGeneralGraphic
+       996 |   long ExperienceSkillGraphic
+      1000 |   long ExperienceStrengthGraphic
+      1004 |   long ExperienceWillGraphic
+      1008 |   float ExperienceTextOffset_X
+      1012 |   float ExperienceTextOffset_Y
+      1016 |   unsigned char[4] ExperienceTextColour
+      1020 |   float ExperienceMiddleOffset_X
+      1024 |   float ExperienceMiddleOffset_Y
+      1028 |   float ExperienceMiddleMinWidth
+      1032 |   long ExperienceMiddleGraphic
+      1036 |   long ExperienceEndGraphic
+      1040 |   float CrimePos_X
+      1044 |   float CrimePos_Y
+      1048 |   float CrimeTextOffset_X
+      1052 |   float CrimeTextOffset_Y
+      1056 |   unsigned char[4] CrimeTextColour
+      1060 |   unsigned char[4] CrimeTextAlertColour
+      1064 |   long CrimeWarningGraphic
+      1068 |   long CrimeCriminalGraphic
+      1072 |   long CrimeBarGraphic
+      1076 |   float CrimeBarIconOffset_X
+      1080 |   float CrimeBarIconOffset_Y
+      1084 |   float CrimeBarBorderOffset_X
+      1088 |   float CrimeBarBorderOffset_Y
+      1092 |   unsigned char[12] CrosshairOffsets
+      1104 |   unsigned char[12] CrosshairGraphics
+      1116 |   unsigned char[12] CrosshairGreenGraphics
+      1128 |   long MiniGameFishingLeftGraphic
+      1132 |   long MiniGameFishingRightGraphic
+      1136 |   long MiniGameBettingGraphic
+      1140 |   long MiniGameDiggingGraphic
+      1144 |   long MiniGamePickpocketGraphic
+      1148 |   long MiniGamePicklockGraphic
+      1152 |   long MiniGameStealGraphic
+      1156 |   long MiniGameTrophyGotGraphic
+      1160 |   long MiniGameTrophyLeftGraphic
+      1164 |   long SmackEffect
+      1168 |   long SmackAlphaFadePerFrame
+      1172 |   long SmackAlphaStartValue
+      1176 |   long SmackAlphaEndValue
+      1180 |   float SmackScaleFactorPerFrame
+      1184 |   float SmackTimeToRotateSeconds
+      1188 |   float MoneyPos_X
+      1192 |   float MoneyPos_Y
+      1196 |   float MoneyTextOffset_X
+      1200 |   float MoneyTextOffset_Y
+      1204 |   float MoneyTextRightOffset_X
+      1208 |   float MoneyTextRightOffset_Y
+      1212 |   float MoneyWidth
+      1216 |   unsigned char[4] MoneyTextColour
+      1220 |   unsigned char[4] MoneyIncreaseTextColour
+      1224 |   unsigned char[4] MoneyDecreaseTextColour
+      1228 |   float MoneyChangeStartOffset_X
+      1232 |   float MoneyChangeStartOffset_Y
+      1236 |   float MoneyChangeEndOffset_X
+      1240 |   float MoneyChangeEndOffset_Y
+      1244 |   float MoneyChangeTextSpeed
+      1248 |   CCharStringData * StatBarsFontName_PStringData
+      1252 |   float SecondsForStatsBarsToAppear
+      1256 |   float SecondsBeforeStatsBackBarMoves
+      1260 |   float SecondsToShowStatsBars
+      1264 |   float SecondsForStatsBarsToDisappear
+      1268 |   float StatUpdatePos_X
+      1272 |   float StatUpdatePos_Y
+      1276 |   float StatUpdateMoralityGoodPos_X
+      1280 |   float StatUpdateMoralityGoodPos_Y
+      1284 |   float StatUpdateMoralityEvilPos_X
+      1288 |   float StatUpdateMoralityEvilPos_Y
+      1292 |   float StatUpdateRenownPos_X
+      1296 |   float StatUpdateRenownPos_Y
+      1300 |   float StatUpdateTextOffset_X
+      1304 |   float StatUpdateTextOffset_Y
+      1308 |   unsigned char[4] StatUpdateTextColour
+      1312 |   float StatUpdateDisplayDuration
+      1316 |   float StatUpdateWaitingDuration
+      1320 |   float StatUpdateEffectOffset_X
+      1324 |   float StatUpdateEffectOffset_Y
+      1328 |   long StatUpdateMoralityGoodGraphic
+      1332 |   long StatUpdateMoralityEvilGraphic
+      1336 |   long StatUpdateMoralityGoodEffect
+      1340 |   long StatUpdateMoralityEvilEffect
+      1344 |   unsigned char[12] StatUpdateColours
+      1356 |   unsigned char[12] StatUpdateGraphics
+      1368 |   unsigned char[12] StatUpdateEffects
+      1380 |   float AutoPickupPos_X
+      1384 |   float AutoPickupPos_Y
+      1388 |   float QuestInfoPos_X
+      1392 |   float QuestInfoPos_Y
+      1396 |   float QuestInfoBarOffsetX
+      1400 |   long QuestInfoGraphicWidth
+      1404 |   long QuestInfoGraphicHeight
+      1408 |   float QuestInfoGraphicMinHeight
+      1412 |   float QuestInfoSecondsToScroll
+      1416 |   float QuestInfoSecondsToAppear
+      1420 |   unsigned char[4] QuestInfoTurncoatColour
+      1424 |   long QuestInfoTickGraphic
+      1428 |   float OracleSymbolPos_X
+      1432 |   float OracleSymbolPos_Y
+      1436 |   float OracleSymbolOffset_X
+      1440 |   float OracleSymbolOffset_Y
+      1444 |   float TextBoxTextAreaTLPos_X
+      1448 |   float TextBoxTextAreaTLPos_Y
+      1452 |   float TextBoxTextAreaBRPos_X
+      1456 |   float TextBoxTextAreaBRPos_Y
+      1460 |   unsigned char[4] TextBoxTextColour
+      1464 |   unsigned char[4] TextBoxTextGameInfoColour
+      1468 |   unsigned char[4] TextBoxTextGameActionColour
+      1472 |   float TextBoxButtonGraphicOffset_X
+      1476 |   float TextBoxButtonGraphicOffset_Y
+      1480 |   float TextBoxButtonOffsetY
+      1484 |   float TextBoxButtonInBoxOffsetY
+      1488 |   float TextBoxButtonGapWidth
+      1492 |   CCharStringData * TextBoxButtonTextFontName_PStringData
+      1496 |   long TextBoxConfirmGraphic
+      1500 |   long TextBoxCancelGraphic
+      1504 |   long TextBoxThirdGraphic
+      1508 |   long TextBoxSkipCutsceneGraphic
+      1512 |   CCharStringData * TextBoxButtonASoundCriteria_PStringData
+      1516 |   CCharStringData * TextBoxButtonBSoundCriteria_PStringData
+      1520 |   long TextBoxHugeButtonGraphic
+      1524 |   long TextBoxHugeMouseButtonGraphic
+      1528 |   long TextBoxHugeMouseButtonLeftGraphic
+      1532 |   float TextBoxHugeButtonOffset_X
+      1536 |   float TextBoxHugeButtonOffset_Y
+      1540 |   float TextBoxHugeButtonLeftOffset_X
+      1544 |   float TextBoxHugeButtonLeftOffset_Y
+      1548 |   float TextBoxFishingReelTextPos_X
+      1552 |   float TextBoxFishingReelTextPos_Y
+      1556 |   float TextBoxFishingReelGraphicOffset_X
+      1560 |   float TextBoxFishingReelGraphicOffset_Y
+      1564 |   float TextBoxBettingGraphicPos_X
+      1568 |   float TextBoxBettingGraphicPos_Y
+      1572 |   float TextBoxBettingUpOffset_X
+      1576 |   float TextBoxBettingUpOffset_Y
+      1580 |   float TextBoxBettingDownOffset_X
+      1584 |   float TextBoxBettingDownOffset_Y
+      1588 |   float TextBoxBettingLeftOffset_X
+      1592 |   float TextBoxBettingLeftOffset_Y
+      1596 |   float TextBoxBettingRightOffset_X
+      1600 |   float TextBoxBettingRightOffset_Y
+      1604 |   CCharStringData * ReceiveItemsSoundCriteria_PStringData
+      1608 |   long ControllerAGraphic
+      1612 |   long ControllerBGraphic
+      1616 |   long ControllerXGraphic
+      1620 |   long ControllerYGraphic
+      1624 |   long ControllerDPadGraphic
+      1628 |   long ControllerDPadDownGraphic
+      1632 |   long ControllerDPadLeftGraphic
+      1636 |   long ControllerDPadRightGraphic
+      1640 |   long ControllerDPadUpGraphic
+      1644 |   long ControllerThumbLeftGraphic
+      1648 |   long ControllerThumbRightGraphic
+      1652 |   long ControllerThumbClickLeftGraphic
+      1656 |   long ControllerThumbClickRightGraphic
+      1660 |   long ControllerBackGraphic
+      1664 |   long ControllerStartGraphic
+      1668 |   long ControllerTriggerLeftGraphic
+      1672 |   long ControllerTriggerRightGraphic
+      1676 |   long ControllerTriggerBlackGraphic
+      1680 |   long ControllerTriggerWhiteGraphic
+      1684 |   float ControllerGraphicOffset_X
+      1688 |   float ControllerGraphicOffset_Y
+      1692 |   float ControllerGraphicTextOffset_X
+      1696 |   float ControllerGraphicTextOffset_Y
+      1700 |   float ControllerClickGraphicTextOffset_X
+      1704 |   float ControllerClickGraphicTextOffset_Y
+      1708 |   float ControllerTriggerGraphicTextOffset_X
+      1712 |   float ControllerTriggerGraphicTextOffset_Y
+      1716 |   float MenuConfirmPos_X
+      1720 |   float MenuConfirmPos_Y
+      1724 |   float MenuConfirmTextPos_X
+      1728 |   float MenuConfirmTextPos_Y
+      1732 |   long MenuConfirmGraphic
+      1736 |   float MenuCancelPos_X
+      1740 |   float MenuCancelPos_Y
+      1744 |   float MenuCancelTextPos_X
+      1748 |   float MenuCancelTextPos_Y
+      1752 |   long MenuCancelGraphic
+      1756 |   long QuickAccessDPadGraphic
+      1760 |   long QuickAccessMenuGraphic
+      1764 |   long QuickAccessLampEffect
+      1768 |   long QuickAccessGuildSealEffect
+      1772 |   long QuickAccessMainGuildSealEffect
+      1776 |   float QuickAccessEffectOffset_X
+      1780 |   float QuickAccessEffectOffset_Y
+      1784 |   float QuickAccessAbilityCrossOffset_X
+      1788 |   float QuickAccessAbilityCrossOffset_Y
+      1792 |   long HotBarSingleGraphic
+      1796 |   long HotBarMainGraphic
+      1800 |   unsigned char[12] HotBarEndGraphics
+      1812 |   float HotBarOffset_X
+      1816 |   float HotBarOffset_Y
+      1820 |   float HotBarEndOffset_X
+      1824 |   float HotBarEndOffset_Y
+      1828 |   long HotBarItemWidth
+      1832 |   unsigned char[12] QuickAccessItemButtons
+      1844 |   unsigned char[12] ContextSensitiveItemButtons
+      1856 |   long TargetingCursorSectionEnemyEmptyGraphic
+      1860 |   long CompassGraphic
+      1864 |   float CompassPos_X
+      1868 |   float CompassPos_Y
+      1872 |   long CompassShadowGraphic
+      1876 |   float CompassShadowOffset_X
+      1880 |   float CompassShadowOffset_Y
+      1884 |   long AbilityButtonTalkGraphic
+      1888 |   long AbilityButtonActivateGraphic
+      1892 |   long AbilityButtonBlockGraphic
+      1896 |   long AbilityButtonUnarmedGraphic
+      1900 |   long AbilityButtonMeleeGraphic
+      1904 |   long AbilityButtonRangedGraphic
+      1908 |   long AbilityButtonSheatheAxeGraphic
+      1912 |   long AbilityButtonSheatheBowGraphic
+      1916 |   long AbilityButtonSheatheMaceGraphic
+      1920 |   long AbilityButtonSheatheStickGraphic
+      1924 |   long AbilityButtonSheatheSwordGraphic
+      1928 |   float AbilityButtonFlourishEffectPos_X
+      1932 |   float AbilityButtonFlourishEffectPos_Y
+      1936 |   long AbilityButtonFlourishGraphic
+      1940 |   float AbilityButtonFlourishGraphicOffset_X
+      1944 |   float AbilityButtonFlourishGraphicOffset_Y
+      1948 |   long ABXYButtonMiddleGraphic
+      1952 |   float ABXYAbilityLevelInitialOffset_X
+      1956 |   float ABXYAbilityLevelInitialOffset_Y
+      1960 |   float ABXYAbilityLevelOffset_X
+      1964 |   float ABXYAbilityLevelOffset_Y
+      1968 |   long ABXYAbilityUnavailableGraphic
+      1972 |   long ABXYAbilityUncastableGraphic
+      1976 |   long ABXYAbilitySwitchGraphic
+      1980 |   long ABXYAbilityShieldOffGraphic
+      1984 |   long ABXYRunGraphic
+      1988 |   long ABXYTargetingEnterGraphic
+      1992 |   long ABXYTargetingCancelGraphic
+      1996 |   float ABXYButtonFadeDurationSeconds
+      2000 |   long TargetingBorderLeftGraphic
+      2004 |   float TargetingBorderLeftPos_X
+      2008 |   float TargetingBorderLeftPos_Y
+      2012 |   long TargetingBorderRightGraphic
+      2016 |   float TargetingBorderRightPos_X
+      2020 |   float TargetingBorderRightPos_Y
+      2024 |   long InteractButtonBorderGraphic
+      2028 |   float InteractButtonBorderOffset_X
+      2032 |   float InteractButtonBorderOffset_Y
+      2036 |   float InteractButtonTooltipOffset_X
+      2040 |   float InteractButtonTooltipOffset_Y
+      2044 |   unsigned char[12] AbilityButtons
+      2056 |   unsigned char[12] SpecialAbilityButtons
+      2068 |   float DigitPos_X
+      2072 |   float DigitPos_Y
+      2076 |   float DigitHeroPos_X
+      2080 |   float DigitHeroPos_Y
+      2084 |   float DigitHeroOffset_X
+      2088 |   float DigitHeroOffset_Y
+      2092 |   unsigned char[12] DigitGraphics
+      2104 |   float RegionDisplayPos_X
+      2108 |   float RegionDisplayPos_Y
+      2112 |   float InfoDisplayPos_X
+      2116 |   float InfoDisplayPos_Y
+      2120 |   long HeroSprintBarLeftGraphic
+      2124 |   long HeroSprintBarLeftGlowGraphic
+      2128 |   long HeroSprintBarMiddleGraphic
+      2132 |   long HeroSprintBarMiddleGlowGraphic
+      2136 |   long HeroSprintBarRightGraphic
+      2140 |   long HeroSprintBarRightGlowGraphic
+      2144 |   long HeroSprintBarInnerGraphic
+      2148 |   float HeroSprintBarInnerGraphicOffset_X
+      2152 |   float HeroSprintBarInnerGraphicOffset_Y
+      2156 |   unsigned char[12] HighlightStartColour
+      2168 |   unsigned char[12] HighlightEndColour
+      2180 |   unsigned char[12] HighlightStartWidthWorldSpace
+      2192 |   unsigned char[12] HighlightEndWidthWorldSpace
+      2204 |   unsigned char[12] HighlightStartWidthScreenSpace
+      2216 |   unsigned char[12] HighlightEndWidthScreenSpace
+      2228 |   unsigned char[12] HighlightFadeSteps
+      2240 |   float NumberOfSecondsForContainerItemToReachFullSize
+      2244 |   float ContainerItemDisplayAreaTLPos_X
+      2248 |   float ContainerItemDisplayAreaTLPos_Y
+      2252 |   float ContainerItemDisplayAreaBRPos_X
+      2256 |   float ContainerItemDisplayAreaBRPos_Y
+      2260 |   float NumberOfSecondsForContainerItemToRotate
+      2264 |   float NumberOfSecondsForContainerItemToStayAtFullSize
+      2268 |   unsigned char[4] ContainerItemDisplayBackgroundColour
+      2272 |   float ScreenMessageTextPos_X
+      2276 |   float ScreenMessageTextPos_Y
+      2280 |   unsigned char[4] ScreenMessageTextColour
+      2284 |   float ScreenMessageTextDropShadowOffset_X
+      2288 |   float ScreenMessageTextDropShadowOffset_Y
+      2292 |   unsigned char[4] ScreenMessageTextDropShadowColour
+      2296 |   CCharStringData * ScreenMessageFont_PStringData
+      2300 |   float ScreenMessageNextMessageTextOffset_X
+      2304 |   float ScreenMessageNextMessageTextOffset_Y
+      2308 |   long MaximumNumberOfScreenMessages
+      2312 |   float NumberOfSecondsScreenMessageStaysOnScreen
+      2316 |   long NumberOfCharactersScreenMessageAddsPerFrame
+      2320 |   unsigned char[12] TutorialText
+      2332 |   unsigned char[12] TutorialLogBookText
+      2344 |   unsigned char[12] TutorialGuildSealGraphics
+      2356 |   unsigned char[12] ScriptSprites
+      2368 |   unsigned char[12] GameActionValues
+      2380 |   unsigned char[12] MiniMapGraphics
+      2392 |   unsigned char[12] MiniMapMarkerGraphics
+      2404 |   float MiniMapScreenOrigin_X
+      2408 |   float MiniMapScreenOrigin_Y
+      2412 |   float MiniMapScreenSize_X
+      2416 |   float MiniMapScreenSize_Y
+      2420 |   long MiniMapScreenRadius
+      2424 |   long MiniMapTextureWidth
+      2428 |   long MiniMapMarkerTextureWidth
+      2432 |   float MiniMapWorldResolution
+      2436 |   unsigned char[4] MiniMapPassableColour
+      2440 |   unsigned char[4] MiniMapImpassableColour
+      2444 |   unsigned char[4] MiniMapWaterColour
+      2448 |   unsigned char[4] MiniMapMaplessColour
+      2452 |   unsigned char[4] MiniMapImpassableWaterColour
+      2456 |   unsigned long MaxMinimapZoneColours
+      2460 |   unsigned long MaxMinimapThemeColours
+      2464 |   unsigned char[12] MinimapZoneColours
+      2476 |   unsigned char[12] MinimapThemeColours
+      2488 |   float RegionChangeTLOffset_X
+      2492 |   float RegionChangeTLOffset_Y
+      2496 |   float RegionChangeTMOffset_X
+      2500 |   float RegionChangeTMOffset_Y
+      2504 |   float RegionChangeTROffset_X
+      2508 |   float RegionChangeTROffset_Y
+      2512 |   float RegionChangeBLOffset_X
+      2516 |   float RegionChangeBLOffset_Y
+      2520 |   float RegionChangeBMOffset_X
+      2524 |   float RegionChangeBMOffset_Y
+      2528 |   float RegionChangeBROffset_X
+      2532 |   float RegionChangeBROffset_Y
+      2536 |   long RegionChangeTLGraphic
+      2540 |   long RegionChangeTMGraphic
+      2544 |   long RegionChangeTRGraphic
+      2548 |   long RegionChangeBLGraphic
+      2552 |   long RegionChangeBMGraphic
+      2556 |   long RegionChangeBRGraphic
+      2560 |   float RegionChangeBorderLeftOffset_X
+      2564 |   float RegionChangeBorderLeftOffset_Y
+      2568 |   float RegionChangeBorderRightOffset_X
+      2572 |   float RegionChangeBorderRightOffset_Y
+      2576 |   long RegionChangeBorderLeftGraphic
+      2580 |   long RegionChangeBorderRightGraphic
+      2584 |   long RegionChangeGuildSealBorderGraphic
+      2588 |   float RegionChangeGuildSealBorderOffset_X
+      2592 |   float RegionChangeGuildSealBorderOffset_Y
+      2596 |   unsigned char[12] RegionChangeGuildSealGraphics
+      2608 |   long LoadProgressBarLeftGraphic
+      2612 |   long LoadProgressBarMidGraphic
+      2616 |   long LoadProgressBarRightGraphic
+      2620 |   long LoadProgressBarInnerGraphic
+      2624 |   unsigned char[12] LoadProgressBackdropGraphics
+      2636 |   float TavernGameBlockTLOffset_X
+      2640 |   float TavernGameBlockTLOffset_Y
+      2644 |   float TavernGameBlockTMOffset_X
+      2648 |   float TavernGameBlockTMOffset_Y
+      2652 |   float TavernGameBlockTROffset_X
+      2656 |   float TavernGameBlockTROffset_Y
+      2660 |   float TavernGameBlockBLOffset_X
+      2664 |   float TavernGameBlockBLOffset_Y
+      2668 |   float TavernGameBlockBMOffset_X
+      2672 |   float TavernGameBlockBMOffset_Y
+      2676 |   float TavernGameBlockBROffset_X
+      2680 |   float TavernGameBlockBROffset_Y
+      2684 |   long TavernGameBlockTLGraphic
+      2688 |   long TavernGameBlockTMGraphic
+      2692 |   long TavernGameBlockTRGraphic
+      2696 |   long TavernGameBlockBLGraphic
+      2700 |   long TavernGameBlockBMGraphic
+      2704 |   long TavernGameBlockBRGraphic
+      2708 |   CCharStringData * RegionGraphFileName_PStringData
+      2712 |   float MouseCursorScaleX
+      2716 |   float MouseCursorScaleY
+      2720 |   long MouseCursorGraphic
+      2724 |   long MouseLMBGraphic
+      2728 |   long MouseMMBGraphic
+      2732 |   long MouseRMBGraphic
+      2736 |   long MouseOverlayGraphic
+           | [sizeof=2740, align=1,
+           |  nvsize=2740, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class CBaseClass
+         0 |   (CBaseClass vftable pointer)
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CIVCountedPointeeBase
+         0 |   (CIVCountedPointeeBase vftable pointer)
+         4 |   unsigned long IVRefCount
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CEnginePersistentPrimitiveBase
+         0 |   class CIVCountedPointeeBase (primary base)
+         0 |     (CIVCountedPointeeBase vftable pointer)
+         4 |     unsigned long IVRefCount
+         8 |   long Type
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CIVCountedPointer<class CEnginePersistentPrimitiveBase>
+         0 |   CIVCountedPointeeBase * Object
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CEnginePrimitiveHandle
+         0 |   class CBaseClass (primary base)
+         0 |     (CBaseClass vftable pointer)
+         4 |   class CIVCountedPointer<class CEnginePersistentPrimitiveBase> Data
+         4 |     CIVCountedPointeeBase * Object
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class CBaseIntelligentPointer
+         0 |   (CBaseIntelligentPointer vftable pointer)
+         4 |   CBaseObjectPointer * PData
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class exception
+         0 |   (exception vftable pointer)
+         4 |   __exString _m_what
+         8 |   int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_exception
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::bad_alloc
+         0 |   class exception (primary base)
+         0 |     (exception vftable pointer)
+         4 |     __exString _m_what
+         8 |     int _m_doFree
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct _iobuf
+         0 |   char * _ptr
+         4 |   int _cnt
+         8 |   char * _base
+        12 |   int _flag
+        16 |   int _file
+        20 |   int _charbuf
+        24 |   int _bufsiz
+        28 |   char * _tmpfname
+           | [sizeof=32, align=4,
+           |  nvsize=32, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct std::input_iterator_tag (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::forward_iterator_tag (empty)
+         0 |   struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | struct std::bidirectional_iterator_tag (empty)
+         0 |   struct std::forward_iterator_tag (base) (empty)
+         0 |     struct std::input_iterator_tag (base) (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<class CEnginePrimitiveHandle> (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> >
+         0 |   class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+         0 |   class CEnginePrimitiveHandle * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> >
+         0 |   class CEnginePrimitiveHandle * _M_start
+         4 |   class CEnginePrimitiveHandle * _M_finish
+         8 |   class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+         8 |     class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+         8 |     class CEnginePrimitiveHandle * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::vector<class CEnginePrimitiveHandle>
+         0 |   class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+         0 |     class CEnginePrimitiveHandle * _M_start
+         4 |     class CEnginePrimitiveHandle * _M_finish
+         8 |     class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+         8 |       class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+         8 |       class CEnginePrimitiveHandle * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> *, class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > >
+         0 |   class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (base) (empty)
+         0 |   class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_Vector_base<class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > >
+         0 |   class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_start
+         4 |   class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_finish
+         8 |   class std::_STLP_alloc_proxy<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> *, class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > _M_end_of_storage
+         8 |     class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (base) (empty)
+         8 |     class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::vector<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> >
+         0 |   class std::_Vector_base<class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > (base)
+         0 |     class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_start
+         4 |     class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_finish
+         8 |     class std::_STLP_alloc_proxy<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> *, class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > _M_end_of_storage
+         8 |       class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (base) (empty)
+         8 |       class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class NPlayerGui::CStatBase
+         0 |   (CStatBase vftable pointer)
+         4 |   const CPlayerGuiDef & GuiDef
+         8 |   _Bool ValueInitialised
+        12 |   float CurrentValue
+        16 |   float OldValue
+        20 |   float LastOldValue
+        24 |   float RecentMaxValue
+        28 |   float OldRecentMaxValue
+        32 |   unsigned long FrameCurrentValueLastMoved
+        36 |   unsigned long FrameFullyOpenedOn
+        40 |   EPlayerGuiMode GuiMode
+        44 |   float FadeInTimer
+        48 |   class std::vector<class CEnginePrimitiveHandle> PrimitiveHandles
+        48 |     class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+        48 |       class CEnginePrimitiveHandle * _M_start
+        52 |       class CEnginePrimitiveHandle * _M_finish
+        56 |       class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+        56 |         class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+        56 |         class CEnginePrimitiveHandle * _M_data
+        60 |   class std::vector<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > Effects
+        60 |     class std::_Vector_base<class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > (base)
+        60 |       class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_start
+        64 |       class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_finish
+        68 |       class std::_STLP_alloc_proxy<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> *, class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > _M_end_of_storage
+        68 |         class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (base) (empty)
+        68 |         class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_data
+           | [sizeof=72, align=4,
+           |  nvsize=72, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> *, struct std::_List_node<class NPlayerGui::CStatBar::CChangeText>, class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > >
+         0 |   class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > (base) (empty)
+         0 |   struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_List_base<class NPlayerGui::CStatBar::CChangeText, class std::allocator<class NPlayerGui::CStatBar::CChangeText> >
+         0 |   class std::_STLP_alloc_proxy<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> *, struct std::_List_node<class NPlayerGui::CStatBar::CChangeText>, class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > > _M_node
+         0 |     class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > (base) (empty)
+         0 |     struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::list<class NPlayerGui::CStatBar::CChangeText>
+         0 |   class std::_List_base<class NPlayerGui::CStatBar::CChangeText, class std::allocator<class NPlayerGui::CStatBar::CChangeText> > (base)
+         0 |     class std::_STLP_alloc_proxy<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> *, struct std::_List_node<class NPlayerGui::CStatBar::CChangeText>, class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > > _M_node
+         0 |       class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > (base) (empty)
+         0 |       struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class NPlayerGui::CStatBar
+         0 |   class NPlayerGui::CStatBase (primary base)
+         0 |     (CStatBase vftable pointer)
+         4 |     const CPlayerGuiDef & GuiDef
+         8 |     _Bool ValueInitialised
+        12 |     float CurrentValue
+        16 |     float OldValue
+        20 |     float LastOldValue
+        24 |     float RecentMaxValue
+        28 |     float OldRecentMaxValue
+        32 |     unsigned long FrameCurrentValueLastMoved
+        36 |     unsigned long FrameFullyOpenedOn
+        40 |     EPlayerGuiMode GuiMode
+        44 |     float FadeInTimer
+        48 |     class std::vector<class CEnginePrimitiveHandle> PrimitiveHandles
+        48 |       class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+        48 |         class CEnginePrimitiveHandle * _M_start
+        52 |         class CEnginePrimitiveHandle * _M_finish
+        56 |         class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+        56 |           class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+        56 |           class CEnginePrimitiveHandle * _M_data
+        60 |     class std::vector<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > Effects
+        60 |       class std::_Vector_base<class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > (base)
+        60 |         class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_start
+        64 |         class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_finish
+        68 |         class std::_STLP_alloc_proxy<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> *, class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > _M_end_of_storage
+        68 |           class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (base) (empty)
+        68 |           class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_data
+        72 |   unsigned long GraphicFrame
+        76 |   unsigned long OldGraphicFrame
+        80 |   long GraphicIndex
+        84 |   long BorderGraphicIndex
+        88 |   long EffectIndex
+        92 |   long OldEffectIndex
+        96 |   const CFontBank & FontBank
+       100 |   class std::list<class NPlayerGui::CStatBar::CChangeText> ChangeTexts
+       100 |     class std::_List_base<class NPlayerGui::CStatBar::CChangeText, class std::allocator<class NPlayerGui::CStatBar::CChangeText> > (base)
+       100 |       class std::_STLP_alloc_proxy<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> *, struct std::_List_node<class NPlayerGui::CStatBar::CChangeText>, class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > > _M_node
+       100 |         class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > (base) (empty)
+       100 |         struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> * _M_data
+           | [sizeof=104, align=4,
+           |  nvsize=104, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::allocator<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> > (empty)
+           | [sizeof=1, align=1,
+           |  nvsize=0, nvalign=1]
+
+*** Dumping AST Record Layout
+         0 | class std::_STLP_alloc_proxy<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> *, struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate>, class std::allocator<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> > >
+         0 |   class std::allocator<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> > (base) (empty)
+         0 |   struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::_List_base<class NPlayerGui::CMultiStatBar::CStatUpdate, class std::allocator<class NPlayerGui::CMultiStatBar::CStatUpdate> >
+         0 |   class std::_STLP_alloc_proxy<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> *, struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate>, class std::allocator<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> > > _M_node
+         0 |     class std::allocator<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> > (base) (empty)
+         0 |     struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class std::list<class NPlayerGui::CMultiStatBar::CStatUpdate>
+         0 |   class std::_List_base<class NPlayerGui::CMultiStatBar::CStatUpdate, class std::allocator<class NPlayerGui::CMultiStatBar::CStatUpdate> > (base)
+         0 |     class std::_STLP_alloc_proxy<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> *, struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate>, class std::allocator<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> > > _M_node
+         0 |       class std::allocator<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> > (base) (empty)
+         0 |       struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> * _M_data
+           | [sizeof=4, align=4,
+           |  nvsize=4, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class NPlayerGui::CMultiStatBar
+         0 |   class NPlayerGui::CStatBar (primary base)
+         0 |     class NPlayerGui::CStatBase (primary base)
+         0 |       (CStatBase vftable pointer)
+         4 |       const CPlayerGuiDef & GuiDef
+         8 |       _Bool ValueInitialised
+        12 |       float CurrentValue
+        16 |       float OldValue
+        20 |       float LastOldValue
+        24 |       float RecentMaxValue
+        28 |       float OldRecentMaxValue
+        32 |       unsigned long FrameCurrentValueLastMoved
+        36 |       unsigned long FrameFullyOpenedOn
+        40 |       EPlayerGuiMode GuiMode
+        44 |       float FadeInTimer
+        48 |       class std::vector<class CEnginePrimitiveHandle> PrimitiveHandles
+        48 |         class std::_Vector_base<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > (base)
+        48 |           class CEnginePrimitiveHandle * _M_start
+        52 |           class CEnginePrimitiveHandle * _M_finish
+        56 |           class std::_STLP_alloc_proxy<class CEnginePrimitiveHandle *, class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > _M_end_of_storage
+        56 |             class std::allocator<class CEnginePrimitiveHandle> (base) (empty)
+        56 |             class CEnginePrimitiveHandle * _M_data
+        60 |       class std::vector<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > Effects
+        60 |         class std::_Vector_base<class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > (base)
+        60 |           class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_start
+        64 |           class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_finish
+        68 |           class std::_STLP_alloc_proxy<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> *, class CIntelligentPointer<class NParticleEngine::CParticleEmitter>, class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > > _M_end_of_storage
+        68 |             class std::allocator<class CIntelligentPointer<class NParticleEngine::CParticleEmitter> > (base) (empty)
+        68 |             class CIntelligentPointer<class NParticleEngine::CParticleEmitter> * _M_data
+        72 |     unsigned long GraphicFrame
+        76 |     unsigned long OldGraphicFrame
+        80 |     long GraphicIndex
+        84 |     long BorderGraphicIndex
+        88 |     long EffectIndex
+        92 |     long OldEffectIndex
+        96 |     const CFontBank & FontBank
+       100 |     class std::list<class NPlayerGui::CStatBar::CChangeText> ChangeTexts
+       100 |       class std::_List_base<class NPlayerGui::CStatBar::CChangeText, class std::allocator<class NPlayerGui::CStatBar::CChangeText> > (base)
+       100 |         class std::_STLP_alloc_proxy<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> *, struct std::_List_node<class NPlayerGui::CStatBar::CChangeText>, class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > > _M_node
+       100 |           class std::allocator<struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> > (base) (empty)
+       100 |           struct std::_List_node<class NPlayerGui::CStatBar::CChangeText> * _M_data
+       104 |   class std::list<class NPlayerGui::CMultiStatBar::CStatUpdate> Updates
+       104 |     class std::_List_base<class NPlayerGui::CMultiStatBar::CStatUpdate, class std::allocator<class NPlayerGui::CMultiStatBar::CStatUpdate> > (base)
+       104 |       class std::_STLP_alloc_proxy<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> *, struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate>, class std::allocator<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> > > _M_node
+       104 |         class std::allocator<struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> > (base) (empty)
+       104 |         struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate> * _M_data
+       108 |   EStatUpdateType CurrentType
+       112 |   class CRGBColour CurrentColour
+       112 |     union CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:55:5) 
+       112 |       struct CRGBColour::(anonymous at /home/user/FableDecomp/rebuild/include/engine/CRGBColour.h:56:9) 
+       112 |         unsigned char B
+       113 |         unsigned char G
+       114 |         unsigned char R
+       115 |         unsigned char A
+       112 |       unsigned long IntValue
+       116 |   long CurrentGraphic
+       120 |   long CurrentEffect
+       124 |   float CurrentTimeLeft
+       128 |   float WaitingTimeLeft
+           | [sizeof=132, align=4,
+           |  nvsize=132, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | class NPlayerGui::CMultiStatBar::CStatUpdate
+         0 |   EStatUpdateType Type
+         4 |   long Change
+         8 |   float TimeRemaining
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct std::_List_node_base
+         0 |   _List_node_base * _M_next
+         4 |   _List_node_base * _M_prev
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct std::_List_node<class NPlayerGui::CMultiStatBar::CStatUpdate>
+         0 |   struct std::_List_node_base (base)
+         0 |     _List_node_base * _M_next
+         4 |     _List_node_base * _M_prev
+         8 |   class NPlayerGui::CMultiStatBar::CStatUpdate _M_data
+         8 |     EStatUpdateType Type
+        12 |     long Change
+        16 |     float TimeRemaining
+           | [sizeof=20, align=4,
+           |  nvsize=20, nvalign=4]

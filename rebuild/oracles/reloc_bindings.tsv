@@ -167,11 +167,10 @@ _helper_5b155a	0042a8bd	0042b44a
 ?Destroy_00443ac0@@YIXPAX@Z	00443ac0	00444bb0
 ?DeleteData@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@SIXPAX@Z	00443b00	00444c20
 ?Destroy_00443b20@@YIXPAX@Z	00443b20	00444c90
-?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ	0043fd40	00444e10
-?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ	004407b0	00444e10
+??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ	0043fd40	00444e10
 ?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	00444d70	00445120
-?Destroy_00444e10@@YIXPAX@Z	00444e10	00445270
-?Destroy_00444e50@@YIXPAX@Z	00444e50	004452e0
+?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z	00444e10	00445270
+?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z	00444e50	004452e0
 ?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	00445350	00445400
 ?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	00445370	00445470
 ?DeleteData@?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@SIXPAX@Z	004454e0	00445520
@@ -18259,7 +18258,7 @@ __setdefaultprecision	0040135c	00401067
 ?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCThingBaseDef@@@@A	013b8c14	01229030
 ?DEFAULT_CAMERA_MODE_DEF@?A0xe3357b1b@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	013ba8d8	01229340
 ??1CStatBase@NPlayerGui@@QAE@XZ	00442280	00444d90
-?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAEXXZ	004407b0	00444d90
+?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	004407b0	00444d90
 ?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A	013b8b04	0056e866
 ??$__copy_backward@PAVCQuestCardItem@@PAV1@H@std@@YIPAVCQuestCardItem@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00623260	00624e40
 ??$__uninitialized_copy@PAVCQuestCardItem@@PAV1@@std@@YIPAVCQuestCardItem@@PAV1@00ABU__false_type@0@@Z	00623660	00624e40
@@ -40638,3 +40637,4 @@ __purecall	00bfea08	00418b7a
 ?ClearPrimitivesIfNecessary@CDrawQuestInfo@NPlayerGui@@UAEXXZ	00644d0e	0064f659
 ?GetSizeofClass@CFrontEndDef@@UAEKXZ	00431e30	00431e40
 ?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z	0046c294	0045851d
+??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ	0043fd80	00444e50

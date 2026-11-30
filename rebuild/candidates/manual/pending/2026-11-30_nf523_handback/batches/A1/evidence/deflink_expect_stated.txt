@@ -1,0 +1,9 @@
+NF523 A1 definer link (RHP8-6), stated BEFORE the run (R504-8):
+Set: HEAD = the five HEAD batch objects + extras; new = the five new batch objects + the same extras. Extras (unchanged both sides):
+  0x0043F750 (HEAD object; binds the gained pick-any ??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z as a non-self name),
+  0x00655A52 (census object; witness of that ??_GCChangeText table line).
+No landed row's Leaf is any of the 14 symbols the unit gains (rec dump self_leaf), so no further definer joins.
+Expected: HEAD 2 duplicates (?Destroy@List@@QAEXXZ 0x0043FD40/0x0043FD80; ?DefineStatBarDestructor 0x00444D90/0x00444DD0, HEAD debt)
+  -> new 1 (?DefineStatBarDestructor only); 0 new unresolved; the IAE clear (HEAD unresolved) GONE; the two old selves RESOLVED_TO_GONE.
+Plant: a second copy of the NEW 0x00444D90 object (strongdefs505 = 2: ?DefineOwnerDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z,
+  ?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z): new 1 -> planted 3 (+2 exactly). Not vacuous: both are strong non-COMDAT.

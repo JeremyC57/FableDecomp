@@ -1,0 +1,34 @@
+## HEAD set (4 objects): 00444e10/work 00444e50/work 00445270/work 004452e0/work
+duplicates 0
+UNRESOLVED 1 ?Destroy_00444e10@@YIXPAX@Z
+UNRESOLVED 1 ?Destroy_00444e50@@YIXPAX@Z
+UNRESOLVED 1 ?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ
+UNRESOLVED 2 ?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ
+UNRESOLVED 1 ?SortTreeRecursively_0043fd80@GuiSortStateOverlay@@QAEXXZ
+DEFINED ?CGuiControlTreePane_Destructor_4@@YIXPAUGuiControlTreePaneOverlay5@@@Z in 00444e10.obj
+DEFINED ?CGuiControlTreePane_Destructor_5@@YIXPAUGuiControlTreePaneOverlay5@@@Z in 00444e50.obj
+DEFINED ?Reset@CCountedPointer_00444e10@@QAEXPAX@Z in 00445270.obj
+DEFINED ?Reset@CCountedPointer_00444e50@@QAEXPAX@Z in 004452e0.obj
+## new set (4 objects): 00444e10/work 00444e50/work 00445270/work 004452e0/work
+duplicates 0
+UNRESOLVED 1 ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+UNRESOLVED 1 ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+UNRESOLVED 2 ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+DEFINED ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z in 00444e50.obj
+DEFINED ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z in 00444e10.obj
+DEFINED ?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z in 004452e0.obj
+DEFINED ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z in 00445270.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?CGuiControlTreePane_Destructor_4@@YIXPAUGuiControlTreePaneOverlay5@@@Z
+RESOLVED_TO_GONE ?CGuiControlTreePane_Destructor_5@@YIXPAUGuiControlTreePaneOverlay5@@@Z
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00444e10@@QAEXPAX@Z
+RESOLVED_TO_GONE ?Reset@CCountedPointer_00444e50@@QAEXPAX@Z
+NEW_UNRESOLVED ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ (not at HEAD)
+NEW_UNRESOLVED ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ (not at HEAD)
+NEW_UNRESOLVED ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ (not at HEAD)
+GONE_UNRESOLVED ?Destroy_00444e10@@YIXPAX@Z 
+GONE_UNRESOLVED ?Destroy_00444e50@@YIXPAX@Z 
+GONE_UNRESOLVED ?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ 
+GONE_UNRESOLVED ?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ 
+GONE_UNRESOLVED ?SortTreeRecursively_0043fd80@GuiSortStateOverlay@@QAEXXZ 
+LK_DONE

@@ -1,0 +1,6 @@
+batch	address	field	catalog_now	catalog_new	note
+A1	004407b0	Module	CGuiControlTreePane	std::_List_base<NPlayerGui::CStatBar::CChangeText>	relabel to the real class (RHP6-7), as 0x0043FCF0; source file keeps its name
+A1	0043fd40	Module	_global	std::_List_base<NPlayerGui::CMultiStatBar::CStatUpdate>	relabel to the real class (RHP6-7), as 0x0043FCF0
+A1	0043fd80	Module	_global	std::_List_base<NPlayerGui::CAutoPickupBar::CAutoPickup>	relabel to the real class (RHP6-7), as 0x0043FCF0
+B1	00444e10	Module	_global	CCountedPointer<NPlayerGui::CMultiStatBar>	RHP6-7 relabel to the real class (as 0x00444D90); source file keeps its name
+B1	00444e50	Module	_global	CCountedPointer<NPlayerGui::CAutoPickupBar>	RHP6-7 relabel to the real class; source file keeps its name

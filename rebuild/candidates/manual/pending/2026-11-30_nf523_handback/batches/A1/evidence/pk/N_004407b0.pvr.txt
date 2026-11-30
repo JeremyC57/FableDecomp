@@ -1,0 +1,1 @@
+EQ  0043f750 33 ??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z 

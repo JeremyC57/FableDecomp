@@ -1,0 +1,10 @@
+00444e50 CGuiControlTreePane_Destructor_5 RELOCATION_MATCH
+FAIL 0043fd80 +c     split_unknown    ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ   [landed: ??1CPodList@N_0043fd80@@QAE@XZ,??1CPodListB@@QAE@XZ,?Destroy@List@@QAEXXZ]
+FAIL 004407b0 +16    split_unknown    ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ   [landed: ?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ,?SortTreeRecursively@GuiTreeStorageOverlay@@QAEXXZ,?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ,?clear@?$_L]
+OK   00442280 +2c    agree_pdb        ??1CStatBase@NPlayerGui@@QAE@XZ
+OK   00444e50 self   split_fixable    ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00444e50@@YIXPAX@Z]
+OK   00bfe9bc +32    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea14 +22    agree_std        _free
+FAIL RELOC_NAME: ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ -> 0043fd80 labelled '_global::StdList_Clear_0043fd80'
+FAIL RELOC_NAME: ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ -> 004407b0 labelled 'CGuiControlTreePane::SortTreeRecursively'
+NAME_GATE FAIL (4)

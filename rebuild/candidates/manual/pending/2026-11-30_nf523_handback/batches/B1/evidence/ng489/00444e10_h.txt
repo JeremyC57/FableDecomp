@@ -1,0 +1,12 @@
+00444e10 CGuiControlTreePane_Destructor_4 RELOCATION_MATCH
+DEBT 0043fd40 +c     split_unknown    ?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ   [landed: ?Destroy@List@@QAEXXZ]
+FAIL 004407b0 +16    split_unknown    ?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ   [landed: ?SortTreeRecursively@GuiTreeStorageOverlay@@QAEXXZ,?clear@?$_List_base@UCListEntry@@@std@@QAEXXZ,?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$alloca]
+OK   00442280 +2c    agree_pdb        ??1CStatBase@NPlayerGui@@QAE@XZ
+FAIL 00444e10 self   split_unknown    ?CGuiControlTreePane_Destructor_4@@YIXPAUGuiControlTreePaneOverlay5@@@Z   [landed: ?Destroy_00444e10@@YIXPAX@Z]
+OK   00bfe9bc +32    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea14 +22    agree_std        _free
+FAIL RELOC_NAME: ?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ -> 0043fd40 labelled '_global::StdList_Clear_0043fd40'
+FAIL LOCAL_CLASS GuiSortStateOverlay: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS GuiTreeStorageOverlay5: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS GuiControlTreePaneOverlay5: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

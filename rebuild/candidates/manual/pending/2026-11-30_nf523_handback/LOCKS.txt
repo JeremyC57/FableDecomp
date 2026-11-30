@@ -1,0 +1,10 @@
+# NF523 locks: all released at hand-back (2026-11-30)
+004407b0 NF523 batch A1 -- released
+0043fd40 NF523 batch A1 -- released
+0043fd80 NF523 batch A1 -- released
+00444d90 NF523 batch A1 -- released
+00444dd0 NF523 batch A1 -- released
+00444e10 NF523 batch B1 -- released
+00444e50 NF523 batch B1 -- released
+00445270 NF523 batch B1 -- released
+004452e0 NF523 batch B1 -- released

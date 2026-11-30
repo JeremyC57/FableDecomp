@@ -1,0 +1,7 @@
+00445270 CCountedPointer<NPlayerGui::CMultiStatBar>::Reset RELOCATION_MATCH
+OK   00444e10 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z   [landed: ?Destroy_00444e10@@YIXPAX@Z]
+OK   00445270 self   agree_pdb        ?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z -> 00444e10 labelled 'CGuiControlTreePane_Destructor_4'
+NAME_GATE FAIL (1)

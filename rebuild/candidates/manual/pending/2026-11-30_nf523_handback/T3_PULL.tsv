@@ -1,0 +1,2 @@
+tag	line	address	column	action
+# none: no T3_PORT_QUEUE line names any A1 / B1 row in any column (grep of the 8-hex address, with and without 0x)

@@ -1,0 +1,21 @@
+address	verdict	symbol	target	other_witnesses
+00444e10	GONE	?SortTreeRecursively@GuiSortStateOverlay@@QAEXXZ	0043fd40	
+00444e10	GONE	?SortTreeRecursively@GuiTreeStorageOverlay5@@QAEXXZ	004407b0	
+00444e10	add	??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ	0043fd40	
+00444e10	sidecar	??1CStatBase@NPlayerGui@@QAE@XZ	00442280	00444d90
+00444e10	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444e10	add	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	004407b0	
+00444e10	sidecar	_free	00bfea14	00408900
+00444e50	add	??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ	0043fd80	
+00444e50	sidecar	??1CStatBase@NPlayerGui@@QAE@XZ	00442280	00444d90
+00444e50	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00444e50	add	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	004407b0	
+00444e50	sidecar	_free	00bfea14	00408900
+00445270	GONE	?Destroy_00444e10@@YIXPAX@Z	00444e10	
+00445270	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+00445270	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+00445270	add	?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z	00444e10	
+004452e0	GONE	?Destroy_00444e50@@YIXPAX@Z	00444e50	
+004452e0	sidecar	??2@YAPAXI@Z	00bfea1a	00403d20
+004452e0	sidecar	??3@YAXPAX@Z	00bfe9bc	00403db0
+004452e0	add	?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z	00444e50	

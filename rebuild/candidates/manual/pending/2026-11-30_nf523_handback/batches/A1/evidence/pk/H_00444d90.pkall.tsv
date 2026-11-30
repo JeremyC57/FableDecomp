@@ -1,0 +1,8 @@
+# leaf ?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z
+# leaf ?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??1CStatBar@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	40	-	n	n	?DefineOwnerDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??_GCStatBar@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	40	-	n	n	?DefineStatBarDestructor@@YAXPAVCStatBar@NPlayerGui@@@Z

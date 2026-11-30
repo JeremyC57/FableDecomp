@@ -1,0 +1,4 @@
+# leaf ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ??1CChangeText@CStatBar@NPlayerGui@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z
+EQ        EQ                 0043f750 b        pickany     33 leaf=n reach=n ??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z

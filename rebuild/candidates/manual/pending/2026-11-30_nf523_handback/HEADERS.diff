@@ -1,0 +1,70 @@
+--- rebuild/include/engine/NPlayerGui_CStatBar.h	2026-11-23 00:11:47.625824477 +0000
++++ HEADERS/rebuild/include/engine/NPlayerGui_CStatBar.h	2026-11-30 08:08:15.275050217 +0000
+@@ -14,7 +14,10 @@
+  unsigned long GraphicFrame,OldGraphicFrame;
+  long GraphicIndex,BorderGraphicIndex,EffectIndex,OldEffectIndex;
+  const CFontBank& FontBank;
+- CStatBar(const CPlayerGuiDef&); CStatBar(const CStatBar&); ~CStatBar();
++ CStatBar(const CPlayerGuiDef&); CStatBar(const CStatBar&);
++#ifndef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_IMPLICIT_DTOR
++ ~CStatBar();
++#endif
+  virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo&,const CGraphicDataBank&,const C2DVector&,const C2DVector&,const CRGBColour&,unsigned char,bool);
+  virtual void ClearPrimitiveHandles();
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGETEXTS
+--- rebuild/include/engine/NPlayerGui_CMultiStatBar.h	2026-11-23 00:11:47.625824477 +0000
++++ HEADERS/rebuild/include/engine/NPlayerGui_CMultiStatBar.h	2026-11-30 08:18:46.251320031 +0000
+@@ -8,7 +8,9 @@
+ class CMultiStatBar:public CStatBar {
+ public:
+  CMultiStatBar(const CPlayerGuiDef&);
++#ifndef FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_IMPLICIT_DTOR
+  ~CMultiStatBar();
++#endif
+  virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo&,const CGraphicDataBank&,const C2DVector&,const C2DVector&,const CRGBColour&,unsigned char,bool);
+  void AddStatUpdate(EStatUpdateType,long);
+  EStatUpdateType GetCurrentType()const;
+@@ -22,6 +24,6 @@
+  float CurrentTimeLeft,WaitingTimeLeft;
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CMultiStatBar)==132);
++FABLE_STATIC_ASSERT_AT(25, sizeof(NPlayerGui::CMultiStatBar)==132);
+ #endif
+ #endif
+--- /dev/null	2026-11-29 15:24:18.704458361 +0000
++++ HEADERS/rebuild/include/engine/NPlayerGui_CAutoPickupBar.h	2026-11-30 07:53:49.342968927 +0000
+@@ -0,0 +1,33 @@
++#ifndef FABLE_ENGINE_NPLAYERGUI_CAUTOPICKUPBAR_H
++#define FABLE_ENGINE_NPLAYERGUI_CAUTOPICKUPBAR_H
++// PROPOSED for the header lane (NF523, 2026-11-30); not in rebuild/include. Compiled through FABLE_HDR_OVERLAY by row 0x0043FD80.
++#include "engine/NPlayerGui_CStatBar.h"
++namespace NPlayerGui {
++// Layout: Ego_r.pdb CAutoPickupBar 148 (CStatBar 120 there, Dinkumware list 12 B): Pickups +120, CurrentDefIndex +132, CurrentCount
++//   +136, CurrentTimeLeft +140, WaitingTimeLeft +144. Retail (CStatBar 0x68, STLport list 4 B): Pickups +0x68 (DeleteData 0x00444E50
++//   `lea ecx,[esi+68h] ; call 0x0043FD80`), CurrentDefIndex +0x6c, CurrentCount +0x70, CurrentTimeLeft +0x74, WaitingTimeLeft +0x78 = 0x7c.
++// CAutoPickup: Ego_r.pdb DefIndex +0, Count +4, TimeRemaining +8 (12 B); ctor ??0CAutoPickup@CAutoPickupBar@NPlayerGui@@QAE@JM@Z.
++// No destructor is declared: the PDBs' ??1CAutoPickupBar@NPlayerGui@@QAE@XZ is the implicit one (retail inlines it into DeleteData).
++class CAutoPickupBar:public CStatBar {
++public:
++ CAutoPickupBar(const CPlayerGuiDef&);
++ virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo&,const CGraphicDataBank&,const C2DVector&,const C2DVector&,const CRGBColour&,unsigned char,bool);
++ void AddObject(long);
++ long GetCurrentObject()const;
++ long GetCurrentCount()const;
++ unsigned char GetFadeAlpha()const;
++ class CAutoPickup {public:
++  CAutoPickup(long,float);
++  long DefIndex;
++  long Count;
++  float TimeRemaining;
++ };
++ std::list<CAutoPickup> Pickups;
++ long CurrentDefIndex;
++ long CurrentCount;
++ float CurrentTimeLeft;
++ float WaitingTimeLeft;
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CAutoPickupBar)==0x7c);
++#endif

@@ -1,0 +1,22 @@
+##### 004407b0 NOT_EQ sections=5 renames=?CGuiControlTreePane_SortTreeRecursively@@YIXPAUCGuiControlTreePane@@@Z -> ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+  ADDED ('COMDAT', '??1CChangeText@CStatBar@NPlayerGui@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z', '.text')
+  ADDED ('COMDAT', '?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z', '.text')
+  DEF delta -[] +['??1CChangeText@CStatBar@NPlayerGui@@QAE@XZ', '??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z', '?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z']
+  UND delta -[] +['??3@YAXPAX@Z'] (expected -[] +[])
+##### 0043fd40 NOT_EQ sections=6 renames=?Destroy@List@@QAEXXZ -> ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+  ADDED ('COMDAT', '??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '?clear@?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXXZ', '.text')
+  ADDED ('COMDAT', '?deallocate@?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@2@I@Z', '.text')
+  DEF delta -[] +['??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ', '??1?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ', '?clear@?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXXZ', '?deallocate@?$allocator@U?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCStatUpdate@CMultiStatBar@NPlayerGui@@@2@I@Z']
+##### 0043fd80 NOT_EQ sections=6 renames=?Destroy@List@@QAEXXZ -> ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+  ADDED ('COMDAT', '??1?$_STLP_alloc_proxy@PAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '??1?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ', '.text')
+  ADDED ('COMDAT', '?clear@?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXXZ', '.text')
+  ADDED ('COMDAT', '?deallocate@?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@I@Z', '.text')
+  DEF delta -[] +['??1?$_STLP_alloc_proxy@PAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ', '??1?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ', '?clear@?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXXZ', '?deallocate@?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@I@Z']
+##### 00444d90 ALL_EQ sections=8 renames=?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAEXXZ -> ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+
+##### 00444dd0 ALL_EQ sections=9 renames=?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@IAEXXZ -> ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+

@@ -1,0 +1,13 @@
+address	symbol	target	class	target_self
+004407b0	??1CWideString@@QAE@XZ	0099b510	SELF	??1CWideString@@QAE@XZ
+004407b0	_free	00bfea14	SELF	_free
+0043fd40	_free	00bfea14	SELF	_free
+0043fd80	_free	00bfea14	SELF	_free
+00444d90	??1CStatBase@NPlayerGui@@QAE@XZ	00442280	SELF	??1CStatBase@NPlayerGui@@QAE@XZ
+00444d90	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444d90	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	004407b0	SELF	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+00444d90	_free	00bfea14	SELF	_free
+00444dd0	??1CStatBase@NPlayerGui@@QAE@XZ	00442280	SELF	??1CStatBase@NPlayerGui@@QAE@XZ
+00444dd0	??3@YAXPAX@Z	00bfe9bc	SELF	??3@YAXPAX@Z
+00444dd0	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	004407b0	SELF	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+00444dd0	_free	00bfea14	SELF	_free

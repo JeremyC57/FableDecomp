@@ -626,7 +626,7 @@ address	symbol	status	leaf_given
 00440650	??1list_T_00440650@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00440650@std@@
 004406a0	??1list_T_004406a0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004406a0@std@@
 00440770	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAEXXZ
-004407b0	?CGuiControlTreePane_SortTreeRecursively@@YIXPAUCGuiControlTreePane@@@Z	RELOCATION_MATCH	SortTreeRecursively
+004407b0	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
 00440a70	?Destroy@Vec@@QAEXXZ	RELOCATION_MATCH	allocator<CConversation>_>
 00440b40	??$__destroy_aux@U?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@YIXU?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@@0@0ABU__false_type@0@@Z	RELOCATION_MATCH	__destroy_aux
 00440ba0	??$__destroy_aux@PAUCRecordWithWideStringAt0@@@std@@YIXPAUCRecordWithWideStringAt0@@0ABU__false_type@0@@Z	RELOCATION_MATCH	__destroy_aux
@@ -698,13 +698,13 @@ address	symbol	status	leaf_given
 00444c20	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDrawSpiritTargetingCursor@NPlayerGui@@@@QAEXPAVCDrawSpiritTargetingCursor@NPlayerGui@@@Z
 00444c90	?Reset@CCountedPointer_00443b20@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00444d70	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@SIXPAX@Z
-00444e10	?CGuiControlTreePane_Destructor_4@@YIXPAUGuiControlTreePaneOverlay5@@@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_4
-00444e50	?CGuiControlTreePane_Destructor_5@@YIXPAUGuiControlTreePaneOverlay5@@@Z	RELOCATION_MATCH	CGuiControlTreePane_Destructor_5
+00444e10	?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z
+00444e50	?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z
 00444ed0	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ	RELOCATION_MATCH	??1CDrawGuildSeal@NPlayerGui@@QAE@XZ
 00444f20	?ScalarDeletingDestructor@CPlayerGui@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00445120	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCDraw2DText@NPlayerGui@@@@QAEXPAVCDraw2DText@NPlayerGui@@@Z
-00445270	?Reset@CCountedPointer_00444e10@@QAEXPAX@Z	RELOCATION_MATCH	Reset
-004452e0	?Reset@CCountedPointer_00444e50@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+00445270	?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z
+004452e0	?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z
 00445350	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@SIXPAX@Z
 00445370	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z
 004453e0	_Forward	RELOCATION_MATCH	sub_004453e0
@@ -28670,3 +28670,7 @@ address	symbol	status	leaf_given
 00bde860	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z	RELOCATION_MATCH	?LoadContents@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
 00431e30	?GetSizeofClass@CFrontEndDef@@UAEKXZ	MATCH	?GetSizeofClass@CFrontEndDef@@UAEKXZ
 0046c294	?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CObjectFamilyDef@@UAEXAAVCPersistContext@@@Z
+0043fd40	??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+0043fd80	??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+00444d90	?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z
+00444dd0	?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z

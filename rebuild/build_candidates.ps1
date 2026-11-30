@@ -5517,7 +5517,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004407b0'
-        Module = 'CGuiControlTreePane'
+        Module = 'std::_List_base<NPlayerGui::CStatBar::CChangeText>'
         Source = '00/44/CGuiControlTreePane_SortTreeRecursively_004407b0.cpp'
         TestSource = '00/44/CGuiControlTreePane_SortTreeRecursively_004407b0_test.cpp'
         PassPattern = 'CGuiControlTreePane_004407b0_TEST PASS'
@@ -92970,14 +92970,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0043fd40'
-        Module = '_global'
+        Module = 'std::_List_base<NPlayerGui::CMultiStatBar::CStatUpdate>'
         Source = '00/43/CGuiControlTreePane_SortTreeRecursively_0043fd40.cpp'
         TestSource = '00/43/CGuiControlTreePane_SortTreeRecursively_0043fd40_test.cpp'
         PassPattern = 'PASS_0043fd40'
     }
     [pscustomobject]@{
         Address = '0043fd80'
-        Module = '_global'
+        Module = 'std::_List_base<NPlayerGui::CAutoPickupBar::CAutoPickup>'
         Source = '00/43/CGuiControlTreePane_SortTreeRecursively_0043fd80.cpp'
         TestSource = '00/43/CGuiControlTreePane_SortTreeRecursively_0043fd80_test.cpp'
         PassPattern = 'PASS_0043fd80'
@@ -123564,7 +123564,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00444e50'
-        Module = '_global'
+        Module = 'CCountedPointer<NPlayerGui::CAutoPickupBar>'
         Source = '00/44/global_CGuiControlTreePaneDestructor5_00444e50.cpp'
         TestSource = '00/44/global_CGuiControlTreePaneDestructor5_00444e50_test.cpp'
         PassPattern = 'GUI_TREE_DTOR5_PASS'
@@ -123956,7 +123956,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00444e10'
-        Module = '_global'
+        Module = 'CCountedPointer<NPlayerGui::CMultiStatBar>'
         Source = '00/44/global_CGuiControlTreePaneDestructor4_00444e10.cpp'
         TestSource = '00/44/global_CGuiControlTreePaneDestructor4_00444e10_test.cpp'
         PassPattern = 'GUI_TREE_DTOR5_PASS'

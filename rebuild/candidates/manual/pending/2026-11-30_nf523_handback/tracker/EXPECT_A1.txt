@@ -1,0 +1,8 @@
+NF523 A1 tracker expectations (written before the dry run, 2026-11-30)
+A = working tree (base0, agree_pdb 31,996), B = A1 overlay (CATALOG.tsv first, rows, SELF_SYMBOLS, TABLE_CHANGES).
+- 0x004407B0: self -> ?clear@?$_List_base<CChangeText>...QAEXXZ; the IAE spelling (0x00444D90) becomes the self spelling, so 6 -> 5 spellings
+  (the four overlay / CListEntry / CStringRecordList stand-ins of the un-ported binders stay). Expected: stays split_unknown T3 (a narrowing).
+- 0x0043FD40: self ?Destroy@List -> ??1?$_List_base<CStatUpdate>; 2 -> 2 spellings (GuiSortStateOverlay binder stays). Expected: stays split_unknown.
+- 0x0043FD80: self -> ??1?$_List_base<CAutoPickup>; 3 -> 3 spellings (CPodList / CPodListB binders stay). Expected: stays split_unknown.
+- 0x00444D90 / 0x00444DD0: self unchanged (agree_pdb), no move.
+- Every other address: no move. 0 new splits. agree_pdb unchanged.

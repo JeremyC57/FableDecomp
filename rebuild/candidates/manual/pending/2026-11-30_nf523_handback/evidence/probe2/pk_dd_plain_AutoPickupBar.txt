@@ -1,0 +1,4 @@
+# leaf ?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 33 bytes v retail 60; no single object block of the retail length)
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??1CAutoPickupBar@NPlayerGui@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ??_GCAutoPickupBar@NPlayerGui@@QAEPAXI@Z

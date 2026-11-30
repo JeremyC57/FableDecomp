@@ -1,0 +1,40 @@
+addr       parity           behav  name
+0043fd40   RELOCATION_MATCH PASS   StdList_Clear_0043fd40
+0043fd80   RELOCATION_MATCH PASS   StdList_Clear_0043fd80
+004407b0   WARN STANDIN_LEAF ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ (catalog CGuiControlTreePane::SortTreeRecursively; names another function)
+004407b0   RELOCATION_MATCH PASS   SortTreeRecursively
+00444d90   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CDrawHealth (engine/NPlayerGui_CDrawHealth.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CStatBase (engine/NPlayerGui_CStatBase.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CCrimeStatBar (engine/NPlayerGui_CCrimeStatBar.h)
+00444d90   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00444d90   WARN RELOC_NAME: ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ -> 004407b0 labelled 'CGuiControlTreePane::SortTreeRecursively'
+00444d90   RELOCATION_MATCH PASS   DeleteData
+00444dd0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CDrawBase (engine/NPlayerGui_CDrawBase.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CDrawHealth (engine/NPlayerGui_CDrawHealth.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CStatBase (engine/NPlayerGui_CStatBase.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CStatBar (engine/NPlayerGui_CStatBar.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CCrimeStatBar (engine/NPlayerGui_CCrimeStatBar.h)
+00444dd0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00444dd0   WARN RELOC_NAME: ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ -> 004407b0 labelled 'CGuiControlTreePane::SortTreeRecursively'
+00444dd0   RELOCATION_MATCH PASS   DeleteData
+
+WINS: 5
+  0043fd40 RELOCATION_MATCH _global::??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ
+  0043fd80 RELOCATION_MATCH _global::??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+  004407b0 RELOCATION_MATCH CGuiControlTreePane::?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ
+  00444d90 RELOCATION_MATCH CCountedPointer<NPlayerGui::CStatBar>::?DeleteData@?$CCountedPointer@VCStatBar@NPlayerGui@@@@SIXPAX@Z
+  00444dd0 RELOCATION_MATCH CCountedPointer<NPlayerGui::CCrimeStatBar>::?DeleteData@?$CCountedPointer@VCCrimeStatBar@NPlayerGui@@@@SIXPAX@Z

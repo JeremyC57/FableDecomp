@@ -1,0 +1,2 @@
+NF519 A1 + B1 combined expectation (stated before the run): the A1 moves (0x00443CF0, 0x00445350, 0x00445400 -> agree_pdb; agree_pdb
+31,982 -> 31,985) plus B1's narrowing of 0x00440770 (4 -> 3 spellings, split_unknown); nothing else; 0 new splits.

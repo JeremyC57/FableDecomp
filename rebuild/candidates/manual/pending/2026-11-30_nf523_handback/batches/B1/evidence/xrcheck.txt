@@ -1,0 +1,10 @@
+00444e10	BAD	?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z -> none	00444e10	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444e10	OK	??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ -> 0043fd40	0043fd40	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444e10	OK	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ -> 004407b0	004407b0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444e50	BAD	?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z -> none	00444e50	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444e50	OK	??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ -> 0043fd80	0043fd80	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00444e50	OK	?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ -> 004407b0	004407b0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445270	BAD	?Reset@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@QAEXPAVCMultiStatBar@NPlayerGui@@@Z -> none	00445270	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+00445270	OK	?DeleteData@?$CCountedPointer@VCMultiStatBar@NPlayerGui@@@@SIXPAX@Z -> 00444e10	00444e10
+004452e0	BAD	?Reset@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@QAEXPAVCAutoPickupBar@NPlayerGui@@@Z -> none	004452e0	(xr2_438: relocations of the new symbol in the retail-sized .text section, resolved against retail)
+004452e0	OK	?DeleteData@?$CCountedPointer@VCAutoPickupBar@NPlayerGui@@@@SIXPAX@Z -> 00444e50	00444e50

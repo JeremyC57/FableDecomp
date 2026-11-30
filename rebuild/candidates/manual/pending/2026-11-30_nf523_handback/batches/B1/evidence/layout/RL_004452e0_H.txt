@@ -1,0 +1,15 @@
+
+*** Dumping AST Record Layout
+         0 | struct SCountBlock
+         0 |   long m_references
+         4 |   void (*)(void *) __attribute__((fastcall)) m_pfnDestroy
+         8 |   void * m_pObject
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]
+
+*** Dumping AST Record Layout
+         0 | struct CCountedPointer_00444e50
+         0 |   void * m_pObject
+         4 |   SCountBlock * m_pCount
+           | [sizeof=8, align=4,
+           |  nvsize=8, nvalign=4]

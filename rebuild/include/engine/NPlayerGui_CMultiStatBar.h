@@ -8,7 +8,9 @@ namespace NPlayerGui {
 class CMultiStatBar:public CStatBar {
 public:
  CMultiStatBar(const CPlayerGuiDef&);
+#ifndef FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_IMPLICIT_DTOR
  ~CMultiStatBar();
+#endif
  virtual void DrawStatBarOnLeft(const CEnginePrimitivePrepareInfo&,const CGraphicDataBank&,const C2DVector&,const C2DVector&,const CRGBColour&,unsigned char,bool);
  void AddStatUpdate(EStatUpdateType,long);
  EStatUpdateType GetCurrentType()const;
@@ -22,6 +24,6 @@ public:
  float CurrentTimeLeft,WaitingTimeLeft;
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NPlayerGui::CMultiStatBar)==132);
+FABLE_STATIC_ASSERT_AT(25, sizeof(NPlayerGui::CMultiStatBar)==132);
 #endif
 #endif

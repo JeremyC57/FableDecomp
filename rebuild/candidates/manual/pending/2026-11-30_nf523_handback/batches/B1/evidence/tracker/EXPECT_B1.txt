@@ -1,0 +1,8 @@
+NF523 B1 tracker expectations (written before the dry run). A = tree, B = A1 + B1 overlays (CATALOG lines first).
+A1 part as EXPECT_A1.txt. B1 moves:
+- 0x00444E10 split_unknown -> agree_pdb (self DeleteData<CMultiStatBar>, FableWin one-PDB; the Reset binder binds the same).
+- 0x00444E50 split_unknown -> agree_pdb (Ego_r + FableWin).
+- 0x00445270 split_fixable -> agree_pdb; 0x004452E0 split_fixable -> agree_pdb (self = PDB = 0x0043B570's binding).
+- 0x0043FD40 split_unknown -> agree_std (only spelling left: the self, as 0x0043FCF0).
+- 0x0043FD80 stays split_unknown (CPodList / CPodListB binders); 0x004407B0 stays split_unknown (5 -> 4 spellings).
+- No other move; 0 new splits; agree_pdb +4 (31,996 -> 32,000), agree_std +1.

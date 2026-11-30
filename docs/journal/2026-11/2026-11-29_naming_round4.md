@@ -898,3 +898,9 @@ R523-1..4): 7 rows plus five header changes; agree_pdb 31,997 -> 32,003.
   - HP28's delete of `??0CIntelligentPointer_CThing` became a rewitness: the old-spelling census found two live emitters.
 - **Agents:** HP29 (header lane) and NF524 (naming lane) are running, per the owner's two-agent rule. NF523 handed back A1 / B1, to land
   next, after the coordinator's proof of its three headers.
+
+**NF523 landed** (2026-11-30; `batches/2026-11-30_landing_nf523_{a1,b1}/`, rulings R523-1..4): 9 rows plus three headers; agree_pdb
+32,003 -> 32,007.
+- The coordinator ran the includer proof on NF523's headers: 8 includers, all object-equal.
+- **Agents:** HP29 handed back 19 rows, to land next; one of them, 0x00BE8920, lands by hand. HP30 replaces HP29, so the agents running
+  are HP30 and NF524.

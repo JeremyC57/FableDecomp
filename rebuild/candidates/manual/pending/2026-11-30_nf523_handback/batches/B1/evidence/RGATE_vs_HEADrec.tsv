@@ -1,0 +1,5 @@
+address	callee_differential	callee_absolute	definers	detail	absolute_counts
+00444e10	FAIL	FAIL	FAIL/control FLAGS	pairs HEAD 5 new 5 added 2 ??1?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@XZ->0043fd40; ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ->004407b0	{'NEW_BAD': 2, 'SELF': 3}
+00444e50	FAIL	FAIL	FAIL/control FLAGS	pairs HEAD 5 new 5 added 2 ??1?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ->0043fd80; ?clear@?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXXZ->004407b0	{'NEW_BAD': 2, 'SELF': 3}
+00445270	PASS	PASS	PASS/control FLAGS	pairs HEAD 3 new 3 added 1 	{'SELF': 3}
+004452e0	PASS	PASS	PASS/control FLAGS	pairs HEAD 3 new 3 added 1 	{'SELF': 3}

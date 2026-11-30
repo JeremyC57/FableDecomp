@@ -1,0 +1,4 @@
+batch	address	old_label	new_label	note
+A1	004407b0	CGuiControlTreePane::SortTreeRecursively	std::_List_base<NPlayerGui::CStatBar::CChangeText>::clear	auto-re-candidates.tsv name relabel (RHP7-7: applied before the tracker compare), 0x0043FCF0 form
+A1	0043fd40	_global::StdList_Clear_0043fd40	std::_List_base<NPlayerGui::CMultiStatBar::CStatUpdate>::~_List_base	auto-re-candidates.tsv name relabel (RHP7-7), 0x0043FCF0 form
+A1	0043fd80	_global::StdList_Clear_0043fd80	std::_List_base<NPlayerGui::CAutoPickupBar::CAutoPickup>::~_List_base	auto-re-candidates.tsv name relabel (RHP7-7), 0x0043FCF0 form

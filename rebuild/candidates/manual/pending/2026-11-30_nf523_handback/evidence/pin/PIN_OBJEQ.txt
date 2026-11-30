@@ -1,0 +1,3 @@
+0043fd40: pinned-header recompile v the gated new object (objeq520): SECTIONS EQUAL, RELOCATIONS EQUAL, SYMBOLS EQUAL
+00444e10: pinned-header recompile v the gated new object (objeq520): SECTIONS EQUAL, RELOCATIONS EQUAL, SYMBOLS EQUAL
+pin_asserts.py (HP27) on HEADERS/: NPlayerGui_CStatBar.h pinned 0 (already _AT(21)); NPlayerGui_CMultiStatBar.h pinned 1 (-> FABLE_STATIC_ASSERT_AT(25, ...), its HEAD line); applied to HEADERS/
