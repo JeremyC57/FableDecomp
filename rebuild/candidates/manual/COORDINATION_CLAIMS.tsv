@@ -834,3 +834,4 @@ date	account	item	kind	status	note
 2026-12-01	A	HP38 header round: F569-1..16, HP37 not-done list (F564-2/-3, RHP34-4, F565-1..5), RHP37-3 shader users, HEADER_QUEUE	header	done	unit hp38_u1 landing (claim reopened after it)
 2026-12-01	A	HP38 header round: F569-1..16, HP37 not-done list (F564-2/-3, RHP34-4, F565-1..5), RHP37-3 shader users, HEADER_QUEUE	header	claimed	agent HP38 continues after hp38_u1
 2026-12-01	A	HP38 header round: F569-1..16, HP37 not-done list (F564-2/-3, RHP34-4, F565-1..5), RHP37-3 shader users, HEADER_QUEUE	header	done	HP38 handed back (hp38_u1 landed, hp38_u2 held RHP38-1); rest returns to HEADER_QUEUE
+2026-12-01	A	wfh1 header-port workflow: F568-1 (CTCCombat.h, 0x00734320 + 4), F568-6 (CEngineStaticMapFileBlockManager.h, 0x00BDC180 + 4), F568-10 (CPatchTesselationEdgeStrip.h, 0x00BFC600 + 4), F568-4 (CEngineShadowRenderer.h, 0x00B33010 + 4)	header	claimed	workflow wfh1 (porter + adversarial verifier per item)
