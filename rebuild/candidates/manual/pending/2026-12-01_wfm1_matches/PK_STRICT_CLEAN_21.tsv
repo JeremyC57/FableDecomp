@@ -1,0 +1,22 @@
+address	verdict_counts	NEQ_lines(leafref,reach,symbol@addr)
+005458a0	 19 EQ  1 NEQ  28 NOADDR 	y,y,??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ@0042abca; 
+0064ccb3	 6 EQ  1 NEQ  35 NOADDR 	n,n,??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ@00a01c10; 
+00700ae0	 9 EQ  61 NOADDR 	
+0076cce0	 8 EQ  68 NOADDR 	
+00881c90	 15 EQ  4 EQ_AMBIG  96 NOADDR 	
+0096a3c0	 13 EQ  2 EQ_AMBIG  71 NOADDR 	
+0097a1b0	 4 EQ  37 NOADDR 	
+0098e7d0	 12 EQ  72 NOADDR 	
+009f3da0	 5 EQ  2 NEQ  14 NOADDR 	n,n,?GetWidth@CSurface@@QBEKXZ@00415bd0; n,n,?GetHeight@CSurface@@QBEKXZ@00415bf0; 
+00a1b5a0	 25 NOADDR 	
+00a4cec0	 2 EQ  16 NOADDR 	
+00a4d330	 2 EQ  16 NOADDR 	
+00a6cc10	 7 EQ  60 NOADDR 	
+00a79b30	 16 EQ  2 EQ_AMBIG  71 NOADDR 	
+00ab4bb0	 7 NOADDR 	
+00b4ef80	 1 EQ  11 NOADDR 	
+00c0af90	 2 NOADDR 	
+00c604e0	 1 EQ  3 NOADDR 	
+00d89710	 9 EQ  18 NOADDR 	
+00e70460	 18 EQ  32 NOADDR 	
+00ebe620	 20 EQ  33 NOADDR 	

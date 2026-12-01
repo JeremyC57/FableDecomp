@@ -1,0 +1,58 @@
+address	nonstrict	test	strict	strict_warnings
+004184bd	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB' | RELOC_NAME: ?Set@CGameDefinitionManager@@SIXPAV1@@Z -> 0044c71f labelled 'CEngineSubPrimitiveBase::operator_new' | RELOC_NAME: ?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z -> 004193c4 labelled 'CCountedPointer<CEditTransactionBase>::Dele
+00490494	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DrawTextBox@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@
+00524ec0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ??1CDataInputStream@@UAE@XZ -> 00993b10 labelled 'CDataStream::~CDataStream'
+005458a0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+0064822a	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+0064a9c8	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::I | RELOC_NAME: ?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z -> 00a42830 labelled 'CLipSyncDataBank::GetPEntry' | RELOC_ALIAS: _wcscmp -> 00bfe94c is the import thunk 'MSVCR71.DLL::wcscmp' | RELOC_NAME: ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@PBG@Z -> 00404280 labelled 'std: | RELOC_NAME: ?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ -> 00655fe9 labelled 'CEnginePrimitiveRend
+0064ccb3	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+0064fdb4	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z -> 00654cb9 labelled 'CVillageTaskCarryCrate::IsC | RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+006a40d0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+006cbac0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00700ae0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+007348c0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?CanBlockWithWeaponClass@CCombatAbilityBlockingData@@QBE_NW4EWeaponClass@@@Z -> 007394c0 labelled 'CTreeOwner_007394c0::Contains'
+0076cce0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+0078fd60	SRC_FAIL	PASS	HEADER_POLICY	SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h) | SHARED_HEADER_AVAILABLE CTCNymph (engine/CTCNymph.h) | SHARED_HEADER_AVAILABLE CTCCreatureTintEffect (engine/CTCCreatureTintEffect.h)
+00795300	SRC_FAIL	PASS	HEADER_POLICY	SHARED_HEADER_AVAILABLE CTCDRumble (engine/CTCDRumble.h) | SHARED_HEADER_AVAILABLE CTCNymph (engine/CTCNymph.h) | SHARED_HEADER_AVAILABLE CTCCreatureTintEffect (engine/CTCCreatureTintEffect.h)
+007b5e50	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThi
+007c2d10	DIFFER(704v749)	PASS	LEAF_MISMATCH(??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$)	
+0080c6d0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB' | RELOC_NAME: ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPoint
+00816ac0	DIFFER(421v1346)	PASS	DIFFER(421v1346)	
+0082afa0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_CONFLICT: ??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z -> 006
+00848020	DIFFER(1139v1235)	PASS	DIFFER(1139v1235)	
+008637d0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_ALIAS: __CIfmod -> 00bfeb28 is the import thunk 'MSVCR71.DLL::_CIfmod'
+0087d590	DIFFER(1215v1268)	PASS	DIFFER(1215v1268)	
+00881c90	RELOCATION_MATCH	PASS	RELOCATION_MATCH	STANDIN_LEAF ?InsertScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABUCScreenFilterParams@CEnvironmentSpellEffectInterface@@ABV?$vector@UCTh
+00888a60	DIFFER(289v1022)	PASS	DIFFER(289v1022)	
+008de7a0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ??0CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ -> 008e2e00 labelled 'SIcicleRecord_008e2e00::SIcicleRecord_008e2e00'
+008dfb00	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_ALIAS: __CIacos -> 00bfeba2 is the import thunk 'MSVCR71.DLL::_CIacos' | RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+008fc050	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+0096a3c0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	STANDIN_LEAF ?GetValidJumpPosition@CAIStateGroup_WhisperPotionCombat@@IAE_NAAVC3DVector@@@Z (catalog CAIStateGroup_WhisperPotionCombat::FindValidCombatPositions
+00973900	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_ALIAS: __CIfmod -> 00bfeb28 is the import thunk 'MSVCR71.DLL::_CIfmod'
+0097a1b0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+0098e7d0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	STANDIN_LEAF ?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z (catalog CThreadedFileManager_ProcessPendingRequests; names another function
+009f3da0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00a1a260	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00a1b5a0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00a1cc30	RELOCATION_MATCH	PASS	HEADER_POLICY	SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h) | SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h) | SHARED_HEADER_AVAILABLE CNavWayPoint (engine/CNavWayPoint.h) | SHARED_HEADER_AVAILABLE CANavQuadTreeNode (engine/CANavQuadTreeNode.h) | SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h) | SHARED_HEADER_AVAILABLE CNavigatorExternalInterface (engine/CNavigatorExternalInterface.h)
+00a1d6e0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?OutputWorld@CNavigatorManager@@QAEXABVC2DVector@@E@Z -> 00a15890 labelled 'CNavigatorManager_InitializeNavigationData' | RELOC_NAME: ??$__find_if@U?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@V?$
+00a4cec0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00a4d330	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00a6cc10	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00a79b30	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00ab4bb0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00acc490	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z -> 00acf420 labelled '_global::DeleteViaVtable0_00acf420' | RELOC_NAME: ?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z -> 00acf3b0 labelled '_global::DeleteViaVtable0_00acf3b0' | RELOC_NAME: ?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z -> 00ab9f70 labelled '_global::SetMember_dword0x2c_00ab9f70' | RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@0ABU__false_type@0@@Z -> 00a | RELOC_NAME: ?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z -> 00acf430 labelled '_global::DeleteViaVtable0_00acf430'
+00ace600	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@YIXPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOp | RELOC_NAME: ?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVC | RELOC_NAME: ??$__uninitialized_copy@PBVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PBV12@0PAV12@ABU__fa
+00b277a0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_ALIAS: _strstr -> 00bfeb3a is the import thunk 'MSVCR71.DLL::strstr' | RELOC_NAME: ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A -> 01436ea0 labelled 'g_pEngineCamera'
+00b4ef80	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00ba4c10	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00bd2360	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00c0af90	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00c1c460	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?BuildListenerMatrices@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z -> 00c1bf00 labelled 'BuildViewMatrix' | RELOC_NAME: ?TransformPointThroughMirroredFrame_00c1c330@@YI?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z -> 00c1c330 labelled '_global::AIMatrixPointHelper_00c1c330' | RELOC_NAME: _CODA_3DSourceSetPosition@8 -> 00c33fd0 labelled 'SetVectorA' | RELOC_NAME: _CODA_Commit@0 -> 00c33690 labelled '_global::Static_OnPostViewportChanged_on_0143bb58_00c33690'
+00c51f50	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z -> 00c51f00 labelled 'CEAXManager::SetVoiceProperty' | RELOC_NAME: ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z -> 00c68510 labelled 'CEAXBuffer::SetSourceProperty_00c68510' | RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c5b7c0	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_NAME: ?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter' | RELOC_NAME: ?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z -> 00c5b480 labelled 'CSoftwareVoice::ProcessSampleBlock' | RELOC_NAME: ?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z -> 00c5b300 labelled 'CSoftwareVoice::AdvanceBuffer' | RELOC_NAME: ?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z -> 00c5af50 labelled 'CSoftwareVoice::ClearMix' | RELOC_NAME: ?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z -> 00c5afc0 labelled 'CSoftwareVoice::ApplyFilter' | RELOC_NAME: ?ProcessLP@CSalSwFilter@@QAEXPAFI@Z -> 00c6bae0 labelled 'CStateVariableFilter::Filter'
+00c604e0	RELOCATION_MATCH	PASS	RELOCATION_MATCH	STANDIN_LEAF ??0CEAXListener@@QAE@W4EAXVERSION@@@Z (catalog CEnvironmentSpellEffectInterface::CEnvironmentSpellEffectInterface; names another function)
+00cbf29f	RELOCATION_MATCH	PASS	RELOC_IDENTITY	RELOC_ALIAS: _strncmp -> 00bfeaf8 is the import thunk 'MSVCR71.DLL::strncmp'
+00d89710	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00e70460	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
+00ebe620	RELOCATION_MATCH	PASS	RELOCATION_MATCH	
