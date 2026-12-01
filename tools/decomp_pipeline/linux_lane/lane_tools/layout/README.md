@@ -10,3 +10,7 @@ include path). Members resolve through base subobjects; `-fdump-record-layouts-c
 a record is missing, a forcing copy of the source is dumped with `-fdump-record-layouts` (mode written to `<dump>/<stem>_<key>.mode`).
 A line counts only with numeric offsets: NO_FIELD / NO_RECORD means the gate is not met. Any change to this tool must re-pass the
 calibration set before use.
+
+r3 (RHP38-2, 2026-12-01): a member whose clang line ends in ` (empty)` (an empty-class member) is named like any member; before, it read
+NO_FIELD. Calibration: r1 / r2 / u1 26 / 26 identical to the accepted r2 outputs, plus a 27th line (HP38's 0x004E284B `CFlammableDef
+m_member`, an empty-class member): committed r2 NO_FIELD, r3 56 / 56 SAME_OFFSET. A base printed `(base) (empty)` still reads as a base.

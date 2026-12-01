@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""laymove_hp37.py (HP37, 2026-12-01; r2 after the coordinator's RHP37-2 calibration): a re-implementation of NF548's lost
+"""laymove.py (r3, HP38 2026-12-01: a member line ending in ` (empty)` is named, RHP38-2) <- laymove_hp37.py (HP37, 2026-12-01; r2 after the coordinator's RHP37-2 calibration): a re-implementation of NF548's lost
 tools/laymove548.py (R484-1 layout check for class-move rows). Same spec shape, same LAYMOVE columns.
 
 usage: laymove_hp37.py <spec.tsv> <out.tsv> <dumpdir> [--new-inc DIR] [--head-inc DIR]
@@ -87,7 +87,8 @@ def records(text):
             depth = (len(m.group(2)) - base) // 2
             t = body.strip()
             is_base = bool(re.search(r"\((primary base|base|virtual base)\)", t))
-            n = None if t.endswith(")") else t.split()[-1].lstrip("*&")
+            tn = re.sub(r"\s+\(empty\)$", "", t)   # HP38: an empty-class member prints `T name (empty)`; name it like any member
+            n = None if tn.endswith(")") else tn.split()[-1].lstrip("*&")
             node = [m.group(1), depth, n, t, is_base, []]
             while len(stack) > 1 and stack[-1][1] >= depth: stack.pop()
             stack[-1][5].append(node); stack.append(node)
