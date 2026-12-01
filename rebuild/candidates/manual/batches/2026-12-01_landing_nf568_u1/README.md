@@ -18,6 +18,7 @@ Run dirs: this one, `2026-12-01_landing_nf568_c3`, `2026-12-01_landing_nf568_c2`
 - RN568-3 at HEAD: no PDB set, table or self line holds the non-template right-hand spelling; no `drectve unit` T3 line; 0x00660980's landed
   self is the template spelling.
 - 0x00B63010 (outside NF568's pool): no open claim, hold or T3 line; only the two C3 rows spell RenderBaseBand.
-- land_all: pre x3, lander 26 + 2 + 1 landed / 0 held, multi-target 21 -> 21, tracker exactly 12 moves, pk clean, witness clean. Derived adds
-  not applied: C2 / C3 are self-resolved bindings; U1's are the RN568-1 stand-ins and slot lines whose targets' selves differ (HEAD debt).
+- land_all: pre x3, lander 26 + 2 + 1 landed / 0 held, multi-target 21 -> 21, tracker exactly 12 moves, pk clean, witness clean. Derived adds:
+  C2 / C3's 11 PDB bindings were applied afterwards (seven targets had no self or table line; fix commit, tracker 0 moves); U1's stay
+  unapplied (RN568-1 stand-ins, and slot lines whose targets' selves differ).
 - T3: 32 lines pulled and restored, 9 closed (`naming/T3_CLOSED_NF568.tsv`).

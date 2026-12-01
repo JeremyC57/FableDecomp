@@ -40811,3 +40811,14 @@ __purecall	00bfea08	00418b7a
 ??1CDriveManager@@UAE@XZ	009e4d90	009a6e80
 ??_ECDriveManager@@UAEPAXI@Z	009a6e80	009a6610
 ??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z	009a6b70	009a6610
+??$RemoveThingFromTaskList@VCVillageTaskTorch@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z	00660787	00659ea9
+??$RemoveThingFromTaskList@VCVillageTaskHorn@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z	00660894	00659ea9
+??$RemoveThingFromTaskList@VCVillageTaskPatrol@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z	0066090a	00659ea9
+??$RemoveThingFromTaskList@VCVillageTaskPickCrops@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z	00660980	00659ea9
+??$RemoveThingFromTaskList@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z	006609f6	00659ea9
+??$RemoveThingFromTaskList@VCVillageTaskCarryCrate@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z	00660a6c	00659ea9
+?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ	00b63010	00b66190
+?RenderSun@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z	00b63c00	00b66190
+?RenderMoon@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z	00b640e0	00b66190
+?RenderClouds@CEngineSkyRenderer@@AAEXM@Z	00b64fa0	00b66190
+?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z	00b65a20	00b66190
