@@ -1,4 +1,14 @@
 
+- **R-LINKORDER-1 (2026-12-01; owner: "i am unsure, you decide based on how retail did it"): a differing compiler-generated pick-any copy
+  is link-order debt, not a hold, when all four conditions are shown.** Case: 0x009F4590 CSurface::SaveAsTGA and 0x009F3DA0, whose objects
+  emit a 58-byte `??_GCSurface@@UAEPAXI@Z` where retail 0x0041C9C0 is 36 bytes.
+  1. The copy is compiler-generated (`??_G` / `??_E` / an implicit special member), never a user-written body.
+  2. The row's own retail bytes prove the cause: the leaf expands the inline body (here Uninitialise, twice), so retail's TU saw that body
+     and VC7.1 would have emitted the same expanded copy there. Retail's linker discarded it for an earlier TU's copy.
+  3. The EQ copy at the table address is already landed from another row (here 0x004979A0) and the definer link adds 0 duplicates.
+  4. No single-TU source form gives both the exact leaf and the exact copy, with the probes on record.
+  The row lands with a DEBT line naming the copy, its sizes and the owner row. This narrows NF559-1 and the 2026-11-20 rule for this case
+  only; a user-written body that reads NEQ at a table address still holds.
 - **wfh3 header-port workflow (2026-12-01; coordinator via the advisor): six items, porter -> adversarial verifier per item.** Four
   units land (UA F-WH1D-1 0x00B33010, UD F568-1 0x00734320, UB F570-1 0x00717D40, UE F570-3 0x00814D10; 8 moves). F571-7 and F571-4 are
   held. Landing: `batches/2026-12-01_landing_wfh3_ua/README.md`.
