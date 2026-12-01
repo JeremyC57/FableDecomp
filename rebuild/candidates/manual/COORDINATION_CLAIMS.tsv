@@ -909,3 +909,4 @@ date	account	item	kind	status	note
 2026-12-01	A	T1 caller respells, made-up scopes and data symbols: 1,092 caller rows (w22/agentNF481/ENTRIES.tsv)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
 2026-12-01	A	T1 scope / identifier / access caller renames: 183 caller rows	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
 2026-12-01	A	Codex pass 31 held rows (owner: unlocked, Codex cannot work now)	authoring	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	wfm1 inventory: regrade the best draft of every parked unlanded row at HEAD (421 rows: rebuild/candidates/manual/UNMATCHED_NOW.tsv group parked)	author	claimed	owner order 2026-12-01 (rows that match but are not landed get fixed); read-only grading, no row edits; landing claims follow per row
