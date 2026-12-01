@@ -853,3 +853,59 @@ date	account	item	kind	status	note
 2026-12-01	A	wfn2 pool 2: screened one-binder closures (15 binders: 0x0079D2D0 0x0079E300 0x0079E500 0x007A9800 0x007B1EB0 0x007BDAC7 0x007D4A60 0x007D5AD0 0x007E9410 0x007EB110 0x007EDCD0 0x007EEB20 0x0080D750 0x00814D90 0x00815C40)	naming	claimed	porter + adversarial verifier per pool; NUISystem targets excluded (RP-9)
 2026-12-01	A	wfn2 pool 3: screened one-binder closures (15 binders: 0x008270C0 0x0082EA50 0x008326A0 0x0083AF30 0x0083C230 0x0084DB30 0x00850410 0x00853830 0x00856DD0 0x0085ECF0 0x0086E5C0 0x00870750 0x00873030 0x0087B910 0x0087ED70)	naming	claimed	porter + adversarial verifier per pool; NUISystem targets excluded (RP-9)
 2026-12-01	A	wfn2 pool 4: screened one-binder closures (15 binders: 0x00880200 0x0088A070 0x0088ED20 0x008953A0 0x008A8EB0 0x008A9DB0 0x008A9DD0 0x008A9E30 0x008A9E60 0x008C0900 0x008CB780 0x008D03A0 0x008D6780 0x008D9530 0x008F0280)	naming	claimed	porter + adversarial verifier per pool; NUISystem targets excluded (RP-9)
+2026-12-01	A	naming queue (NAME_FIXES.tsv of the 2026-11-19 batches + the earlier queue)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	naming round 8: queue q11225..q11436 (NF93/NF94/NF95; slices in $S/w22/agentNF9x, locks in $S/w22/nflocks)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	naming round 8: queue q11225..q11442 (NF93/NF94/NF95)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	naming round 8: NF96 (NF94 blocked families q11339 / q11369 / q11427, q11204 / q11230, follow-ups q11443..q11467)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	naming round 8: NF97 (ports of the 29 rows held at nf95b, q11236 / q11237 / q11400 / q11436 / q11444 / q11447 / q11448)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	naming round 8: NF98 (unattempted ports q11251 / q11260..q11293 / q11333 / q11397 / q11420)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	rebuild/include/engine/CGameNavigatorManagerExternalInterface.h (q11441) + rebuild/include/engine/CTexture.h LEVELBYTELENGTH (q11272)	header	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	naming round 8: NF99 GameCODA naming pass (q11405, q11406 + the CSalSwBuffer::Release set incl. 0x00C5B300, q11410..q11412, binders of q11414 / q11415, q11476, q11477, q11492, q11493)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	naming round 8: NF96 part 2 (q11204 / q11230 same-TU decision, GetCardDef copies, q11453..q11467 open entries)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q11414,q11415,q11477,q11492,q11493,q11498,q11499,q11500,q11501,q11502,q11503,q11504,q11505,q11506,q11507,q11508,q11509,q11510,q11511,q11512,q11513,q11514,q11515,q11516,q11517,q11518,q11519,q11520,q115	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q11415,q11492,q11493,q11512,q11513,q11514,q11515,q11517,q11518,q11519,q11520,q11521,q11522,q11542,q11543,q11544,q11545,q11546,q11547,q11548,q11549,q11550,q11551,q11552,q11553,q11554,q11555,q11556,q115	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q11280,q11281,q11283,q11463,q11533	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q4182,q4194,q4258,q4413,q4429,q4446,q4452,q4453,q4493,q4524,q4610,q4645,q4671,q4756,q4761,q4767,q4769,q4770,q4777,q4909,q4912,q4918,q4924,q4925,q4926,q4927,q4944,q4973,q4991,q5080,q5205,q6156,q6164,q6	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q11492,q11493,q11512,q11513,q11514,q11515,q11517,q11518,q11519,q11520,q11521,q11522,q11543,q11544,q11545,q11546,q11547,q11548,q11549,q11550,q11551,q11552,q11553,q11554,q11555,q11556,q11557,q11558,q115	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	0x00C4F600, 0x00CF4EC0	author	released	owner 2026-12-01: "un reserve any reserved rows" (all reservations released; was B's claim of 2026-11-21)
+2026-12-01	A	0x0093D270, 0x00C73050, 0x007602F0, 0x00763060, 0x008E18D0, 0x00A4EFC0, 0x00CF4EC0	author	released	owner 2026-12-01: "un reserve any reserved rows" (all reservations released; was A's claim of 2026-11-21)
+2026-12-01	A	q12300,q11760,q11873,q12340,q12262,q12265	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12339	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	0x00763060,0x007602F0	authoring	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12387,q12388,q12389,q12226,q12227,q12228,q12229,q12383	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12226,q12227,q12228,q12229,q12401,q12383	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12226,q12227,q12228,q12229,q12402,q12403	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	0x00763060,0x00B30B50,0x008E18D0,0x00CF4EC0, 0x0093D270	authoring	released	owner 2026-12-01: "un reserve any reserved rows" (all reservations released; was A's claim of 2026-11-22)
+2026-12-01	A	0x008E18D0,0x00CF4EC0, 0x0093D270	authoring	released	owner 2026-12-01: "un reserve any reserved rows" (all reservations released; was A's claim of 2026-11-22)
+2026-12-01	A	18 unlanded rows with /d2inl* drafts (scratch w22/auth17/ROWS.tsv)	authoring	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12625-q12628	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12629-q12634	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	0x0066B370,0x00A68DE0,0x00839420,0x00651273,0x00816410	authoring	released	owner 2026-12-01: "un reserve any reserved rows" (all reservations released; was A's claim of 2026-11-22)
+2026-12-01	A	q12635-q12640	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12653-q12658	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	0x00839420,0x00651273,0x00816410,0x00A68DE0	authoring	released	owner 2026-12-01: "un reserve any reserved rows" (all reservations released; was A's claim of 2026-11-22)
+2026-12-01	A	q12663-q12667,q12659	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	0x00651273,0x00816410,0x00A68DE0	authoring	released	owner 2026-12-01: "un reserve any reserved rows" (all reservations released; was A's claim of 2026-11-22)
+2026-12-01	A	land1122p27 + land1122auth24 NAME_FIXES (137 lines)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12668-q12672,q12659	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	NF237 open + deferred lines (63), 0x0122DEE0, 0x0049D800, 0x004046B0 / 0x004AB490	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12673-q12676,q12659 + L38/L39	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	NF239 open lines (42) + list<CComponent*> family + 0x004046B0 / 0x0049D800 / 0x01296F14	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	q12677-q12679,q12676,q12659	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	NF241 open lines (39) + 0x004046B0 family + DTOR_OUTOFLINE census + L108-L110	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	agent NF330: NF324 Q1 thin-family remainder (95 rows NF329 did not reach)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	agent NF335: NF324 Q2, flat rows whose own test calls the flattened name (81)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	agent NF343: pick-any debt, largest copy groups (T3 nf340)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	agent NF375 T3 queue stale-line sweep v2 (lines a landing since NF342 may have fixed)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	Codex pass 29: 200 parked rows (pending/2026-11-25_codex_pass29/RESERVED.tsv), incl. AUTH26's 8 (AUTH26 released by the owner)	authoring	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	agent NF428: CCountedPointer<T> family (stand-in ~CCountedPointer / ShareData copies, Reset / DeleteData caller respells)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	agent NF429: CAIStateGroup_* class family (virtual overrides on VIRTUAL_MODEL opt-ins)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	Codex pass 30: the 100 largest parked rows no Codex pass has had (pending/2026-11-27_codex_pass30/RESERVED.tsv)	authoring	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	AUTH30: the 16 Codex pass 29 rows Codex held (4 DIFFER, 4 pick-any, 6 vftable, 2 source review), released from CODEX29	authoring	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	AUTH30B: takes over the 16 AUTH30 rows plus 0x00D04AE0 (R1 control) and the Alloc rows 0x00D05910 / 0x00D05FE0 (R2 ports), under the 2026-11-27 advisor rulings in EXTRA_RULES	authoring	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	Codex pass 31: 57 rows (pending/2026-11-28_codex_pass31/rows.tsv)	authoring	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	0x005458A0 0x0064FDB4 0x007D75A0 0x009F3DA0 0x009F4590 0x00D05A60 0x00D06130 0x00D2D1A0 0x00D67890 0x00DA71E0 0x00DB3FA0 0x00E0CA50 0x00E70460 0x00EB5750 0x00EBE620 0x00F277F0	land	released	owner 2026-12-01: "un reserve any reserved rows" (all reservations released; was A's claim of 2026-11-28)
+2026-12-01	A	T1 caller respells, signature tails: 382 caller rows (w22/agentNF480/ENTRIES.tsv)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	T1 caller respells, made-up scopes and data symbols: 1,092 caller rows (w22/agentNF481/ENTRIES.tsv)	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	T1 scope / identifier / access caller renames: 183 caller rows	naming	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
+2026-12-01	A	Codex pass 31 held rows (owner: unlocked, Codex cannot work now)	authoring	done	stale claim closed 2026-12-01 (owner: fix stale status); names no unlanded row
