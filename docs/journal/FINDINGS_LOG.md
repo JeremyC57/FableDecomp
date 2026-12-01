@@ -1728,3 +1728,6 @@ against CODAApi.lib, or stay compiled C++?
   same gap is why 0x0044AA60 needed `--addrs` for a `??_G` copy.
 - Tools item: fold `??_E` to `??_G` in pk_all's source b / c lookup (both directions), then re-read the AnyGroup census. Until then, a
   deleting-destructor copy's pk line can miss an address; check the `??_E` table line by hand.
+- **Fixed (2026-12-01):** pk_all `--fold-eg` (opt-in, then land_check's default). On the 53 HEAD objects of this round's landings,
+  output with and without it differs on 2 objects only, each a `??_G` copy gaining its `??_E` address (0x0092D7C0's ??_GCAnimFilterBase at
+  0x0041CCE4, 0x00954900's ??_G CIntelligentPointer at 0x004D6915; both already debt). HP34's AnyGroup copy now reads NEQ at 0x0041CCE4.
