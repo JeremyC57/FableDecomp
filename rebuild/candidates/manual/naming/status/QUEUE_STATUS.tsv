@@ -182,7 +182,7 @@ line	tag	address	correct_symbol	status	other_spellings
 184	524	00661e70	?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ	partial	?IsBusy@CThingCreatureBase@@QBE_NXZ
 185	524	006644f0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	partial	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z
 186	524	00693ef0	??1CCreatureActionBase@@UAE@XZ	partial	??1CCreatureActionBase || ??1CCreatureAction_PlayAnimationBase@@QAE@XZ
-187	524	00694430	?FinishAction@CCreatureActionBase@@UAEXXZ	partial	?CCreatureAction_Base_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z
+187	524	00694430	?FinishAction@CCreatureActionBase@@UAEXXZ	closed	
 188	524	008425e0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	closed	
 189	524	00843a80	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z	partial	??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z
 190	524	008427e0	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11M_NJJ@Z	closed	
@@ -3398,7 +3398,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3886	c706	007ca630	?OnKill@CTCHeroReceiveItems@@UAEXXZ	closed	
 3887	c706	006925a0	?HasPerformedAction@CCreatureActionBase@@QBE_NXZ	partial	?Check@CCreatureAction_SummonerLightningOrbInto@@QAE_NXZ || ?CreatureForcePush_Check@@YI_NPAVCCreatureAction_ForcePushOutOf@@@Z || ?HasPerformedAction@CCombatActionBase@@QBE_NXZ || ?IsChestOpen@CCreatureAction_OpenChest@@QAE_NXZ || ?UnsheatheWeapons_CheckPredicate@@YI_NPAUCCreatureAction_UnsheatheWeapons_Methods@@@Z
 3888	c706	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial	?BaseFinishAction@CCreatureAction_Base@@QAEXXZ || ?CreatureAction_FinishAction_Base@@YIXPAVCCreatureAction_ForcePushOutOf@@@Z || ?FinishAction@CCombatActionBase@@QAEXXZ || ?FinishAction_00859a20@Base@@UAEXXZ || ?UnsheatheWeapons_BaseFinishAction@@YIXPAUCCreatureAction_UnsheatheWeapons_Methods@@@Z
-3889	c706	00694430	?FinishAction@CCreatureActionBase@@UAEXXZ	partial	?CCreatureAction_Base_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z
+3889	c706	00694430	?FinishAction@CCreatureActionBase@@UAEXXZ	closed	
 3890	c706	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
 3891	c706	004c9b80	?Kill@CThing@@QAEX_N@Z	partial	?Kill@CThing@NCreatureMode@@QAEX_N@Z || ?Kill@CThing@X_006e11f0@@QAEX_N@Z
 3892	c706	00833a10	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z	closed	
@@ -10820,7 +10820,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13700	nf409	00657138	??0?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@Z	closed	
 13701	nf409	00656c0a	??0CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAE@JJM@Z	closed	
 13702	nf409	00440c40	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	partial	??1?$vector@VCConversation@@U?$allocator@VCConversation@@@std@@@std@@QAE@XZ || ??1CPrimitiveHandleVector@@QAE@XZ || ??1CRetailHandleVector@@QAE@XZ || ??1CRetailHandleVector@NPlayerGui@@QAE@XZ || ??1InnerMember@@QAE@XZ || ?DestructFirstMember_00440c40@@YIXPAX@Z || ?SubObj_dtor@@YIXPAUSubObj@@@Z || @FableBaseDtor_006568bb@4
-13705	nf427	0069f4f0	?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ	open	?PerformAction@CCreatureAction_SheatheItemToInventory@@QAEXXZ
+13705	nf427	0069f4f0	?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ	closed	
 13710	nf430	00442760	?ClearPrimitives@CDrawBase@NPlayerGui@@UAEXXZ	closed	
 13711	nf431	006b8390	?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z	closed	
 13712	nf431	006b8310	?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEXPAXABVC3DVector@@@Z	partial	?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffects@@QAEXPAXABVC3DVector@@@Z

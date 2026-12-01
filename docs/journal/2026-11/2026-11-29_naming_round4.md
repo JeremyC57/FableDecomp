@@ -1268,3 +1268,11 @@ BRIEF_NF_BATCH (RN567-1..3), DEBT_BY_CLASS.
 ### Agents stopped (2026-12-01, owner: usage running out)
 NF566, HP36 and NF568 were stopped mid-work and their locks released. Their text state is saved in `pending/2026-12-01_{nf566,hp36,nf568}_partial/`
 with resume notes in `pending/2026-12-01_STOPPED_AGENTS.md`. Nothing of theirs landed; HEAD stays at agree_pdb 32,631.
+
+### New coordinator session (2026-12-01): lane reused, NF566 landed, three agents relaunched
+The old scratchpad was gone; the Wine VC7.1 lane of an older session's scratchpad was reused by symlink (cl 13.10.3077, retail exe,
+vendor trees) after a 12-row mixed regrade, with fresh work dirs. Fresh tracker at 5c6c15eccf reproduced agree_pdb 32,631. NF566 landed
+from its saved partial (run dirs rebuilt from drafts, fingerprinted against its objcmp evidence 17 / 17): agree_pdb 32,647
+(`batches/2026-12-01_landing_nf566_r1/README.md`). Relaunched: NF568 (saved brief), HP37 (HP36's item 2, F567-1, F567-2, HP36's rest,
+HEADER_QUEUE) and NF569 (28 one-binder closure binders, 68 targets; bin recomputed: 918 clean binders, 15 close 3 targets, 89 close 2).
+HP36's unit u1 lands next (RHP36-1: as debt).

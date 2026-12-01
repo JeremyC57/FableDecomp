@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008cafa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008cafa0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008cafa0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+008cafa0   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+008cafa0   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 1
+  008cafa0 RELOCATION_MATCH CCreatureAction_SummonerFlameSlice::?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ

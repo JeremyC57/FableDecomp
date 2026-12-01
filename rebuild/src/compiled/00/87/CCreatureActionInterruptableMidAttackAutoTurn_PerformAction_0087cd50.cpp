@@ -1,72 +1,53 @@
-// CCreatureAction_InterruptableMidAttackAutoTurn::PerformAction() -- if the animation entry's parameters allow it and the target is alive, put the target's mode manager into mode 0x1F
-// Leaf: ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0087CD50, length 145 bytes (+ int3 padding).
-// Model: rebuild/include/engine/CCreatureAction_InterruptableMidAttackAutoTurn.h is the flattened PDB layout and sits high against the bytes (CCreatureActionBase is 0xb4 bytes in the PDB, 0xa8 in retail: retail containers are 12 bytes), so `this` is a local model with the retail offsets.
-// Callees: the animation entry's parameter getter @ 0x00738A00 (thiscall on PAnimEntry.Data at +0x74, `void (T** out)`: a type-6
-// lookup in the entry's own map with a global default map as fallback; manifest "CTCInterface_GetAnimation"),
-// CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the target pointer at +0xa8, three times), CVectorMap::LowerBound @ 0x0040F020
-// (inlined GetInterface for type 0x31), CTCCreatureModeManager::AddMode @ 0x0073AE10.
-// Shape: the parameters pointer (fetched in an inline accessor, so its out pointer is an inner-scope local) and the GetInterface key share the single `push ecx` frame word (the absent GetInterface arm
-// reads it back as the out pointer); IS_THING_ALIVE inlined; AddMode tail-duplicated into both GetInterface arms.
-class CTCBase;
+// CCreatureAction_InterruptableMidAttackAutoTurn::PerformAction() -- if the animation entry's combat component marks a melee flourish and the target is alive, put the target's mode manager into mode 0x1F
+// Leaf: ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0087CD50, length 145 bytes (+ int3 padding). Vftable slot 3 of 0x012778CC.
+// Callees: ??$GetComponent@VCAnimComponentCombatMisc@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatMisc@@@Z 0x00738A00,
+//   CBaseIntelligentPointer::GetPItem 0x00A01B50 (PTarget +0xa8), CVectorMap::LowerBound 0x0040F020 (inlined GetTC for type 0x31),
+//   CTCCreatureModeManager::AddMode(unsigned long) 0x0073AE10 (tail-duplicated into both GetTC arms).
+// NF566 (2026-12-01; NF554-1 slot-named row, bin hdr_new_slot): onto engine/CCreatureAction_InterruptableMidAttackAutoTurn.h
+//   (VIRTUAL_MODEL, slot 3 public virtual) over the KRAKEN_ROAR CCombatActionBase (PTarget +0xa8, the PASS30 GetPAnimationEntry) and
+//   engine/CAnimComponentCombatMisc.h (MeleeFlourish +0x08). Ego_r.pdb 0x00840240 / FableWin.pdb
+//   ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ. Slot reading (NF563-2): Ego_r vftable 0x01087414 slot 3 is the
+//   same name; retail slots 2 (0x00692DB0 EditUpdate) and 4 (0x0087C770 FinishAction) are agree_pdb. Second check (NF542-2): Ego_r's twin
+//   calls GetComponent<CAnimComponentCombatMisc>, LowerBound and AddMode (twice) at the same points. Was the row-local
+//   ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ.
+#define FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACKAUTOTURN_VIRTUAL_MODEL
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CBaseObject;
-class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+class CTCBase;
+#include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
-
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined, landed 0x0094DBC0 form).
-inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
-{
-    if (p.Get() != 0) {
-        if (!p.Get()->IsDead())
-            return true;
-    }
-    return false;
-}
-class CTCCreatureModeManager { public:             // interface type 0x31
-    bool AddMode(unsigned long mode);       // 0x0073AE10
-};
-struct CAnimationParameters {
-    unsigned char _pad00[8];
-    bool m_autoTurn;                        // +0x08 flag tested before turning the target
-};
-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x00738A00 ??$GetComponent@VCAnimComponentCombatMisc@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatMisc@@@Z (was ?GetParameters@CAnimationEntry@@QAEXPAPAUCAnimationParameters@@@Z)
-class CAnimComponentCombatMisc;
-class CAnimationEntry { public:
- public: template <class T1> void GetComponent(T1 const**) const; };
-
-class CCreatureActionBase { public:                // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _pad04[0x74 - 4];         // +0x04
-    CAnimationEntry* PAnimEntry_Data;       // +0x74 CCountedPointer<CAnimationEntry>::Data
-    unsigned char _pad78[0xa8 - 0x78];      // +0x78
-};
-class CCreatureAction_InterruptableMidAttackAutoTurn : public CCreatureActionBase { public:
-    CIntelligentPointer<CThing> PTarget;        // +0xa8 the creature being attacked
-    void PerformAction();
-    // inline accessor: its out pointer lives in an inner scope, so it shares the frame word with the lookup key
-    bool GetAutoTurn() const
-    {
-        CAnimationParameters* params;
-        reinterpret_cast<const CAnimationEntry*>(PAnimEntry_Data)->GetComponent<CAnimComponentCombatMisc>((CAnimComponentCombatMisc const**)(&params));
-        return params->m_autoTurn;
-    }
-};
+#include "engine/CAnimationEntry.h"
+#include "engine/CAnimComponentCombatMisc.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CCreatureAction_InterruptableMidAttackAutoTurn.h"
 
 void CCreatureAction_InterruptableMidAttackAutoTurn::PerformAction()
 {
-    if (GetAutoTurn() && IS_THING_ALIVE(PTarget)) {
-        CTCCreatureModeManager* modes;
-        PTarget.Get()->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
-        modes->AddMode(0x1F);
+    bool melee_flourish;
+    {
+        const CAnimComponentCombatMisc* combat_misc;
+        GetPAnimationEntry()->GetComponent(&combat_misc);
+        melee_flourish = combat_misc->IsMeleeFlourish();
+    }
+    if (melee_flourish && IS_THING_ALIVE(PTarget)) {
+        CTCCreatureModeManager* mode_manager;
+        PTarget->GetTC(TCI_ENTITY_MODE_MANAGER, &mode_manager);
+        mode_manager->AddMode(0x1F);
     }
 }

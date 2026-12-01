@@ -1,24 +1,16 @@
-// CDiskFileWin32::GetPathname() const -- copy of the path this file was opened with
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00401690, 22 bytes. Callees: CWideString copy constructor.
-//
-// Returns the stored `Pathname` by value. The file keeps the full path it was opened with so error
-// messages and the installer's progress display can name the file; this hands the caller its own
-// CWideString copy, built in the caller-supplied return slot.
-//
-// Matching: the return value is constructed in place (hidden return pointer in [esp+4]), so the body
-// is one copy-constructor call with `&Pathname` (this+0x18) as the source; CWideString is modelled as a
-// single pointer so the constructor takes one argument.
-namespace N_0099b720 { struct CWideString {
-    char* p;                        // string storage pointer
-    CWideString(const char* s);     // copy-construct from existing storage
-}; } using N_0099b720::CWideString;
+// CDiskFileWin32::GetPathname() const -- a copy of the path this file was opened with (Pathname +0x18), built in the caller's return slot
+// Leaf: ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00401690, 22 bytes, thiscall, `ret 4` (the hidden return pointer); reached only through vftable slot 11.
+// Callees: CWideString::CWideString(const CWideString&) @ 0x0099B720.
+// NF566 (2026-12-01; NF563 draft, RN564-3 split; NF554-1 slot-named row, slot 11 of vftable 0x0122D06C, RTTI .?AVCDiskFileWin32@@): onto engine/CDiskFileWin32.h
+//   (FABLE_RETAIL_CDISKFILEWIN32, declaration line 48, public virtual const) as the landed CDiskFileWin32 rows (0x0099AC90 MovePosition);
+//   Ego_r.pdb 0x00403660 / FableWin.pdb 0x01871440 ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ. Second check (NF542-2): Ego_r's 22-byte
+//   twin is the same body (one ??0CWideString@@QAE@ABV0@@Z call, `ret 4`); Ego_r's vftable 0x010208A4 has retail's slot order (slots 1, 2, 6, 8
+//   by name, every slot the same ret N). Was the row-local stand-in ?GetPathname@CDiskFileWin32@@QBE?AUCWideString@N_0099b720@@XZ.
+#define FABLE_RETAIL_CDISKFILEWIN32
+#include "engine/CDiskFileWin32.h"
 
-class CDiskFileWin32 { public:
-    char pad[0x18];                 // access type, position, length, handle, opened flag
-    char name[4];                   // Pathname (CWideString) at +0x18
-    CWideString GetPathname() const;
-};
-
-CWideString CDiskFileWin32::GetPathname() const {
-    return CWideString(this->name);
+CWideString CDiskFileWin32::GetPathname() const
+{
+    return Pathname;
 }

@@ -1,22 +1,33 @@
-#pragma optimize("s",on)
-#include "rebuild_abi.h"
-// GFSerialiseVectorBinaryOut<float> @ 0x00466A75 (retail, 50 bytes): write a 4-byte-element vector to a binary stream.
-// The stream (a CDataOutputStream) arrives in ecx, the vector's {first, last} in edx.
-//   count = (last - first) >> 2 goes out through CDataOutputStream::WriteLong(long) @ 0x00993EB0,
-//   then every element's raw dword (`push [first+i*4] ; call`) through the same WriteLong.
-// engine/CDataOutputStream.h is data-only; CDataOutputStream is the lane's method carrier
-// (as in the landed 0x00B17F70). WriteULong(unsigned long) is the separate body at 0x00993EA0.
+// GFSerialiseVectorBinaryOut<long>(CDataOutputStream& stream, std::vector<long>& value) -- write the element count, then every element as a signed long
+// Leaf: ??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00466A75, 50 bytes, __fastcall (stream in ecx, vector in edx), plain `ret`; size TU
+//   (count = (finish - start) >> 2 through WriteSLONG 0x00993EB0, then `push [start + i*4]` through the same WriteSLONG).
+// Identity: called from TransferVector<long> 0x00466A47 (the save arm, 0x00466A62) and nine other retail sites (0x0058160C, 0x006751DC,
+//   0x00675ECB, 0x00675EF6, 0x006D8F35, 0x006D8F60, 0x006D8F8B, 0x0074C615, 0x007B1F35); 0x00466A47 already binds this spelling.
+//   FableWin.pdb name ??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+//   (one PDB). The same 50 bytes are also at 0x004720F1 (the <EOpinionAttitudeType> instance): two template instances,
+//   one name per address (NF529-1).
+// NF566 (2026-12-01; F564-6): the member template body on the shared headers (engine/CDataOutputStream.h retail branch, engine/CPersistTraits.h
+//   primary TransferBinaryOut `stream.WriteSLONG((long)value)`, STLport std::vector), explicitly instantiated for long.
+//   Was the free stand-in ?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z (shared by 0x004720F1 and 0x00466A75).
+// Callee: ?WriteSLONG@CDataOutputStream@@QAEXJ@Z 0x00993EB0.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#include "stlport/fable_containers.h"
 #include "engine/CDataOutputStream.h"
-struct FloatVecRange {
-    long* first;   // +0x00  begin
-    long* last;    // +0x04  end
-};
-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* /*edx*/ vec)
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+
+#pragma optimize("s", on)
+
+template <class T> void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value)
 {
-    FloatVecRange* r = (FloatVecRange*)vec;
-    long count = (long)(((char*)r->last - (char*)r->first) >> 2);
-    thisptr->WriteSLONG(count);
-    for (long i = 0; i < count; ++i) {
-        thisptr->WriteSLONG(*(long*)((char*)r->first + i * 4));
-    }
+    CPersistTraits<T> traits;
+    long count = value.size();
+    stream.WriteSLONG(count);
+    for (long i = 0; i < count; ++i)
+        traits.TransferBinaryOut(stream, value[i]);
 }
+
+template void FABLE_FASTCALL GFSerialiseVectorBinaryOut<long>(CDataOutputStream& stream, std::vector<long, std::allocator<long> >& value);

@@ -1,0 +1,5 @@
+nf303	0x00694430	port (census)	binder -: entry 138: every stand-in table line binds through a made-up scope, a free function or another real class (FREE 1; tools/census303.py, evidence/census.tsv).
+nf303	0x0084B100	port (census)	binder -: entry 224: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
+nf324	0x00401670	held	00401670 skipped-held ?GetLength@CDiskFileWin32@@UBEJXZ work/exp_b2 SKIP: identity: engine/CDiskFileWin32.h defines GetLength inline in some branch: a strong self would collide with its pick-any copies (nf86 / nf88 form)
+nf324	0x00401680	held	00401680 skipped-held ?IsOpen@CDiskFileWin32@@UBE_NXZ work/exp_b2 SKIP: identity: engine/CDiskFileWin32.h defines IsOpen inline in some branch: a strong self would collide with its pick-any copies (nf86 / nf88 form)
+nf324	0x008421C0	port	008421c0 skipped-port ?FinishAction@CCreatureAction_GetOutOfBed@@UAEXXZ triage (-): unit: the row's own test calls CCreatureAction_GetOutOfBed_FinishAction

@@ -1,85 +1,80 @@
-// CMessageEventManager::FindMostRecentMessage<CFilter_Bind3<CMessageEventFilter_IsOfType,CMessageEventFilter_IsOriginatedByThing,CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange> > >(const CFilter_Bind3<...>&) -- first message that is of the type, originated by the thing and whose originator passes the 2D range filter
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0090E090, 144 bytes (padding included).
-// Leaf: FindMostRecentMessage
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Shape: the landed FindMostRecentMessage template (0x00746260) with a three-filter bind: the first two
-// filters are out-of-line operator() calls (0x006AF1C0 IsOfType, 0x006AF200 IsOriginatedByThing),
-// the third (ThingSearchFilter<In2DRange>) is inlined: the event's POriginator intelligent pointer
-// (+0x48) is fetched with GetPItem (0x00A01B50) three times (non-null, all five low bits of the
-// thing's +0x6c word set, non-null again) and the wrapped CThingFilter_In2DRange (0x006A76B0) decides.
-// The manager is spilled to the `push ecx` word because ebx is reused for the third filter.
-class CThing;
-class CMessageEvent;
-
-class CBaseObject { public:
-    unsigned char _pad[0x6c];
-    unsigned long m_flags6c;                       // +0x6c
-};
-
+// CMessageEventManager::FindMostRecentMessage<CFilter_Bind3<CMessageEventFilter_IsOfType,CMessageEventFilter_IsOriginatedByThing,CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange> > >(const CFilter_Bind3<...>&) const -- the newest queued message that is of the type, originated by the thing and whose originator passes the 2D range filter, else null
+// Leaf: ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0090E090, 138 bytes (`ret 4`), a pick-any COMDAT called from 0x0090CFCD (CAIStateGroup_MinionGossip::IsRunnable
+//   0x0090CC40) and 0x00934C1A (0x00934920).
+// Callees: CMessageEventFilter_IsOfType::operator() 0x006AF1C0, CMessageEventFilter_IsOriginatedByThing::operator() 0x006AF200,
+//   CBaseIntelligentPointer::GetPItem 0x00A01B50 (the originator, inline ThingSearchFilter), CThingFilter_In2DRange::operator() 0x006A76B0.
+// NF566 (2026-12-01; F564-8): the shared member template on engine/CMessageEventManager.h (FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT with
+//   _ORIGINAL_LOCAL, the FableWin donor's const-reference walk) over engine/CFilter_Bind3.h and engine/CMessageEventFilters.h, with the
+//   prelude of the landed binder 0x0090CC40 (which already binds this const spelling), explicitly instantiated for the three-filter bind.
+//   Ego_r.pdb / FableWin.pdb name the member template ??$FindMostRecentMessage@<filter>@CMessageEventManager@@QBEPBVCMessageEvent@@ABV<filter>@@Z
+//   (const member, const result). Was the row-local QAEPAV form ??$FindMostRecentMessage@...@CMessageEventManager@@QAEPAVCMessageEvent@@ABV...@Z.
+#define FABLE_RETAIL_MINION_GOSSIP_PREDICATES_PASS29
+#define FABLE_RETAIL_FILTER_BIND3_FUNCTION
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
+#define FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMQUERY
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-struct SMessageNode {                              // list node: next, prev, then the event at +8
-    SMessageNode*  m_pNext;
-    SMessageNode*  m_pPrev;
-    unsigned char  m_value[0x58];                  // +0x08 CMessageEvent
-    CMessageEvent* GetEvent() { return (CMessageEvent*)m_value; }
-};
-struct CMessageList {
-    SMessageNode* m_pHead;
-};
-
-class CMessageEventFilter_IsOfType { public:
-    bool operator()(const CMessageEvent& event) const;   // 0x006AF1C0 Ego_r/FableWin ??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z
-};
-class CMessageEventFilter_IsOriginatedByThing { public:
-    bool operator()(const CMessageEvent& event) const;   // 0x006AF200 Ego_r/FableWin ??RCMessageEventFilter_IsOriginatedByThing@@QBE_NABVCMessageEvent@@@Z
-};
-class CThingFilter_In2DRange { public:
-    bool operator()(const CThing& thing) const;    // 0x006A76B0 Ego_r/FableWin ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z
-};
-
-inline const CBaseIntelligentPointer& GetOriginator(CMessageEvent* event)   // POriginator at +0x48
-{
-    return *(const CBaseIntelligentPointer*)((char*)event + 0x48);
-}
-
-template <class F> class CMessageEventFilter_ThingSearchFilter { public:
-    const F* m_pFilter;
-    bool operator()(CMessageEvent* event) const
-    {
-        const CBaseIntelligentPointer& originator = GetOriginator(event);
-        if (originator.GetPItem() && !(~originator.GetPItem()->m_flags6c & 0x1f)) {   // all five low bits set: `not eax ; test al,1Fh`
-            CThing* thing = (CThing*)originator.GetPItem();
-            if (thing)
-                return (*m_pFilter)(*thing);
-        }
-        return false;
-    }
-};
-
-template <class A, class B, class C> class CFilter_Bind3 { public:
-    const A* m_pFirst;
-    const B* m_pSecond;
-    const C* m_pThird;
-    bool operator()(CMessageEvent* event) const { return (*m_pFirst)(*event) && (*m_pSecond)(*event) && (*m_pThird)(event); }
-};
-
-class CWorld;
-class CMessageEventManager { public:
-    CWorld*      World;                            // +0x00
-    CMessageList Messages;                         // +0x04
-    template <class TFilter> CMessageEvent* FindMostRecentMessage(const TFilter& filter)
-    {
-        for (SMessageNode* node = Messages.m_pHead->m_pNext; node != Messages.m_pHead; node = node->m_pNext) {
-            CMessageEvent* event = node->GetEvent();
-            if (filter(event))
-                return event;
-        }
-        return 0;
-    }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_INLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
+#define FABLE_RETAIL_CMESSAGEEVENT
+#define FABLE_RETAIL_CMESSAGEEVENT_ORIGINATOR_ORIGINAL
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ISOFTYPE_CTOR
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_IN2DRANGE_CTOR
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_FINDRECENT
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_ORIGINAL_LOCAL
+#define FABLE_RETAIL_CMESSAGEEVENTMANAGER_REMOVE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MOVETOPOSPROXIMITY
+#define FABLE_RETAIL_CAISTATEGROUPBASE_INTERACTWITH
+#define FABLE_RETAIL_CAISTATEGROUP_GOSSIP
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
+#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CMESSAGEEVENTFILTERS_ORIGINAL_GUARD
+#define FABLE_RETAIL_CTHINGFILTER_ISVALIDGOSSIPEE_ORIGINAL_MEMBERS
+#include "fable_string.h"
+#include "engine/EMessageEventType.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CMessageEvent.h"
+#include "engine/CMessageEventFilters.h"
+#include "engine/CMessageEventManager.h"
+#include "engine/CFilter_Bind3.h"
 
 typedef CFilter_Bind3<CMessageEventFilter_IsOfType, CMessageEventFilter_IsOriginatedByThing,
-                      CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange> > CBoundFilter_0090e090;
-template CMessageEvent* CMessageEventManager::FindMostRecentMessage<CBoundFilter_0090e090>(const CBoundFilter_0090e090& filter);
+    CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange> > CBoundOwnGossipFilter;
+template const CMessageEvent* CMessageEventManager::FindMostRecentMessage<CBoundOwnGossipFilter>(const CBoundOwnGossipFilter& filter_func) const;

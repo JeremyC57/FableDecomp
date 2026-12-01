@@ -1,0 +1,3 @@
+address	kind	count_head	count_new	note
+00a00950	source form (RHP36-1)	-	-	out-of-line CalcCRC body with the hand-expanded CCRC::Calc loop under FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE; retail most likely had a header-inline CalcCRC over an inlinable CCRC::Calc (HEADER_QUEUE RHP36-1)
+00a25040	source form (RHP36-1)	-	-	the first CRC spelled as the wrapper body CCRC::Calc(0, &State, sizeof(State)) instead of a CalcCRC call; retail inlines the wrapper here (HEADER_QUEUE RHP36-1)

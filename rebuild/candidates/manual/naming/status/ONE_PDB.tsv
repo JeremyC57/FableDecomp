@@ -2,6 +2,7 @@ address	set	witnessed_by_other_row	symbol
 00401374	fablewin	y	__matherr
 00401650	fablewin	y	?IsIOFinished@CAFile@@UBE_NXZ
 00401660	fablewin	y	?GetAlignment@CAFile@@UBEJXZ
+00401670	fablewin	n	?GetLength@CDiskFileWin32@@UBEJXZ
 004016f0	fablewin	y	??0CDisplayManagerInit@@QAE@XZ
 00403600	fablewin	y	?DeleteData@?$CCountedPointer@VCAProgressDisplay@@@@SIXPAX@Z
 00403630	fablewin	y	?DeleteData@?$CCountedPointer@VCFileInstaller@@@@SIXPAX@Z
@@ -482,6 +483,7 @@ address	set	witnessed_by_other_row	symbol
 0046fd39	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EClothingSuitPart@@@@QAEXAAVCMemoryDataInputStream@@AAW4EClothingSuitPart@@@Z
 0046fddd	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EHeroAttachableAppearanceModifierType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHeroAttachableAppearanceModifierType@@@Z
 00471f93	fablewin	n	?GetSizeofClass@COpinionDeedReactionDef@@UAEKXZ
+004720f1	fablewin	y	??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
 004732da	fablewin	n	?GetSizeofClass@CEnvironmentThemeDef@@UAEKXZ
 00473617	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ELightingChannel@@@@QAEXAAVCMemoryDataInputStream@@AAW4ELightingChannel@@@Z
 00477424	fablewin	y	?GetSizeofClass@CEngineLocalDetailLayerDef@@UAEKXZ

@@ -1,48 +1,32 @@
-#include "rebuild_abi.h"
+// behaviour test for 0x00466A75 GFSerialiseVectorBinaryOut<long>: the stream sees the element count first, then every element once, in order.
+// NF566 (2026-12-01): the row is now the shared template instance on engine/CDataOutputStream.h; this test supplies a recording
+// CDataOutputStream::WriteSLONG (the pass line keeps the row's registered pattern) and hands the instance a three-element STLport vector laid out by hand (start / finish / end_of_storage).
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#include "stlport/fable_containers.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+
 #include <stdio.h>
 
-/* Retail advances the range in 4-byte strides (ebx*4, span>>2) and pushes each
-   element as a raw dword value; model the element sink as WriteElem(int). */
-struct FloatVecRange {
-    int* first;
-    int* last;
-};
+template <class T> void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T, std::allocator<T> >& value);
 
-/* Spy for CDataOutputStream::WriteSLONG(0x00993EB0): the first call carries the count, the rest the elements. */
-class CDataOutputStream { public:
-    int  seenCount;
-    int  elemSum;
-    int  elemCnt;
-    int  calls;
-    void WriteSLONG(long value);
-};
+static long g_calls, g_count, g_sum, g_elems;
+void CDataOutputStream::WriteSLONG(long value) { if (g_calls++ == 0) g_count = value; else { g_sum += value; ++g_elems; } }
 
-void CDataOutputStream::WriteSLONG(long value) { if (calls++ == 0) seenCount = value; else { elemSum += value; ++elemCnt; } }
-
-void __fastcall GFSerialiseVectorBinaryOut_float(CDataOutputStream* thisptr, void* vec);
+struct VectorWords { long* start; long* finish; long* end_of_storage; };
 
 int main(void)
 {
-    int data[3];
-    data[0] = 10;
-    data[1] = 20;
-    data[2] = 30;
-
-    FloatVecRange r;
-    r.first = &data[0];
-    r.last  = &data[3];
-
-    CDataOutputStream s;
-    s.calls = 0;
-    s.seenCount = -1;
-    s.elemSum = 0;
-    s.elemCnt = 0;
-
-    GFSerialiseVectorBinaryOut_float(&s, &r);
-
-    if (s.seenCount == 3 && s.elemCnt == 3 && s.elemSum == 60)
+    long data[3];
+    data[0] = (long)10; data[1] = (long)20; data[2] = (long)30;
+    VectorWords words = { &data[0], &data[3], &data[3] };
+    void* stream_storage[4] = { 0, 0, 0, 0 };
+    GFSerialiseVectorBinaryOut<long>(*(CDataOutputStream*)stream_storage, *(std::vector<long, std::allocator<long> >*)&words);
+    if (g_count == 3 && g_elems == 3 && g_sum == 60)
         printf("GFSERIALISE_VECTOR_FLOAT_TEST PASS\n");
     else
-        printf("FAIL count=%d cnt=%d sum=%d\n", s.seenCount, s.elemCnt, s.elemSum);
+        printf("FAIL count=%ld elems=%ld sum=%ld\n", g_count, g_elems, g_sum);
     return 0;
 }

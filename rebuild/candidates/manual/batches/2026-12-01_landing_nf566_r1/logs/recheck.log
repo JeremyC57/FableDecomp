@@ -1,0 +1,51 @@
+addr       parity           behav  name
+00401670   MATCH            PASS   GetLength
+00401680   MATCH            PASS   IsOpen
+00401690   RELOCATION_MATCH PASS   GetPathname
+00466a75   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<float>
+00472095   RELOCATION_MATCH PASS   Transfer
+004720f1   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<float>
+0069f4f0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0069f4f0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0069f4f0   WARN SHARED_HEADER_AVAILABLE CTCFlammable (engine/CTCFlammable.h)
+0069f4f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+0069f4f0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+0069f4f0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0069f4f0   WARN RELOC_NAME: ?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ -> 0073a840 labelled 'CTCCreatureModeManager::RestartCurrentMode'
+0069f4f0   RELOCATION_MATCH PASS   PerformAction
+008421c0   RELOCATION_MATCH PASS   FinishAction
+008448e0   WARN SHARED_HEADER_AVAILABLE CTCChest (engine/CTCChest.h)
+008448e0   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+008448e0   RELOCATION_MATCH PASS   PerformAction
+00845900   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00845900   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00845900   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+00845900   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+00845900   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00845900   RELOCATION_MATCH PASS   PerformAction
+00848db0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00848db0   WARN SHARED_HEADER_AVAILABLE CTCBed (engine/CTCBed.h)
+00848db0   RELOCATION_MATCH PASS   PerformAction
+008492b0   RELOCATION_MATCH PASS   PerformAction
+0087c8b0   MATCH            PASS   IsAbleToBeAttacked
+0087cd50   RELOCATION_MATCH PASS   PerformAction
+0090e090   RELOCATION_MATCH PASS   FindMostRecentMessage<CFilter_Bind3<CMessageEventFilter_IsOfType,CMessageEventFilter_IsOriginatedByThing,CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange> > >
+00b806c0   RELOCATION_MATCH PASS   GetMaximumIterations
+
+WINS: 16
+  00401670 MATCH CDiskFileWin32::?GetLength@CDiskFileWin32@@UBEJXZ
+  00401680 MATCH CDiskFileWin32::?IsOpen@CDiskFileWin32@@UBE_NXZ
+  00401690 RELOCATION_MATCH CDiskFileWin32::?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+  00466a75 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+  00472095 RELOCATION_MATCH COpinionDeedReactionDef::?Transfer@COpinionDeedReactionDef@@UAEXAAVCPersistContext@@@Z
+  004720f1 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
+  0069f4f0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ
+  008421c0 RELOCATION_MATCH CCreatureAction_GetOutOfBed::?FinishAction@CCreatureAction_GetOutOfBed@@UAEXXZ
+  008448e0 RELOCATION_MATCH CCreatureAction_OpenChest::?PerformAction@CCreatureAction_OpenChest@@UAEXXZ
+  00845900 RELOCATION_MATCH CCreatureAction_PlayerInteractionGreet::?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ
+  00848db0 RELOCATION_MATCH CCreatureAction_GetInBed::?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
+  008492b0 RELOCATION_MATCH CCreatureAction_DeclarePlayerACriminal::?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ
+  0087c8b0 MATCH CCreatureAction_InterruptableMidAttackAutoTurn::?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
+  0087cd50 RELOCATION_MATCH CCreatureAction_InterruptableMidAttackAutoTurn::?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+  0090e090 RELOCATION_MATCH CMessageEventManager::??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z
+  00b806c0 RELOCATION_MATCH CEngineSimulationBase::?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ

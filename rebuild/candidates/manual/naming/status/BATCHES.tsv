@@ -389,16 +389,16 @@ T1	other	CThing	11	23	engine/CThing.h	004c7380 004c73d0 004c7990 004c79d0 004c79
 T1	other	NEngineInternal	11	25	engine/NEngineInternal.h	01436e18 01436e1c 01436e24 01436e48 01436e58 01436e60 01436e74 01436e84 01436e88 01436e8c 01436ea8
 T1	other	CAIStateGroupBase	10	23	engine/CAIStateGroupBase.h	008fcec0 008fcf40 008fcfa0 0097d6f0 0097e200 0097e270 0097e2d0 0097e380 0097f870 00c3f760
 T1	other	CTCGraphicAppearance	10	14		004bd200 004bd390 004bde90 004be490 004be4e0 004bfa50 004c08c0 004c11f0 004c12d0 013b8a04
-T1	other	CCreatureActionBase	8	10	engine/CCreatureActionBase.h	006924b0 00692620 006927f0 00692950 00693030 00693ef0 00694430 00694d10
 T1	other	CTCAIScratchpad	8	13	engine/CTCAIScratchpad.h	008ae5e0 008ae660 008ae810 008aea40 013bae1d 013bae20 013bae24 013bae28
 T1	other	sort_heap	8	8		00497570 00594b8d 007590c0 0081c7d0 0086c890 009b5af0 00a81d90 00a81e80
+T1	other	CCreatureActionBase	7	9	engine/CCreatureActionBase.h	006924b0 00692620 006927f0 00692950 00693030 00693ef0 00694d10
 T1	other	CTCInventoryBase	7	11		005bc499 005bc65b 005bc68e 005bd273 005bd4ea 005bff07 005c0121
+T1	other	FindMostRecentMessage	7	13		008abed0 008d46d0 0090e090 00910cf0 0091a5b0 00934e50 00939c60
 T1	other	fill	7	7		00527c10 00819320 0085d680 0086d9d0 009d1bb0 00a6b000 00a95b00
 T1	other	CParticleSystem	6	9	engine/CParticleSystem.h	00af3dc0 00af43b0 00af5090 00af5430 00af56e0 00af5770
 T1	other	CPersistTraits	6	6	engine/CPersistTraits.h	0040fef0 00614080 00614290 00615e70 006782b0 0067d7d0
 T1	other	CTCInventoryItem	6	8	engine/CTCInventoryItem.h	005d8e50 005d9630 005d97f0 005d98b0 005d9aa0 013b8c14
 T1	other	CUserProfileManager	6	6	engine/CUserProfileManager.h	00406cc0 004071c0 00407370 00407cd0 0040a740 0040d2a0
-T1	other	FindMostRecentMessage	6	13		008abed0 008d46d0 00910cf0 0091a5b0 00934e50 00939c60
 T1	other	GetAllThingsInRoughArea	6	7		0063fd40 007197c0 00725f10 008e3eb0 0091a750 00978250
 T1	other	CBasicString	5	8		00411570 004115a0 009a0080 009a01c0 009a0460
 T1	other	CChangingStateComponent	5	10		0052c730 0052c920 0052cab0 0052ccf0 0052cf40
@@ -655,7 +655,6 @@ T1	other	CEventDied	1	1		00669300
 T1	other	CEventHitBase	1	1		00811760
 T1	other	CEventKilledCreature	1	1		00811190
 T1	other	CEventShownItem	1	1		012723d8
-T1	other	CEventTalkedToAnyone	1	1		0084b100
 T1	other	CFadeInFadeOutBase	1	4	engine/CFadeInFadeOutBase.h	00436560
 T1	other	CFillEvents	1	1		006fcc80
 T1	other	CFireHeartPatternDef	1	1	engine/CFireHeartPatternDef.h	012ccc50
@@ -827,6 +826,7 @@ T1	other	CVillagePeopleDef	1	1	engine/CVillagePeopleDef.h	0045473f
 T1	other	CVolume	1	1	engine/CVolume.h	00a67440
 T1	other	GFDataIsInsideBlock	1	1		00bfb750
 T1	other	GFSerialiseVectorBinaryIn	1	1		00466aa7
+T1	other	GFSerialiseVectorBinaryOut	1	1		00466a75
 T1	other	GetAllLeafThings	1	1		00617780
 T1	other	GetAllThings	1	1		0048d400
 T1	other	GetComponent	1	1		0085ad30
@@ -1405,7 +1405,6 @@ T3	other	Transfer	9	9		00411010 004110b0 00485b44 005806c4 00e257c0 00e75840 00e
 T3	other	iter_swap	9	9		00448450 004da6fc 006b8e70 008250e0 00827fd0 009e6480 00a7fe70 00ae9970 00bed690
 T3	other	CArray	8	11	engine/CArray.h	00410f30 004d18e0 006fd0b0 009e7c70 00a73ae0 00ad5ce0 00ae83d0 00af7210
 T3	other	CPersistTraits	8	14	engine/CPersistTraits.h	0040fe60 00452335 004aa270 004b85d0 004cbd50 004ea2bb 005d8185 00755f40
-T3	other	GFSerialiseVectorBinaryOut	8	9		0046486f 00465820 00466a75 00468ee2 00469728 004720f1 00475dc7 004e85dc
 T3	other	GetDef	8	18		0043ff30 005c0c99 006a3060 0078b230 007a35d0 007c3a60 007cd760 0083cfa0
 T3	other	CHitLocation	7	8		00815230 00815240 00815270 00815280 00815290 008152a0 008152b0
 T3	other	CTCInventory	7	7	engine/CTCInventory.h	0041ca31 0041ca52 00581995 0058199b 005819a1 00581bfe 0058a724
@@ -1416,6 +1415,7 @@ T3	other	CDataInputStream	6	12	engine/CDataInputStream.h	00993c10 00994c80 00995
 T3	other	CEnvironmentSpellEffectInterpolator	6	7	engine/CEnvironmentSpellEffectInterpolator.h	006b8310 006b8350 006b8370 006b8390 006b8550 006b8730
 T3	other	CTCWeapon	6	9	engine/CTCWeapon.h	004d3c91 005da540 005da5a0 005da7f0 005daa00 005dad10
 T3	other	CWorld	6	7	engine/CWorld.h	0049c9b0 0049d850 0049d9b0 0049e7c0 004a08d0 004ae8d0
+T3	other	GFSerialiseVectorBinaryOut	6	6		0046486f 00465820 00468ee2 00469728 00475dc7 004e85dc
 T3	other	CAnimateThing	5	7	engine/CAnimateThing.h	0070d100 0070d8c0 0070d8e0 0070d900 0070d920
 T3	other	CBankFile	5	15	engine/CBankFile.h	009cbb90 009cc190 009cc1d0 009ce360 009cea70
 T3	other	CCharString	5	5		00403a00 00403a10 0099e500 0099ef90 0099f390
@@ -1538,7 +1538,6 @@ T3	other	CThingGameObject	2	6	engine/CThingGameObject.h	008389c0 00838ba0
 T3	other	CUIState	2	3		00429e29 0052f440
 T3	other	CUIStateDef	2	4		006250b0 00630350
 T3	other	CXMVPlayer	2	2	engine/CXMVPlayer.h	009bc890 009bc8a0
-T3	other	FindMostRecentMessage	2	6		004ab8b0 0090e090
 T3	other	GFSerialiseMapBinaryOut	2	4		0045c91d 004ecd6b
 T3	other	IS_THING_DEAD	2	2		005cbdbd 0065d639
 T3	other	NAnimationEvents	2	6		006f90b0 006f90c0
@@ -1888,6 +1887,7 @@ T3	other	CVillageMemberDef	1	1	engine/CVillageMemberDef.h	004da7ad
 T3	other	CVillagePeopleDef	1	1	engine/CVillagePeopleDef.h	00453ae0
 T3	other	CWaterPatchMesh	1	1	engine/CWaterPatchMesh.h	00beaa30
 T3	other	CWoundMorphs	1	1	engine/CWoundMorphs.h	00757500
+T3	other	FindMostRecentMessage	1	4		004ab8b0
 T3	other	GFSerialiseMapBinaryIn	1	2		0043151d
 T3	other	GFSerialiseVectorBinaryIn	1	1		00412d20
 T3	other	GetAllThings	1	2		0052b270
@@ -4387,7 +4387,6 @@ T3	-	SContext_00c62500	2	3		00c47170 00c471c0
 T3	-	SEventKey	2	4		00c25ce0 00c25d50
 T3	-	SortHeap	2	4		00a71a40 00cbc470
 T3	-	TransferMapBinary	2	3		006327a0 00632af0
-T3	-	TransferVector	2	7		00464841 004720c3
 T3	-	_Insert	2	5		0053caa0 005794c3
 T3	-	_Rb_tree_node_base	2	4		0041c7e0 0041c800
 T3	-	_String_base	2	7		00565a30 0099c550
@@ -5621,6 +5620,7 @@ T3	-	SWideRecord_0059271d	1	2		0059271d
 T3	-	SmallVector	1	2		00870370
 T3	-	StreamBuffer	1	2		00c62a30
 T3	-	StreamReader	1	2		00c426f0
+T3	-	TransferVector	1	4		00464841
 T3	-	Vector_0051d400	1	2		0051d400
 T3	-	Vector_0052c150	1	2		0052c150
 T3	-	Vector_00568fc0	1	2		00568fc0
@@ -5854,8 +5854,6 @@ T3	shared name (2 addresses)	_Rb_tree	2	2		00ad2580 00ad2790
 T3	shared name (2 addresses)	find_if	2	3		00946d40 00946d80
 T3	shared name (2 addresses)	swap	2	2		00a7d520 00a7ef90
 T3	shared name (2 addresses)	vector	2	2		00a4a8c0 00a4ab10
-T3	emit ?GetLength@CDiskFileWin32@@UBEJXZ	(none)	1	1		00401670
-T3	emit ?IsOpen@CDiskFileWin32@@UBE_NXZ	(none)	1	1		00401680
 T3	emit ??_ECDiskFileWin32@@UAEPAXI@Z	(none)	1	1		004016b0
 T3	emit ??_GCStringParser@@UAEPAXI@Z	(none)	1	1		004047d0
 T3	emit ?OnPostDeviceReset@CUserProfileManager@@MAE_NXZ	(none)	1	1		00406800
@@ -6282,7 +6280,6 @@ T3	emit ?GetPosition@CCachedFile@@UBEJXZ	(none)	1	1		008263e0
 T3	emit ?GetPathname@CCachedFile@@UBE?AVCWideString@@XZ	(none)	1	1		00826400
 T3	emit ??_ECScriptedMapBrush@@UAEPAXI@Z	(none)	1	1		008270c0
 T3	emit ?DrawGetSeaLevel@CMap@@UBEMM@Z	(none)	1	1		00827870
-T3	emit ?FinishAction@CCreatureAction_GetOutOfBed@@UAEXXZ	(none)	1	1		008421c0
 T3	emit ?IsToHaveEmptyHands@CCreatureAction_PerformExpression@@UBE_NXZ	(none)	1	1		00842c20
 T3	emit ?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpression@@UBE_NXZ	(none)	1	1		00842c30
 T3	emit ?IsToReplaceItemIfRemoved@CCreatureAction_PerformExpressionExtended@@UBE_NXZ	(none)	1	1		00842c40
@@ -7319,7 +7316,6 @@ T3	emit ?IsToFaceTargetAtStart@CCreatureAction_BlockRespond@@UBE_NXZ	CCreatureAc
 T3	emit ?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BriarRoseConcentrateOutof	1	1		008c3d60
 T3	emit ?Clone@CCreatureAction_CastTimeSpell@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_CastTimeSpell	1	1	engine/CCreatureAction_CastTimeSpell.h	008cee70
 T3	emit ?PerformAction@CCreatureAction_CastWillTurncoatSpell@@UAEXXZ	CCreatureAction_CastWillTurncoatSpell	1	1		008b95a0
-T3	emit ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ	CCreatureAction_DeclarePlayerACriminal	1	1	engine/CCreatureAction_DeclarePlayerACriminal.h	008492b0
 T3	RTTI names ?FinishAction@CCombatAction_GenericResponseToDecapitation@@UAEXXZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	00865e20
 T3	RTTI names ?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	0087e840
 T3	RTTI names ?FinishAction@CCreatureAction_ScorpionKingDeath@@UAEXXZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	008c3f00
@@ -7331,11 +7327,8 @@ T3	emit ?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ	CCreatureAction_Dragon
 T3	emit ?IsToFaceTarget@CCreatureAction_DragonFlight@@UBE_NXZ	CCreatureAction_DragonFlight_Methods	1	1		008f55f0
 T3	emit ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ	CCreatureAction_DragonTakeOffIntoFlying	1	1	engine/CCreatureAction_DragonTakeOffIntoFlying.h	008f47e0
 T3	emit ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ	CCreatureAction_GenericAimProjectileWeapon_Methods	1	1		008bedc0
-T3	emit ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	CCreatureAction_GetInBed	1	1	engine/CCreatureAction_GetInBed.h	00848db0
 T3	emit ?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_GetUpFromSitting	1	1	engine/CCreatureAction_GetUpFromSitting.h	00860290
 T3	emit ?Clone@CCreatureAction_HobbeSpellcasterFire@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_HobbeSpellcasterFire	1	1		006f88e0
-T3	emit ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ	CCreatureAction_InterruptableMidAttackAutoTurn	1	1	engine/CCreatureAction_InterruptableMidAttackAutoTurn.h	0087c8b0
-T3	emit ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ	CCreatureAction_InterruptableMidAttackAutoTurn	1	1	engine/CCreatureAction_InterruptableMidAttackAutoTurn.h	0087cd50
 T3	emit ?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ	CCreatureAction_JackFloatUp	1	1	engine/CCreatureAction_JackFloatUp.h	008c0fb0
 T3	emit ?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_LeapLong	1	1	engine/CCreatureAction_LeapLong.h	008b8900
 T3	emit ?PerformAction@CCreatureAction_NymphGetHit@@UAEXXZ	CCreatureAction_NymphGetHit	1	1	engine/CCreatureAction_NymphGetHit.h	008ca310
@@ -7344,7 +7337,6 @@ T3	emit ?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ	CCreatureAction_Nymp
 T3	emit ?OnAnimationLoaded@CCreatureAction_NymphGetHit@@UAEXXZ	CCreatureAction_NymphGetHit_Methods	1	1		008c9dd0
 T3	emit ?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_NymphTeleportIntoLimbo	1	1		008cab70
 T3	emit ?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ	CCreatureAction_OpenChest	1	1	engine/CCreatureAction_OpenChest.h	00842bc0
-T3	emit ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ	CCreatureAction_OpenChest	1	1	engine/CCreatureAction_OpenChest.h	008448e0
 T3	RTTI names ??_ECCreatureAction_PerformExpressionExtended@@UAEPAXI@Z	CCreatureAction_PerformExpressionExtended	1	1	engine/CCreatureAction_PerformExpressionExtended.h	0084b620
 T3	emit ?PreventSneaking@CCreatureAction_PerformExpressionExtended@@UBE_NXZ	CCreatureAction_PerformExpressionExtended_Methods	1	1		00842c50
 T3	emit ?PreventSneaking@CCreatureAction_PerformExpression@@UBE_NXZ	CCreatureAction_PerformExpression_Methods	1	1		00842c00
@@ -7355,7 +7347,6 @@ T3	emit ?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ	CCre
 T3	emit ??_ECCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z	CCreatureAction_PlayAnimationWithLookTurning	1	1	engine/CCreatureAction_PlayAnimationWithLookTurning.h	0084ac70
 T3	emit ?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@	CCreatureAction_PlayAnimationWithLookTurning	1	1	engine/CCreatureAction_PlayAnimationWithLookTurning.h	0084c4e0
 T3	emit ?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@UBEPAVCCreatureActionBase	CCreatureAction_PlayCombatAnimationWithLooking	1	1	engine/CCreatureAction_PlayCombatAnimationWithLooking.h	008b88a0
-T3	emit ?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ	CCreatureAction_PlayerInteractionGreet	1	1	engine/CCreatureAction_PlayerInteractionGreet.h	00845900
 T3	emit ?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ	CCreatureAction_PutDownJugFromFilling	1	1	engine/CCreatureAction_PutDownJugFromFilling.h	0084a4a0
 T3	emit ?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_RemoveFoodFromTable	1	1		00923bb0
 T3	emit ?IsToFaceTargetAtStart@CCreatureAction_RiseUp@@UBE_NXZ	CCreatureAction_RiseUp	1	1	engine/CCreatureAction_RiseUp.h	0074db70
@@ -7364,7 +7355,6 @@ T3	emit ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ	CCreatureAction_Sco
 T3	emit ?Initialise@CCreatureAction_ScorpionRecover@@UAEXXZ	CCreatureAction_ScorpionRecover_Methods	1	1		008c3ee0
 T3	emit ?PerformAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ	CCreatureAction_ScorpionTailPlunge	1	1		008c4810
 T3	RTTI names ??_ECCreatureAction_SendMessage@@UAEPAXI@Z	CCreatureAction_SendMessage	1	1		00982550
-T3	emit ?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ	CCreatureAction_SheatheItemToInventory	1	1	engine/CCreatureAction_SheatheItemToInventory.h	0069f4f0
 T3	emit ?Clone@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@EBEPAVCCreatureAct	CCreatureAction_SheatheItemToInventory_ForDivineWrath	1	1	engine/CCreatureAction_SheatheItemToInventory_ForDivineWrath.h	006a0cc0
 T3	emit ?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@EBEPAVCCreatureActionB	CCreatureAction_SheatheItemToInventory_ForEnflame	1	1	engine/CCreatureAction_SheatheItemToInventory_ForEnflame.h	006a0c90
 T3	emit ??_ECCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEPAXI@Z	CCreatureAction_SheatheItemToInventory_ForUnholyPower	1	1	engine/CCreatureAction_SheatheItemToInventory_ForUnholyPower.h	006a0990
@@ -7376,7 +7366,6 @@ T3	emit ?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ	CCreatureAction_Sn
 T3	emit ?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ	CCreatureAction_SpiritAttack_Methods	1	1		008545f0
 T3	emit ?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath@@UBEJXZ	CCreatureAction_StabbedToDeath_Methods	1	1		0087fe60
 T3	emit ?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_StartEatingAtTable	1	1		0096d4d0
-T3	emit ?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ	CCreatureAction_SummonerFlameSlice	1	1	engine/CCreatureAction_SummonerFlameSlice.h	008cafa0
 T3	emit ?FinishAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ	CCreatureAction_SummonerLightningOrbInto	1	1	engine/CCreatureAction_SummonerLightningOrbInto.h	008cabe0
 T3	emit ?PerformAction@CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEXXZ	CCreatureAction_SummonerLightningOrbOutOfGroundSmash	1	1		008cb500
 T3	emit ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ	CCreatureAction_TentacleRise	1	1	engine/CCreatureAction_TentacleRise.h	008cf610
@@ -7405,7 +7394,6 @@ T3	emit ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z	CDataInputStream_Methods	1	
 T3	RTTI names ??_ECDataInputStream@@UAEPAXI@Z	CDataStream	1	1	engine/CDataStream.h	00996ed0
 T3	emit ??_GCDefClassBase@@UAEPAXI@Z	CDefClassBase	1	1	engine/CDefClassBase.h	0042dab0
 T3	emit ??_ECDefPointeeBase@@UAEPAXI@Z	CDefPointeeBase	1	1	engine/CDefPointeeBase.h	0042d9a0
-T3	emit ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	CDiskFileWin32	1	1	engine/CDiskFileWin32.h	00401690
 T3	emit ?UninitEngine@CDisplayEngine@@MAEXXZ	CDisplayEngine_Methods	1	1		004354a0
 T3	emit ??_ECDragonActionHoverDef@@UAEPAXI@Z	CDragonActionHoverDef	1	1		0044feeb
 T3	emit ??_GCDragonActionNapalmDef@@UAEPAXI@Z	CDragonActionNapalmDef	1	1		0044fea5
@@ -7499,7 +7487,6 @@ T3	emit ??_ECEngineScene@@UAEPAXI@Z	CEngineScene	1	1	engine/CEngineScene.h	00b98
 T3	emit ?Render@CEngineScreenEffectDisplacementRenderer@@UAEXABVCEngineComponentRenderPa	CEngineScreenEffectDisplacementRenderer_Render	1	1		00b88ed0
 T3	emit ?Render@CEngineScreenEffectGlowRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	CEngineScreenEffectGlowRenderer	1	1	engine/CEngineScreenEffectGlowRenderer.h	00b619b0
 T3	emit ?PreLayerRender@CEngineShadowRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	CEngineShadowRenderer_Methods	1	1		00b4f510
-T3	emit ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ	CEngineSimulationBase	1	1	engine/CEngineSimulationBase.h	00b806c0
 T3	emit ??_ECEngineSkyRenderer@@UAEPAXI@Z	CEngineSkyRenderer	1	1	engine/CEngineSkyRenderer.h	00b66e70
 T3	emit ?Render@CEngineSkyRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	CEngineSkyRenderer_Methods	1	1		00b662f0
 T3	emit ??_GCEngineStateBlocks@@UAEPAXI@Z	CEngineStateBlocks	1	1	engine/CEngineStateBlocks.h	00b28cf0

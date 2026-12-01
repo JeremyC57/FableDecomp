@@ -1,27 +1,32 @@
-// CCreatureAction_DeclarePlayerACriminal::PerformAction() -- returns m_pointer.GetPItem() for the smart pointer at +0x8 (sibling jump)
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008492B0, oracle length 8 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  add ecx,0x8 ; jmp CBaseIntelligentPointer::GetPItem
-// Virtual getter that forwards to GetPItem @ 0x00A01B50 on the embedded smart pointer at
-// +0x8: `this` is advanced to the member and the call becomes a sibling jump (same
-// signature, no locals). The class comes from the vtable-slot label. One of 15 bodies.
-class CBaseObject;
-
-class CBaseObjectPointer;
+// CCreatureAction_DeclarePlayerACriminal::PerformAction() -- reads the acting creature through its intelligent pointer (PCreature +0x08);
+//   the read is the only code retail keeps, so the call becomes a sibling jump to GetPItem
+// Leaf: ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008492B0, 8 bytes (`add ecx,8 ; jmp CBaseIntelligentPointer::GetPItem 0x00A01B50`), thiscall;
+//   vftable slot 3 of 0x0128F624 (RTTI .?AVCCreatureAction_DeclarePlayerACriminal@@). Callees: ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ.
+// NF566 (2026-12-01; RN565-2, NF565 held row): onto engine/CCreatureAction_DeclarePlayerACriminal.h (both-PDB owner: public virtual void
+//   PerformAction) over the retail CCreatureActionBase (FULL_MEMBERS: PCreature +0x08). Ego_r.pdb 0x005245C0 / FableWin.pdb 0x01DDAB70
+//   ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ at slot 3 of their vftables; Ego_r's body is the same `add ecx,8 ; jmp
+//   GetPItem` (NF542-2 call-sequence tie). Slot neighbours (NF563-2 / RN565-2): slot 2 0x00692DB0 agree_pdb, slot 4 0x00694430 agree_pdb in
+//   the 0x008421C0 run. Was the row-local model ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEPAVCBaseObject@@XZ (the return
+//   type the 8 bytes cannot show; the PDB returns void).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_DeclarePlayerACriminal.h"
 
-class CCreatureAction_DeclarePlayerACriminal { public:
-    virtual void v00();
-    unsigned char _pad[0x4];
-    CBaseIntelligentPointer m_pointer;     // +0x8
-    virtual CBaseObject* PerformAction();
-};
-
-CBaseObject* CCreatureAction_DeclarePlayerACriminal::PerformAction()
+void CCreatureAction_DeclarePlayerACriminal::PerformAction()
 {
-    return m_pointer.GetPItem();
+    PCreature.GetPItem();
 }

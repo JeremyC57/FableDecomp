@@ -266,3 +266,7 @@ bin: 5 rows	NF565 header_lane	0x00961790 (F565-2), 0x008C8F70 (F565-3), 0x008CD8
 009a6610 009a6e80 009e4d90	NF567 header_lane (F567-2)	CDriveManager.h PATH branch lacks Initialise; ??_G / ??1 selves join the unit	HP36 (emitter census first; 0x009A6610's self stays, F559-5)	F559-5
 008c8180	NF567 held (F567-3)	the 0x4B key slot follows GetEffectFromString's visibility; landed rows strongly define 0x00669D30's self	next form: noinline COMDAT GetEffectFromString	-
 008424f0	NF567 held (F567-4)	the AAV self respell needs 25 binders	NF568 pool	-
+0084a350 0084a4a0 00848730	NF566 held (RN566-3)	ports leaf raw-equal with PDB selves, but each object keeps HEAD's leaf-referenced NEQ pick-any GetSubDef<CCarryableDef> copy (0x005CC10E): R502-2 / RHP18-4	land the saved drafts (pending/2026-12-01_nf566_partial/drafts/) unchanged once that copy reads EQ (F566-11)	RN566-3
+008f5060 008f5220 008c67a0	NF566 held (F566-9)	NF563-2 slot neighbours not agree_pdb (0x00859A20 split by five stand-in witnesses; 0x008562F0 a stand-in self)	after those neighbours close	NF563-2
+008c0fb0	NF566 held (F566-1)	HEAD's object has leaf-referenced NEQ copies (strong GetEffectFromString 0x00669D30, pick-any GetSubDef<CSpecialEffectsDef> 0x00669580) any port keeps; the port is also a class move of the TU	with F567-3's GetEffectFromString form	R502-2
+008c55b0	NF566 held (F566-4)	R499-2 on the ScorpionChargeStrike ctor (callee bound only under a stand-in)	respell the ctor in the same unit	R499-2

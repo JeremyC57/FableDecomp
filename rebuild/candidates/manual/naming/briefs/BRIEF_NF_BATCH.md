@@ -2046,3 +2046,18 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **F567-2 carries F559-5:** 0x009A6610's own self stays (identity untied); the unit makes `??_GCDriveManager` / `??1CDriveManager` selves,
     so census their landed emitters with `--fold-eg` first (NF532-3).
   - **0x008424F0 (F567-4):** a 26-row unit (self + 23 PAV + 2 PAVCThing binders), its own pool (NF568).
+- **NF566 (2026-12-01; landed by the coordinator from the saved partial, via the advisor):**
+  - **Resume check (new session):** the saved batches had no `rows/` / `orig/` / `head/`. The coordinator rebuilt both run dirs from
+    `drafts/` and proved each draft is the gated source: at HEAD 5c6c15eccf every draft grades MATCH / RELOCATION_MATCH + PASS on its own
+    `// Leaf:` line, and its HEAD -> new defined / undefined symbol diff equals NF566's `evidence/objcmp` (anon `?A0x` hashes and `$L`
+    labels normalised; 17 of 17; `.drectve` as recorded). R2's source is `drafts/008cafa0.cpp` (`008cafa0_ov.cpp` needs an overlay).
+  - **RN566-2: accept.** `__purecall` at CEngineSimulationBase's own slot 3 is the pure GetDeltaTransform (CParticleContext.h, Ego_d:
+    slot 3 GetDeltaTransform pure, slot 4 GetMaximumIterations), not a counter-neighbour; the derived cloth tables bracket 0x00B806C0 with
+    agree_pdb names of a different ret N (NF554-1 amended).
+  - **RN566-3: hold as written.** 0x0084A350 / 0x0084A4A0 / 0x00848730 stay held while their objects keep HEAD's leaf-referenced NEQ
+    GetSubDef<CCarryableDef> copy (0x005CC10E): R502-2 / RHP18-4. The drafts land unchanged once that copy reads EQ (F566-11; HOLDS).
+- **HP36 (2026-12-01; coordinator via the advisor):**
+  - **RHP36-1: land, as debt.** Retail inlines CalcCRC into 0x00A25040 with CCRC::Calc's loop expanded, so retail's form is most likely a
+    header-inline CalcCRC over an inlinable CCRC::Calc; the out-of-line declaration (`FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE`) and
+    0x00A00950's hand-expanded loop are lane devices. Each of the two rows carries a DEBT line, and HEADER_QUEUE gets an item for a
+    CCRC::Calc form VC7.1 expands. Condition: 0x00A25040's object defines and references no CalcCRC copy (post pk).

@@ -1,7 +1,5 @@
 // CCreatureAction_OpenChest::PerformAction() -- when the chest thing is alive: open its CTCChest component, tell the creature's interface-8 component (virtual slot 34) to stop with 0, and queue a CEventOpenedChest(chest) on the creature's entity-events component
-// Leaf: ?PerformAction@CCreatureAction_OpenChest@@QAEXXZ
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+// Leaf: ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008448E0, length 332 bytes.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PChest +0xa8, PCreature +8), CVectorMap::LowerBound @ 0x0040F020 (inlined
 // `p = 0; if (HasTC) p = GetTC` lookups: 0x3C = CTCChest, bit 28 of +0x24; 8, bit 8 of +0x20 (`test ch,1`); 0x42 = CTCEntityEvents, bit 2
@@ -9,20 +7,47 @@
 // (0x10-byte event), CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 (the event's inline
 // CIntelligentPointer<CThing> member, vtable 0x01238C6C), CTCEntityEvents::AddEvent(NEntityEvents::CEventBase*) @ 0x008113C0.
 // Vtable: NEntityEvents::CEventOpenedChest 0x01274258 (RTTI).
-// Layout: retail CCreatureActionBase is 0xa8 bytes; the chest pointer is this class's first member (+0xa8). The event is
-// {vptr, long 0, CIntelligentPointer<CThing> Chest}: its base NEntityEvents::CEventBase zeroes the long in an inline ctor with no vtable of its own.
 // Shape: IS_THING_ALIVE on PChest; every component is a zero-preloaded `if (HasTC) GetTC` (the three `xor reg,reg`); the `new` null
 // test selects 0 for AddEvent and the two AddEvent calls are not merged (the landed CCreatureAction_ShowItemToThing 0x00845270 shape).
+// NF566 (2026-12-01; NF554-1 slot-named row, bin hdr_new_slot): onto engine/CCreatureAction_OpenChest.h (FABLE_RETAIL_CCREATUREACTION_OPENCHEST:
+//   slot 3 public virtual, PChest +0xa8) over the retail CCreatureActionBase (FULL_MEMBERS: PCreature +0x08), engine/CThing.h /
+//   engine/CThingCreatureBase.h. Ego_r.pdb 0x0051F540 / FableWin.pdb ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ. Slot reading
+//   (NF563-2): Ego_r vftable 0x0108311C slot 3 is the same name; retail slots 2 (0x00692DB0 EditUpdate) and 4 (0x00842B60 FinishAction) are
+//   agree_pdb. Second check (NF542-2): Ego_r's twin calls Open, the slot-34 virtual, operator new, the intelligent-pointer ctor / SetPItem and
+//   AddEvent (twice) at the same points. The event classes keep HEAD's row-local models (no engine header). Was the row-local
+//   ?PerformAction@CCreatureAction_OpenChest@@QAEXXZ.
 #include "fable_compiler.h"
-class CTCBase;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CBaseObject;
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTION_OPENCHEST
+class CTCBase;
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/C3DVector.h"
 #include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CCreatureAction_OpenChest.h"
 struct CIntelligentThingPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
     FABLE_FORCEINLINE CIntelligentThingPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
 };
@@ -59,17 +84,6 @@ struct CEventOpenedChest : NEntityEvents::CEventBase {         // 0x10 bytes, vt
 class CTCEntityEvents { public:
     void AddEvent(NEntityEvents::CEventBase* event);           // 0x008113C0
 };
-class CCreatureActionBase { public:                    // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char           _pad04[4];
-    CBaseIntelligentPointer PCreature;          // +0x08
-    unsigned char           _pad10[0xa8 - 0x10];
-};
-class CCreatureAction_OpenChest : public CCreatureActionBase { public:
-    CBaseIntelligentPointer PChest;             // +0xa8
-    void PerformAction();
-};
-
 void CCreatureAction_OpenChest::PerformAction()
 {
     if (IS_THING_ALIVE(PChest)) {

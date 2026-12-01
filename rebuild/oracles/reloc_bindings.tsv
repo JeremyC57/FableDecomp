@@ -12722,7 +12722,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Transfer@CPersistContext@@QAEXAAVC2DVector@@@Z	004568bc	0046ee6a
 ??0CAbilityButtonGuiDef@@QAE@ABV0@@Z	0046f1b4	0046f4a4
 ??0CLensFlareElementDef@@QAE@ABV0@@Z	0046f6dc	0046f781
-?Transfer@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	004720c3	00472095
 ?Transfer@CPersistContext@@QAEXAAV?$CArray@VCEnvironmentThemeDef@@@@@Z	00476e3e	00476dc3
 ??0CEngineLocalDetailObjectDef@@QAE@ABV0@@Z	0047756c	00477c18
 ??0CEngineLocalDetailLayerDef@@QAE@ABV0@@Z	004773f1	00477c6a
@@ -14472,7 +14471,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SerialiseGameState@CThingPhysical@@QAE_NPAVCPersistContext@@@Z	006a5af0	0083c230
 ?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z	0083bd80	0083c5d0
 ?SetCurrentAreaName@CTCRegionDisplay@@QAEXABVCCharString@@M_N11@Z	00639ba0	0083c990
-?CCreatureAction_Base_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z	00694430	008421c0
 ?TriggerMe@CThingPhysicalSwitch@@IAEXAAVCThingCreatureBase@@@Z	0083ddc0	00842e80
 ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	01231c4c	00843470
 ??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@1JM_NJJ@Z	008428b0	00843c10
@@ -15491,7 +15489,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsLineOfSight@CTools@NCameraModes@@QBE_NABUCThingConstVector@@ABVC3DVector@@1AAV4@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z	00877840	00877c40
 ?_M_insert_overflow@CThingConstVector@@QAEXPAPBVCThing@@ABQBV2@ABU__true_type@@K_N@Z	0049c370	00877c40
 ?GetClosestPointToPos2D@CHitLocation@@QAE?AVC3DVector@@ABV2@0@Z	00815370	0087e860
-?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z	0080c460	008cafa0
+?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z	0080c460	008cb500
 ?CreateWeaponForThingFromDef@CThingCreatureBase@@SIXAAVCThing@@J@Z	00663990	008c8960
 ??0CMessageEventFilter_IsOriginatedByThing@N_006af2b0@@QAE@PBVCThing@@@Z	006af2b0	0090ee20
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@UCMessageEventFilter_IsForThing@@@@@Z	0090edc0	0090ee20
@@ -35264,7 +35262,7 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?Reset@?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@QAEXPAVCActionEventBase@NCreatureAction@@@Z	00695a00	006946c0
 ?push_back@CActionEventVector@@QAEXABV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@@Z	00696fe0	006946c0
 ?IsChestOpen@CCreatureAction_OpenChest@@QAE_NXZ	006925a0	00842b60
-??0CEventTalkedToBy@NEntityEvents@@QAE@PAVCThing@@@Z	0084b100	00845900
+??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z	0084b100	00845900
 ?remove@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	0084ace0	00846100
 ?SetVelocity@CThingObject@@QAEXABVC3DVector@@@Z	006a4dc0	00846410
 ??0CEventSoldItem@NEntityEvents@@QAE@PAVCThing@@0_N@Z	0084af30	00849380
