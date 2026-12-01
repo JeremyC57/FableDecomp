@@ -1,0 +1,25 @@
+== 00bfd390
+SECTIONS EQUAL 2 2
+RELOCATIONS DIFF
+SYMBOLS EQUAL 8 8
+2
+<     AuxSymbolCount: 7
+>     AuxSymbolCount: 8
+== 00bfddb0
+SECTIONS EQUAL 2 2
+RELOCATIONS DIFF
+SYMBOLS EQUAL 8 8
+2
+<     AuxSymbolCount: 6
+>     AuxSymbolCount: 8
+== 00bf7f70
+SECTIONS EQUAL 5 5
+RELOCATIONS DIFF
+SYMBOLS EQUAL 23 23
+28
+<     AuxSymbolCount: 7
+>     AuxSymbolCount: 8
+00bfd390 relocation lines differing once the symbol-table index is dropped: 0
+00bfddb0 relocation lines differing once the symbol-table index is dropped: 0
+00bf7f70 relocation lines differing once the symbol-table index is dropped: 0
+(the only symbol-table difference is the .file record's aux count: the compiled path's length; sections, symbols and relocation targets equal)

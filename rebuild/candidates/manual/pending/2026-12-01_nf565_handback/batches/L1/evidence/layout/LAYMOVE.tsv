@@ -1,0 +1,6 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00beaa50	CEngineLandscapePatch	RelocationState	4	CWaterPatchMesh	Map	4	SAME_OFFSET
+00beaa50.map	CEngineLandscapePatchRelocationState	RelocationBlocked	92	CEngineLandscapeMap	MemoryFreeingLocked	92	SAME_OFFSET
+00bfd390	CEngineLandscapeMap	MemoryFreeingLocked	92	CEngineLandscapeMap	MemoryFreeingLocked	92	SAME_OFFSET
+00bfddb0	CEngineLandscapeMap	MemoryFreeingLocked	92	CEngineLandscapeMap	MemoryFreeingLocked	92	SAME_OFFSET
+00bf7f70	CEngineLandscapeMap	MemoryFreeingLocked	92	CEngineLandscapeMap	MemoryFreeingLocked	92	SAME_OFFSET

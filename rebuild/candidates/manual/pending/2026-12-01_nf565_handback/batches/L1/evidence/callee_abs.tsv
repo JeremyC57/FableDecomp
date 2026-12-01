@@ -1,0 +1,5 @@
+address	symbol	target	verdict
+00bf7f70	??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z	00bf8c10	TABLE
+00bf7f70	?GetDesiredLODBand@CLandscapeBackgroundTreeNode@@QAEJXZ	00bf7df0	TABLE
+00bf7f70	?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ	00bf6130	TABLE
+00bf7f70	?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ	00bf6160	TABLE

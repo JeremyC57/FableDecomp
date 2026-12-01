@@ -1,0 +1,5 @@
+CONTROL GAINED ??_7CMovableResource@@6B@
+CONTROL GAINED ??_7CWaterPatchMesh@@6B@
+CONTROL GAINED ??_GCMovableResource@@UAEPAXI@Z
+CONTROL GAINED ??_GCWaterPatchMesh@@UAEPAXI@Z
+CONTROL gained 4 lost 0 head 0 new 4

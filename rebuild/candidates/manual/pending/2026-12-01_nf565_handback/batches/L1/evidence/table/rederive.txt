@@ -1,0 +1,8 @@
+00beaa50 pairs 0
+00bfd390 pairs 0
+00bfddb0 pairs 0
+00bf7f70 REPRODUCES ??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z 00bf8c10
+00bf7f70 REPRODUCES ?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ 00bf6130
+00bf7f70 REPRODUCES ?GetSplitBranch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundSubNodeSplitBranch@@XZ 00bf6160
+00bf7f70 REPRODUCES ?GetDesiredLODBand@CLandscapeBackgroundTreeNode@@QAEJXZ 00bf7df0
+00bf7f70 pairs 4

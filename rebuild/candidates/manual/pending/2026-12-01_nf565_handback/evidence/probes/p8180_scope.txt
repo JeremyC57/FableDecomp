@@ -1,0 +1,4 @@
+0x008C8180 second probe (5775df66ad, screening compile via tools/probe563.sh, tag P8): p8180_decl (both same-TU stand-in bodies reduced to declarations) plus the CDefPointer<CSpecialEffectsDef> local moved into the inner block that uses it (the scoping that fixed 0x00930A70's frame):
+leaf_raw_equal False leaf_masked_equal False 506 522
+BODY_DIFF ?PerformAction@CCreatureAction_BanditKingLunge@@QAEXXZ 506 522
+HEAD 506 / 506. Scoping makes it worse (513 -> 522): the frame growth is not a local-scope effect; the hold stands (F565-9).

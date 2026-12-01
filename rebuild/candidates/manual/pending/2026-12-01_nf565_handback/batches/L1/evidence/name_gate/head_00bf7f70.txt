@@ -1,0 +1,3 @@
+  WARN leaf '?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@EAE_NXZ' matches no symbol in 00bf7f70.obj; graded the largest function
+00bf7f70 CLandscapeBackgroundTreeNode::FreeableResourceFreeBlock LEAF_MISMATCH(?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@QAE)
+NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@QAE))

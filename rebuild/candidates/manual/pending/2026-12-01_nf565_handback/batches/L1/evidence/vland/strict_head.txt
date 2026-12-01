@@ -1,0 +1,5 @@
+00beaa50 rc=0 00beaa50   MATCH            PASS   CanRelocateData
+00bfd390 rc=0 00bfd390   MATCH            PASS   CanRelocateData
+00bfddb0 rc=0 00bfddb0   MATCH            PASS   CanRelocateData
+00bf7f70 rc=0 00bf7f70   HEADER_POLICY    -      FreeableResourceFreeBlock
+ALLDONE

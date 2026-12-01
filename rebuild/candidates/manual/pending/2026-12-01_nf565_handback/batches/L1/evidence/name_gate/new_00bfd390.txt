@@ -1,0 +1,3 @@
+00bfd390 CEngineWaterBackgroundSubPatch::CanRelocateData MATCH
+OK   00bfd390 self   agree_pdb        ?CanRelocateData@CEngineWaterBackgroundSubPatch@@EBE_NJ@Z
+NAME_GATE PASS

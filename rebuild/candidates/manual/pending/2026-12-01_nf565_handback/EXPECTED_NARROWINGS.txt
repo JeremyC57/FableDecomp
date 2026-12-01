@@ -1,0 +1,1 @@
+0070b460	split_fixable 6 -> 5 (narrowing: ?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ leaves with its deleted 0x008BAC40 line)

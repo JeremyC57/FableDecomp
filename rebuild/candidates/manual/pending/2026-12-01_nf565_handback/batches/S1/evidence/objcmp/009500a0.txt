@@ -1,0 +1,6 @@
+graded False ?Cleanup@CAIStateGroup_JackDragon@@QAEXXZ -> ?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 49 49
+DEF ?Cleanup@CAIStateGroup_JackDragon@@QAEXXZ strong/code -> -
+DEF ?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ - -> strong/code
+DEF ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ - -> pickany/code

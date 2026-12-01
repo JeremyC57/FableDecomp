@@ -1,0 +1,16 @@
+NF531-2 basis for the class-move rows (S1, 0x00BEAA50): the header class's sizeof is asserted (grep of rebuild/include/engine/<Class>.h), every touched member sits at its HEAD offset (LAYMOVE.tsv, 50/50 SAME_OFFSET; L1 5/5), and no row body depends on sizeof (the only by-value temporary, 0x008BAC40's CCreatureAction_UnsheatheItemFromInventory, is 184 = 184 both sides, = the header's asserted 0xB8).
+CCreatureAction_BanditKingAttack: sizeof(CCreatureAction_BanditKingAttack) == 0x118 
+CCreatureAction_BanditKingStuck: sizeof(CCreatureAction_BanditKingStuck) == 0x128 
+CCreatureAction_BanditKingUnstuck: sizeof(CCreatureAction_BanditKingUnstuck) == 0x118 
+CAIStateGroup_HoverMovementBase: sizeof(CAIStateGroup_HoverMovementBase) == 0x1c 
+CAIStateGroup_JackDragon: sizeof(CAIStateGroup_JackDragon) == 0x140 
+CAIStateGroup_MazeShieldedChase: sizeof(CAIStateGroup_MazeShieldedChase) == 0x20 
+CAIStateGroup_SetupWares: sizeof(CAIStateGroup_SetupWares)==0x14 
+CAIStateGroup_VersusScorpionKing: sizeof(CAIStateGroup_VersusScorpionKing) == 0x28 
+CAIStateGroup_BanditPlot: sizeof(CAIStateGroup_BanditPlot) == 0x28 
+CCreatureAction_FinishFireballSpell: sizeof(CCreatureAction_FinishFireballSpell) == 0x114 
+CWaterPatchMesh: sizeof(CWaterPatchMesh) == 0x20 
+CCreatureAction_UnsheatheItemFromInventory: sizeof(CCreatureAction_UnsheatheItemFromInventory) == 0xb8 
+CTCSpecialAbilities: sizeof(CTCSpecialAbilities)==0x28 
+CAIBrain: sizeof(CAIBrain) == 0xa8 
+CPlayer: sizeof(CPlayer) == 0x22c 

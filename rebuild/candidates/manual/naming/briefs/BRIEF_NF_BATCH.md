@@ -2001,3 +2001,17 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Checks (coordinator):** `?GetFrame@CWorld@@SIJXZ` (0x007712F0's callee) is the Ego_r / FableWin spelling and 0x0049D870 is
     agree_pdb (6-byte getter as Ego_r 0x004A6BD0); HP33's HOLDS line calling it a stand-in was wrong. CDriveManager.h's assert lines are
     pinned with `FABLE_STATIC_ASSERT_AT` (rebuild_abi.h; 1,452 headers use it); its includers were graded before and after.
+- **NF565 (2026-12-01; coordinator via the advisor):**
+  - **NF565-1 (layout form for class moves): accepted.** A row that moves from a row-local model onto the engine class reads FIELD_MOVED in
+    layout541 by construction; R484-1 is met when laymove548 (unmodified) reads SAME_OFFSET on every field the HEAD body reads, every
+    bitfield pair matches in byte, bit offset and width, and NF531-2's conditions hold (asserted sizeof, no `sizeof` / `new` / by-value
+    use of the moved class). FIELD_MOVED on such a row is not a departure. Checked here on S1: 49 SAME_OFFSET, one bitfield matched.
+  - **RN565-2: no; NF563-2 stays as written** (a neighbour counts only at status agree_pdb). Close the neighbour instead: 0x008421C0
+    binds the stand-in ?CCreatureAction_Base_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z to 0x00694430; porting it to the PDB
+    spelling makes 0x00694430 agree_pdb, and a neighbour that reaches agree_pdb in the same run counts (as R527-1's same-run clause).
+    Sent to NF566 as a unit with 0x008492B0 / 0x00848DB0.
+  - **RN565-1 (0x00BABF70, header lane): leaning the RepeatedZSprite overflow spelling** (the instance of the member's own type); before
+    the port, read the tabled line whole (target 0x00BAC720?) and check fold_list (pointer-vector overflow bodies fold, NF529-1).
+    F563-4's route took its name from a stand-in's text, which is not evidence.
+  - **Lander hold:** 0x00BF7F70's leaf line / self (EAE, private virtual) differ from what its object defines (QAE), HEAD's object
+    included; the recheck graded the largest function and the lander held the row. It moves no status; F565-11 owns the fix.

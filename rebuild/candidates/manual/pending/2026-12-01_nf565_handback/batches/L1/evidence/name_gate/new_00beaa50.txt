@@ -1,0 +1,3 @@
+00beaa50 CWaterPatchMesh::CanRelocateData MATCH
+OK   00beaa50 self   agree_pdb        ?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z
+NAME_GATE PASS

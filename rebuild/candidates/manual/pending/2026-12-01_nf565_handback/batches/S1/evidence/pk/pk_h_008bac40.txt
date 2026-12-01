@@ -1,0 +1,12 @@
+# leaf ?FinishAction@CCreatureAction_FinishFireballSpell@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?GetCreature@CCreatureActionBase@@QBEPAVCThing@@XZ
+EQ        EQ                 0040f020 a,b      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ        EQ                 006804c0 c,o      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@UCTCA7@@@CThing@@QAE_NPAPAUCTCA7@@J@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@UCTC9D@@@CThing@@QAE_NPAPAUCTC9D@@J@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@UCTCAnimation@@@CThing@@QAE_NPAPAUCTCAnimation@@J@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@J@Z

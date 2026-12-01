@@ -1,0 +1,16 @@
+00927ea0 CAIStateGroup_SetupWares::InitCreaturePosition RELOCATION_MATCH
+FAIL 0040f020 +24    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   007721a0 +6f    agree_pdb        ?IsPermanentlyStocked@CTCShop@@QBE_NXZ
+OK   00773950 +4a    agree_pdb        ?IsOpeningHours@CTCShop@@QBE_NXZ
+FAIL 00773c00 +65    split_fixable    ?SetStockState@CTCShop@@QAEXJ@Z   [landed: ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z]
+OK   00773e10 +55    agree_pdb        ?RemoveStockItemsFromShop@CTCShop@@QAEXXZ
+OK   00774c60 +5c    agree_pdb        ?StockDisplay@CTCShop@@QAEXXZ
+OK   00798f50 +3d    agree_pdb        ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ
+FAIL 00927ea0 self   agree_unverified ?InitCreaturePosition@CAIStateGroup_SetupWares@@QAE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCShop: #include "engine/CTCShop.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCShopKeeper: #include "engine/CTCShopKeeper.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_SetupWares: #include "engine/CAIStateGroup_SetupWares.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

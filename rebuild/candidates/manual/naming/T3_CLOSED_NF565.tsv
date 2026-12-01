@@ -1,0 +1,1 @@
+nf285	0x00962AF0	standin_alias port	binder source read; identity not verified: Methods stand-in; the PDB member is a protected VIRTUAL (MAE), which a flat-view opt-in cannot declare without a vptr: port

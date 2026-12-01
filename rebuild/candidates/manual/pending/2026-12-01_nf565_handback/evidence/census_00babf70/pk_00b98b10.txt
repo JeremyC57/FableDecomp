@@ -1,0 +1,5 @@
+# leaf ??0CEngineSubPrimitiveBoundingBox@@QAE@PAVCEngineInternalPrimitiveOcclusionBase@@@Z  source_a=yes  
+EQ        EQ                 00b98a50 b,o      pickany     34 leaf=n reach=n ??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CEngineSubPrimitiveBase@@UAE@XZ
+NEQ       NEQ                00b9c110 o        pickany     30 leaf=n reach=n ??_GCEngineSubPrimitiveBase@@UAEPAXI@Z
+NEQ       NEQ                00b9c130 o        pickany     30 leaf=n reach=n ??_GCEngineSubPrimitiveBoundingBox@@UAEPAXI@Z

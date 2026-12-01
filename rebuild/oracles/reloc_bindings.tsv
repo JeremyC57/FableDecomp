@@ -3807,7 +3807,7 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?IsOnFinalPhase@CTCBoss@@QAE_NXZ	007aede0	00961550
 ?IsThingInRangeOfPound@@YI_NPAUCThing@@0@Z	00961b90	00961c50
 ??_7CCreatureAction_IceTrollIcicleAttack@@6B@	012960c4	00962920
-?IsStillRunnable@CAIStateGroup_VersusEnemyBase_Methods@@QAE_NXZ	00962af0	009635c0
+?IsStillRunnable@CAIStateGroup_VersusEnemyBase@@MAE_NXZ	00962af0	009635c0
 ?IsModeActive@CTCCreatureModeManager@@QBE_NJ@Z	00811340	00963810
 ?Act@TavernServer@@QAEHHH@Z	0097f870	00966ad0
 @Sub_Get@4	00a01b50	00966ad0
@@ -24513,7 +24513,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ??0CCreatureAction_StabbedToDeath@@QAE@AAVCThingCreatureBase@@_N@Z	008ed650	00891720
 ?AddDamageChange@CPlayerGui@@QAEXM_N@Z	00437940	00891720
 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ	00a01b50	00891720
-?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ	0070b460	008bac40
 ?RestartCurrentMode@CTCCreatureModeManager@@QAEXXZ	0073a840	0069f9e0
 ?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScriptedThing@@W4EScriptAIPriority@@@Z	00712c20	009039d0
 ?IsModeActive@CTCModeManager42@@QBE_NK@Z	00811340	0092c5a0
@@ -40830,3 +40829,12 @@ __purecall	00bfea08	00418b7a
 ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	004720c3	0067cdb0
 ??$GFSerialiseVectorBinaryIn@W4EOpinionAttitudeType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	00472123	004720c3
 ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z	007712f0	0089c560
+?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z	00beaa50	00beb490
+?CanRelocateData@CEngineWaterBackgroundSubPatch@@EBE_NJ@Z	00bfd390	00bfd480
+?CanRelocateData@CLandscapeLayerMesh@@EBE_NJ@Z	00bfddb0	00bfde20
+?RelocateData@CWaterPatchMesh@@EAEXJPAX0J@Z	00beab20	00beb490
+??_ECWaterPatchMesh@@UAEPAXI@Z	00beb4d0	00beb490
+?RelocateData@CEngineWaterBackgroundSubPatch@@EAEXJPAX0J@Z	00bfd5d0	00bfd480
+??_ECEngineWaterBackgroundSubPatch@@UAEPAXI@Z	00bfdc90	00bfd480
+?RelocateData@CLandscapeLayerMesh@@EAEXJPAX0J@Z	00bfde80	00bfde20
+??_ECLandscapeLayerMesh@@UAEPAXI@Z	00bfe900	00bfde20

@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00beaa50   MATCH            PASS   CanRelocateData
+00bf7f70   WARN SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+00bf7f70   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bf7f70   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+00bf7f70   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bf7f70   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundSubNodeBase (engine/CLandscapeBackgroundSubNodeBase.h)
+00bf7f70   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00bf7f70   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+  WARN leaf '?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@EAE_NXZ' matches no symbol in 00bf7f70.obj; graded the largest function
+  WARN leaf '?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@EAE_NXZ' matches no symbol in 00bf7f70.obj; graded the largest function
+00bf7f70   WARN RELOC_NAME: ??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z -> 00bf8c10 labelled 'CLandscapeBackgroundLoadTask::`scalar deleting destructor''
+00bf7f70   RELOCATION_MATCH PASS   FreeableResourceFreeBlock
+00bfd390   MATCH            PASS   CanRelocateData
+00bfddb0   MATCH            PASS   CanRelocateData
+
+WINS: 4
+  00beaa50 MATCH CWaterPatchMesh::?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z
+  00bf7f70 RELOCATION_MATCH CLandscapeBackgroundTreeNode::?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@EAE_NXZ
+  00bfd390 MATCH CEngineWaterBackgroundSubPatch::?CanRelocateData@CEngineWaterBackgroundSubPatch@@EBE_NJ@Z
+  00bfddb0 MATCH CLandscapeLayerMesh::?CanRelocateData@CLandscapeLayerMesh@@EBE_NJ@Z

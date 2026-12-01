@@ -235,7 +235,7 @@ line	tag	address	correct_symbol	status	other_spellings
 237	525	0073aba0	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	closed	
 238	525	007e1d30	??$GetSubDef@VCBonusItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z	partial	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@$$CBVCBonusItemDef@@@@@Z || ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z || ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z
 239	525	00705cc0	?GetCarrySlotActive@CTCCarryable@@QBEJXZ	closed	
-240	525	0070b460	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	partial	?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ || ?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ || ?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ || ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ
+240	525	0070b460	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	partial	?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ || ?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ || ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ
 241	525	0070d8c0	?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	partial	?DisableFlag@CControlFlags@@QAEXJ@Z
 242	525	008574d0	?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z	partial	SetCombatAnimation
 243	525	0069f0f0	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z	partial	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJPAVCCreatureActionBase@@@Z
@@ -5232,7 +5232,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7160	land1011z	005dc340	?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z	partial	?GetAnimation@CAnimationSet@@QBEPBVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z
 7161	land1011z	005dc1d0	?GetTransitionTime@CAnimationEntry@@QBEJXZ	closed	
 7162	land1011z	0042b0a2	??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z	partial	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z || ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAnimatingObjectDef@@@@@Z || ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAppearanceDef@@@@@Z
-7163	land1011z	0070b460	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	partial	?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ || ?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ || ?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ || ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ
+7163	land1011z	0070b460	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	partial	?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ || ?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ || ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ
 7164	land1011z	005dc390	?GetAnimateThingFlags@CAnimationEntry@@QBEKXZ	closed	
 7165	land1011aa	005edcf0	?GetNumAssignableSpecialMoveButtons@CTCInventoryAbilities@@QBEJXZ	closed	
 7166	land1011aa	005f3f7b	?ConstructExpressionCategoryList@CTCInventoryAbilities@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	closed	
@@ -9825,8 +9825,8 @@ line	tag	address	correct_symbol	status	other_spellings
 12200	land1120nf187	0053c9bc	??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ	closed	
 12204	land1120nf187	0053c9bc	??1?$list<NUISystem::CList*>	open	??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
 12205	land1120nf188	005cc1e8	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@ABV1@@Z	closed	
-12206	land1120nf188	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	closed	
-12208	land1120nf188	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	closed	
+12206	land1120nf188	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	partial	??_ECWaterPatchMesh@@UAEPAXI@Z
+12208	land1120nf188	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	partial	??_ECWaterPatchMesh@@UAEPAXI@Z
 12211	land1120nf189	009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	open	?RemoveMorph@CParticleMorphManager@@QAEXVCCharString@@@Z || RemoveSection
 12212	land1120nf189	00a98be0	?RegisterRootSubChunkType@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@@Z	closed	
 12213	land1120nf189	00a98c80	?RegisterObjectSubChunkType@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@@Z	closed	
@@ -9872,7 +9872,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12288	land1120nf200	007c93b0	?FrameUpdate@CTCFireballSpell@@UAEXXZ	closed	
 12292	land1120nf204	006e9310	?IsAttackerOn@CCombatManager@@QBE_NABVCThingCreatureBase@@0@Z	closed	
 12293	land1120nf202	009f03b0	?DeregisterSection@CCodeSectionManager@@QAEXVCCharString@@@Z	open	?RemoveMorph@CParticleMorphManager@@QAEXVCCharString@@@Z || RemoveSection
-12294	land1120nf202	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	closed	
+12294	land1120nf202	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	partial	??_ECWaterPatchMesh@@UAEPAXI@Z
 12295	land1120nf202	00def730	??_GCSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UAEPAXI@Z	open	?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 12296	land1120nf202	00ee1be0	??_GCTH_SnowTroll@CV_TravellingHeroesScript@NScript@@UAEPAXI@Z	open	?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 12298	land1120nf202	00a04060	?SetAsJoystickPosition2@CInputEvent@@QAEXABVC2DVector@@N@Z	closed	
@@ -10281,7 +10281,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13078	land1122nf269	00beaa00	?ReleaseBuffers@CWaterPatchMesh@@QAEXXZ	closed	
 13079	land1122nf269	00bfdd40	?DeleteForegroundVertexBuffer@CLandscapeLayerMesh@@QAEXXZ	closed	
 13080	land1122nf269	00beaaa0	??1CWaterPatchMesh@@UAE@XZ	closed	
-13081	land1122nf269	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	closed	
+13081	land1122nf269	00beb4d0	??_GCWaterPatchMesh@@UAEPAXI@Z	partial	??_ECWaterPatchMesh@@UAEPAXI@Z
 13082	land1122nf269	00bfde20	??1CLandscapeLayerMesh@@UAE@XZ	closed	
 13083	land1122nf269	00bfd480	??1CEngineWaterBackgroundSubPatch@@UAE@XZ	closed	
 13088	land1122nf271	00bd9ce0	?FreeDisposalList@CEngineLandscapeMemoryManager@@QAEXXZ	partial	?ClearTexturePool@CEngineLandscapeMemoryManagerCallView@@QAEXXZ
@@ -10291,7 +10291,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13097	land1122nf270	00ad94f0	??1CVertexGroupBlock@@QAE@XZ	open	?FindBestStartingBlock@CVertexGroupBlockOptimiser@@AAEKXZ
 13099	land1122nf272	00beaa30	?OnPostRelocation@CWaterPatchMesh@@QAEXXZ	closed	
 13100	land1122nf272	00beab20	?RelocateData@CWaterPatchMesh@@EAEXJPAX0J@Z	closed	
-13101	land1122nf272	00beaa50	?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z	no_binding	
+13101	land1122nf272	00beaa50	?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z	closed	
 13102	land1122nf272	009d5100	?Verify@CMovableResource@@UBEKXZ	no_binding	
 13103	land1122nf272	009d50f0	?CanRelocateData@CMovableResource@@UBE_NJ@Z	no_binding	
 13107	land1122nf273	00a96da0	??1CVertexGroupBlock@@QAE@XZ	closed	
@@ -10585,7 +10585,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13424	land1123nf312	006af640	?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z	closed	
 13425	land1123nf312	00497890	?GFROR13@@YIJK@Z	partial	?GFROR13@@YIKK@Z || GFROR13
 13427	land1123nf316	006b0210	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	closed	
-13428	land1123nf314	0070b460	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	partial	?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ || ?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ || ?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ || ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ
+13428	land1123nf314	0070b460	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	partial	?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ || ?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ || ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ
 13429	land1123nf314	00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	partial	?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ || ?GetSub@@YIPAVCThingCreatureBase@@PAVCTCCombat@@@Z
 13430	land1123nf314	005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	partial	??1CAggregate_005cc091@ || ??1CBase_005cc091@@QAE@XZ || ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ
 13431	land1123nf314	00a24a80	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z	partial	?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z || BeginLoadingStats

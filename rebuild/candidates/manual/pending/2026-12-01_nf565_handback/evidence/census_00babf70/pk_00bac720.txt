@@ -1,0 +1,9 @@
+# leaf ?_M_insert_overflow@?$vector@PAVCEngineInternalPrimitiveBase@@V?$allocator@PAVCEngineInternalPrimitiveBase@@@std@@@std@@IAEXPAPAVCEngineInternalPrimitiveBase@@ABQAV3@ABU__true_type@2@I_N@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$vector@PAVCEngineInternalPrimitiveBase@@V?$allocator@PAVCEngineInternalPrimitiveBase@@@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     23 leaf=n reach=n ?_M_set@?$vector@PAVCEngineInternalPrimitiveBase@@V?$allocator@PAVCEngineInternalPrimitiveBase@@@std@@@std@@IAEXPAPAVCEngineInternalPrimitiveBase@@00@Z
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ?allocate@?$allocator@PAVCEngineInternalPrimitiveBase@@@std@@QAEPAPAVCEngineInternalPrimitiveBase@@I@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@PAVCEngineInternalPrimitiveBase@@@std@@QAEXPAPAVCEngineInternalPrimitiveBase@@I@Z
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??$max@I@std@@YAABIABI0@Z
+NOADDR    NOADDR                    - -        pickany     29 leaf=n reach=n ??$fill_n@PAPAVCEngineInternalPrimitiveBase@@IPAV1@@std@@YAPAPAVCEngineInternalPrimitiveBase@@PAPAV1@IABQAV1@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ?_M_clear@?$vector@PAVCEngineInternalPrimitiveBase@@V?$allocator@PAVCEngineInternalPrimitiveBase@@@std@@@std@@IAEXXZ

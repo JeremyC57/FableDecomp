@@ -1,0 +1,546 @@
+==================== 00961790 rec: ?Update@CAIStateGroup_BanditKingCharge@@QAEXXZ rtti_identified
+retail vft 0128ca38 slot 12 class .?AVCAIStateGroup_BanditKingCharge@@ (COL offset 0), 14 slots
+  egor vftables for .?AVCAIStateGroup_BanditKingCharge@@: 010a1fa8
+  fw vftables for .?AVCAIStateGroup_BanditKingCharge@@: 043c0fc8
+     9 retail 008fd280 ret=0     ?Cleanup@CAIStateGroupBase@@MAEXXZ [agree_pdb]
+        egor 004fe451 ret=0     ?OnReplace@CAIStateGroupBase@@MAEXXZ
+        fw 02b0c374 ret=0     ?Cleanup@CAIStateGroupBase@@MAEXXZ
+    10 retail 008fd281 ret=0     ?OnReplace@CAIStateGroupBase@@MAEXXZ [agree_pdb]
+        egor 004fe451 ret=0     ?OnReplace@CAIStateGroupBase@@MAEXXZ
+        fw 02b0c37f ret=0     ?OnReplace@CAIStateGroupBase@@MAEXXZ
+    11 retail 009612f0 ret=0     ?IsRunnable@CAIStateGroup_BanditKingCharge@@MAE_NXZ [agree_pdb]
+        egor 00985970 ret=0     ?IsRunnable@CAIStateGroup_BanditKingCharge@@MAE_NXZ
+        fw 02c2c980 ret=0     ?IsRunnable@CAIStateGroup_BanditKingCharge@@MAE_NXZ
+  * 12 retail 00961790 ret=0     ?Update@CAIStateGroup_BanditKingCharge@@QAEXXZ [rtti_identified]
+        egor 00985e90 ret=?     ?Update@CAIStateGroup_BanditKingCharge@@MAEXXZ
+        fw 02c2ca90 ret=0     ?Update@CAIStateGroup_BanditKingCharge@@MAEXXZ
+    13 retail 008fd285 ret=8     ?InitStateGroup@CAIStateGroupBase@@MAEXABVCWorld@@AAVCThingAICreature@@@Z [agree_pdb]
+        egor 004545e1 ret=8     ?OnItemDeselected@CTCInventoryBase@NInventory@@UAEXJAA_N@Z
+        fw 02b0c38a ret=8     ?InitStateGroup@CAIStateGroupBase@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+==================== 009292b0 rec: ?GetDiceGame@CAIStateGroup_BanditPlot@@QAEPAVCTCDiceGame@@XZ rtti_identified
+retail vft 0128adb4 slot 14 class .?AVCAIStateGroup_BanditPlot@@ (COL offset 0), 18 slots
+  egor vftables for .?AVCAIStateGroup_BanditPlot@@: 010a02e4
+  fw vftables for .?AVCAIStateGroup_BanditPlot@@: 043c1f04
+    11 retail 00929020 ret=0     ?IsRunnable@CAIStateGroup_BanditPlayDice@@MAE_NXZ [agree_pdb]
+        egor 0094c210 ret=0     ?IsRunnable@CAIStateGroup_BanditPlayDice@@MAE_NXZ
+        fw 02c65800 ret=0     ?IsRunnable@CAIStateGroup_BanditPlayDice@@MAE_NXZ
+    12 retail 00929340 ret=0     ?Update@CAIStateGroup_BanditPlayDice@@MAEXXZ [agree_pdb]
+        egor 0094c5a0 ret=0     ?Update@CAIStateGroup_BanditPlayDice@@MAEXXZ
+        fw 02c65cb0 ret=0     ?Update@CAIStateGroup_BanditPlayDice@@MAEXXZ
+    13 retail 009284b0 ret=8     ?InitStateGroup@CAIStateGroup_BanditPlayDice@@MAEXABVCWorld@@AAVCThingAICreature@@@Z [agree_pdb]
+        egor 0094b660 ret=8     ?InitStateGroup@CAIStateGroup_BanditPlayDice@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+        fw 02c65740 ret=8     ?InitStateGroup@CAIStateGroup_BanditPlayDice@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+  * 14 retail 009292b0 ret=0     ?GetDiceGame@CAIStateGroup_BanditPlot@@QAEPAVCTCDiceGame@@XZ [rtti_identified]
+        egor 0094c4f0 ret=0     ?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ
+        fw 02c66700 ret=0     ?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ
+    15 retail 00928590 ret=0     ?GetMarkerType@CAIStateGroup_BanditPlot@@MAEJXZ [agree_pdb]
+        egor 0094b740 ret=0     ?GetMarkerType@CAIStateGroup_BanditPlot@@MAEJXZ
+        fw 02c678a0 ret=0     ?GetMarkerType@CAIStateGroup_BanditPlot@@MAEJXZ
+    16 retail 008fe802 ret=0     ?PutWeaponAway@CAIStateGroup_BanditPlot@@MAE_NXZ [agree_pdb]
+        egor 004f499e ret=0     ?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ
+        fw 02b1d762 ret=0     ?PutWeaponAway@CAIStateGroup_BanditPlot@@MAE_NXZ
+    17 retail 009289b0 ret=0     ?Act@CAIStateGroup_BanditPlot@@MAE?AW4EAIActionReturn@@XZ [agree_pdb]
+        egor 0094bb50 ret=0     ?Act@CAIStateGroup_BanditPlot@@MAE?AW4EAIActionReturn@@XZ
+        fw 02c66f80 ret=0     ?Act@CAIStateGroup_BanditPlot@@MAE?AW4EAIActionReturn@@XZ
+==================== 0091d7f0 rec: ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z rtti_identified
+retail vft 0128a1dc slot 22 class .?AVCAIStateGroup_HoverMovementBase@@ (COL offset 0), 23 slots
+  egor vftables for .?AVCAIStateGroup_HoverMovementBase@@: 0109f754
+  fw vftables for .?AVCAIStateGroup_HoverMovementBase@@: 043c0294
+    19 retail 008fe0fb ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ [agree_pdb]
+        egor 0091c742 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+        fw 02b10400 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+    20 retail 00bfea08 ret=0     __purecall [agree_std]
+        egor 00c96020 ret=?     MSVCR100.DLL::purecall
+        fw 03583446 ret=?     MSVCR100D.DLL::purecall
+    21 retail 008fe102 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b10512 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+  * 22 retail 0091d7f0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z [rtti_identified]
+        egor 009415a0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+        fw 02c0d320 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+retail vft 0128c5d4 slot 22 class .?AVCAIStateGroup_HoverWander@@ (COL offset 0), 23 slots
+  egor vftables for .?AVCAIStateGroup_HoverWander@@: 010a1b44
+  fw vftables for .?AVCAIStateGroup_HoverWander@@: 043c031c
+    19 retail 008fe0fb ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ [agree_pdb]
+        egor 0091c742 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+        fw 02b10400 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+    20 retail 00900c13 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverWander@@UBE_NXZ [agree_pdb]
+        egor 004f499e ret=0     ?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ
+        fw 02b17f84 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverWander@@UBE_NXZ
+    21 retail 008fe102 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b10512 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+  * 22 retail 0091d7f0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z [rtti_identified]
+        egor 009415a0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+        fw 02c0d320 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+retail vft 0128c634 slot 22 class .?AVCAIStateGroup_HoverAttack@@ (COL offset 0), 23 slots
+  egor vftables for .?AVCAIStateGroup_HoverAttack@@: 010a1ba4
+  fw vftables for .?AVCAIStateGroup_HoverAttack@@: 043c03a4
+    19 retail 008fe0fb ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ [agree_pdb]
+        egor 0091c742 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+        fw 02b10400 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+    20 retail 00900c4d ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverAttack@@UBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b180aa ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverAttack@@UBE_NXZ
+    21 retail 008fe102 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b10512 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+  * 22 retail 0091d7f0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z [rtti_identified]
+        egor 009415a0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+        fw 02c0d320 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+retail vft 0128c694 slot 22 class .?AVCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@ (COL offset 0), 23 slots
+  egor vftables for .?AVCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@: 010a1c04
+  fw vftables for .?AVCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@: 043c044c
+    19 retail 008fe0fb ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ [agree_pdb]
+        egor 0091c742 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+        fw 02b10400 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+    20 retail 00900c88 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b181d2 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UBE_NXZ
+    21 retail 008fe102 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b10512 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+  * 22 retail 0091d7f0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z [rtti_identified]
+        egor 009415a0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+        fw 02c0d320 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+retail vft 0128c6f4 slot 22 class .?AVCAIStateGroup_HoverKeepInArea@@ (COL offset 0), 23 slots
+  egor vftables for .?AVCAIStateGroup_HoverKeepInArea@@: 010a1c64
+  fw vftables for .?AVCAIStateGroup_HoverKeepInArea@@: 043c0544
+    19 retail 008fe0fb ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ [agree_pdb]
+        egor 0091c742 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+        fw 02b10400 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+    20 retail 00900d03 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverKeepInArea@@UBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b18444 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverKeepInArea@@UBE_NXZ
+    21 retail 008fe102 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b10512 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+  * 22 retail 0091d7f0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z [rtti_identified]
+        egor 009415a0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+        fw 02c0d320 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+retail vft 0128c754 slot 22 class .?AVCAIStateGroup_HoverAttackArea@@ (COL offset 0), 23 slots
+  egor vftables for .?AVCAIStateGroup_HoverAttackArea@@: 010a1cc4
+  fw vftables for .?AVCAIStateGroup_HoverAttackArea@@: 043c05d4
+    19 retail 008fe0fb ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ [agree_pdb]
+        egor 0091c742 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+        fw 02b10400 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+    20 retail 00900d3a ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverAttackArea@@UBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b1859b ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverAttackArea@@UBE_NXZ
+    21 retail 008fe102 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b10512 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+  * 22 retail 0091d7f0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z [rtti_identified]
+        egor 009415a0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+        fw 02c0d320 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+retail vft 0128c7b4 slot 22 class .?AVCAIStateGroup_HoverHornetQueenTakeDamage@@ (COL offset 0), 23 slots
+  egor vftables for .?AVCAIStateGroup_HoverHornetQueenTakeDamage@@: 010a1d24
+  fw vftables for .?AVCAIStateGroup_HoverHornetQueenTakeDamage@@: 043c0674
+    19 retail 008fe0fb ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ [agree_pdb]
+        egor 0091c742 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+        fw 02b10400 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+    20 retail 00900d75 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverHornetQueenTakeDamage@@UBE_NXZ [agree_pdb]
+        egor 004f499e ret=0     ?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ
+        fw 02b186c3 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverHornetQueenTakeDamage@@UBE_NXZ
+    21 retail 008fe102 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b10512 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+  * 22 retail 0091d7f0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z [rtti_identified]
+        egor 009415a0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+        fw 02c0d320 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+retail vft 0128d1bc slot 22 class .?AVCAIStateGroup_HoverWanderAroundThing@@ (COL offset 0), 23 slots
+  egor vftables for .?AVCAIStateGroup_HoverWanderAroundThing@@: 010a272c
+  fw vftables for .?AVCAIStateGroup_HoverWanderAroundThing@@: 043c021c
+    19 retail 008fe0fb ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ [agree_pdb]
+        egor 0091c742 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+        fw 02b10400 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+    20 retail 0090292b ret=0     ?CAIStateGroup_HoverWanderAroundThing_IsCombatStateGroup@@YI_NXZ [rtti_identified]
+        egor 004f499e ret=0     ?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ
+        fw 02b17e09 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverWanderAroundThing@@UBE_NXZ
+    21 retail 008fe102 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b10512 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+  * 22 retail 0091d7f0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z [rtti_identified]
+        egor 009415a0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+        fw 02c0d320 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+retail vft 0128d484 slot 22 class .?AVCAIStateGroup_HoverHornetQueen@@ (COL offset 0), 23 slots
+  egor vftables for .?AVCAIStateGroup_HoverHornetQueen@@: 010a29f4
+  fw vftables for .?AVCAIStateGroup_HoverHornetQueen@@: 043c0704
+    19 retail 008fe0fb ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ [agree_pdb]
+        egor 0091c742 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+        fw 02b10400 ret=0     ?GetCombatMinDistance@CAIStateGroup_EnemyCreatureBase@@MBEMXZ
+    20 retail 00903134 ret=0     ?CAIStateGroup_HoverHornetQueen_IsCombatStateGroup@@YI_NXZ [rtti_identified]
+        egor 004f499e ret=0     ?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ
+        fw 02b18858 ret=0     ?IsCombatStateGroup@CAIStateGroup_HoverHornetQueen@@UBE_NXZ
+    21 retail 008fe102 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b10512 ret=0     ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
+  * 22 retail 0091d7f0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z [rtti_identified]
+        egor 009415a0 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+        fw 02c0d320 ret=0x14  ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType
+==================== 009500a0 rec: ?Cleanup@CAIStateGroup_JackDragon@@QAEXXZ rtti_identified
+retail vft 0128c170 slot 9 class .?AVCAIStateGroup_JackDragon@@ (COL offset 0), 14 slots
+  egor vftables for .?AVCAIStateGroup_JackDragon@@: 010a16e0
+  fw vftables for .?AVCAIStateGroup_JackDragon@@: 043bf684
+     6 retail 008fcfe0 ret=0     ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ [agree_pdb]
+        egor 00847e30 ret=0     ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ
+        fw 0288daa0 ret=0     ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ
+     7 retail 009006be ret=0     ?IsTimingCritical@CAIStateGroup_JackDragon@@UBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b15814 ret=0     ?IsTimingCritical@CAIStateGroup_JackDragon@@UBE_NXZ
+     8 retail 008fd27c ret=0     ?GetStateGroupType@CAIStateGroupBase@@UBE?AW4EAIStateGroupType@@XZ [agree_pdb]
+        egor 004faab5 ret=0     ?GetStateGroupType@CAIStateGroupBase@@UBE?AW4EAIStateGroupType@@XZ
+        fw 02b0c365 ret=0     ?GetStateGroupType@CAIStateGroupBase@@UBE?AW4EAIStateGroupType@@XZ
+  *  9 retail 009500a0 ret=0     ?Cleanup@CAIStateGroup_JackDragon@@QAEXXZ [rtti_identified]
+        egor 00974a80 ret=0     ?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ
+        fw 02be47b0 ret=0     ?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ
+    10 retail 008fd281 ret=0     ?OnReplace@CAIStateGroupBase@@MAEXXZ [agree_pdb]
+        egor 004fe451 ret=0     ?OnReplace@CAIStateGroupBase@@MAEXXZ
+        fw 02b0c37f ret=0     ?OnReplace@CAIStateGroupBase@@MAEXXZ
+    11 retail 0094f9d0 ret=0     ?IsRunnable@CAIStateGroup_JackDragon@@MAE_NXZ [agree_pdb]
+        egor 009742e0 ret=0     ?IsRunnable@CAIStateGroup_JackDragon@@MAE_NXZ
+        fw 02bd9950 ret=0     ?IsRunnable@CAIStateGroup_JackDragon@@MAE_NXZ
+    12 retail 00952e80 ret=0     ?Update@CAIStateGroup_JackDragon@@MAEXXZ [agree_pdb]
+        egor 00977a00 ret=?     ?Update@CAIStateGroup_JackDragon@@MAEXXZ
+        fw 02bdc350 ret=?     ?Update@CAIStateGroup_JackDragon@@MAEXXZ
+==================== 00954900 rec: ?Cleanup@CAIStateGroup_MazeShieldedChase@@QAEXXZ rtti_identified
+retail vft 0128c260 slot 9 class .?AVCAIStateGroup_MazeShieldedChase@@ (COL offset 0), 14 slots
+  egor vftables for .?AVCAIStateGroup_MazeShieldedChase@@: 010a17d0
+  fw vftables for .?AVCAIStateGroup_MazeShieldedChase@@: 043bf9fc
+     6 retail 008fcfe0 ret=0     ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ [agree_pdb]
+        egor 00847e30 ret=0     ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ
+        fw 0288daa0 ret=0     ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ
+     7 retail 008fd279 ret=0     ?IsTimingCritical@CAIStateGroupBase@@UBE_NXZ [agree_pdb]
+        egor 004f499e ret=0     ?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ
+        fw 02b0c358 ret=0     ?IsTimingCritical@CAIStateGroupBase@@UBE_NXZ
+     8 retail 009007d9 ret=0     ?GetStateGroupType@CAIStateGroup_MazeShieldedChase@@UBE?AW4EAIStateGroupType@@XZ [agree_pdb]
+        egor 0091f241 ret=0     ?GetStateGroupType@CAIStateGroup_IceTrollIcicleAssault@@MBE?AW4EAIStateGroupType@@XZ
+        fw 02b16404 ret=0     ?GetStateGroupType@CAIStateGroup_MazeShieldedChase@@UBE?AW4EAIStateGroupType@@XZ
+  *  9 retail 00954900 ret=0     ?Cleanup@CAIStateGroup_MazeShieldedChase@@QAEXXZ [rtti_identified]
+        egor 00979400 ret=0     ?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+        fw 02bf7210 ret=0     ?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+    10 retail 009540c0 ret=0     ?OnReplace@CAIStateGroup_MazeBase@@UAEXXZ [agree_pdb]
+        egor 00978870 ret=0     ?OnReplace@CAIStateGroup_MazeBase@@UAEXXZ
+        fw 02bf4f70 ret=0     ?OnReplace@CAIStateGroup_MazeBase@@UAEXXZ
+    11 retail 00954690 ret=0     ?IsRunnable@CAIStateGroup_MazeShieldedChase@@UAE_NXZ [agree_pdb]
+        egor 00978ba0 ret=0     ?IsRunnable@CAIStateGroup_MazeShieldedChase@@UAE_NXZ
+        fw 02bf6a40 ret=0     ?IsRunnable@CAIStateGroup_MazeShieldedChase@@UAE_NXZ
+    12 retail 009552c0 ret=0     cat:?Update@CAIStateGroup_MazeShieldedChase@@UAEXXZ []
+        egor 00979cd0 ret=0     ?Update@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+        fw 02bf7590 ret=0     ?Update@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+==================== 00927ea0 rec: ?InitCreaturePosition@CAIStateGroup_SetupWares@@QAE_NXZ rtti_identified
+retail vft 0128ad04 slot 3 class .?AVCAIStateGroup_SetupWares@@ (COL offset 0), 14 slots
+  egor vftables for .?AVCAIStateGroup_SetupWares@@: 010a0234
+  fw vftables for .?AVCAIStateGroup_SetupWares@@: 043c1e34
+     0 retail 00901c77 ret=4     ?CAIStateGroup_SetupWares_ScalarDeletingDestructor@@YIPAXPAXHI@Z [rtti_identified]
+        egor 0091c826 ret=?     ??_ECAIStateGroup_BalverineWander@@UAEPAXI@Z
+        fw 02b1d53d ret=4     ??_GCAIStateGroup_SetupWares@@UAEPAXI@Z
+     1 retail 008fcec0 ret=0x14  ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z [split_fixable]
+        egor 00847d10 ret=0x14  ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+        fw 0288d640 ret=0x14  ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+     2 retail 008fd26f ret=0     ?OnActivate@CAIStateGroupBase@@UAEXXZ [agree_pdb]
+        egor 004fe451 ret=0     ?OnReplace@CAIStateGroupBase@@MAEXXZ
+        fw 02b0c326 ret=0     ?OnActivate@CAIStateGroupBase@@UAEXXZ
+  *  3 retail 00927ea0 ret=0     ?InitCreaturePosition@CAIStateGroup_SetupWares@@QAE_NXZ [rtti_identified]
+        egor 0094b000 ret=0     ?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ
+        fw 02c64ad0 ret=0     ?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ
+     4 retail 008fd273 ret=0     ?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ [agree_pdb]
+        egor 004f499e ret=0     ?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ
+        fw 02b0c33e ret=0     ?AllowPriorityOverlap@CAIStateGroupBase@@UAE_NXZ
+     5 retail 008fd276 ret=0     ?IsStillValid@CAIStateGroupBase@@UBE_NXZ [agree_pdb]
+        egor 0091d7ed ret=0     ?IsComponentSerialisable@CTCGatherPointBase@@UBE_NXZ
+        fw 02b0c34b ret=0     ?IsStillValid@CAIStateGroupBase@@UBE_NXZ
+     6 retail 008fcfe0 ret=0     ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ [agree_pdb]
+        egor 00847e30 ret=0     ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ
+        fw 0288daa0 ret=0     ?GetDebugText@CAIStateGroupBase@@UBEPBVCCharString@@XZ
+==================== 009635c0 rec: ?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@QAE_NXZ rtti_identified
+retail vft 0128cbe4 slot 14 class .?AVCAIStateGroup_VersusScorpionKing@@ (COL offset 0), 15 slots
+  egor vftables for .?AVCAIStateGroup_VersusScorpionKing@@: 010a2154
+  fw vftables for .?AVCAIStateGroup_VersusScorpionKing@@: 043c1354
+    11 retail 00963640 ret=0     ?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ [agree_pdb]
+        egor 00987e50 ret=0     ?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ
+        fw 02c33fa0 ret=0     ?IsRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ
+    12 retail 00963a50 ret=0     ?Update@CAIStateGroup_VersusScorpionKing@@MAEXXZ [agree_pdb]
+        egor 00988390 ret=0     ?Update@CAIStateGroup_VersusScorpionKing@@MAEXXZ
+        fw 02c34520 ret=0     ?Update@CAIStateGroup_VersusScorpionKing@@MAEXXZ
+    13 retail 008fd285 ret=8     ?InitStateGroup@CAIStateGroupBase@@MAEXABVCWorld@@AAVCThingAICreature@@@Z [agree_pdb]
+        egor 004545e1 ret=8     ?OnItemDeselected@CTCInventoryBase@NInventory@@UAEXJAA_N@Z
+        fw 02b0c38a ret=8     ?InitStateGroup@CAIStateGroupBase@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+  * 14 retail 009635c0 ret=0     ?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@QAE_NXZ [rtti_identified]
+        egor 00988030 ret=0     ?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ
+        fw 02c33d50 ret=0     ?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ
+==================== 008c8080 rec: ?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@QBE_NXZ rtti_identified
+retail vft 01281b0c slot 46 class .?AVCCreatureAction_BanditKingAttack@@ (COL offset 0), 81 slots
+  egor vftables for .?AVCCreatureAction_BanditKingAttack@@: 010993fc
+  fw vftables for .?AVCCreatureAction_BanditKingAttack@@: 0436c0b4
+    43 retail 00857d10 ret=4     ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@QAEPAVCTCWeaponTrail@@PAJ@Z [rtti_identified]
+        egor 00838280 ret=4     ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
+        fw 0282bbe0 ret=4     ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
+    44 retail 00856dd0 ret=0     ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ [agree_pdb]
+        egor 00836cf0 ret=?     ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+        fw 0282ac20 ret=0     ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+    45 retail 00692630 ret=0     ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00518f90 ret=0     ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ
+        fw 01db9410 ret=0     ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ
+  * 46 retail 008c8080 ret=0     ?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@QBE_NXZ [rtti_identified]
+        egor 008ff700 ret=0     ?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ
+        fw 02a05d70 ret=0     ?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ
+    47 retail 00692650 ret=0     ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00518fb0 ret=0     ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ
+        fw 01db9430 ret=0     ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ
+    48 retail 00692660 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00518fc0 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ
+        fw 01db9440 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ
+    49 retail 00692a20 ret=0     ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00519390 ret=0     ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ
+        fw 01db7c60 ret=0     ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ
+==================== 008c8180 rec: ?PerformAction@CCreatureAction_BanditKingLunge@@QAEXXZ rtti_identified
+retail vft 01295f64 slot 3 class .?AVCCreatureAction_BanditKingLunge@@ (COL offset 0), 81 slots
+  egor vftables for .?AVCCreatureAction_BanditKingLunge@@: 010abc7c
+  fw vftables for .?AVCCreatureAction_BanditKingLunge@@: 04417b8c
+     0 retail 00961a50 ret=4     ??_GCCreatureAction_BanditKingLunge@@UAEPAXI@Z [agree_pdb]
+        egor 008f80c0 ret=?     ??_GCCreatureAction_TrollTunnel@@UAEPAXI@Z
+        fw 02c2d570 ret=4     ??_ECCreatureAction_BanditKingLunge@@UAEPAXI@Z
+     1 retail 0099a400 ret=0     ?Validate@CBaseObject@@UBEXXZ [agree_pdb]
+        egor 00b02050 ret=0     ?Validate@CBaseObject@@UBEXXZ
+        fw 03044ff0 ret=0     ?Validate@CBaseObject@@UBEXXZ
+     2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb]
+        egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+        fw 01db72b0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+  *  3 retail 008c8180 ret=0     ?PerformAction@CCreatureAction_BanditKingLunge@@QAEXXZ [rtti_identified]
+        egor 008ff820 ret=0     ?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ
+        fw 02a05eb0 ret=0     ?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ
+     4 retail 008c8c30 ret=0     ?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ [agree_pdb]
+        egor 00900450 ret=0     ?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ
+        fw 02a06790 ret=0     ?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ
+     5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+        fw 01db6360 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+     6 retail 0062ea00 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00bc9e50 ret=0     ?GetDestAMask@?$CFastConverter@VCConverterFormat328888@@VCConverterFormat32888@@VCDisableDither@@@@UBEKXZ
+        fw 01d916a0 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+==================== 008c80e0 rec: ?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@QBE_NXZ rtti_identified
+retail vft 01281c54 slot 46 class .?AVCCreatureAction_BanditKingStuck@@ (COL offset 0), 81 slots
+  egor vftables for .?AVCCreatureAction_BanditKingStuck@@: 01099544
+  fw vftables for .?AVCCreatureAction_BanditKingStuck@@: 0436bc04
+    43 retail 00857d10 ret=4     ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@QAEPAVCTCWeaponTrail@@PAJ@Z [rtti_identified]
+        egor 00838280 ret=4     ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
+        fw 0282bbe0 ret=4     ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
+    44 retail 00856dd0 ret=0     ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ [agree_pdb]
+        egor 00836cf0 ret=?     ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+        fw 0282ac20 ret=0     ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+    45 retail 00692630 ret=0     ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00518f90 ret=0     ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ
+        fw 01db9410 ret=0     ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ
+  * 46 retail 008c80e0 ret=0     ?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@QBE_NXZ [rtti_identified]
+        egor 008ff760 ret=0     ?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ
+        fw 02a08210 ret=0     ?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ
+    47 retail 00692650 ret=0     ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00518fb0 ret=0     ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ
+        fw 01db9430 ret=0     ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ
+    48 retail 00692660 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00518fc0 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ
+        fw 01db9440 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ
+    49 retail 00692a20 ret=0     ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00519390 ret=0     ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ
+        fw 01db7c60 ret=0     ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ
+==================== 008c8f70 rec: ?FinishAction@CCreatureAction_BanditKingStuck@@QAEXXZ rtti_identified
+retail vft 01281c54 slot 4 class .?AVCCreatureAction_BanditKingStuck@@ (COL offset 0), 81 slots
+  egor vftables for .?AVCCreatureAction_BanditKingStuck@@: 01099544
+  fw vftables for .?AVCCreatureAction_BanditKingStuck@@: 0436bc04
+     1 retail 0099a400 ret=0     ?Validate@CBaseObject@@UBEXXZ [agree_pdb]
+        egor 00b02050 ret=0     ?Validate@CBaseObject@@UBEXXZ
+        fw 03044ff0 ret=0     ?Validate@CBaseObject@@UBEXXZ
+     2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb]
+        egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+        fw 01db72b0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+     3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb]
+        egor 009060a0 ret=0     ?Init@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+        fw 01d91690 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ
+  *  4 retail 008c8f70 ret=0     ?FinishAction@CCreatureAction_BanditKingStuck@@QAEXXZ [rtti_identified]
+        egor 009007e0 ret=0     ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ
+        fw 02a07de0 ret=0     ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ
+     5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+        fw 01db6360 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+     6 retail 0062ea00 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00bc9e50 ret=0     ?GetDestAMask@?$CFastConverter@VCConverterFormat328888@@VCConverterFormat32888@@VCDisableDither@@@@UBEKXZ
+        fw 01d916a0 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+     7 retail 008565b0 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00836470 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+        fw 02823690 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+==================== 008c8130 rec: ?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@QBE_NXZ rtti_identified
+retail vft 01281d9c slot 46 class .?AVCCreatureAction_BanditKingUnstuck@@ (COL offset 0), 81 slots
+  egor vftables for .?AVCCreatureAction_BanditKingUnstuck@@: 0109968c
+  fw vftables for .?AVCCreatureAction_BanditKingUnstuck@@: 0436bd94
+    43 retail 00857d10 ret=4     ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@QAEPAVCTCWeaponTrail@@PAJ@Z [rtti_identified]
+        egor 00838280 ret=4     ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
+        fw 0282bbe0 ret=4     ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
+    44 retail 00856dd0 ret=0     ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ [agree_pdb]
+        egor 00836cf0 ret=?     ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+        fw 0282ac20 ret=0     ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+    45 retail 00692630 ret=0     ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00518f90 ret=0     ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ
+        fw 01db9410 ret=0     ?IsToEvadeAllHits@CCreatureActionBase@@UBE_NXZ
+  * 46 retail 008c8130 ret=0     ?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@QBE_NXZ [rtti_identified]
+        egor 008ff7c0 ret=0     ?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@UBE_NXZ
+        fw 02a08de0 ret=0     ?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@UBE_NXZ
+    47 retail 00692650 ret=0     ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00518fb0 ret=0     ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ
+        fw 01db9430 ret=0     ?IsAbleToBeAttacked@CCreatureActionBase@@UBE_NXZ
+    48 retail 00692660 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00518fc0 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ
+        fw 01db9440 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ
+    49 retail 00692a20 ret=0     ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 00519390 ret=0     ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ
+        fw 01db7c60 ret=0     ?IsPreventingNormalMovement@CCreatureActionBase@@UBE_NXZ
+==================== 008cd820 rec: ?FinishAction@CCreatureAction_BattleChargeImpact@@QAEXXZ rtti_identified
+retail vft 01284664 slot 4 class .?AVCCreatureAction_BattleChargeImpact@@ (COL offset 0), 81 slots
+  egor vftables for .?AVCCreatureAction_BattleChargeImpact@@: 0109bf34
+  fw vftables for .?AVCCreatureAction_BattleChargeImpact@@: 0436554c
+     1 retail 0099a400 ret=0     ?Validate@CBaseObject@@UBEXXZ [agree_pdb]
+        egor 00b02050 ret=0     ?Validate@CBaseObject@@UBEXXZ
+        fw 03044ff0 ret=0     ?Validate@CBaseObject@@UBEXXZ
+     2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb]
+        egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+        fw 01db72b0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+     3 retail 008cec30 ret=0     ?PerformAction@CCreatureAction_BattleChargeImpact@@UAEXXZ [agree_pdb]
+        egor 009060a0 ret=0     ?Init@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+        fw 029fa260 ret=0     ?PerformAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
+  *  4 retail 008cd820 ret=0     ?FinishAction@CCreatureAction_BattleChargeImpact@@QAEXXZ [rtti_identified]
+        egor 00904db0 ret=0     ?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
+        fw 029fa420 ret=0     ?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
+     5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+        fw 01db6360 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+     6 retail 0062ea00 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00bc9e50 ret=0     ?GetDestAMask@?$CFastConverter@VCConverterFormat328888@@VCConverterFormat32888@@VCDisableDither@@@@UBEKXZ
+        fw 01d916a0 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+     7 retail 008565b0 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00836470 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+        fw 02823690 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+==================== 008cda30 rec: ?FinishAction@CCreatureAction_BattleChargeMiss@@QAEXXZ rtti_identified
+retail vft 012847c4 slot 4 class .?AVCCreatureAction_BattleChargeMiss@@ (COL offset 0), 81 slots
+  egor vftables for .?AVCCreatureAction_BattleChargeMiss@@: 0109c094
+  fw vftables for .?AVCCreatureAction_BattleChargeMiss@@: 043656dc
+     1 retail 0099a400 ret=0     ?Validate@CBaseObject@@UBEXXZ [agree_pdb]
+        egor 00b02050 ret=0     ?Validate@CBaseObject@@UBEXXZ
+        fw 03044ff0 ret=0     ?Validate@CBaseObject@@UBEXXZ
+     2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb]
+        egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+        fw 01db72b0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+     3 retail 008cec70 ret=0     ?PerformAction@CCreatureAction_BattleChargeMiss@@UAEXXZ [agree_pdb]
+        egor 009060a0 ret=0     ?Init@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+        fw 029fad50 ret=0     ?PerformAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
+  *  4 retail 008cda30 ret=0     ?FinishAction@CCreatureAction_BattleChargeMiss@@QAEXXZ [rtti_identified]
+        egor 00905010 ret=0     ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
+        fw 029faf80 ret=0     ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
+     5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+        fw 01db6360 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+     6 retail 0062ea00 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00bc9e50 ret=0     ?GetDestAMask@?$CFastConverter@VCConverterFormat328888@@VCConverterFormat32888@@VCDisableDither@@@@UBEKXZ
+        fw 01d916a0 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+     7 retail 008565b0 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00836470 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+        fw 02823690 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+==================== 008492b0 rec: ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEPAVCBaseObject@@XZ rtti_identified
+retail vft 0128f624 slot 3 class .?AVCCreatureAction_DeclarePlayerACriminal@@ (COL offset 0), 70 slots
+  egor vftables for .?AVCCreatureAction_DeclarePlayerACriminal@@: 010a527c
+  fw vftables for .?AVCCreatureAction_DeclarePlayerACriminal@@: 043db89c
+     0 retail 00910c90 ret=4     ?CCreatureAction_DeclarePlayerACriminal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z [rtti_identified]
+        egor 0098caf0 ret=?     ??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z
+        fw 02b7ae30 ret=4     ??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z
+     1 retail 0099a400 ret=0     ?Validate@CBaseObject@@UBEXXZ [agree_pdb]
+        egor 00b02050 ret=0     ?Validate@CBaseObject@@UBEXXZ
+        fw 03044ff0 ret=0     ?Validate@CBaseObject@@UBEXXZ
+     2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb]
+        egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+        fw 01db72b0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+  *  3 retail 008492b0 ret=?     ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEPAVCBaseObject@@XZ [rtti_identified]
+        egor 005245c0 ret=?     ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ
+        fw 01ddab70 ret=0     ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ
+     4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable]
+        egor 0051b5c0 ret=?     ?FinishAction@CCreatureActionBase@@UAEXXZ
+        fw 01db73f0 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ
+     5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+        fw 01db6360 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+     6 retail 00692460 ret=0     ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ [agree_pdb]
+        egor 00518db0 ret=0     ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ
+        fw 01db6390 ret=0     ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ
+==================== 008f47e0 rec: ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@QAEXXZ rtti_identified
+retail vft 01293a7c slot 4 class .?AVCCreatureAction_DragonTakeOffIntoFlying@@ (COL offset 0), 81 slots
+  egor vftables for .?AVCCreatureAction_DragonTakeOffIntoFlying@@: 010a9784
+  fw vftables for .?AVCCreatureAction_DragonTakeOffIntoFlying@@: 043fea6c
+     1 retail 0099a400 ret=0     ?Validate@CBaseObject@@UBEXXZ [agree_pdb]
+        egor 00b02050 ret=0     ?Validate@CBaseObject@@UBEXXZ
+        fw 03044ff0 ret=0     ?Validate@CBaseObject@@UBEXXZ
+     2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb]
+        egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+        fw 01db72b0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+     3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb]
+        egor 009060a0 ret=0     ?Init@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+        fw 01d91690 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ
+  *  4 retail 008f47e0 ret=0     ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@QAEXXZ [rtti_identified]
+        egor 0091abd0 ret=0     ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ
+        fw 02afb800 ret=0     ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ
+     5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+        fw 01db6360 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+     6 retail 0062ea00 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00bc9e50 ret=0     ?GetDestAMask@?$CFastConverter@VCConverterFormat328888@@VCConverterFormat32888@@VCDisableDither@@@@UBEKXZ
+        fw 01d916a0 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+     7 retail 008565b0 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00836470 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+        fw 02823690 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+==================== 008bac40 rec: ?FinishAction@CCreatureAction_FinishFireballSpell@@QAEXXZ rtti_identified
+retail vft 0127e1fc slot 4 class .?AVCCreatureAction_FinishFireballSpell@@ (COL offset 0), 81 slots
+  egor vftables for .?AVCCreatureAction_FinishFireballSpell@@: 01095e84
+  fw vftables for .?AVCCreatureAction_FinishFireballSpell@@: 043760e4
+     1 retail 0099a400 ret=0     ?Validate@CBaseObject@@UBEXXZ [agree_pdb]
+        egor 00b02050 ret=0     ?Validate@CBaseObject@@UBEXXZ
+        fw 03044ff0 ret=0     ?Validate@CBaseObject@@UBEXXZ
+     2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb]
+        egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+        fw 01db72b0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+     3 retail 008babe0 ret=0     ?PerformAction@CCreatureAction_FinishFireballSpell@@UAEXXZ [agree_pdb]
+        egor 008f3080 ret=0     ?PerformAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
+        fw 02a1fb50 ret=0     ?PerformAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
+  *  4 retail 008bac40 ret=0     ?FinishAction@CCreatureAction_FinishFireballSpell@@QAEXXZ [rtti_identified]
+        egor 008f30f0 ret=0     ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
+        fw 02a1fbb0 ret=0     ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
+     5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+        fw 01db6360 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+     6 retail 0062ea00 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00bc9e50 ret=0     ?GetDestAMask@?$CFastConverter@VCConverterFormat328888@@VCConverterFormat32888@@VCDisableDither@@@@UBEKXZ
+        fw 01d916a0 ret=0     ?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
+     7 retail 008565b0 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ [agree_pdb]
+        egor 00836470 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+        fw 02823690 ret=0     ?GetAnimationIndex@CCombatActionBase@@UBEJXZ
+==================== 00848db0 rec: ?PerformAction@CCreatureAction_GetInBed@@QAEXXZ rtti_identified
+retail vft 01291bfc slot 3 class .?AVCCreatureAction_GetInBed@@ (COL offset 0), 70 slots
+  egor vftables for .?AVCCreatureAction_GetInBed@@: 010a7824
+  fw vftables for .?AVCCreatureAction_GetInBed@@: 043cde5c
+     0 retail 0092e3e0 ret=4     ??_GCNamedPhysicsMeshInfo_0092e3e0@@QAEPAXI@Z [rtti_identified]
+        egor 009517d0 ret=?     ??_GCCreatureAction_GetInBed@@UAEPAXI@Z
+        fw 02b513e0 ret=4     ??_GCCreatureAction_GetInBed@@UAEPAXI@Z
+     1 retail 0099a400 ret=0     ?Validate@CBaseObject@@UBEXXZ [agree_pdb]
+        egor 00b02050 ret=0     ?Validate@CBaseObject@@UBEXXZ
+        fw 03044ff0 ret=0     ?Validate@CBaseObject@@UBEXXZ
+     2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb]
+        egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+        fw 01db72b0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+  *  3 retail 00848db0 ret=0     ?PerformAction@CCreatureAction_GetInBed@@QAEXXZ [rtti_identified]
+        egor 00523fd0 ret=0     ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
+        fw 01dd9210 ret=0     ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
+     4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable]
+        egor 0051b5c0 ret=?     ?FinishAction@CCreatureActionBase@@UAEXXZ
+        fw 01db73f0 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ
+     5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb]
+        egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+        fw 01db6360 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+     6 retail 00692460 ret=0     ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ [agree_pdb]
+        egor 00518db0 ret=0     ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ
+        fw 01db6390 ret=0     ?GetAnimDelayTime@CCreatureActionBase@@UBEJXZ

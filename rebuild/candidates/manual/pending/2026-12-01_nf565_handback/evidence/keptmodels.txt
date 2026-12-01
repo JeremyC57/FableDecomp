@@ -1,0 +1,55 @@
+keptmodels565.py (orig/ = HEAD text v the handed-back row): every top-level class/struct definition left in the row, character for character.
+== 00beaa50
+== 00bfd390
+== 00bfddb0
+IDENTICAL CLandscapeLayerMesh
+== 00bf7f70
+IDENTICAL CMovableResource
+IDENTICAL CEngineLandscapeMemoryManager
+IDENTICAL CEngineLandscapeRenderer
+IDENTICAL CEngineStaticMapFileBlockManager
+IDENTICAL CLandscapeBackgroundLoadTask
+IDENTICAL CLODLoadInfo
+IDENTICAL CLandscapeBackgroundSubNodeBase
+IDENTICAL CLandscapeBackgroundPatch
+IDENTICAL CLandscapeBackgroundTreeNode
+== 00930a70
+IDENTICAL CThing
+IDENTICAL CThingPlayerCreature
+IDENTICAL COpinionDeed
+IDENTICAL COpinionDeedFilter_IsCrimeToRunAndFindAGuard
+IDENTICAL CTCVillage
+IDENTICAL CTCVillageMember
+IDENTICAL CTCWife
+IDENTICAL CTCInteractionState
+IDENTICAL CPlayer
+IDENTICAL CWorld
+IDENTICAL CMessageEvent
+IDENTICAL CAIBrain
+IDENTICAL CAIStateGroupBase
+IDENTICAL CAIStateGroup_MinionReactToPlayerInteraction
+== 008c8080
+== 008c80e0
+== 008c8130
+== 0091d7f0
+== 009500a0
+== 00954900
+IDENTICAL CTCTargeting
+== 00927ea0
+IDENTICAL CTCShop
+IDENTICAL CTCShopKeeper
+== 009635c0
+== 009292b0
+IDENTICAL CTCVillage
+IDENTICAL CTCVillageMember
+== 008bac40
+IDENTICAL CTC9D
+== 0x00927EA0 / 0x008BAC40: before this check the gated text differed from HEAD in CTCShopKeeper (a duplicate 'public:' dropped) and CTC9D (comment). Both restored to HEAD's exact text; objects of the gated and restored texts compiled with the same command: work/kept/objeq.txt
+== 00927ea0 flags[]
+SECTIONS EQUAL 17 17
+RELOCATIONS EQUAL
+SYMBOLS EQUAL 63 63
+== 008bac40 flags[]
+SECTIONS EQUAL 38 38
+RELOCATIONS EQUAL
+SYMBOLS EQUAL 133 133

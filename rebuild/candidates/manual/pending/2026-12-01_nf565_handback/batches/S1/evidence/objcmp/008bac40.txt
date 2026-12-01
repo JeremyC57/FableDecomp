@@ -1,0 +1,51 @@
+graded False ?FinishAction@CCreatureAction_FinishFireballSpell@@QAEXXZ -> ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 452 452
+DEF ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z - -> pickany/code
+DEF ??$GetInterface@UCTC9D@@@CThing@@QAE_NPAPAUCTC9D@@J@Z pickany/code -> -
+DEF ??$GetInterface@UCTCA7@@@CThing@@QAE_NPAPAUCTCA7@@J@Z pickany/code -> -
+DEF ??$GetInterface@UCTCAnimation@@@CThing@@QAE_NPAPAUCTCAnimation@@J@Z pickany/code -> -
+DEF ??$GetInterface@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@J@Z pickany/code -> -
+DEF ??$GetTC@UCTC9D@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAUCTC9D@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NPAPAVCTCAnimationComplex@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCAnimationComplex@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCAnimationComplex@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureModeManager@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCSpecialAbilities@@@CThing@@QAE_NPAPAVCTCSpecialAbilities@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCSpecialAbilities@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCSpecialAbilities@@@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ - -> pickany/code
+DEF ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ??_C@_06CBNGNPJL@bitset?$AA@ - -> pickany/data
+DEF ?FinishAction@CCreatureAction_FinishFireballSpell@@QAEXXZ strong/code -> -
+DEF ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ - -> strong/code
+DEF ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?GetCreature@CCreatureActionBase@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ - -> pickany/code
+DEF ?GetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@ABEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z pickany/code -> -
+DEF ?IsDead@CThing@@QBE_NXZ - -> pickany/code
+DEF ?IsZTargeting@CPlayer@@QBE_NXZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCAnimationComplex@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCCreatureModeManager@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCSpecialAbilities@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?UnLockAbilitiyMutex@CTCSpecialAbilities@@QAEXXZ - -> pickany/code
+DEF ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+DEF ?__stl_throw_out_of_range@std@@YAXPBD@Z - -> pickany/code
+DEF ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+UND ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ head -
+UND ??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ - new
+UND ?FinishAction@CCombatActionBase@@MAEXXZ - new
+UND ?FinishAction@CCombatActionBase@@QAEXXZ head -
+UND ?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ head -
+UND ?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ - new
+UND _abort - new
+UND _puts - new

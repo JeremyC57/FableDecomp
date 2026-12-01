@@ -1,0 +1,2 @@
+address	class	verdict	detail
+00930a70	CAIStateGroup_MinionReactToPlayerInteraction	SAME_FIELDS	every named field / base at its HEAD offset, sizeof 44; vfptr [('CAIStateGroupBase', 0)] -> [('CAIStateGroupBase', 0)]

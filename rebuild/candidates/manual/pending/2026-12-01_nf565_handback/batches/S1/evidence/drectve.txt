@@ -1,0 +1,10 @@
+008c8080 drectve EQUAL
+008c80e0 drectve EQUAL
+008c8130 drectve EQUAL
+0091d7f0 drectve EQUAL
+009500a0 drectve EQUAL
+00954900 drectve EQUAL
+00927ea0 drectve EQUAL
+009635c0 drectve EQUAL
+009292b0 drectve EQUAL
+008bac40 drectve EQUAL

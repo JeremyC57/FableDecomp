@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00930a70	ACCEPT	?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ	?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ	NF565 F7 (F563-7): the same-TU stand-in of a non-template FindMostRecentDeed dropped; onto engine/CTCCreatureOpinionOfHero.h (DEF_CLASS_BASE + FINDMOSTRECENTDEED_FILTER, NF563 F8 recipe), the call binds 0x006610C7's template self; the handle scoped to its consuming block keeps retail's 0x10 frame

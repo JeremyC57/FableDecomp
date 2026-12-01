@@ -1,0 +1,7 @@
+00930a70 REPRODUCES ?FindPlayerInteractionEvent@CAIStateGroup_MinionReactToPlayerInteraction@@ABEPBVCMessageEvent@@XZ 0092edc0
+00930a70 REPRODUCES ?IsDeedHandled@CTCVillage@@QAE_NJ@Z 0065914b
+00930a70 REPRODUCES ?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPAVCThing@@@Z 0092ecd0
+00930a70 REPRODUCES ?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPAVCThing@@@Z 0092ed40
+00930a70 REPRODUCES ?TestOrDoInteraction@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_N_NPAVCThing@@@Z 0092fab0
+00930a70 REPRODUCES ?InteractionFailed@CAIStateGroup_MinionReactToPlayerInteraction@@AAEXXZ 0092f240
+00930a70 pairs 14

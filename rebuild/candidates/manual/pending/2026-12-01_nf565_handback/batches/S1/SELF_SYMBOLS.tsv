@@ -1,0 +1,11 @@
+address	symbol	status	leaf_given	current_line
+008c8080	?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ	RELOCATION_MATCH	?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ	-
+008c80e0	?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ	RELOCATION_MATCH	?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ	-
+008c8130	?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@UBE_NXZ	RELOCATION_MATCH	?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@UBE_NXZ	-
+0091d7f0	?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType@@@Z	RELOCATION_MATCH	?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType@@@Z	0091d7f0 | ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@QAEJJPAVC3DVector@@0PA_NJ@Z | RELOCATION_MATCH | AIAction_MoveToPosAndFacePos
+009500a0	?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ	-
+00954900	?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ	-
+00927ea0	?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ	HEADER_POLICY	?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ	-
+009635c0	?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	RELOCATION_MATCH	?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	009635c0 | ?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@QAE_NXZ | RELOCATION_MATCH | ?IsStillRunnable@CAIStateGroup_VersusScorpionKing
+009292b0	?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ	HEADER_POLICY	?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ	-
+008bac40	?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ	008bac40 | ?FinishAction@CCreatureAction_FinishFireballSpell@@QAEXXZ | RELOCATION_MATCH | ?FinishAction@CCreatureAction_FinishFireballSpell

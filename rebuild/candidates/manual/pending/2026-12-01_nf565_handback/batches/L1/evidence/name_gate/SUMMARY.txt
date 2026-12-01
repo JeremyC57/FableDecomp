@@ -1,0 +1,4 @@
+00beaa50 HEAD: NAME_GATE FAIL (1) NEW: NAME_GATE PASS
+00bfd390 HEAD: NAME_GATE FAIL (1) NEW: NAME_GATE PASS
+00bfddb0 HEAD: NAME_GATE FAIL (2) NEW: NAME_GATE FAIL (1)
+00bf7f70 HEAD: NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@QAE)) NEW: NAME_GATE FAIL (row does not match: LEAF_MISMATCH(?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@QAE))

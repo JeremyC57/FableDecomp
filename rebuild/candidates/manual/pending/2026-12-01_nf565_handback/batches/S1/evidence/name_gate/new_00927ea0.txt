@@ -1,0 +1,12 @@
+00927ea0 CAIStateGroup_SetupWares::InitCreaturePosition RELOCATION_MATCH
+FAIL 0040f020 +24    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   007721a0 +6f    agree_pdb        ?IsPermanentlyStocked@CTCShop@@QBE_NXZ
+OK   00773950 +4a    agree_pdb        ?IsOpeningHours@CTCShop@@QBE_NXZ
+FAIL 00773c00 +65    split_fixable    ?SetStockState@CTCShop@@QAEXJ@Z   [landed: ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z]
+OK   00773e10 +55    agree_pdb        ?RemoveStockItemsFromShop@CTCShop@@QAEXXZ
+OK   00774c60 +5c    agree_pdb        ?StockDisplay@CTCShop@@QAEXXZ
+OK   00798f50 +3d    agree_pdb        ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ
+OK   00927ea0 self   agree_pdb        ?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCShop: #include "engine/CTCShop.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCShopKeeper: #include "engine/CTCShopKeeper.h"
+NAME_GATE FAIL (4)

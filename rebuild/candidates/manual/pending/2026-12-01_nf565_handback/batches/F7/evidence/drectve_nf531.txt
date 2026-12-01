@@ -1,0 +1,6 @@
+NF531-1 check for 0x00930A70's gained compiler /alternatename line (F7, 96774f4ac4):
+  line: /alternatename:<template self of 0x006610C7>=?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z
+  - declaration already in the shared header: engine/CTCCreatureOpinionOfHero.h FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_FINDMOSTRECENTDEED_FILTER (template<class Filter> const COpinionDeed* FindMostRecentDeed(const Filter&,long*,bool) const)
+  - right-hand side in reloc_bindings.tsv: 0 lines; in self_symbols.tsv: 0 lines; in rebuild/src: 0 files (grep -F)
+  - T3_PORT_QUEUE lines naming 0x006610C7: 0 (no drectve-unit line)
+  - the same line F8's three callers gained (NF563, accepted at landing)

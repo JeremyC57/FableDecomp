@@ -1,0 +1,7 @@
+009500a0 CAIStateGroup_JackDragon::Cleanup RELOCATION_MATCH
+OK   004c9b80 +2b    split_fixable    ?Kill@CThing@@QAEX_N@Z   [landed: ?Kill@CThing@NCreatureMode@@QAEX_N@Z,?Kill@CThing@X_006e11f0@@QAEX_N@Z]
+FAIL 009500a0 self   agree_unverified ?Cleanup@CAIStateGroup_JackDragon@@QAEXXZ
+OK   00a01b50 +12    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_JackDragon: #include "engine/CAIStateGroup_JackDragon.h"
+NAME_GATE FAIL (3)

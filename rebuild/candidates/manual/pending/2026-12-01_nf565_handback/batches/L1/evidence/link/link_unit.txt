@@ -1,0 +1,8 @@
+## set 0: 40 objects, duplicates 3 
+  DUP ?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z 00bf3840.obj 00beaa50.obj;
+  DUP ?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z 00950a30.obj 0094fff0.obj;
+  DUP ?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing@@AAE_N_N@Z 009582d0.obj 009580e0.obj;
+## set 1: 40 objects, duplicates 2 
+  DUP ?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer@@@Z 00950a30.obj 0094fff0.obj;
+  DUP ?IsStillRunnable@CAIStateGroup_MinionReactToTrespassing@@AAE_N_N@Z 009582d0.obj 009580e0.obj;
+## added by set 1: 0

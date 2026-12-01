@@ -1,0 +1,27 @@
+addr       parity           behav  name
+008bac40   RELOCATION_MATCH PASS   FinishAction
+008c8080   RELOCATION_MATCH PASS   IsToCauseRecoil
+008c80e0   RELOCATION_MATCH PASS   IsToCauseRecoil
+008c8130   RELOCATION_MATCH PASS   IsToCauseRecoil
+0091d7f0   RELOCATION_MATCH PASS   AIAction_MoveToPosAndFacePos
+00927ea0   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+00927ea0   WARN SHARED_HEADER_AVAILABLE CTCShopKeeper (engine/CTCShopKeeper.h)
+00927ea0   RELOCATION_MATCH PASS   InitCreaturePosition
+009292b0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+009292b0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+009292b0   RELOCATION_MATCH PASS   GetDiceGame
+009500a0   RELOCATION_MATCH PASS   Cleanup
+00954900   RELOCATION_MATCH PASS   Cleanup
+009635c0   RELOCATION_MATCH PASS   IsStillRunnable
+
+WINS: 10
+  008bac40 RELOCATION_MATCH CCreatureAction_FinishFireballSpell::?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
+  008c8080 RELOCATION_MATCH CCreatureAction_BanditKingAttack::?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ
+  008c80e0 RELOCATION_MATCH CCreatureAction_BanditKingStuck::?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ
+  008c8130 RELOCATION_MATCH CCreatureAction_BanditKingUnstuck::?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@UBE_NXZ
+  0091d7f0 RELOCATION_MATCH CAIStateGroup_HoverMovementBase::?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType@@@Z
+  00927ea0 RELOCATION_MATCH CAIStateGroup_SetupWares::?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ
+  009292b0 RELOCATION_MATCH CAIStateGroup_BanditPlot::?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ
+  009500a0 RELOCATION_MATCH CAIStateGroup_JackDragon::?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ
+  00954900 RELOCATION_MATCH CAIStateGroup_MazeShieldedChase::?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+  009635c0 RELOCATION_MATCH CAIStateGroup_VersusScorpionKing::?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ

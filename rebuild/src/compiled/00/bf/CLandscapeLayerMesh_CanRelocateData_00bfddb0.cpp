@@ -6,17 +6,14 @@
 //   destructor row 0x00BFDE20's emitted vtable binds. Was the stand-in ?CanRelocateData@CLandscapeLayerMesh@@QAE_NH@Z on `struct S` /
 //   `struct CLandscapeLayerMesh` placeholders (owner rule 2026-11-05 stand-in). No call site: reached only through the vtable.
 // Layout: CLandscapeLayerMesh in the landed siblings' local model (quarantined header; 0x00BFDE80 / 0x00BFDE20) on the shared retail
-//   CMovableResource; Map +0x40 (Ego_r). CEngineLandscapeMap's only header is quarantined too: local model in the shape of the landed
-//   0x00BF7F70 (MemoryFreeingLocked at retail +0x5C, Ego_r +0x60). The body reads the member directly: FableWin.pdb's inline
+//   CMovableResource; Map +0x40 (Ego_r). CEngineLandscapeMap from its quarantined engine header (NF565, NF563-3 /
+//   F563-5: was a row-local one-member model; MemoryFreeingLocked asserted at retail +0x5C, Ego_r +0x60). The body reads the member directly: FableWin.pdb's inline
 //   ?IsLockedFromMemoryFreeing@CEngineLandscapeMap@@QBE_NXZ (02cca8d0) gave the same leaf bytes but made VC7.1 emit a pick-any copy of it
 //   (no retail out-of-line copy), so it is not used.
 #define FABLE_RETAIL_CMOVABLERESOURCE
 #include "engine/CMovableResource.h"
 
-class CEngineLandscapeMap { public:
-    unsigned char _pad00[0x5c];
-    bool          MemoryFreeingLocked;          // +0x5c
-};
+#include "engine/_quarantine/CEngineLandscapeMap.h"   // NF565 (NF563-3): the quarantined engine header (MemoryFreeingLocked +0x5C, asserted); was a row-local one-member model
 class CIndexBuffer;
 class CVertexBufferWin32;
 class CGraphicInfoFrame;

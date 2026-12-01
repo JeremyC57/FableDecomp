@@ -1,0 +1,4 @@
+graded False ?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z -> ?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z
+leaf_raw_equal True leaf_masked_equal True 18 18
+DEF ?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z strong/code -> -
+DEF ?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z - -> strong/code

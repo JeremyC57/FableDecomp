@@ -1,0 +1,11 @@
+0x008BAC40 port probes (5775df66ad): tac40 (rc 2: CTCSpecialAbilities incomplete, CAnimateThing::RemoveCombinationAnimsOfType / CThing::PeekPlayer not declared), tac40b (rc 2: UnLockAbilitiyMutex needs FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE, *PCreature needs CINTELLIGENTPOINTER_DEREFERENCE), tac40c:
+graded False ?FinishAction@CCreatureAction_FinishFireballSpell@@QAEXXZ -> ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 452 452
+UND ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ head -
+UND ??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ - new
+UND ?FinishAction@CCombatActionBase@@MAEXXZ - new
+UND ?FinishAction@CCombatActionBase@@QAEXXZ head -
+UND ?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ head -
+UND ?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ - new
+UND _abort - new
+UND _puts - new

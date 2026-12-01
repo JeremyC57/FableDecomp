@@ -1,0 +1,5 @@
+graded True ?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 559 559
+DEF ?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QAEPAVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z strong/code -> -
+UND ??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z - new
+UND ?FindDeedStandIn@@YAPAVCOpinionDeed@@PAVCTCCreatureOpinionOfHero@@_NPAJ@Z head -

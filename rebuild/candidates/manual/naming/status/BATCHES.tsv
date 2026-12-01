@@ -81,7 +81,6 @@ T1	standin_alias	CAIStateGroup_CreatureUseCoverBase	1	1	engine/CAIStateGroup_Cre
 T1	standin_alias	CAIStateGroup_JackOfBladesBase	1	1	engine/CAIStateGroup_JackOfBladesBase.h	00903046
 T1	standin_alias	CAIStateGroup_MazeTutorialBattleRespondToLightning	1	1	engine/CAIStateGroup_MazeTutorialBattleRespondToLightning.h	00954c60
 T1	standin_alias	CAIStateGroup_MinionReactToTrespassing	1	1	engine/CAIStateGroup_MinionReactToTrespassing.h	009580e0
-T1	standin_alias	CAIStateGroup_VersusEnemyBase	1	1	engine/CAIStateGroup_VersusEnemyBase.h	00962af0
 T1	standin_alias	CAIStateGroup_WorkAtSchool	1	1	engine/CAIStateGroup_WorkAtSchool.h	009426d0
 T1	standin_alias	CAbilityTrackLevelDef	1	1	engine/CAbilityTrackLevelDef.h	004787f6
 T1	standin_alias	CAnimationSet	1	1	engine/CAnimationSet.h	005dd2e0
@@ -1518,7 +1517,7 @@ T3	other	CResourceList	2	3	engine/CResourceList.h	009fc210 009fc520
 T3	other	CScriptConversation	2	5	engine/CScriptConversation.h	004ae0e0 006e5690
 T3	other	CSkeletalMorphs	2	2		004e78d4 004e78e4
 T3	other	CSoundMap	2	4	engine/CSoundMap.h	0045645d 0047040e
-T3	other	CTCAnimationComplex	2	7	engine/CTCAnimationComplex.h	0070b460 0070b470
+T3	other	CTCAnimationComplex	2	6	engine/CTCAnimationComplex.h	0070b460 0070b470
 T3	other	CTCBerserk	2	2	engine/CTCBerserk.h	0078be60 0078bef0
 T3	other	CTCBoastUI	2	2	engine/CTCBoastUI.h	004d5fab 0056a860
 T3	other	CTCCombat	2	3	engine/CTCCombat.h	007331a0 007331e0
@@ -7070,7 +7069,6 @@ T3	emit ?InitStateGroup@CAIStateGroup_TavernServer@@MAEXABVCWorld@@AAVCThingAICr
 T3	emit ?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ	CAIStateGroupTavernServerMethods	1	1		00967650
 T3	emit ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ	CAIStateGroup_ApprenticeHero	1	1	engine/CAIStateGroup_ApprenticeHero.h	0092a8a0
 T3	emit ?Update@CAIStateGroup_BanditKingCharge@@MAEXXZ	CAIStateGroup_BanditKingCharge	1	1	engine/CAIStateGroup_BanditKingCharge.h	00961790
-T3	emit ?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ	CAIStateGroup_BanditPlot	1	1	engine/CAIStateGroup_BanditPlot.h	009292b0
 T3	emit ?OnReplace@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ	CAIStateGroup_BanditSitRoundCampfire	1	1	engine/CAIStateGroup_BanditSitRoundCampfire.h	0093afc0
 T3	emit ?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J	CAIStateGroup_BirdFlyToFood_Retail	1	1		008fd860
 T3	emit ?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	CAIStateGroup_BoastingCrowdMember	1	1		0095e870
@@ -7099,14 +7097,11 @@ T3	emit ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	
 T3	emit ?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen	1	1	engine/CAIStateGroup_HoverHornetQueen.h	0095c1f0
 T3	emit ?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		00903137
 T3	emit ?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		0095ab30
-T3	emit ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionR	CAIStateGroup_HoverMovementBase	1	1	engine/CAIStateGroup_HoverMovementBase.h	0091d7f0
 T3	emit ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	CAIStateGroup_IceTrollPoundGroundAttack	1	1	engine/CAIStateGroup_IceTrollPoundGroundAttack.h	009624d0
-T3	emit ?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ	CAIStateGroup_JackDragon	1	1	engine/CAIStateGroup_JackDragon.h	009500a0
 T3	emit ?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	CAIStateGroup_KidPlayHopscotch	1	1		00941550
 T3	emit ?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00940bd0
 T3	emit ?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00941210
 T3	emit ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ	CAIStateGroup_MazeRangedCombat	1	1	engine/CAIStateGroup_MazeRangedCombat.h	00954470
-T3	emit ?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ	CAIStateGroup_MazeShieldedChase	1	1	engine/CAIStateGroup_MazeShieldedChase.h	00954900
 T3	emit ?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThing	CAIStateGroup_MazeTutorialBattleTeleport	1	1	engine/CAIStateGroup_MazeTutorialBattleTeleport.h	00953fe0
 T3	emit ?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@X	CAIStateGroup_MeleeCombatNearby2_Methods	1	1		008ff9a0
 T3	emit ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ	CAIStateGroup_MeleeCombatNearbyBase	1	1	engine/CAIStateGroup_MeleeCombatNearbyBase.h	0093d720
@@ -7132,7 +7127,6 @@ T3	emit ?IsRunnable@CAIStateGroup_MinionReactToTrespassing@@UAE_NXZ	CAIStateGrou
 T3	emit ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ	CAIStateGroup_MinionSitAtHome	1	1		00938ed0
 T3	emit ?IsStillValid@CAIStateGroup_MinionSitOutside@@MBE_NXZ	CAIStateGroup_MinionSitOutside	1	1	engine/CAIStateGroup_MinionSitOutside.h	00939060
 T3	emit ?IsStillValid@CAIStateGroup_RecoverStealableItem@@UBE_NXZ	CAIStateGroup_RecoverStealableItem_Adapter	1	1		00965520
-T3	emit ?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ	CAIStateGroup_SetupWares	1	1	engine/CAIStateGroup_SetupWares.h	00927ea0
 T3	emit ?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@UAE_NXZ	CAIStateGroup_ShopkeeperWatchPlayer	1	1		00927c80
 T3	emit ??_GCAIStateGroup_ShopkeeperWatchPlayer@@UAEPAXI@Z	CAIStateGroup_ShopkeeperWatchPlayer	1	1		00927da0
 T3	emit ?InitStateGroup@CAIStateGroup_SitForMeal@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_SitForMeal	1	1	engine/CAIStateGroup_SitForMeal.h	009454b0
@@ -7145,7 +7139,6 @@ T3	emit ?Update@CAIStateGroup_SummonerSummon@@UAEXXZ	CAIStateGroup_SummonerSummo
 T3	emit ?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICreature@@	CAIStateGroup_TavernKeeper_Methods	1	1		009685c0
 T3	emit ?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ	CAIStateGroup_TavernServer	1	1	engine/CAIStateGroup_TavernServer.h	00966a90
 T3	emit ?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	CAIStateGroup_VersusEnemyBase_Methods	1	1		00962b80
-T3	emit ?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	CAIStateGroup_VersusScorpionKing	1	1	engine/CAIStateGroup_VersusScorpionKing.h	009635c0
 T3	emit ?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ	CAIStateGroup_WhisperRetreat	1	1	engine/CAIStateGroup_WhisperRetreat.h	0096a7a0
 T3	emit ?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	CAIStateGroup_WorkAtSchool	1	1	engine/CAIStateGroup_WorkAtSchool.h	009429c0
 T3	emit ?InitStateGroup@CAIStateGroup_WorkHammerAnvil@@MAEXABVCWorld@@AAVCThingAICreatur	CAIStateGroup_WorkHammerAnvil_Methods	1	1		00944cd0
@@ -7312,15 +7305,12 @@ T3	emit ?Transfer@CCoopSpiritDef@@UAEXAAVCPersistContext@@@Z	CCoopSpiritDef	1	1	
 T3	emit ?Update@CAIStateGroup_BalverineCornered@@MAEXXZ	CCorneredMethods	1	1		0094f640
 T3	emit ?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	CCreatureAbilityDef	1	1		00459353
 T3	emit ??_GCCreatureAbilityDef@@UAEPAXI@Z	CCreatureAbilityDef	1	1		00459407
-T3	emit ?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ	CCreatureAction_BanditKingAttack	1	1	engine/CCreatureAction_BanditKingAttack.h	008c8080
 T3	emit ?Clone@CCreatureAction_BanditKingAttack@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingAttack	1	1	engine/CCreatureAction_BanditKingAttack.h	008c97e0
 T3	emit ?IsToFaceTarget@CCreatureAction_BanditKingAttack@@UBE_NXZ	CCreatureAction_BanditKingAttack_Methods	1	1		008c94b0
 T3	emit ?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingGetHit	1	1	engine/CCreatureAction_BanditKingGetHit.h	006f8830
 T3	emit ?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ	CCreatureAction_BanditKingLunge	1	1	engine/CCreatureAction_BanditKingLunge.h	008c8180
-T3	emit ?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ	CCreatureAction_BanditKingStuck	1	1	engine/CCreatureAction_BanditKingStuck.h	008c80e0
 T3	emit ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ	CCreatureAction_BanditKingStuck	1	1	engine/CCreatureAction_BanditKingStuck.h	008c8f70
 T3	emit ?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ	CCreatureAction_BanditKingStuckGetHit	1	1		008c91e0
-T3	emit ?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@UBE_NXZ	CCreatureAction_BanditKingUnstuck	1	1	engine/CCreatureAction_BanditKingUnstuck.h	008c8130
 T3	emit ?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingUnstuck	1	1	engine/CCreatureAction_BanditKingUnstuck.h	008c98e0
 T3	emit ?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ	CCreatureAction_BanditKingUnstuck_Methods	1	1		008c9610
 T3	emit ?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ	CCreatureAction_BattleChargeImpact	1	1	engine/CCreatureAction_BattleChargeImpact.h	008cd820
@@ -7341,7 +7331,6 @@ T3	emit ?Clone@CCreatureAction_DragonFireBlastLeft@@UBEPAVCCreatureActionBase@@X
 T3	emit ?FrameUpdate@CCreatureAction_DragonFlight@@UAEXXZ	CCreatureAction_DragonFlight	1	1	engine/CCreatureAction_DragonFlight.h	008f2e00
 T3	emit ?IsToFaceTarget@CCreatureAction_DragonFlight@@UBE_NXZ	CCreatureAction_DragonFlight_Methods	1	1		008f55f0
 T3	emit ?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ	CCreatureAction_DragonTakeOffIntoFlying	1	1	engine/CCreatureAction_DragonTakeOffIntoFlying.h	008f47e0
-T3	emit ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ	CCreatureAction_FinishFireballSpell	1	1	engine/CCreatureAction_FinishFireballSpell.h	008bac40
 T3	emit ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ	CCreatureAction_GenericAimProjectileWeapon_Methods	1	1		008bedc0
 T3	emit ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	CCreatureAction_GetInBed	1	1	engine/CCreatureAction_GetInBed.h	00848db0
 T3	emit ?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_GetUpFromSitting	1	1	engine/CCreatureAction_GetUpFromSitting.h	00860290
@@ -7470,7 +7459,6 @@ T3	emit ??_ECEngineInternalPrimitiveStaticMeshFromFile@@UAEPAXI@Z	CEngineInterna
 T3	emit ?Update@CEngineInternalPrimitiveStaticMeshFromFile@@UAEXABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveStaticMeshFromFile_Methods	1	1		00b9d0f0
 T3	emit ?Update@CEngineInternalPrimitiveText@@UAEXABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveText	1	1	engine/CEngineInternalPrimitiveText.h	00bc6810
 T3	emit ?RelocateData@CEngineLandscapeMap@@EAEXJPAX0J@Z	CEngineLandscapeMap	1	1		00bdc130
-T3	emit ?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z	CEngineLandscapePatch	1	1		00beaa50
 T3	emit ?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z	CEngineLandscapePatch	1	1		00bf3840
 T3	emit ?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b6ca10
 T3	emit ??_ECEngineLandscapeRenderer@@UAEPAXI@Z	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b6cab0

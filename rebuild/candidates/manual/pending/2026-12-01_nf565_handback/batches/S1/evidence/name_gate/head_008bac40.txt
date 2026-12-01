@@ -1,0 +1,30 @@
+008bac40 CCreatureAction_FinishFireballSpell::FinishAction RELOCATION_MATCH
+FAIL 0040f020 +122   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004c7a10 +f1    split_fixable    ?PeekPlayer@CThing@@QBEABVCPlayer@@XZ   [landed: ?dv_h2_004c7a10@@YIXPAX@Z]
+FAIL 005cc091 +1ad   split_fixable    ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ   [landed: ??1CBase_005cc091@@QAE@XZ,??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ]
+OK   006644f0 +1a4   split_fixable    ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z   [landed: ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z]
+OK   0069f0f0 +19c   split_fixable    ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z   [landed: ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJPAVCCreatureActionBase@@@Z]
+FAIL 0070b460 +cf    split_fixable    ?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ   [landed: ?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ,?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ,?GetControlFlags@CTCInterface5A@@QAEPAUCCo]
+OK   0070d8c0 +da    split_fixable    ?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z   [landed: ?DisableFlag@CControlFlags@@QAEXJ@Z]
+OK   0073aba0 +13c   agree_pdb        ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+FAIL 00859a20 +c     split_fixable    ?FinishAction@CCombatActionBase@@QAEXXZ   [landed: ?BaseFinishAction@CCreatureAction_Base@@QAEXXZ,?CreatureAction_FinishAction_Base@@YIXPAVCCreatureAction_ForcePushOutOf@@@Z,?FinishAction@CCombatActionBase@@MAEX]
+FAIL 008bac40 self   agree_unverified ?FinishAction@CCreatureAction_FinishFireballSpell@@QAEXXZ
+OK   0099eae0 +1b6   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +16a   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00a01b50 +102   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimateThing: #include "engine/CAnimateThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_UnsheatheItemFromInventory: #include "engine/CCreatureAction_UnsheatheItemFromInventory.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_FinishFireballSpell: #include "engine/CCreatureAction_FinishFireballSpell.h"
+FAIL LOCAL_CLASS CTCA7: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTC9D: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCAnimation: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (20)

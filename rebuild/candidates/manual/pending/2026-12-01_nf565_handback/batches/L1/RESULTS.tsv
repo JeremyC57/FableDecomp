@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00beaa50	ACCEPT	?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z	?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z	NF565 L1 (NF563-3 reissue of NF563 S1's draft; NF554-1 slot 2 of 0x012A8134): CWaterPatchMesh::CanRelocateData onto engine/CWaterPatchMesh.h, CEngineLandscapeMap from engine/_quarantine/CEngineLandscapeMap.h (was a row-local one-member model); was the stand-in ?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z (still 0x00BF3840's self)
+00bfd390	ACCEPT	?CanRelocateData@CEngineWaterBackgroundSubPatch@@EBE_NJ@Z	?CanRelocateData@CEngineWaterBackgroundSubPatch@@EBE_NJ@Z	NF565 L1 (F563-5 debt retire): the row-local CEngineLandscapeMap model replaced by engine/_quarantine/CEngineLandscapeMap.h; object identical to HEAD (objeq, path-only .file aux difference)
+00bfddb0	ACCEPT	?CanRelocateData@CLandscapeLayerMesh@@EBE_NJ@Z	?CanRelocateData@CLandscapeLayerMesh@@EBE_NJ@Z	NF565 L1 (F563-5 debt retire): as 0x00BFD390
+00bf7f70	ACCEPT	?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@EAE_NXZ	?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@EAE_NXZ	NF565 L1 (F563-5 debt retire): as 0x00BFD390

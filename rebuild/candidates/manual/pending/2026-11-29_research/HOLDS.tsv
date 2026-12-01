@@ -255,3 +255,8 @@ bin: 2 rows	NF563 header_lane	0x00A00940 (F563-2), 0x00B481E0 (F563-3)	HP34 item
 00909ba0 009064b0 00908a20 00908b50 00905fd0	HP34 held (RHP34-3)	the Reset stand-in is spelled by four landed rows	four-row unit with a declaration-only CCountedPointer Reset (HP35), under RHP34-3's three conditions	RHP34-3
 00aa5a60 00ac4fe0 00abc8e0	HP34 not started (RHP34-4)	full row-local chunk class models	three-header port; 0x00AA7690 unchanged	RHP34-4
 0089c560 007712f0	correction (HP34)	HP33's line said 0x007712F0 binds a stand-in ?GetFrame@CWorld@@SIJXZ: it is the PDB spelling, 0x0049D870 agree_pdb	landed in HP34	-
+00bf7f70	NF565 held by the lander	leaf line / self EAE (private virtual) v object QAE (public non-virtual), HEAD's object too	F565-11 (respell the row-local model to the PDB member)	-
+00babf70	NF565 header_lane (F565-1)	RepeatedZSprites manager header and the overflow spelling	HP36 with RN565-1	RN565-1
+008492b0 00848db0	NF565 held (RN565-2)	slot-4 neighbour 0x00694430 is split_fixable (stand-in binding from 0x008421C0)	NF566 unit with 0x008421C0	RN565-2
+008c8180	NF565 held (F565-9)	two probes grow the leaf (506 -> 513 / 522 bytes)	later pool	-
+bin: 5 rows	NF565 header_lane	0x00961790 (F565-2), 0x008C8F70 (F565-3), 0x008CD820 / 0x008CDA30 (F565-4), 0x008F47E0 (F565-5)	HEADER_QUEUE (HP36)	-

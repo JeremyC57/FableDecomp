@@ -1,0 +1,11 @@
+# leaf ?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ?HasTC@CThing@@QBEKJ@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0COpinionDeedFilter_IsCrimeToRunAndFindAGuard@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ        EQ                 004365b0 a,b,o    pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@VCTCVillageMember@@@CThing@@QBE_NPAPAVCTCVillageMember@@J@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@VCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPAVCTCCreatureOpinionOfHero@@J@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@VCTCWife@@@CThing@@QBE_NPAPAVCTCWife@@J@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@UCTCInteractionState@@@CThing@@QBE_NPAPAUCTCInteractionState@@J@Z

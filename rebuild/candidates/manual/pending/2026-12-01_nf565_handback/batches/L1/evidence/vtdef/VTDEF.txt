@@ -1,0 +1,4 @@
+00beaa50 gained 0 lost 0 head 0 new 0
+00bfd390 gained 0 lost 0 head 0 new 0
+00bfddb0 gained 0 lost 0 head 0 new 0
+00bf7f70 gained 0 lost 0 head 1 new 1

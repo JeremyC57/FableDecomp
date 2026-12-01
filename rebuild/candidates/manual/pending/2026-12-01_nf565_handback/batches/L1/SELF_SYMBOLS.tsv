@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	current_line
+00beaa50	?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z	MATCH	?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z	00beaa50 | ?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z | MATCH | CanRelocateData
+00bfd390	?CanRelocateData@CEngineWaterBackgroundSubPatch@@EBE_NJ@Z	MATCH	?CanRelocateData@CEngineWaterBackgroundSubPatch@@EBE_NJ@Z	-
+00bfddb0	?CanRelocateData@CLandscapeLayerMesh@@EBE_NJ@Z	MATCH	?CanRelocateData@CLandscapeLayerMesh@@EBE_NJ@Z	-
+00bf7f70	?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@EAE_NXZ	HEADER_POLICY	?FreeableResourceFreeBlock@CLandscapeBackgroundTreeNode@@EAE_NXZ	-

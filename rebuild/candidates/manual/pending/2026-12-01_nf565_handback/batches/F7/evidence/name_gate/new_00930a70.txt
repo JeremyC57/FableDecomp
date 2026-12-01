@@ -1,0 +1,32 @@
+00930a70 CAIStateGroup_MinionReactToPlayerInteraction::IsRunnable RELOCATION_MATCH
+FAIL 004365b0 +136   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00487dc0 +16    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   0049d870 +1a1   agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   0049d9d0 +f     agree_pdb        ?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ
+FAIL 0065914b +fd    split_fixable    ?IsDeedHandled@CTCVillage@@QAE_NJ@Z   [landed: ?HasCrimeBeenReported@CTCVillage@@QAE_NJ@Z]
+OK   006610c7 +d9    agree_pdb        ??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z
+OK   006cec80 +14f   split_fixable    ?IsMarriedToThePlayer@CTCWife@@QBE_NXZ   [landed: ?CTCWife_IsMarriedToThePlayer@@YI_NPAVCTCWife@@@Z]
+OK   007ee540 +85    agree_pdb        ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+OK   008fcfc0 +8     agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+FAIL 0092ecd0 +16f   split_fixable    ?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPAVCThing@@@Z   [landed: ?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z,?IsTooFarFromThePlayer@CAIStateGroup_MinionReactToPlayerIn]
+FAIL 0092ed40 +17b   split_fixable    ?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPAVCThing@@@Z   [landed: ?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@ABE_NABVCThingPlayerCreature@@@Z,?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInte]
+OK   0092edc0 +38    agree_pdb        ?FindPlayerInteractionEvent@CAIStateGroup_MinionReactToPlayerInteraction@@ABEPBVCMessageEvent@@XZ
+OK   0092f240 +219   agree_pdb        ?InteractionFailed@CAIStateGroup_MinionReactToPlayerInteraction@@AAEXXZ
+FAIL 0092fab0 +20a   split_fixable    ?TestOrDoInteraction@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_N_NPAVCThing@@@Z   [landed: ?TestOrDoInteraction@CAIStateGroup_MinionReactToPlayerInteraction@@AAE_N_NPAVCThingPlayerCreature@@@Z]
+OK   00930a70 self   agree_pdb        ?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ
+FAIL RELOC_NAME: ?IsDeedHandled@CTCVillage@@QAE_NJ@Z -> 0065914b labelled 'CTCVillage::HasCrimeBeenReported'
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) COpinionDeed: #include "engine/COpinionDeed.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillage: #include "engine/CTCVillage.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillageMember: #include "engine/CTCVillageMember.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCWife: #include "engine/CTCWife.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMessageEvent: #include "engine/CMessageEvent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_MinionReactToPlayerInteraction: #include "engine/CAIStateGroup_MinionReactToPlayerInteraction.h"
+FAIL LOCAL_CLASS COpinionDeedFilter_IsCrimeToRunAndFindAGuard: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInteractionState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (20)

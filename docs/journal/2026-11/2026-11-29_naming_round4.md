@@ -1237,3 +1237,14 @@ FABLE_STATIC_ASSERT_AT) and two each for CEngineLightingManager.h / CTCOpinionSo
 identical. T3: nf374 0x00B480E0 closed; HP34's route4-identity close went with the pulled unit. Every land_all stage passed first time.
 HP34 departures (its NOTES): one `sleep 0`; an unquoted heredoc (repaired); census objects compiled while NF564's marker was up (none of
 their sources were NF564 rows). HP35 takes the header slot.
+
+**NF565 landed** (2026-12-01, NF565-1, RN565-1 / -2): 14 of 24 rows; agree_pdb 32,618 -> 32,630. Coordinator checks before the marker,
+per the advisor: objeq on the three debt retires (all SECTIONS_EQUAL); one retail data reference each to 0x00BEAA50 / 0x00BFD390 /
+0x00BFDDB0; the unmodified laymove548 on all 50 S1 field pairs (49 SAME_OFFSET, one bitfield CThing::Dead at 145:0-0 = HEAD's `& 1`);
+no `sizeof` / `new` of a moved class; F7's NF531-1 conditions. The advisor accepted the laymove form for class moves (NF565-1) and ruled
+RN565-2 no (close the 0x00694430 neighbour through its binder 0x008421C0; sent to NF566 with NF565's two held drafts). At landing the
+lander held 0x00BF7F70: its leaf line and self (EAE, private virtual) differ from what its object, HEAD's too, defines (QAE), so the
+grader took the largest function (F565-11; the row moves no status). The run was resumed by hand from land F7 (all stages passed). After
+it the six self-equal slot pairs the witness stage derived were applied (tracker 0 moves), and the two rows NF565 restored to HEAD's
+text after its gates were checked against its gated objects (equal). NF565 departures (its NOTES): two commands refused by the
+classifier (a redirect to /tmp, a `cp` naming /dev/null); text restored after the gates; the laymove form (now NF565-1).

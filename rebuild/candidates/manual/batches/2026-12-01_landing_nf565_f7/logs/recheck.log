@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00930a70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CMessageEvent (engine/CMessageEvent.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00930a70   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToPlayerInteraction (engine/CAIStateGroup_MinionReactToPlayerInteraction.h)
+00930a70   WARN RELOC_NAME: ?IsDeedHandled@CTCVillage@@QAE_NJ@Z -> 0065914b labelled 'CTCVillage::HasCrimeBeenReported'
+00930a70   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 1
+  00930a70 RELOCATION_MATCH CAIStateGroup_MinionReactToPlayerInteraction::?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ

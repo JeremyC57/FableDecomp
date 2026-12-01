@@ -1,0 +1,5 @@
+008c8080 CCreatureAction_BanditKingAttack::IsToCauseRecoil RELOCATION_MATCH
+DEBT 008c7e50 +45    split_unknown    ?CompareActorRotations@@YI_NPAVCThingCreatureBase@@PAVCThing@@@Z   [landed: ?IsHitFromBehind@@YI_NPAVCThingCreatureBase@@PAVCThing@@@Z]
+OK   008c8080 self   agree_pdb        ?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ
+OK   00a01b50 +17    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE PASS

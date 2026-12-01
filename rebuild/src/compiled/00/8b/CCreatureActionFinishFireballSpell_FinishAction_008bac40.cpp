@@ -1,142 +1,151 @@
 // CCreatureAction_FinishFireballSpell::FinishAction() -- base FinishAction; reset the creature's 0xA7 component (flag and
 // counter), set the 0x9D component's flag, drop combination animations 1 and 0x23, remove creature mode 0x19 unless the
 // player auto-faces, and re-equip the item taken out (fast unsheathe to the combat pose) when it still lives
-// Leaf: ?FinishAction@CCreatureAction_FinishFireballSpell
+// Leaf: ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x0069F0F0 ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z (was ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@PAVCThing@@ABVCCharString@@0JJPAVCCreatureActionBase@@@Z)
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Name fix (agentNF6 2026-11-10): CThingCreatureBase::SetCurrentAction 0x006644F0 is ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z (Ego_r.pdb / FableWin.pdb): a CThingCreatureBase member, bool, the action by const reference.
-#include "fable_compiler.h"
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CPlayer { public:
-    unsigned char _pad[0x20a];
-    unsigned char m_autoFaceTarget;                   // +0x20a
-};
-class CThingCreatureBase;
-class CCreatureActionBase;
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];                   // +0x20
-    CInterfaceMap m_interfaces;                       // +0x44
-    unsigned char _pad54[0x3d];
-    unsigned char m_flags91;                          // +0x91 bit 0: dead
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-public:
-    const CPlayer& PeekPlayer() const;   // 0x004C7A10
-};
-class CThingCreatureBase : public CThing { public:          // Ego_r.pdb / FableWin.pdb: SetCurrentAction is a CThingCreatureBase member
-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
-};
-struct CTCA7 {                                        // interface 0xA7
-    unsigned char _pad[0xc];
-    bool          m_active;                           // +0x0c
-    long          m_count;                            // +0x10
-};
+// NF565 (2026-12-01, NF554 slot-named row, slot 4 of vftable 0x0127E1FC): onto engine/CCreatureAction_FinishFireballSpell.h (VIRTUAL_MODEL)
+//   over the MELEE CCombatActionBase with FULL_MEMBERS (PCreature +0x08, PItemRemoved +0x2C), the 0x0087EBD0 include recipe; the PDB member
+//   ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ (Ego_r.pdb + FableWin.pdb twins at slot 4); NF563-2: retail slots 3 / 5 agree_pdb.
+//   Was the row-local model's stand-in self ?FinishAction@CCreatureAction_FinishFireballSpell@@QAEXXZ.
+//   Callees (R499-2, same unit): the base call ?FinishAction@CCombatActionBase@@MAEXXZ (FINISHACTION opt-in; was the stand-in QAEXXZ), the
+//   animation component's ?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ (0x0070B460, Ego_r + FableWin; was the stand-in
+//   ?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ), the temporary's ??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ (engine
+//   header; was QAE). The 0xA7 component is engine/CTCSpecialAbilities.h (UnLockAbilitiyMutex: AbilityMutexLock = false, CurrentAbility = 0),
+//   the auto-face test is CPlayer::IsZTargeting (+0x20A, FableWin); interface 0x9D keeps HEAD's descriptive CTC9D model (class not identified).
+#define FABLE_RETAIL_CCREATUREACTION_FINISHFIREBALLSPELL_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CTCANIMATIONCOMPLEX_GETANIMATION_PASS26
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
+#define FABLE_RETAIL_LOOK_HEAD_ANIM
+#define FABLE_RETAIL_TALK_UPDATE_PASS29
+#define FABLE_RETAIL_CTHING_PEEKPLAYER
+#define FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CHILD
+#define FABLE_RETAIL_CTHINGDEADCREATURE_ANIMATION
+#define FABLE_RETAIL_CTHINGDEADCREATURE_GETANIMATIONFILTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEDEF_SIZE_BODY   // NF357: GetSubDef<CAppearanceDef> pick-any copy = size-mode owner 0x0042B0A2 (scaffolding, not retail)
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // NF346: GetDef<T> copies = retail (the re-reading SetDynamicCast, owner 0x0066C340; as 0x0066B370)
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_DOT_XY_THEN_Z
+#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE_XY_THEN_Z
+#define FABLE_RETAIL_C3DVECTOR_TO2D
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
+#define FABLE_RETAIL_CANIMATIONSET_ANIMS
+#define FABLE_RETAIL_CANIMFILTER
+#define FABLE_RETAIL_CKICKABLEDEF
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CTCANIMATINGOBJECT_PLAYANIMATION
+#define FABLE_RETAIL_CTCHEROEXPERIENCE
+#define FABLE_RETAIL_EHEROTRAINABLESTATTYPE
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_INIT
+#define FABLE_RETAIL_CTCDPARTICLEEMITTER_CREATE
+#define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
+#define FABLE_RETAIL_CHITPARAMETERS_CTOR
+#define FABLE_RETAIL_CHITPARAMETERS_LOCATIONCTOR
+#define FABLE_RETAIL_CTHINGCREATUREBASE_SETATTACKEDBYCREATURE
+#define FABLE_RETAIL_CTHINGOBJECT_RESETDIEOFFTIMER
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_INIT_POSITION
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTHINGSHOTDEF_DEFSTRING
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/ThingAlive.h"
+#include "engine/CThing.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CWorld.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingObject.h"
+#include "engine/CThingDeadCreature.h"
+#include "engine/CAnimationEntry.h"
+#include "engine/CAppearanceDef.h"
+#include "engine/CAnimFilterNoGroup.h"
+#include "engine/CKickableDef.h"
+#include "engine/CThingShotDef.h"
+#include "engine/CHitParameters.h"
+#include "engine/NEntityEvents_CEventKicked.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/CTCAnimatingObject.h"
+#include "engine/CTCHeroExperience.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CTCRotate.h"
+#include "engine/CTCDParticleEmitter.h"
+#include "engine/NThingShot_CTCShotDefinitionBase.h"
+#include "engine/GFFloatRandom.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CPlayer.h"
+#include "engine/CTCSpecialAbilities.h"
+#include "engine/CAnimateThing.h"
+#include "engine/CTCAnimationComplex.h"
+#include "engine/CCreatureAction_UnsheatheItemFromInventory.h"
+#include "engine/CCreatureAction_FinishFireballSpell.h"
+
 struct CTC9D {                                        // interface 0x9D
     unsigned char _pad[0x7c];
     bool          m_flag;                             // +0x7c
-};
-class CAnimateThing { public:
-    void RemoveCombinationAnimsOfType(long type);     // 0x0070D8C0
-};
-struct CTCAnimation {                                 // interface 0x5A
-    CAnimateThing* GetAnimation();                    // 0x0070B460
-};
-class CTCCreatureModeManager { public:                       // interface 0x31
-    void RemoveMode(unsigned long mode);              // 0x0073ABA0
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-class CCreatureActionBase { public:                          // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _pad04[4];
-    CIntelligentPointer<CThing> PCreature;                // +0x08
-    unsigned char _pad10[0x2c - 0x10];
-    CIntelligentPointer<CThing> PItemRemoved;             // +0x2c
-    unsigned char _pad34[0xa8 - 0x34];
-    CThing* GetCreature() const { return PCreature.GetPItem(); }
-};
-class CCreatureAction_UnsheatheItemFromInventory : public CCreatureActionBase { public:
-    unsigned char _body[0x10];
-    CCreatureAction_UnsheatheItemFromInventory(CThingCreatureBase& owner, const CCharString& animation, CThing& item,
-                                               long priority, long timeout, CCreatureActionBase* next);   // 0x0069F0F0
-    ~CCreatureAction_UnsheatheItemFromInventory();    // 0x005CC091
-};
-class CCombatActionBase : public CCreatureActionBase { public:      // retail sizeof 0x114
-    unsigned char _pad0a8[0x114 - 0xa8];
-    void FinishAction();                              // 0x00859A20
-};
-class CCreatureAction_FinishFireballSpell : public CCombatActionBase { public:
-    void FinishAction();
 };
 
 void CCreatureAction_FinishFireballSpell::FinishAction()
 {
     CCombatActionBase::FinishAction();
-    CTCA7* a7;
-    if (PCreature.GetPItem()->GetInterface(&a7, 0xa7)) {
-        a7->m_active = false;
-        a7->m_count = 0;
-    }
+    CTCSpecialAbilities* abilities;
+    if (PCreature->GetTC(&abilities))
+        abilities->UnLockAbilitiyMutex();
     CTC9D* c9d;
-    if (PCreature.GetPItem()->GetInterface(&c9d, 0x9d))
+    if (PCreature->GetTC((ETCInterfaceType)0x9d, &c9d))
         c9d->m_flag = true;
-    CTCAnimation* animation;
-    if (PCreature.GetPItem()->GetInterface(&animation, 0x5a)) {
-        CAnimateThing* anim = animation->GetAnimation();
-        anim->RemoveCombinationAnimsOfType(1);
-        anim->RemoveCombinationAnimsOfType(0x23);
+    CTCAnimationComplex* animation;
+    if (PCreature->GetTC(&animation)) {
+        CAnimateThing& anim = animation->GetAnimation();
+        anim.RemoveCombinationAnimsOfType(1);
+        anim.RemoveCombinationAnimsOfType(0x23);
     }
-    if (!PCreature.GetPItem()->PeekPlayer().m_autoFaceTarget) {
+    if (!PCreature->PeekPlayer().IsZTargeting()) {
         CTCCreatureModeManager* modes;
-        if (PCreature.GetPItem()->GetInterface(&modes, 0x31))
+        if (PCreature->GetTC(&modes))
             modes->RemoveMode(0x19);
     }
     if (IS_THING_ALIVE(PItemRemoved)) {
         CCharString name("ST_ABILITY_FAST_UNSHEATHE_TO_COMBAT_POSE");
-        ((CThingCreatureBase*)(GetCreature()))->SetCurrentAction(CCreatureAction_UnsheatheItemFromInventory(*reinterpret_cast<CThingCreatureBase*>(GetCreature()), name, *(PItemRemoved.GetPItem()), 100, 250, 0));
+        PCreature->SetCurrentAction(CCreatureAction_UnsheatheItemFromInventory(*PCreature, name, *PItemRemoved, 100, 250, 0));
     }
 }

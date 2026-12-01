@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?IsStillRunnable@CAIStateGroup_VersusEnemyBase_Methods@@QAE_NXZ -> ?IsStillRunnable@CAIStateGroup_VersusEnemyBase@@MAE_NXZ	00962af0	009635c0	NF565 S1 (R499-2 in the same unit): 0x009635C0's base call now binds 0x00962AF0's self (Ego_r + FableWin protected virtual, engine/CAIStateGroup_VersusEnemyBase.h PASS29); the _Methods stand-in has no other landed emitter (old-spelling census)
+delete	?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ	0070b460	008bac40	NF565 S1 (R499-2): 0x008BAC40 now binds the PDB ?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ, already tabled -> 0x0070B460 (witness 0x008F4990); no other landed source emits the stand-in (census)

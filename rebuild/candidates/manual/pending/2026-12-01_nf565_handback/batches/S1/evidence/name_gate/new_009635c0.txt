@@ -1,0 +1,7 @@
+009635c0 CAIStateGroup_VersusScorpionKing::IsStillRunnable RELOCATION_MATCH
+FAIL 0040f020 +34    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   0073a8a0 +4e    split_fixable    ?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z   [landed: ?HasMode@CTCCreatureModeManager@@QAE_NJ@Z,?HasMode@CTCCreatureModeManager@@QAE_NK@Z]
+OK   00962af0 +5     split_fixable    ?IsStillRunnable@CAIStateGroup_VersusEnemyBase@@MAE_NXZ   [landed: ?IsStillRunnable@CAIStateGroup_VersusEnemyBase_Methods@@QAE_NXZ]
+OK   009635c0 self   agree_pdb        ?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ
+OK   00a01b50 +14    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE FAIL (1)

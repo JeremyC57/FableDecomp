@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z	00beaa50	00beb490	NF565 L1 slot line (NF561-4 as amended by NF562-5, R495-2): the HEAD object of the vftable emitter 0x00BEB490 binds the PDB name at ??_7CWaterPatchMesh@@6B@ slot 2; 0x00BEAA50's self is respelled to it in this run
+add	?CanRelocateData@CEngineWaterBackgroundSubPatch@@EBE_NJ@Z	00bfd390	00bfd480	NF565 L1 slot line (R495-2): the HEAD object of the vftable emitter 0x00BFD480 binds the PDB name at ??_7CEngineWaterBackgroundSubPatch@@6B@ slot 2; the target's self already is that spelling (agree_pdb)
+add	?CanRelocateData@CLandscapeLayerMesh@@EBE_NJ@Z	00bfddb0	00bfde20	NF565 L1 slot line (R495-2): the HEAD object of the vftable emitter 0x00BFDE20 binds the PDB name at ??_7CLandscapeLayerMesh@@6B@ slot 2; the target's self already is that spelling (agree_pdb)

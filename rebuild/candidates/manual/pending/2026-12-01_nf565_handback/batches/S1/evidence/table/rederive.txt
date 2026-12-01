@@ -1,0 +1,16 @@
+008c8080 REPRODUCES ?CompareActorRotations@@YI_NPAVCThingCreatureBase@@PAVCThing@@@Z 008c7e50
+008c8080 pairs 2
+008c80e0 pairs 2
+008c8130 pairs 2
+0091d7f0 pairs 1
+009500a0 pairs 2
+00954900 pairs 6
+00927ea0 REPRODUCES ?RemoveStockItemsFromShop@CTCShop@@QAEXXZ 00773e10
+00927ea0 REPRODUCES ?StockDisplay@CTCShop@@QAEXXZ 00774c60
+00927ea0 pairs 7
+009635c0 GONE ?IsStillRunnable@CAIStateGroup_VersusEnemyBase_Methods@@QAE_NXZ 00962af0
+009635c0 NEWPAIR ?IsStillRunnable@CAIStateGroup_VersusEnemyBase@@MAE_NXZ 00962af0
+009635c0 pairs 4
+009292b0 pairs 2
+008bac40 GONE ?GetAnimation@CTCAnimation@@QAEPAVCAnimateThing@@XZ 0070b460
+008bac40 pairs 12

@@ -1,0 +1,6 @@
+graded False ?InitCreaturePosition@CAIStateGroup_SetupWares@@QAE_NXZ -> ?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 131 131
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?InitCreaturePosition@CAIStateGroup_SetupWares@@QAE_NXZ strong/code -> -
+DEF ?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ - -> strong/code

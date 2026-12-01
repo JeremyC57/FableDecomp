@@ -1,0 +1,11 @@
+0x008C8180 probe (5775df66ad, screening compile, catalog flags): HEAD source with its two same-TU stand-in bodies (CSpecialEffectsDef::GetEffectFromString, CDefClassBase::GetSubDef) reduced to declarations, as any engine-header port must (the HEAD object strongly defines 0x00669D30's agree_pdb self ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z and the stand-in ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z, the real one being the GetSubDef template):
+graded True ?PerformAction@CCreatureAction_BanditKingLunge@@QAEXXZ
+leaf_raw_equal False leaf_masked_equal False 506 513
+DEF ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z strong/code -> -
+DEF ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z strong/code -> -
+UND ?FindDef_CDefClassBase_GetSubDef_0@@YAPAXXZ head -
+UND ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z - new
+UND ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z - new
+UND ?Lookup_CSpecialEffectsDef_CalcAndLookup@@YAJPBXABVCCharString@@@Z head -
+BODY_DIFF ?PerformAction@CCreatureAction_BanditKingLunge@@QAEXXZ 506 513
+HEAD (work/probe/H): leaf raw-equal 506 / 506.

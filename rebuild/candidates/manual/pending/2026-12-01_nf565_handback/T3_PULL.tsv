@@ -1,0 +1,34 @@
+tag	address	line	matched	action	note
+nf285	0x00962AF0	10	00962af0	close	answered by unit 0x009635C0: its base call now binds ?IsStillRunnable@CAIStateGroup_VersusEnemyBase@@MAE_NXZ (the protected virtual through engine/CAIStateGroup_VersusEnemyBase.h); the _Methods stand-in line is replaced (TABLE_CHANGES) and has no other landed emitter (old-spelling census); 0x00962AF0 split_fixable -> agree_pdb in the tracker dry run
+nf289	0x00bf6130	112	00bf6130	pull_and_restore	names a relocation target of a unit row (target of 00bf7f70); the unit does not answer the line
+nf289	0x00bf6160	113	00bf6160	pull_and_restore	names a relocation target of a unit row (target of 00bf7f70); the unit does not answer the line
+nf291	0x004c7a10	172	004c7a10	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf290	0x00980BD0	266	0092fab0	pull_and_restore	names a relocation target of a unit row (target of 00930a70); the unit does not answer the line
+nf290	0x009812C0	267	0092fab0	pull_and_restore	names a relocation target of a unit row (target of 00930a70); the unit does not answer the line
+nf290	0x0092FAB0	268	0092fab0,00930a70	pull_and_restore	names unit row 0x00930A70 (TestOrDoInteraction(bool, CThing*)); the F7 port does not touch that declaration
+nf290	0x006AC390	278	004365b0	pull_and_restore	names a relocation target of a unit row (target of 00930a70); the unit does not answer the line
+nf296	0x0073a8a0	402	0073a8a0	pull_and_restore	names a relocation target of a unit row (target of 009635c0); the unit does not answer the line
+nf296	0x0065914b	403	0065914b,00930a70	pull_and_restore	names unit row 0x00930A70 (local CTCVillage IsDeedHandled 0x0065914B); the F7 port does not touch it
+nf297	0x0069F0F0	410	0069f0f0	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf303	0x0070D8C0	594	0070d8c0	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf303	0x00A01B10	604	00a01b10	pull_and_restore	names a relocation target of a unit row (target of 00954900); the unit does not answer the line
+nf303	0x00A01B50	605	00a01b50	pull_and_restore	names a relocation target of a unit row (target of 008bac40; target of 008c8080; target of 008c80e0; target of 008c8130; target of 009500a0; target of 00954900; target of 009635c0); the unit does not answer the line
+nf303	0x0099EAE0	612	0099eae0	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf305	0x004C9B80	1039	004c9b80	pull_and_restore	names a relocation target of a unit row (target of 009500a0); the unit does not answer the line
+nf310	0x00773C00	1146	00773c00,00773e10,00927ea0	pull_and_restore	names unit row 0x00927EA0 (local CTCShop with long stock state); the S1 port keeps HEAD's CTCShop model (F565-7)
+nf310	0x006644F0	1163	006644f0	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf314	0x0099EBF0	1450	0099ebf0	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf314	0x00BF8C10	1451	00bf8c10	pull_and_restore	names a relocation target of a unit row (target of 00bf7f70); the unit does not answer the line
+nf321	0x00904EE0	2137	004365b0	pull_and_restore	names a relocation target of a unit row (target of 00930a70); the unit does not answer the line
+nf321	0x00965520	2142	004365b0	pull_and_restore	names a relocation target of a unit row (target of 00930a70); the unit does not answer the line
+nf321	0x009685C0	2143	00773c00	pull_and_restore	names a relocation target of a unit row (target of 00927ea0); the unit does not answer the line
+nf340	0x0040F020	2842	0040f020	pull_and_restore	names a relocation target of a unit row (target of 008bac40; target of 00927ea0; target of 009292b0; target of 00954900; target of 009635c0); the unit does not answer the line
+nf372	0x00C35170	2918	00a01b10	pull_and_restore	names a relocation target of a unit row (target of 00954900); the unit does not answer the line
+nf374	0x00A01B90	2955	00a01b90	pull_and_restore	names a relocation target of a unit row (target of 00954900); the unit does not answer the line
+nf374	0x00859A20	2958	00859a20	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf374	0x0073E790	3044	0073aba0	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf406	0x0066122E	3197	0099ebf0	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf404	0x0099B510 0x0099EAE0	3202	0099eae0	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf418	0x00438570	3274	0099eae0,0099ebf0	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf423	0x005CC091	3295	005cc091	pull_and_restore	names a relocation target of a unit row (target of 008bac40); the unit does not answer the line
+nf435	family	3375	0040f020,004365b0	pull_and_restore	names a relocation target of a unit row (target of 008bac40; target of 00927ea0; target of 009292b0; target of 00930a70; target of 00954900; target of 009635c0); the unit does not answer the line

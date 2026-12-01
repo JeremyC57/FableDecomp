@@ -1,0 +1,3 @@
+# leaf ?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?IsDead@CThing@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ

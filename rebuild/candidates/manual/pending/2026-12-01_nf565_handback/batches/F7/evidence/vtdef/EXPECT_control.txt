@@ -1,0 +1,3 @@
+Planted control (stated before the run): new side = the HEAD object of vftable emitter 0x00BEB490 in place of 0x00BEAA50's new object.
+Expected gained = its defined ??_7/??_G/??_E/??_R symbols that 0x00BEAA50's HEAD object does not define:
+4

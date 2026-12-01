@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ

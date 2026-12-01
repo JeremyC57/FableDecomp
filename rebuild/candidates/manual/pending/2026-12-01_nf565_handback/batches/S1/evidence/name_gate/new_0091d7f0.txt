@@ -1,0 +1,4 @@
+0091d7f0 CAIStateGroup_HoverMovementBase::AIAction_MoveToPosAndFacePos RELOCATION_MATCH
+OK   0091d510 +1c    agree_pdb        ?AIAction_MoveToPosProximityAndFacePos@CAIStateGroup_HoverMovementBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@M1AA_NW4EMovementType@@@Z
+OK   0091d7f0 self   agree_pdb        ?AIAction_MoveToPosAndFacePos@CAIStateGroup_HoverMovementBase@@MAE?AW4EAIActionReturn@@W4EAIActionRepeat@@ABVC3DVector@@1AA_NW4EMovementType@@@Z
+NAME_GATE PASS

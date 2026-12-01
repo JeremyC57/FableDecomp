@@ -1,4 +1,5 @@
 // CAIStateGroup_MinionReactToPlayerInteraction::IsRunnable() -- react to the live hero's pending interaction event: a villager in a guarded village (guards on duty) who knows of an unhandled crime only reacts when married to the hero; a type-5 interaction is runnable when the hero is too far or too near (reaction 5); otherwise pick the first reaction slot whose next-reaction frame has passed (slot 2 always, the others only while the 0xC3 component's flag is set) and test the interaction; a failure calls InteractionFailed
+// Leaf: ?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00930A70, length 559 bytes (+ int3 padding), plain `ret` (virtual).
 // Callees: GetPWorld @ 0x008FCFC0, CWorld::PeekMyPlayer @ 0x0049D9D0, CPlayer::GetPControlledCreature @ 0x00487DC0,
@@ -44,23 +45,17 @@ class COpinionDeed { public:
 class COpinionDeedFilter_IsCrimeToRunAndFindAGuard { public:
     COpinionDeedFilter_IsCrimeToRunAndFindAGuard() { }
 };
-class CTCCreatureOpinionOfHero { public:                       // interface 0x4f
-    COpinionDeed* FindMostRecentDeed(const COpinionDeedFilter_IsCrimeToRunAndFindAGuard& filter, long* handle,
-                                     bool flag);        // 0x006610C7
-};
-COpinionDeed* FindDeedStandIn(CTCCreatureOpinionOfHero* opinion, bool flag, long* handle);
-#pragma auto_inline(off)
-// Same-TU stand-in for FindMostRecentDeed<COpinionDeedFilter_IsCrimeToRunAndFindAGuard> 0x006610C7: it writes only its
-// handle out-parameter, so VC7.1 lets the handle share its frame word with the lookup keys (retail's LTCG view).
-COpinionDeed* CTCCreatureOpinionOfHero::FindMostRecentDeed(const COpinionDeedFilter_IsCrimeToRunAndFindAGuard&, long* handle,
-                                                           bool flag)
-{
-    long found;
-    COpinionDeed* deed = FindDeedStandIn(this, flag, &found);
-    *handle = found;
-    return deed;
-}
-#pragma auto_inline(on)
+// NF565 (2026-12-01, F563-7): the same-TU stand-in of a non-template FindMostRecentDeed (and its FindDeedStandIn callee) is gone; the
+//   row-local CTCCreatureOpinionOfHero model is engine/CTCCreatureOpinionOfHero.h (FABLE_RETAIL_CTCCREATUREOPINIONOFHERO + the
+//   _FINDMOSTRECENTDEED_FILTER opt-in with its prelude FABLE_RETAIL_DEF_CLASS_BASE, NF563 F8's recipe; NF561-2), so the call binds the
+//   template instance 0x006610C7's self ??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBE..
+//   (Ego_r + FableWin; const, returns a const deed). Frame sharing re-checked against the real (declaration-only) call: with `handle`
+//   in the deed block's scope VC7.1 gives it its own frame word (0x14 frame, leaf differs); scoped to the inner block that consumes it
+//   (call + deed-handle choice), its word is free again for the later 0xD7 / 0xC3 lookup keys, retail's 0x10 frame (leaf raw-equal).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_FINDMOSTRECENTDEED_FILTER
+#include "engine/CTCCreatureOpinionOfHero.h"   // interface 0x4F; the filter-only FindMostRecentDeed template (0x006610C7), as 0x00930EE0
 class CTCVillage { public:
     unsigned char _pad[0x88];
     long GuardCount;                                    // +0x88 (descriptive)
@@ -127,11 +122,15 @@ bool CAIStateGroup_MinionReactToPlayerInteraction::IsRunnable()
         CTCVillage* village = member->GetPVillage();
         CTCCreatureOpinionOfHero* opinion;
         if (village && static_cast<const CThing*>(GetCreature())->GetInterface(&opinion, 0x4f)) {
-            long handle;
-            COpinionDeed* deed = opinion->FindMostRecentDeed(COpinionDeedFilter_IsCrimeToRunAndFindAGuard(),
-                                                            &handle, false);
+            const COpinionDeed* deed;
+            long deedHandle;
+            {
+                long handle;
+                deed = opinion->FindMostRecentDeed(COpinionDeedFilter_IsCrimeToRunAndFindAGuard(), &handle, false);
+                if (deed)
+                    deedHandle = deed->Type == 0x35 ? deed->Handle : handle;
+            }
             if (deed) {
-                long deedHandle = deed->Type == 0x35 ? deed->Handle : handle;
                 if (village->GuardCount > 0 && !village->IsDeedHandled(deedHandle)) {
                     CTCWife* wife;
                     if (!GetCreature()->HasTC(0xd7)

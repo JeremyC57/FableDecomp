@@ -1,0 +1,9 @@
+graded False ?Cleanup@CAIStateGroup_MazeShieldedChase@@QAEXXZ -> ?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 124 124
+DEF ?Cleanup@CAIStateGroup_MazeShieldedChase@@QAEXXZ strong/code -> -
+DEF ?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ - -> strong/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ pickany/code -> -
+DEF ?SetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QAEXPAVCThingCreatureBase@@@Z pickany/code -> -
+DEF ?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z - -> pickany/code

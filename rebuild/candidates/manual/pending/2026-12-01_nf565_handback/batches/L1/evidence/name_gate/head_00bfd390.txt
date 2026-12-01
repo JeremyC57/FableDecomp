@@ -1,0 +1,4 @@
+00bfd390 CEngineWaterBackgroundSubPatch::CanRelocateData MATCH
+OK   00bfd390 self   agree_pdb        ?CanRelocateData@CEngineWaterBackgroundSubPatch@@EBE_NJ@Z
+FAIL LOCAL_CLASS CEngineLandscapeMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

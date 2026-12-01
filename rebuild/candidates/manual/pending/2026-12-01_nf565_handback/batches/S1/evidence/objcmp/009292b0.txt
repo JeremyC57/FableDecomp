@@ -1,0 +1,6 @@
+graded False ?GetDiceGame@CAIStateGroup_BanditPlot@@QAEPAVCTCDiceGame@@XZ -> ?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ
+leaf_raw_equal True leaf_masked_equal True 135 135
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ - -> strong/code
+DEF ?GetDiceGame@CAIStateGroup_BanditPlot@@QAEPAVCTCDiceGame@@XZ strong/code -> -

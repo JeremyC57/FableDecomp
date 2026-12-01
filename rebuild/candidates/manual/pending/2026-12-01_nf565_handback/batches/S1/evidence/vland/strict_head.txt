@@ -1,0 +1,11 @@
+008c8080 rc=0 008c8080   HEADER_POLICY    -      IsToCauseRecoil
+008c80e0 rc=0 008c80e0   HEADER_POLICY    -      IsToCauseRecoil
+008c8130 rc=0 008c8130   HEADER_POLICY    -      IsToCauseRecoil
+0091d7f0 rc=0 0091d7f0   HEADER_POLICY    -      AIAction_MoveToPosAndFacePos
+009500a0 rc=0 009500a0   HEADER_POLICY    -      Cleanup
+00954900 rc=0 00954900   HEADER_POLICY    -      Cleanup
+00927ea0 rc=0 00927ea0   HEADER_POLICY    -      InitCreaturePosition
+009635c0 rc=0 009635c0   HEADER_POLICY    -      IsStillRunnable
+009292b0 rc=0 009292b0   HEADER_POLICY    -      GetDiceGame
+008bac40 rc=0 008bac40   HEADER_POLICY    -      FinishAction
+ALLDONE
