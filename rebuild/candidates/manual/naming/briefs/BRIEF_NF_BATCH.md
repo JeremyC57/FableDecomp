@@ -2015,3 +2015,11 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     F563-4's route took its name from a stand-in's text, which is not evidence.
   - **Lander hold:** 0x00BF7F70's leaf line / self (EAE, private virtual) differ from what its object defines (QAE), HEAD's object
     included; the recheck graded the largest function and the lander held the row. It moves no status; F565-11 owns the fix.
+- **Coordinator notes (2026-12-01, after NF565):**
+  - **NF563-1 is active.** Its tools condition is met: land_check runs pk_all with `--merge-anon` (tools commits 5bfa122ae4, 6a8628c66f),
+    and pk names the sort instance as `# leaf` on regraded 0x00979870 and 0x0097B660. The four RN561-1 rows go to NF567.
+  - **RN564-1 reworded (advisor):** what failed there was a helper inside the leaf's own code path standing in for a missing header
+    body. A helper that only forces emission of an owner's copy is nf88's owner form, which RHP35-1 accepts for 0x006CEAE0; "no helper
+    symbol in the object" was too broad.
+  - **RHP34-2 corrected:** after 0x00429A45's respell `??_GCAnimFilterBase@@UAEPAXI@Z` still has an address, since 0x0041CCE4's self is
+    that spelling (HP35, RHP35-3). The RHP34-2 route is withdrawn until HP35's two facts are in.

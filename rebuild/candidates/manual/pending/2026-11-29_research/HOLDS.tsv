@@ -260,3 +260,4 @@ bin: 2 rows	NF563 header_lane	0x00A00940 (F563-2), 0x00B481E0 (F563-3)	HP34 item
 008492b0 00848db0	NF565 held (RN565-2)	slot-4 neighbour 0x00694430 is split_fixable (stand-in binding from 0x008421C0)	NF566 unit with 0x008421C0	RN565-2
 008c8180	NF565 held (F565-9)	two probes grow the leaf (506 -> 513 / 522 bytes)	later pool	-
 bin: 5 rows	NF565 header_lane	0x00961790 (F565-2), 0x008C8F70 (F565-3), 0x008CD820 / 0x008CDA30 (F565-4), 0x008F47E0 (F565-5)	HEADER_QUEUE (HP36)	-
+00834cd0 008350d0 0041cce4	correction (HP35, RHP35-3)	the RHP34-2 route (0x00429A45 to NoGroup) does not clear the hold: 0x0041CCE4 keeps ??_GCAnimFilterBase@@UAEPAXI@Z as its self and HP34's copies read NEQ there	re-route after HP35's two facts (bodies; pk ??_E folding)	RHP35-3
