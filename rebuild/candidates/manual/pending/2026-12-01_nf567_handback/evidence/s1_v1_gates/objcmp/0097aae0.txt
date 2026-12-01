@@ -1,0 +1,16 @@
+graded False ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAUCThingVector@@@Z -> ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 130 130
+DEF ??0CCoverThingCompare@@QAE@ABVC3DVector@@0@Z pickany/code -> -
+DEF ??0CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x9ca8b3eb@@QAE@ABVC3DVector@@0@Z - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAUCThingVector@@@Z strong/code -> -
+DEF ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z - -> strong/code
+DEF ?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ - -> pickany/code
+DEF ?begin@CThingVector@@QAEPAPAVCThing@@XZ pickany/code -> -
+DEF ?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ - -> pickany/code
+DEF ?end@CThingVector@@QAEPAPAVCThing@@XZ pickany/code -> -
+UND ??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x9ca8b3eb@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x9ca8b3eb@@@Z - new
+UND ?SortCoverThings_0097b660@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z head -

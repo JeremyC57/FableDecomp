@@ -1,0 +1,10 @@
+# leaf ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0C2DVector@@QAE@ABVC3DVector@@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ??0CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x5a57943a@@QAE@ABVC3DVector@@0@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ

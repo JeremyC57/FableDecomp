@@ -1,0 +1,22 @@
+graded True ?PerformAction@CCreatureAction_BanditKingLunge@@QAEXXZ
+leaf_raw_equal False leaf_masked_equal False 506 506
+DEF ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z - -> pickany/code
+DEF ??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z - -> pickany/code
+DEF ??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ - -> pickany/code
+DEF ??0?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ pickany/code -> -
+DEF ??1?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CDefPointer@VCSpecialEffectsDef@@@@QAE@XZ pickany/code -> -
+DEF ??4?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAEAAV0@ABV0@@Z - -> pickany/code
+DEF ??_C@_0BD@CMJOFABD@CSpecialEffectsDef?$AA@ - -> pickany/data
+DEF ?DecRef@CRefCounted@@QBEXXZ - -> pickany/code
+DEF ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z strong/code -> -
+DEF ?GetRefCount@CRefCounted@@QBEJXZ - -> pickany/code
+DEF ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z strong/code -> -
+DEF ?Release@CDefPointeeBase@@QBEXXZ - -> pickany/code
+DEF ?ReleaseTemporary@CDefPointeeBase@@QBEXXZ - -> pickany/code
+UND ?FindDef_CDefClassBase_GetSubDef_0@@YAPAXXZ head -
+UND ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z - new
+UND ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z - new
+UND ?Lookup_CSpecialEffectsDef_CalcAndLookup@@YAJPBXABVCCharString@@@Z head -
+BODY_DIFF ?PerformAction@CCreatureAction_BanditKingLunge@@QAEXXZ 506 506

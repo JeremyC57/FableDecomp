@@ -1,0 +1,14 @@
+graded True ?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
+leaf_raw_equal True leaf_masked_equal True 998 998
+DEF ??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ - -> pickany/code
+DEF ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@ - -> pickany/data
+DEF ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCDriveManager@@UAEPAXI@Z - -> pickany/code
+UND ??1?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAE@XZ - new
+UND ??1CDriveManager@@UAE@XZ - new
+UND ??3@YAXPAX@Z - new
+UND ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z - new
+UND ??_GCDriveManager@@UAEPAXI@Z - new
+UND ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z - new
+UND ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z head -
+UND ?v00@CDriveManager@@UAEXXZ head -

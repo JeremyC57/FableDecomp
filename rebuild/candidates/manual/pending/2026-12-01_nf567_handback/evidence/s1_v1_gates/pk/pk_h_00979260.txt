@@ -1,0 +1,9 @@
+# pre---fold-eg reading (pk_all --merge-anon only; aa96289278, before the 266677671b tools change)
+# leaf ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAUCThingVector@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0C2DVector@@QAE@ABVC3DVector@@@Z
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ??0CCoverThingCompare@@QAE@ABVC3DVector@@0@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@CThingVector@@QAEPAPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CThingVector@@QAEPAPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

@@ -1256,3 +1256,11 @@ equal to HEAD's, both leaf lines defined in the new objects, the only helper 0x0
 the F8 row 0x00958CB0 and four more of the 64-row closure) identical before and after the header. HP35's two facts on the AnyGroup hold:
 0x0041CCE4 / 0x00429A45 end `pop ecx`, the emitted copy `add esp,4`; pk_all does not fold `??_E` to `??_G` (FINDINGS_LOG 2026-12-01 B).
 Every land_all stage passed first time; T3 nf303 0x006FEAE0 closed. HP36 takes the header slot.
+
+### NF567 hand-back (2026-12-01): nothing lands
+NF567 ported nothing. 0x00979260 / 0x0097AAE0 go to the header lane (F567-1 with F567-1b: the comparator ctor opt-in and a typed PTargetThing,
+RN567-1, no cast). 0x00979870 / 0x0097B660 are not naming rows; their tokened add lines are derived at landing (RN567-2). The cause of the
+name_gate FAIL goes to HP36 first (RN567-3). 0x009A6610 goes to the header lane too (F567-2; its own self stays, F559-5; census of the
+`??_G` / `??1CDriveManager` emitters first). 0x008C8180 is held (F567-3: the key slot follows GetEffectFromString's visibility; DEBT line
+for 0x00669D30's strong definers). 0x008424F0's 26-row unit goes to NF568. Records: pending/2026-12-01_nf567_handback, HOLDS, HEADER_QUEUE,
+BRIEF_NF_BATCH (RN567-1..3), DEBT_BY_CLASS.

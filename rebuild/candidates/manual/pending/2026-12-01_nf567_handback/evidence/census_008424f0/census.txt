@@ -1,0 +1,62 @@
+0x008424F0 census (NF567, HEAD 86aaa11bea, base1). Candidates: every rebuild/src row whose text names CCreatureAction_PlayAnimation (97), compiled with hptools/census_cc.py (ccl.py + catalog flags), all 97 rc0 (work/cen_pa.log). llvm-nm ??0CCreatureAction_PlayAnimation@@ spellings per object:
+== ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (29 objects; U = undefined/binder, other = defines)
+  00782390 U
+  0078cd80 U
+  00842db0 U
+  00846dd0 U
+  00847520 U
+  008d6ac0 U
+  0090bd40 U
+  0090d030 U
+  00915350 U
+  00922860 U
+  009289b0 U
+  0092b900 U
+  0092d7c0 U
+  00931390 U
+  009341c0 U
+  00934410 U
+  00935e40 U
+  00941e00 U
+  00944940 U
+  00945060 U
+  009456a0 U
+  00948880 U
+  00949380 U
+  0095b6f0 U
+  00960120 U
+  00968fa0 U
+  009692c0 U
+  00979f70 U
+  0097a630 U
+== ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (24 objects; U = undefined/binder, other = defines)
+  008424f0 00000000
+  0090fdb0 U
+  00914460 U
+  00917bb0 U
+  0091bd10 U
+  0091e750 U
+  009285d0 U
+  00928e20 U
+  0093d030 U
+  009426d0 U
+  00942920 U
+  009454c0 U
+  00947ca0 U
+  00947d30 U
+  00948d40 U
+  00948ef0 U
+  0094a840 U
+  0094ce60 U
+  00957a20 U
+  00958000 U
+  00969ae0 U
+  00969cb0 U
+  0096c9a0 U
+  0096f050 U
+== ??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (2 objects; U = undefined/binder, other = defines)
+  009175e0 U
+  0096f570 U
+Table (reloc_bindings.tsv) lines to 008424f0: AAV witness 00842db0, PAV witness 00942920, PAVCThing witness 0096f570.
+Result: the PDB spelling is AAV (Ego_r 0x0051CA00 + FableWin 0x01DDEED0). 29 landed binders already emit AAV. Respelling the self to AAV leaves 23 landed PAV binders and 2 PAVCThing binders on stand-in spellings (R499-2 / split): the unit is the self + 25 binders, over the brief's limit of self + 3. Stopped (no draft).
+Note: the candidate list is a text grep (rows whose source names CCreatureAction_PlayAnimation), so 23 + 2 is a lower bound on the binders to respell; a row that reaches the ctor without naming the class would add to it. The verdict does not change.

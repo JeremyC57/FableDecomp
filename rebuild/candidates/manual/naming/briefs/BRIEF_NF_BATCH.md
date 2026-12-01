@@ -2033,3 +2033,16 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     23-byte body ending `pop ecx` (size-optimised); 0x00834CD0 ends `add esp,4`, which is the emitted copy's form. pk_all does not fold
     `??_E` to `??_G` (FINDINGS_LOG 2026-12-01 B).
   - **RHP35-4: yes.** A declaration added to the shared header by the same run satisfies NF531-1's first condition.
+- **NF567 (2026-12-01; coordinator via the advisor): nothing ported** (3 header_lane, 2 not_naming, 2 held).
+  - **RN567-1: no cast; F567-1b goes with F567-1.** An opaque `unsigned char[8]` pointer member the body reads goes to the header lane
+    as a typed member under a new opt-in (as F565-2..4); the landed casts (0x008CEB50, 0x00698B50, 0x00636270) are HEAD debt, not
+    precedent. The typed member brings a vftable and dtor, so pk must read the port's gained ctor / dtor copies.
+  - **RN567-2: hand back the two SortCoverThings deletes only.** A tokened add line cannot be reproduced by string on another compile
+    path; the witness stage derives it at landing, applied only on a 0-move tracker re-run (as NF564's self-equal pairs).
+  - **RN567-3: cause first.** Run name_gate against a table copy with the two deletes applied: a pass means the FAIL came from the
+    target's HEAD status (like for like); a fail means name_gate lacks pk_all's token merge (tools item).
+  - **Sort unit, required check:** 0x00979870 / 0x0097B660's selves differ only in the token, so the merge makes them one name at two
+    addresses; the item states both targets' expected status and the tracker dry run must show both closing (not split_pdb_multi).
+  - **F567-2 carries F559-5:** 0x009A6610's own self stays (identity untied); the unit makes `??_GCDriveManager` / `??1CDriveManager` selves,
+    so census their landed emitters with `--fold-eg` first (NF532-3).
+  - **0x008424F0 (F567-4):** a 26-row unit (self + 23 PAV + 2 PAVCThing binders), its own pool (NF568).

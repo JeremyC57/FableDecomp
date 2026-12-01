@@ -1,0 +1,23 @@
+# leaf ?PerformAction@CCreatureAction_BanditKingLunge@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??DC3DVector@@QBE?BV0@M@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?DecRef@CRefCounted@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?Release@CDefPointeeBase@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ?ReleaseTemporary@CDefPointeeBase@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetDef@CThing@@QBEPAVCDefClassBase@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetPhysics@CThing@@QBEPAUCPhysicsBody@@XZ
+NOADDR    NOADDR                    - -        pickany     33 leaf=n reach=n ?HasTC@CThing@@QBE_NJ@Z
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?GetCreature@CCreatureActionBase@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??1?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     54 leaf=n reach=n ??4?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAEAAV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ        EQ                 00669580 a,b,o    pickany    182 leaf=y reach=y ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+EQ        EQ                 0040f020 a,b      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ        EQ                 006804c0 c,o      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@J@Z

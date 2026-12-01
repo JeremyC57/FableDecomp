@@ -1,0 +1,7 @@
+tag	address	line	action	note
+nf293	0x008424F0	332	pull_and_restore	matched 0x008424f0 (row 008424f0); no run is handed back (no row lands), so nothing is pulled now
+nf297	0x009BF7E0	414	pull_and_restore	matched 0x009c0e50 (table target of 009a6610); no run is handed back (no row lands), so nothing is pulled now
+nf303	0x00A01B50	604	pull_and_restore	matched 0x00a01b50 (target of 00979260,target of 0097aae0); no run is handed back (no row lands), so nothing is pulled now
+nf303	0x004C73D0	838	pull_and_restore	matched 0x004c73d0 (target of 00979260,target of 0097aae0); no run is handed back (no row lands), so nothing is pulled now
+nf313	0x00669580	1383	pull_and_restore	matched 0x00669580 (probe callee); no run is handed back (no row lands), so nothing is pulled now
+nf340	0x00669D30	2823	pull_and_restore	matched 0x00669d30 (probe callee); no run is handed back (no row lands), so nothing is pulled now

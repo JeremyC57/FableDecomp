@@ -1,0 +1,9 @@
+0090313f	R	??_7CAIStateGroup_CreatureAdvanceInCover@@6B@
+0090315b	R	??_7CAIStateGroup_CreatureTakeCover@@6B@
+00902f9a	T	?ProcessCoverThingList@CAIStateGroup_CreatureUseCoverBase@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+00979260	T	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAUCThingVector@@@Z
+00979260	U	?SortCoverThings@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z
+0097aae0	T	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAUCThingVector@@@Z
+0097aae0	U	?SortCoverThings_0097b660@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z
+00979870	T	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x765d9c5b@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x765d9c5b@@@Z
+0097b660	T	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x35a75a76@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x35a75a76@@@Z
