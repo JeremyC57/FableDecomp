@@ -165088,7 +165088,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da525'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/global_UninitFillNCElement16004d788d004da525_004da525.cpp'
         TestSource = '00/4d/global_UninitFillNCElement16004d788d004da525_004da525_test.cpp'
         PassPattern = '004da525_TEST PASS'
@@ -165341,7 +165341,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086d4e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/86/global_UninitFillNSPairLongCSecond0086b2a00086d4e0_0086d4e0.cpp'
         TestSource = '00/86/global_UninitFillNSPairLongCSecond0086b2a00086d4e0_0086d4e0_test.cpp'
         PassPattern = '0086d4e0_TEST PASS'
@@ -166044,14 +166044,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0076c6d0'
-        Module = '_global'
+        Module = 'std::vector'
         Source = '00/76/global_PushBackCElement120076a0a00076c6d0_0076c6d0.cpp'
         TestSource = '00/76/global_PushBackCElement120076a0a00076c6d0_0076c6d0_test.cpp'
         PassPattern = '0076c6d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0076c710'
-        Module = '_global'
+        Module = 'std::vector'
         Source = '00/76/global_PushBackCElement120076a0300076c710_0076c710.cpp'
         TestSource = '00/76/global_PushBackCElement120076a0300076c710_0076c710_test.cpp'
         PassPattern = '0076c710_TEST PASS'
@@ -168280,7 +168280,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e40c3'
-        Module = '_global'
+        Module = 'std::vector'
         Source = '00/4e/global_PushBackCElement16004d788d004e40c3_004e40c3.cpp'
         TestSource = '00/4e/global_PushBackCElement16004d788d004e40c3_004e40c3_test.cpp'
         PassPattern = '004e40c3_TEST PASS'
@@ -174017,7 +174017,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0086d4a0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/86/global_UninitCopySPairLongCSecond0086b2a00086d4a0_0086d4a0.cpp'
         TestSource = '00/86/global_UninitCopySPairLongCSecond0086b2a00086d4a0_0086d4a0_test.cpp'
         PassPattern = '0086d4a0_TEST PASS'

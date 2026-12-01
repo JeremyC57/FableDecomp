@@ -1,0 +1,19 @@
+C01 verify (wfr3), 2026-12-01
+Sample re-grade (vland --recheck-landed, HEAD v new, non-strict + strict): 004da525 004e40c3 0086d4a0 0076c710 00d84b20 0048d680
+  non-strict HEAD 6/6 RELOCATION_MATCH PASS; new 6/6 RELOCATION_MATCH PASS
+  strict HEAD 4 PASS + 2 HEADER_POLICY (00d84b20, 0048d680 local CTimer / CAInputProcess); new 6/6 RELOCATION_MATCH PASS
+  logs: vland_h.log vland_n.log strict_h.log strict_n.log
+Names: all new non-std spellings (4 ~vector/~deque) are FableWin PDB character-for-character; std-scoped otherwise; none in fold_list.tsv.
+Census: old tokens only in batch rows (rebuild/src/compiled + tier0 + include); tests reference stand-in names but are standalone (no row link).
+Table: every replace new spelling untabled at HEAD; every delete's new pair already tabled (NF517) under the cited witness.
+Shape: RESULTS 13 ACCEPT, UNITS 3 cols, EXPECTED_MOVES 20 real moves, relabel no header, no tests edited.
+asm/naked/_emit/volatile: none in rows.
+Open points:
+ - HOLDS 2026-11-29_research/HOLDS.tsv line 133 (NF529 B1 pool, P7 ctor ports, ??_7/??_G emission) names 009e7bd0.
+ - T3_PULL line numbers 569/1360/2696/2697/2913/3044 are stale vs current queue (568/1358/2691/2692/2908/3039); tag+address still identify the lines.
+Follow-up checks:
+ - porter disclosed the 009e7bd0 HOLDS line in NOTES.md:67 and DEBT.tsv (HOLDS_note); no HOLDS_CLOSE or pending draft discharges it -> reported block (coordinator waivable).
+ - targets (14) named by no HOLDS line; no HEADER_QUEUE / open-claim / account-B / live-lock hit on any batch row.
+ - CTCSmokeGenerator / CGenerationPos in no header (content grep); CEngineSceneGrid only forward-declared in headers.
+ - definer link: newdefs vs after.json self_leaf: only hits are the unchanged free selves of 00d7c6d0 / 00d84b20 (shared by 27 / 52 other landed rows at HEAD already; pre-existing) and the held 004e3c6e leftover.
+ - verify/work cleared with clean.py.

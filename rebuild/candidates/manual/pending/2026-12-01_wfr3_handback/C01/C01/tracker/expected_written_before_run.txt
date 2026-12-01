@@ -1,0 +1,15 @@
+C01 expected tracker moves, written before the dry run (base = same-tree sandbox at current HEAD):
+certain (target closes: every landed binder spells its PDB self):
+  0048d520 006fcf10 00722eb0 00b97af0 009ac310 004d788d 005baec4 0076a030 0076a0a0 0086b2a0: split_fixable -> agree_pdb
+binder selves that move to an existing std spelling (2 spellings -> 1):
+  005bc237 split_fixable -> agree_pdb (its other spelling is the PDB push_back)
+  004da525 split_unknown -> agree_std or agree_unverified (one std spelling left)
+  0086d4a0 split_unknown -> agree_std or agree_unverified
+InsertGrow targets whose stand-in spelling goes (2 -> 1):
+  004e3526 005bc0fb 0076c590 0076c470 split_unknown -> agree_std / agree_unverified
+stand-in selves that become std spellings:
+  0076c710 0076c6d0 0086d4e0 standin -> agree_std / agree_unverified / agree_pdb (whichever the PDB sets hold)
+narrowing, no move: 004e40c3 stays split_unknown (std push_back + ?push_back@CRetailVector_SPair@@ from another witness)
+unchanged selves: 0048d680 009e7bd0 00723240 00b98560 00d7c6d0 00d84b20 (no move)
+new splits: 0
+(revised before the second run: u12 / 0x004E3C6E pulled to held, so 0x004E34B2 stays split_fixable)

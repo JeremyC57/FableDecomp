@@ -1,0 +1,14 @@
+batch	tag	address	line	action	note
+C01	nf291	0x00cd4470	169	pull_and_restore	0x00CD4470 (~CTimer) is a relocation target of 0x00D84B20, HEAD and new alike (spelling ??1CTimer@@QAE@XZ unchanged, now via engine/CTimer.h); the line concerns the CQ_BountyHuntScript stand-in 0x00D1CBD0 (held, u24)
+C01	nf291	0x009ac310	208	close	entry 72 resolved: both binders 0x00D7C6D0 / 0x00D84B20 now call ??1?$map@VCCharString@@V1@...QAE@XZ (FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY); stand-in lines deleted; 0x009AC310 -> agree_pdb in the dry run
+C01	nf291	0x004d788d	212	close	entry 76 resolved: 0x004DA525 and 0x004E40C3 ported onto the header (pair copy ctor declaration-only); stand-in line deleted; 0x004D788D -> agree_pdb
+C01	nf291	0x006fcf10	236	close	entry 100 resolved: 0x009E7BD0 calls ~vector<pair<CCharString, CSymbolMap::CSymbolInfo> >; line replaced; 0x006FCF10 -> agree_pdb
+C01	nf291	0x00722eb0	238	close	entry 102 resolved: 0x00723240 calls ~vector<CTCSmokeGenerator::CGenerationPos>; line replaced; 0x00722EB0 -> agree_pdb
+C01	nf291	0x0086b2a0	241	close	entry 105 resolved: 0x0086D4A0 (and its fill partner 0x0086D4E0) ported onto the header over CMeshTextureSet; stand-in line deleted; 0x0086B2A0 -> agree_pdb
+C01	nf291	0x00b97af0	244	close	entry 108 resolved: 0x00B98560 calls ~vector<CCountedPointer<CEngineSceneGrid> >; line replaced; 0x00B97AF0 -> agree_pdb
+C01	nf303	0x00A0D3D0	569	pull_and_restore	0x00A0D3D0 (~CAInputProcess) is a relocation target of 0x0048D680, HEAD and new alike (spelling unchanged, now via engine/CAInputProcess.h)
+C01	nf314	0x00686830	1360	pull_and_restore	0x00686830 (~CTCBase) is a relocation target of 0x00723240 / 0x004E3C6E, HEAD and new alike (spelling ??1CTCBase@@UAE@XZ unchanged, now via engine/CTCBase.h)
+C01	nf340	0x0076C470	2696	pull_and_restore	0x0076C470 is a relocation target of 0x0076C6D0 (now the _M_insert_overflow spelling, declaration only: the new object emits no copy of it); the line is 0x007677E0's NEQ copy debt, untouched
+C01	nf340	0x0076C590	2697	pull_and_restore	0x0076C590 is a relocation target of 0x0076C710 (as 2696); the line is 0x007677E0's copy debt, untouched
+C01	nf374	0x0048D520	2913	close	NF374 standin_alias port resolved: binder 0x0048D680 calls ??1?$deque@VC2DVector@@...QAE@XZ; line replaced; 0x0048D520 -> agree_pdb
+C01	nf391	0x009A7B70	3044	pull_and_restore	names 0x009AC310 in column 4 only (the ~map 0x009AC310, a relocation target of 0x00D7C6D0 / 0x00D84B20); the line is 0x009A7B70's port, untouched

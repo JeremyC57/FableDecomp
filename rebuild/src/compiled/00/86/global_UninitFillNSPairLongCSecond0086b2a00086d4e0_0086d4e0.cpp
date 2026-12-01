@@ -1,31 +1,28 @@
-// _Uninit_fill_n<SPairLongCSecond_0086b2a0*> -- placement-copy `count` copies of a {long, CSecond_0086b2a0} pair (16-byte elements, CSecond_0086b2a0 copy ctor @ 0x0086B2A0)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086D4E0, oracle length 50 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; mov ebx,[value] ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; mov eax,[ebx] ; lea ecx,[ebx+4] ; push ecx ; lea ecx,[esi+4] ; mov [esi],eax ; call CSecond_0086b2a0::CSecond_0086b2a0 ; S: add esi,0x10 ; dec edi ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ; pop esi ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
-// value reference and the by-value allocator on the stack) for a pair whose first member is a 4-byte scalar
-// and whose second member CSecond_0086b2a0 has the out-of-line copy constructor @ 0x0086B2A0: the pair's
-// implicit copy constructor is inlined into the placement new (hence the null test), the
-// advanced destination is returned. One of 13 bodies.
-#include <new>
-
-struct CSecond_0086b2a0 {
-    unsigned char _body[0xc];
-    CSecond_0086b2a0(const CSecond_0086b2a0& other);           // 0x0086B2A0
-};
-
-struct SPairLongCSecond_0086b2a0 {
-    long first;
-    CSecond_0086b2a0 second;
-};
-
-struct CRetailAllocator { };
-
-SPairLongCSecond_0086b2a0* __fastcall UninitFillN_SPairLongCSecond_0086b2a0_0086d4e0(SPairLongCSecond_0086b2a0* first, unsigned long count, const SPairLongCSecond_0086b2a0& value, CRetailAllocator allocator)
-{
-    for (; 0 < count; --count, ++first)
-        new (first) SPairLongCSecond_0086b2a0(value);
-    return first;
-}
+// std::__uninitialized_fill_n<CRandomAppearanceMorph::CMorphSet::CMeshTextureSet*, unsigned int, ..>(first, n, x, __false_type) --
+//   placement-copy n copies of x from first (16-byte {MeshIndex, TextureMorphs} elements; the CArray copy calls
+//   vector<CMorphSetTextureMorph>'s copy ctor @ 0x0086B2A0), return the advanced pointer
+// Leaf: ??$__uninitialized_fill_n@PAVCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@IV123@@std@@YIPAVCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@PAV123@IABV123@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0086D4E0, 50 bytes, __fastcall (first in ecx, n in edx; the value reference and the
+//   dead __false_type tag on the stack, `ret 8`).
+// Retail shape: test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push ebx ; mov ebx,[value] ; push edi ; mov edi,edx ; L: test esi,esi ;
+//   je S ; mov eax,[ebx] ; lea ecx,[ebx+4] ; push ecx ; lea ecx,[esi+4] ; mov [esi],eax ; call vector(const vector&) ; S: add esi,0x10 ;
+//   dec edi ; jne L ; pop edi ; pop ebx ; E: mov eax,esi ; pop esi ; ret 8
+// wfr3 C01 (u26, with 0x0086D4A0): was the stand-in free function ?UninitFillN_SPairLongCSecond_0086b2a0_0086d4e0@@... over a local
+//   {long, CSecond} pair. Identity: the element is engine/CRandomAppearanceMorph.h's CMorphSet::CMeshTextureSet (Ego_r.pdb: MeshIndex
+//   +0, TextureMorphs CArray<CMorphSetTextureMorph> +4; 16 bytes), the fill partner of the vector<CMeshTextureSet> growth code
+//   (push_back 0x0086E7C0, __uninitialized_copy 0x0086D4A0); its implicit copy calls the CArray copy, whose base
+//   vector<CMorphSetTextureMorph> copy ctor 0x0086B2A0 is FableWin.pdb ??0?$vector@VCMorphSetTextureMorph@...@std@@QAE@ABV01@@Z (the
+//   landed 0x0086B2A0 self). Shape: the header's STLport __uninitialized_fill_n, the out-of-line __fastcall COMDAT form
+//   (FABLE_STLP_OUTOFLINE_UNINIT_FILL_N), explicitly instantiated; the vector copy ctor kept out of line by a declaration-only explicit
+//   specialization.
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "engine/CArray.h"
+#include "engine/CRandomAppearanceMorph.h"
+typedef CRandomAppearanceMorph::CMorphSet::CMorphSetTextureMorph CMorphSetTextureMorph_t;
+typedef CRandomAppearanceMorph::CMorphSet::CMeshTextureSet CMeshTextureSet_t;
+template<> std::vector<CMorphSetTextureMorph_t>::vector(const std::vector<CMorphSetTextureMorph_t>& x);   // 0x0086B2A0
+template CMeshTextureSet_t* __fastcall std::__uninitialized_fill_n<CMeshTextureSet_t*, unsigned int, CMeshTextureSet_t>(CMeshTextureSet_t*, unsigned int, const CMeshTextureSet_t&, const std::__false_type&);

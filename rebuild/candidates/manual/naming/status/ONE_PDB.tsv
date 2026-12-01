@@ -535,6 +535,7 @@ address	set	witnessed_by_other_row	symbol
 0048b2f0	fablewin	n	??R?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@QBE_NPBVCThing@@VCCharString@@@Z
 0048b3a0	fablewin	n	?ProcessWhilePaused@CInputProcessConsole@@UBE_NXZ
 0048bd20	fablewin	y	??4?$CIntelligentPointer@VCThingPlayerCreature@@@@QAEAAV0@ABV0@@Z
+0048d520	fablewin	y	??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
 0048d940	fablewin	n	?GFFloatToLongFloor@@YIJM@Z
 0048daa2	fablewin	y	?GetStringExtents@CFontBank@@QBE?AVC2DExtentsF@@ABVCWideString@@_N@Z
 0048db35	fablewin	y	?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ
@@ -1082,6 +1083,7 @@ address	set	witnessed_by_other_row	symbol
 004d6760	fablewin	n	??0CTCAbsorbHits@@QAE@AAVCThing@@@Z
 004d67a6	fablewin	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
 004d67e3	fablewin	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@XZ
+004d788d	fablewin	y	??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z
 004d79f9	fablewin	n	??0CCarryableDef@@QAE@XZ
 004d7a0b	fablewin	n	?GetSizeofClass@CCarryableDef@@UAEKXZ
 004d7a0f	fablewin	n	??0CVillageMemberDef@@QAE@XZ
@@ -2159,6 +2161,7 @@ address	set	witnessed_by_other_row	symbol
 00722960	fablewin	n	?Release@?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@QAEXXZ
 007229d0	fablewin	n	??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z
 00722af0	fablewin	n	??1?$CDefPointer@$$CBVCSmokeGeneratorDef@@@@QAE@XZ
+00722eb0	fablewin	y	??1?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@XZ
 007230c0	fablewin	n	?GetInterfaceType@CTCSmokeGenerator@@UBE?AW4ETCInterfaceType@@XZ
 007230f0	fablewin	n	?HasFrameUpdate@CTCSmokeGenerator@@UBE_NXZ
 00723100	fablewin	n	?IsSerialisable@CTCSmokeGenerator@@MBE_NXZ
@@ -2837,6 +2840,7 @@ address	set	witnessed_by_other_row	symbol
 00868320	fablewin	n	?IsToUseRotationInAnimation@CCombatAction_GenericStrikeResponseKnockdown@@UBE_NXZ
 00869ec0	fablewin	n	??0?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@QAE@XZ
 0086a9d0	fablewin	n	?Count@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEJABJ@Z
+0086b2a0	fablewin	y	??0?$vector@VCMorphSetTextureMorph@CMorphSet@CRandomAppearanceMorph@@V?$allocator@VCMorphSetTextureMorph@CMorphSet@CRandomAppearanceMorph@@@std@@@std@@QAE@ABV01@@Z
 0086d6c0	fablewin	n	?Insert@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QAEXABKABVCTextureMorph@CRandomAppearanceMorph@@@Z
 0086d740	fablewin	n	?Insert@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QAEXABJABVCSkeletalMorph@CRandomAppearanceMorph@@@Z
 0086dcb0	fablewin	n	?resize@?$vector@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QAEXI@Z
@@ -4689,6 +4693,7 @@ address	set	witnessed_by_other_row	symbol
 00b95aa0	fablewin	y	?Reset@?$CCountedPointer@VCEngineSceneMap@@@@QAEXPAVCEngineSceneMap@@@Z
 00b96350	fablewin	n	?ClipSphere@CShadowClipVolume@@QBE_NABVC3DBoundingSphere@@@Z
 00b97130	fablewin	n	??0?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAE@XZ
+00b97af0	fablewin	y	??1?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAE@XZ
 00b981f0	fablewin	n	??0?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@QAE@XZ
 00b98850	fablewin	n	??0?$map@JV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@QAE@XZ
 00b98b40	fablewin	n	??0CEngineSubPrimitiveMeshBase@@QAE@PAVCEngineInternalPrimitiveBase@@PAVC3DPrimitive2@@W4ERenderMode@@_N@Z

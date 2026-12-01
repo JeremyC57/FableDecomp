@@ -1,0 +1,8 @@
+address	kind	note
+0048d680 004da525 004e40c3 005bc237 009e7bd0 00723240 0076c710 0076c6d0 00b98560 00d7c6d0 00d84b20 0086d4a0 0086d4e0	R-WFB1-TEST	the HEAD tests are unchanged self-contained mocks that do not link the row object (they redefine the stand-in body); behaviour PASS on both sides; a linking test is debt for each landed row
+009e7bd0	standin_callees	still calls the stand-ins DestructFirstMember_004ad4a0 and CSymbolMap_Destruct (other targets, not this pool); self ?CSymbolMap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z stays a stand-in (rtti ??_ECSymbolMap@@UAEPAXI@Z)
+00b98560	standin_callees	still calls CEngineSceneMap_Destruct (0x0099A300); self stays a stand-in (rtti_identified)
+00d7c6d0 00d84b20	standin_callees	still call AutoTinyCompositeDestructor_00cbd510; selves stay stand-ins (catalog NScript::CQ_HeroSouls*Script deleting destructors)
+0048d680 00723240	standin_self	selves stay the free __fastcall composite stand-ins (rtti ??_E... of CInputProcessCombat / CTCSmokeGenerator); only the callee respells here
+00723240	row_local_class	CTCSmokeGenerator has no engine header: a row-local declaration of the class with only its nested CGenerationPos (no layout)
+009e7bd0	HOLDS_note	HOLDS.tsv (2026-11-29_research) NF529 B1 pool line names 0x009E7BD0 for its self's ??_E / ??_G emission port (no harness emits the vftable); this unit changes only a callee spelling, the self and that hold are untouched

@@ -1,0 +1,35 @@
+addr       parity           behav  name
+0048d680   WARN RELOC_NAME: ??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ -> 0048d520 labelled 'CBankFileAsyncData::FreeBuffer'
+0048d680   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004da525   RELOCATION_MATCH PASS   UninitFillN_CElement16_004d788d_004da525
+004e40c3   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@ABU32@ABU__false_type@2@I_N@Z -> 004e3526 labelled '_global::Vector_GrowReserve'
+004e40c3   RELOCATION_MATCH PASS   PushBack_CElement16_004d788d_004e40c3
+005bc237   WARN STANDIN_LEAF ?push_back@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAEXABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@@Z (catalog std::vector<std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>,std::allocator<std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>>>::push_back; names another function)
+005bc237   RELOCATION_MATCH PASS   push_back
+00723240   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0076c6d0   RELOCATION_MATCH PASS   PushBack_CElement12_0076a0a0_0076c6d0
+0076c710   RELOCATION_MATCH PASS   PushBack_CElement12_0076a030_0076c710
+0086d4a0   RELOCATION_MATCH PASS   UninitCopy_SPairLongCSecond_0086b2a0_0086d4a0
+0086d4e0   RELOCATION_MATCH PASS   UninitFillN_SPairLongCSecond_0086b2a0_0086d4e0
+00b98560   WARN RELOC_NAME: ?CEngineSceneMap_Destruct@@YIXPAX@Z -> 0099a300 labelled 'CBaseClassNonCopyable::~CBaseClassNonCopyable'
+00b98560   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00d7c6d0   WARN RELOC_NAME: ?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z -> 00cbd510 labelled 'CScriptBase::~CScriptBase'
+00d7c6d0   WARN STANDIN_LEAF ?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z (catalog NScript::CQ_HeroSoulsThunderScript::`scalar deleting destructor'; names another function)
+00d7c6d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d84b20   WARN RELOC_NAME: ?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z -> 00cbd510 labelled 'CScriptBase::~CScriptBase'
+00d84b20   WARN STANDIN_LEAF ?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z (catalog NScript::CQ_HeroSoulsMotherScript::`scalar deleting destructor'; names another function)
+00d84b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  0048d680 RELOCATION_MATCH CInputProcessCombat::?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  004da525 RELOCATION_MATCH _global::??$__uninitialized_fill_n@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@IU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  004e40c3 RELOCATION_MATCH _global::?push_back@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@@Z
+  005bc237 RELOCATION_MATCH std::vector<std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>,std::allocator<std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>>>::?push_back@?$vector@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V?$allocator@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@2@@std@@QAEXABV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@2@@Z
+  00723240 RELOCATION_MATCH CTCSmokeGenerator::?CTCSmokeGenerator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  0076c6d0 RELOCATION_MATCH _global::?push_back@?$vector@V?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@V?$allocator@V?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@2@@std@@QAEXABV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@2@@Z
+  0076c710 RELOCATION_MATCH _global::?push_back@?$vector@V?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@V?$allocator@V?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@2@@std@@QAEXABV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@2@@Z
+  0086d4a0 RELOCATION_MATCH _global::??$__uninitialized_copy@PAVCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@PAV123@@std@@YIPAVCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@PAV123@00ABU__false_type@0@@Z
+  0086d4e0 RELOCATION_MATCH _global::??$__uninitialized_fill_n@PAVCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@IV123@@std@@YIPAVCMeshTextureSet@CMorphSet@CRandomAppearanceMorph@@PAV123@IABV123@ABU__false_type@0@@Z
+  00b98560 RELOCATION_MATCH CEngineSceneMap::?CEngineSceneMap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  00d7c6d0 RELOCATION_MATCH CVtable_012d3488::?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  00d84b20 RELOCATION_MATCH CVtable_012d45f0::?CThingSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z

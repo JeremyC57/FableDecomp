@@ -4739,7 +4739,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6355	land0511w	00dac420	?Alloc@CTheresa@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	open	?Alloc@CNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 6356	land0511w	00daede0	?Alloc@CVictim@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	open	?Alloc@CNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 6357	land0511w	00dade50	?Alloc@CVillager@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	open	?Alloc@CNOVI_Villager@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
-6372	land0511x	009ac310	?AutoTinyMemberDestructor_009ac310@@YIXPAX@Z,	open	??1?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@XZ || ?AutoTinyMemberDestructor_009ac310@@YIXPAX@Z || ?AutoTinySecondMemberDestructor_009ac310@@YIXPAX@Z
+6372	land0511x	009ac310	?AutoTinyMemberDestructor_009ac310@@YIXPAX@Z,	open	??1?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAE@XZ
 6373	land0511x	00cb7e50	?Add@CQ_AmbushTradersScript...,	open	?Add@CQR_EscortTraderScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z || ?Add@CQ_AcolyteParentScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z || ?Add@CQ_AmbushTradersScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z || ?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z || ?Add@CQ_AmbushTradersScript@NScript@@QAEXPAUCSpawnedFuncEnemyDeath@@ABVC
 6378	land0511x	00e7fd50	?RefreshCompetition@CV_FishingCompetitionScript@@QAEXXZ	open	?GenerateSignText@CV_FishingCompetitionScript@NScript@@QAEXXZ
 6379	land0511x	0143e90c	?pGlobalScriptDef@@3PAVCScriptDef@@A,	open	?pGlobalScriptDef@@3PAVCScriptDef@@A || ?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A
@@ -10929,7 +10929,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13821	nf476	009705d0	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
 13822	nf476	009612e0	?Initialise@CAIStateGroup_BanditKingLunge@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
 13823	nf477	0048cea0	??_GCInputProcessZTarget@@UAEPAXI@Z	no_binding	
-13824	nf477	0048d680	??_GCInputProcessCombat@@UAEPAXI@Z	no_binding	
+13824	nf477	0048d680	??_GCInputProcessCombat@@UAEPAXI@Z	open	?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 13825	nf477	00687db0	?IsInputEventToBeSentToThisInputProcess@CInputProcessGameBase@@MBE_NABVCInputEvent@@@Z	closed	
 13826	nf477	00687df0	??_GCInputProcessGameBase@@UAEPAXI@Z	no_binding	
 13827	nf477	00687f80	?ProcessInput@CInputProcessConsole@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	closed	
@@ -10978,7 +10978,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13871	nf478	0068b7c0	?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	open	ProcessInput
 13872	nf478	00691130	?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	open	ProcessInput
 13873	nf478	0048cea0	??_GCInputProcessZTarget@@UAEPAXI@Z	no_binding	
-13874	nf478	0048d680	??_GCInputProcessCombat@@UAEPAXI@Z	no_binding	
+13874	nf478	0048d680	??_GCInputProcessCombat@@UAEPAXI@Z	open	?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 13875	nf478	00687df0	??_GCInputProcessGameBase@@UAEPAXI@Z	no_binding	
 13876	nf478	006a91d0	??_GCInputProcessControlSpirit@@UAEPAXI@Z	no_binding	
 13878	p29	0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	partial	?ResetTradeLists@CTCInventoryTrade@@QAEXXZ

@@ -1,0 +1,6 @@
+tracker dry run (trk_sandbox_wn3a.py, spec_C01.json: 13 units, apply_tables TABLE_CHANGES (replace 6, delete 9, misses 0) + HAND (empty)); base2 and c01b in the same tree, repo stable across both runs (REPO_STABLE ff1291db...)
+base2: agree_pdb 32831 agree_std 5346 split_fixable 3671 split_unknown 6171 standin 8389
+c01b:  agree_pdb 32844 agree_std 5353 split_fixable 3660 split_unknown 6165 standin 8386
+moves: 20, set-equal to EXPECTED_MOVES.tsv; one narrowing without a status move: 004e40c3 split_unknown 3 -> 2 spellings
+new splits: 0; multi-target before 21 after 21
+(an earlier 14-row run included 0x004E3C6E: 21 moves incl. 004e34b2 split_fixable -> agree_pdb; that row was pulled to held and both runs re-taken)
