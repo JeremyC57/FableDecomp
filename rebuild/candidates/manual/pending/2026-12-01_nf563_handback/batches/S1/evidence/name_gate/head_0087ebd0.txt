@@ -1,0 +1,16 @@
+0087ebd0 CCombatAction_KickThingOnGround::FinishAction RELOCATION_MATCH
+FAIL 0040f020 +5a    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00770f20 +7a    agree_pdb        ?RemoveThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z
+FAIL 00859a20 +d0    split_fixable    ?FinishAction@CCombatActionBase@@QAEXXZ   [landed: ?BaseFinishAction@CCreatureAction_Base@@QAEXXZ,?CreatureAction_FinishAction_Base@@YIXPAVCCreatureAction_ForcePushOutOf@@@Z,?FinishAction@CCombatActionBase@@MAEX]
+FAIL 0087ebd0 self   agree_unverified ?FinishAction@CCombatAction_KickThingOnGround@@QAEXXZ
+OK   00a01b50 +14    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CVectorMap: #include "engine/CVectorMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSolidToThing: #include "engine/CTCSolidToThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatAction_KickThingOnGround: #include "engine/CCombatAction_KickThingOnGround.h"
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CKeyPairCompareLess: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

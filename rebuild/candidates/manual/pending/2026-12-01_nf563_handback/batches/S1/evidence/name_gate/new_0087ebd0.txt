@@ -1,0 +1,7 @@
+0087ebd0 CCombatAction_KickThingOnGround::FinishAction RELOCATION_MATCH
+FAIL 0040f020 +5a    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00770f20 +7a    agree_pdb        ?RemoveThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z
+OK   00859a20 +d0    split_fixable    ?FinishAction@CCombatActionBase@@MAEXXZ   [landed: ?BaseFinishAction@CCreatureAction_Base@@QAEXXZ,?CreatureAction_FinishAction_Base@@YIXPAVCCreatureAction_ForcePushOutOf@@@Z,?FinishAction@CCombatActionBase@@QAEX]
+OK   0087ebd0 self   agree_pdb        ?FinishAction@CCombatAction_KickThingOnGround@@UAEXXZ
+OK   00a01b50 +14    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE FAIL (1)

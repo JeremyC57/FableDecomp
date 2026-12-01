@@ -1,0 +1,8 @@
+00bacf90 CEnginePrimitiveManagerSprites::CreateInternalPrimitive RELOCATION_MATCH
+OK   00b8ff00 +2a    split_fixable    ??0CEngineInternalPrimitiveBase@@QAE@JK@Z   [landed: ??0CEngineInternalPrimitiveNative@@QAE@JK@Z]
+OK   00bacf90 self   agree_pdb        ?CreateInternalPrimitive@CEnginePrimitiveManagerSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+OK   00bfea1a +13    agree_pdb        ??2@YAPAXI@Z
+OK   012a5444 +30    agree_pdb        ??_7CEngineInternalPrimitiveSprite@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveSprite: #include "engine/CEngineInternalPrimitiveSprite.h"
+NAME_GATE FAIL (2)

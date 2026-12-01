@@ -1,0 +1,4 @@
+graded False ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@QAEPAVCEngineInternalPrimitiveBase@@J@Z -> ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+leaf_raw_equal True leaf_masked_equal True 117 117
+DEF ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@QAEPAVCEngineInternalPrimitiveBase@@J@Z strong/code -> -
+DEF ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z - -> strong/code

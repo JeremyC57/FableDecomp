@@ -1,0 +1,3 @@
+00a0d400 CAInputProcess::IsInputEventToBeSentToThisInputProcess MATCH
+OK   00a0d400 self   agree_pdb        ?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z
+NAME_GATE PASS

@@ -1,0 +1,4 @@
+00a4e150 C3DAnimation2::GetMovementAtTime RELOCATION_MATCH
+OK   00a4dea0 +ba    agree_pdb        ?GetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@M@Z
+OK   00a4e150 self   agree_pdb        ?GetMovementAtTime@C3DAnimation2@@UBE?AVC3DVector@@M@Z
+NAME_GATE PASS

@@ -1,0 +1,4 @@
+graded False ?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z -> ?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+leaf_raw_equal True leaf_masked_equal True 84 84
+DEF ?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z strong/code -> -
+DEF ?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z - -> strong/code

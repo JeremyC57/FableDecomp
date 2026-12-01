@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00958cb0	?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ	HEADER_POLICY	?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ	00958cb0 | ?IsRunnable@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ | RELOCATION_MATCH | IsRunnable
+00958e20	?IsStillValid@CAIStateGroup_MinionReactToCrime@@UBE_NXZ	HEADER_POLICY	?IsStillValid@CAIStateGroup_MinionReactToCrime@@UBE_NXZ	00958e20 | ?IsStillValid@CAIStateGroup_MinionReactToCrime@@UBE_NXZ | RELOCATION_MATCH | ?IsStillValid@CAIStateGroup_MinionReactToCrime@@UBE_NXZ
+00930ee0	?IsValid@CAIStateGroup_MinionReactToCriminal@@ABE_NXZ	HEADER_POLICY	?IsValid@CAIStateGroup_MinionReactToCriminal@@ABE_NXZ	00930ee0 | ?IsValid@CAIStateGroup_MinionReactToCriminal@@ABE_NXZ | RELOCATION_MATCH | IsValid

@@ -1,0 +1,34 @@
+addr       parity           behav  name
+004df6f4   RELOCATION_MATCH PASS   Transfer
+004e1225   RELOCATION_MATCH PASS   Copy
+006b7320   MATCH            PASS   PeekWindSpeed
+006cb5f0   MATCH            PASS   IsPlayer
+0087ebd0   RELOCATION_MATCH PASS   FinishAction
+00a0d400   MATCH            PASS   IsInputEventToBeSentToThisInputProcess
+00a4e150   RELOCATION_MATCH PASS   GetMovementAtTime
+00a76290   MATCH            PASS   GetMemoryUsage
+00abcf40   RELOCATION_MATCH PASS   ReadFromFile
+00bacf90   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bacf90   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSprite (engine/CEngineInternalPrimitiveSprite.h)
+00bacf90   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bbceb0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bbceb0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00bbceb0   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00bbceb0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveParticleGroup (engine/CEngineInternalPrimitiveParticleGroup.h)
+00bbceb0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bcdf50   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00bcdf50   RELOCATION_MATCH PASS   CreateInternalPrimitive
+
+WINS: 12
+  004df6f4 RELOCATION_MATCH CFireheartMinigameDef::?Transfer@CFireheartMinigameDef@@UAEXAAVCPersistContext@@@Z
+  004e1225 RELOCATION_MATCH CDecapitationDef::?Copy@CDecapitationDef@@UAEXPBVCDefClassBase@@@Z
+  006b7320 MATCH CEnvironment::?PeekWindSpeed@CEnvironment@@UBEMXZ
+  006cb5f0 MATCH CGroundNavigatorExternalInterface::?IsPlayer@CGroundNavigatorExternalInterface@@UBE_NXZ
+  0087ebd0 RELOCATION_MATCH CCombatAction_KickThingOnGround::?FinishAction@CCombatAction_KickThingOnGround@@UAEXXZ
+  00a0d400 MATCH CAInputProcess::?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z
+  00a4e150 RELOCATION_MATCH C3DAnimation2::?GetMovementAtTime@C3DAnimation2@@UBE?AVC3DVector@@M@Z
+  00a76290 MATCH CNavBlockedQuadTreeNode::?GetMemoryUsage@CNavBlockedQuadTreeNode@@MBEKAAK000@Z
+  00abcf40 RELOCATION_MATCH C3DMeshFilePrimitiveChunk::?ReadFromFile@C3DMeshFilePrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00bacf90 RELOCATION_MATCH CEnginePrimitiveManagerSprites::?CreateInternalPrimitive@CEnginePrimitiveManagerSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bbceb0 RELOCATION_MATCH CEnginePrimitiveManagerParticleGroup::?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bcdf50 RELOCATION_MATCH CEnginePrimitiveManagerFlareSprites::?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z

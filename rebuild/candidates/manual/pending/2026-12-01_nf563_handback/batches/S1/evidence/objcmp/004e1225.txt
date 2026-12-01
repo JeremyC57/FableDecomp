@@ -1,0 +1,4 @@
+graded False ?Copy@CDecapitationDef@@QAEXPBVCDefClassBase@@@Z -> ?Copy@CDecapitationDef@@UAEXPBVCDefClassBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 31 31
+DEF ?Copy@CDecapitationDef@@QAEXPBVCDefClassBase@@@Z strong/code -> -
+DEF ?Copy@CDecapitationDef@@UAEXPBVCDefClassBase@@@Z - -> strong/code

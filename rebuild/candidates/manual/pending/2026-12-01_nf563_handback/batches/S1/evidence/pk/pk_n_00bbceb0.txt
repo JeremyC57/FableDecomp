@@ -1,0 +1,6 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0CIteratorArray@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0C3DBoundingSphere@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??0?$CRetailList@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??0?$CRetailList@J@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     96 leaf=n reach=n ??0CEngineInternalPrimitiveParticleGroup@@QAE@JK@Z

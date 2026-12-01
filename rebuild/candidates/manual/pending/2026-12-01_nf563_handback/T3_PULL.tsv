@@ -1,0 +1,14 @@
+line	source	target	row	action	note
+9	nf285	0x00958770	00958cb0	pull	answered by F8: 0x00958CB0 moves onto the real class (engine/CAIStateGroup_MinionReactToCrime.h) and calls 0x00958770 as the PDB private ?GetSomeoneElseGettingHelpMessage@CAIStateGroup_MinionReactToCrime@@AAEPBVCMessageEvent@@J@Z; the Methods stand-in line is deleted (F8 TABLE_CHANGES). As NF561 B2 stated before its pull.
+150	nf289	0x006c59e0	00958cb0	keep	no change: 0x00958CB0 binds 0x006C59E0 as before (callee_diff: only the four FindMostRecentDeed / Methods callees change); the line is about binder 0x006C6010's stand-in class
+280	nf290	0x006AC390	00958cb0 00958e20 00930ee0	keep	no change: the F8 rows bind 0x006AC390 as before (callee_diff); the line is the 0x00805890 unit
+314	nf294	0x00aa8830	00abcf40	keep	partly answered: 0x00ABCF40 now calls the PDB virtual ?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z (tabled); 0x00A98AF0's local non-virtual model, which the line names, is unchanged
+405	nf296	0x0065914b	00958cb0 00958e20	keep	no change: binding unchanged (callee_diff); the line leaves 0x00930A70
+563	nf303	0x00431F10	004e1225	keep	no change: 0x004E1225 binds ??4CDefClassBase@@QAEAAV0@ABV0@@Z (tabled); the line is about binder 0x004ED2F1's stand-in
+589	nf303	0x008FCFA0	00930ee0	keep	no change: 0x00930EE0 binds 0x008FCFA0 as before (callee_diff)
+607	nf303	0x00A01B50	0087ebd0 00930ee0	keep	no change: both bind ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ (tabled), as HEAD
+1467	nf315	0x008FCF90	00958cb0	keep	narrowed: the 0x00958CB0 Methods GetPPlayerManager line is deleted (F8 TABLE_CHANGES); other made-up binders remain
+2844	nf340	0x0040F020	0087ebd0 00958cb0	keep	no change: the line names emitter 0x00580DA7's NEQ copy; my objects' LowerBound copies read EQ at 0x0040F020 (pk --addrs)
+2960	nf374	0x00859A20	0087ebd0	keep	no change: the line names binders 0x00865E20 / 0x0085BAF0; 0x0087EBD0 now calls the target's own self ?FinishAction@CCombatActionBase@@MAEXXZ (tabled under 0x008BA140)
+2965	nf374	0x00B8FF00	00bacf90 00bbceb0 00bcdf50	keep	no change: the three rows bind ??0CEngineInternalPrimitiveBase@@QAE@JK@Z (tabled) as HEAD; the line names binder 0x00BABA70
+2967	nf374	0x00B480E0	00b481e0	keep	no change: 0x00B481E0 is header_lane (F563-3); its port would answer this line

@@ -1226,6 +1226,7 @@ address	set	witnessed_by_other_row	symbol
 004e0fed	fablewin	n	?Copy@CGoldDef@@UAEXPBVCDefClassBase@@@Z
 004e10a8	fablewin	n	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
 004e11bd	fablewin	n	?GetSizeofClass@CTavernGameCardBaseDef@@UAEKXZ
+004e1225	fablewin	n	?Copy@CDecapitationDef@@UAEXPBVCDefClassBase@@@Z
 004e135e	fablewin	n	?GetSizeofClass@CExplosionDef@@UAEKXZ
 004e14fd	fablewin	n	?Copy@CAICreatureWillPowerIndicatorDef@@UAEXPBVCDefClassBase@@@Z
 004e1533	fablewin	n	?GetSizeofClass@CMultiStaticMeshDef@@UAEKXZ
@@ -4118,6 +4119,7 @@ address	set	witnessed_by_other_row	symbol
 00a03a50	fablewin	y	?ValidateResource@CHandleBasedMemoryPool@@MAEXPAX@Z
 00a0a3d0	fablewin	n	??0C3DMeshVolume@@QAE@XZ
 00a0a8f0	fablewin	n	??0CSystemFont@@QAE@XZ
+00a0d400	fablewin	n	?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z
 00a13650	fablewin	y	?reserve@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXI@Z
 00a13af0	fablewin	n	?Insert@?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@QAEXABJABV?$CCountedPointer@VCContainmentVolume@@@@@Z
 00a147e0	fablewin	n	?GFFastSin@@YIMM@Z

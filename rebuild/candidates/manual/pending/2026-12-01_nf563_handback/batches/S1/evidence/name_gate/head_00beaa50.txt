@@ -1,0 +1,3 @@
+00beaa50 CWaterPatchMesh::CanRelocateData MATCH
+FAIL 00beaa50 self   agree_unverified ?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z
+NAME_GATE FAIL (1)

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?v00@CEngineInternalPrimitiveSprite@@UAEXXZ	00bb1850	00bacf90	HP26 slot witness: ??_7CEngineInternalPrimitiveSprite@@6B@ slot 0 emitted by landed row 00bacf90 (other_spelling; target rtti_conflict)
+add	?v00@CEngineInternalPrimitiveParticleGroup@@UAEXXZ	00bba1e0	00bbceb0	HP26 slot witness: ??_7CEngineInternalPrimitiveParticleGroup@@6B@ slot 0 emitted by landed row 00bbceb0 (other_spelling; target agree_pdb)
+add	?v00@CEngineInternalPrimitiveFlareSprite@@UAEXXZ	00bce340	00bcdf50	HP26 slot witness: ??_7CEngineInternalPrimitiveFlareSprite@@6B@ slot 0 emitted by landed row 00bcdf50 (other_spelling; target rtti_conflict)

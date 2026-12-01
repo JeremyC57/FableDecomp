@@ -1,0 +1,13 @@
+00a0d400 drectve EQUAL
+006b7320 drectve EQUAL
+00a76290 drectve EQUAL
+00beaa50 drectve EQUAL
+006cb5f0 drectve EQUAL
+004e1225 drectve EQUAL
+004df6f4 drectve EQUAL
+00bcdf50 drectve EQUAL
+00bacf90 drectve EQUAL
+00bbceb0 drectve EQUAL
+00a4e150 drectve EQUAL
+00abcf40 drectve EQUAL
+0087ebd0 drectve EQUAL

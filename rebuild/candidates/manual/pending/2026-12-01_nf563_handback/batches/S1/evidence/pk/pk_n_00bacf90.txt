@@ -1,0 +1,2 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CEngineInternalPrimitiveSprite@@QAE@XZ

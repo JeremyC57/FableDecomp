@@ -1,0 +1,9 @@
+00bcdf50 CEnginePrimitiveManagerFlareSprites::CreateInternalPrimitive RELOCATION_MATCH
+OK   00b8ff00 +2a    split_fixable    ??0CEngineInternalPrimitiveBase@@QAE@JK@Z   [landed: ??0CEngineInternalPrimitiveNative@@QAE@JK@Z]
+FAIL 00bcdf50 self   agree_unverified ?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z
+OK   00bfea1a +13    agree_pdb        ??2@YAPAXI@Z
+OK   012a6ba4 +30    agree_pdb        ??_7CEngineInternalPrimitiveFlareSprite@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveManagerFlareSprites: #include "engine/CEnginePrimitiveManagerFlareSprites.h"
+FAIL LOCAL_CLASS CEngineInternalPrimitiveFlareSprite: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

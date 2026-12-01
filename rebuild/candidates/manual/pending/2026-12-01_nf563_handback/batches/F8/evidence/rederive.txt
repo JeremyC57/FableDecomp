@@ -1,0 +1,7 @@
+00958cb0 GONE ?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCPlayerManager@@XZ 008fcf90
+00958cb0 GONE ?GetSomeoneElseGettingHelpMessage@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCMessageEvent@@J@Z 00958770
+00958cb0 GONE ?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ 00958c00
+00958cb0 pairs 12
+00958e20 REPRODUCES ?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ 00958c00
+00958e20 pairs 5
+00930ee0 pairs 6

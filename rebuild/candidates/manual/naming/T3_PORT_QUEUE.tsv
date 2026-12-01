@@ -6,7 +6,6 @@ nf285	0x00C72600	standin_alias port	binder source read; identity not verified: b
 nf285	0x00AC0E50	standin_alias port	binder source read; identity not verified: binder defines FindFirstMap / FindNextMap itself (same-TU copies) on the stand-in class CMaterialChunkMethods, whose own leaf GetMap is also a stand-in: port with the self leaf
 nf285	0x00AC0EE0	standin_alias port	binder source read; identity not verified: as 0x00ac0e50 (same binder, same stand-in class)
 nf285	0x0097D580	standin_alias port	NOT ATTEMPTED (identity and form not verified; the flat-view opt-in form may apply): two Methods stand-in classes (one with long return/argument types); the PDB member is protected on CAIStateGroupBase: port with the shared base header
-nf285	0x00958770	standin_alias port	binder source read; identity not verified: Methods stand-in derived from the real class; the PDB member is private (AAE), which a derived struct cannot call: the binder's own leaf must move onto the real class first
 nf285	0x009580E0	standin_alias port	binder source read; identity not verified: as 0x00958770: private PDB member (AAE), binder is a 12-line Methods struct whose own leaf IsRunnable is also a stand-in
 nf285	0x00962AF0	standin_alias port	binder source read; identity not verified: Methods stand-in; the PDB member is a protected VIRTUAL (MAE), which a flat-view opt-in cannot declare without a vptr: port
 nf285	0x004787F6	standin_alias port	binder source read; identity not verified: stand-in element CElement72_004787f6 in an uninitialized_fill_n row: STL-instance port

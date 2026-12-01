@@ -1,0 +1,4 @@
+00beaa50 CWaterPatchMesh::CanRelocateData MATCH
+OK   00beaa50 self   agree_pdb        ?CanRelocateData@CWaterPatchMesh@@EBE_NJ@Z
+FAIL LOCAL_CLASS CEngineLandscapeMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

@@ -1,0 +1,3 @@
+006b7320 CEnvironment::PeekWindSpeed MATCH
+OK   006b7320 self   agree_pdb        ?PeekWindSpeed@CEnvironment@@UBEMXZ
+NAME_GATE PASS

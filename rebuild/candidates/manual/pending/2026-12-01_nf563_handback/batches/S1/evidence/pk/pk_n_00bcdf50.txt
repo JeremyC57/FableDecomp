@@ -1,0 +1,2 @@
+# leaf ?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     45 leaf=n reach=n ??0CEngineInternalPrimitiveFlareSprite@@QAE@XZ

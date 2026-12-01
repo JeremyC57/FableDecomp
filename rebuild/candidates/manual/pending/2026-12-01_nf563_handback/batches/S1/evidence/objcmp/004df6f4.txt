@@ -1,0 +1,4 @@
+graded False ?Transfer@CContextSensitiveItemDef@@QAEXAAVCPersistContext@@@Z -> ?Transfer@CFireheartMinigameDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 68 68
+DEF ?Transfer@CContextSensitiveItemDef@@QAEXAAVCPersistContext@@@Z strong/code -> -
+DEF ?Transfer@CFireheartMinigameDef@@UAEXAAVCPersistContext@@@Z - -> strong/code

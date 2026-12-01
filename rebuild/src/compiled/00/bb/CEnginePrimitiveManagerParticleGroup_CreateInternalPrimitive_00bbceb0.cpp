@@ -1,4 +1,13 @@
 // CEnginePrimitiveManagerParticleGroup::CreateInternalPrimitive(long) -- allocate and construct a particle-group primitive (0xac bytes: base type 0x18, flags 0x80000, two empty lists, an empty id array, a zeroed bounding sphere); null when the allocation fails
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// NF563 (2026-12-01, NF554-1 slot-named row, slot 1 of vftable 0x012A5BB8, RTTI .?AVCEnginePrimitiveManagerParticleGroup@@): the manager onto
+//   engine/CEnginePrimitiveManagerParticleGroup.h (FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_CTOR declares the virtual, slot 1) in the
+//   landed NF557 0x00BAA820 form, with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb / FableWin.pdb
+//   ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z. Second check
+//   (NF542-2): Ego_r's twin 0x00A72BC0 (`ret 4` twice, as retail) calls operator new, then ??0CEngineInternalPrimitiveBase@@QAE@JK@Z, then the two
+//   list-node allocations (Ego_r: operator new; retail: malloc) at the same points; Ego_r's vftable 0x010B7818 has retail's slot order
+//   (3 FrameStart, 5 RenderSubPrimitive, 7 RenderPrimitive agree_pdb by name). The primitive classes keep HEAD's row-local models
+//   (unchanged). Was the row-local non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BBCEB0, length 115 bytes (+ int3 padding).
 // Callees: operator new @ 0x00BFEA1A (non-throwing), CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase @
 // 0x00B8FF00 (0x18, 0x80000), malloc @ 0x00BFEA0E (each list's sentinel node). Vtable 0x012A59D4 =
@@ -57,11 +66,14 @@ struct CEngineInternalPrimitiveParticleGroup : CEngineInternalPrimitiveBase {   
         : CEngineInternalPrimitiveBase(type, flags) { }
 };
 
-class CEnginePrimitiveManagerParticleGroup { public:
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
-};
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERPARTICLEGROUP_CTOR
+#include "engine/EEnginePrimitiveType.h"
+#include "engine/CArray.h"
+#include "engine/CEnginePrimitiveManagerParticleGroup.h"
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManagerParticleGroup::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveManagerParticleGroup::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
     return new CEngineInternalPrimitiveParticleGroup(0x18, 0x80000);
 }

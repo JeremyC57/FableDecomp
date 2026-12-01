@@ -1,0 +1,21 @@
+# F8 .drectve, HEAD v new (llvm-readobj --coff-directives, sorted tokens; work/drv/<a>_{h,n}.txt). batch gate: DIFF on all three rows.
+== 00958cb0
+2a3
+> /alternatename:??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z=?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z
+== 00958e20
+2a3
+> /alternatename:??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z=?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z
+== 00930ee0
+2a3
+> /alternatename:??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z=?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z
+
+# NF531-1 conditions for the gained line /alternatename:<template self>=<non-template QBE spelling>
+1. declaration already in the shared header: engine/CTCCreatureOpinionOfHero.h lines 136-141, FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_FINDMOSTRECENTDEED_FILTER:
+   template<class Filter> const COpinionDeed* FindMostRecentDeed(const Filter&,long*,bool) const;  (landed 0x0065BFFA already includes this opt-in)
+   The line is the compiler's (VC7.1 adds it for a call through a member-template declaration; NF303 lines 566-570 describe the same); no pragma in the header or the rows.
+2. right-hand side defined or bound nowhere:
+   reloc_bindings.tsv: 0 line(s); rebuild/src: 0 file(s)
+3. no 'drectve unit' T3 line names the callee: T3_PORT_QUEUE.tsv lines with 'drectve unit' naming 0x006610C7 / 0x0092D060 / FindMostRecentDeed: 0
+Verdict: the gained /alternatename line is allowed under NF531-1; all other .drectve tokens are equal.
+Landed precedent: the census object of 0x0092D060 (work/cen_all, compiled from the landed source at b235edf632) carries the identical
+/alternatename line (1 hit); the right-hand side is defined or referenced by none of the 36 census objects (work/nm_s1x.tsv: 0 entries).

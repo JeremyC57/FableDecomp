@@ -1,4 +1,5 @@
 // CAIStateGroup_MinionReactToCriminal::IsValid() -- the reaction stays valid while the hero is alive, the creature is a villager with an opinion of the hero, its village exists, and the hero is hostile (attitude 4) or wanted (attitude 2) for a crime the village already knows about or this creature saw (a run-and-find-a-guard deed).
+// Leaf: ?IsValid@CAIStateGroup_MinionReactToCriminal@@ABE_NXZ
 // Naming (NF173, 2026-11-20): q4078: the local COpinionReactionManager model declares GetThingAttitudeToPlayer as Ego_r.pdb 0x00551920 / FableWin.pdb 0x01F15FA0 spell it: const, EOpinionAttitudeType result (engine/EOpinionAttitudeType.h), const CThing& (was non-const, long, CThing*).
 // Grade: RELOCATION_MATCH -- same-TU noinline LowerBound body (0x0040F020) plus both interface lookups spelled on the `PBrain->PCreature` chain (no named creature local: a named one CSEs the map address and keeps it live across the first lookup)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00930EE0, length 297 bytes (+ int3 padding).
@@ -11,6 +12,11 @@
 // deed index is pre-set to -1 and the empty filter is one frame byte.
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 // Name fix (agentNF7 2026-11-10): the local CInterfaceMap stand-in replaced by the shared CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<...> > (engine/CVectorMap.h), so LowerBound binds the PDB spelling (0x0040F020 / const 0x004365B0).
+// NF563 (2026-12-01, F561-8 unit for 0x006610C7): the row-local CTCCreatureOpinionOfHero model is engine/CTCCreatureOpinionOfHero.h
+//   (FABLE_RETAIL_CTCCREATUREOPINIONOFHERO + _FINDMOSTRECENTDEED_FILTER with its prelude FABLE_RETAIL_DEF_CLASS_BASE, as the landed 0x0065BFFA;
+//   NF561-2): the call to 0x006610C7 now binds its self, the PDB template const member
+//   ??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABV..@PAJ_N@Z (Ego_r + FableWin);
+//   was the untabled non-template ?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QAEPAV..@Z. Leaf unchanged.
 #include "fable_compiler.h"
 class CTCBase;
 class CWorld;
@@ -218,11 +224,10 @@ class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007E
 class COpinionDeedFilter_IsCrimeToRunAndFindAGuard { public:
     COpinionDeedFilter_IsCrimeToRunAndFindAGuard() { }
 };
-class COpinionDeed;
-class CTCCreatureOpinionOfHero { public:               // interface 0x4F
-    COpinionDeed* FindMostRecentDeed(const COpinionDeedFilter_IsCrimeToRunAndFindAGuard& filter, long* index,
-        bool includeForgotten);                 // 0x006610C7
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_FINDMOSTRECENTDEED_FILTER
+#include "engine/CTCCreatureOpinionOfHero.h"   // interface 0x4F; the filter-only FindMostRecentDeed template (0x006610C7), as 0x0065BFFA
 class COpinionReactionManager { public:
     EOpinionAttitudeType GetThingAttitudeToPlayer(const CThing& thing) const;   // 0x00701840 (Ego_r.pdb + FableWin.pdb)
 };

@@ -24381,9 +24381,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?MoveAndFace@CAIStateGroup_WorkAtSchool@@IAE_NVC3DVector@@M0@Z	009425f0	009432c0
 ?SitAndTalk@CAIStateGroup_WorkAtSchool@@QAE_NM@Z	00942820	009432c0
 ?StandAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z	00942c70	009432c0
-?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCPlayerManager@@XZ	008fcf90	00958cb0
-?GetSomeoneElseGettingHelpMessage@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCMessageEvent@@J@Z	00958770	00958cb0
-?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ	00958c00	00958cb0
 ?TrackNearestInterestingThing@CTCLook@@QAE_N_N@Z	00753840	0097e200
 ?_M_range_initialize@CBasicStringW@@QAEXPBG0ABUforward_iterator_tag@@@Z	0099c670	0099b3c0
 ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z	009e5170	009e2590

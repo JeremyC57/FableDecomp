@@ -1,0 +1,13 @@
+# leaf ?GetMovementAtTime@C3DAnimation2@@UBE?AVC3DVector@@M@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??DC3DVector@@QBE?BV0@M@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0CQuaternion@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C4DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     23 leaf=n reach=n ?ToC3DVector@C4DVector@@QBE?AVC3DVector@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DKeyframe@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?GetPosition@C3DKeyframe@@QBE?AVC3DVector@@XZ
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ?GetMovementVector@C3DAnimationStats@@QBE?AVC3DVector@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@M@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CCountedPointer@VC3DAnimationSequence@@@@QBEPAVC3DAnimationSequence@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CCountedPointer@VC3DAnimationSequence@@@@QBEPAVC3DAnimationSequence@@XZ

@@ -1,0 +1,3 @@
+00a76290 CNavBlockedQuadTreeNode::GetMemoryUsage MATCH
+OK   00a76290 self   agree_pdb        ?GetMemoryUsage@CNavBlockedQuadTreeNode@@MBEKAAK000@Z
+NAME_GATE PASS

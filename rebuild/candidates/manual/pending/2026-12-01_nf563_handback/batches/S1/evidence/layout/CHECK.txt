@@ -1,0 +1,4 @@
+CHECK (NF563): all 18 pairs read SAME_OFFSET (LAYMOVE.tsv; clang MS-ABI dumps in work/laymove_S1). Rows with no member read: 0x00A0D400
+(returns true), 0x00A76290 (returns 0), 0x00BCDF50 / 0x00BACF90 / 0x00BBCEB0 (build a primitive through HEAD's unchanged local models; no
+`this` member read). 0x00BEAA50's +0x5C datum: HEAD candidates-header CEngineLandscapePatchRelocationState::RelocationBlocked v the local
+CEngineLandscapeMap::MemoryFreeingLocked, both at 92 (RN563-2 asks whether the local model may land).

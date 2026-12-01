@@ -1,0 +1,4 @@
+006b7320 CEnvironment::PeekWindSpeed MATCH
+FAIL 006b7320 self   agree_unverified ?M@C006b7320@@QAEMXZ
+FAIL LOCAL_CLASS C006b7320: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

@@ -1,0 +1,6 @@
+graded False ?ReadFromFile@C3DMeshFilePrimitiveChunk@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z -> ?ReadFromFile@C3DMeshFilePrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+leaf_raw_equal True leaf_masked_equal True 318 318
+DEF ?ReadFromFile@C3DMeshFilePrimitiveChunk@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z strong/code -> -
+DEF ?ReadFromFile@C3DMeshFilePrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z - -> strong/code
+UND ?ReadFromFile@CChunkedFileSuperChunk@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z head -
+UND ?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z - new

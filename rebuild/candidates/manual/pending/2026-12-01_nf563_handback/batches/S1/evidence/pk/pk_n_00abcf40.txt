@@ -1,0 +1,17 @@
+# leaf ?ReadFromFile@C3DMeshFilePrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPosition@CInputStreamAccess@@QAEKXZ
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ?IsValidPosition@CInputStreamAccess@@SA_N_J@Z
+NOADDR    NOADDR                    - -        pickany    108 leaf=n reach=n ?Read@CInputStreamAccess@@QAEXPAXJ@Z
+NOADDR    NOADDR                    - -        pickany     92 leaf=n reach=n ?ReadLong@CInputStreamAccess@@QAEHXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__true_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$CArray@J@@QAEAAJI@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ??$__copy_ptrs@PAJPAJ@std@@YAPAJPAJ00ABU__true_type@0@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+EQ        EQ                 00440590 b,o      pickany     58 leaf=n reach=n ?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z
+EQ        EQ                 004428f0 a,b,o    pickany     87 leaf=y reach=y ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z

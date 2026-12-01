@@ -1,0 +1,4 @@
+graded False ?M@C00a76290@@QAEHHHHH@Z -> ?GetMemoryUsage@CNavBlockedQuadTreeNode@@MBEKAAK000@Z
+leaf_raw_equal True leaf_masked_equal True 5 5
+DEF ?GetMemoryUsage@CNavBlockedQuadTreeNode@@MBEKAAK000@Z - -> strong/code
+DEF ?M@C00a76290@@QAEHHHHH@Z strong/code -> -

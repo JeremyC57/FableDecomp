@@ -1,0 +1,4 @@
+# NF562 spellings (r29/nf562_spellings.tsv old + new columns, '(none)' / '(deleted)' dropped: work/nf562_sp.txt, 20 symbols) v this run, grep -F -x -f
+rows/ sources: 0 file(s)
+obj_h symbols matching: 0
+obj_n symbols matching: 0

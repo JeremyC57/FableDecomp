@@ -1,0 +1,16 @@
+graded False ?GetMovementAtTime@C3DAnimation2@@QBE?AVC3DVector@@M@Z -> ?GetMovementAtTime@C3DAnimation2@@UBE?AVC3DVector@@M@Z
+leaf_raw_equal True leaf_masked_equal True 256 256
+DEF ??0C3DVector@@QAE@XZ pickany/code -> -
+DEF ??0C4DVector@@QAE@XZ - -> pickany/code
+DEF ??0CQuaternion@@QAE@XZ - -> pickany/code
+DEF ??C?$CCountedPointer@VC3DAnimationSequence@@@@QBEPAVC3DAnimationSequence@@XZ - -> pickany/code
+DEF ??DC3DVector@@QBE?AV0@M@Z pickany/code -> -
+DEF ??DC3DVector@@QBE?BV0@M@Z - -> pickany/code
+DEF ??YC3DVector@@QAEXABV0@@Z pickany/code -> -
+DEF ?Get@?$CCountedPointer@VC3DAnimationSequence@@@@QBEPAVC3DAnimationSequence@@XZ - -> pickany/code
+DEF ?GetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@M@Z - -> pickany/code
+DEF ?GetMovementAtTime@C3DAnimation2@@QBE?AVC3DVector@@M@Z strong/code -> -
+DEF ?GetMovementAtTime@C3DAnimation2@@UBE?AVC3DVector@@M@Z - -> strong/code
+DEF ?GetMovementVector@C3DAnimationStats@@QBE?AVC3DVector@@XZ - -> pickany/code
+DEF ?GetPosition@C3DKeyframe@@QBE?AVC3DVector@@XZ - -> pickany/code
+DEF ?ToC3DVector@C4DVector@@QBE?AVC3DVector@@XZ - -> pickany/code

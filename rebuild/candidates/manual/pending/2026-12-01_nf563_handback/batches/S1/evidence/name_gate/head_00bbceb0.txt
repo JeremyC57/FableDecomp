@@ -1,0 +1,16 @@
+00bbceb0 CEnginePrimitiveManagerParticleGroup::CreateInternalPrimitive RELOCATION_MATCH
+OK   00b8ff00 +21    split_fixable    ??0CEngineInternalPrimitiveBase@@QAE@JK@Z   [landed: ??0CEngineInternalPrimitiveNative@@QAE@JK@Z]
+FAIL 00bbceb0 self   agree_unverified ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@QAEPAVCEngineInternalPrimitiveBase@@J@Z
+OK   00bfea0e +31    agree_std        _malloc
+OK   00bfea1a +8     agree_pdb        ??2@YAPAXI@Z
+OK   012a59d4 +27    agree_pdb        ??_7CEngineInternalPrimitiveParticleGroup@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveHandle: #include "engine/CEnginePrimitiveHandle.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DBoundingSphere: #include "engine/C3DBoundingSphere.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveParticleGroup: #include "engine/CEngineInternalPrimitiveParticleGroup.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveManagerParticleGroup: #include "engine/CEnginePrimitiveManagerParticleGroup.h"
+FAIL LOCAL_CLASS CRetailList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPrimitiveIterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIteratorArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

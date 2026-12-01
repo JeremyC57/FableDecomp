@@ -1,0 +1,16 @@
+# Old-spelling census, S1 (R522-6 / R522-8). S1 drops no table line (TABLE_CHANGES empty; rederive: no GONE). The old spellings are the 13 rows' HEAD selves (base3 rec self_leaf).
+# Census: work/cen_s1x = cen_all (31 landed witnesses of the rows' targets, cenlist_all.txt) + cen_lf (5: the landed definers of symbols S1 gains, and 0x00930A70), compiled at b235edf632, llvm-nm.
+?M@C00a0d400@@QAE_NH@Z | census: none | new objects: none | reloc_bindings lines: 0
+?M@C006b7320@@QAEMXZ | census: none | new objects: none | reloc_bindings lines: 0
+?M@C00a76290@@QAEHHHHH@Z | census: none | new objects: none | reloc_bindings lines: 0
+?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z | census: none | new objects: none | reloc_bindings lines: 0
+?IsPlayer@C@@QAE_NXZ | census: none | new objects: none | reloc_bindings lines: 0
+?Copy@CDecapitationDef@@QAEXPBVCDefClassBase@@@Z | census: none | new objects: none | reloc_bindings lines: 0
+?Transfer@CContextSensitiveItemDef@@QAEXAAVCPersistContext@@@Z | census: none | new objects: none | reloc_bindings lines: 0
+?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | census: none | new objects: none | reloc_bindings lines: 0
+?CreateInternalPrimitive@CEnginePrimitiveManagerSprites@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | census: none | new objects: none | reloc_bindings lines: 0
+?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | census: none | new objects: none | reloc_bindings lines: 0
+?GetMovementAtTime@C3DAnimation2@@QBE?AVC3DVector@@M@Z | census: none | new objects: none | reloc_bindings lines: 0
+?ReadFromFile@C3DMeshFilePrimitiveChunk@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z | census: none | new objects: none | reloc_bindings lines: 0
+?FinishAction@CCombatAction_KickThingOnGround@@QAEXXZ | census: none | new objects: none | reloc_bindings lines: 0
+# ?CanRelocateData@CEngineLandscapePatch@@QBE_NJ@Z is also the landed self of 0x00BF3840 (one name on two addresses in HEAD); after S1 only 0x00BF3840 carries it.

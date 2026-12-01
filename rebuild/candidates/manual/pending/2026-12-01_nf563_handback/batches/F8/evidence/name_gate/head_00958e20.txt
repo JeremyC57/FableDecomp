@@ -1,0 +1,19 @@
+00958e20 CAIStateGroup_MinionReactToCrime::IsStillValid RELOCATION_MATCH
+FAIL 004365b0 +2b    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   0065914b +be    split_fixable    ?HasCrimeBeenReported@CTCVillage@@QAE_NJ@Z   [landed: ?IsDeedHandled@CTCVillage@@QAE_NJ@Z]
+FAIL 006610c7 +99    split_fixable    ?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QAEPAVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z   [landed: ??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGu]
+OK   007ee540 +41    agree_pdb        ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+OK   00958c00 +b2    split_fixable    ?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ   [landed: ?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ]
+OK   00958e20 self   agree_pdb        ?IsStillValid@CAIStateGroup_MinionReactToCrime@@UBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) COpinionDeed: #include "engine/COpinionDeed.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureOpinionOfHero: #include "engine/CTCCreatureOpinionOfHero.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillage: #include "engine/CTCVillage.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillageMember: #include "engine/CTCVillageMember.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_MinionReactToCrime: #include "engine/CAIStateGroup_MinionReactToCrime.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointerCtor: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIntelligentPointerThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS COpinionDeedFilter_IsCrimeToRunAndFindAGuard: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

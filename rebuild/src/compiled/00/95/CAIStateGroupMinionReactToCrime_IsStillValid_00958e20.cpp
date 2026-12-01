@@ -13,6 +13,11 @@
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 // GetInterface: the inline out-parameter lookup picks the entry with the end/hit ternary (`*out = (it == last || k <
 //   it->type ? last : it)->component`), which loads the component straight into the register retail uses.
+// NF563 (2026-12-01, F561-8 unit for 0x006610C7): the row-local CTCCreatureOpinionOfHero model is engine/CTCCreatureOpinionOfHero.h
+//   (FABLE_RETAIL_CTCCREATUREOPINIONOFHERO + _FINDMOSTRECENTDEED_FILTER with its prelude FABLE_RETAIL_DEF_CLASS_BASE, as the landed 0x0065BFFA;
+//   NF561-2): the call to 0x006610C7 now binds its self, the PDB template const member
+//   ??@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABV..@PAJ_N@Z (Ego_r + FableWin);
+//   was the untabled non-template ?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QAEPAV..@Z. Leaf unchanged.
 #include "fable_compiler.h"
 class CTCBase;
 class CThing;
@@ -104,9 +109,10 @@ class COpinionDeed { public:
     unsigned char _pad[0x20];
     long CrimeHandle;                           // +0x24
 };
-class CTCCreatureOpinionOfHero { public:
-    COpinionDeed* FindMostRecentDeed(const COpinionDeedFilter_IsCrimeToRunAndFindAGuard& filter, long* handle, bool newest);   // 0x006610C7
-};
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_FINDMOSTRECENTDEED_FILTER
+#include "engine/CTCCreatureOpinionOfHero.h"   // the filter-only FindMostRecentDeed template (0x006610C7), as 0x0065BFFA
 
 struct CTCVillager;
 class CTCVillage { public:
@@ -134,7 +140,7 @@ bool CAIStateGroup_MinionReactToCrime::IsStillValid() const
         if (village != 0 && PBrain->PCreature->GetInterface(&opinion, 0x4f)) {
             COpinionDeedFilter_IsCrimeToRunAndFindAGuard filter;
             long handle = -1;
-            COpinionDeed* deed = opinion->FindMostRecentDeed(filter, &handle, true);
+            const COpinionDeed* deed = opinion->FindMostRecentDeed(filter, &handle, true);
             if (deed != 0) {
                 long crime;
                 if (deed->Type == 0x35)

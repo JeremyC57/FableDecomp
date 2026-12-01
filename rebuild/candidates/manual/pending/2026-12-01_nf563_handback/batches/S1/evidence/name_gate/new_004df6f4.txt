@@ -1,0 +1,5 @@
+004df6f4 CFireheartMinigameDef::Transfer RELOCATION_MATCH
+DEBT 00431020 +25    agree_unverified ??$Transfer@K@CPersistContext@@QAEXAAK@Z
+DEBT 00431143 +1a    agree_unverified ??$Transfer@VCCharString@@@CPersistContext@@QAEXAAVCCharString@@@Z
+OK   004df6f4 self   agree_pdb        ?Transfer@CFireheartMinigameDef@@UAEXAAVCPersistContext@@@Z
+NAME_GATE PASS

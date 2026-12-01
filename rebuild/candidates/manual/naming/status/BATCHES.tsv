@@ -52,7 +52,6 @@ T1	standin_alias	CTCHeroOpinionDeedLog	3	1	engine/CTCHeroOpinionDeedLog.h	006c59
 T1	standin_alias	CTCInventoryAbilities	3	3	engine/CTCInventoryAbilities.h	005edd04 005ee02e 00c22040
 T1	standin_alias	ResetBlockPercentageChance	3	1		00739030 00739140 00739250
 T1	standin_alias	C3DMeshFileMaterialChunk	2	1	engine/C3DMeshFileMaterialChunk.h	00ac0e50 00ac0ee0
-T1	standin_alias	CAIStateGroup_MinionReactToCrime	2	1	engine/CAIStateGroup_MinionReactToCrime.h	00958770 00958c00
 T1	standin_alias	CBankFileAsync	2	4	engine/CBankFileAsync.h	009d5f80 009d6490
 T1	standin_alias	CCharString	2	4		0099efe0 0099f2e0
 T1	standin_alias	CChunkedFileSuperChunk	2	2	engine/CChunkedFileSuperChunk.h	00aa8400 0129e4f0
@@ -970,7 +969,6 @@ T3	standin_alias	CAIStateGroup_BalverineCornered	1	1	engine/CAIStateGroup_Balver
 T3	standin_alias	CAIStateGroup_EatAtTable	1	1		0096c9a0
 T3	standin_alias	CAIStateGroup_Guildmaster	1	1	engine/CAIStateGroup_Guildmaster.h	00977820
 T3	standin_alias	CAIStateGroup_JackDragon	1	1	engine/CAIStateGroup_JackDragon.h	0094feb0
-T3	standin_alias	CAIStateGroup_MinionReactToCrime	1	1	engine/CAIStateGroup_MinionReactToCrime.h	00958cb0
 T3	standin_alias	CAIStateGroup_TavernKeeper	1	1	engine/CAIStateGroup_TavernKeeper.h	00968230
 T3	standin_alias	CAIStateGroup_TavernServer	1	1	engine/CAIStateGroup_TavernServer.h	00967250
 T3	standin_alias	CAIStateGroup_WorkAtSchool	1	1	engine/CAIStateGroup_WorkAtSchool.h	009428a0
@@ -1414,7 +1412,7 @@ T3	other	CTCInventory	7	7	engine/CTCInventory.h	0041ca31 0041ca52 00581995 00581
 T3	other	GFSerialiseVectorBinaryOut	7	8		0046486f 00465820 00466a75 00468ee2 00469728 00475dc7 004e85dc
 T3	other	LSocket	7	10	engine/LSocket.h	008f8210 008f82e0 008f8440 008f8870 008f8c70 008f8ea0 008f9780
 T3	other	pair	7	9		0056c820 0056c840 00695d90 006f5260 00a825d0 00cba520 00cd22c0
-T3	other	CAIStateGroupBase	6	31	engine/CAIStateGroupBase.h	008fcf90 008fcff0 008fd010 008fd0a0 008fd1b0 0097da40
+T3	other	CAIStateGroupBase	6	30	engine/CAIStateGroupBase.h	008fcf90 008fcff0 008fd010 008fd0a0 008fd1b0 0097da40
 T3	other	CDataInputStream	6	12	engine/CDataInputStream.h	00993c10 00994c80 009950f0 00995770 00996390 009964e0
 T3	other	CEnvironmentSpellEffectInterpolator	6	7	engine/CEnvironmentSpellEffectInterpolator.h	006b8310 006b8350 006b8370 006b8390 006b8550 006b8730
 T3	other	CTCWeapon	6	9	engine/CTCWeapon.h	004d3c91 005da540 005da5a0 005da7f0 005daa00 005dad10
@@ -6985,7 +6983,6 @@ T3	emit ?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z	(none)	1	1		00b
 T3	emit ?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ	(none)	1	1		00bf8cc0
 T3	emit ?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z	(none)	1	1		00bf8cd0
 T3	emit ??_ECPatchTesselationEdgeStrip@@UAEPAXI@Z	(none)	1	1		00bfc860
-T3	emit ?IsPlayer@CGroundNavigatorExternalInterface@@UBE_NXZ	C	1	1		006cb5f0
 T3	emit ?Initialise@CAIStateGroup_WhisperRetreat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@	C	1	1		0096a250
 T3	emit ?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	C	1	1		009ff8b0
 T3	emit ?CreateCRC@CGraphicBankStateBlock@@UAEKXZ	C	1	1		00a00940
@@ -6997,13 +6994,10 @@ T3	emit ?Update@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEXABVCEnginePrimi
 T3	emit ?Update@CEngineInternalPrimitive2DMorphedAnimatedMesh@@UAEXABVCEnginePrimitive@@	C	1	1		00bd2d50
 T3	emit ?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UBEABV?$vector@PBVCS	C004df477	1	1		004df477
 T3	emit ?GetNavigatorObstacles@CObstacleNavigatorExternalInterface@@UAEAAV?$vector@PBVCS	C004df47b	1	1		004df47b
-T3	emit ?PeekWindSpeed@CEnvironment@@UBEMXZ	C006b7320	1	1		006b7320
 T3	emit ?OnAppearanceClear@CTCSpotLight@@UAEXXZ	C00731aa0	1	1		00731aa0
 T3	emit ?CountReferences@CPixelShader@@EAEKXZ	C00987ee0	1	1		00987ee0
 T3	emit ?CanRelocateData@CMovableResource@@UBE_NJ@Z	C009d50f0	1	1		009d50f0
-T3	emit ?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z	C00a0d400	1	1		00a0d400
 T3	emit ?DoSizeof@CVertexBufferWin32@@EBEKXZ	C00a63140	1	1		00a63140
-T3	emit ?GetMemoryUsage@CNavBlockedQuadTreeNode@@MBEKAAK000@Z	C00a76290	1	1		00a76290
 T3	emit ?ClipSphere@CIEngine@@UBE_NABVC3DBoundingSphere@@@Z	C00b23380	1	1		00b23380
 T3	emit ?ClipBox@CIEngine@@UBE_NABVC3DBoundingBox@@@Z	C00b23390	1	1		00b23390
 T3	emit ?OnPostParentRelocation@CLandscapeBackgroundPatch@@UAEXPAVCLandscapeBackgroundTr	C00be8db0	1	1		00be8db0
@@ -7013,7 +7007,6 @@ T3	emit ??_EC3DAnimFileSequenceChunk@@UAEPAXI@Z	C3DAnimFileSequenceChunk	1	1	eng
 T3	emit ?GetChunkInfo@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ	C3DAnimFileTimingEventChunk	1	1		00aae190
 T3	emit ?GetChunkDescription@C3DAnimFileTimingEventChunk@@UBE?BVCCharString@@XZ	C3DAnimFileTimingEventChunk_Methods	1	1		00aaeab0
 T3	emit ??_EC3DAnimFileXLoader@@UAEPAXI@Z	C3DAnimFileXLoader	1	1	engine/C3DAnimFileXLoader.h	00aa4a20
-T3	emit ?GetMovementAtTime@C3DAnimation2@@UBE?AVC3DVector@@M@Z	C3DAnimation2	1	1	engine/C3DAnimation2.h	00a4e150
 T3	RTTI names ??_GC3DAnimationBlendState@@UAEPAXI@Z	C3DAnimationBlendState	1	1	engine/C3DAnimationBlendState.h	004c3cd0
 T3	emit ?Sizeof@C3DAnimationInfo@@UBEKXZ	C3DAnimationInfo	1	1	engine/C3DAnimationInfo.h	00a265b0
 T3	emit ??_GC3DAnimationInfo@@UAEPAXI@Z	C3DAnimationInfo	1	1	engine/C3DAnimationInfo.h	00a2bd70
@@ -7035,7 +7028,6 @@ T3	emit ?GetChunkDescription@C3DMeshFileMaterialListChunk@@UBE?BVCCharString@@XZ
 T3	emit ?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFilePartitionChunkFactory	1	1		00ac29c0
 T3	emit ?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFil	C3DMeshFilePartitionChunk_Methods	1	1		00ac2920
 T3	emit ?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFi	C3DMeshFilePartitionChunk_Methods	1	1		00ac2970
-T3	emit ?ReadFromFile@C3DMeshFilePrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFi	C3DMeshFilePrimitiveChunk	1	1	engine/C3DMeshFilePrimitiveChunk.h	00abcf40
 T3	emit ?CreateNewInstance@C3DMeshFilePrimitiveChunk@@UBEPAVCChunkedFileChunk@@XZ	C3DMeshFilePrimitiveChunk	1	1	engine/C3DMeshFilePrimitiveChunk.h	00abd0d0
 T3	emit ??_EC3DMeshFilePrimitiveChunk@@UAEPAXI@Z	C3DMeshFilePrimitiveChunk	1	1	engine/C3DMeshFilePrimitiveChunk.h	00abeeb0
 T3	emit ??_EC3DMeshFileRootChunk@@UAEPAXI@Z	C3DMeshFileRootChunk	1	1	engine/C3DMeshFileRootChunk.h	00a9ce20
@@ -7235,7 +7227,6 @@ T3	emit ??_GCCombatAction_GenericStrikeResponseKnockdownRecover@@UAEPAXI@Z	CComb
 T3	emit ?IsToEvadeAllHits@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_N	CCombatAction_GenericStrikeResponseKnockdownRecoverBase	1	1	engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h	00865b30
 T3	emit ?FrameUpdate@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ	CCombatAction_GenericStrikeResponseKnockdownRecoverBase	1	1	engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h	00866d80
 T3	emit ?Clone@CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@UBEPAVCCrea	CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath	1	1	engine/CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath.h	007f06d0
-T3	emit ?FinishAction@CCombatAction_KickThingOnGround@@UAEXXZ	CCombatAction_KickThingOnGround	1	1	engine/CCombatAction_KickThingOnGround.h	0087ebd0
 T3	emit ?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBa	CCombatAction_StrikeResponseJackOfBladesIntoRush	1	1	engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h	008c3c10
 T3	emit ?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@EBEPAVCCreatureActionBase@@X	CCombatAction_StrikeResponseMazeDoForcePush	1	1		006f8390
 T3	emit ?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ	CCombatAction_StrikeResponseScorpionKing	1	1	engine/CCombatAction_StrikeResponseScorpionKing.h	006f8500
@@ -7323,7 +7314,6 @@ T3	emit ?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z	CContainerReward
 T3	emit ?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z	CContainerRewardHeroDef	1	1	engine/CContainerRewardHeroDef.h	004e8987
 T3	emit ??_GCContainmentVolume@@UAEPAXI@Z	CContainmentVolume	1	1	engine/CContainmentVolume.h	00a758e0
 T3	emit ??_ECContextSensitiveItemDef@@UAEPAXI@Z	CContextSensitiveItemDef	1	1	engine/CContextSensitiveItemDef.h	0044f98d
-T3	emit ?Transfer@CFireheartMinigameDef@@UAEXAAVCPersistContext@@@Z	CContextSensitiveItemDef	1	1	engine/CContextSensitiveItemDef.h	004df6f4
 T3	emit ?GetSizeofClass@CControlsDef@@UAEKXZ	CControlsDef	1	1		00430470
 T3	emit ??_GCControlsDef@@UAEPAXI@Z	CControlsDef	1	1		00430480
 T3	emit ??_GCCoopSpiritDef@@UAEPAXI@Z	CCoopSpiritDef	1	1		0044f947
@@ -7434,7 +7424,6 @@ T3	emit ?ReadNullTerminatedWString@CDataInputStream@@UAE?AVCWideString@@XZ	CData
 T3	emit ?GetPosition@CDataInputStream@@UBEKXZ	CDataInputStream_Methods	1	1		00405fa0
 T3	emit ?ReadCompressed@CDataInputStream@@UAEXPAXJ@Z	CDataInputStream_Methods	1	1		00995fb0
 T3	RTTI names ??_ECDataInputStream@@UAEPAXI@Z	CDataStream	1	1	engine/CDataStream.h	00996ed0
-T3	emit ?Copy@CDecapitationDef@@UAEXPBVCDefClassBase@@@Z	CDecapitationDef	1	1	engine/CDecapitationDef.h	004e1225
 T3	emit ??_GCDefClassBase@@UAEPAXI@Z	CDefClassBase	1	1	engine/CDefClassBase.h	0042dab0
 T3	emit ??_ECDefPointeeBase@@UAEPAXI@Z	CDefPointeeBase	1	1	engine/CDefPointeeBase.h	0042d9a0
 T3	emit ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	CDiskFileWin32	1	1	engine/CDiskFileWin32.h	00401690
@@ -7514,16 +7503,13 @@ T3	emit ??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z	CEnginePrimitiveMan
 T3	emit ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrim	CEnginePrimitiveManagerAnimatedMeshesBase	1	1	engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	00bd27f0
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@UAEPAVCEngineInternalPrim	CEnginePrimitiveManagerDecal	1	1		00bba440
 T3	emit ?RenderSubPrimitive@CEnginePrimitiveManagerDecal@@UAEXAAVCEngineSubPrimitiveBase	CEnginePrimitiveManagerDecal	1	1		00bbbb00
-T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerFlareSprites@@UAEPAVCEngineInter	CEnginePrimitiveManagerFlareSprites	1	1	engine/CEnginePrimitiveManagerFlareSprites.h	00bcdf50
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerLines@@UAEPAVCEngineInternalPrim	CEnginePrimitiveManagerLines	1	1		00bc7e50
 T3	emit ??_ECEnginePrimitiveManagerMeshBase@@UAEPAXI@Z	CEnginePrimitiveManagerMeshBase	1	1	engine/CEnginePrimitiveManagerMeshBase.h	00beda90
-T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleGroup@@UAEPAVCEngineInte	CEnginePrimitiveManagerParticleGroup	1	1	engine/CEnginePrimitiveManagerParticleGroup.h	00bbceb0
 T3	emit ??_GCEnginePrimitiveManagerParticleGroup@@UAEPAXI@Z	CEnginePrimitiveManagerParticleGroup	1	1	engine/CEnginePrimitiveManagerParticleGroup.h	00bbd660
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleMeshGroup@@UAEPAVCEngine	CEnginePrimitiveManagerParticleMeshGroup_Methods	1	1		00bc3410
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerParticleSpriteTrailGroup@@UAEPAV	CEnginePrimitiveManagerParticleSpriteTrailGroup_Methods	1	1		00bbea70
 T3	emit ?GetSupportedTypes@CEnginePrimitiveManagerRepeatedStaticMeshes@@UBEXAAVCEnginePr	CEnginePrimitiveManagerRepeatedStaticMeshes	1	1	engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h	00b9bfa0
 T3	emit ?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVC	CEnginePrimitiveManagerRepeatedZSprites	1	1	engine/CEnginePrimitiveManagerRepeatedZSprites.h	00babf70
-T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerSprites@@UAEPAVCEngineInternalPr	CEnginePrimitiveManagerSprites	1	1	engine/CEnginePrimitiveManagerSprites.h	00bacf90
 T3	emit ?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@UBEXAAVCEnginePrimit	CEnginePrimitiveManagerStaticMeshesBase	1	1	engine/CEnginePrimitiveManagerStaticMeshesBase.h	00ba6ef0
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerText@@UAEPAVCEngineInternalPrimi	CEnginePrimitiveManagerText	1	1	engine/CEnginePrimitiveManagerText.h	00bc68b0
 T3	emit ?RenderSubPrimitive@CEnginePrimitiveManagerWeaponTrails@@UAEXAAVCEngineSubPrimit	CEnginePrimitiveManagerWeaponTrails	1	1		00bcd490

@@ -1,0 +1,4 @@
+004e1225 CDecapitationDef::Copy RELOCATION_MATCH
+OK   00431f10 +a     split_fixable    ??4CDefClassBase@@QAEAAV0@ABV0@@Z   [landed: ??4CRecordHead@@QAEAAV0@ABV0@@Z,?Copy@BaseDef@@QAEXPBVCDefClassBase@@@Z,?CopyBase@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z]
+OK   004e1225 self   agree_pdb        ?Copy@CDecapitationDef@@UAEXPBVCDefClassBase@@@Z
+NAME_GATE PASS

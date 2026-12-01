@@ -1,0 +1,5 @@
+address	change	symbol	target
+00abcf40	gained	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa8830
+00abcf40	lost	?ReadFromFile@CChunkedFileSuperChunk@@QAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa8830
+0087ebd0	gained	?FinishAction@CCombatActionBase@@MAEXXZ	00859a20
+0087ebd0	lost	?FinishAction@CCombatActionBase@@QAEXXZ	00859a20

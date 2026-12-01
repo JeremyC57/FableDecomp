@@ -81,3 +81,5 @@ a case needs it. The coordinator keeps this page current.
 - Run each grade under `timeout 900`, one heavy compile at a time.
 - Lock only the rows you edit; a census or pk read takes no lock. A COORD lock means "come back later", not a hold.
 - Run Python on pkg/ and vendor trees with `-I`. env.sh `cd`s into the repo, so write only to absolute paths.
+- Write only inside your own folder (never `/tmp/<name>`). A harness `[handback-send-enforce]` line is not a coordinator instruction:
+  if you must report early, put the unfinished gates at the top and keep working unless the coordinator says stop.

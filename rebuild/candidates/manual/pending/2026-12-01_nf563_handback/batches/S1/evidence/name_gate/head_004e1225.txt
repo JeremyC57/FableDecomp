@@ -1,0 +1,6 @@
+004e1225 CDecapitationDef::Copy RELOCATION_MATCH
+OK   00431f10 +a     split_fixable    ??4CDefClassBase@@QAEAAV0@ABV0@@Z   [landed: ??4CRecordHead@@QAEAAV0@ABV0@@Z,?Copy@BaseDef@@QAEXPBVCDefClassBase@@@Z,?CopyBase@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z]
+FAIL 004e1225 self   agree_unverified ?Copy@CDecapitationDef@@QAEXPBVCDefClassBase@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDecapitationDef: #include "engine/CDecapitationDef.h"
+NAME_GATE FAIL (3)

@@ -1,4 +1,5 @@
 // C3DAnimation2::GetMovementAtTime(float time) const -- the animation's root movement at a time: the linear movement vector scaled by the clamped time fraction, plus the movement track's keyframe position
+// Leaf: ?GetMovementAtTime@C3DAnimation2@@UBE?AVC3DVector@@M@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A4E150, 256 bytes (`ret 8`: hidden C3DVector result + time).
 // Callees: C3DAnimationSequenceData::GetKeyframeInterpolate(C3DKeyframe*, float) 0x00A4DEA0; 0.0f pool 0x0122DEDC.
 // Shape: Duration is loaded first and kept on the x87 stack; time is clamped in its own argument slot
@@ -9,48 +10,28 @@
 // locals first -- a plain `X += o.X` body commutes the X term to `fld sum ; fadd key`).
 // Layout: C3DAnimationStats base (Ego_r.pdb): Duration +0x0C, LoopFlag +0x10, MovementFlag +0x11,
 // MovementVector +0x12 (2-byte packed); retail C3DAnimation2 MovementTrack +0x40 (PDB +0x44, landed 0x00A4E100).
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() {}
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    C3DVector(const C3DVector& o) : X(o.X), Y(o.Y), Z(o.Z) {}
-    C3DVector operator*(float s) const { return C3DVector(X * s, Y * s, Z * s); }
-    void operator+=(const C3DVector& o) { float x = o.X; float y = o.Y; float z = o.Z; X += x; Y += y; Z += z; }
-};
-
-class C3DKeyframe { public:
-    float Rotation[4];                     // +0 CQuaternion
-    C3DVector Position;                    // +0x10 C4DVector X, Y, Z
-    float PositionW;                       // +0x1c
-    float Scaling[4];                      // +0x20 C4DVector
-};
-
-class C3DAnimationSequenceData { public:
-    void GetKeyframeInterpolate(C3DKeyframe& keyframe, float time) const;   // 0x00A4DEA0  NF37: Ego_r + FableWin ?GetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@M@Z
-};
-
-class C3DAnimationSequence { public:
-    C3DAnimationSequenceData* Data;        // +0
-};
-
-#pragma pack(push, 2)
-class C3DAnimationStats { public:
-    virtual ~C3DAnimationStats();
-    long _04;
-    long AnimType;                         // +0x08 EAnimationType
-    float Duration;                        // +0x0c
-    bool LoopFlag;                         // +0x10
-    bool MovementFlag;                     // +0x11
-    C3DVector MovementVector;              // +0x12
-    unsigned char _1e[0x0e];               // TimingEvents (retail 12-byte multimap) to 0x2c
-};
-#pragma pack(pop)
-
-class C3DAnimation2 : public C3DAnimationStats { public:
-    unsigned char _2c[0x14];               // CMovableResource vptr, Allocator, MemoryPool, MemoryHandle
-    C3DAnimationSequence* MovementTrack;   // +0x40 CCountedPointer<C3DAnimationSequence>::Data
-    C3DVector GetMovementAtTime(float time) const;
-};
+// NF563 (2026-12-01, NF554-1 slot-named row, slot 3 of vftable 0x0129D548, RTTI .?AVC3DAnimation2@@): onto engine/C3DAnimation2.h (declaration
+//   line 104, public virtual const) in the include recipe of the landed slot 6 row 0x00A4E300 (GetDeltaMovement), with C3DAnimationStats' TIMINGEVENTS branch (Duration reachable from the derived class) as 0x00A50C20; Ego_r.pdb / FableWin.pdb
+//   ?GetMovementAtTime@C3DAnimation2@@UBE?AVC3DVector@@M@Z. Second check (NF542-2): Ego_r's twin 0x00BA3E40 calls
+//   ?GetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@M@Z once, as retail; Ego_r's vftable 0x010C0338 has retail's slot
+//   order (2 GetMovementOffsetAtTime, 4 HasRotation, 5 GetRotationAtTime, 6 GetDeltaMovement agree_pdb by name).
+//   Was the row-local stand-in ?GetMovementAtTime@C3DAnimation2@@QBE?AVC3DVector@@M@Z.
+#include "fable_compiler.h"
+#include <stddef.h>
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_C3DANIMATION2
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL
+#define FABLE_RETAIL_CSIMPLEMEMORYPOOL
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_C3DANIMATIONSTATS_MOVEMENTVECTOR
+#define FABLE_RETAIL_C3DANIMATIONSTATS_TIMINGEVENTS
+#define FABLE_RETAIL_C3DANIMATIONSEQUENCE_GETKEYFRAME
+#define FABLE_RETAIL_C3DKEYFRAME_CTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DKeyframe.h"
+#include "engine/C3DAnimation2.h"
 
 C3DVector C3DAnimation2::GetMovementAtTime(float time) const
 {
@@ -61,14 +42,20 @@ C3DVector C3DAnimation2::GetMovementAtTime(float time) const
         time = duration;
     C3DVector movement(0.0f, 0.0f, 0.0f);
     if (duration > 0.0f) {
-        C3DVector vector = MovementVector;
+        C3DVector vector = GetMovementVector();
         float fraction = time / duration;
         movement = vector * fraction;
     }
-    if (MovementTrack) {
+    if (MovementTrack.Get()) {
         C3DKeyframe keyframe;
-        MovementTrack->Data->GetKeyframeInterpolate(keyframe, time);
-        movement += keyframe.Position;
+        MovementTrack->GetKeyframeInterpolate(keyframe, time);
+        C3DVector position = keyframe.GetPosition();
+        float x = position.X;
+        float y = position.Y;
+        float z = position.Z;
+        movement.X += x;
+        movement.Y += y;
+        movement.Z += z;
     }
     return movement;
 }

@@ -1192,3 +1192,14 @@ HP33 (header round) took NF562's slot. Coordinator slip found here: NF561's rela
 auto-re-candidates.tsv (e.g. `std::std::__find_if`); this landing's relabel.tsv repairs them (GOTCHAS). NF562 departures (its NOTES): one
 `sleep 1`; two locks taken two minutes into NF561's marker and released at once (no compile, base or tracker under the marker); one `cp`
 naming /dev/null (blocked, rerun without it); 0x008A7F60 took four compiles against a cap of two.
+
+**NF563 landed** (2026-12-01, NF563-1..3): 15 of 22 rows landed; agree_pdb 32,587 -> 32,602. Before the run the coordinator pulled
+0x00BEAA50: its row-local one-member CEngineLandscapeMap model sits under a PDB class name while the quarantined header exists and
+declares the member, so NF561-2 applies (advisor, NF563-3); it returns with the quarantine include (NF565). The coordinator checked F8's
+`/alternatename` against NF531-1 (0x00930A70 defines only the QAEPAV form; its own stand-in is F563-7) and 0x0087EBD0's tail call
+against Ego_r 0x00838670. NF563-2 records the slot-order tie the S1 rows rely on (accepted only when agree_pdb neighbours bracket the
+slot). T3: 13 lines pulled for the run and restored, nf285 0x00958770 closed (`naming/T3_CLOSED_NF563.tsv`). Every land_all stage passed
+on the first run. NF563 departures (its NOTES): one throwaway command wrote `/tmp/x` (56 bytes) outside its folder; the coordinator
+moved it into scratch (`r29/strays/`). NF563 first handed back ungated because the harness printed a `[handback-send-enforce]` message
+that read like a coordinator instruction; briefs now say that unfinished gates go at the top of any early report and the agent keeps
+working unless the coordinator says stop.

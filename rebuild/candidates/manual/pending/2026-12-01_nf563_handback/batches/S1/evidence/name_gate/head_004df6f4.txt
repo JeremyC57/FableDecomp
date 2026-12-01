@@ -1,0 +1,8 @@
+004df6f4 CFireheartMinigameDef::Transfer RELOCATION_MATCH
+DEBT 00431020 +25    agree_unverified ??$Transfer@K@CPersistContext@@QAEXAAK@Z
+DEBT 00431143 +1a    agree_unverified ??$Transfer@VCCharString@@@CPersistContext@@QAEXAAVCCharString@@@Z
+FAIL 004df6f4 self   agree_unverified ?Transfer@CContextSensitiveItemDef@@QAEXAAVCPersistContext@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CContextSensitiveItemDef: #include "engine/CContextSensitiveItemDef.h"
+FAIL LOCAL_CLASS Field: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

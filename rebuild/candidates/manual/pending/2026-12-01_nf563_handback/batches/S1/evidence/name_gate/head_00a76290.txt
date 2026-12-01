@@ -1,0 +1,4 @@
+00a76290 CNavBlockedQuadTreeNode::GetMemoryUsage MATCH
+FAIL 00a76290 self   agree_unverified ?M@C00a76290@@QAEHHHHH@Z
+FAIL LOCAL_CLASS C00a76290: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

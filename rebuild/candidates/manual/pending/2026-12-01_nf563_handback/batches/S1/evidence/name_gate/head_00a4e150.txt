@@ -1,0 +1,10 @@
+00a4e150 C3DAnimation2::GetMovementAtTime RELOCATION_MATCH
+OK   00a4dea0 +ba    agree_pdb        ?GetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@M@Z
+FAIL 00a4e150 self   agree_unverified ?GetMovementAtTime@C3DAnimation2@@QBE?AVC3DVector@@M@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DKeyframe: #include "engine/C3DKeyframe.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationSequenceData: #include "engine/C3DAnimationSequenceData.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationSequence: #include "engine/C3DAnimationSequence.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimationStats: #include "engine/C3DAnimationStats.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DAnimation2: #include "engine/C3DAnimation2.h"
+NAME_GATE FAIL (7)

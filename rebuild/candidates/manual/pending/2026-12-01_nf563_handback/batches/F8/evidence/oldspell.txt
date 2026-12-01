@@ -1,0 +1,10 @@
+# Old-spelling census, F8 (R522-6 / R522-8): the 3 TABLE_CHANGES deletes, the non-template FindMostRecentDeed call spelling (F561-8) and 0x00958CB0's old self.
+# Census: work/cen_all (31 HEAD objects at b235edf632 compiled from landed sources: every landed witness of 006610c7 00958cb0 00958e20 00930ee0 008fcf90 00958770 00958c00 and S1's targets; work/cenlist_all.txt), llvm-nm; FAILED.txt empty.
+?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCPlayerManager@@XZ | census: none | new objects: none
+?GetSomeoneElseGettingHelpMessage@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCMessageEvent@@J@Z | census: none | new objects: none
+?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ | census: none | new objects: none
+?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QAEPAVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z | census: none | new objects: none
+?IsRunnable@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ | census: none | new objects: none
+# Landed sources naming the stand-in class CAIStateGroupMinionReactToCrimeMethods: CAIStateGroupMinionReactToCrime_IsRunnable_00958cb0.cpp 
+# Census check (work/cen_lf, compiled at b235edf632): 00930a70 T ?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QAEPAVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z: the landed 0x00930A70 still DEFINES the old non-template spelling (its same-TU stand-in body). It is no table line (reloc_bindings: 0), so nothing is deleted or rewitnessed; after F8 no other object calls it. FOLLOWUPS F563-7.
+# Landed sources spelling the non-template FindMostRecentDeed(filter) call (non-template declaration of FindMostRecentDeed with a COpinionDeedFilter_IsCrimeToRunAndFindAGuard parameter): CAIStateGroupMinionReactToCriminal_IsValid_00930ee0.cpp CAIStateGroupMinionReactToPlayerInteraction_IsRunnable_00930a70.cpp CAIStateGroupMinionReactToCrime_IsStillValid_00958e20.cpp CAIStateGroupMinionReactToCrime_IsRunnable_00958cb0.cpp 

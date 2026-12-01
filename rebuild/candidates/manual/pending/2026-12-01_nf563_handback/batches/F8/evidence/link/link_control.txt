@@ -1,0 +1,5 @@
+## set 0: 39 objects, duplicates 0 
+## set 1: 40 objects, duplicates 1 
+  DUP ?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ planted_copy.obj 00958cb0.obj;
+## added by set 1: 1
+  NEWDUP ?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ planted_copy.obj 00958cb0.obj;

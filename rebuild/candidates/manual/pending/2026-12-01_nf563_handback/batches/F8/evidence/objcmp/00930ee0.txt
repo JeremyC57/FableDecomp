@@ -1,0 +1,4 @@
+graded True ?IsValid@CAIStateGroup_MinionReactToCriminal@@ABE_NXZ
+leaf_raw_equal True leaf_masked_equal True 297 297
+UND ??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z - new
+UND ?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QAEPAVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z head -

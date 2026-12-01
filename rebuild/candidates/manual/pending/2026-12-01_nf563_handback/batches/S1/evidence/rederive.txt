@@ -1,0 +1,17 @@
+00a0d400 pairs 0
+006b7320 pairs 0
+00a76290 pairs 0
+00beaa50 pairs 0
+006cb5f0 pairs 0
+004e1225 pairs 1
+004df6f4 pairs 2
+00bcdf50 REPRODUCES ??_7CEngineInternalPrimitiveFlareSprite@@6B@ 012a6ba4
+00bcdf50 pairs 3
+00bacf90 REPRODUCES ??_7CEngineInternalPrimitiveSprite@@6B@ 012a5444
+00bacf90 pairs 3
+00bbceb0 REPRODUCES ??_7CEngineInternalPrimitiveParticleGroup@@6B@ 012a59d4
+00bbceb0 pairs 4
+00a4e150 pairs 1
+00abcf40 pairs 3
+0087ebd0 REPRODUCES ?RemoveThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z 00770f20
+0087ebd0 pairs 4

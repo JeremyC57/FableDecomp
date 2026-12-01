@@ -1,0 +1,8 @@
+00abcf40 C3DMeshFilePrimitiveChunk::ReadFromFile RELOCATION_MATCH
+FAIL 004428f0 +10b   split_unknown    ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z   [landed: ?Resize@CRetailVector_long@@QAEXKABJ@Z]
+OK   00993ca0 +66    agree_pdb        ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z
+OK   00aa8830 +130   split_fixable    ?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z   [landed: ?ReadFromFile@C3DMeshFileChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z,?ReadFromFile@CChunkedFileSuperChunk@@QAEXAAVCDataInputStream@@KAAVCChunkedF]
+OK   00abcf40 self   agree_pdb        ?ReadFromFile@C3DMeshFilePrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+FAIL LOCAL_CLASS CInputStreamVirtuals: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInputStreamAccess: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

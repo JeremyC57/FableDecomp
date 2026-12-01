@@ -236,3 +236,8 @@ bin: 20 slot pairs	NF560 F560-12	missing / self slot pairs found by the E1 slot 
 0067cdb0 004720c3	NF562 held (RN562-8)	its one callee has no PDB name	NF564 unit: best-guess header spelling with a DESCRIPTIVE line (NF562-8)	NF562-8
 008a9020	NF562 held (F562-11)	the CArray<CDefIndex> form differs from retail (17 of 67 instructions)	NF564 pool (further forms)	R521-2
 bin: 5 rows	NF562 header_lane	0x007712F0 (F562-1), 0x009E4AD0 (F562-2), 0x009D5440 (F562-3), 0x00A5B260 (F562-4), 0x0096A7A0 (F562-5)	HEADER_QUEUE F562-1..5 (HP33)	-
+00979260 0097aae0 00979870 0097b660	NF563 held (RN563-1)	the ?A0x token follows the compile path; pk_all --leaf does not merge tokens (FINDINGS_LOG 2026-12-01 A)	port with the own-token std::sort spelling once the pk_all token-merge tools item lands (NF563-1, provisional)	NF563-1
+00babf70	NF563 held (F563-4)	two stand-in callee bindings with real names to move to (0x00BAC720 _M_insert_overflow, the GrowPrimitiveList callee)	NF565 unit with the callees' self respells	NF561-3
+00beaa50	NF563 pulled at landing (NF563-3)	row-local CEngineLandscapeMap model while the quarantined header declares the member	NF565 reissue with engine/_quarantine/CEngineLandscapeMap.h	NF561-2
+00401690	NF563 moved	plain self respell; R527-1 needs every CDiskFileWin32 slot target respelled in one run	NF564's CDiskFileWin32 unit	NF562-5
+bin: 2 rows	NF563 header_lane	0x00A00940 (F563-2), 0x00B481E0 (F563-3)	HP34 item 1	-

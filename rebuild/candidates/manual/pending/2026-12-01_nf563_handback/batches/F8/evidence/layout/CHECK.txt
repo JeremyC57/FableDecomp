@@ -1,0 +1,4 @@
+CHECK (by hand, NF563): the one CHECK line is 0x00958CB0 PBrain. HEAD reads the brain as `*(CAIBrain* const*)_pad_0x04` (the flat header
+view: clang dump work/laymove_F8/00958cb0_head.txt, CAIStateGroup_MinionReactToCrime base, `4 | unsigned char[4] _pad_0x04`), the new body
+reads CAIStateGroupBase::PBrain at +4 (00958cb0_new.txt). Same datum at the same offset: SAME_OFFSET. Every other pair reads SAME_OFFSET.
+0x00958E20 / 0x00930EE0 keep their class models; only the row-local CTCCreatureOpinionOfHero (no member read) became the engine header.

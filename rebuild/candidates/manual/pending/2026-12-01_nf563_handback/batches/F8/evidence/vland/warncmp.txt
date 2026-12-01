@@ -1,0 +1,8 @@
+# strict
+00958cb0	FEWER	head 9	new 8	added []	removed_kinds ['SHARED_HEADER_AVAILABLE']
+00958e20	FEWER	head 8	new 7	added []	removed_kinds ['SHARED_HEADER_AVAILABLE']
+00930ee0	FEWER	head 9	new 8	added []	removed_kinds ['SHARED_HEADER_AVAILABLE']
+# non-strict
+00958cb0	FEWER	head 10	new 8	added []	removed_kinds ['RELOC_NAME', 'SHARED_HEADER_AVAILABLE']
+00958e20	FEWER	head 8	new 7	added []	removed_kinds ['SHARED_HEADER_AVAILABLE']
+00930ee0	FEWER	head 9	new 8	added []	removed_kinds ['SHARED_HEADER_AVAILABLE']

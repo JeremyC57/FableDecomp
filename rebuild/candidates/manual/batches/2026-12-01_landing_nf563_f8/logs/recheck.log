@@ -1,0 +1,32 @@
+addr       parity           behav  name
+00930ee0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00930ee0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00930ee0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00930ee0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00930ee0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00930ee0   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00930ee0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00930ee0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCriminal (engine/CAIStateGroup_MinionReactToCriminal.h)
+00930ee0   RELOCATION_MATCH PASS   IsValid
+00958cb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00958cb0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00958cb0   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+00958cb0   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+00958cb0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00958cb0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00958cb0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00958cb0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00958cb0   RELOCATION_MATCH PASS   IsRunnable
+00958e20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00958e20   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00958e20   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00958e20   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+00958e20   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00958e20   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00958e20   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCrime (engine/CAIStateGroup_MinionReactToCrime.h)
+00958e20   RELOCATION_MATCH PASS   IsStillValid
+
+WINS: 3
+  00930ee0 RELOCATION_MATCH CAIStateGroup_MinionReactToCriminal::?IsValid@CAIStateGroup_MinionReactToCriminal@@ABE_NXZ
+  00958cb0 RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ
+  00958e20 RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::?IsStillValid@CAIStateGroup_MinionReactToCrime@@UBE_NXZ

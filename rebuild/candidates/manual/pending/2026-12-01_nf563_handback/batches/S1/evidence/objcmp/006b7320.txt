@@ -1,0 +1,4 @@
+graded False ?M@C006b7320@@QAEMXZ -> ?PeekWindSpeed@CEnvironment@@UBEMXZ
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ?M@C006b7320@@QAEMXZ strong/code -> -
+DEF ?PeekWindSpeed@CEnvironment@@UBEMXZ - -> strong/code
