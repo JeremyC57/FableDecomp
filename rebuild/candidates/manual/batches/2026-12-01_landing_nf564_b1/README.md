@@ -19,3 +19,6 @@ The hand-back is in `pending/2026-12-01_nf564_handback/`. Rulings RN564-1..3 are
 0x00960760 (RN564-1): its nf88 helper left `?WorldOf@CTCBaseWorldAccess@?A0x...` defined in the object; F564-1 (HP34) goes first.
 Held at hand-back: the CDiskFileWin32 unit (F564-2 / F564-3; the three plain self respells are NF566's), 0x00934920 / 0x00935040
 (F564-7); header lane 0x00932990 / 0x00933250 (F564-4, HP34). See HOLDS.tsv.
+
+After the run the witness stage derived two self-equal leaf pairs (0x0067CDB0 -> 0x004720C3 TransferVector, 0x004720C3 -> 0x00472123
+GFSerialiseVectorBinaryIn); they were applied afterwards (DERIVED_LEAF_ADDS.tsv; tracker re-run: 0 moves).

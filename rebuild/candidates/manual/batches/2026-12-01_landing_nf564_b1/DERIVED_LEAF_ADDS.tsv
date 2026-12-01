@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	004720c3	0067cdb0	NF501 witness: leaf relocation of landed row 0067cdb0 (func, self; target split_unknown)
+add	??$GFSerialiseVectorBinaryIn@W4EOpinionAttitudeType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	00472123	004720c3	NF501 witness: leaf relocation of landed row 004720c3 (func, self; target agree_pdb)
