@@ -1,0 +1,5 @@
+0067cdb0 CBlurredAttitudesDef::Transfer RELOCATION_MATCH
+FAIL 004720c3 +9     split_unknown    ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z   [landed: ?Transfer@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z,?Xfer@Target@@QAEXPAX@Z]
+OK   0067cdb0 self   agree_pdb        ?Transfer@CBlurredAttitudesDef@@UAEXAAVCPersistContext@@@Z
+FAIL RELOC_NAME: ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z -> 004720c3 labelled 'CPersistContext::TransferBinary_004720c3'
+NAME_GATE FAIL (2)

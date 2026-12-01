@@ -1,0 +1,18 @@
+0048d400 CThingSearchTools::GetAllThings<CThing,std::vector<CThing*>,CThingFilter_HasTC> RELOCATION_MATCH
+FAIL 00436ac0 +7a    split_unknown    ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z   [landed: ??$_M_insert_overflow@UTag@NFoot008f7bd0@@@CThingVector@NFoot008f7bd0@@QAEXPAPAUCThing@1@ABQAU21@ABUTag@1@HH@Z,?InsertGrow@?$CRetailPtrVector@PAVCThing@@@@QAEXP]
+FAIL 0048d400 self   split_fixable    ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z   [landed: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vecto]
+FAIL 0049c770 +3     split_fixable    ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ   [landed: ?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ,?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ]
+OK   006a80a0 +48    agree_pdb        ??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z
+FAIL RELOC_NAME: ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ -> 0049c770 labelled 'CThingSearchTools::PeekClassList'
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_HasTC: #include "engine/CThingFilter_HasTC.h"
+FAIL LOCAL_CLASS __true_type: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _STLP_alloc_proxy: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Vector_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingSearchToolsMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (15)

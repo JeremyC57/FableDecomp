@@ -1,0 +1,3 @@
+u1l2 00960760 flags[] | Z:\home\user\FableDecomp\rebuild\include\engine\CTCHeroOpinionDeedLog.h(32) : error C2065: 'TCI_HERO_OPINION_DEED_LOG' : undeclared identifier | leafeq[-] | rcmp[-]
+u5p1 00934920 flags[] | Z:\home\user\FableDecomp\rebuild\include\engine\CGameDefinitionManager.h(115) : error C2118: negative subscript | leafeq[-] | rcmp[-]
+ALLDONE

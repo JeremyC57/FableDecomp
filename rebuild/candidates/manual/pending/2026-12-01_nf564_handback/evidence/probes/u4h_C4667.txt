@@ -1,0 +1,1 @@
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w22\agentNF564\drafts\00933250_h.cpp(12) : warning C4667: 'bool operator ==(const CBaseObject *,const CIntelligentPointer<T> &)' : no function template defined that matches forced instantiation

@@ -1,0 +1,13 @@
+u4o 00933250 flags[] |  | leafeq[graded @Is_94b330@8 -> ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z leaf_raw_equal True leaf_masked_equal True 21 21 ] | rcmp[insns new 10 retail 10 differ 0 first [] ]
+ALLDONE
+u5p8 00934920 flags[] |  | leafeq[graded ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ -> ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ leaf_raw_equal False leaf_masked_equal False 853 853 ] | rcmp[insns new 279 retail 279 differ 22 first ('mov edi, [0]', 'mov edi, [ADDR]') ]
+ALLDONE
+# Overlay probes on HEAD 0ad48190b1 (FABLE_HDR_OVERLAY for the probe compile only; overlays ov/f4, ov/f7; the tree is untouched).
+# u4o = drafts/00933250_o.cpp on ov/f4/engine/CIntelligentPointer.h with the F564-4 opt-in FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST:
+#   leaf raw-equal with HEAD's object, 21 = 21 bytes, rcmp v retail 0x00933250 10 = 10 instructions, 0 differ. F564-4 is proven.
+# u5p8 = drafts/00934920_p8.cpp (p7 with the comparator a temporary) on ov/f7/engine/CThingCompare_NearestGroupByMember.h (constructor
+#   under FABLE_RETAIL_NEARESTGROUPBYMEMBER_CTOR): 853 = 853 bytes, 279 = 279 instructions, and instruction-for-instruction the same as p7.
+#   v retail: 13 differ with displacements kept. Instructions 43 / 47 are the GetTC key slot ([esp+0xc] / [esp+0x10] v retail
+#   [esp+0x10] / [esp+0x14]). Instructions 154 / 174 are unrelocated string pushes (push 0 v push <addr>, an object artefact).
+#   Instructions 233..241 are one scheduling window: retail does `lea edx,[esp+N]` before the `push eax` of the
+#   FindMostRecentMessage<CFilter_Bind3<...>> call. The constructor alone does not close 0x00934920.

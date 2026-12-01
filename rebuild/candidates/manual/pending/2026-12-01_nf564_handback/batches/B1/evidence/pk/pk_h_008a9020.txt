@@ -1,0 +1,5 @@
+# leaf ?CreatureGeneratorSetFamily@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@ABVCCharString@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CDefIndex@@QAE@J@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0IndexVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1IndexVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     50 leaf=n reach=n ?GetGenerator@@YAPAVCTCCreatureGenerator@@PAUCThingNative@@@Z

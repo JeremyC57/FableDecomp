@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008a9020   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008a9020   WARN SHARED_HEADER_AVAILABLE CDefIndex (engine/CDefIndex.h)
+008a9020   RELOCATION_MATCH PASS   CreatureGeneratorSetFamily
+
+WINS: 1
+  008a9020 RELOCATION_MATCH CGameScriptInterface::CreatureGeneratorSetFamily

@@ -1,0 +1,10 @@
+00933250  push   esi
+00933251  mov    esi, ecx
+00933253  mov    ecx, edx
+00933255  call   0xa01b50
+0093325a  xor    ecx, ecx
+0093325c  cmp    esi, eax
+0093325e  sete   cl
+00933261  mov    al, cl
+00933263  pop    esi
+00933264  ret    

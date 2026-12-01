@@ -1,0 +1,9 @@
+## set 0: 74 objects, duplicates 2 
+  DUP ??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z 008ac700.obj 00894ec0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00606300.obj 0040f020.obj;
+## set 1: 75 objects, duplicates 3 
+  DUP ??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z 008ac700.obj 00894ec0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00606300.obj 0040f020.obj;
+  DUP ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ plant_00960760.obj 00960760.obj;
+## added by set 1: 1
+  NEWDUP ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ plant_00960760.obj 00960760.obj;

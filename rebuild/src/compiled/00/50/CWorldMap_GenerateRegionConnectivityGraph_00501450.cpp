@@ -9,6 +9,13 @@
 //   operators, CDiskFileWin32(const CWideString&,FileAccessType,unsigned long) 0x0099AD80 / Close 0x0099A920, CCharString::SaveToFile.
 // Shape: Codex body; the main player is a named `CPlayer& player` local (Codex's PDB locals list has none; without it phero and
 //   current_region swap spill slots, 8 lines); the non-const LowerBound is expanded inline (FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND).
+// NF564 (2026-12-01, F562-9 / NF562-6, one unit with 0x0048D400): the define set gains FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD,
+//   FABLE_RETAIL_CTHING_STATTYPEFLAGS and FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE (the landed 0x008E3BB0 / 0x008A7F60 set), so the two
+//   GetAllThings copies this TU emits (0x0048D400 CThingFilter_HasTC, 0x005198B0 CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>)
+//   and IsIncludedInThingScans (0x0048BC40) read equal to retail (pk_all --addrs; they were 126 v 140 / 27 v 36 bytes). It also takes
+//   FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29 (as 0x006FA4E0 / 0x009BD460), which makes CDiskFileWin32::GetPosition declaration-only: the
+//   header's inline { return Position; } copy differed from retail 0x0099ABD0 (SetFilePointer then the cached position). The leaf is
+//   unchanged (raw-equal to HEAD, 1334 bytes).
 #define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CWORLDMAP
@@ -22,6 +29,7 @@
 #define FABLE_RETAIL_CPLAYERMANAGER
 #define FABLE_RETAIL_CREGION
 #define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTHING
@@ -33,6 +41,9 @@
 #define FABLE_RETAIL_CTCPHYSICSBASE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_SET
 #define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE

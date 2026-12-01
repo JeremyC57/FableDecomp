@@ -1,0 +1,23 @@
+004720c3 GONE ?GFSerialiseVectorBinaryIn_CRGBColour_00472123@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z 00472123
+004720c3 GONE ?GFSerialiseVectorBinaryOut_float_004720f1@@YIXPAVCDataOutputStream@@PAUSValue@@@Z 004720f1
+004720c3 NEWPAIR ??$GFSerialiseVectorBinaryIn@W4EOpinionAttitudeType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z 00472123
+004720c3 NEWPAIR ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z 004720f1
+004720c3 pairs 3
+0067cdb0 GONE ?Xfer@Target@@QAEXPAX@Z 004720c3
+0067cdb0 NEWPAIR ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z 004720c3
+0067cdb0 pairs 1
+00501450 REPRODUCES ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z 005198b0
+00501450 REPRODUCES ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z 0048d400
+00501450 REPRODUCES ?GetNameOfRegionConnectingTo@CTCDRegionExit@@QBEABVCCharString@@XZ 007792d0
+00501450 REPRODUCES ?LoadRegion@CWorldMap@@QAEXJW4ELoadType@1@_N@Z 00500540
+00501450 pairs 31
+0048d400 GONE ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ 0049c770
+0048d400 REPRODUCES ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 00436ac0
+0048d400 pairs 3
+008a9020 GONE ??4IndexVector@@QAEAAU0@ABU0@@Z 004e24ba
+008a9020 GONE ?PushBack@IndexVector@@QAEXABVCDefIndex@@@Z 007ca160
+008a9020 pairs 5
+00960760 REPRODUCES ?InitiateDivorce@CTCWife@@QAEXXZ 006cef20
+00960760 GONE ?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z 006feae0
+00960760 GONE ?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z 006c5630
+00960760 pairs 12

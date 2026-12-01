@@ -1213,3 +1213,16 @@ token, which follows the compile path (the two grade dirs differ), sections equa
 sole-emitter condition) and RHP33-2 land (HEAD's unchanged row-local CThing view is debt, HP34 item 6). Every land_all stage passed on
 the first run. HP33 departures (its NOTES): one job started with a shell `&`; the R484-1 gate was missing from the brief tail and was
 run on resume (HP34's brief carries it).
+
+**NF564 landed** (2026-12-01, RN564-1..3): 5 of 16 rows landed; agree_pdb 32,611 -> 32,615. The advisor's checks decided both rulings.
+RN564-1: llvm-nm found the nf88 helper `?WorldOf@CTCBaseWorldAccess@?A0x...` defined in 0x00960760's new object, so the row was pulled
+(F564-1 to HP34). RN564-2: allowed as RHP25-2 extended to leaf-referenced copies, with four conditions that land_check's pk stage now
+checks itself (tested both ways on 0x00501450's objects): same NEQ leaf-referenced copy in HEAD's object, identical disassembly and
+relocations, NEQ set a subset of HEAD's, no self or table line for it. Before landing the coordinator graded 51 landed objects that
+could emit the GetAllThings instance: two do, both EQ at 0x0048D400. Coordinator slips: the PeekAllThings re-witness (witness outside
+the run) sat in TABLE_CHANGES, so the lander stopped before writing (moved to HAND); land_check's hand check then mis-read the
+same-symbol `replace` as unapplied (fixed to check the witness), and the tracker / pk / witness stages were replayed by hand; all
+passed. Tools this round: pk_all `--merge-anon` (land_check's default now: identical on 26 untokened objects; names the sort instance on
+0x00979870), the RN564-2 exemption, the hand-check fix, and precheck's relabel format check. NF564 departures (its NOTES): edits and
+gates before its lock (the marker blocked it); a `cp` naming /dev/null (refused); a `ps | grep` check; an unquoted heredoc (fixed before
+gates); EXPECT_link.txt restored from the session record after a cleanup. NF565 and NF566 (two naming agents) and HP34 run.

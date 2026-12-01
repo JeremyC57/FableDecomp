@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0048d400   RELOCATION_MATCH PASS   vector<CThing*>,CThingFilter_HasTC>
+
+WINS: 1
+  0048d400 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

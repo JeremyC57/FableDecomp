@@ -1,0 +1,8 @@
+graded False ?TransferBinary_004720c3@CPersistContext@@QAEXPAUSValue@@@Z -> ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 46 46
+DEF ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z - -> pickany/code
+DEF ?TransferBinary_004720c3@CPersistContext@@QAEXPAUSValue@@@Z strong/code -> -
+UND ??$GFSerialiseVectorBinaryIn@W4EOpinionAttitudeType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z - new
+UND ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z - new
+UND ?GFSerialiseVectorBinaryIn_CRGBColour_00472123@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z head -
+UND ?GFSerialiseVectorBinaryOut_float_004720f1@@YIXPAVCDataOutputStream@@PAUSValue@@@Z head -

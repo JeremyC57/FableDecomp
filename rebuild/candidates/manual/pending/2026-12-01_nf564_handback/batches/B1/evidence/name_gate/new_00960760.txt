@@ -1,0 +1,26 @@
+00960760 CAIStateGroup_DeedReactionRoot::OnReplace RELOCATION_MATCH
+FAIL 0040f020 +161   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004365b0 +11d   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   0049d870 +f4    agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   00686a70 +ef    agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+OK   006c5630 +cb    split_fixable    ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z   [landed: ?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z,?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffect]
+OK   006c9fa0 +17f   split_fixable    ?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z   [landed: ?GiveTutorialForCategory@CTCHero@@QAE_NJ_N@Z]
+OK   006cef20 +1f0   agree_pdb        ?InitiateDivorce@CTCWife@@QAEXXZ
+OK   006cfe80 +136   agree_pdb        ?IsAttractedToHero@CTCWife@@QBE_NXZ
+OK   006e2e60 +246   agree_pdb        ?StopCurrentSpeech@CTCTalk@@QAEXXZ
+OK   006feae0 +20c   split_fixable    ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z   [landed: ?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z]
+OK   008fcfc0 +1fe   agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+OK   00960760 self   agree_pdb        ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ
+OK   00a01b50 +142   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCWife: #include "engine/CTCWife.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHero: #include "engine/CTCHero.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTalk: #include "engine/CTCTalk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL LOCAL_CLASS CTCDeedReaction: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCTutorial: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWorldObject: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCBaseWorldAccess: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0067cdb0   WARN SHARED_HEADER_AVAILABLE CBlurredAttitudesDef (engine/CBlurredAttitudesDef.h)
+0067cdb0   WARN RELOC_NAME: ?Xfer@Target@@QAEXPAX@Z -> 004720c3 labelled 'CPersistContext::TransferBinary_004720c3'
+0067cdb0   RELOCATION_MATCH PASS   Transfer
+
+WINS: 1
+  0067cdb0 RELOCATION_MATCH CBlurredAttitudesDef::Transfer

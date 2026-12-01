@@ -1,0 +1,35 @@
+## GFSerialiseVectorBinaryIn_CRGBColour_00472123 : 2 source(s)
+src/compiled/00/47/CPersistContext_TransferBinary004720c3_004720c3.cpp
+candidates/manual/batches/2026-10-13_linux_i23/CPersistContext_TransferBinary004720c3_004720c3.cpp
+## GFSerialiseVectorBinaryOut_float_004720f1 : 2 source(s)
+src/compiled/00/47/CPersistContext_TransferBinary004720c3_004720c3.cpp
+candidates/manual/batches/2026-10-13_linux_i23/CPersistContext_TransferBinary004720c3_004720c3.cpp
+## TransferBinary_004720c3 : 2 source(s)
+src/compiled/00/47/CPersistContext_TransferBinary004720c3_004720c3.cpp
+candidates/manual/batches/2026-10-13_linux_i23/CPersistContext_TransferBinary004720c3_004720c3.cpp
+## Xfer@Target : 0 source(s)
+## IndexVector : 5 source(s)
+src/compiled/00/8a/CGameScriptInterface_CreatureGeneratorSetFamily_008a9020.cpp
+candidates/manual/pending/2026-10-22_linux_hand286/differ/00b63800.cpp
+candidates/manual/pending/2026-11-11_linux_handQ9/differ/009ae390.cpp
+candidates/manual/pending/2026-10-22_linux_hand285/differ/009ae390.cpp
+tests/00/8a/CGameScriptInterface_CreatureGeneratorSetFamily_008a9020_test.cpp
+## ReleaseDeedSpeech : 4 source(s)
+src/compiled/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760.cpp
+candidates/manual/batches/2026-10-22_linux_hand277/CAIStateGroupDeedReactionRoot_OnReplace_00960760_test.cpp
+candidates/manual/batches/2026-10-22_linux_hand277/CAIStateGroupDeedReactionRoot_OnReplace_00960760.cpp
+tests/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760_test.cpp
+## CTCDeedEffects : 4 source(s)
+src/compiled/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760.cpp
+candidates/manual/batches/2026-10-22_linux_hand277/CAIStateGroupDeedReactionRoot_OnReplace_00960760_test.cpp
+candidates/manual/batches/2026-10-22_linux_hand277/CAIStateGroupDeedReactionRoot_OnReplace_00960760.cpp
+tests/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760_test.cpp
+## CGameScriptInterfaceMethods::CreatureGeneratorSetFamily : 2 source(s)
+src/compiled/00/8a/CGameScriptInterface_CreatureGeneratorSetFamily_008a9020.cpp
+tests/00/8a/CGameScriptInterface_CreatureGeneratorSetFamily_008a9020_test.cpp
+## CreatureGeneratorSetFamily@CGameScriptInterfaceMethods : 0 source(s)
+# Reading (R522-6 / R522-8): every landed source (rebuild/src/compiled) that names a deleted stand-in spelling is a B1 row itself
+# (0x004720C3, 0x008A9020, 0x00960760); the other hits are unlanded candidates/manual files and the rows' standalone tests (tests/,
+# their own behavioural models, compiled apart from the row; unchanged). ?Xfer@Target@@ (0x004720C3's delete) is named by no source.
+# So the 7 deletes are deletes, not HAND rewitnesses. The PeekAllThings stand-in line (target 0x0049C770) lost its witness 0x0048D400
+# but landed 0x004ACF90 still emits it: replace with witness 0x004ACF90 (NF562's instruction), not delete.

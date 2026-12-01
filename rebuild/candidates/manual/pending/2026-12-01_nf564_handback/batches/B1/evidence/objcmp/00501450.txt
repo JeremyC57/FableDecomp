@@ -1,0 +1,10 @@
+graded True ?GenerateRegionConnectivityGraph@CWorldMap@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 1334 1334
+DEF ?GetPosition@CDiskFileWin32@@UBEJXZ pickany/code -> -
+DEF ?GetTypeFlags@CThing@@QBEKXZ - -> pickany/code
+DEF ?IsAlive@CThing@@QBE_NXZ - -> pickany/code
+DEF ?StatGetTypeFlags@CThing@@SIKXZ - -> pickany/code
+UND ?GetPosition@CDiskFileWin32@@UBEJXZ - new
+BODY_DIFF ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z 126 140
+BODY_DIFF ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z 126 140
+BODY_DIFF ?IsIncludedInThingScans@CThing@@QBE_NXZ 27 36

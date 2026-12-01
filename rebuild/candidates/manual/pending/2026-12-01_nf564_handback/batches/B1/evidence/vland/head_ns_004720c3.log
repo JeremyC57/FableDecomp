@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004720c3   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004720c3   WARN RELOC_NAME: ?GFSerialiseVectorBinaryIn_CRGBColour_00472123@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z -> 00472123 labelled 'GFSerialiseVectorBinaryIn<EOpinionAttitudeType>'
+004720c3   RELOCATION_MATCH PASS   TransferBinary_004720c3
+
+WINS: 1
+  004720c3 RELOCATION_MATCH CPersistContext::TransferBinary_004720c3

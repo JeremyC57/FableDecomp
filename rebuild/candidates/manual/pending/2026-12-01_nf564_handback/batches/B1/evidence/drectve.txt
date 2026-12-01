@@ -1,0 +1,6 @@
+004720c3 drectve DIFF
+0067cdb0 drectve DIFF
+00501450 drectve EQUAL
+0048d400 drectve EQUAL
+008a9020 drectve EQUAL
+00960760 drectve EQUAL

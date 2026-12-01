@@ -3515,7 +3515,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00472046	Copy	COpinionDeedReactionDef	__thiscall	COpinionDeedReactionDef *	2	COpinionDeedReactionDef *,COpinionDeedReactionDef *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\COpinionDeedReactionDef_CopyCOpinionDeedReactionDefUAEXPBVCDefClassBaseZ_00472046.cpp
 0047204b	_M_allocate_and_copy<COpinionDeedReactionDef const *>	std::vector<COpinionDeedReactionDef, std::allocator<COpinionDeedReactionDef>>	unknown	undefined	0		0	yes	accepted									
 00472095	Transfer	COpinionDeedReactionDef	__thiscall	bool	2	CEngine *,C3DBoundingBox *	1	yes	accepted									
-004720c3	TransferBinary_004720c3	CPersistContext	__thiscall	void	1	CCreatureAction_FireMissileWeapon *	1	yes	accepted									
+004720c3	TransferVector<EOpinionAttitudeType>	CPersistContext	__thiscall	void	1	CCreatureAction_FireMissileWeapon *	1	yes	accepted									
 004720f1	GFSerialiseVectorBinaryOut<float>	_global	__fastcall	void	2	CDataOutputStream *,vector<float,std::allocator<float>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\global_GFSerialiseVectorBinaryOutfloat_004720f1.cpp
 00472123	GFSerialiseVectorBinaryIn<EOpinionAttitudeType>	_global	__fastcall	void	2	CMemoryDataInputStream *,vector<CRGBColour,std::allocator<CRGBColour>_> *	1	yes	accepted									
 004721b3	resize	std::vector<EOpinionAttitudeType, std::allocator<EOpinionAttitudeType>>	__thiscall	void	2	CArray<std::pair<long,long>_> *,pair<long,long> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\47\CArraystdpairlong_pushback_004721b3.cpp

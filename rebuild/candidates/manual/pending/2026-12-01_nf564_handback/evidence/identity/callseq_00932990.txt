@@ -1,0 +1,83 @@
+#### retail 00932990 (435 bytes) label CAIStateGroup_MinionGuardReactToCriminal::?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@UAE_NXZ
+  ret ['0', '0', '0']
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 007ee540 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ [agree_pdb]
+    call 0065bfce ?IsHeroCriminal@CTCVillage@@QAE_NXZ [agree_pdb]
+    call 004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 008fcf90 ?M@C008fcf90@@QAEKXZ [split_fixable]
+    call 00449970 ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ [agree_pdb]
+    call 00487dc0 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ [agree_pdb]
+    call 00a01b10 ??0CBaseIntelligentPointer@@QAE@XZ [split_fixable]
+    call 00a01b90 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b90 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z [split_fixable]
+    call 00a01c10 ??1CBaseIntelligentPointer@@UAE@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 007446a0 ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ [agree_pdb]
+    call 007446a0 ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ [agree_pdb]
+    call 00933250 @Is_94b330@8 [split_unknown]
+    call 00661600 ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ [split_fixable]
+    call 0065a075 ?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z [agree_pdb]
+    call 004115a0 ??8?$CBasicString@D@@QBE_NPBD@Z [split_fixable]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004a88f0 ?IS_THING_ALIVE@@YI_NPBUCThingHolder@@@Z [split_fixable]
+  egor 00956010 (506 bytes)
+    ret ['0', '0', '0']
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 007e8250 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+      call 0069de0b ?IsHeroCriminal@CTCVillage@@QAE_NXZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00847de0 ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ
+      call 004450f0 ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+      call 00493650 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+      call 00b4c7a0 ??0CBaseIntelligentPointer@@QAE@XZ
+      call 00b4c820 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c820 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+      call 00b4c8a0 ??1CBaseIntelligentPointer@@UAE@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00757140 ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+      call 00757140 ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0053c6b0 ?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ
+      call 0069ba7e ?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z
+      call 0040c910 ??8?$CBasicString@D@@QBE_NPBD@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00428f60 ??$IS_THING_ALIVE@PAVCThingCreatureBase@@@@YI_NABQAVCThingCreatureBase@@@Z
+  fw 017c24ff 5 bytes (thunk)
+  fw 02b5da30 (765 bytes)
+    ret ['0']
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 0182238c ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01859ce2 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+      call 017c7162 ?IsHeroCriminal@CTCVillage@@QAE_NXZ
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 01852b90 ??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z
+      call 017a3235 ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ
+      call 017ae0e5 ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+      call 017c1717 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+      call 0183bf8a ??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@PAVCThingPlayerCreature@@@Z
+      call 01829c27 std::_DebugHeapString::_DebugHeapString
+      call 0180c5e1 ??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ
+      call 0183e7f8 ??$?9VCThingPlayerCreature@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@H@Z
+      call 017a2574 what
+      call 017a2574 what
+      call 017c4223 ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+      call 01843d52 Concurrency::details::SchedulerBase::HasWorkPending
+      call 0180e931 ?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z
+      call 017c5c09 ??8CCharString@@QBE_NPBD@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017d5c7b ?GetGuardWarningHero@CTCVillage@@QAEPAVCThingAICreature@@XZ
+      call 017ea7ac ??$IS_THING_ALIVE@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z

@@ -1,0 +1,6 @@
+004720c3 CPersistContext::TransferBinary_004720c3 RELOCATION_MATCH
+OK   00404500 +9     split_fixable    ?CheckCRC@CPersistContext@@IAEXPBD@Z   [landed: ?Marker@@YGXPBD@Z,?PrepShadow@@YGXH@Z,?Prof_Enter@@YGXPBD@Z,?ProfileEnter@@YGXH@Z,?SomeGlobalFunc@@YGXPBX@Z,_EnterShadowScope@4]
+FAIL 004720c3 self   split_unknown    ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z   [landed: ?Transfer@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z,?Xfer@Target@@QAEXPAX@Z]
+OK   004720f1 +1c    split_fixable    ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z   [landed: ?GFSerialiseVectorBinaryOut_float_004720f1@@YIXPAVCDataOutputStream@@PAUSValue@@@Z]
+OK   00472123 +26    split_fixable    ??$GFSerialiseVectorBinaryIn@W4EOpinionAttitudeType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z   [landed: ?GFSerialiseVectorBinaryIn_CRGBColour_00472123@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z]
+NAME_GATE FAIL (1)

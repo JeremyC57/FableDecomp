@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0067cdb0   WARN SHARED_HEADER_AVAILABLE CBlurredAttitudesDef (engine/CBlurredAttitudesDef.h)
+0067cdb0   HEADER_POLICY    -      Transfer
+
+WINS: 0

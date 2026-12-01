@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0048d400   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0048d400   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+0048d400   HEADER_POLICY    -      vector<CThing*>,CThingFilter_HasTC>
+
+WINS: 0

@@ -1,0 +1,13 @@
+address	from	to	note
+004720c3	split_unknown	split_unknown	narrowing 3 -> 2 spellings (R513-2 / NF560-2)
+004720f1	split_unknown	split_fixable	status move
+00472123	split_fixable	agree_pdb	status move
+0048d400	split_fixable	split_fixable	narrowing 3 -> 2 spellings (R513-2 / NF560-2)
+0049c770	split_fixable	split_fixable	witness change only, 3 spellings
+004e24ba	split_fixable	split_fixable	narrowing 3 -> 2 spellings (R513-2 / NF560-2)
+0067cdb0	rtti_identified	agree_pdb	status move
+006c5630	split_fixable	split_fixable	narrowing 3 -> 2 spellings (R513-2 / NF560-2)
+006feae0	split_fixable	split_fixable	narrowing 3 -> 2 spellings (R513-2 / NF560-2)
+007ca160	split_fixable	agree_pdb	status move
+008a9020	rtti_identified	agree_pdb	status move
+00960760	rtti_identified	agree_pdb	status move

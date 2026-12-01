@@ -1,0 +1,17 @@
+004720c3  push   esi	00466a47  push   esi
+004720c4  push   0x122d70e	00466a48  push   0x122d70e
+004720c9  mov    esi, ecx	00466a4d  mov    esi, ecx
+004720cb  call   0x404500	00466a4f  call   0x404500
+004720d0  mov    eax, dword ptr [esi + 0x18]	00466a54  mov    eax, dword ptr [esi + 0x18]
+004720d3  mov    edx, dword ptr [esp + 8]	00466a57  mov    edx, dword ptr [esp + 8]
+004720d7  dec    eax	00466a5b  dec    eax
+004720d8  dec    eax	00466a5c  dec    eax
+004720d9  je     0x4720e5	00466a5d  je     0x466a69
+004720db  mov    ecx, dword ptr [esi + 0x28]	00466a5f  mov    ecx, dword ptr [esi + 0x28]
+004720de  call   0x4720f1	00466a62  call   0x466a75
+004720e3  jmp    0x4720ed	00466a67  jmp    0x466a71
+004720e5  mov    ecx, dword ptr [esi + 0x24]	00466a69  mov    ecx, dword ptr [esi + 0x24]
+004720e8  call   0x472123	00466a6c  call   0x466aa7
+004720ed  pop    esi	00466a71  pop    esi
+004720ee  ret    4	00466a72  ret    4
+Both 46 bytes (0x004720C3 .. 0x004720EE / 0x00466A47 .. 0x00466A72): push "" (0x0122D70E), CheckCRC 0x00404500, Mode +0x18 dec/dec, writer (+0x28) / reader (+0x24) own-instance callees, ret 4. Same template TransferVector<T>(vector<T>&).

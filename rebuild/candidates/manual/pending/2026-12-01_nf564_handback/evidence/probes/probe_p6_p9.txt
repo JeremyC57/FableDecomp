@@ -1,0 +1,15 @@
+u5p4 00934920 flags[] |  | leafeq[graded ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ -> ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ leaf_raw_equal False leaf_masked_equal False 853 857 ] | rcmp[insns new 282 retail 282 differ 162 first ('sub esp, 68', 'sub esp, 48') ]
+ALLDONE
+u5p5 00934920 flags[] |  | leafeq[graded ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ -> ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ leaf_raw_equal False leaf_masked_equal False 853 853 ] | rcmp[insns new 279 retail 279 differ 62 first ('sub esp, 68', 'sub esp, 48') ]
+ALLDONE
+u5p6 00934920 flags[] |  | leafeq[graded ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ -> ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ leaf_raw_equal False leaf_masked_equal False 853 853 ] | rcmp[insns new 279 retail 279 differ 28 first ('mov edi, [0]', 'mov edi, [ADDR]') ]
+ALLDONE
+u5p7 00934920 flags[] |  | leafeq[graded ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ -> ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ leaf_raw_equal False leaf_masked_equal False 853 853 ] | rcmp[insns new 279 retail 279 differ 22 first ('mov edi, [0]', 'mov edi, [ADDR]') ]
+ALLDONE
+# u5p7 (drafts/00934920_p7.cpp) v retail 0x00934920, every immediate / displacement masked, formatting normalised:
+#   279 = 279 instructions, 9 positional differences, all in one window (instructions 233..241): retail schedules
+#   `lea edx,[esp+N]` before the `push eax` of the FindMostRecentMessage<CFilter_Bind3<...>> call, the port after the call.
+#   rcmp559 (relocations masked, displacements kept) reads 22: that window plus stack-slot offsets (the named comparator
+#   aggregate moves the GetTC key slot and the IsOriginatedByThing argument slot).
+# Superseded count: the 9 above masked every displacement and missed the GetTC key slot (43 / 47). See probe_overlay_f4_f7.txt for the
+# 13-difference breakdown (slot 43 / 47, artefacts 154 / 174, window 233..241).

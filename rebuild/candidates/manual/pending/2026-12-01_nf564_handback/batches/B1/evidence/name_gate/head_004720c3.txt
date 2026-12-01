@@ -1,0 +1,8 @@
+004720c3 CPersistContext::TransferBinary_004720c3 RELOCATION_MATCH
+OK   00404500 +9     split_fixable    ?CheckCRC@CPersistContext@@IAEXPBD@Z   [landed: ?Marker@@YGXPBD@Z,?PrepShadow@@YGXH@Z,?Prof_Enter@@YGXPBD@Z,?ProfileEnter@@YGXH@Z,?SomeGlobalFunc@@YGXPBX@Z,_EnterShadowScope@4]
+FAIL 004720c3 self   split_unknown    ?TransferBinary_004720c3@CPersistContext@@QAEXPAUSValue@@@Z   [landed: ?Transfer@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z,?Xfer@Target@@QAEXPAX@Z]
+FAIL 004720f1 +1c    standin          ?GFSerialiseVectorBinaryOut_float_004720f1@@YIXPAVCDataOutputStream@@PAUSValue@@@Z
+FAIL 00472123 +26    split_fixable    ?GFSerialiseVectorBinaryIn_CRGBColour_00472123@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z   [landed: ??$GFSerialiseVectorBinaryIn@W4EOpinionAttitudeType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@s]
+FAIL RELOC_NAME: ?GFSerialiseVectorBinaryIn_CRGBColour_00472123@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z -> 00472123 labelled 'GFSerialiseVectorBinaryIn<EOpinionAttitudeType>'
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+NAME_GATE FAIL (5)

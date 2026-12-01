@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008a9020   RELOCATION_MATCH PASS   CreatureGeneratorSetFamily
+
+WINS: 1
+  008a9020 RELOCATION_MATCH CGameScriptInterface::?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z

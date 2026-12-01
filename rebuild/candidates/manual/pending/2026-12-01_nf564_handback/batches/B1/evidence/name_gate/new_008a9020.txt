@@ -1,0 +1,8 @@
+008a9020 CGameScriptInterface::CreatureGeneratorSetFamily RELOCATION_MATCH
+FAIL 0040f020 +73    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004e24ba +bb    split_fixable    ??4?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEAAV01@ABV01@@Z   [landed: ??4IndexVector@@QAEAAU0@ABU0@@Z,?Copy@Member28@@QAEXABU1@@Z]
+OK   007ca160 +ae    split_fixable    ?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z   [landed: ?PushBack@IndexVector@@QAEXABVCDefIndex@@@Z]
+OK   008a9020 self   agree_pdb        ?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+OK   009ad410 +42    split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+OK   00bfea14 +c9    agree_std        _free
+NAME_GATE FAIL (1)

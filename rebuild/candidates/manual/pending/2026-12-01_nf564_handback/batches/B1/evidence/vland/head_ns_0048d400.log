@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0048d400   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0048d400   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+0048d400   WARN RELOC_NAME: ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ -> 0049c770 labelled 'CThingSearchTools::PeekClassList'
+0048d400   RELOCATION_MATCH PASS   vector<CThing*>,CThingFilter_HasTC>
+
+WINS: 1
+  0048d400 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PAVCThing@@

@@ -565,7 +565,7 @@ _FreeThing@4	00451b82	00453630
 ?IsBetweenQuestStartAndFinishScreens@CQuestManager@@QBE_NXZ	004af290	004a0850
 ?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	004a93c0
 ?FreeTree_CTreeOwner_004a9cb0@CTreeOwner_004a9cb0@@QAEXPAUSNode@@@Z	004a9cb0	004a9cb0
-?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ	0049c770	0048d400
+?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ	0049c770	004acf90
 ??_7CScriptThing@@6B@	01238c8c	004ab170
 ?Destroy_004a9b50@@YIXPAX@Z	004a9b50	004ab300
 ?Destroy_004a9b70@@YIXPAX@Z	004a9b70	004ab370
@@ -1921,7 +1921,6 @@ _RbIncrement	004292c0	0065ce56
 ??4CSubObject_00471e44@@QAEAAU0@ABU0@@Z	00471e44	0067c490
 ??0CAttitudeVector@@QAE@ABU0@@Z	00471f97	0067c6d0
 ??_7CBlurredAttitudesDef@@6B@	0125b8ac	0067c6d0
-?Xfer@Target@@QAEXPAX@Z	004720c3	0067cdb0
 ?Copy@CRetailTree_0067d0f0@@QAEPAUnode@1@PAU21@0@Z	0067d0f0	0067d030
 ?Erase@CRetailTree_0067d0f0@@QAEXPAUnode@1@@Z	0067a7c0	0067d030
 ?Copy@CRetailTree_0067d250@@QAEPAUnode@1@PAU21@0@Z	0067d250	0067d190
@@ -3178,7 +3177,6 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?IsTurncoated@CTCTurncoat_Retail@@QAE_NXZ	007c7890	008a19b0
 ??0CopyString@@QAE@ABVCCharString@@@Z	0099ec30	008a7e00
 ?GetAllWithScriptName@ThingSearchMethods@@QBEXABUHasScriptName@@AAUThingVector@@@Z	005ed860	008a7e00
-??4IndexVector@@QAEAAU0@ABU0@@Z	004e24ba	008a9020
 ??0BaseIntelligentPointer@@QAE@XZ	00a01b10	008a99f0
 ??1BaseIntelligentPointer@@UAE@XZ	00a01c10	008a99f0
 ??_7IntelligentPointer@@6B@	01238c6c	008a99f0
@@ -13293,8 +13291,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4CAnimationSet@@QAEAAV0@ABV0@@Z	00471832	004717c7
 ??4COpinionDeedEffectsDef@@QAEAAV0@ABV0@@Z	00471a77	00471a72
 ?_M_create_node@?$list@VCOpinionTransientOffset@@@std@@QAEPAU?$_List_node@VCOpinionTransientOffset@@@2@ABVCOpinionTransientOffset@@@Z	00471c79	00471c40
-?GFSerialiseVectorBinaryIn_CRGBColour_00472123@@YIXPAVCMemoryDataInputStream@@PAUSValue@@@Z	00472123	004720c3
-?GFSerialiseVectorBinaryOut_float_004720f1@@YIXPAVCDataOutputStream@@PAUSValue@@@Z	004720f1	004720c3
 ??$__destroy_aux@PAVCDialogueLayerDef@NSpeechGainManager@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z	00450a14	00472bdd
 ?clear@?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@@std@@QAEXXZ	00453630	00475aa6
 ?insert@?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABU?$pair@$$CBVCCharString@@W4EGameAction@@@2@@Z	004758e3	00475aa6
@@ -14580,7 +14576,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	005ed860	008a8570
 ??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasScriptName@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	008ad950	008a86c0
 ??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z	008ad710	008a86c0
-?PushBack@IndexVector@@QAEXABVCDefIndex@@@Z	007ca160	008a9020
 ?FindAllMessages@CMessageEventManager_Retail@@QAEXABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@AAUCMessageList@@@Z	006178f0	008a9ae0
 ?CGameScriptInterface_FindOrCreateRumourCategory@@YGXVCCharString@@@Z	008ae660	008a9db0
 ?CGameScriptInterface_AddGossipVillageEx@@YGXVCCharString@@0@Z	008ae810	008a9e30
@@ -40832,3 +40827,4 @@ __purecall	00bfea08	00418b7a
 ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z	00aa7690	00aa75c0
 ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z	00b90390	00bc6130
 ?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ	008350d0	0092d7c0
+??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	004720f1	004720c3

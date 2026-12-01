@@ -1,0 +1,22 @@
+# leaf ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__true_type@std@@QAE@XZ
+NEQ       NEQ                0048bc40 b,o      pickany     33 leaf=n reach=n ?IsIncludedInThingScans@CThing@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??Diterator@CThingList@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??Eiterator@CThingList@@QAEAAU01@XZ
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ??9iterator@CThingList@@QBE_NABU01@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?begin@CThingList@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@CThingList@@QAE?AUiterator@1@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ??$IsThingOfType@VCThing@@@@YA_NPBVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??$ThingCast@VCThing@@@@YAPAVCThing@@PAV0@@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany     23 leaf=n reach=n ?_M_set@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@00@Z
+NOADDR    NOADDR                    - -        pickany     28 leaf=n reach=n ?allocate@?$allocator@PAVCThing@@@std@@QAEPAPAVCThing@@I@Z
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ?deallocate@?$allocator@PAVCThing@@@std@@QAEXPAPAVCThing@@I@Z
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??$max@I@std@@YAABIABI0@Z
+NOADDR    NOADDR                    - -        pickany     29 leaf=n reach=n ??$fill_n@PAPAVCThing@@IPAV1@@std@@YAPAPAVCThing@@PAPAV1@IABQAV1@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ?_M_clear@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXXZ
+EQ        EQ                 00436ac0 a,a2,b,o pickany    216 leaf=y reach=y ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z
+EQ        EQ                 00436c80 b,o      pickany     50 leaf=n reach=n ?push_back@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z

@@ -1,0 +1,24 @@
+# census work/cen_dfw: 160 landed objects (every source defining FABLE_RETAIL_CDISKFILEWIN32 or modelling class CDiskFileWin32 with virtuals); pk_all --addrs with GetPosition->0099abd0 GetLength->00401670 IsOpen->00401680 GetPathname->00401690 ??_G/??_E->004016b0
+     28 EQ EQ 00401670 4 ?GetLength@CDiskFileWin32@@UBEJXZ
+      3 EQ EQ 00401680 4 ?IsOpen@CDiskFileWin32@@UBE_NXZ
+     64 EQ EQ 004016b0 51 ??_GCDiskFileWin32@@UAEPAXI@Z
+      3 NEQ NEQ 004016b0 28 ??_GCDiskFileWin32@@UAEPAXI@Z
+      7 NEQ NEQ 004016b0 30 ??_GCDiskFileWin32@@UAEPAXI@Z
+      1 NEQ NEQ 004016b0 31 ??_GCDiskFileWin32@@UAEPAXI@Z
+      1 NEQ NEQ 004016b0 40 ??_GCDiskFileWin32@@UAEPAXI@Z
+     24 NEQ NEQ 0099abd0 4 ?GetPosition@CDiskFileWin32@@UBEJXZ
+# GetPosition NEQ emitters (header inline { return Position; }, 4 bytes v retail 24):
+00402510 00416953 0047f58b 004959e0 0049a0b0 0049f4c0 004a1840 004a21f0 004fe2a0 00501450 00507650 0055d180 00597228 00598463 006c3620 006c37d0 009a8840 009c47a0 009d0380 009d4c30 00a38c20 00a60d40 00b3c5d0 00b61ff0 
+# ??_G NEQ emitters at 0x004016B0 (28 / 30 / 31 / 40 bytes v retail 51):
+00415c30 30
+00416953 31
+0047f58b 28
+00597228 28
+00598463 28
+0099ad80 30
+0099adc0 30
+0099ae00 30
+009ce8d0 40
+009d1090 30
+009d1160 30
+009f5bd0 30

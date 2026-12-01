@@ -1,0 +1,18 @@
+008a9020 CGameScriptInterface::CreatureGeneratorSetFamily RELOCATION_MATCH
+FAIL 0040f020 +73    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004e24ba +bb    split_fixable    ??4IndexVector@@QAEAAU0@ABU0@@Z   [landed: ??4?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEAAV01@ABV01@@Z,?Copy@Member28@@QAEXABU1@@Z]
+FAIL 007ca160 +ae    split_fixable    ?PushBack@IndexVector@@QAEXABVCDefIndex@@@Z   [landed: ?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z]
+FAIL 008a9020 self   standin          ?CreatureGeneratorSetFamily@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@ABVCCharString@@@Z
+OK   009ad410 +42    split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+OK   00bfea14 +c9    agree_std        _free
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefIndex: #include "engine/CDefIndex.h"
+FAIL LOCAL_CLASS CThingNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseClassNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCPPointerInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CountedScriptImp: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS ScriptMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS DefinitionMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS IndexVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGameScriptInterfaceMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (14)

@@ -1,0 +1,12 @@
+EXPECT (written 2026-12-01 before the B1 definer link; R504-8 / RHP8-6)
+census: work/cen_b1c (68 landed objects: definers / binders of every symbol B1 gains or defines, incl. 0x008A7F60 / 0x008E3BB0 /
+  0x006C6040 GetAllThings emitters, 0x007CA160 / 0x007C99F0 CArray<CDefIndex>, 0x00466A47 / 0x00472095 / 0x004720F1 persist siblings,
+  gained.txt definers 0x0040DCE0 0x0040F020 0x00410DE0 0x0041C780 0x0041C7A0 0x0041C7C0 0x006804C0).
+unit link (census + HEAD rows v census + new rows): 0 duplicate definitions added over HEAD.
+planted controls (a second copy of one new row object):
+  plant_0067cdb0: +1 (strong ?Transfer@CBlurredAttitudesDef@@UAEXAAVCPersistContext@@@Z twice; nothing else strong in that object)
+  plant_008a9020: +1 (strong ?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z; its copies are pick-any)
+  plant_00960760: +1 (strong ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ; the helpers are pick-any / TU-local)
+NF564 re-run note: this file was written before the first link (HEAD b235edf632). The re-gate cleanup on 0ad48190b1 removed it by
+mistake; it is restored verbatim from the session record. The same expectation stands for the re-run, which recompiled the census
+(work/cen_b1c) on 0ad48190b1.

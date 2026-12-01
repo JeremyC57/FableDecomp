@@ -1,0 +1,35 @@
+00501450 CWorldMap::GenerateRegionConnectivityGraph RELOCATION_MATCH
+FAIL 004365b0 +148   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00449970 +1c    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +23    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   0048d400 +c6    split_fixable    ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z   [landed: ?GetAllThings@CThingSearchTools@@QAEXABJAAU?$vector@PAVCThing@@@@@Z]
+FAIL 004aba70 +40a   split_unknown    ?_M_erase@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCCharString@@@2@@Z   [landed: ?Erase@CCharStringSet@@QAEXPAUCSetNode@@@Z,?Erase@CCharStringSet@@QAEXPAUnode@1@@Z,?Erase@CRetailStringSet@@QAEXPAUSRbNode@@@Z,?Erase@CRetailTree_004aba70@@QAEX]
+FAIL 004ac380 +17f   split_unknown    ?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@_N@2@ABVCCharString@@@Z   [landed: ?Insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABUCSectionName@@@Z,?Insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABVCCharString@@@Z,?insert@CCharStringSet@]
+OK   004c73d0 +262   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   004c8cf0 +41    agree_pdb        ?SetInLimbo@CThing@@QAEX_N@Z
+OK   004fc190 +11e   agree_pdb        ?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z
+OK   004feec0 +3ea   agree_pdb        ?UnloadRegion@CWorldMap@@IAEXJ_N@Z
+OK   00500540 +4e6   agree_pdb        ?LoadRegion@CWorldMap@@QAEXJW4ELoadType@1@_N@Z
+OK   00501450 self   agree_pdb        ?GenerateRegionConnectivityGraph@CWorldMap@@QAEXXZ
+OK   005198b0 +1a1   agree_pdb        ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@@CThingSearchTools@@QBEXABV?$CThingFilter_HasTCOfLeafType@VCTCActionUseScriptedHook@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+OK   007792d0 +15e   agree_pdb        ?GetNameOfRegionConnectingTo@CTCDRegionExit@@QBEABVCCharString@@XZ
+OK   0099a300 +521   split_pdb_multi  ??1CBaseClassNonCopyable@@MAE@XZ   [landed: ??1CAFile@@UAE@XZ,??1CBaseClass@NFactory006ac910@@UAE@XZ,??1CBaseClass@N_0099a300@@UAE@XZ,??1CBaseClassNonCopyable@@QAE@XZ,??1CBaseClassNonCopyable@@UAE@XZ,??1C]
+OK   0099a920 +50c   split_fixable    ?Close@CDiskFileWin32@@UAEXXZ   [landed: ?Member599270@@YIXPAX@Z]
+OK   0099ad80 +4c4   agree_pdb        ??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+OK   0099b510 +4cd   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+DEBT 0099b6b0 +4b2   agree_unverified ??0CWideString@@QAE@PBG@Z
+OK   0099e4b0 +5d    split_fixable    ??0CCharString@@QAE@XZ   [landed: ??0CCharString@N006d41f0@@QAE@XZ,?HelperReset@C3DAnimationBlendState@@QAEXXZ,?Init@SubInit@@QAEXXZ,?Release@SubB@@QAE_JXZ]
+OK   0099e5f0 +4db   split_fixable    ?SaveToFile@CCharString@@QBEXAAVCAFile@@@Z   [landed: ?SaveToFile@CCharString@@QAEXABV1@@Z]
+OK   0099e960 +16c   split_fixable    ??9CCharString@@QBE_NPBD@Z   [landed: ??9CCharStringCmp@@QBE_NPBD@Z,??9CCharStringMethods@@QBE_NPBD@Z,?check@Str@@QAEDH@Z]
+OK   0099eae0 +2db   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099f0a0 +2d2   agree_pdb        ??YCCharString@@QAEABV0@ABV0@@Z
+OK   0099f100 +38c   agree_pdb        ??YCCharString@@QAEABV0@PBD@Z
+OK   0099f600 +2c8   agree_pdb        ??H@YI?AVCCharString@@ABV0@PBD@Z
+OK   0099f690 +2bd   agree_pdb        ??H@YI?AVCCharString@@PBDABV0@@Z
+OK   00a01b50 +24c   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00bfea0e +d1    agree_std        _malloc
+OK   00bfea14 +41b   agree_std        _free
+OK   0122d06c +507   split_fixable    ??_7CDiskFileWin32@@6B@   [landed: ?CDiskFileWin32_vftable@@3PBXB]
+OK   013b86a0 +a     split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL RELOC_NAME: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 0048d400 labelled 'CThingSearchTools::GetAllThings<CThing,std::vector<CThing*>,CThingFilter_HasTC>'
+NAME_GATE FAIL (4)

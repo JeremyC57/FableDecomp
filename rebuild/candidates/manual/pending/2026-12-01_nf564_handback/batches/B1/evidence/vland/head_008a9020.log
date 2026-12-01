@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008a9020   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008a9020   WARN SHARED_HEADER_AVAILABLE CDefIndex (engine/CDefIndex.h)
+008a9020   HEADER_POLICY    -      CreatureGeneratorSetFamily
+
+WINS: 0

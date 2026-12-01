@@ -245,3 +245,8 @@ bin: 2 rows	NF563 header_lane	0x00A00940 (F563-2), 0x00B481E0 (F563-3)	HP34 item
 0089c560 007712f0	HP33 held (F560-3 / F562-1)	PostVirtualDeed's target self is the placeholder ?OnActivate@CTCOpinionSource_007712f0@@QAEXJM@Z	HP34 item 2 (one run)	R499-2
 0089f9e0 0089f910 0089b110 00bcbc00	HP33 not reached (F560-2 / F560-5 / F560-8)	stand-ins with real names or a header body change (HP33 HOLDS.tsv)	HEADER_QUEUE (open)	R499-2
 00834cd0 008424f0	HP33 NAME_FIXES	0x00834CD0's self is ??_GCAnimFilterBase (retail slot 2 of CAnimFilterAnyGroup's vftable); 0x008424F0's self is the PAV ctor spelling (PDBs: AAV)	0x00834CD0: HP34 item 5 with its slot pair; 0x008424F0: NF565 with nf293's FAMILY unit	NF561-4 amended
+00960760	NF564 pulled at landing (RN564-1)	its nf88 helper leaves ?WorldOf@CTCBaseWorldAccess@?A0x...@@ defined in the object	HP34: F564-1 (ResetLastOpinionReactionFrame inline opt-in), then the row	RN564-1
+009cbc50 004016b0 0099abd0	NF564 held (CDiskFileWin32 unit)	23 landed objects emit a NEQ GetPosition copy, 12 a NEQ ??_GCDiskFileWin32 (NF562-6); R527-1 ties 0x009CBC50's slot lines to those selves	HP34: F564-2 (GetPosition declaration-only), F564-3 (re-form the 12 ??_G emitters); 0x004016B0's self is ??_G (Ego_d)	NF562-6 / R527-1
+00401670 00401680 00401690	NF564 split (RN564-3)	plain self respells, no slot lines	NF566 pool	RN564-3
+00934920 00935040	NF564 held (F564-7)	source shape open (GetTC key slot, a scheduling window) and 0x0090E090's QAE / QBE self (F564-8)	later pool after F564-8 (NF566)	R499-2
+00932990 00933250	NF564 header_lane (F564-4)	the operator==(const CBaseObject*, const CIntelligentPointer<T>&) opt-in (overlay probe raw-equal)	HP34	-

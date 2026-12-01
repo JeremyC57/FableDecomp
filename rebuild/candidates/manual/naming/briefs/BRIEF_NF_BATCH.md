@@ -1966,3 +1966,22 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     to HP34 (item 3) under it.
   - **RHP33-2: 0x0089CD70 lands.** NF561-2 covers only models a port introduces or renames; HEAD's unchanged row-local CThing /
     CThingNative view and CVectorMap specialization are debt (DEBT_BY_CLASS), retired by HP34 item 6.
+- **NF564 (2026-12-01; coordinator via the advisor):**
+  - **RN564-1 (0x00960760): pulled.** Landing under NF562-1 (nf88) needed the new object to define no helper symbol; llvm-nm shows
+    `?WorldOf@CTCBaseWorldAccess@?A0x13ccde60@@SAAAVCWorld@@PBVCTCBase@@@Z` defined (T). F564-1 (the inline ResetLastOpinionReactionFrame
+    opt-in, HP34) goes first; the two table deletes and T3 nf303 lines return with the row.
+  - **RN564-2 (0x00501450): allowed, as RHP25-2 extended to leaf-referenced copies**, when all four hold, checked by land_check's pk
+    stage itself (tools commit 47a70874b8): HEAD's object has the symbol NEQ and leaf-referenced; the copy's disassembly with relocations
+    is identical in HEAD's and the new object; the new object's NEQ symbols are a subset of HEAD's; the run gives the symbol no self and
+    no table line. Coordinator census before landing: of 51 landed objects that could emit the GetAllThings<..., CThingFilter_HasTC>
+    instance, two do (0x006C6040, 0x008A7F60) and both read EQ at 0x0048D400; 0x00501450's new copy reads EQ too.
+  - **RN564-3: yes in principle;** the three plain CDiskFileWin32 self respells (0x00401670 / 80 / 90) are new pool work with full
+    gates (NF566), not this landing. 0x004016B0's self is `??_GCDiskFileWin32@@UAEPAXI@Z` (Ego_d, one PDB), not `??_E`.
+  - **Checks (coordinator):** 0x004720C3's TransferVector<EOpinionAttitudeType> one-argument spelling is a registered best guess (the
+    PDBs have the two-argument PBD form only; body compared with 0x00466A47); the 0x004720F1 add is FableWin's
+    ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@ (one PDB), tied by 0x004720C3's call where 0x00466A47 calls 0x00466A75;
+    the `/alternatename` gains meet NF531-1 (no `drectve unit` T3 line names 0x004720C3 / 0x004720F1 / 0x00472123); no other landed
+    source emits TransferVector<EOpinionAttitudeType>; catalog modules already right (one relabel).
+  - **Coordinator slip:** the PeekAllThings re-witness (witness 0x004ACF90, outside the run) was left in TABLE_CHANGES.tsv, so the lander
+    stopped before writing; it moved to HAND_TABLE_CHANGES.tsv. land_check's hand check then read the same-symbol `replace` as unapplied;
+    it now checks the witness for that case (tools commit).

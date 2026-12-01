@@ -1,0 +1,6 @@
+graded False ?Transfer@CBlurredAttitudesDef@@QAEXPAUTarget@@@Z -> ?Transfer@CBlurredAttitudesDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 16 16
+DEF ?Transfer@CBlurredAttitudesDef@@QAEXPAUTarget@@@Z strong/code -> -
+DEF ?Transfer@CBlurredAttitudesDef@@UAEXAAVCPersistContext@@@Z - -> strong/code
+UND ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z - new
+UND ?Xfer@Target@@QAEXPAX@Z head -

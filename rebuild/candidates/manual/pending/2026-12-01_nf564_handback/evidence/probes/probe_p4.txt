@@ -1,0 +1,3 @@
+u1l3 00960760 flags[] |  | leafeq[graded ?OnReplace@CAIStateGroup_DeedReactionRoot@@QAEXXZ -> ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ leaf_raw_equal True leaf_masked_equal True 592 592 ] | rcmp[insns new 194 retail 194 differ 0 first [] ]
+u5p2 00934920 flags[] | Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w22\agentNF564\drafts\00934920_p2.cpp(88) : error C3861: 'GFFilter_Bind3': identifier not found, even with argument-dependent lookup | leafeq[-] | rcmp[-]
+ALLDONE

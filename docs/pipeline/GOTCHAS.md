@@ -649,3 +649,4 @@
 - (nf561 landing, 2026-12-01) A hand-back TSV without a header line (e.g. selfren.tsv) loses its first data line to any filter that skips line 0; check each file's first line before a header-skipping edit.
 - (nf561 landing, 2026-12-01) land_all applies catalog relabels only from `<L>/relabel.tsv`: copy the agent's top-level relabel.tsv into the landing folder with the batches (NF561's four were applied after the run, then the tracker stage re-run).
 - (nf562 landing, 2026-12-01) relabel.tsv is address, module (the full class, e.g. `NUISystem::CHoverable`), leaf name (bare, e.g. `Initialise`): relabel_tab writes functions.tsv name / module as given and auto-re-candidates as module::name, so a qualified third column doubles the prefix.
+- (nf564 landing, 2026-12-01) A TABLE_CHANGES line whose witness is outside the run (a re-witness) belongs in HAND_TABLE_CHANGES.tsv; the lander refuses the batch otherwise (before writing anything).

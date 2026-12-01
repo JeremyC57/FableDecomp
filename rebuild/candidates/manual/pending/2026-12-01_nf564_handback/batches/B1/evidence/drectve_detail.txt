@@ -1,0 +1,6 @@
+## 004720c3 HEAD-only 0 new-only 2
+  + /alternatename:??$GFSerialiseVectorBinaryIn@W4EOpinionAttitudeType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z=?GFSerialiseVectorBinaryIn@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
+  + /alternatename:??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z=?GFSerialiseVectorBinaryOut@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
+## 0067cdb0 HEAD-only 0 new-only 1
+  + /alternatename:??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z=?TransferVector@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
+# NF531-1: each right-hand side above is in 0 reloc_bindings lines and 0 rebuild/src sources; declarations in engine/CPersistContext.h (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOR_NAMED_BODY / CPERSISTCONTEXT).

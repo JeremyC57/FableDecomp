@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004720c3   RELOCATION_MATCH PASS   TransferBinary_004720c3
+
+WINS: 1
+  004720c3 RELOCATION_MATCH CPersistContext::??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z

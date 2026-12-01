@@ -1,0 +1,7 @@
+Hand check of the CHECK lines (clang -fdump-record-layouts dumps in work/lay_B1):
+0048d400 CThing StateBits (+145, the byte HEAD tests bit 0 of) v header CThing Dead: `145:0-0 | unsigned char Dead` -> SAME (+0x91 bit 0).
+008a9020 CThingNative LifeFlags (+145, bit 0 tested) v header CThing Dead `145:0-0` -> SAME (+0x91 bit 0).
+008a9020 ScriptMethods PImp (+4; CountedScriptImp's first word is the data pointer) v header CScriptThing PImp_Data `4 | CScriptThing * PImp_Data` -> SAME (+4).
+00960760 CDeedEffectsDef SpeechReaction `124:7-7 | unsigned char SpeechReaction` v header COpinionDeedEffectsDef OnReactSetGreeted
+  `124:7-7 | _Bool OnReactSetGreeted` -> SAME (+0x7C bit 7; the leaf's `test cl,cl ; jns` is unchanged: leaf raw-equal).
+Every member pair: SAME offset (19 automatic SAME_OFFSET + 4 by hand).

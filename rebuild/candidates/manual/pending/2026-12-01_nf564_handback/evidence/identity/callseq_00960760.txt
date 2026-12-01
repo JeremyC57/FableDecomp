@@ -1,0 +1,113 @@
+#### retail 00960760 (592 bytes) label ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ
+  ret ['0']
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 006c5630 ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z [split_fixable]
+    call 00686a70 ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ [agree_pdb]
+    call 0049d870 ?GetFrame@CWorld@@SIJXZ [agree_pdb]
+    call 004365b0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 006cfe80 ?IsAttractedToHero@CTCWife@@QBE_NXZ [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 006c9fa0 ?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z [split_fixable]
+    call vcall[+4]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 006cef20 ?InitiateDivorce@CTCWife@@QAEXXZ [agree_pdb]
+    call 008fcfc0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ [agree_pdb]
+    call 006feae0 ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXJ_N@Z [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 006e2e60 ?StopCurrentSpeech@CTCTalk@@QAEXXZ [agree_pdb]
+  egor 00985340 (682 bytes)
+    ret ['0']
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 006fcb50 ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z
+      call 006b1e60 ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+      call 004a6bd0 ?GetFrame@CWorld@@SIJXZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 007041f0 ?IsAttractedToHero@CTCWife@@QBE_NXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00700960 ?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z
+      call ind[eax]
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00703de0 ?InitiateDivorce@CTCWife@@QAEXXZ
+      call 00847e10 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 0054eb80 ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      jmp 0070de10 ?StopCurrentSpeech@CTCTalk@@QAEXXZ
+  fw 01853211 5 bytes (thunk)
+  fw 02c2b2a0 (2393 bytes)
+    ret ['0']
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 017c2202 ??$GetTC@VCTCCreatureOpinionOfHero@@@CThing@@QAE_NPAPAVCTCCreatureOpinionOfHero@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0184443c ??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+      call 017ea464 ??C?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+      call 017d5424 ??$PeekTC@$$CBVCTCHeroOpinionDeedLog@@@CThing@@QBE_NPAPBVCTCHeroOpinionDeedLog@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017cec46 ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z
+      call 0182500f ?SetHasInteracted@CTCCreatureOpinionOfHero@@QAEXXZ
+      call 017d3ae8 ??C?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ
+      call 017a5d78 ?SetHasGreeted@CTCCreatureOpinionOfHero@@QAEXXZ
+      call 01828520 ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 017e56bc ??$PeekTC@$$CBVCTCWife@@@CThing@@QBE_NPAPBVCTCWife@@@Z
+      call 017c4052 ?IsAttractedToHero@CTCWife@@QBE_NXZ
+      call 01794df7 ?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+      call 017eb4ae ??$GetTC@VCTCHero@@@CThing@@QAE_NPAPAVCTCHero@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01829f1f ?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z
+      call 0182b888 ??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 017f2155 ??$GetTC@VCTCWife@@@CThing@@QAE_NPAPAVCTCWife@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017aa93b ?InitiateDivorce@CTCWife@@QAEXXZ
+      call 017d47e5 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 017d7c8d ?GetOpinionReactionManager@CWorld@@QAEAAVCOpinionReactionManager@@XZ
+      call 0180e008 ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 017d969b ??$GetTC@VCTCTalk@@@CThing@@QAE_NPAPAVCTCTalk@@@Z
+      call 018410d9 ?StopCurrentSpeech@CTCTalk@@QAEXXZ

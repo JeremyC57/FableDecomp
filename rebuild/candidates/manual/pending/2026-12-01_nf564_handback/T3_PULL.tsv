@@ -1,0 +1,33 @@
+tag	address	line	action	note
+nf291	0x00472123	199	pull	answered: the binder 0x004720C3 now binds 0x00472123 as its PDB self ??$GFSerialiseVectorBinaryIn@W4EOpinionAttitudeType@@@@YIX... (the stand-in ?GFSerialiseVectorBinaryIn_CRGBColour_00472123@@ line is deleted; 0x00472123 closes agree_pdb in t_B1)
+nf290	0x004365B0	279	pull_and_restore	names an unchanged relocation target of 00501450,00960760; restore unchanged
+nf294	0x0099E4B0	308	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf293	0x0099E5F0	335	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf301	0x00449970	478	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf303	0x00A01B50	606	pull_and_restore	names an unchanged relocation target of 00501450,00960760; restore unchanged
+nf303	0x0099EAE0	613	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf303	0x009AD410	673	pull_and_restore	names an unchanged relocation target of 008a9020; restore unchanged
+nf303	0x0099A920	674	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf303	0x006FEAE0	742	pull	answered: the one STANDIN line (?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z, witness 0x00960760) is deleted; 0x00960760 calls the PDB ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z. 0x006FEAE0 stays split_fixable on its own self spelling (J v W4EOpinionDeedType)
+nf303	0x00404500	750	pull_and_restore	names an unchanged relocation target of 004720c3; restore unchanged
+nf303	0x006C5630	818	pull_and_restore	narrowed: the STANDIN line (?GetDeedEffectsDef@CTCDeedEffects@@..., witness 0x00960760) is deleted; the SAME_TYPEDIFF line (witness 0x0095FED0) remains: restore
+nf303	0x004C73D0	841	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf303	0x0049C770	856	pull_and_restore	names an unchanged relocation target of 0048d400; restore unchanged
+nf303	0x0099B510	871	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf303	0x004E24BA	982	pull_and_restore	narrowed: STANDIN ??4IndexVector@@QAEAAU0@ABU0@@Z (witness 0x008A9020) deleted; ?Copy@Member28@@QAEXABU1@@Z remains: restore
+nf305	0x0099F0A0	1046	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf310	0x004FEEC0	1170	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf313	0x0048D400	1383	pull_and_restore	row 0x0048D400 lands (self PDB); the entry's 0x004887C0 same-TU stand-in body is another row's: restore with the 0x0048D400 part answered
+nf314	0x0099E960	1457	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf321	0x004365B0	2138	pull_and_restore	names an unchanged relocation target of 00501450,00960760; restore unchanged
+nf321	0x004365B0	2143	pull_and_restore	names an unchanged relocation target of 00501450,00960760; restore unchanged
+nf340	0x0040F020	2843	pull_and_restore	names an unchanged relocation target of 008a9020,00960760; restore unchanged
+nf404	0x0099EAE0	3204	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf404	0x0099B510	3204	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf413	0x00404500	3252	pull_and_restore	names an unchanged relocation target of 004720c3; restore unchanged
+nf414	0x00404500	3256	pull_and_restore	names an unchanged relocation target of 004720c3; restore unchanged
+nf415	0x00404500	3263	pull_and_restore	names an unchanged relocation target of 004720c3; restore unchanged
+nf418	0x0099EAE0	3276	pull_and_restore	names an unchanged relocation target of 00501450; restore unchanged
+nf420	0x00436AC0	3287	pull_and_restore	names an unchanged relocation target of 0048d400; restore unchanged
+nf435	0x004365B0	3377	pull_and_restore	names an unchanged relocation target of 00501450,00960760; restore unchanged
+nf435	0x0040F020	3377	pull_and_restore	names an unchanged relocation target of 008a9020,00960760; restore unchanged

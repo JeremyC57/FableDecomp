@@ -1,0 +1,169 @@
+#### retail 00934920 (853 bytes) label CAIStateGroup_MinionKidGroupTag::?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ
+  ret ['0', '0', '0', '0']
+    call 0049d870 ?GetFrame@CWorld@@SIJXZ [agree_pdb]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 008fd000 ?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ [agree_pdb]
+    call 00935040 ??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_NearestGroupByMember@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_NearestGroupByMember@@PAPAVCThing@@@Z [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 008128f0 ?GetNearestMember@CTCCreatureGroup@@QBEPBVCThingAICreature@@ABVC3DVector@@@Z [agree_pdb]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call vcall[+0x70]
+    call 006a4d00 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ [agree_pdb]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 008fcfc0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ [agree_pdb]
+    call 00934e50 ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z [split_fixable]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 008fcfc0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ [agree_pdb]
+    call 009ad410 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z [split_fixable]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 00870bb0 ?Create@CTCDInternalMarker@@SIPAVCThing@@JABVC3DVector@@@Z [agree_pdb]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 004c9d60 ?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z [split_fixable]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call vcall[+0x70]
+    call 008fcfc0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ [agree_pdb]
+    call 00493b5b ?RemoveMessage@CMessageEventManager@@QAEXPBVCMessageEvent@@@Z [agree_pdb]
+    call 006a4d00 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ [agree_pdb]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 006af2b0 ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z [split_fixable]
+    call 008fcfc0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ [agree_pdb]
+    call 0090e090 ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z [split_fixable]
+    call 008fcfc0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ [agree_pdb]
+    call 006a4d00 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ [agree_pdb]
+    call 00bfea70 __ftol2 [agree_pdb]
+    call 00687540 ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z [agree_pdb]
+  egor 009580d0 (954 bytes)
+    ret ['0', '0', '0', '0']
+      call 004a6bd0 ?GetFrame@CWorld@@SIJXZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00847e50 ?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ
+      call 00958790 ??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_NearestGroupByMember@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_NearestGroupByMember@@PAPAVCThing@@@Z
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 0080c600 ?GetNearestMember@CTCCreatureGroup@@QBEPBVCThingAICreature@@ABVC3DVector@@@Z
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00c961b6 MSVCR100.DLL::_CIsqrt
+      call ind[eax]
+      call 00683d40 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00847e10 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 00958540 ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 00847e10 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 00b05360 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 008476c0 ?Create@CTCDInternalMarker@@SIPAVCThing@@JABVC3DVector@@@Z
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 004cc0f0 ?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call ind[eax]
+      call 00847e10 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 0049ccab ?RemoveMessage@CMessageEventManager@@QAEXPBVCMessageEvent@@@Z
+      call 00683d40 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 006c99a0 ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z
+      call 00847e10 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 00933170 ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z
+      call 00847e10 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 00683d40 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+      call 006b2740 ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z
+  fw 017c0bc3 5 bytes (thunk)
+  fw 02b674d0 (1831 bytes)
+    ret ['0']
+      call 0179f40f ?GetFrame@CWorld@@SIJXZ
+      call 01805255 ?GetConstantFPS@CMainGameComponent@@SIJXZ
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017c9020 ??0CThingCompare_NearestGroupByMember@@QAE@ABVC3DVector@@@Z
+      call 017e42cb ??0CThingFilter_HasTC@@QAE@W4ETCInterfaceType@@@Z
+      call 018126e4 ?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ
+      call 0182f34d ??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_NearestGroupByMember@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_NearestGroupByMember@@PAPAVCThing@@@Z
+      call 0180f539 ??$GetTC@VCTCCreatureGroupTag@@@CThing@@QAE_NPAPAVCTCCreatureGroupTag@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 018068b2 ?GetTCGroupTag@CAIStateGroup_MinionKidGroupTag@@AAEAAVCTCCreatureGroupTag@@XZ
+      call 0179426c ?GetNearestMember@CTCCreatureGroup@@QBEPBVCThingAICreature@@ABVC3DVector@@@Z
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017cc20c ??GC3DVector@@QBE?BV0@ABV0@@Z
+      call 017dfd25 ?GetMagnitude@C3DVector@@QBEMXZ
+      call 018068b2 ?GetTCGroupTag@CAIStateGroup_MinionKidGroupTag@@AAEAAVCTCCreatureGroupTag@@XZ
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call ind[edx]
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 0184efae ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 01819089 ??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z
+      call 017cb11d ??0?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@QAE@ABVCThingFilter_In2DRange@@@Z
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 0183de70 ??0CThingFilter_IsNot@@QAE@ABVCThing@@@Z
+      call 0184d05f ??0?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@QAE@ABVCThingFilter_IsNot@@@Z
+      call 01806a33 ??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+      call 01835d47 ??$GFFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@YI?AV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@ABVCMessageEventFilter_IsOfType@@ABV?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@ABV?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@Z
+      call 017d47e5 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 01840d78 ?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+      call 017b7839 ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017d47e5 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 01848285 ?PeekDefinitionManager@CWorld@@QBEABVCGameDefinitionManager@@XZ
+      call 017f14ee ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017f8bae ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+      call 017dc6fc ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 0179a491 ?Create@CTCDInternalMarker@@SIPAVCThing@@JABVC3DVector@@@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017957b1 ?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z
+      call 01800aac ??$GFDebugPDynamicCast@PAVCTCBase@@PAVCTCCreatureGroupTag@@@@YIPAVCTCCreatureGroupTag@@PAVCTCBase@@PAV0@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call ind[eax]
+      call 017d47e5 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 01840d78 ?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+      call 017d9fba ?RemoveMessage@CMessageEventManager@@QAEXPBVCMessageEvent@@@Z
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 0184efae ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 01819089 ??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z
+      call 017cb11d ??0?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@QAE@ABVCThingFilter_In2DRange@@@Z
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 017a2b6e ??0CMessageEventFilter_IsOriginatedByThing@@QAE@ABVCThing@@@Z
+      call 01806a33 ??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+      call 0179862d ??$GFFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@YI?AV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatedByThing@@ABV?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@Z
+      call 017d47e5 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 01840d78 ?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+      call 01841273 ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 01790c70 ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+      call 0184efae ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+      call 01805255 ?GetConstantFPS@CMainGameComponent@@SIJXZ
+      call 017d47e5 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+      call 01840d78 ?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+      call 017b86df ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z

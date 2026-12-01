@@ -1776,7 +1776,7 @@ address	symbol	status	leaf_given
 00472033	_Forward	MATCH	_Forward
 00472038	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 00472046	?Copy@COpinionDeedReactionDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
-004720c3	?TransferBinary_004720c3@CPersistContext@@QAEXPAUSValue@@@Z	RELOCATION_MATCH	TransferBinary_004720c3
+004720c3	??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
 004720f1	?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryOut<float>
 004721f1	?erase@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEPAW4EOpinionAttitudeType@@PAW43@0@Z	MATCH	?erase@?$vector@W4EOpinionAttitudeType@@
 0047280c	??$TransferMap@VCCharString@@J@CPersistContext@@QAEXAAV?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@VCCharString@@J@CPersistContext@@
@@ -2099,7 +2099,7 @@ address	symbol	status	leaf_given
 0048cec0	??1CHitParameters@@QAE@XZ	RELOCATION_MATCH	??1CHitParameters@
 0048cf30	??0list_T_0xc_0048cf30@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_0048cf30@std@@
 0048cf60	??0list_T_0xc_0048cf60@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_0048cf60@std@@
-0048d400	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@
+0048d400	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 0048d490	??$_Destroy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@0@Z	RELOCATION_MATCH	??$_Destroy@U?$_Deque_iterator@VC2DVector@@
 0048d520	??1?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$deque@VC2DVector@@
 0048d5c0	??$CopyFlaggedThings@U?$_List_iterator@PAVCThing@@@std@@V?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@2@@@YI?AV?$back_insert_iterator@V?$vector@PAVCThing@@@std@@@std@@U?$_List_iterator@PAVCThing@@@1@0V01@@Z	RELOCATION_MATCH	CopyFlaggedThings
@@ -7588,7 +7588,7 @@ address	symbol	status	leaf_given
 0067cad0	?erase@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEPAVCBlurredAttitudesDef@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@
 0067cb20	?_M_insert_overflow@CBlurredAttitudesDefVector@@QAEXPAVCBlurredAttitudesDef@@ABV2@ABU__false_type@@K_N@Z	RELOCATION_MATCH	_M_insert_overflow
 0067cc50	?_M_fill_insert@CBlurredAttitudesDefVector@@QAEXPAUCBlurredAttitudesDef@@KABU2@@Z	RELOCATION_MATCH	_M_fill_insert
-0067cdb0	?Transfer@CBlurredAttitudesDef@@QAEXPAUTarget@@@Z	RELOCATION_MATCH	Transfer
+0067cdb0	?Transfer@CBlurredAttitudesDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CBlurredAttitudesDef@@UAEXAAVCPersistContext@@@Z
 0067ce40	?Copy@COpinionReactionManagerDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
 0067ce50	??4COpinionReactionManagerDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4COpinionReactionManagerDef
 0067cf40	??4?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$list@
@@ -13884,7 +13884,7 @@ address	symbol	status	leaf_given
 008a8440	?GetPerceivingHeroEntityList@CGameScriptInterface@@UBE_NAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	RELOCATION_MATCH	GetPerceivingHeroEntityList
 008a8af0	?GetAllThingsInLevel@CGameScriptInterface@@UBEJABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	RELOCATION_MATCH	?GetAllThingsInLevel@CGameScriptInterface@@UBEJABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
 008a8f20	?GetItemDefNamesFromContainer@CGameScriptInterface@@UBEXABVCScriptThing@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	RELOCATION_MATCH	?GetItemDefNamesFromContainer@CGameScriptInterface
-008a9020	?CreatureGeneratorSetFamily@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@ABVCCharString@@@Z	RELOCATION_MATCH	CreatureGeneratorSetFamily
+008a9020	?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	RELOCATION_MATCH	?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
 008a9100	?CreateCreature@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0_N@Z	RELOCATION_MATCH	?CreateCreature@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0_N@Z
 008a99f0	?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterfaceMethods@@QBEXAAUScriptMethods@@PAX@Z	RELOCATION_MATCH	SetThingAndCarriedItemsNotAffectedByScreenFilter
 008a9db0	?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z	RELOCATION_MATCH	?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z
@@ -28766,3 +28766,4 @@ address	symbol	status	leaf_given
 00946f30	?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ
 00909a00	?IsValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
 0092d7c0	?Update@CAIStateGroup_GoToBed@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_GoToBed@@UAEXXZ
+00501450	?GenerateRegionConnectivityGraph@CWorldMap@@QAEXXZ	RELOCATION_MATCH	?GenerateRegionConnectivityGraph@CWorldMap@@QAEXXZ

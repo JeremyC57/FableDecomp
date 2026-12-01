@@ -1,0 +1,3 @@
+u2gp 00401690 flags[] |  | leafeq[Traceback (most recent call last):   File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF564/tools/leafeq548.py", line 10, in <module>     bh, sh, gh ] | rcmp[insns new 9 retail 9 differ 0 first [] ]
+ALLDONE
+# NF563's draft (copied to drafts/00401690_nf563.cpp) compiled on HEAD 0ad48190b1: rcmp v retail 0x00401690 9 = 9 instructions, 0 differ (the leafeq column failed only because the base1 record had been cleared; no HEAD object exists for the stand-in).
