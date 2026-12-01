@@ -14,166 +14,89 @@
 // IsReadyToSleep +0x0c.
 // Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_LookAtPos 0x0097D580 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, long, float) (?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z, Ego_r.pdb / FableWin.pdb).
 // Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_MoveToPos 0x0097EC00 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, bool&, EMovementType, bool, bool, const CThing*, bool, float) (Ego_r.pdb / FableWin.pdb).
-// Leaf: ?Update@CAIStateGroup_GoToBed@@QAEXXZ
+// Second check (NF542-2): the Ego_r twin 0x00950B40 calls FindFreeBed, FindFreeBanditBed, the yawn CCharString / HasAnim / PlayAnimation / AIAction_PerformAction / destructors, GetCreatureType, GetPos, AIAction_MoveToPos, GetPItem x2, PeekPos, AIAction_LookAtPos, LowerBound, Terminate (`ret`), as retail; slot 13 (ret 8) of vftable 0x0128B104 is agree_pdb.
+// Leaf: ?Update@CAIStateGroup_GoToBed@@UAEXXZ
 // Name fix (NF98, round 8, q11293): 0x00662000 is CThingCreatureBase::GetCreatureType() const returning ECreatureType (Ego_r.pdb 0x0053CE50 /
 //   FableWin.pdb 0x01D9A450 ?GetCreatureType@CThingCreatureBase@@QBE?AW4ECreatureType@@XZ; engine/CThingCreatureBase.h CREATURETYPE), was a long-returning GetCreatureType:
 //   the in-place declaration respell of the landed sibling 0x00914AA0 (NF93), with engine/ECreatureType.h.
+// NF561 (2026-11-30, NF554-1 slot-named row, slot 12 of vftable 0x0128B104): onto engine/CAIStateGroup_GoToBed.h (FABLE_RETAIL_CAISTATEGROUP_GOTOBED
+//   declares the public virtual Update, the protected FindFreeBed / FindFreeBanditBed and the Ego_r members PBed +0x14, BedPos +0x3C, Rhset +0x48)
+//   with the macro set of the landed MinionSleep rows (0x0092DA20); Ego_r.pdb / FableWin.pdb ?Update@CAIStateGroup_GoToBed@@UAEXXZ. The
+//   PlayAnimation constructor binds its tabled PDB spelling (AAVCThingCreatureBase, from 0x00842DB0). Was the row-local public non-virtual
+//   ?Update@CAIStateGroup_GoToBed@@QAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMFILTER
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_BEDSLEEP
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTIONONCE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUP_GOTOBED
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
+#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTCSLEEP
+#define FABLE_RETAIL_CTCSLEEP_SETREADY   // header-lane opt-in (FOLLOWUPS): engine/CTCSleep.h SetIsReadyToSleep
+#define FABLE_RETAIL_IS_THING_ALIVE
 #include "engine/ECreatureType.h"
-enum EMovementType;                           // MS forward enum
-enum EAIActionRepeat;                         // MS forward enum
-enum EAIActionReturn;                         // MS forward enum
-#include "fable_compiler.h"
-#include <math.h>
+#include "engine/EAIAction.h"
+#include "engine/EMovementType.h"
+#include "fable_string.h"
 #include "engine/C3DVector.h"
-class CRightHandedSet { public:
-    C3DVector Up;
-    C3DVector Forward;
-};
-
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-class CAnimFilterBase { public:                               // vtable 0x0122FFCC
-    virtual ~CAnimFilterBase() { }
-    virtual void v01();
-    virtual void v02();
-};
-struct CAnimFilterAnyGroup : CAnimFilterBase {         // vtable 0x0127261C
-};
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CTCSleep { public:                                      // interface 0xd4
-    unsigned char _pad0[0x0c];
-    bool IsReadyToSleep;                               // +0x0c
-};
-
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];                    // +0x20
-    CInterfaceMap m_interfaces;                        // +0x44
-    unsigned char _pad9[0x3d];
-    unsigned char m_flags91;                           // +0x91 bit 0: dead
-    const C3DVector& GetPos() const;    // 0x004C73D0
-    FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        return (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-    }
-};
-class CThingPhysical : public CThing { public:
-    const C3DVector& PeekPos() const;              // 0x006A4D00
-};
-class CThingCreatureBase : public CThingPhysical { public:
-    bool HasAnim(const CCharString& name, const CAnimFilterBase& filter) const;   // 0x00662C70
-    ECreatureType GetCreatureType() const;             // 0x00662000
-};
-
-class CCreatureActionBase { public:
-    virtual void v00();
-    unsigned char _body[0xa4];
-    virtual ~CCreatureActionBase();                            // 0x00693EF0
-};
-class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
-    unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
-        const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
-};
-
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
-};
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingCreatureBase* PCreature;                     // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                                  // +0x04
-    unsigned char _pad08[0x0c];
-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
-    bool CreatureHasAnim(const CCharString& name, const CAnimFilterBase& filter) const { return GetCreature()->HasAnim(name, filter); }
-protected:
-    EAIActionReturn AIAction_PerformAction(const CCreatureActionBase& action);   // 0x0097D8B0 (NF35: Ego_r + FableWin IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z)
-public:
-    protected:
-    EAIActionReturn AIAction_MoveToPos(EAIActionRepeat repeat, C3DVector pos, bool& arrived, EMovementType movement, bool a, bool b, const CThing* avoid, bool c, float speed);   // 0x0097EC00
-    public:
-    protected:
-    EAIActionReturn AIAction_LookAtPos(EAIActionRepeat repeat, C3DVector pos, long lookFlags, float tolerance);   // 0x0097D580
-    public:
-    void Terminate();                                  // 0x008FCF40
-};
-
-struct CAIStateGroup_GoToBed : CAIStateGroupBase {
-    CIntelligentPointer<CThing> PBed;                      // +0x14
-    bool IsBedSleepPointMarker;                        // +0x1c
-    long SleepStartTimeVariation;                      // +0x20
-    long SleepEndTimeVariation;                        // +0x24
-    bool BedToRightOfCreature;                         // +0x28
-    long ActionPointIndex;                             // +0x2c
-    CCharString BedSide;                               // +0x30
-    bool PlayEmergencyGetOutOfBed;                     // +0x34
-    long BedGetOutOfBedFastAnim;                       // +0x38
-    C3DVector BedPos;                                  // +0x3c
-    CRightHandedSet Rhset;                             // +0x48
-protected:
-    bool FindFreeBed(bool allowOwned);                 // 0x0092D1F0 Ego_r.pdb / FableWin.pdb protected (NF164, q5017)
-    bool FindFreeBanditBed();                          // 0x0092C8A0 Ego_r.pdb / FableWin.pdb protected (NF127, q5018)
-public:
-    void Update();
-};
+#include "engine/CRightHandedSet.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CAIBrain.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CCreatureAction_PlayAnimation.h"
+#include "engine/CAnimFilterAnyGroup.h"
+#include "engine/CTCSleep.h"
+#include "engine/ThingAlive.h"
+#include "engine/CAIStateGroup_GoToBed.h"
 
 void CAIStateGroup_GoToBed::Update()
 {
     if (FindFreeBed(false) || FindFreeBanditBed()) {
         bool arrived;
-        bool failed = CreatureHasAnim("STANDARD_YAWN", CAnimFilterAnyGroup())
+        bool failed = GetCreature().HasAnim("STANDARD_YAWN", CAnimFilterAnyGroup())
             && AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), "STANDARD_YAWN", CSoundPair(),
                    false, true, false, 0, 0)) != 2;
         if (!failed) {
             long movement = 3;
-            if (GetCreature()->GetCreatureType() == 1 && (BedPos - GetCreature()->GetPos()).GetMagnitude() > 15.0f)
+            if (GetCreature().GetCreatureType() == 1 && (BedPos - GetCreature().GetPos()).GetMagnitude() > 15.0f)
                 movement = 5;
             arrived = false;
             long result;
             do {
                 result = AIAction_MoveToPos((EAIActionRepeat)(2), BedPos, arrived, (EMovementType)(movement), true, true, 0, true, 0.0f);
             } while (result == 4);
-            if (result == 2 && PBed.GetPItem() != 0 && !(PBed.GetPItem()->m_flags91 & 1)
-                && AIAction_LookAtPos((EAIActionRepeat)(1), GetCreature()->PeekPos() + Rhset.Forward, 0x11, 0.01f) == 2
-                && GetCreature()->HasTC(0xd4))
-                GetCreature()->GetTC<CTCSleep>(0xd4)->IsReadyToSleep = true;
+            CTCSleep* sleep;
+            if (result == 2 && IS_THING_ALIVE(PBed)
+                && AIAction_LookAtPos((EAIActionRepeat)(1), GetCreature().PeekPos() + Rhset.GetForward(), 0x11, 0.01f) == 2
+                && GetCreature().GetTC(&sleep))
+                sleep->SetIsReadyToSleep();
         }
     }
     Terminate();

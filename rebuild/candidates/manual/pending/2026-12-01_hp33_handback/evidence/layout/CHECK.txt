@@ -1,0 +1,13 @@
+HP33 R484-1 layout gate (coordinator request, 2026-12-01; NF556: not waivable)
+Tool: tools/laymove_hp33.py (NF560's laymove548.py with the include tree per side: HEAD = work/inc_head_g (repo mirror), new = work/inc_new_g
+(repo + HEADERS overlay); bit-field lines read at their byte offset). clang++ -target i686-pc-windows-msvc -fdump-record-layouts on each row's
+HEAD source (UNITS/hp33_r1/orig) and new source (UNITS/hp33_r1/rows), pairing every member the HEAD body reads in its row-local model with
+the member the new body reads in the engine header (spec: laymove.spec, 35 pairs over the 8 rows).
+Rows: 0x00906330 0x009096E0 0x00909780 0x00909830 0x00909640 0x00909A00 0x0092D7C0 0x00BC6130.
+Result: 35 SAME_OFFSET, 0 CHECK / DIFF. No named field the rows read moves (HEAD v new): Creature +0x1C, Target +0x20 (CCombatSequenceBase);
+CThing bitset +0x20, component map +0x44, dead flag +0x91 (bit-field Dead at byte 145); will-power indicator PoweredUp +0x0C; GoToBed PBed +0x14,
+BedPos +0x3C, Rhset +0x48, CRightHandedSet Forward +0x0C, CTCSleep IsReadyToSleep +0x0C, CAIStateGroupBase PBrain +0x04, CAIBrain Creature +0x18;
+group Primitives +0x50 (vector _M_start +0x50, _M_finish +0x54), CEnginePrimitiveHandle Data +0x04.
+Not paired (no field read): 0x00906330's CTCCombat (only the out-of-line IsVulnerableToUnblockableAttack call); 0x00909A00's CThing / camera
+classes (engine headers on both sides, unchanged).
+GATE: PASS (8 of 8 rows).

@@ -1,0 +1,18 @@
+graded False ?IsValid@CCombatSequence_BanditUnblockableAttack_Retail@@UAE_NXZ -> ?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 70 70
+DEF ??$GetInterface@UCTCCombat_Calls@@@CThing@@QAE_NPAPAUCTCCombat_Calls@@J@Z pickany/code -> -
+DEF ??$PeekTC@$$CBVCTCCombat@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCCombat@@@Z - -> pickany/code
+DEF ??_C@_06CBNGNPJL@bitset?$AA@ - -> pickany/data
+DEF ?GetTarget@CCombatSequenceBase@@IBEABVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ - -> strong/code
+DEF ?IsValid@CCombatSequence_BanditUnblockableAttack_Retail@@UAE_NXZ strong/code -> -
+DEF ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+DEF ?__stl_throw_out_of_range@std@@YAXPBD@Z - -> pickany/code
+DEF ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+UND _abort - new
+UND _puts - new

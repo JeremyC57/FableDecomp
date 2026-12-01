@@ -204,7 +204,7 @@ T1	standin_alias	CTCInventoryBase	1	1		005c00a0
 T1	standin_alias	CTCInventoryClothing	1	1	engine/CTCInventoryClothing.h	005b43a2
 T1	standin_alias	CTCInventoryItem	1	1	engine/CTCInventoryItem.h	005d9320
 T1	standin_alias	CTCOpinionSource	1	1	engine/CTCOpinionSource.h	007713c0
-T1	standin_alias	CTCPerceiveThing	1	2	engine/CTCPerceiveThing.h	00744440
+T1	standin_alias	CTCPerceiveThing	1	1	engine/CTCPerceiveThing.h	00744440
 T1	standin_alias	CTCPhysicalShieldSpell	1	1	engine/CTCPhysicalShieldSpell.h	0079e5f0
 T1	standin_alias	CTCVillage	1	1	engine/CTCVillage.h	0065b349
 T1	standin_alias	CTCWillResponse	1	1	engine/CTCWillResponse.h	007e4330
@@ -630,7 +630,6 @@ T1	other	CEngineInternalAttachedPrimitive	1	1	engine/CEngineInternalAttachedPrim
 T1	other	CEngineInternalPrimitive2DViewport	1	1	engine/CEngineInternalPrimitive2DViewport.h	00be21f0
 T1	other	CEngineInternalPrimitiveMeshBase	1	2	engine/CEngineInternalPrimitiveMeshBase.h	00bec680
 T1	other	CEngineInternalPrimitiveMorphInfo	1	2	engine/CEngineInternalPrimitiveMorphInfo.h	00baa2b0
-T1	other	CEngineInternalPrimitiveOcclusionBase	1	1	engine/CEngineInternalPrimitiveOcclusionBase.h	00b90390
 T1	other	CEngineInternalPrimitiveRepeatedZSprite	1	1	engine/CEngineInternalPrimitiveRepeatedZSprite.h	012a524c
 T1	other	CEngineInternalPrimitiveStaticMesh	1	1	engine/CEngineInternalPrimitiveStaticMesh.h	00b9d8e0
 T1	other	CEngineLandscapeMemoryManager	1	1	engine/CEngineLandscapeMemoryManager.h	00bd9ce0
@@ -7097,7 +7096,6 @@ T3	emit ?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster
 T3	emit ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1		0094c850
 T3	emit ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1		0094cb40
 T3	emit ?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ	CAIStateGroup_GazeAtWork	1	1	engine/CAIStateGroup_GazeAtWork.h	00918b50
-T3	emit ?Update@CAIStateGroup_GoToBed@@UAEXXZ	CAIStateGroup_GoToBed	1	1	engine/CAIStateGroup_GoToBed.h	0092d7c0
 T3	emit ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods	1	1		0091e480
 T3	emit ?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen	1	1	engine/CAIStateGroup_HoverHornetQueen.h	0095c1f0
 T3	emit ?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		00903137
@@ -7261,7 +7259,6 @@ T3	emit ??_GCCombatSequence_BanditKingBackOff@@UAEPAXI@Z	CCombatSequence_BanditK
 T3	emit ??_ECCombatSequence_BanditKingSpinAround@@UAEPAXI@Z	CCombatSequence_BanditKingSpinAround	1	1	engine/CCombatSequence_BanditKingSpinAround.h	008b3c40
 T3	emit ??_ECCombatSequence_BanditUnblockableAttack@@UAEPAXI@Z	CCombatSequence_BanditUnblockableAttack	1	1	engine/CCombatSequence_BanditUnblockableAttack.h	008b35f0
 T3	emit ?OnCreate@CCombatSequence_BanditUnblockableAttack@@UAEXXZ	CCombatSequence_BanditUnblockableAttack	1	1	engine/CCombatSequence_BanditUnblockableAttack.h	00906380
-T3	emit ?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ	CCombatSequence_BanditUnblockableAttack_Retail	1	1		00906330
 T3	emit ??_ECCombatSequence_BattleCharge@@UAEPAXI@Z	CCombatSequence_BattleCharge	1	1	engine/CCombatSequence_BattleCharge.h	008b50e0
 T3	emit ??_GCCombatSequence_FodderCombatIdle@@UAEPAXI@Z	CCombatSequence_FodderCombatIdle	1	1	engine/CCombatSequence_FodderCombatIdle.h	008b3e60
 T3	emit ??_GCCombatSequence_FodderMainAttack@@UAEPAXI@Z	CCombatSequence_FodderMainAttack	1	1	engine/CCombatSequence_FodderMainAttack.h	008b3cc0
@@ -7294,15 +7291,11 @@ T3	emit ??_ECCombatSequence_VillagerComboUnblockable@@UAEPAXI@Z	CCombatSequence_
 T3	emit ??_GCCombatSequence_VillagerNearAttack@@UAEPAXI@Z	CCombatSequence_VillagerNearAttack	1	1	engine/CCombatSequence_VillagerNearAttack.h	008b48e0
 T3	emit ??_GCCombatSequence_VillagerStepIn@@UAEPAXI@Z	CCombatSequence_VillagerStepIn	1	1	engine/CCombatSequence_VillagerStepIn.h	008b46e0
 T3	emit ??_GCCombatSequence_WillEnflame@@UAEPAXI@Z	CCombatSequence_WillEnflame	1	1	engine/CCombatSequence_WillEnflame.h	008b5250
-T3	emit ?IsValid@CCombatSequence_WillEnflame@@UBE_NXZ	CCombatSequence_WillEnflame_Retail	1	1		009096e0
 T3	emit ??_ECCombatSequence_WillForcePush@@UAEPAXI@Z	CCombatSequence_WillForcePush	1	1	engine/CCombatSequence_WillForcePush.h	008b5310
 T3	emit ??_ECCombatSequence_WillForcePushLongRange@@UAEPAXI@Z	CCombatSequence_WillForcePushLongRange	1	1	engine/CCombatSequence_WillForcePushLongRange.h	008b53d0
 T3	emit ??_GCCombatSequence_WillLightning@@UAEPAXI@Z	CCombatSequence_WillLightning	1	1	engine/CCombatSequence_WillLightning.h	008b5190
-T3	emit ?IsValid@CCombatSequence_WillLightning@@UBE_NXZ	CCombatSequence_WillLightning_Retail	1	1		00909640
 T3	emit ??_ECCombatSequence_WillPhysicalShield@@UAEPAXI@Z	CCombatSequence_WillPhysicalShield	1	1	engine/CCombatSequence_WillPhysicalShield.h	008b5480
 T3	emit ?OnCreate@CCombatSequence_WillPhysicalShield@@UAEXXZ	CCombatSequence_WillPhysicalShield	1	1	engine/CCombatSequence_WillPhysicalShield.h	009092c0
-T3	emit ?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ	CCombatSequence_WillPhysicalShieldNonMelee_Retail	1	1		00909830
-T3	emit ?IsValid@CCombatSequence_WillPhysicalShield@@UBE_NXZ	CCombatSequence_WillPhysicalShield_Retail	1	1		00909780
 T3	emit ??_ECCombatTypeDef@@UAEPAXI@Z	CCombatTypeDef	1	1	engine/CCombatTypeDef.h	00455de3
 T3	emit ?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z	CCompressedMemoryDataInputStream_Retail	1	1		00994a40
 T3	emit ??_ECCompressedMemoryDataInputStream@@UAEPAXI@Z	CCompressedMemoryDataInputStream_Retail	1	1		00997240
@@ -7450,7 +7443,6 @@ T3	emit ?InitialiseSimulation@CEngineInternalPrimitiveAnimatedMesh@@UAEXPBVC3DMe
 T3	emit ?GetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEnginePersistentPrimi	CEngineInternalPrimitiveChanger	1	1		00bc55b0
 T3	emit ?GetAsOcclusionPrimitive@CEngineInternalPrimitiveChanger@@UAEPAVCEngineInternalP	CEngineInternalPrimitiveChanger	1	1		00bc57f0
 T3	emit ?SetChildPrimitive@CEngineInternalPrimitiveChanger@@UAEXKABVCEnginePrimitive@@K@	CEngineInternalPrimitiveChanger	1	1		00bc5c50
-T3	emit ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@	CEngineInternalPrimitiveGroup	1	1	engine/CEngineInternalPrimitiveGroup.h	00bc6130
 T3	emit ?GetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEPAVCEnginePersistentPrimiti	CEngineInternalPrimitiveGroup	1	1	engine/CEngineInternalPrimitiveGroup.h	00bc61c0
 T3	emit ?SetChildPrimitive@CEngineInternalPrimitiveGroup@@UAEXKABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveGroup	1	1	engine/CEngineInternalPrimitiveGroup.h	00bc65d0
 T3	emit ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveGroup@@UAE_NAAVC3DBoundingBox@	CEngineInternalPrimitiveGroup_Methods	1	1		00bc5ff0
@@ -7580,7 +7572,6 @@ T3	emit ?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterfac
 T3	emit ?SetQuestCardObjective@CGameScriptInterface@@UBEXABVCCharString@@000@Z	CGameScriptInterfaceMethods	1	1		00896a30
 T3	emit ?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameReso	CGameScriptInterfaceMethods	1	1		0089b110
 T3	emit ?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinio	CGameScriptInterfaceMethods	1	1		0089c560
-T3	emit ?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	CGameScriptInterfaceMethods	1	1		0089cd70
 T3	emit ?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@00_	CGameScriptInterfaceMethods	1	1		0089f910
 T3	emit ?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVe	CGameScriptInterfaceMethods	1	1		0089f9e0
 T3	emit ?CreateExperienceOrb@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@J@Z	CGameScriptInterfaceMethods	1	1		0089fbb0

@@ -1957,3 +1957,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **NF563-3 (RN563-2): 0x00BEAA50 pulled.** The quarantined `engine/_quarantine/CEngineLandscapeMap.h` counts as an existing header
     that declares the member, so NF561-2 applies (no row-local model under that PDB class name). Reissue with the quarantine include
     (NF565). The three landed rows with the same model (0x00BFD390 / 0x00BFDDB0 / 0x00BF7F70) are debt (DEBT_BY_CLASS, F563-5).
+- **HP33 (2026-12-01; coordinator via the advisor):**
+  - **Checks (coordinator):** 0x0092D7C0's new `??_7CAnimFilterAnyGroup` order matches retail 0x0127261C (slot 0 0x00834CC0, slot 1
+    0x008350D0 Clone); the Clone add's target 0x008350D0 is already agree_pdb; the `??_E` slot is HEAD debt (its `??_7` line is
+    witnessed by landed 0x008350D0). nf293 0x008424F0 (FAMILY) is a relocation target of a unit row, so it was pulled and restored
+    (HP31-2's premise holds: the AAV spelling is tabled from 0x00842DB0). Layout: 35 pairs SAME_OFFSET. Includer sample: see journal.
+  - **RHP33-1: yes** (NF557-1 / NF559-3). A call-site table line may move to the PDB spelling while the target's self waits, given an
+    NF542-2 tie per callee, only when this row is the stand-in's sole emitter, with the split moves stated. 0x00909BA0 / 0x009064B0 go
+    to HP34 (item 3) under it.
+  - **RHP33-2: 0x0089CD70 lands.** NF561-2 covers only models a port introduces or renames; HEAD's unchanged row-local CThing /
+    CThingNative view and CVectorMap specialization are debt (DEBT_BY_CLASS), retired by HP34 item 6.

@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+0089cd70	CGameScriptInterface::CanThingBe_Heard_ByOtherThing	CGameScriptInterface	catalog Module was the stand-in CGameScriptInterfaceMethods; the self is now Ego_r / FableWin ?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z (auto-re-candidates name already CGameScriptInterface::CanThingBe_Heard_ByOtherThing)

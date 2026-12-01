@@ -1,0 +1,37 @@
+0092d7c0 CAIStateGroup_GoToBed::Update RELOCATION_MATCH
+FAIL 0040f020 +22f   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004c73d0 +12b   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00662000 +11b   agree_pdb        ?GetCreatureType@CThingCreatureBase@@QBE?AW4ECreatureType@@XZ
+OK   00662c70 +5b    agree_pdb        ?HasAnim@CThingCreatureBase@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z
+OK   00693ef0 +d0    split_fixable    ??1CCreatureActionBase@@UAE@XZ   [landed: ??1CCreatureAction_PlayAnimationBase@@QAE@XZ]
+OK   006a4d00 +1e2   agree_pdb        ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+FAIL 008424f0 +a8    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z,??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharSt]
+OK   008fcf40 +24e   split_fixable    ?Terminate@CAIStateGroupBase@@QAEXXZ   [landed: ?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ,?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ,?Terminate@CJumpAtFleeingMethods@@QAEXXZ,?f4@@Y]
+OK   0092c8a0 +21    agree_pdb        ?FindFreeBanditBed@CAIStateGroup_GoToBed@@IAE_NXZ
+OK   0092d1f0 +16    agree_pdb        ?FindFreeBed@CAIStateGroup_GoToBed@@IAE_N_N@Z
+FAIL 0092d7c0 self   agree_unverified ?Update@CAIStateGroup_GoToBed@@QAEXXZ
+OK   0097d580 +204   split_fixable    ?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z   [landed: ?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z]
+OK   0097d8b0 +b0    agree_pdb        ?AIAction_PerformAction@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z
+OK   0097ec00 +19b   split_fixable    ?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z   [landed: ?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z]
+OK   0099eae0 +e1    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +39    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00a01b50 +1b3   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   0122ffcc +f1    split_fixable    ??_7CAnimFilterBase@@6B@   [landed: ??_7CAnimFilter@@6B@]
+OK   0127261c +44    split_fixable    ??_7CAnimFilterAnyGroup@@6B@   [landed: ??_7CAnimFilterSit@@6B@]
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimFilterBase: #include "engine/CAnimFilterBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimFilterAnyGroup: #include "engine/CAnimFilterAnyGroup.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCSleep: #include "engine/CTCSleep.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_PlayAnimation: #include "engine/CCreatureAction_PlayAnimation.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_GoToBed: #include "engine/CAIStateGroup_GoToBed.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (19)

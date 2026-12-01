@@ -1,0 +1,5 @@
+HP33 definer link expectation (stated before the run, R504-8):
+- unit: HEAD objects of the 11 rows v the new objects: duplicates 0 -> 0, added 0.
+- control: the new set plus byte copies of the new 0x00909640 and 0x00BC6130 objects: exactly 2 added duplicates,
+  ?IsValid@CCombatSequence_WillLightning@@UBE_NXZ and ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z
+  (their strong selves; COMDAT copies do not duplicate).

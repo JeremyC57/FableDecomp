@@ -1,0 +1,8 @@
+# leaf ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?IsDead@CThing@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetTypeFlags@CThing@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPointer@?$CIntelligentPointer@$$CBVCThingGameObject@@@@ABEPBVCThingGameObject@@XZ
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??$IS_THING_ALIVE@PBVCThingGameObject@@@@YI_NABQBVCThingGameObject@@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?GetObservedThing@CGameCameraManager@@QBEPBVCThingGameObject@@XZ
+EQ        EQ                 0084f1b0 b        pickany     14 leaf=n reach=n ?GetObservedThing@CBase@NCameraModes@@QBEPBVCThingGameObject@@XZ

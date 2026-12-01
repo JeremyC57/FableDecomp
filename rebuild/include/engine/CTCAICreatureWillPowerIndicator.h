@@ -18,6 +18,12 @@ public:
 #endif
     bool IsPoweredUp() const { return PoweredUp; }
 #endif
+#if defined(FABLE_RETAIL_CTCAICREATUREWILLPOWERINDICATOR_ISPOWEREDUP) && !defined(FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27)
+    // HP33 opt-in (2026-12-01, F560-1): the inline accessor alone, for rows that do not take the PASS27 opt-in (the CCombatSequence
+    // IsValid rows 0x00909640 / 0x009096E0 / 0x00909780 / 0x00909830 / 0x00909A00). FableWin.pdb
+    // ?IsPoweredUp@CTCAICreatureWillPowerIndicator@@QBE_NXZ (inline in retail: the byte at +0x0C read in place). No layout change.
+    bool IsPoweredUp() const { return PoweredUp; }
+#endif
 private:
     bool PoweredUp;                                                      // +0x0c
     long Timer;                                                          // +0x10

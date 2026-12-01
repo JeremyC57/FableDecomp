@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00661aa0   RELOCATION_MATCH PASS   GetCurrentMeshHeight
+0084d8b0   RELOCATION_MATCH PASS   GetObservedThingCurrentMeshHeight
+0089cd70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0089cd70   RELOCATION_MATCH PASS   CanThingBe_Heard_ByOtherThing
+00906330   RELOCATION_MATCH PASS   IsValid
+00909640   RELOCATION_MATCH PASS   IsValid
+009096e0   RELOCATION_MATCH PASS   IsValid
+00909780   RELOCATION_MATCH PASS   IsValid
+00909830   RELOCATION_MATCH PASS   IsValid
+00909a00   RELOCATION_MATCH PASS   IsValid
+0092d7c0   RELOCATION_MATCH PASS   Update
+00bc6130   RELOCATION_MATCH PASS   ResetOcclusionInfo
+
+WINS: 11
+  00661aa0 RELOCATION_MATCH CThingCreatureBase::?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ
+  0084d8b0 RELOCATION_MATCH CBase::?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ
+  0089cd70 RELOCATION_MATCH CGameScriptInterfaceMethods::?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+  00906330 RELOCATION_MATCH CCombatSequence_BanditUnblockableAttack::?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ
+  00909640 RELOCATION_MATCH CCombatSequence_WillLightning::?IsValid@CCombatSequence_WillLightning@@UBE_NXZ
+  009096e0 RELOCATION_MATCH CCombatSequence_WillEnflame::?IsValid@CCombatSequence_WillEnflame@@UBE_NXZ
+  00909780 RELOCATION_MATCH CCombatSequence_WillPhysicalShield::?IsValid@CCombatSequence_WillPhysicalShield@@UBE_NXZ
+  00909830 RELOCATION_MATCH CCombatSequence_WillPhysicalShieldNonMelee::?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
+  00909a00 RELOCATION_MATCH CCombatSequence_WillForcePushLongRange::?IsValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
+  0092d7c0 RELOCATION_MATCH CAIStateGroup_GoToBed::?Update@CAIStateGroup_GoToBed@@UAEXXZ
+  00bc6130 RELOCATION_MATCH CEngineInternalPrimitiveGroup::?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z

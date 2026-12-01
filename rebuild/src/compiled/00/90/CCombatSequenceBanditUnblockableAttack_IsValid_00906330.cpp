@@ -1,70 +1,41 @@
+// Leaf: ?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ
 // CCombatSequence_BanditUnblockableAttack::IsValid() -- valid unless the target has a combat component that is not vulnerable to unblockable attacks
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00906330, length 70 bytes (+ int3 padding).
-// Callees: CVectorMap::LowerBound @ 0x004365B0 (the inlined interface lookup for type 0x30 = bit 16 of
-// bitset dword +0x24), CTCCombat::IsVulnerableToUnblockableAttack @ 0x007331C0.
-// The CThing component-table model is the landed GetInterface shape. The target is the base's +0x20
-// (retail layout, see 0x008B0AB0). The found path returns the callee's bool through `? true : false`
-// (the false branch re-uses al, the true branch shares the `mov al,1` tail); an `||` form widens to eax.
-#include "fable_compiler.h"
-class CTCBase;
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+// Callees: CVectorMap lower bound 0x004365B0 (the expanded PeekTC of the target's TCI_COMBAT, 0x30), CTCCombat::IsVulnerableToUnblockableAttack @ 0x007331C0.
+// HP33 (2026-12-01, F560-1): onto engine/CCombatSequence_BanditUnblockableAttack.h (_VIRTUAL_MODEL) over engine/CCombatSequenceBase.h
+//   (FABLE_RETAIL_CCOMBATSEQUENCEBASE + HP33's _ACCESSORS: the protected inline FableWin.pdb GetTarget const), the engine CThing PeekTC
+//   (FABLE_RETAIL_CTHING_GETTC_EXPANDED, the 0x00909A00 form) and engine/CTCCombat.h (HP33's _ISVULNERABLETOUNBLOCKABLEATTACK). Was the row-local
+//   CThing / CTCCombat_Calls / CCombatSequenceBase_Retail models and the stand-in self ?IsValid@CCombatSequence_BanditUnblockableAttack_Retail@@UAE_NXZ.
+#include <stddef.h>
+#define FABLE_RETAIL_STLP_BITSET_INDEX
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_CTCCOMBAT_ISVULNERABLETOUNBLOCKABLEATTACK
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITUNBLOCKABLEATTACK_VIRTUAL_MODEL
+#include "engine/C3DVector.h"
 #include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                 // +0x44 sorted {type, component} vector map
-    unsigned char _pad9[0x3d];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    FABLE_FORCEINLINE bool HasInterface(long interfaceType) const   // the bitset test alone
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
-            return true;
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)   // forced: two lookups in one body exceed the inliner budget
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-struct CCombatSequenceBase_Retail {        // vtable slots 0..18, see 0x008B0AB0; only the data is needed here
-    virtual ~CCombatSequenceBase_Retail();
-    bool          Running;                     // +0x04
-    long          NoAvailableActions;          // +0x08
-    long          CurrentActionIndex;          // +0x0c
-    unsigned char CombatActions[12];           // +0x10 std::vector<CCombatAction>
-    CThing*       Creature;                    // +0x1c
-    CThing*       Target;                      // +0x20
-    bool          CreateCalled;                // +0x24
-};
-
-struct CTCCombat_Calls {                       // engine/CTCCombat.h exists; only the one call is needed, so no layout is modelled
-};
-
-struct CCombatSequence_BanditUnblockableAttack_Retail : CCombatSequenceBase_Retail {
-    virtual bool IsValid();
-};
-
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x007331C0 ?IsVulnerableToUnblockableAttack@CTCCombat@@QBE_NXZ (was ?IsVulnerableToUnblockableAttack@CTCCombat_Calls@@QAE_NXZ)
-class CTCCombat { public: bool IsVulnerableToUnblockableAttack() const; };
-bool CCombatSequence_BanditUnblockableAttack_Retail::IsValid()
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/ECombatAbilityDataType.h"
+#include "engine/CTCCombat.h"
+#include "engine/CCombatSequence_BanditUnblockableAttack.h"
+bool CCombatSequence_BanditUnblockableAttack::IsValid() const
 {
-    CTCCombat_Calls* pCombat;
-    if (Target->GetInterface(&pCombat, 0x30) && !reinterpret_cast<const CTCCombat*>(pCombat)->IsVulnerableToUnblockableAttack())
+    const CTCCombat* combat;
+    if (GetTarget().PeekTC(TCI_COMBAT, &combat) && !combat->IsVulnerableToUnblockableAttack())
         return false;
     return true;
 }

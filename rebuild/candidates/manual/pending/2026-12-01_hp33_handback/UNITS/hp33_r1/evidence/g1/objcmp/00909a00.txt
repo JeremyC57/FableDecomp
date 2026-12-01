@@ -1,0 +1,3 @@
+graded True ?IsValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 336 336
+DEF ?GetCreature@CCombatSequenceBase@@IBEABVCThingCreatureBase@@XZ - -> pickany/code

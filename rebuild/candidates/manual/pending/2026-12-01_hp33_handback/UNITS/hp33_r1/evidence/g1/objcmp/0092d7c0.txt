@@ -1,0 +1,39 @@
+graded False ?Update@CAIStateGroup_GoToBed@@QAEXXZ -> ?Update@CAIStateGroup_GoToBed@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 604 604
+DEF ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z - -> pickany/code
+DEF ??$GetTC@VCTCSleep@@@CThing@@QAEPAVCTCSleep@@J@Z pickany/code -> -
+DEF ??$GetTC@VCTCSleep@@@CThing@@QAE_NPAPAVCTCSleep@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCSleep@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCSleep@@@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ - -> pickany/code
+DEF ??_C@_06CBNGNPJL@bitset?$AA@ - -> pickany/data
+DEF ?CreatureHasAnim@CAIStateGroupBase@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z pickany/code -> -
+DEF ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ pickany/code -> -
+DEF ?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ - -> pickany/code
+DEF ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?HasTC@CThing@@QBEKJ@Z pickany/code -> -
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?IsDead@CThing@@QBE_NXZ - -> pickany/code
+DEF ?SetIsReadyToSleep@CTCSleep@@QAEXXZ - -> pickany/code
+DEF ?StatGetInterfaceType@CTCSleep@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?Update@CAIStateGroup_GoToBed@@QAEXXZ strong/code -> -
+DEF ?Update@CAIStateGroup_GoToBed@@UAEXXZ - -> strong/code
+DEF ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+DEF ?__stl_throw_out_of_range@std@@YAXPBD@Z - -> pickany/code
+DEF ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+UND ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z - new
+UND ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z head -
+UND ??RCAnimFilterAnyGroup@@UBE_NABVCAnimationEntry@@@Z - new
+UND ?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ - new
+UND ?v01@CAnimFilterBase@@UAEXXZ head -
+UND ?v02@CAnimFilterBase@@UAEXXZ head -
+UND __purecall - new
+UND _abort - new
+UND _puts - new

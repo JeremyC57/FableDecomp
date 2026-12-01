@@ -5352,7 +5352,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7309	land1011am	013ba854	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	closed	
 7310	land1011am	00b43720	?PeekThemeId@CEngineMap@@QBEJJJJ@Z	closed	
 7311	land1011am	00b43870	?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z	closed	
-7312	land1011an	00744440	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	partial	?GetHearingRadius@CTCHearing_Retail@@QAEMXZ || ?GetSoundRadius@PerceiveMethods@@QBEMXZ
+7312	land1011an	00744440	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	partial	?GetHearingRadius@CTCHearing_Retail@@QAEMXZ
 7313	land1011an	00744450	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ	closed	
 7314	land1011an	007445d0	?GetFOV@CTCPerceiveThing@@QBEMXZ	closed	
 7315	land1011an	007448f0	?GetSightRadius@CTCPerceiveThing@@QBEMXZ	closed	
@@ -9288,7 +9288,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11516	land1119nf98	00942270	??RCIsVeryCloseMotionlessCreature@@QBE_NABVCThingCreatureBase@@@Z	closed	
 11517	land1119nf98	0074dbb0	??0CCreatureAction_OnGenerate@@QAE@AAVCThingCreatureBase@@@Z	closed	
 11518	land1119nf98	006a7400	??RCThingFilter_IsLyingDown@@QBE_NABVCThing@@@Z	partial	_Cons_val_pair_morph_c@4
-11519	land1119nf98	0092d7c0	?Update@CAIStateGroup_GoToBed@@UAEXXZ	open	?Update@CAIStateGroup_GoToBed@@QAEXXZ
+11519	land1119nf98	0092d7c0	?Update@CAIStateGroup_GoToBed@@UAEXXZ	closed	
 11521	land1119h3c2831	0063f4b0	??$ForEachInRoughArea@VCThingPhysical@@V?$CFilter_Bind2@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@VCThingFindNavigationLayerAt@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@ABVCThingFindNavigationLayerAt@@@Z	closed	
 11522	land1119h3c2831	0063f7c0	??R	open	??$ForEachInRoughArea@VCThingPhysical@@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@VCThingFindNavigationLayerAt@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@ABVCThingFindNavigationLayerAt@@@Z
 11523	land1119h3c2831	00b52990	?UpdateBoxPositions@CEngineWeatherRenderer@@AAEXXZ	closed	

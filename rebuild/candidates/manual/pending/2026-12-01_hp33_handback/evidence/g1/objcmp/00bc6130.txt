@@ -1,0 +1,12 @@
+graded False ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXJ@Z -> ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z
+leaf_raw_equal True leaf_masked_equal True 72 72
+DEF ??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ - -> pickany/code
+DEF ?GetData@CEnginePrimitiveHandle@@QBEAAVCEnginePersistentPrimitiveBase@@XZ - -> pickany/code
+DEF ?IsNull@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBE_NXZ - -> pickany/code
+DEF ?IsNull@CEnginePrimitiveHandle@@QBE_NXZ - -> pickany/code
+DEF ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXJ@Z strong/code -> -
+DEF ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z - -> strong/code
+DEF ?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ - -> pickany/code
+DEF ?end@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ - -> pickany/code
+UND ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z - new
+UND ?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z head -

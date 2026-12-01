@@ -1,0 +1,9 @@
+00909a00 CCombatSequence_WillForcePushLongRange::IsValid RELOCATION_MATCH
+FAIL 004365b0 +27    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004c73d0 +65    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00909a00 self   agree_pdb        ?IsValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
+OK   013b86a0 +4c    split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+OK   013ce558 +a5    agree_pdb        ?GFastOneOverSqrtTable@@3PAKA
+FAIL SHARED_HEADER_AVAILABLE (row) CTCAICreatureWillPowerIndicator: #include "engine/CTCAICreatureWillPowerIndicator.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatSequenceBase: #include "engine/CCombatSequenceBase.h"
+NAME_GATE FAIL (3)

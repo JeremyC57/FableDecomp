@@ -1,70 +1,42 @@
+// Leaf: ?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
 // CCombatSequence_WillPhysicalShieldNonMelee::IsValid() -- invalid while the creature carries interface 0x93 (bit 19 of dword +0x30), otherwise valid unless the creature's will component (type 0xce) says its flag byte at +0xc is clear
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00909830, length 84 bytes (+ int3 padding).
-// Callees: CVectorMap::LowerBound @ 0x004365B0 (the inlined interface lookup for type 0xce = bit 14 of
-// bitset dword +0x38, tested as `test ch,40h`).
-// The creature is the base's +0x1c (retail layout, see 0x008B0AB0). The 0x93 test is the bitset alone (no lookup). The found component's byte at +0xc is returned as `!= 0 ? true : false`
-// (bare `setne al`); no will component means valid.
-#include "fable_compiler.h"
-class CTCBase;
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+// Callees: CVectorMap lower bound 0x004365B0 (the expanded PeekTC of the will-power indicator, TC 0xCE = TCI_AICREATURE_WILL_POWER_INDICATOR); the bitset test of TCI_PHYSICAL_SHIELD_SPELL (0x93) first.
+// HP33 (2026-12-01, F560-1): onto engine/CCombatSequence_WillPhysicalShieldNonMelee.h (_VIRTUAL_MODEL) over engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE
+//   + HP33's _ACCESSORS: the protected inline FableWin.pdb GetCreature const), the engine CThing PeekTC (FABLE_RETAIL_CTHING_GETTC_EXPANDED,
+//   the 0x00909A00 form) and engine/CTCAICreatureWillPowerIndicator.h (HP33's _ISPOWEREDUP: FableWin.pdb inline IsPoweredUp). Was the
+//   row-local CThing / CTCWill / CCombatSequenceBase_Retail models and the stand-in self ?IsValid@CCombatSequence_WillPhysicalShieldNonMelee_Retail@@UAE_NXZ.
+#include <stddef.h>
+#define FABLE_RETAIL_STLP_BITSET_INDEX
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CTCAICREATUREWILLPOWERINDICATOR_ISPOWEREDUP
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLPHYSICALSHIELDNONMELEE_VIRTUAL_MODEL
+#include "engine/C3DVector.h"
 #include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                 // +0x44 sorted {type, component} vector map
-    unsigned char _pad9[0x3d];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    FABLE_FORCEINLINE bool HasInterface(long interfaceType) const   // the bitset test alone
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
-            return true;
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)   // forced: two lookups in one body exceed the inliner budget
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-struct CCombatSequenceBase_Retail {        // vtable slots 0..18, see 0x008B0AB0; only the data is needed here
-    virtual ~CCombatSequenceBase_Retail();
-    bool          Running;                     // +0x04
-    long          NoAvailableActions;          // +0x08
-    long          CurrentActionIndex;          // +0x0c
-    unsigned char CombatActions[12];           // +0x10 std::vector<CCombatAction>
-    CThing*       Creature;                    // +0x1c
-    CThing*       Target;                      // +0x20
-    bool          CreateCalled;                // +0x24
-};
-
-struct CTCWill {
-    unsigned char _pad[0xc];
-    unsigned char m_flag0c;                    // +0x0c
-};
-
-struct CCombatSequence_WillPhysicalShieldNonMelee_Retail : CCombatSequenceBase_Retail {
-    virtual bool IsValid();
-};
-
-bool CCombatSequence_WillPhysicalShieldNonMelee_Retail::IsValid()
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCAICreatureWillPowerIndicator.h"
+#include "engine/CCombatSequence_WillPhysicalShieldNonMelee.h"
+bool CCombatSequence_WillPhysicalShieldNonMelee::IsValid() const
 {
-    CThing* creature = Creature;
-    if (creature->HasInterface(0x93))
+    const CThingCreatureBase& creature = GetCreature();
+    if (creature.HasTC(TCI_PHYSICAL_SHIELD_SPELL))
         return false;
-    CTCWill* pWill;
-    if (creature->GetInterface(&pWill, 0xce))
-        return pWill->m_flag0c != 0 ? true : false;
+    const CTCAICreatureWillPowerIndicator* indicator;
+    if (creature.PeekTC(TCI_AICREATURE_WILL_POWER_INDICATOR, &indicator))
+        return indicator->IsPoweredUp() ? true : false;
     return true;
 }

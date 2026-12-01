@@ -91,6 +91,11 @@ public:
  float GetCurrentMeshHeight() const;
  float GetApproxMaxMeshHeight() const;
 #endif
+#if defined(FABLE_RETAIL_CTHINGCREATUREBASE_GETCURRENTMESHHEIGHT) && !defined(FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26)
+ // HP33 opt-in (2026-12-01, F559-11 / F561-7): the GetCurrentMeshHeight declaration alone, for rows that borrowed the PASS26 opt-in for it
+ // (0x0084D8B0, 0x00661AA0). Ego_r.pdb + FableWin.pdb ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ (out of line). No layout change.
+ float GetCurrentMeshHeight() const;
+#endif
  float GetCurrentMeshRadius() const;                                     // 0x00664BA0
 private:
 #endif

@@ -1,0 +1,12 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_NARROWED	00744440	split_fixable	split_fixable	3	2	unit:0089cd70	?GetHearingRadius@CTCHearing_Retail@@QAEMXZ (0089d340) || ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ (008332e0,self)
+CHANGED	008350d0	agree_pdb	agree_pdb	1	1	-	?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ (0092d7c0,self)
+CHANGED	0089cd70	rtti_identified	agree_pdb	1	1	unit:0089cd70	?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z (self)
+CHANGED	00906330	rtti_identified	agree_pdb	1	1	unit:00906330	?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ (self)
+CHANGED	00909640	rtti_identified	agree_pdb	1	1	unit:00909640	?IsValid@CCombatSequence_WillLightning@@UBE_NXZ (self)
+CHANGED	009096e0	rtti_identified	agree_pdb	1	1	unit:009096e0	?IsValid@CCombatSequence_WillEnflame@@UBE_NXZ (self)
+CHANGED	00909780	rtti_identified	agree_pdb	1	1	unit:00909780	?IsValid@CCombatSequence_WillPhysicalShield@@UBE_NXZ (self)
+CHANGED	00909830	rtti_identified	agree_pdb	1	1	unit:00909830	?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ (self)
+CHANGED	0092d7c0	rtti_identified	agree_pdb	1	1	unit:0092d7c0	?Update@CAIStateGroup_GoToBed@@UAEXXZ (self)
+SPLIT_CLOSED	00b90390	split_fixable	agree_pdb	2	1	unit:00bc6130	?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z (00bc6130,self)
+CHANGED	00bc6130	rtti_identified	agree_pdb	1	1	unit:00bc6130	?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z (self)

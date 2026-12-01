@@ -1,0 +1,19 @@
+graded False ?IsValid@CCombatSequence_WillLightning_Retail@@UAE_NXZ -> ?IsValid@CCombatSequence_WillLightning@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 71 71
+DEF ??$GetInterface@UCTCWill@@@CThing@@QAE_NPAPAUCTCWill@@J@Z pickany/code -> -
+DEF ??$PeekTC@$$CBVCTCAICreatureWillPowerIndicator@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCAICreatureWillPowerIndicator@@@Z - -> pickany/code
+DEF ??_C@_06CBNGNPJL@bitset?$AA@ - -> pickany/data
+DEF ?GetCreature@CCombatSequenceBase@@IBEABVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?IsPoweredUp@CTCAICreatureWillPowerIndicator@@QBE_NXZ - -> pickany/code
+DEF ?IsValid@CCombatSequence_WillLightning@@UBE_NXZ - -> strong/code
+DEF ?IsValid@CCombatSequence_WillLightning_Retail@@UAE_NXZ strong/code -> -
+DEF ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+DEF ?__stl_throw_out_of_range@std@@YAXPBD@Z - -> pickany/code
+DEF ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+UND _abort - new
+UND _puts - new

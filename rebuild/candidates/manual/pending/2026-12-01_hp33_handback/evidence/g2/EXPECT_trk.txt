@@ -1,0 +1,7 @@
+HP33 tracker expectation (stated before the run; base must read agree_pdb 32,587 at b235edf632):
+- self moves to agree_pdb (stand-in or non-virtual spelling -> the PDB self): 0x00906330, 0x009096E0, 0x00909780, 0x00909830, 0x00909640,
+  0x0092D7C0 (QAE -> UAE), 0x00BC6130 (UAEXJ -> UAEXW4EEngineOcclusionLayer), 0x0089CD70 (CGameScriptInterfaceMethods -> CGameScriptInterface): +8.
+- unchanged: 0x00909A00, 0x0084D8B0, 0x00661AA0 (same self, same pairs).
+- narrowings (one stand-in spelling fewer, no new split): 0x00B90390 (?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z dropped,
+  witness 0x00BC6130 -> may reach agree_pdb), 0x00744440 (?GetSoundRadius@PerceiveMethods@@QBEMXZ dropped, witness 0x0089CD70).
+- 0 NEW_SPLIT.

@@ -1,0 +1,5 @@
+## set 0: 13 objects, duplicates 0 
+## set 1: 14 objects, duplicates 1 
+  DUP ?IsValid@CCombatSequence_WillLightning@@UBE_NXZ plant_00909640.obj 00909640.obj;
+## added by set 1: 1
+  NEWDUP ?IsValid@CCombatSequence_WillLightning@@UBE_NXZ plant_00909640.obj 00909640.obj;

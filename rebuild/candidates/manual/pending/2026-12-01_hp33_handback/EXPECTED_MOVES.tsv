@@ -1,0 +1,12 @@
+address	head_status	new_status	note
+00744440	split_fixable	split_fixable	SPLIT_NARROWED 3->2 spellings (unit:0089cd70)
+008350d0	agree_pdb	agree_pdb	CHANGED 1->1 spellings (-)
+0089cd70	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:0089cd70)
+00906330	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:00906330)
+00909640	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:00909640)
+009096e0	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:009096e0)
+00909780	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:00909780)
+00909830	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:00909830)
+0092d7c0	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:0092d7c0)
+00b90390	split_fixable	agree_pdb	SPLIT_CLOSED 2->1 spellings (unit:00bc6130)
+00bc6130	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:00bc6130)

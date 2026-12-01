@@ -1,0 +1,4 @@
+00bc6130 CEngineInternalPrimitiveGroup::ResetOcclusionInfo RELOCATION_MATCH
+OK   00b90390 +10    split_fixable    ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z   [landed: ?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z]
+OK   00bc6130 self   agree_pdb        ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z
+NAME_GATE PASS

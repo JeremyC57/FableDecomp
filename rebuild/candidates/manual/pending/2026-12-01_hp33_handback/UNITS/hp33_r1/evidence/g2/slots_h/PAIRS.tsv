@@ -1,0 +1,7 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+0092d7c0	-	slot	??_ECAnimFilterAnyGroup@@UAEPAXI@Z	00834cc0	missing	other_spelling	slot	agree_pdb	??RCAnimFilterAnyGroup@@UBE_NABVCAnimationEntry@@@Z	slot	??_7CAnimFilterAnyGroup@@6B@#0
+0092d7c0	-	slot	?v01@CAnimFilterBase@@UAEXXZ	008350d0	missing	other_spelling	slot	agree_pdb	?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ	slot	??_7CAnimFilterAnyGroup@@6B@#1
+0092d7c0	-	slot	?v02@CAnimFilterBase@@UAEXXZ	00834cd0	missing	other_spelling	slot	rtti_conflict	??_GCAnimFilterBase@@UAEPAXI@Z	slot	??_7CAnimFilterAnyGroup@@6B@#2
+0092d7c0	-	slot	??_ECAnimFilterBase@@UAEPAXI@Z	00bfea08	missing	other_spelling	slot	agree_std	__purecall	slot	??_7CAnimFilterBase@@6B@#0
+0092d7c0	-	slot	?v01@CAnimFilterBase@@UAEXXZ	00bfea08	missing	other_spelling	slot	agree_std	__purecall	slot	??_7CAnimFilterBase@@6B@#1
+0092d7c0	-	slot	?v02@CAnimFilterBase@@UAEXXZ	0041cce4	missing	other_spelling	slot	agree_pdb	??_GCAnimFilterBase@@UAEPAXI@Z	slot	??_7CAnimFilterBase@@6B@#2

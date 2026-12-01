@@ -33,6 +33,14 @@ public:
     virtual class CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();
 private:
 #endif
+#if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEGROUP_RESETOCCLUSIONINFO) && defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_RESETOCCLUSIONINFO)
+    // HP33 opt-in (2026-12-01, F560-10, row 0x00BC6130): declaration only, no layout change. Ego_r.pdb + FableWin.pdb
+    // ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z, the override of the occlusion base's slot 28
+    // (0x00B90390), so it needs that base declaration (the _RESETOCCLUSIONINFO opt-in) and adds no slot.
+public:
+    virtual void ResetOcclusionInfo(EEngineOcclusionLayer layer);       // 0x00BC6130
+private:
+#endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CEngineInternalPrimitiveGroup)==0x60);
 #else

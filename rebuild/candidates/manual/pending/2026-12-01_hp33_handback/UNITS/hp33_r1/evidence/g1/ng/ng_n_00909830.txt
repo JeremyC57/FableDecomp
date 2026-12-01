@@ -1,0 +1,4 @@
+00909830 CCombatSequence_WillPhysicalShieldNonMelee::IsValid RELOCATION_MATCH
+FAIL 004365b0 +2d    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00909830 self   agree_pdb        ?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
+NAME_GATE FAIL (1)

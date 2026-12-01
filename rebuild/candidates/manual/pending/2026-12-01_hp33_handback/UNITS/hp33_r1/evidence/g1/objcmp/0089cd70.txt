@@ -1,0 +1,6 @@
+graded False ?CanThingBe_Heard_ByOtherThing@CGameScriptInterfaceMethods@@QBE_NABUScriptMethods@@0@Z -> ?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+leaf_raw_equal True leaf_masked_equal True 247 247
+DEF ?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z - -> strong/code
+DEF ?CanThingBe_Heard_ByOtherThing@CGameScriptInterfaceMethods@@QBE_NABUScriptMethods@@0@Z strong/code -> -
+UND ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ - new
+UND ?GetSoundRadius@PerceiveMethods@@QBEMXZ head -

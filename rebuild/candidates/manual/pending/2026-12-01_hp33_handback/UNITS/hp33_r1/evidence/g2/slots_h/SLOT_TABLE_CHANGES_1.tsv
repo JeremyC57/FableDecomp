@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?v02@CAnimFilterBase@@UAEXXZ	0041cce4	0092d7c0	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 2 emitted by landed row 0092d7c0 (other_spelling; target agree_pdb)
+add	??_ECAnimFilterAnyGroup@@UAEPAXI@Z	00834cc0	0092d7c0	HP26 slot witness: ??_7CAnimFilterAnyGroup@@6B@ slot 0 emitted by landed row 0092d7c0 (other_spelling; target agree_pdb)
+add	?v02@CAnimFilterBase@@UAEXXZ	00834cd0	0092d7c0	HP26 slot witness: ??_7CAnimFilterAnyGroup@@6B@ slot 2 emitted by landed row 0092d7c0 (other_spelling; target rtti_conflict)
+add	?v01@CAnimFilterBase@@UAEXXZ	008350d0	0092d7c0	HP26 slot witness: ??_7CAnimFilterAnyGroup@@6B@ slot 1 emitted by landed row 0092d7c0 (other_spelling; target agree_pdb)
+add	??_ECAnimFilterBase@@UAEPAXI@Z	00bfea08	0092d7c0	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 0 emitted by landed row 0092d7c0 (other_spelling; target agree_std)
+add	?v01@CAnimFilterBase@@UAEXXZ	00bfea08	0092d7c0	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 1 emitted by landed row 0092d7c0 (other_spelling; target agree_std)

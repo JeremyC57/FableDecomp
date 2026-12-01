@@ -1,0 +1,111 @@
+--- a/rebuild/include/engine/CCombatSequenceBase.h
++++ b/rebuild/include/engine/CCombatSequenceBase.h
+@@ -46,6 +46,19 @@
+ public:
+ #endif
+     bool IsZoneValid() const;
++#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
++    // HP33 opt-in (2026-12-01, F560-1): declarations and inline bodies only, no layout change. FableWin.pdb (access `I`, protected):
++    // ?GetCreature@CCombatSequenceBase@@IAEAAVCThingCreatureBase@@XZ / ?GetCreature@..@@IBEABVCThingCreatureBase@@XZ and
++    // ?GetTarget@..@@IAEAAVCThingCreatureBase@@XZ / ?GetTarget@..@@IBEABVCThingCreatureBase@@XZ (inline in retail: no Fable.exe copy;
++    // the derived OnCreate / IsValid bodies read +0x1C / +0x20 in place), and Ego_r.pdb + FableWin.pdb
++    // ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z (0x008B0B10, out of line).
++protected:
++    CThingCreatureBase& GetCreature() { return Creature; }
++    const CThingCreatureBase& GetCreature() const { return Creature; }
++    CThingCreatureBase& GetTarget() { return Target; }
++    const CThingCreatureBase& GetTarget() const { return Target; }
++    void PushAction(CCombatAction& action);                                // 0x008B0B10
++#endif
+ private:
+     bool Running;
+     long NoAvailableActions, CurrentActionIndex;
+--- a/rebuild/include/engine/CTCAICreatureWillPowerIndicator.h
++++ b/rebuild/include/engine/CTCAICreatureWillPowerIndicator.h
+@@ -18,6 +18,12 @@
+ #endif
+     bool IsPoweredUp() const { return PoweredUp; }
+ #endif
++#if defined(FABLE_RETAIL_CTCAICREATUREWILLPOWERINDICATOR_ISPOWEREDUP) && !defined(FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27)
++    // HP33 opt-in (2026-12-01, F560-1): the inline accessor alone, for rows that do not take the PASS27 opt-in (the CCombatSequence
++    // IsValid rows 0x00909640 / 0x009096E0 / 0x00909780 / 0x00909830 / 0x00909A00). FableWin.pdb
++    // ?IsPoweredUp@CTCAICreatureWillPowerIndicator@@QBE_NXZ (inline in retail: the byte at +0x0C read in place). No layout change.
++    bool IsPoweredUp() const { return PoweredUp; }
++#endif
+ private:
+     bool PoweredUp;                                                      // +0x0c
+     long Timer;                                                          // +0x10
+--- a/rebuild/include/engine/CTCCombat.h
++++ b/rebuild/include/engine/CTCCombat.h
+@@ -32,6 +32,11 @@
+ public:
+  static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_COMBAT; }
+  bool IsAbleToBeKnockedDown() const;
++#ifdef FABLE_RETAIL_CTCCOMBAT_ISVULNERABLETOUNBLOCKABLEATTACK
++ // HP33 opt-in (2026-12-01, F560-1, row 0x00906330): Ego_r.pdb + FableWin.pdb ?IsVulnerableToUnblockableAttack@CTCCombat@@QBE_NXZ
++ // (out of line, landed 0x007331C0). Declaration only, no layout change.
++ bool IsVulnerableToUnblockableAttack() const;                          // 0x007331C0
++#endif
+ #ifdef FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
+  void SetIsInMiddleOfFlourishAction(bool active) { IsInMiddleOfFlourishAction = active; }
+ #endif
+--- a/rebuild/include/engine/CTCSleep.h
++++ b/rebuild/include/engine/CTCSleep.h
+@@ -33,6 +33,11 @@
+     bool GetIsReadyToSleep() { return IsReadyToSleep; }
+     bool GetFastTrack();                                                 // 0x0092C3B0
+ #endif
++#ifdef FABLE_RETAIL_CTCSLEEP_SETREADY
++    // HP33 opt-in (2026-12-01, F561-1; NF561 overlay, row 0x0092D7C0 CAIStateGroup_GoToBed::Update): FableWin.pdb ?SetIsReadyToSleep@CTCSleep@@QAEXXZ, inline in retail
++    // (`mov byte ptr [eax+0Ch],1`). Declaration with its body only: no layout change.
++    void SetIsReadyToSleep() { IsReadyToSleep = true; }
++#endif
+ protected:
+     bool IsReadyToSleep;
+     bool FastTrack;
+--- a/rebuild/include/engine/CEngineInternalPrimitiveGroup.h
++++ b/rebuild/include/engine/CEngineInternalPrimitiveGroup.h
+@@ -33,6 +33,14 @@
+     virtual class CEngineInternalPrimitiveOcclusionBase* GetAsOcclusionPrimitive();
+ private:
+ #endif
++#if defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEGROUP_RESETOCCLUSIONINFO) && defined(FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_RESETOCCLUSIONINFO)
++    // HP33 opt-in (2026-12-01, F560-10, row 0x00BC6130): declaration only, no layout change. Ego_r.pdb + FableWin.pdb
++    // ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z, the override of the occlusion base's slot 28
++    // (0x00B90390), so it needs that base declaration (the _RESETOCCLUSIONINFO opt-in) and adds no slot.
++public:
++    virtual void ResetOcclusionInfo(EEngineOcclusionLayer layer);       // 0x00BC6130
++private:
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(26, sizeof(CEngineInternalPrimitiveGroup)==0x60);
+ #else
+--- a/rebuild/include/engine/CThingCreatureBase.h
++++ b/rebuild/include/engine/CThingCreatureBase.h
+@@ -91,6 +91,11 @@
+  float GetCurrentMeshHeight() const;
+  float GetApproxMaxMeshHeight() const;
+ #endif
++#if defined(FABLE_RETAIL_CTHINGCREATUREBASE_GETCURRENTMESHHEIGHT) && !defined(FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26)
++ // HP33 opt-in (2026-12-01, F559-11 / F561-7): the GetCurrentMeshHeight declaration alone, for rows that borrowed the PASS26 opt-in for it
++ // (0x0084D8B0, 0x00661AA0). Ego_r.pdb + FableWin.pdb ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ (out of line). No layout change.
++ float GetCurrentMeshHeight() const;
++#endif
+  float GetCurrentMeshRadius() const;                                     // 0x00664BA0
+ private:
+ #endif
+--- a/rebuild/include/engine/CTCPerceiveThing.h
++++ b/rebuild/include/engine/CTCPerceiveThing.h
+@@ -364,6 +364,12 @@
+     // row's leaf). Declaration only (no layout change).
+     const CThing* GetPerceivedThing() const;                 // 0x007446A0
+ #endif
++#ifdef FABLE_RETAIL_CTCPERCEIVETHING_FLAT_GETSOUNDRADIUS
++    // HP33 flat-branch opt-in (2026-12-01, F560-4, row 0x0089CD70 CGameScriptInterface::CanThingBe_Heard_ByOtherThing): the retail
++    // branches' out-of-line GetSoundRadius on the flattened layout, Ego_r.pdb / FableWin.pdb ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
++    // (retail 0x00744440, landed by NF562). Declaration only (no layout change).
++    float GetSoundRadius() const;                            // 0x00744440
++#endif
+ #ifdef FABLE_RETAIL_CTCPERCEIVETHING_FLAT_CANSEEORSMELL
+     // NF168 flat-branch opt-in (row 0x0091DB50 CAIStateGroup_EnemyCreatureBase::GetEnemy): CanSeeOrSmellPerceivedThing() const, out of
+     // line in retail at 0x00661600 (landed row; the retail-branch FABLE_RETAIL_CTCPERCEIVETHING_CANSEEORSMELL spelling). Declaration only.

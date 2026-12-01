@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z	00b90390	00bc6130	F560-10: 0x00BC6130 now calls the base qualified, CEngineInternalPrimitiveOcclusionBase::ResetOcclusionInfo (0x00B90390's PDB self); text census: the stand-in is only in 0x00BC6130's HEAD source and self-contained test
+add	?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z	00b90390	00bc6130	the pair the new object binds (R495-2): the spelling is 0x00B90390's own self (Ego_r + FableWin), in no table line before
+delete	?GetSoundRadius@PerceiveMethods@@QBEMXZ	00744440	0089cd70	F560-4: 0x0089CD70 binds ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ (0x00744440's landed self; table line under witness 0x008332E0); text census: the stand-in is only in 0x0089CD70's HEAD source and self-contained test
+add	?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ	008350d0	0092d7c0	slot pair (HP26 / NF561-4): the new ??_7CAnimFilterAnyGroup@@6B@ slot 1 (retail 0x0127261C slot 1 = 0x008350D0) is the target's own agree_pdb self (Ego_r + FableWin); missing from the table (witness501s derive, evidence/g2/slots_n)

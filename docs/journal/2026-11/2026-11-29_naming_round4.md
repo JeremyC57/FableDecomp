@@ -1203,3 +1203,13 @@ on the first run. NF563 departures (its NOTES): one throwaway command wrote `/tm
 moved it into scratch (`r29/strays/`). NF563 first handed back ungated because the harness printed a `[handback-send-enforce]` message
 that read like a coordinator instruction; briefs now say that unfinished gates go at the top of any early report and the agent keeps
 working unless the coordinator says stop.
+
+**HP33 landed** (2026-12-01, RHP33-1 / -2): seven add-only header opt-ins and 11 rows; agree_pdb 32,602 -> 32,611 (9 moves; 0x00B90390's
+split closes). Landed in NF563's marker window after NF563's commit. Coordinator checks: 0x0092D7C0's new CAnimFilterAnyGroup vftable
+order matches retail 0x0127261C; nf293 0x008424F0's FAMILY line (a relocation target) pulled for the run and restored; HP33's resumed
+R484-1 gate shows 35 SAME_OFFSET pairs. Includer sample (one includer per header, a PASS26 and a PASS27 definer, NF563's two includers;
+11 objects graded before and after the headers, objeq.sh): 10 identical; 0x006F8010 differs only in its `?A0x` anonymous-namespace
+token, which follows the compile path (the two grade dirs differ), sections equal. The advisor ruled RHP33-1 yes (NF557-1 / NF559-3,
+sole-emitter condition) and RHP33-2 land (HEAD's unchanged row-local CThing view is debt, HP34 item 6). Every land_all stage passed on
+the first run. HP33 departures (its NOTES): one job started with a shell `&`; the R484-1 gate was missing from the brief tail and was
+run on resume (HP34's brief carries it).

@@ -1,0 +1,22 @@
+item	rows_unblocked	ported	held	reason
+F560-1 engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS) + engine/CTCAICreatureWillPowerIndicator.h (_ISPOWEREDUP) + engine/CTCCombat.h (_ISVULNERABLETOUNBLOCKABLEATTACK)	7 (+ 0x00909A00 debt)	00906330 009096e0 00909780 00909830 00909640 + 00909a00 (DEBT NF560-4 retired: plain include) (UNITS/hp33_r1)	00909ba0 009064b0	IsValid rows ported in the engine form (engine CThing PeekTC / HasTC, shared indicator / combat headers: no row-local CThing, CTCWill, CTCCombat_Calls left); 0x00909640 needed `IsPoweredUp() ? true : false` (probe 2 of 3 variants). OnCreate rows: the header port grades RELOCATION_MATCH (0x00909BA0) but the objects keep stand-ins with real names (Reset_00905fd0, @AAVCThing ctors): R499-2 / NF561-3 hold, RULINGS RHP33-1, follow-up F-HP33-1
+F560-4 engine/CTCPerceiveThing.h (FABLE_RETAIL_CTCPERCEIVETHING_FLAT_GETSOUNDRADIUS)	1	0089cd70 (UNITS/hp33_r1, pending RHP33-2)	-	binds 0x00744440's landed self (NF562); stand-in table line deleted; keeps HEAD's row-local CThing view (DEBT)
+F560-3 / F562-1 CTCOpinionSource::PostVirtualDeed	2 (0x0089C560, 0x007712F0 self)	-	0089c560	not reached: needs 0x007712F0's own port (stand-in CWorld::GetFrame callee too)
+F560-2 CTCDParticleEmitter::Create + inline CScriptThing ctor	2	-	0089f9e0 0089f910	not reached (CScriptThing.h body change needs includers proven; stand-in CreateParticle)
+F560-5 CGameScriptInterface::StartLetterBox	1	-	0089b110	not reached: four non-PDB stand-ins (MovieResource, g_Movie*) need their own respells first (R499-2)
+F560-8 CEngineInternalPrimitiveBase::SetFadeDistanceWithGamePrimitiveDefaults	1	-	00bcbc00	not reached: four std::vector<CSpriteTrailEntry> stand-ins over the header's CArray
+F561-1 engine/CTCSleep.h (FABLE_RETAIL_CTCSLEEP_SETREADY)	1	0092d7c0 (UNITS/hp33_r1)	-	NF561 draft, leaf raw-equal 604; ??_7CAnimFilterAnyGroup / ??_7CAnimFilterBase now the retail slot order (= 5 landed engine-header definers); Clone slot pair added
+F560-10 engine/CEngineInternalPrimitiveGroup.h (FABLE_RETAIL_CENGINEINTERNALPRIMITIVEGROUP_RESETOCCLUSIONINFO)	1 (closes 0x00B90390's split)	00bc6130 (UNITS/hp33_r1)	-	first probe RELOCATION_MATCH 72; stand-in line deleted, PDB pair added; 0x00B90390 split_fixable -> agree_pdb
+F559-11 / F561-7 engine/CThingCreatureBase.h (FABLE_RETAIL_CTHINGCREATUREBASE_GETCURRENTMESHHEIGHT)	2	0084d8b0 00661aa0 (UNITS/hp33_r1)	-	opt-in respell only; objects unchanged (objcmp: no DEF / UND change, leaf raw-equal)
+F559-6 (0x00A6AAA0)	-	-	-	not reached (budget)
+F559-10	-	-	-	not reached (budget)
+F561-2 (0x00941210)	1	-	-	not reached (budget): needs the CIntelligentPointer `U* const&` converting ctor opt-in (NF561 F561-2)
+F562-2 (0x009E4AD0 CDriveManager::Initialise)	-	-	-	not reached (budget)
+F562-3 (0x009D5440 CCriticalSectionLock::IsLocked)	-	-	-	not reached (budget)
+F562-4 (0x00A5B260 CBBBFileException ctor)	-	-	-	not reached (budget)
+F562-5 (0x0096A7A0 WhisperRetreat::IsRunnableLeaf)	-	-	-	not reached (budget)
+NF562-1 (CChunkedFileChunk::InitNewInstance in-class body; 0x00AA7690 + 0x00AA5A60 / 0x00AC4FE0 / 0x00ABC8E0)	-	-	-	not reached (budget)
+F563-2 (0x00A00940 CBankStateBlock CalcCRC)	-	-	-	not reached (budget; NF563's overlay already leaf raw-equal: cheapest next)
+F563-3 (0x00B481E0 CEngineLightingManager AddLightPrimitive overload)	-	-	-	not reached (budget; NF563's overlay already leaf raw-equal)
+F563-5 (engine/CEngineLandscapeMap.h out of quarantine; 0x00BFD390, 0x00BEAA50 + 2)	-	-	-	not reached (budget)
+rest of HEADER_QUEUE (open / queued; NUISystem class branch RP-9 skipped)	-	-	-	not reached (budget)

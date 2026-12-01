@@ -1,0 +1,108 @@
+006cb610	src	NOT_INCLUDED	engine/CNavigatorBase.h engine/CTCCreatureNavigation.h
+006cb610	test	NOT_INCLUDED	
+006cb6b0	src	NOT_INCLUDED	engine/CNavigatorBase.h engine/CTCCreatureNavigation.h
+006cb6b0	test	NOT_INCLUDED	
+006cb8e0	src	NOT_INCLUDED	engine/CNavigatorBase.h engine/CTCCreatureNavigation.h
+006cb8e0	test	NOT_INCLUDED	
+006cb8f0	src	NOT_INCLUDED	engine/ETCInterfaceType.h engine/CTCCreatureNavigation.h engine/CWorld.h
+006cb8f0	test	NOT_INCLUDED	
+006cb990	src	NOT_INCLUDED	engine/CNavigatorBase.h engine/CTCCreatureNavigation.h
+006cb990	test	NOT_INCLUDED	
+006cb9a0	src	NOT_INCLUDED	engine/CNavigatorBase.h engine/CTCCreatureNavigation.h
+006cb9a0	test	NOT_INCLUDED	
+006cb9b0	src	NOT_INCLUDED	engine/CNavigatorBase.h engine/CTCCreatureNavigation.h
+006cb9b0	test	NOT_INCLUDED	
+006cb9c0	src	NOT_INCLUDED	engine/CNavigatorBase.h engine/CTCCreatureNavigation.h
+006cb9c0	test	NOT_INCLUDED	
+006cba00	src	NOT_INCLUDED	engine/C3DVector.h engine/CTCCreatureNavigation.h
+006cba00	test	NOT_INCLUDED	
+006cba10	src	NOT_INCLUDED	engine/CNavigatorBase.h engine/CTCCreatureNavigation.h
+006cba10	test	NOT_INCLUDED	
+006cd540	src	NOT_INCLUDED	fable_string.h engine/CThing.h engine/CTCCreatureNavigation.h
+006cd540	test	NOT_INCLUDED	
+006cd560	src	NOT_INCLUDED	engine/ETCInterfaceType.h engine/CNavigatorBase.h engine/CTCCreatureNavigation.h
+006cd560	test	NOT_INCLUDED	
+00713740	src	NOT_INCLUDED	fable_string.h engine/C3DVector.h engine/CThing.h engine/CAnimateThing.h engine/CTCAnimationComplex.h engine/CTCScriptedControl.h engine/CTCCreatureNavigation.h
+00713740	test	NOT_INCLUDED	
+00714370	src	NOT_INCLUDED	fable_string.h engine/C3DVector.h engine/C2DVector.h stlport/fable_containers.h engine/CRightHandedSet.h engine/CCountedPointer.h engine/CThing.h engine/CTCPhysicsBase.h engine/CTCParamsPhysicsBase.h engine/CTCCarryable.h engine/CTCUserActionPointBase.h engine/CTCCreatureNavigation.h engine/NTCScriptedControl_CActionMoveTo.h
+00714370	test	NOT_INCLUDED	
+00714730	src	NOT_INCLUDED	fable_compiler.h engine/C3DVector.h engine/CTCCreatureNavigation.h engine/CVectorMap.h
+00714730	test	NOT_INCLUDED	
+00753e90	src	NOT_INCLUDED	engine/CTCLook.h engine/CMainGameComponent.h engine/CTCCreatureNavigation.h engine/C2DVector.h
+00753e90	test	NOT_INCLUDED	
+00800540	src	NOT_INCLUDED	engine/CThing.h engine/C3DVector.h engine/CVectorMap.h engine/CTCBase.h engine/CTCCreatureNavigation.h
+00800540	test	NOT_INCLUDED	
+0089b780	src	NOT_INCLUDED	fable_compiler.h engine/ETCInterfaceType.h engine/CVectorMap.h engine/C3DVector.h engine/CTCCreatureNavigation.h
+0089b780	test	NOT_INCLUDED	
+0089bdf0	src	NOT_INCLUDED	fable_compiler.h engine/C3DVector.h engine/CVectorMap.h engine/CTCCreatureNavigation.h engine/CCountedPointer.h engine/CScriptThing.h engine/CGameScriptInterface.h
+0089bdf0	test	NOT_INCLUDED	fable_compiler.h
+008dd6e0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CModeStandBase.h engine/CDefClassBase.h engine/CParentDefClassBase.h engine/CDefinitionManager.h engine/CThingAICreature.h engine/CTCBase.h fable_definition_table.h engine/CVectorMap.h
+008dd6e0	test	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CModeStandBase.h engine/CDefClassBase.h engine/CParentDefClassBase.h engine/CDefinitionManager.h engine/CThingAICreature.h engine/CTCBase.h fable_definition_table.h
+008fd050	src	NOT_INCLUDED	engine/C3DVector.h engine/CTCCreatureNavigation.h engine/CVectorMap.h
+008fd050	test	NOT_INCLUDED	
+008fd0a0	src	NOT_INCLUDED	engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/CPlayerManager.h fable_string.h engine/C3DVector.h engine/CGameDefinitionManager.h engine/CVectorMap.h
+008fd0a0	test	NOT_INCLUDED	engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/CPlayerManager.h fable_string.h
+008fdc91	src	NOT_INCLUDED	engine/CAIStateGroup_WanderAroundShops.h
+008fdc91	test	NOT_INCLUDED	
+008fdd39	src	NOT_INCLUDED	engine/CAIStateGroup_BuyFromSeller.h
+008fdd39	test	NOT_INCLUDED	
+008fdd5f	src	NOT_INCLUDED	engine/CAIStateGroup_HandyMan.h
+008fdd5f	test	NOT_INCLUDED	
+008fe50e	src	NOT_INCLUDED	engine/CAIStateGroup_TavernServer.h
+008fe50e	test	NOT_INCLUDED	
+008ff027	src	NOT_INCLUDED	engine/CThingAICreature.h engine/CThingBuilding.h engine/CTCFlammable.h engine/CAIStateGroup_MinionPutOutFires.h
+008ff027	test	NOT_INCLUDED	
+009000f2	src	NOT_INCLUDED	engine/CAIStateGroupBase.h fable_string.h engine/C3DVector.h engine/CIntelligentPointer.h engine/CAIStateGroup_WanderAroundShops.h
+009000f2	test	NOT_INCLUDED	
+0090010e	src	NOT_INCLUDED	../src/compiled/00/90/CAIStateGroupWanderAroundShops_scalardeletingdestructor_009000f2.cpp
+0090010e	test	NOT_INCLUDED	
+009002c9	src	NOT_INCLUDED	engine/CAIStateGroup_SellToBuyer.h
+009002c9	test	NOT_INCLUDED	
+0090f770	src	NOT_INCLUDED	engine/CAIBrain.h engine/CThingAICreature.h
+0090f770	test	NOT_INCLUDED	
+0090f7a0	src	NOT_INCLUDED	engine/CAIBrain.h engine/CThingAICreature.h engine/CBaseClass.h
+0090f7a0	test	NOT_INCLUDED	
+00914c60	src	NOT_INCLUDED	fable_compiler.h engine/CAIBrain.h engine/CAIStateGroupBase.h engine/CAIStateGroup_KidWanderNearKids.h engine/CThingAICreature.h engine/CThingSearchTools.h engine/CWorld.h engine/CVectorMap.h
+00914c60	test	NOT_INCLUDED	fable_compiler.h engine/CAIBrain.h engine/CAIStateGroupBase.h engine/CAIStateGroup_KidWanderNearKids.h engine/CThingAICreature.h engine/CThingSearchTools.h engine/CWorld.h
+00919a10	src	NOT_INCLUDED	engine/CAIStateGroup_BuyFromSeller.h
+00919a10	test	NOT_INCLUDED	
+0091b170	src	NOT_INCLUDED	engine/CAIStateGroup_HandyMan.h
+0091b170	test	NOT_INCLUDED	
+00927c80	src	NOT_INCLUDED	engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/CPlayerManager.h engine/CPlayer.h engine/CTCBase.h engine/_quarantine/CThing.h engine/ETCInterfaceType.h engine/CVectorMap.h engine/C3DVector.h
+00927c80	test	NOT_INCLUDED	
+0092b800	src	NOT_INCLUDED	engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h
+0092b800	test	NOT_INCLUDED	
+0092bcb0	src	NOT_INCLUDED	fable_compiler.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/CTCVillage.h engine/CVectorMap.h engine/CAIStateGroup_AvoidRegionExit.h engine/C3DVector.h
+0092bcb0	test	NOT_INCLUDED	fable_compiler.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/CTCVillage.h engine/CAIStateGroup_AvoidRegionExit.h
+00938ef0	src	NOT_INCLUDED	engine/CAIBrain.h engine/CThingAICreature.h engine/CBaseClass.h
+00938ef0	test	NOT_INCLUDED	
+00944730	src	NOT_INCLUDED	fable_compiler.h engine/ETCInterfaceType.h engine/CVectorMap.h engine/C3DVector.h engine/CAIStateGroupBase.h engine/CAIStateGroup_WorkBase.h
+00944730	test	NOT_INCLUDED	
+00944e80	src	NOT_INCLUDED	fable_compiler.h engine/ETCInterfaceType.h engine/CVectorMap.h engine/C3DVector.h engine/CAIStateGroupBase.h engine/CAIStateGroup_WorkBase.h
+00944e80	test	NOT_INCLUDED	
+00946f30	src	NOT_INCLUDED	fable_string.h engine/CThing.h engine/CThingObject.h engine/CIntelligentPointer.h engine/CAIStateGroupBase.h engine/CAIStateGroup_WanderAroundShops.h engine/ThingAlive.h
+00946f30	test	NOT_INCLUDED	
+00947280	src	NOT_INCLUDED	engine/CThing.h engine/CVectorMap.h engine/CIntelligentPointer.h engine/CAIStateGroupBase.h engine/CAIStateGroup_WorkBase.h
+00947280	test	NOT_INCLUDED	fable_compiler.h
+009473e0	src	NOT_INCLUDED	engine/C3DVector.h engine/CThing.h engine/CIntelligentPointer.h engine/GFRandom.h engine/CAIStateGroupBase.h engine/CAIStateGroup_WorkBase.h
+009473e0	test	NOT_INCLUDED	
+0094c850	src	NOT_INCLUDED	engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/C3DVector.h engine/CThing.h engine/CIntelligentPointer.h
+0094c850	test	NOT_INCLUDED	engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h
+00957b80	src	NOT_INCLUDED	engine/CAIStateGroup_HandyMan.h
+00957b80	test	NOT_INCLUDED	
+00966930	src	NOT_INCLUDED	fable_compiler.h engine/CAIStateGroup_TavernServer.h engine/C3DVector.h engine/CIntelligentPointer.h
+00966930	test	NOT_INCLUDED	
+009670a0	src	NOT_INCLUDED	engine/CTCBase.h engine/CAIStateGroup_TavernServer.h engine/CArray.h engine/CThing.h
+009670a0	test	NOT_INCLUDED	fable_compiler.h
+00967110	src	NOT_INCLUDED	engine/CTCBase.h engine/CAIStateGroup_TavernServer.h engine/CArray.h engine/CThing.h
+00967110	test	NOT_INCLUDED	fable_compiler.h
+00967250	src	NOT_INCLUDED	engine/CAIStateGroup_TavernServer.h engine/CThing.h engine/CVectorMap.h engine/CIntelligentPointer.h
+00967250	test	NOT_INCLUDED	
+00967650	src	NOT_INCLUDED	fable_compiler.h engine/CAIStateGroup_TavernServer.h engine/CThing.h engine/CVectorMap.h engine/CIntelligentPointer.h
+00967650	test	NOT_INCLUDED	
+0096d2d0	src	NOT_INCLUDED	fable_compiler.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/CTCVillage.h
+0096d2d0	test	NOT_INCLUDED	fable_compiler.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/CTCVillage.h
+0097f5b0	src	NOT_INCLUDED	engine/C3DVector.h engine/C2DVector.h stlport/fable_containers.h engine/CThing.h engine/CVectorMap.h engine/CTCCreatureNavigation.h
+0097f5b0	test	NOT_INCLUDED	
+0121f86f	src	NOT_INCLUDED	engine/CAIStateGroupInfo.h engine/CAIBrain.h engine/CAIStateGroup_MinionWander.h engine/CAIStateGroup_MinionSleep.h engine/CAIStateGroup_GoToBed.h engine/CAIStateGroup_MinionWorkInInn.h engine/CAIStateGroup_MinionReactToPlayerInteraction.h engine/CAIStateGroup_MinionGuardHeardYellForHelp.h engine/CAIStateGroup_MinionReactToCriminal.h engine/CAIStateGroup_MinionGuardReactToCriminal.h engine/CAIStateGroup_MinionGuardReactToBribe.h engine/CAIStateGroup_PerformAction.h engine/CAIStateGroup_MinionWatchFires.h engine/CAIStateGroup_MinionHasInformation.h engine/CAIStateGroup_MinionSitOnSeat.h engine/CAIStateGroup_MinionSitAtInn.h engine/CAIStateGroup_MinionSitOutside.h engine/CAIStateGroup_MinionListenToStory.h engine/CAIStateGroup_SitRoundCampfire.h engine/CAIStateGroup_MinionGossip.h engine/CAIStateGroup_BanditGossip.h engine/CAIStateGroup_MinionKidAnnoy.h engine/CAIStateGroup_MinionKidGroupTag.h engine/CAIStateGroup_MinionKidCalledToMother.h engine/CAIStateGroup_CreatureFindCover.h engine/CAIStateGroup_ChickenBeg.h engine/CAIStateGroup_BirdGroundWander.h engine/CAIStateGroup_MeleeCombatNearby.h engine/CAIStateGroup_MeleeCombatNearby2.h engine/CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose.h engine/CAIStateGroup_SeekEnemy.h engine/CAIStateGroup_SeekScriptTarget.h engine/CAIStateGroup_StealthSeekEnemy.h engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h engine/CAIStateGroup_CreatureRangedCombatUseWillShield.h engine/CAIStateGroup_VillageTaskTorch.h engine/CAIStateGroup_VillageTaskPickCrops.h engine/CAIStateGroup_VillageTaskHorn.h engine/CAIStateGroup_KidWanderNearKids.h engine/CAIStateGroup_KidHurtSelfRunToMother.h engine/CAIStateGroup_KidReactToBlockage.h engine/CAIStateGroup_IdleAtHome.h engine/CAIStateGroup_WorkAtSchool.h engine/CAIStateGroup_WorkSawingWood.h engine/CAIStateGroup_WorkHammerAnvil.h engine/CAIStateGroup_ThrowLogsOnFire.h engine/CAIStateGroup_CleanHouse.h engine/CAIStateGroup_PrepareMeal.h engine/CAIStateGroup_GazeAtHome.h engine/CAIStateGroup_GazeAtWork.h engine/CAIStateGroup_GazeOutside.h engine/CAIStateGroup_WanderAroundShops.h engine/CAIStateGroup_GoToPub.h engine/CAIStateGroup_SitInPub.h engine/CAIStateGroup_LightHomeCandle.h engine/CAIStateGroup_LightWorkCandle.h engine/CAIStateGroup_SeekPerceivedThing.h engine/CAIStateGroup_FollowPlayer.h engine/CAIStateGroup_BuyFromSeller.h engine/CAIStateGroup_SellToBuyer.h engine/CAIStateGroup_HandyMan.h engine/CAIStateGroup_LookAtInterestingThings.h engine/CAIStateGroup_StandStill.h engine/CAIStateGroup_BalverineCornered.h engine/CAIStateGroup_BalverineJumpAtFleeingEnemy.h engine/CAIStateGroup_HoverWander.h engine/CAIStateGroup_HoverWanderAroundThing.h engine/CAIStateGroup_HoverAttack.h engine/CAIStateGroup_HoverAttackUnlessTargetIsFleeing.h engine/CAIStateGroup_HoverKeepInArea.h engine/CAIStateGroup_HoverAttackArea.h engine/CAIStateGroup_HoverHornetQueenTakeDamage.h engine/CAIStateGroup_HoverHornetQueen.h engine/CAIStateGroup_EarthTroll.h engine/CAIStateGroup_RockTroll.h engine/CAIStateGroup_IceTrollIcicleAttack.h engine/CAIStateGroup_IceTrollPoundGroundAttack.h engine/CAIStateGroup_IceTrollIcicleAssault.h engine/CAIStateGroup_ScorpionKing.h engine/CAIStateGroup_JackOfBladesStage1.h engine/CAIStateGroup_JackOfBladesStage2.h engine/CAIStateGroup_MazeTeleport.h engine/CAIStateGroup_MazeRangedCombat.h engine/CAIStateGroup_MazeDefensiveMeleeCombat.h engine/CAIStateGroup_MazeShieldedChase.h engine/CAIStateGroup_MazeTutorialBattle.h engine/CAIStateGroup_MazeTutorialBattleTeleport.h engine/CAIStateGroup_MazeTutorialBattleRespondToLightning.h engine/CAIStateGroup_MazeTutorialBattleUseShield.h engine/CAIStateGroup_Guildmaster.h engine/CAIStateGroup_BriarRose.h engine/CAIStateGroup_BriarRoseWillUse.h engine/CAIStateGroup_VersusScorpionKing.h engine/CAIStateGroup_CreatureRangedCombat2.h engine/CAIStateGroup_CreatureTakeCover.h engine/CAIStateGroup_CreatureAdvanceInCover.h engine/CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets.h engine/CAIStateGroup_TestTestTest.h engine/CAIStateGroup_BeetleToggleHover.h engine/CAIStateGroup_MinionReactToTrespassing.h engine/CAIStateGroup_MinionReactToNoise.h engine/CAIStateGroup_MinionReactToCrime.h engine/CAIStateGroup_MinionLeaveRegion.h engine/CAIStateGroup_ReactToDeadLeader.h engine/CAIStateGroup_OpinionReactionRoot.h engine/CAIStateGroup_DeedReactionRoot.h engine/CAIStateGroup_BanditKingCharge.h engine/CAIStateGroup_BanditKingLunge.h engine/CAIStateGroup_BanditKingThrowWeapons.h engine/CAIStateGroup_JackDragon.h engine/CAIStateGroup_MinionFollowThing.h engine/CAIStateGroup_TavernServer.h engine/CAIStateGroup_TavernKeeper.h engine/CAIStateGroup_StealStealableItem.h engine/CAIStateGroup_RecoverStealableItem.h engine/CAIStateGroup_CarryCrateAndFollow.h engine/CAIStateGroup_WhisperRetreat.h engine/CAIStateGroup_WhisperPotionCombat.h engine/CAIStateGroup_Thunder.h engine/CAIStateGroup_Drunk.h engine/CAIStateGroup_ServeFoodAtHome.h engine/CAIStateGroup_ServeFoodAtTavern.h engine/CAIStateGroup_EatAtHome.h engine/CAIStateGroup_WifeGiveYouGift.h engine/CAIStateGroup_BanditPlayDice.h engine/CAIStateGroup_BanditPlot.h engine/CAIStateGroup_MinionGuardGreetPlayer.h engine/CAIStateGroup_ApprenticeHero.h engine/CAIStateGroup_OnHeroPush.h engine/CAIStateGroup_AvoidRegionExit.h engine/CAIStateGroup_SummonerLightningAttack.h engine/CAIStateGroup_SummonerSummon.h engine/CAIStateGroup_SummonerCharge.h
+0121f86f	test	NOT_INCLUDED	

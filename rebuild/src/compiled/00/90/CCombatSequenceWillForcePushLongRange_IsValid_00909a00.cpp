@@ -14,6 +14,10 @@
 // dot; an empty `if` drops the normalise too.) The view direction is copied out of the GetRenderCamera temporary (read through
 // the returned pointer: `fld [eax+18h] ; add eax,18h ; fld [eax+4]`), then flattened; its Y stays on the FPU stack until the
 // compare. The creature is held in a reference local (`mov edi,[ecx+1Ch]` once).
+// HP33 (2026-12-01, F560-1 / DEBT NF560-4): the row-local CCombatSequenceBase model is retired for engine/CCombatSequenceBase.h
+//   (FABLE_RETAIL_CCOMBATSEQUENCEBASE + _ACCESSORS); the creature is read through the protected inline FableWin.pdb
+//   ?GetCreature@CCombatSequenceBase@@IBEABVCThingCreatureBase@@XZ; the row-local CTCAICreatureWillPowerIndicator is retired for
+//   engine/CTCAICreatureWillPowerIndicator.h (HP33's _ISPOWEREDUP: the FableWin.pdb inline IsPoweredUp).
 #include <stddef.h>
 #define FABLE_RETAIL_STLP_BITSET_INDEX
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -35,6 +39,9 @@
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE
+#define FABLE_RETAIL_CTCAICREATUREWILLPOWERINDICATOR_ISPOWEREDUP
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
 #include "engine/C3DVector.h"
 #include "engine/CVectorMap.h"
 #include "engine/CThing.h"
@@ -43,30 +50,12 @@
 #include "engine/CWorld.h"
 #include "engine/CAIGameCameraBase.h"
 #include "engine/CCamera.h"
-class CTCAICreatureWillPowerIndicator {                    // no shared header: Ego_r.pdb PoweredUp +0x0C
-public:
-    bool IsPoweredUp() const { return PoweredUp; }         // FableWin.pdb ?IsPoweredUp@CTCAICreatureWillPowerIndicator@@QBE_NXZ (inline)
-private:
-    unsigned char _pad_0x00[0xc];
-    bool PoweredUp;                                        // +0x0C
-};
-class CCombatAction;
-class CCombatSequenceBase {                                // no shared header: Ego_r.pdb members, retail 0x28 bytes
-public:
-    virtual ~CCombatSequenceBase();
-    virtual bool IsValid() const;
-    bool                Running;                           // +0x04
-    long                NoAvailableActions;                // +0x08
-    long                CurrentActionIndex;                // +0x0C
-    unsigned char       CombatActions_[0xc];               // +0x10 std::vector<CCombatAction>
-    CThingCreatureBase* Creature;                          // +0x1C
-    CThingCreatureBase* Target;                            // +0x20
-    bool                CreateCalled;                      // +0x24
-};
+#include "engine/CTCAICreatureWillPowerIndicator.h"
+#include "engine/CCombatSequenceBase.h"
 #include "engine/CCombatSequence_WillForcePushLongRange.h"
 bool CCombatSequence_WillForcePushLongRange::IsValid() const
 {
-    const CThingCreatureBase& creature = *Creature;
+    const CThingCreatureBase& creature = GetCreature();
     const CTCAICreatureWillPowerIndicator* indicator;
     if (creature.PeekTC(TCI_AICREATURE_WILL_POWER_INDICATOR, &indicator)) {
         if (indicator->IsPoweredUp()) {

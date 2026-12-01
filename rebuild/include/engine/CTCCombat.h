@@ -32,6 +32,11 @@ void SetStruck(const NHitLocations::CHitLocation&,CHitParameters&);void OnHit(co
 public:
  static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_COMBAT; }
  bool IsAbleToBeKnockedDown() const;
+#ifdef FABLE_RETAIL_CTCCOMBAT_ISVULNERABLETOUNBLOCKABLEATTACK
+ // HP33 opt-in (2026-12-01, F560-1, row 0x00906330): Ego_r.pdb + FableWin.pdb ?IsVulnerableToUnblockableAttack@CTCCombat@@QBE_NXZ
+ // (out of line, landed 0x007331C0). Declaration only, no layout change.
+ bool IsVulnerableToUnblockableAttack() const;                          // 0x007331C0
+#endif
 #ifdef FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
  void SetIsInMiddleOfFlourishAction(bool active) { IsInMiddleOfFlourishAction = active; }
 #endif

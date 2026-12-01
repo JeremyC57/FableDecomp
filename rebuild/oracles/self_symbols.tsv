@@ -13781,7 +13781,7 @@ address	symbol	status	leaf_given
 0089c7b0	?EntityPostOpinionDeedKeepSearchingForWitnesses@CGameScriptInterface@@UBEJABVCScriptThing@@W4EOpinionDeedType@@0@Z	RELOCATION_MATCH	EntityPostOpinionDeedKeepSearchingForWitnesses
 0089c8a0	?IsDeedWitnessed@CGameScriptInterface@@UBE_NJ@Z	RELOCATION_MATCH	IsDeedWitnessed
 0089cd50	?CanThingBe_Smelled_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	RELOCATION_MATCH	CanThingBe_Smelled_ByOtherThing
-0089cd70	?CanThingBe_Heard_ByOtherThing@CGameScriptInterfaceMethods@@QBE_NABUScriptMethods@@0@Z	RELOCATION_MATCH	CanThingBe_Heard_ByOtherThing
+0089cd70	?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	RELOCATION_MATCH	?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
 0089d7c0	?SetAbilityAvailability@CGameScriptInterface@@UBEXW4EHeroAbility@@_N@Z	RELOCATION_MATCH	SetAbilityAvailability@CGameScriptInterface
 0089e4c0	?CGameScriptInterface_AddScreenTitleMessage@@YIXPAXK0M_N@Z	RELOCATION_MATCH	AddScreenTitleMessage
 0089e540	?GiveHeroYesNoQuestion@CGameScriptInterface@@UBEXABVCCharString@@000_N@Z	RELOCATION_MATCH	GiveHeroYesNoQuestion
@@ -16098,7 +16098,7 @@ address	symbol	status	leaf_given
 00905fd0	?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00906150	?OnCreate@CCombatSequence_GenericLeader@@UAEXXZ	RELOCATION_MATCH	OnCreate
 009062a0	?OnCreate@CCombatSequence_BanditAttackSide@@UAEXXZ	RELOCATION_MATCH	OnCreate
-00906330	?IsValid@CCombatSequence_BanditUnblockableAttack_Retail@@UAE_NXZ	RELOCATION_MATCH	IsValid
+00906330	?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ
 00906380	?OnCreate@CCombatSequence_BanditUnblockableAttack@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_BanditUnblockableAttack@@QAEXXZ
 009064b0	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe
 00906630	?OnCreate@CCombatSequence_BanditAttackFar@@UAEXXZ	RELOCATION_MATCH	OnCreate
@@ -16209,10 +16209,10 @@ address	symbol	status	leaf_given
 009091d0	?OnCreate@CCombatSequence_WillEnflame@@UAEXXZ	RELOCATION_MATCH	OnCreate
 009092c0	?OnCreate@CCombatSequence_WillPhysicalShield@@QAEXXZ	RELOCATION_MATCH	OnCreate
 009093f0	?OnCreate@CCombatSequence_WillPhysicalShieldNonMelee@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_WillPhysicalShieldNonMelee@@UAEXXZ
-00909640	?IsValid@CCombatSequence_WillLightning_Retail@@UAE_NXZ	RELOCATION_MATCH	IsValid
-009096e0	?IsValid@CCombatSequence_WillEnflame_Retail@@UAE_NXZ	RELOCATION_MATCH	IsValid
-00909780	?IsValid@CCombatSequence_WillPhysicalShield_Retail@@UAE_NXZ	RELOCATION_MATCH	IsValid
-00909830	?IsValid@CCombatSequence_WillPhysicalShieldNonMelee_Retail@@UAE_NXZ	RELOCATION_MATCH	IsValid
+00909640	?IsValid@CCombatSequence_WillLightning@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillLightning@@UBE_NXZ
+009096e0	?IsValid@CCombatSequence_WillEnflame@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillEnflame@@UBE_NXZ
+00909780	?IsValid@CCombatSequence_WillPhysicalShield@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillPhysicalShield@@UBE_NXZ
+00909830	?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
 009098e0	?IsValid@CCombatSequence_WillForcePush@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillForcePush@@UBE_NXZ
 00909ba0	?OnCreate@CCombatSequenceWhisperAdvance@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequenceWhisperAdvance
 00909da0	?OnCreate@CCombatSequenceWhisperAttack360@@UAEXXZ	RELOCATION_MATCH	OnCreate
@@ -21993,7 +21993,7 @@ address	symbol	status	leaf_given
 00bc5fc0	?GetBoundingBoxTransform@CEngineInternalPrimitiveGroup@@UAE_NAAVCMatrix3x4@@@Z	RELOCATION_MATCH	GetBoundingBoxTransform
 00bc5ff0	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveGroup_Methods@@QAE_NAAVC3DBoundingBox@@@Z	MATCH	GetBoundingBoxWorldSpace
 00bc6100	?PostRender@CEngineInternalPrimitiveGroup@@UAEXXZ	MATCH	PostRender
-00bc6130	?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXJ@Z	RELOCATION_MATCH	ResetOcclusionInfo
+00bc6130	?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z	RELOCATION_MATCH	?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z
 00bc61c0	?GetChildPrimitive@CEngineInternalPrimitiveGroup@@QAEPAVCEngineInternalPrimitiveBase@@K@Z	MATCH	GetChildPrimitive
 00bc6340	?RenderPrimitive@CEnginePrimitiveGroupManager@@UAEJAAVCEngineInternalPrimitiveBase@@JAAVCEngineSubPrimitiveChain@@@Z	RELOCATION_MATCH	?RenderPrimitive@CEnginePrimitiveGroupManager
 00bc64d0	?Update@CEngineInternalPrimitiveGroup@@UAEXABVCEnginePrimitive@@K@Z	RELOCATION_MATCH	?Update@CEngineInternalPrimitiveGroup@@UAEXABVCEnginePrimitive@@K@Z
@@ -28764,3 +28764,5 @@ address	symbol	status	leaf_given
 00744440	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	MATCH	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
 00744450	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ	MATCH	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ
 00946f30	?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ
+00909a00	?IsValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
+0092d7c0	?Update@CAIStateGroup_GoToBed@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_GoToBed@@UAEXXZ

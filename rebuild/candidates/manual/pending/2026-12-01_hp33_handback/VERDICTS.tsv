@@ -1,0 +1,15 @@
+address	verdict	unit	reason
+00906330	ready	hp33_r1	RELOCATION_MATCH both, leaf raw-equal 70, strict HEADER_POLICY -> PASS, all gates
+009096e0	ready	hp33_r1	RELOCATION_MATCH both, leaf raw-equal 71, strict HEADER_POLICY -> PASS, all gates
+00909780	ready	hp33_r1	RELOCATION_MATCH both, leaf raw-equal 84, strict HEADER_POLICY -> PASS, all gates
+00909830	ready	hp33_r1	RELOCATION_MATCH both, leaf raw-equal 84, strict HEADER_POLICY -> PASS, all gates
+00909640	ready	hp33_r1	RELOCATION_MATCH both, leaf raw-equal 71, strict HEADER_POLICY -> PASS, all gates
+00909a00	ready	hp33_r1	RELOCATION_MATCH both, leaf raw-equal 336, strict HEADER_POLICY -> PASS (WARN 2 -> 0), self unchanged
+0084d8b0	ready	hp33_r1	RELOCATION_MATCH both, object unchanged (opt-in respell)
+00661aa0	ready	hp33_r1	RELOCATION_MATCH both, object unchanged (opt-in respell)
+0092d7c0	ready	hp33_r1	RELOCATION_MATCH both, leaf raw-equal 604, strict HEADER_POLICY (WARN 14) -> PASS (0)
+00bc6130	ready	hp33_r1	RELOCATION_MATCH both, leaf raw-equal 72, strict HEADER_POLICY (WARN 4) -> PASS (0)
+0089cd70	ready_pending_ruling	hp33_r1	RHP33-2 (NF561-2 reach); RELOCATION_MATCH both, leaf raw-equal 247, strict HEADER_POLICY both (WARN 1 = 1, HEAD's local CThing: DEBT), non-strict PASS both
+00909ba0	held	-	R499-2 (HOLDS.tsv, RHP33-1)
+009064b0	held	-	R499-2 (HOLDS.tsv, RHP33-1)
+0089c560	held	-	not reached (HOLDS.tsv)

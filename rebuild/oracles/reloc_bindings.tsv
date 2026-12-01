@@ -4965,7 +4965,6 @@ _SpriteHelper@4	00bade40	00baf9e0
 ??_7CVertexShader_Retail@@6B@	0129b3d0	00bc5420
 ?reserve_00bc5e90@CRetailHandleVector@@QAEXK@Z	00bc5e90	00bc5ae0
 ??_7CEngineInternalPrimitiveChanger@@6B@	012a662c	00bc5b70
-?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z	00b90390	00bc6130
 ?Add@CInner@@QAEXH@Z	00bc5e90	00bc64d0
 ??_7CEngineInternalPrimitiveGroup@@6B@	012a66e4	00bc64f0
 ??_7CEngineInternalPrimitive2DText@@6B@	012a67e4	00bc68b0
@@ -35383,7 +35382,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?GetObjectAttached@CTCWallMount@@QAEPAVCThing@@XZ	007de4e0	007efe70
 ?HasEffect@CTCWallMountEffects@@QBE_NXZ	007df3d0	007efe70
 ?OnWallMountUseAction@CTCWallMountEffects@@QAE_NAAVCThingCreatureBase@@@Z	007df4b0	007efe70
-?GetSoundRadius@PerceiveMethods@@QBEMXZ	00744440	0089cd70
 ?SetAICasting@CTCWillLightning@@QAEXJ@Z	0079f960	008b9c90
 ?SetTargetOverride@CTCWillLightning@@QAEXPAVCThing@@@Z	0079f910	008b9c90
 ?SetTimeToCastLightning@CTCWillLightning@@QAEXM@Z	0079f5f0	008b9c90
@@ -40832,3 +40830,5 @@ __purecall	00bfea08	00418b7a
 ?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z	0064f93f	00891b20
 ?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z	00bb6d70	00bba1e0
 ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z	00aa7690	00aa75c0
+?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z	00b90390	00bc6130
+?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ	008350d0	0092d7c0

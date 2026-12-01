@@ -46,6 +46,19 @@ protected:
 public:
 #endif
     bool IsZoneValid() const;
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+    // HP33 opt-in (2026-12-01, F560-1): declarations and inline bodies only, no layout change. FableWin.pdb (access `I`, protected):
+    // ?GetCreature@CCombatSequenceBase@@IAEAAVCThingCreatureBase@@XZ / ?GetCreature@..@@IBEABVCThingCreatureBase@@XZ and
+    // ?GetTarget@..@@IAEAAVCThingCreatureBase@@XZ / ?GetTarget@..@@IBEABVCThingCreatureBase@@XZ (inline in retail: no Fable.exe copy;
+    // the derived OnCreate / IsValid bodies read +0x1C / +0x20 in place), and Ego_r.pdb + FableWin.pdb
+    // ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z (0x008B0B10, out of line).
+protected:
+    CThingCreatureBase& GetCreature() { return Creature; }
+    const CThingCreatureBase& GetCreature() const { return Creature; }
+    CThingCreatureBase& GetTarget() { return Target; }
+    const CThingCreatureBase& GetTarget() const { return Target; }
+    void PushAction(CCombatAction& action);                                // 0x008B0B10
+#endif
 private:
     bool Running;
     long NoAvailableActions, CurrentActionIndex;

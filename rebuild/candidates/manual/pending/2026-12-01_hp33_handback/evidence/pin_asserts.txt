@@ -1,0 +1,5 @@
+engine/CTCSleep.h                                  pinned 0
+engine/CEngineInternalPrimitiveGroup.h             pinned 0
+engine/CThingCreatureBase.h                        pinned 0
+engine/CTCPerceiveThing.h                          pinned 0
+total pinned 0

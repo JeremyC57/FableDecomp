@@ -1,0 +1,3 @@
+address	kind	detail
+0089cd70	strict WARN (HEAD debt, unchanged)	SHARED_HEADER_AVAILABLE CThing (engine/CThing.h): the row keeps HEAD's row-local CThing (GetPos) / CThingNative view and its CVectorMap<ETCInterfaceType,...> explicit specialization (NF557-3: a naming port's scope is the self's class); 1 WARN HEAD and new, HEADER_POLICY both sides strict, RELOCATION_MATCH PASS non-strict both. Next: onto engine CThing PeekTC (the 0x00909640 form) once the CScriptThing view allows it.
+0092d7c0	pick-any NEQ (HEAD debt, unchanged)	??_GCAnimFilterBase@@UAEPAXI@Z reads EQ_AMBIG (NEQ at 0x00429A45, EQ at 0x00834CD0), leaf=n reach=n, the same pk line in HEAD's object (R525-1 / RHP25-2: present in HEAD, so debt, not a hold).

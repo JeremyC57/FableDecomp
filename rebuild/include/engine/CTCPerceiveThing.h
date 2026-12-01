@@ -364,6 +364,12 @@ public:
     // row's leaf). Declaration only (no layout change).
     const CThing* GetPerceivedThing() const;                 // 0x007446A0
 #endif
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_FLAT_GETSOUNDRADIUS
+    // HP33 flat-branch opt-in (2026-12-01, F560-4, row 0x0089CD70 CGameScriptInterface::CanThingBe_Heard_ByOtherThing): the retail
+    // branches' out-of-line GetSoundRadius on the flattened layout, Ego_r.pdb / FableWin.pdb ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
+    // (retail 0x00744440, landed by NF562). Declaration only (no layout change).
+    float GetSoundRadius() const;                            // 0x00744440
+#endif
 #ifdef FABLE_RETAIL_CTCPERCEIVETHING_FLAT_CANSEEORSMELL
     // NF168 flat-branch opt-in (row 0x0091DB50 CAIStateGroup_EnemyCreatureBase::GetEnemy): CanSeeOrSmellPerceivedThing() const, out of
     // line in retail at 0x00661600 (landed row; the retail-branch FABLE_RETAIL_CTCPERCEIVETHING_CANSEEORSMELL spelling). Declaration only.

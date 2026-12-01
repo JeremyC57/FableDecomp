@@ -1,0 +1,16 @@
+008b0020	src	NOT_INCLUDED	fable_string.h engine/CCombatSequence_FodderMainAttack.h
+008b0020	test	NOT_INCLUDED	
+008b0440	src	NOT_INCLUDED	fable_string.h engine/CCombatSequenceWhisperSortYourselfOut.h
+008b0440	test	NOT_INCLUDED	
+008b04c0	src	NOT_INCLUDED	fable_string.h engine/CCombatSequence2StrikeCombo.h
+008b04c0	test	NOT_INCLUDED	
+008b4820	src	NOT_INCLUDED	engine/CCombatSequence_VillagerComboUnblockable.h
+008b4820	test	NOT_INCLUDED	
+008b4f10	src	NOT_INCLUDED	engine/CCombatSequence2StrikeCombo.h
+008b4f10	test	NOT_INCLUDED	
+00906380	src	NOT_INCLUDED	engine/CCombatSequence_BanditUnblockableAttack.h engine/CCreatureAction_LeapBack.h engine/CCreatureAction_CombatIdle.h engine/CCreatureAction_UnblockableMidAttack.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h fable_string.h engine/C3DVector.h
+00906380	test	NOT_INCLUDED	
+009092c0	src	NOT_INCLUDED	engine/CCombatSequence_WillPhysicalShield.h engine/CCreatureAction_PlayCombatAnimation.h engine/CCreatureAction_CastPhysicalShieldSpell.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h fable_string.h
+009092c0	test	NOT_INCLUDED	
+009093f0	src	NOT_INCLUDED	engine/CCombatSequence_WillPhysicalShieldNonMelee.h engine/CCreatureAction_PlayCombatAnimation.h engine/CCreatureAction_CastPhysicalShieldSpell.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h fable_string.h
+009093f0	test	NOT_INCLUDED	

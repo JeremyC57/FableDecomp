@@ -1,0 +1,6 @@
+HP33 definer link, second clause (stated before the run, R504-8): the landed rows whose self the unit's new objects gain as pick-any COMDATs,
+0x004CC340 (??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z, gained by 0x0092D7C0) and 0x00410DE0
+(?test@?$bitset@$0BBC@@std@@QBE_NI@Z, gained by the five engine-form rows and 0x0092D7C0), HEAD objects added to both sets.
+Expected: duplicates HEAD set = new set, added 0 (both selves are template / inline COMDATs in their own objects as in ours; landed engine-form
+rows such as 0x0092DA20 already emit the same COMDATs).
+Control: + a byte copy of the new 0x00909640 object: exactly 1 added, ?IsValid@CCombatSequence_WillLightning@@UBE_NXZ.

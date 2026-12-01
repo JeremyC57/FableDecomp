@@ -1,0 +1,27 @@
+# leaf ?Update@CAIStateGroup_GoToBed@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n _sqrtf
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?sqrt@@YAMM@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@MMM@Z
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     35 leaf=n reach=n ??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ?GetSquaredMagnitude@C3DVector@@QBEMXZ
+EQ        EQ                 00c25970 b,c      pickany     33 leaf=n reach=n ?GetMagnitude@C3DVector@@QBEMXZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CAnimFilterBase@@UAE@XZ
+EQ_AMBIG  NEQ                00429a45 c        pickany     31 leaf=n reach=n ??_GCAnimFilterBase@@UAEPAXI@Z
+EQ_AMBIG  EQ                 00834cd0 c        pickany     31 leaf=n reach=n ??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0CSoundPair@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ?HasTC@CThing@@QBEKJ@Z
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?CreatureHasAnim@CAIStateGroupBase@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CAnimFilterAnyGroup@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CCreatureAction_PlayAnimation@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CAnimFilterBase@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CAnimFilterAnyGroup@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z
+EQ        EQ                 0040f020 a,b      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ        ADDR_CONFLICT(EQ)  006804c0 c        pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ??$GetTC@VCTCSleep@@@CThing@@QAEPAVCTCSleep@@J@Z

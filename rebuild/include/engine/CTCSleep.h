@@ -33,6 +33,11 @@ public:
     bool GetIsReadyToSleep() { return IsReadyToSleep; }
     bool GetFastTrack();                                                 // 0x0092C3B0
 #endif
+#ifdef FABLE_RETAIL_CTCSLEEP_SETREADY
+    // HP33 opt-in (2026-12-01, F561-1; NF561 overlay, row 0x0092D7C0 CAIStateGroup_GoToBed::Update): FableWin.pdb ?SetIsReadyToSleep@CTCSleep@@QAEXXZ, inline in retail
+    // (`mov byte ptr [eax+0Ch],1`). Declaration with its body only: no layout change.
+    void SetIsReadyToSleep() { IsReadyToSleep = true; }
+#endif
 protected:
     bool IsReadyToSleep;
     bool FastTrack;

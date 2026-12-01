@@ -1,0 +1,54 @@
+# HP33 callee pairs HEAD v new (grade_src pairs); target self / status from the tracker rec of the unit run u_r1b (R507-4), table = the unit run's table
+## 00906330 head RELOCATION_MATCH new RELOCATION_MATCH pairs 2 -> 2
+  SAME ?IsVulnerableToUnblockableAttack@CTCCombat@@QBE_NXZ -> 007331c0  target_status=agree_pdb self_eq=True table_witness=00906330
+  SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z -> 004365b0  target_status=split_unknown self_eq=True table_witness=005c47d5
+## 009096e0 head RELOCATION_MATCH new RELOCATION_MATCH pairs 1 -> 1
+  SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z -> 004365b0  target_status=split_unknown self_eq=True table_witness=005c47d5
+## 00909780 head RELOCATION_MATCH new RELOCATION_MATCH pairs 1 -> 1
+  SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z -> 004365b0  target_status=split_unknown self_eq=True table_witness=005c47d5
+## 00909830 head RELOCATION_MATCH new RELOCATION_MATCH pairs 1 -> 1
+  SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z -> 004365b0  target_status=split_unknown self_eq=True table_witness=005c47d5
+## 00909640 head RELOCATION_MATCH new RELOCATION_MATCH pairs 1 -> 1
+  SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z -> 004365b0  target_status=split_unknown self_eq=True table_witness=005c47d5
+## 00909a00 head RELOCATION_MATCH new RELOCATION_MATCH pairs 4 -> 4
+  SAME ?GFastOneOverSqrtTable@@3PAKA -> 013ce558  target_status=agree_pdb self_eq=False table_witness=007af0f0
+  SAME ?GetPos@CThing@@QBEABVC3DVector@@XZ -> 004c73d0  target_status=split_fixable self_eq=True table_witness=00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+  SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z -> 004365b0  target_status=split_unknown self_eq=True table_witness=005c47d5
+  SAME ?PMainGameComponent@CMainGameComponent@@1PAV1@A -> 013b86a0  target_status=split_fixable self_eq=False table_witness=00929650
+## 0084d8b0 head RELOCATION_MATCH new RELOCATION_MATCH pairs 2 -> 2
+  SAME ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ -> 00661aa0  target_status=agree_pdb self_eq=True table_witness=0084d8b0
+  SAME ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ -> 00a01b50  target_status=split_fixable self_eq=True table_witness=00487ef0
+## 00661aa0 head RELOCATION_MATCH new RELOCATION_MATCH pairs 4 -> 4
+  SAME ??0CCharString@@QAE@PBDJ@Z -> 0099ebf0  target_status=split_fixable self_eq=True table_witness=00636e90
+  SAME ??1CCharString@@QAE@XZ -> 0099eae0  target_status=split_fixable self_eq=True table_witness=00433530,00443cf0,008fd2ca
+  SAME ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z -> 004c08c0  target_status=split_fixable self_eq=True table_witness=00942b30
+  SAME ?GetPos@CThing@@QBEABVC3DVector@@XZ -> 004c73d0  target_status=split_fixable self_eq=True table_witness=00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+## 0092d7c0 head RELOCATION_MATCH new RELOCATION_MATCH pairs 18 -> 18
+  NEW  ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z -> 008424f0  target_status=split_fixable self_eq=False table_witness=00842db0
+  GONE ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z -> 008424f0  target_status=split_fixable self_eq=True table_witness=00942920
+  SAME ??0CCharString@@QAE@PBDJ@Z -> 0099ebf0  target_status=split_fixable self_eq=True table_witness=00636e90
+  SAME ??1CCharString@@QAE@XZ -> 0099eae0  target_status=split_fixable self_eq=True table_witness=00433530,00443cf0,008fd2ca
+  SAME ??1CCreatureActionBase@@UAE@XZ -> 00693ef0  target_status=split_fixable self_eq=True table_witness=0062e900
+  SAME ??_7CAnimFilterAnyGroup@@6B@ -> 0127261c  target_status=split_fixable self_eq=False table_witness=008350d0
+  SAME ??_7CAnimFilterBase@@6B@ -> 0122ffcc  target_status=split_fixable self_eq=False table_witness=0041cce4
+  SAME ?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z -> 0097d580  target_status=split_fixable self_eq=True table_witness=0093b1d0
+  SAME ?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z -> 0097ec00  target_status=split_fixable self_eq=True table_witness=0093b1d0
+  SAME ?AIAction_PerformAction@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z -> 0097d8b0  target_status=agree_pdb self_eq=True table_witness=0093b1d0
+  SAME ?FindFreeBanditBed@CAIStateGroup_GoToBed@@IAE_NXZ -> 0092c8a0  target_status=agree_pdb self_eq=True table_witness=0092d6f0
+  SAME ?FindFreeBed@CAIStateGroup_GoToBed@@IAE_N_N@Z -> 0092d1f0  target_status=agree_pdb self_eq=True table_witness=0092d6f0
+  SAME ?GetCreatureType@CThingCreatureBase@@QBE?AW4ECreatureType@@XZ -> 00662000  target_status=agree_pdb self_eq=True table_witness=00502b00
+  SAME ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ -> 00a01b50  target_status=split_fixable self_eq=True table_witness=00487ef0
+  SAME ?GetPos@CThing@@QBEABVC3DVector@@XZ -> 004c73d0  target_status=split_fixable self_eq=True table_witness=00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+  SAME ?HasAnim@CThingCreatureBase@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z -> 00662c70  target_status=agree_pdb self_eq=True table_witness=008619c0
+  SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z -> 0040f020  target_status=split_unknown self_eq=True table_witness=00635080
+  SAME ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ -> 006a4d00  target_status=agree_pdb self_eq=True table_witness=00812ca0,0083be90,0092e950,0093cb20,0094dac0
+  SAME ?Terminate@CAIStateGroupBase@@QAEXXZ -> 008fcf40  target_status=split_fixable self_eq=True table_witness=0088b6f0
+## 00bc6130 head RELOCATION_MATCH new RELOCATION_MATCH pairs 1 -> 1
+  NEW  ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z -> 00b90390  target_status=agree_pdb self_eq=True table_witness=00bc6130
+  GONE ?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z -> 00b90390  target_status=agree_pdb self_eq=False table_witness=-
+## 0089cd70 head RELOCATION_MATCH new RELOCATION_MATCH pairs 4 -> 4
+  NEW  ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ -> 00744440  target_status=split_fixable self_eq=True table_witness=008332e0
+  GONE ?GetSoundRadius@PerceiveMethods@@QBEMXZ -> 00744440  target_status=split_fixable self_eq=False table_witness=-
+  SAME ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ -> 007446a0  target_status=agree_pdb self_eq=True table_witness=00864250
+  SAME ?GetPos@CThing@@QBEABVC3DVector@@XZ -> 004c73d0  target_status=split_fixable self_eq=True table_witness=00713180,007fa450,008569c0,008981c0,008bf0f0,008c0730,008d6860,008e07f0,00911a00,00915080,009167f0,00918ac0,00918b50,00920990,0093dcd0,0094f090,0095a2c0,00965210
+  SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z -> 0040f020  target_status=split_unknown self_eq=True table_witness=00635080

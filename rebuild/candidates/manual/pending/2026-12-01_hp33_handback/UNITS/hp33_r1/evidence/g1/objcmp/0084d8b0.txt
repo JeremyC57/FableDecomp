@@ -1,0 +1,2 @@
+graded True ?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ
+leaf_raw_equal True leaf_masked_equal True 81 81

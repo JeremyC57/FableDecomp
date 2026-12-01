@@ -1,0 +1,7 @@
+## set 0: 11 objects, duplicates 0 
+## set 1: 13 objects, duplicates 2 
+  DUP ?IsValid@CCombatSequence_WillLightning@@UBE_NXZ plant_00909640.obj 00909640.obj;
+  DUP ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z plant_00bc6130.obj 00bc6130.obj;
+## added by set 1: 2
+  NEWDUP ?IsValid@CCombatSequence_WillLightning@@UBE_NXZ plant_00909640.obj 00909640.obj;
+  NEWDUP ?ResetOcclusionInfo@CEngineInternalPrimitiveGroup@@UAEXW4EEngineOcclusionLayer@@@Z plant_00bc6130.obj 00bc6130.obj;

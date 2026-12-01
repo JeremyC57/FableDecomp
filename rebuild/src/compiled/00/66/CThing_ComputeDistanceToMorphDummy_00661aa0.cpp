@@ -8,8 +8,8 @@
 //   0x0084D8B0 tail-jumps to it where retail calls 0x00661AA0 (evidence/identity/callseq_f559.txt; the coordinator reproduced the tie);
 //   FableWin 0x01D99DA0 is the same function (GetTCGraphicAppearance, GetDummyObject, GetPos, GetAccurateMagnitude). Both PDBs spell it
 //   ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ, which the table already binds here from 0x0084D8B0 (NF559 B3). Onto engine/CThingCreatureBase.h
-//   (the declaration sits under FABLE_RETAIL_CTHINGCREATUREBASE_MESHSIZE + FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26, borrowed as 0x0084D8B0
-//   does, F559-11). Was the row-local ?ComputeDistanceToMorphDummy@CThing@@QAEMXZ (a name in no PDB set; the catalog label followed it).
+//   (the declaration sits under FABLE_RETAIL_CTHINGCREATUREBASE_MESHSIZE + FABLE_RETAIL_CTHINGCREATUREBASE_GETCURRENTMESHHEIGHT, HP33's
+//   dedicated opt-in for F559-11; the PASS26 borrow is gone). Was the row-local ?ComputeDistanceToMorphDummy@CThing@@QAEMXZ (a name in no PDB set; the catalog label followed it).
 // Shape: the dummy name is a named local in its own `{}` block; the lookup result is kept negated in bl across its destructor
 //   (`neg ; sbb ; inc` = `? false : true`); the appearance pointer is read after the string ctor (ecx before the argument pushes).
 #define FABLE_RETAIL_BASE_OBJECT
@@ -22,7 +22,7 @@
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGCREATUREBASE_MESHSIZE
-#define FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETCURRENTMESHHEIGHT   // HP33: the dedicated opt-in (was the borrowed FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CRIGHTHANDEDSET
