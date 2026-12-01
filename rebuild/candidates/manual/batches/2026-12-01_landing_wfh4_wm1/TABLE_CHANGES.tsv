@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?CRegions_GetEntry@@YIPAXPAUCRegions@@@Z	004fc180	0088e340	WH4A-WORLDMAP F-WB1-WORLDMAP: GONE. 0x0088E340 was the only witness of this free-function stand-in and no longer emits it (its REL32 at +0x22 now binds ?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z, the target self, tabled under 00729c50: NF517, no second line); old-spelling census: no landed source or test spells it (grep over rebuild/src rebuild/tests rebuild/include, evidence/census/old_spellings.txt)

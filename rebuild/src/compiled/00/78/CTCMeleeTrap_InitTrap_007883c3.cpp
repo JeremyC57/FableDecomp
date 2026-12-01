@@ -1,7 +1,9 @@
 // Leaf: ?InitTrap@CTCMeleeTrap@@MAEXXZ
 // CTCMeleeTrap::InitTrap() -- reset PlayingContinuous / StrikeAnimation; a type-3 trap runs its own start routine (0x00788198), any other trap initialises its "DEFAULT" animation without looping
+// Naming (WH4B-MELEETRAP, 2026-12-01): the type-3 start routine 0x00788198 is Ego_r.pdb / FableWin.pdb
+// ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ (private; was the stand-in public StartType3Trap); landed with the 0x00788198 unit.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007883C3, length 67 bytes.
-// Callees: the type-3 start routine @ 0x00788198 (__fastcall on the trap; manifest "CEngine::ChangeCameraAngle" propagated),
+// Callees: CTCMeleeTrap::InitialiseContinuousPlay() @ 0x00788198 (manifest "CEngine::ChangeCameraAngle" propagated),
 // CCharString::CCharString(const char*, long) @ 0x0099EBF0 (literal "DEFAULT" @ 0x01230554, length -1),
 // CTCMeleeTrap::InitialiseAnimation(const CCharString&, bool) @ 0x0078809B, CCharString::~CCharString @ 0x0099EAE0.
 // Layout (local model, no engine header): the trap type at +0x5c (an unnamed PDB word), PlayingContinuous +0x60 and
@@ -17,11 +19,11 @@ struct CTCMeleeTrap {
     long          m_trapType;                      // +0x5c
     bool          PlayingContinuous;               // +0x60
     bool          StrikeAnimation;                 // +0x61
-    void StartType3Trap();                         // 0x00788198
     protected:
     virtual void InitTrap();
     public:
 private:
+    void InitialiseContinuousPlay();               // 0x00788198
     void InitialiseAnimation(const CCharString&, bool);   // 0x0078809B
 };
 
@@ -30,7 +32,7 @@ void CTCMeleeTrap::InitTrap()
     PlayingContinuous = false;
     StrikeAnimation = false;
     if (m_trapType == 3) {
-        StartType3Trap();
+        InitialiseContinuousPlay();
     } else {
         CCharString animationName("DEFAULT", -1);
         InitialiseAnimation(animationName, false);

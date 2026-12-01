@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F-WB1-HEAP	7 (0x00B495A0 0x0122AD00 0x0122AD20 0x0122AC70 0x0122AD40 0x0122AC90 0x0122ACB0) + 3 moved (0x00AF89A0 0x00B49640 0x00AF89F0)	10	0	one unit UNITS/HEAP1; 2 tracker moves; 7 rows baked_address -> genuine; follow-ups F-WH4A-1 / -2

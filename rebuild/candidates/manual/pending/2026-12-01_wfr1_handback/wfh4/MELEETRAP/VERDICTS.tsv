@@ -1,0 +1,5 @@
+address	verdict	unit	note
+0x00788198	ported	MT1	Option S owner: CTCMeleeTrap::InitialiseContinuousPlay on engine/CTCMeleeTrap.h (new opt-in) + the STrapCycle definition; self -> ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ (Ego_r + FableWin); baked 0x013BAE00 -> DIR32 STrapCycle; purity baked_address -> genuine; tracker split_unknown -> agree_pdb
+0x0121F074	ported	MT1	Option S thin row (kind S) of the 0x00788198 unit; self _$E1 unchanged; _$E1 / _$E2 text equal HEAD's
+0x00788555	ported	MT1	binder: rename inside the kept model (public -> private InitialiseContinuousPlay); object rename-equal
+0x007883C3	ported	MT1	binder: rename inside the kept model (StartType3Trap -> private InitialiseContinuousPlay); object rename-equal

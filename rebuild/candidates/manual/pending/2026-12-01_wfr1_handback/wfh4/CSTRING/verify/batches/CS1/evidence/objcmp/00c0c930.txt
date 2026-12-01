@@ -1,0 +1,4 @@
+head leaf ?DtorMsgEventList_B@@YIXPAUMsgEventList@@@Z 22
+new  leaf ?MakeLower@CString@@QAEXXZ 22
+RENAME ?MsgEventList_SubDtor@@YIXPAUMsgEventList@@@Z -> ?CopyBeforeWrite@CString@@QAEXXZ
+LEAF RAW_EQUAL 22/22 RELOC_OFFSETS_EQUAL

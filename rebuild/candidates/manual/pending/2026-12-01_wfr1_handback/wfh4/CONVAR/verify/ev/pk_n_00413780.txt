@@ -1,0 +1,6 @@
+# leaf ??_GCConsoleVariable@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CConsoleInputBase@@UAE@XZ
+EQ	EQ	00413480	o	pickany	39	39	n	n	??_GCConsoleInputBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CConsoleInputBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CConsoleVariable@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	45	-	n	n	?ReferenceConsoleVariableVtable@?A0xa48d4029@@YAPAVCConsoleVariable@@XZ

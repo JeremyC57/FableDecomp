@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00413480	CConsoleInputBase::`scalar deleting destructor'	CConsoleInputBase	catalog was CConsoleInputBase::`scalar_deleting_destructor' (underscores; vland WARN STANDIN_LEAF "names another function"); the spelling 0x00413780's entry already has

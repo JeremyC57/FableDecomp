@@ -1,0 +1,8 @@
+# leaf ?OnInitialActivate@CThing@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CInterfaceVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CInterfaceVector@@QBEPAUCInterfaceEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CInterfaceVector@@QBEPAUCInterfaceEntry@@XZ
+NEQ	NEQ	004cc290	a,b	strong	55	118	y	y	??0CInterfaceVector@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

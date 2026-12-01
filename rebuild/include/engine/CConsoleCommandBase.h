@@ -22,7 +22,13 @@ public:
 };
 class CConsoleInputBase {
 public:
+#ifdef FABLE_RETAIL_CCONSOLEINPUTBASE_INLINE_DTOR
+    // wfb1 opt-in (2026-12-01, rows 0x00413480 ??_GCConsoleInputBase / 0x00413780 ??_GCConsoleVariable): Ego_r.pdb + FableWin.pdb ??1CConsoleInputBase@@UAE@XZ
+    // is inline in retail (no out-of-line copy: both deleting destructors expand it, the vtable 0x0122E5B0 store then ~CCharString on Name). Empty body.
+    virtual ~CConsoleInputBase() { }
+#else
     virtual ~CConsoleInputBase();
+#endif
 protected:
     virtual bool ProcessCommandLine(const CCharString&,CConsole&) = 0;
     virtual CCharString GetFormattedName() const = 0;

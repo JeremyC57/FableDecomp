@@ -1,0 +1,4 @@
+1c1
+< 00c0be20	@BaseDtor_C0BE20@4	x1
+---
+> 00c0be20	?CopyBeforeWrite@CString@@QAEXXZ	x1

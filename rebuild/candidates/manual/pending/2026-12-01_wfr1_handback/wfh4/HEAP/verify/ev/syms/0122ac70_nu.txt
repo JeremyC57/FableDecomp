@@ -1,0 +1,6 @@
+??1CDynamicObjectHeapBase@@UAE@XZ
+??3@YAXPAX@Z
+??_E?$CDynamicObjectHeap@$0BI@$0DFF@@@UAEPAXI@Z
+??_G?$CDynamicObjectHeap@$0BI@$0DFF@@@UAEPAXI@Z
+?RandomAccelerationHeap@@3V?$CDynamicObjectHeap@$0BI@$0DFF@@@A
+?Release@?$CDynamicObjectHeap@$0BI@$0DFF@@@EAEXXZ

@@ -32,8 +32,14 @@ public:
  virtual void Transfer(CPersistContext & p0);
  CKrakenDef(const CKrakenDef & p0);
  CKrakenDef();
+#ifndef FABLE_RETAIL_CKRAKENDEF_IMPLICIT_DTOR
  virtual ~CKrakenDef();
+#endif
+ // Opt-in FABLE_RETAIL_CKRAKENDEF_IMPLICIT_DTOR (wfb1 WFB1P1 F-B1-1 / wfh4 F-WB1-DEFS, row 0x004E13DF ??1CKrakenDef@@UAE@XZ): the destructor is the
+ // implicit one (virtual through CDefPointeeBase). Retail 0x004E13DF stores no CKrakenDef vftable before it frees TentacleDefIndex; a
+ // user-declared destructor makes VC7.1 emit that store (probe: 37 v 31 bytes). The declaration is dropped only under the opt-in; no
+ // layout change. A TU that defines or calls the declared destructor must not take the opt-in.
  CKrakenDef & operator=(const CKrakenDef & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CKrakenDef)==124);
+FABLE_STATIC_ASSERT_AT(38, sizeof(CKrakenDef)==124);
 #endif

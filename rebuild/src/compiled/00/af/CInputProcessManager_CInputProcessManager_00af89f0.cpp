@@ -7,12 +7,8 @@
 //   The landed "DtorIPM_B(CInputProcessManager*)" stand-in and its "SubCleanup" callee were made up.
 // Callees: CDynamicObjectHeap<156,2100>::Release 0x00AF8860 (a direct call: the destructor's own class), ~CDynamicObjectHeapBase 0x00F36C90.
 // wfb1 (2026-12-01): was a free stand-in typing the vftable address as a number; now the member destructor on the engine header.
+// wfh4 F-WB1-HEAP (2026-12-01): the destructor body moves from this row onto the header opt-in (RN-B3-4 debt closed).
+#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
 #include "engine/CDynamicObjectHeap.h"
-
-template<long ObjectSize, long BlockCount>
-CDynamicObjectHeap<ObjectSize, BlockCount>::~CDynamicObjectHeap()
-{
-    Release();
-}
 
 template CDynamicObjectHeap<156, 2100>::~CDynamicObjectHeap();

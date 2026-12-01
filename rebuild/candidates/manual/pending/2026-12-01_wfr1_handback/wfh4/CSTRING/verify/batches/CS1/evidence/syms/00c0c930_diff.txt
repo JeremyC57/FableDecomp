@@ -1,0 +1,8 @@
+# defined: lost / gained
+< ?DtorMsgEventList_B@@YIXPAUMsgEventList@@@Z
+> ?MakeLower@CString@@QAEXXZ
+# undefined: lost / gained
+< ?MsgEventList_SubDtor@@YIXPAUMsgEventList@@@Z
+> ?CopyBeforeWrite@CString@@QAEXXZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

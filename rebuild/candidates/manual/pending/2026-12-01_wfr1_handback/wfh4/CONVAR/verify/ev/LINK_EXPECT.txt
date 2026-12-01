@@ -1,0 +1,4 @@
+Verifier definer link, expectations written before the run.
+ext = porter's 43 ext rows + 009eb590 009edfa0 (my grep extras with code use), HEAD objects.
+unit: set0 = ext + HEAD {00413480,00413780,00413700,00414f30}; set1 = ext + NEW {00413480,00413780,00413700} + HEAD 00414f30. Expected added by set1: 0.
+control: plant = new 00413700 source compiled again (second strong ?GetTypeAsString@CConsoleVariable@@EBE...). new set + plant: expected +1. HEAD set + plant: expected +0.

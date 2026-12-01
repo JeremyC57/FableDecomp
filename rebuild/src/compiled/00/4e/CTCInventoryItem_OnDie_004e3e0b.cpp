@@ -1,27 +1,23 @@
+// CSkeletalMorphDef::~CSkeletalMorphDef() -- the compiler-generated destructor: release SkeletalMorphs (+0x28), the CArray<CDefString> (an STLport vector), then the inline base chain down to
+//   CDefPointeeBase (its vftable store is the only one left) and the out-of-line ~CResource 0x009FC550 as the tail jump
+// Leaf: ??1CSkeletalMorphDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E3E0B, thiscall; size-optimised def TU (`pop ecx` after free).
+// Identity: its only caller is the scalar deleting destructor 0x004E3DEF in slot 0 of vtable 0x012429EC, RTTI .?AVCSkeletalMorphDef@@ :
+//   CSubDefClassBase : CDefClassBase : CDefPointeeBase : CResource; Ego_r.pdb / FableWin.pdb ??1CSkeletalMorphDef@@UAE@XZ.
+// Callees: free 0x00BFEA14 (the STLport malloc allocator), ??_7CDefPointeeBase@@6B@ (the inline ~CDefPointeeBase's vftable store),
+//   CResource::~CResource 0x009FC550.
+// Port: engine/CSkeletalMorphDef.h (new header, wfh4 F-WB1-DEFS; the class declares no destructor).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CSkeletalMorphDef.h"
 #pragma optimize("s",on)
-// Leaf: OnDie
-// Byte-exact reconstruction of CTCInventoryItem::OnDie @ 0x004e3e0b
-// __fastcall(void)  -> modeled as __fastcall free fn (this in ecx)
+// (the pragma follows the includes, F519-3: the header inline copies this TU emits keep the default optimisation)
 
-class CResource {
-public:
-    virtual ~CResource();   // 0x009FC550
-};
-class CTCInventoryItem { public:
-    void* vtable;      // +0x00
-    char  pad[0x24];   // +0x04 .. +0x27
-    void* member28;    // +0x28
-};
-
-// cdecl callee cleaned up by caller pop (single arg): operator delete / free
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-// base OnDie / dtor, tail-jumped (this in ecx)
-
-void __fastcall OnDie(CTCInventoryItem* self)
+// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable of its own); a qualified
+// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
+void DestroyCSkeletalMorphDef(CSkeletalMorphDef* def)
 {
-    if (self->member28)
-        free(self->member28);
-    self->vtable = (void*)0x1230ba0;
-    ((CResource*)(self))->CResource::~CResource();
+    def->CSkeletalMorphDef::~CSkeletalMorphDef();
 }

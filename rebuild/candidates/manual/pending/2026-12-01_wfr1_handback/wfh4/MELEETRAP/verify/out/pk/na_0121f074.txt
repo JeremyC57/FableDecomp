@@ -1,0 +1,3 @@
+# leaf _$E1  source_a=yes  
+EQ	EQ	00788198	o	strong	21	21	n	n	?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ
+EQ	EQ	01229ba8	a,o	static	10	10	y	y	_$E2

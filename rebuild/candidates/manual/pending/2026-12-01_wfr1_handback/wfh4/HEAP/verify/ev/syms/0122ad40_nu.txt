@@ -1,0 +1,6 @@
+??1CDynamicObjectHeapBase@@UAE@XZ
+??3@YAXPAX@Z
+??_E?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z
+??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z
+?LOCAL_HEAP_CEngineLightingManager__ManagerShadowedSpotLight@@3V?$CDynamicObjectHeap@$0DI@$0BA@@@A
+?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@EAEXXZ

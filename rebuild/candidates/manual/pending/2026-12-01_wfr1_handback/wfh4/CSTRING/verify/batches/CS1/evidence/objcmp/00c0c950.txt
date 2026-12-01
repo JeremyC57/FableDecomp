@@ -1,0 +1,4 @@
+head leaf @DtorMsgEventList_C@4 22
+new  leaf ?MakeReverse@CString@@QAEXXZ 22
+RENAME @BaseDtor_C0BE20@4 -> ?CopyBeforeWrite@CString@@QAEXXZ
+LEAF RAW_EQUAL 22/22 RELOC_OFFSETS_EQUAL

@@ -1,0 +1,15 @@
+## set 0: 36 objects, duplicates 6 
+  DUP ?ClearCachedDefs@@YIXXZ 0122ac90.obj 0122ac70.obj;
+  DUP ?ClearCachedDefs@@YIXXZ 0122acb0.obj 0122ac70.obj;
+  DUP ?ClearCachedDefs@@YIXXZ 0122ad00.obj 0122ac70.obj;
+  DUP ?ClearCachedDefs@@YIXXZ 0122ad20.obj 0122ac70.obj;
+  DUP ?ClearCachedDefs@@YIXXZ 0122ad40.obj 0122ac70.obj;
+  DUP @DtorInputProcessManager@8 00b495f0.obj 00af8c50.obj;
+## set 1: 36 objects, duplicates 6 
+  DUP ?ClearCachedDefs@@YIXXZ 0122ac90.obj 0122ac70.obj;
+  DUP ?ClearCachedDefs@@YIXXZ 0122acb0.obj 0122ac70.obj;
+  DUP ?ClearCachedDefs@@YIXXZ 0122ad00.obj 0122ac70.obj;
+  DUP ?ClearCachedDefs@@YIXXZ 0122ad20.obj 0122ac70.obj;
+  DUP ?ClearCachedDefs@@YIXXZ 0122ad40.obj 0122ac70.obj;
+  DUP @DtorInputProcessManager@8 00b495f0.obj 00af8c50.obj;
+## added by set 1: 0

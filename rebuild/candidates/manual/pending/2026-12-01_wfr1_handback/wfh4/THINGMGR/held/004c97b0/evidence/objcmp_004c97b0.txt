@@ -1,0 +1,4 @@
+head leaf ?OnInitialActivate@CThing@@UAEXXZ 137
+new  leaf ?OnInitialActivate@CThing@@UAEXXZ 137
+RENAME ?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z -> ?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z
+LEAF RAW_EQUAL 137/137 RELOC_OFFSETS_EQUAL

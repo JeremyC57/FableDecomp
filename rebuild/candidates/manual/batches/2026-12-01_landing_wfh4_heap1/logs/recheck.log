@@ -1,0 +1,30 @@
+addr       parity           behav  name
+00af89a0   RELOCATION_MATCH PASS   ~CDynamicObjectHeap
+00af89f0   RELOCATION_MATCH PASS   ~CDynamicObjectHeap
+00b495a0   WARN STANDIN_LEAF ??1?$CDynamicObjectHeap@$0M@$0BA@@@UAE@XZ (catalog CDynamicObjectHeap<12,16>::CDynamicObjectHeap; names another function)
+00b495a0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b49640   RELOCATION_MATCH PASS   ~CDynamicObjectHeap
+0122ac70   WARN STANDIN_LEAF ?ClearCachedDefs@@YIXXZ (catalog CTCInventoryItem::ClearCachedDefs; free function lacks its class)
+0122ac70   RELOCATION_MATCH PASS   ClearCachedDefs
+0122ac90   WARN STANDIN_LEAF ?ClearCachedDefs@@YIXXZ (catalog CTCInventoryItem::ClearCachedDefs; free function lacks its class)
+0122ac90   RELOCATION_MATCH PASS   ClearCachedDefs
+0122acb0   WARN STANDIN_LEAF ?ClearCachedDefs@@YIXXZ (catalog CTCInventoryItem::ClearCachedDefs; free function lacks its class)
+0122acb0   RELOCATION_MATCH PASS   ClearCachedDefs
+0122ad00   WARN STANDIN_LEAF ?ClearCachedDefs@@YIXXZ (catalog CTCInventoryItem::ClearCachedDefs; free function lacks its class)
+0122ad00   RELOCATION_MATCH PASS   ClearCachedDefs
+0122ad20   WARN STANDIN_LEAF ?ClearCachedDefs@@YIXXZ (catalog CTCInventoryItem::ClearCachedDefs; free function lacks its class)
+0122ad20   RELOCATION_MATCH PASS   ClearCachedDefs
+0122ad40   WARN STANDIN_LEAF ?ClearCachedDefs@@YIXXZ (catalog CTCInventoryItem::ClearCachedDefs; free function lacks its class)
+0122ad40   RELOCATION_MATCH PASS   ClearCachedDefs
+
+WINS: 10
+  00af89a0 RELOCATION_MATCH CDynamicObjectHeap<24,853>::??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ
+  00af89f0 RELOCATION_MATCH CDynamicObjectHeap<156,2100>::??1?$CDynamicObjectHeap@$0JM@$0IDE@@@UAE@XZ
+  00b495a0 RELOCATION_MATCH CDynamicObjectHeap<12,16>::??1?$CDynamicObjectHeap@$0M@$0BA@@@UAE@XZ
+  00b49640 RELOCATION_MATCH CDynamicObjectHeap<56,16>::??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ
+  0122ac70 RELOCATION_MATCH _global::?ClearCachedDefs@@YIXXZ
+  0122ac90 RELOCATION_MATCH _global::?ClearCachedDefs@@YIXXZ
+  0122acb0 RELOCATION_MATCH _global::?ClearCachedDefs@@YIXXZ
+  0122ad00 RELOCATION_MATCH _global::?ClearCachedDefs@@YIXXZ
+  0122ad20 RELOCATION_MATCH _global::?ClearCachedDefs@@YIXXZ
+  0122ad40 RELOCATION_MATCH _global::?ClearCachedDefs@@YIXXZ

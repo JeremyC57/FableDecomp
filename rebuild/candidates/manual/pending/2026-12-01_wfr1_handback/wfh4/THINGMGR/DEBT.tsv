@@ -1,0 +1,5 @@
+address	debt	note
+0051df80	name_gate SHARED_HEADER_AVAILABLE ThingLList / CThingManager (row-local models kept); strict HEADER_POLICY	pre-existing, identical HEAD v new (name_gate FAIL 3 -> FAIL 2: the self FAIL is fixed); the header cannot serve as it stands (private unsigned long RenderList[2]); route F-WH4B-TM-2
+0051df80	split_fixable, 2 spellings (PDB self + ?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z from the held binder 0x004C97B0)	was split_unknown with 2 non-PDB spellings; closes when 0x004C97B0 respells (F-WH4B-TM-1 PRIORITY / RN-WH4B-TM-1)
+004c7ac0	test is a standalone model (no engine header, own CRenderManager stand-in); unchanged	passes on both sides (vland behav PASS); R-WFB1-TEST: debt, not a hold, for an already-landed row
+0051df80	test is a standalone model with AddToRenderList(CThing*) on its own classes; unchanged	passes on both sides (vland behav PASS); R-WFB1-TEST

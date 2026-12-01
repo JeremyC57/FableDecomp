@@ -90,6 +90,14 @@ public:
     void CopyBeforeWrite();                                  // 0x00C0BE20
     void MakeUpper();                                        // 0x00C0C910
 #endif
+#ifdef FABLE_RETAIL_CSTRING_MAKELOWER
+    // WH4A-CSTRING (F-WB1-CSTRING; rows 0x00C0C930 / 0x00C0C950): MakeUpper's two siblings, MFC strcore.cpp
+    // `void CString::MakeLower() { CopyBeforeWrite(); _tcslwr(m_pchData); }` (?MakeLower@CString@@QAEXXZ; MSVCR71 _strlwr, IAT 0x01440030)
+    // and `void CString::MakeReverse() { CopyBeforeWrite(); _tcsrev(m_pchData); }` (?MakeReverse@CString@@QAEXXZ; _strrev, IAT 0x014401B8).
+    // Needs FABLE_RETAIL_CSTRING_MAKEUPPER (CopyBeforeWrite). libpk has no PDB: descriptive names. Declarations only: no layout change.
+    void MakeLower();                                        // 0x00C0C930
+    void MakeReverse();                                      // 0x00C0C950
+#endif
 #ifdef FABLE_RETAIL_CSTRING_SPAN
     // Chunk 897 (rows 0x00C0E2C0 / 0x00C0E310): MFC strcore.cpp `CString::SpanIncluding(LPCTSTR) const`
     // (?SpanIncluding@CString@@QBE?AV1@PBD@Z) and `SpanExcluding` (?SpanExcluding@CString@@QBE?AV1@PBD@Z):

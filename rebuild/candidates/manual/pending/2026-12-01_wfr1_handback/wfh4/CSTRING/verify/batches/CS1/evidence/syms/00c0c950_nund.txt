@@ -1,0 +1,2 @@
+?CopyBeforeWrite@CString@@QAEXXZ
+__imp___strrev

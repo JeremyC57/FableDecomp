@@ -1,0 +1,2 @@
+address	line	note
+004c97b0	HELD R502-2 / RHP18-4: pure callee respell (0x0051DF80 pointer -> reference spelling) of a row whose object keeps the leaf-referenced NEQ strong same-TU stand-in ??0CInterfaceVector@@QAE@ABU0@@Z at 0x004CC290 (pk: NEQ, strong, 55 v 118, leafref y, reach y; identical at HEAD)	draft held/004c97b0/004c97b0_draft.cpp (probe: RELOCATION_MATCH PASS non-strict, strict HEADER_POLICY both sides, leaf raw-equal 137/137, .drectve equal, undefined-symbol diff = the one callee); evidence held/004c97b0/evidence/; route F-WH4B-TM-1 or ruling RN-WH4B-TM-1

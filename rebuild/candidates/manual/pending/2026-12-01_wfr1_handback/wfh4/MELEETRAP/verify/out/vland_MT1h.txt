@@ -1,0 +1,21 @@
+00788198   WARN RELOC_NAME: _FableCam_788198@8 -> 0078809b labelled 'CTCMeleeTrap::InitialiseAnimation'
+00788198   WARN STANDIN_LEAF ?InitialiseContinuousPlay@CEngine3@@QAEXXZ (catalog CTCMeleeTrap::InitialiseContinuousPlay; names another function)
+00788198   RELOCATION_MATCH PASS   InitialiseContinuousPlay
+0121f074   WARN RELOC_CONFLICT: _$E2 -> 01229ba8 here, 01228930 in landed 01219f00
+0121f074   WARN RELOC_NAME: _$E2 -> 01229ba8 labelled '_global::AtexitDtor_CCharString_at_013bae00_01229ba8'
+0121f074   RELOCATION_MATCH PASS   `dynamic initializer for 'STrapCycle'`
+00788555   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CTCTrapBase (engine/CTCTrapBase.h)
+00788555   WARN SHARED_HEADER_AVAILABLE CTCMeleeTrap (engine/CTCMeleeTrap.h)
+00788555   RELOCATION_MATCH PASS   UpdateAnimation
+007883c3   WARN SHARED_HEADER_AVAILABLE CTCMeleeTrap (engine/CTCMeleeTrap.h)
+007883c3   WARN RELOC_NAME: ?StartType3Trap@CTCMeleeTrap@@QAEXXZ -> 00788198 labelled 'CTCMeleeTrap::InitialiseContinuousPlay'
+007883c3   RELOCATION_MATCH PASS   InitTrap
+  00788198 RELOCATION_MATCH CTCMeleeTrap::InitialiseContinuousPlay
+  0121f074 RELOCATION_MATCH _global::_$E1
+  00788555 RELOCATION_MATCH CTCMeleeTrap::?UpdateAnimation@CTCMeleeTrap@@AAEXXZ
+  007883c3 RELOCATION_MATCH CTCMeleeTrap::?InitTrap@CTCMeleeTrap@@MAEXXZ

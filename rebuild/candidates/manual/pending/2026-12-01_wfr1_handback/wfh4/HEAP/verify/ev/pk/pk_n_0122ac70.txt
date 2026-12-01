@@ -1,0 +1,3 @@
+# leaf ?ClearCachedDefs@@YIXXZ  source_a=yes  
+EQ	EQ	00af89a0	c,o	pickany	22	22	n	n	??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ
+EQ	EQ	00af8a40	bf,o	pickany	43	43	n	n	??_G?$CDynamicObjectHeap@$0BI@$0DFF@@@UAEPAXI@Z

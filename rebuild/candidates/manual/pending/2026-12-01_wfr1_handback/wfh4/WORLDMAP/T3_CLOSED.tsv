@@ -1,0 +1,2 @@
+tag	line	address	note
+nf415	3157	0x0088E340	closed by unit WM1 (WH4A-WORLDMAP): the literal is CCharString::NullString (new DIR32 at +0x2C, target 0x013BD804) and tests/0088e340_test.cpp is the linked test on the engine headers

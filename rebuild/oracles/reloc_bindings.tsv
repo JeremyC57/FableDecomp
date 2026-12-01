@@ -2352,7 +2352,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CCombatAbilityBlockingData_Retail@@6B@	01232dec	00739760
 ?Erase@CRetailTree_erase00738eb0@@QAEXPAUnode@1@@Z	00738eb0	00739910
 ??_7CCreatureAction_BlockBroken@@6B@	01267104	00739a00
-?Sub_dtor@@YIXPAUSub@@@Z	0099eae0	00739dd0
 ??_7CModeBase@CTCCreatureModeManager@@6B@	012673cc	00739ee0
 ??0CModeScorpionKingExhausted@@QAE@PAVCThing@@@Z	008d82b0	0073a290
 ??_7CModeBase@@6B@	012673cc	0073a5d0
@@ -2567,9 +2566,8 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCSwitchableNavigation@@6B@	0123c02c	007876d0
 ?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrapDef@@@Z	00788e53	00787d4f
 ??_7CTCProjectileTrap@@6B@	0126b90c	00787ddc
-_FableCam_788198@8	0078809b	00788198
 ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z	004ad520	0078839a
-?StartType3Trap@CTCMeleeTrap@@QAEXXZ	00788198	007883c3
+?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ	00788198	007883c3
 ?UpdateTriggerOnProximity@CTCTrapBase@@IAEXXZ	007887be	0078888a
 ?Helper@CForwarder_00788fe6@@QAEPAXPAXABUSScalarTag@@J@Z	00788f76	00788fe6
 ??0CFadeInFadeOutBase@@QAE@XZ	00436560	0078918d
@@ -3038,7 +3036,6 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z	0063a420	0088df60
 ?LockAllDoors@CThingBuilding@@QAEX_N0@Z	0082db00	0088dfd0
 ?IsMapLoadedOnPlayerProximity@CWorldMap_Retail@@QAE_NJ@Z	004fd000	0088e2a0
-?CRegions_GetEntry@@YIPAXPAUCRegions@@@Z	004fc180	0088e340
 ?g_movieSeqCameraFixed@@3EA	01380c30	0088e500
 ?EndFadeScreen@CGameScriptInterface@@IAEXXZ	006e7270	0088e520
 ?Rest@CGameScriptInterface@@IBEXM@Z	006e71f0	0088e520
@@ -5096,8 +5093,6 @@ __imp___stricmp	014400ec	00c0bce0
 ?Release@CString@@QAEXXZ	00c0b910	00c0bee0
 ?CopyBeforeWrite@CString@@QAEXXZ	00c0be20	00c0c630
 __imp__lstrlenA@4	0143fd88	00c0c630
-?MsgEventList_SubDtor@@YIXPAUMsgEventList@@@Z	00c0be20	00c0c930
-@BaseDtor_C0BE20@4	00c0be20	00c0c950
 __imp___mbsinc	0143ffe4	00c0d7c0
 __imp__memmove	01440144	00c0d970
 ?JenkinsHashBuffer@@YIKPBDKK@Z	00c1d500	00c0dbb0
@@ -15145,7 +15140,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CreateMap@CEngineLandscapeRenderer@@QAEXPAVCEngineMap@@J@Z	00b67140	00b42d10
 ?CreateMap@CEngineLocalDetailGenerator@@QAEXPAVCEngineMap@@@Z	00b59800	00b42d10
 ??0CManagerShadowedSpotLight@@QAE@ABVC3DVector@@0MMMABVCRGBFloatColour@@@Z	00b493c0	00b480e0
-?sub_b48c70@@YIHPAVCInputProcessManager@@@Z	00b48c70	00b495a0
 ??0CLocalDetailObjectCollectionType@@QAE@ABV0@@Z	00be26c0	00b59c70
 ?InsertGrow@?$CRetailVector@PAVCLocalDetailObjectCollectionType@@@@QAEXPAPAVCLocalDetailObjectCollectionType@@ABQAV2@ABUSScalarTag@@K_N@Z	00b59f60	00b59c70
 ?IsEquivalent@CLocalDetailObjectCollectionType@@QBE_NABV1@@Z	00be2680	00b59c70
@@ -40783,3 +40777,10 @@ __imp___strlwr	01440030	00c0c930
 ?RemoveNeighbours@CANavQuadTreeNode@@MAEXXZ	00a19bf0	0122aad0
 __imp___strrev	014401b8	00c0c950
 ?Alloc@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ	005df8e0	005dd670
+??_E?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z	00b496b0	00b495a0
+??_E?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z	00b496e0	0122ad20
+??_ECConsoleInputBase@@UAEPAXI@Z	00413480	00413780
+?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ	00413700	00413780
+?ProcessCommandLine@CConsoleVariable@@EAE_NABVCCharString@@AAVCConsole@@@Z	009ec430	00413780
+?GetFormattedName@CConsoleVariable@@EBE?AVCCharString@@XZ	009ea490	00413780
+?GetHelp@CConsoleVariable@@EAE?AVCCharString@@XZ	009ea3c0	00413780

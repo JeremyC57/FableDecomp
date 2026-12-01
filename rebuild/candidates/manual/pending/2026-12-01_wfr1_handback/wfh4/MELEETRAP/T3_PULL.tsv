@@ -1,0 +1,14 @@
+tag	line	address	unit_row	relation	action	note
+nf302	530	0x0078809B	00788198	relocation target of 0x00788198 (column 2); the line text (column 4) names 0x00788198 as the binder to port	close	answered: the unit IS the port the line asks for: 0x00788198 no longer binds _FableCam_788198@8, it calls the private CTCMeleeTrap::InitialiseAnimation (table line deleted; 0x0078809B goes split_fixable -> agree_pdb in the dry run)
+nf415	3316	0x00788198	00788198	unit row (column 2: 0x00788198 0x00C1EC60 0x00CD3F40; also column 4)	pull_and_restore	0x00788198 is answered (purity baked_address -> genuine: the typed-in 0x013BAE00 is the anonymous-namespace STrapCycle, defined in the row itself): restore the line without 0x00788198 (its bracketed wfb1 note already lists the address as answered, yet column 2 still holds it, which would hold the row at landing)
+nf314	1361	0x0099EBF0	0121f074	relocation target of the 0x0121F074 leaf _$E1, HEAD and new alike (column 2)	pull_and_restore	not answered and not changed: the unit binds ??0CCharString@@QAE@PBDJ@Z (the target self) as HEAD does; the census entry stays open for the stand-in lines of other rows
+nf406	3091	0x0099EBF0	0121f074	named in the text only (column 4; column 2 is 0x0066122E)	none	not a column 2 / 3 hit
+nf418	3165	0x0099EBF0	0121f074	named in the text only (column 4; column 2 is 0x00438570)	none	not a column 2 / 3 hit
+nf303	590	0x0099EAE0	007883c3	relocation target of the binder 0x007883C3 leaf (??1CCharString@@QAE@XZ, the target self), HEAD and new alike (column 2); also the target of the unit object's _$E2 thunk	pull_and_restore	not answered and not changed by the unit
+nf404	3096	0x0099EAE0	007883c3	as line 590 (columns 2 and 4)	pull_and_restore	not answered and not changed by the unit
+nf303	573	0x0070E8B0	00788555	relocation target of the binder 0x00788555 leaf, HEAD and new alike (column 2)	pull_and_restore	not answered and not changed: the binder edit is the one rename of its 0x00788198 call
+nf305	980	0x004C9B80	00788555	relocation target of the binder 0x00788555 leaf, HEAD and new alike (column 2)	pull_and_restore	not answered and not changed
+nf309	1250	0x0048DA30	00788555	relocation target of the binder 0x00788555 leaf, HEAD and new alike (column 2)	pull_and_restore	not answered and not changed
+nf340	2744	0x0040F020	00788555	relocation target of the binder 0x00788555 leaf and its pick-any NEQ copy (HEAD 3 NEQ = new 3 NEQ), HEAD and new alike (column 2)	pull_and_restore	not answered and not changed (pick-any debt line stays open)
+nf435	3265	0x0040F020	00788555	named in the text only (column 4)	none	not a column 2 / 3 hit
+nf439	3270	0x0070E8B0	00788555	named in the text only (column 4)	none	not a column 2 / 3 hit

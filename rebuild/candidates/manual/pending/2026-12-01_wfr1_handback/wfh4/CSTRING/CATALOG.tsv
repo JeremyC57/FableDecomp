@@ -1,0 +1,3 @@
+address	catalog_name	module	note
+00c0c930	CString::MakeLower	CString	catalog was std::list<CMessageEvent_const*,...>::~list (Module ~list<CMessageEvent_const*,std; vland WARN STANDIN_LEAF "names another function" on the new side until relabelled); sibling 0x00C0C910 is catalogued CString::MakeUpper, Module CString
+00c0c950	CString::MakeReverse	CString	as 00c0c930

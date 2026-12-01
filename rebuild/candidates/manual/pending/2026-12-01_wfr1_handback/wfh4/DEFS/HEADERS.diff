@@ -1,0 +1,121 @@
+--- a/rebuild/include/engine/CKrakenDef.h
++++ b/rebuild/include/engine/CKrakenDef.h
+@@ -32,8 +32,14 @@
+  virtual void Transfer(CPersistContext & p0);
+  CKrakenDef(const CKrakenDef & p0);
+  CKrakenDef();
++#ifndef FABLE_RETAIL_CKRAKENDEF_IMPLICIT_DTOR
+  virtual ~CKrakenDef();
++#endif
++ // Opt-in FABLE_RETAIL_CKRAKENDEF_IMPLICIT_DTOR (wfb1 WFB1P1 F-B1-1 / wfh4 F-WB1-DEFS, row 0x004E13DF ??1CKrakenDef@@UAE@XZ): the destructor is the
++ // implicit one (virtual through CDefPointeeBase). Retail 0x004E13DF stores no CKrakenDef vftable before it frees TentacleDefIndex; a
++ // user-declared destructor makes VC7.1 emit that store (probe: 37 v 31 bytes). The declaration is dropped only under the opt-in; no
++ // layout change. A TU that defines or calls the declared destructor must not take the opt-in.
+  CKrakenDef & operator=(const CKrakenDef & p0);
+ };
+-FABLE_STATIC_ASSERT(sizeof(CKrakenDef)==124);
++FABLE_STATIC_ASSERT_AT(38, sizeof(CKrakenDef)==124);
+ #endif
+--- /dev/null
++++ b/rebuild/include/engine/CCarryingDef.h
+@@ -0,0 +1,21 @@
++#ifndef FABLE_ENGINE_CCARRYINGDEF_RETAIL_H
++#define FABLE_ENGINE_CCARRYINGDEF_RETAIL_H
++// New header (wfh4 WH4B-DEFS, F-WB1-DEFS, 2026-12-01; text from wfb1 WFB1P1; row 0x004DFE94 (frees AvailableCarrySlots +0x28)). Only the generated pad model engine/_quarantine/CCarryingDef.h
++// existed (guard FABLE_ENGINE_CCARRYINGDEF_H, not reused; base flattened into pads). RTTI .?AVCCarryingDef@@ : CSubDefClassBase : CDefClassBase :
++// CDefPointeeBase : CResource, vtable 0x01241194. Members: Ego_r.pdb names / order (struct_layouts_egor.tsv, sizeof 60) at the retail
++// offsets (packed 0x25-byte def base, 12-byte STLport containers): sizeof 0x38. No destructor is declared: retail's is the implicit one
++// (it stores no CCarryingDef vftable). Needs FABLE_RETAIL_DEF_CLASS_BASE. Needs FABLE_RETAIL_CDEFSTRINGTABLE / FABLE_RETAIL_CCHARSTRING for CDefString.
++#include <stddef.h>
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefString.h"
++#include "engine/CSubDefClassBase.h"
++class CCarryingDef : public CSubDefClassBase {
++public:
++    std::vector<long> AvailableCarrySlots;                              // +0x28
++    CDefString OverriddenDummyObject;                                   // +0x34
++};
++FABLE_STATIC_ASSERT(offsetof(CCarryingDef, AvailableCarrySlots) == 0x28);
++FABLE_STATIC_ASSERT(offsetof(CCarryingDef, OverriddenDummyObject) == 0x34);
++FABLE_STATIC_ASSERT(sizeof(CCarryingDef) == 0x38);
++#endif // FABLE_ENGINE_CCARRYINGDEF_RETAIL_H
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureModeDef.h
+@@ -0,0 +1,22 @@
++#ifndef FABLE_ENGINE_CCREATUREMODEDEF_RETAIL_H
++#define FABLE_ENGINE_CCREATUREMODEDEF_RETAIL_H
++// New header (wfh4 WH4B-DEFS, F-WB1-DEFS, 2026-12-01; text from wfb1 WFB1P1; row 0x004E0B7D (frees AvailableIdleModes +0x34)). Only the generated pad model engine/_quarantine/CCreatureModeDef.h
++// existed (guard FABLE_ENGINE_CCREATUREMODEDEF_H, not reused; base flattened into pads). RTTI .?AVCCreatureModeDef@@ : CSubDefClassBase : CDefClassBase :
++// CDefPointeeBase : CResource, vtable 0x01241704. Members: Ego_r.pdb names / order (struct_layouts_egor.tsv, sizeof 68) at the retail
++// offsets (packed 0x25-byte def base, 12-byte STLport containers): sizeof 0x40. No destructor is declared: retail's is the implicit one
++// (it stores no CCreatureModeDef vftable). Needs FABLE_RETAIL_DEF_CLASS_BASE.
++#include <stddef.h>
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CSubDefClassBase.h"
++class CCreatureModeDef : public CSubDefClassBase {
++public:
++    long DefaultCreatureMode;                                           // +0x28
++    long InitialCreatureMode;                                           // +0x2c
++    long DefaultWeaponCreatureMode;                                     // +0x30
++    std::vector<long> AvailableIdleModes;                               // +0x34
++};
++FABLE_STATIC_ASSERT(offsetof(CCreatureModeDef, DefaultCreatureMode) == 0x28);
++FABLE_STATIC_ASSERT(offsetof(CCreatureModeDef, AvailableIdleModes) == 0x34);
++FABLE_STATIC_ASSERT(sizeof(CCreatureModeDef) == 0x40);
++#endif // FABLE_ENGINE_CCREATUREMODEDEF_RETAIL_H
+--- /dev/null
++++ b/rebuild/include/engine/CParticleAttacherDef.h
+@@ -0,0 +1,29 @@
++#ifndef FABLE_ENGINE_CPARTICLEATTACHERDEF_RETAIL_H
++#define FABLE_ENGINE_CPARTICLEATTACHERDEF_RETAIL_H
++// New header (wfh4 WH4B-DEFS, F-WB1-DEFS, 2026-12-01; text from wfb1 WFB1P1; row 0x004E2B2C (frees ParticlesToAttach +0x28; no element destructor loop: the element is trivially destructible)). Only the generated pad model engine/_quarantine/CParticleAttacherDef.h
++// existed (guard FABLE_ENGINE_CPARTICLEATTACHERDEF_H, not reused; base flattened into pads). RTTI .?AVCParticleAttacherDef@@ : CSubDefClassBase : CDefClassBase :
++// CDefPointeeBase : CResource, vtable 0x01242364. Members: Ego_r.pdb names / order (struct_layouts_egor.tsv, sizeof 56) at the retail
++// offsets (packed 0x25-byte def base, 12-byte STLport containers): sizeof 0x34. No destructor is declared: retail's is the implicit one
++// (it stores no CParticleAttacherDef vftable). Needs FABLE_RETAIL_DEF_CLASS_BASE. Needs FABLE_RETAIL_CDEFSTRINGTABLE / FABLE_RETAIL_CCHARSTRING for CDefString.
++#include <stddef.h>
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CDefString.h"
++#include "engine/CSubDefClassBase.h"
++namespace NParticleAttachment {
++class CParticleAttachmentInfo {                                           // Ego_r.pdb NParticleAttachment::CParticleAttachmentInfo, 16 bytes
++public:
++    long ParticleIndex;                                                 // +0x00
++    CDefString AttachmentObjectName;                                    // +0x04
++    float GenerationCutoffDistance;                                     // +0x08
++    bool DummyObject;                                                   // +0x0c
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NParticleAttachment::CParticleAttachmentInfo) == 0x10);
++class CParticleAttacherDef : public CSubDefClassBase {
++public:
++    std::vector<NParticleAttachment::CParticleAttachmentInfo> ParticlesToAttach;   // +0x28
++};
++FABLE_STATIC_ASSERT(offsetof(CParticleAttacherDef, ParticlesToAttach) == 0x28);
++FABLE_STATIC_ASSERT(sizeof(CParticleAttacherDef) == 0x34);
++#endif // FABLE_ENGINE_CPARTICLEATTACHERDEF_RETAIL_H
+--- /dev/null
++++ b/rebuild/include/engine/CSkeletalMorphDef.h
+@@ -0,0 +1,19 @@
++#ifndef FABLE_ENGINE_CSKELETALMORPHDEF_RETAIL_H
++#define FABLE_ENGINE_CSKELETALMORPHDEF_RETAIL_H
++// New header (wfh4 WH4B-DEFS, F-WB1-DEFS, 2026-12-01; text from wfb1 WFB1P1; row 0x004E3E0B (frees SkeletalMorphs +0x28)). Only the generated pad model engine/_quarantine/CSkeletalMorphDef.h
++// existed (guard FABLE_ENGINE_CSKELETALMORPHDEF_H, not reused; base flattened into pads). RTTI .?AVCSkeletalMorphDef@@ : CSubDefClassBase : CDefClassBase :
++// CDefPointeeBase : CResource, vtable 0x012429EC. Members: Ego_r.pdb names / order (struct_layouts_egor.tsv, sizeof 56) at the retail
++// offsets (packed 0x25-byte def base, 12-byte STLport containers): sizeof 0x34. No destructor is declared: retail's is the implicit one
++// (it stores no CSkeletalMorphDef vftable). Needs FABLE_RETAIL_DEF_CLASS_BASE. Needs FABLE_RETAIL_CDEFSTRINGTABLE / FABLE_RETAIL_CCHARSTRING for CDefString.
++#include <stddef.h>
++#include "rebuild_abi.h"
++#include "engine/CArray.h"
++#include "engine/CDefString.h"
++#include "engine/CSubDefClassBase.h"
++class CSkeletalMorphDef : public CSubDefClassBase {
++public:
++    CArray<CDefString> SkeletalMorphs;                                  // +0x28
++};
++FABLE_STATIC_ASSERT(offsetof(CSkeletalMorphDef, SkeletalMorphs) == 0x28);
++FABLE_STATIC_ASSERT(sizeof(CSkeletalMorphDef) == 0x34);
++#endif // FABLE_ENGINE_CSKELETALMORPHDEF_RETAIL_H

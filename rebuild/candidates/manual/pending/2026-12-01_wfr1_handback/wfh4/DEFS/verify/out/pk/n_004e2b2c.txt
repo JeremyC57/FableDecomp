@@ -1,0 +1,16 @@
+# leaf ??1CParticleAttacherDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	o	pickany	36	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAEXPAVCParticleAttachmentInfo@NParticleAttachment@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCParticleAttacherDef@@YAXPAVCParticleAttacherDef@@@Z

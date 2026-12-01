@@ -1,0 +1,6 @@
+004c97b0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004c97b0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+004c97b0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004c97b0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004c97b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004c97b0   HEADER_POLICY    -      OnInitialActivate

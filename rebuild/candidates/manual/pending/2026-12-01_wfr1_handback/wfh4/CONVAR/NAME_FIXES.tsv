@@ -1,0 +1,2 @@
+queue_line	address	status	note
+NAME_FIXES_QUEUE land0811a (line 6638)	00414f30	stays open (row held)	the held port spells ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z; the queue line attributes it to Ego_r.pdb, but the exact spelling is in fablewin_pdb_names only

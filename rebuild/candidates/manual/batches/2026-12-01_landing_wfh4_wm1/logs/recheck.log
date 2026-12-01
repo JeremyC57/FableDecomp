@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0088e340   RELOCATION_MATCH PASS   GetRegionName
+
+WINS: 1
+  0088e340 RELOCATION_MATCH CGameScriptInterface::?GetRegionName@CGameScriptInterface@@UBEABVCCharString@@XZ

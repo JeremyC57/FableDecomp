@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c0c930   WARN STANDIN_LEAF ?MakeLower@CString@@QAEXXZ (catalog std::list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>::~list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>; names another function)
+00c0c930   RELOCATION_MATCH PASS   allocator<CMessageEvent_const*>_>
+00c0c950   WARN STANDIN_LEAF ?MakeReverse@CString@@QAEXXZ (catalog std::list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>::~list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_>; names another function)
+00c0c950   RELOCATION_MATCH PASS   allocator<CMessageEvent_const*>_>
+
+WINS: 2
+  00c0c930 RELOCATION_MATCH ~list<CMessageEvent_const*,std::?MakeLower@CString@@QAEXXZ
+  00c0c950 RELOCATION_MATCH ~list<CMessageEvent_const*,std::?MakeReverse@CString@@QAEXXZ

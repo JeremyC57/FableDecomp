@@ -1,0 +1,4 @@
+3c3
+< 0051df80	?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z	x1
+---
+> 0051df80	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	x1

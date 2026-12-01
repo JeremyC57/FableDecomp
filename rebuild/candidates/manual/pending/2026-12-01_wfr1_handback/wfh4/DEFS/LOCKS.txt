@@ -1,0 +1,6 @@
+owner WH4BDEFS; taken 2026-12-01 (marker absent), released at hand-back:
+004dfe94 released
+004e0b7d released
+004e2b2c released
+004e3e0b released
+004e13df released

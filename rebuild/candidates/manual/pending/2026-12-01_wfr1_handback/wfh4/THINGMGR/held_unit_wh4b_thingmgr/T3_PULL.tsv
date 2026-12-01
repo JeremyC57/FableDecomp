@@ -1,0 +1,2 @@
+tag	address	line	action	note
+nf415	0x004C7AC0	3158	close	column 2 names the row; the line asks for exactly this port (respell the 0x013B8A1C read as CThing::PCurrentThingManager and the Add callee): answered by the unit (R504-3). It is the only T3 line naming 0x004C7AC0, 0x0051DF80 or 0x013B8A1C in any column (evidence/t3/t3_scan.txt)

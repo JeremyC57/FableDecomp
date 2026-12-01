@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00414f30	HELD	??0CConsoleCommandBase_Retail@@QAE@ABVCCharString@@ABJ@Z	??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z	WH4A-CONVAR: port ready and graded (leaf RAW_EQUAL 49/49, definer link 0 added, tracker 2 moves, 0 new splits) but held on NF532-4: the new object gains a pick-any ??_GCConsoleCommandBase that reads NEQ at table address 0x00414FC0 (30 v 61). RN-WH4A-CV-2 (blocking), RN-WH4A-CV-1

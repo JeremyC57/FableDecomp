@@ -1,0 +1,2 @@
+tag	line	address	text
+nf302	530	0x0078809B	closed by unit MT1: 0x00788198 no longer binds _FableCam_788198@8; it calls the private CTCMeleeTrap::InitialiseAnimation (0x0078809B split_fixable -> agree_pdb)

@@ -1,0 +1,4 @@
+head leaf ?OnInitialActivate@CThing@@UAEXXZ 137
+new  leaf ?OnInitialActivate@CThing@@UAEXXZ 137
+RENAME 0x70 ?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z -> ?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z
+MASKED_EQUAL unmasked_diff_bytes=0 relocs head=6 new=6

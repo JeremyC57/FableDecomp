@@ -1,0 +1,78 @@
+--- a/rebuild/include/engine/CConsoleCommandBase.h
++++ b/rebuild/include/engine/CConsoleCommandBase.h
+@@ -16,13 +16,27 @@
+ class CConsoleCommandParameters {
+     std::vector<EGenericVarType> ParamTypes;
+ public:
++#ifdef FABLE_RETAIL_CCONSOLECOMMANDBASE_TYPE_CTOR
++    CConsoleCommandParameters(EGenericVarType);                           // 0x009EBB30 ??0CConsoleCommandParameters@@QAE@W4EGenericVarType@@@Z (Ego_r.pdb + FableWin.pdb)
++#endif
+     long GetSize() const {return ParamTypes.size();}
+     CGenericVar GetCorrectlyTypedParameter(long) const;
+     CCharString GetParameterTypeAsString(long) const;
+ };
+ class CConsoleInputBase {
+ public:
++#ifdef FABLE_RETAIL_CCONSOLECOMMANDBASE_TYPE_CTOR
++    // wfh4 opt-in (2026-12-01, row 0x00414F30): FableWin.pdb ??0CConsoleInputBase@@QAE@ABVCCharString@@@Z (one PDB set); retail has no out-of-line
++    // copy, the derived constructors expand it (the vtable 0x0122E5B0 store, then the Name copy 0x0099EC30).
++    CConsoleInputBase(const CCharString& name) : Name(name) { }
++#endif
++#ifdef FABLE_RETAIL_CCONSOLEINPUTBASE_INLINE_DTOR
++    // wfb1 opt-in (2026-12-01, rows 0x00413480 ??_GCConsoleInputBase / 0x00413780 ??_GCConsoleVariable): Ego_r.pdb + FableWin.pdb ??1CConsoleInputBase@@UAE@XZ
++    // is inline in retail (no out-of-line copy: both deleting destructors expand it, the vtable 0x0122E5B0 store then ~CCharString on Name). Empty body.
++    virtual ~CConsoleInputBase() { }
++#else
+     virtual ~CConsoleInputBase();
++#endif
+ protected:
+     virtual bool ProcessCommandLine(const CCharString&,CConsole&) = 0;
+     virtual CCharString GetFormattedName() const = 0;
+@@ -33,6 +47,22 @@
+     CCharString Name;
+ };
+ class CConsoleCommandBase : public CConsoleInputBase {
++#ifdef FABLE_RETAIL_CCONSOLECOMMANDBASE_TYPE_CTOR
++    // wfh4 opt-in (2026-12-01, row 0x00414F30): the one-type constructor (FableWin.pdb ??0CConsoleCommandBase@@QAE@ABVCCharString@@ABW4EGenericVarType@@@Z,
++    // one PDB set), inline as in retail (the landed CGameTimeManager constructor 0x006BBC30 expands it through CConsoleCommand<T> and its TU
++    // carries its own pick-any copy, byte-equal to 0x00414F30), and the three overrides the vtable 0x0122E638 carries besides ProcessCommandLine
++    // (slot 2 GetFormattedName 0x009EA3A0, slot 3 GetTypeAsString 0x00414F70, slot 4 GetHelp 0x009EA7D0; Ego_r.pdb + FableWin.pdb MBE / MBE / MAE:
++    // protected virtual). Overrides of base slots: no slot is added or moved (slot 5 stays CallCommandFunction). The destructor is user-declared
++    // (Ego_r.pdb + FableWin.pdb ??1CConsoleCommandBase@@UAE@XZ; retail 0x00414F90 stores its own vtable first) and declared only, as its landed
++    // owner row defines it.
++public:
++    CConsoleCommandBase(const CCharString& name, const EGenericVarType& type) : CConsoleInputBase(name), ParamTypes(type) { }   // 0x00414F30
++    virtual ~CConsoleCommandBase();                                      // 0x00414F90 (slot 0: the deleting destructor 0x00414FC0)
++protected:
++    virtual CCharString GetFormattedName() const;                        // slot 2 0x009EA3A0
++    virtual CCharString GetTypeAsString() const;                         // slot 3 0x00414F70
++    virtual CCharString GetHelp();                                       // slot 4 0x009EA7D0
++#endif
+ protected:
+     virtual bool ProcessCommandLine(const CCharString&,CConsole&);
+     virtual void CallCommandFunction(const std::vector<CGenericVar>&) const = 0;
+--- /dev/null
++++ b/rebuild/include/engine/CConsoleVariable.h
+@@ -0,0 +1,22 @@
++#ifndef FABLE_ENGINE_CCONSOLEVARIABLE_H
++#define FABLE_ENGINE_CCONSOLEVARIABLE_H
++// NEW header (wfb1 / wfh4, 2026-12-01; rows 0x00413780 ??_GCConsoleVariable, 0x00413700 GetTypeAsString). CConsoleVariable : CConsoleInputBase -- a
++// console variable bound to a typed reference. RTTI .?AVCConsoleVariable@@ : CConsoleInputBase, vtable 0x0122E5C8 (??_7CConsoleVariable@@6B@, Ego_d
++// name set): slot 0 the scalar deleting destructor 0x00413780 (FableWin.pdb ??_GCConsoleVariable@@UAEPAXI@Z, one PDB set; the destructor is left
++// implicit: retail's body is the inline base destructor alone), 1 ProcessCommandLine 0x009EC430, 2 GetFormattedName 0x009EA490, 3 GetTypeAsString
++// 0x00413700, 4 GetHelp 0x009EA3C0 (Ego_r.pdb + FableWin.pdb ?ProcessCommandLine@CConsoleVariable@@EAE_NABVCCharString@@AAVCConsole@@@Z,
++// ?GetFormattedName@..EBE?AVCCharString@@XZ, ?GetTypeAsString@..EBE?AVCCharString@@XZ, ?GetHelp@..EAE?AVCCharString@@XZ: private virtual).
++// Layout: Ego_r.pdb sizeof 16: CConsoleInputBase (vptr, Name +0x04), Var +0x08 (CGenericVarRef, 8 bytes: Type + a pointer union).
++// Needs FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29 (the polymorphic CConsoleInputBase of engine/CConsoleCommandBase.h).
++#include "rebuild_abi.h"
++#include "engine/CConsoleCommandBase.h"
++class CConsoleVariable : public CConsoleInputBase {
++private:
++    virtual bool ProcessCommandLine(const CCharString&, CConsole&);      // slot 1 0x009EC430
++    virtual CCharString GetFormattedName() const;                        // slot 2 0x009EA490
++    virtual CCharString GetTypeAsString() const;                         // slot 3 0x00413700
++    virtual CCharString GetHelp();                                       // slot 4 0x009EA3C0
++    unsigned char Var[0x8];                                              // +0x08 CGenericVarRef
++};
++FABLE_STATIC_ASSERT(sizeof(CConsoleVariable) == 0x10);
++#endif // FABLE_ENGINE_CCONSOLEVARIABLE_H

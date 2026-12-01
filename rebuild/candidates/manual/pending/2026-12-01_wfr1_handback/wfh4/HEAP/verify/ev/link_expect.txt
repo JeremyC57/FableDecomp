@@ -1,0 +1,1 @@
+EXPECT (written before run): set0 (26 ext + 10 HEAD) and set1 (26 ext + 10 new) carry the same duplicate symbols (?ClearCachedDefs@@YIXXZ, @DtorInputProcessManager@8, any among ext rows); added by set 1: 0. Detector control: the ClearCachedDefs strong duplicates must be reported in both sets.

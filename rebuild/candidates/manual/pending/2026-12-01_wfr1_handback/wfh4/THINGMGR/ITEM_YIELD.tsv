@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F-WB1-THINGMGR	3 (0x004C7AC0, 0x0051DF80, 0x004C97B0)	2 (0x004C7AC0, 0x0051DF80)	1 (0x004C97B0)	add-only opt-in FABLE_RETAIL_CTHINGMANAGER_ADDTORENDERLIST in engine/CThingManager.h; all three first probes passed; 0x004C97B0 is held on R502-2 / RHP18-4 (HEAD-identical leaf-referenced NEQ stand-in copy at 0x004CC290), not on the header

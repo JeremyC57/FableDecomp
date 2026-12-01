@@ -1,0 +1,13 @@
+addr       parity           behav  name
+004dfe94   RELOCATION_MATCH PASS   ~CCarryingDef
+004e0b7d   RELOCATION_MATCH PASS   ~CCreatureModeDef
+004e13df   RELOCATION_MATCH PASS   ~CKrakenDef
+004e2b2c   RELOCATION_MATCH PASS   ~CParticleAttacherDef
+004e3e0b   RELOCATION_MATCH PASS   ~CSkeletalMorphDef
+
+WINS: 5
+  004dfe94 RELOCATION_MATCH CCarryingDef::??1CCarryingDef@@UAE@XZ
+  004e0b7d RELOCATION_MATCH CCreatureModeDef::??1CCreatureModeDef@@UAE@XZ
+  004e13df RELOCATION_MATCH CKrakenDef::??1CKrakenDef@@UAE@XZ
+  004e2b2c RELOCATION_MATCH CParticleAttacherDef::??1CParticleAttacherDef@@UAE@XZ
+  004e3e0b RELOCATION_MATCH CSkeletalMorphDef::??1CSkeletalMorphDef@@UAE@XZ

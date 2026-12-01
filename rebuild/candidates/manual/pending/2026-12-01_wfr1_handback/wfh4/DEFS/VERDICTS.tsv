@@ -1,0 +1,6 @@
+address	verdict	unit	note
+004dfe94	ported	wh4b_defs	ACCEPT; split_unknown -> split_fixable
+004e0b7d	ported	wh4b_defs	ACCEPT; split_unknown -> split_fixable
+004e2b2c	ported	wh4b_defs	ACCEPT; split_unknown -> split_fixable
+004e3e0b	ported	wh4b_defs	ACCEPT; split_unknown -> split_fixable
+004e13df	ported	wh4b_defs	ACCEPT; split_unknown -> split_fixable

@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F-WB1-CSTRING	2	2	0	both rows re-modelled as CString members under the new opt-in; 3 tracker moves (0x00C0BE20 split closed)

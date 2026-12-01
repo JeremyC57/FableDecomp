@@ -1,0 +1,9 @@
+00788aef   RELOCATION_MATCH PASS   UpdateStrikeAction
+00788b0a   RELOCATION_MATCH PASS   UpdateTrap
+0078809b   WARN RELOC_NAME: ?Init@CAnimateThing@@QAEXABVCAnimInit@@@Z -> 0070d920 labelled 'CTCAnimation::SetMainAnim'
+0078809b   RELOCATION_MATCH PASS   InitialiseAnimation
+00788406   RELOCATION_MATCH PASS   TriggerTrap
+  00788aef RELOCATION_MATCH CTCMeleeTrap::?UpdateStrikeAction@CTCMeleeTrap@@AAEXXZ
+  00788b0a RELOCATION_MATCH CTCMeleeTrap::?UpdateTrap@CTCMeleeTrap@@MAEXXZ
+  0078809b RELOCATION_MATCH CTCMeleeTrap::?InitialiseAnimation@CTCMeleeTrap@@AAEXABVCCharString@@_N@Z
+  00788406 RELOCATION_MATCH CTCMeleeTrap::?TriggerTrap@CTCMeleeTrap@@MAEXXZ

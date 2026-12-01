@@ -1,0 +1,4 @@
+address	rule	debt
+00cd3f40	R-WFB1-TEST	the HEAD test is unchanged: a standalone model of the pre-NF371 operator_new_variant / CFixedAllocator stand-in that types 0x0143e920 itself and does not link the row; PASS on both sides
+0143e920	R495-2 (split until the binder is ported)	the datum gains the PDB spelling beside the stand-in ?g_pointer_0143e920@@3UCCountedPointerStatic@@A bound by 0x0122AEB0 (row-local CCountedPointerStatic); closes when 0x0122AEB0 + 0x01224CD0 are ported as the definer TU of CScriptDefinitionManager::PClass (pattern: landed 0x0121A2DC, CStartupDefinitionManager::PClass): F-WH4B-2
+00cd3f40	file name	the source and test keep the file names global_operatornewvariant_00cd3f40{,_test}.cpp

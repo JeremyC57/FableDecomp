@@ -1,0 +1,2 @@
+address	verdict	unit	note
+0x0088E340	ported	UNITS/WM1	vland HEAD = new RELOCATION_MATCH PASS; strict HEADER_POLICY -> RELOCATION_MATCH PASS; MASKED_EQUAL with one new DIR32 -> ?NullString@CCharString@@2V1@A (0x013BD804) and the 0x004FC180 REL32 respelled to ?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z; purity genuine; name_gate PASS; no header change; no row-local class

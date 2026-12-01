@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Sub_dtor@@YIXPAUSub@@@Z	0099eae0	00739dd0	WH4B-ANIMFILTER F-WB1-ANIMFILTER: the row no longer binds the free stand-in; it calls ??1CCharString@@QAE@XZ (the target self; tabled under other witnesses). Old-spelling census: no other landed source declares Sub_dtor(Sub*) (evidence/census/old_spellings.txt), so no landed object still emits it

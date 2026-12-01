@@ -1,0 +1,4 @@
+head leaf ?Dest_val@@YIXPAUPairSlot@@@Z 27
+new  leaf ??1CAnimFilterOf2Groups@@UAE@XZ 27
+RENAME ?Sub_dtor@@YIXPAUSub@@@Z -> ??1CCharString@@QAE@XZ
+LEAF RAW_DIFF 27/27 RELOC_OFFSETS_DIFF

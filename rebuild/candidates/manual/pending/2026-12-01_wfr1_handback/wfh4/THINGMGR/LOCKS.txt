@@ -1,0 +1,4 @@
+address	owner	state	note
+004c7ac0	WH4BTHINGMGR	released	taken 2026-12-01 with LANDING_IN_PROGRESS absent; released at hand-back
+0051df80	WH4BTHINGMGR	released	taken 2026-12-01 with LANDING_IN_PROGRESS absent; released at hand-back
+004c97b0	WH4BTHINGMGR	released	taken 2026-12-01 with LANDING_IN_PROGRESS absent; the row is held (not in the unit); released at hand-back

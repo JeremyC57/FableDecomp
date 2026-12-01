@@ -1,0 +1,2 @@
+# leaf ?GetRegionName@CGameScriptInterface@@UBEABVCCharString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetName@CRegion@@QBEABVCCharString@@XZ

@@ -1,45 +1,27 @@
+// CGameScriptInterface::GetRegionName() const -- the loaded region's name, or the empty string when no region is loaded
 // Leaf: ?GetRegionName@CGameScriptInterface@@UBEABVCCharString@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0088E340. World (+0x04), the virtual ?PeekWorldMap@CWorld@@UBEABVCWorldMap@@XZ (slot 13, +0x34),
+//   ?GetLoadedRegion@CWorldMap@@QBEJXZ (0x004FB150); when it is positive, PeekWorldMap again, the const
+//   ?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z (0x004FC180) and the inline CRegion::GetName (Name, +0x18); else CCharString::NullString
+//   (0x013BD804; Ego_d.pdb PUB32 ?NullString@CCharString@@2V1@A, was a typed-in address until wfb1).
+// wfh4 (F-WB1-WORLDMAP, 2026-12-01): ported onto engine/CWorld.h / engine/CWorldMap.h / engine/CRegion.h; no row-local class.
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
-class CCharString;
-struct CRegions;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_NULLSTRING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CGameScriptInterface.h"
+#include "fable_string.h"
+#include "engine/CWorld.h"
+#include "engine/CRegion.h"
+#include "engine/CWorldMap.h"
 
-class CWorldMap { public:
-    long GetLoadedRegion() const;   // 0x004FB150 (Ego_r.pdb ?GetLoadedRegion@CWorldMap@@QBEJXZ)
-};
-extern void* __fastcall CRegions_GetEntry(CRegions* r);
-
-// The accessor lives at vtable slot 13 (byte offset 0x34). It is used in two
-// overloaded forms sharing that slot: a no-arg form returning the collection and
-// an int form returning an element. Two view-classes expose the slot each way so
-// the compiler emits a direct virtual dispatch (call dword ptr [vtbl+0x34]).
-struct CMidNoArg {
-    virtual void* v0(); virtual void* v1(); virtual void* v2(); virtual void* v3();
-    virtual void* v4(); virtual void* v5(); virtual void* v6(); virtual void* v7();
-    virtual void* v8(); virtual void* v9(); virtual void* v10(); virtual void* v11();
-    virtual void* v12();
-    virtual CRegions* GetRegions();          // slot 13
-};
-struct CMidArg {
-    virtual void* v0(); virtual void* v1(); virtual void* v2(); virtual void* v3();
-    virtual void* v4(); virtual void* v5(); virtual void* v6(); virtual void* v7();
-    virtual void* v8(); virtual void* v9(); virtual void* v10(); virtual void* v11();
-    virtual void* v12();
-    virtual CRegions* GetRegions(int n);     // slot 13
-};
-
-
-const class CCharString& CGameScriptInterface::GetRegionName() const
+const CCharString& CGameScriptInterface::GetRegionName() const
 {
-    CGameScriptInterface* interface = const_cast<CGameScriptInterface*>(this);
-    CMidNoArg* m = (CMidNoArg*)interface->World;
-    CRegions* col = m->GetRegions();
-    int n = ((CWorldMap*)col)->GetLoadedRegion();
-    if (n > 0) {
-        CMidArg* m2 = (CMidArg*)interface->World;
-        CRegions* e = m2->GetRegions(n);
-        return *(const CCharString*)((char*)CRegions_GetEntry(e) + 0x18);
-    }
-    return *(const CCharString*)0x13bd804;
+    long region = World->PeekWorldMap().GetLoadedRegion();
+    if (region > 0)
+        return World->PeekWorldMap().GetRegion(region).GetName();
+    return CCharString::NullString;
 }
-// Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_GetRegionName -> CGameScriptInterface::GetRegionName, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.

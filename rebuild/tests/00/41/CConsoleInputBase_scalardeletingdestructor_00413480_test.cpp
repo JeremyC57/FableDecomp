@@ -1,46 +1,39 @@
+// Test for CConsoleInputBase::`scalar deleting destructor' @ 0x00413480 (wfb1 2026-12-01): deleting a console input through its base pointer
+// runs the destructor chain down to CConsoleInputBase (the Name string destroyed once) and frees the block once; the destructor alone
+// (flags 0, an explicit base destructor call on a stack object) destroys the Name and frees nothing. The class comes from
+// engine/CConsoleCommandBase.h; CCharString's constructor / destructor are counting stubs.
+#define FABLE_RETAIL_CGENERICVAR_PASS27
+#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
+#define FABLE_RETAIL_CCONSOLEINPUTBASE_INLINE_DTOR
 #include <cstdio>
+#include <cstdlib>
+#include "engine/CGenericVar.h"
+#include "engine/CConsoleCommandBase.h"
+static int g_string_dtors = 0, g_deletes = 0;
+CCharString::CCharString() { }
+CCharString::~CCharString() { ++g_string_dtors; }
+void* operator new(size_t size) { return std::malloc(size); }
+void operator delete(void* block) { ++g_deletes; std::free(block); }
 
-static int g_dtor_calls = 0;
-static int g_delete_calls = 0;
-
-class CConsoleInputBase { public:
-    unsigned int vftable;
-    char inner[0xb4];
-    void* tex;
+class CTestInput : public CConsoleInputBase {
+protected:
+    virtual bool ProcessCommandLine(const CCharString&, CConsole&) { return true; }
+    virtual CCharString GetFormattedName() const { return CCharString(); }
+    virtual CCharString GetTypeAsString() const { return CCharString(); }
+    virtual CCharString GetHelp() { return CCharString(); }
 };
-
-struct CInner;
-static void __fastcall CConsoleInputBase_dtor_inner(CInner* p) { (void)p; g_dtor_calls++; }
-static void __cdecl engine_operator_delete(void* p) { (void)p; g_delete_calls++; }
-
-void* __fastcall CConsoleInputBase_scalar_deleting_destructor(CConsoleInputBase* input, void* edx, unsigned int flags)
-{
-    (void)edx;
-    input->vftable = 0x122e5b0;
-    CConsoleInputBase_dtor_inner((CInner*)(&input->inner));
-    if (flags & 1)
-        engine_operator_delete(input);
-    return input;
-}
 
 int main()
 {
-    CConsoleInputBase obj;
-    obj.vftable = 0;
-
-    // flags = 0: destruct only, no delete
-    void* r = CConsoleInputBase_scalar_deleting_destructor(&obj, 0, 0);
-    if (r != &obj) { std::printf("FAIL: return not self\n"); return 1; }
-    if (obj.vftable != 0x122e5b0) { std::printf("FAIL: vftable\n"); return 1; }
-    if (g_dtor_calls != 1) { std::printf("FAIL: dtor not called\n"); return 1; }
-    if (g_delete_calls != 0) { std::printf("FAIL: delete called with flags=0\n"); return 1; }
-
-    // flags = 1: destruct + delete
-    r = CConsoleInputBase_scalar_deleting_destructor(&obj, 0, 1);
-    if (r != &obj) { std::printf("FAIL: return not self 2\n"); return 1; }
-    if (g_dtor_calls != 2) { std::printf("FAIL: dtor not called 2\n"); return 1; }
-    if (g_delete_calls != 1) { std::printf("FAIL: delete not called with flags=1\n"); return 1; }
-
+    int fails = 0;
+    {
+        CTestInput on_stack;
+    }
+    if (g_string_dtors != 1 || g_deletes != 0) fails |= 1;
+    CConsoleInputBase* input = new CTestInput;
+    delete input;
+    if (g_string_dtors != 2 || g_deletes != 1) fails |= 2;
+    if (fails) { std::printf("CLandscapeBackgroundPatch_00413480_TEST FAIL %d\n", fails); return 1; }
     std::printf("CLandscapeBackgroundPatch_00413480_TEST PASS\n");
     return 0;
 }

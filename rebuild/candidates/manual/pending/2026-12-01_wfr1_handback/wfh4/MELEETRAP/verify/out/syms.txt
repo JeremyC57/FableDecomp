@@ -1,0 +1,53 @@
+=== 00788198
+-- def diff
+1c1,3
+< T ?InitialiseContinuousPlay@CEngine3@@QAEXXZ
+---
+> B ?STrapCycle@?A0x@@3VCCharString@@A
+> R ??_C@_0BA@HJGDDGKB@TRAP_CONTINUOUS?$AA@
+> T ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ
+3a6,8
+> d _$S3
+> t _$E1
+> t _$E2
+-- und diff
+1c1,4
+< _FableCam_788198@8
+---
+> ??0CCharString@@QAE@PBDJ@Z
+> ??1CCharString@@QAE@XZ
+> ?InitialiseAnimation@CTCMeleeTrap@@AAEXABVCCharString@@_N@Z
+> _atexit
+leaf ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ defined: 1
+drectve: EQ
+0
+=== 0121f074
+-- def diff
+2a3
+> T ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ
+-- und diff
+2a3
+> ?InitialiseAnimation@CTCMeleeTrap@@AAEXABVCCharString@@_N@Z
+leaf _$E1 defined: 1
+drectve: EQ
+0
+=== 00788555
+-- def diff
+-- und diff
+4c4
+< ?InitialiseContinuousPlay@CTCMeleeTrap@@QAEXXZ
+---
+> ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ
+leaf ?UpdateAnimation@CTCMeleeTrap@@AAEXXZ defined: 1
+drectve: EQ
+0
+=== 007883c3
+-- def diff
+-- und diff
+4c4
+< ?StartType3Trap@CTCMeleeTrap@@QAEXXZ
+---
+> ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ
+leaf ?InitTrap@CTCMeleeTrap@@MAEXXZ defined: 1
+drectve: EQ
+0

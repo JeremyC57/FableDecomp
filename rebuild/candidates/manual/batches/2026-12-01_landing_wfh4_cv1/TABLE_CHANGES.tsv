@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	??_ECConsoleInputBase@@UAEPAXI@Z	00413480	00413780	WH4A-CONVAR: slot 0 of ??_7CConsoleInputBase@@6B@ emitted by the new 0x00413780 object (witness501s slots_obj, evidence/slots/new); FableWin.pdb spelling (one PDB set); folds to the target self ??_GCConsoleInputBase@@UAEPAXI@Z (Ego_r.pdb), which this unit lands (R527-1: same unit 00413480)
+add	?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ	00413700	00413780	WH4A-CONVAR: slot 3 of ??_7CConsoleVariable@@6B@ emitted by the new 0x00413780 object; Ego_r.pdb + FableWin.pdb; the target self is respelled to this spelling in the same unit (R527-1)
+add	?ProcessCommandLine@CConsoleVariable@@EAE_NABVCCharString@@AAVCConsole@@@Z	009ec430	00413780	WH4A-CONVAR: slot 1 of ??_7CConsoleVariable@@6B@ emitted by the new 0x00413780 object; Ego_r.pdb + FableWin.pdb; = the target self (agree_pdb), R495-2
+add	?GetFormattedName@CConsoleVariable@@EBE?AVCCharString@@XZ	009ea490	00413780	WH4A-CONVAR: slot 2 of ??_7CConsoleVariable@@6B@ emitted by the new 0x00413780 object; Ego_r.pdb + FableWin.pdb; = the target self (agree_pdb), R495-2
+add	?GetHelp@CConsoleVariable@@EAE?AVCCharString@@XZ	009ea3c0	00413780	WH4A-CONVAR: slot 4 of ??_7CConsoleVariable@@6B@ emitted by the new 0x00413780 object; Ego_r.pdb + FableWin.pdb; = the target self (agree_pdb), R495-2

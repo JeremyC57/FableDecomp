@@ -579,7 +579,7 @@ line	tag	address	correct_symbol	status	other_spellings
 584	539	0041cf47	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	closed	
 585	539	00555440	?HideComponent@CScrollableList@NUISystem@@IAEXPAVCComponent@2@MMVC2DVector@@E@Z	closed	
 586	539	005556f0	?UnhideComponent@CScrollableList@NUISystem@@IAEXPAVCComponent@2@MMVC2DVector@@@Z	closed	
-587	539	004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	partial	?CRegions_GetEntry@@YIPAXPAUCRegions@@@Z || ?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z
+587	539	004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	partial	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z
 588	539	004378b0	?SetMiniMapRegion@CPlayerGui@@QAEXABVCRegion@@@Z	partial	?Run@T@@QAEXXZ
 589	539	00686a80	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	closed	
 590	539	00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	closed	
@@ -758,7 +758,7 @@ line	tag	address	correct_symbol	status	other_spellings
 763	561	004ab640	??$Transfer@W4ESaveType@CWorld@@@CPersistContext@@QAEXPBDAAW4ESaveType@CWorld@@ABW412@@Z	closed	
 764	561	004c8310	??1CThing@@MAE@XZ	partial	??1CThing@@UAE@XZ
 765	561	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	partial	DrawGetEnvironment
-766	561	004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	partial	?CRegions_GetEntry@@YIPAXPAUCRegions@@@Z || ?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z
+766	561	004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	partial	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z
 767	561	0052ccf0	??1CChangingStateComponent@NUISystem@@UAE@XZ	partial	??1CDraggableInto@NUISystem@@QAE@XZ || ?Dtor@COk@@QAEXXZ
 768	561	00639ba0	?SetCurrentAreaName@CTCRegionDisplay@@QAEXABVCCharString@@M_N11@Z	partial	?d@AstmTarget@@QAEXPAXM_NHH@Z || SetCurrentAreaName
 769	561	00993e30	?WriteEBOOL@CDataOutputStream@@QAEX_N@Z	closed	
@@ -2736,7 +2736,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3129	cg10	004c9d60	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	partial	?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z
 3130	cg10	004cf810	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	partial	?Erase@?$CRbTree@K@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@K@2@@Z || ?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z || ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z || ?_M_erase@CStringSet@@QAEXPAU_Rb_tree_node_base@@@Z
 3131	cg10	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	partial	DrawGetEnvironment
-3132	cg10	004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	partial	?CRegions_GetEntry@@YIPAXPAUCRegions@@@Z || ?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z
+3132	cg10	004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	partial	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z
 3133	cg10	00514c10	?insert_unique@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@std@@_N@2@ABK@Z	partial	?helper2@CTCLook@@QAE_NPAULoc@@PAUArg@@@Z || ?insert@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABK@Z || ?insert_unique@?$_Rb_tree@
 3134	cg10	005252b0	?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	open	?SaveThingsOnLevelReadyForUnloading@CThingManager@@QAEXJ_NPAUCThingVector@@@Z
 3135	cg10	005812df	??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAEAAUMirroredCriminalStatus@CTCHeroStats@@ABVCCharString@@@Z	partial	??A?$map || ??ACCrimeStatusMap@@QAEAAUMirroredCriminalStatus@@ABVCCharString@@@Z
@@ -10308,7 +10308,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13133	land1122nf278	00415fe0	?ProcessEvent@CMainGameComponent@@IAEXPBVCGameEvent@@@Z	closed	
 13134	land1122nf278	00415ff2	?EventIsSystemEvent@CMainGameComponent@@IAE_NPBVCGameEvent@@@Z	closed	
 13136	land1122nf278	004507a1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	partial	?BuildTreeArray@CTreeWalk@@QAEXPAVTreeNode@@@Z || ?EraseSubtree@CRetailTree@@QAEXPAUnode@1@@Z || ?FreeThing@@YGXPAX@Z || ?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z
-13140	land1122nf279	00bfd420	??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z	no_binding	
+13140	land1122nf279	00bfd420	??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z	closed	
 13141	land1122nf279	00ac1f60	?OnPostRelocation@CIndexBuffer@@QAEXXZ	closed	
 13143	land1122nf280	013b8388	?GPInputManager@@3PAVCInputManager@@A	partial	?PInputManager@@3PAVCInputManager@@A
 13146	land1122p28	0041a7c0	??0C2DBoxF@@QAE@ABV0@@Z	open	?helper@CPredicate_And@@QAEXPAUCIsThingAlive@@@Z

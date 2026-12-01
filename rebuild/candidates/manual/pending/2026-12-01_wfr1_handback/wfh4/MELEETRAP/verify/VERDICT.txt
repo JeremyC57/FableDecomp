@@ -1,0 +1,19 @@
+Verifier, unit MT1 (F-WB1-MELEETRAP), HEAD 15be84dc4f, 2026-12-01.
+HOLD 00788555: pk_all --leaf on the new object keeps 3 NEQ lines (two symbols), all leaf-referenced (column 8 = y):
+  LowerBound<ETCInterfaceType,CTCBase*> 64 v 60 at 0040f020 (ADDR_CONFLICT 006804c0) and bitset<274>::test 34 v 63 at 00410de0.
+  HEAD has the same three, but RN-W2B-1 (wfn1) says R502-2 has no "HEAD has it too" carve-out for leaf-referenced copies
+  (precedent 0x0064A1AE: respell, leaf RAW_EQUAL, the same LowerBound 64 v 60, held). RHP13-2 needs a byte- AND symbol-identical object;
+  this one differs by one undefined symbol. R521-2: rename-only rows still take the full gates. out/pk/n_00788555.txt.
+CLEAR 00788198, 0121f074, 007883c3 as the reduced unit (README recipe "without 00788555 drop line 3"):
+  out/TABLE_CHANGES_reduced.tsv (apply_table --dry: delete 1, replace 1, misses 0, multi-target 21 -> 21),
+  out/EXPECTED_MOVES_reduced.tsv from my own tracker dry run (out/trkdiff_R3.*: SPLIT_CLOSED 0078809b, SPLIT_NARROWED 00788198 3 -> 2,
+  0 new splits, agree_pdb 32,809 -> 32,810). The porter's EXPECTED_MOVES.tsv is right for the 4-row unit only.
+Other gates re-run here: out/ (vland ns + strict both sides, objeq of 4 includers, syms, pk with --addrs, t3 scan).
+Trims for the reduced unit: drop 00788555 from rows.txt / RESULTS / UNITS / SELF_SYMBOLS / head payload / rows/; drop TABLE_CHANGES line 3;
+  EXPECTED_MOVES = out/EXPECTED_MOVES_reduced.tsv; drop DEBT D-MT-3 and T3_PULL lines 573, 980, 1250, 2744, 3265, 3270 (00788555 targets).
+  00788198 stays split_fixable against 00788555's QAEXXZ line (3 -> 2 spellings): queue that respell with a PRIORITY note (R-M2P2-1).
+Retire before pre: HOLDS.tsv line 332 (00788198, "wfb1 blocked by the verifier ... adds a table line for the anonymous-namespace STrapCycle").
+Judgment item: 007883c3 keeps its row-local CTCMeleeTrap (strict HEADER_POLICY both sides). Reason checked: engine/CTCMeleeTrap.h declares no
+  InitTrap override, and the retail branch of engine/CTCTrapBase.h has TrapType private with no inline GetTrapType body.
+Not re-run here (read from the porter's evidence): name_gate, laymove, witness501s derive, equiv_check, the linked definer runs (nm + grep instead),
+  objeq of includers 007884f5 and 00789341 (closure is 6 rows; 4 regraded).

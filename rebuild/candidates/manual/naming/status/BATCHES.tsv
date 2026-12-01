@@ -17,6 +17,7 @@ T1	access	CTCGraphicAppearance	1	1		004bd6e0
 T1	access	CTCHeroAttachableAppearanceModifiers	1	1	engine/CTCHeroAttachableAppearanceModifiers.h	007070d0
 T1	access	CTCInventory	1	1	engine/CTCInventory.h	00582027
 T1	access	CTCInventoryItem	1	1	engine/CTCInventoryItem.h	005d94b0
+T1	access	CTCMeleeTrap	1	1	engine/CTCMeleeTrap.h	00788198
 T1	access	CTCSoundAtmosphere	1	1		007f53a0
 T1	access	CTCSoundPlayer	1	1	engine/CTCSoundPlayer.h	0066bc10
 T1	access	CTCTavernGameCardBase	1	1	engine/CTCTavernGameCardBase.h	008f1d40
@@ -74,6 +75,7 @@ T1	standin_alias	CAIStateGroup_MazeTutorialBattleRespondToLightning	1	1	engine/C
 T1	standin_alias	CAIStateGroup_MinionReactToTrespassing	1	1	engine/CAIStateGroup_MinionReactToTrespassing.h	009580e0
 T1	standin_alias	CAIStateGroup_WorkAtSchool	1	1	engine/CAIStateGroup_WorkAtSchool.h	009426d0
 T1	standin_alias	CAbilityTrackLevelDef	1	1	engine/CAbilityTrackLevelDef.h	004787f6
+T1	standin_alias	CAnimFilterOf2Groups	1	2	engine/CAnimFilterOf2Groups.h	00739dd0
 T1	standin_alias	CAnimationSet	1	1	engine/CAnimationSet.h	005dd2e0
 T1	standin_alias	CArenaWaveDef	1	1	engine/CArenaWaveDef.h	00f25c60
 T1	standin_alias	CBankFileManager	1	1	engine/CBankFileManager.h	009a7ac0
@@ -205,6 +207,7 @@ T1	standin_alias	CVertexStreamConverter	1	2		00ac4d70
 T1	standin_alias	CVertexStreamFormat	1	2	engine/CVertexStreamFormat.h	00ab37b0
 T1	standin_alias	CVolume	1	1	engine/CVolume.h	00a67450
 T1	standin_alias	CWaterSeaGenerator	1	1		00be91e0
+T1	standin_alias	CWorldMap	1	1	engine/CWorldMap.h	004fc180
 T1	standin_alias	Coin	1	1	engine/Coin.h	008eff40
 T1	standin_alias	GFSerialiseMultiMapBinaryOut	1	1		0046367a
 T1	standin_alias	GetEvent	1	1		008af0a0
@@ -358,7 +361,7 @@ T1	other	CIntelligentPointer	22	59	engine/CIntelligentPointer.h	004a96f0 004a976
 T1	other	(none)	20	35		004978a0 00cbfb7d 0129a168 0129ba40 0129cb44 013961e8 013961f0 013b7cd8 013b8384 013b8388 013b861b 013b8648 013b864f 013ca828 013cb498 013cd550 013d2880 01437450 01437884 0143e8f8
 T1	other	list	19	24		0042b687 00463871 004ba390 004c3460 00517720 00519420 0055c4c0 005791b5 00579a1c 00618da0 0062f610 00655ece 006604eb 0067cf40 006db9d0 0076ff90 0084ace0 009d7b00 00da0ed0
 T1	other	map	15	20		004df86c 00518e80 005692b0 005698a0 005bbbf3 0062ee80 006bd6a0 006f33a0 00721640 00802190 008267c0 00991350 00a96e40 00ad6140 00cd3d2e
-T1	other	CCharString	11	131		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
+T1	other	CCharString	11	130		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
 T1	other	CAIStateGroupBase	10	23	engine/CAIStateGroupBase.h	008fcec0 008fcf40 008fcfa0 0097d6f0 0097e200 0097e270 0097e2d0 0097e380 0097f870 00c3f760
 T1	other	NEngineInternal	10	25	engine/NEngineInternal.h	01436e18 01436e1c 01436e24 01436e48 01436e58 01436e74 01436e84 01436e88 01436e8c 01436ea8
 T1	other	CTCGraphicAppearance	8	12		004bd200 004bd390 004bde90 004be490 004be4e0 004c08c0 004c12d0 013b8a04
@@ -494,7 +497,6 @@ T1	other	CVertexShaderInputAnimated	2	2		00a90630 0129dfb0
 T1	other	CVertexShaderInputStatic	2	2		00a90560 0129dfb8
 T1	other	CVillagePeopleDef	2	2	engine/CVillagePeopleDef.h	00453b15 0045473f
 T1	other	CVsyncCallbackTimer	2	1	engine/CVsyncCallbackTimer.h	009f70e0 009f7330
-T1	other	CWorldMap	2	4	engine/CWorldMap.h	004fc180 0063a300
 T1	other	CWound	2	1		007573c0 00757570
 T1	other	GetPBestThing	2	2		0065f744 009107b0
 T1	other	IS_THING_ALIVE	2	4		0040dce0 004cc340
@@ -552,6 +554,7 @@ T1	other	CBulletTimeManager	1	1	engine/CBulletTimeManager.h	004c5fa0
 T1	other	CCamera	1	1	engine/CCamera.h	00a0c380
 T1	other	CCameraManagerDef	1	1	engine/CCameraManagerDef.h	0045d505
 T1	other	CCardPositionsDef	1	1	engine/CCardPositionsDef.h	012439dc
+T1	other	CCarryingDef	1	1	engine/CCarryingDef.h	004dfe94
 T1	other	CCategory	1	2	engine/CCategory.h	006255b0
 T1	other	CCodeSectionManager	1	1		009f0320
 T1	other	CCombatAbilityProjectileAttackData	1	1	engine/CCombatAbilityProjectileAttackData.h	0044c4d5
@@ -575,6 +578,7 @@ T1	other	CCreatureAction_UseWallMount	1	1	engine/CCreatureAction_UseWallMount.h	
 T1	other	CCreatureAction_WaspQueenLashOutAttack	1	1	engine/CCreatureAction_WaspQueenLashOutAttack.h	0095cac0
 T1	other	CCreatureGenerationFamilyDef	1	1	engine/CCreatureGenerationFamilyDef.h	00456010
 T1	other	CCreatureGeneratorDef	1	1	engine/CCreatureGeneratorDef.h	004e0545
+T1	other	CCreatureModeDef	1	1	engine/CCreatureModeDef.h	004e0b7d
 T1	other	CData	1	1		00a42ea0
 T1	other	CDataBank	1	1		009c8990
 T1	other	CDataInputStream	1	3	engine/CDataInputStream.h	00995030
@@ -586,7 +590,6 @@ T1	other	CDialogueLayerDef	1	1		004663e7
 T1	other	CDisplacementMonochromeEffectColourEntry	1	1		01277ff8
 T1	other	CDrawQuestInfo	1	2		00644efd
 T1	other	CDriveManager	1	1	engine/CDriveManager.h	009e4bc0
-T1	other	CDynamicObjectHeap	1	1	engine/CDynamicObjectHeap.h	00b48c70
 T1	other	CEngine	1	2	engine/CEngine.h	00b24500
 T1	other	CEngineClothSimulationMeshBase	1	1	engine/CEngineClothSimulationMeshBase.h	00b80940
 T1	other	CEngineDynamic3DResourceManager	1	2		012a69dc
@@ -641,6 +644,7 @@ T1	other	CInputManager	1	1	engine/CInputManager.h	009f4cf0
 T1	other	CInsertNameInSet	1	1		004ad3d0
 T1	other	CItem	1	2	engine/CItem.h	005c0c24
 T1	other	CJoystickDX	1	1	engine/CJoystickDX.h	00caaac0
+T1	other	CKrakenDef	1	1	engine/CKrakenDef.h	004e13df
 T1	other	CLandscapeBackgroundPatch	1	1	engine/CLandscapeBackgroundPatch.h	012b4e08
 T1	other	CLandscapeBackgroundTreeNode	1	1	engine/CLandscapeBackgroundTreeNode.h	00bf62e0
 T1	other	CLevelLoader	1	1	engine/CLevelLoader.h	013bab0c
@@ -678,6 +682,7 @@ T1	other	CObserver	1	1	engine/CObserver.h	0052da20
 T1	other	COpinionReactionManager	1	1	engine/COpinionReactionManager.h	00701750
 T1	other	COptimisedMesh	1	1	engine/COptimisedMesh.h	00acd500
 T1	other	COrbitState	1	1		00b16410
+T1	other	CParticleAttacherDef	1	1	engine/CParticleAttacherDef.h	004e2b2c
 T1	other	CParticleEmitter	1	1	engine/CParticleEmitter.h	00af0380
 T1	other	CParticleEmitterInfo	1	1		00af1480
 T1	other	CParticleUpdateParamDesc	1	3		0125fee4
@@ -716,6 +721,7 @@ T1	other	CScriptGameResourceObjectMovieBase	1	4	engine/CScriptGameResourceObject
 T1	other	CShaderBase	1	2	engine/CShaderBase.h	0129a030
 T1	other	CShaderResource	1	2	engine/CShaderResource.h	00a5d5f0
 T1	other	CSimVoice	1	1		0046313e
+T1	other	CSkeletalMorphDef	1	1	engine/CSkeletalMorphDef.h	004e3e0b
 T1	other	CSkeletalMorphResourceManager	1	1	engine/CSkeletalMorphResourceManager.h	00b93df0
 T1	other	CSoundThemeDef	1	1	engine/CSoundThemeDef.h	0045c54e
 T1	other	CSpecialAbilitiesBerserkDef	1	1	engine/CSpecialAbilitiesBerserkDef.h	004573fd
@@ -745,7 +751,6 @@ T1	other	CTCHeroReceiveItems	1	1	engine/CTCHeroReceiveItems.h	007cab30
 T1	other	CTCHeroStats	1	2	engine/CTCHeroStats.h	0057c2e6
 T1	other	CTCInventoryAbilities	1	1	engine/CTCInventoryAbilities.h	00c222b0
 T1	other	CTCInventoryExperience	1	2	engine/CTCInventoryExperience.h	00572636
-T1	other	CTCMeleeTrap	1	1	engine/CTCMeleeTrap.h	0078809b
 T1	other	CTCParticleAttachmentTracker	1	1		0071a940
 T1	other	CTCPerceiveThing	1	2	engine/CTCPerceiveThing.h	00744730
 T1	other	CTCPhotojournalCapture	1	1	engine/CTCPhotojournalCapture.h	0055dc00
@@ -786,6 +791,7 @@ T1	other	CVertexShaderConstantLayout	1	1	engine/CVertexShaderConstantLayout.h	00
 T1	other	CVertexShaderInput	1	3	engine/CVertexShaderInput.h	00ab3b10
 T1	other	CView3DThirdPerson	1	1		0069e940
 T1	other	CVolume	1	1	engine/CVolume.h	00a67440
+T1	other	CWorldMap	1	2	engine/CWorldMap.h	0063a300
 T1	other	GFDataIsInsideBlock	1	1		00bfb750
 T1	other	GFSerialiseVectorBinaryIn	1	1		00466aa7
 T1	other	GFSerialiseVectorBinaryOut	1	1		00466a75
@@ -3990,7 +3996,7 @@ T3	standin	list_T_0xc_00cdb510	1	1		00cdb510
 T3	standin	list_T_0xc_00cdb710	1	1		00cdb710
 T3	standin	map_T_0043024e	1	1		0043024e
 T3	standin	remove_copy	1	1		007f7940
-T3	-	(none)	1638	3242		00401490 00405ba0 00405bc0 00406df0 004088e0 0040e130 0040e2d0 0040e350 0040e9a0 0040f390 0040f5b0 00412020 00414ef0 00415fd3 0041627f 0041cf2c 0041cfb2 0042899b 004292c0 00429ab9 00429b02 00429b52 0042a8bd 0042ab33 0042ac52 0042ae0e 0042b402 0042b6dc 0042bef2 00430022 0043006f 00433040 00436830 00436900 00436a80 00437500 0043f510 0043f560 00440180 00440550 004437e0 004438b0 00443980 004439e0 00443ac0 00443b20 00447390 004477c0 00448300 004493b0 004495d0 0044b970 004506ed 0045071a 00450855 0045087c 004508a9 004509d9 00450a14 00450a3c 00450ace 00450d90 00450dab 00450e6e 00450e92 00450ebb 00450edf 00450f08 00450f2c 00450f50 00450f79 00450fac 00450fd5 00450ff9 00451022 00451046 0045106f 004510e8 0045110c 00451135 00451159 00451182 004511a6 004511cf 004511f3 0045121c 00451269 004512b6 004512da 00451303 0045151c 0045185f 004518a0 00451981 004519c2 00451a03 00451a44 00451c83 004522f4 00452b4d 0045322c 004532c3 004532e6 00453327 0045334a 00453483 00453607 00453630 00453e51 00453ef1 004543af 00454404 00454586 0045460a 00454961 00455d44 004560a9 00456531 004567db 004568bc 00456903 00456dc0 0045704a 004570b7 0045720a 004572a7 004576db 0045775a 004579c2 00457ae4 00457b72 00457e03 00457e77 00457ed6 004583fa 00458476 0045855a 004588e2 00458a4f 0045a133 0045bbb7 0045bce4 0045bcf2 0045c75b 0045ce22 0045d175 00460c33 00460d67 00460ea7 00461009 0046131b 00461eaf 00462595 00462ca2 00462f42 00462f50 0046324a 00463f6a 0046420b 00465a57 0046638b 00466f54 00467445 00469149 004699c9 0046b81d 0046bd11 0046c2d2 0046cac2 0046ccfc 0046ee0a 0046f191 0046f68c 00471a4f 00471c79 00471df4 00471f52 00472033 0047232b 00472e58 00473023 004753b1 00476505 004773ce 00478469 004786ac 00478743 00478a02 00478ebc 0047931e 00479875 00479c94 0047a6e7 0047b630 0047bca0 0047c600 0047c800 004857bc 00485aef 0048ca00
+T3	-	(none)	1632	3229		00401490 00405ba0 00405bc0 00406df0 004088e0 0040e130 0040e2d0 0040e350 0040e9a0 0040f390 0040f5b0 00412020 00414ef0 00415fd3 0041627f 0041cf2c 0041cfb2 0042899b 004292c0 00429ab9 00429b02 00429b52 0042a8bd 0042ab33 0042ac52 0042ae0e 0042b402 0042b6dc 0042bef2 00430022 0043006f 00433040 00436830 00436900 00436a80 00437500 0043f510 0043f560 00440180 00440550 004437e0 004438b0 00443980 004439e0 00443ac0 00443b20 00447390 004477c0 00448300 004493b0 004495d0 0044b970 004506ed 0045071a 00450855 0045087c 004508a9 004509d9 00450a14 00450a3c 00450ace 00450d90 00450dab 00450e6e 00450e92 00450ebb 00450edf 00450f08 00450f2c 00450f50 00450f79 00450fac 00450fd5 00450ff9 00451022 00451046 0045106f 004510e8 0045110c 00451135 00451159 00451182 004511a6 004511cf 004511f3 0045121c 00451269 004512b6 004512da 00451303 0045151c 0045185f 004518a0 00451981 004519c2 00451a03 00451a44 00451c83 004522f4 00452b4d 0045322c 004532c3 004532e6 00453327 0045334a 00453483 00453607 00453630 00453e51 00453ef1 004543af 00454404 00454586 0045460a 00454961 00455d44 004560a9 00456531 004567db 004568bc 00456903 00456dc0 0045704a 004570b7 0045720a 004572a7 004576db 0045775a 004579c2 00457ae4 00457b72 00457e03 00457e77 00457ed6 004583fa 00458476 0045855a 004588e2 00458a4f 0045a133 0045bbb7 0045bce4 0045bcf2 0045c75b 0045ce22 0045d175 00460c33 00460d67 00460ea7 00461009 0046131b 00461eaf 00462595 00462ca2 00462f42 00462f50 0046324a 00463f6a 0046420b 00465a57 0046638b 00466f54 00467445 00469149 004699c9 0046b81d 0046bd11 0046c2d2 0046cac2 0046ccfc 0046ee0a 0046f191 0046f68c 00471a4f 00471c79 00471df4 00471f52 00472033 0047232b 00472e58 00473023 004753b1 00476505 004773ce 00478469 004786ac 00478743 00478a02 00478ebc 0047931e 00479875 00479c94 0047a6e7 0047b630 0047bca0 0047c600 0047c800 004857bc 00485aef 0048ca00
 T3	-	vector	567	1253		0040f6b0 004110d0 00411a10 00411db0 00411f10 004122d0 004125a0 004129f0 0043212b 00432ff0 0043336a 00436ac0 00440990 00440f00 004413c0 004416e0 00442350 00442770 004428f0 0044be80 004516e7 0045bbc5 0045cd9b 0045d125 0045f008 00460bec 00461136 00464226 0046496f 00464ace 004658df 00465a72 00466281 0046656f 00466de5 00466e1e 00467686 004676bb 00468fa5 004699e4 00469e3e 00469e74 00469fc8 0046ad17 0046ad59 0046b30c 0046c18c 0046c5f8 0046cd17 0046eb9e 00470019 0047005b 00470bf0 0047197a 00471f97 00472346 004763af 00476f9b 00476ff7 00477169 00478dd6 0047a1e9 0047bd70 0047c030 0047c140 00485468 00485aa7 00485b6c 00485f3a 00486189 0048d0d0 00493ff8 004941f2 0049b5a0 0049c370 004ac0f0 004ac530 004ac610 004b8770 004ba640 004bb400 004d0830 004d08a0 004d1250 004d1460 004d1940 004d2720 004d2760 004e3526 004e6088 004e70cf 004e7279 004e741d 004e8898 004e8a87 004e8c1a 004e9ad3 004e9bb7 004ea40b 004eaad0 004eacbb 004eae1e 004eafe8 004eb41f 004ebca9 004ebd8d 004ebf32 004ec01c 004ed353 004edab7 004edb3e 004edd13 004f963d 004f9fa3 004fa434 00512630 005149f0 00514f40 00515320 00515bc0 00515cc0 005179c0 005196a0 00519800 0051b770 0051c110 0051cf10 0051d030 0051d350 0052a960 0052b3d0 0052b9d0 005359d0 00535b10 0053c7ef 00543b70 005479a0 00566cd0 00567560 00568150 005686c0 00568a90 00569450 00569550 00569940 00569d90 00569e30 0057fd32 0058044a 00580a7b 0059310d 00593139 00594782 00594a73 00594cee 00594d36 005b3275 005baae3 005bc0fb 005c276c 005c2aa9 005e1420 005e29d0 005e2b30 005e3110 005e31f0 005e36b0 005e39e0 005f83d7 005f9495 005f9633 005f9a3c 005f9bfe 005f9c4f 005fa1ba 00616d50 00617370 00617fd0 006182f0 00618550 00618860 00619000 006249e0 00624e40 0062e190 00632f80 00632ff0 00639090 00639170 006392b0 006393d0 00640670 006422b0 00642440 00656d5e 0066c3f0 0066e260 0066ed1d 00672660 00675530
 T3	-	_Rb_tree	310	700		0042a82b 0042ad34 0042ad91 0042ade5 0042ae58 0042ae90 0042b4f3 0042b52b 0042bcb5 0042c058 0042c1c1 0042c940 0042ce7a 0043020a 00431606 004316cf 004507fb 004636cf 0046ece7 0047536c 004753d4 00475453 0047547d 004754c6 00475861 004758e3 004759ad 00475bf6 00475c5e 00475cdd 00475d07 00475d50 0047c6a0 0047c8c0 00485e5c 004aa650 004aba70 004ac380 004ad690 004c2950 004c4430 004c4490 004c4890 004c4c70 004c4f70 004c6960 004c6bc0 004cf810 004da27f 004da43b 004da468 004dbb20 004dd2b1 004e4bee 005114f0 00512da0 00513940 00514c10 00516af0 00519970 0051a2f0 0051af80 0051b1e0 00527910 00527950 00527d20 00527d80 00528650 005286d0 00528930 0052a200 0052a2d0 0052afb0 0052dca0 0052e230 00534c60 00534df0 00535240 00553690 00553a00 005577a0 00567980 00568500 0056a0a0 0056a370 0056d440 0056d4f0 0056d5c0 0056deb0 00579435 00579d18 00579d55 0057fe4a 0057fed6 00580b59 0058119b 0059339a 00593ce4 00593d76 0059af2a 0059af83 005b18aa 005b18d7 005b1a43 005b1a8d 005b1ac5 005ba986 005bb85a 005bbe32 005cbf72 005cc04a 005d8446 005d8561 005d8676 005e1f30 005e8c00 005f840c 005f8444 005f8992 005f89b7 005f8c1f 005f9714 00613ae0 00614a10 00615820 00616f90 006196d0 00619b40 00623560 00624240 00630a10 00638ee0 00639250 00639590 0067a7c0 0067a800 0067a840 0067ba30 0067baf0 0067bbb0 0067d0f0 0067d250 0067d3b0 00696970 0069d3d0 006b9e00 006c77e0 006db450 006e6ea0 006e7c40 006efc70 006f0c70 006f0cf0 006f1070 006f1360 006f1ef0 006f2200 006f2760 006f27b0 006f2940 006f4c20 006f5320 0070adb0 0070afe0 0071fac0 007203a0 00738eb0 00755e80 00769650 00769fe0 0076a700 00776aa0 00777120 00777170 00777790 00777ba0 00781670 00782e90 00792300 007929a0 00792c40 00797840 00797ca0 00797f40 0079f150 0079f210 0079f330 007acc50 007ae0e0 007ae1d0 007c2b30 007e8fe0 007e99f0 007e9ae0 007e9de0 00812790 00813200 00813530 00813580 00813640
 T3	-	std	111	239		004936ba 004ba100 004d0460 004d0660 004d0f10 004d0f80 004e823b 00513a00 0051c590 0051cd80 00527bb0 00543810 00543870 00566430 00566ea0 005790c3 005924d0 005ba146 005f79bd 00623700 00661287 00673c60 00673ca0 00673cf0 00673d30 00674fa0 00675310 00675850 0067c9f0 006a2dc0 006a3130 006a31d0 006a3440 006a34a0 006a3b90 006a3bf0 006b6f50 006b6ff0 006b7b70 006b7bb0 006be700 006e1d80 006e1f80 006e65a0 006e68a0 006efec0 006fbae0 007094d0 00720270 00720310 007379d0 0073d720 00742360 00743ec0 00748c10 00748c90 00749170 00749530 00758220 007588a0 00758910 00758b70 00759420 00768fc0 00769000 0076bd70 0076bdd0 0076f700 0076f780 0076f7d0 0076f8e0 007702b0 007705a0 00770670 00776bc0 0077e2e0 00786da0 007fa290 00806910 00807320 0081b730 0081b800 0081bbd0 0081d450 0081d4d0 0088ac20 009267a0 009b8070 009c6d60 009e62e0 009e6d10 009f6c90 00a004d0 00a00750 00a00840 00a00a90 00a00b20 00a31280 00a31ec0 00a31f20 00a32020 00a32170 00a323d0 00a32500 00a329b0 00a32a70 00a32cc0 00a37af0 00a5e900 00b28f60 00b2efb0
@@ -4120,7 +4126,6 @@ T3	-	CRetailList_node0xc_dword	4	8		00429fe3 00493a40 0057f525 00592ad3
 T3	-	CRetailVector_elem56	4	8		00f26490 00f28870 00f34c50 00f35450
 T3	-	CRetailVector_poly0x38	4	8		00f25ac0 00f26110 00f26d70 00f27d10
 T3	-	CSteeringGroup	4	8		00c29eb0 00c29ec0 00c29ee0 00c29f50
-T3	-	CString	4	13	engine/CString.h	00c0ba40 00c0be20 00c0dab0 00c0de00
 T3	-	CTCShotDefinitionBase	4	11		006bf890 007befa0 007bf3d0 007bf460
 T3	-	CThing	4	10	engine/CThing.h	004c7bf0 004c8da0 00c1bbc0 00c1bc00
 T3	-	GFSerialiseMapBinaryIn	4	6		00475aa6 0067c020 0067c110 0067c200
@@ -4153,6 +4158,7 @@ T3	-	CRenderLayerWin32	3	4		00c4d240 00c4d440 00c4d4b0
 T3	-	CShaderRenderManager	3	5	engine/CShaderRenderManager.h	00988600 009886c0 009887b0
 T3	-	CSoundEventSet	3	5		00c21df0 00c21e60 00c222d0
 T3	-	CSoundPlayParameters	3	9		00c1bbe0 00c1bc10 00c1bd10
+T3	-	CString	3	9	engine/CString.h	00c0ba40 00c0dab0 00c0de00
 T3	-	CTCAvoidRegionExit	3	10	engine/CTCAvoidRegionExit.h	013baef8 013baefc 013baf00
 T3	-	CTCCombat	3	6	engine/CTCCombat.h	00733620 00733750 00733950
 T3	-	CTCCombat_Methods	3	6		007332a0 00733690 00734570
@@ -4716,7 +4722,6 @@ T3	-	CEffectOwner_00c40750	1	2		00c40750
 T3	-	CElement44Vector	1	3		0071a160
 T3	-	CElement8bVector	1	2		00719b30
 T3	-	CEngine	1	2	engine/CEngine.h	004afdb0
-T3	-	CEngine3	1	3		00788198
 T3	-	CEngineClothSimulationMeshBase	1	2	engine/CEngineClothSimulationMeshBase.h	014378b8
 T3	-	CEngineGraphicVector	1	2		004e5f70
 T3	-	CEngineInternalPrimitiveMeshBase_004e2763	1	2		004e2763
@@ -5803,8 +5808,6 @@ T3	emit ??_GCStringParser@@UAEPAXI@Z	(none)	1	1		004047d0
 T3	emit ?OnPostDeviceReset@CUserProfileManager@@MAE_NXZ	(none)	1	1		00406800
 T3	emit ?GetPathname@CMemoryFile@@UBE?AVCWideString@@XZ	(none)	1	1		00412070
 T3	emit ??_GCMemoryFile@@UAEPAXI@Z	(none)	1	1		004120c0
-T3	emit ??_ECConsoleInputBase@@UAEPAXI@Z	(none)	1	1		00413480
-T3	emit ??_GCConsoleVariable@@UAEPAXI@Z	(none)	1	1		00413780
 T3	emit ??_ECSurface@@UAEPAXI@Z	(none)	1	1		0041c9c0
 T3	emit ?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ	(none)	1	1		0042da10
 T3	emit ?IsParentDef@CDefClassBase@@UBE_NXZ	(none)	1	1		0042da70
@@ -7089,7 +7092,7 @@ T3	emit ?Transfer@CActivateQuestDef@@UAEXAAVCPersistContext@@@Z	CActivateQuestDe
 T3	emit ?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset@@UAEXAAVCMemoryDataIn	CAnimComponentCombatFlourishTargetOffset_Methods	1	1		005dbda0
 T3	RTTI names ??_GCAnimFilterNoGroup@@UAEPAXI@Z	CAnimFilterBase	1	1	engine/CAnimFilterBase.h	00429a45
 T3	RTTI names ??_GCAnimFilterAnyGroup@@UAEPAXI@Z	CAnimFilterBase	1	1	engine/CAnimFilterBase.h	00834cd0
-T3	emit ?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	CAnimFilterOf2Groups	1	1		0073ea70
+T3	emit ?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	CAnimFilterOf2Groups	1	1	engine/CAnimFilterOf2Groups.h	0073ea70
 T3	emit ?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ	CAnimFilterOf3Groups	1	1		0073e2f0
 T3	emit ?Clone@CAnimFilterOfGroup@@UBEPAVCAnimFilterBase@@XZ	CAnimFilterOfGroup	1	1	engine/CAnimFilterOfGroup.h	0073e9a0
 T3	emit ?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z	CAnimatingObjectDef	1	1	engine/CAnimatingObjectDef.h	004ebbf2
@@ -7122,7 +7125,7 @@ T3	emit ??_ECCachedFile@@UAEPAXI@Z	CCachedFile	1	1	engine/CCachedFile.h	00826420
 T3	emit ?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	CCachedFile	1	1	engine/CCachedFile.h	00a5b260
 T3	emit ??_GCCameraManagerDef@@UAEPAXI@Z	CCameraManagerDef	1	1	engine/CCameraManagerDef.h	004567bf
 T3	emit ??_GCCarrySlotDef@@UAEPAXI@Z	CCarrySlotDef	1	1	engine/CCarrySlotDef.h	0044f753
-T3	emit ?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z	CCarryingDef	1	1		004e1ddc
+T3	emit ?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z	CCarryingDef	1	1	engine/CCarryingDef.h	004e1ddc
 T3	emit ??_EC3DMeshFileXUVTangentChunk@@UAEPAXI@Z	CChunkedFileChunkBuffers_00aa7370	1	1		00aa7370
 T3	emit ?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ	CChunkedFileChunk_Methods	1	1		00aa75d0
 T3	emit ?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ	CChunkedFileRawDataChunk_Retail	1	1		00aa7850
@@ -7228,7 +7231,6 @@ T3	emit ??_ECCompressedMemoryDataInputStream@@UAEPAXI@Z	CCompressedMemoryDataInp
 T3	emit ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z	CCompressorZlib_Retail	1	1		00a3abe0
 T3	emit ?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z	CCompressorZlib_Retail	1	1		00a3ac40
 T3	emit ?GetSizeofClass@CConfigOptionsDefaultsDef@@UAEKXZ	CConfigOptionsDefaultsDef	1	1	engine/CConfigOptionsDefaultsDef.h	00434280
-T3	emit ?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ	CConsoleVariable_Methods	1	1		00413700
 T3	emit ?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z	CContainerRewardHeroDef	1	1	engine/CContainerRewardHeroDef.h	004e249b
 T3	emit ?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z	CContainerRewardHeroDef	1	1	engine/CContainerRewardHeroDef.h	004e8987
 T3	emit ??_GCContainmentVolume@@UAEPAXI@Z	CContainmentVolume	1	1	engine/CContainmentVolume.h	00a758e0
@@ -7666,8 +7668,8 @@ T3	emit ?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVec
 T3	emit ?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@UBEM_N@Z	CObstacleNavigatorExternalInterface	1	1		004df3eb
 T3	emit ??_ECOpinionReactionManagerDef@@UAEPAXI@Z	COpinionReactionManagerDef	1	1	engine/COpinionReactionManagerDef.h	0067c570
 T3	emit ??_GCOpinionSourceDef@@UAEPAXI@Z	COpinionSourceDef	1	1		0045702e
-T3	emit ?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z	CParticleAttacherDef	1	1		004e299b
-T3	emit ?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	CParticleAttacherDef	1	1		004e9caa
+T3	emit ?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z	CParticleAttacherDef	1	1	engine/CParticleAttacherDef.h	004e299b
+T3	emit ?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	CParticleAttacherDef	1	1	engine/CParticleAttacherDef.h	004e9caa
 T3	emit ??_GCParticleSimulationRenderData@@UAEPAXI@Z	CParticleSimulationRenderData	1	1	engine/CParticleSimulationRenderData.h	00bb1df0
 T3	emit ?InvalidateEdge@CLandscapeBackgroundPatch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@	CPatchEdges	1	1		00be63f0
 T3	emit ?Transfer@CStealthDef@@UAEXAAVCPersistContext@@@Z	CPersistable_004de0bd	1	1		004de0bd
@@ -7742,7 +7744,7 @@ T3	RTTI names ??_ECShaderBase@@MAEPAXI@Z	CShaderBase	1	2	engine/CShaderBase.h	00
 T3	emit ??_ECShaderConstantRange@@UAEPAXI@Z	CShaderConstantRange	1	1	engine/CShaderConstantRange.h	0098c390
 T3	emit ??_ECShaderRenderManager@@UAEPAXI@Z	CShaderRenderManager	1	1	engine/CShaderRenderManager.h	0098de90
 T3	emit ?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z	CShopItemDef_Methods	1	1		004e069f
-T3	emit ?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z	CSkeletalMorphDef	1	1		004e7e36
+T3	emit ?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z	CSkeletalMorphDef	1	1	engine/CSkeletalMorphDef.h	004e7e36
 T3	emit ??_ECSmashableDef@@UAEPAXI@Z	CSmashableDef	1	1	engine/CSmashableDef.h	0044f78b
 T3	emit ??_ECSnowTrollDef@@UAEPAXI@Z	CSnowTrollDef	1	1	engine/CSnowTrollDef.h	00450049
 T3	emit ??_GCSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z	CSpecialAbilitiesBurntEffectDef	1	1		00457e5b

@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00788198   RELOCATION_MATCH PASS   InitialiseContinuousPlay
+007883c3   WARN SHARED_HEADER_AVAILABLE CTCMeleeTrap (engine/CTCMeleeTrap.h)
+007883c3   RELOCATION_MATCH PASS   InitTrap
+
+WINS: 2
+  00788198 RELOCATION_MATCH CTCMeleeTrap::?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ
+  007883c3 RELOCATION_MATCH CTCMeleeTrap::?InitTrap@CTCMeleeTrap@@MAEXXZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0121f074   WARN RELOC_CONFLICT: _$E2 -> 01229ba8 here, 01228930 in landed 01219f00
+0121f074   WARN RELOC_NAME: _$E2 -> 01229ba8 labelled '_global::AtexitDtor_CCharString_at_013bae00_01229ba8'
+0121f074   RELOCATION_MATCH PASS   `dynamic initializer for 'STrapCycle'`
+
+WINS: 1
+  0121f074 RELOCATION_MATCH _global::_$E1

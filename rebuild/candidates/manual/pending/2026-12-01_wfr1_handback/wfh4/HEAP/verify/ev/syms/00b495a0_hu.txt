@@ -1,0 +1,2 @@
+??1CDynamicObjectHeapBase@@UAE@XZ
+?sub_b48c70@@YIHPAVCInputProcessManager@@@Z

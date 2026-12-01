@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00bfd420   WARN STANDIN_LEAF ??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z (catalog CLandscapeLayerMesh::CLandscapeLayerMesh; names another function)
+00bfd420   RELOCATION_MATCH PASS   CLandscapeLayerMesh
+
+WINS: 1
+  00bfd420 RELOCATION_MATCH CLandscapeLayerMesh::??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z

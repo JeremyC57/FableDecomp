@@ -1,0 +1,3 @@
+Verifier definer link, written before the run. ext = HEAD objects 00bfd480 00bfdc90 009d5110 00c3baa0 009d5100 009d50f0.
+set0 = ext + HEAD 00bfd420.obj; set1 = ext + new 00bfd420.obj. Expected: added by set 1 = 0.
+control: set0 = ext + new; set1 = ext + new + plant (byte copy of the new object, other file name). Expected: added = 1 (the self only; all else pick-any).

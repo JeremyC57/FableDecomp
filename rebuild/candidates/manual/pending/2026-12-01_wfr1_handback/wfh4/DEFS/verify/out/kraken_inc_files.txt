@@ -1,0 +1,5 @@
+rebuild/src/compiled/00/4d/CKrakenDef_GetSizeofClass_004defa3.cpp
+rebuild/src/compiled/00/4e/CKrakenDef_Copy_004e3168.cpp
+rebuild/src/compiled/00/4e/CKrakenDef_operator_004e316d.cpp
+rebuild/src/compiled/00/7f/CTCKraken_CreateTentacles_007fc210.cpp
+rebuild/tests/00/4e/CKrakenDef_Copy_004e3168_test.cpp

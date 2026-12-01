@@ -1,0 +1,4 @@
+address	rule	debt
+00414f30	NF532-4 (blocking; RN-WH4A-CV-2)	gained compiler-generated pick-any ??_GCConsoleCommandBase@@UAEPAXI@Z, 30 bytes (calls the out-of-line destructor) v retail 61 bytes at table address 0x00414FC0 (expands it); pk leafref n / reach n. The identical 30-byte copy is in four HEAD objects (0x00419D90 0x009ED190 0x006BBC30 0x00413C50); the exact copy is landed row 0x00414FC0
+00414f30	name_gate LOCAL_CLASS (FAIL 6 -> FAIL 1; RN-WH4A-CV-1)	TU-internal scaffolding class CConsoleCommandBaseConstructorReference (anonymous namespace; not a model of a retail class)
+00414f30	R-WFB1-TEST	the unchanged HEAD test does not link the row and spells the old stand-in class CConsoleCommandBase_Retail in its own text

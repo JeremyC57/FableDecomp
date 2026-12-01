@@ -1,0 +1,5 @@
+??1CCharString@@QAE@XZ
+??3@YAXPAX@Z
+??_ECAnimFilterBase@@UAEPAXI@Z
+??_GCAnimFilterBase@@UAEPAXI@Z
+__purecall

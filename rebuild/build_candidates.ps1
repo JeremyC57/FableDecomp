@@ -2250,7 +2250,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bfd420'
-        Module = 'CLandscapeLayerMesh'
+        Module = 'CEngineWaterBackgroundSubPatch'
         Source = '00/bf/CLandscapeLayerMesh_CLandscapeLayerMesh_00bfd420.cpp'
         TestSource = '00/bf/CLandscapeLayerMesh_CLandscapeLayerMesh_00bfd420_test.cpp'
         PassPattern = 'CLandscapeLayerMesh_00bfd420_TEST PASS'
@@ -42647,14 +42647,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0c930'
-        Module = '~list<CMessageEvent_const*,std'
+        Module = 'CString'
         Source = '00/c0/listCMessageEventconststd_allocatorCMessageEventconst_00c0c930.cpp'
         TestSource = '00/c0/listCMessageEventconststd_allocatorCMessageEventconst_00c0c930_test.cpp'
         PassPattern = 'OK_00c0c930'
     }
     [pscustomobject]@{
         Address = '00c0c950'
-        Module = '~list<CMessageEvent_const*,std'
+        Module = 'CString'
         Source = '00/c0/listCMessageEventconststd_allocatorCMessageEventconst_00c0c950.cpp'
         TestSource = '00/c0/listCMessageEventconststd_allocatorCMessageEventconst_00c0c950_test.cpp'
         PassPattern = 'OK_00c0c950'
@@ -47865,7 +47865,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00739dd0'
-        Module = 'CAnimFilterBase'
+        Module = 'CAnimFilterOf2Groups'
         Source = '00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00739dd0.cpp'
         TestSource = '00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00739dd0_test.cpp'
         PassPattern = 'PASS_DESTVAL_OK'

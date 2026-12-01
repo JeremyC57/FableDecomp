@@ -1,0 +1,3 @@
+# leaf ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ  source_a=yes  
+EQ	EQ	0121f074	o	static	29	29	n	n	_$E1
+EQ	EQ	01229ba8	a2,o	static	10	10	n	n	_$E2

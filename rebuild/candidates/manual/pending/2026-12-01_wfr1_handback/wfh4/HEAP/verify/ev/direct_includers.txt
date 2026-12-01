@@ -1,0 +1,8 @@
+src/compiled/00/af/CInputProcessManager_CInputProcessManager_00af89f0.cpp
+src/compiled/00/af/CInputProcessManager_CInputProcessManager_00af89a0.cpp
+src/compiled/00/b4/CEngineLightingManager_AddLightPrimitive_00b47fd0.cpp
+src/compiled/00/b4/CEngineLightingManager_FrameEnd_00b47980.cpp
+src/compiled/00/b4/CArray_DeleteAndClear_00b49fe0.cpp
+src/compiled/00/b4/CEngineLightingManagerCManagerLocalLight_Delete_00b49a40.cpp
+src/compiled/00/b4/CEngineLightingManagerCLocalLightElementLink_Delete_00b49aa0.cpp
+src/compiled/00/b4/CInputProcessManager_CInputProcessManager_00b49640.cpp

@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+nf294	295	0x0099ec30	00414f30	relocation target of the leaf (column 2)	pull_and_restore	not answered: 0x00414F30 binds ??0CCharString@@QAE@ABV0@@Z (the PDB self) at HEAD and after

@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z
+> ?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

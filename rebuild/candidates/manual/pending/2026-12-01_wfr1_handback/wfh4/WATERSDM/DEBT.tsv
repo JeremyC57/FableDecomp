@@ -1,0 +1,8 @@
+address	rule	debt
+00bfd420	R-WFB1-TEST	the HEAD test is unchanged: a standalone model of the old free stand-in on a row-local CLandscapeLayerMesh (it types 0x12a8334 itself and does not link the row); PASS on both sides; a test on the header class needs link stubs for the destructor, the two overrides and FreeVirtual
+00bfd420	file name	the source and test keep the file names CLandscapeLayerMesh_CLandscapeLayerMesh_00bfd420{,_test}.cpp (the lander copies by address); a rename is the coordinator call
+00bfd480	header opt-in follow-up	landed 0x00BFD480 (and 0x00BFDC90 through it) still defines the class delete body itself; it can move onto FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_INLINE_DELETE (text-identical body) in a later unit: HEADER_QUEUE_ADD F-WH4B-1
+00bfd420	R527-1 withheld slot pairs	?Verify@CMovableResource@@UBEKXZ -> 009d5100 (slot 3 of both vtables) and ?CanRelocateData@CMovableResource@@UBE_NJ@Z -> 009d50f0 (slot 2 of ??_7CMovableResource) are emitted untabled: both targets have stand-in selves; landed 0x00BFD480 emits the same two untabled pairs
+00cd3f40	R-WFB1-TEST	the HEAD test is unchanged: a standalone model of the pre-NF371 operator_new_variant / CFixedAllocator stand-in that types 0x0143e920 itself and does not link the row; PASS on both sides
+0143e920	R495-2 (split until the binder is ported)	the datum gains the PDB spelling beside the stand-in ?g_pointer_0143e920@@3UCCountedPointerStatic@@A bound by 0x0122AEB0 (row-local CCountedPointerStatic); closes when 0x0122AEB0 + 0x01224CD0 are ported as the definer TU of CScriptDefinitionManager::PClass (pattern: landed 0x0121A2DC, CStartupDefinitionManager::PClass): F-WH4B-2
+00cd3f40	file name	the source and test keep the file names global_operatornewvariant_00cd3f40{,_test}.cpp

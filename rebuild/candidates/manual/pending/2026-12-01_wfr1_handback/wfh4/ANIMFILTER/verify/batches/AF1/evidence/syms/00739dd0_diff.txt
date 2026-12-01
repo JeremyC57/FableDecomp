@@ -1,0 +1,18 @@
+# defined: lost / gained
+< ?Dest_val@@YIXPAUPairSlot@@@Z
+> ??1CAnimFilterBase@@UAE@XZ
+> ??1CAnimFilterOf2Groups@@UAE@XZ
+> ??_7CAnimFilterBase@@6B@
+> ??_GCAnimFilterBase@@UAEPAXI@Z
+> ?DestroyCAnimFilterOf2Groups@@YAXPAVCAnimFilterOf2Groups@@@Z
+# undefined: lost / gained
+< ?Sub_dtor@@YIXPAUSub@@@Z
+> ??1CCharString@@QAE@XZ
+> ??3@YAXPAX@Z
+> ??_ECAnimFilterBase@@UAEPAXI@Z
+> ??_GCAnimFilterBase@@UAEPAXI@Z
+> __purecall
+# vt/dtor defs HEAD: 0 new: 2
+0a1,2
+> ??_7CAnimFilterBase@@6B@
+> ??_GCAnimFilterBase@@UAEPAXI@Z

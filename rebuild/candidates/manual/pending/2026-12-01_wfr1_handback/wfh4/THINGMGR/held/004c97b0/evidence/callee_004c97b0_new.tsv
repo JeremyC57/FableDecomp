@@ -1,0 +1,6 @@
+004afa60	?OnActivateEntity@CQuestManager@@QAEXAAVCThing@@@Z	x1
+004cc290	??0CInterfaceVector@@QAE@ABU0@@Z	x1
+0051df80	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	x1
+00bfea14	_free	x1
+013b89fc	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	x1
+013b8a1c	?PCurrentThingManager@CThing@@0PAVCThingManager@@A	x1

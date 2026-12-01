@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00b495a0	CDynamicObjectHeap<12,16>::~CDynamicObjectHeap	CDynamicObjectHeap<12,16>	catalog was CDynamicObjectHeap<12,16>::CDynamicObjectHeap (vland WARN STANDIN_LEAF "names another function"); the self is now FableWin.pdb ??1?$CDynamicObjectHeap@$0M@$0BA@@@UAE@XZ (precedent: the B3 relabels of 00af89a0 / 00b49640)

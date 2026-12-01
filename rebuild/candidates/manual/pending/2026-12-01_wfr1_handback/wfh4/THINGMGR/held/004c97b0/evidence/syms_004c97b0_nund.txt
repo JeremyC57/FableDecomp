@@ -1,0 +1,6 @@
+?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z
+?CopyEntries_004cc290@@YAPAUCInterfaceEntry@@PBU1@0@Z
+?OnActivateEntity@CQuestManager@@QAEXAAVCThing@@@Z
+?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A
+?PCurrentThingManager@CThing@@0PAVCThingManager@@A
+_free

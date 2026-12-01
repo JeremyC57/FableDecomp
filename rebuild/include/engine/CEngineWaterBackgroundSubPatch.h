@@ -34,6 +34,11 @@ public:
     // CMovableResource::Verify 0x009D5100). Use with FABLE_RETAIL_WATER_OCCLUSION_ORIGINAL_CHAIN_PASS22 and FABLE_RETAIL_CMOVABLERESOURCE
     // (the polymorphic retail base). The class delete is FableWin.pdb ??3CEngineWaterBackgroundSubPatch@@SIXPAX@Z (02e05130; static
     // __fastcall; no Ego_r out-of-line copy, so inline in retail): declared here, defined inline by the destructor's TU.
+#ifdef FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_CTOR
+    // wfb1 opt-in (2026-12-01, row 0x00BFD420): Ego_r.pdb 00a4bb40 + FableWin.pdb 02e04fd0
+    // ??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z (out of line in retail; only caller 0x00BE889A). Declaration only.
+    CEngineWaterBackgroundSubPatch(const CEngineLandscapeMap* map);
+#endif
     virtual ~CEngineWaterBackgroundSubPatch();                           // 0x00BFD480 ??1...UAE@XZ (Ego_r 00a4bba0, FableWin 02e05150)
     static void FABLE_FASTCALL operator delete(void* block);
 private:
@@ -114,5 +119,19 @@ FABLE_STATIC_ASSERT_AT(76, offsetof(CEngineWaterBackgroundSubPatch, Width) == 0x
 FABLE_STATIC_ASSERT_AT(77, offsetof(CEngineWaterBackgroundSubPatch, Height) == 0x56);
 FABLE_STATIC_ASSERT_AT(78, offsetof(CEngineWaterBackgroundSubPatch, MinZ) == 0x58);
 FABLE_STATIC_ASSERT_AT(79, offsetof(CEngineWaterBackgroundSubPatch, MaxZ) == 0x5c);
+
+#ifdef FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_INLINE_DELETE
+// wfh4 opt-in (2026-12-01, row 0x00BFD420): the inline body of the class delete the VIRTUALS block declares, FableWin.pdb
+// ??3CEngineWaterBackgroundSubPatch@@SIXPAX@Z (02e05130; one PDB set; no out-of-line retail copy): the block goes back to the landscape
+// memory manager, FreeVirtual 0x00BD9B90, as retail's ??_GCEngineWaterBackgroundSubPatch 0x00BFDC90 expands it. Text-identical to the body
+// the landed destructor row 0x00BFD480 defines itself. Any TU that emits the class vtable needs it for an exact ??_G copy. Use with the
+// VIRTUALS block, FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER and FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER.
+#include "engine/CEngineLandscapeMemoryManager.h"
+#include "engine/CEngineLandscapeRenderer.h"
+inline void FABLE_FASTCALL CEngineWaterBackgroundSubPatch::operator delete(void* block)
+{
+    NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block);
+}
+#endif
 
 #endif // FABLE_ENGINE_CENGINEWATERBACKGROUNDSUBPATCH_H

@@ -1,0 +1,6 @@
+R ??_7?$CDynamicObjectHeap@$0M@$0BA@@@6B@
+T ??1?$CDynamicObjectHeap@$0M@$0BA@@@UAE@XZ
+T ??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+T ?ClearCachedDefs@@YIXXZ
+a @comp.id
+a @feat.00

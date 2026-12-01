@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CThingManager.h
++++ b/rebuild/include/engine/CThingManager.h
+@@ -238,6 +238,12 @@
+     CThingSearchTools& GetThingSearchTools();                           // 0x0051E490
+     void ClearPersistenceDataForSection(const CCharString& section);   // 0x00520C70
+ #endif
++#ifdef FABLE_RETAIL_CTHINGMANAGER_ADDTORENDERLIST
++public:
++    // wfh4 opt-in (F-WB1-THINGMGR; rows 0x004C7AC0 CThing::AddToRenderList, 0x0051DF80): Ego_r.pdb (0x00527EA0) / FableWin.pdb (0x01D40160)
++    // ?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z, out of line in retail at 0x0051DF80. Declaration only: no layout change.
++    void AddToRenderList(CThing& thing);                                // 0x0051DF80
++#endif
+ #ifdef FABLE_RETAIL_CTHINGMANAGER_FILLRENDERLISTS
+ public:
+     // Opt-in (egod e14, row 0x0051EA30): Ego_r.pdb / FableWin.pdb ?GetTypeList@CThingManager@@QAEAAV?$list@PAVCClass@@...@std@@E@Z (public,

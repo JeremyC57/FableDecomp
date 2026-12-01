@@ -1,0 +1,5 @@
+WH4BMELEETRAP locks (all released at hand-back, 2026-12-01T20:49Z):
+00788198 owner=released
+0121f074 owner=released
+00788555 owner=released
+007883c3 owner=released

@@ -1,0 +1,8 @@
+tag	line	address	unit_row	relation	action	note
+nf303	590	0x0099EAE0	00413480 00413780	relocation target of both leaves (column 2)	pull_and_restore	not answered: both rows bind ??1CCharString@@QAE@XZ (the PDB self) at HEAD and after; the stand-in bindings the line lists are other rows
+nf404	3096	0x0099B510 0x0099EAE0	00413480 00413780	relocation target 0x0099EAE0 (column 2)	pull_and_restore	not answered: sweep line over other binders; this unit adds no spelling at 0x0099EAE0
+nf418	3165	0x00438570	00413480 00413780 00413700	no unit address in column 2; the text names 0x0099EBF0 / 0x0099EAE0 (relocation targets)	pull_and_restore	not answered: about row 0x00438570
+nf314	1361	0x0099EBF0	00413700	relocation target of the leaf (column 2)	pull_and_restore	not answered: 0x00413700 binds ??0CCharString@@QAE@PBDJ@Z (the PDB self) at HEAD and after
+nf406	3091	0x0066122E	00413700	no unit address in column 2; the text names 0x0099EBF0 (relocation target) and a ?GetTypeAsString@CTCVillage_Methods stand-in of the same pattern as HEAD 0x00413700	pull_and_restore	not answered: about row 0x0066122E
+nf423	3192	0x00A63C00	00413780	no unit address in column 2; the text names 0x009EA3C0 / 0x009EC430, slot targets of the vtable the new 0x00413780 object emits (two table adds)	pull_and_restore	not answered: the PrintToString respell; the unit only adds the slot lines of the two rows it names
+nf415	3156	vtable	00413480 00413780	no address in columns 2 / 3; the text counts the rows that store a retail vftable VA as an integer	pull_and_restore	2 more of its rows are fixed by this unit (purity baked_address -> genuine): lower the remaining count by 2

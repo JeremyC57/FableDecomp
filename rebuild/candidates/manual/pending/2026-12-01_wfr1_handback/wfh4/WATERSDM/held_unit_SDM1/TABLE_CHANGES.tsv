@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	0143e920	00cd3f40	WH4B F-WB1-SDM: the new 0x00CD3F40 leaf binds the static member at +0x2 (DIR32; HEAD typed 0x0143E920 as a number there); Ego_d name set (egod_carved_names.tsv line 29844; one PDB set); R495-2: the target keeps the stand-in ?g_pointer_0143e920@@3UCCountedPointerStatic@@A (witness 0122aeb0), spelling count 1 -> 2

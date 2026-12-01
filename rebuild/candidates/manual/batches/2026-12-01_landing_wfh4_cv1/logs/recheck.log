@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00413480   WARN STANDIN_LEAF ??_GCConsoleInputBase@@UAEPAXI@Z (catalog CConsoleInputBase::`scalar_deleting_destructor'; names another function)
+00413480   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00413700   RELOCATION_MATCH PASS   GetTypeAsString
+00413780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00413480 RELOCATION_MATCH CConsoleInputBase::??_GCConsoleInputBase@@UAEPAXI@Z
+  00413700 RELOCATION_MATCH CConsoleVariable::?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ
+  00413780 RELOCATION_MATCH CConsoleVariable::??_GCConsoleVariable@@UAEPAXI@Z

@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CTCMeleeTrap.h
++++ b/rebuild/include/engine/CTCMeleeTrap.h
+@@ -28,6 +28,12 @@
+ private:
+     void InitialiseStrikeAnimation(const CAnimationEntry& entry);       // 0x00787F29 (Ego_r donor 0x0078F4C9, before InitialiseAnimation)
+     void InitialiseAnimation(const CCharString& name, bool loop);       // 0x0078809B
++#ifdef FABLE_RETAIL_CTCMELEETRAP_INITIALISECONTINUOUSPLAY
++    // Opt-in (WH4B-MELEETRAP, 2026-12-01, F-WB1-MELEETRAP / F-B4-4: row 0x00788198): Ego_r.pdb / FableWin.pdb
++    // ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ (private; Ego_r donor 0x0078F73A, right after InitialiseAnimation 0x0078F635).
++    // Declaration only (no layout change).
++    void InitialiseContinuousPlay();                                     // 0x00788198
++#endif
+ public:
+     bool PlayingContinuous;                                              // +0x60
+     bool StrikeAnimation;                                                // +0x61

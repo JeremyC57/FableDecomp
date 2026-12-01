@@ -1,0 +1,5 @@
+address	verdict	unit	note
+00413480	ported	UNITS/CV1 unit 00413480	
+00413780	ported	UNITS/CV1 unit 00413480	P2 draft form replaced (it did not emit its Leaf)
+00413700	ported	UNITS/CV1 unit 00413480	
+00414f30	held	HELD_00414f30	NF532-4: gained NEQ pick-any ??_GCConsoleCommandBase at 0x00414FC0; RN-WH4A-CV-2 (blocking), RN-WH4A-CV-1

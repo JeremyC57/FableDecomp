@@ -4611,6 +4611,7 @@ address	set	witnessed_by_other_row	symbol
 00b48d80	fablewin	n	??0?$CDynamicObjectHeap@$0DI@$0BA@@@QAE@_N@Z
 00b492c0	fablewin	n	??0CShaderLight@@QAE@XZ
 00b49320	fablewin	y	??0CShaderPointLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@MABVCShaderLightAttenuation@@@Z
+00b495a0	fablewin	n	??1?$CDynamicObjectHeap@$0M@$0BA@@@UAE@XZ
 00b495c0	fablewin	n	?Alloc@?$CDynamicObjectHeap@$0M@$0BA@@@QAEPAXJ@Z
 00b49610	fablewin	n	?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z
 00b49640	fablewin	n	??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ

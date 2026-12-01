@@ -1,0 +1,3 @@
+?MakeReverse@CString@@QAEXXZ
+@comp.id
+@feat.00

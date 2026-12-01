@@ -1,29 +1,23 @@
+// CCarryingDef::~CCarryingDef() -- the compiler-generated destructor: release AvailableCarrySlots (+0x28), the STLport vector<long>, then the inline base chain down to
+//   CDefPointeeBase (its vftable store is the only one left) and the out-of-line ~CResource 0x009FC550 as the tail jump
+// Leaf: ??1CCarryingDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DFE94, thiscall; size-optimised def TU (`pop ecx` after free).
+// Identity: its only caller is the scalar deleting destructor 0x004DFE78 in slot 0 of vtable 0x01241194, RTTI .?AVCCarryingDef@@ :
+//   CSubDefClassBase : CDefClassBase : CDefPointeeBase : CResource; FableWin.pdb ??1CCarryingDef@@UAE@XZ.
+// Callees: free 0x00BFEA14 (the STLport malloc allocator), ??_7CDefPointeeBase@@6B@ (the inline ~CDefPointeeBase's vftable store),
+//   CResource::~CResource 0x009FC550.
+// Port: engine/CCarryingDef.h (new header, wfh4 F-WB1-DEFS; the class declares no destructor).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CCarryingDef.h"
 #pragma optimize("s",on)
-// Leaf: OnDie
-// Byte-exact reconstruction of CTCInventoryItem::OnDie @ 0x004dfe94
+// (the pragma follows the includes, F519-3: the header inline copies this TU emits keep the default optimisation)
 
-class CResource {
-public:
-    virtual ~CResource();   // 0x009FC550
-};
-class CTCInventoryItem;
-
-// free cdecl callee @ 0xbfea14 (push arg; call; pop ecx cleanup)
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-// base OnDie member forwarder @ 0x9fc550 (this in ecx)
-
-class CTCInventoryItem { public:
-    void** vtbl;      // +0x00
-    char pad[0x28 - 4];
-    void* field28;    // +0x28
-};
-
-void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
+// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable of its own); a qualified
+// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
+void DestroyCCarryingDef(CCarryingDef* def)
 {
-    if (self->field28) {
-        free(self->field28);
-    }
-    self->vtbl = (void**)0x1230ba0;
-    ((CResource*)(self))->CResource::~CResource();
+    def->CCarryingDef::~CCarryingDef();
 }

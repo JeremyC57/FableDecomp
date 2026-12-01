@@ -1,0 +1,3 @@
+address	unit	verdict	note
+00bfd420	WATER1	ready	ACCEPT; 1 move agree_unverified -> agree_pdb
+00cd3f40	SDM1	held	RESULTS HELD pending RN-WH4B-1 (R495-2 split at 0x0143E920); every other gate passes; lands unchanged on a yes

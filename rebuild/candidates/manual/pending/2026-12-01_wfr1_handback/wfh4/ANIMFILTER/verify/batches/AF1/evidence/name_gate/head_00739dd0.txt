@@ -1,0 +1,8 @@
+00739dd0 CAnimFilterBase::~CAnimFilterBase RELOCATION_MATCH
+FAIL 00739dd0 self   split_unknown    ?Dest_val@@YIXPAUPairSlot@@@Z   [landed: ?DestructFirstMember_00739dd0@@YIXPAX@Z,?DestructMember_00739dd0@@YIXPAX@Z]
+FAIL 0099eae0 +7     split_fixable    ?Sub_dtor@@YIXPAUSub@@@Z   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??]
+FAIL RELOC_NAME: ?Sub_dtor@@YIXPAUSub@@@Z -> 0099eae0 labelled 'CCharString::~CCharString'
+FAIL LOCAL_CLASS Sub: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS PairSlot: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL BAKED_ADDRESS ['0x0122FFCC']
+NAME_GATE FAIL (6)

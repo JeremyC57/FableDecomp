@@ -1,0 +1,5 @@
+R ??_7?$CDynamicObjectHeap@$0BI@$0DFF@@@6B@
+T ??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ
+T ??_G?$CDynamicObjectHeap@$0BI@$0DFF@@@UAEPAXI@Z
+a @comp.id
+a @feat.00

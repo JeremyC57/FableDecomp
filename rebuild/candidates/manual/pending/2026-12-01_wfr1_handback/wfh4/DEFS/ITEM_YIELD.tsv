@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F-WB1-DEFS	5	5	0	four new engine headers + FABLE_RETAIL_CKRAKENDEF_IMPLICIT_DTOR (body change to engine/CKrakenDef.h, includers proven); all five destructor rows grade RELOCATION_MATCH PASS strict at HEAD and pass every gate (UNITS/wh4b_defs)

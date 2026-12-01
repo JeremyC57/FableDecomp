@@ -1,0 +1,8 @@
+# defined: lost / gained
+< @DtorMsgEventList_C@4
+> ?MakeReverse@CString@@QAEXXZ
+# undefined: lost / gained
+< @BaseDtor_C0BE20@4
+> ?CopyBeforeWrite@CString@@QAEXXZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

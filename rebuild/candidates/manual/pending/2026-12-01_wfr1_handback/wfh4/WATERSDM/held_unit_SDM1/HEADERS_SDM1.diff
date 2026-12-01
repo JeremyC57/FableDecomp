@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CScriptDefinitionManager.h
++++ b/rebuild/include/engine/CScriptDefinitionManager.h
+@@ -32,6 +32,12 @@
+     static void __fastcall Set(CScriptDefinitionManager*);
+ protected:
+     static void __fastcall ErrorCallback(const CCharString&);
++#ifdef FABLE_RETAIL_CSCRIPTDEFINITIONMANAGER_PCLASS
++    // wfb1 opt-in (2026-12-01, row 0x00CD3F40 Set): Ego_d name set ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A
++    // (protected static; one PDB), the counted pointer at 0x0143E920 that Set resets and Get reads (Ego_r / FableWin name its
++    // dynamic initializer and atexit destructor 0x0122AEB0). Include engine/CCountedPointer.h first. Declaration only.
++    static CCountedPointer<CScriptDefinitionManager> PClass;
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(23, sizeof(CScriptDefinitionManager) == 0xd0);
+ #endif

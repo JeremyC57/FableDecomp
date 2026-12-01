@@ -1,0 +1,3 @@
+tag	address	line	action	note
+nf415	0x00788198 0x00C1EC60 0x00CD3F40	3316	pull_and_restore	0x00CD3F40 is answered by this unit (the baked .data address 0x0143E920 is now the relocation to CScriptDefinitionManager::PClass, Ego_d): restore the line without 0x00CD3F40 in column 2; the other two addresses are not this unit
+nf366	0x0143E920	2810	pull_and_restore	partly answered: the data-symbol spelling exists (Ego_d ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A) and 0x00CD3F40 binds it; left: the atexit pair 0x0122AEB0 / 0x01224CD0 still binds the stand-in g_pointer_0143e920, so the datum reads split until that port (HEADER_QUEUE_ADD F-WH4B-2, PRIORITY); restore with that text

@@ -1,0 +1,2 @@
+item	verdict	unit	note
+F-WB1-THINGMGR	ready (2 of 3 rows)	UNITS/wh4b_thingmgr	0x004C7AC0 + 0x0051DF80 land as one unit; 0x004C97B0 held (HOLDS.tsv, RN-WH4B-TM-1, F-WH4B-TM-1); 0x0051DF80 goes split_unknown -> split_fixable, 2 -> 2 spellings (narrowing)

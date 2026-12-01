@@ -1,19 +1,18 @@
-// CConsoleVariable::GetTypeAsString() -- returns "variable" as a CCharString
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00413700, oracle length 25 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13).
-//
-// Retail bytes:  push esi ; mov esi,[esp+8] ; push -1 ; push offset "variable" ; mov ecx,esi ; call CCharString::CCharString(char*,long) ; mov eax,esi ; pop esi ; ret 4
-// A CCharString returned by value: the hidden result slot (first stack argument) is constructed
-// from the literal with length -1 (strlen) through the landed-trusted CCharString(char*, long)
-// @ 0x0099EBF0 and its address is returned in eax; `this` is unused. Naming: the manifest carries the real mangled PDB symbol for this body.
-#include "fable_string.h"
+// CConsoleVariable::GetTypeAsString() const -- the console entry's type name, "variable"
+// Leaf: ?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00413700, 25 bytes, thiscall, `ret 4` (hidden result pointer):
+//   `push esi ; mov esi,[esp+8] ; push -1 ; push offset "variable" ; mov ecx,esi ; call CCharString::CCharString(const char*, long) 0x0099EBF0 ;
+//   mov eax,esi ; pop esi ; ret 4`. `this` is unused.
+// Identity: slot 3 of vtable 0x0122E5C8 (RTTI .?AVCConsoleVariable@@); Ego_r.pdb + FableWin.pdb
+//   ?GetTypeAsString@CConsoleVariable@@EBE?AVCCharString@@XZ (private virtual const).
+// wfh4 (2026-12-01): was a non-virtual, non-const member of a row-local stand-in class CConsoleVariable_Methods. Now the override declared by
+//   the new engine/CConsoleVariable.h (FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29: the polymorphic CConsoleInputBase).
+#define FABLE_RETAIL_CGENERICVAR_PASS27
+#define FABLE_RETAIL_PROCESS_COMMAND_LINE_PASS29
+#include "engine/CGenericVar.h"
+#include "engine/CConsoleVariable.h"
 
-struct CConsoleVariable_Methods {
-    CCharString GetTypeAsString();
-};
-
-CCharString CConsoleVariable_Methods::GetTypeAsString()
+CCharString CConsoleVariable::GetTypeAsString() const
 {
     return CCharString("variable", -1);
 }

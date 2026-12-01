@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00739dd0	CAnimFilterOf2Groups::~CAnimFilterOf2Groups	CAnimFilterOf2Groups	catalog was CAnimFilterBase::~CAnimFilterBase (Module CAnimFilterBase; vland WARN STANDIN_LEAF "names another function"); the self is FableWin.pdb ??1CAnimFilterOf2Groups@@UAE@XZ. With the sandbox catalog relabelled the new side grades RELOCATION_MATCH PASS with no STANDIN_LEAF warning (evidence/vland/vland_new_relabelled_catalog.log)

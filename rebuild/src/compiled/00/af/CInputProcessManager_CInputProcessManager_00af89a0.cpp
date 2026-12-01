@@ -8,13 +8,9 @@
 //   wfb1 (2026-12-01): was a free stand-in over CInputProcessManager that typed the vftable address in as a number.
 // Callees: CDynamicObjectHeap<24, 853>::Release() 0x00AF8780 (private virtual, called directly: ?Release@?$CDynamicObjectHeap@$0BI@$0DFF@@@EAEXXZ),
 //   CDynamicObjectHeapBase::~CDynamicObjectHeapBase() 0x00F36C90.
-// Layout: engine/CDynamicObjectHeap.h (declares the destructor; the body is this row's).
+// Layout: engine/CDynamicObjectHeap.h (FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE: the header-inline destructor body, instantiated here).
+// wfh4 F-WB1-HEAP (2026-12-01): the destructor body moves from this row onto the header opt-in (RN-B3-4 debt closed).
+#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
 #include "engine/CDynamicObjectHeap.h"
-
-template <long ObjectSize, long BlockCount>
-CDynamicObjectHeap<ObjectSize, BlockCount>::~CDynamicObjectHeap()
-{
-    Release();
-}
 
 template CDynamicObjectHeap<24, 853>::~CDynamicObjectHeap();
