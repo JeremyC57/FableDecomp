@@ -1,0 +1,10 @@
+# HP37 item 4b (unit 00a5f6a0, F-HP36-1), HEAD 6a897337fb.
+# Definer link: stated here before the run. The tracker expectation below was stated in my session notes before the tracker run
+# (after vland and objcmp); this file was written after that run. That is a DEPARTURE from R504-8 for the tracker half only. The run matched
+# the notes exactly (trkdiff.txt).
+Definer link: extras (HEAD objects, both sets) = 0x00A00950 (CalcCRC, the callee's definer), 0x00A00940 / 0x00A25040 / 0x00B433A0 (the other
+CBankStateBlock CreateCRC rows), 0x00A5EE20 (the one landed includer of CStreamingFontBankStateBlock.h). The three new objects define one strong
+symbol each, their PDB CreateCRC self, with no ??_7 and no pick-any copy (nm/). No other source defines those selves (grep). The units adds 0
+duplicates. Control (new set + a second copy of the new 0x00A5F6A0 object): exactly +1, ?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ.
+Tracker (from the pre-run notes): 0x00A5F6A0 / 0x00A62580 / 0x00A63890 rtti_identified -> agree_pdb; 0x00A00950 split_fixable -> agree_pdb
+(the three Helper stand-in lines leave); agree_pdb +4; 0 NEW_SPLIT.

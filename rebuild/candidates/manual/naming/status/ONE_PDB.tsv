@@ -4111,6 +4111,7 @@ address	set	witnessed_by_other_row	symbol
 009ffd20	fablewin	y	?DeleteData@?$CCountedPointer@VCTextureManager@@@@SIXPAX@Z
 00a002e0	fablewin	y	?Reset@?$CCountedPointer@VCTextureManager@@@@QAEXPAVCTextureManager@@@Z
 00a00600	fablewin	n	??0CManagedTexture@@QAE@XZ
+00a00950	fablewin	y	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z
 00a00d90	fablewin	n	?GetData@CGraphicInfoFrame@@ABEPAVCFrameData@1@XZ
 00a01650	fablewin	y	?push_back@?$CArray@VCGraphicInfo@@@@QAEXXZ
 00a018d0	fablewin	y	?DeleteData@?$CCountedPointer@VCCRCSymbolMap@@@@SIXPAX@Z

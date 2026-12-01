@@ -1,0 +1,6 @@
+engine/CStreamingFontBankStateBlock.h              pinned 3
+   !! line 27: new or changed assert, not pinned: FABLE_STATIC_ASSERT(sizeof(CStreamingFontBankStateBlock) == 0x14);
+engine/CFontBankStateBlock.h                       pinned 3
+   !! line 27: new or changed assert, not pinned: FABLE_STATIC_ASSERT(sizeof(CFontBankStateBlock) == 0x10);
+engine/CDriveManager.h                             pinned 0
+total pinned 6

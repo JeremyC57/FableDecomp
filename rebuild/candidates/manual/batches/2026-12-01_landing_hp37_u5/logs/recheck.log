@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00a5f6a0   RELOCATION_MATCH PASS   CreateCRC
+00a62580   RELOCATION_MATCH PASS   CreateCRC
+00a63890   RELOCATION_MATCH PASS   CreateCRC
+
+WINS: 3
+  00a5f6a0 RELOCATION_MATCH CStreamingFontBankStateBlock::?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ
+  00a62580 RELOCATION_MATCH CShaderBankStateBlock::?CreateCRC@CShaderBankStateBlock@@UAEKXZ
+  00a63890 RELOCATION_MATCH CFontBankStateBlock::?CreateCRC@CFontBankStateBlock@@UAEKXZ

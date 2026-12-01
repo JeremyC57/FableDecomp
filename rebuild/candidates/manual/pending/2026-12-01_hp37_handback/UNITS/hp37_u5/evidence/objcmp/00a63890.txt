@@ -1,0 +1,6 @@
+graded False ?CreateCRC@CFontBankStateBlock@@QAEHXZ -> ?CreateCRC@CFontBankStateBlock@@UAEKXZ
+leaf_raw_equal True leaf_masked_equal True 12 12
+DEF ?CreateCRC@CFontBankStateBlock@@QAEHXZ strong/code -> -
+DEF ?CreateCRC@CFontBankStateBlock@@UAEKXZ - -> strong/code
+UND ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z - new
+UND ?Helper@CFontBankStateBlock@@QAEHPAXH@Z head -

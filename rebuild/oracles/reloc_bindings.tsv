@@ -4412,7 +4412,6 @@ __TI1?AUCFibreException@@	013692f8	00a44740
 ??_U@YAPAXI@Z	00bfeb22	00a5ec40
 ?EntrySetUpdate@CStreamingFontDataBank_Methods@@QAE_NK_N@Z	009cc300	00a5eea0
 ??_7CStreamingFontDataBankEntry@@6B@	0129d5b4	00a5f110
-?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z	00a00950	00a5f6a0
 ??1CInputManager@@UAE@XZ	009f5c80	00a5ffd0
 ??_7CInputManagerDX@@6B@	0129d620	00a5ffd0
 ?Destroy_009f6750@@YIXPAUCJoystickPointer@@0ABUSAllocatorTag@@@Z	009f6750	00a5ffd0
@@ -4423,14 +4422,12 @@ __TI1?AUCFibreException@@	013692f8	00a44740
 ?Erase@CRetailTree_erase00a60a00@@QAEXPAUnode@1@@Z	00a60a00	00a61460
 ??_7CShaderBankStateBlock@@6B@	0129d630	00a62020
 ??_7CShaderDataBank@@6B@	0129d644	00a62020
-?Helper@CShaderBankStateBlock@@QAEHPAXH@Z	00a00950	00a62580
 ?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z	00a03180	00a62e40
 ?BeginCritical@CHandleBasedMemoryPool@@QAE_N_N@Z	00a02140	00a62e40
 ?EndCritical@CHandleBasedMemoryPool@@QAEXXZ	00a02170	00a62e40
 ?InternalSetResource@CHandleBasedMemoryPool@@QAEXJPAX@Z	00a028b0	00a62e40
 ??_7CVertexShaderData@@6B@	0129da50	00a62fc0
 ??_7CFontDataBankEntry@@6B@	0129da70	00a63440
-?Helper@CFontBankStateBlock@@QAEHPAXH@Z	00a00950	00a63890
 ??_7CFontDataBank@@6B@	0129da84	00a63b30
 ?EmptyString@@3PADA	0129aaf4	00a63db0
 ?g_LastAllocatorChunkCounter_013d28d8@@3JA	013d28d8	00a64560

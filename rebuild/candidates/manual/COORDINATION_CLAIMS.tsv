@@ -821,3 +821,5 @@ date	account	item	kind	status	note
 2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	claimed	agent HP37 continues after hp37_u2
 2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	done	unit hp37_u3 landing (claim reopened after it)
 2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	claimed	agent HP37 continues after hp37_u3
+2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	done	unit hp37_u5 landing (claim reopened after it)
+2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	claimed	agent HP37 continues after hp37_u5

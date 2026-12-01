@@ -1,0 +1,6 @@
+00a62580 CShaderBankStateBlock::CreateCRC RELOCATION_MATCH
+FAIL 00a00950 +7     split_fixable    ?Helper@CShaderBankStateBlock@@QAEHPAXH@Z   [landed: ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z,?Helper@CFontBankStateBlock@@QAEHPAXH@Z,?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z]
+FAIL 00a62580 self   agree_unverified ?CreateCRC@CShaderBankStateBlock@@QAEHXZ
+FAIL RELOC_NAME: ?Helper@CShaderBankStateBlock@@QAEHPAXH@Z -> 00a00950 labelled 'CBankStateBlock::CalcCRC'
+FAIL LOCAL_CLASS CShaderBankStateBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

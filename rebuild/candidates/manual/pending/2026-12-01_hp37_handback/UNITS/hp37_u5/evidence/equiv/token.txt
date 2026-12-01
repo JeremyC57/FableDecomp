@@ -1,0 +1,3 @@
+# token tree (typedef hp37_equiv_token_<hdr> planted after #pragma once in each edited header): rows whose pp differs = rows that reach
+00a5ee20	src	DIFF
+token_rows: 1 of 1

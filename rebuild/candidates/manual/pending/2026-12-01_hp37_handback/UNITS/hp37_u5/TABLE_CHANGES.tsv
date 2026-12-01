@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z	00a00950	00a5f6a0	HP37 unit 00a5f6a0 (F-HP36-1): 0x00A5F6A0 now calls the PDB ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (tabled -> 00a00950 under 0x00A00940; FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE); census: no other landed object emits the stand-in
+delete	?Helper@CShaderBankStateBlock@@QAEHPAXH@Z	00a00950	00a62580	HP37 unit 00a5f6a0 (F-HP36-1): 0x00A62580 now calls the PDB ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (tabled -> 00a00950 under 0x00A00940; FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE); census: no other landed object emits the stand-in
+delete	?Helper@CFontBankStateBlock@@QAEHPAXH@Z	00a00950	00a63890	HP37 unit 00a5f6a0 (F-HP36-1): 0x00A63890 now calls the PDB ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (tabled -> 00a00950 under 0x00A00940; FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE); census: no other landed object emits the stand-in

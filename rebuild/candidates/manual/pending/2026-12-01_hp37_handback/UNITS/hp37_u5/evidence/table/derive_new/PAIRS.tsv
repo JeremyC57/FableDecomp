@@ -1,0 +1,4 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00a5f6a0	7	DISP32	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	00a00950	other_witness	self	func	split_fixable	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	leaf	-
+00a62580	7	DISP32	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	00a00950	other_witness	self	func	split_fixable	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	leaf	-
+00a63890	7	DISP32	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	00a00950	other_witness	self	func	split_fixable	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	leaf	-

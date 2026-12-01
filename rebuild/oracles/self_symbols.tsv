@@ -19497,7 +19497,7 @@ address	symbol	status	leaf_given
 00a5f290	??0CStreamingFontDataBank@@QAE@XZ	RELOCATION_MATCH	??0CStreamingFontDataBank
 00a5f2f0	?CloseFonts@CStreamingFontDataBank@@AAEXXZ	RELOCATION_MATCH	?CloseFonts@CStreamingFontDataBank@@AAEXXZ
 00a5f420	?Close@CStreamingFontDataBank@@UAEXXZ	RELOCATION_MATCH	?Close@CStreamingFontDataBank@@UAEXXZ
-00a5f6a0	?CreateCRC@CStreamingFontBankStateBlock@@QAEHXZ	RELOCATION_MATCH	CreateCRC
+00a5f6a0	?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ
 00a5f9d0	?GetLastModifiedTime@CStreamingFontDataBank_Methods@@QAE?AVCDateAndTime@@ABVCCharString@@@Z	RELOCATION_MATCH	GetLastModifiedTime
 00a5fa70	?AddChar@CInkeyBuffer@@QAEXGE@Z	MATCH	AddChar
 00a5fac0	?GetChar@CInkeyBuffer@@QAE_NPAGPA_N@Z	MATCH	GetChar
@@ -19535,7 +19535,7 @@ address	symbol	status	leaf_given
 00a62020	??0CShaderDataBank@@QAE@XZ	RELOCATION_MATCH	??0CShaderDataBank@
 00a62050	?CloseShaders@CShaderDataBank@@AAEXXZ	RELOCATION_MATCH	CloseShaders
 00a62120	??0CShaderBankEntry@@QAE@KKPAVCShaderDataBank@@@Z	RELOCATION_MATCH	CShaderBankEntry
-00a62580	?CreateCRC@CShaderBankStateBlock@@QAEHXZ	RELOCATION_MATCH	CreateCRC
+00a62580	?CreateCRC@CShaderBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CShaderBankStateBlock@@UAEKXZ
 00a62860	??_GCShaderDataBank@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderDataBank
 00a628b0	??_GCShaderBankEntry@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderBankEntry@@UAEPAXI@Z
 00a62920	??0CCriticalSectionLock_Methods@@QAE@PAU_RTL_CRITICAL_SECTION@@_N@Z	RELOCATION_MATCH	??0CCriticalSectionLock@
@@ -19572,7 +19572,7 @@ address	symbol	status	leaf_given
 00a635c0	?Close@CFontDataBank@@UAEXXZ	RELOCATION_MATCH	?Close@CFontDataBank@@UAEXXZ
 00a635d0	?GetAbilityLevel@S@@QAEJH@Z	MATCH	GetAbilityLevel
 00a635e0	?GetAbilityLevel@S@@QAEJH@Z	MATCH	GetAbilityLevel
-00a63890	?CreateCRC@CFontBankStateBlock@@QAEHXZ	RELOCATION_MATCH	CreateCRC
+00a63890	?CreateCRC@CFontBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CFontBankStateBlock@@UAEKXZ
 00a63b30	??_GCFontDataBank@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFontDataBank
 00a63c00	?PrintToString@CGenericVarRef@@QBEXAAVCCharString@@@Z	RELOCATION_MATCH	PrintToString
 00a63db0	?ReadFromParserAsBool@CGenericVarRef@@QAE_NAAVCStringParser@@@Z	RELOCATION_MATCH	ReadFromParserAsBool

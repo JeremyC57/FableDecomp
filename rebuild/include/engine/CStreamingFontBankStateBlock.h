@@ -7,6 +7,25 @@
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
 #include <stddef.h>
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK
+// Retail opt-in (HP37, F-HP36-1, row 0x00A5F6A0 CreateCRC): RTTI .?AVCStreamingFontBankStateBlock@@ : CBankStateBlock, vtable 0x0129D594 (rtti-vtables.tsv: slot 0 ??_G
+// 0x00A5EE70, slot 1 GetDefault 0x00A5EE20, slot 2 CreateCRC 0x00A5F6A0, slot 3 Set 0x00A5EE40); FableWin.pdb ?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ (0x033B29A0) / Ego_r.pdb
+// (0x00BFFB10), ?GetDefault@CStreamingFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z, ?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z (protected), ??1CStreamingFontBankStateBlock@@UAE@XZ. Ego_r.pdb
+// members: State (nested CStateBlock, 0x10 bytes, members not recovered: kept opaque) at +0x04; sizeof 0x14. Same layout as the
+// generated model below.
+#include "engine/CBankStateBlock.h"
+class CStreamingFontBankStateBlock : public CBankStateBlock {
+public:
+    virtual ~CStreamingFontBankStateBlock();
+    virtual void GetDefault(CBankStateBlock& block);                     // slot 1  0x00A5EE20
+    virtual unsigned long CreateCRC();                                   // slot 2  0x00A5F6A0
+protected:
+    virtual void Set(const CBankStateBlock* block);                      // slot 3  0x00A5EE40
+public:
+    unsigned char State[0x10];                                        // +0x04 CStateBlock
+};
+FABLE_STATIC_ASSERT(sizeof(CStreamingFontBankStateBlock) == 0x14);
+#else
 
 #pragma pack(push, 1)
 struct CStreamingFontBankStateBlock {
@@ -15,8 +34,10 @@ struct CStreamingFontBankStateBlock {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CStreamingFontBankStateBlock) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontBankStateBlock, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CStreamingFontBankStateBlock, State) == 0x4);
+FABLE_STATIC_ASSERT_AT(18, sizeof(CStreamingFontBankStateBlock) == 0x14);
+FABLE_STATIC_ASSERT_AT(19, offsetof(CStreamingFontBankStateBlock, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(20, offsetof(CStreamingFontBankStateBlock, State) == 0x4);
+
+#endif // FABLE_RETAIL_CSTREAMINGFONTBANKSTATEBLOCK
 
 #endif // FABLE_ENGINE_CSTREAMINGFONTBANKSTATEBLOCK_H

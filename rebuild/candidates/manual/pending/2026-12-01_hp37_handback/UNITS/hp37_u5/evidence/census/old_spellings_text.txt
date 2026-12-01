@@ -1,0 +1,26 @@
+## Helper@CStreamingFontBankStateBlock
+rebuild/oracles/reloc_bindings.tsv:4415:?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z	00a00950	00a5f6a0
+## Helper@CShaderBankStateBlock
+rebuild/oracles/reloc_bindings.tsv:4426:?Helper@CShaderBankStateBlock@@QAEHPAXH@Z	00a00950	00a62580
+## Helper@CFontBankStateBlock
+rebuild/oracles/reloc_bindings.tsv:4433:?Helper@CFontBankStateBlock@@QAEHPAXH@Z	00a00950	00a63890
+## CreateCRC@CStreamingFontBankStateBlock@@QAEHXZ
+rebuild/oracles/self_symbols.tsv:19500:00a5f6a0	?CreateCRC@CStreamingFontBankStateBlock@@QAEHXZ	RELOCATION_MATCH	CreateCRC
+## CreateCRC@CShaderBankStateBlock@@QAEHXZ
+rebuild/oracles/self_symbols.tsv:19538:00a62580	?CreateCRC@CShaderBankStateBlock@@QAEHXZ	RELOCATION_MATCH	CreateCRC
+## CreateCRC@CFontBankStateBlock@@QAEHXZ
+rebuild/oracles/self_symbols.tsv:19575:00a63890	?CreateCRC@CFontBankStateBlock@@QAEHXZ	RELOCATION_MATCH	CreateCRC
+## Helper( callers in BankStateBlock rows
+rebuild/src/compiled/00/b2/CEngine_SetVideoOptions_00b24690.cpp
+rebuild/src/compiled/00/a6/CShaderBankStateBlock_GetDefault_00a61f20.cpp
+rebuild/src/compiled/00/a6/CShaderBankStateBlock_CreateCRC_00a62580.cpp
+rebuild/src/compiled/00/a6/CShaderBankStateBlock_Set_00a61f40.cpp
+rebuild/src/compiled/00/a6/CFontBankStateBlock_GetDefault_00a632d0.cpp
+rebuild/src/compiled/00/a6/CShaderDataBank_CShaderDataBank_00a62020.cpp
+rebuild/src/compiled/00/a6/CFontBankStateBlock_CreateCRC_00a63890.cpp
+rebuild/src/compiled/00/c2/CFontBankStateBlock_CreateCRC_00c2d1e0.cpp
+rebuild/src/compiled/00/b5/CShaderBankStateBlock_Set_00b50c60.cpp
+rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_GetDefault_00a5ee20.cpp
+rebuild/src/compiled/00/a6/CShaderBankStateBlock_CreateCRC_00a62580.cpp
+rebuild/src/compiled/00/a6/CFontBankStateBlock_CreateCRC_00a63890.cpp
+rebuild/src/compiled/00/a5/CStreamingFontBankStateBlock_CreateCRC_00a5f6a0.cpp

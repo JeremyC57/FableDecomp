@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00a5f6a0   WARN SHARED_HEADER_AVAILABLE CStreamingFontBankStateBlock (engine/CStreamingFontBankStateBlock.h)
+00a5f6a0   HEADER_POLICY    -      CreateCRC
+00a62580   WARN RELOC_NAME: ?Helper@CShaderBankStateBlock@@QAEHPAXH@Z -> 00a00950 labelled 'CBankStateBlock::CalcCRC'
+00a62580   RELOCATION_MATCH PASS   CreateCRC
+00a63890   WARN SHARED_HEADER_AVAILABLE CFontBankStateBlock (engine/CFontBankStateBlock.h)
+00a63890   HEADER_POLICY    -      CreateCRC
+
+WINS: 1
+  00a62580 RELOCATION_MATCH CShaderBankStateBlock::CreateCRC
+rc=0

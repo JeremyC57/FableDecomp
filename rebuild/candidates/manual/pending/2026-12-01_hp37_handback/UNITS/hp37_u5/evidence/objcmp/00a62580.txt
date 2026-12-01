@@ -1,0 +1,6 @@
+graded False ?CreateCRC@CShaderBankStateBlock@@QAEHXZ -> ?CreateCRC@CShaderBankStateBlock@@UAEKXZ
+leaf_raw_equal True leaf_masked_equal True 12 12
+DEF ?CreateCRC@CShaderBankStateBlock@@QAEHXZ strong/code -> -
+DEF ?CreateCRC@CShaderBankStateBlock@@UAEKXZ - -> strong/code
+UND ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z - new
+UND ?Helper@CShaderBankStateBlock@@QAEHPAXH@Z head -

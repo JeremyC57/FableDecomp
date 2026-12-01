@@ -1,0 +1,9 @@
+00a5f6a0 pairs_head 1 pairs_new 1 vftables_equal True
+   - 00a00950 ?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z
+   + 00a00950 ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z
+00a62580 pairs_head 1 pairs_new 1 vftables_equal True
+   - 00a00950 ?Helper@CShaderBankStateBlock@@QAEHPAXH@Z
+   + 00a00950 ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z
+00a63890 pairs_head 1 pairs_new 1 vftables_equal True
+   - 00a00950 ?Helper@CFontBankStateBlock@@QAEHPAXH@Z
+   + 00a00950 ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z

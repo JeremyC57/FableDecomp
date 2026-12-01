@@ -467,7 +467,6 @@ T1	other	C3DVector	2	2	engine/C3DVector.h	00a13c60 00c25860
 T1	other	CAIStateGroup_ThrowLogsOnFire	2	2	engine/CAIStateGroup_ThrowLogsOnFire.h	00917050 009170b0
 T1	other	CAnimateThing	2	3	engine/CAnimateThing.h	0070d580 0070e8b0
 T1	other	CAnimationData	2	3		00a24d70 00a25b20
-T1	other	CBankStateBlock	2	4	engine/CBankStateBlock.h	00a00950 0129c82c
 T1	other	CBase	2	5		0084e420 0123a3e0
 T1	other	CBlendedEnvironmentTheme	2	3	engine/CBlendedEnvironmentTheme.h	006b5df0 008864a0
 T1	other	CChangeText	2	2		00654f80 0065564b
@@ -584,6 +583,7 @@ T1	other	CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature	1	1		00
 T1	other	CBS_Teacher	1	1		00e55ce0
 T1	other	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d58d0
 T1	other	CBankFileAsyncData	1	1	engine/CBankFileAsyncData.h	009d5620
+T1	other	CBankStateBlock	1	1	engine/CBankStateBlock.h	0129c82c
 T1	other	CBoast	1	2		004b73a0
 T1	other	CBossDef	1	1	engine/CBossDef.h	004e0d7e
 T1	other	CBulletTimeManager	1	1	engine/CBulletTimeManager.h	004c5fa0
@@ -7508,7 +7508,6 @@ T3	emit ??_ECExplosiveTrailDef@@UAEPAXI@Z	CExplosiveTrailDef	1	1	engine/CExplosi
 T3	emit ?Transfer@CExplosiveTrailDef@@UAEXAAVCPersistContext@@@Z	CExplosiveTrailDefPersist	1	1		00453178
 T3	emit ??_ECFactionDef@@UAEPAXI@Z	CFactionDef	1	1	engine/CFactionDef.h	00456515
 T3	emit ??_GCFileInstaller@@UAEPAXI@Z	CFileInstaller	1	1	engine/CFileInstaller.h	009c7900
-T3	emit ?CreateCRC@CFontBankStateBlock@@UAEKXZ	CFontBankStateBlock	1	1	engine/CFontBankStateBlock.h	00a63890
 T3	emit ?IsDiskFile@CFontDataBank@@MAE_NKK@Z	CFontDataBank_Methods	1	1		00a63ac0
 T3	emit ??_GCFrameRateSmoother@@UAEPAXI@Z	CFrameRateSmoother	1	1	engine/CFrameRateSmoother.h	0041977d
 T3	emit ?Initialise@CIEngine@@UAE_NABVCEngineInit@@@Z	CFrontendGameComponent_00495610	1	1		00b232d0
@@ -7793,7 +7792,6 @@ T3	emit ?UnsheatheWeapons@CScriptGameResourceObjectScriptedThing@@UAEXXZ	CScript
 T3	emit ?IsNull@CScriptGameResourceObjectScriptedThing@@UBE_NXZ	CScriptGameResourceObjectScriptedThing_Methods	1	1		00905320
 T3	emit ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z	CScriptThing	1	1	engine/CScriptThing.h	004ab0c0
 T3	emit ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ	CScriptThing	1	1	engine/CScriptThing.h	004abe60
-T3	emit ?CreateCRC@CShaderBankStateBlock@@UAEKXZ	CShaderBankStateBlock	1	1		00a62580
 T3	RTTI names ??_ECShaderBase@@MAEPAXI@Z	CShaderBase	1	2	engine/CShaderBase.h	00987d10
 T3	emit ??_ECShaderConstantRange@@UAEPAXI@Z	CShaderConstantRange	1	1	engine/CShaderConstantRange.h	0098c390
 T3	emit ??_ECShaderRenderManager@@UAEPAXI@Z	CShaderRenderManager	1	1	engine/CShaderRenderManager.h	0098de90
@@ -7809,7 +7807,6 @@ T3	emit ??_GCSpecialAbilitiesForcePushDataDef@@UAEPAXI@Z	CSpecialAbilitiesForceP
 T3	emit ??_ECStartupDefinitionManager@@UAEPAXI@Z	CStartupDefinitionManager	1	1	engine/CStartupDefinitionManager.h	00433d19
 T3	emit ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ	CStartupDefinitionManager_Methods	1	1		0043368b
 T3	emit ??_ECStaticMapBankFile@@UAEPAXI@Z	CStaticMapBankFile	1	1	engine/CStaticMapBankFile.h	00b43320
-T3	emit ?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ	CStreamingFontBankStateBlock	1	1	engine/CStreamingFontBankStateBlock.h	00a5f6a0
 T3	emit ?GetDefault@CStreamingFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	CStreamingFontBankStateBlock_Methods	1	1		00a5ee20
 T3	emit ?AdjustUpdateEntries@CStreamingFontDataBank@@MAEKXZ	CStreamingFontDataBank_Methods	1	1		00a5eea0
 T3	emit ?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z	CStreamingFontDataBank_Methods	1	1		00a5f9c0

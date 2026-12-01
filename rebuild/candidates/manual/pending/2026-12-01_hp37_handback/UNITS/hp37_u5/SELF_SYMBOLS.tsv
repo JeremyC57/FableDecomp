@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00a5f6a0	?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ
+00a62580	?CreateCRC@CShaderBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CShaderBankStateBlock@@UAEKXZ
+00a63890	?CreateCRC@CFontBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CFontBankStateBlock@@UAEKXZ

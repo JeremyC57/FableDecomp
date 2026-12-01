@@ -1,0 +1,2 @@
+# equiv_check (exact; gcc cpp of source + test) HEAD tree v HEAD+overlay tree over the closure: differing rows
+real_diff_rows: 0

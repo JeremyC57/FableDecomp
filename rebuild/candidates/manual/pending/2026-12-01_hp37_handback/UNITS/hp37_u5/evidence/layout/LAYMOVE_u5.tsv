@@ -1,0 +1,4 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00a5f6a0	CStreamingFontBankStateBlock	crcData	4	CStreamingFontBankStateBlock	State	4	SAME_OFFSET
+00a62580	CShaderBankStateBlock	crcData	4	CShaderBankStateBlock	State	4	SAME_OFFSET
+00a63890	CFontBankStateBlock	crcData	4	CFontBankStateBlock	State	4	SAME_OFFSET

@@ -1,0 +1,6 @@
+graded False ?CreateCRC@CStreamingFontBankStateBlock@@QAEHXZ -> ?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ
+leaf_raw_equal True leaf_masked_equal True 12 12
+DEF ?CreateCRC@CStreamingFontBankStateBlock@@QAEHXZ strong/code -> -
+DEF ?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ - -> strong/code
+UND ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z - new
+UND ?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z head -

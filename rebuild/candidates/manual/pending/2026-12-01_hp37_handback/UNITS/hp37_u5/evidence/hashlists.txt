@@ -1,0 +1,2 @@
+# hash-keyed lists (datum_witnesses / einit_anchors / einit_thunks / fold_list) lines naming 00a5f6a0,00a62580,00a63890 (case-insensitive)
+lines: 0

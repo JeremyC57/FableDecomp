@@ -1,0 +1,4 @@
+00a5f6a0 CStreamingFontBankStateBlock::CreateCRC RELOCATION_MATCH
+OK   00a00950 +7     split_fixable    ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z   [landed: ?Helper@CFontBankStateBlock@@QAEHPAXH@Z,?Helper@CShaderBankStateBlock@@QAEHPAXH@Z,?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z]
+OK   00a5f6a0 self   agree_pdb        ?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ
+NAME_GATE PASS

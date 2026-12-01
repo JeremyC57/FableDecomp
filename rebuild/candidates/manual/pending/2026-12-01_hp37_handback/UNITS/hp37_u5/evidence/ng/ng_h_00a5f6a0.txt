@@ -1,0 +1,6 @@
+00a5f6a0 CStreamingFontBankStateBlock::CreateCRC RELOCATION_MATCH
+FAIL 00a00950 +7     split_fixable    ?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z   [landed: ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z,?Helper@CFontBankStateBlock@@QAEHPAXH@Z,?Helper@CShaderBankStateBlock@@QAEHPAXH@Z]
+FAIL 00a5f6a0 self   agree_unverified ?CreateCRC@CStreamingFontBankStateBlock@@QAEHXZ
+FAIL RELOC_NAME: ?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z -> 00a00950 labelled 'CBankStateBlock::CalcCRC'
+FAIL SHARED_HEADER_AVAILABLE (row) CStreamingFontBankStateBlock: #include "engine/CStreamingFontBankStateBlock.h"
+NAME_GATE FAIL (4)

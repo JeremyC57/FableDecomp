@@ -7,6 +7,25 @@
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
 #include <stddef.h>
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CFONTBANKSTATEBLOCK
+// Retail opt-in (HP37, F-HP36-1, row 0x00A63890 CreateCRC): RTTI .?AVCFontBankStateBlock@@ : CBankStateBlock, vtable 0x0129DA5C (rtti-vtables.tsv: slot 0 ??_G
+// 0x00A63320, slot 1 GetDefault 0x00A632D0, slot 2 CreateCRC 0x00A63890, slot 3 Set 0x00A632F0); FableWin.pdb ?CreateCRC@CFontBankStateBlock@@UAEKXZ (0x033B9460) / Ego_r.pdb
+// (0x00C057F0), ?GetDefault@CFontBankStateBlock@@UAEXAAVCBankStateBlock@@@Z, ?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z (protected), ??1CFontBankStateBlock@@UAE@XZ. Ego_r.pdb
+// members: State (nested CStateBlock, 0xc bytes, members not recovered: kept opaque) at +0x04; sizeof 0x10. Same layout as the
+// generated model below.
+#include "engine/CBankStateBlock.h"
+class CFontBankStateBlock : public CBankStateBlock {
+public:
+    virtual ~CFontBankStateBlock();
+    virtual void GetDefault(CBankStateBlock& block);                     // slot 1  0x00A632D0
+    virtual unsigned long CreateCRC();                                   // slot 2  0x00A63890
+protected:
+    virtual void Set(const CBankStateBlock* block);                      // slot 3  0x00A632F0
+public:
+    unsigned char State[0xc];                                        // +0x04 CStateBlock
+};
+FABLE_STATIC_ASSERT(sizeof(CFontBankStateBlock) == 0x10);
+#else
 
 #pragma pack(push, 1)
 struct CFontBankStateBlock {
@@ -15,8 +34,10 @@ struct CFontBankStateBlock {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CFontBankStateBlock) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CFontBankStateBlock, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CFontBankStateBlock, State) == 0x4);
+FABLE_STATIC_ASSERT_AT(18, sizeof(CFontBankStateBlock) == 0x10);
+FABLE_STATIC_ASSERT_AT(19, offsetof(CFontBankStateBlock, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(20, offsetof(CFontBankStateBlock, State) == 0x4);
+
+#endif // FABLE_RETAIL_CFONTBANKSTATEBLOCK
 
 #endif // FABLE_ENGINE_CFONTBANKSTATEBLOCK_H
