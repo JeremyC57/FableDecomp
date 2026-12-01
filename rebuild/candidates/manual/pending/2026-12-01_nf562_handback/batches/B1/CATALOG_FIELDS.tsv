@@ -1,0 +1,4 @@
+batch	address	field	catalog_now	catalog_new	note
+B1	00744440	Module	_global	CTCPerceiveThing	RHP6-7 relabel
+B1	00744450	Module	_global	CTCPerceiveThing	RHP6-7 relabel
+B1	007ca160	Module	_global	CArray<CDefIndex>	RHP6-7 relabel

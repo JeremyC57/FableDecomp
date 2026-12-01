@@ -1,0 +1,7 @@
+graded False ?Copy@CCoinGameObstacleDef@@QAIXHPBVCDefClassBase@@@Z -> ?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ??4CCoinGameObstacleDef@@QAEAAV0@ABV0@@Z - -> pickany/code
+DEF ??4CSubDefClassBase@@QAEAAV0@ABV0@@Z - -> pickany/code
+DEF ?Copy@CCoinGameObstacleDef@@QAIXHPBVCDefClassBase@@@Z strong/code -> -
+DEF ?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z - -> strong/code
+UND __fltused - new

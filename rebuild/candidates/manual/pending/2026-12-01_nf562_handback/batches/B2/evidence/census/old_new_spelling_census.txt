@@ -1,0 +1,7 @@
+## B2 compiled census work/cen_b2: 105 objects, FAILED 0 (list: text census of sources naming PeekAllThings / GetAllWithTC / ThingSearchMethods / ForceShipsVisible outside NScript / GetAllThings<CThing, vector<CThing*>, CThingFilter_HasTC> / ALLTHINGSBODY + HasTC)
+?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ: 004acf90:U 0052b270:U 005ed860:U 006c1dd0:U 006cd3b0:U 00914b20:U 0093f8a0:U 
+?GetAllWithTC@ThingSearchMethods@@QBEXABUHasTC@@AAUThingVector@@@Z: 
+?ForceShipsVisible@CGameScriptInterfaceMethods@@QBEXXZ: 
+??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 
+??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 00501450:T 006c6040:T 
+pk of the census emitters (addrs.tsv at base3): 006c6040's copy EQ at 0x0048D400 (pk_census_006c6040.txt); 00501450's copy NEQ (pk_census_00501450.txt, RN562-6, pre-existing).

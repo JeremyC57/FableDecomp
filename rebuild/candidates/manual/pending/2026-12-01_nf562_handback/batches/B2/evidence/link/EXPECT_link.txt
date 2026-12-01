@@ -1,0 +1,12 @@
+# NF562 B2 definer link (RHP8-6), written before the run (R504-8). Rows 0x0048D400 (GetAllThings<CThing, vector<CThing*>, HasTC>,
+#   pick-any through the nf86 helper) and 0x008A7F60 (CGameScriptInterface::ForceShipsVisible, strong; emits the GetAllThings COMDAT).
+# Census: work/cen_b2 (text census: every landed source naming PeekAllThings / GetAllWithTC / ThingSearchMethods / ForceShipsVisible
+#   outside NScript, GetAllThings<CThing, vector<CThing*>, CThingFilter_HasTC>, or defining CTHINGSEARCHTOOLS_ALLTHINGSBODY with
+#   CThingFilter_HasTC; the binder 0x00501450 included). Set 0 = census + the 2 HEAD objects; set 1 = census + the 2 new objects.
+# unit: expected added duplicates (set 1 over set 0) = 0: ?ForceShipsVisible@CGameScriptInterface@@UBEXXZ is defined by no census
+#   object (HEAD defined the ...Methods@@QBE spelling); the GetAllThings instance is pick-any in both rows and in every census emitter;
+#   the per-TU helper ?ReferenceGetAllThingsCThingHasTC@?A0x...@@ is strong but hashed per TU. HEAD's strong
+#   ?GetAllWithTC@ThingSearchMethods / ??$GetAllThings@...CThingSearchToolsMethods@@ are gone in set 1 (no new duplicate can come from them).
+# controls (set 1 + a byte copy of one new object):
+#   plant 008a7f60 -> exactly +1 NEWDUP: ?ForceShipsVisible@CGameScriptInterface@@UBEXXZ.
+#   plant 0048d400 -> exactly +1 NEWDUP: the helper ?ReferenceGetAllThingsCThingHasTC@?A0x...@@ (the leaf is pick-any: no GetAllThings line).

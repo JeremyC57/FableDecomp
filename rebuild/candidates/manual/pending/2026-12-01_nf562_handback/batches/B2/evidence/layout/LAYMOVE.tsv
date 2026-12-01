@@ -1,0 +1,9 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0048d400	CThing	UsingComponents	32	CThing	UsingComponents	32	SAME_OFFSET
+0048d400	CThing	ThingTypeFlags	108	CThing	ThingTypeFlags	108	SAME_OFFSET
+0048d400	CThing	StateBits	145	CThing	Dead	None	CHECK
+008a7f60	CThingNative	UsingComponents	32	CThing	UsingComponents	32	SAME_OFFSET
+008a7f60	CThingNative	Components	68	CThing	Components	68	SAME_OFFSET
+008a7f60	CThingNative	LifeFlags	145	CThing	Dead	None	CHECK
+008a7f60	CWorld	PThingSearchTools_ptr	32	CWorld	PThingSearchTools	None	CHECK
+008a7f60	CGameScriptInterface	World	4	CGameScriptInterface	World	4	SAME_OFFSET

@@ -1,0 +1,5 @@
+graded False ?M@C00744440@@QAEMXZ -> ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ - -> pickany/code
+DEF ?M@C00744440@@QAEMXZ strong/code -> -
+DEF ?ReferenceGetSoundRadius@?A0xc6274deb@@YAP8CTCPerceiveThing@@BEMXZXZ - -> strong/code

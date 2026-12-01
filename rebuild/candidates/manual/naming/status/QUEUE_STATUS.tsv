@@ -4101,7 +4101,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4635	cx13	01375748	?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA	closed	
 4636	cx13	013b8c88	?PlayerModeInfo@CPlayer@@0QBVCPlayerModeInfo@@B	partial	?PlayerModeInfo@CPlayer@@2PAUCPlayerModeInfo@@A
 4637	cx13	0143e928	?NPCAttitudes@@3PAJA	closed	
-4638	cx13	0048d400	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	partial	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@ || ?GetAllThings@CThingSearchTools@@QAEXABJAAU?$vector@PAVCThing@@@@@Z || ?GetAllWithTC@ThingSearchMethods@@QBEXABUHasTC@@AAUThingVector@@@Z
+4638	cx13	0048d400	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	partial	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@ || ?GetAllThings@CThingSearchTools@@QAEXABJAAU?$vector@PAVCThing@@@@@Z
 4639	cx13	004ac380	?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@_N@2@ABVCCharString@@@Z	partial	?Insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABUCSectionName@@@Z || ?Insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABVCCharString@@@Z || ?insert@CCharStringSet@@QAE?AUSSetInsertResult@@ABVCCharString@@@Z || ?insert@CCharStringSet@@QAEPAUCInsertResult@1@PAU21@ABVCCharString@@@Z || ?insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABVCCharString@@@Z || ?insert@CStringSet@@QAE?AU?$pair@UCStringS
 4640	cx13	004feec0	?UnloadRegion@CWorldMap@@IAEXJ_N@Z	closed	
 4641	cx13	00500540	?LoadRegion@CWorldMap@@QAEXJW4ELoadType@1@_N@Z	closed	
@@ -5352,8 +5352,8 @@ line	tag	address	correct_symbol	status	other_spellings
 7309	land1011am	013ba854	?PClass@?$CTBaseSingleton@VCEngineManager@@@@0V?$CCountedPointer@VCEngineManager@@@@A	closed	
 7310	land1011am	00b43720	?PeekThemeId@CEngineMap@@QBEJJJJ@Z	closed	
 7311	land1011am	00b43870	?PeekThemeBlend@CEngineMap@@QBEEJJJ@Z	closed	
-7312	land1011an	00744440	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	partial	?GetHearingRadius@CTCHearing_Retail@@QAEMXZ || ?GetSoundRadius@PerceiveMethods@@QBEMXZ || ?M@C00744440@@QAEMXZ
-7313	land1011an	00744450	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ	open	?M@C00744450@@QAEMXZ
+7312	land1011an	00744440	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	partial	?GetHearingRadius@CTCHearing_Retail@@QAEMXZ || ?GetSoundRadius@PerceiveMethods@@QBEMXZ
+7313	land1011an	00744450	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ	closed	
 7314	land1011an	007445d0	?GetFOV@CTCPerceiveThing@@QBEMXZ	closed	
 7315	land1011an	007448f0	?GetSightRadius@CTCPerceiveThing@@QBEMXZ	closed	
 7316	land1011an	007446a0	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	closed	

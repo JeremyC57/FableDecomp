@@ -1,0 +1,2 @@
+0048d400 drectve EQUAL
+008a7f60 drectve EQUAL

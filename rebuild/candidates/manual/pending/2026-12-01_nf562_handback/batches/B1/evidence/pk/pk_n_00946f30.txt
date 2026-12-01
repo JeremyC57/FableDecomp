@@ -1,0 +1,6 @@
+# leaf ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?IsDead@CThing@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+EQ        EQ                 004cc340 b,o      pickany     36 leaf=n reach=n ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z

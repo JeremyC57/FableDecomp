@@ -1,0 +1,8 @@
+graded False ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@QAEXAAVCDataInputStream@@@Z -> ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z
+leaf_raw_equal True leaf_masked_equal True 128 128
+DEF ??$ReadType@K@CDataInputStream@@QAEKXZ - -> pickany/code
+DEF ?IsValidPosition@CDataInputStream@@SA_N_J@Z pickany/code -> -
+DEF ?ReadULONG@CDataInputStream@@QAEKXZ - -> pickany/code
+DEF ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@QAEXAAVCDataInputStream@@@Z strong/code -> -
+DEF ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z - -> strong/code
+BODY_DIFF ?Read@CDataInputStream@@QAEXPAXJ@Z 108 112

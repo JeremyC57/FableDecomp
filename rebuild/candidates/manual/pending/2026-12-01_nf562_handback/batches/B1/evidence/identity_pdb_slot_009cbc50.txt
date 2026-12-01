@@ -1,0 +1,6 @@
+fw	?GetLength@CDiskFileWin32@@UBEJXZ
+egor,fw	?IsOpen@CDiskFileWin32@@UBE_NXZ
+egor,fw	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+egor,fw	??_ECDiskFileWin32@@UAEPAXI@Z
+egor,fw	?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ
+egor,fw	?GetPosition@CDiskFileWin32@@UBEJXZ

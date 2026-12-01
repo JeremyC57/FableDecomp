@@ -1,0 +1,10 @@
+005dbf50 CAnimComponentStrikeResponseAnim::TransferBinaryIn RELOCATION_MATCH
+FAIL 005dbf50 self   agree_unverified ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@QAEXAAVCDataInputStream@@@Z
+OK   00993ca0 +4f    agree_pdb        ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z
+OK   00996be0 +64    agree_pdb        ?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z
+OK   0099eae0 +76    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099efb0 +6d    split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4SymbolString@@QAEAAU0@ABU0@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CDataInputStream: #include "engine/CDataInputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimComponentStrikeResponseAnim: #include "engine/CAnimComponentStrikeResponseAnim.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

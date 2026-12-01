@@ -1,0 +1,4 @@
+00aa7690 CChunkedFileChunk::InitNewInstance MATCH
+FAIL 00aa7690 self   agree_unverified ?InitNewInstance@CChunkedFileChunk@@QAEJJ@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CChunkedFileChunk: #include "engine/CChunkedFileChunk.h"
+NAME_GATE FAIL (2)

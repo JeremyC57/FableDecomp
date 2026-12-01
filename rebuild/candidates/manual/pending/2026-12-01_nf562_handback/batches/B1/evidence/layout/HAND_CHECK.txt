@@ -1,0 +1,6 @@
+# NF562 B1 laymove548 (rerun after NF561 landed, 0x009CBC50 on the _c form; same result as the base1 run): 19 SAME_OFFSET, 3 CHECK lines checked by hand:
+00946f30 CThing m_flags -> CThing::Dead: HEAD dump (00946f30_head.txt:319) and new dump (00946f30_new.txt:329) both place
+         `unsigned char Dead` at byte 145, bits 0-0 (the bitfield the IS_THING_ALIVE / IsDead body tests). SAME_OFFSET (bitfield).
+007ca160 CRetailVector_dword::last (4) -> CArray<CDefIndex> _M_finish: new dump 007ca160_new.txt:80 `4 | CDefIndex * _M_finish`. SAME_OFFSET.
+007ca160 CRetailVector_dword::end (8) -> _M_end_of_storage._M_data: new dump :81/:83 `8 | _M_end_of_storage` / `8 | _M_data`. SAME_OFFSET.
+Verdict: every field the HEAD bodies read sits at the same offset as the header member the new bodies read (22 / 22).

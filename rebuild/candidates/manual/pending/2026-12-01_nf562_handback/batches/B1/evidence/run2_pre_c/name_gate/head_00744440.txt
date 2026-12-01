@@ -1,0 +1,4 @@
+00744440 _global::GetMember_float0x3c_00744440 MATCH
+FAIL 00744440 self   split_fixable    ?M@C00744440@@QAEMXZ   [landed: ?GetHearingRadius@CTCHearing_Retail@@QAEMXZ,?GetSoundRadius@CTCPerceiveThing@@QBEMXZ,?GetSoundRadius@PerceiveMethods@@QBEMXZ]
+FAIL LOCAL_CLASS C00744440: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

@@ -1,0 +1,3 @@
+00744440	CTCPerceiveThing	GetSoundRadius
+00744450	CTCPerceiveThing	GetSmellRadius
+007ca160	CArray<CDefIndex>	push_back

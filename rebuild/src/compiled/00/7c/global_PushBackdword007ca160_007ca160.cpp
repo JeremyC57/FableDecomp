@@ -1,32 +1,24 @@
-// CRetailVector_dword::push_back(const long&) -- store at `last` when there is room, else InsertGrow @ 0x004E8C1A for one element
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007CA160, oracle length 50 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[ecx+4] ; cmp eax,[ecx+8] ; je G ; test eax,eax ; je S ; mov edx,[esp+4] ; mov edx,[edx] ; mov [eax],edx ; S: add dword ptr [ecx+4],4 ; ret 4 ; G: push 1 ; push 1 ; lea edx,[esp+0Ch] ; push edx ; mov edx,[esp+10h] ; push edx ; push eax ; call InsertGrow ; ret 4
-// Retail vector push_back for 4-byte scalar elements {first, last, end}: with spare capacity the
-// value is placement-copied at `last` (hence the null test) and `last` advances; when full, the
-// reallocating insert @ 0x004E8C1A is called for one element with `noTail` set, its third
-// argument the address of a 1-byte empty-tag temporary homed in the dead argument slot. `this`
-// stays in ecx for the call. One of 10 bodies of this shape.
-#include <new>
+// CArray<CDefIndex>::push_back(const CDefIndex& x) -- append a def index (the inline STLport push_back; growth through _M_insert_overflow)
+// Leaf: ?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007CA160, 50 bytes, thiscall `ret 4`.
+// NF562 (2026-12-01, F560-6 target): was the placeholder ?PushBack_dword_007ca160@CRetailVector_dword@@QAEXABJ@Z on a row-local long vector
+//   with an InsertGrow stand-in. Identity: Ego_r.pdb / FableWin.pdb ?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z (Ego_r 0x0075FD30);
+//   the agree_pdb caller CTCCreatureGeneratorCreator::FrameUpdate 0x007C99F0 calls 0x007CA160 right after its CArray<CDefPointer<..> >::push_back
+//   0x007CA350, where Ego_r 0x007C86E0 and FableWin 0x02721F70 call ?push_back@?$CArray@VCDefIndex@@@@ (evidence/identity/callseq_007c99f0.txt);
+//   that caller's landed object already binds this spelling at 0x007CA160.
+// Form: engine/CArray.h (the PASS22 complete-declarations branch, as the landed 0x00AD8720: push_back forwards to the STLport
+//   vector::push_back, which VC7.1 expands) + engine/CDefIndex.h, explicit instantiation; FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY keeps
+//   vector<CDefIndex>::_M_insert_overflow (0x004E8C1A, tabled from 0x004E8AF4) out of this object (with its body visible the object gains a
+//   pick-any copy that reads NEQ at 0x004E8C1A, leaf=y reach=y; declaration only, the leaf is unchanged).
+#define FABLE_RETAIL_CARRAY_ORIGINAL_USER_SPECIAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#include "rebuild_abi.h"
+#include "engine/CDefIndex.h"
+#include "engine/CArray.h"
 
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CRetailVector_dword {
-    long* first;
-    long* last;
-    long* end;
-    void InsertGrow_004e8c1a(long* where, const long& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x004E8C1A
-    void PushBack_dword_007ca160(const long& value);
-};
-
-void CRetailVector_dword::PushBack_dword_007ca160(const long& value)
-{
-    if (last != end) {
-        new (last) long(value);
-        ++last;
-    }
-    else
-        InsertGrow_004e8c1a(last, value, SScalarTag(), 1, true);
-}
+template void CArray<CDefIndex>::push_back(const CDefIndex&);

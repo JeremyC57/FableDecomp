@@ -1,0 +1,5 @@
+## set 0: 107 objects, duplicates 0 
+## set 1: 108 objects, duplicates 1 
+  DUP ?ReferenceGetAllThingsCThingHasTC@?A0x6c4de3cb@@YAP8CThingSearchTools@@BEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@ZXZ plant_0048d400.obj 0048d400.obj;
+## added by set 1: 1
+  NEWDUP ?ReferenceGetAllThingsCThingHasTC@?A0x6c4de3cb@@YAP8CThingSearchTools@@BEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@ZXZ plant_0048d400.obj 0048d400.obj;

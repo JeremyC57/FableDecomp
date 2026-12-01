@@ -1,0 +1,4 @@
+007ca160 _global::PushBack_dword_007ca160 RELOCATION_MATCH
+FAIL 004e8c1a +2b    split_unknown    ?_M_insert_overflow@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@IAEXPAVCDefIndex@@ABV3@ABU__false_type@2@I_N@Z   [landed: ?_M_insert_overflow@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@IAEXPAVCDefIndex@@AB]
+OK   007ca160 self   split_fixable    ?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z   [landed: ?PushBack@IndexVector@@QAEXABVCDefIndex@@@Z]
+NAME_GATE FAIL (1)

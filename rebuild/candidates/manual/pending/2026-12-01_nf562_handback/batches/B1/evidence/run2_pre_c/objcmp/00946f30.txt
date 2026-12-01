@@ -1,0 +1,11 @@
+graded False ?IsStillValid@CAIStateGroup_WanderAroundShops@@QBE_NXZ -> ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 86 86
+DEF ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ - -> pickany/code
+DEF ?IsAlive@CBaseIntelligentPointer@@QAE_NXZ pickany/code -> -
+DEF ?IsStillValid@CAIStateGroup_WanderAroundShops@@QBE_NXZ strong/code -> -
+DEF ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ - -> strong/code
+UND ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ head -
+UND ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ - new

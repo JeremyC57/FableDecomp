@@ -1,0 +1,18 @@
+address	from	to	note
+00401670	rtti_identified	split_fixable	predicted NEW_SPLIT 1 -> 2 spellings (RN562-5)
+00401680	rtti_identified	split_fixable	predicted NEW_SPLIT 1 -> 2 spellings (RN562-5)
+00401690	rtti_identified	split_fixable	predicted NEW_SPLIT 1 -> 2 spellings (RN562-5)
+004016b0	rtti_identified	split_fixable	predicted NEW_SPLIT 1 -> 2 spellings (RN562-5)
+00412090	agree_pdb	agree_pdb	witness change only, 1 spellings
+004e10a8	rtti_identified	agree_pdb	status move
+005dbee0	rtti_identified	agree_pdb	status move
+005dbf50	rtti_identified	agree_pdb	status move
+0069c1b0	rtti_identified	agree_pdb	status move
+00744440	split_fixable	split_fixable	narrowing 4 -> 3 spellings (R513-2 / NF560-2)
+00744450	agree_unverified	agree_pdb	status move
+007ca160	split_fixable	split_fixable	narrowing 3 -> 2 spellings (R513-2 / NF560-2)
+0092bf30	rtti_identified	agree_pdb	status move
+00946f30	rtti_identified	agree_pdb	status move
+0099abd0	rtti_identified	split_fixable	predicted NEW_SPLIT 1 -> 2 spellings (RN562-5)
+009cbc50	rtti_identified	agree_pdb	status move
+00aa7690	rtti_identified	agree_pdb	status move

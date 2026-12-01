@@ -1,0 +1,5 @@
+graded False ?InitNewInstance@CChunkedFileChunk@@QAEJJ@Z -> ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z - -> pickany/code
+DEF ?InitNewInstance@CChunkedFileChunk@@QAEJJ@Z strong/code -> -
+DEF ?Reference@CInitNewInstanceReference@?A0x136e4df8@@QBEPAVCChunkedFileChunk@@PAV3@@Z - -> strong/code

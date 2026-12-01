@@ -1,0 +1,4 @@
+batch	address	old_label	new_label	note
+B1	00744440	_global::GetMember_float0x3c_00744440	CTCPerceiveThing::GetSoundRadius	RHP6-7: placeholder label -> the PDB name (Ego_r + FableWin)
+B1	00744450	_global::GetMember_float0x48_00744450	CTCPerceiveThing::GetSmellRadius	RHP6-7: placeholder label -> the PDB name (Ego_r + FableWin)
+B1	007ca160	_global::PushBack_dword_007ca160	CArray<CDefIndex>::push_back	RHP6-7: placeholder label -> the PDB name (Ego_r + FableWin)

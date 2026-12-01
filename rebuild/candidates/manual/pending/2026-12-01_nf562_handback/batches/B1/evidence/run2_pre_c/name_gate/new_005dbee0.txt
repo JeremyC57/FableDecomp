@@ -1,0 +1,4 @@
+005dbee0 CAnimComponentStrikeSpeedMultiplier::TransferBinaryIn RELOCATION_MATCH
+OK   005dbee0 self   agree_pdb        ?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+OK   00993ca0 +5c    agree_pdb        ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z
+NAME_GATE PASS

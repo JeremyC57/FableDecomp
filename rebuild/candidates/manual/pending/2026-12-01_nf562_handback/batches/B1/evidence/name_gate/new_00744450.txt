@@ -1,0 +1,3 @@
+00744450 _global::GetMember_float0x48_00744450 MATCH
+OK   00744450 self   agree_pdb        ?GetSmellRadius@CTCPerceiveThing@@QBEMXZ
+NAME_GATE PASS

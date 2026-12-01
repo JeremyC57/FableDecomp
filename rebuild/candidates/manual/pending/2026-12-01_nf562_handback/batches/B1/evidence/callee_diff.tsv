@@ -1,0 +1,7 @@
+address	change	symbol	target
+00946f30	gained	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50
+00946f30	lost	?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ	00a01b50
+009cbc50	gained	??1CAFile@@UAE@XZ	0099a300
+009cbc50	lost	??1CBaseClassNonCopyable@@MAE@XZ	0099a300
+007ca160	gained	?_M_insert_overflow@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@IAEXPAVCDefIndex@@ABV3@ABU__false_type@2@I_N@Z	004e8c1a
+007ca160	lost	?InsertGrow_004e8c1a@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	004e8c1a

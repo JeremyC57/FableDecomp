@@ -1,0 +1,16 @@
+tag	address	line	action	note
+nf285	0x0099A2F0	26	pull_and_restore	names an unchanged relocation target of 009cbc50; restore unchanged
+nf297	0x0099A6A0	415	pull_and_restore	names an unchanged relocation target of 009cbc50; restore unchanged
+nf303	0x00431F10	563	pull_and_restore	names an unchanged relocation target of 004e10a8; restore unchanged
+nf303	0x00A01B50	607	pull_and_restore	names an unchanged relocation target of 00946f30; restore unchanged
+nf303	0x0099EAE0	614	pull_and_restore	names an unchanged relocation target of 005dbf50; restore unchanged
+nf303	0x0099A920	675	pull_and_restore	names an unchanged relocation target of 009cbc50; restore unchanged
+nf303	0x004BD200	814	pull_and_restore	names an unchanged relocation target of 0092bf30; restore unchanged
+nf303	0x0099AED0	871	pull_and_restore	names an unchanged relocation target of 009cbc50; restore unchanged
+nf303	0x0099B510	872	pull_and_restore	names an unchanged relocation target of 009cbc50; restore unchanged
+nf311	0x0099EFB0	1243	pull_and_restore	names an unchanged relocation target of 005dbf50; restore unchanged
+nf404	0x0099B510	3205	pull_and_restore	names an unchanged relocation target of 009cbc50; restore unchanged
+nf404	0x0099EAE0	3205	pull_and_restore	names an unchanged relocation target of 005dbf50; restore unchanged
+nf418	0x0099EAE0	3277	pull_and_restore	names an unchanged relocation target of 005dbf50; restore unchanged
+nf324	0x00401670	2242	pull_and_restore	slot target of 009cbc50 (B1 TABLE_CHANGES slot line, RN562-5); the target self is unchanged; restore unchanged (added by hand: t3pull562 reads callee_abs only)
+nf324	0x00401680	2243	pull_and_restore	slot target of 009cbc50 (B1 TABLE_CHANGES slot line, RN562-5); the target self is unchanged; restore unchanged (added by hand: t3pull562 reads callee_abs only)

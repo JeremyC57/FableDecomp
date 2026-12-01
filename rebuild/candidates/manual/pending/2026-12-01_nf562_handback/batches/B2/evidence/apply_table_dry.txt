@@ -1,0 +1,5 @@
+apply_table --dry (hptools/apply_table.py, FABLE_ROOT = a copy of rebuild/oracles/reloc_bindings.tsv at c00ee7fe90):
+B1 HAND: add 1, misses 0, multi-target 21 -> 21
+B1 TABLE_CHANGES: add 6, misses 0, 21 -> 21
+B2 TABLE_CHANGES: rewitness 1, delete 1, misses 0, 21 -> 21
+all together: add 7, rewitness 1, delete 1, misses 0, 21 -> 21

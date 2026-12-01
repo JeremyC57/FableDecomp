@@ -1,0 +1,3 @@
+00aa7690 CChunkedFileChunk::InitNewInstance MATCH
+OK   00aa7690 self   agree_pdb        ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+NAME_GATE PASS

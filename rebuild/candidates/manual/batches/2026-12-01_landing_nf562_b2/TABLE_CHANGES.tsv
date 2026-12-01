@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetAllWithTC@ThingSearchMethods@@QBEXABUHasTC@@AAUThingVector@@@Z	0048d400	008a7f60	NF562 B2 (unit 008a7f60): the new 0x008A7F60 object calls 0x0048D400 as ??$GetAllThings@...@CThingSearchTools@@QBEX... (PDB; tabled under witness 0x00501450); rederive GONE; old-spelling census: no landed source but HEAD 0x008A7F60 names GetAllWithTC / ThingSearchMethods::GetAllWithTC (text census of rebuild/src), and no census object (work/cen_b2 105, cen_b1 133, cen_b1z 40) emits the symbol

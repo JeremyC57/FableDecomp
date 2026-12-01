@@ -1181,3 +1181,14 @@ restates it. Every land_all stage passed first time. Coordinator slip: relabel.t
 had none), so the four relabels were applied after the run and the tracker stage re-run (same 14 moves); GOTCHAS line. After the relabel
 0x0084D8B0's last RELOC_NAME warn is gone (NF559-2's premise). NF563 (the last naming-only pool) was launched before the landing; the header
 round HP33 (F560-1 first) takes the next free slot.
+
+**NF562 landed** (2026-12-01, NF562-1..8): 11 of 22 rows landed; agree_pdb 32,578 -> 32,587. The advisor ruled 0x009CBC50 out under R527-1
+(its six slot lines target stand-in selves; NF561-4 amended) and 0x0048D400 out under NF532-3 (the landed binder 0x00501450 emits a NEQ
+copy of the spelling it would make its self); both became NF564 units. The coordinator compile-witnessed 0x00AA7690's slot line (HEAD
+0x00AA75C0 object +0x28), checked 0x00AA7690's 19 vftable references as inheritance (the PDB builds define InitNewInstance on two classes
+only), the getter offsets against Ego_r, and 0x007CA160 for folds; RN562-1 is nf88's form (RHP1-1). Every land_all stage passed first time.
+The advisor withdrew "last naming-only pool": the reissue units made another, so NF564 was launched as a third agent (NF556 precedent) and
+HP33 (header round) took NF562's slot. Coordinator slip found here: NF561's relabel.tsv used qualified names, doubling class prefixes in
+auto-re-candidates.tsv (e.g. `std::std::__find_if`); this landing's relabel.tsv repairs them (GOTCHAS). NF562 departures (its NOTES): one
+`sleep 1`; two locks taken two minutes into NF561's marker and released at once (no compile, base or tracker under the marker); one `cp`
+naming /dev/null (blocked, rerun without it); 0x008A7F60 took four compiles against a cap of two.

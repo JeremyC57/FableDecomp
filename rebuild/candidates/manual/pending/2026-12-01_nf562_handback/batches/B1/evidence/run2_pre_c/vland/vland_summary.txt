@@ -1,0 +1,44 @@
+00744440 head   00744440 MATCH _global::?M@C00744440@@QAEMXZ
+00744440 new   00744440 MATCH _global::?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
+00744440 head_ns   00744440 MATCH _global::?M@C00744440@@QAEMXZ
+00744440 new_ns   00744440 MATCH _global::?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
+00744450 head   00744450 MATCH _global::?M@C00744450@@QAEMXZ
+00744450 new   00744450 MATCH _global::?GetSmellRadius@CTCPerceiveThing@@QBEMXZ
+00744450 head_ns   00744450 MATCH _global::?M@C00744450@@QAEMXZ
+00744450 new_ns   00744450 MATCH _global::?GetSmellRadius@CTCPerceiveThing@@QBEMXZ
+005dbee0 head WINS: 0
+005dbee0 new   005dbee0 RELOCATION_MATCH CAnimComponentStrikeSpeedMultiplier::?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+005dbee0 head_ns   005dbee0 RELOCATION_MATCH CAnimComponentStrikeSpeedMultiplier::TransferBinaryIn
+005dbee0 new_ns   005dbee0 RELOCATION_MATCH CAnimComponentStrikeSpeedMultiplier::?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+005dbf50 head WINS: 0
+005dbf50 new   005dbf50 RELOCATION_MATCH CAnimComponentStrikeResponseAnim::?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z
+005dbf50 head_ns   005dbf50 RELOCATION_MATCH CAnimComponentStrikeResponseAnim::TransferBinaryIn
+005dbf50 new_ns   005dbf50 RELOCATION_MATCH CAnimComponentStrikeResponseAnim::?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z
+0069c1b0 head WINS: 0
+0069c1b0 new   0069c1b0 MATCH CAIGameCameraBase::?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ
+0069c1b0 head_ns   0069c1b0 MATCH CAIGameCameraBase::PeekCurrentPos
+0069c1b0 new_ns   0069c1b0 MATCH CAIGameCameraBase::?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ
+0092bf30 head   0092bf30 RELOCATION_MATCH CAIStateGroup_MinionWander::IsRunnable
+0092bf30 new   0092bf30 RELOCATION_MATCH CAIStateGroup_MinionWander::?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ
+0092bf30 head_ns   0092bf30 RELOCATION_MATCH CAIStateGroup_MinionWander::IsRunnable
+0092bf30 new_ns   0092bf30 RELOCATION_MATCH CAIStateGroup_MinionWander::?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ
+00aa7690 head WINS: 0
+00aa7690 new   00aa7690 MATCH CChunkedFileChunk::?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+00aa7690 head_ns   00aa7690 MATCH CChunkedFileChunk::InitNewInstance
+00aa7690 new_ns   00aa7690 MATCH CChunkedFileChunk::?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+00946f30 head WINS: 0
+00946f30 new   00946f30 RELOCATION_MATCH CAIStateGroup_WanderAroundShops::?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ
+00946f30 head_ns   00946f30 RELOCATION_MATCH CAIStateGroup_WanderAroundShops::?IsStillValid@CAIStateGroup_WanderAroundShops@@QBE_NXZ
+00946f30 new_ns   00946f30 RELOCATION_MATCH CAIStateGroup_WanderAroundShops::?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ
+004e10a8 head WINS: 0
+004e10a8 new   004e10a8 RELOCATION_MATCH CCoinGameObstacleDef::?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
+004e10a8 head_ns   004e10a8 RELOCATION_MATCH CCoinGameObstacleDef::Copy
+004e10a8 new_ns   004e10a8 RELOCATION_MATCH CCoinGameObstacleDef::?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
+009cbc50 head WINS: 0
+009cbc50 new   009cbc50 RELOCATION_MATCH CBankFile::?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+009cbc50 head_ns   009cbc50 RELOCATION_MATCH CBankFile::?GetLastModifiedTime@CBankFile@@
+009cbc50 new_ns   009cbc50 RELOCATION_MATCH CBankFile::?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+007ca160 head   007ca160 RELOCATION_MATCH _global::PushBack_dword_007ca160
+007ca160 new   007ca160 RELOCATION_MATCH _global::?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z
+007ca160 head_ns   007ca160 RELOCATION_MATCH _global::PushBack_dword_007ca160
+007ca160 new_ns   007ca160 RELOCATION_MATCH _global::?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z

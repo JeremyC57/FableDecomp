@@ -1,0 +1,11 @@
+00744440 drectve EQUAL
+00744450 drectve EQUAL
+005dbee0 drectve EQUAL
+005dbf50 drectve EQUAL
+0069c1b0 drectve EQUAL
+0092bf30 drectve EQUAL
+00aa7690 drectve EQUAL
+00946f30 drectve EQUAL
+004e10a8 drectve EQUAL
+009cbc50 drectve EQUAL
+007ca160 drectve EQUAL

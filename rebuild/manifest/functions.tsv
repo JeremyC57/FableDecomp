@@ -10042,7 +10042,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0055b830	`vector deleting destructor'	NUISystem::CClickable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0055b840	`vector deleting destructor'	NUISystem::CClickable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0055b850	`scalar deleting destructor'	NUISystem::CClickable	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CLandscapeBackgroundPatch_vectordeletingdestructor_0055b850.cpp
-0055b880	NUISystem::CHoverable::Initialise	CHoverable	__thiscall	void	1	CChangingStateComponent *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CChangingStateComponent_Initialise_0055b880.cpp
+0055b880	Initialise	NUISystem::CHoverable	__thiscall	void	1	CChangingStateComponent *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CChangingStateComponent_Initialise_0055b880.cpp
 0055b890	Update	NUISystem::CHoverable	__thiscall	void	2	CHoverable *,float	1	yes	accepted									
 0055b8f0	IsHovered	CHoverable	__thiscall	bool	2	CHoverable *,C2DBoxI *	1	yes	accepted									
 0055b9a0	OnUnhovered	NUISystem::CHoverable	__thiscall	void	1	CHoverable *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CHoverable_OnUnhovered_0055b9a0.cpp
@@ -14572,7 +14572,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006619f0	SetLastActionHandedness	CThingCreatureBase	__thiscall	void	2	CThingCreatureBase *,ECombatAnimationHandedness	1	yes	accepted									
 00661a40	DrawUpdate	CThingCreatureBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00661a60	Save	CThingCreatureBase	__thiscall	void	2	CThingPhysical *,CCharString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThingPhysical_Save_00661a60.cpp
-00661aa0	CThingCreatureBase::GetCurrentMeshHeight	CThingCreatureBase	unknown	undefined	0		0	yes	accepted									
+00661aa0	GetCurrentMeshHeight	CThingCreatureBase	unknown	undefined	0		0	yes	accepted									
 00661b40	GetHeadPos	CThingCreatureBase	__thiscall	C3DVector	2	CThingCreatureBase *,bool	1	yes	accepted									
 00661ca0	GetSoundPair	CThingCreatureBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00661cc0	GetPersonalSpaceRadius	CThingCreatureBase	__thiscall	float	1	CAIStateGroup_EnemyCreatureBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CAIStateGroupEnemyCreatureBase_GetCombatMinDistance_00661cc0.cpp
@@ -18917,8 +18917,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00724630	SetPhysicsMeshBankIndex	CTCPhysicsStandard	__thiscall	void	2	CTCPhysicsStandard *,long	1	yes	accepted									
 00724950	GetMidpoint	CLineSegment_00724950	__thiscall	bool	2	CEngineInternalPrimitiveParticleLine *,C3DVector *	1	yes	accepted									
 007249c0	operator()	CIsCreatureIsIntersecting	__fastcall	CThing * *	3	CThing * *,CThing * *,CIsCreatureIsIntersecting	1	yes	accepted									
-00724a50	std::remove_copy_if	std	unknown	undefined	0		0	yes	accepted									
-00724a90	std::__find_if	std	unknown	undefined	0		0	yes	accepted									
+00724a50	remove_copy_if	std	unknown	undefined	0		0	yes	accepted									
+00724a90	__find_if	std	unknown	undefined	0		0	yes	accepted									
 00724b80	GetClassTypeName	CTCPhysicsStandard	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 00724ba0	IsPhysicsEnabled	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00724bb0	IsGravityEnabled	CTCPhysicsStandard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -19879,8 +19879,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007443e0	sub_007443e0	_global	unknown	undefined	0		0			discovered	gapscan							
 007443f0	IsUpdatingThisFrame	CTCPerceiveThing	__thiscall	bool	1	CTCPerceiveThing *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CTCPerceiveThing_IsUpdatingThisFrame_007443f0.cpp
 00744430	IsAwarenessOfThingDirect	CTCPerceiveThing	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_00744430.cpp
-00744440	GetMember_float0x3c_00744440	_global	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DrawGetSeaLevel_DrawGetSeaLevel_00744440.cpp
-00744450	GetMember_float0x48_00744450	_global	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DrawGetSeaLevel_DrawGetSeaLevel_00744450.cpp
+00744440	GetSoundRadius	CTCPerceiveThing	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DrawGetSeaLevel_DrawGetSeaLevel_00744440.cpp
+00744450	GetSmellRadius	CTCPerceiveThing	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DrawGetSeaLevel_DrawGetSeaLevel_00744450.cpp
 00744460	GetGiveUpChaseRadius	CTCPerceiveThing	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DrawGetSeaLevel_DrawGetSeaLevel_00744460.cpp
 00744470	SetSoundRadius	CTCPerceiveThing	__thiscall	void	2	CTCPerceiveThing *,float	1	yes	accepted									
 007444a0	SetSmellRadius	CTCPerceiveThing	__thiscall	void	2	CTCPerceiveThing *,float	1	yes	accepted									
@@ -22586,7 +22586,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007ca030	`scalar deleting destructor'	CIVCountedPointer<CUnprovenPointee_007ca030>	__thiscall	void *	2	CDefPointer<CHeroAbilityDef_const_> *,uint	1	yes	accepted									
 007ca070	CIVCountedPointer_Release_007ca070	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007ca070.cpp
 007ca090	Destroy_007ca090	_global	__thiscall	void	3	vector<NGameText::CDataBankGroupEntry,std::allocator<NGameText::CDataBankGroupEntry>_> *,CDataBankGroupEntry *,CDataBankGroupEntry *	1	yes	accepted									
-007ca160	PushBack_dword_007ca160	_global	unknown	undefined	0		0	yes	accepted									
+007ca160	push_back	CArray<CDefIndex>	unknown	undefined	0		0	yes	accepted									
 007ca250	_M_insert_overflow	std::vector<CDefPointer<CCreatureGenerationFamilyDef const>, std::allocator<CDefPointer<CCreatureGenerationFamilyDef const>>>	unknown	undefined	0		0	yes	accepted									
 007ca350	push_back	CArray<CDefPointer<CCreatureGenerationFamilyDef const>>	unknown	undefined	0		0	yes	accepted									
 007ca500	ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_007ca500	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7c\CLandscapeBackgroundPatch_vectordeletingdestructor_007ca500.cpp

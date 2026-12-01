@@ -1,0 +1,7 @@
+tag	address	line	action	note
+nf303	0x0049C770	857	pull_and_restore	names an unchanged relocation target of 0048d400; restore unchanged
+nf313	0x0048D400	1384	ROW	names a run row
+nf313	0x008A7F60	1384	ROW	names a run row
+nf340	0x0040F020	2844	pull_and_restore	names an unchanged relocation target of 008a7f60; restore unchanged
+nf420	0x00436AC0	3288	pull_and_restore	names an unchanged relocation target of 0048d400; restore unchanged
+nf435	0x0040F020	3378	pull_and_restore	names an unchanged relocation target of 008a7f60; restore unchanged

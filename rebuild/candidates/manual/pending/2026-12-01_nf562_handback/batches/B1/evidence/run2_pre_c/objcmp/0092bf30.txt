@@ -1,0 +1,7 @@
+graded False ?Is@C@@QAEDXZ -> ?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 20 20
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ - -> pickany/code
+DEF ?Is@C@@QAEDXZ strong/code -> -
+DEF ?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ - -> strong/code

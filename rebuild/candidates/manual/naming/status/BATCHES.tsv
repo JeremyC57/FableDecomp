@@ -205,6 +205,7 @@ T1	standin_alias	CTCInventoryBase	1	1		005c00a0
 T1	standin_alias	CTCInventoryClothing	1	1	engine/CTCInventoryClothing.h	005b43a2
 T1	standin_alias	CTCInventoryItem	1	1	engine/CTCInventoryItem.h	005d9320
 T1	standin_alias	CTCOpinionSource	1	1	engine/CTCOpinionSource.h	007713c0
+T1	standin_alias	CTCPerceiveThing	1	2	engine/CTCPerceiveThing.h	00744440
 T1	standin_alias	CTCPhysicalShieldSpell	1	1	engine/CTCPhysicalShieldSpell.h	0079e5f0
 T1	standin_alias	CTCVillage	1	1	engine/CTCVillage.h	0065b349
 T1	standin_alias	CTCWillResponse	1	1	engine/CTCWillResponse.h	007e4330
@@ -401,6 +402,7 @@ T1	other	CTCInventoryItem	6	8	engine/CTCInventoryItem.h	005d8e50 005d9630 005d97
 T1	other	CUserProfileManager	6	6	engine/CUserProfileManager.h	00406cc0 004071c0 00407370 00407cd0 0040a740 0040d2a0
 T1	other	FindMostRecentMessage	6	13		008abed0 008d46d0 00910cf0 0091a5b0 00934e50 00939c60
 T1	other	GetAllThingsInRoughArea	6	7		0063fd40 007197c0 00725f10 008e3eb0 0091a750 00978250
+T1	other	CArray	5	5	engine/CArray.h	007ca160 009b4b80 009b7b10 009e7680 00b83d30
 T1	other	CBasicString	5	8		00411570 004115a0 009a0080 009a01c0 009a0460
 T1	other	CChangingStateComponent	5	10		0052c730 0052c920 0052cab0 0052ccf0 0052cf40
 T1	other	CModeBase	5	14		00739e20 0073a760 0073a7d0 0073ac50 012673cc
@@ -410,7 +412,6 @@ T1	other	CTCDParticleEmitter	5	3	engine/CTCDParticleEmitter.h	006e0880 006e0970 
 T1	other	CThingCreatureBase	5	7	engine/CThingCreatureBase.h	00661d20 00662a00 00662ef0 00662fa0 00664d40
 T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
 T1	other	remove_if	5	5		004b91a0 004b9250 00711800 007118c0 0073e790
-T1	other	CArray	4	4	engine/CArray.h	009b4b80 009b7b10 009e7680 00b83d30
 T1	other	CBaseIntelligentPointer	4	52		00a01b10 00a01b50 00a01b90 00a01c10
 T1	other	CCombatActionBase	4	10	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
 T1	other	CDisplayManager	4	6	engine/CDisplayManager.h	004df84e 009bef80 009bf5e0 009c05c0
@@ -1400,12 +1401,12 @@ T3	other	CTCInventoryTrade	11	12	engine/CTCInventoryTrade.h	0042cd3e 0042cd61 00
 T3	other	CUserProfileManager	11	11	engine/CUserProfileManager.h	00406770 004067b0 00406880 00407360 004075b0 00408360 00548570 00548670 005486b0 005486d0 005486f0
 T3	other	(none)	10	17		00401296 004012bc 0040135c 00401400 004038c0 0041e61b 00698a30 008c9a40 00961ab0 00bfeed8
 T3	other	list	10	26		004046b0 0042b636 0042b677 004ba4e0 004db5bb 00655a2e 0065617d 008f9f50 0090b8e0 00a37940
-T3	other	CArray	9	13	engine/CArray.h	00410f30 004d18e0 006fd0b0 007ca160 009e7c70 00a73ae0 00ad5ce0 00ae83d0 00af7210
 T3	other	CParticleEmitter	9	12	engine/CParticleEmitter.h	00aecf90 00aed020 00aed050 00aed1b0 00aed220 00aedca0 00aedcd0 00af0610 00af0650
 T3	other	CShaderRenderManager	9	9	engine/CShaderRenderManager.h	00988110 00988190 00988320 00988350 00988a20 00989bf0 0098a760 0098b230 0098b280
 T3	other	CTCInventoryBase	9	24		005bc4c0 005bc6ed 005bcae3 005bcf4c 005bcf51 005bd597 005bdb4d 005bdd39 005be119
 T3	other	Transfer	9	9		00411010 004110b0 00485b44 005806c4 00e257c0 00e75840 00e759f0 00eb65a0 00eb6750
 T3	other	iter_swap	9	9		00448450 004da6fc 006b8e70 008250e0 00827fd0 009e6480 00a7fe70 00ae9970 00bed690
+T3	other	CArray	8	11	engine/CArray.h	00410f30 004d18e0 006fd0b0 009e7c70 00a73ae0 00ad5ce0 00ae83d0 00af7210
 T3	other	CPersistTraits	8	14	engine/CPersistTraits.h	0040fe60 00452335 004aa270 004b85d0 004cbd50 004ea2bb 005d8185 00755f40
 T3	other	GetDef	8	18		0043ff30 005c0c99 006a3060 0078b230 007a35d0 007c3a60 007cd760 0083cfa0
 T3	other	CHitLocation	7	8		00815230 00815240 00815270 00815280 00815290 008152a0 008152b0
@@ -1416,7 +1417,6 @@ T3	other	pair	7	9		0056c820 0056c840 00695d90 006f5260 00a825d0 00cba520 00cd22c
 T3	other	CAIStateGroupBase	6	31	engine/CAIStateGroupBase.h	008fcf90 008fcff0 008fd010 008fd0a0 008fd1b0 0097da40
 T3	other	CDataInputStream	6	12	engine/CDataInputStream.h	00993c10 00994c80 009950f0 00995770 00996390 009964e0
 T3	other	CEnvironmentSpellEffectInterpolator	6	7	engine/CEnvironmentSpellEffectInterpolator.h	006b8310 006b8350 006b8370 006b8390 006b8550 006b8730
-T3	other	CTCPerceiveThing	6	10	engine/CTCPerceiveThing.h	00661600 00744440 00744830 007449b0 007449e0 00744d00
 T3	other	CTCWeapon	6	9	engine/CTCWeapon.h	004d3c91 005da540 005da5a0 005da7f0 005daa00 005dad10
 T3	other	CWorld	6	7	engine/CWorld.h	0049c9b0 0049d850 0049d9b0 0049e7c0 004a08d0 004ae8d0
 T3	other	CAnimateThing	5	7	engine/CAnimateThing.h	0070d100 0070d8c0 0070d8e0 0070d900 0070d920
@@ -1426,6 +1426,7 @@ T3	other	CQuestManager	5	6	engine/CQuestManager.h	004af280 004af6d0 004b02f0 004
 T3	other	CScriptBase	5	23	engine/CScriptBase.h	00cb7900 00cb7920 00cb7940 00cb7d60 00cb7e50
 T3	other	CScriptGameResourceObjectScriptedThingBase	5	6	engine/CScriptGameResourceObjectScriptedThingBase.h	007e7310 007e7400 007e7430 007e7440 007e7460
 T3	other	CTCInventoryAbilities	5	6	engine/CTCInventoryAbilities.h	0041c965 0041c972 0041c994 005ede7f 005edeeb
+T3	other	CTCPerceiveThing	5	7	engine/CTCPerceiveThing.h	00661600 00744830 007449b0 007449e0 00744d00
 T3	other	CThingAICreature	5	9	engine/CThingAICreature.h	00512210 00512260 008300d0 008300e0 008300f0
 T3	other	TransferVector	5	5		0049b8d0 006192f0 00619710 006197d0 00619890
 T3	other	CDefinitionManager	4	5	engine/CDefinitionManager.h	009acca0 009ad2e0 009ad9e0 009ada10
@@ -1542,7 +1543,7 @@ T3	other	CUIStateDef	2	4		006250b0 00630350
 T3	other	CXMVPlayer	2	2	engine/CXMVPlayer.h	009bc890 009bc8a0
 T3	other	FindMostRecentMessage	2	6		004ab8b0 0090e090
 T3	other	GFSerialiseMapBinaryOut	2	4		0045c91d 004ecd6b
-T3	other	GetAllThings	2	5		0048d400 0052b270
+T3	other	GetAllThings	2	4		0048d400 0052b270
 T3	other	IS_THING_DEAD	2	2		005cbdbd 0065d639
 T3	other	NAnimationEvents	2	6		006f90b0 006f90c0
 T3	other	PerCreatureInfo	2	4		0078e4a0 00793a80
@@ -6985,7 +6986,6 @@ T3	emit ?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ	(none)	1	1		00b
 T3	emit ?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z	(none)	1	1		00bf8cd0
 T3	emit ??_ECPatchTesselationEdgeStrip@@UAEPAXI@Z	(none)	1	1		00bfc860
 T3	emit ?IsPlayer@CGroundNavigatorExternalInterface@@UBE_NXZ	C	1	1		006cb5f0
-T3	emit ?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ	C	1	1		0092bf30
 T3	emit ?Initialise@CAIStateGroup_WhisperRetreat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@	C	1	1		0096a250
 T3	emit ?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	C	1	1		009ff8b0
 T3	emit ?CreateCRC@CGraphicBankStateBlock@@UAEKXZ	C	1	1		00a00940
@@ -7069,7 +7069,6 @@ T3	emit ??_EC3DMeshStats@@UAEPAXI@Z	C3DMeshStats	1	1	engine/C3DMeshStats.h	00a35
 T3	emit ??_EC3DOrientationInterpolator@@UAEPAXI@Z	C3DOrientationInterpolator	1	1	engine/C3DOrientationInterpolator.h	004c2130
 T3	RTTI names ??_ECParticleEnvironmentInteraction@@UAEPAXI@Z	CAEnvironmentInteraction	1	1	engine/CAEnvironmentInteraction.h	00419300
 T3	emit ?SuspendableProcess@CAIBrain@@EAEXXZ	CAIBrain	1	1	engine/CAIBrain.h	0088b7a0
-T3	emit ?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ	CAIGameCameraBase	1	1	engine/CAIGameCameraBase.h	0069c1b0
 T3	emit ?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW	CAIStateGroupBehaviourBase	1	1	engine/CAIStateGroupBehaviourBase.h	00957940
 T3	emit ?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	CAIStateGroupCreatureUseCoverBaseMethods	1	1		00970610
 T3	emit ?Update@CAIStateGroup_HoverHornetQueenTakeDamage@@UAEXXZ	CAIStateGroupHoverHornetQueenTakeDamageMethods	1	1		0095b280
@@ -7158,7 +7157,6 @@ T3	emit ?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICr
 T3	emit ?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ	CAIStateGroup_TavernServer	1	1	engine/CAIStateGroup_TavernServer.h	00966a90
 T3	emit ?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	CAIStateGroup_VersusEnemyBase_Methods	1	1		00962b80
 T3	emit ?IsStillRunnable@CAIStateGroup_VersusScorpionKing@@MAE_NXZ	CAIStateGroup_VersusScorpionKing	1	1	engine/CAIStateGroup_VersusScorpionKing.h	009635c0
-T3	emit ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ	CAIStateGroup_WanderAroundShops	1	1	engine/CAIStateGroup_WanderAroundShops.h	00946f30
 T3	emit ?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ	CAIStateGroup_WhisperRetreat	1	1	engine/CAIStateGroup_WhisperRetreat.h	0096a7a0
 T3	emit ?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	CAIStateGroup_WorkAtSchool	1	1	engine/CAIStateGroup_WorkAtSchool.h	009429c0
 T3	emit ?InitStateGroup@CAIStateGroup_WorkHammerAnvil@@MAEXABVCWorld@@AAVCThingAICreatur	CAIStateGroup_WorkHammerAnvil_Methods	1	1		00944cd0
@@ -7172,8 +7170,6 @@ T3	emit ??_GCActionUseDef@@UAEPAXI@Z	CActionUseDef	1	1	engine/CActionUseDef.h	00
 T3	emit ?Transfer@CActionUseDef@@UAEXAAVCPersistContext@@@Z	CActionUseDef_Transfer	1	1		006773f0
 T3	emit ?Transfer@CActivateQuestDef@@UAEXAAVCPersistContext@@@Z	CActivateQuestDef_Transfer	1	1		007b5740
 T3	emit ?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset@@UAEXAAVCMemoryDataIn	CAnimComponentCombatFlourishTargetOffset_Methods	1	1		005dbda0
-T3	emit ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStrea	CAnimComponentStrikeResponseAnim	1	1	engine/CAnimComponentStrikeResponseAnim.h	005dbf50
-T3	emit ?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputSt	CAnimComponentStrikeSpeedMultiplier	1	1	engine/CAnimComponentStrikeSpeedMultiplier.h	005dbee0
 T3	RTTI names ??_GCAnimFilterNoGroup@@UAEPAXI@Z	CAnimFilterBase	1	1	engine/CAnimFilterBase.h	00429a45
 T3	RTTI names ??_GCAnimFilterAnyGroup@@UAEPAXI@Z	CAnimFilterBase	1	1	engine/CAnimFilterBase.h	00834cd0
 T3	emit ?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	CAnimFilterOf2Groups	1	1		0073ea70
@@ -7211,12 +7207,10 @@ T3	emit ?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z	CCachedFile
 T3	emit ??_GCCameraManagerDef@@UAEPAXI@Z	CCameraManagerDef	1	1	engine/CCameraManagerDef.h	004567bf
 T3	emit ??_GCCarrySlotDef@@UAEPAXI@Z	CCarrySlotDef	1	1	engine/CCarrySlotDef.h	0044f753
 T3	emit ?Copy@CCarryingDef@@UAEXPBVCDefClassBase@@@Z	CCarryingDef	1	1		004e1ddc
-T3	emit ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z	CChunkedFileChunk	1	1	engine/CChunkedFileChunk.h	00aa7690
 T3	emit ??_EC3DMeshFileXUVTangentChunk@@UAEPAXI@Z	CChunkedFileChunkBuffers_00aa7370	1	1		00aa7370
 T3	emit ?GetChunkDescription@CChunkedFileChunk@@UBE?BVCCharString@@XZ	CChunkedFileChunk_Methods	1	1		00aa75d0
 T3	emit ?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ	CChunkedFileRawDataChunk_Retail	1	1		00aa7850
 T3	emit ?InitNewInstance@CChunkedFileSuperChunk@@MBEPAVCChunkedFileChunk@@PAV2@@Z	CChunkedFileSuperChunk_Retail	1	1		00aa8460
-T3	emit ?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z	CCoinGameObstacleDef	1	1	engine/CCoinGameObstacleDef.h	004e10a8
 T3	emit ?Transfer@CCombatAbilityAttackBase@@UAEXAAVCPersistContext@@@Z	CCombatAbilityAttackBase_Methods	1	1		00452b14
 T3	emit ??_ECCombatAbilityBlockDefBase@@UAEPAXI@Z	CCombatAbilityBlockDefBase	1	1	engine/CCombatAbilityBlockDefBase.h	004549ce
 T3	emit ??_GCCombatAbilityBlockHeavyWeaponAttackDef@@UAEPAXI@Z	CCombatAbilityBlockHeavyWeaponAttackDef	1	1	engine/CCombatAbilityBlockHeavyWeaponAttackDef.h	00454a64
@@ -7606,7 +7600,6 @@ T3	emit ?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@
 T3	emit ?CreateExperienceOrb@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@J@Z	CGameScriptInterfaceMethods	1	1		0089fbb0
 T3	emit ?ClearThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	CGameScriptInterfaceMethods	1	1		008a03f0
 T3	emit ?GetRandomThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCChar	CGameScriptInterfaceMethods	1	1		008a7e00
-T3	emit ?ForceShipsVisible@CGameScriptInterface@@UBEXXZ	CGameScriptInterfaceMethods	1	1		008a7f60
 T3	emit ?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharS	CGameScriptInterfaceMethods	1	1		008a9020
 T3	emit ?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterface@@UBEXAAVC	CGameScriptInterfaceMethods	1	1		008a99f0
 T3	emit ?MsgOnHeroSlept@CGameScriptInterface@@UBE_NAA_N@Z	CGameScriptInterface_Methods	1	1		00893ec0

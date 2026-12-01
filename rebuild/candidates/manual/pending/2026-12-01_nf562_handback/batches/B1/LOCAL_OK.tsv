@@ -1,0 +1,1 @@
+CInitNewInstanceReference	GOTCHAS nf88: a never-instantiated anonymous-namespace class derived from CChunkedFileChunk, so the qualified call to the protected virtual InitNewInstance makes the TU emit it pick-any (taking its address yields only the vcall thunk ??_9@$BCI@AE); marked Fidelity: scaffolding, not retail; RN562-1

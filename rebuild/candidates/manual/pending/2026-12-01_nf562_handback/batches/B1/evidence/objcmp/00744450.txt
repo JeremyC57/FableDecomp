@@ -1,0 +1,5 @@
+graded False ?M@C00744450@@QAEMXZ -> ?GetSmellRadius@CTCPerceiveThing@@QBEMXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?GetSmellRadius@CTCPerceiveThing@@QBEMXZ - -> pickany/code
+DEF ?M@C00744450@@QAEMXZ strong/code -> -
+DEF ?ReferenceGetSmellRadius@?A0x6050465f@@YAP8CTCPerceiveThing@@BEMXZXZ - -> strong/code

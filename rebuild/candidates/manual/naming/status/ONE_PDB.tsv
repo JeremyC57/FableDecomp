@@ -1224,6 +1224,7 @@ address	set	witnessed_by_other_row	symbol
 004e0e98	fablewin	n	?Copy@CCrateStackDef@@UAEXPBVCDefClassBase@@@Z
 004e0f34	fablewin	n	?Copy@CFireballSpellLevelDef@@UAEXPBVCDefClassBase@@@Z
 004e0fed	fablewin	n	?Copy@CGoldDef@@UAEXPBVCDefClassBase@@@Z
+004e10a8	fablewin	n	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
 004e11bd	fablewin	n	?GetSizeofClass@CTavernGameCardBaseDef@@UAEKXZ
 004e135e	fablewin	n	?GetSizeofClass@CExplosionDef@@UAEKXZ
 004e14fd	fablewin	n	?Copy@CAICreatureWillPowerIndicatorDef@@UAEXPBVCDefClassBase@@@Z

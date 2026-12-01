@@ -1,0 +1,9 @@
+0092bf30 CAIStateGroup_MinionWander::IsRunnable RELOCATION_MATCH
+OK   004bd200 +a     split_fixable    ?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ   [landed: ?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ]
+FAIL 0092bf30 self   agree_unverified ?Is@C@@QAEDXZ
+FAIL LOCAL_CLASS M: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS A: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS B: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS C: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

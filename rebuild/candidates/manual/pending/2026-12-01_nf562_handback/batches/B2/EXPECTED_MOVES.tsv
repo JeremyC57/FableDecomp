@@ -1,0 +1,4 @@
+address	from	to	note
+0048d400	split_fixable	split_fixable	narrowing 4 -> 2 spellings (R513-2 / NF560-2)
+0049c770	split_fixable	split_fixable	witness change only, 3 spellings
+008a7f60	rtti_identified	agree_pdb	status move

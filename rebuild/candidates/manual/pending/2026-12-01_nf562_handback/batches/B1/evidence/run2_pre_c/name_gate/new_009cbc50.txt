@@ -1,0 +1,13 @@
+009cbc50 CBankFile::GetLastModifiedTime RELOCATION_MATCH
+OK   0099a2f0 +e     split_fixable    ??0CBaseClassNonCopyable@@IAE@XZ   [landed: ??0CBaseClass@N_0099a2f0@@QAE@XZ,??0CBaseObject@N_0099a2f0@@QAE@XZ]
+OK   0099a300 +aa    split_pdb_multi  ??1CAFile@@UAE@XZ   [landed: ??1CBaseClass@NFactory006ac910@@UAE@XZ,??1CBaseClass@N_0099a300@@UAE@XZ,??1CBaseClassNonCopyable@@MAE@XZ,??1CBaseClassNonCopyable@@QAE@XZ,??1CBaseClassNonCopyab]
+OK   0099a5a0 +5a    agree_pdb        ?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ
+OK   0099a6a0 +43    split_fixable    ?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z   [landed: ?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z]
+OK   0099a920 +73    split_fixable    ?Close@CDiskFileWin32@@UAEXXZ   [landed: ?Member599270@@YIXPAX@Z]
+OK   0099aed0 +1f    split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+OK   0099b510 +4c    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099e480 +39    agree_pdb        ?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+OK   009cbc50 self   agree_pdb        ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+OK   0122d06c +1a    split_fixable    ??_7CDiskFileWin32@@6B@   [landed: ?CDiskFileWin32_vftable@@3PBXB]
+FAIL RELOC_NAME: ??1CAFile@@UAE@XZ -> 0099a300 labelled 'CBaseClassNonCopyable::~CBaseClassNonCopyable'
+NAME_GATE FAIL (1)

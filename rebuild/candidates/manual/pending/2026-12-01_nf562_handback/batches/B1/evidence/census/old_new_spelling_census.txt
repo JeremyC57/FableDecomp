@@ -1,0 +1,18 @@
+?M@C00744440@@QAEMXZ | none
+?M@C00744450@@QAEMXZ | none
+?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@QAEXAAVCDataInputStream@@@Z | none
+?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@QAEXAAVCDataInputStream@@@Z | none
+?PeekCurrentPos@CAIGameCameraBase@@QAE?AVC3DVector@@XZ | none
+?Is@C@@QAEDXZ | none
+?InitNewInstance@CChunkedFileChunk@@QAEJJ@Z | none
+?IsStillValid@CAIStateGroup_WanderAroundShops@@QBE_NXZ | none
+?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ | none
+?GetSoundRadius@CTCPerceiveThing@@QBEMXZ | 008332e0:U 00744fb0:T
+?GetSmellRadius@CTCPerceiveThing@@QBEMXZ | 00744b50:T
+?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z | 005dd670:U
+?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z | 005dd670:U
+?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ | none
+?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ | none
+?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z | 00aa5c80:U 00aa4530:U 00aa5a60:T 00aa46b0:U 00aae400:U 00aa9670:U 00aae0b0:U 00a98ab0:U 00a9a8c0:U 00ac03b0:U 00ac4fe0:T 00abc5f0:U 00abfbb0:U 00abc500:U 00abc800:U 00ab0730:U 00abc8e0:T
+?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ | none
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z | 008dec80:T

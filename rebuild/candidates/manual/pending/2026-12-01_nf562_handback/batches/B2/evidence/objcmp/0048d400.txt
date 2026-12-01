@@ -1,0 +1,33 @@
+graded False ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z -> ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+leaf_raw_equal False leaf_masked_equal False 216 140
+DEF ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z - -> pickany/code
+DEF ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z pickany/code -> -
+DEF ??$IsThingOfType@VCThing@@@@YA_NPBVCThing@@@Z pickany/code -> -
+DEF ??$ThingCast@VCThing@@@@YAPAVCThing@@PAV0@@Z pickany/code -> -
+DEF ??$_Construct@PAVCThing@@PAV1@@std@@YAXPAPAVCThing@@ABQAV1@@Z - -> pickany/code
+DEF ??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z - -> pickany/code
+DEF ??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z - -> pickany/code
+DEF ??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z - -> pickany/code
+DEF ??0iterator@CThingList@@QAE@PAUSNode@1@@Z pickany/code -> -
+DEF ??9_List_iterator_base@std@@QBE_NABU01@@Z - -> pickany/code
+DEF ??9iterator@CThingList@@QBE_NABU01@@Z pickany/code -> -
+DEF ??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ - -> pickany/code
+DEF ??Diterator@CThingList@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ - -> pickany/code
+DEF ??Eiterator@CThingList@@QAEAAU01@XZ pickany/code -> -
+DEF ?GetTypeFlags@CThing@@QBEKXZ - -> pickany/code
+DEF ?IsAlive@CThing@@QBE_NXZ - -> pickany/code
+DEF ?ReferenceGetAllThingsCThingHasTC@?A0x6c4de3cb@@YAP8CThingSearchTools@@BEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@ZXZ - -> strong/code
+DEF ?StatGetTypeFlags@CThing@@SIKXZ - -> pickany/code
+DEF ?_M_incr@_List_iterator_base@std@@QAEXXZ - -> pickany/code
+DEF ?allocate@?$allocator@PAVCThing@@@std@@QAEPAPAVCThing@@I@Z pickany/code -> -
+DEF ?allocate@?$allocator@PAVCThing@@@std@@QAEPAPAVCThing@@IPBX@Z - -> pickany/code
+DEF ?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ - -> pickany/code
+DEF ?begin@CThingList@@QAE?AUiterator@1@XZ pickany/code -> -
+DEF ?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ - -> pickany/code
+DEF ?end@CThingList@@QAE?AUiterator@1@XZ pickany/code -> -
+UND ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ head -
+UND ?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ - new
+BODY_DIFF ?IsIncludedInThingScans@CThing@@QBE_NXZ 33 36

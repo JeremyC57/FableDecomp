@@ -1,0 +1,6 @@
+# leaf ?ForceShipsVisible@CGameScriptInterfaceMethods@@QBEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ??0ThingVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1ThingVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0HasTC@@QAE@J@Z
+NEQ       NEQ                0048d400 a,b,o    strong     235 leaf=y reach=y ?GetAllWithTC@ThingSearchMethods@@QBEXABUHasTC@@AAUThingVector@@@Z
+NOADDR    NOADDR                    - -        pickany     64 leaf=n reach=n ?GetBob@@YAPAVCTCBob@@PAUCThingNative@@@Z

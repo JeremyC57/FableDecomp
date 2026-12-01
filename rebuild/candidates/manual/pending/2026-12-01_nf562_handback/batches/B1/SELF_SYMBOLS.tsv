@@ -1,0 +1,12 @@
+address	symbol	status	leaf_given	current_line
+00744440	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	MATCH	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	(none)
+00744450	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ	MATCH	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ	(none)
+005dbee0	?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z	005dbee0 | ?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@QAEXAAVCDataInputStream@@@Z | RELOCATION_MATCH | TransferBinaryIn
+005dbf50	?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z	005dbf50 | ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@QAEXAAVCDataInputStream@@@Z | RELOCATION_MATCH | TransferBinaryIn
+0069c1b0	?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ	MATCH	?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ	0069c1b0 | ?PeekCurrentPos@CAIGameCameraBase@@QAE?AVC3DVector@@XZ | MATCH | PeekCurrentPos
+0092bf30	?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ	0092bf30 | ?Is@C@@QAEDXZ | RELOCATION_MATCH | IsRunnable
+00aa7690	?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z	MATCH	?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z	00aa7690 | ?InitNewInstance@CChunkedFileChunk@@QAEJJ@Z | MATCH | InitNewInstance
+00946f30	?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ	(none)
+004e10a8	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z	004e10a8 | ?Copy@CCoinGameObstacleDef@@QAIXHPBVCDefClassBase@@@Z | RELOCATION_MATCH | Copy
+009cbc50	?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	009cbc50 | ?GetLastModifiedTime@CBankFile@@QAE?AVCDateAndTime@@ABVCCharString@@@Z | RELOCATION_MATCH | ?GetLastModifiedTime@CBankFile@@
+007ca160	?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z	RELOCATION_MATCH	?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z	007ca160 | ?PushBack_dword_007ca160@CRetailVector_dword@@QAEXABJ@Z | RELOCATION_MATCH | PushBack_dword_007ca160

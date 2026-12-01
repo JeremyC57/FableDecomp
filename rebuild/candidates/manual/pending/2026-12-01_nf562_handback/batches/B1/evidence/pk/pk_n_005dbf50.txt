@@ -1,0 +1,4 @@
+# leaf ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany    112 leaf=n reach=n ?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR    NOADDR                    - -        pickany     92 leaf=n reach=n ??$ReadType@K@CDataInputStream@@QAEKXZ
+NOADDR    NOADDR                    - -        pickany     92 leaf=n reach=n ?ReadULONG@CDataInputStream@@QAEKXZ

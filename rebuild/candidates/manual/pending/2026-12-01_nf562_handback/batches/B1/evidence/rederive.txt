@@ -1,0 +1,13 @@
+00744440 pairs 0
+00744450 pairs 0
+005dbee0 pairs 1
+005dbf50 REPRODUCES ?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z 00996be0
+005dbf50 pairs 4
+0069c1b0 pairs 0
+0092bf30 pairs 1
+00aa7690 pairs 0
+00946f30 pairs 2
+004e10a8 pairs 1
+009cbc50 REPRODUCES ?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ 0099a5a0
+009cbc50 pairs 9
+007ca160 pairs 1

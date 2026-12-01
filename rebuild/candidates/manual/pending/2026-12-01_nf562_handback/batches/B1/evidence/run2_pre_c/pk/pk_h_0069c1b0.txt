@@ -1,0 +1,2 @@
+# leaf ?PeekCurrentPos@CAIGameCameraBase@@QAE?AVC3DVector@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0C3DVector@@QAE@ABV0@@Z

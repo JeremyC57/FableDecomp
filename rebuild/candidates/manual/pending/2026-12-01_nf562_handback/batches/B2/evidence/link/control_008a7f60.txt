@@ -1,0 +1,5 @@
+## set 0: 107 objects, duplicates 0 
+## set 1: 108 objects, duplicates 1 
+  DUP ?ForceShipsVisible@CGameScriptInterface@@UBEXXZ plant_008a7f60.obj 008a7f60.obj;
+## added by set 1: 1
+  NEWDUP ?ForceShipsVisible@CGameScriptInterface@@UBEXXZ plant_008a7f60.obj 008a7f60.obj;

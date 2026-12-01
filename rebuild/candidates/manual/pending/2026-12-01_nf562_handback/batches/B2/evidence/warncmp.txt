@@ -1,0 +1,2 @@
+0048d400	FEWER	head 2	new 0	added []	removed_kinds ['SHARED_HEADER_AVAILABLE']
+008a7f60	WORSE	head 1	new 1	added ['RELOC_NAME ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std']	removed_kinds ['RELOC_NAME']

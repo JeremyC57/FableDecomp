@@ -1,0 +1,20 @@
+# NF562 B1 definer link (RHP8-6), run 2 (final forms), written before the run (R504-8).
+# Run 1 (strong forms, evidence/link_run1/, EXPECT_link_run1.txt): its EXPECT was WRONG: it predicted the census pick-any copies would not
+#   collide; the unit added 3 (GetSoundRadius / GetSmellRadius / InitNewInstance: strong row v pick-any includer copies, LNK2005), and two of
+#   its plants (00744440 / 00aa7690) were vacuous for that reason. The three rows moved to the pick-any forms (GOTCHAS nf86 / nf88 / nf402).
+# Census (run 2): work/cen_b1 (133) + work/cen_b1z (40: sources naming CCoinGameObstacleDef / GetLastModifiedTime / CArray<CDefIndex> /
+#   IndexVector / PushBack_dword_007ca160, plus the landed rows of every gained copy with an address: 004cc340 IS_THING_ALIVE, 00405c10
+#   placement new, 00415c10 ??0CAFile, 004192b0 ??_GCAFile, 0099a300, 00415c30 / 00401630 CDiskFileWin32 ctor / dtor, 00440080 / 004e25c8
+#   vector _M_clear). Set 0 = census + the 11 HEAD objects; set 1 = census + the 11 new objects.
+# unit: expected added duplicates (set 1 over set 0) = 0. The new strong selves (TransferBinaryIn x2, PeekCurrentPos, IsRunnable,
+#   IsStillValid, Copy, GetLastModifiedTime) are defined once; GetSoundRadius / GetSmellRadius / InitNewInstance / push_back<CDefIndex> are
+#   pick-any like the census copies; the gained ??0CAFile / ??_GCAFile / ??_7CAFile are pick-any (EQ at 0x00415C10 / 0x004192B0).
+# controls (set 1 + a byte copy of one new object):
+#   plant 00946f30 -> exactly +1 NEWDUP: ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ (strong).
+#   plant 009cbc50 -> exactly +1 NEWDUP: ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z (strong; its COMDATs are pick-any).
+#   plant 00744440 -> 0 NEWDUP: the leaf is pick-any and the only strong symbol is the anonymous-namespace helper, whose name is hashed per
+#     TU but identical in a byte copy, so expected +1 NEWDUP ?ReferenceGetSoundRadius@?A0x...@@ (the helper), and no GetSoundRadius line.
+# RUN 3 (0x009CBC50 on the _c form: + FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29, GetPosition declaration-only), written before the run.
+#   Run 2 results (evidence/run2_pre_c/link/): unit +0; plants 00946f30 / 009cbc50 / 00744440 each exactly +1 NEWDUP as predicted.
+#   unit: expected +0 (the _c object defines one symbol fewer: no ?GetPosition@CDiskFileWin32@@UBEJXZ COMDAT; it is an undefined reference).
+#   plant 009cbc50 -> exactly +1 NEWDUP ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z (the only strong symbol).

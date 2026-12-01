@@ -1,0 +1,4 @@
+00aa7690 CChunkedFileChunk::InitNewInstance MATCH
+OK   00aa7690 self   agree_pdb        ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+FAIL LOCAL_CLASS CInitNewInstanceReference: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

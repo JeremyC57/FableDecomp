@@ -1,0 +1,24 @@
+graded False ?GetLastModifiedTime@CBankFile@@QAE?AVCDateAndTime@@ABVCCharString@@@Z -> ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z
+leaf_raw_equal True leaf_masked_equal True 188 188
+DEF ??0CAFile@@QAE@XZ - -> pickany/code
+DEF ??_7CAFile@@6B@ - -> pickany/data
+DEF ??_GCAFile@@UAEPAXI@Z - -> pickany/code
+DEF ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z - -> strong/code
+DEF ?GetLastModifiedTime@CBankFile@@QAE?AVCDateAndTime@@ABVCCharString@@@Z strong/code -> -
+DEF ?GetLength@CDiskFileWin32@@UBEJXZ - -> pickany/code
+DEF ?GetPosition@CDiskFileWin32@@UBEJXZ - -> pickany/code
+UND ??1CAFile@@UAE@XZ - new
+UND ??1CBaseClassNonCopyable@@MAE@XZ head -
+UND ??_GCAFile@@UAEPAXI@Z - new
+UND ?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ - new
+UND ?GetAlignment@CAFile@@UBEJXZ - new
+UND ?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ - new
+UND ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ - new
+UND ?IsIOFinished@CAFile@@UBE_NXZ - new
+UND ?IsOpen@CDiskFileWin32@@UBE_NXZ - new
+UND ?MovePosition@CDiskFileWin32@@UAEXJ@Z - new
+UND ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z - new
+UND ?SetLength@CDiskFileWin32@@UAEXJ@Z - new
+UND ?SetPosition@CDiskFileWin32@@UAEXJ@Z - new
+UND ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z - new
+UND __purecall - new

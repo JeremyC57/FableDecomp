@@ -1,0 +1,36 @@
+00744440.obj GAINED ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ 00744440:binding
+00744440.obj GAINED ?ReferenceGetSoundRadius@?A0xc6274deb@@YAP8CTCPerceiveThing@@BEMXZXZ -
+00744450.obj GAINED ?GetSmellRadius@CTCPerceiveThing@@QBEMXZ -
+00744450.obj GAINED ?ReferenceGetSmellRadius@?A0x6050465f@@YAP8CTCPerceiveThing@@BEMXZXZ -
+005dbee0.obj GAINED ??$ReadType@M@CDataInputStream@@QAEMXZ -
+005dbee0.obj GAINED ?ReadFloat@CDataInputStream@@QAEMXZ -
+005dbee0.obj GAINED ?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z -
+005dbf50.obj GAINED ??$ReadType@K@CDataInputStream@@QAEKXZ -
+005dbf50.obj GAINED ?ReadULONG@CDataInputStream@@QAEKXZ -
+005dbf50.obj GAINED ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z -
+0069c1b0.obj GAINED ?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ -
+0069c1b0.obj GAINED ?PeekWorldPos@CCamera@@QBEABVC3DVector@@XZ -
+0092bf30.obj GAINED ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ -
+0092bf30.obj GAINED ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ -
+0092bf30.obj GAINED ?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ -
+0092bf30.obj GAINED ?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ -
+00aa7690.obj GAINED ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z -
+00aa7690.obj GAINED ?Reference@CInitNewInstanceReference@?A0x136e4df8@@QBEPAVCChunkedFileChunk@@PAV3@@Z -
+00946f30.obj GAINED ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z -
+00946f30.obj GAINED ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z 004cc340:binding 004cc340:self_leaf
+00946f30.obj GAINED ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ -
+00946f30.obj GAINED ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ -
+00946f30.obj GAINED ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ -
+004e10a8.obj GAINED ??4CCoinGameObstacleDef@@QAEAAV0@ABV0@@Z -
+004e10a8.obj GAINED ??4CSubDefClassBase@@QAEAAV0@ABV0@@Z -
+004e10a8.obj GAINED ?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z -
+009cbc50.obj GAINED ??0CAFile@@QAE@XZ 00415c10:binding 00415c10:self_leaf
+009cbc50.obj GAINED ??_7CAFile@@6B@ 0122eccc:binding
+009cbc50.obj GAINED ??_GCAFile@@UAEPAXI@Z 004192b0:binding 004192b0:self_leaf
+009cbc50.obj GAINED ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z -
+009cbc50.obj GAINED ?GetLength@CDiskFileWin32@@UBEJXZ -
+009cbc50.obj GAINED ?GetPosition@CDiskFileWin32@@UBEJXZ -
+007ca160.obj GAINED ??$_Construct@VCDefIndex@@V1@@std@@YAXPAVCDefIndex@@ABV1@@Z -
+007ca160.obj GAINED ??0__false_type@std@@QAE@XZ -
+007ca160.obj GAINED ?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z 007ca160:binding
+007ca160.obj GAINED ?push_back@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXABVCDefIndex@@@Z -

@@ -1,0 +1,4 @@
+# leaf ?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@QAEXAAVCDataInputStream@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     41 leaf=n reach=n ?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR    NOADDR                    - -        pickany    108 leaf=n reach=n ?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR    NOADDR                    - -        static     109 leaf=n reach=n ?TransferLength@@YAXAAVCDataInputStream@@PAK@Z

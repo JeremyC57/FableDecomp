@@ -1,52 +1,35 @@
-// CAIStateGroup_WanderAroundShops::IsStillValid() const -- valid in work hours while the shop and the pretty thing are alive
-// Leaf: ?IsStillValid@CAIStateGroup_WanderAroundShops@@QBE_NXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00946F30, length 86 bytes (+ int3 padding).
-// Callees: CAIStateGroup_WorkBase::IsInWorkHours @ 0x0091A6F0 (on this), then
-// CBaseIntelligentPointer::GetPItem @ 0x00A01B50 four times (Shop at +0x14, PrettyThing at +0x1c,
-// engine header CAIStateGroup_WanderAroundShops.h): the inlined IS_THING_ALIVE predicate (null test,
-// then the dead bit at +0x91 & 1), the landed 0x00836BE0 shape.
-// Shape: `IsInWorkHours() && IsAlive(Shop) && IsAlive(PrettyThing)` -- the int-typed `&&` chain
-// materialises `mov eax,1` / shared `xor eax,eax` (full register); each pointer's address is formed
-// once into esi for both GetPItem calls. Base modelled locally (flattened header).
-#include "fable_compiler.h"
+// CAIStateGroup_WanderAroundShops::IsStillValid() const -- valid during work hours while the chosen shop and the pretty thing in it are alive
+// Leaf: ?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00946F30, 86 bytes, `ret`; vtable 0x0128BE4C slot 5.
+// NF562 (2026-12-01, NF554 slot-named row): was the non-virtual ?IsStillValid@CAIStateGroup_WanderAroundShops@@QBE_NXZ on row-local
+//   CAIStateGroupBase / CBaseIntelligentPointer models (GetPItem under the stand-in QAE..CThing spelling); now the override of
+//   engine/CAIStateGroup_WanderAroundShops.h (FABLE_RETAIL_CAISTATEGROUP_WANDERAROUNDSHOPS) with CIntelligentPointer<CThing> and
+//   IS_THING_ALIVE (engine/ThingAlive.h; the form of the landed 0x0093A890). Self = the slot label, Ego_r.pdb / FableWin.pdb.
+//   NF542-2: Ego_r 0x0096B4F0 calls IsInWorkHours then ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ four times, as retail;
+//   FableWin 0x02BB9240 calls IsInWorkHours and IS_THING_ALIVE<CIntelligentPointer<CThing> > twice.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUP_WANDERAROUNDSHOPS
+#include "fable_string.h"
 #include "engine/CThing.h"
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pItem;                              // +0x04
-    CThing* GetPItem();                         // 0x00A01B50
-    FABLE_FORCEINLINE bool IsAlive()
-    {
-        if (GetPItem() != 0) {
-            if (!GetPItem()->IsDead())
-                return true;
-        }
-        return false;
-    }
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    unsigned char _pad[0x10];                   // PBrain, ScriptAIPriority, Name, flags (+0x4..+0x13)
-};
-
-// NF127 (2026-11-20, q4946): the row-local CAIStateGroup_WorkBase respelled in place as the class template it is (Ego_r.pdb 0x0093E1A0 +
-//   FableWin.pdb 0x02BA9910 ?IsInWorkHours@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IBE_NXZ: protected const member of
-//   CAIStateGroup_WorkBase<CAIStateGroupBase>; engine/CAIStateGroup_WorkBase.h declares the same template); was ?IsInWorkHours@CAIStateGroup_WorkBase@@QAE_NXZ.
-template<class Base> struct CAIStateGroup_WorkBase : Base {
-protected:
-    bool IsInWorkHours() const;                 // 0x0091A6F0
-};
-
-struct CAIStateGroup_WanderAroundShops : CAIStateGroup_WorkBase<CAIStateGroupBase> {
-    CBaseIntelligentPointer Shop;               // +0x14 CIntelligentPointer<CThing>
-    CBaseIntelligentPointer PrettyThing;        // +0x1c CIntelligentPointer<CThing>
-    long NextFrameBuy;                          // +0x24
-    bool IsStillValid() const;
-};
+#include "engine/CThingObject.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIStateGroup_WanderAroundShops.h"
+#include "engine/ThingAlive.h"
 
 bool CAIStateGroup_WanderAroundShops::IsStillValid() const
 {
-    CAIStateGroup_WanderAroundShops* self = const_cast<CAIStateGroup_WanderAroundShops*>(this);
-    return self->IsInWorkHours() && self->Shop.IsAlive() && self->PrettyThing.IsAlive();
+    return IsInWorkHours() && IS_THING_ALIVE(Shop) && IS_THING_ALIVE(PrettyThing);
 }

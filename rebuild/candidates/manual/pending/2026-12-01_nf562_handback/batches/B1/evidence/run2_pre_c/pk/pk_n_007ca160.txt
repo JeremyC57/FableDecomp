@@ -1,0 +1,5 @@
+# leaf ?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z  source_a=yes  
+EQ        EQ                 00405c10 b,o      pickany      5 leaf=n reach=n ??2@YAPAXIPAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__false_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ??$_Construct@VCDefIndex@@V1@@std@@YAXPAVCDefIndex@@ABV1@@Z
+NOADDR    NOADDR                    - -        pickany     50 leaf=n reach=n ?push_back@?$vector@VCDefIndex@@V?$allocator@VCDefIndex@@@std@@@std@@QAEXABVCDefIndex@@@Z

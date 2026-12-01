@@ -1,0 +1,2 @@
+# leaf ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ  source_a=yes  
+NOADDR    NOADDR                    - -        strong       6 leaf=n reach=n ?ReferenceGetSoundRadius@?A0xc6274deb@@YAP8CTCPerceiveThing@@BEMXZXZ

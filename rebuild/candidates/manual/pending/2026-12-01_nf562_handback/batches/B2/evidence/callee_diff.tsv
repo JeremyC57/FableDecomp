@@ -1,0 +1,5 @@
+address	change	symbol	target
+0048d400	gained	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ	0049c770
+0048d400	lost	?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ	0049c770
+008a7f60	gained	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	0048d400
+008a7f60	lost	?GetAllWithTC@ThingSearchMethods@@QBEXABUHasTC@@AAUThingVector@@@Z	0048d400

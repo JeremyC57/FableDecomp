@@ -1,0 +1,2 @@
+# leaf ?GetSmellRadius@CTCPerceiveThing@@QBEMXZ  source_a=yes  
+NOADDR    NOADDR                    - -        strong       6 leaf=n reach=n ?ReferenceGetSmellRadius@?A0x6050465f@@YAP8CTCPerceiveThing@@BEMXZXZ

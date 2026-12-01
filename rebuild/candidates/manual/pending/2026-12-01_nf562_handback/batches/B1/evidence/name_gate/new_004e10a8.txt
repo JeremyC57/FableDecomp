@@ -1,0 +1,4 @@
+004e10a8 CCoinGameObstacleDef::Copy RELOCATION_MATCH
+OK   00431f10 +a     split_fixable    ??4CDefClassBase@@QAEAAV0@ABV0@@Z   [landed: ??4CRecordHead@@QAEAAV0@ABV0@@Z,?Copy@BaseDef@@QAEXPBVCDefClassBase@@@Z,?CopyBase@CAnimatingObjectDef@@QAEXPBVCDefClassBase@@@Z]
+OK   004e10a8 self   agree_pdb        ?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
+NAME_GATE PASS

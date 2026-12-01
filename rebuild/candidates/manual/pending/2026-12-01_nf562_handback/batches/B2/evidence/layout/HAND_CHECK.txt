@@ -1,0 +1,6 @@
+# NF562 B2 laymove548 (clang MS-ABI record layouts, R484-1; run after NF561 landed): 5 SAME_OFFSET, 3 CHECK lines checked by hand:
+0048d400 CThing::StateBits (+145, HEAD model byte; Dead = bit 0x01) -> CThing::Dead: new dump 0048d400_new.txt:329 `145:0-0 | unsigned char Dead`. SAME (bit 0 of byte 145).
+008a7f60 CThingNative::LifeFlags (+145, tested `& 1`) -> CThing::Dead: new dump 008a7f60_new.txt:337 `145:0-0 | unsigned char Dead`. SAME.
+008a7f60 CWorld::PThingSearchTools_ptr (+32) -> the new TU's CWorld (FABLE_RETAIL_CWORLD without CWORLD_TYPED_MEMBERS) reads the same
+         member: new dump 008a7f60_new.txt:561 `32 | CThingSearchTools * PThingSearchTools_ptr` (the spec named the typed-branch member). SAME.
+Verdict: 8 / 8 at the same offset.

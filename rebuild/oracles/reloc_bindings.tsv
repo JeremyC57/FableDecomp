@@ -35361,7 +35361,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?SetExperiencePoints@CTCDExperienceOrb@@QAEXJ@Z	00779e10	0077a130
 ?$S1@?1??GetText@CTCBetting@@QAE?AVCWideString@@K@Z@4IA	013bae88	007e4d70
 ?$S1@?1??GetText@CTCFireheartMinigame@@QAE?AVCWideString@@K@Z@4IA	013baea8	007e7580
-?GetAllWithTC@ThingSearchMethods@@QBEXABUHasTC@@AAUThingVector@@@Z	0048d400	008a7f60
 ?SetForceVisible@CTCBob@@QAEXXZ	00787740	008a7f60
 ?DrunkennessDeltaPerFrameOfDrinking@CTCDrunkenness@@0MB	013bae70	0093a8c0
 ?ClearPendingDeeds@CTCCreatureOpinionOfHero@@QAEXXZ	00683b00	00960070
@@ -40835,3 +40834,4 @@ __purecall	00bfea08	00418b7a
 ?IsToFaceTarget@CCreatureAction_BriarRoseShotFarInto@@UBE_NXZ	009571f0	009573a0
 ?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z	0064f93f	00891b20
 ?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z	00bb6d70	00bba1e0
+?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z	00aa7690	00aa75c0

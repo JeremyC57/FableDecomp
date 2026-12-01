@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008a7f60   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 0048d400 labelled 'CThingSearchTools::GetAllThings<CThing,std::vector<CThing*>,CThingFilter_HasTC>'
+008a7f60   RELOCATION_MATCH PASS   ForceShipsVisible
+
+WINS: 1
+  008a7f60 RELOCATION_MATCH CGameScriptInterface::?ForceShipsVisible@CGameScriptInterface@@UBEXXZ

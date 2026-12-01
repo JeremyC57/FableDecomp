@@ -1,0 +1,34 @@
+## 00744fb0 ?UpdateHearing@CTCPerceiveThing@@AAEXXZ
+# leaf ?UpdateHearing@CTCPerceiveThing@@AAEXXZ  source_a=yes  
+EQ        EQ                 00744440 b,o      pickany      4 leaf=n reach=n ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ??$IS_THING_ALIVE@PAVCThingNoise@@@@YI_NABQAVCThingNoise@@@Z
+## 00744b50 ?UpdateSmell@CTCPerceiveThing@@AAEXXZ
+# leaf ?UpdateSmell@CTCPerceiveThing@@AAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetSmellRadius@CTCPerceiveThing@@QBEMXZ
+## 00aa5a60 ?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ
+# leaf ?CreateNewInstance@C3DMeshFileXTriangleStripChunk@@UBEPAVCChunkedFileChunk@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+## 00ac4fe0 ?CreateNewInstance@CMirroredTextureHighlightsChunk@@UBEPAVCChunkedFileChunk@@XZ
+# leaf ?CreateNewInstance@CMirroredTextureHighlightsChunk@@UBEPAVCChunkedFileChunk@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+## 00abc8e0 ?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ
+# leaf ?CreateNewInstance@C3DMeshFileTrianglesChunk@@UBEPAVCChunkedFileChunk@@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+## 008dec80 ?FrameUpdate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ
+# leaf ?FrameUpdate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ  source_a=yes  
+EQ        EQ                 0040dce0 b,o      pickany     21 leaf=n reach=n ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+EQ        EQ                 004cc340 b,o      pickany     36 leaf=n reach=n ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+## 00744b50 (addrs + new selves)
+EQ        EQ                 00744450 o        pickany      4 leaf=n reach=n ?GetSmellRadius@CTCPerceiveThing@@QBEMXZ
+## 00aa5a60 (addrs + new selves)
+EQ        EQ                 00aa7690 o        pickany      7 leaf=n reach=n ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+## 00ac4fe0 (addrs + new selves)
+EQ        EQ                 00aa7690 o        pickany      7 leaf=n reach=n ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+## 00abc8e0 (addrs + new selves)
+EQ        EQ                 00aa7690 o        pickany      7 leaf=n reach=n ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
+## new 00744440
+# leaf ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ  source_a=yes  
+## new 00744450
+# leaf ?GetSmellRadius@CTCPerceiveThing@@QBEMXZ  source_a=yes  
+## new 00aa7690
+# leaf ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z  source_a=yes  

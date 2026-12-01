@@ -1,0 +1,6 @@
+0048d400 GONE ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ 0049c770
+0048d400 REPRODUCES ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 00436ac0
+0048d400 pairs 3
+008a7f60 GONE ?GetAllWithTC@ThingSearchMethods@@QBEXABUHasTC@@AAUThingVector@@@Z 0048d400
+008a7f60 REPRODUCES ?SetForceVisible@CTCBob@@QAEXXZ 00787740
+008a7f60 pairs 4

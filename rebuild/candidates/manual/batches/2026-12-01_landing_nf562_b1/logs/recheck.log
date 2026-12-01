@@ -1,0 +1,23 @@
+addr       parity           behav  name
+004e10a8   RELOCATION_MATCH PASS   Copy
+005dbee0   RELOCATION_MATCH PASS   TransferBinaryIn
+005dbf50   RELOCATION_MATCH PASS   TransferBinaryIn
+0069c1b0   MATCH            PASS   PeekCurrentPos
+00744440   MATCH            PASS   GetMember_float0x3c_00744440
+00744450   MATCH            PASS   GetMember_float0x48_00744450
+007ca160   RELOCATION_MATCH PASS   PushBack_dword_007ca160
+0092bf30   RELOCATION_MATCH PASS   IsRunnable
+00946f30   RELOCATION_MATCH PASS   IsStillValid
+00aa7690   MATCH            PASS   InitNewInstance
+
+WINS: 10
+  004e10a8 RELOCATION_MATCH CCoinGameObstacleDef::?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
+  005dbee0 RELOCATION_MATCH CAnimComponentStrikeSpeedMultiplier::?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+  005dbf50 RELOCATION_MATCH CAnimComponentStrikeResponseAnim::?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z
+  0069c1b0 MATCH CAIGameCameraBase::?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ
+  00744440 MATCH _global::?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
+  00744450 MATCH _global::?GetSmellRadius@CTCPerceiveThing@@QBEMXZ
+  007ca160 RELOCATION_MATCH _global::?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z
+  0092bf30 RELOCATION_MATCH CAIStateGroup_MinionWander::?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ
+  00946f30 RELOCATION_MATCH CAIStateGroup_WanderAroundShops::?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ
+  00aa7690 MATCH CChunkedFileChunk::?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z

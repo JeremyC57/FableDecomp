@@ -1,0 +1,6 @@
+005dbee0 CAnimComponentStrikeSpeedMultiplier::TransferBinaryIn RELOCATION_MATCH
+FAIL 005dbee0 self   agree_unverified ?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@QAEXAAVCDataInputStream@@@Z
+OK   00993ca0 +5c    agree_pdb        ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CDataInputStream: #include "engine/CDataInputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimComponentStrikeSpeedMultiplier: #include "engine/CAnimComponentStrikeSpeedMultiplier.h"
+NAME_GATE FAIL (3)

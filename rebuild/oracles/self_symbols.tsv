@@ -3729,7 +3729,7 @@ address	symbol	status	leaf_given
 004e1049	??0CTavernGameDef@@QAE@XZ	RELOCATION_MATCH	??0CTavernGameDef@
 004e1086	?GetSizeofClass@CTavernGameDef@@UAEKXZ	MATCH	?GetSizeofClass@CTavernGameDef@@UAEKXZ
 004e108c	??1CAIStateGroup_HoverWanderAroundThing@@QAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_HoverWanderAroundThing@
-004e10a8	?Copy@CCoinGameObstacleDef@@QAIXHPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
+004e10a8	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
 004e1127	?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ	MATCH	?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ
 004e112d	?Copy@CTavernGameCoinGolfDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CTavernGameCoinGolfDef@@UAEXPBVCDefClassBase@@@Z
 004e11bd	?GetSizeofClass@CTavernGameCardBaseDef@@UAEKXZ	MATCH	?GetSizeofClass@CTavernGameCardBaseDef@@UAEKXZ
@@ -6070,8 +6070,8 @@ address	symbol	status	leaf_given
 005dbcd0	?TransferBinaryIn@CAnimComponentCombatMisc@@UAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@CAnimComponentCombatMisc@@UAEXAAVCMemoryDataInputStream@@@Z
 005dbda0	?TransferBinaryIn@CAnimComponentCombatFlourishTargetOffset_Methods@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	TransferBinaryIn
 005dbe30	?Cons_val@OuterAlloc@@QAEXPAUPair@@PBU2@@Z	RELOCATION_MATCH	TransferBinaryIn
-005dbee0	?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	TransferBinaryIn
-005dbf50	?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	TransferBinaryIn
+005dbee0	?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+005dbf50	?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@CAnimComponentStrikeResponseAnim@@UAEXAAVCMemoryDataInputStream@@@Z
 005dc000	?_Cons_val@@YIXPAUCons@@HPAUPair@@PAUPairV@@2@Z	RELOCATION_MATCH	??0?$pair@
 005dc020	?FindFirstAnimWithName@CAnimationSet@@QBEPBU?$pair@KVCAnimationEntry@@@std@@ABVCCharString@@@Z	RELOCATION_MATCH	?FindFirstAnimWithName@CAnimationSet@@
 005dc070	?TransferBinaryOut@CAnimationSet@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?TransferBinaryOut@CAnimationSet@@QBEXAAVCDataOutputStream@@@Z
@@ -7997,7 +7997,7 @@ address	symbol	status	leaf_given
 0069b960	??0?$CIntelligentPointer@$$CBVCThingGameObject@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0069bf30	??$GetRollingAverage@VC2DVector@@@CTools@@QAE?AVC2DVector@@ABV1@0M@Z	RELOCATION_MATCH	GetRollingAverage
 0069c140	?Copy_SElement48_0069c140@@YIPAUSElement48@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement48_0069c140
-0069c1b0	?PeekCurrentPos@CAIGameCameraBase@@QAE?AVC3DVector@@XZ	MATCH	PeekCurrentPos
+0069c1b0	?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ	MATCH	?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ
 0069c2f0	?Reset@CCountedPointer_0056c0f0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 0069c380	@CCountedPtr_assign@12	RELOCATION_MATCH	@CCountedPtr_assign@12
 0069c450	??0?$CIntelligentPointer@$$CBVCThingGameObject@@@@QAE@PBVCThingGameObject@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
@@ -11335,7 +11335,7 @@ address	symbol	status	leaf_given
 007c9e70	?GetClassTypeName@CTCCreatureGeneratorCreator@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureGeneratorCreator@@UBE?AVCCharString@@XZ
 007c9eb0	?CTCCreatureGeneratorCreator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007ca090	?Destroy_007ca090@@YIXPAUCCountedPointer@@0J@Z	MATCH	Destroy_007ca090
-007ca160	?PushBack_dword_007ca160@CRetailVector_dword@@QAEXABJ@Z	RELOCATION_MATCH	PushBack_dword_007ca160
+007ca160	?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z	RELOCATION_MATCH	?push_back@?$CArray@VCDefIndex@@@@QAEXABVCDefIndex@@@Z
 007ca5a0	??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@ABV?$CIntelligentPointer@VCThingObject@@@@AB_N@Z	RELOCATION_MATCH	??0?$pair
 007ca600	?Construct_PairIntelligentPointerThingObjectBool_007ca600@@YIXPAUCThingObjectBoolPair@@ABU1@@Z	RELOCATION_MATCH	Construct_PairIntelligentPointerThingObjectBool_007ca600
 007ca670	?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	PrepareToShowItems
@@ -13880,7 +13880,7 @@ address	symbol	status	leaf_given
 008a7d60	?GetThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@@Z	RELOCATION_MATCH	GetThingWithScriptName
 008a7e00	?GetRandomThingWithScriptName@CGameScriptInterfaceMethods@@QBE?AUScriptMethods@@ABVCCharString@@@Z	RELOCATION_MATCH	GetRandomThingWithScriptName
 008a7ec0	?EntitySetThingAsAllyOfThing@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	RELOCATION_MATCH	EntitySetThingAsAllyOfThing
-008a7f60	?ForceShipsVisible@CGameScriptInterfaceMethods@@QBEXXZ	RELOCATION_MATCH	ForceShipsVisible
+008a7f60	?ForceShipsVisible@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?ForceShipsVisible@CGameScriptInterface@@UBEXXZ
 008a8440	?GetPerceivingHeroEntityList@CGameScriptInterface@@UBE_NAAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	RELOCATION_MATCH	GetPerceivingHeroEntityList
 008a8af0	?GetAllThingsInLevel@CGameScriptInterface@@UBEJABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	RELOCATION_MATCH	?GetAllThingsInLevel@CGameScriptInterface@@UBEJABVCCharString@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
 008a8f20	?GetItemDefNamesFromContainer@CGameScriptInterface@@UBEXABVCScriptThing@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	RELOCATION_MATCH	?GetItemDefNamesFromContainer@CGameScriptInterface
@@ -16563,7 +16563,7 @@ address	symbol	status	leaf_given
 0092bc50	?Initialise@CAIStateGroup_AvoidRegionExit@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	Initialise
 0092bc60	?Update@CAIStateGroup_AvoidRegionExit@@UAEXXZ	RELOCATION_MATCH	Update
 0092bcb0	?IsRunnable@CAvoidStateView@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
-0092bf30	?Is@C@@QAEDXZ	RELOCATION_MATCH	IsRunnable
+0092bf30	?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ
 0092c070	?Update@CAIStateGroup_MinionWander@@UAEXXZ	RELOCATION_MATCH	Update
 0092c2e0	??1CAggregate_0092c2e0@@QAE@XZ	RELOCATION_MATCH	??1CAggregate_0092c2e0@
 0092c3b0	?GetFastTrack@CTCSleep@@QAE_NXZ	RELOCATION_MATCH	GetFastTrack
@@ -20214,7 +20214,7 @@ address	symbol	status	leaf_given
 00aa7620	?IsSuperChunk@CChunkedFileChunk@@UBEHXZ	MATCH	?IsSuperChunk@CChunkedFileChunk@@UBEHXZ
 00aa7630	?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ	MATCH	GetAsSuperChunk
 00aa7640	?CChunkedFileChunk_GetAsSuperChunk@@YIHXZ	MATCH	GetAsSuperChunk
-00aa7690	?InitNewInstance@CChunkedFileChunk@@QAEJJ@Z	MATCH	InitNewInstance
+00aa7690	?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z	MATCH	?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z
 00aa76a0	?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ	MATCH	?IsSuperChunk@CChunkedFileSuperChunk@@UBEHXZ
 00aa76b0	?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z	MATCH	GetAsSuperChunk
 00aa76c0	?CChunkedFileSuperChunk_GetAsSuperChunk@@YIPAXPAX@Z	MATCH	GetAsSuperChunk
@@ -28761,3 +28761,6 @@ address	symbol	status	leaf_given
 00918ac0	?InitCreaturePosition@CAIStateGroup_Gaze@@MAE_NXZ	RELOCATION_MATCH	?InitCreaturePosition@CAIStateGroup_Gaze@@MAE_NXZ
 00922fa0	?InitStateGroup@CAIStateGroup_ServeFood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	MATCH	?InitStateGroup@CAIStateGroup_ServeFood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
 00956460	?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ
+00744440	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ	MATCH	?GetSoundRadius@CTCPerceiveThing@@QBEMXZ
+00744450	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ	MATCH	?GetSmellRadius@CTCPerceiveThing@@QBEMXZ
+00946f30	?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_WanderAroundShops@@UBE_NXZ

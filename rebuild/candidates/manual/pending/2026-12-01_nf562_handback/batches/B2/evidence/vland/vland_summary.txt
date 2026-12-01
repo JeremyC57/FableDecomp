@@ -1,0 +1,8 @@
+0048d400 head WINS: 0
+0048d400 new   0048d400 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+0048d400 head_ns   0048d400 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PAVCThing@@
+0048d400 new_ns   0048d400 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+008a7f60 head   008a7f60 RELOCATION_MATCH CGameScriptInterface::ForceShipsVisible
+008a7f60 new   008a7f60 RELOCATION_MATCH CGameScriptInterface::?ForceShipsVisible@CGameScriptInterface@@UBEXXZ
+008a7f60 head_ns   008a7f60 RELOCATION_MATCH CGameScriptInterface::ForceShipsVisible
+008a7f60 new_ns   008a7f60 RELOCATION_MATCH CGameScriptInterface::?ForceShipsVisible@CGameScriptInterface@@UBEXXZ

@@ -68173,14 +68173,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00744440'
-        Module = '_global'
+        Module = 'CTCPerceiveThing'
         Source = '00/74/DrawGetSeaLevel_DrawGetSeaLevel_00744440.cpp'
         TestSource = '00/74/DrawGetSeaLevel_DrawGetSeaLevel_00744440_test.cpp'
         PassPattern = 'OK_00744440'
     }
     [pscustomobject]@{
         Address = '00744450'
-        Module = '_global'
+        Module = 'CTCPerceiveThing'
         Source = '00/74/DrawGetSeaLevel_DrawGetSeaLevel_00744450.cpp'
         TestSource = '00/74/DrawGetSeaLevel_DrawGetSeaLevel_00744450_test.cpp'
         PassPattern = 'OK_00744450'
@@ -75740,7 +75740,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055b880'
-        Module = 'CHoverable'
+        Module = 'NUISystem::CHoverable'
         Source = '00/55/CChangingStateComponent_Initialise_0055b880.cpp'
         TestSource = '00/55/CChangingStateComponent_Initialise_0055b880_test.cpp'
         PassPattern = 'PASS_0055b880'
@@ -166319,7 +166319,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007ca160'
-        Module = '_global'
+        Module = 'CArray<CDefIndex>'
         Source = '00/7c/global_PushBackdword007ca160_007ca160.cpp'
         TestSource = '00/7c/global_PushBackdword007ca160_007ca160_test.cpp'
         PassPattern = '007ca160_TEST PASS'

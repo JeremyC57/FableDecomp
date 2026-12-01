@@ -1,0 +1,2 @@
+# leaf ?InitNewInstance@CChunkedFileChunk@@MBEPAV1@PAV1@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        strong       7 leaf=n reach=n ?Reference@CInitNewInstanceReference@?A0x136e4df8@@QBEPAVCChunkedFileChunk@@PAV3@@Z

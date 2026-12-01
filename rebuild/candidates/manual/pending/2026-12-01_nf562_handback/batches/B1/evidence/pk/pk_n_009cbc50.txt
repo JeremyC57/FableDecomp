@@ -1,0 +1,7 @@
+# leaf ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z  source_a=yes  
+EQ        EQ                 00401630 b,o      pickany     30 leaf=n reach=n ??1CDiskFileWin32@@UAE@XZ
+EQ        EQ                 00401670 o        pickany      4 leaf=n reach=n ?GetLength@CDiskFileWin32@@UBEJXZ
+EQ        EQ                 004016b0 o        pickany     51 leaf=n reach=n ??_GCDiskFileWin32@@UAEPAXI@Z
+EQ        EQ                 00415c10 o        pickany     18 leaf=n reach=n ??0CAFile@@QAE@XZ
+EQ        EQ                 004192b0 c,o      pickany     30 leaf=n reach=n ??_GCAFile@@UAEPAXI@Z
+EQ        EQ                 00415c30 b,c,o    pickany     30 leaf=n reach=n ??0CDiskFileWin32@@QAE@XZ

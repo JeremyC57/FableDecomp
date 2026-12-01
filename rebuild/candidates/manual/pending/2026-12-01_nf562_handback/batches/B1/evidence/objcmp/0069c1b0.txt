@@ -1,0 +1,5 @@
+graded False ?PeekCurrentPos@CAIGameCameraBase@@QAE?AVC3DVector@@XZ -> ?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ
+leaf_raw_equal True leaf_masked_equal True 46 46
+DEF ?PeekCurrentPos@CAIGameCameraBase@@QAE?AVC3DVector@@XZ strong/code -> -
+DEF ?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ - -> strong/code
+DEF ?PeekWorldPos@CCamera@@QBEABVC3DVector@@XZ - -> pickany/code

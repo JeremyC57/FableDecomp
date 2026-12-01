@@ -1,0 +1,6 @@
+0048d400 CThingSearchTools::GetAllThings<CThing,std::vector<CThing*>,CThingFilter_HasTC> RELOCATION_MATCH
+FAIL 00436ac0 +7a    split_unknown    ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z   [landed: ??$_M_insert_overflow@UTag@NFoot008f7bd0@@@CThingVector@NFoot008f7bd0@@QAEXPAPAUCThing@1@ABQAU21@ABUTag@1@HH@Z,?InsertGrow@?$CRetailPtrVector@PAVCThing@@@@QAEXP]
+OK   0048d400 self   split_fixable    ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z   [landed: ?GetAllThings@CThingSearchTools@@QAEXABJAAU?$vector@PAVCThing@@@@@Z,?GetAllWithTC@ThingSearchMethods@@QBEXABUHasTC@@AAUThingVector@@@Z]
+OK   0049c770 +3     split_fixable    ?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ   [landed: ?PeekAllThings@CThingSearchTools@@QBEPAUCThingList@@XZ,?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ]
+OK   006a80a0 +48    agree_pdb        ??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z
+NAME_GATE FAIL (1)
