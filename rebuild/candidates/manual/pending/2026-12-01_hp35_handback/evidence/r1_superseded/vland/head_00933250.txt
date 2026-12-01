@@ -1,0 +1,5 @@
+  WARN leaf 'IsCreatureAssignedToTask' matches no symbol in 00933250.obj; graded the largest function
+  WARN leaf 'IsCreatureAssignedToTask' matches no symbol in 00933250.obj; graded the largest function
+00933250   WARN STANDIN_LEAF @Is_94b330@8 (catalog CVillageTaskCarryCrate::IsCreatureAssignedToTask; names another function)
+00933250   RELOCATION_MATCH PASS   IsCreatureAssignedToTask
+  00933250 RELOCATION_MATCH CVillageTaskCarryCrate::IsCreatureAssignedToTask

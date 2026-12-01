@@ -729,7 +729,7 @@ line	tag	address	correct_symbol	status	other_spellings
 734	541	0049d150	?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z	closed	
 735	541	006558ce	??0CEnginePrimitiveSprite@@QAE@ABVC3DVector@@KKGMMMW4EEnginePrimitiveBlendMode@@EEEEMW4EEngineInterpolationSet@@W4EEnginePrimitiveBlendOp@@@Z	closed	
 736	541	006c5800	?FindCriminalDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@PBVCThing@@@Z	closed	
-737	541	006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	partial	?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z || ?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z
+737	541	006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	partial	?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z
 738	541	0049d9d0	?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ	closed	
 739	541	00487dc0	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	closed	
 740	561	00403eb0	?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z	closed	
@@ -1489,7 +1489,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1587	sec3	004014a0	?Calc@CCRC@@SIKKPBXK@Z	closed	
 1588	sec3	00669d30	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	closed	
 1589	sec3	00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	partial	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z || ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z
-1590	sec3	006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	partial	?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z || ?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z
+1590	sec3	006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	partial	?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z
 1591	sec3	00830cb0	?DrawGetThingDisplayInformation@CThingAICreature@@UBE_NPAVCThingDrawInformation@@@Z	closed	
 1592	sec3	0082d1d0	?DrawGetThingDisplayInformation@CThingBuilding@@UBE_NPAVCThingDrawInformation@@@Z	open	GetHighlightInfo_slot34
 1593	sec3	006a9d10	?DrawGetThingDisplayInformation@CThingPlayerCreature@@UBE_NPAVCThingDrawInformation@@@Z	open	vfunc_34
@@ -2764,7 +2764,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3157	cg10	006a06e0	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z	partial	??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z || ??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z
 3158	cg10	006a23e0	?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXXZ	partial	?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@NRemap006a23e0@@QAEXXZ
 3159	cg10	006bd0f0	?find@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Const_traits@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@2@@2@ABW4EWorldMapNameGraphic@@@Z	open	??$find@W4EWorldMapNameGraphic@@@?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Const_traits@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@
-3160	cg10	006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	partial	?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z || ?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z
+3160	cg10	006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	partial	?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z
 3161	cg10	006c58f0	?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z	closed	
 3162	cg10	006e0880	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	partial	?Create@CTCDParticleEmitter@NFoot008f7bd0@@SIPAUCThing@2@JABUC3DVector@2@_N@Z
 3163	cg10	006e11a0	?SetEmitterUpdateParameters@CTCDParticleEmitter@@QAEXABV?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	partial	?SetEmitterUpdateParameters@CTCDParticleEmitter@NFoot008f7bd0@@QAEXABUCParticleUpdateParameters@2@@Z
@@ -5977,7 +5977,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7961	land1011bu	006a76b0	??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z	closed	
 7962	land1011bu	006af1c0	??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z	closed	
 7963	land1011bu	006bb390	?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z	closed	
-7964	land1011bu	006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	partial	?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z || ?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z
+7964	land1011bu	006c5630	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	partial	?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE?AV?$CDefPointer@VCOpinionDeedEffectsDef@@@@J@Z
 7965	land1011bu	006cfaa0	?FindMaritalHome@CTCWife@@ABEPAVCThingBuilding@@XZ	closed	
 7966	land1011bu	006cfc90	?SetAttractionIcon@CTCWife@@AAEX_NME@Z	closed	
 7967	land1011bu	006d3c40	?SetWifeLivingHere@CTCBuyableHouse@@QAEXPAVCThing@@@Z	closed	

@@ -7691,7 +7691,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?InitCreaturePosition@CAIBrain@@QAEXXZ	0088bbb0	0088bcb0
 ?Reset@CAIStateGroupBase@@QAEXXZ	008fcf50	0088bcb0
 ?InitiateDivorce@CTCWife@@QAEXXZ	006cef20	00960760
-?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z	006feae0	00960760
 ??0CPairVector@@QAE@ABU0@@Z	004cc290	004cd2b0
 ?insert@CPointerRecordList@@QAE?AUSListIterator@@U2@ABUSPointerRecord@@@Z	004ccc80	004cd2d0
 ?GetSubDefHairCard@CDefClassBase@@QAE_NAAUCDefPointer@@@Z	005da180	005d9430
@@ -14809,7 +14808,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABUCMessageEventFilter_IsLeaderDeath@@@Z	0095e6d0	0095e350
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	0095e350
 ??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z	006af3f0	0095e6d0
-?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z	006c5630	00960760
 ?GetPPlayerManager@CAIStateGroup_BanditKingCharge@@QAEPAVCPlayerManager@@XZ	008fcf90	009612f0
 ?GetPPlayerManager@CAIStateGroup_BanditKingThrowWeapons@@QAEPAVCPlayerManager@@XZ	008fcf90	00961550
 ??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z	004a96f0	00961e80

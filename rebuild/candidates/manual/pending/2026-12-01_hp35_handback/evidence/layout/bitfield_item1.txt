@@ -1,0 +1,2 @@
+   124:7-7 |   _Bool OnReactSetGreeted
+   124:7-7 |   unsigned char SpeechReaction

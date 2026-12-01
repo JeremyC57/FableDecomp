@@ -1,0 +1,3 @@
+address	kind	count_head	count_new	note
+00960760	strict SHARED_HEADER_AVAILABLE	12	5	HEAD's unchanged row-local CThingCreatureBase / CTCWife / CTCHero / CTCTalk / CAIBrain views, character-for-character orig/ (RHP33-2); every remaining warn is in HEAD
+006ceae0	scaffolding helper	0	1	?ReferenceResetLastOpinionReactionFrame@?A0x...: nf88 owner-form address helper (Fidelity: scaffolding, GOTCHAS nf140 / nf387), strong, NOADDR leaf=n reach=n; RHP35-1 accepted

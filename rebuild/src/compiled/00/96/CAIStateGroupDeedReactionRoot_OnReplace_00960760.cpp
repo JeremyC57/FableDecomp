@@ -11,65 +11,62 @@
 // Shape: HasTC forceinline (bitset test inline); deed-effects def SpeechReaction is a bit-field so the sign test is
 //   `test cl,cl; jns`; CDefPointer release is a member Release() with --RefCount; the speech release names
 //   `CWorldObject* world = GetPWorld()` first so the call precedes the argument pushes.
+// Leaf: ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ
+// HP35 r2 (2026-12-01, RHP35-2): the row-local CThing view (HEAD's, which NF564 gave a CBaseObject base) is the shared engine/CThing.h
+//   (FABLE_RETAIL_CTHING + _GETTC_EXPANDED: GetTC / PeekTC with the UsingComponents test, the out-of-line LowerBound 0x0040F020 / 0x004365B0 and the
+//   end-or-greater choice; IsDead for the +0x91 bit), and the speech manager is read through engine CWorld's +0x74 member
+//   (POpinionReactionManager_Data, the CCountedPointer's Data) in place of the row-local CWorldObject.
+// HP35 (2026-12-01, F564-1; HP34's design): the reaction component (interface 0x4F) is engine/CTCCreatureOpinionOfHero.h (FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+//   + _GREET) as FableWin's twin 0x02C2B2A0 reads it: SetHasInteracted / SetHasGreeted (inline, +0x340 / +0x341) and ResetLastOpinionReactionFrame
+//   through the header-lane opt-in FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_RESETREACTIONFRAME_INLINE (retail expands it: GetWorld 0x00686A70, then
+//   CWorld::GetFrame 0x0049D870 from engine/CWorld.h). The row-local CTCDeedReaction view, CWorld and the nf88 CTCBaseWorldAccess helper
+//   (RN564-1) are gone.
+// NF561 (2026-11-30, NF554-1 slot-named row, slot 10 of vftable 0x0128C9C0, inherited by DeedReactionRootFromSleep 0x0128C9FC): onto
+//   engine/CAIStateGroup_DeedReactionRoot.h (FABLE_RETAIL_CAISTATEGROUP_DEEDREACTIONROOT declares the public virtual OnReplace; ThingReactingTo a
+//   CIntelligentPointer<const CThing>, CurrentDeedType an EOpinionDeedType); Ego_r.pdb / FableWin.pdb ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ.
+//   The two stand-in callees respelled to their tabled PDB spellings: 0x006C5630 ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z
+//   (interface 0x51, tabled from 0x008508B0) and 0x006FEAE0 ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z
+//   (the world's +0x74 manager, tabled from 0x00960120) through bodiless declarations (r2/r3). Was the row-local ?OnReplace@CAIStateGroup_DeedReactionRoot@@QAEXXZ.
+//   The pointee base is the shared engine/CBaseObject.h (flattened, 8 bytes; CThing's +0x20 bitset unchanged).
+// NF564 (2026-12-01, NF561-2 reissue): the three row-local models under PDB class names are gone: COpinionDeedEffectsDef (engine/
+//   COpinionDeedEffectsDef.h; the +0x7C bit 7 test is its OnReactSetGreeted bit-field), CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h
+//   FABLE_RETAIL_CTCHEROOPINIONDEEDLOG + _DEEDS: PeekPDeedEffectsDef 0x006C5630) and COpinionReactionManager (engine/COpinionReactionManager.h
+//   FABLE_RETAIL_COPINIONREACTIONMANAGER_DEEDREACTIONS: LogDeedReactionPlayingSpeech 0x006FEAE0), with the shared CDefPointer (engine/CDefPointer.h),
+//   ETCInterfaceType (engine/ETCInterfaceType.h) and the retail CTCBase (FABLE_RETAIL_CTCBASE, which the deed log header includes) in place of the
+//   row-local copies. The FableWin twin (0x02C2B2A0) reads the 0x4F component as CTCCreatureOpinionOfHero (SetHasInteracted, SetHasGreeted,
+//   ResetLastOpinionReactionFrame); retail expands all three (the out-of-line copy is 0x006CEAE0). Leaf raw-equal to HEAD (592 bytes), 0 of 194
+//   instructions differ from retail.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAISTATEGROUP_DEEDREACTIONROOT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DEEDS
+#define FABLE_RETAIL_COPINIONREACTIONMANAGER_DEEDREACTIONS
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_GREET
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_RESETREACTIONFRAME_INLINE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "fable_compiler.h"
 class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#include "engine/ETCInterfaceType.h"
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-struct CDeedEffectsDef {
-    virtual void v00();
-    virtual void Destroy();                     // slot 1
-    long RefCount;                              // +0x04
-    unsigned char _pad08[0x7c - 8];
-    unsigned char Flags7cLow : 7;               // +0x7c
-    unsigned char SpeechReaction : 1;           // +0x7c bit 7
-    void Release() { if (--RefCount == 0) Destroy(); }
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    ~CDefPointer() { if (Object) Object->Release(); }
-    T* operator->() const { return Object; }
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad54[0x3d];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    FABLE_FORCEINLINE CTCBase* GetTC(long type)
-    {
-        long key = type;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)key);
-        return (it == map->end() || type < it->first ? map->end() : it)->second;
-    }
-    FABLE_FORCEINLINE const CTCBase* GetTC(long type) const
-    {
-        long key = type;
-        const CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)key);
-        return (it == map->end() || type < it->first ? map->end() : it)->second;
-    }
-};
+#include "engine/COpinionDeedEffectsDef.h"
+#include "engine/CThing.h"
 class CThingCreatureBase : public CThing { public:
 };
-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870
-struct CTCDeedReaction {                        // interface 0x4F
-    unsigned char _pad00[0x0c];
-    unsigned long ReactionFrame;                // +0x0c
-    unsigned char _pad10[0x340 - 0x10];
-    bool Reacted;                               // +0x340
-    bool SpeechReacted;                         // +0x341
-};
-struct CTCDeedEffects {                         // interface 0x51
-    CDefPointer<CDeedEffectsDef> GetDeedEffectsDef(long deedType) const;   // 0x006C5630
-};
+#include "engine/CWorld.h"
+#include "engine/CTCCreatureOpinionOfHero.h"
+#include "engine/EOpinionDeedType.h"
+enum EOpinionAttitudeType; enum EOpinionReactionType; class CTCOpinionSource;
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
 struct CTCTutorial {                            // interface 0xD7 (0x006CFE80 is ?IsAttractedToHero@CTCWife@@QBE_NXZ: T3 nf303, left for its port)
     bool IsActive() const;                      // 0x006CFE80
 };
@@ -87,33 +84,12 @@ class CTCHero { public:                         // interface 0x29
 class CTCTalk { public:                                // interface 0x0F
     void StopCurrentSpeech();                   // 0x006E2E60
 };
-struct CSpeechManager {
-    void ReleaseDeedSpeech(long deedType, long flag);   // 0x006FEAE0
-};
-struct CWorldObject {
-    unsigned char _pad00[0x74];
-    CSpeechManager* PSpeech;                    // +0x74
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-FABLE_FORCEINLINE bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+#include "engine/COpinionReactionManager.h"
+#include "engine/CIntelligentPointer.h"
+FABLE_FORCEINLINE bool IS_THING_ALIVE(const CIntelligentPointer<const CThing>& p)
 {
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
+    if (p.Get() != 0) {
+        if (!p.Get()->IsDead())
             return true;
     }
     return false;
@@ -122,57 +98,36 @@ class CAIBrain { public:
     unsigned char _pad00[0x18];
     CThingCreatureBase* Creature;               // +0x18
 };
-class CAIStateGroupBase { public:
-    virtual void v00();
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad08[0x0c];
-    CThingCreatureBase* GetCreature() const { return PBrain->Creature; }
-protected:
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-};
-struct CAIStateGroup_DeedReactionRoot : CAIStateGroupBase {
-    CIntelligentPointer<CThing> ThingReactingTo;    // +0x14
-    long CurrentDeedType;                       // +0x1c
-    long CurrentDeedHandle;                     // +0x20
-    bool DeedIsVirtual;                         // +0x24
-    unsigned char _pad25[0x28 - 0x25];
-    unsigned long LastThingOpinionSourceUID[2]; // +0x28
-    long LastOpinionSourceVirtualDeedID;        // +0x30
-    bool DeliveredReaction;                     // +0x34
-    bool DeliveredSpeech;                       // +0x35
-    void OnReplace();
-};
+#include "engine/CAIStateGroup_DeedReactionRoot.h"
 
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3; q1: the PDB member keeps its protected / private access and a friend line gives the caller access):
 //   0x00686A70 ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ (was ?GetWorld@CTCDeedReaction@@QAEPAVCWorld@@XZ)
-struct CAIStateGroup_DeedReactionRoot;
-class CTCBase { protected: CWorld& GetWorld() const; friend struct CAIStateGroup_DeedReactionRoot; };
+class CAIStateGroup_DeedReactionRoot;
 void CAIStateGroup_DeedReactionRoot::OnReplace()
 {
     if (DeliveredReaction) {
         if (!DeedIsVirtual) {
-            CThingCreatureBase* creature = GetCreature();
-            CTCDeedReaction* reaction;
-            if (creature->HasTC(0x4f))
-                reaction = (CTCDeedReaction*)creature->GetTC(0x4f);
+            CThingCreatureBase* creature = PBrain->Creature;
+            CTCCreatureOpinionOfHero* reaction;
+            creature->GetTC(TCI_CREATURE_OPINION_OF_HERO, &reaction);
             if (IS_THING_ALIVE(ThingReactingTo)) {
-                const CThing* thing = ThingReactingTo.GetPItem();
-                const CTCDeedEffects* effects;
-                if (thing->HasTC(0x51))
-                    effects = (const CTCDeedEffects*)thing->GetTC(0x51);
-                CDefPointer<CDeedEffectsDef> def = effects->GetDeedEffectsDef(CurrentDeedType);
-                reaction->Reacted = true;
-                if (def->SpeechReaction) {
-                    reaction->Reacted = true;
-                    reaction->SpeechReacted = true;
+                const CThing* thing = ThingReactingTo.Get();
+                const CTCHeroOpinionDeedLog* effects;
+                thing->PeekTC(TCI_HERO_OPINION_DEED_LOG, &effects);
+                CDefPointer<const COpinionDeedEffectsDef> def = effects->PeekPDeedEffectsDef(CurrentDeedType);
+                reaction->SetHasInteracted();
+                if (def->OnReactSetGreeted) {
+                    reaction->SetHasInteracted();
+                    reaction->SetHasGreeted();
                 }
-                reaction->ReactionFrame = (&reinterpret_cast<const CTCBase*>(reaction)->GetWorld())->GetFrame();
-                const CThingCreatureBase* me = GetCreature();
-                if (me->HasTC(0xd7) && reinterpret_cast<const CTCWife*>(((const CTCTutorial*)me->GetTC(0xd7)))->IsAttractedToHero()) {
-                    CThing* target = ThingReactingTo.GetPItem();
-                    if (target->HasTC(0x29)) {
-                        CTCHero* giver = (CTCHero*)target->GetTC(0x29);
+                reaction->ResetLastOpinionReactionFrame();
+                const CThingCreatureBase* me = PBrain->Creature;
+                const CTCWife* partner;
+                if (me->PeekTC(TCI_WIFE, &partner) && partner->IsAttractedToHero()) {
+                    CThing* target = const_cast<CThing*>(ThingReactingTo.Get());
+                    CTCHero* giver;
+                    if (target->GetTC(TCI_HERO, &giver)) {
                         if (giver)
                             giver->GiveTutorialForCategory(TUTORIAL_CATEGORY_FLIRTING, false);
                     }
@@ -181,19 +136,20 @@ void CAIStateGroup_DeedReactionRoot::OnReplace()
         } else
             LastOpinionSourceVirtualDeedID = CurrentDeedHandle;
         if (CurrentDeedType == 0x59) {
-            CThingCreatureBase* creature = GetCreature();
-            if (creature->HasTC(0xd7)) {
-                CTCWife* wife = (CTCWife*)creature->GetTC(0xd7);
+            CThingCreatureBase* creature = PBrain->Creature;
+            CTCWife* wife;
+            if (creature->GetTC(TCI_WIFE, &wife)) {
                 if (wife)
                     wife->InitiateDivorce();
             }
         }
     }
     if (DeliveredSpeech) {
-        CWorldObject* world = (CWorldObject*)&GetWorld();
-        world->PSpeech->ReleaseDeedSpeech(CurrentDeedType, 0);
+        CWorld* world = &GetWorld();
+        world->POpinionReactionManager_Data->LogDeedReactionPlayingSpeech(CurrentDeedType, false);
     }
-    CThingCreatureBase* creature = GetCreature();
-    if (creature->HasTC(0x0f))
-        ((CTCTalk*)creature->GetTC(0x0f))->StopCurrentSpeech();
+    CThingCreatureBase* creature = PBrain->Creature;
+    CTCTalk* talk;
+    if (creature->GetTC(TCI_TALK, &talk))
+        talk->StopCurrentSpeech();
 }

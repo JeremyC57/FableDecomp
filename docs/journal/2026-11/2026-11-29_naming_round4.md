@@ -1248,3 +1248,11 @@ grader took the largest function (F565-11; the row moves no status). The run was
 it the six self-equal slot pairs the witness stage derived were applied (tracker 0 moves), and the two rows NF565 restored to HEAD's
 text after its gates were checked against its gated objects (equal). NF565 departures (its NOTES): two commands refused by the
 classifier (a redirect to /tmp, a `cp` naming /dev/null); text restored after the gates; the laymove form (now NF565-1).
+
+**HP35 landed** (2026-12-01, RHP35-1..4): one add-only header opt-in and 2 rows; agree_pdb 32,630 -> 32,631. Round 1 came back with both
+units' kept row-local views changed (a CBaseObject base; a retyped PSpeech), which the advisor ruled out (RHP35-2, R522-7); HP35 was
+resumed and re-ported 0x00960760 on engine/CThing.h (0x00932990's engine form failed twice and is held). Coordinator checks: kept models
+equal to HEAD's, both leaf lines defined in the new objects, the only helper 0x006CEAE0's owner form (RHP35-1); includer sample (0x00930A70,
+the F8 row 0x00958CB0 and four more of the 64-row closure) identical before and after the header. HP35's two facts on the AnyGroup hold:
+0x0041CCE4 / 0x00429A45 end `pop ecx`, the emitted copy `add esp,4`; pk_all does not fold `??_E` to `??_G` (FINDINGS_LOG 2026-12-01 B).
+Every land_all stage passed first time; T3 nf303 0x006FEAE0 closed. HP36 takes the header slot.

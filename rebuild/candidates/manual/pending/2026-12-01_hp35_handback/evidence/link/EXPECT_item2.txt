@@ -1,0 +1,8 @@
+# HP35 item 2 (0x00933250 + 0x00932990) definer link, stated before the run (RHP8-6 / R504-8)
+# extras (HEAD objects): 0x0044AA60 (Leaf ??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z, a symbol 0x00932990 gains), 0x0048BD00 (??0 ..(T*)),
+#   0x0048BD20 (??4), 0x0040F020 / 0x004365B0 / 0x006804C0 (LowerBound), and the four other definers of the old stand-in self @Is_94b330@8
+#   (0x0084A950, 0x005CBDFA, 0x0094B330, 0x00654CB9).
+# set 0 = HEAD 0x00933250 + HEAD 0x00932990 + extras; set 1 = new 0x00933250 + new 0x00932990 + extras.
+# EXPECT unit: 0 duplicates added (set 0 already carries the @Is_94b330@8 duplicates of the five stand-in definers; set 1 one fewer).
+# EXPECT control (set 1 + planted copies of the new 0x00932990 and 0x00933250 objects): exactly 1 NEWDUP,
+#   ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ; the planted 0x00933250 copy adds none (its self is a pick-any instance).

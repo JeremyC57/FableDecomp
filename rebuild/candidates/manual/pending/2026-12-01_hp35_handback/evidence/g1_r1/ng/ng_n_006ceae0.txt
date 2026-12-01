@@ -1,0 +1,5 @@
+006ceae0 CTCCreatureOpinionOfHero::ResetLastOpinionReactionFrame RELOCATION_MATCH
+OK   0049d870 +9     agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   00686a70 +4     agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+OK   006ceae0 self   agree_pdb        ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ
+NAME_GATE PASS

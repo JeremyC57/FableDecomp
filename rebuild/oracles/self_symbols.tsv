@@ -16973,7 +16973,7 @@ address	symbol	status	leaf_given
 0095fe60	?InitStateGroup@CAIStateGroup_DeedReactionRoot@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	InitStateGroup
 0095fed0	?IsStillValid@CAIStateGroup_DeedReactionRoot@@UBE_NXZ	RELOCATION_MATCH	IsStillValid@CAIStateGroup_DeedReactionRoot
 00960070	?OnActivate@CAIStateGroup_DeedReactionRoot@@UAEXXZ	RELOCATION_MATCH	OnActivate
-00960760	?OnReplace@CAIStateGroup_DeedReactionRoot@@QAEXXZ	RELOCATION_MATCH	OnReplace
+00960760	?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ
 00960f80	??0CThingFilter_IsOpinionSourceWithFreshDeed@@QAE@PAVCBaseObject@@J_K@Z	RELOCATION_MATCH	??0CThingFilter_IsOpinionSourceWithFreshDeed@
 009612e0	?Initialise@CAIStateGroup_BanditKingLunge@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	Initialise
 009612f0	?IsRunnable@CAIStateGroup_BanditKingCharge@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_BanditKingCharge@@MAE_NXZ
@@ -28776,3 +28776,4 @@ address	symbol	status	leaf_given
 009292b0	?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ	RELOCATION_MATCH	?GetDiceGame@CAIStateGroup_BanditPlot@@MAEPAVCTCDiceGame@@XZ
 009500a0	?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_JackDragon@@UAEXXZ
 00954900	?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+006ceae0	?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ	RELOCATION_MATCH	?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ

@@ -1,0 +1,4 @@
+       145 |   unsigned char m_flags91
+   124:7-7 |   _Bool OnReactSetGreeted
+   124:7-7 |   unsigned char SpeechReaction
+   145:0-0 |   unsigned char Dead

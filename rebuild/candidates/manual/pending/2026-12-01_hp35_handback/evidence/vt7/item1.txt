@@ -1,0 +1,6 @@
+# HP35 r2 ??_7 definers (llvm-nm, defined), HEAD v new at 32e80dc364; control = HEAD object of the landed ctor 0x00901178 (recompiled)
+obj_gh/00960760.obj: 
+obj_gn/00960760.obj: 
+obj_gh/006ceae0.obj: 
+obj_gn/006ceae0.obj: 
+obj_x1/00901178.obj: ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ ??_7CAIStateGroup_DeedReactionRoot@@6B@ 

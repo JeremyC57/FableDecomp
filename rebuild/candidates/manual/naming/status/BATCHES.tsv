@@ -776,7 +776,7 @@ T1	other	CTCGatherPointBase	1	1	engine/CTCGatherPointBase.h	007ffdb0
 T1	other	CTCGraphicAppearanceAnimatedMesh	1	1		0077b250
 T1	other	CTCHaste	1	1	engine/CTCHaste.h	00800020
 T1	other	CTCHeroAttachableAppearanceModifiers	1	1	engine/CTCHeroAttachableAppearanceModifiers.h	00706290
-T1	other	CTCHeroOpinionDeedLog	1	2	engine/CTCHeroOpinionDeedLog.h	006c5630
+T1	other	CTCHeroOpinionDeedLog	1	1	engine/CTCHeroOpinionDeedLog.h	006c5630
 T1	other	CTCHeroReceiveItems	1	1	engine/CTCHeroReceiveItems.h	007cab30
 T1	other	CTCHeroStats	1	2	engine/CTCHeroStats.h	0057c2e6
 T1	other	CTCInventoryAbilities	1	1	engine/CTCInventoryAbilities.h	00c222b0
@@ -1143,6 +1143,7 @@ T3	signature	CEnginePrimitiveManagerRepeatedStaticMeshes	2	2	engine/CEnginePrimi
 T3	signature	CHitParameters	2	2	engine/CHitParameters.h	00789238 0087ff60
 T3	signature	CMiniMapDisplay	2	2	engine/CMiniMapDisplay.h	00829d90 0082ba00
 T3	signature	CNavigatorManager	2	2	engine/CNavigatorManager.h	00a14ee0 00a15470
+T3	signature	COpinionReactionManager	2	2	engine/COpinionReactionManager.h	006feae0 007004b0
 T3	signature	CPSCSplineBase	2	3	engine/CPSCSplineBase.h	00b215a0 00b22530
 T3	signature	CPersistContext	2	2	engine/CPersistContext.h	009baa10 009badd0
 T3	signature	CQuestManager	2	3	engine/CQuestManager.h	004b2510 004b3a20
@@ -1312,7 +1313,6 @@ T3	signature	CNavNavigableLeafNode	1	1	engine/CNavNavigableLeafNode.h	00a772d0
 T3	signature	CNavQuadTreeNode	1	1	engine/CNavQuadTreeNode.h	00a76580
 T3	signature	CNearestBuildingWithProperty	1	1		0065f056
 T3	signature	COpinionDeed	1	1	engine/COpinionDeed.h	006c54c0
-T3	signature	COpinionReactionManager	1	1	engine/COpinionReactionManager.h	007004b0
 T3	signature	CParticleProgram	1	1	engine/CParticleProgram.h	00ae1260
 T3	signature	CParticleSimulation	1	1	engine/CParticleSimulation.h	00adf760
 T3	signature	CPhysicsMeshObject	1	2	engine/CPhysicsMeshObject.h	00a12cc0
@@ -1444,7 +1444,6 @@ T3	other	CComponent	3	5		0052e830 005303f0 00535c10
 T3	other	CCreatureActionBase	3	11	engine/CCreatureActionBase.h	00692380 006925a0 006925e0
 T3	other	CDrawQuestInfo	3	5		006463f0 0064f6dc 00654593
 T3	other	CGameJoystickManager	3	4	engine/CGameJoystickManager.h	0049bb30 0049bb40 0049bb50
-T3	other	COpinionReactionManager	3	9	engine/COpinionReactionManager.h	006feae0 00700780 007008c0
 T3	other	COptimisedPrimitive	3	3	engine/COptimisedPrimitive.h	00ac7e10 00ac85d0 00acd900
 T3	other	CParticleMorphs	3	3		004e793c 004e794c 0081ad50
 T3	other	CSplinePosParamData	3	3		00b21450 00b214c0 00b21c90
@@ -1503,6 +1502,7 @@ T3	other	CMatrix4x4	2	2	engine/CMatrix4x4.h	00a5cab0 00a5cb00
 T3	other	CMessageEventFilter_IsTargettedAtThing	2	3		006af1e0 006af290
 T3	other	CMultiStatBar	2	2		00646d90 00646da7
 T3	other	CNetworkClient	2	2	engine/CNetworkClient.h	00419352 004ae9d0
+T3	other	COpinionReactionManager	2	7	engine/COpinionReactionManager.h	00700780 007008c0
 T3	other	CPhysicsForceModelBase	2	2		00850410 008fa7e0
 T3	other	CPixelFormat	2	3	engine/CPixelFormat.h	009e3800 009e3820
 T3	other	CPlayer	2	2	engine/CPlayer.h	006334f0 00633510
@@ -7083,7 +7083,6 @@ T3	emit ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$ve
 T3	emit ?GetStateGroupType@CAIStateGroup_CreatureRangedCombat2@@MBE?AW4EAIStateGroupType	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		00900e42
 T3	emit ?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAIC	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		0091e970
 T3	emit ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThin	CAIStateGroup_CreatureTakeCover	1	1	engine/CAIStateGroup_CreatureTakeCover.h	0097aae0
-T3	emit ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ	CAIStateGroup_DeedReactionRoot	1	1	engine/CAIStateGroup_DeedReactionRoot.h	00960760
 T3	emit ?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_EatAtTable	1	1		0096c870
 T3	emit ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ	CAIStateGroup_EatAtTavern	1	1		0096d260
 T3	emit ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J	CAIStateGroup_FireflyWander	1	1		00911f20

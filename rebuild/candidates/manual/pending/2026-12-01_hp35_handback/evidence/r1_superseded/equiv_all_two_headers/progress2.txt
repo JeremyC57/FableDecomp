@@ -1,0 +1,6 @@
+noflag 00 rc=0
+noflag 01 rc=0
+noflag 02 rc=0
+noflag 03 rc=0
+fin done
+JOBDONE

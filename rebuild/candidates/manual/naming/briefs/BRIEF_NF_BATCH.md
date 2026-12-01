@@ -2023,3 +2023,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     symbol in the object" was too broad.
   - **RHP34-2 corrected:** after 0x00429A45's respell `??_GCAnimFilterBase@@UAEPAXI@Z` still has an address, since 0x0041CCE4's self is
     that spelling (HP35, RHP35-3). The RHP34-2 route is withdrawn until HP35's two facts are in.
+- **HP35 (2026-12-01; coordinator via the advisor):**
+  - **RHP35-1: accepted.** 0x006CEAE0 on the header's inline body in nf88's owner form (an address helper only forces the owner copy);
+    checked: its `# leaf` names the member and the helper reads NOADDR leaf=n reach=n; 0x00960760's object has no helper or `?A0x`.
+  - **RHP35-2: no as handed back, for both units.** A kept row-local view that gains a base or a retyped member is more than a rename
+    (R522-7); RHP33-2 covers only views unchanged from HEAD. 0x00960760 was re-ported on engine/CThing.h and landed; 0x00932990's engine
+    form failed twice and is held with 0x00933250 and the CIntelligentPointer.h opt-in.
+  - **RHP35-3: the hold stands.** 0x0041CCE4 keeps `??_GCAnimFilterBase@@UAEPAXI@Z`. HP35's facts: 0x0041CCE4 / 0x00429A45 are the same
+    23-byte body ending `pop ecx` (size-optimised); 0x00834CD0 ends `add esp,4`, which is the emitted copy's form. pk_all does not fold
+    `??_E` to `??_G` (FINDINGS_LOG 2026-12-01 B).
+  - **RHP35-4: yes.** A declaration added to the shared header by the same run satisfies NF531-1's first condition.

@@ -1,0 +1,9 @@
+tag	line	address	unit_row	relation	action	note
+nf290	277	0x006AC390	00960760	reloc_target 0x004365B0 (col 3)	pull_and_restore	names an unchanged relocation target of 0x00960760 (const LowerBound, pair unchanged HEAD v new); restore byte-identical (R505-1)
+nf303	604	0x00A01B50	00960760	reloc_target (col 2)	pull_and_restore	GetPItem pair unchanged HEAD v new; restore byte-identical
+nf303	740	0x006FEAE0	00960760	reloc_target (col 2)	close	answered (R504-3): the line's one STANDIN table line (?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z, witness 0x00960760) is deleted by this unit; 0x00960760 now binds the PDB ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z; 0x006FEAE0 stays split_fixable on its own self spelling (J v W4EOpinionDeedType)
+nf303	816	0x006C5630	00960760	reloc_target (col 2)	pull_and_restore	narrowed: the STANDIN line (?GetDeedEffectsDef@CTCDeedEffects@@..., witness 0x00960760) is deleted; the SAME_TYPEDIFF line (witness 0x0095FED0) remains: restore
+nf321	2136	0x00904EE0	00960760	reloc_target 0x004365B0 (col 4)	pull_and_restore	names an unchanged relocation target; restore byte-identical
+nf321	2141	0x00965520	00960760	reloc_target 0x004365B0 (col 4)	pull_and_restore	names an unchanged relocation target; restore byte-identical
+nf340	2841	0x0040F020	00960760	reloc_target (col 2)	pull_and_restore	LowerBound pair unchanged HEAD v new; the new object's copy reads EQ at 0x0040F020 like HEAD's; restore byte-identical
+nf435	3374	family	00960760	reloc_target 0x0040F020 / 0x004365B0 (col 4)	pull_and_restore	names unchanged relocation targets; restore byte-identical

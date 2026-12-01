@@ -1,0 +1,2 @@
+006ceae0   RELOCATION_MATCH PASS   ResetLastOpinionReactionFrame
+  006ceae0 RELOCATION_MATCH CTCCreatureOpinionOfHero::?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ

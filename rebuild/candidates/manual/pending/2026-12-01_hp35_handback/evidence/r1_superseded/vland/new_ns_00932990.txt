@@ -1,0 +1,12 @@
+00932990   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToCriminal (engine/CAIStateGroup_MinionGuardReactToCriminal.h)
+00932990   WARN RELOC_NAME: ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z -> 00933250 labelled 'CVillageTaskCarryCrate::IsCreatureAssignedToTask'
+00932990   RELOCATION_MATCH PASS   IsRunnable
+  00932990 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToCriminal::?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ

@@ -1,0 +1,16 @@
+00960760   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_DeedReactionRoot (engine/CAIStateGroup_DeedReactionRoot.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00960760   WARN RELOC_NAME: ?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z -> 006c5630 labelled 'CTCHeroOpinionDeedLog::PeekPDeedEffectsDef'
+00960760   WARN RELOC_NAME: ?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z -> 006feae0 labelled 'COpinionReactionManager::LogDeedReactionPlayingSpeech'
+00960760   RELOCATION_MATCH PASS   OnReplace
+  00960760 RELOCATION_MATCH CAIStateGroup_DeedReactionRoot::OnReplace

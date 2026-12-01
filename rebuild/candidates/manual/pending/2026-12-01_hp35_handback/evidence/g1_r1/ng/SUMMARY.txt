@@ -1,0 +1,5 @@
+00960760 HEAD: NAME_GATE FAIL (26) | new: NAME_GATE FAIL (10)
+006ceae0 HEAD: NAME_GATE PASS | new: NAME_GATE PASS
+00933250 HEAD: NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ') | new: NAME_GATE PASS
+00932990 HEAD: NAME_GATE FAIL (21) | new: NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')
+00932990 HEAD: NAME_GATE FAIL (21) | new: NAME_GATE FAIL (18)

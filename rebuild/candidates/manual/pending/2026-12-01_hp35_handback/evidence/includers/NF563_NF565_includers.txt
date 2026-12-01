@@ -1,0 +1,6 @@
+# NF563 / NF565 rows in CTCCreatureOpinionOfHero.h's includer closure at 32e80dc364 (CIntelligentPointer.h is no longer edited: unit 00932990 held)
+# vland without (head = repo include) and with (new = HEADERS overlay) the overlay, strict and non-strict; objects compiled both ways, objcmp
+00930a70 strict head/new: HEADER_POLICY/HEADER_POLICY warns 12/12; non-strict RELOCATION_MATCH/RELOCATION_MATCH; objcmp: graded True ?IsRunnable@CAIStateGroup_MinionReactToPlayerInteraction@@UAE_NXZ leaf_raw_equal True leaf_masked_equal True 559 559 
+00930ee0 strict head/new: HEADER_POLICY/HEADER_POLICY warns 8/8; non-strict RELOCATION_MATCH/RELOCATION_MATCH; objcmp: graded True ?IsValid@CAIStateGroup_MinionReactToCriminal@@ABE_NXZ leaf_raw_equal True leaf_masked_equal True 297 297 
+00958cb0 strict head/new: HEADER_POLICY/HEADER_POLICY warns 8/8; non-strict RELOCATION_MATCH/RELOCATION_MATCH; objcmp: graded True ?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ leaf_raw_equal True leaf_masked_equal True 367 367 
+00958e20 strict head/new: HEADER_POLICY/HEADER_POLICY warns 7/7; non-strict RELOCATION_MATCH/RELOCATION_MATCH; objcmp: graded True ?IsStillValid@CAIStateGroup_MinionReactToCrime@@UBE_NXZ leaf_raw_equal True leaf_masked_equal True 216 216 

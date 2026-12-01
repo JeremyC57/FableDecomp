@@ -1,0 +1,6 @@
+         U ?GetFrame@CWorld@@SIJXZ
+         U ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+00000000 T ?ReferenceResetLastOpinionReactionFrame@?A0x9207ec39@@YAP8CTCCreatureOpinionOfHero@@AEXXZXZ
+00000000 T ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ
+00600c05 a @comp.id
+00000001 a @feat.00

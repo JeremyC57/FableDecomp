@@ -1,0 +1,18 @@
+# HP35 item 1 old-spelling text census at 32e80dc364 (rebuild/src/compiled + rebuild/tests; grep -l)
+## ReleaseDeedSpeech
+rebuild/src/compiled/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760.cpp
+rebuild/tests/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760_test.cpp
+## CSpeechManager
+rebuild/src/compiled/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760.cpp
+rebuild/tests/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760_test.cpp
+## CTCDeedEffects
+rebuild/src/compiled/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760.cpp
+rebuild/tests/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760_test.cpp
+## CTCDeedReaction
+rebuild/src/compiled/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760.cpp
+rebuild/tests/00/96/CAIStateGroupDeedReactionRoot_OnReplace_00960760_test.cpp
+## ResetLastOpinionReactionFrame (definers / callers)
+rebuild/src/compiled/00/6c/CTCCreatureOpinionOfHero_ResetLastOpinionReactionFrame_006ceae0.cpp
+rebuild/src/compiled/00/92/CAIStateGroupMinionReactToPlayerInteraction_TestOrDoInteraction_0092fab0.cpp
+rebuild/tests/00/6c/CTCCreatureOpinionOfHero_ResetLastOpinionReactionFrame_006ceae0_test.cpp
+rebuild/include/engine/CTCCreatureOpinionOfHero.h

@@ -1,0 +1,3 @@
+00933250   WARN STANDIN_LEAF ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z (catalog CVillageTaskCarryCrate::IsCreatureAssignedToTask; names another function)
+00933250   RELOCATION_MATCH PASS   IsCreatureAssignedToTask
+  00933250 RELOCATION_MATCH CVillageTaskCarryCrate::??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z

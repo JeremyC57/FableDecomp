@@ -1,0 +1,4 @@
+graded True ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 18 18
+DEF ?ReferenceResetLastOpinionReactionFrame@?A0x9207ec39@@YAP8CTCCreatureOpinionOfHero@@AEXXZXZ - -> strong/code
+DEF ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ strong/code -> pickany/code

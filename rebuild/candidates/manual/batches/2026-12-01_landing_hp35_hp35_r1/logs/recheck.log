@@ -1,0 +1,12 @@
+addr       parity           behav  name
+006ceae0   RELOCATION_MATCH PASS   ResetLastOpinionReactionFrame
+00960760   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+00960760   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00960760   RELOCATION_MATCH PASS   OnReplace
+
+WINS: 2
+  006ceae0 RELOCATION_MATCH CTCCreatureOpinionOfHero::?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ
+  00960760 RELOCATION_MATCH CAIStateGroup_DeedReactionRoot::?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ

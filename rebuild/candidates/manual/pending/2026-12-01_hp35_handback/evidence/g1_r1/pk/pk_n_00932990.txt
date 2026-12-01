@@ -1,0 +1,17 @@
+# leaf ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     32 leaf=n reach=n ?HasTC@CThing@@QBEKJ@Z
+NOADDR    NOADDR                    - -        pickany     39 leaf=n reach=n ??8CCharString@@QBE_NPBD@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ
+EQ        EQ                 0048bd20 b,c      pickany     26 leaf=n reach=n ??4?$CIntelligentPointer@VCThingPlayerCreature@@@@QAEAAV0@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?SetPointer@?$CIntelligentPointer@VCThingPlayerCreature@@@@AAEXPBVCThingPlayerCreature@@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ        EQ                 0048bd00 b,c      pickany     32 leaf=n reach=n ??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@PAVCThingPlayerCreature@@@Z
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z
+EQ        EQ                 004365b0 a,b      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ        EQ                 0040f020 a,b      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ        ADDR_CONFLICT(EQ)  006804c0 c        pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR    NOADDR                    - -        pickany     86 leaf=n reach=n ??$GetInterface@UCTCVillager@@@CThing@@QAE_NPAPAUCTCVillager@@J@Z
+NOADDR    NOADDR                    - -        pickany     52 leaf=n reach=n ??$GetTC@VCTCPerceiveThing@@@CThing@@QBEPAVCTCPerceiveThing@@J@Z

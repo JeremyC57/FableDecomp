@@ -1,0 +1,8 @@
+address	verdict	run	note
+0x00960760	ported	UNITS/hp35_r1	F564-1 + RHP35-2 r2 (engine CThing / CWorld): first engine probe RELOCATION_MATCH, leaf raw-equal; full regate at 32e80dc364
+0x006CEAE0	ported	UNITS/hp35_r1	joins unit 00960760: nf88 owner form (RHP35-1 accepted)
+0x00933250	held	-	unit 00932990 held (RHP35-2: 0x00932990's engine-CThing probe failed twice); drafts in held/rows
+0x00932990	held	-	RHP35-2 engine-CThing probes: 1 compile error (CCharString / CCharStringData redefinition: engine/CThing.h brings fable_string.h), 2 DIFFER(407v435) with fable_string.h's models (`== ""` resolved through ??BCCharString: the header's operator==(const char*) is not in the branch the row sees); held/rows/00932990_eng_probe2.cpp
+0x00429A45	held	-	item 3: RHP35-3 (hold stands)
+0x00834CD0	held	-	item 3: RHP35-3
+0x008350D0	held	-	item 3: RHP35-3

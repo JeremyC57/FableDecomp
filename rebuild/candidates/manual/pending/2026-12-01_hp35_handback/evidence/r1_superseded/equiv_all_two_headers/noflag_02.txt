@@ -1,0 +1,800 @@
+0078c4c0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CSpecialEffectsDef.h engine/CDefClassBase_GetSubDef.h engine/C3DVector.h engine/CVectorMap.h engine/CTCSpecialAbilities.h
+0078c4c0	test	NOT_INCLUDED	
+0078c610	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CSpecialEffectsDef.h engine/CDefClassBase_GetSubDef.h engine/C3DVector.h engine/CVectorMap.h engine/CTCSpecialAbilities.h
+0078c610	test	NOT_INCLUDED	
+0078daf0	src	NOT_INCLUDED	engine/CTCBerserk.h engine/GFFloatToLongCeil.h
+0078daf0	test	NOT_INCLUDED	
+0079a5f0	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h engine/CThing.h engine/CWorld.h engine/CTCSummonSpell.h
+0079a5f0	test	NOT_INCLUDED	
+0079aa90	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h engine/CThing.h engine/CWorld.h engine/CTCSummonSpell.h
+0079aa90	test	NOT_INCLUDED	
+0079bce0	src	NOT_INCLUDED	fable_string.h engine/CTCSummonSpell.h
+0079bce0	test	NOT_INCLUDED	
+0079bd00	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h engine/CThing.h engine/CWorld.h engine/CTCSummonSpell.h
+0079bd00	test	NOT_INCLUDED	
+0079c5f0	src	NOT_INCLUDED	engine/CTCBulletTime.h engine/GFFloatToLongCeil.h
+0079c5f0	test	NOT_INCLUDED	engine/GFFloatToLongCeil.h
+0079c660	src	NOT_INCLUDED	engine/CTCBulletTime.h engine/CThing.h
+0079c660	test	NOT_INCLUDED	
+0079c680	src	NOT_INCLUDED	engine/CTCBulletTime.h engine/GFFloatToLongCeil.h
+0079c680	test	NOT_INCLUDED	engine/GFFloatToLongCeil.h
+0079c6d0	src	NOT_INCLUDED	engine/CTCBulletTime.h engine/GFFloatToLongCeil.h
+0079c6d0	test	NOT_INCLUDED	engine/GFFloatToLongCeil.h
+0079d020	src	NOT_INCLUDED	fable_compiler.h engine/CTCBulletTime.h engine/CThing.h engine/CVectorMap.h engine/CEnvironmentSpellEffectInterpolator.h
+0079d020	test	NOT_INCLUDED	
+0079dc60	src	NOT_INCLUDED	fable_string.h engine/ETCInterfaceType.h engine/CTCBulletTime.h
+0079dc60	test	NOT_INCLUDED	
+0079f610	src	NOT_INCLUDED	engine/CTCWillLightning.h
+0079f610	test	NOT_INCLUDED	
+007a00e0	src	NOT_INCLUDED	fable_compiler.h engine/C3DVector.h engine/CVectorMap.h engine/CTCSpecialAbilities.h
+007a00e0	test	NOT_INCLUDED	
+007a71b0	src	NOT_INCLUDED	engine/CTCBase.h engine/EHeroAbility.h fable_compiler.h engine/CPlayer.h engine/C3DVector.h
+007a71b0	test	NOT_INCLUDED	
+007a75f0	src	NOT_INCLUDED	engine/CThing.h engine/CVectorMap.h engine/CPlayer.h
+007a75f0	test	NOT_INCLUDED	
+007aa370	src	NOT_INCLUDED	fable_compiler.h engine/CVectorMap.h engine/CPlayer.h
+007aa370	test	NOT_INCLUDED	fable_compiler.h
+007b9b00	src	NOT_INCLUDED	fable_string.h engine/CTCTavernTable.h
+007b9b00	test	NOT_INCLUDED	
+007c6aa0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CSpecialEffectsDef.h engine/CDefClassBase_GetSubDef.h engine/C3DVector.h engine/CThing.h engine/CVectorMap.h engine/CTCSpecialAbilities.h engine/CSpecialAbilitiesTurncoatSpellDef.h
+007c6aa0	test	NOT_INCLUDED	
+007c77c0	src	NOT_INCLUDED	engine/CTCTurncoatSpell.h
+007c77c0	test	NOT_INCLUDED	
+007c80f0	src	NOT_INCLUDED	engine/CTCTurncoat.h
+007c80f0	test	NOT_INCLUDED	
+007c9160	src	NOT_INCLUDED	stlport/fable_containers.h engine/ETCInterfaceType.h engine/CThing.h engine/CTCInventory.h engine/CTCFireballSpell.h engine/CASoundManager.h engine/CMainGameComponent.h engine/CDisplayEngine.h engine/CIEngine.h engine/NUISystem_CManager.h engine/NUISystem_CComponent.h engine/NUISystem_CDeletion.h engine/NUISystem_CAction.h engine/NUISystem_EActionType.h engine/CCountedPointer.h
+007c9160	test	NOT_INCLUDED	
+007c93b0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CSpecialEffectsDef.h engine/CDefClassBase_GetSubDef.h engine/C3DVector.h engine/CVectorMap.h engine/CTCSpecialAbilities.h
+007c93b0	test	NOT_INCLUDED	fable_compiler.h
+007c9590	src	NOT_INCLUDED	fable_string.h engine/CTCFireballSpell.h
+007c9590	test	NOT_INCLUDED	
+007c95b0	src	NOT_INCLUDED	stlport/fable_containers.h engine/ETCInterfaceType.h engine/CThing.h engine/CTCInventory.h engine/CTCFireballSpell.h engine/CASoundManager.h engine/CMainGameComponent.h engine/CDisplayEngine.h engine/CIEngine.h engine/NUISystem_CManager.h engine/NUISystem_CComponent.h engine/NUISystem_CDeletion.h engine/NUISystem_CAction.h engine/NUISystem_EActionType.h engine/CCountedPointer.h
+007c95b0	test	NOT_INCLUDED	
+007c98a0	src	NOT_INCLUDED	fable_compiler.h engine/CTCCreatureGenerator.h engine/CVectorMap.h
+007c98a0	test	NOT_INCLUDED	
+007cbd50	src	NOT_INCLUDED	fable_string.h engine/CTCHeroReceiveItems.h
+007cbd50	test	NOT_INCLUDED	
+007cc2b0	src	NOT_INCLUDED	fable_compiler.h engine/C3DVector.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CSpecialEffectsDef.h engine/CDefClassBase_GetSubDef.h engine/CVectorMap.h engine/CTCSpecialAbilities.h
+007cc2b0	test	NOT_INCLUDED	fable_compiler.h
+007cc470	src	NOT_INCLUDED	engine/CTCMultiArrow.h
+007cc470	test	NOT_INCLUDED	
+007cc480	src	NOT_INCLUDED	engine/CTCMultiArrow.h
+007cc480	test	NOT_INCLUDED	
+007cc4d0	src	NOT_INCLUDED	fable_compiler.h engine/EHeroAbility.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CSpecialEffectsDef.h engine/CDefClassBase_GetSubDef.h engine/C3DVector.h engine/CGameDefinitionManager.h engine/CTCSpecialAbilities.h
+007cc4d0	test	NOT_INCLUDED	
+007cc960	src	NOT_INCLUDED	fable_string.h engine/CTCMultiArrow.h
+007cc960	test	NOT_INCLUDED	
+007cc980	src	NOT_INCLUDED	engine/CTCMultiArrow.h
+007cc980	test	NOT_INCLUDED	
+007ccb00	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CSpecialEffectsDef.h engine/CDefClassBase_GetSubDef.h engine/CSpecialAbilitiesMultiStrikeDef.h engine/C3DVector.h engine/CTCSpecialAbilities.h
+007ccb00	test	NOT_INCLUDED	
+007cd7e0	src	NOT_INCLUDED	fable_string.h engine/CTCMultiStrike.h
+007cd7e0	test	NOT_INCLUDED	
+007ced10	src	NOT_INCLUDED	fable_string.h engine/CTCElectrocutedEffect.h
+007ced10	test	NOT_INCLUDED	
+007d4a60	src	NOT_INCLUDED	engine/CTCTavernGame.h
+007d4a60	test	NOT_INCLUDED	
+007d8140	src	NOT_INCLUDED	engine/CTCTavernGame.h
+007d8140	test	NOT_INCLUDED	
+007ddda0	src	NOT_INCLUDED	engine/C3DVector.h engine/CThing.h engine/CCombatActionBase.h
+007ddda0	test	NOT_INCLUDED	fable_compiler.h
+007e00d0	src	NOT_INCLUDED	fable_compiler.h engine/CWorld.h engine/C3DVector.h engine/CVectorMap.h engine/ETutorialCategory.h engine/CCountedPointer.h
+007e00d0	test	NOT_INCLUDED	
+007e2790	src	NOT_INCLUDED	engine/ETCInterfaceType.h engine/CTCBase.h engine/CMainGameComponent.h engine/CDisplayEngine.h engine/CPlayerGui.h engine/CWorld.h
+007e2790	test	NOT_INCLUDED	
+007e5b90	src	NOT_INCLUDED	fable_compiler.h engine/CCreatureActionBase.h engine/CCombatActionBase.h engine/CVectorMap.h engine/CTCBase.h
+007e5b90	test	NOT_INCLUDED	
+007e7fa0	src	NOT_INCLUDED	engine/CCreatureActionBase.h
+007e7fa0	test	NOT_INCLUDED	
+007ea2f0	src	NOT_INCLUDED	fable_string.h engine/C3DVector.h engine/CThing.h engine/CTCBase.h engine/CWorld.h engine/CBulletTimeManager.h engine/CTCPhysicsBase.h engine/NGraphicAppearance_CTCGraphicAppearance.h engine/NTargeting.h
+007ea2f0	test	NOT_INCLUDED	
+007ea580	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h engine/C3DVector.h engine/CThing.h engine/NGraphicAppearance_CTCGraphicAppearance.h engine/CTCBase.h engine/CWorld.h engine/CBulletTimeManager.h engine/CTCPhysicsBase.h engine/NTargeting.h engine/CTCTargeted.h
+007ea580	test	NOT_INCLUDED	
+007eb230	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+007eb230	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_PickupGameObject.h
+007eb3f0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+007eb3f0	test	NOT_INCLUDED	
+007eb520	src	NOT_INCLUDED	engine/CCreatureAction_PlayerInteractionViewQuests.h
+007eb520	test	NOT_INCLUDED	
+007eb530	src	NOT_INCLUDED	engine/CCreatureAction_PlayerInteractionViewQuests.h
+007eb530	test	NOT_INCLUDED	
+007eb5d0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+007eb5d0	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_PlayerInteractionViewQuests.h
+007eba90	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_LookThroughWindow.h
+007eba90	test	NOT_INCLUDED	
+007ebb30	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_LookThroughWindow.h
+007ebb30	test	NOT_INCLUDED	
+007ed040	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_DropWeapon.h
+007ed040	test	NOT_INCLUDED	
+007ed140	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_DropWeapon.h
+007ed140	test	NOT_INCLUDED	
+007ed6d0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+007ed6d0	test	NOT_INCLUDED	
+007ed780	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CThingCreatureBase.h
+007ed780	test	NOT_INCLUDED	
+007ed9f0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+007ed9f0	test	NOT_INCLUDED	
+007ee130	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+007ee130	test	NOT_INCLUDED	
+007eea50	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+007eea50	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_OpenChest.h
+007f05e0	src	NOT_INCLUDED	engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
+007f05e0	test	NOT_INCLUDED	
+007f53b0	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h stlport/fable_map.h engine/CDefString.h engine/CDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CASoundManager.h engine/CAtmosProcess.h engine/CWorld.h engine/CMainGameComponent.h engine/CTCBase.h
+007f53b0	test	NOT_INCLUDED	
+007f59f0	src	NOT_INCLUDED	fable_compiler.h engine/CPlayer.h
+007f59f0	test	NOT_INCLUDED	
+007f7650	src	NOT_INCLUDED	engine/CTCCreatureGenerator.h engine/CThing.h engine/CVectorMap.h
+007f7650	test	NOT_INCLUDED	
+007fcef0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/C2DExtentsI.h engine/CThing.h engine/CWorld.h engine/CTCMapwho.h engine/NThingMap_CThingMap.h engine/CThingSearchTools.h engine/C2DBoxI.h engine/CThingFilter_HasDefGlobalIndex.h
+007fcef0	test	NOT_INCLUDED	
+007fd110	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/C2DExtentsI.h engine/CThing.h engine/CWorld.h engine/CTCMapwho.h engine/NThingMap_CThingMap.h engine/CThingSearchTools.h engine/C2DBoxI.h engine/CThingFilter_HasScriptName.h
+007fd110	test	NOT_INCLUDED	
+00800540	src	NOT_INCLUDED	engine/CThing.h engine/C3DVector.h engine/CVectorMap.h engine/CTCBase.h engine/CTCCreatureNavigation.h
+00800540	test	NOT_INCLUDED	
+00802390	src	NOT_INCLUDED	fable_string.h engine/C3DVector.h engine/CTCTargetingPlayer.h
+00802390	test	NOT_INCLUDED	fable_string.h engine/C3DVector.h engine/CTCTargetingPlayer.h
+008025d0	src	NOT_INCLUDED	engine/CPlayer.h engine/CThing.h
+008025d0	test	NOT_INCLUDED	
+00802610	src	NOT_INCLUDED	engine/CTCBase.h engine/CDefPointer.h engine/C3DVector.h engine/CPlayer.h
+00802610	test	NOT_INCLUDED	
+008028d0	src	NOT_INCLUDED	fable_string.h engine/CThing.h engine/CPlayer.h engine/CTCWeapon.h engine/CInputEvent.h engine/CTargetingDef.h stlport/fable_algorithm.h
+008028d0	test	NOT_INCLUDED	
+00809030	src	NOT_INCLUDED	engine/CThing.h engine/CTCTargetingBase.h engine/CThingFilter_IsInTargetingRangeAndFOV.h
+00809030	test	NOT_INCLUDED	
+0080ffb0	src	NOT_INCLUDED	engine/C3DVector.h engine/CWorld.h engine/CThing.h
+0080ffb0	test	NOT_INCLUDED	
+00811450	src	NOT_INCLUDED	engine/ETCInterfaceType.h engine/CTCEntityEvents.h engine/CWorld.h
+00811450	test	NOT_INCLUDED	
+0081ea50	src	NOT_INCLUDED	engine/C3DVector.h engine/CMap.h engine/CHeightMap.h engine/GFFastFloatToLong.h engine/GFLimit.h
+0081ea50	test	NOT_INCLUDED	engine/CHeightMap.h engine/C3DVector.h engine/C3DVector.h engine/CMap.h engine/CHeightMap.h engine/GFFastFloatToLong.h engine/GFLimit.h
+0081ee60	src	NOT_INCLUDED	engine/CMap.h engine/CHeightMap.h engine/CGameMap.h
+0081ee60	test	NOT_INCLUDED	candidates/world_map_theme.h
+0081efc0	src	NOT_INCLUDED	engine/CMap.h engine/CHeightMap.h engine/CGameMap.h
+0081efc0	test	NOT_INCLUDED	candidates/world_map_theme.h
+0081f090	src	NOT_INCLUDED	engine/CMap.h engine/CHeightMap.h engine/CGameMap.h
+0081f090	test	NOT_INCLUDED	candidates/world_map_theme.h
+0081f170	src	NOT_INCLUDED	engine/CMap.h engine/CHeightMap.h engine/CGameMap.h
+0081f170	test	NOT_INCLUDED	candidates/world_map_theme.h
+0081f240	src	NOT_INCLUDED	engine/CMap.h engine/CHeightMap.h
+0081f240	test	NOT_INCLUDED	
+0081f910	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CDefinitionManager.h engine/CGameDefinitionManager.h engine/CMap.h
+0081f910	test	NOT_INCLUDED	
+0081fa20	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CDefinitionManager.h engine/CGameDefinitionManager.h engine/CMap.h
+0081fa20	test	NOT_INCLUDED	
+0081fa90	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CDefinitionManager.h engine/CGameDefinitionManager.h engine/CMap.h
+0081fa90	test	NOT_INCLUDED	
+008200b0	src	NOT_INCLUDED	engine/C3DVector.h engine/CMap.h engine/CHeightMap.h
+008200b0	test	NOT_INCLUDED	
+00820100	src	NOT_INCLUDED	engine/C3DVector.h engine/CMap.h engine/CHeightMap.h
+00820100	test	NOT_INCLUDED	
+00820140	src	NOT_INCLUDED	engine/C3DVector.h engine/CMap.h engine/CHeightMap.h
+00820140	test	NOT_INCLUDED	
+008201e0	src	NOT_INCLUDED	fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/C3DVector.h engine/CMap.h
+008201e0	test	NOT_INCLUDED	
+00820790	src	NOT_INCLUDED	fable_compiler.h engine/_quarantine/CMap.h engine/_quarantine/CThing.h engine/CWorld.h engine/CWorldMap.h engine/CScriptedMapBrush.h
+00820790	test	NOT_INCLUDED	fable_compiler.h
+008209c0	src	NOT_INCLUDED	fable_compiler.h engine/_quarantine/CMap.h engine/_quarantine/CThing.h engine/CWorld.h engine/CWorldMap.h engine/CScriptedMapBrush.h
+008209c0	test	NOT_INCLUDED	fable_compiler.h
+00821a80	src	NOT_INCLUDED	stlport/fable_containers.h engine/CCachedFile.h fable_string.h engine/CMap.h engine/CHeightMap.h engine/CGameMap.h engine/CFileFormatBrush.h engine/CGameDefinitionManager.h engine/CASuspendableProcess.h engine/GFGetTime.h engine/CGlobalDef.h
+00821a80	test	NOT_INCLUDED	
+00827850	src	NOT_INCLUDED	engine/CMap.h
+00827850	test	NOT_INCLUDED	
+00827860	src	NOT_INCLUDED	engine/CMap.h
+00827860	test	NOT_INCLUDED	
+0082add0	src	NOT_INCLUDED	engine/CMiniMapDisplay.h
+0082add0	test	NOT_INCLUDED	
+0082d0d0	src	NOT_INCLUDED	engine/CClass.h engine/CResourceList.h engine/CDefinitionManager.h engine/CThingPhysical.h engine/CThingGameObject.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CBaseClass.h engine/CBaseObject.h engine/C3DVector.h
+0082d0d0	test	NOT_INCLUDED	engine/CBaseObject.h engine/CClass.h engine/CResourceList.h engine/CDefinitionManager.h engine/CThingPhysical.h engine/CThingGameObject.h engine/CThingCreatureBase.h engine/CThingAICreature.h
+0082e090	src	NOT_INCLUDED	engine/CTCBuyableHouse.h engine/CVectorMap.h
+0082e090	test	NOT_INCLUDED	
+0082e0e0	src	NOT_INCLUDED	engine/CTCBuyableHouse.h engine/CVectorMap.h
+0082e0e0	test	NOT_INCLUDED	
+00830150	src	NOT_INCLUDED	engine/CClass.h engine/CResourceList.h engine/CDefinitionManager.h engine/CThingPhysical.h engine/CThingGameObject.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CBaseClass.h engine/CBaseObject.h engine/C3DVector.h
+00830150	test	NOT_INCLUDED	engine/CBaseObject.h engine/CClass.h engine/CResourceList.h engine/CDefinitionManager.h engine/CThingPhysical.h engine/CThingGameObject.h engine/CThingCreatureBase.h engine/CThingAICreature.h
+00835fd0	src	NOT_INCLUDED	fable_compiler.h engine/CCountedPointer.h engine/CBaseObject.h engine/CClass.h engine/_quarantine/CThing.h engine/CThingPhysical.h engine/CThingGameObject.h engine/C3DVector.h engine/CBaseClassNonCopyable.h engine/CTCBase.h engine/CTCPhysicsBase.h engine/_quarantine/CTCGraphicAppearance.h engine/_quarantine/CThingCreatureDef.h engine/CTCTargeted.h engine/CArray.h
+00835fd0	test	NOT_INCLUDED	fable_compiler.h
+00836810	src	NOT_INCLUDED	engine/CASoundManager.h engine/CThingSoundEmitter.h
+00836810	test	NOT_INCLUDED	
+00836840	src	NOT_INCLUDED	engine/CASoundManager.h engine/CThingSoundEmitter.h
+00836840	test	NOT_INCLUDED	
+00836870	src	NOT_INCLUDED	engine/CASoundManager.h engine/CThingSoundEmitter.h
+00836870	test	NOT_INCLUDED	
+008368a0	src	NOT_INCLUDED	engine/CASoundManager.h engine/CThingSoundEmitter.h
+008368a0	test	NOT_INCLUDED	
+008368d0	src	NOT_INCLUDED	engine/CASoundManager.h engine/CThingSoundEmitter.h
+008368d0	test	NOT_INCLUDED	
+008368f0	src	NOT_INCLUDED	engine/CASoundManager.h engine/CThingSoundEmitter.h
+008368f0	test	NOT_INCLUDED	
+008389c0	src	NOT_INCLUDED	engine/CThingGameObject.h
+008389c0	test	NOT_INCLUDED	engine/CThingGameObject.h
+0083b3e0	src	NOT_INCLUDED	fable_string.h engine/CThingPhysical.h engine/CThingGameObject.h engine/C3DVector.h
+0083b3e0	test	NOT_INCLUDED	
+0083c800	src	NOT_INCLUDED	fable_compiler.h engine/C3DVector.h engine/CVectorMap.h engine/CPlayer.h
+0083c800	test	NOT_INCLUDED	fable_compiler.h
+0083ca90	src	NOT_INCLUDED	fable_compiler.h engine/C3DVector.h engine/CVectorMap.h engine/CPlayer.h
+0083ca90	test	NOT_INCLUDED	fable_compiler.h
+0083d710	src	NOT_INCLUDED	fable_string.h engine/CThingPhysical.h engine/CThingGameObject.h engine/C3DVector.h
+0083d710	test	NOT_INCLUDED	
+00842140	src	NOT_INCLUDED	engine/CCreatureAction_UseWallMount.h
+00842140	test	NOT_INCLUDED	engine/CCreatureAction_UseWallMount.h
+008421c0	src	NOT_INCLUDED	engine/CCreatureAction_GetOutOfBed.h
+008421c0	test	NOT_INCLUDED	
+00842250	src	NOT_INCLUDED	engine/CCreatureAction_YellOverHere.h
+00842250	test	NOT_INCLUDED	
+00842260	src	NOT_INCLUDED	engine/CCreatureAction_DowseFire.h
+00842260	test	NOT_INCLUDED	
+008422e0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureActionBase.h engine/CCreatureAction_ShowFear.h
+008422e0	test	NOT_INCLUDED	
+008422f0	src	NOT_INCLUDED	engine/CCreatureAction_ShowLove.h
+008422f0	test	NOT_INCLUDED	
+008426e0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_PlayAnimation.h
+008426e0	test	NOT_INCLUDED	
+00842710	src	NOT_INCLUDED	engine/CCreatureAction_PlayAnimation.h
+00842710	test	NOT_INCLUDED	
+008427e0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CThingCreatureBase.h engine/CWorld.h
+008427e0	test	NOT_INCLUDED	
+008428b0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CThingCreatureBase.h
+008428b0	test	NOT_INCLUDED	
+00842c00	src	NOT_INCLUDED	engine/CCreatureAction_PerformExpression.h rebuild_abi.h
+00842c00	test	NOT_INCLUDED	engine/CCreatureAction_PerformExpression.h rebuild_abi.h
+00842c50	src	NOT_INCLUDED	engine/CCreatureAction_PerformExpressionExtended.h rebuild_abi.h
+00842c50	test	NOT_INCLUDED	engine/CCreatureAction_PerformExpressionExtended.h rebuild_abi.h
+00842fd0	src	NOT_INCLUDED	engine/CDefinitionManager.h engine/CIVCountedPointeeBase.h engine/CCreatureActionBase.h engine/CThingCreatureBase.h
+00842fd0	test	NOT_INCLUDED	
+00843940	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_PlayAnimation.h engine/CCreatureAction_PlayAnimationWithLookTurning.h engine/CThingCreatureBase.h engine/CCountedPointer.h
+00843940	test	NOT_INCLUDED	
+00843a80	src	NOT_INCLUDED	engine/CIVCountedPointeeBase.h engine/CCreatureActionBase.h engine/CCreatureAction_PlayAnimation.h
+00843a80	test	NOT_INCLUDED	
+00843b40	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_PlayAnimation.h engine/CThingCreatureBase.h engine/CCountedPointer.h
+00843b40	test	NOT_INCLUDED	
+00844260	src	NOT_INCLUDED	engine/CWorld.h
+00844260	test	NOT_INCLUDED	
+008442f0	src	NOT_INCLUDED	engine/CWorld.h
+008442f0	test	NOT_INCLUDED	
+00844380	src	NOT_INCLUDED	engine/CWorld.h
+00844380	test	NOT_INCLUDED	
+00844410	src	NOT_INCLUDED	engine/CWorld.h
+00844410	test	NOT_INCLUDED	
+00845fe0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CThingCreatureBase.h engine/CVectorMap.h engine/CThing.h
+00845fe0	test	NOT_INCLUDED	
+00847ac0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefPointer.h engine/CCarryableDef.h engine/CDefClassBase_GetSubDef.h engine/CCreatureActionBase.h engine/_quarantine/CThing.h engine/CThingCreatureBase.h engine/CBaseObject.h fable_string.h engine/C3DVector.h engine/CVectorMap.h
+00847ac0	test	NOT_INCLUDED	fable_compiler.h
+00847fb0	src	NOT_INCLUDED	fable_compiler.h engine/CVectorMap.h engine/CCreatureActionBase.h
+00847fb0	test	NOT_INCLUDED	fable_compiler.h
+00849320	src	NOT_INCLUDED	fable_compiler.h engine/CVectorMap.h engine/CTCPerceiveThing.h
+00849320	test	NOT_INCLUDED	
+0084a5f0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefPointer.h engine/CCarryableDef.h engine/CDefClassBase_GetSubDef.h engine/CCreatureAction_PickupGameObject.h engine/CCreatureActionBase.h engine/_quarantine/CThing.h engine/CThingCreatureBase.h engine/CBaseObject.h fable_string.h engine/C3DVector.h engine/CVectorMap.h
+0084a5f0	test	NOT_INCLUDED	fable_compiler.h
+0084a820	src	NOT_INCLUDED	engine/CCreatureAction_DropGenericBox.h
+0084a820	test	NOT_INCLUDED	
+0084a830	src	NOT_INCLUDED	engine/CCreatureAction_PlayConversationAnimation.h
+0084a830	test	NOT_INCLUDED	
+0084a850	src	NOT_INCLUDED	engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h
+0084a850	test	NOT_INCLUDED	
+0084a860	src	NOT_INCLUDED	engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h
+0084a860	test	NOT_INCLUDED	
+0084aaa0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_ActivateZTarget.h
+0084aaa0	test	NOT_INCLUDED	
+0084ab80	src	NOT_INCLUDED	engine/CCreatureAction_YellOverHere.h
+0084ab80	test	NOT_INCLUDED	
+0084ac00	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_StartFillingTankard.h
+0084ac00	test	NOT_INCLUDED	
+0084ac20	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_StopFillingTankard.h
+0084ac20	test	NOT_INCLUDED	
+0084ac60	src	NOT_INCLUDED	engine/CCreatureAction_PlayAnimationWithLookTurning.h
+0084ac60	test	NOT_INCLUDED	
+0084b420	src	NOT_INCLUDED	engine/CCreatureAction_FillBucket.h
+0084b420	test	NOT_INCLUDED	
+0084b490	src	NOT_INCLUDED	engine/CCreatureAction_PlayAnimationFromIndex.h
+0084b490	test	NOT_INCLUDED	
+0084b4a0	src	NOT_INCLUDED	engine/CCreatureAction_PlayAnimationFromIndex.h
+0084b4a0	test	NOT_INCLUDED	
+0084b4c0	src	NOT_INCLUDED	engine/CCreatureAction_Hammer.h
+0084b4c0	test	NOT_INCLUDED	
+0084bd10	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084bd10	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_PerformExpression.h
+0084be00	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084be00	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_PerformExpressionExtended.h
+0084bed0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084bed0	test	NOT_INCLUDED	
+0084bf70	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084bf70	test	NOT_INCLUDED	
+0084c010	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_ActivateZTarget.h
+0084c010	test	NOT_INCLUDED	
+0084c040	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c040	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_UseLamp.h
+0084c0c0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c0c0	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_UseWallMount.h
+0084c140	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c140	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_ShopkeeperGetOut.h
+0084c290	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c290	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_BlowHorn.h
+0084c310	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_PlayAnimation.h
+0084c310	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_PlayAnimation.h
+0084c3b0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h
+0084c3b0	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h
+0084c460	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_PlayAnimationFromIndex.h
+0084c460	test	NOT_INCLUDED	
+0084c510	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c510	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_DowseFire.h
+0084c5c0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c5c0	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_FillBucket.h
+0084c640	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c640	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_PickUpGenericBox.h
+0084c6c0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_DropGenericBox.h
+0084c6c0	test	NOT_INCLUDED	
+0084c6f0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_ShowFear.h
+0084c6f0	test	NOT_INCLUDED	
+0084c720	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c720	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_ShowLove.h
+0084c7a0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_YellOverHere.h
+0084c7a0	test	NOT_INCLUDED	
+0084c7d0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_AlertToPlayer.h
+0084c7d0	test	NOT_INCLUDED	
+0084c800	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c800	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c850	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c850	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_Hammer.h
+0084c8d0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c8d0	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_ActivateQuest.h
+0084c970	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c970	test	NOT_INCLUDED	
+0084c9f0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084c9f0	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084ca30	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_StartFillingTankard.h
+0084ca30	test	NOT_INCLUDED	
+0084ca60	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_StopFillingTankard.h
+0084ca60	test	NOT_INCLUDED	
+0084ca90	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084ca90	test	NOT_INCLUDED	
+0084cb10	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+0084cb10	test	NOT_INCLUDED	
+0084cde0	src	NOT_INCLUDED	engine/NCameraModes_CBase.h engine/CGameCameraManager.h
+0084cde0	test	NOT_INCLUDED	
+0084d2b0	src	NOT_INCLUDED	engine/NCameraModes_CBase.h engine/CGameCameraManager.h engine/CWorld.h
+0084d2b0	test	NOT_INCLUDED	
+0084d2f0	src	NOT_INCLUDED	engine/CCameraModeDef.h engine/CGameCameraManager.h engine/NCameraModes_CBase.h
+0084d2f0	test	NOT_INCLUDED	
+0084d7e0	src	NOT_INCLUDED	engine/C3DVector.h engine/CThing.h engine/CGameCameraManager.h
+0084d7e0	test	NOT_INCLUDED	
+0084dfe0	src	NOT_INCLUDED	engine/CGameCameraManager.h engine/C3DVector.h
+0084dfe0	test	NOT_INCLUDED	
+0084e110	src	NOT_INCLUDED	engine/C3DVector.h engine/NCameraModes_CBase.h engine/CGameCameraManager.h
+0084e110	test	NOT_INCLUDED	
+0084eaf0	src	NOT_INCLUDED	engine/C3DVector.h engine/NCameraModes_CTools.h
+0084eaf0	test	NOT_INCLUDED	
+0084f1b0	src	NOT_INCLUDED	engine/CGameCameraManager.h
+0084f1b0	test	NOT_INCLUDED	
+008545f0	src	NOT_INCLUDED	engine/CCreatureAction_SpiritAttack.h
+008545f0	test	NOT_INCLUDED	
+008546a0	src	NOT_INCLUDED	engine/CCreatureAction_SpiritReturnToHero.h
+008546a0	test	NOT_INCLUDED	
+008550a0	src	NOT_INCLUDED	engine/CCreatureAction_SpiritHitResponse.h
+008550a0	test	NOT_INCLUDED	engine/CCreatureAction_SpiritHitResponse.h
+008550b0	src	NOT_INCLUDED	engine/CCreatureAction_SpiritHitResponse.h
+008550b0	test	NOT_INCLUDED	engine/CCreatureAction_SpiritHitResponse.h
+008550e0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_SpiritReturnToHero.h
+008550e0	test	NOT_INCLUDED	
+00855190	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+00855190	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_SpiritHitResponse.h
+00855200	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_SpiritReturnToHero.h
+00855200	test	NOT_INCLUDED	
+00855230	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+00855230	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_SpiritAttack.h
+00855d50	src	NOT_INCLUDED	engine/CCreatureAction_BlockRespond.h
+00855d50	test	NOT_INCLUDED	
+00857430	src	NOT_INCLUDED	fable_compiler.h engine/CCreatureActionBase.h engine/CCombatActionBase.h
+00857430	test	NOT_INCLUDED	
+00857b70	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/_quarantine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CTCCombat.h
+00857b70	test	NOT_INCLUDED	fable_compiler.h
+008597a0	src	NOT_INCLUDED	engine/CThing.h engine/CVectorMap.h engine/CWorld.h
+008597a0	test	NOT_INCLUDED	fable_compiler.h
+0085f200	src	NOT_INCLUDED	fable_compiler.h engine/CPlayer.h
+0085f200	test	NOT_INCLUDED	
+0085fb30	src	NOT_INCLUDED	fable_compiler.h engine/CClass.h engine/_quarantine/CThing.h engine/CThingPhysical.h engine/CThingGameObject.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CBaseObject.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h engine/CBaseClassNonCopyable.h engine/CCountedPointer.h engine/CTCBase.h engine/CVectorMap.h
+0085fb30	test	NOT_INCLUDED	fable_compiler.h
+00860130	src	NOT_INCLUDED	fable_string.h engine/CThing.h engine/CCreatureActionBase.h engine/CCountedPointer.h
+00860130	test	NOT_INCLUDED	
+00860210	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+00860210	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_GetOutOfBed.h
+00860300	src	NOT_INCLUDED	engine/CVillageTaskSecuritySweep.h
+00860300	test	NOT_INCLUDED	
+008648a0	src	NOT_INCLUDED	fable_compiler.h engine/CTCVillage.h engine/CVectorMap.h
+008648a0	test	NOT_INCLUDED	
+008651b0	src	NOT_INCLUDED	engine/CThing.h engine/CThingBaseDef.h engine/CTCPhysicsBase.h engine/CMainGameComponent.h engine/CWorld.h engine/CTCCreatureHitNotification.h
+008651b0	test	NOT_INCLUDED	engine/CEnginePrimitiveWeaponTrail.h
+00865a70	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_BeDazed.h
+00865a70	test	NOT_INCLUDED	
+00865a80	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_BeDazed.h
+00865a80	test	NOT_INCLUDED	
+00865a90	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_BeDazed.h
+00865a90	test	NOT_INCLUDED	
+00865b40	src	NOT_INCLUDED	engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
+00865b40	test	NOT_INCLUDED	
+00865eb0	src	NOT_INCLUDED	engine/CAnimationEntry.h engine/CAnimComponentFollowingOnAnim.h engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h
+00865eb0	test	NOT_INCLUDED	
+00866d80	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/_quarantine/CCombatActionBase.h engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h engine/_quarantine/CThingCreatureDef.h engine/C3DVector.h
+00866d80	test	NOT_INCLUDED	fable_compiler.h
+00868390	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+00868390	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+008683d0	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_BeDazed.h
+008683d0	test	NOT_INCLUDED	
+008717a0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/_quarantine/CThing.h engine/C3DVector.h engine/CVectorMap.h
+008717a0	test	NOT_INCLUDED	
+00871cc0	src	NOT_INCLUDED	engine/CCreatureActionBase.h
+00871cc0	test	NOT_INCLUDED	
+00871fd0	src	NOT_INCLUDED	engine/NCameraModes_CStringAndCageBase.h engine/NCameraModes_CTools.h
+00871fd0	test	NOT_INCLUDED	
+00872050	src	NOT_INCLUDED	engine/CGameCameraManager.h engine/C3DVector.h engine/CThing.h
+00872050	test	NOT_INCLUDED	
+00875120	src	NOT_INCLUDED	engine/C3DVector.h engine/NCameraModes_CTools.h
+00875120	test	NOT_INCLUDED	
+00875b10	src	NOT_INCLUDED	engine/C3DVector.h engine/CMeshIntersectionData.h engine/CPhysicsMeshObject.h engine/NCameraModes_CTools.h
+00875b10	test	NOT_INCLUDED	
+00875f00	src	NOT_INCLUDED	fable_string.h engine/C3DVector.h engine/CThing.h engine/CTCBase.h engine/CTCPhysicsBase.h engine/CPhysicsMeshObject.h engine/NCameraModes_CTools.h
+00875f00	test	NOT_INCLUDED	
+008764e0	src	NOT_INCLUDED	rebuild_abi.h engine/GFSin.h engine/GFCos.h engine/GFSqr.h engine/GFExp.h engine/GFTanh.h engine/CIEngine.h engine/CEnginePrimitivePrepareInfo.h engine/CEnginePrimitiveLine.h engine/CEnginePrimitiveEnums.h engine/CEngineRenderEnums.h engine/CWorld.h fable_game.h
+008764e0	test	NOT_INCLUDED	rebuild_abi.h engine/GFSin.h engine/GFCos.h engine/GFSqr.h engine/GFExp.h engine/GFTanh.h engine/CIEngine.h engine/CEnginePrimitivePrepareInfo.h engine/CEnginePrimitiveLine.h engine/CEnginePrimitiveEnums.h engine/CEngineRenderEnums.h engine/CWorld.h fable_game.h engine/CRGBFloatColour.h
+0087bf40	src	NOT_INCLUDED	fable_compiler.h engine/CDefPointer.h engine/_quarantine/CThing.h engine/CThingGameObject.h engine/CGameCameraManager.h
+0087bf40	test	NOT_INCLUDED	fable_compiler.h
+0087c580	src	NOT_INCLUDED	engine/CPlayer.h engine/CBaseClass.h engine/CPlayerManager.h engine/CThingCreatureBase.h engine/_quarantine/CThing.h
+0087c580	test	NOT_INCLUDED	
+0087e830	src	NOT_INCLUDED	engine/CCreatureAction_StabbedToDeath.h
+0087e830	test	NOT_INCLUDED	
+0087fe50	src	NOT_INCLUDED	engine/CCreatureAction_StabbedToDeath.h
+0087fe50	test	NOT_INCLUDED	
+0087fe60	src	NOT_INCLUDED	engine/CCreatureAction_StabbedToDeath.h
+0087fe60	test	NOT_INCLUDED	
+0087fe80	src	NOT_INCLUDED	engine/CCreatureAction_StabbedToDeath.h
+0087fe80	test	NOT_INCLUDED	
+008800c0	src	NOT_INCLUDED	engine/CCreatureAction_StabbedToDeath.h
+008800c0	test	NOT_INCLUDED	
+0088df80	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/EPlayerMode.h engine/CPlayerManager.h engine/CPlayer.h
+0088df80	test	NOT_INCLUDED	rebuild_abi.h
+0088e070	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088e070	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088e0f0	src	NOT_INCLUDED	engine/CAIGameCameraBase.h engine/CWorld.h engine/CGameScriptInterface.h
+0088e0f0	test	NOT_INCLUDED	
+0088e380	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088e380	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f450	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f450	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f460	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f460	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f950	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f950	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f960	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f960	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f970	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088f970	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h
+0088fe00	src	NOT_INCLUDED	engine/CHeroLogBook.h engine/CPlayer.h engine/CPlayerManager.h
+0088fe00	test	NOT_INCLUDED	
+0088fe40	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CGameTimeManager.h
+0088fe40	test	NOT_INCLUDED	
+0088fe80	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CGameTimeManager.h
+0088fe80	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CGameTimeManager.h
+0088fee0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CWorld.h engine/CEnvironment.h engine/CGameDefinitionManager.h engine/CGameScriptInterface.h
+0088fee0	test	NOT_INCLUDED	engine/CGameScriptInterface.h
+0088ff10	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CEnvironment.h
+0088ff10	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CEnvironment.h
+0088ffb0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CWorld.h engine/CEnvironment.h engine/CGameDefinitionManager.h engine/CGameScriptInterface.h
+0088ffb0	test	NOT_INCLUDED	engine/CGameScriptInterface.h
+0088fff0	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CEnvironment.h
+0088fff0	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CEnvironment.h
+00890010	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CWorld.h engine/CEnvironment.h engine/CGameDefinitionManager.h engine/CGameScriptInterface.h
+00890010	test	NOT_INCLUDED	engine/CGameScriptInterface.h
+00890040	src	NOT_INCLUDED	fable_string.h engine/CGameDefinitionManager.h engine/CGameScriptInterface.h engine/CEnvironment.h engine/CWorld.h
+00890040	test	NOT_INCLUDED	
+00890090	src	NOT_INCLUDED	fable_string.h engine/CGameDefinitionManager.h engine/CGameScriptInterface.h engine/CEnvironment.h engine/CWorld.h
+00890090	test	NOT_INCLUDED	
+00890150	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CWorld.h engine/CEnvironment.h engine/CEnvironmentSpellEffectInterpolator.h
+00890150	test	NOT_INCLUDED	engine/CGameScriptInterface.h
+008901a0	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CEnvironment.h engine/CEnvironmentSpellEffectInterpolator.h
+008901a0	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CEnvironment.h engine/CEnvironmentSpellEffectInterpolator.h
+008901e0	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CEnvironment.h engine/CEnvironmentSpellEffectInterpolator.h
+008901e0	test	NOT_INCLUDED	
+00890670	src	NOT_INCLUDED	engine/CGameScriptInterface.h fable_string.h stlport/fable_containers.h engine/CPlayerManager.h engine/CPlayer.h engine/CMainGameComponent.h
+00890670	test	NOT_INCLUDED	engine/CGameScriptInterface.h fable_string.h stlport/fable_containers.h engine/CPlayerManager.h engine/CPlayer.h engine/CMainGameComponent.h
+00890750	src	NOT_INCLUDED	engine/CScriptConversationManager.h
+00890750	test	NOT_INCLUDED	engine/CScriptConversationManager.h
+008907c0	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CScriptConversationManager.h
+008907c0	test	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CWorld.h engine/CScriptConversationManager.h
+00890870	src	NOT_INCLUDED	engine/CGameScriptInterface.h fable_string.h engine/CWorld.h engine/CFactionManager.h engine/CFaction.h
+00890870	test	NOT_INCLUDED	engine/CGameScriptInterface.h fable_string.h engine/CWorld.h engine/CFactionManager.h engine/CFaction.h
+008908c0	src	NOT_INCLUDED	engine/CGameScriptInterface.h fable_string.h engine/CWorld.h engine/CFactionManager.h engine/CFaction.h
+008908c0	test	NOT_INCLUDED	engine/CGameScriptInterface.h fable_string.h engine/CWorld.h engine/CFactionManager.h engine/CFaction.h
+00890910	src	NOT_INCLUDED	engine/CGameScriptInterface.h fable_string.h engine/CWorld.h engine/CFactionManager.h engine/CFaction.h
+00890910	test	NOT_INCLUDED	engine/CGameScriptInterface.h fable_string.h engine/CWorld.h engine/CFactionManager.h engine/CFaction.h
+00891310	src	NOT_INCLUDED	fable_string.h engine/CDefClassBase.h engine/CGameScriptInterface.h engine/CWorld.h engine/CMusicManager.h
+00891310	test	NOT_INCLUDED	
+00891320	src	NOT_INCLUDED	engine/CMusicManager.h engine/CWorld.h engine/CGameScriptInterface.h
+00891320	test	NOT_INCLUDED	
+008914f0	src	NOT_INCLUDED	engine/CCountedPointer.h engine/CTBaseSingletonNoDefaultAlloc.h engine/CQuestManager.h engine/CGameScriptInterface.h
+008914f0	test	NOT_INCLUDED	
+00891500	src	NOT_INCLUDED	engine/CCountedPointer.h engine/CTBaseSingletonNoDefaultAlloc.h engine/CQuestManager.h engine/CGameScriptInterface.h
+00891500	test	NOT_INCLUDED	
+00892f20	src	NOT_INCLUDED	engine/CCountedPointer.h engine/CTBaseSingletonNoDefaultAlloc.h engine/CQuestManager.h engine/CGameScriptInterface.h
+00892f20	test	NOT_INCLUDED	
+00892f30	src	NOT_INCLUDED	engine/CCountedPointer.h engine/CTBaseSingletonNoDefaultAlloc.h engine/CQuestManager.h engine/CGameScriptInterface.h
+00892f30	test	NOT_INCLUDED	
+00894aa0	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CWorld.h engine/CDefinitionManager.h engine/CMeshDataBank.h engine/C3DMeshInfo.h fable_string.h engine/_quarantine/CThingObjectDef.h engine/_quarantine/CThingCreatureDef.h
+00894aa0	test	NOT_INCLUDED	fable_compiler.h
+00894ec0	src	NOT_INCLUDED	engine/CThingSearchTools.h engine/CWorld.h engine/CGameScriptInterface.h
+00894ec0	test	NOT_INCLUDED	
+00895b60	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CScriptThing.h engine/CTCBase.h engine/CTCTargeted.h engine/CThing.h engine/CArray.h engine/CPlayer.h engine/CPlayerManager.h engine/CTCOracleMinigame.h
+00895b60	test	NOT_INCLUDED	fable_compiler.h
+00895ed0	src	NOT_INCLUDED	fable_compiler.h engine/CCountedPointer.h engine/CGameScriptInterface.h engine/CScriptThing.h fable_string.h engine/CTCBuyableHouse.h engine/C3DVector.h engine/CPlayerManager.h engine/CPlayer.h engine/CTCHeroStats.h
+00895ed0	test	NOT_INCLUDED	fable_compiler.h
+00896000	src	NOT_INCLUDED	fable_compiler.h engine/CTCBuyableHouse.h engine/CVectorMap.h engine/CCountedPointer.h engine/CScriptThing.h engine/CGameScriptInterface.h
+00896000	test	NOT_INCLUDED	
+00896a30	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CPlayerManager.h engine/CPlayer.h engine/CTCHeroStats.h fable_string.h engine/_quarantine/CTCInventoryBase.h engine/CVectorMap.h engine/CQuestManager.h engine/CTCQuestCard.h engine/CTCBase.h engine/CTBaseSingletonNoDefaultAlloc.h
+00896a30	test	NOT_INCLUDED	fable_compiler.h
+00896d20	src	NOT_INCLUDED	fable_compiler.h engine/CCountedPointer.h engine/CGameScriptInterface.h engine/CPlayerManager.h engine/CPlayer.h fable_string.h engine/ETCInterfaceType.h engine/CTCQuestCompletionUI.h
+00896d20	test	NOT_INCLUDED	fable_compiler.h
+00897630	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CPlayerManager.h engine/CPlayer.h fable_string.h engine/ETCInterfaceType.h engine/CVectorMap.h
+00897630	test	NOT_INCLUDED	fable_compiler.h
+008986d0	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CPlayerManager.h engine/CPlayer.h engine/CTCHeroStats.h fable_string.h engine/_quarantine/CTCInventoryBase.h
+008986d0	test	NOT_INCLUDED	fable_compiler.h
+00898840	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CPlayerManager.h engine/CPlayer.h engine/CTCHeroStats.h fable_string.h engine/_quarantine/CTCInventoryBase.h
+00898840	test	NOT_INCLUDED	fable_compiler.h
+00898940	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CPlayerManager.h engine/CPlayer.h engine/CTCHeroStats.h fable_string.h engine/CTCInventory.h
+00898940	test	NOT_INCLUDED	fable_compiler.h
+00898db0	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CPlayerManager.h engine/CPlayer.h fable_string.h engine/ETCInterfaceType.h engine/CVectorMap.h engine/CGameDefinitionManager.h engine/CTCInventoryItem.h
+00898db0	test	NOT_INCLUDED	
+008995d0	src	NOT_INCLUDED	engine/CPlayer.h engine/CThing.h engine/CVectorMap.h engine/CPlayerManager.h engine/CGameScriptInterface.h
+008995d0	test	NOT_INCLUDED	fable_compiler.h engine/CPlayer.h
+00899b10	src	NOT_INCLUDED	engine/CPlayer.h engine/CThing.h engine/CVectorMap.h engine/CCountedPointer.h engine/CScriptThing.h engine/CPlayerManager.h engine/CGameScriptInterface.h
+00899b10	test	NOT_INCLUDED	fable_compiler.h engine/CPlayer.h
+0089b110	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CPlayerManager.h engine/CPlayer.h engine/CTCHeroStats.h fable_string.h engine/CVectorMap.h engine/CTCBoastUI.h engine/CCountedPointer.h engine/CScriptGameResourceObjectMovieBase.h
+0089b110	test	NOT_INCLUDED	fable_compiler.h
+0089b780	src	NOT_INCLUDED	fable_compiler.h engine/ETCInterfaceType.h engine/CVectorMap.h engine/C3DVector.h engine/CTCCreatureNavigation.h
+0089b780	test	NOT_INCLUDED	
+0089bdf0	src	NOT_INCLUDED	fable_compiler.h engine/C3DVector.h engine/CVectorMap.h engine/CTCCreatureNavigation.h engine/CCountedPointer.h engine/CScriptThing.h engine/CGameScriptInterface.h
+0089bdf0	test	NOT_INCLUDED	fable_compiler.h
+0089cd70	src	NOT_INCLUDED	engine/CCountedPointer.h engine/CGameScriptInterface.h engine/CScriptThing.h fable_string.h engine/C3DVector.h engine/CThing.h engine/CTCPerceiveThing.h
+0089cd70	test	NOT_INCLUDED	
+0089d0e0	src	NOT_INCLUDED	fable_compiler.h engine/CThing.h engine/CTCPerceiveThing.h engine/CCountedPointer.h engine/CScriptThing.h engine/CGameScriptInterface.h
+0089d0e0	test	NOT_INCLUDED	
+0089d420	src	NOT_INCLUDED	fable_compiler.h engine/CTCBase.h engine/CTCTargeted.h engine/CCountedPointer.h engine/CThing.h engine/CArray.h engine/CScriptThing.h engine/CTCCreatureGenerator.h engine/CGameScriptInterface.h
+0089d420	test	NOT_INCLUDED	fable_compiler.h
+0089d4c0	src	NOT_INCLUDED	fable_compiler.h engine/CTCBase.h engine/CTCTargeted.h engine/CCountedPointer.h engine/CThing.h engine/CArray.h engine/CScriptThing.h engine/CTCCreatureGenerator.h engine/CGameScriptInterface.h
+0089d4c0	test	NOT_INCLUDED	fable_compiler.h
+0089d560	src	NOT_INCLUDED	fable_compiler.h engine/CTCBase.h engine/CTCTargeted.h engine/CCountedPointer.h engine/CThing.h engine/CArray.h engine/CScriptThing.h engine/CTCCreatureGenerator.h engine/CGameScriptInterface.h
+0089d560	test	NOT_INCLUDED	fable_compiler.h
+0089d690	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CScriptThing.h engine/CTCBase.h engine/CTCTargeted.h engine/CThing.h engine/CArray.h engine/CPlayer.h engine/CPlayerManager.h engine/CTCOracleMinigame.h
+0089d690	test	NOT_INCLUDED	fable_compiler.h
+0089d6f0	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CScriptThing.h engine/CTCBase.h engine/CTCTargeted.h engine/CThing.h engine/CArray.h engine/CPlayer.h engine/CPlayerManager.h engine/CTCOracleMinigame.h
+0089d6f0	test	NOT_INCLUDED	fable_compiler.h
+0089e9c0	src	NOT_INCLUDED	fable_compiler.h engine/CTCBase.h engine/CTCTargeted.h engine/CCountedPointer.h engine/CThing.h engine/CArray.h engine/CScriptThing.h engine/CTCCreatureGenerator.h engine/CGameScriptInterface.h
+0089e9c0	test	NOT_INCLUDED	fable_compiler.h
+0089eb80	src	NOT_INCLUDED	fable_compiler.h engine/CTCBase.h engine/CTCTargeted.h engine/CCountedPointer.h engine/CThing.h engine/CArray.h engine/CScriptThing.h engine/CTCCreatureGenerator.h engine/CGameScriptInterface.h
+0089eb80	test	NOT_INCLUDED	fable_compiler.h
+0089ebf0	src	NOT_INCLUDED	fable_compiler.h engine/CTCBase.h engine/CTCTargeted.h engine/CCountedPointer.h engine/CThing.h engine/CArray.h engine/CScriptThing.h engine/CTCCreatureGenerator.h engine/CGameScriptInterface.h
+0089ebf0	test	NOT_INCLUDED	fable_compiler.h
+0089f910	src	NOT_INCLUDED	engine/CGameScriptInterface.h engine/CScriptThing.h fable_string.h engine/C3DVector.h engine/CVectorMap.h engine/CBaseClass.h engine/CTCDParticleEmitter.h
+0089f910	test	NOT_INCLUDED	
+0089f9e0	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CScriptThing.h fable_string.h engine/C3DVector.h engine/CBaseClass.h engine/CTCDParticleEmitter.h
+0089f9e0	test	NOT_INCLUDED	fable_compiler.h
+008a7e00	src	NOT_INCLUDED	fable_compiler.h engine/CGameScriptInterface.h engine/CScriptThing.h fable_string.h engine/_quarantine/CThing.h engine/C3DVector.h engine/CBaseClass.h engine/CWorld.h engine/CThingSearchTools.h
+008a7e00	test	NOT_INCLUDED	fable_compiler.h
+008a7f60	src	NOT_INCLUDED	fable_compiler.h engine/CBaseClass.h engine/CCountedPointer.h stlport/fable_containers.h fable_string.h engine/CThing.h engine/CThingSearchTools.h engine/CThingFilter_HasTC.h engine/CWorld.h engine/CTCBob.h engine/CScriptThing.h engine/CGameScriptInterface.h
+008a7f60	test	NOT_INCLUDED	fable_compiler.h
+008a8010	src	NOT_INCLUDED	fable_string.h engine/C3DVector.h engine/CThing.h engine/CTCBase.h engine/CWorld.h engine/CTCMapwho.h engine/NThingMap_CThingMap.h engine/CThingSearchTools.h engine/C2DBoxI.h engine/CThingFilter_HasTC.h engine/CTCSmashableBase.h engine/CGameScriptInterface.h stlport/fable_containers.h
+008a8010	test	NOT_INCLUDED	
+008a8440	src	NOT_INCLUDED	stlport/fable_containers.h engine/CCountedPointer.h engine/CScriptThing.h engine/CGameScriptInterface.h fable_string.h engine/C3DVector.h engine/CVectorMap.h engine/CPlayerManager.h engine/CPlayer.h engine/CTCPerceiveThing.h
+008a8440	test	NOT_INCLUDED	
+008a8570	src	NOT_INCLUDED	engine/CBaseClass.h engine/CCountedPointer.h engine/CScriptThing.h engine/CWorld.h engine/CThingSearchTools.h engine/CGameScriptInterface.h
+008a8570	test	NOT_INCLUDED	
+008a86c0	src	NOT_INCLUDED	engine/CBaseClass.h engine/CCountedPointer.h engine/CScriptThing.h engine/C3DVector.h engine/CWorld.h engine/CThingSearchTools.h engine/CGameScriptInterface.h
+008a86c0	test	NOT_INCLUDED	
+008a8890	src	NOT_INCLUDED	engine/CBaseClass.h engine/CCountedPointer.h engine/CThingSearchTools.h engine/CDefinitionManager.h engine/CScriptThing.h engine/CWorld.h engine/CGameScriptInterface.h
+008a8890	test	NOT_INCLUDED	
+008a89d0	src	NOT_INCLUDED	engine/CBaseClass.h engine/CCountedPointer.h engine/CScriptThing.h engine/CWorld.h engine/CThingSearchTools.h engine/CGameScriptInterface.h
+008a89d0	test	NOT_INCLUDED	
+008a8e40	src	NOT_INCLUDED	engine/CCombatActionBase.h engine/CCombatAction_GenericResponseToDecapitation.h engine/CCountedPointer.h engine/CScriptThing.h engine/CGameScriptInterface.h
+008a8e40	test	NOT_INCLUDED	
+008a8eb0	src	NOT_INCLUDED	engine/CThing.h engine/CCombatActionBase.h engine/CCountedPointer.h engine/CScriptThing.h engine/CGameScriptInterface.h
+008a8eb0	test	NOT_INCLUDED	
+008a9c40	src	NOT_INCLUDED	engine/CBaseClass.h engine/CCountedPointer.h engine/CScriptThing.h engine/C3DVector.h engine/CThingCompare_NearestToPos.h engine/CDefinitionManager.h engine/CWorld.h engine/CThingSearchTools.h engine/CGameScriptInterface.h
+008a9c40	test	NOT_INCLUDED	
+008b0b60	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h stlport/fable_map.h engine/CDefString.h engine/CDefClassBase.h engine/CDefPointer.h engine/CCountedPointer.h engine/EActionRegisteredType.h engine/CCombatActionBase.h engine/CCombatSequenceDef.h engine/CCombatSequenceGeneric.h
+008b0b60	test	NOT_INCLUDED	
+008b69d0	src	NOT_INCLUDED	engine/CCreatureAction_UnsheatheWeapons.h
+008b69d0	test	NOT_INCLUDED	
+008b93b0	src	NOT_INCLUDED	engine/CCreatureAction_ForcePushOutOf.h
+008b93b0	test	NOT_INCLUDED	
+008b95a0	src	NOT_INCLUDED	engine/CTCTurncoatSpell.h engine/_quarantine/CThing.h engine/CClass.h fable_string.h
+008b95a0	test	NOT_INCLUDED	
+008b9c90	src	NOT_INCLUDED	engine/CTCWillLightning.h engine/CCreatureAction_CastWillLightningSpell.h engine/_quarantine/CThing.h engine/CClass.h fable_string.h
+008b9c90	test	NOT_INCLUDED	
+008bd900	src	NOT_INCLUDED	engine/CThing.h engine/CCombatActionBase.h engine/CCreatureAction_CastWillForceSpell.h
+008bd900	test	NOT_INCLUDED	
+008bd930	src	NOT_INCLUDED	engine/CThing.h engine/CCombatActionBase.h engine/CCreatureAction_CastWillEnflameSpell.h
+008bd930	test	NOT_INCLUDED	
+008bd940	src	NOT_INCLUDED	engine/CThing.h engine/CCombatActionBase.h engine/CCreatureAction_CastWillEnflameSpell.h
+008bd940	test	NOT_INCLUDED	
+008bd9b0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_ReleasePhysicalShieldSpell.h
+008bd9b0	test	NOT_INCLUDED	
+008bd9c0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_ReleasePhysicalShieldSpell.h
+008bd9c0	test	NOT_INCLUDED	
+008bd9d0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_ReleasePhysicalShieldSpell.h
+008bd9d0	test	NOT_INCLUDED	
+008bdab0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_CastWillLightningSpell.h
+008bdab0	test	NOT_INCLUDED	
+008bedc0	src	NOT_INCLUDED	engine/CCreatureAction_GenericAimProjectileWeapon.h
+008bedc0	test	NOT_INCLUDED	
+008bff20	src	NOT_INCLUDED	engine/CCreatureAction_UnblockableMidAttack.h
+008bff20	test	NOT_INCLUDED	
+008bff30	src	NOT_INCLUDED	engine/CCreatureAction_UnblockableMidAttack.h
+008bff30	test	NOT_INCLUDED	
+008c3e90	src	NOT_INCLUDED	engine/CBaseObject.h engine/CThingCreatureBase.h
+008c3e90	test	NOT_INCLUDED	
+008c4680	src	NOT_INCLUDED	fable_compiler.h engine/_quarantine/CScorpionKingBattleDef.h engine/CDefClassBase.h engine/CCreatureAction_ScorpionChargeInto.h engine/CCreatureAction_ScorpionCharge.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h engine/_quarantine/CThing.h engine/CThingCreatureBase.h engine/CBaseObject.h fable_string.h engine/C3DVector.h engine/CVectorMap.h
+008c4680	test	NOT_INCLUDED	fable_compiler.h
+008c52b0	src	NOT_INCLUDED	engine/CCombatActionBase.h engine/CCreatureAction_ScorpionSummon.h
+008c52b0	test	NOT_INCLUDED	
+008c5490	src	NOT_INCLUDED	fable_compiler.h engine/CCreatureAction_ScorpionChargeInto.h engine/CCreatureAction_ScorpionCharge.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h engine/_quarantine/CThing.h engine/CThingCreatureBase.h engine/CBaseObject.h fable_string.h engine/C3DVector.h engine/CVectorMap.h
+008c5490	test	NOT_INCLUDED	fable_compiler.h
+008c74f0	src	NOT_INCLUDED	fable_compiler.h engine/_quarantine/CTrollBattleDef.h engine/CDefClassBase.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h engine/_quarantine/CThing.h engine/CThingCreatureBase.h engine/CBaseObject.h fable_string.h engine/C3DVector.h engine/CDefPointer.h
+008c74f0	test	NOT_INCLUDED	fable_compiler.h
+008c7d30	src	NOT_INCLUDED	../src/compiled/00/8c/CCreatureActionRockTrollFallToDeath_FinishAction_008c74f0.cpp
+008c7d30	test	NOT_INCLUDED	
+008c94b0	src	NOT_INCLUDED	engine/CCreatureAction_BanditKingAttack.h rebuild_abi.h
+008c94b0	test	NOT_INCLUDED	rebuild_abi.h
+008c9610	src	NOT_INCLUDED	engine/CCreatureAction_BanditKingUnstuck.h
+008c9610	test	NOT_INCLUDED	
+008c9760	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+008c9760	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_BanditKingThrowWeapons.h
+008c9d40	src	NOT_INCLUDED	engine/CCreatureAction_HobbeLungeAttack.h
+008c9d40	test	NOT_INCLUDED	
+008c9d50	src	NOT_INCLUDED	engine/CCreatureAction_HobbeLungeAttack.h
+008c9d50	test	NOT_INCLUDED	
+008c9dd0	src	NOT_INCLUDED	engine/CCreatureAction_NymphGetHit.h
+008c9dd0	test	NOT_INCLUDED	rebuild_abi.h
+008cb250	src	NOT_INCLUDED	fable_compiler.h engine/CBaseObject.h engine/CBaseClassNonCopyable.h engine/CDefPointer.h engine/CSubDefClassBase.h engine/CParentDefClassBase.h engine/_quarantine/CThing.h engine/CThingPhysical.h engine/CThingGameObject.h engine/CThingCreatureBase.h engine/CTCBase.h engine/CTCPhysicsBase.h engine/_quarantine/CTCGraphicAppearance.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h engine/CSummonerDef.h engine/CDefinitionManager.h engine/C3DVector.h engine/CArray.h
+008cb250	test	NOT_INCLUDED	fable_compiler.h
+008cbb90	src	NOT_INCLUDED	fable_compiler.h engine/CCreatureAction_SummonerFlameSlice.h engine/CTCPhysicsBase.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h engine/_quarantine/CThing.h engine/CThingCreatureBase.h engine/CBaseObject.h fable_string.h engine/C3DVector.h
+008cbb90	test	NOT_INCLUDED	fable_compiler.h
+008cd210	src	NOT_INCLUDED	engine/CCreatureAction_BalverineLungeAttack.h
+008cd210	test	NOT_INCLUDED	
+008ce6f0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CSpecialEffectsDef.h engine/CDefClassBase_GetSubDef.h engine/C3DVector.h engine/CGameDefinitionManager.h engine/CVectorMap.h engine/CTCSpecialAbilities.h
+008ce6f0	test	NOT_INCLUDED	fable_compiler.h
+008ce900	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CDefClassBase.h engine/CDefPointer.h engine/CSpecialEffectsDef.h engine/CDefClassBase_GetSubDef.h engine/C3DVector.h engine/CGameDefinitionManager.h engine/CVectorMap.h engine/CTCSpecialAbilities.h
+008ce900	test	NOT_INCLUDED	fable_compiler.h
+008ceb50	src	NOT_INCLUDED	engine/CTCBulletTime.h
+008ceb50	test	NOT_INCLUDED	
+008cebb0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_ReleaseTimeSpell.h
+008cebb0	test	NOT_INCLUDED	
+008cebc0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_ReleaseTimeSpell.h
+008cebc0	test	NOT_INCLUDED	
+008cebd0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_ReleaseTimeSpell.h
+008cebd0	test	NOT_INCLUDED	
+008cebe0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_CastAssassinRush.h
+008cebe0	test	NOT_INCLUDED	
+008cebf0	src	NOT_INCLUDED	engine/CCreatureAction_CastBattleCharge.h
+008cebf0	test	NOT_INCLUDED	
+008cfaa0	src	NOT_INCLUDED	engine/CCreatureAction_TentacleStrikeGetHit.h
+008cfaa0	test	NOT_INCLUDED	
+008cfab0	src	NOT_INCLUDED	engine/CCreatureAction_TentacleStrikeGetHit.h
+008cfab0	test	NOT_INCLUDED	
+008d5970	src	NOT_INCLUDED	fable_compiler.h engine/_quarantine/CMeleeCombatAbilityDef.h engine/CCreatureActionBase.h engine/_quarantine/CThing.h engine/CThingCreatureBase.h engine/CBaseObject.h fable_string.h engine/C3DVector.h engine/CVectorMap.h
+008d5970	test	NOT_INCLUDED	fable_compiler.h
+008d62f0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+008d62f0	test	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h engine/CCreatureAction_FireMissileWeapon.h
+008d63c0	src	NOT_INCLUDED	fable_string.h engine/CCreatureActionBase.h
+008d63c0	test	NOT_INCLUDED	
+008d6580	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h engine/NCreatureMode.h engine/CThing.h engine/CTCCreatureModeManager.h engine/NCreatureMode_CModeSitFloor.h engine/CWorld.h engine/GFRandom.h
+008d6580	test	NOT_INCLUDED	
+008d7230	src	NOT_INCLUDED	fable_string.h engine/CThing.h engine/CCreatureActionBase.h engine/NCreatureMode_CModeSitFloor.h
+008d7230	test	NOT_INCLUDED	
+008d7250	src	NOT_INCLUDED	fable_string.h engine/CThing.h engine/CCreatureActionBase.h engine/CCountedPointer.h engine/CTCCreatureModeManager.h
+008d7250	test	NOT_INCLUDED	
+008dd6e0	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CModeStandBase.h engine/CDefClassBase.h engine/CParentDefClassBase.h engine/CDefinitionManager.h engine/CThingAICreature.h engine/CTCBase.h fable_definition_table.h engine/CVectorMap.h
+008dd6e0	test	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CModeStandBase.h engine/CDefClassBase.h engine/CParentDefClassBase.h engine/CDefinitionManager.h engine/CThingAICreature.h engine/CTCBase.h fable_definition_table.h
+008de700	src	NOT_INCLUDED	fable_compiler.h engine/CClass.h engine/_quarantine/CThing.h engine/CThingPhysical.h engine/CThingGameObject.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h engine/CBaseClass.h engine/CBaseObject.h engine/CVectorMap.h
+008de700	test	NOT_INCLUDED	fable_compiler.h engine/CClass.h engine/_quarantine/CThing.h engine/CThingPhysical.h engine/CThingGameObject.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h
+008e08c0	src	NOT_INCLUDED	fable_compiler.h engine/CVectorMap.h engine/CCombatActionBase.h engine/C3DVector.h
+008e08c0	test	NOT_INCLUDED	
+008e4800	src	NOT_INCLUDED	engine/CCreatureAction_ForcePushOutOf.h
+008e4800	test	NOT_INCLUDED	
+008e6940	src	NOT_INCLUDED	fable_compiler.h engine/CCreatureAction_ReleaseStrengthBerserk.h engine/CTCCombat.h engine/CCreatureActionBase.h engine/_quarantine/CCombatActionBase.h engine/_quarantine/CThing.h engine/CThingCreatureBase.h engine/CBaseObject.h fable_string.h engine/C3DVector.h
+008e6940	test	NOT_INCLUDED	fable_compiler.h
+008e6de0	src	NOT_INCLUDED	engine/CThing.h engine/CCombatActionBase.h engine/CCreatureAction_CastStrengthBerserk.h
+008e6de0	test	NOT_INCLUDED	
+008e6df0	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_ReleaseStrengthBerserk.h
+008e6df0	test	NOT_INCLUDED	
+008e6e00	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_ReleaseStrengthBerserk.h
+008e6e00	test	NOT_INCLUDED	
+008e6e10	src	NOT_INCLUDED	engine/CThing.h engine/CCreatureAction_ReleaseStrengthBerserk.h
+008e6e10	test	NOT_INCLUDED	
+008e9850	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/CAnimFilterOfGroup.h engine/ETCInterfaceType.h engine/CVectorMap.h engine/CCountedPointer.h engine/CWorld.h engine/CTCCreatureModeManager.h
+008e9850	test	NOT_INCLUDED	
+008ecbe0	src	NOT_INCLUDED	fable_compiler.h engine/CThingPhysical.h engine/CVectorMap.h
+008ecbe0	test	NOT_INCLUDED	
+008edb40	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_Die.h
+008edb40	test	NOT_INCLUDED	
+008edb50	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_Die.h
+008edb50	test	NOT_INCLUDED	
+008edb60	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_Die.h
+008edb60	test	NOT_INCLUDED	
+008edb70	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_Die.h
+008edb70	test	NOT_INCLUDED	
+008edb80	src	NOT_INCLUDED	engine/CCreatureActionBase.h engine/CCreatureAction_Die.h
+008edb80	test	NOT_INCLUDED	
+008ee720	src	NOT_INCLUDED	fable_string.h engine/CDefClassBase.h engine/CMaterialDef.h engine/GFRandom.h engine/CWorld.h engine/CMainGameComponent.h
+008ee720	test	NOT_INCLUDED	
+008f55f0	src	NOT_INCLUDED	engine/CCreatureAction_DragonFlight.h
+008f55f0	test	NOT_INCLUDED	
+008f70f0	src	NOT_INCLUDED	engine/CMap.h engine/CHeightMap.h
+008f70f0	test	NOT_INCLUDED	
+008f7860	src	NOT_INCLUDED	engine/CGameScriptInterfaceBase.h engine/CDefClassBase.h engine/_quarantine/CThing.h engine/CClass.h engine/_quarantine/CThingBaseDef.h engine/CWorld.h
+008f7860	test	NOT_INCLUDED	
+008fa610	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h engine/CWorld.h
+008fa610	test	NOT_INCLUDED	
+008fa660	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fa660	test	NOT_INCLUDED	engine/C3DVector.h engine/NCameraModes_CPhysicsForceModelBase.h
+008fac30	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h engine/CWorld.h
+008fac30	test	NOT_INCLUDED	
+008fc430	src	NOT_INCLUDED	rebuild_abi.h engine/C3DVector.h engine/CPhysicsCollisionPointsObject.h engine/CWorld.h
+008fc430	test	NOT_INCLUDED	
+008fcb50	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fcb50	test	NOT_INCLUDED	
+008fcb70	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fcb70	test	NOT_INCLUDED	
+008fcb90	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fcb90	test	NOT_INCLUDED	
+008fcbb0	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fcbb0	test	NOT_INCLUDED	
+008fcc60	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsCoordRigid.h
+008fcc60	test	NOT_INCLUDED	
+008fcd70	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fcd70	test	NOT_INCLUDED	
+008fcd90	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fcd90	test	NOT_INCLUDED	
+008fcdb0	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fcdb0	test	NOT_INCLUDED	
+008fcdd0	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fcdd0	test	NOT_INCLUDED	
+008fcdf0	src	NOT_INCLUDED	engine/NCameraModes_CPhysicsForceModelBase.h
+008fcdf0	test	NOT_INCLUDED	
+008fd000	src	NOT_INCLUDED	fable_string.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingManager.h engine/CWorld.h
+008fd000	test	NOT_INCLUDED	
+008fd050	src	NOT_INCLUDED	engine/C3DVector.h engine/CTCCreatureNavigation.h engine/CVectorMap.h
+008fd050	test	NOT_INCLUDED	
+008fd0a0	src	NOT_INCLUDED	engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/CPlayerManager.h fable_string.h engine/C3DVector.h engine/CGameDefinitionManager.h engine/CVectorMap.h
+008fd0a0	test	NOT_INCLUDED	engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CThingAICreature.h engine/CPlayerManager.h fable_string.h
+008fd2e5	src	NOT_INCLUDED	engine/CAIStateGroup_MinionSleep.h
+008fd2e5	test	NOT_INCLUDED	
+008fd343	src	NOT_INCLUDED	engine/CAIStateGroup_MinionReactToCriminal.h
+008fd343	test	NOT_INCLUDED	
+008fd369	src	NOT_INCLUDED	engine/CAIStateGroup_MinionGuardReactToBribe.h
+008fd369	test	NOT_INCLUDED	
+008fd420	src	NOT_INCLUDED	engine/CAIStateGroup_MinionKidAnnoy.h
+008fd420	test	NOT_INCLUDED	
+008fd4a9	src	NOT_INCLUDED	engine/CAIStateGroup_MinionWatchFires.h
+008fd4a9	test	NOT_INCLUDED	
+008fd557	src	NOT_INCLUDED	engine/CAIStateGroup_MinionSitOnSeat.h
+008fd557	test	NOT_INCLUDED	
+008fd595	src	NOT_INCLUDED	engine/CAIStateGroup_MinionSitAtInn.h
+008fd595	test	NOT_INCLUDED	
+008fd5e0	src	NOT_INCLUDED	engine/CAIStateGroup_MinionSitOutside.h
+008fd5e0	test	NOT_INCLUDED	
+008fd606	src	NOT_INCLUDED	engine/CAIStateGroup_SitRoundCampfire.h
+008fd606	test	NOT_INCLUDED	
+008fd69c	src	NOT_INCLUDED	engine/CAIStateGroup_SeekScriptTarget.h
+008fd69c	test	NOT_INCLUDED	
+008fd77c	src	NOT_INCLUDED	engine/CAIStateGroup_CreatureFindCover.h
+008fd77c	test	NOT_INCLUDED	
+008fd94e	src	NOT_INCLUDED	engine/CAIStateGroup_VillageTaskPickCrops.h
+008fd94e	test	NOT_INCLUDED	
+008fda8f	src	NOT_INCLUDED	engine/CAIStateGroup_WorkSawingWood.h
+008fda8f	test	NOT_INCLUDED	
+008fdaa2	src	NOT_INCLUDED	engine/CAIStateGroup_WorkHammerAnvil.h
+008fdaa2	test	NOT_INCLUDED	
+008fdba2	src	NOT_INCLUDED	engine/CAIStateGroup_PrepareMeal.h
+008fdba2	test	NOT_INCLUDED	
+008fdbcb	src	NOT_INCLUDED	engine/CAIStateGroup_GazeOutside.h
+008fdbcb	test	NOT_INCLUDED	
+008fdbf4	src	NOT_INCLUDED	engine/CAIStateGroup_GazeAtHome.h
+008fdbf4	test	NOT_INCLUDED	

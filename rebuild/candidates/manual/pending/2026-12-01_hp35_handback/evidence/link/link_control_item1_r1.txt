@@ -1,0 +1,7 @@
+## set 0: 13 objects, duplicates 1 
+  DUP ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ 006ceae0.obj 00960760.obj;
+## set 1: 14 objects, duplicates 2 
+  DUP ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ plant_00960760.obj 00960760.obj;
+  DUP ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ 006ceae0.obj 00960760.obj;
+## added by set 1: 1
+  NEWDUP ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ plant_00960760.obj 00960760.obj;

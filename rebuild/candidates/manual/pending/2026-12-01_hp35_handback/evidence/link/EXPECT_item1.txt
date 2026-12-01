@@ -1,0 +1,17 @@
+# HP35 item 1 (0x00960760) definer link, stated before the run (RHP8-6 / R504-8)
+# set unit: HEAD 0x00960760 object v new 0x00960760 object, each with the HEAD objects of 0x006CEAE0 (self of the gained pick-any
+#   ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ), 0x0040F020 / 0x004365B0 / 0x006804C0 (LowerBound copies, unchanged),
+#   and the rows naming CAIStateGroup_DeedReactionRoot members (0x00960120, 0x009609B0, 0x0121F86F, 0x00901178, 0x009011B8, 0x0095FED0,
+#   0x0095FE60, 0x00960070).
+# EXPECT unit: 0 duplicates added by the new object.
+# EXPECT control (new set + a planted copy of the new 0x00960760 object): exactly 1 NEWDUP, ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ.
+# r1 RESULT (link_unit_item1_r1_FAIL.txt): 1 NEWDUP ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ (landed 0x006CEAE0 strong
+#   out-of-line v the new 0x00960760 pick-any inline copy): gate failed. 0x006CEAE0 joins the unit in the nf88 owner form (GOTCHAS nf140).
+# r2 (stated before the run): set 0 = HEAD 0x00960760 + HEAD 0x006CEAE0 + the 11 other extras; set 1 = new 0x00960760 + new 0x006CEAE0 + the same extras.
+# EXPECT r2 unit: 0 duplicates added. EXPECT r2 control (set 1 + planted copy of the new 0x00960760 object): exactly 1 NEWDUP,
+#   ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ (the plant's pick-any ResetLastOpinionReactionFrame copy adds none).
+# r3 (2026-12-01, HEAD 32e80dc364, RHP35-2 engine-CThing form of 0x00960760; stated before the run): extras recompiled at the new HEAD:
+#   0x006CEAE0 HEAD (set 0) / new (set 1), 0x0040F020, 0x004365B0, 0x006804C0, 0x00410DE0 (self of the gained ?test@?$bitset@$0BBC@@std@@QBE_NI@Z),
+#   0x00960120, 0x009609B0, 0x0121F86F, 0x00901178, 0x009011B8, 0x0095FED0, 0x0095FE60, 0x00960070. (0x004118C0, the gained HasTC's address, is
+#   not a landed row.)
+# EXPECT r3 unit: 0 added. EXPECT r3 control (set 1 + planted copy of the new 0x00960760 object): exactly 1 NEWDUP ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ.

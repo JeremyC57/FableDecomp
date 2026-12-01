@@ -1,0 +1,5 @@
+# final-overlay recompile (HEADERS/ with both headers) v the gated objects (obj_gn): cmp differs only by the embedded object path (S_OBJNAME: work\obj_fin\ v work\obj_gn\, +1 byte); objcmp.py: symbol tables identical (no DEF / UND line), leaf raw-equal
+00960760: graded True ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ leaf_raw_equal True leaf_masked_equal True 592 592 
+006ceae0: graded True ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ leaf_raw_equal True leaf_masked_equal True 18 18 
+00933250: graded True ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z leaf_raw_equal True leaf_masked_equal True 21 21 
+00932990: graded True ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ leaf_raw_equal True leaf_masked_equal True 435 435 

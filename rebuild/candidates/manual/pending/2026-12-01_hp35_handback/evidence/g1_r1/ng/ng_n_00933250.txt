@@ -1,0 +1,4 @@
+00933250 CVillageTaskCarryCrate::IsCreatureAssignedToTask RELOCATION_MATCH
+OK   00933250 self   split_fixable    ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z   [landed: ??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z]
+OK   00a01b50 +6     split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE PASS

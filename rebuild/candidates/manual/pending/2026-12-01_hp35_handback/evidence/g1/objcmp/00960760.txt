@@ -1,0 +1,44 @@
+graded False ?OnReplace@CAIStateGroup_DeedReactionRoot@@QAEXXZ -> ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 592 592
+DEF ??$GetTC@VCTCCreatureOpinionOfHero@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureOpinionOfHero@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCHero@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHero@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCTalk@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCTalk@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCWife@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCWife@@@Z - -> pickany/code
+DEF ??$PeekTC@$$CBVCTCHeroOpinionDeedLog@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHeroOpinionDeedLog@@@Z - -> pickany/code
+DEF ??$PeekTC@$$CBVCTCWife@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCWife@@@Z - -> pickany/code
+DEF ??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CDefPointer@UCDeedEffectsDef@@@@QAE@XZ pickany/code -> -
+DEF ??C?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ - -> pickany/code
+DEF ??C?$CDefPointer@UCDeedEffectsDef@@@@QBEPAUCDeedEffectsDef@@XZ pickany/code -> -
+DEF ??_C@_06CBNGNPJL@bitset?$AA@ - -> pickany/data
+DEF ?Get@?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ pickany/code -> -
+DEF ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?GetTC@CThing@@QAEPAVCTCBase@@J@Z pickany/code -> -
+DEF ?GetTC@CThing@@QBEPBVCTCBase@@J@Z pickany/code -> -
+DEF ?HasTC@CThing@@QBE_NJ@Z pickany/code -> -
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z - -> pickany/code
+DEF ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z pickany/code -> -
+DEF ?IsDead@CThing@@QBE_NXZ - -> pickany/code
+DEF ?OnReplace@CAIStateGroup_DeedReactionRoot@@QAEXXZ strong/code -> -
+DEF ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ - -> strong/code
+DEF ?Release@?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAEXXZ - -> pickany/code
+DEF ?Release@CDeedEffectsDef@@QAEXXZ pickany/code -> -
+DEF ?ResetLastOpinionReactionFrame@CTCCreatureOpinionOfHero@@QAEXXZ - -> pickany/code
+DEF ?SetHasGreeted@CTCCreatureOpinionOfHero@@QAEXXZ - -> pickany/code
+DEF ?SetHasInteracted@CTCCreatureOpinionOfHero@@QAEXXZ - -> pickany/code
+DEF ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+DEF ?__stl_throw_out_of_range@std@@YAXPBD@Z - -> pickany/code
+DEF ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+UND ?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z head -
+UND ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z - new
+UND ?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z - new
+UND ?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z head -
+UND _abort - new
+UND _puts - new

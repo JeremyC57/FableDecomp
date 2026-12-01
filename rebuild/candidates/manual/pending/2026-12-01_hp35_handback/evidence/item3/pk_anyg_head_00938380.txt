@@ -1,0 +1,26 @@
+# leaf ?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     17 leaf=n reach=n ?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR    NOADDR                    - -        pickany     21 leaf=n reach=n ?HasProperty@CThingObject@@QBE_NK@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+EQ        EQ                 0042d9d0 b        pickany      9 leaf=n reach=n ??0CDefString@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CAnimFilterBase@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CAnimFilterBase@@UAE@XZ
+EQ_AMBIG  NEQ                00429a45 c        pickany     31 leaf=n reach=n ??_GCAnimFilterBase@@UAEPAXI@Z
+EQ_AMBIG  EQ                 00834cd0 c        pickany     31 leaf=n reach=n ??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CAnimFilterAnyGroup@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CAnimFilterAnyGroup@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??C?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@XZ
+EQ        EQ                 008aa6a0 b        pickany     25 leaf=n reach=n ??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@ABV0@@Z
+EQ        EQ                 008ab320 b        pickany     53 leaf=n reach=n ??1?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@?$CIVCountedPointer@VCAnimComponentMap@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     53 leaf=n reach=n ?ReleaseData@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAEXXZ
+EQ        EQ                 00938060 a2,b     pickany     11 leaf=n reach=y ?DeleteData@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@SIXPAX@Z
+EQ        EQ                 00834cd0 o        pickany     31 leaf=n reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??1?$CIVCountedPointer@VCAnimComponentMap@@@@QAE@XZ
+EQ        EQ                 00938070 a,b      pickany    103 leaf=y reach=y ?Reset@?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAEXPAVCModeSitBase@NCreatureMode@@@Z
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0CAnimationEntry@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     29 leaf=n reach=n ??1CAnimationEntry@@QAE@XZ

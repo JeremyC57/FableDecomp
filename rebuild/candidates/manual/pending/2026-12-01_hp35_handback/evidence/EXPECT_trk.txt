@@ -1,0 +1,14 @@
+# HP35 hp35_r1 tracker expectation, stated before the run (catalog lines first: none; catalog module / name already right for both rows)
+# 0x00960760: rtti_identified -> agree_pdb (self QAE row-local -> ?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ, Ego_r + FableWin; NF564 B1's move)
+# 0x006CEAE0: unchanged (same self spelling; only its COMDAT selection changes)
+# 0x006FEAE0: the stand-in ?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z line leaves (delete); stays split on its own self spelling (J v W4EOpinionDeedType),
+#   its spelling count drops by one (a narrowing, not a new split)
+# 0x006C5630: the stand-in ?GetDeedEffectsDef@CTCDeedEffects@@... line leaves; the SAME_TYPEDIFF line (witness 0x0095FED0) stays; count drops by one
+# 0 NEW_SPLIT
+# r1 RESULT (items 1 only; trkdiff_r1): as stated: 00960760 rtti_identified -> agree_pdb, 006c5630 / 006feae0 SPLIT_NARROWED 3 -> 2, 0 NEW_SPLIT.
+# r2 (all four rows; stated before the run):
+# 0x00933250: split_unknown (2: stand-in ??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z from 0x00932990 || self @Is_94b330@8) -> agree_pdb (1 spelling,
+#   FableWin ??$?8VCThingPlayerCreature@@...: self + the 0x00932990 binding)
+# 0x00932990: unchanged (rtti_identified, self unchanged)
+# 0x0084A950 / 0x005CBDFA / 0x0094B330 / 0x00654CB9 (other @Is_94b330@8 selves): unchanged
+# plus r1's moves; agree_pdb 32,618 -> 32,620; 0 NEW_SPLIT

@@ -1,0 +1,18 @@
+# HP35 item 2 old-spelling text census at 5775df66ad
+## Is_94b330 (old self of 0x00933250)
+rebuild/src/compiled/00/84/CVillageTaskCarryCrate_IsCreatureAssignedToTask_0084a950.cpp
+rebuild/src/compiled/00/93/CVillageTaskCarryCrate_IsCreatureAssignedToTask_00933250.cpp
+rebuild/src/compiled/00/5c/CVillageTaskCarryCrate_IsCreatureAssignedToTask_005cbdfa.cpp
+rebuild/src/compiled/00/94/CVillageTaskCarryCrate_IsCreatureAssignedToTask_0094b330.cpp
+rebuild/src/compiled/00/65/CVillageTaskCarryCrate_IsCreatureAssignedToTask_00654cb9.cpp
+rebuild/tests/00/94/CVillageTaskCarryCrate_IsCreatureAssignedToTask_0094b330_test.cpp
+0
+## operator==(const CThing* ..., const CIntelligentPointer& ...) non-template stand-in (??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z)
+rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsRunnable_00932990.cpp
+rebuild/tests/00/93/CAIStateGroupMinionGuardReactToCriminal_IsRunnable_00932990_test.cpp
+## table lines naming the stand-in
+1
+## new spelling ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV... (table / self / src)
+rebuild/oracles/reloc_bindings.tsv:0
+rebuild/oracles/self_symbols.tsv:0
+rebuild/src/compiled/00/95/CAIStateGroupOpinionReactionRoot_IsRunnable_0095ef80.cpp

@@ -1,0 +1,10 @@
+## set 0: 12 objects, duplicates 4 
+  DUP @Is_94b330@8 005cbdfa.obj 00933250.obj;
+  DUP @Is_94b330@8 00654cb9.obj 00933250.obj;
+  DUP @Is_94b330@8 0084a950.obj 00933250.obj;
+  DUP @Is_94b330@8 0094b330.obj 00933250.obj;
+## set 1: 12 objects, duplicates 3 
+  DUP @Is_94b330@8 005cbdfa.obj 0084a950.obj;
+  DUP @Is_94b330@8 00654cb9.obj 0084a950.obj;
+  DUP @Is_94b330@8 0094b330.obj 0084a950.obj;
+## added by set 1: 0

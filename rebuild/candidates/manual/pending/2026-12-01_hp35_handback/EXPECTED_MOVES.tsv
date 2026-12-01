@@ -1,0 +1,4 @@
+address	head_status	new_status	note
+006c5630	split_fixable	split_fixable	SPLIT_NARROWED 3->2 spellings (unit:00960760)
+006feae0	split_fixable	split_fixable	SPLIT_NARROWED 3->2 spellings (unit:00960760)
+00960760	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:00960760)

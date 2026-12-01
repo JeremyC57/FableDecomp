@@ -1,0 +1,9 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00932990	CAIStateGroup_MinionGuardReactToCriminal	PHero	20	CAIStateGroup_MinionGuardReactToCriminal	PHero	20	SAME_OFFSET
+00932990	CAIStateGroup_MinionGuardReactToCriminal	PBrain	4	CAIStateGroup_MinionGuardReactToCriminal	PBrain	4	SAME_OFFSET
+00932990	CBaseIntelligentPointer	m_pItem	4	CBaseIntelligentPointer	PData	4	SAME_OFFSET
+00932990	CTCVillage	PCriminalHandler	220	CTCVillage	PCriminalHandler	220	SAME_OFFSET
+00932990	CThing	m_presentBits	32	CThing	m_presentBits	32	SAME_OFFSET
+00932990	CThing	m_interfaces	68	CThing	m_interfaces	68	SAME_OFFSET
+00932990	CThing	m_flags91	145	CThing	m_flags91	145	SAME_OFFSET
+00932990	CAIBrain	PCreature	24	CAIBrain	PCreature	24	SAME_OFFSET

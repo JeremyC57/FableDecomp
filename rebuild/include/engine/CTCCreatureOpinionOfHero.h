@@ -214,7 +214,14 @@ public:
     bool IsAttitudeEnabled(EOpinionAttitudeType type) const { return AttitudeMask[type]; }
     bool IsReactionEnabled(EOpinionReactionType type) const { return ReactionMask[type]; }
 #endif
+#ifdef FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_RESETREACTIONFRAME_INLINE
+    // HP35 header-lane opt-in (F564-1, designed by HP34, row 0x00960760 CAIStateGroup_DeedReactionRoot::OnReplace): the same FableWin.pdb member with its
+    // body, which retail expands there (call GetWorld 0x00686A70, then the static GetFrame 0x0049D870, stored to +0x0C); the out-of-line copy
+    // is 0x006CEAE0. Needs CWorld complete (engine/CWorld.h before this header).
+    void ResetLastOpinionReactionFrame() { LastOpinionReactionFrame = GetWorld().GetFrame(); }
+#else
     void ResetLastOpinionReactionFrame();                                // 0x006CEAE0
+#endif
     void SetHasInteracted() { InteractedFlag = true; }
     void SetHasGreeted() { GreetedFlag = true; }
 #ifndef FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_INFORM

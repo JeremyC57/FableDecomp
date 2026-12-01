@@ -1,0 +1,14 @@
+# leaf ?OnActivate@CAIStateGroupCreatureUseCoverBaseMethods@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CAnimFilterBase@@UAE@XZ
+EQ_AMBIG  NEQ                00429a45 c        pickany     31 leaf=n reach=n ??_GCAnimFilterBase@@UAEPAXI@Z
+EQ_AMBIG  EQ                 00834cd0 c        pickany     31 leaf=n reach=n ??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?Brain@CAIStateGroupCreatureUseCoverBaseMethods@@QBEPAVCAIBrain@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupCreatureUseCoverBaseMethods@@QBEPAVCThingCreatureBase@@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?CreatureHasAnim@CAIStateGroupCreatureUseCoverBaseMethods@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ??1CAnimFilterAnyGroup@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CAnimFilterBase@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0?$CDefPointer@VCCombatDialogueDef@@@@QAE@PAVCCombatDialogueDef@@@Z
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ??1?$CDefPointer@VCCombatDialogueDef@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@VCCombatDialogueDef@@@@QBEPAVCCombatDialogueDef@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CAnimFilterAnyGroup@@QAE@XZ
+EQ        EQ                 00834cd0 o        pickany     31 leaf=n reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z

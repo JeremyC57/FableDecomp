@@ -1,0 +1,4 @@
+graded False @Is_94b330@8 -> ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+leaf_raw_equal True leaf_masked_equal True 21 21
+DEF ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z - -> pickany/code
+DEF @Is_94b330@8 strong/code -> -

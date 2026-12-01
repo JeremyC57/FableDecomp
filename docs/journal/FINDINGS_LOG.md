@@ -1719,3 +1719,12 @@ against CODAApi.lib, or stay compiled C++?
   landed (their HEAD objects and leaves), the output with and without the flag is byte-identical and identical to the landing's own
   pk_head output (`r29/pk_merge_check.sh`). Next: make it land_check's default at a landing boundary, then the four NF563-1 rows can
   be pooled.
+
+## 2026-12-01 B: pk_all does not fold `??_E` to `??_G` when it collects a copy's candidate addresses
+- pk_all takes a copy's candidate addresses by exact symbol from reloc_bindings.tsv (source b) and self_symbols.tsv (source c). witness501s
+  folds `??_E` to `??_G` (normsym) and merges `?A0x` tokens; pk_all now merges tokens (`--merge-anon`) but not the `??_E` / `??_G` fold.
+- Seen in HP35 (RHP35-3): 0x0041CCE4's self is `??_GCAnimFilterBase@@UAEPAXI@Z` but it has no self_symbols line and its only table line is
+  the `??_E` one, so HEAD's pk line for the emitted `??_GCAnimFilterBase` copy never listed 0x0041CCE4 (it read EQ_AMBIG elsewhere). The
+  same gap is why 0x0044AA60 needed `--addrs` for a `??_G` copy.
+- Tools item: fold `??_E` to `??_G` in pk_all's source b / c lookup (both directions), then re-read the AnyGroup census. Until then, a
+  deleting-destructor copy's pk line can miss an address; check the `??_E` table line by hand.
