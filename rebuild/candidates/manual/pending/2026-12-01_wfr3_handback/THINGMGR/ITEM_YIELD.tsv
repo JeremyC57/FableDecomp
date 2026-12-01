@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F-WB1-THINGMGR	2 (0x004C7AC0, 0x0051DF80)	2 (0x004C7AC0, 0x0051DF80)	0 in this round (0x004C97B0 was not given: held before the round, F-WH4B-TM-1)	one opt-in FABLE_RETAIL_CTHINGMANAGER_ADDTORENDERLIST in engine/CThingManager.h: the declaration (add-only) and the typed ThingLList RenderList under #ifdef / #else (99-row includer closure proven); one probe, passed first time

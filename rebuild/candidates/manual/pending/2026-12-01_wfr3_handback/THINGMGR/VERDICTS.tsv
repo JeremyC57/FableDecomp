@@ -1,0 +1,2 @@
+item	verdict	unit	note
+F-WB1-THINGMGR	ready	UNITS/wh5b_thingmgr	0x0051DF80 re-ported onto engine/ThingLList.h + engine/CThingManager.h (opt-in declaration + typed RenderList, no row-local class, no cast view) with 0x004C7AC0 unchanged in the same unit; strict PASS and name_gate PASS on both; 0x0051DF80 split_unknown -> split_fixable, 2 -> 2 spellings (narrowing); 0x004C97B0 stays held (RN-WH4B-TM-1 ruled NO, F-WH4B-TM-1)

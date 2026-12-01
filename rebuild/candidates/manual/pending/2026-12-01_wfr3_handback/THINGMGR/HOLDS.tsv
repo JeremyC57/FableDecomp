@@ -1,0 +1,2 @@
+address	line	note
+004c97b0	HELD before this round (R502-2 / RN-W2B-1; RN-WH4B-TM-1 ruled NO): the binder of 0x0051DF80 keeps the leaf-referenced NEQ copy ??0CInterfaceVector@@QAE@ABU0@@Z at 0x004CC290	not one of this item's rows; route HEADER_QUEUE F-WH4B-TM-1 (PRIORITY). Its draft is pending/2026-12-01_wfr1_handback/wfh4/THINGMGR/held/004c97b0/004c97b0_draft.cpp

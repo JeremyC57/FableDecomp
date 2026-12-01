@@ -1,0 +1,4 @@
+address	debt	note
+0051df80	split_fixable, 2 spellings (PDB self + ?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z from the held binder 0x004C97B0)	was split_unknown with 2 non-PDB spellings; closes when 0x004C97B0 respells (HEADER_QUEUE F-WH4B-TM-1 PRIORITY; RN-WH4B-TM-1 is ruled NO: the 0x004CC290 copy must read EQ first)
+004c7ac0	test is a standalone model (no engine header, own CRenderManager stand-in); unchanged	passes on both sides (vland behav PASS); R-WFB1-TEST: debt, not a hold, for an already-landed row
+0051df80	test is a standalone model with AddToRenderList(CThing*) and PHead / PTail on its own classes; unchanged	passes on both sides (vland behav PASS); R-WFB1-TEST

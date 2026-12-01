@@ -1,0 +1,3 @@
+address	owner	state	note
+004c7ac0	WH5BTHINGMGR	released	taken 2026-12-01 with LANDING_IN_PROGRESS absent; released at hand-back
+0051df80	WH5BTHINGMGR	released	taken 2026-12-01 with LANDING_IN_PROGRESS absent; released at hand-back

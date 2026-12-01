@@ -1,0 +1,12 @@
+wh5b_thingmgr verifier (2026-12-01): LANDABLE 004c7ac0 0051df80
+- diff applies to current repo header (patch --dry-run OK); overlay == unit HEADERS == top HEADERS; add-only under new macro (0 prior definers); pin_asserts 0
+- vland non-strict HEAD/new: 004c7ac0 RELOCATION_MATCH PASS both; 0051df80 MATCH PASS both; new 0 warnings. strict: HEAD HEADER_POLICY x2 -> new PASS x2
+- .text: 0051df80 81/81 equal; 004c7ac0 26 bytes differ only at +0x0E..0x11 (new DIR32 PCurrentThingManager, HEAD imm). syms: leaf only defined; drectve equal
+- purity new genuine x2 + header genuine; HEAD 004c7ac0 baked_address 0x013B8A1C. no asm/volatile
+- name_gate new PASS x2. pk_all --leaf: no copy lines HEAD/new.
+- PDB: AAVCThing self egor+fablewin; CThing self egor+fablewin; PCurrentThingManager egod only (one PDB set)
+- laymove re-run identical to porter (sizeof DIFFs are truncated views; all members SAME_OFFSET)
+- includers (unsampled): 0051dfe0 00523cf0 004caa00 0057df85 006a5950 -> vland equal, objeq SYMS_EQUAL SECTIONS_EQUAL (obj + t.obj)
+- table: apply_table --dry {'replace':1} misses 0, multi-target 21->21; old spelling ?Add@CRenderManager emitted by no other landed source; line 7579 kept (004c97b0)
+- T3: only nf415 3148 (close, answered)
+- ISSUE: HOLDS pending/2026-11-29_research/HOLDS.tsv line 335 names 0051df80 (wfh4 verifier block); README says no HOLDS names the rows. The unit discharges it (route F-WH4B-TM-2 done); coordinator must retire line 335 before pre.

@@ -2749,7 +2749,7 @@ address	symbol	status	leaf_given
 004c7950	?GetPhysPos@CThing@@QBE?AVC3DVector@@XZ	MATCH	GetPhysPos
 004c7a80	?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	RELOCATION_MATCH	GetMeshBank
 004c7aa0	?GetDisplayEngine@@YAPAVCDisplayEngine@@XZ	RELOCATION_MATCH	GetDisplayEngine
-004c7ac0	?AddToRenderList@CThing@@QAEXXZ	RELOCATION_MATCH	AddToRenderList
+004c7ac0	?AddToRenderList@CThing@@QAEXXZ	RELOCATION_MATCH	?AddToRenderList@CThing@@QAEXXZ
 004c7bd0	?IsForceNoSerialise@CThing@@QBE_NXZ	MATCH	?IsForceNoSerialise@CThing@@QBE_NXZ
 004c7bf0	?IsFrameUpdated@CThing@@QAE_NXZ	MATCH	IsFrameUpdated
 004c7cf0	?OnKill@CThing@@MAEXXZ	RELOCATION_MATCH	?OnKill@CThing@@MAEXXZ
@@ -28835,3 +28835,4 @@ address	symbol	status	leaf_given
 005db470	?Clone@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ	MATCH	?Clone@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ
 007243c0	?UpdateVelocityForImpassability@CTCPhysicsStandard@@IAEXABVC3DVector@@AAV2@@Z	RELOCATION_MATCH	?UpdateVelocityForImpassability@CTCPhysicsStandard@@IAEXABVC3DVector@@AAV2@@Z
 00c3d7b0	??1CCodaListener@@UAE@XZ	RELOCATION_MATCH	??1CCodaListener@@UAE@XZ
+0051df80	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	MATCH	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z

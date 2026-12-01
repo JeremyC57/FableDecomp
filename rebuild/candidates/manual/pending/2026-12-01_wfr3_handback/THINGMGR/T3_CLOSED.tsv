@@ -1,0 +1,2 @@
+tag	address	line	text
+nf415	0x004C7AC0	3148	data: `(*(CRenderManager**)0x13b8a1c)->Add(this)` reads CThing::PCurrentThingManager ...: respell the read and the Add callee. [answered by unit wh5b_thingmgr]

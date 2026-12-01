@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004c7ac0   RELOCATION_MATCH PASS   AddToRenderList
+0051df80   MATCH            PASS   AddToRenderList
+
+WINS: 2
+  004c7ac0 RELOCATION_MATCH CThing::?AddToRenderList@CThing@@QAEXXZ
+  0051df80 MATCH CThingManager::?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z

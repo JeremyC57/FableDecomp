@@ -13356,7 +13356,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__unguarded_linear_insert@@YIXPAUCMeshInfo@@U1@VCSortPrimaryMeshesFirst@@@Z	004c1ec0	004c5100
 ?__unguarded_linear_insert@@YIXPAUCMeshInfo@@U1@VCSortPrimaryMeshesLast@@@Z	004c1f10	004c5190
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	004c5ea0
-?Add@CRenderManager@@QAEXPAVCThing@@@Z	0051df80	004c7ac0
+?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	0051df80	004c7ac0
 ?for_each@@YI?AVCCallOnDie@@PAUSComponentPair@@0V1@@Z	004cba30	004c7d50
 ?SerialiseThingInfo@CThing@@SIXAAVCPersistContext@@AAVCSerialiseInfo@1@@Z	004c81f0	004c88e0
 ?OnThingCollision@CTCCollisionHandler_0xA8@@QAEXPAVCThing@@@Z	004cc000	004c8da0

@@ -1,45 +1,23 @@
-// CThing::AddToRenderList  @ 0x004c7ac0
-
-class CThing;
-
-class CRenderManager { public:
-    void Add(CThing* t);
-};
-
-class CThing { public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual bool IsRenderable();   // slot 27 = offset 0x6c
-    void AddToRenderList();
-};
+// CThing::AddToRenderList() -- a drawable thing joins the current thing manager's render list
+// Leaf: ?AddToRenderList@CThing@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C7AC0, 26 bytes, thiscall.
+// Callees: CThing slot 27 DrawIsDrawable (+0x6C); CThingManager::AddToRenderList(CThing&) 0x0051DF80 on CThing::PCurrentThingManager 0x013B8A1C.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_MANAGERACCESS
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_CTHINGMANAGER_ADDTORENDERLIST
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingManager.h"
 
 void CThing::AddToRenderList()
 {
-    if (this->IsRenderable())
-        (*(CRenderManager**)0x13b8a1c)->Add(this);
+    if (DrawIsDrawable())
+        PCurrentThingManager->AddToRenderList(*this);
 }

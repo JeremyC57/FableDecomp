@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?Add@CRenderManager@@QAEXPAVCThing@@@Z -> ?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	0051df80	004c7ac0	table line 13359 no longer reproduces: the new object of 0x004C7AC0 binds the PDB spelling (Ego_r + FableWin) at +0x14 (evidence/callee/004c7ac0_new.tsv, table_rederive.txt); full R522-6 census: no other landed source or object emits the old pair (evidence/census_old_spelling.txt)

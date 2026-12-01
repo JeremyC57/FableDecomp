@@ -1,0 +1,28 @@
+--- a/rebuild/include/engine/CThingManager.h
++++ b/rebuild/include/engine/CThingManager.h
+@@ -238,6 +238,13 @@
+     CThingSearchTools& GetThingSearchTools();                           // 0x0051E490
+     void ClearPersistenceDataForSection(const CCharString& section);   // 0x00520C70
+ #endif
++#ifdef FABLE_RETAIL_CTHINGMANAGER_ADDTORENDERLIST
++public:
++    // wfh5 opt-in (F-WB1-THINGMGR; rows 0x004C7AC0 CThing::AddToRenderList, 0x0051DF80): Ego_r.pdb (0x00527EA0) / FableWin.pdb (0x01D40160)
++    // ?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z, out of line in retail at 0x0051DF80. The same opt-in types the RenderList member
++    // below as its Ego_r.pdb type ThingLList (engine/ThingLList.h; +0x84, the same 8 bytes): no size or offset change.
++    void AddToRenderList(CThing& thing);                                // 0x0051DF80
++#endif
+ #ifdef FABLE_RETAIL_CTHINGMANAGER_FILLRENDERLISTS
+ public:
+     // Opt-in (egod e14, row 0x0051EA30): Ego_r.pdb / FableWin.pdb ?GetTypeList@CThingManager@@QAEAAV?$list@PAVCClass@@...@std@@E@Z (public,
+@@ -289,7 +296,11 @@
+     bool DrawAttitudeDebug;
+     long MaxThingDrawDist;
+     unsigned long GlobalThingLoadingBehaviour; // CThingManager::EGlobalThingLoadingBehaviour +80
++#ifdef FABLE_RETAIL_CTHINGMANAGER_ADDTORENDERLIST
++    ThingLList RenderList;                                              // +84 (wfh5: typed, Ego_r.pdb ThingLList RenderList; same 8 bytes)
++#else
+     unsigned long RenderList[2]; // ThingLList +84
++#endif
+     std::vector<ThingLList> UpdateLists;                                // +8c
+     bool UseMapSpecificUIDs;
+     bool UpdateAndRenderAllFlag;
