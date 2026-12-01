@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004c7ac0   RELOCATION_MATCH PASS   AddToRenderList
+
+WINS: 1
+  004c7ac0 RELOCATION_MATCH CThing::?AddToRenderList@CThing@@QAEXXZ

@@ -1,0 +1,13 @@
+address	source	baked
+00413480	rebuild/src/compiled/00/41/CConsoleInputBase_scalardeletingdestructor_00413480.cpp	0x0122E5B0 .rdata vftable RTTI .?AVCConsoleInputBase@@
+00413780	rebuild/src/compiled/00/41/CConsoleVariable_scalardeletingdestructor_00413780.cpp	0x0122E5B0 .rdata vftable RTTI .?AVCConsoleInputBase@@
+005df8e0	rebuild/src/compiled/00/5d/CAnimComponentStrikeSpeedMultiplier_Alloc_005df8e0.cpp	0x01255800 .rdata vftable RTTI .?AVCAnimComponentStrikeSpeedMultiplier@@
+00864600	rebuild/src/compiled/00/86/CMainGameComponent_BeginInputLoading_00864600.cpp	0x00643B3B .text code row 00864600 retail bytes hold the VA (.text rescan 2026-11-25)
+009f5de9	rebuild/src/compiled/00/9f/global_Catch009f5de9_009f5de9.cpp	0x009F5DEF .text code row 009f5de9 retail bytes hold the VA (.text rescan 2026-11-25)
+00b495a0	rebuild/src/compiled/00/b4/CInputProcessManager_CInputProcessManager_00b495a0.cpp	0x012A20E4 .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0M@$0BA@@@
+00bfd420	rebuild/src/compiled/00/bf/CLandscapeLayerMesh_CLandscapeLayerMesh_00bfd420.cpp	0x012A8334 .rdata vftable RTTI .?AVCEngineWaterBackgroundSubPatch@@
+00c16580	rebuild/src/compiled/00/c1/CEnginePrimitiveRenderer_ClearAllChildPrimitives_00c16580.cpp	0x012B2AB0 .rdata bound ??_7CVtable012b2ab0@@6B@ (witness 00c165a0)
+00c3d7b0	rebuild/src/compiled/00/c3/CRenderStateManager_CRenderStateManager_00c3d7b0.cpp	0x012B5A80 .rdata bound ??_7CMorphAction_00c3dcd0@@6B@ (witness 00c3dcd0)
+00cd3f40	rebuild/src/compiled/00/cd/global_operatornewvariant_00cd3f40.cpp	0x0143E920 .data bound ?g_pointer_0143e920@@3UCCountedPointerStatic@@A (witness 0122aeb0)
+0122ad00	rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad00.cpp	0x012A20E4 .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0M@$0BA@@@
+0122ad20	rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad20.cpp	0x012A20F0 .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0EI@$0BA@@@

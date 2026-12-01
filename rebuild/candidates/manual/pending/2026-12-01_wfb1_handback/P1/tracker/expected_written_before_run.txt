@@ -1,0 +1,2 @@
+Tue Dec  1 15:34:11 UTC 2026
+Expected (stated before the dry run): each of the 8 rows split_unknown -> split_fixable (self becomes the PDB ??1<Class>@@UAE@XZ; the row's ??_G binder keeps its stand-in spelling, 2 spellings before and after: a narrowing, R513-2). No other address moves: ??_7CDefPointeeBase@@6B@ -> 01230ba0, ??1CResource@@UAE@XZ -> 009fc550 and _free -> 00bfea14 are already tabled. 0 new splits.

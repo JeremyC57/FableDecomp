@@ -1,0 +1,93 @@
+# wfb1 P2 probes (probe569.sh: recheck.py payload of the row, source replaced by the draft, vland --recheck-landed; overlay = FABLE_HDR_OVERLAY, new side only)
+# tag  address  draft  overlay  ->  parity / behaviour;  then the draft object's leaf relocations resolved against retail (nf.py xr: target, symbol)
+== a2 005df8e0 batches/B2/rows/005df8e0.cpp - -> 005df8e0 RELOCATION_MATCH PASS Alloc
+00bfea1a	??2@YAPAXI@Z	x1
+01255800	??_7CAnimComponentStrikeSpeedMultiplier@@6B@	x1
+== b2 00864600 batches/B2/rows/00864600.cpp - -> 00864600 RELOCATION_MATCH PASS BeginInputLoading
+00643b3b	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ	x1
+00864250	?IsAwareOfThingImplementation@?A0xb494c8a4@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z	x1
+== c2 00413480 (superseded by c3 / c4; body-in-row form) - -> 00413480 RELOCATION_MATCH PASS `scalar_deleting_destructor'
+0099eae0	??1CCharString@@QAE@XZ	x1
+00bfe9bc	??3@YAXPAX@Z	x1
+0122e5b0	??_7CConsoleInputBase@@6B@	x1
+== j1 00413780 (superseded by j2; body-in-row form) drafts/00413780.cpp ov/convar -> 00413780 RELOCATION_MATCH PASS `scalar deleting destructor'
+0099eae0	??1CCharString@@QAE@XZ	x1
+00bfe9bc	??3@YAXPAX@Z	x1
+0122e5b0	??_7CConsoleInputBase@@6B@	x1
+== g1 00b495a0 drafts/00b495a0.cpp ov/heap -> 00b495a0 RELOCATION_MATCH PASS CDynamicObjectHeap
+00b48c70	?Release@?$CDynamicObjectHeap@$0M@$0BA@@@EAEXXZ	x1
+00f36c90	??1CDynamicObjectHeapBase@@UAE@XZ	x1
+012a20e4	??_7?$CDynamicObjectHeap@$0M@$0BA@@@6B@	x1
+== h1 0122ad00 drafts/0122ad00.cpp ov/heap -> 0122ad00 RELOCATION_MATCH PASS ClearCachedDefs   (static leaf: relocations below, xrstatic.py)
+== i1 0122ad20 drafts/0122ad20.cpp ov/heap -> 0122ad20 RELOCATION_MATCH PASS ClearCachedDefs   (static leaf: relocations below, xrstatic.py)
+== h2 012246e0 drafts/012246e0_ctl.cpp ov/heap -> 012246e0 RELOCATION_MATCH PASS sub_012246e0   (static leaf: relocations below, xrstatic.py)
+== i2 01224730 drafts/01224730_ctl.cpp ov/heap -> 01224730 RELOCATION_MATCH PASS sub_01224730   (static leaf: relocations below, xrstatic.py)
+== e1 00bfd420 drafts/00bfd420.cpp ov/water -> 00bfd420 RELOCATION_MATCH PASS CLandscapeLayerMesh
+012a8334	??_7CEngineWaterBackgroundSubPatch@@6B@	x1
+== f1 00cd3f40 drafts/00cd3f40.cpp ov/sdm -> 00cd3f40 RELOCATION_MATCH PASS Set
+00cd43a0	?Reset@?$CCountedPointer@VCScriptDefinitionManager@@@@QAEXPAVCScriptDefinitionManager@@@Z	x1
+0143e920	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	x1
+== d1 00c3d7b0 drafts/00c3d7b0.cpp - -> 00c3d7b0 RELOCATION_MATCH PASS ~CVtable_012b5a80
+00c4cf40	??1CCodaObject@@UAE@XZ	x1
+012b5a80	??_7CCodaListener@@6B@	x1
+== k1 00c16580 drafts/00c16580.cpp - -> 00c16580 RELOCATION_MATCH PASS CVtable_012b2ab0
+012b2ab0	??_7CVtable012b2ab0@@6B@	x1
+
+# static-leaf rows (xrstatic.py): the _$E2 / _$E1 sections' relocations resolved against retail
+== h1 0122ad00 _$E2
+section .text$yd size 30 symbol _$E2
++0x01	01436ed0	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x07	01436ed0	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x0b	012a20e4	DIR32	??_7?$CDynamicObjectHeap@$0M@$0BA@@@6B@
++0x10	00b48c70	REL32	?Release@?$CDynamicObjectHeap@$0M@$0BA@@@EAEXXZ
++0x15	01436ed0	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x1a	00f36c90	REL32	??1CDynamicObjectHeapBase@@UAE@XZ
+== i1 0122ad20 _$E2
+section .text$yd size 30 symbol _$E2
++0x01	01436fb0	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x07	01436fb0	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x0b	012a20f0	DIR32	??_7?$CDynamicObjectHeap@$0EI@$0BA@@@6B@
++0x10	00b48d40	REL32	?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ
++0x15	01436fb0	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x1a	00f36c90	REL32	??1CDynamicObjectHeapBase@@UAE@XZ
+== h2 012246e0 _$E1
+section .text$yc size 72 symbol _$E1
++0x01	01436ed0	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x06	00f36c60	REL32	??0CDynamicObjectHeapBase@@QAE@XZ
++0x0e	01436ed0	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x12	012a20e4	DIR32	??_7?$CDynamicObjectHeap@$0M@$0BA@@@6B@
++0x18	01436fac	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x1f	01436fa8	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x24	01436ee8	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x30	01436fa8	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x37	0122ad00	DIR32	_$E2
++0x3d	01436ee4	DIR32	?LOCAL_HEAP_CEngineLightingManager__LightElementLink@@3V?$CDynamicObjectHeap@$0M@$0BA@@@A
++0x42	004012bc	REL32	_atexit
+== i2 01224730 _$E1
+section .text$yc size 72 symbol _$E1
++0x01	01436fb0	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x06	00f36c60	REL32	??0CDynamicObjectHeapBase@@QAE@XZ
++0x0e	01436fb0	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x12	012a20f0	DIR32	??_7?$CDynamicObjectHeap@$0EI@$0BA@@@6B@
++0x18	0143744c	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x1f	01437448	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x24	01436fc8	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x30	01437448	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x37	0122ad20	DIR32	_$E2
++0x3d	01436fc4	DIR32	?LOCAL_HEAP_CEngineLightingManager__ManagerLocalLight@@3V?$CDynamicObjectHeap@$0EI@$0BA@@@A
++0x42	004012bc	REL32	_atexit
+
+# re-probes after 0x00413480 was pulled from B2 (the destructor body now comes from the overlay header opt-in FABLE_RETAIL_CCONSOLEINPUTBASE_INLINE_DTOR;
+# these supersede c2 and j1 above, whose drafts defined the body in the row)
+== c3 00413480 drafts/00413480.cpp ov/convar(edited-test) -> 00413480 RELOCATION_MATCH PASS `scalar_deleting_destructor'
+0099eae0	??1CCharString@@QAE@XZ	x1
+00bfe9bc	??3@YAXPAX@Z	x1
+0122e5b0	??_7CConsoleInputBase@@6B@	x1
+== c4 00413480 drafts/00413480.cpp ov/convar(HEAD-test) -> 00413480 RELOCATION_MATCH PASS `scalar_deleting_destructor'
+0099eae0	??1CCharString@@QAE@XZ	x1
+00bfe9bc	??3@YAXPAX@Z	x1
+0122e5b0	??_7CConsoleInputBase@@6B@	x1
+== j2 00413780 drafts/00413780.cpp ov/convar -> 00413780 RELOCATION_MATCH PASS `scalar deleting destructor'
+0099eae0	??1CCharString@@QAE@XZ	x1
+00bfe9bc	??3@YAXPAX@Z	x1
+0122e5b0	??_7CConsoleInputBase@@6B@	x1

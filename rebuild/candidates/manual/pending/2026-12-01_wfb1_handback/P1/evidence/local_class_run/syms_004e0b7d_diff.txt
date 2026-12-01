@@ -1,0 +1,35 @@
+# defined: lost / gained
+< ?OnDie@@YIXPAVCTCInventoryItem@@@Z
+> ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+> ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+> ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+> ??0__true_type@std@@QAE@XZ
+> ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+> ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+> ??1?$allocator@J@std@@QAE@XZ
+> ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+> ??1CCreatureModeDef@@UAE@XZ
+> ??1CDefClassBase@@UAE@XZ
+> ??1CDefPointeeBase@@UAE@XZ
+> ??1CSubDefClassBase@@UAE@XZ
+> ??_7CDefPointeeBase@@6B@
+> ??_GCDefPointeeBase@@UAEPAXI@Z
+> ?DestroyCCreatureModeDef@@YAXPAVCCreatureModeDef@@@Z
+> ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+# undefined: lost / gained
+> ??3@YAXPAX@Z
+> ??_ECDefPointeeBase@@UAEPAXI@Z
+> ??_GCDefPointeeBase@@UAEPAXI@Z
+> ?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+> ?Delete@CIVCountedPointeeBase@@UBEXXZ
+> ?GetDebugMemoryInUse@CResource@@UBEKXZ
+> ?GetUnloadableMemory@CResource@@UBEKXZ
+> ?IsResourceLoaded@CResource@@UBE_NXZ
+> ?OnResourceLoadAborted@CResource@@UAEXXZ
+> ?OnResourceLoaded@CResource@@UAEXXZ
+> ?ResetDebugMemoryInUse@CResource@@UAEXXZ
+> ?UnloadResource@CResource@@UAE_NXZ
+# vt/dtor defs HEAD: 0 new: 2
+0a1,2
+> ??_7CDefPointeeBase@@6B@
+> ??_GCDefPointeeBase@@UAEPAXI@Z

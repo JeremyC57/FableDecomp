@@ -1,0 +1,4 @@
+head leaf ?OnDie@@YIXPAVCTCInventoryItem@@@Z 31
+new  leaf ??1CCreatureModeDef@@UAE@XZ 31
+RENAME ??1CResource@@UAE@XZ -> ??_7CDefPointeeBase@@6B@
+LEAF RAW_DIFF 31/31 RELOC_OFFSETS_DIFF

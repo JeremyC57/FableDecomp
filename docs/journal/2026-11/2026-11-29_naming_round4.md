@@ -1334,3 +1334,13 @@ rows: 57 quick matches, 50 still matching with the stock grader at HEAD, 21 stri
 strict rows with no blocking copy; the verifiers confirmed nine, which landed as new rows (agree_pdb 32,800). Ruling R-LINKORDER-1
 (owner delegated) lets 0x009F3DA0 land with its discarded `??_G` copy. Ten rows are held with routes (naming splits, tests that do not
 exercise the row, two new duplicate pairs). The other 28 non-strict matches fail strict on callee names: naming-lane work.
+
+### wfb1: baked-address rows (2026-12-01)
+Owner order: fix the 48 `baked_address` rows. Four pools (grouped by baked target), a porter and an adversarial verifier each.
+21 rows landed in B1-B4: agree_pdb 32,802 -> 32,809, and all 21 now grade genuine on purity. The verifiers blocked 0x0088E340 (it kept a
+row-local CWorldMap although the header serves) and 0x00788198 (a non-PDB table add). Of the other 25, 19 have matching drafts that wait
+on header opt-ins or new headers (HEADER_QUEUE `F-WB1-*`) and 6 are held on identity or naming (HOLDS). The first tracker run failed
+because the three descriptive lines were not registered before land_all; the pk stage flags `EQ_AMBIG` copies as findings
+(R-WFB1-AMBIG rules them EQ; land_check should accept them). One verifier wrote stray files into the repo root by a relative path
+(removed before the landing). Rulings: BRIEF_NF_BATCH.md top entry.
+

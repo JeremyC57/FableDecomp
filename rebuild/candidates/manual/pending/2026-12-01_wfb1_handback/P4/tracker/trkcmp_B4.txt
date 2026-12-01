@@ -1,0 +1,11 @@
+coord_base v my_base diffs 0
+my_base v unit diffs 7
+  0099a300 split_pdb_multi -> split_pdb_multi | spellings 700 -> 700 | n_spellings,names
+  00af8860 split_unknown -> agree_unverified | spellings 123 -> 65 | n_spellings,names,spellings,status,tier
+  00af89f0 agree_unverified -> agree_descriptive | spellings 49 -> 50 | catalog,klass,names,self_leaf,spellings,status
+  00b564c0 split_fixable -> agree_pdb | spellings 63 -> 45 | catalog,n_spellings,names,pdb_sets,self_leaf,spellings,status,tier
+  00c5e480 agree_unverified -> agree_descriptive | spellings 84 -> 28 | catalog,klass,names,self_leaf,spellings,status
+  013bae00 agree_descriptive -> agree_descriptive | spellings 53 -> 62 | spellings
+  014401b8 None -> agree_std | spellings 0 -> 25 | catalog,fix,klass,landed,n_spellings,names,pdb_spelling,rtti,self_leaf,source,spellings,status,target,tier
+status totals changed: {'agree_descriptive': '2085 -> 2087', 'agree_pdb': '32802 -> 32803', 'agree_std': '5344 -> 5345', 'agree_unverified': '3606 -> 3605', 'split_fixable': '3662 -> 3661', 'split_unknown': '6193 -> 6192'}
+NEW_SPLIT 0

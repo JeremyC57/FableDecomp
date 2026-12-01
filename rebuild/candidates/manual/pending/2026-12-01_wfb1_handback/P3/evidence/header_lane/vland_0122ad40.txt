@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0122ad40   WARN STANDIN_LEAF ?ClearCachedDefs@@YIXXZ (catalog CTCInventoryItem::ClearCachedDefs; free function lacks its class)
+0122ad40   RELOCATION_MATCH PASS   ClearCachedDefs
+
+WINS: 1
+  0122ad40 RELOCATION_MATCH _global::?ClearCachedDefs@@YIXXZ

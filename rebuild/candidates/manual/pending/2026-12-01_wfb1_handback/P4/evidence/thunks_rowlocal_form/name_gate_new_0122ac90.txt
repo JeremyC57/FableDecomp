@@ -1,0 +1,7 @@
+0122ac90 CTCInventoryItem::ClearCachedDefs RELOCATION_MATCH
+DEBT 00af8860 +10    split_unknown    ?Release@?$CDynamicObjectHeap@$0JM@$0IDE@@@EAEXXZ   [landed: ?SubCleanup@@YIXPAVCInputProcessManager@@@Z]
+OK   00f36c90 +1a    split_fixable    ??1CDynamicObjectHeapBase@@UAE@XZ   [landed: ??1T@@QAE@XZ]
+FAIL 0122ac90 self   agree_unverified ?ClearCachedDefs@@YIXXZ
+OK   0129f644 +b     agree_std        ??_7?$CDynamicObjectHeap@$0JM@$0IDE@@@6B@
+DEBT 013d7e50 +1     split_unknown    ?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A   [landed: ?ParticleHeap@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A]
+NAME_GATE FAIL (1)

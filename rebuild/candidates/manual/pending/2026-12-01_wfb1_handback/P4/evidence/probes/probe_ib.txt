@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0099a410   RELOCATION_MATCH PASS   ~CInitBaseClass
+
+WINS: 1
+  0099a410 RELOCATION_MATCH _global::??1CInitBaseClass@@UAE@XZ

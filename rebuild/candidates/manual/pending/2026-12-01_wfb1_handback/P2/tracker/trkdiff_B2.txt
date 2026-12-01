@@ -1,0 +1,5 @@
+005dbee0 ('agree_pdb', 1) -> ('agree_pdb', 1) | ?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z (005df8e0,self)
+005df8e0 ('rtti_identified', 1) -> ('agree_pdb', 1) | ?Alloc@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ (self)
+00864250 ('split_fixable', 2) -> ('agree_pdb', 1) | ?IsAwareOfThingImplementation@?A0x4b0ddf32@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z (008645e0,00864d00,self)
+00864600 ('split_unknown', 2) -> ('split_fixable', 2) | ?IsAICreatureAwareOfMoreGenerous_00864600@@YI_NPAVCThingAICreature@@PAVCThing@@_N@Z (007f6df0) || ?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z (self)
+SUMMARY {('agree_pdb', 'agree_pdb'): 1, ('rtti_identified', 'agree_pdb'): 1, ('split_fixable', 'agree_pdb'): 1, ('split_unknown', 'split_fixable'): 1}

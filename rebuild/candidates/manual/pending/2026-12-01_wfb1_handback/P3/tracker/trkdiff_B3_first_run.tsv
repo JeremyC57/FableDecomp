@@ -1,0 +1,12 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_NARROWED	0099a300	split_pdb_multi	split_pdb_multi	31	30	unit:0122aad0	??1CAFile@@UAE@XZ (0049dd50) || ??1CBaseClass@NFactory006ac910@@UAE@XZ (006ac910) || ??1CBaseClass@N_0099a300@@UAE@XZ (008f6de0) || ??1CBaseClassNonCopyable@@MAE@XZ (00561980,self) || ??1CBaseClassNonCopyable@@QAE@XZ (00a8e040) || ??1CBaseClassNonCopyable@@UAE@XZ (009e5c90) || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ (006e11f0) || ??1CTCParamsPhysicsBase@@UAE@XZ (0083b7f0) || ?BaseDtor_0099a300@@YIXPAX@Z (004016b0) || ?BaseDtor_588240@@YIXPAX@Z (004120c0) || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z (00ab3550) || ?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z (00a46420) || ?CActionDoCreatureAc
+SPLIT_CLOSED	00af8780	split_fixable	agree_pdb	2	1	unit:00af89a0	?Release@?$CDynamicObjectHeap@$0BI@$0DFF@@@EAEXXZ (00af8a40,self)
+CHANGED	00af89a0	agree_unverified	agree_pdb	1	1	unit:00af89a0	??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ (self)
+SPLIT_NARROWED	00b48e10	split_fixable	split_fixable	3	2	unit:00b49640	?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@EAEXXZ (00b49710) || ?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@UAEXXZ (self)
+CHANGED	00b49640	agree_unverified	agree_pdb	1	1	unit:00b49640	??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ (self)
+CHANGED	00b49710	agree_pdb	agree_pdb	1	1	-	??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z (00b49640,self)
+CHANGED	00c5e420	standin	agree_descriptive	1	1	unit:00c5e420	??1CSalEvent@@UAE@XZ (self)
+CHANGED	00ca4d60	standin	agree_unverified	1	1	-	?ClearTextures@@YIXPAVCLandscapeBackgroundPatch@@@Z (self)
+SPLIT_CLOSED	013d2d2c	split_unknown	agree_unverified	2	1	unit:0122aad0	?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A (012243d0)
+CHANGED	013d2e10	-	agree_pdb	0	1	unit:00aeaad0	?RandomSeed@NParticleEngine@@3KA (00aeaad0)
+CHANGED	01440030	-	agree_std	0	1	unit:00c0c930	__imp___strlwr (00c0c930)

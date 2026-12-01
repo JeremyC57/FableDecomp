@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0047756c   RELOCATION_MATCH PASS   CEngineLocalDetailObjectDef
+00af89f0   WARN STANDIN_LEAF ??1?$CDynamicObjectHeap@$0JM@$0IDE@@@UAE@XZ (catalog CDynamicObjectHeap<156,2100>::CDynamicObjectHeap; names another function)
+00af89f0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b564c0   WARN STANDIN_LEAF ??1CVertexBufferWin32@@UAE@XZ (catalog CEngineDynamic3DResource<CVertexBufferWin32,3>::~CEngineDynamic3DResource; names another function)
+00b564c0   RELOCATION_MATCH PASS   ~CEngineDynamic3DResource
+00c0c950   RELOCATION_MATCH PASS   allocator<CMessageEvent_const*>_>
+00c5e480   WARN STANDIN_LEAF ??1CSalThread@@UAE@XZ (catalog CVtable_012b90ec::CVtable_012b90ec; names another function)
+00c5e480   RELOCATION_MATCH PASS   CVtable_012b90ec
+
+WINS: 5
+  0047756c RELOCATION_MATCH CEngineLocalDetailObjectDef::??0CEngineLocalDetailObjectDef@@QAE@ABV0@@Z
+  00af89f0 RELOCATION_MATCH CDynamicObjectHeap<156,2100>::??1?$CDynamicObjectHeap@$0JM@$0IDE@@@UAE@XZ
+  00b564c0 RELOCATION_MATCH CEngineDynamic3DResource<CVertexBufferWin32,3>::??1CVertexBufferWin32@@UAE@XZ
+  00c0c950 RELOCATION_MATCH ~list<CMessageEvent_const*,std::@DtorMsgEventList_C@4
+  00c5e480 RELOCATION_MATCH CVtable_012b90ec::??1CSalThread@@UAE@XZ

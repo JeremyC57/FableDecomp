@@ -2946,7 +2946,6 @@ _SpiritHelper	00694d10	008545f0
 ?GradualReorientBody@CThingBodyReorienter@@AAEXXZ	00863280	00863e10
 ?ReorientBodyYZForSlopes@CThingBodyReorienter@@QAEXXZ	008633b0	00863e10
 ?g_BodyReorientSlopePeriod@@3JA	01385ae4	00863e10
-?h_00864600@@YGHHPAX@Z	00864250	00864600
 ??0CElement8_00864f80@@QAE@ABU0@@Z	00864f80	008658b0
 ?InsertGrow@CRetailVector_CElement8_00864f80@@QAEXPAUCElement8_00864f80@@ABU2@ABUSScalarTag@@K_N@Z	008657e0	008658b0
 ??_7CCreatureAction_BeStunned@@6B@	01276e24	00865940
@@ -4830,7 +4829,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CShaderDirectionalLight@@6B@	012a221c	00b49950
 ?Override_00b4a4a0@CMulti_00b4a4a0@@UAEXXZ	00b4a4a0	00b4a480
 ??_7CEngineWeatherSettings@@6B@	012a2424	00b50be0
-@base_dtor_99a300@4	0099a300	00b564c0
 ??_7CEngineComponent@@6B@	012a2544	00b59710
 ?FableVtbl_CEngineComponent_b59730@@3PAPAXA	012a2544	00b59730
 @FableConsume_b59760@4	0099eae0	00b59760
@@ -6334,8 +6332,6 @@ _g_List_RecursiveDestroy_Deleter3_01229d60	013bae5c	01229d60
 _g_Cleanup_LTextTreeWalker_0_01229e80	013baf00	01229e80
 _g_Cleanup_LTextTreeWalker_5_0122a4f0	013bca04	0122a4f0
 _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
-?Invoke@AutoTinyFieldTarget@@QAEXXZ	0099a300	0122aad0
-?g_AutoTinyFieldObject@@3UAutoTinyFieldTarget@@A	013d2d2c	0122aad0
 ?BaseDtor_0099a300@@YIXPAX@Z	0099a300	004016b0
 ?Member599270@@YIXPAX@Z	0099a920	004016b0
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	0041bd80
@@ -15122,8 +15118,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ClearParticle@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCParticle@NParticleEngine@@@@@Z	00af5090	00af58a0
 ?ClearDecal@CParticleSystem@@QAEXABUiterator@?$CRetailList@PAVCDecal@NParticleEngine@@@@@Z	00af5430	00af58d0
 ?DatabaseCopy@CParticleSystem@NParticleEngine@@QAEXABV12@@Z	00af4ee0	00af5960
-?Helper_af8780@@YIXPAVCInputProcessManager@@@Z	00af8780	00af89a0
-?SubCleanup@@YIXPAVCInputProcessManager@@@Z	00af8860	00af89f0
 ?GetEmitterCost@CParticleEmitter@NParticleEngine@@QAEXAAVCParticleSystemCost@2@@Z	00aed020	00b0c7b0
 ??$__copy@PAVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0074ca20	00b1a640
 ?DatabaseCopy@CPSCSplineBase@NParticleEngine@@QAEXPBVCPSCBase@2@@Z	00b22530	00b1afc0
@@ -15830,7 +15824,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DestructFirstMember_0075f2b0@@YIXPAX@Z	0075f2b0	00b15b20
 ?g_vtbl_CInputProcessManager_012a20f0@@3QBQBXB	012a20f0	00b495f0
 @MemberDtor_686df0_00b48d40@4	00b48d40	00b495f0
-@inner_dtor_00b48e10@4	00b48e10	00b49640
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@@Z	0043020a	009d4e90
 ??1CPatchTesselationEdgeStrip@@QAE@XZ	00baa2b0	00baa380
 ??0CVertexShaderConstantLayout@N_00bdbb70@@QAE@XZ	00bdbb70	00bdb080
@@ -40780,3 +40773,13 @@ __purecall	00bfea08	00418b7a
 ?FindNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z	00a9b0c0	00a6cc10
 ?reserve@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXI@Z	00a70bc0	00a6cc10
 ?CalcSpotLightClipVolume@CEngineShadowRenderer@@AAEXABUCEngineLightingManagerSpotlightParams@@@Z	00b4c550	00b4ef80
+?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z	005dbee0	005df8e0
+?RandomSeed@NParticleEngine@@3KA	013d2e10	00aeaad0
+??_E?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z	00b49710	00b49640
+__imp___strlwr	01440030	00c0c930
+?SetUpNeighboursWithLeaf@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z	00a19bc0	0122aad0
+?SetUpNeighbours@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z	00a19bd0	0122aad0
+?CalculateChildrenNeighbours@CANavQuadTreeNode@@MAEXXZ	00a19be0	0122aad0
+?RemoveNeighbours@CANavQuadTreeNode@@MAEXXZ	00a19bf0	0122aad0
+__imp___strrev	014401b8	00c0c950
+?Alloc@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ	005df8e0	005dd670

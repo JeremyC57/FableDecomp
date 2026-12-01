@@ -1,0 +1,4 @@
+address	catalog_name	module	note
+00af89a0	CDynamicObjectHeap<24,853>::~CDynamicObjectHeap	CDynamicObjectHeap<24,853>	catalog was CDynamicObjectHeap<24,853>::CDynamicObjectHeap (the constructor is 0x00AF8700); the self is now FableWin.pdb ??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ
+00b49640	CDynamicObjectHeap<56,16>::~CDynamicObjectHeap	CDynamicObjectHeap<56,16>	catalog was CDynamicObjectHeap<56,16>::CDynamicObjectHeap; the self is now FableWin.pdb ??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ
+00c5e420	CSalEvent::~CSalEvent	CSalEvent	catalog was the placeholder CVtable_012b90e8::CVtable_012b90e8; the self is now the GameCODA SDK ??1CSalEvent@@UAE@XZ (descriptive, DESCRIPTIVE.tsv)

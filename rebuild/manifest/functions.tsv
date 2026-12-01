@@ -25793,7 +25793,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008644e0	IsSpeaking	NCreatureAI	__fastcall	bool	1	CThingCreatureBase *	1	yes	accepted									
 00864580	StopSpeaking	NCreatureAI	__fastcall	void	1	CThingCreatureBase *	1	yes	accepted									
 008645e0	IsAwareOfThing	NCreatureAI	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\86\CMainGameComponent_BeginInputLoading_008645e0.cpp
-00864600	BeginInputLoading	CMainGameComponent	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\86\CMainGameComponent_BeginInputLoading_00864600.cpp
+00864600	IsAwareOfThingMoreGenerous	NCreatureAI	__thiscall	void	2	CMainGameComponent *,CWideString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\86\CMainGameComponent_BeginInputLoading_00864600.cpp
 00864620	IsAwareOfPosition	NCreatureAI	__fastcall	bool	2	CThingCreatureBase *,C3DVector *	1	yes	accepted									
 00864700	IsAwareOfThingIndirectly	NCreatureAI	__fastcall	bool	4	CThingAICreature *,CThing *,bool,_func_bool *	1	yes	accepted									
 00864840	IsBestTargetForAttack	NCreatureAI	__fastcall	bool	2	CThingAICreature *,CThingCreatureBase *	1	yes	accepted									
@@ -40492,9 +40492,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00af8860	Release	CDynamicObjectHeap<156, 2100>	__thiscall	void	1	CQuadTreeElement *	1	yes	accepted									
 00af88a0	CreateMoreBlocks	CDynamicObjectHeap<24,853>	__thiscall	void	1	CDynamicObjectHeap<24,853> *	1	yes	accepted									
 00af88f0	CreateMoreBlocks	CDynamicObjectHeap<156,2100>	__thiscall	void	1	CDynamicObjectHeap<164,1998> *	1	yes	accepted									
-00af89a0	CDynamicObjectHeap	CDynamicObjectHeap<24,853>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\af\CInputProcessManager_CInputProcessManager_00af89a0.cpp
+00af89a0	~CDynamicObjectHeap	CDynamicObjectHeap<24,853>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\af\CInputProcessManager_CInputProcessManager_00af89a0.cpp
 00af89c0	Alloc	CDynamicObjectHeap<24, 853>	__thiscall	bool	1	CAIStateGroupBase *	1	yes	accepted									
-00af89f0	CDynamicObjectHeap	CDynamicObjectHeap<156,2100>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\af\CInputProcessManager_CInputProcessManager_00af89f0.cpp
+00af89f0	~CDynamicObjectHeap	CDynamicObjectHeap<156,2100>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\af\CInputProcessManager_CInputProcessManager_00af89f0.cpp
 00af8a10	Alloc	CDynamicObjectHeap<156, 2100>	__thiscall	bool	1	CAIStateGroupBase *	1	yes	accepted									
 00af8a40	`scalar deleting destructor'	CDynamicObjectHeap<24, 853>	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
 00af8a70	`scalar deleting destructor'	CDynamicObjectHeap<156, 2100>	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
@@ -41536,7 +41536,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b495c0	Alloc	CDynamicObjectHeap<12, 16>	__thiscall	bool	1	CAIStateGroupBase *	1	yes	accepted									
 00b495f0	CDynamicObjectHeap	CDynamicObjectHeap<72,16>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b4\CInputProcessManager_CInputProcessManager_00b495f0.cpp
 00b49610	Alloc	CDynamicObjectHeap<72, 16>	__thiscall	bool	1	CAIStateGroupBase *	1	yes	accepted									
-00b49640	CDynamicObjectHeap	CDynamicObjectHeap<56,16>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b4\CInputProcessManager_CInputProcessManager_00b49640.cpp
+00b49640	~CDynamicObjectHeap	CDynamicObjectHeap<56,16>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b4\CInputProcessManager_CInputProcessManager_00b49640.cpp
 00b49660	Allocate	CDynamicObjectHeap_56_16	__thiscall	bool	1	CAIStateGroupBase *	1	yes	accepted									
 00b496b0	`scalar deleting destructor'	CDynamicObjectHeap<12, 16>	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
 00b496e0	`scalar deleting destructor'	CDynamicObjectHeap<72, 16>	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
@@ -41656,7 +41656,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b54890	RenderRain	CEngineWeatherRenderer	__thiscall	void	2	CEngineWeatherRenderer *,CEngineComponentRenderParams *	1	yes	accepted									
 00b54e30	RenderSnow	CEngineWeatherRenderer	__thiscall	void	2	CEngineWeatherRenderer *,CEngineComponentRenderParams *	1	yes	accepted									
 00b555a0	?Render@CEngineWeatherRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	CEngineWeatherRenderer	__thiscall	void	2	CEngineWeatherRenderer *,CEngineComponentRenderParams *	1	yes	accepted									
-00b564c0	~CEngineDynamic3DResource	CEngineDynamic3DResource<CVertexBufferWin32,3>	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CInputProcessManager_CInputProcessManager_00b564c0.cpp
+00b564c0	~CVertexBufferWin32	CVertexBufferWin32	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CInputProcessManager_CInputProcessManager_00b564c0.cpp
 00b564e0	~CIndexBuffer	CIndexBuffer	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 00b56650	GetConsoleEnableFunctionName	CEngineWeatherRenderer	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CEngineWeatherRenderer_GetConsoleEnableFunctionNameCEngineWeatherRender_00b56650.cpp
 00b56670	PeekSceneFilterFlags	CEngineWeatherRenderer	__thiscall	ulong	1	CEngineWeatherRenderer *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b5\CEngineWeatherRenderer_PeekSceneFilterFlags_00b56670.cpp
@@ -47252,9 +47252,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5e2c0	sub_00c5e2c0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c5e3d0	ClearTextures	CLandscapeBackgroundPatch	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_ClearTextures_00c5e3d0.cpp
 00c5e3f0	Reset	CVtable_012b90d4_00c5ec50	__thiscall	void	1	CDynamicObjectHeap<24,853> *	1	yes	accepted									
-00c5e420	CVtable_012b90e8	CVtable_012b90e8	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_ClearTextures_00c5e420.cpp
+00c5e420	~CSalEvent	CSalEvent	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_ClearTextures_00c5e420.cpp
 00c5e440	`scalar deleting destructor'	CEvent_00c5eca0	__thiscall	void *	2	CWaterPatchMesh *,uint	1	yes	accepted									
-00c5e480	CVtable_012b90ec	CVtable_012b90ec	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_ClearTextures_00c5e480.cpp
+00c5e480	~CSalThread	CSalThread	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CLandscapeBackgroundPatch_ClearTextures_00c5e480.cpp
 00c5e4a0	`scalar deleting destructor'	CMutex_00c5eca0	__thiscall	void *	2	CWaterPatchMesh *,uint	1	yes	accepted									
 00c5e4e0	sub_00c5e4e0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c5e630	Shutdown	CHandleOwner_00c5e630	__thiscall	void	1	CLandscapeBackgroundPatch *	1	yes	accepted									

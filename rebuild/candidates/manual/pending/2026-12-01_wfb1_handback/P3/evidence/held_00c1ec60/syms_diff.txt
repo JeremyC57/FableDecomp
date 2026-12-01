@@ -1,0 +1,5 @@
+# defined: lost / gained
+# undefined: lost / gained
+> ?g_CString_0143bb3c@@3VCString@@A
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

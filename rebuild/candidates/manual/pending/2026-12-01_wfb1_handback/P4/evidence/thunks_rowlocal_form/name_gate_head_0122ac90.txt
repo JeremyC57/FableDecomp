@@ -1,0 +1,10 @@
+0122ac90 CTCInventoryItem::ClearCachedDefs RELOCATION_MATCH
+FAIL 00af8860 +10    split_unknown    ?First_00af8860@AutoTinyFieldMethodsTarget@@QAEXXZ   [landed: ?Release@?$CDynamicObjectHeap@$0JM@$0IDE@@@EAEXXZ,?SubCleanup@@YIXPAVCInputProcessManager@@@Z]
+FAIL 00f36c90 +1a    split_fixable    ?Second@AutoTinyFieldMethodsTarget@@QAEXXZ   [landed: ??1CDynamicObjectHeapBase@@UAE@XZ,??1T@@QAE@XZ]
+FAIL 0122ac90 self   agree_unverified ?ClearCachedDefs@@YIXXZ
+FAIL 013d7e50 +1     split_unknown    ?g_AutoTinyFieldMethodsObject_013d7e50@@3UAutoTinyFieldMethodsTarget@@A   [landed: ?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A,?ParticleHeap@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A]
+FAIL RELOC_NAME: ?First_00af8860@AutoTinyFieldMethodsTarget@@QAEXXZ -> 00af8860 labelled 'CDynamicObjectHeap<156, 2100>::Release'
+FAIL RELOC_NAME: ?Second@AutoTinyFieldMethodsTarget@@QAEXXZ -> 00f36c90 labelled 'CDynamicObjectHeapBase::~CDynamicObjectHeapBase'
+FAIL LOCAL_CLASS AutoTinyFieldMethodsTarget: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL BAKED_ADDRESS ['0x0129F644']
+NAME_GATE FAIL (8)

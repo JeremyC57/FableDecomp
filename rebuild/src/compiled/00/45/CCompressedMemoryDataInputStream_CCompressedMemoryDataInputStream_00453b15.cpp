@@ -1,25 +1,22 @@
+// CVillagePeopleDef::~CVillagePeopleDef() -- the compiler-generated destructor: release GuardRespawnQuantity (+0xB4) and GuardRespawnType (+0xA8), the two STLport vector<long> members, then the inline base chain down to
+//   CDefPointeeBase (its vftable store is the only one left) and the out-of-line ~CResource 0x009FC550 as the tail jump
+// Leaf: ??1CVillagePeopleDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00453B15, thiscall; size-optimised def TU (`pop ecx` after free).
+// Identity: its only caller is the scalar deleting destructor 0x00453AF9 in slot 0 of vtable 0x01232C4C, RTTI .?AVCVillagePeopleDef@@ :
+//   CSubDefClassBase : CDefClassBase : CDefPointeeBase : CResource; Ego_r.pdb / FableWin.pdb ??1CVillagePeopleDef@@UAE@XZ.
+// Callees: free 0x00BFEA14 (the STLport malloc allocator), ??_7CDefPointeeBase@@6B@ (the inline ~CDefPointeeBase's vftable store),
+//   CResource::~CResource 0x009FC550.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CREATE_VILLAGER_PASS27
+#include "fable_string.h"
+#include "engine/CVillagePeopleDef.h"
 #pragma optimize("s",on)
-// Leaf: ?CCompressedMemoryDataInputStream_dtor@@YIXPAUCCompressedMemoryDataInputStream@@@Z
-class CResource {
-public:
-    virtual ~CResource();   // 0x009FC550
-};
-struct CCompressedMemoryDataInputStream {
-    void* vtbl;
-    char pad[0xa4];
-    void* buf_a8;   // +0xa8
-    char pad2[0x8]; // +0xac..+0xb3
-    void* buf_b4;   // +0xb4
-};
+// (the pragma follows the includes, F519-3: the header inline copies this TU emits keep the default optimisation)
 
-extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
-
-void __fastcall CCompressedMemoryDataInputStream_dtor(CCompressedMemoryDataInputStream* self)
+// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable of its own); a qualified
+// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
+void DestroyCVillagePeopleDef(CVillagePeopleDef* def)
 {
-    if (self->buf_b4)
-        free(self->buf_b4);
-    if (self->buf_a8)
-        free(self->buf_a8);
-    self->vtbl = (void*)0x1230ba0;
-    ((CResource*)(self))->CResource::~CResource();
+    def->CVillagePeopleDef::~CVillagePeopleDef();
 }

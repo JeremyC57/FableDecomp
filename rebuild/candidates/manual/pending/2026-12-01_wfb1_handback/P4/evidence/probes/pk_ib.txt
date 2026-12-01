@@ -1,0 +1,5 @@
+# leaf ??1CInitBaseClass@@UAE@XZ  source_a=yes  
+EQ	EQ	0099a2e0	b,o	pickany	7	7	n	n	??1CBaseClass@@UAE@XZ
+NEQ	NEQ	004371f0	bf,c,o	pickany	31	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NEQ	ADDR_CONFLICT(EQ)	0099a470	c	pickany	31	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	0099a490	bf,o	pickany	55	55	n	n	??_GCInitBaseClass@@UAEPAXI@Z

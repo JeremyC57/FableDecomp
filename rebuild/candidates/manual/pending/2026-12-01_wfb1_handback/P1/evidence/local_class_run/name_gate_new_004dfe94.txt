@@ -1,0 +1,7 @@
+004dfe94 CCarryingDef::~CCarryingDef RELOCATION_MATCH
+OK   004dfe94 self   split_fixable    ??1CCarryingDef@@UAE@XZ   [landed: ?CCarryingDef_Destruct@@YIXPAX@Z]
+OK   009fc550 +1b    split_fixable    ??1CResource@@UAE@XZ   [landed: ??1CMemoryBlock@@QAE@XZ,?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ]
+OK   00bfea14 +c     agree_std        _free
+OK   01230ba0 +13    split_fixable    ??_7CDefPointeeBase@@6B@   [landed: ?CHairCardDef_vftable@@3QAXA,?CPhysicsDef_vftable@@3QAXA,?CTCInventoryItem_vftable@@3QBXB,?CThingMultiArrowShotDef_vftable@@3PBXB,?HHQ_vtbl@@3HA,?PTR__vector_de]
+FAIL LOCAL_CLASS CCarryingDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (1)

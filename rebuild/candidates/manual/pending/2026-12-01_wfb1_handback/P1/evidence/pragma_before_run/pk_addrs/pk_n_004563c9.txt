@@ -1,0 +1,17 @@
+# leaf ??1CTextureReplacementDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	o	pickany	34	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCEntry@CTextureReplacementDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCEntry@CTextureReplacementDef@@@std@@QAEXPAVCEntry@CTextureReplacementDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCEntry@CTextureReplacementDef@@@std@@YAXPAVCEntry@CTextureReplacementDef@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCEntry@CTextureReplacementDef@@V12@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCEntry@CTextureReplacementDef@@@std@@YAXPAVCEntry@CTextureReplacementDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCEntry@CTextureReplacementDef@@V12@@std@@YAXPAVCEntry@CTextureReplacementDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCEntry@CTextureReplacementDef@@@std@@YAXPAVCEntry@CTextureReplacementDef@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCEntry@CTextureReplacementDef@@V?$allocator@VCEntry@CTextureReplacementDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VCEntry@CTextureReplacementDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCTextureReplacementDef@@YAXPAVCTextureReplacementDef@@@Z

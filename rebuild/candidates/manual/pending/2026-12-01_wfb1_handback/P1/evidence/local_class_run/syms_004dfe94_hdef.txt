@@ -1,0 +1,3 @@
+?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z
+@comp.id
+@feat.00

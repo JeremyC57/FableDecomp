@@ -1,0 +1,10 @@
+Stated before the run (R504-8). Sets: the 2 unit rows (HEAD objects / new objects) + the landed definers / binders of what the unit gains or
+rebinds: 0x005DD670 (emits the same ??_7CAnimComponentStrikeSpeedMultiplier / ??_G / ??0 pick-any set), 0x004664E0 (a landed
+??_GCIVCountedPointeeBase self row), 0x00864250 (the callee), 0x00643B3B (the predicate), 0x008645E0 (the twin wrapper), 0x00864D00 (names
+the new self in a comment) + one planted second copy of the 0x00864600 object per set (not vacuous: its leaf is a strong COMDAT).
+Expected: HEAD set 2 duplicates, new set 2 duplicates:
+  (1) the plant: ?fn_00864600@@YIHPAXHH@Z (HEAD) / ?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z (new);
+  (2) on both sides alike, between two LANDED controls: ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z defined by both
+      0x008645E0 and 0x00864250 (the 0x00864250 TU carries that wrapper; known from the first, 3-row run of this gate, where I had not
+      stated it).
+Any other LNK2005 / LNK4006, or a different count between the sets, is a finding.

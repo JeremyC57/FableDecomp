@@ -1,29 +1,34 @@
+// Test for CAnimComponentStrikeSpeedMultiplier::Alloc @ 0x005DF8E0 (wfb1 2026-12-01): a fresh component of the same class (the same vtable as
+// the prototype), reference count 1, distinct from the prototype. The class comes from engine/CAnimComponentStrikeSpeedMultiplier.h; the
+// other virtuals are local stubs so the vtable links, and Alloc is the row's body.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_ANIMCOMPONENT
 #include <stdio.h>
-#include <stdlib.h>
-
-typedef unsigned long ULONG;
-
-struct Obj { ULONG vtable; ULONG field4; ULONG field8; };
-
-static void * my_new(unsigned int size) { return malloc(size); }
-
-static Obj * CAnimComponentStrikeSpeedMultiplier_Alloc()
+#include "fable_string.h"
+#include "engine/CAnimComponentStrikeSpeedMultiplier.h"
+void CIVCountedPointeeBase::Delete() const { }
+EAnimComponent CAnimComponentStrikeSpeedMultiplier::GetType() const { return ANIM_COMPONENT_STRIKE_SPEED_MULTIPLIER; }
+bool CAnimComponentStrikeSpeedMultiplier::Initialise(CPersistContext&, const CCharString&) { return true; }
+CAnimComponentBase* CAnimComponentStrikeSpeedMultiplier::Clone() const { return 0; }
+void CAnimComponentStrikeSpeedMultiplier::TransferBinaryIn(CMemoryDataInputStream&) { }
+void CAnimComponentStrikeSpeedMultiplier::TransferBinaryOut(CDataOutputStream&) const { }
+void CAnimComponentStrikeSpeedMultiplier::SetDefaultValue() { AnimationSpeedMultiplier = 0.0f; }
+CAnimComponentBase* CAnimComponentStrikeSpeedMultiplier::Alloc() const
 {
-    Obj * p = (Obj *)my_new(0xc);
-    if (p) {
-        p->field4 = 1;
-        p->vtable = 0x1255800;
-        return p;
-    }
-    return 0;
+    return new CAnimComponentStrikeSpeedMultiplier;
 }
-
 int main()
 {
-    Obj * o = CAnimComponentStrikeSpeedMultiplier_Alloc();
-    int ok = (o != 0) && (o->field4 == 1) && (o->vtable == 0x1255800);
+    CAnimComponentStrikeSpeedMultiplier prototype;
+    CAnimComponentBase* made = prototype.Alloc();
+    int ok = made != 0 && made != &prototype
+          && *reinterpret_cast<void**>(made) == *reinterpret_cast<void**>(&prototype)
+          && reinterpret_cast<long*>(made)[1] == 1
+          && made->GetType() == ANIM_COMPONENT_STRIKE_SPEED_MULTIPLIER;
     if (ok) printf("BEHAVIOR_PASS\n");
     else printf("BEHAVIOR_FAIL\n");
-    if (o) free(o);
     return 0;
 }

@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00aeaad0   RELOCATION_MATCH PASS   GetRandomSeed
+00af89a0   WARN STANDIN_LEAF ??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ (catalog CDynamicObjectHeap<24,853>::CDynamicObjectHeap; names another function)
+00af89a0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b49640   WARN STANDIN_LEAF ??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ (catalog CDynamicObjectHeap<56,16>::CDynamicObjectHeap; names another function)
+00b49640   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00c0c930   WARN RELOC_NAME: ?MsgEventList_SubDtor@@YIXPAUMsgEventList@@@Z -> 00c0be20 labelled 'CString::CopyBeforeWrite'
+00c0c930   RELOCATION_MATCH PASS   allocator<CMessageEvent_const*>_>
+00c5e420   WARN STANDIN_LEAF ??1CSalEvent@@UAE@XZ (catalog CVtable_012b90e8::CVtable_012b90e8; names another function)
+00c5e420   RELOCATION_MATCH PASS   CVtable_012b90e8
+0122aad0   RELOCATION_MATCH PASS   BlockedNode''
+
+WINS: 6
+  00aeaad0 RELOCATION_MATCH NParticleEngine::?GetRandomSeed@NParticleEngine@@YIAAKXZ
+  00af89a0 RELOCATION_MATCH CDynamicObjectHeap<24,853>::??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ
+  00b49640 RELOCATION_MATCH CDynamicObjectHeap<56,16>::??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ
+  00c0c930 RELOCATION_MATCH ~list<CMessageEvent_const*,std::?DtorMsgEventList_B@@YIXPAUMsgEventList@@@Z
+  00c5e420 RELOCATION_MATCH CVtable_012b90e8::??1CSalEvent@@UAE@XZ
+  0122aad0 RELOCATION_MATCH Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs::?Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs_CEntry_const@@YIXXZ

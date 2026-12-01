@@ -1,0 +1,15 @@
+address	source	baked
+00453b15	rebuild/src/compiled/00/45/CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_00453b15.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+00453bc4	rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_00453bc4.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004563c9	rebuild/src/compiled/00/45/CTCInventoryItem_OnDie_004563c9.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004dfe94	rebuild/src/compiled/00/4d/CTCInventoryItem_OnDie_004dfe94.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e0545	rebuild/src/compiled/00/4e/CTCInventoryItem_OnDie_004e0545.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e0b7d	rebuild/src/compiled/00/4e/CTCInventoryItem_OnDie_004e0b7d.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e0deb	rebuild/src/compiled/00/4e/CTCInventoryItem_OnDie_004e0deb.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e0fce	rebuild/src/compiled/00/4e/CTCInventoryItem_OnDie_004e0fce.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e108c	rebuild/src/compiled/00/4e/CAIStateGroupHoverWanderAroundThing_CAIStateGroupHoverWanderAroundThing_004e108c.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e13df	rebuild/src/compiled/00/4e/CTCInventoryItem_OnDie_004e13df.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e2b2c	rebuild/src/compiled/00/4e/CTCInventoryItem_OnDie_004e2b2c.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e30c8	rebuild/src/compiled/00/4e/CTCInventoryItem_OnDie_004e30c8.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e3e0b	rebuild/src/compiled/00/4e/CTCInventoryItem_OnDie_004e3e0b.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@
+004e3e89	rebuild/src/compiled/00/4e/CTCInventoryItem_OnDie_004e3e89.cpp	0x01230BA0 .rdata vftable RTTI .?AVCDefPointeeBase@@

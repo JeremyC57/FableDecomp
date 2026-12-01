@@ -1,0 +1,54 @@
+{
+ "units": [
+  {
+   "addr": "005df8e0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P2/batches/B2/rows/005df8e0.cpp",
+   "relpairs_old": [
+    [
+     "??2@YAPAXI@Z",
+     "00bfea1a"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??2@YAPAXI@Z",
+     "00bfea1a"
+    ],
+    [
+     "??_7CAnimComponentStrikeSpeedMultiplier@@6B@",
+     "01255800"
+    ],
+    [
+     "?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z",
+     "005dbee0"
+    ]
+   ],
+   "head_symbol": "?CAnimComponentStrikeSpeedMultiplier_Alloc@@YIPAVCAnimComponentBase@@PAVCAnimComponentStrikeSpeedMultiplier@@@Z",
+   "new_symbol": "?Alloc@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ"
+  },
+  {
+   "addr": "00864600",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P2/batches/B2/rows/00864600.cpp",
+   "relpairs_old": [
+    [
+     "?h_00864600@@YGHHPAX@Z",
+     "00864250"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ",
+     "00643b3b"
+    ]
+   ],
+   "head_symbol": "?fn_00864600@@YIHPAXHH@Z",
+   "new_symbol": "?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z"
+  }
+ ],
+ "relabel": [
+  [
+   "00864600",
+   "NCreatureAI::IsAwareOfThingMoreGenerous"
+  ]
+ ]
+}

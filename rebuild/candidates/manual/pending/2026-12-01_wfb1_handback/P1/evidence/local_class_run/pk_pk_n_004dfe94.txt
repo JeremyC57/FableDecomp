@@ -1,0 +1,15 @@
+# leaf ??1CCarryingDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAJJ@std@@YAXPAJ00@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAJ@std@@YAXPAJ0@Z
+EQ	EQ	00cd2d0b	b	pickany	14	14	n	n	??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCCarryingDef@@YAXPAVCCarryingDef@@@Z

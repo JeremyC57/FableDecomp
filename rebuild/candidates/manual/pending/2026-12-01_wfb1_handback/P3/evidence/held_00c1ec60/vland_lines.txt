@@ -1,0 +1,4 @@
+00c1ec60   MATCH            PASS   sub_00c1ec60
+00c1ec60   RELOCATION_MATCH PASS   sub_00c1ec60
+00c1ec60   MATCH            PASS   sub_00c1ec60
+00c1ec60   RELOCATION_MATCH PASS   sub_00c1ec60

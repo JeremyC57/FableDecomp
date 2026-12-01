@@ -1,0 +1,4 @@
+batch	tag	address	line	action	note
+B1	flatten2	0x00453BC4	1568	close	the row takes its own identity: self ??1CHitLocationsDef@@UAE@XZ (FableWin.pdb) on engine/CHitLocationsDef.h; it leaves the shared-name cluster ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z the line names
+B1	flatten2	0x004563C9	1571	close	the row takes its own identity: self ??1CTextureReplacementDef@@UAE@XZ (FableWin.pdb) on engine/CTextureReplacementDef.h; it leaves the shared-name cluster the line names
+B1	nf303	0x009FC550	730	pull_and_restore	relocation target of every B1 row (??1CResource@@UAE@XZ, HEAD and new alike); spelling unchanged by B1

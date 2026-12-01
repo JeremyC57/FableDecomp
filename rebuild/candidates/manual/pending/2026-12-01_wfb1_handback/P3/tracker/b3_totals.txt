@@ -1,0 +1,1 @@
+{"agree_descriptive": 2086, "agree_pdb": 32806, "agree_std": 5345, "agree_unverified": 3606, "rtti_conflict": 95, "rtti_identified": 1972, "split_fixable": 3661, "split_pdb_multi": 45, "split_unknown": 6192, "standin": 8390, "unmeasured": 17}

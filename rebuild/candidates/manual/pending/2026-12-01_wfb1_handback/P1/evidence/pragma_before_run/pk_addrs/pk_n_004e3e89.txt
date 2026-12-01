@@ -1,0 +1,18 @@
+# leaf ??1CReplaceableMeshDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	o	pickany	34	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCEngineGraphic@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCEngineGraphic@@@std@@QAEXPAVCEngineGraphic@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCEngineGraphic@@@std@@YAXPAVCEngineGraphic@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCEngineGraphic@@V1@V?$allocator@VCEngineGraphic@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCEngineGraphic@@@std@@YAXPAVCEngineGraphic@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCEngineGraphic@@V1@@std@@YAXPAVCEngineGraphic@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCEngineGraphic@@@std@@YAXPAVCEngineGraphic@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCEngineGraphic@@V?$allocator@VCEngineGraphic@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@VCEngineGraphic@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CReplaceableMeshes@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCReplaceableMeshDef@@YAXPAVCReplaceableMeshDef@@@Z

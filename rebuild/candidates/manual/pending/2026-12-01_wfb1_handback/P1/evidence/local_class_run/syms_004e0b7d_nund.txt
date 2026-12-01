@@ -1,0 +1,14 @@
+??1CResource@@UAE@XZ
+??3@YAXPAX@Z
+??_ECDefPointeeBase@@UAEPAXI@Z
+??_GCDefPointeeBase@@UAEPAXI@Z
+?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+?Delete@CIVCountedPointeeBase@@UBEXXZ
+?GetDebugMemoryInUse@CResource@@UBEKXZ
+?GetUnloadableMemory@CResource@@UBEKXZ
+?IsResourceLoaded@CResource@@UBE_NXZ
+?OnResourceLoadAborted@CResource@@UAEXXZ
+?OnResourceLoaded@CResource@@UAEXXZ
+?ResetDebugMemoryInUse@CResource@@UAEXXZ
+?UnloadResource@CResource@@UAE_NXZ
+_free

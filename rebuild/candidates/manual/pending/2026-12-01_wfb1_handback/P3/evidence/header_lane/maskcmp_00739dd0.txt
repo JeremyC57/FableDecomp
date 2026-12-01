@@ -1,0 +1,6 @@
+head leaf ?Dest_val@@YIXPAUPairSlot@@@Z 27
+new  leaf ??1CAnimFilterOf2Groups@@UAE@XZ 27
+RENAME 0x7 ?Sub_dtor@@YIXPAUSub@@@Z -> ??1CCharString@@QAE@XZ
+RENAME 0xf ?Sub_dtor@@YIXPAUSub@@@Z -> ??1CCharString@@QAE@XZ
+NEW_RELOC off=0x15 type=DIR32 sym=??_7CAnimFilterBase@@6B@ head_immediate=0x0122FFCC new_addend=0
+MASKED_EQUAL unmasked_diff_bytes=0 relocs head=2 new=3

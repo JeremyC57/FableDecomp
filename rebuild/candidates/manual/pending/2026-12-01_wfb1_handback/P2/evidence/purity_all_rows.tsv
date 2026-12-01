@@ -1,0 +1,14 @@
+# grade = tools/landed_metrics.py rule: classify; genuine-class + (baked_string_addresses or baked_symbol_names) = baked_string; else + baked_data_addresses = baked_address
+address	where	before	baked_before	after	baked_after	new source
+00413480	draft + overlay ov/convar	baked_address	0x0122E5B0	genuine	-	drafts/00413480.cpp
+00413780	draft + overlay ov/convar	baked_address	0x0122E5B0	genuine	-	drafts/00413780.cpp
+005df8e0	batch B2	baked_address	0x01255800	genuine	-	batches/B2/rows/005df8e0.cpp
+00864600	batch B2	baked_address	0x00643B3B	genuine	-	batches/B2/rows/00864600.cpp
+009f5de9	-	baked_address	0x009F5DEF	-	-	(no draft: held)
+00b495a0	draft + overlay ov/heap	baked_address	0x012A20E4	genuine	-	drafts/00b495a0.cpp
+00bfd420	draft + overlay ov/water	baked_address	0x012A8334	genuine	-	drafts/00bfd420.cpp
+00c16580	draft	baked_address	0x012B2AB0	genuine	-	drafts/00c16580.cpp
+00c3d7b0	draft	baked_address	0x012B5A80	genuine	-	drafts/00c3d7b0.cpp
+00cd3f40	draft + overlay ov/sdm	baked_address	0x0143E920	genuine	-	drafts/00cd3f40.cpp
+0122ad00	draft + overlay ov/heap	baked_address	0x012A20E4	genuine	-	drafts/0122ad00.cpp
+0122ad20	draft + overlay ov/heap	baked_address	0x012A20F0	genuine	-	drafts/0122ad20.cpp

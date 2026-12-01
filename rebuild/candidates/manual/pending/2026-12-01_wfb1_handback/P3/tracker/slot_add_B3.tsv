@@ -1,0 +1,6 @@
+symbol	target	witness
+??_E?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z	00b49710	00b49640
+?SetUpNeighboursWithLeaf@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z	00a19bc0	0122aad0
+?SetUpNeighbours@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z	00a19bd0	0122aad0
+?CalculateChildrenNeighbours@CANavQuadTreeNode@@MAEXXZ	00a19be0	0122aad0
+?RemoveNeighbours@CANavQuadTreeNode@@MAEXXZ	00a19bf0	0122aad0

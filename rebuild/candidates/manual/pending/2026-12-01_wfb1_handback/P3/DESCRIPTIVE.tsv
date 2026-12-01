@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c5e420	??1CSalEvent@@UAE@XZ	one-source:gamecoda-sdk	GameCODA 2.10 SDK CODAApi.lib Release/SalOutputKS.obj defines ??1CSalEvent@@UAE@XZ, 32 bytes, byte-identical with relocations masked to retail 0x00C5E420 (NF404: T3_PORT_QUEUE nf404 line and the engine/CSalOutputKS.h NF404 block; not re-read by WFB1P3, the SDK library is not on this lane); it stores the vftable the table binds as ??_7CSalEvent@@6B@ (0x012B90E8, witness 0x00C5ED90) and its ??_G 0x00C5E440 is the landed ??_GCSalEvent@@UAEPAXI@Z; no PDB names GameCODA classes

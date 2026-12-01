@@ -1,0 +1,244 @@
+{
+ "units": [
+  {
+   "addr": "00453b15",
+   "src": "<P1>/batches/B1/rows/00453b15.cpp",
+   "relpairs_old": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ],
+    [
+     "??_7CDefPointeeBase@@6B@",
+     "01230ba0"
+    ]
+   ],
+   "head_symbol": "?CCompressedMemoryDataInputStream_dtor@@YIXPAUCCompressedMemoryDataInputStream@@@Z",
+   "new_symbol": "??1CVillagePeopleDef@@UAE@XZ"
+  },
+  {
+   "addr": "00453bc4",
+   "src": "<P1>/batches/B1/rows/00453bc4.cpp",
+   "relpairs_old": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ],
+    [
+     "??_7CDefPointeeBase@@6B@",
+     "01230ba0"
+    ]
+   ],
+   "head_symbol": "?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z",
+   "new_symbol": "??1CHitLocationsDef@@UAE@XZ"
+  },
+  {
+   "addr": "004563c9",
+   "src": "<P1>/batches/B1/rows/004563c9.cpp",
+   "relpairs_old": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ],
+    [
+     "??_7CDefPointeeBase@@6B@",
+     "01230ba0"
+    ]
+   ],
+   "head_symbol": "?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z",
+   "new_symbol": "??1CTextureReplacementDef@@UAE@XZ"
+  },
+  {
+   "addr": "004e0545",
+   "src": "<P1>/batches/B1/rows/004e0545.cpp",
+   "relpairs_old": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ],
+    [
+     "??_7CDefPointeeBase@@6B@",
+     "01230ba0"
+    ]
+   ],
+   "head_symbol": "?OnDie@@YIXPAVCTCInventoryItem@@@Z",
+   "new_symbol": "??1CCreatureGeneratorDef@@UAE@XZ"
+  },
+  {
+   "addr": "004e0deb",
+   "src": "<P1>/batches/B1/rows/004e0deb.cpp",
+   "relpairs_old": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ],
+    [
+     "??_7CDefPointeeBase@@6B@",
+     "01230ba0"
+    ]
+   ],
+   "head_symbol": "?OnDie@@YIXPAVCTCInventoryItem@@@Z",
+   "new_symbol": "??1CFishingDef@@UAE@XZ"
+  },
+  {
+   "addr": "004e0fce",
+   "src": "<P1>/batches/B1/rows/004e0fce.cpp",
+   "relpairs_old": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ],
+    [
+     "??_7CDefPointeeBase@@6B@",
+     "01230ba0"
+    ]
+   ],
+   "head_symbol": "?OnDie@@YIXPAVCTCInventoryItem@@@Z",
+   "new_symbol": "??1CTurncoatDef@@UAE@XZ"
+  },
+  {
+   "addr": "004e30c8",
+   "src": "<P1>/batches/B1/rows/004e30c8.cpp",
+   "relpairs_old": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ],
+    [
+     "??_7CDefPointeeBase@@6B@",
+     "01230ba0"
+    ]
+   ],
+   "head_symbol": "?OnDie@@YIXPAVCTCInventoryItem@@@Z",
+   "new_symbol": "??1CExplosionDef@@UAE@XZ"
+  },
+  {
+   "addr": "004e3e89",
+   "src": "<P1>/batches/B1/rows/004e3e89.cpp",
+   "relpairs_old": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CResource@@UAE@XZ",
+     "009fc550"
+    ],
+    [
+     "_free",
+     "00bfea14"
+    ],
+    [
+     "??_7CDefPointeeBase@@6B@",
+     "01230ba0"
+    ]
+   ],
+   "head_symbol": "?OnDie@@YIXPAVCTCInventoryItem@@@Z",
+   "new_symbol": "??1CReplaceableMeshDef@@UAE@XZ"
+  }
+ ]
+}

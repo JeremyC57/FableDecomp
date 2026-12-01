@@ -1,0 +1,1 @@
+WFB1P2 locks (naming_batch/lock.sh, $S/w22/nflocks): 00413480, 005df8e0, 00864600 claimed for batch B2 (00413480 later pulled to header_lane) and all three RELEASED at hand-back. No other lock was taken (probes and census compiles take none).

@@ -4152,10 +4152,10 @@ address	set	witnessed_by_other_row	symbol
 00a19b80	fablewin	y	?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ
 00a19ba0	fablewin	y	?IsSwitchable@CANavQuadTreeNode@@UBE_NXZ
 00a19bb0	fablewin	y	?IsSwitchableOn@CANavQuadTreeNode@@UBE_N_K@Z
-00a19bc0	fablewin	n	?SetUpNeighboursWithLeaf@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z
-00a19bd0	fablewin	n	?SetUpNeighbours@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z
-00a19be0	fablewin	n	?CalculateChildrenNeighbours@CANavQuadTreeNode@@MAEXXZ
-00a19bf0	fablewin	n	?RemoveNeighbours@CANavQuadTreeNode@@MAEXXZ
+00a19bc0	fablewin	y	?SetUpNeighboursWithLeaf@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z
+00a19bd0	fablewin	y	?SetUpNeighbours@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z
+00a19be0	fablewin	y	?CalculateChildrenNeighbours@CANavQuadTreeNode@@MAEXXZ
+00a19bf0	fablewin	y	?RemoveNeighbours@CANavQuadTreeNode@@MAEXXZ
 00a205c0	fablewin	n	??_G?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@QAEPAXI@Z
 00a219e0	fablewin	y	?pop_front@?$list@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QAEXXZ
 00a220a0	fablewin	n	??0?$multimap@MPBVCANavQuadTreeNode@@U?$less@M@std@@V?$allocator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@3@@std@@QAE@XZ
@@ -4383,6 +4383,7 @@ address	set	witnessed_by_other_row	symbol
 00af7b00	fablewin	n	?ClearAll@CParticle@NParticleEngine@@QAEXXZ
 00af7c50	fablewin	n	?ClearAll@CDecal@NParticleEngine@@QAEXXZ
 00af8700	fablewin	n	??0?$CDynamicObjectHeap@$0BI@$0DFF@@@QAE@_N@Z
+00af89a0	fablewin	n	??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ
 00af89c0	fablewin	n	?Alloc@?$CDynamicObjectHeap@$0BI@$0DFF@@@QAEPAXJ@Z
 00af8d50	fablewin	n	?GFPackFloat@@YIKMKMMK@Z
 00af9000	fablewin	n	?GFSmoothFadeValue@NParticleEngine@@YIMM@Z
@@ -4612,6 +4613,7 @@ address	set	witnessed_by_other_row	symbol
 00b49320	fablewin	y	??0CShaderPointLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@MABVCShaderLightAttenuation@@@Z
 00b495c0	fablewin	n	?Alloc@?$CDynamicObjectHeap@$0M@$0BA@@@QAEPAXJ@Z
 00b49610	fablewin	n	?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z
+00b49640	fablewin	n	??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ
 00b49810	fablewin	n	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z
 00b4a450	fablewin	y	?RenderSubPrimitive@CEnginePrimitiveManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
 00b4a460	fablewin	y	?RenderBoundingVolume@CEnginePrimitiveManager@@UAEXAAVCEngineSubPrimitiveBase@@@Z
@@ -4630,6 +4632,7 @@ address	set	witnessed_by_other_row	symbol
 00b4b710	fablewin	y	?PeekSceneFilterFlags@CEnginePrimitiveRenderer2D@@UBEKXZ
 00b507e0	fablewin	n	?PostMultiply@CMatrix4x4@@QAEXABV1@@Z
 00b50b70	fablewin	n	?PeekSceneFilterFlags@CEngineShadowRenderer@@UBEKXZ
+00b564c0	fablewin	y	??1CVertexBufferWin32@@UAE@XZ
 00b564e0	fablewin	n	??1CIndexBuffer@@UAE@XZ
 00b56670	fablewin	n	?PeekSceneFilterFlags@CEngineWeatherRenderer@@UBEKXZ
 00b5a040	fablewin	n	?PeekSceneFilterFlags@CEngineLocalDetailGenerator@@UBEKXZ
@@ -9585,6 +9588,7 @@ address	set	witnessed_by_other_row	symbol
 013d27cc	egod	y	?NumberOfOpenStatesDuringMaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
 013d2838	egod	y	?PActiveProcess@CASuspendableProcess@@1PAV1@A
 013d2d70	egod	y	?ClothMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A
+013d2e10	egod	y	?RandomSeed@NParticleEngine@@3KA
 013d2e14	egod	y	?PEmitterDatabase@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@A
 013d2e1c	egod	y	?PEmitterManager@NParticleEngine@@3V?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@A
 013d2e24	egod	y	?PPSCManager@NParticleEngine@@3V?$CCountedPointer@VCPSCManager@NParticleEngine@@@@A

@@ -1,0 +1,8 @@
+004dfe94 CCarryingDef::~CCarryingDef RELOCATION_MATCH
+FAIL 004dfe94 self   split_unknown    ?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z   [landed: ?CCarryingDef_Destruct@@YIXPAX@Z]
+OK   009fc550 +1b    split_fixable    ??1CResource@@UAE@XZ   [landed: ??1CMemoryBlock@@QAE@XZ,?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ]
+OK   00bfea14 +c     agree_std        _free
+FAIL SHARED_HEADER_AVAILABLE (row) CResource: #include "engine/CResource.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryItem: #include "engine/CTCInventoryItem.h"
+FAIL BAKED_ADDRESS ['0x01230BA0']
+NAME_GATE FAIL (4)

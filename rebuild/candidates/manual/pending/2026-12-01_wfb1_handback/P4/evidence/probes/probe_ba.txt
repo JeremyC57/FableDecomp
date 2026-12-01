@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c22a00   WARN STANDIN_LEAF ??1CEventSubscription_00c23c10@@QAE@XZ (catalog CBankArray::~CBankArray; address-only name)
+00c22a00   RELOCATION_MATCH PASS   ~CBankArray
+
+WINS: 1
+  00c22a00 RELOCATION_MATCH CVtable_012b3820::??1CEventSubscription_00c23c10@@QAE@XZ

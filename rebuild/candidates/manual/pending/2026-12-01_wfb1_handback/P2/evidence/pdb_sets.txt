@@ -1,0 +1,33 @@
+## \?Alloc@CAnimComponentStrikeSpeedMultiplier@@
+egor_pdb_names: 0063e770	?Alloc@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ
+fablewin_pdb_names: 01fa0020	?Alloc@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ
+## \?\?_7CAnimComponentStrikeSpeedMultiplier@@6B@
+egod_carved_names: ??_7CAnimComponentStrikeSpeedMultiplier@@6B@	PUB32	1
+## \?\?_[GE7]CConsoleInputBase@@
+egor_pdb_names: 00410050	??_GCConsoleInputBase@@UAEPAXI@Z
+fablewin_pdb_names: 018a3cc0	??_ECConsoleInputBase@@UAEPAXI@Z
+egod_carved_names: ??_7CConsoleInputBase@@6B@	PUB32	1
+## \?IsAwareOfThingMoreGenerous@NCreatureAI@@
+egor_pdb_names: 00834b10	?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
+fablewin_pdb_names: 02817d40	?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
+## \?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+egor_pdb_names: 0058f610	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+fablewin_pdb_names: 01f43d20	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+## \?IsAwareOfThingImplementation@
+egor_pdb_names: 008348d0	?IsAwareOfThingImplementation@?A0x4b0ddf32@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z
+fablewin_pdb_names: 02817390	?IsAwareOfThingImplementation@?A0x4b0ddf32@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z
+## \?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@
+egor_pdb_names: 0063b870	?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+fablewin_pdb_names: 01f9cfe0	?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+## \?PClass@CScriptDefinitionManager@@
+egod_carved_names: ?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	PUB32	1
+## \?\?1\?\$CDynamicObjectHeap@\$0M@\$0BA@@@
+fablewin_pdb_names: 02cfc900	??1?$CDynamicObjectHeap@$0M@$0BA@@@UAE@XZ
+## \?\?0CEngineWaterBackgroundSubPatch@@
+egor_pdb_names: 00a4bb40	??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z
+fablewin_pdb_names: 02e04fd0	??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z
+## \?\?_7CEngineWaterBackgroundSubPatch@@6B@
+egod_carved_names: ??_7CEngineWaterBackgroundSubPatch@@6B@	PUB32	1
+## CCodaListener@@
+## \?\?_7\?\$CDynamicObjectHeap@\$0EI@\$0BA@@@6B@
+egod_carved_names: ??_7?$CDynamicObjectHeap@$0EI@$0BA@@@6B@	PUB32	1

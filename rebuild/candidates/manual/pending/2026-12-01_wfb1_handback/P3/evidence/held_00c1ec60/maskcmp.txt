@@ -1,0 +1,4 @@
+head leaf ?Get@T@@QAEHXZ 6
+new  leaf ?Get@T@@QAEHXZ 6
+NEW_RELOC off=0x1 type=DIR32 sym=?g_CString_0143bb3c@@3VCString@@A head_immediate=0x0143BB3C new_addend=0
+MASKED_EQUAL unmasked_diff_bytes=0 relocs head=0 new=1

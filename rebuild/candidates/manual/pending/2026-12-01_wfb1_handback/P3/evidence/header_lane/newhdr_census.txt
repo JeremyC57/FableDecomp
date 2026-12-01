@@ -1,0 +1,17 @@
+RHP37-3 census for the proposed NEW header engine/CAnimFilterOf2Groups.h (F-B3-1): landed rows whose source names the class (grep -rl CAnimFilterOf2Groups rebuild/src/compiled), with whether the row defines a row-local class of that name. Strict HEAD v new grading of these rows is left to the header lane.
+0073ea00	local_class_defs=1	rebuild/src/compiled/00/73/CAnimFilterOf2Groups_Accepts_0073ea00.cpp
+0073e9d0	local_class_defs=1	rebuild/src/compiled/00/73/CAnimFilterOf2Groups_CAnimFilterOf2Groups_0073e9d0.cpp
+0073ea70	local_class_defs=1	rebuild/src/compiled/00/73/CAnimFilterOf2Groups_Clone_0073ea70.cpp
+0073e040	local_class_defs=1	rebuild/src/compiled/00/73/CAnimFilterOf2Groups_SetCurrentGroupNames_0073e040.cpp
+0073ea40	local_class_defs=1	rebuild/src/compiled/00/73/CAnimFilterOf2Groups_scalardeletingdestructor_0073ea40.cpp
+0073fdb0	local_class_defs=1	rebuild/src/compiled/00/73/NCreatureModeCModeCrouch_CModeCrouch_0073fdb0.cpp
+0073fe50	local_class_defs=0	rebuild/src/compiled/00/73/NCreatureModeCModeCrouch_GetAnimFilter_0073fe50.cpp
+0073fea0	local_class_defs=0	rebuild/src/compiled/00/73/NCreatureModeCModeSitChair_CModeSitChair_0073fea0.cpp
+0073ff30	local_class_defs=0	rebuild/src/compiled/00/73/NCreatureModeCModeSitChair_GetAnimFilter_0073ff30.cpp
+008d8b00	local_class_defs=0	rebuild/src/compiled/00/8d/NCreatureModeCModeCrouch_AnimUpdate_008d8b00.cpp
+008d89c0	local_class_defs=1	rebuild/src/compiled/00/8d/NCreatureModeCModeCrouch_OnActivate_008d89c0.cpp
+008d8ab0	local_class_defs=0	rebuild/src/compiled/00/8d/NCreatureModeCModeCrouch_OnDeactivate_008d8ab0.cpp
+009380e0	local_class_defs=0	rebuild/src/compiled/00/93/NCreatureModeCModeSitChairBored_CModeSitChairBored_009380e0.cpp
+00938170	local_class_defs=0	rebuild/src/compiled/00/93/NCreatureModeCModeSitChairBored_GetAnimFilter_00938170.cpp
+009381b0	local_class_defs=0	rebuild/src/compiled/00/93/NCreatureModeCModeSitChairSleeping_CModeSitChairSleeping_009381b0.cpp
+00938240	local_class_defs=0	rebuild/src/compiled/00/93/NCreatureModeCModeSitChairSleeping_GetAnimFilter_00938240.cpp

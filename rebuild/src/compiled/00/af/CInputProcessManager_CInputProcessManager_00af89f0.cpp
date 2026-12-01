@@ -1,17 +1,18 @@
-class CDynamicObjectHeapBase {
-public:
-    virtual ~CDynamicObjectHeapBase();   // 0x00F36C90
-};
-class CInputProcessManager { public:
-// Leaf: ?DtorIPM_B@@YIXPAVCInputProcessManager@@@Z
-    void* vptr;
-};
+// CDynamicObjectHeap<156,2100>::~CDynamicObjectHeap() -- this class's vftable, Release() (every grown allocator block freed), then ~CDynamicObjectHeapBase as the tail jump
+// Leaf: ??1?$CDynamicObjectHeap@$0JM@$0IDE@@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AF89F0, 22 bytes, thiscall.
+// Identity: the vftable stored is 0x0129F644, RTTI .?AV?$CDynamicObjectHeap@$0JM@$0IDE@@@ : CDynamicObjectHeapBase; its caller is the scalar
+//   deleting destructor 0x00AF8A70 in slot 0 of that vftable. Ego_r.pdb / FableWin.pdb have the template (engine/CDynamicObjectHeap.h:
+//   `virtual ~CDynamicObjectHeap();`) but no <156,2100> names: the spelling is the template's mangling for the RTTI arguments.
+//   The landed "DtorIPM_B(CInputProcessManager*)" stand-in and its "SubCleanup" callee were made up.
+// Callees: CDynamicObjectHeap<156,2100>::Release 0x00AF8860 (a direct call: the destructor's own class), ~CDynamicObjectHeapBase 0x00F36C90.
+// wfb1 (2026-12-01): was a free stand-in typing the vftable address as a number; now the member destructor on the engine header.
+#include "engine/CDynamicObjectHeap.h"
 
-extern void __fastcall SubCleanup(CInputProcessManager* self);  // 0xaf8860
-
-void __fastcall DtorIPM_B(CInputProcessManager* self)
+template<long ObjectSize, long BlockCount>
+CDynamicObjectHeap<ObjectSize, BlockCount>::~CDynamicObjectHeap()
 {
-    self->vptr = (void*)0x0129f644;
-    SubCleanup(self);
-    ((CDynamicObjectHeapBase*)(self))->CDynamicObjectHeapBase::~CDynamicObjectHeapBase();
+    Release();
 }
+
+template CDynamicObjectHeap<156, 2100>::~CDynamicObjectHeap();

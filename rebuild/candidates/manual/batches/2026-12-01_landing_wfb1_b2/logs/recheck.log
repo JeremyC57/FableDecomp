@@ -1,0 +1,8 @@
+addr       parity           behav  name
+005df8e0   RELOCATION_MATCH PASS   Alloc
+00864600   WARN STANDIN_LEAF ?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z (catalog CMainGameComponent::BeginInputLoading; names another function)
+00864600   RELOCATION_MATCH PASS   BeginInputLoading
+
+WINS: 2
+  005df8e0 RELOCATION_MATCH CAnimComponentStrikeSpeedMultiplier::?Alloc@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ
+  00864600 RELOCATION_MATCH CMainGameComponent::?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z

@@ -1,0 +1,16 @@
+## probe kr_ov (pragma after the includes)
+004e13df   RELOCATION_MATCH PASS   ~CKrakenDef
+## probe tav (pragma after the includes)
+004e108c   WARN RELOC_NAME: ??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ -> 004df9cc labelled '_global::StdList_Dtor_004df9cc'
+004e108c   RELOCATION_MATCH PASS   ~CTavernGameDef
+## probe nh_004dfe94 (pragma after the includes)
+004dfe94   RELOCATION_MATCH PASS   ~CCarryingDef
+## probe nh_004e0b7d (pragma after the includes)
+004e0b7d   RELOCATION_MATCH PASS   ~CCreatureModeDef
+## probe nh_004e2b2c (pragma after the includes)
+004e2b2c   RELOCATION_MATCH PASS   ~CParticleAttacherDef
+## probe nh_004e3e0b (pragma after the includes)
+004e3e0b   RELOCATION_MATCH PASS   ~CSkeletalMorphDef
+## first run (13 rows, pragma before the includes: local-class forms of the four headerless classes and the CKrakenDef user dtor)
+004e13df   DIFFER(37v31)    PASS   ~CKrakenDef   (user-provided CKrakenDef::~CKrakenDef(){} : stores ??_7CKrakenDef before the free)
+004dfe94 004e0b7d 004e2b2c 004e3e0b: local-class forms RELOCATION_MATCH PASS, name_gate LOCAL_CLASS (evidence/local_class_run/)

@@ -1,0 +1,12 @@
+address	source	baked
+0047756c	rebuild/src/compiled/00/47/CEngineLocalDetailObjectDef_CEngineLocalDetailObjectDef_0047756c.cpp	0x0123634C .rdata vftable RTTI .?AVCEngineLocalDetailObjectDef@@
+004c7ac0	rebuild/src/compiled/00/4c/CThing_AddToRenderList_004c7ac0.cpp	0x013B8A1C .data bound ?g_theMgr@@3PAUBlendMgr@@A (witness 006a5230)
+00788198	rebuild/src/compiled/00/78/CTCMeleeTrap_InitialiseContinuousPlay_00788198.cpp	0x013BAE00 .data bound ?STrapCycle@?A0xf91fa7da@@3VCCharString@@A (witness 0121f074)
+0099a410	rebuild/src/compiled/00/99/CInitBaseClass_CInitBaseClass_0099a410.cpp	0x0129A7CC .rdata vftable RTTI .?AVCInitBaseClass@@;0x01231710 .rdata vftable RTTI .?AVCBaseClass@@
+00af89f0	rebuild/src/compiled/00/af/CInputProcessManager_CInputProcessManager_00af89f0.cpp	0x0129F644 .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0JM@$0IDE@@@
+00b564c0	rebuild/src/compiled/00/b5/CInputProcessManager_CInputProcessManager_00b564c0.cpp	0x0129BA20 .rdata vftable RTTI .?AVCVertexBufferWin32@@
+00c0c950	rebuild/src/compiled/00/c0/listCMessageEventconststd_allocatorCMessageEventconst_00c0c950.cpp	0x014401B8 .idata iat IAT MSVCR71.dll!_strrev
+00c22a00	rebuild/src/compiled/00/c2/CGraphicDataBank_ChangeScene_00c22a00.cpp	0x012B3820 .rdata bound ??_7CEventSubscription_00c23c10@@6B@ (witness 00c23c10)
+00c5e480	rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_ClearTextures_00c5e480.cpp	0x012B90EC .rdata bound ??_7CSalThread@@6B@ (witness 00c5ed90)
+0122ac90	rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ac90.cpp	0x0129F644 .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0JM@$0IDE@@@
+0122acb0	rebuild/src/compiled/01/22/global_ClearCachedDefs_0122acb0.cpp	0x0129F650 .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0HE@$0CBB@@@

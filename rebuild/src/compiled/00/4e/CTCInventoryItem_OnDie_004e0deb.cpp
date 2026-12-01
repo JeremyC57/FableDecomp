@@ -1,31 +1,22 @@
+// CFishingDef::~CFishingDef() -- the compiler-generated destructor: release FishTypes (+0x28), the STLport vector<long>, then the inline base chain down to
+//   CDefPointeeBase (its vftable store is the only one left) and the out-of-line ~CResource 0x009FC550 as the tail jump
+// Leaf: ??1CFishingDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E0DEB, thiscall; size-optimised def TU (`pop ecx` after free).
+// Identity: its only caller is the scalar deleting destructor 0x004E0DCF in slot 0 of vtable 0x012418C4, RTTI .?AVCFishingDef@@ :
+//   CSubDefClassBase : CDefClassBase : CDefPointeeBase : CResource; Ego_r.pdb / FableWin.pdb ??1CFishingDef@@UAE@XZ.
+// Callees: free 0x00BFEA14 (the STLport malloc allocator), ??_7CDefPointeeBase@@6B@ (the inline ~CDefPointeeBase's vftable store),
+//   CResource::~CResource 0x009FC550.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CFISHINGDEF_PASS22
+#include "fable_string.h"
+#include "engine/CFishingDef.h"
 #pragma optimize("s",on)
-// Leaf: OnDie
-// Byte-exact reconstruction of CTCInventoryItem::OnDie @ 0x004e0deb
-// thiscall(void) modeled as __fastcall(self) so this arrives in ecx.
+// (the pragma follows the includes, F519-3: the header inline copies this TU emits keep the default optimisation)
 
-class CResource {
-public:
-    virtual ~CResource();   // 0x009FC550
-};
-typedef unsigned long DWORD;
-
-class CTCInventoryItem { public:
-    DWORD* vtable;      // +0x00
-    char pad[0x28 - 4]; // up to +0x28
-    void* p28;          // +0x28
-};
-
-// cdecl callee at 0xbfea14 (single-arg free/delete-like), stack cleaned by caller (pop ecx)
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-// base destructor / OnDie at 0x9fc550, thiscall -> model as __fastcall(self)
-
-void __fastcall OnDie(CTCInventoryItem* self)
+// Emission harness (not a retail function): the class declares no destructor (retail's stores no vtable of its own); a qualified
+// call makes VC7.1 emit the implicit destructor's COMDAT, as the deleting destructor's call does in retail.
+void DestroyCFishingDef(CFishingDef* def)
 {
-    void* p = self->p28;
-    if (p) {
-        free(p);
-    }
-    self->vtable = (DWORD*)0x1230ba0;
-    ((CResource*)(self))->CResource::~CResource();
+    def->CFishingDef::~CFishingDef();
 }

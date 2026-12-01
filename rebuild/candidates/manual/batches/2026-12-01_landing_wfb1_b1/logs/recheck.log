@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00453b15   RELOCATION_MATCH PASS   ~CVillagePeopleDef
+00453bc4   RELOCATION_MATCH PASS   ~CHitLocationsDef
+004563c9   RELOCATION_MATCH PASS   ~CTextureReplacementDef
+004e0545   RELOCATION_MATCH PASS   ~CCreatureGeneratorDef
+004e0deb   RELOCATION_MATCH PASS   ~CFishingDef
+004e0fce   RELOCATION_MATCH PASS   ~CTurncoatDef
+004e30c8   RELOCATION_MATCH PASS   ~CExplosionDef
+004e3e89   RELOCATION_MATCH PASS   ~CReplaceableMeshDef
+
+WINS: 8
+  00453b15 RELOCATION_MATCH CVillagePeopleDef::??1CVillagePeopleDef@@UAE@XZ
+  00453bc4 RELOCATION_MATCH CHitLocationsDef::??1CHitLocationsDef@@UAE@XZ
+  004563c9 RELOCATION_MATCH CTextureReplacementDef::??1CTextureReplacementDef@@UAE@XZ
+  004e0545 RELOCATION_MATCH CCreatureGeneratorDef::??1CCreatureGeneratorDef@@UAE@XZ
+  004e0deb RELOCATION_MATCH CFishingDef::??1CFishingDef@@UAE@XZ
+  004e0fce RELOCATION_MATCH CTurncoatDef::??1CTurncoatDef@@UAE@XZ
+  004e30c8 RELOCATION_MATCH CExplosionDef::??1CExplosionDef@@UAE@XZ
+  004e3e89 RELOCATION_MATCH CReplaceableMeshDef::??1CReplaceableMeshDef@@UAE@XZ

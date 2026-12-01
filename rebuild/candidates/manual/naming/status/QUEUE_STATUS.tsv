@@ -450,7 +450,7 @@ line	tag	address	correct_symbol	status	other_spellings
 455	533	00a14f70	?GetNodeAt@CNavigatorManager@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@E@Z	closed	
 456	533	00a76320	?GetSmallestNodeSize@CNavQuadTree@@SIMXZ	closed	
 457	533	00a76340	?SetBlockedNode@CNavQuadTree@@SIXMMJJ@Z	closed	
-458	533	013d2d2c	?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A	partial	?g_AutoTinyFieldObject@@3UAutoTinyFieldTarget@@A
+458	533	013d2d2c	?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A	closed	
 459	533	00a55f90	?SetFromVectorAndAngle@CMatrix3x4@@QAEXABVC3DVector@@M@Z	closed	
 460	533	00a22f80	?Rotate@CRightHandedSet@@QAEXABVC3DVector@@M@Z	closed	
 461	533	00a155c0	?RemoveNavigatorFromQueue@CNavigatorQueueManager@@QAEXABVCNavigatorBase@@@Z	open	??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEXVCIsNavigator@@@Z || ?Notify@SubObject@@QAEXPAX@Z || ?remove_if@CNavigatorList@@QAEXVCIsNavigator@@@Z

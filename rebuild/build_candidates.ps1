@@ -36063,7 +36063,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00864600'
-        Module = 'CMainGameComponent'
+        Module = 'NCreatureAI'
         Source = '00/86/CMainGameComponent_BeginInputLoading_00864600.cpp'
         TestSource = '00/86/CMainGameComponent_BeginInputLoading_00864600_test.cpp'
         PassPattern = '00864600_TEST PASS'
@@ -42612,7 +42612,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b564c0'
-        Module = 'CEngineDynamic3DResource<CVertexBufferWin32,3>'
+        Module = 'CVertexBufferWin32'
         Source = '00/b5/CInputProcessManager_CInputProcessManager_00b564c0.cpp'
         TestSource = '00/b5/CInputProcessManager_CInputProcessManager_00b564c0_test.cpp'
         PassPattern = 'OK_00b564c0'
@@ -64089,14 +64089,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5e420'
-        Module = 'CVtable_012b90e8'
+        Module = 'CSalEvent'
         Source = '00/c5/CLandscapeBackgroundPatch_ClearTextures_00c5e420.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_ClearTextures_00c5e420_test.cpp'
         PassPattern = 'CLEARTEX_OK'
     }
     [pscustomobject]@{
         Address = '00c5e480'
-        Module = 'CVtable_012b90ec'
+        Module = 'CSalThread'
         Source = '00/c5/CLandscapeBackgroundPatch_ClearTextures_00c5e480.cpp'
         TestSource = '00/c5/CLandscapeBackgroundPatch_ClearTextures_00c5e480_test.cpp'
         PassPattern = 'CLandscapeBackgroundPatch_00c5e480_TEST PASS'

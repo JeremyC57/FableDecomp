@@ -1,0 +1,4 @@
+row	datum_target	symbol	row_sha1	note
+00788198	013bae00	?STrapCycle@?A0xe9c87872@@3VCCharString@@A	bdfe26e67628465e94b48c8b7fc382f716993a4d	B4: the new leaf binds this datum (push imm32 -> DIR32); the ?A0x hash is path-dependent (RN-B4-5)
+00c0c950	014401b8	__imp___strrev	ff302d3cbd750f8d822d9d642ba7753dcf571fb7	B4: the new leaf binds this IAT slot (call [imm32] -> DIR32)
+# rebuild/oracles/datum_witnesses.tsv has no line for these rows or their siblings (0x00788406, 0x00C0C910) at HEAD: the two lines above are offered in its form (row_sha1 of the NEW sources), not replacements.

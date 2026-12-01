@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?h_00864600@@YGHHPAX@Z	00864250	00864600	WFB1P2 B2: 0x00864600 no longer emits the stand-in; it calls the anonymous-namespace IsAwareOfThingImplementation (this TU's ?A0x hash; the hash-merged PDB pair is tabled under 0x00864D00 / 0x008645E0, NF517), so no add; census: no other landed source declares h_00864600 (evidence/census.txt)
+add	?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z	005dbee0	005df8e0	WFB1P2 B2: slot 6 of ??_7CAnimComponentStrikeSpeedMultiplier@@6B@ emitted by the new 0x005DF8E0 object (witness501s slots_obj; Ego_r + FableWin spelling, the target's self); R495-2. Slots 0 and 5 are withheld under R527-1 (NOTES)

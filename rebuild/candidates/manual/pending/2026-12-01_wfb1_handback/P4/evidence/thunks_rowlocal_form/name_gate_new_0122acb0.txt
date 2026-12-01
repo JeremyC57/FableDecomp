@@ -1,0 +1,7 @@
+0122acb0 CTCInventoryItem::ClearCachedDefs RELOCATION_MATCH
+DEBT 00af8bc0 +10    split_unknown    ?Release@?$CDynamicObjectHeap@$0HE@$0CBB@@@EAEXXZ   [landed: @MemberDtor_686df0_00af8bc0@4]
+OK   00f36c90 +1a    split_fixable    ??1CDynamicObjectHeapBase@@UAE@XZ   [landed: ??1T@@QAE@XZ]
+FAIL 0122acb0 self   agree_unverified ?ClearCachedDefs@@YIXXZ
+FAIL 0129f650 +b     split_unknown    ??_7?$CDynamicObjectHeap@$0HE@$0CBB@@@6B@   [landed: ??_7CDynamicObjectHeap_116_529@@6B@,?g_vtbl_CInputProcessManager_0129f650@@3QBQBXB]
+DEBT 01427e20 +1     split_unknown    ?DecalHeap@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A   [landed: ?g_UnprovenDynamicHeap_01427E20@@3V?$CDynamicObjectHeap@$0HE@$0CBB@@@A]
+NAME_GATE FAIL (2)

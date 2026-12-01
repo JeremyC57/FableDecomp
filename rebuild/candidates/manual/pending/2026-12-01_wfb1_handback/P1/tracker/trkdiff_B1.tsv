@@ -1,0 +1,9 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	00453b15	split_unknown	split_fixable	2	2	unit:00453b15	??1CVillagePeopleDef@@UAE@XZ (self) || ?CVillagePeopleDef_dtor@@YIXPAVCVillagePeopleDef@@@Z (00453af9)
+CHANGED	00453bc4	split_unknown	split_fixable	2	2	unit:00453bc4	??1CHitLocationsDef@@UAE@XZ (self) || ?CHitLocationsDef_dtor@@YIXPAVCHitLocationsDef@@@Z (00453ba8)
+CHANGED	004563c9	split_unknown	split_fixable	2	2	unit:004563c9	??1CTextureReplacementDef@@UAE@XZ (self) || ?CTextureReplacementDef_dtor@@YIXPAX@Z (004563ad)
+CHANGED	004e0545	split_unknown	split_fixable	2	2	unit:004e0545	??1CCreatureGeneratorDef@@UAE@XZ (self) || ?CCreatureGeneratorDef_Destruct@@YIXPAX@Z (004e0529)
+CHANGED	004e0deb	split_unknown	split_fixable	2	2	unit:004e0deb	??1CFishingDef@@UAE@XZ (self) || ?CFishingDef_Destruct@@YIXPAX@Z (004e0dcf)
+CHANGED	004e0fce	split_unknown	split_fixable	2	2	unit:004e0fce	??1CTurncoatDef@@UAE@XZ (self) || ?CTurncoatDef_Destruct@@YIXPAX@Z (004e0fb2)
+CHANGED	004e30c8	split_unknown	split_fixable	2	2	unit:004e30c8	??1CExplosionDef@@UAE@XZ (self) || ?CExplosionDef_Destruct@@YIXPAX@Z (004e30ac)
+CHANGED	004e3e89	split_unknown	split_fixable	2	2	unit:004e3e89	??1CReplaceableMeshDef@@UAE@XZ (self) || ?CReplaceableMeshDef_Destruct@@YIXPAX@Z (004e3e6d)

@@ -1,0 +1,203 @@
+{
+ "units": [
+  {
+   "addr": "0088e340",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P3/batches/B3/rows/0088e340.cpp",
+   "relpairs_old": [
+    [
+     "?GetLoadedRegion@CWorldMap@@QBEJXZ",
+     "004fb150"
+    ],
+    [
+     "?CRegions_GetEntry@@YIPAXPAUCRegions@@@Z",
+     "004fc180"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetLoadedRegion@CWorldMap@@QBEJXZ",
+     "004fb150"
+    ],
+    [
+     "?CRegions_GetEntry@@YIPAXPAUCRegions@@@Z",
+     "004fc180"
+    ],
+    [
+     "?NullString@CCharString@@2V1@A",
+     "013bd804"
+    ]
+   ],
+   "head_symbol": "?GetRegionName@CGameScriptInterface@@UBEABVCCharString@@XZ",
+   "new_symbol": "?GetRegionName@CGameScriptInterface@@UBEABVCCharString@@XZ"
+  },
+  {
+   "addr": "00aeaad0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P3/batches/B3/rows/00aeaad0.cpp",
+   "relpairs_old": [],
+   "relpairs_new": [
+    [
+     "?RandomSeed@NParticleEngine@@3KA",
+     "013d2e10"
+    ]
+   ],
+   "head_symbol": "?GetRandomSeed@NParticleEngine@@YIAAKXZ",
+   "new_symbol": "?GetRandomSeed@NParticleEngine@@YIAAKXZ"
+  },
+  {
+   "addr": "00af89a0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P3/batches/B3/rows/00af89a0.cpp",
+   "relpairs_old": [
+    [
+     "?Helper_af8780@@YIXPAVCInputProcessManager@@@Z",
+     "00af8780"
+    ],
+    [
+     "??1CDynamicObjectHeapBase@@UAE@XZ",
+     "00f36c90"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?Release@?$CDynamicObjectHeap@$0BI@$0DFF@@@EAEXXZ",
+     "00af8780"
+    ],
+    [
+     "??1CDynamicObjectHeapBase@@UAE@XZ",
+     "00f36c90"
+    ],
+    [
+     "??_7?$CDynamicObjectHeap@$0BI@$0DFF@@@6B@",
+     "0129f638"
+    ]
+   ],
+   "head_symbol": "?DtorIPM_A@@YIXPAVCInputProcessManager@@@Z",
+   "new_symbol": "??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ"
+  },
+  {
+   "addr": "00b49640",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P3/batches/B3/rows/00b49640.cpp",
+   "relpairs_old": [
+    [
+     "@inner_dtor_00b48e10@4",
+     "00b48e10"
+    ],
+    [
+     "??1CDynamicObjectHeapBase@@UAE@XZ",
+     "00f36c90"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@EAEXXZ",
+     "00b48e10"
+    ],
+    [
+     "??1CDynamicObjectHeapBase@@UAE@XZ",
+     "00f36c90"
+    ],
+    [
+     "??_7?$CDynamicObjectHeap@$0DI@$0BA@@@6B@",
+     "012a20fc"
+    ]
+   ],
+   "head_symbol": "?DtorIPM_F@@YIXPAVCInputProcessManager@@@Z",
+   "new_symbol": "??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ"
+  },
+  {
+   "addr": "00c0c930",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P3/batches/B3/rows/00c0c930.cpp",
+   "relpairs_old": [
+    [
+     "?MsgEventList_SubDtor@@YIXPAUMsgEventList@@@Z",
+     "00c0be20"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?MsgEventList_SubDtor@@YIXPAUMsgEventList@@@Z",
+     "00c0be20"
+    ],
+    [
+     "__imp___strlwr",
+     "01440030"
+    ]
+   ],
+   "head_symbol": "?DtorMsgEventList_B@@YIXPAUMsgEventList@@@Z",
+   "new_symbol": "?DtorMsgEventList_B@@YIXPAUMsgEventList@@@Z"
+  },
+  {
+   "addr": "00c5e420",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P3/batches/B3/rows/00c5e420.cpp",
+   "relpairs_old": [
+    [
+     "__imp__CloseHandle@4",
+     "0143fe30"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??_7CSalEvent@@6B@",
+     "012b90e8"
+    ],
+    [
+     "__imp__CloseHandle@4",
+     "0143fe30"
+    ]
+   ],
+   "head_symbol": "?ClearTextures@@YIXPAVCLandscapeBackgroundPatch@@@Z",
+   "new_symbol": "??1CSalEvent@@UAE@XZ"
+  },
+  {
+   "addr": "0122aad0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P3/batches/B3/rows/0122aad0.cpp",
+   "relpairs_old": [
+    [
+     "?Invoke@AutoTinyFieldTarget@@QAEXXZ",
+     "0099a300"
+    ],
+    [
+     "?g_AutoTinyFieldObject@@3UAutoTinyFieldTarget@@A",
+     "013d2d2c"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CBaseClassNonCopyable@@MAE@XZ",
+     "0099a300"
+    ],
+    [
+     "??_7CANavQuadTreeNode@@6B@",
+     "0129cbbc"
+    ],
+    [
+     "?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A",
+     "013d2d2c"
+    ]
+   ],
+   "head_symbol": "?Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs_CEntry_const@@YIXXZ",
+   "new_symbol": "?Cons_val_std_allocator_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_EHeroMorphType_CParticleMorphs_CEntry_std_pair_enum_EHeroMorphType_class_CParticleMorphs_CEntry_const@@YIXXZ"
+  }
+ ],
+ "relabel": [
+  [
+   "00af89a0",
+   "CDynamicObjectHeap<24,853>::~CDynamicObjectHeap"
+  ],
+  [
+   "00b49640",
+   "CDynamicObjectHeap<56,16>::~CDynamicObjectHeap"
+  ],
+  [
+   "00c5e420",
+   "CSalEvent::~CSalEvent"
+  ]
+ ],
+ "descriptive": [
+  [
+   "00c5e420",
+   "??1CSalEvent@@UAE@XZ",
+   "one-source:gamecoda-sdk"
+  ]
+ ],
+ "table_add_file": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P3/tracker/slot_add_B3.tsv"
+}

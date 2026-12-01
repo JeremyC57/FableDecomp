@@ -1,0 +1,26 @@
+Written 2026-12-01 before the tracker dry run (WFB1P3 B3, 8 units).
+Expected moves:
+  00af89a0  agree_unverified -> agree_pdb   (self becomes FableWin ??1?$CDynamicObjectHeap@$0BI@$0DFF@@@UAE@XZ, catalog relabelled to ~CDynamicObjectHeap; no binder)
+  00b49640  agree_unverified -> agree_pdb   (same, <56,16>)
+  00af8780  split_fixable -> agree_pdb      (the stand-in ?Helper_af8780 line goes; 1 spelling left, the PDB self)
+  00b48e10  split_fixable (3) -> split_fixable (2): a narrowing, not a status move (@inner_dtor_00b48e10@4 goes; the EAEXXZ / UAEXXZ pair stays)
+  00c5e420  standin -> agree_descriptive    (self ??1CSalEvent@@UAE@XZ, registered one-source:gamecoda-sdk, catalog relabelled)
+  013d2d2c  split_unknown (2) -> not split, 1 spelling (?g_AutoTinyFieldObject goes; ?BlockedNode@CNavQuadTree@@2V... stays; I expect agree_unverified:
+            the header's `2V` access is not the Ego_d `0V` spelling)
+  0099a300  split_pdb_multi, one spelling fewer (?Invoke@AutoTinyFieldTarget@@QAEXXZ goes): a narrowing
+  013d2e10  new record -> agree_pdb         (?RandomSeed@NParticleEngine@@3KA, Ego_d only: one PDB)
+  01440030  new record -> agree_std         (__imp___strlwr)
+No move expected: 0088e340, 00aeaad0, 00c0c930, 00c1ec60, 0122aad0 (selves unchanged), 013bd804 (the NullString pair is already tabled),
+0143bb3c (the pair is already tabled), 012b90e8 / 0129f638 / 012a20fc / 0129cbbc (vftable pairs already tabled), 00b49710 (the ??_E slot add
+folds to the ??_G self), 00f36c90, 00c0be20, 004fc180, 004fb150. 0 new splits.
+Tue Dec  1 16:00:31 UTC 2026
+--- second dry run (the 0x0122AAD0 row gained FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS so its vftable has retail's 23 slots; 4 slot adds for
+slots 16..19, each symbol the target's own agree_pdb self). Written before the second run: the same 8 status moves as EXPECTED_MOVES.tsv
+(00ca4d60 is the side move the first run showed: the 2-address shared stand-in name ?ClearTextures@@YIXPAVCLandscapeBackgroundPatch@@@Z
+loses 0x00C5E420, so 0x00CA4D60 is no longer "shared name" standin; I had not predicted it before the first run). No move at
+00a19bc0 / 00a19bd0 / 00a19be0 / 00a19bf0 (a witness is added to the self spelling). 0 new splits.
+Tue Dec  1 16:05:50 UTC 2026
+--- third dry run (0x00C1EC60 pulled from B3 to `held`; 7 units; 0x0088E340 gains a linked test, which the tracker does not read).
+Written before the run: the same 8 status moves and 2 narrowings as the second run (0x00C1EC60 moved nothing: its pair was already tabled
+and its self is unchanged). 0 new splits.
+Tue Dec  1 16:17:53 UTC 2026

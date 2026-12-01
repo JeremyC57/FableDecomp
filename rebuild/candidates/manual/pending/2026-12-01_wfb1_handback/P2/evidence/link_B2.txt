@@ -1,0 +1,30 @@
+## HEAD set: 005df8e0.obj 00864600.obj plant_00864600.obj 005dd670.obj 004664e0.obj 00864250.obj 00643b3b.obj 008645e0.obj 00864d00.obj
+duplicates 3
+  DUP plant_00864600.obj ?fn_00864600@@YIHPAXHH@Z in 00864600.obj;
+  DUP 008645e0.obj ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z in 00864250.obj;
+  DUP 00864d00.obj ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z in 00864250.obj;
+UNRESOLVED 1 ?Alloc@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ
+UNRESOLVED 1 ?Clone@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ
+UNRESOLVED 1 ?GetType@CAnimComponentStrikeSpeedMultiplier@@UBE?AW4EAnimComponent@@XZ
+UNRESOLVED 1 ?Initialise@CAnimComponentStrikeSpeedMultiplier@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+UNRESOLVED 1 ?IsAwareOfThingImplementation@?A0x725d19ed@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z
+UNRESOLVED 1 ?IsAwareOfThingImplementation@?A0xf2f92e45@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z
+UNRESOLVED 1 ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ
+UNRESOLVED 1 ?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+UNRESOLVED 1 ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z
+## new set: 005df8e0.obj 00864600.obj plant_00864600.obj 005dd670.obj 004664e0.obj 00864250.obj 00643b3b.obj 008645e0.obj 00864d00.obj
+duplicates 3
+  DUP plant_00864600.obj ?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z in 00864600.obj;
+  DUP 008645e0.obj ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z in 00864250.obj;
+  DUP 00864d00.obj ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z in 00864250.obj;
+UNRESOLVED 2 ?Clone@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ
+UNRESOLVED 2 ?GetType@CAnimComponentStrikeSpeedMultiplier@@UBE?AW4EAnimComponent@@XZ
+UNRESOLVED 2 ?Initialise@CAnimComponentStrikeSpeedMultiplier@@UAE_NAAVCPersistContext@@ABVCCharString@@@Z
+UNRESOLVED 2 ?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+UNRESOLVED 2 ?IsAwareOfThingImplementation@?A0x237302df@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z
+UNRESOLVED 1 ?IsAwareOfThingImplementation@?A0x725d19ed@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z
+UNRESOLVED 1 ?IsAwareOfThingImplementation@?A0xf2f92e45@@YI_NPBVCThingAICreature@@PBVCThing@@_NP8CTCPerceiveThing@@BE_NXZ@Z
+UNRESOLVED 2 ?SetDefaultValue@CAnimComponentStrikeSpeedMultiplier@@UAEXXZ
+UNRESOLVED 2 ?TransferBinaryIn@CAnimComponentStrikeSpeedMultiplier@@UAEXAAVCMemoryDataInputStream@@@Z
+UNRESOLVED 2 ?TransferBinaryOut@CAnimComponentStrikeSpeedMultiplier@@UBEXAAVCDataOutputStream@@@Z
+LK_DONE

@@ -1,0 +1,9 @@
+head leaf ?ClearCachedDefs@@YIXXZ 30
+new  leaf ?ClearCachedDefs@@YIXXZ 30
+RENAME 0x1 ?g_AutoTinyFieldMethodsObject_013d7e50@@3UAutoTinyFieldMethodsTarget@@A -> ?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A
+RENAME 0x7 ?g_AutoTinyFieldMethodsObject_013d7e50@@3UAutoTinyFieldMethodsTarget@@A -> ?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A
+RENAME 0x10 ?First_00af8860@AutoTinyFieldMethodsTarget@@QAEXXZ -> ?Release@?$CDynamicObjectHeap@$0JM@$0IDE@@@EAEXXZ
+RENAME 0x15 ?g_AutoTinyFieldMethodsObject_013d7e50@@3UAutoTinyFieldMethodsTarget@@A -> ?LOCAL_HEAP_CParticle@@3V?$CDynamicObjectHeap@$0JM@$0IDE@@@A
+RENAME 0x1a ?Second@AutoTinyFieldMethodsTarget@@QAEXXZ -> ??1CDynamicObjectHeapBase@@UAE@XZ
+NEW_RELOC off=0xb type=DIR32 sym=??_7?$CDynamicObjectHeap@$0JM@$0IDE@@@6B@ head_immediate=0x0129F644 new_addend=0
+MASKED_EQUAL unmasked_diff_bytes=0 relocs head=5 new=6

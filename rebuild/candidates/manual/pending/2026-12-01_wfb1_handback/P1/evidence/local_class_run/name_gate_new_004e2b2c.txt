@@ -1,0 +1,8 @@
+004e2b2c CParticleAttacherDef::~CParticleAttacherDef RELOCATION_MATCH
+OK   004e2b2c self   split_fixable    ??1CParticleAttacherDef@@UAE@XZ   [landed: ?CParticleAttacherDef_Destruct@@YIXPAX@Z]
+OK   009fc550 +1b    split_fixable    ??1CResource@@UAE@XZ   [landed: ??1CMemoryBlock@@QAE@XZ,?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ]
+OK   00bfea14 +c     agree_std        _free
+OK   01230ba0 +13    split_fixable    ??_7CDefPointeeBase@@6B@   [landed: ?CHairCardDef_vftable@@3QAXA,?CPhysicsDef_vftable@@3QAXA,?CTCInventoryItem_vftable@@3QBXB,?CThingMultiArrowShotDef_vftable@@3PBXB,?HHQ_vtbl@@3HA,?PTR__vector_de]
+FAIL LOCAL_CLASS CParticleAttachmentInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CParticleAttacherDef: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

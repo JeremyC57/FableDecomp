@@ -1,0 +1,3 @@
+id	address	kind	what	evidence
+D-B1-1	0x0042D9A0	slot pair not tabled	(??_ECDefPointeeBase@@UAEPAXI@Z, 0042d9a0) emitted through ??_7CDefPointeeBase@@6B@ slot 0 by all 8 B1 objects (and, expected but not compiled here, by the landed rows that already reference this vftable); waits for the respell of 0x0042D9A0 to ??_GCDefPointeeBase@@UAEPAXI@Z (R527-1); RN-B1-1	batches/B1/evidence/slot_derived_add_NOT_APPLIED.tsv
+D-B1-2	8 rows	tests unchanged	the HEAD tests are standalone models of the old free function (they do not include the row and still spell 0x1230ba0 in test code); kept unchanged as the landed 0x00459ABE precedent does; purity grades sources only	batches/B1/orig/*_test.cpp

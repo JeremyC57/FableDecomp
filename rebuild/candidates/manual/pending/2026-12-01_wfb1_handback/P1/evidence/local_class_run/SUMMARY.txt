@@ -1,0 +1,4 @@
+004dfe94	leaf=[??1CCarryingDef@@UAE@XZ] defined=[??1CCarryingDef@@UAE@XZ ]	LEAF RAW_DIFF 31/31 RELOC_OFFSETS_DIFF	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=1
+004e0b7d	leaf=[??1CCreatureModeDef@@UAE@XZ] defined=[??1CCreatureModeDef@@UAE@XZ ]	LEAF RAW_DIFF 31/31 RELOC_OFFSETS_DIFF	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=1
+004e2b2c	leaf=[??1CParticleAttacherDef@@UAE@XZ] defined=[??1CParticleAttacherDef@@UAE@XZ ]	LEAF RAW_DIFF 31/31 RELOC_OFFSETS_DIFF	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=1
+004e3e0b	leaf=[??1CSkeletalMorphDef@@UAE@XZ] defined=[??1CSkeletalMorphDef@@UAE@XZ ]	LEAF RAW_DIFF 31/31 RELOC_OFFSETS_DIFF	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=1

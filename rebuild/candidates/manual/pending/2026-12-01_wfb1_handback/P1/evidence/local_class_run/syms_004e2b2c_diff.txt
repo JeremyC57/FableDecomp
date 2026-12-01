@@ -1,0 +1,36 @@
+# defined: lost / gained
+< ?OnDie@@YIXPAVCTCInventoryItem@@@Z
+> ??$_Destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0@Z
+> ??$_Destroy@VCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@@Z
+> ??$__destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@00@Z
+> ??$__destroy_aux@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0ABU__false_type@0@@Z
+> ??0__false_type@std@@QAE@XZ
+> ??1?$_STLP_alloc_proxy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@XZ
+> ??1?$_Vector_base@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@XZ
+> ??1?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAE@XZ
+> ??1?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@XZ
+> ??1CDefClassBase@@UAE@XZ
+> ??1CDefPointeeBase@@UAE@XZ
+> ??1CParticleAttacherDef@@UAE@XZ
+> ??1CSubDefClassBase@@UAE@XZ
+> ??_7CDefPointeeBase@@6B@
+> ??_GCDefPointeeBase@@UAEPAXI@Z
+> ?DestroyCParticleAttacherDef@@YAXPAVCParticleAttacherDef@@@Z
+> ?deallocate@?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAEXPAVCParticleAttachmentInfo@NParticleAttachment@@I@Z
+# undefined: lost / gained
+> ??3@YAXPAX@Z
+> ??_ECDefPointeeBase@@UAEPAXI@Z
+> ??_GCDefPointeeBase@@UAEPAXI@Z
+> ?CanAbortResourceLoad@CResource@@UBE_NJ@Z
+> ?Delete@CIVCountedPointeeBase@@UBEXXZ
+> ?GetDebugMemoryInUse@CResource@@UBEKXZ
+> ?GetUnloadableMemory@CResource@@UBEKXZ
+> ?IsResourceLoaded@CResource@@UBE_NXZ
+> ?OnResourceLoadAborted@CResource@@UAEXXZ
+> ?OnResourceLoaded@CResource@@UAEXXZ
+> ?ResetDebugMemoryInUse@CResource@@UAEXXZ
+> ?UnloadResource@CResource@@UAE_NXZ
+# vt/dtor defs HEAD: 0 new: 2
+0a1,2
+> ??_7CDefPointeeBase@@6B@
+> ??_GCDefPointeeBase@@UAEPAXI@Z

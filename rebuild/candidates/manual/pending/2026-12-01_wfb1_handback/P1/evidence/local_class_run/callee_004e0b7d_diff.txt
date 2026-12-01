@@ -1,0 +1,2 @@
+2a3
+> 01230ba0	??_7CDefPointeeBase@@6B@	x1

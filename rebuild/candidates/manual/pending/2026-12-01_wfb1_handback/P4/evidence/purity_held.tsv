@@ -1,0 +1,10 @@
+HEAD	CInitBaseClass_CInitBaseClass_0099a410.cpp	classify=genuine	baked=0x0129A7CC,0x01231710	grade=baked_address
+HEAD	CThing_AddToRenderList_004c7ac0.cpp	classify=genuine	baked=0x013B8A1C	grade=baked_address
+HEAD	CGraphicDataBank_ChangeScene_00c22a00.cpp	classify=genuine	baked=0x012B3820	grade=baked_address
+DRAFT	004c7ac0_ov.cpp	classify=genuine	baked=	grade=genuine
+DRAFT	0099a410_ov.cpp	classify=genuine	baked=	grade=genuine
+DRAFT	00c22a00_local.cpp	classify=genuine	baked=	grade=genuine
+DRAFT	0122ac90_ov.cpp	classify=genuine	baked=	grade=genuine
+HEAD	0122ac90.cpp	classify=genuine	baked=0x0129F644	grade=baked_address
+DRAFT	0122acb0_ov.cpp	classify=genuine	baked=	grade=genuine
+HEAD	0122acb0.cpp	classify=genuine	baked=0x0129F650	grade=baked_address

@@ -1,0 +1,4 @@
+address	kind	what
+005df8e0	gained pick-any (R524-1)	the new object gains ??0 / ??1 / ??_G / ??_7 of CAnimComponentStrikeSpeedMultiplier, CAnimComponentBase and CIVCountedPointeeBase (the set the landed 0x005DD670 object already emits): ??_GCIVCountedPointeeBase reads EQ at every tabled address; the rest are NOADDR, leafref n, reach n
+005df8e0	slot pairs withheld (R527-1)	(??_ECAnimComponentStrikeSpeedMultiplier@@UAEPAXI@Z, 005e0010) and (?Clone@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ, 005db470): the targets' selfs are another spelling / a stand-in; the landed 0x005DD670 emits the same two untabled slots (F-B1P2-8)
+00414f30	R525-1 (not edited)	its row-local CConsoleInputBase vtable is a NEQ copy of ??_7CConsoleInputBase@@6B@ (F-B1P2-9)

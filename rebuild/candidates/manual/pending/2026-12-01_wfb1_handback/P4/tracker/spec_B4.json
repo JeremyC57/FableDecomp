@@ -1,0 +1,178 @@
+{
+ "units": [
+  {
+   "addr": "0047756c",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P4/batches/B4/rows/0047756c.cpp",
+   "relpairs_old": [
+    [
+     "??0CParentDefClassBase@@QAE@ABV0@@Z",
+     "0046ee98"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??0CParentDefClassBase@@QAE@ABV0@@Z",
+     "0046ee98"
+    ],
+    [
+     "??_7CEngineLocalDetailObjectDef@@6B@",
+     "0123634c"
+    ]
+   ],
+   "head_symbol": "??0CEngineLocalDetailObjectDef@@QAE@ABV0@@Z",
+   "new_symbol": "??0CEngineLocalDetailObjectDef@@QAE@ABV0@@Z"
+  },
+  {
+   "addr": "00788198",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P4/batches/B4/rows/00788198.cpp",
+   "relpairs_old": [
+    [
+     "_FableCam_788198@8",
+     "0078809b"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "_FableCam_788198@8",
+     "0078809b"
+    ],
+    [
+     "?STrapCycle@?A0xe9c87872@@3VCCharString@@A",
+     "013bae00"
+    ]
+   ],
+   "head_symbol": "?InitialiseContinuousPlay@CEngine3@@QAEXXZ",
+   "new_symbol": "?InitialiseContinuousPlay@CEngine3@@QAEXXZ"
+  },
+  {
+   "addr": "00af89f0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P4/batches/B4/rows/00af89f0.cpp",
+   "relpairs_old": [
+    [
+     "?SubCleanup@@YIXPAVCInputProcessManager@@@Z",
+     "00af8860"
+    ],
+    [
+     "??1CDynamicObjectHeapBase@@UAE@XZ",
+     "00f36c90"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?Release@?$CDynamicObjectHeap@$0JM@$0IDE@@@EAEXXZ",
+     "00af8860"
+    ],
+    [
+     "??1CDynamicObjectHeapBase@@UAE@XZ",
+     "00f36c90"
+    ],
+    [
+     "??_7?$CDynamicObjectHeap@$0JM@$0IDE@@@6B@",
+     "0129f644"
+    ]
+   ],
+   "head_symbol": "?DtorIPM_B@@YIXPAVCInputProcessManager@@@Z",
+   "new_symbol": "??1?$CDynamicObjectHeap@$0JM@$0IDE@@@UAE@XZ"
+  },
+  {
+   "addr": "00b564c0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P4/batches/B4/rows/00b564c0.cpp",
+   "relpairs_old": [
+    [
+     "@base_dtor_99a300@4",
+     "0099a300"
+    ],
+    [
+     "?Uninitialise@CVertexBufferWin32@@QAEXXZ",
+     "00a63200"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CBaseClassNonCopyable@@MAE@XZ",
+     "0099a300"
+    ],
+    [
+     "?Uninitialise@CVertexBufferWin32@@QAEXXZ",
+     "00a63200"
+    ],
+    [
+     "??_7CVertexBufferWin32@@6B@",
+     "0129ba20"
+    ]
+   ],
+   "head_symbol": "@DtorIPM_G@4",
+   "new_symbol": "??1CVertexBufferWin32@@UAE@XZ"
+  },
+  {
+   "addr": "00c0c950",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P4/batches/B4/rows/00c0c950.cpp",
+   "relpairs_old": [
+    [
+     "@BaseDtor_C0BE20@4",
+     "00c0be20"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "@BaseDtor_C0BE20@4",
+     "00c0be20"
+    ],
+    [
+     "__imp___strrev",
+     "014401b8"
+    ]
+   ],
+   "head_symbol": "@DtorMsgEventList_C@4",
+   "new_symbol": "@DtorMsgEventList_C@4"
+  },
+  {
+   "addr": "00c5e480",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfb1/P4/batches/B4/rows/00c5e480.cpp",
+   "relpairs_old": [
+    [
+     "__imp__CloseHandle@4",
+     "0143fe30"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??_7CSalThread@@6B@",
+     "012b90ec"
+    ],
+    [
+     "__imp__CloseHandle@4",
+     "0143fe30"
+    ]
+   ],
+   "head_symbol": "?CLandscapeBackgroundPatch_ClearTextures@@YIXPAVCLandscapeBackgroundPatch@@@Z",
+   "new_symbol": "??1CSalThread@@UAE@XZ"
+  }
+ ],
+ "relabel": [
+  [
+   "00af89f0",
+   "CDynamicObjectHeap<156,2100>::~CDynamicObjectHeap"
+  ],
+  [
+   "00b564c0",
+   "CVertexBufferWin32::~CVertexBufferWin32"
+  ],
+  [
+   "00c5e480",
+   "CSalThread::~CSalThread"
+  ]
+ ],
+ "descriptive": [
+  [
+   "00c5e480",
+   "??1CSalThread@@UAE@XZ",
+   "one-source:gamecoda-sdk"
+  ],
+  [
+   "00af89f0",
+   "??1?$CDynamicObjectHeap@$0JM@$0IDE@@@UAE@XZ",
+   "best-evidence:header-template-instance"
+  ]
+ ]
+}

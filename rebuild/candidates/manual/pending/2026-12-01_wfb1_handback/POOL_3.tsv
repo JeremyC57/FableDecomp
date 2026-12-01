@@ -1,0 +1,12 @@
+address	source	baked
+00739dd0	rebuild/src/compiled/00/73/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00739dd0.cpp	0x0122FFCC .rdata vftable RTTI .?AVCAnimFilterBase@@
+0088e340	rebuild/src/compiled/00/88/CGameScriptInterface_GetRegionName_0088e340.cpp	0x013BD804 .data bound ?g_EmptyQuestName@@3VCCharString@@A (witness 004af3c0)
+00aeaad0	rebuild/src/compiled/00/ae/NParticleEngine_GetRandomSeed_00aeaad0.cpp	0x013D2E10 .data manual NF415 HOLD_ROWS 00aeaad0: bss
+00af89a0	rebuild/src/compiled/00/af/CInputProcessManager_CInputProcessManager_00af89a0.cpp	0x0129F638 .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0BI@$0DFF@@@
+00b49640	rebuild/src/compiled/00/b4/CInputProcessManager_CInputProcessManager_00b49640.cpp	0x012A20FC .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0DI@$0BA@@@
+00c0c930	rebuild/src/compiled/00/c0/listCMessageEventconststd_allocatorCMessageEventconst_00c0c930.cpp	0x01440030 .idata iat IAT MSVCR71.dll!_strlwr
+00c1ec60	rebuild/src/compiled/00/c1/gapscan_sub00c1ec60_00c1ec60.cpp	0x0143BB3C .data bound ?g_CString_0143bb3c@@3VCString@@A (witness 01224b60)
+00c5e420	rebuild/src/compiled/00/c5/CLandscapeBackgroundPatch_ClearTextures_00c5e420.cpp	0x012B90E8 .rdata bound ??_7CSalEvent@@6B@ (witness 00c5ed90)
+0122aad0	rebuild/src/compiled/01/22/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_0122aad0.cpp	0x0129CBBC .rdata vftable RTTI .?AVCANavQuadTreeNode@@
+0122ac70	rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ac70.cpp	0x0129F638 .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0BI@$0DFF@@@
+0122ad40	rebuild/src/compiled/01/22/global_ClearCachedDefs_0122ad40.cpp	0x012A20FC .rdata vftable RTTI .?AV?$CDynamicObjectHeap@$0DI@$0BA@@@

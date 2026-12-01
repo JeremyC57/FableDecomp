@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?SubCleanup@@YIXPAVCInputProcessManager@@@Z	00af8860	00af89f0	the row now calls the member by its self ?Release@?$CDynamicObjectHeap@$0JM@$0IDE@@@EAEXXZ (tabled, witness 00af8a70); census: no other landed source emits the old spelling
+delete	@base_dtor_99a300@4	0099a300	00b564c0	the row now calls the base destructor by its self ??1CBaseClassNonCopyable@@MAE@XZ (tabled); census: no other landed source emits the old spelling
+add	__imp___strrev	014401b8	00c0c950	the baked IAT slot 0x014401B8 call becomes the import reference; Fable.exe import directory: MSVCR71.dll!_strrev (import symbol, as __imp___strupr 0144002c of 0x00C0C910)

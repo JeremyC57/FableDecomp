@@ -1,0 +1,7 @@
+??1CAnimFilterBase@@UAE@XZ
+??1CAnimFilterOf2Groups@@UAE@XZ
+??_7CAnimFilterBase@@6B@
+??_GCAnimFilterBase@@UAEPAXI@Z
+?DestroyCAnimFilterOf2Groups@@YAXPAVCAnimFilterOf2Groups@@@Z
+@comp.id
+@feat.00

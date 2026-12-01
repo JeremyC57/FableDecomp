@@ -1,0 +1,4 @@
+address	field	value
+00af89f0	name	CDynamicObjectHeap<156,2100>::~CDynamicObjectHeap
+00b564c0	name	CVertexBufferWin32::~CVertexBufferWin32
+00c5e480	name	CSalThread::~CSalThread

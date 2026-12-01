@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00864600	NCreatureAI::IsAwareOfThingMoreGenerous	NCreatureAI	catalog was CMainGameComponent::BeginInputLoading (propagated label); the self is now Ego_r + FableWin ?IsAwareOfThingMoreGenerous@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z

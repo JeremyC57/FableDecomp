@@ -1,0 +1,4 @@
+id	address	kind	what	evidence
+D-B4-1	0x00A63240 0x00A63140	slot pair not tabled	(?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z, 00a63240) and (?DoSizeof@CVertexBufferWin32@@EBEKXZ, 00a63140) emitted through ??_7CVertexBufferWin32@@6B@ by 0x00B564C0's new object (the landed header users bind the same vftable); the targets' selves are stand-ins (F-B4-3). Not added (R527-1).	batches/B4/evidence/slot_PAIRS.tsv
+D-B4-2	0x00788198	stand-in self and callee kept	self ?InitialiseContinuousPlay@CEngine3@@QAEXXZ and the _FableCam_788198@8 stub stay (T3 nf302 / F-B4-4); B4 removes only the baked address.	name_gate/new_00788198.txt
+D-B4-3	0x00C0C950	stand-in self and model kept	self @DtorMsgEventList_C@4, callee @BaseDtor_C0BE20@4 and the MsgEventList model stay (T3 nf415 / F-B4-5); the catalog label (std::list destructor) is still wrong.	T3_PULL.tsv

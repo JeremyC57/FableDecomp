@@ -1,0 +1,9 @@
+datum	address	witness	note
+?RandomSeed@NParticleEngine@@3KA	013d2e10	00aeaad0	NEW table pair (TABLE_CHANGES add); Ego_d one PDB; the first table line of this datum
+__imp___strlwr	01440030	00c0c930	NEW table pair (TABLE_CHANGES add); IAT slot, import-table name
+?NullString@CCharString@@2V1@A	013bd804	0122a5e0	unchanged witness; 0x0088E340 now binds the same pair (NF517: no second line)
+?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A	013d2d2c	012243d0	unchanged witness; 0x0122AAD0 now binds the same pair and its stand-in line ?g_AutoTinyFieldObject@@3UAutoTinyFieldTarget@@A is deleted
+??_7CSalEvent@@6B@	012b90e8	00c5ed90	unchanged witness; 0x00C5E420 now binds the same pair
+??_7CANavQuadTreeNode@@6B@	0129cbbc	00a19c00	unchanged witness; 0x0122AAD0 now binds the same pair
+??_7?$CDynamicObjectHeap@$0BI@$0DFF@@@6B@	0129f638	00af8700	unchanged witness; 0x00AF89A0 now binds the same pair
+??_7?$CDynamicObjectHeap@$0DI@$0BA@@@6B@	012a20fc	00b49710	unchanged witness; 0x00B49640 now binds the same pair

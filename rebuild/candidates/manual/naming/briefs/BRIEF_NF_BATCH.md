@@ -1,4 +1,24 @@
 
+- **wfb1 baked-address workflow (2026-12-01; coordinator via the advisor): 48 rows in four pools, porter -> adversarial verifier.**
+  21 rows land in B1-B4 (24 moves, agree_pdb 32,809); all 21 go from purity `baked_address` to `genuine`.
+  Landing: `batches/2026-12-01_landing_wfb1_b1/README.md`.
+  - **RN-B1-1 / RN-B3-1 / RN-B4-4: withhold a vftable slot pair whose target self is a stand-in** (R527-1 is the specific rule; R495-2
+    covers non-slot bindings). Landed rows already emit the same untabled pairs. The stand-in respells are PRIORITY for the next naming
+    pool: 0x0042D9A0, 0x00A19B60 / 0x00A19B50, 0x00A63240 / 0x00A63140.
+  - **RN-B3-4: a row may define a template destructor body when the row IS that destructor** (0x00AF89A0, 0x00B49640, 0x00AF89F0; the
+    three bodies and the overlay body are text-identical). DEBT: they move onto the header opt-in when F-WB1-HEAP lands. A row that only
+    needs the body inline (the atexit rows) waits for the header.
+  - **RN-B4-6: an `__imp_` import symbol may be tabled** when the IAT slot is that import in the retail import directory
+    (`__imp___strlwr` 0x01440030, `__imp___strrev` 0x014401B8; precedent `__imp___strupr`).
+  - **RN-B3-3 / RN-B4-3: accepted** (??1CSalEvent on the verifier's re-read of the SDK object; the template-instance basis for 0x00AF89F0).
+  - **RN-B1P2-1: yes** (0x00C3D7B0 may emit and table the GameCODA vftable spelling with a descriptive line). **RN-B1P2-2 / RN-B3-2: no**
+    (no fix that binds an address-placeholder name; register a descriptive name first).
+  - **R-WFB1-TEST: an unchanged HEAD test that does not link the row is debt, not a hold, for an already-landed row.** This is separate
+    from the open R-WFM2P1-3, which is about tests of NEW rows.
+  - **R-WFB1-AMBIG: pk_all `EQ_AMBIG` with equal lengths counts as EQ.** land_check's pk stage reports it as "not EQ at a table address"
+    (B2 0x005DF8E0, B3 0x0122AAD0: scalar deleting destructors byte-equal at many identical retail bodies). Tool follow-up: accept it.
+  - A free function defined inside its namespace in the row, with no row-local model, is fine without a header declaration (0x00864600).
+  - Blocks kept: 0x0088E340 (keeps a row-local CWorldMap although the header serves) and 0x00788198 (non-PDB table add). Routes in HOLDS.
 - **wfm2 new-row landing (2026-12-01; coordinator via the advisor): 9 parked rows whose saved draft matches land as new rows.**
   Batch: `batches/2026-12-01_landing_wfm2_new9/README.md`. Gates: stock strict regrade of the exact landing payload at HEAD, purity
   genuine on all 9, finisher + adversarial verifier per pool (pk_all, definer, name_gate, tests).

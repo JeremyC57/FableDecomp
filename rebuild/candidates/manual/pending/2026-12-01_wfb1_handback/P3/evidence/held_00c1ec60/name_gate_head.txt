@@ -1,0 +1,5 @@
+00c1ec60 sub_00c1ec60 MATCH
+FAIL 00c1ec60 self   standin          ?Get@T@@QAEHXZ
+FAIL LOCAL_CLASS T: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL BAKED_ADDRESS ['0x0143BB3C']
+NAME_GATE FAIL (3)

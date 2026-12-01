@@ -1,0 +1,11 @@
+Expected moves of batch B4 (written before the tracker dry run, 2026-12-01):
+1. 00b564c0  split_fixable -> agree_pdb   (self becomes the PDB ??1CVertexBufferWin32@@UAE@XZ that 0x00BB6520 already binds; 2 spellings -> 1)
+2. 00c5e480  agree_unverified -> agree_descriptive   (self ??1CSalThread@@UAE@XZ, registered one-source:gamecoda-sdk in DESCRIPTIVE.tsv)
+3. 00af89f0  agree_unverified -> agree_descriptive   (self ??1?$CDynamicObjectHeap@$0JM@$0IDE@@@UAE@XZ, registered; 1 spelling before and after)
+4. 00af8860  split_unknown -> an agree status (the stand-in ?SubCleanup@@YIXPAVCInputProcessManager@@@Z line of witness 00af89f0 is deleted; the self ?Release@... is the one spelling left)
+5. 0099a300  split_pdb_multi stays, one spelling fewer (@base_dtor_99a300@4, witness 00b564c0, deleted)
+6. 014401b8  new record -> agree_std (__imp___strrev, as 0144002c __imp___strupr)
+7. no status move: 0047756c (agree_pdb, self unchanged), 00788198 (split_unknown, 3 spellings), 00c0c950 (agree_unverified), 0122ac90 / 0122acb0 (standin),
+   013bae00 (agree_descriptive: the new ?A0x hash merges with the registered spelling), 013d7e50 / 01427e20 / 0129f644 / 0129f650 / 00f36c90 /
+   00af8bc0 / 0123634c / 0129ba20 / 012b90ec / 0046ee98 / 00a63200 / 0143fe30 (pairs already tabled under other witnesses).
+0 new splits.

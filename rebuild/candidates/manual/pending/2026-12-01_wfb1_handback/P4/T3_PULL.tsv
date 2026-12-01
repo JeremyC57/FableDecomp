@@ -1,0 +1,7 @@
+batch	tag	address	line	action	note
+B4	flatten2	0x00C5E480	1605	close	the row takes its own identity: self ??1CSalThread@@UAE@XZ on engine/CSalOutputKS.h; it leaves the shared-name cluster ?CLandscapeBackgroundPatch_ClearTextures the line names
+B4	nf404	0x00C5E420 0x00C5E480	3112	pull_and_restore	0x00C5E480 is answered by B4 (self ??1CSalThread@@UAE@XZ, pick-any header form); 0x00C5E420 (??1CSalEvent) is not in this pool: restore the line for 0x00C5E420 alone
+B4	nf415	0x00C0C930 0x00C0C950	3166	pull_and_restore	B4 only changes 0x00C0C950's IAT call to the dllimport _strrev (baked address gone); the MFC CString::MakeLower / MakeReverse re-model the line asks for is still open for both rows (F-B4-5)
+B4	nf415	0x00788198 0x00AEAAD0 0x00C1EC60 0x00CD3F40	3167	pull_and_restore	0x00788198 is answered (the baked 0x013BAE00 is now the anonymous-namespace STrapCycle, registered descriptive at 013bae00): restore the line without 0x00788198
+B4	nf302	0x0078809B	531	pull_and_restore	relocation target of 0x00788198 (HEAD and new alike: the _FableCam_788198@8 stub binding is unchanged by B4; the port the line asks for is F-B4-4)
+B4	nf309	0x0046EE98	1281	pull_and_restore	relocation target of 0x0047756C (??0CParentDefClassBase@@QAE@ABV0@@Z, HEAD and new alike); spelling unchanged by B4

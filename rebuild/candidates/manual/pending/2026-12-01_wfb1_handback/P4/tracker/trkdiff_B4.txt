@@ -1,0 +1,8 @@
+0099a300 ('split_pdb_multi', 31) -> ('split_pdb_multi', 30) | ??1CAFile@@UAE@XZ (0049dd50) || ??1CBaseClass@NFactory006ac910@@UAE@XZ (006ac910) || ??1CBaseClass@N_0099a300@@UAE@XZ (008f6de0) || ??1CBaseClassNonCopyable@@MAE@XZ (00561980,self) || ??1CBaseClassNonCopyable@@QAE@XZ (00a8e040) || ??1CBaseClassNonCopyable@@UAE@XZ (009e5c90) || ??1CBaseClassNonCopyab
+00af8860 ('split_unknown', 2) -> ('agree_unverified', 1) | ?Release@?$CDynamicObjectHeap@$0JM@$0IDE@@@EAEXXZ (00af8a70,self)
+00af89f0 ('agree_unverified', 1) -> ('agree_descriptive', 1) | ??1?$CDynamicObjectHeap@$0JM@$0IDE@@@UAE@XZ (self)
+00b564c0 ('split_fixable', 2) -> ('agree_pdb', 1) | ??1CVertexBufferWin32@@UAE@XZ (00bb6520,self)
+00c5e480 ('agree_unverified', 1) -> ('agree_descriptive', 1) | ??1CSalThread@@UAE@XZ (self)
+013bae00 ('agree_descriptive', 1) -> ('agree_descriptive', 1) | ?STrapCycle@?A0xf91fa7da@@3VCCharString@@A (00788198,0121f074)
+014401b8 (None, None) -> ('agree_std', 1) | __imp___strrev (00c0c950)
+SUMMARY {('split_pdb_multi', 'split_pdb_multi'): 1, ('split_unknown', 'agree_unverified'): 1, ('agree_unverified', 'agree_descriptive'): 2, ('split_fixable', 'agree_pdb'): 1, ('agree_descriptive', 'agree_descriptive'): 1, (None, 'agree_std'): 1}
