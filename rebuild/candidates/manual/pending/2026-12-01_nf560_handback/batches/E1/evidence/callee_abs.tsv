@@ -1,0 +1,6 @@
+address	symbol	target	verdict
+00b9e8c0	??0CBaseClass@@QAE@XZ	0099a2d0	TABLE
+00b9e8c0	??0CEngineInternalPrimitiveBase@@QAE@JK@Z	00b8ff00	TABLE
+00b9e8c0	??2@YAPAXI@Z	00bfea1a	TABLE
+00b9e8c0	??_7C3DOrientationInterpolator@@6B@	01239824	TABLE
+00b9e8c0	??_7CEngineInternalPrimitive2DStaticMesh@@6B@	012a42e4	TABLE

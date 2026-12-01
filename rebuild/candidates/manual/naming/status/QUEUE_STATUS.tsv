@@ -5945,7 +5945,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7929	land1011bu	005812df	??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAEAAUMirroredCriminalStatus@CTCHeroStats@@ABVCCharString@@@Z	partial	??A?$map || ??ACCrimeStatusMap@@QAEAAUMirroredCriminalStatus@@ABVCCharString@@@Z
 7930	land1011bu	005da980	?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ	closed	
 7931	land1011bu	005daa40	?IsProjectileWeapon@CTCWeapon@@QBE_NXZ	closed	
-7932	land1011bu	005e4740	?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2@Z	partial	?Activate@CTCQuestCompletionUIMethods@@QAEXJABVCCharString@@_NABVCWideString@@1@Z
+7932	land1011bu	005e4740	?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2@Z	closed	
 7933	land1011bu	005f4b30	?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z	closed	
 7934	land1011bu	005f9f14	??1?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAE@XZ	partial	OnReadFinished
 7935	land1011bu	005fa3a5	?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	partial	?push_back@ || ?push_back@CHeroAbilityDefPointerVector@@QAEXABUCHeroAbilityDefPointer@@@Z

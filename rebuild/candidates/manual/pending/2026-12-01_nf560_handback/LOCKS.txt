@@ -1,0 +1,26 @@
+# NF560 locks (owner NF560), 2026-11-30: taken after 'HEAD moved' (4b916d0039, NF558 landed); marker checked absent before each lock
+LOCK 008a0a20 [OK 008a0a20]
+LOCK 008a08a0 [OK 008a08a0]
+LOCK 00896d20 [OK 00896d20]
+LOCK 00637da0 [OK 00637da0]
+LOCK 00b9e8c0 [OK 00b9e8c0]
+LOCK 00b90390 [OK 00b90390]
+LOCK 00bb6d70 [OK 00bb6d70]
+LOCK 00637fc0 [OK 00637fc0] (S1 owner: InitPos reorder for s_unit_check; DEPARTURE: the NOTES line for this choice was written right after this lock, not before)
+2026-11-30T23:51:13Z release 008a0a20: S not set (source $S/wine/env.sh) 
+2026-11-30T23:51:13Z release 008a08a0: S not set (source $S/wine/env.sh) 
+2026-11-30T23:51:13Z release 00896d20: S not set (source $S/wine/env.sh) 
+2026-11-30T23:51:13Z release 00637da0: S not set (source $S/wine/env.sh) 
+2026-11-30T23:51:13Z release 00b9e8c0: S not set (source $S/wine/env.sh) 
+2026-11-30T23:51:13Z release 00b90390: S not set (source $S/wine/env.sh) 
+2026-11-30T23:51:13Z release 00bb6d70: S not set (source $S/wine/env.sh) 
+2026-11-30T23:51:13Z release 00637fc0: S not set (source $S/wine/env.sh) 
+2026-11-30T23:51:26Z release 008a0a20: RELEASED 008a0a20 
+2026-11-30T23:51:26Z release 008a08a0: RELEASED 008a08a0 
+2026-11-30T23:51:26Z release 00896d20: RELEASED 00896d20 
+2026-11-30T23:51:26Z release 00637da0: RELEASED 00637da0 
+2026-11-30T23:51:26Z release 00b9e8c0: RELEASED 00b9e8c0 
+2026-11-30T23:51:26Z release 00b90390: RELEASED 00b90390 
+2026-11-30T23:51:26Z release 00bb6d70: RELEASED 00bb6d70 
+2026-11-30T23:51:26Z release 00637fc0: RELEASED 00637fc0 
+(the eight 23:51:13Z lines above failed: S unset in that shell; nothing released then)

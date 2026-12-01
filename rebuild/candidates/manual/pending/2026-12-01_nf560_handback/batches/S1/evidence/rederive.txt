@@ -1,0 +1,3 @@
+00637fc0	REPRODUCES	?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z	00637b10
+00637fc0	REPRODUCES	?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z	00637e70
+00637fc0	REPRODUCES	?IsLocal@CThing@@QBE_NXZ	004c7e30

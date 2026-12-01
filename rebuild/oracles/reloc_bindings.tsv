@@ -3145,7 +3145,6 @@ _FableSpellWrap_880200@4	006af630	00880200
 ?Activate@CTCTrap_Retail@@QAEXXZ	00787c07	00895130
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008953a0
 ??RCOpenDoor_Retail@@QAEXPAUCThing_Retail@@@Z	008ad530	00895db0
-?Activate@CTCQuestCompletionUIMethods@@QAEXJABVCCharString@@_NABVCWideString@@1@Z	005e4740	00896d20
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00896d20
 ?Activate@CTCCreditsUI@@QAEXVCCharString@@@Z	007e4b60	00896df0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00896df0
@@ -40835,3 +40834,4 @@ __purecall	00bfea08	00418b7a
 ?IsMovementUsingPhysics@CCreatureAction_DragonHoverOutOf@@UBE_NXZ	00953590	00953cc0
 ?IsToFaceTarget@CCreatureAction_BriarRoseShotFarInto@@UBE_NXZ	009571f0	009573a0
 ?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z	0064f93f	00891b20
+?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z	00bb6d70	00bba1e0

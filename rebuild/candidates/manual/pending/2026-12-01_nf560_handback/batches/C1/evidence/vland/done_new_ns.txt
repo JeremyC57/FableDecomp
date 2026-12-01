@@ -1,0 +1,4 @@
+008a0a20 rc=0 008a0a20   RELOCATION_MATCH PASS   PlaySoundOnThing
+008a08a0 rc=0 008a08a0   RELOCATION_MATCH PASS   EntityStartScreamerSuperAttackThing
+00896d20 rc=0 00896d20   RELOCATION_MATCH PASS   KickOffDeathScreen
+ALLDONE

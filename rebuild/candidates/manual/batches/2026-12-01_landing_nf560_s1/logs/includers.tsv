@@ -1,0 +1,3 @@
+includer	includes_row	grade	test	verdict	symbol
+00637b10	00637fc0	MATCH	PASS	OK	?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z
+00637e70	00637fc0	RELOCATION_MATCH	PASS	OK	?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z

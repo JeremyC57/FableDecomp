@@ -1,0 +1,12 @@
+00b9e8c0 CEnginePrimitiveManager2DStaticMeshes::CreateInternalPrimitive RELOCATION_MATCH
+OK   0099a2d0 +71    split_fixable    ??0CBaseClass@@QAE@XZ   [landed: ??0CBase@N_0099a2d0@@QAE@XZ,??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ,??0CBaseClass@NFoot008f7bd0@@QAE@XZ,??0CBaseNative@@QAE@XZ]
+OK   00b8ff00 +2e    split_fixable    ??0CEngineInternalPrimitiveBase@@QAE@JK@Z   [landed: ??0CEngineInternalPrimitiveNative@@QAE@JK@Z]
+OK   00b9e8c0 self   agree_pdb        ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+OK   00bfea1a +14    agree_pdb        ??2@YAPAXI@Z
+OK   01239824 +77    agree_pdb        ??_7C3DOrientationInterpolator@@6B@
+OK   012a42e4 +4c    agree_pdb        ??_7CEngineInternalPrimitive2DStaticMesh@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DOrientationInterpolator: #include "engine/C3DOrientationInterpolator.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitive2DStaticMesh: #include "engine/CEngineInternalPrimitive2DStaticMesh.h"
+FAIL LOCAL_CLASS SFourWords: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

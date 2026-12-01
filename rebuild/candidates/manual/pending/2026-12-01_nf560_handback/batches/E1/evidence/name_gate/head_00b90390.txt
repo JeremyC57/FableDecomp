@@ -1,0 +1,6 @@
+00b90390 CEngineInternalPrimitiveOcclusionBase::ResetOcclusionInfo MATCH
+FAIL 00b90390 self   split_unknown    ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@QAEXJ@Z   [landed: ?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointeeBase: #include "engine/CIVCountedPointeeBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIVCountedPointer: #include "engine/CIVCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveOcclusionBase: #include "engine/CEngineInternalPrimitiveOcclusionBase.h"
+NAME_GATE FAIL (4)

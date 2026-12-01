@@ -1,0 +1,2 @@
+OK   owner 00637fc0 00/63/NThingMapCThingMapManager_PlaceThing_00637fc0.cpp members 00637b10 00637da0 00637e70
+s units: 251 checked, 0 failed, 2 unchecked (inline members, no --objdir), 406 implicit members (0 verified)

@@ -1,0 +1,4 @@
+008a0a20.obj GAINED ?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z -
+008a08a0.obj GAINED ?EntityStartScreamerSuperAttackThing@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z -
+00896d20.obj GAINED ?IsActive@CTCQuestCompletionUI@@QBE_NXZ -
+00896d20.obj GAINED ?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ -

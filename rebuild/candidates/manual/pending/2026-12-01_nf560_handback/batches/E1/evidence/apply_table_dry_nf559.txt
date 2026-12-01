@@ -1,0 +1,6 @@
+## batches/E1/HAND_TABLE_CHANGES.tsv
+{'add': 1} misses 0
+multi-target before 21 after 21 new []
+## batches/C1/TABLE_CHANGES.tsv
+{'delete': 1} misses 0
+multi-target before 21 after 21 new []

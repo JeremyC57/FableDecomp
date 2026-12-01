@@ -1,0 +1,15 @@
+00896d20 CGameScriptInterface::KickOffDeathScreen RELOCATION_MATCH
+FAIL 0040f020 +32    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00449970 +b     agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +12    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   005e4740 +81    split_fixable    ?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2@Z   [landed: ?Activate@CTCQuestCompletionUIMethods@@QAEXJABVCCharString@@_NABVCWideString@@1@Z]
+OK   00896d20 self   agree_pdb        ?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ
+OK   0099b510 +93    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+DEBT 0099b6b0 +5a    agree_unverified ??0CWideString@@QAE@PBG@Z
+OK   0099eae0 +8a    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +6a    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingNative: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

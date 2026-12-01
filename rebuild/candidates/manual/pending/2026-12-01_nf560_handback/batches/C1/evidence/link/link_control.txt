@@ -1,0 +1,26 @@
+## set 0: 121 objects, duplicates 10 
+  DUP ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z 005e4430.obj 0041e6d3.obj;
+  DUP ??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z 005e5f30.obj 0041e6d3.obj;
+  DUP ??0CEngineInternalPrimitiveParticleDecalGroup@@QAE@XZ 00bba1e0.obj 00bb8690.obj;
+  DUP ??0CEnginePrimitiveRenderer2D@@QAE@XZ 0122ad60.obj 00b4ac10.obj;
+  DUP ??0CSoundInit@@QAE@XZ 005e5f30.obj 0041c930.obj;
+  DUP ??0CSoundInit@@QAE@XZ 008a0a20.obj 0041c930.obj;
+  DUP ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ 00bba140.obj 00bb8690.obj;
+  DUP ??1CEnginePrimitiveRenderer2D@@UAE@XZ 00b4ac10.obj 00b4aaa0.obj;
+  DUP ?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z 004b2280.obj 004b1d30.obj;
+  DUP ?UpdateRenderLayerMask@CEngineInternalPrimitive2DViewport@@QAEXXZ 00be22c0.obj 00be1d80.obj;
+## set 1: 122 objects, duplicates 12 
+  DUP ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z 005e4430.obj 0041e6d3.obj;
+  DUP ??$GetSubDef@VCAppearanceDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceDef@@@@@Z 005e5f30.obj 0041e6d3.obj;
+  DUP ??0CEngineInternalPrimitiveParticleDecalGroup@@QAE@XZ 00bba1e0.obj 00bb8690.obj;
+  DUP ??0CEnginePrimitiveRenderer2D@@QAE@XZ 0122ad60.obj 00b4ac10.obj;
+  DUP ??0CSoundInit@@QAE@XZ 005e5f30.obj 0041c930.obj;
+  DUP ??0CSoundInit@@QAE@XZ 008a0a20.obj 0041c930.obj;
+  DUP ??0CSoundInit@@QAE@XZ plant_008a0a20.obj 0041c930.obj;
+  DUP ??1CEngineInternalPrimitiveParticleGroup@@UAE@XZ 00bba140.obj 00bb8690.obj;
+  DUP ??1CEnginePrimitiveRenderer2D@@UAE@XZ 00b4ac10.obj 00b4aaa0.obj;
+  DUP ?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z plant_008a0a20.obj 008a0a20.obj;
+  DUP ?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z 004b2280.obj 004b1d30.obj;
+  DUP ?UpdateRenderLayerMask@CEngineInternalPrimitive2DViewport@@QAEXXZ 00be22c0.obj 00be1d80.obj;
+## added by set 1: 1
+  NEWDUP ?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z plant_008a0a20.obj 008a0a20.obj;

@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00b90390   MATCH            PASS   ResetOcclusionInfo
+00b9e8c0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b9e8c0   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+00b9e8c0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DStaticMesh (engine/CEngineInternalPrimitive2DStaticMesh.h)
+00b9e8c0   RELOCATION_MATCH PASS   CreateInternalPrimitive
+00bb6d70   MATCH            PASS   Update
+
+WINS: 3
+  00b90390 MATCH CEngineInternalPrimitiveOcclusionBase::?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z
+  00b9e8c0 RELOCATION_MATCH CEnginePrimitiveManager2DStaticMeshes::?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+  00bb6d70 MATCH CEngineInternalPrimitiveParticleDecalGroup::?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z

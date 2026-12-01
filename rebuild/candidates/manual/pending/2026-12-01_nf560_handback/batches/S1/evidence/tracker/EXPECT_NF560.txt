@@ -1,0 +1,10 @@
+# NF560 tracker EXPECT, written before the dry runs (v base1 = HEAD 4b916d0039, agree_pdb 32,545). No catalog lines (no relabel); table: C1 deletes
+# (?Activate@CTCQuestCompletionUIMethods@@..., 005e4740, witness 00896d20) through the unit's relpairs.
+t_C1: 0x008A0A20 / 0x008A08A0 / 0x00896D20 rtti_identified -> agree_pdb (their only name was the stand-in self).
+      0x005E4740 split_fixable -> agree_pdb (narrowing 2 -> 1: the stand-in Activate spelling leaves with 0x00896D20's line).
+t_E1: 0x00B9E8C0 / 0x00BB6D70 rtti_identified -> agree_pdb.
+      0x00B90390 rtti_identified -> split_fixable (2 -> 2 spellings: the self becomes the PDB name; 0x00BC6130's landed stand-in binding
+      ?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z stays). A narrowing in R513-2's sense (same count, stand-in -> PDB),
+      not a new split; its close needs 0x00BC6130's callee respell (FOLLOWUPS F560-10).
+t_S1: 0x00637DA0 split_fixable -> agree_pdb (2 -> 1: the self becomes the table's IBE spelling); 0x00637FC0 stays agree_pdb.
+t_ALL: agree_pdb 32,545 -> 32,552 (+7), 0 NEW_SPLIT.

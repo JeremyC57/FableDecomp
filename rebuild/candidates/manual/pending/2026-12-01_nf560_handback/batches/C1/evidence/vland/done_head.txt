@@ -1,0 +1,4 @@
+008a0a20 rc=0 008a0a20   HEADER_POLICY    -      PlaySoundOnThing
+008a08a0 rc=0 008a08a0   HEADER_POLICY    -      EntityStartScreamerSuperAttackThing
+00896d20 rc=0 00896d20   HEADER_POLICY    -      KickOffDeathScreen
+ALLDONE

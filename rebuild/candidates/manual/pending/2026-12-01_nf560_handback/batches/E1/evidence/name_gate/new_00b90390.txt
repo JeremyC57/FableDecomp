@@ -1,0 +1,3 @@
+00b90390 CEngineInternalPrimitiveOcclusionBase::ResetOcclusionInfo MATCH
+OK   00b90390 self   split_fixable    ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z   [landed: ?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z]
+NAME_GATE PASS

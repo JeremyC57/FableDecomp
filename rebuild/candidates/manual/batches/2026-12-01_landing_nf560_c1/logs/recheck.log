@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00896d20   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00896d20   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00896d20   RELOCATION_MATCH PASS   KickOffDeathScreen
+008a08a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a08a0   RELOCATION_MATCH PASS   EntityStartScreamerSuperAttackThing
+008a0a20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008a0a20   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008a0a20   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+008a0a20   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+008a0a20   RELOCATION_MATCH PASS   PlaySoundOnThing
+
+WINS: 3
+  00896d20 RELOCATION_MATCH CGameScriptInterface::?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ
+  008a08a0 RELOCATION_MATCH CGameScriptInterface::?EntityStartScreamerSuperAttackThing@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z
+  008a0a20 RELOCATION_MATCH CGameScriptInterface::?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z

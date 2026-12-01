@@ -1,0 +1,21 @@
+?PlaySoundOnThing@CGameScriptInterfaceMethods@@QBEKABUScriptMethods@@ABVCCharString@@@Z | none
+?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z | none
+?EntityStartScreamerSuperAttackThing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0@Z | none
+?EntityStartScreamerSuperAttackThing@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z | none
+?KickOffDeathScreen@CGameScriptInterfaceMethods@@QBEXXZ | none
+?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ | none
+?Activate@CTCQuestCompletionUIMethods@@QAEXJABVCCharString@@_NABVCWideString@@1@Z | none
+?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2@Z | 004b1d30:U 004b2280:U 005e4740:T 006ab300:U 00896b60:U
+?IsActive@CTCQuestCompletionUI@@QBE_NXZ | 0041e6d3:T 0062b070:T 00896b60:T
+?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@QAEPAVCEngineInternalPrimitiveBase@@J@Z | none
+?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z | none
+?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@QAEXJ@Z | none
+?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z | none
+?AddRef@CIVCountedPointeeBase@@QBEXXZ | 0041e6d3:T 004b1d30:T 005e5f30:T 005e4be0:T
+?Release@CIVCountedPointeeBase@@QBEJXZ | 004b1d30:T 005e78f0:T
+?Release@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXXZ | none
+?Reset@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z | none
+?Update@CEngineInternalPrimitiveParticleDecalGroup@@QAEXABUP@@K@Z | none
+?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z | 00bba1e0:U
+?InitPos@CThingMapManager@NThingMap@@QAEXABVC2DCoordI@@AAUCMapwhoPos@2@J@Z | none
+?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z | 00637b10:T 00637e70:T

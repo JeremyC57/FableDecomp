@@ -1,0 +1,5 @@
+graded False ?Update@CEngineInternalPrimitiveParticleDecalGroup@@QAEXABUP@@K@Z -> ?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z
+leaf_raw_equal True leaf_masked_equal True 70 70
+DEF ?Update@CEngineInternalPrimitiveParticleDecalGroup@@QAEXABUP@@K@Z strong/code -> -
+DEF ?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z - -> strong/code
+UND __fltused - new

@@ -1,0 +1,10 @@
+graded False ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@QAEXJ@Z -> ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z
+leaf_raw_equal True leaf_masked_equal True 52 52
+DEF ??4CIVCountedPointer@@QAEAAU0@PAVCIVCountedPointeeBase@@@Z pickany/code -> -
+DEF ?AddRef@CIVCountedPointeeBase@@QBEXXZ - -> pickany/code
+DEF ?Release@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXXZ - -> pickany/code
+DEF ?Release@CIVCountedPointeeBase@@QBEJXZ - -> pickany/code
+DEF ?Release@CIVCountedPointer@@QAEXXZ pickany/code -> -
+DEF ?Reset@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z - -> pickany/code
+DEF ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@QAEXJ@Z strong/code -> -
+DEF ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z - -> strong/code

@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+008a0a20	?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z	RELOCATION_MATCH	?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z	008a0a20 | ?PlaySoundOnThing@CGameScriptInterfaceMethods@@QBEKABUScriptMethods@@ABVCCharString@@@Z | RELOCATION_MATCH | PlaySoundOnThing
+008a08a0	?EntityStartScreamerSuperAttackThing@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	RELOCATION_MATCH	?EntityStartScreamerSuperAttackThing@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	008a08a0 | ?EntityStartScreamerSuperAttackThing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0@Z | RELOCATION_MATCH | EntityStartScreamerSuperAttackThing
+00896d20	?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ	00896d20 | ?KickOffDeathScreen@CGameScriptInterfaceMethods@@QBEXXZ | RELOCATION_MATCH | KickOffDeathScreen

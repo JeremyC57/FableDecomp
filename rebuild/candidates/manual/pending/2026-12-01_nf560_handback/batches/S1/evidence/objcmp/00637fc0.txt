@@ -1,0 +1,2 @@
+graded True ?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z
+leaf_raw_equal True leaf_masked_equal True 243 243

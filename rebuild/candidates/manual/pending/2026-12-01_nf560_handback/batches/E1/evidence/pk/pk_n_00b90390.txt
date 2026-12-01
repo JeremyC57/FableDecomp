@@ -1,0 +1,5 @@
+# leaf ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     42 leaf=n reach=n ?Reset@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z

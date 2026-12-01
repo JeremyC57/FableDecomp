@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Activate@CTCQuestCompletionUIMethods@@QAEXJABVCCharString@@_NABVCWideString@@1@Z	005e4740	00896d20	NF560 C1 (unit 00896d20, callee respell R499-2 / NF557-1): the new 0x00896D20 object calls 0x005E4740 as the Ego_r / FableWin ?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2@Z, the pair already tabled under the landed 0x004B2280 (NF517: a duplicate, not missing); census (evidence/census): no other landed object emits the old stand-in spelling (R522-6 / R522-8: nothing to rewitness)

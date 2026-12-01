@@ -1,0 +1,7 @@
+graded False ?KickOffDeathScreen@CGameScriptInterfaceMethods@@QBEXXZ -> ?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ
+leaf_raw_equal True leaf_masked_equal True 196 196
+DEF ?IsActive@CTCQuestCompletionUI@@QBE_NXZ - -> pickany/code
+DEF ?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ - -> strong/code
+DEF ?KickOffDeathScreen@CGameScriptInterfaceMethods@@QBEXXZ strong/code -> -
+UND ?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2@Z - new
+UND ?Activate@CTCQuestCompletionUIMethods@@QAEXJABVCCharString@@_NABVCWideString@@1@Z head -

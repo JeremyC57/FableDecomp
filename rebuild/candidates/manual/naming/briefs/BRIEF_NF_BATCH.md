@@ -1871,3 +1871,21 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     `hdr_new_slot` rows before NF561 locked them. Pool builders filter on `nf554_held_bins.tsv` bin `hdr_new_slot`.
   - **push_back rows, next probe:** NF559 tried pragma and placement forms only; a no-copy form (e.g. VC7.1's `extern template`
     declaration of the `vector<long>` instance, or a declaration-only push_back) is untried.
+- **NF560 (2026-12-01; coordinator via the advisor), four rulings, each on a coordinator check:**
+  - **Identity (pe.py):** retail 0x00896D20 and Ego_r `CGameScriptInterface::KickOffDeathScreen` (0x008D6A50) make the same call
+    sequence and push 3 (HERO_DIED) before the Activate call (Ego_r 0x006471F0, the PDB spelling). E1: retail vftable 0x012A5A54 and
+    Ego_r 0x010B76B4 agree slot by slot (3, 5, 6, 7, 8 by name); slot 5 is 0x00BB6D70 = `Update`. HEAD's 0x00BBA1E0 object puts
+    `?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z` at +0x14 of that vftable, so E1's HAND add is
+    compile-witnessed. C1's deleted stand-in is spelled by no other rebuild/src row (its test keeps its own copy, as NF558 B3's did).
+  - **NF560-1 (0x008A0A20): lands; the data spelling is debt.** R499-2 / NF557-1 cover spellings a unit introduces or changes. The
+    unchanged data reference 0x0129D25C (`?g_InvalidSoundHandle@@3KA`, one of three spellings at that address, none in a PDB set) is
+    also in HEAD's object. DEBT line + one-address-one-name sweep item.
+  - **NF560-2 (0x00B90390): the NEW_SPLIT label is a narrowing** (R513-2, NF559-3's logic): 2 -> 2 spellings, the self moves to the PDB
+    name, the other spelling is 0x00BC6130's stand-in binding (F560-10, header lane). SUMMARY's split count rises by one until then.
+  - **NF560-3 (S1): the owner edit is accepted.** POOL named the owner unit; HEAD's and the new 0x00637FC0 objects hold the same 37
+    functions with identical sorted disassembly (order only). S1's witness was re-run with the includers 0x00637B10 / 0x00637E70
+    (4 of 4).
+  - **NF560-4: the seven CCombatSequence rows are header lane** (NF558-2); the landed 0x00909A00's row-local CCombatSequenceBase is
+    DEBT. F560-1 ranks first in HEADER_QUEUE (it unblocks 7 rows).
+  - **Supply:** 17 hdr_new_slot multi-N rows remain after NF562's pool. When naming-only supply falls below two pools, the header round
+    (F560-1 first) is next, per the owner's order.

@@ -1,0 +1,6 @@
+address	symbol	target	verdict
+00637da0	?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B	0137dad8	TABLE
+00637fc0	?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z	00637b10	TABLE
+00637fc0	?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z	00637e70	TABLE
+00637fc0	?GetThingMapwhoLevel@CThingMapManager@NThingMap@@IBEEM@Z	006378e0	TABLE
+00637fc0	?IsLocal@CThing@@QBE_NXZ	004c7e30	TABLE

@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00637fc0   RELOCATION_MATCH PASS   PlaceThing
+
+WINS: 1
+  00637fc0 RELOCATION_MATCH NThingMap::CThingMapManager::?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00637da0   RELOCATION_MATCH PASS   InitPos
+
+WINS: 1
+  00637da0 RELOCATION_MATCH NThingMap::CThingMapManager::?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z
+# ---- includers of the landed files
+addr       parity           behav  name
+00637b10   MATCH            PASS   GetCellsForThingLayerCellPositions
+00637e70   RELOCATION_MATCH PASS   GetThingLayerCellPositions
+
+WINS: 2
+  00637b10 MATCH CThingMapManager::?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z
+  00637e70 RELOCATION_MATCH CThingMapManager::?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z

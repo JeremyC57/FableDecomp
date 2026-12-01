@@ -4,6 +4,8 @@
 // NF556 (2026-11-30): Option S owner of 0x00637B10 / 0x00637E70 (thin rows); the three bodies now sit in retail address order
 //   (GetCellsForThingLayerCellPositions 0x00637B10, GetThingLayerCellPositions 0x00637E70, PlaceThing 0x00637FC0) for s_unit_check;
 //   no code change (every leaf of this TU reads raw-equal to the previous order).
+// NF560 (2026-11-30): Option S owner of 0x00637DA0 (InitPos) too; its body, with the inline GetCell / PeekMapInfoAt definitions it reads, moved to
+//   its retail place between GetCellsForThingLayerCellPositions 0x00637B10 and GetThingLayerCellPositions 0x00637E70 (s_unit_check order); no code change.
 #define FABLE_RETAIL_CTHINGMAPMANAGER_PLACE_PASS27
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
@@ -48,6 +50,39 @@ void CThingMapManager::GetCellsForThingLayerCellPositions(CMapCellPosInfoGroup& 
         cells.BRPos.PCell = &GetCell(cells.BRPos.PMapInfo,cells.Layer,cells.BRPos.LocalPos);
 }
 
+inline CThingMapCell& CThingMapManager::GetCell(const CThingMapInfo* pmap, long layer, const C2DCoordI& pos)
+{
+    FABLE_RETAIL_ASSERT(pmap->RefCount);
+    return pmap->PThingMap->GetCell(static_cast<unsigned char>(layer), pos.X, pos.Y);
+}
+
+inline const CThingMapManager::CThingMapInfo* CThingMapManager::PeekMapInfoAt(const C2DCoordI& pos) const
+{
+    return &ThingMaps[pos.X / 128 + pos.Y / 128 * Dimensions.X];
+}
+
+void CThingMapManager::InitPos(const C2DCoordI& pos, CMapCellPosInfo& pos_info, long layer) const
+{
+    long scale_shift = LayerInfo[layer].ScaleShift;
+    pos_info.PMapInfo = PeekMapInfoAt(pos);
+    if (scale_shift == -1) {
+        if (pos_info.PMapInfo && pos_info.PMapInfo->RefCount > 0) {
+            pos_info.LocalPos.X = 0;
+            pos_info.LocalPos.Y = 0;
+        } else {
+            pos_info.PMapInfo = 0;
+        }
+    } else if (pos_info.PMapInfo && pos_info.PMapInfo->RefCount > 0) {
+        const C2DBoxI& map_area = pos_info.PMapInfo->PThingMap->GetArea();
+        pos_info.LocalPos.X = (pos.X - map_area.TLX) >> scale_shift;
+        pos_info.LocalPos.Y = (pos.Y - map_area.TLY) >> scale_shift;
+        FABLE_RETAIL_ASSERT(pos_info.LocalPos.X >= 0 && pos_info.LocalPos.X < pos_info.PMapInfo->PThingMap->GetLayerExtents(layer).X);
+        FABLE_RETAIL_ASSERT(pos_info.LocalPos.Y >= 0 && pos_info.LocalPos.Y < pos_info.PMapInfo->PThingMap->GetLayerExtents(layer).Y);
+    } else {
+        pos_info.PMapInfo = 0;
+    }
+}
+
 void CThingMapManager::GetThingLayerCellPositions(float radius, const C2DVector& in_pos, long level, CMapCellPosInfoGroup& cells) const
 {
     long scale_shift = LayerInfo[level].ScaleShift;
@@ -83,38 +118,6 @@ void CThingMapManager::PlaceThing(CTCMapwho& mapwho,const C3DVector& pos)
             AddMapwhoNodeToCell(*mapwho_pos.BLPos.PCell,mapwho.GetBLNode());
         mapwho.SetInMap(true);
         ++NoThings;
-    }
-}
-inline CThingMapCell& CThingMapManager::GetCell(const CThingMapInfo* pmap, long layer, const C2DCoordI& pos)
-{
-    FABLE_RETAIL_ASSERT(pmap->RefCount);
-    return pmap->PThingMap->GetCell(static_cast<unsigned char>(layer), pos.X, pos.Y);
-}
-
-inline const CThingMapManager::CThingMapInfo* CThingMapManager::PeekMapInfoAt(const C2DCoordI& pos) const
-{
-    return &ThingMaps[pos.X / 128 + pos.Y / 128 * Dimensions.X];
-}
-
-void CThingMapManager::InitPos(const C2DCoordI& pos, CMapCellPosInfo& pos_info, long layer) const
-{
-    long scale_shift = LayerInfo[layer].ScaleShift;
-    pos_info.PMapInfo = PeekMapInfoAt(pos);
-    if (scale_shift == -1) {
-        if (pos_info.PMapInfo && pos_info.PMapInfo->RefCount > 0) {
-            pos_info.LocalPos.X = 0;
-            pos_info.LocalPos.Y = 0;
-        } else {
-            pos_info.PMapInfo = 0;
-        }
-    } else if (pos_info.PMapInfo && pos_info.PMapInfo->RefCount > 0) {
-        const C2DBoxI& map_area = pos_info.PMapInfo->PThingMap->GetArea();
-        pos_info.LocalPos.X = (pos.X - map_area.TLX) >> scale_shift;
-        pos_info.LocalPos.Y = (pos.Y - map_area.TLY) >> scale_shift;
-        FABLE_RETAIL_ASSERT(pos_info.LocalPos.X >= 0 && pos_info.LocalPos.X < pos_info.PMapInfo->PThingMap->GetLayerExtents(layer).X);
-        FABLE_RETAIL_ASSERT(pos_info.LocalPos.Y >= 0 && pos_info.LocalPos.Y < pos_info.PMapInfo->PThingMap->GetLayerExtents(layer).Y);
-    } else {
-        pos_info.PMapInfo = 0;
     }
 }
 

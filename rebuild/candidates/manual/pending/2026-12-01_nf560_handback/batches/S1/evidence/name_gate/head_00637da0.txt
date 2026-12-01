@@ -1,0 +1,9 @@
+00637da0 NThingMap::CThingMapManager::InitPos RELOCATION_MATCH
+FAIL 00637da0 self   split_fixable    ?InitPos@CThingMapManager@NThingMap@@QAEXABVC2DCoordI@@AAUCMapwhoPos@2@J@Z   [landed: ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z]
+OK   0137dad8 +12    agree_pdb        ?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B
+FAIL SHARED_HEADER_AVAILABLE (row) C2DCoordI: #include "engine/C2DCoordI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingMapManager: #include "engine/CThingMapManager.h"
+FAIL LOCAL_CLASS CThingMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SGameMapCell: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMapwhoPos: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

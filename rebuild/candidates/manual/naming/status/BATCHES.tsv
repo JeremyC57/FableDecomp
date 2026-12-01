@@ -206,7 +206,6 @@ T1	standin_alias	CTCInventoryClothing	1	1	engine/CTCInventoryClothing.h	005b43a2
 T1	standin_alias	CTCInventoryItem	1	1	engine/CTCInventoryItem.h	005d9320
 T1	standin_alias	CTCOpinionSource	1	1	engine/CTCOpinionSource.h	007713c0
 T1	standin_alias	CTCPhysicalShieldSpell	1	1	engine/CTCPhysicalShieldSpell.h	0079e5f0
-T1	standin_alias	CTCQuestCompletionUI	1	1	engine/CTCQuestCompletionUI.h	005e4740
 T1	standin_alias	CTCVillage	1	1	engine/CTCVillage.h	0065b349
 T1	standin_alias	CTCWillResponse	1	1	engine/CTCWillResponse.h	007e4330
 T1	standin_alias	CTestQuest	1	1	engine/CTestQuest.h	004a89d0
@@ -631,6 +630,7 @@ T1	other	CEngineInternalAttachedPrimitive	1	1	engine/CEngineInternalAttachedPrim
 T1	other	CEngineInternalPrimitive2DViewport	1	1	engine/CEngineInternalPrimitive2DViewport.h	00be21f0
 T1	other	CEngineInternalPrimitiveMeshBase	1	2	engine/CEngineInternalPrimitiveMeshBase.h	00bec680
 T1	other	CEngineInternalPrimitiveMorphInfo	1	2	engine/CEngineInternalPrimitiveMorphInfo.h	00baa2b0
+T1	other	CEngineInternalPrimitiveOcclusionBase	1	1	engine/CEngineInternalPrimitiveOcclusionBase.h	00b90390
 T1	other	CEngineInternalPrimitiveRepeatedZSprite	1	1	engine/CEngineInternalPrimitiveRepeatedZSprite.h	012a524c
 T1	other	CEngineInternalPrimitiveStaticMesh	1	1	engine/CEngineInternalPrimitiveStaticMesh.h	00b9d8e0
 T1	other	CEngineLandscapeMemoryManager	1	1	engine/CEngineLandscapeMemoryManager.h	00bd9ce0
@@ -1371,7 +1371,6 @@ T3	signature	CThingCreatureBase	1	1	engine/CThingCreatureBase.h	00662620
 T3	signature	CThingFilter_IsNotList	1	2	engine/CThingFilter_IsNotList.h	006a7eb0
 T3	signature	CThingFilter_NoiseCameFromThing	1	1		006a81f0
 T3	signature	CThingFilter_NoiseCanBeHeardFromPosition	1	1		006a8240
-T3	signature	CThingMapManager	1	1	engine/CThingMapManager.h	00637da0
 T3	signature	CThreadedFileManager	1	1	engine/CThreadedFileManager.h	0098ebc0
 T3	signature	CV_BookCollectingScript	1	1	engine/CV_BookCollectingScript.h	00e54310
 T3	signature	CV_ChickenKickingScript	1	1		00e62830
@@ -7487,10 +7486,8 @@ T3	emit ?GetMeshEffect@CEngineInternalPrimitiveMeshBase@@UBE_NAAV?$CIVCountedPoi
 T3	emit ?CollectStats@CEngineInternalPrimitiveMeshBase@@UBEXAAV?$map@KKU?$less@K@std@@V?	CEngineInternalPrimitiveMeshBase	1	1	engine/CEngineInternalPrimitiveMeshBase.h	00bec8b0
 T3	emit ?GetMorphInfo@CEngineInternalPrimitiveMorphedAnimatedMesh@@UAEPAVCEngineInternal	CEngineInternalPrimitiveMorphedAnimatedMesh	1	1	engine/CEngineInternalPrimitiveMorphedAnimatedMesh.h	00bd9a30
 T3	emit ?GetMorphInfo@CEngineInternalPrimitiveMorphedStaticMesh@@UAEPAVCEngineInternalPr	CEngineInternalPrimitiveMorphedStaticMesh	1	1	engine/CEngineInternalPrimitiveMorphedStaticMesh.h	00baa370
-T3	emit ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusio	CEngineInternalPrimitiveOcclusionBase	1	2	engine/CEngineInternalPrimitiveOcclusionBase.h	00b90390
 T3	emit ?GetBoundingBoxTransform@CEngineInternalPrimitiveOcclusionGroup@@UAE_NAAVCMatrix	CEngineInternalPrimitiveOcclusionGroup	1	1	engine/CEngineInternalPrimitiveOcclusionGroup.h	00bacbd0
 T3	emit ?Update@CEngineInternalPrimitiveParticleDecal@@UAEXABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveParticleDecal	1	1	engine/CEngineInternalPrimitiveParticleDecal.h	00bb6ce0
-T3	emit ?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveParticleDecalGroup	1	1	engine/CEngineInternalPrimitiveParticleDecalGroup.h	00bb6d70
 T3	emit ?Update@CEngineInternalPrimitiveParticleLine@@UAEXABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveParticleLine	1	1		00bc3d00
 T3	emit ?Update@CEngineInternalPrimitiveParticleLineGroup@@UAEXABVCEnginePrimitive@@K@Z	CEngineInternalPrimitiveParticleLineGroup	1	1		00bc3db0
 T3	emit ?PrimTypeMatchesGroup@CEngineInternalPrimitiveParticleLineGroup@@UAE_NJ@Z	CEngineInternalPrimitiveParticleLineGroup	1	1		00bc3df0
@@ -7529,7 +7526,6 @@ T3	emit ??_ECEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z	CEnginePrimitiveMa
 T3	emit ?GetSupportedTypes@CEnginePrimitiveManager2DParticleGroup@@UBEXAAVCEnginePrimiti	CEnginePrimitiveManager2DParticleGroup	1	1	engine/CEnginePrimitiveManager2DParticleGroup.h	00be1a80
 T3	emit ?Render2DPrimitive@CEnginePrimitiveManager2DSprites@@UAEXAAVCEngineInternalPrimi	CEnginePrimitiveManager2DSprites	1	1	engine/CEnginePrimitiveManager2DSprites.h	00baced0
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManager2DSprites@@UAEPAVCEngineInternal	CEnginePrimitiveManager2DSprites	1	1	engine/CEnginePrimitiveManager2DSprites.h	00bacfd0
-T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInt	CEnginePrimitiveManager2DStaticMeshes	1	1	engine/CEnginePrimitiveManager2DStaticMeshes.h	00b9e8c0
 T3	emit ??_GCEnginePrimitiveManager2DStaticMeshes@@UAEPAXI@Z	CEnginePrimitiveManager2DStaticMeshes	1	1	engine/CEnginePrimitiveManager2DStaticMeshes.h	00ba92b0
 T3	emit ?GetSupportedTypes@CEnginePrimitiveManagerAnimatedMeshesBase@@UBEXAAVCEnginePrim	CEnginePrimitiveManagerAnimatedMeshesBase	1	1	engine/CEnginePrimitiveManagerAnimatedMeshesBase.h	00bd27f0
 T3	emit ?CreateInternalPrimitive@CEnginePrimitiveManagerDecal@@UAEPAVCEngineInternalPrim	CEnginePrimitiveManagerDecal	1	1		00bba440
@@ -7612,7 +7608,6 @@ T3	emit ?DebugGetAllTextEntriesForTargetedThing@CGameScriptInterface@@UBEXAAV?$s
 T3	emit ?GetScriptingStateGroup@CGameScriptInterface@@UAE?AW4EScriptingStateGroups@@VCSc	CGameScriptInterface	1	1	engine/CGameScriptInterface.h	008a37b0
 T3	emit ?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterface@@UAEXV	CGameScriptInterface	1	1	engine/CGameScriptInterface.h	008a5ff0
 T3	emit ?SetQuestCardObjective@CGameScriptInterface@@UBEXABVCCharString@@000@Z	CGameScriptInterfaceMethods	1	1		00896a30
-T3	emit ?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ	CGameScriptInterfaceMethods	1	1		00896d20
 T3	emit ?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameReso	CGameScriptInterfaceMethods	1	1		0089b110
 T3	emit ?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinio	CGameScriptInterfaceMethods	1	1		0089c560
 T3	emit ?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	CGameScriptInterfaceMethods	1	1		0089cd70
@@ -7620,8 +7615,6 @@ T3	emit ?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@
 T3	emit ?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVe	CGameScriptInterfaceMethods	1	1		0089f9e0
 T3	emit ?CreateExperienceOrb@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@J@Z	CGameScriptInterfaceMethods	1	1		0089fbb0
 T3	emit ?ClearThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	CGameScriptInterfaceMethods	1	1		008a03f0
-T3	emit ?EntityStartScreamerSuperAttackThing@CGameScriptInterface@@UBEXABVCScriptThing@@	CGameScriptInterfaceMethods	1	1		008a08a0
-T3	emit ?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z	CGameScriptInterfaceMethods	1	1		008a0a20
 T3	emit ?GetRandomThingWithScriptName@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCChar	CGameScriptInterfaceMethods	1	1		008a7e00
 T3	emit ?ForceShipsVisible@CGameScriptInterface@@UBEXXZ	CGameScriptInterfaceMethods	1	1		008a7f60
 T3	emit ?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharS	CGameScriptInterfaceMethods	1	1		008a9020

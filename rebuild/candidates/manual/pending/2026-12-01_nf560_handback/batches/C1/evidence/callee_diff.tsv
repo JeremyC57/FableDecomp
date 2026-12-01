@@ -1,0 +1,3 @@
+address	change	symbol	target
+00896d20	gained	?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2@Z	005e4740
+00896d20	lost	?Activate@CTCQuestCompletionUIMethods@@QAEXJABVCCharString@@_NABVCWideString@@1@Z	005e4740

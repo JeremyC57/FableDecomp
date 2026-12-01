@@ -1,0 +1,7 @@
+00b9e8c0.obj GAINED ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z -
+00b90390.obj GAINED ?AddRef@CIVCountedPointeeBase@@QBEXXZ -
+00b90390.obj GAINED ?Release@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXXZ -
+00b90390.obj GAINED ?Release@CIVCountedPointeeBase@@QBEJXZ -
+00b90390.obj GAINED ?Reset@?$CIVCountedPointer@VCEnginePrimitiveOcclusionInfo@@@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z -
+00b90390.obj GAINED ?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z -
+00bb6d70.obj GAINED ?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z -

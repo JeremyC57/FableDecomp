@@ -1,3 +1,10 @@
+// Leaf: ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
+// NF560 (2026-11-30, NF554-1 slot-named row; NF557 B2's recipe, the 0x00BD6B90 form): the manager onto engine/CEnginePrimitiveManager2DStaticMeshes.h
+//   (declaration line 16, virtual, slot 1; FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) with the PDB parameter enum from engine/EEnginePrimitiveType.h; Ego_r.pdb /
+//   FableWin.pdb ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z, retail `ret 4`.
+//   Second check (NF542-2): Ego_r's twin 0x00A5B220 makes the same calls at the same points (operator new, ??0CEngineInternalPrimitiveBase@@QAE@JK@Z,
+//   ??0CBaseClass@@QAE@XZ; `ret 4` on all three exits). The primitive classes keep HEAD's row-local models (unchanged, NF557-3). Was the row-local
+//   non-virtual ?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@QAEPAVCEngineInternalPrimitiveBase@@J@Z.
 // CEnginePrimitiveManager2DStaticMeshes::CreateInternalPrimitive(long type) -- only for type 0x24: allocates and constructs a 2D static mesh primitive (0x130 bytes); null otherwise or when the allocation fails
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B9E8C0, length 136 bytes (144 with padding).
 // Callees: operator new @ 0x00BFEA1A, CEngineInternalPrimitiveBase::CEngineInternalPrimitiveBase(long type, unsigned long flags)
@@ -55,11 +62,11 @@ struct CEngineInternalPrimitive2DStaticMesh : CEngineInternalPrimitiveStaticMesh
     FABLE_FORCEINLINE CEngineInternalPrimitive2DStaticMesh() : CEngineInternalPrimitiveStaticMeshBase(0x24, 0x80000000) { }
 };
 
-class CEnginePrimitiveManager2DStaticMeshes { public:
-    CEngineInternalPrimitiveBase* CreateInternalPrimitive(long type);
-};
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#include "engine/EEnginePrimitiveType.h"
+#include "engine/CEnginePrimitiveManager2DStaticMeshes.h"
 
-CEngineInternalPrimitiveBase* CEnginePrimitiveManager2DStaticMeshes::CreateInternalPrimitive(long type)
+CEngineInternalPrimitiveBase* CEnginePrimitiveManager2DStaticMeshes::CreateInternalPrimitive(EEnginePrimitiveType type)
 {
     if (type != 0x24)
         return 0;

@@ -1,0 +1,33 @@
+00637da0.obj GAINED ??0C2DCoordI@@QAE@JJ@Z -
+00637da0.obj GAINED ??0C2DCoordI@@QAE@XZ -
+00637da0.obj GAINED ??0C2DVector@@QAE@MM@Z -
+00637da0.obj GAINED ??0CMapCellPosInfo@NThingMap@@QAE@XZ -
+00637da0.obj GAINED ??0CMapCellPosInfoGroup@NThingMap@@QAE@XZ -
+00637da0.obj GAINED ??8C2DCoordI@@QBE_NABV0@@Z -
+00637da0.obj GAINED ??9C2DCoordI@@QBE_NABV0@@Z -
+00637da0.obj GAINED ??A?$CArray@VCThingMapInfo@CThingMapManager@NThingMap@@@@QBEABVCThingMapInfo@CThingMapManager@NThingMap@@I@Z -
+00637da0.obj GAINED ??A?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QAEAAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@1@I@Z -
+00637da0.obj GAINED ??A?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QAEAAVCMapwhoLevelInfo@NThingMap@@I@Z -
+00637da0.obj GAINED ??A?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEAAVCThingMapCell@NThingMap@@I@Z -
+00637da0.obj GAINED ?AddMapwhoNodeToCell@CThingMapManager@NThingMap@@IAEXAAVCThingMapCell@2@AAVCMapwhoNode@2@@Z -
+00637da0.obj GAINED ?GetArea@CThingMap@NThingMap@@QBEABVC2DBoxI@@XZ -
+00637da0.obj GAINED ?GetBLNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ -
+00637da0.obj GAINED ?GetBRNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ -
+00637da0.obj GAINED ?GetCell@CThingMap@NThingMap@@QAEAAVCThingMapCell@2@EKK@Z -
+00637da0.obj GAINED ?GetCell@CThingMapManager@NThingMap@@IAEAAVCThingMapCell@2@PBVCThingMapInfo@12@JABVC2DCoordI@@@Z -
+00637da0.obj GAINED ?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z 00637b10:binding 00637b10:self_leaf
+00637da0.obj GAINED ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ -
+00637da0.obj GAINED ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ -
+00637da0.obj GAINED ?GetRadius@CTCPhysicsBase@@QBEMXZ -
+00637da0.obj GAINED ?GetTLNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ -
+00637da0.obj GAINED ?GetTRNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ -
+00637da0.obj GAINED ?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z 00637e70:binding 00637e70:self_leaf
+00637da0.obj GAINED ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z 00637da0:binding
+00637da0.obj GAINED ?IsInMap@CTCMapwho@@QBE_NXZ -
+00637da0.obj GAINED ?PeekMapInfoAt@CThingMapManager@NThingMap@@IBEPBVCThingMapInfo@12@ABVC2DCoordI@@@Z -
+00637da0.obj GAINED ?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z 00637fc0:binding 00637fc0:self_leaf
+00637da0.obj GAINED ?SetInMap@CTCMapwho@@QAEX_N@Z -
+00637da0.obj GAINED ?ToC2DVector@C3DVector@@QBE?AVC2DVector@@XZ -
+00637da0.obj GAINED ?begin@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QAEPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@XZ -
+00637da0.obj GAINED ?begin@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QAEPAVCMapwhoLevelInfo@NThingMap@@XZ -
+00637da0.obj GAINED ?begin@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEPAVCThingMapCell@NThingMap@@XZ -

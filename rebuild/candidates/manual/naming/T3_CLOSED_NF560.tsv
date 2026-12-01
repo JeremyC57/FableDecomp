@@ -1,0 +1,1 @@
+nf291	0x005e4740	entry 2: binder(s) opened: CTCQuestCompletionUIMethods derives the GENERATED engine/_quarantine/CTCQuestCompletionUI.h class (do not edit; no Activate there) and declares Activate(long, ...); the PDB first parameter CTCQuestCompletionUI::CompletionType exists only in engine/CTCQuestCompletionUI.h, w	NF291 skipped-port

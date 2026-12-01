@@ -1,0 +1,3 @@
+008a0a20 drectve EQUAL
+008a08a0 drectve EQUAL
+00896d20 drectve EQUAL

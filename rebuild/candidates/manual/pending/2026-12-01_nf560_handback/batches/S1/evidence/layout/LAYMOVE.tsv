@@ -1,0 +1,6 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00637da0	NThingMap::CMapwhoPos	PCell	0	NThingMap::CMapCellPosInfo	PMapInfo	0	SAME_OFFSET
+00637da0	NThingMap::CMapwhoPos	X	4	NThingMap::CMapCellPosInfo	LocalPos	4	SAME_OFFSET
+00637da0	NThingMap::CThingMap	Origin	32	NThingMap::CThingMap	Area	32	SAME_OFFSET
+00637da0	NThingMap::CThingMapManager	Cells	8	NThingMap::CThingMapManager	ThingMaps	8	SAME_OFFSET
+00637da0	NThingMap::CThingMapManager	Width	48	NThingMap::CThingMapManager	Dimensions	48	SAME_OFFSET

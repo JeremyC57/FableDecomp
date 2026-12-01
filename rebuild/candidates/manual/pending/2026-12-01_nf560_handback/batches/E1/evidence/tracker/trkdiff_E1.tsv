@@ -1,0 +1,4 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+NEW_SPLIT	00b90390	rtti_identified	split_fixable	2	2	unit:00b90390	?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z (self) || ?ResetOcclusionInfoBase@CEngineInternalPrimitiveGroup@@QAEXJ@Z (00bc6130)
+CHANGED	00b9e8c0	rtti_identified	agree_pdb	1	1	unit:00b9e8c0	?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z (self)
+CHANGED	00bb6d70	rtti_identified	agree_pdb	1	1	unit:00bb6d70	?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z (self)

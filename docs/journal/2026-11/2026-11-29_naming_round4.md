@@ -1154,3 +1154,19 @@ agents stay running. Coordinator slip: the first NF561 brief was written through
 as commands (each failed as not found, a directory, or a usage message; `kill` and `timeout 900` ran without arguments and only printed
 usage); nothing changed, the brief was rebuilt from a script, and a GOTCHAS line records it. The finished agents' work/ folders
 (NF554..NF558, 731 MB in NF556) were cleared with clean.py; the stale-looking NF100 claim on 0x0063E950 was already closed (line 602).
+
+**After NF559 (2026-11-30/12-01).** The advisor's done-check found: B1 had no coordinator identity check (now done with pe.py:
+0x00921270 = Ego_r 0x00944100; the leaf 0x008565D0 decided by vftable slot order, its body being identical to IsMeleeFlourish's);
+NF561's 16 slot rows had not been filtered on the NF554 bin, so 8 `nodecl` rows were swapped for `hdr_new_slot` rows before NF561
+locked them; two HOLDS lines were stale. All fixed and committed.
+
+**NF560 landed** (2026-12-01, NF560-1..4): 7 of 22 rows ported (plus the owner edit at 0x00637FC0), 13 header lane, 2 held; agree_pdb
+32,559 -> 32,566. Before landing the coordinator checked: 0x00896D20's call sequence against Ego_r 0x008D6A50 (push 3, Activate);
+E1's HAND add by grading HEAD's 0x00BBA1E0 object (vftable +0x14 = the Update spelling) and comparing retail / Ego_r vftables slot by
+slot; C1's deleted stand-in in rebuild/src (only the row itself). After landing: S1's witness re-run with the includer thin rows (4 of 4),
+the owner objects (same 37 functions, same sorted disassembly), and HEAD's 0x008A0A20 object (same `g_InvalidSoundHandle` UND). Every
+land_all stage passed first time. NF562 was launched before the landing so two naming agents stay running; its fill was filtered on the
+`hdr_new_slot` bin. Supply: 17 such rows remain, so the header round (F560-1 first, 7 rows) follows the next naming pools. The NF559
+spellings file used "-" for rows with no old self, which made the cross-grep match every file; it now says "(none)" (GOTCHAS).
+NF560 departures (its NOTES): one tracker chain started with a shell `&`; the owner locked before its NOTES line; first planted link
+controls on a wrong path (re-run); one grep wrote into its own search tree (a 16 GB file, cleared with clean.py).

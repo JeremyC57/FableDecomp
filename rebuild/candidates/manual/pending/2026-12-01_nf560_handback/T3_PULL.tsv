@@ -1,0 +1,13 @@
+tag	address	line	action	note
+nf291	0x005e4740	162	close	answered by C1: the binder 0x00896D20 now spells 0x005E4740 with engine/CTCQuestCompletionUI.h's CompletionType (?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@ABVCCharString@@_NABVCWideString@@2@Z); the CTCQuestCompletionUIMethods stand-in is gone (TABLE_CHANGES delete)
+nf340	0x0040F020	2845	pull_and_restore	names LowerBound 0x0040F020, an unchanged relocation target of all three C1 rows (callee_diff: no LowerBound change); restore unchanged
+nf435	family	3379	pull_and_restore	names 0x0040F020 (the CThing::Components LowerBound split), unchanged target of the C1 rows; restore unchanged
+nf301	0x004498C0	480	pull_and_restore	its binder list names 0x00449970 (GetMainPlayer), an unchanged target of 0x00896D20; restore unchanged
+nf303	0x0099B510	873	pull_and_restore	names ~CWideString 0x0099B510, an unchanged target of 0x00896D20; restore unchanged
+nf404	0x0099B510 0x0099EAE0	3206	pull_and_restore	names 0x0099B510 / 0x0099EAE0, unchanged targets of 0x00896D20; restore unchanged
+nf303	0x0099EAE0	615	pull_and_restore	names ~CCharString 0x0099EAE0, an unchanged target of 0x00896D20; restore unchanged
+nf314	0x0099EBF0	1453	pull_and_restore	names CCharString(const char*, long) 0x0099EBF0, an unchanged target of 0x00896D20; restore unchanged
+nf303	0x0099A2D0	605	pull_and_restore	names CBaseClass() 0x0099A2D0, an unchanged target of 0x00B9E8C0; restore unchanged
+nf374	0x00B8FF00	2966	pull_and_restore	names CEngineInternalPrimitiveBase(long, unsigned long) 0x00B8FF00, an unchanged target of 0x00B9E8C0; restore unchanged
+nf418	0x00438570	3278	pull_and_restore	its text names 0x0099EBF0 / 0x0099EAE0 (CCharString ctor / dtor), unchanged targets of 0x00896D20; restore unchanged
+nf406	0x0066122E	3201	pull_and_restore	its text names 0x0099EBF0, an unchanged target of 0x00896D20; restore unchanged

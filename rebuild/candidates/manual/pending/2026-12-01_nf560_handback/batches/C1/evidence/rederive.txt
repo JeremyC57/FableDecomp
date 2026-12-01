@@ -1,0 +1,3 @@
+008a08a0	REPRODUCES	??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z	008ac3f0
+00896d20	NOT_IN_LEAF_GRADE	?Activate@CTCQuestCompletionUIMethods@@QAEXJABVCCharString@@_NABVCWideString@@1@Z	005e4740
+00896d20	REPRODUCES	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0

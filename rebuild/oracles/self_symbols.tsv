@@ -6744,7 +6744,7 @@ address	symbol	status	leaf_given
 00637a80	?GetThingMapAt@CThingMapManager@NThingMap@@QBEPAVCThingMap@2@ABVC2DCoordI@@@Z	MATCH	GetThingMapAt
 00637ae0	?GetMapsMemoryFootprint@CThingMapManager_Retail@@QAEJXZ	RELOCATION_MATCH	GetMapsMemoryFootprint
 00637b10	?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z	MATCH	?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z
-00637da0	?InitPos@CThingMapManager@NThingMap@@QAEXABVC2DCoordI@@AAUCMapwhoPos@2@J@Z	RELOCATION_MATCH	InitPos
+00637da0	?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z	RELOCATION_MATCH	?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z
 00637e70	?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z	RELOCATION_MATCH	?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z
 00637f40	?IsToBePlacedInMapwho@CThingMapManager@NThingMap@@QBE_NABUCTCMapwho@2@ABVC3DVector@@@Z	RELOCATION_MATCH	?IsToBePlacedInMapwho@
 006380c0	?Clear@CThingMapManagerClearView@NThingMap@@QAEXXZ	RELOCATION_MATCH	Clear
@@ -13707,7 +13707,7 @@ address	symbol	status	leaf_given
 008966c0	?GetNumberOfKeysNeededToUnlockChest@CGameScriptInterface@@UBEJABVCScriptThing@@AAVCCharString@@@Z	RELOCATION_MATCH	GetNumberOfKeysNeededToUnlockChest
 008968c0	?GiveHeroQuestCardDirectly@CGameScriptInterface@@UBEXABVCCharString@@0_N@Z	RELOCATION_MATCH	GiveHeroQuestCardDirectly
 00896a30	?SetQuestCardObjective@CGameScriptInterfaceMethods@@QBEXABVCCharString@@000@Z	RELOCATION_MATCH	SetQuestCardObjective
-00896d20	?KickOffDeathScreen@CGameScriptInterfaceMethods@@QBEXXZ	RELOCATION_MATCH	KickOffDeathScreen
+00896d20	?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?KickOffDeathScreen@CGameScriptInterface@@UBEXXZ
 00896df0	?KickOffCreditsScreen@CGameScriptInterface@@UBEXAAVCCharString@@@Z	RELOCATION_MATCH	KickOffCreditsScreen
 00896e60	?SetPreferredQuickAccessItem@CGameScriptInterface_Methods@@QBEXABUCharString896e60@@JH@Z	RELOCATION_MATCH	SetPreferredQuickAccessItem
 00896f60	?SetDeathRecoveryMarkerName@CGameScriptInterface@@UBEXABVCCharString@@@Z	RELOCATION_MATCH	?SetDeathRecoveryMarkerName@CGameScriptInterface@@UBEXABVCCharString@@@Z
@@ -13797,8 +13797,8 @@ address	symbol	status	leaf_given
 0089fda0	?CreateRumble@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@MMVCCharString@@@Z	RELOCATION_MATCH	CreateRumble
 008a0260	?GiveThingBestEnemyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	RELOCATION_MATCH	GiveThingBestEnemyTarget
 008a03f0	?ClearThingBestEnemyTarget@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@@Z	RELOCATION_MATCH	ClearThingBestEnemyTarget
-008a08a0	?EntityStartScreamerSuperAttackThing@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@0@Z	RELOCATION_MATCH	EntityStartScreamerSuperAttackThing
-008a0a20	?PlaySoundOnThing@CGameScriptInterfaceMethods@@QBEKABUScriptMethods@@ABVCCharString@@@Z	RELOCATION_MATCH	PlaySoundOnThing
+008a08a0	?EntityStartScreamerSuperAttackThing@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	RELOCATION_MATCH	?EntityStartScreamerSuperAttackThing@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z
+008a0a20	?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z	RELOCATION_MATCH	?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z
 008a0b10	?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z	RELOCATION_MATCH	?SetEntityAsRegionFollowing@CGameScriptInterface@@UBEXABVCScriptThing@@0_N@Z
 008a0c60	?DeactivateBoastUi@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?DeactivateBoastUi@CGameScriptInterface@@UBEXXZ
 008a0cb0	?DebugGetAllTextEntriesForTargetedThing@CGameScriptInterface@@QBEXAAUCStringSet@@@Z	RELOCATION_MATCH	DebugGetAllTextEntriesForTargetedThing
@@ -21692,7 +21692,7 @@ address	symbol	status	leaf_given
 00b900a0	?CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive@@YGXH@Z	MATCH	ProcessPrimitive
 00b900b0	?IsClippedByNearPlane@CEnginePrimitiveManagerOcclusionBase@@ABE_NABVCMatrix3x4@@@Z	RELOCATION_MATCH	?IsClippedByNearPlane@CEnginePrimitiveManagerOcclusionBase@@ABE_NABVCMatrix3x4@@@Z
 00b90270	??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	RELOCATION_MATCH	CEnginePrimitiveManagerOcclusionBase
-00b90390	?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@QAEXJ@Z	MATCH	ResetOcclusionInfo
+00b90390	?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z	MATCH	?ResetOcclusionInfo@CEngineInternalPrimitiveOcclusionBase@@UAEXW4EEngineOcclusionLayer@@@Z
 00b906c0	?DrawVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAX0@Z	RELOCATION_MATCH	DrawVisibilityTestBox
 00b90700	?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCMatrix3x4@@K@Z	RELOCATION_MATCH	DrawDebugVisibilityTestBox
 00b90cd0	?DrawAlphaBoundingBox@CEnginePrimitiveManagerOcclusionBase@@IAEXABVCMatrix3x4@@K@Z	RELOCATION_MATCH	?DrawAlphaBoundingBox@CEnginePrimitiveManagerOcclusionBase@@IAEXABVCMatrix3x4@@K@Z
@@ -21816,7 +21816,7 @@ address	symbol	status	leaf_given
 00b9e490	?GetBoundingBoxWorldSpace@CEngineInternalPrimitive2DStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z	RELOCATION_MATCH	?GetBoundingBoxWorldSpace@CEngineInternalPrimitive2DStaticMesh@@UAE_NAAVC3DBoundingBox@@@Z
 00b9e4e0	?GetBoundingSphereWorldSpace@CEngineInternalPrimitive2DStaticMesh@@UAE_NAAVC3DBoundingSphere@@@Z	MATCH	?GetBoundingSphereWorldSpace@CEngineInternalPrimitive2DStaticMesh@@UAE_NAAVC3DBoundingSphere@@@Z
 00b9e570	?U@C@@QAEXAAUP@@K@Z	RELOCATION_MATCH	Update
-00b9e8c0	?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@QAEPAVCEngineInternalPrimitiveBase@@J@Z	RELOCATION_MATCH	CreateInternalPrimitive
+00b9e8c0	?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z	RELOCATION_MATCH	?CreateInternalPrimitive@CEnginePrimitiveManager2DStaticMeshes@@UAEPAVCEngineInternalPrimitiveBase@@W4EEnginePrimitiveType@@@Z
 00ba1110	?RenderMeshPrimitiveBlocks@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@ABVC3DTextureStages@@_N2@Z	RELOCATION_MATCH	RenderMeshPrimitiveBlocks@
 00ba1a70	??0CEnginePrimitiveManagerStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	RELOCATION_MATCH	??0CEnginePrimitiveManagerStaticMeshes@
 00ba6ef0	?GetSupportedTypes@CEnginePrimitiveManagerStaticMeshesBase@@QAEXAAUCRetailVector_dword@@@Z	RELOCATION_MATCH	GetSupportedTypes
@@ -28757,3 +28757,4 @@ address	symbol	status	leaf_given
 00929220	?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ	RELOCATION_MATCH	?GetDiceGame@CAIStateGroup_BanditPlayDice@@MAEPAVCTCDiceGame@@XZ
 009681e0	?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_TavernKeeper@@MBE_NXZ
 00977a30	?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CAIStateGroup_Guildmaster@@UAEXXZ
+00bb6d70	?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z	MATCH	?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z

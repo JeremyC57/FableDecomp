@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+00637da0	?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z	RELOCATION_MATCH	?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z	00637da0 | ?InitPos@CThingMapManager@NThingMap@@QAEXABVC2DCoordI@@AAUCMapwhoPos@2@J@Z | RELOCATION_MATCH | InitPos
+00637fc0	?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z	RELOCATION_MATCH	?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z	00637fc0 | ?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z | RELOCATION_MATCH | ?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z

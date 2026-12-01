@@ -1,0 +1,6 @@
+# NF560 E1 HAND line witness check (written before the run). NF559's landing marker appeared (23:47Z) before the compile-based `control` could
+# run, so the check is the slot reader's no-compile pass: witness501s `derive cw_E1` (the emitter 0x00BBA1E0's slots, ingested earlier with
+# slots_obj from its HEAD census object) v the t_E1 rec with --table = base1's reloc_bindings copy (HEAD 4b916d0039, md5 b95d2ef2...) plus one line:
+#  table_hand.tsv  (+ the HAND line Update@DecalGroup 00bb6d70 00bba1e0): the pair at 00bb6d70 reads same_witness (reproduced); slot adds 21 -> 20.
+#  table_plant.tsv (+ a planted wrong line: same symbol, target 00bbbe60, witness 00bba1e0): the 00bb6d70 pair stays missing (the plant reproduces
+#                   nothing; 00bbbe60's slot carries ?Update@CEngineInternalPrimitiveParticleGroup@@, a different symbol); slot adds stay 21.

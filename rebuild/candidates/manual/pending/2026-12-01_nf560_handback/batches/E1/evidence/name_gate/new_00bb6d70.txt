@@ -1,0 +1,3 @@
+00bb6d70 CEngineInternalPrimitiveParticleDecalGroup::Update MATCH
+OK   00bb6d70 self   agree_pdb        ?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z
+NAME_GATE PASS

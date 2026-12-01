@@ -1,0 +1,5 @@
+# leaf ?PlaySoundOnThing@CGameScriptInterfaceMethods@@QBEKABUScriptMethods@@ABVCCharString@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetSampleBank@CMainGameComponent@@QBEAAVCASoundBank@@XZ
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??0CSoundPair@@QAE@J@Z
+NEQ       NEQ                0041c930 b,o      pickany     45 leaf=n reach=n ??0CSoundInit@@QAE@XZ

@@ -1,0 +1,4 @@
+00637da0 NThingMap::CThingMapManager::InitPos RELOCATION_MATCH
+OK   00637da0 self   agree_pdb        ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z
+OK   0137dad8 +12    agree_pdb        ?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B
+NAME_GATE PASS

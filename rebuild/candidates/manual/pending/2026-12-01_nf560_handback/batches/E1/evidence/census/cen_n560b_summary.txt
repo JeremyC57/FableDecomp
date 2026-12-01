@@ -1,0 +1,1 @@
+cen_n560b: 17 sources compiled, FAILED lines 0, ResetOcclusionInfo symbols 0

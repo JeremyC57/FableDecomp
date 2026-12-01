@@ -1,0 +1,7 @@
+# apply_table --dry on the hand-back files themselves, FABLE_ROOT = work/trk/base1 (HEAD 4b916d0039 table copy; NF559's landing had started)
+## batches/E1/HAND_TABLE_CHANGES.tsv
+{'add': 1} misses 0
+multi-target before 21 after 21 new []
+## batches/C1/TABLE_CHANGES.tsv
+{'delete': 1} misses 0
+multi-target before 21 after 21 new []

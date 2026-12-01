@@ -1,0 +1,11 @@
+# NF560 definer link (RHP8-6), written before the runs (R504-8).
+# Census: work/cen_n560 (116 HEAD sources compiled, 0 FAILED), minus the Option S thin rows 00637b10 / 00637e70 (their TU is the owner 0x00637FC0's,
+#   one object per TU) = 114 objects. Set 0 = census + the HEAD objects of all 8 run rows (C1 3, E1 3, S1 2); set 1 = census + the new objects of the 7
+#   non-thin rows (0x00637DA0 is thin in the new state: its TU is the owner's, not linked twice).
+# unit: expected added duplicates (set 1 over set 0) = 0. Every gained strong definition is a PDB self defined once (the old selves leave with HEAD's
+#   objects); gained COMDATs are pick-any.
+# controls (set 1 + a byte copy of one new object, plant_<addr>.obj):
+#   plant 008a0a20 -> exactly +1 NEWDUP: ?PlaySoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z (its only strong code def).
+#   plant 00bb6d70 -> exactly +1 NEWDUP: ?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z.
+#   plant 00637fc0 -> exactly +4 NEWDUP: GetCellsForThingLayerCellPositions, InitPos, GetThingLayerCellPositions, PlaceThing (the owner's four strong bodies).
+# re-run of the three controls only (the first pass copied the plant from a wrong path: LNK1181, vacuous; recorded in NOTES). Expectations unchanged.

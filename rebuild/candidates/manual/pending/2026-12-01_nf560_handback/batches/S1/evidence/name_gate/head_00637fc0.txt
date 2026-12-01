@@ -1,0 +1,7 @@
+00637fc0 NThingMap::CThingMapManager::PlaceThing RELOCATION_MATCH
+OK   004c7e30 +12    agree_pdb        ?IsLocal@CThing@@QBE_NXZ
+OK   006378e0 +2e    agree_pdb        ?GetThingMapwhoLevel@CThingMapManager@NThingMap@@IBEEM@Z
+OK   00637b10 +61    agree_pdb        ?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z
+OK   00637e70 +55    agree_pdb        ?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z
+OK   00637fc0 self   agree_pdb        ?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z
+NAME_GATE PASS

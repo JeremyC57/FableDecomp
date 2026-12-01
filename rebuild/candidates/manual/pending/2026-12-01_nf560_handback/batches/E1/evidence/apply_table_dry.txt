@@ -1,0 +1,2 @@
+E1 HAND alone: {'add': 1} misses 0; multi-target before 21 after 21 new []
+C1 TABLE + E1 HAND: {'delete': 1, 'add': 1} misses 0; multi-target before 21 after 21 new []

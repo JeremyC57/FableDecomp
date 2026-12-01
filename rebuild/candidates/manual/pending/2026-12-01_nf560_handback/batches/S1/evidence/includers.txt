@@ -1,0 +1,11 @@
+vland (head,new,head_ns,new_ns order): 00637b10 rc=0 00637b10   MATCH            PASS   GetCellsForThingLayerCellPositions
+vland (head,new,head_ns,new_ns order): 00637e70 rc=0 00637e70   RELOCATION_MATCH PASS   GetThingLayerCellPositions
+vland (head,new,head_ns,new_ns order): 00637b10 rc=0 00637b10   MATCH            PASS   GetCellsForThingLayerCellPositions
+vland (head,new,head_ns,new_ns order): 00637e70 rc=0 00637e70   RELOCATION_MATCH PASS   GetThingLayerCellPositions
+vland (head,new,head_ns,new_ns order): 00637b10 rc=0 00637b10   MATCH            PASS   GetCellsForThingLayerCellPositions
+vland (head,new,head_ns,new_ns order): 00637e70 rc=0 00637e70   RELOCATION_MATCH PASS   GetThingLayerCellPositions
+vland (head,new,head_ns,new_ns order): 00637b10 rc=0 00637b10   MATCH            PASS   GetCellsForThingLayerCellPositions
+vland (head,new,head_ns,new_ns order): 00637e70 rc=0 00637e70   RELOCATION_MATCH PASS   GetThingLayerCellPositions
+00637b10 leaf_raw_equal True leaf_masked_equal True 305 305
+00637e70 leaf_raw_equal True leaf_masked_equal True 193 193
+the owner's source is included by the Option S thin rows 0x00637B10 / 0x00637E70 (unchanged sources): graded HEAD v new (new with the owner overlay) above; the coordinator re-runs them

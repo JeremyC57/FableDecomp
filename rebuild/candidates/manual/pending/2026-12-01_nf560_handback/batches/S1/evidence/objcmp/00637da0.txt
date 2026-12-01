@@ -1,0 +1,40 @@
+graded False ?InitPos@CThingMapManager@NThingMap@@QAEXABVC2DCoordI@@AAUCMapwhoPos@2@J@Z -> ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z
+leaf_raw_equal True leaf_masked_equal True 158 158
+DEF ??0C2DCoordI@@QAE@JJ@Z - -> pickany/code
+DEF ??0C2DCoordI@@QAE@XZ - -> pickany/code
+DEF ??0C2DVector@@QAE@MM@Z - -> pickany/code
+DEF ??0CMapCellPosInfo@NThingMap@@QAE@XZ - -> pickany/code
+DEF ??0CMapCellPosInfoGroup@NThingMap@@QAE@XZ - -> pickany/code
+DEF ??8C2DCoordI@@QBE_NABV0@@Z - -> pickany/code
+DEF ??9C2DCoordI@@QBE_NABV0@@Z - -> pickany/code
+DEF ??A?$CArray@VCThingMapInfo@CThingMapManager@NThingMap@@@@QBEABVCThingMapInfo@CThingMapManager@NThingMap@@I@Z - -> pickany/code
+DEF ??A?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QAEAAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@1@I@Z - -> pickany/code
+DEF ??A?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QAEAAVCMapwhoLevelInfo@NThingMap@@I@Z - -> pickany/code
+DEF ??A?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEAAVCThingMapCell@NThingMap@@I@Z - -> pickany/code
+DEF ?AddMapwhoNodeToCell@CThingMapManager@NThingMap@@IAEXAAVCThingMapCell@2@AAVCMapwhoNode@2@@Z - -> pickany/code
+DEF ?GetArea@CThingMap@NThingMap@@QBEABVC2DBoxI@@XZ - -> pickany/code
+DEF ?GetBLNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ - -> pickany/code
+DEF ?GetBRNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ - -> pickany/code
+DEF ?GetCell@CThingMap@NThingMap@@QAEAAVCThingMapCell@2@EKK@Z - -> pickany/code
+DEF ?GetCell@CThingMapManager@NThingMap@@IAEAAVCThingMapCell@2@PBVCThingMapInfo@12@JABVC2DCoordI@@@Z - -> pickany/code
+DEF ?GetCellsForThingLayerCellPositions@CThingMapManager@NThingMap@@IAEXAAVCMapCellPosInfoGroup@2@@Z - -> strong/code
+DEF ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ - -> pickany/code
+DEF ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ - -> pickany/code
+DEF ?GetRadius@CTCPhysicsBase@@QBEMXZ - -> pickany/code
+DEF ?GetTLNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ - -> pickany/code
+DEF ?GetTRNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ - -> pickany/code
+DEF ?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z - -> strong/code
+DEF ?InitPos@CThingMapManager@NThingMap@@IBEXABVC2DCoordI@@AAVCMapCellPosInfo@2@J@Z - -> strong/code
+DEF ?InitPos@CThingMapManager@NThingMap@@QAEXABVC2DCoordI@@AAUCMapwhoPos@2@J@Z strong/code -> -
+DEF ?IsInMap@CTCMapwho@@QBE_NXZ - -> pickany/code
+DEF ?PeekMapInfoAt@CThingMapManager@NThingMap@@IBEPBVCThingMapInfo@12@ABVC2DCoordI@@@Z - -> pickany/code
+DEF ?PlaceThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@ABVC3DVector@@@Z - -> strong/code
+DEF ?SetInMap@CTCMapwho@@QAEX_N@Z - -> pickany/code
+DEF ?ToC2DVector@C3DVector@@QBE?AVC2DVector@@XZ - -> pickany/code
+DEF ?begin@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@@2@@std@@QAEPAV?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@2@XZ - -> pickany/code
+DEF ?begin@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QAEPAVCMapwhoLevelInfo@NThingMap@@XZ - -> pickany/code
+DEF ?begin@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QAEPAVCThingMapCell@NThingMap@@XZ - -> pickany/code
+UND ?GetThingMapwhoLevel@CThingMapManager@NThingMap@@IBEEM@Z - new
+UND ?IsLocal@CThing@@QBE_NXZ - new
+UND __fltused - new
+UND __ftol2 - new

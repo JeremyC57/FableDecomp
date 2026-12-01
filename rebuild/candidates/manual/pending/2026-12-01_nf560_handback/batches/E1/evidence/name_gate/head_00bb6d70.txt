@@ -1,0 +1,5 @@
+00bb6d70 CEngineInternalPrimitiveParticleDecalGroup::Update MATCH
+FAIL 00bb6d70 self   agree_unverified ?Update@CEngineInternalPrimitiveParticleDecalGroup@@QAEXABUP@@K@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveParticleDecalGroup: #include "engine/CEngineInternalPrimitiveParticleDecalGroup.h"
+FAIL LOCAL_CLASS P: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

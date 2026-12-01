@@ -1,0 +1,2 @@
+action	symbol	target	witness	note	apply_table_dry
+add	?Update@CEngineInternalPrimitiveParticleDecalGroup@@UAEXABVCEnginePrimitive@@K@Z	00bb6d70	00bba1e0	R495-2 / RHP26-1 slot repair of listed row 00bb6d70: rtti-vtables-full ??_7CEngineInternalPrimitiveParticleDecalGroup@@6B@ (012a5a54) slot 5 = 00bb6d70; symbol in Ego_r and FableWin; reloc_bindings binds nothing at 00bb6d70; symbol = the row new self; witness501s derive on the post rec: missing/self, emitted by landed row 00bba1e0	add 1 misses 0; multi-target 21 -> 21 (alone and with C1 TABLE_CHANGES)
