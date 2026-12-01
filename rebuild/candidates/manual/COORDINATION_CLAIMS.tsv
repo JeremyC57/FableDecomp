@@ -812,3 +812,6 @@ date	account	item	kind	status	note
 2026-12-01	A	NF567 naming: RN561-1 sort rows, PlayAnimation ctor census, 0x008C8180, 0x009A6610	naming	done	agent NF567
 2026-12-01	A	HP36 header round (continued): CalcCRC unit, Reset unit, 0x00932990 CCharString probe, CDiskFileWin32, NF562-1, F565-1..5, HEADER_QUEUE	header	stopped	agent HP36
 2026-12-01	A	NF568 naming: CCreatureAction_PlayAnimation ctor unit (F567-4, 26 rows) + 13 one-binder closure binders (56 targets)	naming	stopped	agent NF568
+2026-12-01	A	NF568 naming: CCreatureAction_PlayAnimation ctor unit (F567-4, 26 rows) + 13 one-binder closure binders (56 targets)	naming	claimed	agent NF568 relaunched (new session)
+2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	claimed	agent HP37
+2026-12-01	A	NF569 naming: 28 one-binder closure binders (68 targets)	naming	claimed	agent NF569
