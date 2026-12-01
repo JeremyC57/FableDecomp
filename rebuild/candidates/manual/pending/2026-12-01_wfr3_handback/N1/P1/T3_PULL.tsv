@@ -1,0 +1,6 @@
+batch	tag	address	line	action	note
+N1	nf324	0x0042DA10	2144	close	the line's own row (port to ?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ): this unit ports it. Named in column 2.
+N1	nf324	0x0042DAA0	2145	close	the line's own row (port to the GetPSubDefInfoMap PDB spelling; its test called the stand-in): this unit ports it and replaces the test. Column 2.
+N1	nf324	0x00454993	2169	close	the line's own row (src typed const CHitLocationsDef* against the PDB const CDefClassBase*): this unit ports it onto engine/CHitLocationsDef.h with the PDB parameter. Column 2.
+N1	nf303	0x00431F10	538	pull_and_restore	relocation target of 0x00454993 (??4CDefClassBase@@QAEAAV0@ABV0@@Z, spelling unchanged HEAD and new); the line is about binder 0x004ED2F1, not in the run. Column 2.
+N1	nf303	0x00454886	906	pull_and_restore	relocation target of 0x00454993 (vector<long>::operator=, spelling unchanged); the line is the stand-in census of that target, not answered here. Column 2.

@@ -1,0 +1,17 @@
+p0042da10	0042da10   MATCH            PASS   GetInstantiationName
+p0042da50	0042da50   MATCH            PASS   GetPSubDefInfo
+p0042da60	0042da60   MATCH            PASS   GetPSubDefInfo
+p0042da70	0042da70   MATCH            LINK_FAIL IsParentDef
+p0042daa0	0042daa0   MATCH            LINK_FAIL GetPSubDefInfoMap
+p00454993	00454993   RELOCATION_MATCH PASS   Copy
+p004eabc2	004eabc2   RELOCATION_MATCH PASS   StdList_Dtor_004eabc2
+p004eaf10	004eaf10   RELOCATION_MATCH PASS   StdList_Dtor_004eaf10
+p0073fe70	0073fe70   DIFFER(63v48)    PASS   `scalar_deleting_destructor'
+p0073ff40	0073ff40   DIFFER(55v40)    PASS   `scalar_deleting_destructor'
+p004eaad0	004eaad0   DIFFER(222v242)  PASS   operator=
+p004eae1e	004eae1e   SRC_FAIL         PASS   operator=
+p004edab7	004edab7   DIFFER(53v60)    PASS   erase
+p004edab7v2	004edab7   DIFFER(53v60)    PASS   erase
+t0042da10	0042da10   MATCH            PASS   GetInstantiationName
+p00938180	00938180   DIFFER(55v40)    PASS   `scalar_deleting_destructor'
+p00938250	00938250   DIFFER(55v40)    PASS   `scalar_deleting_destructor'

@@ -17551,14 +17551,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004eabc2'
-        Module = '_global'
+        Module = 'std::vector<CPrizeScoreDef>'
         Source = '00/4e/CActiveFile_OnReadFinished_004eabc2.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004eabc2_test.cpp'
         PassPattern = 'AUTO_TINY_004eabc2_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004eaf10'
-        Module = '_global'
+        Module = 'std::vector<CShoveHaPennyRegionDef>'
         Source = '00/4e/CActiveFile_OnReadFinished_004eaf10.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004eaf10_test.cpp'
         PassPattern = 'AUTO_TINY_004eaf10_TEST PASS'

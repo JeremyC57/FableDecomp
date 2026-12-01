@@ -1,0 +1,3 @@
+address	symbol	basis	note
+004eabc2	?_M_clear@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEXXZ	std-scoped (NF530-7): the spelling stlport/fable_containers.h gives STLport 4.6's protected vector::_M_clear for CPrizeScoreDef; in no PDB set (the PDBs are Dinkumware builds)	INFORMATIONAL: listed because the self is in no PDB set; std-scoped selves need no descriptive_names line (precedent 0x009F6850 vector<CInputEvent>::_M_clear, 0x004DA5E2). Do not register.
+004eaf10	?_M_clear@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXXZ	std-scoped (NF530-7): as above for CShoveHaPennyRegionDef	INFORMATIONAL: as above. Do not register.

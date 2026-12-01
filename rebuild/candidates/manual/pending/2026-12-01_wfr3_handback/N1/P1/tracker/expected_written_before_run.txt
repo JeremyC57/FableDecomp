@@ -1,0 +1,12 @@
+Expected tracker moves for batch N1 (written before the dry run), against the HEAD base lwr2/post_trk/trk/after.json:
+0042da10 rtti_identified -> agree_pdb   (self ?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ, Ego_r + FableWin)
+0042da50 rtti_identified -> agree_pdb   (FableWin)
+0042da60 rtti_identified -> agree_pdb   (FableWin)
+0042da70 rtti_identified -> agree_pdb   (FableWin)
+0042daa0 rtti_identified -> agree_pdb   (FableWin)
+00454993 rtti_identified -> agree_pdb   (Ego_r + FableWin)
+004eabc2 split_unknown -> split_unknown, 3 -> 3 spellings (self respelled to the std _M_clear; the X_004eaad0 and 004edd13 binder spellings stay)
+004eaf10 split_unknown -> split_unknown, 2 -> 2 spellings (self respelled; the X_004eae1e binder spelling stays)
+004da5e2 split_unknown 4 -> 3 spellings (?AutoTinyFinishRead_004da5e2 gone; the 004edab7 element-param and 004eaad0 X_ spellings stay)
+004da5fe split_unknown 3 -> 2 spellings (?AutoTinyFinishRead_004da5fe gone; the 004eae1e X_ spelling stays)
+No new split; agree_pdb +6, rtti_identified -6.

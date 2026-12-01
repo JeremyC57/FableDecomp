@@ -128,8 +128,12 @@ address	set	witnessed_by_other_row	symbol
 0042da20	fablewin	y	?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z
 0042da30	fablewin	y	?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z
 0042da40	fablewin	y	?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z
+0042da50	fablewin	y	?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z
+0042da60	fablewin	y	?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z
+0042da70	fablewin	y	?IsParentDef@CDefClassBase@@UBE_NXZ
 0042da80	fablewin	y	?PostTransfer@CDefClassBase@@UAEXXZ
 0042da90	fablewin	y	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
+0042daa0	fablewin	y	?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
 0042db20	fablewin	n	??_GCManager@NUISystem@@IAEPAXI@Z
 0042f864	fablewin	y	?DeleteData@?$CCountedPointer@$$CBVCFontBank@@@@SIXPAX@Z
 0042f887	fablewin	y	?DeleteData@?$CCountedPointer@VCIEngine@@@@SIXPAX@Z

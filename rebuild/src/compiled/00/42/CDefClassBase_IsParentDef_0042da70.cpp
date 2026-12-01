@@ -1,15 +1,13 @@
-// CDefClassBase::IsParentDef @ 0x0042da70
-// Retail: 32 c0 c3  ->  xor al,al ; ret
-//
-// Virtual const accessor returning bool. Base-class default implementation
-// simply returns false. Modeled as __fastcall with the object pointer in ecx
-// (byte-identical to __fastcall for a this-only accessor). VC7.1 emits the
-// bool-false return as 'xor al,al' rather than 'mov eax,0'.
-
-
-#include "engine/CDefClassBase.h"  // retyped onto the PDB layout; byte parity re-verified
-extern "C" bool __fastcall CDefClassBase_IsParentDef(CDefClassBase* other)
+// CDefClassBase::IsParentDef() const -- the base default: a plain def is not a parent def
+// Leaf: ?IsParentDef@CDefClassBase@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0042DA70, `xor al,al ; ret` (thiscall, no arguments).
+// Identity: CDefClassBase vftable 0x01230BCC slot 16, ??_7CHitLocationsDef@@6B@ slot 16 (landed witness 0x0045264E); FableWin.pdb
+//   ?IsParentDef@CDefClassBase@@UBE_NXZ (one PDB).
+// Respell (wfn4 F-WN3A-3): was the free stand-in @CDefClassBase_IsParentDef@4 (extern "C" __fastcall); now the member of
+//   engine/CDefClassBase.h (FABLE_RETAIL_DEF_CLASS_BASE).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+bool CDefClassBase::IsParentDef() const
 {
-    (void)other;      // 'this' arrives in ecx, unused by the accessor
-    return false;    // -> xor al,al ; ret
+    return false;
 }

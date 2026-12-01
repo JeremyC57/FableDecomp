@@ -1,0 +1,12 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+CHANGED	0042da10	rtti_identified	agree_pdb	1	1	unit:0042da10	?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ (0045264e,self)
+CHANGED	0042da50	rtti_identified	agree_pdb	1	1	unit:0042da50	?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z (0045264e,self)
+CHANGED	0042da60	rtti_identified	agree_pdb	1	1	unit:0042da60	?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z (0045264e,self)
+CHANGED	0042da70	rtti_identified	agree_pdb	1	1	unit:0042da70	?IsParentDef@CDefClassBase@@UBE_NXZ (0045264e,self)
+CHANGED	0042daa0	rtti_identified	agree_pdb	1	1	unit:0042daa0	?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ (0045264e,self)
+CHANGED	00454993	rtti_identified	agree_pdb	1	1	unit:00454993	?Copy@CHitLocationsDef@@UAEXPBVCDefClassBase@@@Z (0045264e,self)
+SPLIT_NARROWED	004da5e2	split_unknown	split_unknown	4	3	unit:004eabc2	??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z (004df9cc,self) || ??$__destroy_aux@VCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z (004edab7) || ??$destroy@U__false_type@X_004eaad0@@@X_004eaad0@@YIXPAUCPrizeScoreDef@0@0ABU__false_type@0@@Z (004eaad0)
+SPLIT_NARROWED	004da5fe	split_unknown	split_unknown	3	2	unit:004eaf10	??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YIXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z (004df9ef,self) || ??$destroy@U__false_type@X_004eae1e@@@X_004eae1e@@YIXPAUCShoveHaPennyRegionDef@0@0ABU__false_type@0@@Z (004eae1e)
+CHANGED	004eabc2	split_unknown	split_unknown	3	3	unit:004eabc2	?_M_clear@?$vector@UCPrizeScoreDef@X_004eaad0@@@X_004eaad0@@QAEXXZ (004eaad0) || ?_M_clear@?$vector@VCPrizeScoreDef@@@std@@QAEXXZ (004edd13) || ?_M_clear@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEXXZ (self)
+CHANGED	004eaf10	split_unknown	split_unknown	2	2	unit:004eaf10	?_M_clear@?$vector@UCShoveHaPennyRegionDef@X_004eae1e@@@X_004eae1e@@QAEXXZ (004eae1e) || ?_M_clear@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXXZ (self)
+CHANGED	0051df80	split_unknown	split_fixable	2	2	-	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z (004c7ac0,self) || ?AddToRenderList@CThingManager@@QAEXPAVCThing@@@Z (004c97b0)

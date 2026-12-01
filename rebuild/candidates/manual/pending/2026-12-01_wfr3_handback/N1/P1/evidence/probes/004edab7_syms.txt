@@ -1,0 +1,14 @@
+T ??$_Destroy@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0@Z
+T ??$__copy@PAVCPrizeScoreDef@@PAV1@H@std@@YIPAVCPrizeScoreDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+T ??$__copy_ptrs@PAVCPrizeScoreDef@@PAV1@@std@@YIPAVCPrizeScoreDef@@PAV1@00ABU__false_type@0@@Z
+T ??$__destroy@PAVCPrizeScoreDef@@V1@@std@@YIXPAVCPrizeScoreDef@@00@Z
+U ??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z
+T ??0__false_type@std@@QAE@XZ
+T ??0bidirectional_iterator_tag@std@@QAE@XZ
+T ??0forward_iterator_tag@std@@QAE@XZ
+T ??0random_access_iterator_tag@std@@QAE@XZ
+U ??4CDefClassBase@@QAEAAV0@ABV0@@Z
+T ??4CPrizeScoreDef@@QAEAAV0@ABV0@@Z
+T ??4CSubDefClassBase@@QAEAAV0@ABV0@@Z
+T ?erase@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEPAVCPrizeScoreDef@@PAV3@0@Z
+U __fltused

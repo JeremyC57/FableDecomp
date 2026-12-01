@@ -15968,8 +15968,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CActiveFile_helper_004dbc3a@@YIXPAUCActiveFile@@@Z	004dbc3a	004dd56c
 ?AutoTinyFinishRead_004da5a1@@YIXPAX0PAD@Z	004da5a1	004df88a
 ?AutoTinyFinishRead@@YIXPAX0PAD@Z	004da5bd	004df907
-?AutoTinyFinishRead_004da5e2@@YIXPAX0PAD@Z	004da5e2	004eabc2
-?AutoTinyFinishRead_004da5fe@@YIXPAX0PAD@Z	004da5fe	004eaf10
 ?AutoTinyFinishRead_004da61a@@YIXPAX0PAD@Z	004da61a	004dfa12
 ?Consume_004da636@@YIXPAX0PAD@Z	004da636	004dfa35
 ?AutoTinyFinishRead_004da655@@YIXPAX0PAD@Z	004da655	004dfa66
@@ -40792,3 +40790,9 @@ __imp___strrev	014401b8	00c0c950
 ?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	00a63240	009e2830
 ?DoSizeof@CVertexBufferWin32@@EBEKXZ	00a63140	009e2830
 ??_E?$CDynamicObjectHeap@$0JM@$0IDE@@@UAEPAXI@Z	00af8a70	00af89f0
+?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ	0042da10	0045264e
+?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z	0042da60	0045264e
+?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z	0042da50	0045264e
+?IsParentDef@CDefClassBase@@UBE_NXZ	0042da70	0045264e
+?Copy@CHitLocationsDef@@UAEXPBVCDefClassBase@@@Z	00454993	0045264e
+?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	0042daa0	0045264e

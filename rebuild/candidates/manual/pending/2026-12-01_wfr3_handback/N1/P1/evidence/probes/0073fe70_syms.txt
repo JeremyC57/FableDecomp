@@ -1,0 +1,14 @@
+T ??1CAnimFilterBase@@UAE@XZ
+T ??1CAnimFilterOf2Groups@@UAE@XZ
+U ??1CCharString@@QAE@XZ
+U ??3@YAXPAX@Z
+R ??_7CAnimFilterBase@@6B@
+w ??_ECAnimFilterBase@@UAEPAXI@Z
+U ??_GCAnimFilterBase@@UAEPAXI@Z
+T ??_GCAnimFilterBase@@UAEPAXI@Z
+T ??_GCCharString@@QAEPAXI@Z
+T ?CModeCrouch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+U ?CModeCrouch_Destruct@@YIXPAX@Z
+U ___CxxFrameHandler
+U __except_list
+U __purecall

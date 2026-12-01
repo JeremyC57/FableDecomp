@@ -1,0 +1,3 @@
+nf324	0x0042DA10	port	0042da10 skipped-port ?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ triage (-): params: __stdcall self has 1 stack parameters, the member 0
+nf324	0x0042DAA0	port	0042daa0 skipped-port ?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ triage (-): unit: the row's own test calls CDefClassBase_GetPSubDe
+nf324	0x00454993	port	00454993 skipped-port ?Copy@CHitLocationsDef@@UAEXPBVCDefClassBase@@@Z triage (-): params: used parameter src is `const CHitLocationsDef*`, the PDB type is `const class CDefClassBase*` (alias pattern)

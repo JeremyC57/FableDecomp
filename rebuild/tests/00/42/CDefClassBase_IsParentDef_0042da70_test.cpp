@@ -1,24 +1,17 @@
-// Standalone behaviour test for CDefClassBase::IsParentDef @ 0x0042da70
+// Behaviour test for CDefClassBase::IsParentDef() const @ 0x0042DA70 (wfn4 F-WN3A-3): links the row's member and calls it qualified (non-virtual) on a
+// zero-filled object of the header class; the base default ignores the object.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
 #include <stdio.h>
-
-class CDefClassBase
-{ public:
-    void* vftable;
-};
-
-extern "C" bool __fastcall CDefClassBase_IsParentDef(CDefClassBase* other);
+#include <string.h>
 
 int main(void)
 {
-    CDefClassBase obj;
-    obj.vftable = 0;
-
-    bool r = CDefClassBase_IsParentDef(&obj);
-
-    if (r == false)
-        printf("CDEFCLASSBASE_0042da70_TEST PASS\n");
-    else
-        printf("CDEFCLASSBASE_0042da70_TEST FAIL (got %d)\n", (int)r);
-
+    static unsigned char storage[sizeof(CDefClassBase)];
+    memset(storage, 0, sizeof storage);
+    CDefClassBase* def = reinterpret_cast<CDefClassBase*>(storage);
+    const CDefClassBase* cdef = def;
+    if (cdef->CDefClassBase::IsParentDef()) { printf("CDEFCLASSBASE_0042da70_TEST FAIL\n"); return 1; }
+    printf("CDEFCLASSBASE_0042da70_TEST PASS\n");
     return 0;
 }

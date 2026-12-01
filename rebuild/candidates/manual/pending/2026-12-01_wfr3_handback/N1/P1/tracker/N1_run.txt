@@ -1,0 +1,5 @@
+apply_table TABLE_CHANGES.tsv {'delete': 2} misses 0
+multi-target before 21 after 21 new [] 
+apply_table HAND_TABLE_CHANGES.tsv {'add': 6} misses 0
+multi-target before 21 after 21 new [] 
+total 64216 {'agree_unverified': 3600, 'agree_std': 5346, 'agree_pdb': 32837, 'split_fixable': 3671, 'split_unknown': 6171, 'rtti_identified': 1955, 'agree_descriptive': 2091, 'standin': 8389, 'rtti_conflict': 94, 'split_pdb_multi': 45, 'unmeasured': 17} tiers {'T3': 18637, 'T1': 1616, 'T2': 27} queue {'open': 1160, 'partial': 2918, 'closed': 6687, 'untracked': 2894, 'no_binding': 224}

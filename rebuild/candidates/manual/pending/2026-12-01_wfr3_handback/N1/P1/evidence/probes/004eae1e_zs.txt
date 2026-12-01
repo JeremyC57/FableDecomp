@@ -1,0 +1,2 @@
+22:09:18 ZS_FAIL rc=2 z1 src drafts/004eae1e.cpp /O2 /Oy /W3 /O1 /Oy-
+   Z:\home\user\FableDecomp\rebuild\include\stlport\fable_containers.h(389) : error C2259: 'CShoveHaPennyRegionDef' : cannot instantiate abstract class

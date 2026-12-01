@@ -418,12 +418,12 @@ address	symbol	status	leaf_given
 0042da20	?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z	MATCH	?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z
 0042da30	?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z	MATCH	?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z
 0042da40	?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z	MATCH	?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z
-0042da50	?GetPSubDefInfo@T@@QAEPAXH@Z	MATCH	GetPSubDefInfo
-0042da60	?GetPSubDefInfo@T@@QAEPAXH@Z	MATCH	GetPSubDefInfo
-0042da70	@CDefClassBase_IsParentDef@4	MATCH	IsParentDef
+0042da50	?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z	MATCH	?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z
+0042da60	?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z	MATCH	?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z
+0042da70	?IsParentDef@CDefClassBase@@UBE_NXZ	MATCH	?IsParentDef@CDefClassBase@@UBE_NXZ
 0042da80	?PostTransfer@CDefClassBase@@UAEXXZ	MATCH	?PostTransfer@CDefClassBase@@UAEXXZ
 0042da90	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	MATCH	?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
-0042daa0	?CDefClassBase_GetPSubDefInfoMap@@YIPAUCVectorMap_ulong_CSubDefInfo@@PAVCDefClassBase@@@Z	MATCH	GetPSubDefInfoMap
+0042daa0	?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	MATCH	?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
 0042dab0	?ScalarDeletingDestructor@CDefClassBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0042db40	??0CXMVPlayerBuffers@@QAE@XZ	RELOCATION_MATCH	??0CXMVPlayerBuffers@@QAE@XZ	(none)
 0042db60	??_GCXMVPlayerBuffers@@UAEPAXI@Z	RELOCATION_MATCH	??_GCXMVPlayerBuffers@@UAEPAXI@Z	0042db60 | ?ScalarDeletingDestructor@CXMVPlayerBuffers@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
@@ -1130,7 +1130,7 @@ address	symbol	status	leaf_given
 0045473a	?CVillagePeopleDef_Copy@@YIXPAX0@Z	MATCH	Copy
 0045473f	??4CVillagePeopleDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CVillagePeopleDef@
 00454961	?CActiveFile_AllocateArray@@YGPAXHHH@Z	RELOCATION_MATCH	AllocateArray
-00454993	?CHitLocationsDef_Copy@@YIXPAVCHitLocationsDef@@HPBV1@@Z	RELOCATION_MATCH	Copy
+00454993	?Copy@CHitLocationsDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CHitLocationsDef@@UAEXPBVCDefClassBase@@@Z
 004549b2	??_GCCombatAbilityBlockingData@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004549ce	?ScalarDeletingDestructor@CCombatAbilityBlockDefBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00454a00	?ScalarDeletingDestructor@CCombatAbilityBlockUnarmedAttackDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -4038,12 +4038,12 @@ address	symbol	status	leaf_given
 004ea6b2	?CTCCreatureHitNotification_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004ea6d8	?Copy@CTavernGameDef@@UAEXPBVCDefClassBase@@@Z	MATCH	Copy
 004ea6dd	??4CTavernGameDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CTavernGameDef
-004eabc2	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+004eabc2	?_M_clear@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEXXZ
 004eac55	?GetSizeofClass@CPrizeScoreDef@@UAEKXZ	MATCH	?GetSizeofClass@CPrizeScoreDef@@UAEKXZ
 004eac9c	?Copy@CPrizeScoreDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CPrizeScoreDef@@UAEXPBVCDefClassBase@@@Z
 004eacbb	?_M_allocate_and_copy@?$vector@VCPrizeScoreDef@@@std@@QAEPAVCPrizeScoreDef@@IPBV3@0@Z	RELOCATION_MATCH	?_M_allocate_and_copy@?$vector@VCPrizeScoreDef@@@std@@
 004ead07	??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CTavernGameShoveHaPennyDef
-004eaf10	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+004eaf10	?_M_clear@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXXZ
 004eaf33	??$__copy_ptrs@VCShoveHaPennyRegionDef@@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__false_type@0@@Z	RELOCATION_MATCH	__copy_ptrs
 004eafc9	?Copy@CShoveHaPennyRegionDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CShoveHaPennyRegionDef@@UAEXPBVCDefClassBase@@@Z
 004eafe8	?_M_allocate_and_copy@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEPAVCShoveHaPennyRegionDef@@IPBV3@0@Z	RELOCATION_MATCH	?_M_allocate_and_copy@?$vector@VCShoveHaPennyRegionDef@@@std@@
@@ -28836,3 +28836,4 @@ address	symbol	status	leaf_given
 007243c0	?UpdateVelocityForImpassability@CTCPhysicsStandard@@IAEXABVC3DVector@@AAV2@@Z	RELOCATION_MATCH	?UpdateVelocityForImpassability@CTCPhysicsStandard@@IAEXABVC3DVector@@AAV2@@Z
 00c3d7b0	??1CCodaListener@@UAE@XZ	RELOCATION_MATCH	??1CCodaListener@@UAE@XZ
 0051df80	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	MATCH	?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z
+0042da10	?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ	MATCH	?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ

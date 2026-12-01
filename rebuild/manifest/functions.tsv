@@ -8020,7 +8020,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ea6d8	Copy	CTavernGameDef	__thiscall	CTavernGameDef *	2	CTavernGameDef *,CTavernGameDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CTavernGameDef_CopyCTavernGameDefUAEXPBVCDefClassBaseZ_004ea6d8.cpp
 004ea6dd	operator=	CTavernGameDef	__thiscall	CTavernGameDef *	2	CTavernGameDef *,CTavernGameDef *	1	yes	accepted									
 004eaad0	operator=	std::vector<CPrizeScoreDef>	unknown	undefined	0		0	yes	accepted									
-004eabc2	StdList_Dtor_004eabc2	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004eabc2.cpp
+004eabc2	_M_clear	std::vector<CPrizeScoreDef>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004eabc2.cpp
 004eabe5	VectorReallocateCopyConstruct	_global	unknown	undefined	0		0	yes	accepted									
 004eac30	_Construct<CPrizeScoreDef, CPrizeScoreDef>	std	__fastcall	void	3	allocator<CShoveHaPennyRegionDef> *,CShoveHaPennyRegionDef *,CShoveHaPennyRegionDef *	1	yes	accepted									
 004eac55	GetSizeofClass	CPrizeScoreDef	__thiscall	ulong	1	CPrizeScoreDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CPrizeScoreDef_GetSizeofClass_004eac55.cpp
@@ -8031,7 +8031,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ead02	Copy	CTavernGameShoveHaPennyDef	__thiscall	void	2	CTavernGameShoveHaPennyDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CTavernGameShoveHaPennyDef_Copy_004ead02.cpp
 004ead07	operator=	CTavernGameShoveHaPennyDef	unknown	undefined	0		0	yes	accepted									
 004eae1e	operator=	std::vector<CShoveHaPennyRegionDef>	unknown	undefined	0		0	yes	accepted									
-004eaf10	StdList_Dtor_004eaf10	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004eaf10.cpp
+004eaf10	_M_clear	std::vector<CShoveHaPennyRegionDef>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CActiveFile_OnReadFinished_004eaf10.cpp
 004eaf33	__copy_ptrs	std	unknown	undefined	0		0	yes	accepted									
 004eaf7e	_Construct<CShoveHaPennyRegionDef, CShoveHaPennyRegionDef>	std	__fastcall	void	3	allocator<CShoveHaPennyRegionDef> *,CShoveHaPennyRegionDef *,CShoveHaPennyRegionDef *	1	yes	accepted									
 004eafa3	GetSizeofClass	CShoveHaPennyRegionDef	__thiscall	ulong	1	CShoveHaPennyRegionDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CShoveHaPennyRegionDef_GetSizeofClass_004eafa3.cpp

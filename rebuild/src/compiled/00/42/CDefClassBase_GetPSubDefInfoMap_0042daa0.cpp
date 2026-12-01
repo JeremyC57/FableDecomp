@@ -1,24 +1,16 @@
-// CDefClassBase::GetPSubDefInfoMap @ 0x0042DAA0
-// Retail 0x0042daa0 (3 bytes): 33 c0 c3  ->  xor eax,eax ; ret
-//
-// Virtual accessor CDefClassBase::GetPSubDefInfoMap() that returns a null map
-// pointer in the base class (derived classes override it to return a real map).
-// Modeled as a __fastcall free function: the object pointer arrives in ECX
-// (byte-identical to __fastcall for a this-only member). VC7.1 / MSVC 2003.
-//
-// The body simply returns 0, which the compiler emits as `xor eax,eax; ret`.
-
-// Opaque forward declaration of the returned map type (never dereferenced here).
-#include "engine/CDefClassBase.h"  // retyped onto the PDB layout; byte parity re-verified
-struct CVectorMap_ulong_CSubDefInfo;
-
-// The CDefClassBase object; layout is irrelevant to this null-returning accessor,
-// but we give it a vtable slot so the shape mirrors a real object.
-
-// __fastcall models __fastcall: `this` in ECX. No 2nd arg, so EDX is unused.
-CVectorMap_ulong_CSubDefInfo * __fastcall
-CDefClassBase_GetPSubDefInfoMap(CDefClassBase *thisptr)
+// CDefClassBase::GetPSubDefInfoMap() -- the base default: no sub-def map, returns null (CParentDefClassBase overrides it)
+// Leaf: ?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0042DAA0, `xor eax,eax ; ret` (thiscall, no arguments).
+// Identity: CDefClassBase vftable 0x01230BCC slot 24, ??_7CHitLocationsDef@@6B@ slot 24 (landed witness 0x0045264E); FableWin.pdb
+//   ?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
+//   (one PDB).
+// Respell (wfn4 F-WN3A-3): was the free stand-in ?CDefClassBase_GetPSubDefInfoMap@@YIPAUCVectorMap_ulong_CSubDefInfo@@PAVCDefClassBase@@@Z
+//   (__fastcall, a made-up map struct); now the member of engine/CDefClassBase.h (FABLE_RETAIL_DEF_CLASS_BASE), whose declaration
+//   forward-declares the CVectorMap / CKeyPairCompareLess templates (a pointer return needs no definition).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >*
+CDefClassBase::GetPSubDefInfoMap()
 {
-    (void)thisptr;
-    return 0;   // -> xor eax,eax ; ret
+    return 0;
 }

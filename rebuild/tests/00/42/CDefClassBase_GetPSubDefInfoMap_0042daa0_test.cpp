@@ -1,29 +1,17 @@
-// Standalone behaviour test for CDefClassBase::GetPSubDefInfoMap (0x0042daa0).
-// Confirms the accessor returns a null map pointer regardless of object state.
-#include <cstdio>
+// Behaviour test for CDefClassBase::GetPSubDefInfoMap() @ 0x0042DAA0 (wfn4 F-WN3A-3): links the row's member and calls it qualified (non-virtual) on a
+// zero-filled object of the header class; the base default ignores the object.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+#include <stdio.h>
+#include <string.h>
 
-struct CVectorMap_ulong_CSubDefInfo;
-
-class CDefClassBase { public:
-    void **vptr;
-    int filler[8];
-};
-
-CVectorMap_ulong_CSubDefInfo * __fastcall
-CDefClassBase_GetPSubDefInfoMap(CDefClassBase *thisptr);
-
-int main()
+int main(void)
 {
-    CDefClassBase obj;
-    obj.vptr = 0;
-    for (int i = 0; i < 8; ++i) obj.filler[i] = 0x11223344; // dirty state
-
-    CVectorMap_ulong_CSubDefInfo *r = CDefClassBase_GetPSubDefInfoMap(&obj);
-
-    if (r == 0) {
-        std::printf("CDEFCLASSBASE_0042daa0_TEST PASS\n");
-        return 0;
-    }
-    std::printf("CDEFCLASSBASE_0042daa0_TEST FAIL\n");
-    return 1;
+    static unsigned char storage[sizeof(CDefClassBase)];
+    memset(storage, 0, sizeof storage);
+    CDefClassBase* def = reinterpret_cast<CDefClassBase*>(storage);
+    memset(storage, 0x11, sizeof storage);   // dirty state: the base default still returns null
+    if (def->CDefClassBase::GetPSubDefInfoMap() != 0) { printf("CDEFCLASSBASE_0042daa0_TEST FAIL\n"); return 1; }
+    printf("CDEFCLASSBASE_0042daa0_TEST PASS\n");
+    return 0;
 }
