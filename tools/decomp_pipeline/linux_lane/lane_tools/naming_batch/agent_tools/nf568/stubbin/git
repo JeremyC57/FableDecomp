@@ -1,0 +1,3 @@
+#!/bin/sh
+# NF568: stub so naming_status.py never runs the real git (agents never run git)
+exit 1

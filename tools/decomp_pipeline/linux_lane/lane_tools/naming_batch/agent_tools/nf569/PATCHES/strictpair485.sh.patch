@@ -1,0 +1,12 @@
+--- /home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/agent_tools/nf491/strictpair485.sh	2026-12-01 07:04:58.721011386 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/agentNF569/tools/strictpair485.sh	2026-12-01 07:45:02.526138860 +0000
+@@ -3,7 +3,8 @@
+ # payloads (work/p_<b>h, work/p_<b>n), one LANDVERIFY_WORK path, from work/rsroot (FABLE_ROOT=rsroot). Logs work/strict_<b>{h,n}.log;
+ # a row PASS at HEAD and HEADER_POLICY in new is a header port (hold). Launch with nohup; each vland line carries its own timeout.
+ set -u
+-: ${S:?}; W=$S/w22/agentNF491; b=$1; CLEAN=/home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/clean.py
++[ -e /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/LANDING_IN_PROGRESS ] && { echo "LANDING_IN_PROGRESS: refused"; exit 3; }
++: ${S:?}; W=$S/w22/agentNF569; b=$1; CLEAN=/home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/clean.py
+ source $S/wine/env.sh >/dev/null 2>&1; export S; unset TMPDIR TMP; export PYTHONDONTWRITEBYTECODE=1; export FABLE_ROOT=$W/work/rsroot
+ cd $W/work/rsroot; LT=tools/decomp_pipeline/linux_lane/lane_tools
+ for k in h n; do
