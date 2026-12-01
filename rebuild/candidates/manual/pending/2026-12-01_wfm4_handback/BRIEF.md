@@ -41,6 +41,12 @@ you work, because the coordinator lands the wfr3 naming round beside you. Re-gra
 - **R-WFM4-3.** A PDB local-data name that is in none of the three name sets, and that cannot be re-read on this lane (the PDBs are
   not on disk here), is a one-source lead and does not count as proof. The row keeps the landed spelling, so no split opens, and the
   lead goes in FOLLOWUPS (0x0129DCAC `LEVEL_SIZE`: keep the registered descriptive `g_QuadTreeLevelSizes`).
+- **R-WFM4-4 (added mid-round, WM4SFX's request).** A name_gate FAIL on a split the new row does not open is debt, not a hold, when
+  all three are shown in GATES.md: (a) the base tracker already reads that address as split, with the same spelling count after the
+  row is added; (b) the row's spelling there equals the landed self character for character; (c) that line is name_gate's only FAIL.
+  It gets a DEBT.tsv line naming the binder that opened the split. A port that closes that old split is optional and severable: its own
+  run dir, full gates, at most two probes, else a FOLLOWUPS line. It never delays the row's hand-back. (0x00881C90: the 0x00883FD0
+  split is from binder 0x00881780's row-local CKeySet; its port goes in UNITS/sfx_keyset or FOLLOWUPS.)
 - Pick-any duplicates (R-WFM2-DUP) and splits a new row would open against a landed binder (R-M2P2-1) are cleared by porting the
   owner or binder in the SAME unit. Nothing is left queued.
 
