@@ -50,11 +50,11 @@ static float g_ground_base;                 // ground height = base + 0.25 * x
 class CTCPhysicsBase {
 public:
     void** VTable;
-    float GetGroundHeight(const C3DVector& pos);
 protected:
+    float GetGroundSizeZAt(const C3DVector& pos) const;
     CWorldMap& GetWorldMap();
 };
-float CTCPhysicsBase::GetGroundHeight(const C3DVector& pos) { return g_ground_base + 0.25f * pos.X; }
+float CTCPhysicsBase::GetGroundSizeZAt(const C3DVector& pos) const { return g_ground_base + 0.25f * pos.X; }
 CWorldMap& CTCPhysicsBase::GetWorldMap() { return g_map; }
 class CTCPhysicsStandard : public CTCPhysicsBase {
 protected:

@@ -17460,14 +17460,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df9cc'
-        Module = '_global'
+        Module = 'std::vector<CPrizeScoreDef>'
         Source = '00/4d/CActiveFile_OnReadFinished_004df9cc.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004df9cc_test.cpp'
         PassPattern = 'AUTO_TINY_004df9cc_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004df9ef'
-        Module = '_global'
+        Module = 'std::vector<CShoveHaPennyRegionDef>'
         Source = '00/4d/CActiveFile_OnReadFinished_004df9ef.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004df9ef_test.cpp'
         PassPattern = 'AUTO_TINY_004df9ef_TEST PASS'
@@ -36210,7 +36210,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d7b0'
-        Module = 'CVtable_012b5a80'
+        Module = 'CCodaListener'
         Source = '00/c3/CRenderStateManager_CRenderStateManager_00c3d7b0.cpp'
         TestSource = '00/c3/CRenderStateManager_CRenderStateManager_00c3d7b0_test.cpp'
         PassPattern = '00c3d7b0_TEST PASS'
@@ -40558,7 +40558,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00880200'
-        Module = 'CSpellContainerList'
+        Module = 'CTCPhysicsBase'
         Source = '00/88/CSpellContainerList_AddChild_00880200.cpp'
         TestSource = '00/88/CSpellContainerList_AddChild_00880200_test.cpp'
         PassPattern = 'ADDCHILD880_OK'
@@ -48405,14 +48405,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da5e2'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/vectorCIntelligentPointerCThingconst_Destroy_004da5e2.cpp'
         TestSource = '00/4d/vectorCIntelligentPointerCThingconst_Destroy_004da5e2_test.cpp'
         PassPattern = 'DESTROY_OK count=4 flag=0'
     }
     [pscustomobject]@{
         Address = '004da5fe'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/vectorCIntelligentPointerCThingconst_Destroy_004da5fe.cpp'
         TestSource = '00/4d/vectorCIntelligentPointerCThingconst_Destroy_004da5fe_test.cpp'
         PassPattern = 'DESTROY_RANGE_OK'

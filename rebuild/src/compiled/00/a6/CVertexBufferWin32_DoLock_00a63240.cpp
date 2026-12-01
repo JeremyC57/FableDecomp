@@ -1,52 +1,51 @@
-// CVertexBufferWin32::DoLock(unsigned long flags, unsigned long offset, unsigned long size) -- lock `size` bytes (the whole buffer when 0) of the D3D vertex buffer after notifying the render manager; returns the mapped pointer
+// CVertexBufferWin32::DoLock(unsigned long flags, unsigned long offset, unsigned long size) -- lock `size` bytes (the whole buffer when 0) of the D3D vertex buffer after waiting for the render manager; returns the mapped pointer
+// Leaf: ?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A63240, length 82 bytes.
-// Callees: GFGetSystemManager @ 0x009A4EC0, the render manager's buffer notification @ 0x00A0AA70
-// ((buffer, 1.0f), a `ret 8` stub), IDirect3DVertexBuffer::Lock (slot 11, +0x2c: (offset, size, &data, flags)).
-// Shape: `size` in edi replaced by m_size (+8) when zero; the chain fetch and the 1.0f push as in
+// Identity: slot 1 of ??_7CVertexBufferWin32@@6B@ 0x0129BA20; Ego_r.pdb / FableWin.pdb ?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z (private
+//   virtual; CVertexBufferBase::Lock 0x00AC20A0 dispatches it).
+// Callees: GFGetSystemManager @ 0x009A4EC0, CRenderManagerCore::WaitWhileResourceIsBusy @ 0x00A0AA70
+// ((buffer, 1.0f), a `ret 8` stub), IDirect3DVertexBuffer9::Lock (slot 11, +0x2c: (offset, size, &data, flags)).
+// Shape: `size` in edi replaced by Length (+8) when zero; the chain fetch and the 1.0f push as in
 // Uninitialise; the Lock pushes right to left (flags = arg 1, size, the out pointer, offset = arg 2, `this`),
 // with the out pointer `data` homed in the dead `size` argument slot (`lea edx,[esp+18h]`, the
 // `mov [esp+24h],0` initialiser scheduled after the pushes) and returned from that slot; `ret 0Ch`.
-// Layout: engine/CVertexBufferWin32.h is an opaque 0x34-byte record; +4 buffer and +8 size are modelled.
-// Naming (NF172, 2026-11-20, q11898): the render-core callee 0x00A0AA70 respelled in place in the row's local CRenderManagerCore model to
-//   Ego_r.pdb 0x00B74020 / FableWin.pdb 0x030EB290 ?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z (the spelling
-//   0x009FA450 / 0x00AC1FB0 / 0x00A685E0 bind; was ?VertexBufferLocked@CRenderManagerCore@@QAEXPAUIDirect3DVertexBuffer@@M@Z). The header-less local IDirect3DVertexBuffer stand-in now sits on the
-//   shared IDirect3DResource9 (engine/Direct3DSurface9.h; d3d9.h derives IDirect3DVertexBuffer9 from it), so the buffer converts implicitly.
+// wfn3 (2026-12-01): the row-local CVertexBufferWin32 / CSystemManager / CDisplayManager / CRenderManagerCore models (self
+//   ?DoLock@CVertexBufferWin32@@QAEPAXKKK@Z) replaced by the engine headers, with the opt-ins of the landed sibling CIndexBuffer::Lock
+//   0x00AC1FB0. No header defines IDirect3DVertexBuffer9 (engine/CVertexBufferBase.h forward-declares it): d3d9.h's interface is
+//   declared here on the shared IDirect3DResource9, as 0x00AC1FB0 declares IDirect3DIndexBuffer9.
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32
+#define FABLE_RETAIL_PASS22_D3D_TEXTURE_ORIGINAL_BASES
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CSYSTEMMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CRENDERMANAGERCORE
+#define FABLE_RETAIL_CRENDERMANAGER2D
+#define FABLE_RETAIL_PASS22_CORE_COMPLETE_ORIGINAL_DECLARATION
+#define FABLE_RETAIL_PASS22_CORE_ORIGINAL_BUFFER_ACCESSORS
+#define FABLE_RETAIL_PASS22_RENDERSTATE_ORIGINAL_METHOD_ORDER
+#define FABLE_RETAIL_PASS22_SHADER_ORIGINAL_METHOD_ORDER
+#define FABLE_RETAIL_CVERTEXSHADER
+#define FABLE_RETAIL_CTEXTURE
+#include "engine/Direct3D9Types.h"
 #include "engine/Direct3DSurface9.h"
-struct IDirect3DVertexBuffer : IDirect3DResource9 {   // IUnknown slots 0-2 + IDirect3DResource9 slots 3-10 from the shared header
-    virtual long __stdcall Lock(unsigned long offset, unsigned long size, void** data, unsigned long flags);   // slot 11 (+0x2c)
+struct _D3DVERTEXBUFFER_DESC;                                           // d3d9types.h (not needed complete here)
+struct IDirect3DVertexBuffer9 : public IDirect3DResource9 {
+    virtual long FABLE_STDCALL Lock(unsigned int OffsetToLock, unsigned int SizeToLock, void** ppbData, unsigned long Flags) = 0;   // slot 11
+    virtual long FABLE_STDCALL Unlock() = 0;                                                                                      // slot 12
+    virtual long FABLE_STDCALL GetDesc(_D3DVERTEXBUFFER_DESC* pDesc) = 0;                                                         // slot 13
 };
+#include "engine/CVertexBufferWin32.h"
+#include "engine/CSystemManager.h"
+#include "engine/CDisplayManager.h"
+#include "engine/CRenderManager.h"
 
-struct CRenderManagerCore {
-    void WaitWhileResourceIsBusy(IDirect3DResource9* resource, float weight);   // 0x00A0AA70
-};
-
-class CDisplayManager { public:                       // PDB: +4 SystemManager, +8 PRenderManager
-    void*               __vftable;             // +0x00
-    void*               SystemManager;         // +0x04
-    CRenderManagerCore* PRenderManager;        // +0x08
-};
-
-class CSystemManager { public:                        // PDB: +0x60 CCountedPointer<CDisplayManager> PDisplayManager
-    unsigned char    _pad00[0x60];
-    CDisplayManager* PDisplayManager;          // +0x60
-    void*            PDisplayManagerCount;     // +0x64
-};
-CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
-
-class CVertexBufferWin32 { public:
-    virtual void v00();
-    IDirect3DVertexBuffer* m_pBuffer;          // +0x04
-    unsigned long          m_size;             // +0x08
-    void* DoLock(unsigned long flags, unsigned long offset, unsigned long size);
-};
-
-void* CVertexBufferWin32::DoLock(unsigned long flags, unsigned long offset, unsigned long size)
+unsigned char* CVertexBufferWin32::DoLock(unsigned long flags, unsigned long offset, unsigned long size)
 {
     if (size == 0)
-        size = m_size;
+        size = Length;
     CSystemManager* system = GFGetSystemManager();   // the call result in a local: evaluated before the pushes
-    system->PDisplayManager->PRenderManager->WaitWhileResourceIsBusy(m_pBuffer, 1.0f);
+    system->GetDisplayManager()->GetRenderManager().WaitWhileResourceIsBusy(PVertexBuffer, 1.0f);
     void* data = 0;
-    m_pBuffer->Lock(offset, size, &data, flags);
-    return data;
+    PVertexBuffer->Lock(offset, size, &data, flags);
+    return (unsigned char*)data;
 }

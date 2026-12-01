@@ -1,0 +1,34 @@
+owner WN3A; taken 2026-12-01 (marker absent at each claim); all released at hand-back:
+RELEASED 00453af9
+RELEASED 00453ba8
+RELEASED 004563ad
+RELEASED 004e0529
+RELEASED 004e0dcf
+RELEASED 004e0fb2
+RELEASED 004e30ac
+RELEASED 004e3e6d
+RELEASED 0042d9a0
+NOT_OWNER 004e108c released
+RELEASED 004df9cc
+NOT_OWNER 004e2d89 released
+RELEASED 004df9ef
+RELEASED 0045264e
+RELEASED 004da5e2
+RELEASED 004da5fe
+state now:
+00453af9 released
+00453ba8 released
+004563ad released
+004e0529 released
+004e0dcf released
+004e0fb2 released
+004e30ac released
+004e3e6d released
+0042d9a0 released
+004e108c released
+004df9cc released
+004e2d89 released
+004df9ef released
+0045264e released
+004da5e2 released
+004da5fe released

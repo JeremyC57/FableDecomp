@@ -1,0 +1,3 @@
+address	symbol	basis	note
+004da5e2	??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z	std-scoped (NF530-7): the spelling stlport/fable_containers.h gives STLport 4.6's __destroy_aux for the iterator type CPrizeScoreDef*; in no PDB set (the PDBs are Dinkumware builds)	INFORMATIONAL: listed because the self is in no PDB set; std-scoped selves need no descriptive_names line (landed precedent 0x0056DBF0 / 0x00AD37E0, agree_std). Do not register.
+004da5fe	??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YIXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z	std-scoped (NF530-7): as above for CShoveHaPennyRegionDef*	INFORMATIONAL: as above. Do not register.

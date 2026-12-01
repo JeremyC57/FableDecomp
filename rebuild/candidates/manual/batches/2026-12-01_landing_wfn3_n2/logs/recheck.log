@@ -1,0 +1,39 @@
+addr       parity           behav  name
+005db470   MATCH            PASS   Clone
+005e0010   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007243c0   WARN RELOC_NAME: ?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z -> 00880200 labelled 'NUISystem::CSpellContainerList::AddChild'
+007243c0   WARN RELOC_ALIAS: __CIfmod -> 00bfeb28 is the import thunk 'MSVCR71.DLL::_CIfmod'
+007243c0   RELOCATION_MATCH PASS   UpdateVelocityForImpassability
+0087b910   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0087b910   RELOCATION_MATCH PASS   UpdateDesiredPos
+00880200   WARN STANDIN_LEAF ?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z (catalog NUISystem::CSpellContainerList::AddChild; names another function)
+00880200   RELOCATION_MATCH PASS   AddChild
+008e5480   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e5480   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+008e5480   WARN RELOC_NAME: ?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z -> 00880200 labelled 'NUISystem::CSpellContainerList::AddChild'
+008e5480   RELOCATION_MATCH PASS   GetOnSurfaceParameters
+0096aad0   RELOCATION_MATCH PASS   IsRunnableLeaf
+00a19b50   MATCH            PASS   GetNeighbours
+00a19b60   MATCH            PASS   GetNeighbours
+00a63140   MATCH            PASS   DoSizeof
+00a63240   WARN RELOC_NAME: ?WaitWhileResourceIsBusy@CRenderManagerCore@@QAEXPAUIDirect3DResource9@@M@Z -> 00a0aa70 labelled '_global::Nop_ret8_00a0aa70'
+00a63240   RELOCATION_MATCH PASS   DoLock
+00b48e10   RELOCATION_MATCH PASS   Release
+00c3d7b0   WARN RELOC_NAME: ??1CCodaObject@@UAE@XZ -> 00c4cf40 labelled 'CVtable_012B8778::~CVtable_012B8778'
+00c3d7b0   WARN STANDIN_LEAF ??1CCodaListener@@UAE@XZ (catalog CVtable_012b5a80::~CVtable_012b5a80; names another function)
+00c3d7b0   RELOCATION_MATCH PASS   ~CVtable_012b5a80
+
+WINS: 13
+  005db470 MATCH CAnimComponentStrikeSpeedMultiplier::?Clone@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ
+  005e0010 RELOCATION_MATCH CAnimComponentStrikeSpeedMultiplier::??_GCAnimComponentStrikeSpeedMultiplier@@UAEPAXI@Z
+  007243c0 RELOCATION_MATCH CTCPhysicsStandard::?UpdateVelocityForImpassability@CTCPhysicsStandard@@IAEXABVC3DVector@@AAV2@@Z
+  0087b910 RELOCATION_MATCH NCameraModes::CTrack::?UpdateDesiredPos@CTrack@NCameraModes@@UAEXAAVC3DVector@@@Z
+  00880200 RELOCATION_MATCH CSpellContainerList::?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z
+  008e5480 RELOCATION_MATCH CTCPhysicsStandard::?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z
+  0096aad0 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?IsRunnableLeaf@CAIStateGroup_WhisperPotionCombat@@MAE_NXZ
+  00a19b50 MATCH CANavQuadTreeNode::?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+  00a19b60 MATCH CANavQuadTreeNode::?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+  00a63140 MATCH CVertexBufferWin32::?DoSizeof@CVertexBufferWin32@@EBEKXZ
+  00a63240 RELOCATION_MATCH CVertexBufferWin32::?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z
+  00b48e10 RELOCATION_MATCH CDynamicObjectHeap<56,16>::?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@EAEXXZ
+  00c3d7b0 RELOCATION_MATCH CVtable_012b5a80::??1CCodaListener@@UAE@XZ

@@ -24,6 +24,9 @@ a case needs it. The coordinator keeps this page current.
   the R488-2 drop of an unreferenced field (iii), each with a DEBT line. Putting the vfptr in a row-local model of a class that HAS a header
   needs a checkable reason the header cannot serve, else the row goes to port_onto_header (R520-2).
 - A ctor that needs an override its header lacks waits for a header-lane opt-in; read the override row's own Leaf first (R520-1).
+- A HEAD row-local class is not kept when an engine header can serve: probe the header before writing "cannot serve" (wfb1 0x0088E340,
+  wfr1 0x0051DF80). `delete new X;` in an anonymous-namespace function is an accepted emission harness for an implicit-ctor owner row
+  (RN-WN3A-3).
 
 ## Gates (every unit)
 - vland HEAD = new; leaf raw-equal; `.drectve` equal; name_gate no worse.
@@ -45,6 +48,7 @@ a case needs it. The coordinator keeps this page current.
   rename-only rows have passed the full gates (R521-2); until then every row takes the full gates.
 - **Old-spelling census:** a respell that drops a spelling includes a census of every landed object that still emits the old spelling, in
   the full and the reduced gates. A spelling still emitted keeps its table line, rewitnessed; it is never deleted (NF514, R522-6, R522-8).
+  A sampled census is debt only for a unit that adds or rewitnesses lines; a delete needs every landed emitter checked (RN-WN3A-5).
 - **Respelling inside a row-local model** (name, access, qualifiers; no new member, vfptr or layout change) is a rename. More than that is
   port_onto_header (R522-7).
 
@@ -75,6 +79,8 @@ a case needs it. The coordinator keeps this page current.
 - A probe passes on the vland grade. pk's `# leaf` line names the symbol and is not a byte check (NF527: pk OK, vland DIFFER).
 - One run dir per hand-back where the rows allow it. Catalog relabels go in `relabel.tsv` (address, module, name). Expected moves go in
   `EXPECTED_MOVES.tsv` (address, from, to). `evidence/` holds no binaries, link outputs or file over 300 KB: keep those in `work/`.
+- pk_all `EQ_AMBIG` with equal lengths is an EQ read (R-WFB1-AMBIG). A leaf-referenced NEQ copy holds the row even when HEAD has it
+  too (RN-W2B-1).
 - Pick-any copies a unit gains: `leafref n, reach n` may land, NOADDR included. A gained `reach y` copy must read EQ (give pk its address
   with `--addrs`) or the row is held (R524-1).
 

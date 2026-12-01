@@ -1,22 +1,23 @@
-// CIVCountedPointeeBase::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Leaf: ScalarDeletingDestructor
+// CAnimComponentStrikeSpeedMultiplier::`scalar deleting destructor'(unsigned int) -- the compiler-generated destructor (the inline CIVCountedPointeeBase destructor's vtable store) and the flag-tested operator delete
+// Leaf: ??_GCAnimComponentStrikeSpeedMultiplier@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E0010, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
 // Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CIVCountedPointeeBase::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CIVCountedPointeeBase() {}`: it
-// restores the class's vtable (0x012354D0, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
-// byte-identical copies exist; this file is the copy at this address.
-class CIVCountedPointeeBase { public:
-    virtual ~CIVCountedPointeeBase() { }
-};
+// Identity: slot 0 of ??_7CAnimComponentStrikeSpeedMultiplier@@6B@ 0x01255800 (RTTI .?AVCAnimComponentStrikeSpeedMultiplier@@); FableWin.pdb
+//   ??_GCAnimComponentStrikeSpeedMultiplier@@UAEPAXI@Z (one PDB set). The class has no user destructor, so the body is the inline
+//   `virtual ~CIVCountedPointeeBase() { }` (store of 0x012354D0) and the conditional operator delete 0x00BFE9BC; retail has no
+//   identical-code folding, so this address is this class's own copy (the CIVCountedPointeeBase copy is 0x004664E0).
+// wfn3 (2026-12-01): was landed as ??_GCIVCountedPointeeBase@@UAEPAXI@Z on a row-local one-class model (T3 route4-identity).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_ANIMCOMPONENT
+#include "fable_string.h"
+#include "engine/CAnimComponentStrikeSpeedMultiplier.h"
 
 // VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
 // unit that constructs the object; this helper is that construction, nothing more.
-void* MakeOne()
+void* MakeOne_005e0010()
 {
-    return new CIVCountedPointeeBase;
+    return new CAnimComponentStrikeSpeedMultiplier;
 }

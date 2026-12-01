@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?CHitLocationsDef_dtor@@YIXPAVCHitLocationsDef@@@Z	00453bc4	00453ba8	unit 0045264e: stand-in callee spelling gone from the new object; old-spelling census: 0x00453BA8 is the only retail caller of 0x00453BC4 (evidence/callers.txt)
+add	??1CHitLocationsDef@@UAE@XZ	00453bc4	00453ba8	unit 0045264e: leaf pair of the new object (the self of 0x00453BC4)
+add	??_ECHitLocationsDef@@UAEPAXI@Z	00453ba8	0045264e	unit 0045264e: slot pair, ??_7CHitLocationsDef@@6B@ slot 0 (witness501s derive: missing, self; the target is the unit's thin row 0x00453BA8, self ??_GCHitLocationsDef@@UAEPAXI@Z; the 0x0044F65A precedent line ??_ECInventoryItemDef)
+add	?Transfer@CHitLocationsDef@@UAEXAAVCPersistContext@@@Z	0046c6e0	0045264e	unit 0045264e: slot pair, ??_7CHitLocationsDef@@6B@ slot 18 (witness501s derive: missing, self; target agree_pdb)
+add	?GetSizeofClass@CHitLocationsDef@@UAEKXZ	0045266b	0045264e	unit 0045264e: slot pair, ??_7CHitLocationsDef@@6B@ slot 20 (witness501s derive: missing, self; target agree_pdb)
+add	??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z	004da5e2	004df9cc	unit 004df9cc: leaf pair of the new object = the new self of the co-row 0x004DA5E2 (same unit); the header STLport spelling, std-scoped (NF530-7)
+add	??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YIXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z	004da5fe	004df9ef	unit 004df9ef: leaf pair of the new object = the new self of the co-row 0x004DA5FE (same unit); the header STLport spelling, std-scoped (NF530-7)

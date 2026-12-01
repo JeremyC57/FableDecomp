@@ -2480,8 +2480,8 @@ address	name	length	bytes
 004940e3	_global::StdList_Dtor_004940e3	35	51568bf18b56048b0e8d44240750e8aacafaff8b3685f6740756e812a97600595e59c3
 004df88a	_global::StdList_Dtor_004df88a	35	51568bf18b56048b0e8d44240750e804adffff8b3685f6740756e86bf17100595e59c3
 004df907	_global::StdList_Dtor_004df907	35	51568bf18b56048b0e8d44240750e8a3acffff8b3685f6740756e8eef07100595e59c3
-004df9cc	_global::StdList_Dtor_004df9cc	35	51568bf18b56048b0e8d44240750e803acffff8b3685f6740756e829f07100595e59c3
-004df9ef	_global::StdList_Dtor_004df9ef	35	51568bf18b56048b0e8d44240750e8fcabffff8b3685f6740756e806f07100595e59c3
+004df9cc	std::vector<CPrizeScoreDef>::~vector	35	51568bf18b56048b0e8d44240750e803acffff8b3685f6740756e829f07100595e59c3
+004df9ef	std::vector<CShoveHaPennyRegionDef>::~vector	35	51568bf18b56048b0e8d44240750e8fcabffff8b3685f6740756e806f07100595e59c3
 004dfa12	std::vector<CCardPositionsDef,std::allocator<CCardPositionsDef>>::~vector	35	51568bf18b56048b0e8d44240750e8f5abffff8b3685f6740756e8e3ef7100595e59c3
 004dfa66	_global::StdList_Dtor_004dfa66	35	51568bf18b56048b0e8d44240750e8dcabffff8b3685f6740756e88fef7100595e59c3
 004e1aaf	std::vector<NPlayerTargeting::CTargetPoint>::~vector	35	51568bf18b56048b0e8d44240750e896a3ffff8b3685f6740756e846cf7100595e59c3
@@ -5133,7 +5133,7 @@ address	name	length	bytes
 00c16800	CWorldMap::GetNextRegionOnRouteTo	18	8b410485c0750333c0c36a00e8ff020000c3
 00c2d2d0	_global::Dtor_Fastcall_FindAnimationTriggersBase_00c2d2d0	18	566a008bf1e836ffffff8bce5ee97efeffff
 00c35ea0	CCombatAction_ControlledStrafeJump::IsOverrideableByActionOfSamePriority	18	568bf18b06ff5004f6d81bc0f7d023c65ec3
-00c3d7b0	CVtable_012b5a80::~CVtable_012b5a80	18	c701805a2b01c7414800000080e97ef70000
+00c3d7b0	CCodaListener::~CCodaListener	18	c701805a2b01c7414800000080e97ef70000
 00c4c2d0	std::_Pop_heap_0<std::pair<unsigned_long,CSoundPair>*,std::pair<unsigned_long,class_CSoundPair>,CKeyPairCompareLess<unsigned_long,CSoundPair>_>	18	8b51108b411403c203410450e8effeffffc3
 00c8d950	libogg::ogg_sync_reset	18	33c089410889410c894110894114894118c3
 00cbfab8	SetScriptActiveStatus	18	5651b910e943018bf2e8eb3e010089305ec3
@@ -5754,7 +5754,7 @@ address	name	length	bytes
 00860fa0	CVillageTaskSecuritySweep::IsCreatureAssignedToTask	20	83c108e8a80b1a002b442404f7d81bc040c20400
 009c1ac0	std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	20	568bf18d4e18e8a58403008d4e145ee93c9afdff
 009c2520	std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	20	568bf18d4e18e8457a03008d4e145ee9dc8ffdff
-00880200	NUISystem::CSpellContainerList::AddChild	20	8b44240450e826f4e2ff8bc8e8efa0dbffc20400
+00880200	CTCPhysicsBase::GetGroundSizeZAt	20	8b44240450e826f4e2ff8bc8e8efa0dbffc20400
 00a5d4f0	CShaderResource::SetVertexFormat	10	8b442404894138c20400
 00a0beb0	CCamera::GetFOV	4	d9412cc3
 00aa7740	CChunkedFileRawDataChunk::IsUnknownType	6	b801000000c3
@@ -6875,8 +6875,8 @@ address	name	length	bytes
 004c7880	CThing::SetAsGameStatePersisted	28	8a4424048a9192000000c0e00532c2242032d0889192000000c20400
 004d39cf	CTCDCameraPoint::StatGetClassTypeName	19	566aff68b0ae23018bf1e812b24c008bc65ec3
 004da5a1	_global::DestroyRange_Elem0x8_004da5a1	28	56578bfa8bf1eb0b8b066a008bceff1083c6083bf775f15f5ec20400
-004da5e2	_global::DestroyRange_Elem0x30_004da5e2	28	56578bfa8bf1eb0b8b066a008bceff1083c6303bf775f15f5ec20400
-004da5fe	_global::DestroyRange_Elem0x30_004da5fe	28	56578bfa8bf1eb0b8b066a008bceff1083c6303bf775f15f5ec20400
+004da5e2	std::__destroy_aux<CPrizeScoreDef*>	28	56578bfa8bf1eb0b8b066a008bceff1083c6303bf775f15f5ec20400
+004da5fe	std::__destroy_aux<CShoveHaPennyRegionDef*>	28	56578bfa8bf1eb0b8b066a008bceff1083c6303bf775f15f5ec20400
 004da61a	std::__destroy_aux<CCardPositionsDef*>	28	56578bfa8bf1eb0b8b066a008bceff1083c6483bf775f15f5ec20400
 004e00e9	CQuestCardDef::GetSizeofClass	4	6a7458c3
 004e108c	CTavernGameDef::~CTavernGameDef	28	568bf18d8e74010000e832e9ffffc706a00b23018bce5ee9a8b45100

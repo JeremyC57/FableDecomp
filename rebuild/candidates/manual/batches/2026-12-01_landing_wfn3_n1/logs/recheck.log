@@ -1,0 +1,25 @@
+addr       parity           behav  name
+0042d9a0   WARN STANDIN_LEAF ??_GCDefPointeeBase@@UAEPAXI@Z (catalog CDefPointeeBase::`scalar_deleting_destructor'; names another function)
+0042d9a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0045264e   RELOCATION_MATCH PASS   CHitLocationsDef
+004da5e2   MATCH            PASS   DestroyRange_Elem0x30_004da5e2
+004da5fe   MATCH            PASS   DestroyRange_Elem0x30_004da5fe
+004df9cc   WARN RELOC_NAME: ??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z -> 004da5e2 labelled '_global::DestroyRange_Elem0x30_004da5e2'
+004df9cc   RELOCATION_MATCH PASS   StdList_Dtor_004df9cc
+004df9ef   WARN RELOC_NAME: ??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YIXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z -> 004da5fe labelled '_global::DestroyRange_Elem0x30_004da5fe'
+004df9ef   RELOCATION_MATCH PASS   StdList_Dtor_004df9ef
+
+WINS: 6
+  0042d9a0 RELOCATION_MATCH CDefPointeeBase::??_GCDefPointeeBase@@UAEPAXI@Z
+  0045264e RELOCATION_MATCH CHitLocationsDef::??0CHitLocationsDef@@QAE@XZ
+  004da5e2 MATCH _global::??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z
+  004da5fe MATCH _global::??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YIXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z
+  004df9cc RELOCATION_MATCH _global::??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ
+  004df9ef RELOCATION_MATCH _global::??1?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@XZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00453ba8   WARN STANDIN_LEAF ??_GCHitLocationsDef@@UAEPAXI@Z (catalog CHitLocationsDef::`scalar_deleting_destructor'; names another function)
+00453ba8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00453ba8 RELOCATION_MATCH CHitLocationsDef::??_GCHitLocationsDef@@UAEPAXI@Z

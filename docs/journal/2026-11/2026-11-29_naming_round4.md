@@ -1344,3 +1344,15 @@ because the three descriptive lines were not registered before land_all; the pk 
 (R-WFB1-AMBIG rules them EQ; land_check should accept them). One verifier wrote stray files into the repo root by a relative path
 (removed before the landing). Rulings: BRIEF_NF_BATCH.md top entry.
 
+
+### wfr1: header round wfh4 + naming round wfn3 (2026-12-01)
+One workflow, 22 agents: two header lanes (ten `F-WB1-*` items) and two naming pools, a porter and an adversarial verifier per unit.
+46 rows landed in two passes. Pass 1 (commit 79226ed203): 26 rows in 8 header units on four new Def headers, `CAnimFilterOf2Groups.h`,
+`CConsoleVariable.h` and opt-ins on six existing headers; 17 moves, agree_pdb 32,809 -> 32,816. Pass 2: naming batches N1 (7 rows) and
+N2 (13 rows); 18 moves, agree_pdb 32,831. 19 more baked-address rows grade genuine (40 of 48). Verifier results that changed the landing:
+THINGMGR blocked (row-local classes kept although the headers serve), 0x00788555 pulled from the melee-trap unit (leaf-referenced NEQ
+copies), one wrong table delete in N2 turned into a rewitness (the porter's census missed landed 0x008B8BC0), two wrong caller comments
+in N1. Coordinator slips: the batch prefix was passed to land_all as a path (dirs nested, moved by hand); the hand-back copy carried a
+verifier sandbox and failed the screen; N2's header respell had to be applied after the pre stage. pk findings were all written down as
+expected before the runs (the 0x00834CD0 catalog-self conflict, EQ_AMBIG copies). Rulings: BRIEF_NF_BATCH.md top entry (RN-N2-1..3,
+RN-WN3A-1 / -3 / -4 / -5, RN-WH4B-2). Follow-ups: 20 HEADER_QUEUE items and the FOLLOWUPS files in `pending/2026-12-01_wfr1_handback/`.

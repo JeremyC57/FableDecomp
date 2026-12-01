@@ -1,0 +1,6 @@
+V2 verifier of wfn3 P2 batch N2 (2026-12-01). Re-grade: evidence/vland_N2{h,n}.txt, strict_N2{h,n}.txt; batches/N2/evidence (objcmp, pk, name_gate).
+FIX  0096aad0  TABLE_CHANGES delete of ?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ -> 00666d10 is wrong: landed 0x008B8BC0 still emits it
+               (evidence/008b8bc0_und_GetCombatTypeDef.txt; its source line 33). Rewitness to 008b8bc0 (HAND), never delete (R522-6). 00666d10 stays 6 spellings.
+NOTE 008e5480  hdr_cannot_serve.txt: slots 57/58 ARE declared on CTCPhysicsBase (engine/CTCPhysicsBase.h:109,111); only GetOnSurfaceParameters (and maybe slot 90 by name) is missing.
+NOTE rulings   RN-N2-1 (012b5a80 new split), RN-N2-2 (??1CCodaObject untabled), RN-N2-3 (virtual on row-local CTrack) are coordinator calls.
+NOTE 00b48e10  wfh4 HEAP edits engine/CDynamicObjectHeap.h: new row re-graded on that header RELOCATION_MATCH PASS.

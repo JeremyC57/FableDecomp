@@ -1,0 +1,8 @@
+batch	tag	address	line	action	note
+N1	nf303	0x009FC550	729	pull_and_restore	relocation target of 0x0042D9A0 (HEAD ?Dtor@CDefPointeeBase@@QAEXXZ, untabled; new ??1CResource@@UAE@XZ, the target's self: one stand-in binder fewer). Named in column 2.
+N1	nf359	0x0044C1BB	2799	pull_and_restore	names 0x0044C0C0 in column 4 only (??0CSubDefClassBase@@QAE@XZ, a relocation target of 0x0045264E, HEAD and new alike; spelling unchanged). The line's own row is not in the run.
+N1	nf372	0x004E0A05	2824	pull_and_restore	names 0x0044C0C0 in column 4 only (as above). The line's own row is not in the run.
+N1	nf415	vtable	3156	pull_and_restore	names 0x01230BA0 in column 4 only (rows that store the vftable VA as an integer; none is in the run). 0x0042D9A0 now binds it as ??_7CDefPointeeBase@@6B@.
+N1	nf324	0x0042DA10	2150	pull_and_restore	slot target (slot 10 of ??_7CHitLocationsDef@@6B@, emitted by 0x0045264E / 0x00453BA8): the pair is withheld (R527-1, stand-in self); the line's own row is not in the run. F-WN3A-3.
+N1	nf324	0x0042DAA0	2151	pull_and_restore	slot target (slot 24), as above.
+N1	nf324	0x00454993	2175	pull_and_restore	slot target (slot 19, CHitLocationsDef::Copy), as above.

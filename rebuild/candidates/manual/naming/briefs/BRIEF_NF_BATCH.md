@@ -1,3 +1,47 @@
+- **wfr1 round (2026-12-01; coordinator via the advisor): header round wfh4 (10 items) and naming round wfn3 (2 pools), porter ->
+  adversarial verifier.** 46 rows land (26 in 8 header units, 20 in naming batches N1 / N2; agree_pdb 32,809 -> 32,831).
+  Landing: `batches/2026-12-01_landing_wfh4_defs/README.md`, `batches/2026-12-01_landing_wfn3_n1/README.md`.
+  - **RN-N2-1: yes.** Tabling `??_7CCodaListener@@6B@` at 0x012B5A80 lands although the datum moves standin -> split_unknown (1 -> 2
+    spellings): the same trade as RN-B1P2-1 under R495-2, with the descriptive line registered first. F-N2-3 closes the split.
+  - **RN-N2-2: land as handed.** `??1CCodaObject@@UAE@XZ` -> 0x00C4CF40 stays untabled (NF530-7 debt); the descriptive add goes with
+    the 0x00C4CF40 respell (F-N2-4).
+  - **RN-N2-3: yes.** `virtual` on UpdateDesiredPos in 0x0087B910's row-local NCameraModes::CTrack is digest slot-respell form (i): the
+    class has no engine header, layout and leaf are unchanged, DEBT line D-N2-1.
+  - **RN-WN3A-1: no.** An interim owner that embeds a moved class by value in a made-up owner (NF565-1, RN-W3-1) does not land;
+    0x004E108C / 0x004E2D89 wait for the header unit F-WN3A-2.
+  - **RN-WN3A-3: yes.** `delete new X;` in an anonymous-namespace function is accepted as the emission harness of a ctor-owner row
+    whose constructor is the implicit one (0x0045264E), with a DEBT line naming the harness. The object must define the `??0` leaf.
+  - **RN-WN3A-4: yes.** A slot pair the unit's own object emits onto itself goes in HAND with a landed witness outside the run, and is
+    applied only when the target's respell lands.
+  - **RN-WN3A-5: a sampled emitter census is debt when the unit only adds or rewitnesses lines.** A unit that deletes or retires a
+    spelling needs the full R522-6 census (N2's 0096aad0 delete was wrong on exactly this: landed 0x008B8BC0 still emits the pair;
+    the coordinator turned it into a HAND rewitness).
+  - **RN-WH4B-2: yes.** The header is the place for the inline class-delete body (follows RN-B3-4).
+  - **RN-WH4A-CV-3: debt.** Pick-any NOADDR implicit constructors pulled in by scaffolding (`leafref n / reach n`) land (R524-1).
+  - **Edited tests that do not link the row** (0x00C0C930, 0x00C0C950) land as the verifier graded them; debt under R-WFB1-TEST.
+  - **A header hunk that wraps an existing declaration in `#ifndef <new opt-in>`** (engine/CKrakenDef.h) is a body change, allowed
+    with every includer shown equal (RHP14-1): equiv_check over the 11-row closure with a planted-token control, plus object-equal
+    regrades of 5 by the verifier.
+  - **Blocks kept:** F-WB1-THINGMGR (0x0051DF80 keeps a row-local ThingLList and CThingManager although the headers serve: re-port),
+    0x00788555 (leaf-referenced NEQ copies, RN-W2B-1), SDM1 / 0x00CD3F40 (RN-WH4B-1 open), 0x00414F30 (RN-WH4A-CV-1 / -2 open).
+  - **A unit that respells a declaration under an EXISTING opt-in** (engine/CTCPhysicsBase.h, GetGroundSizeZAt) is allowed when every
+    user of the macro is in the unit and the change is claimed as a `header` item (COORDINATION section 3). The header is applied
+    between the lander's pre and land stages.
+  - **RN-WH4B-TM-1: no.** A binder whose object keeps a leaf-referenced NEQ copy (0x004C97B0, `??0CInterfaceVector` at 0x004CC290) does
+    not land as a respell, in the target's unit or alone: the 0x00788555 case (R502-2 / RN-W2B-1). Make the copy EQ first (F-WH4B-TM-1).
+  - **RN-WH4A-CV-2: the reach column decides.** 0x00414F30's gained `??_GCConsoleCommandBase` copy reads NEQ at table address 0x00414FC0.
+    If pk shows it `reach y` (a constructor normally reaches it through the vftable it stores) the row is held until a header form
+    whose `??_G` expands the destructor (F-WH4A-CV-2); only `leafref n / reach n` makes it debt, naming the four HEAD rows.
+  - **RN-WH4A-CV-1: yes, on conditions.** A TU-internal scaffolding class that makes the compiler emit a header-inline constructor of an
+    abstract class is the RN-WN3A-3 family (precedent: landed 0x00413780): anonymous namespace, never called, a DEBT line, any pragma
+    placed after the includes. Moot until CV-2 clears.
+  - **RN-WH4B-1: yes.** SDM1's PDB table add may move datum 0x0143E920 standin -> split_fixable (1 -> 2, both counts stated), the
+    RN-N2-1 trade. SDM1 has no verifier verdict yet: it lands only after a re-grade and a verifier pass, best in one unit with
+    F-WH4B-2's two rows so no split opens.
+  - Post-landing hand line (witness stage, self check): `??_E?$CDynamicObjectHeap@$0JM@$0IDE@@@UAEPAXI@Z` -> 0x00AF8A70, witness
+    0x00AF89F0. The derived `other_spelling` slot lines (six CDefClassBase / CHitLocationsDef slots, `??_ECVertexBufferBase`) stay
+    withheld under R527-1 (F-WN3A-3).
+  - **Still open:** R-WFM2P1-3, R-WFM2P1-2 (tests of new rows that model everything locally).
 
 - **wfb1 baked-address workflow (2026-12-01; coordinator via the advisor): 48 rows in four pools, porter -> adversarial verifier.**
   21 rows land in B1-B4 (24 moves, agree_pdb 32,809); all 21 go from purity `baked_address` to `genuine`.

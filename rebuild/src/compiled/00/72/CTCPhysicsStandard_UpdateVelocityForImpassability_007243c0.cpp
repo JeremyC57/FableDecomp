@@ -26,7 +26,7 @@
 
 void CTCPhysicsStandard::UpdateVelocityForImpassability(const C3DVector& current_pos, C3DVector& velocity)
 {
-    float map_z = GetGroundHeight(current_pos);
+    float map_z = GetGroundSizeZAt(current_pos);
     if (current_pos.Z - map_z < 0.7f) {
         float map_gap = current_pos.Z - map_z;
         std::vector<float> impassability_factor_around;
@@ -53,7 +53,7 @@ void CTCPhysicsStandard::UpdateVelocityForImpassability(const C3DVector& current
         if (magnitude > 0.0f && dot > 0.0f) {
             velocity += final_force;
             if (!IsOnMeshSurface()) {
-                float new_z = GetGroundHeight(current_pos + velocity) + map_gap - current_pos.Z;
+                float new_z = GetGroundSizeZAt(current_pos + velocity) + map_gap - current_pos.Z;
                 velocity.Z = new_z;
             }
         }

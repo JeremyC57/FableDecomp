@@ -1,20 +1,19 @@
 // CTCPhysicsStandard::GetOnSurfaceParameters(const vector<CThing*>& things, bool& onSurface, bool& onGround, const C3DVector& pos, CTCPhysicsBase*& surface) -- when this body collides with things, probe each colliding thing's physics for a surface just under the position (within 0.15 above it and above the lowest reachable height) and record it; on the ground when within 0.04 of the ground height
-// Leaf: GetOnSurfaceParameters
+// Leaf: ?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E5480, 352 bytes (`ret 0x14`).
-// Callees: CTCPhysicsBase ground-height query 0x00880200 (catalog "CSpellContainerList::AddChild", a byte twin; descriptive name);
+// Callees: CTCPhysicsBase::GetGroundSizeZAt 0x00880200 (Ego_r.pdb / FableWin.pdb, protected const; wfn3 2026-12-01: was GetGroundHeight);
 //          virtual slots 57 (+0xe4, CollidesWithThings) and 58 (+0xe8, CollidesWithThingsOneWay) on this and on each thing's
 //          physics; slot 90 (+0x168, the surface probe; descriptive name).
 // Layout: CTCPhysicsBase::Radius +0x34 (engine/CTCPhysicsBase.h agrees; local model because the header's vptr is a void* and
 //          this row dispatches three virtuals); CThing physics component +0x60 (descriptive).
+// wfn3 (2026-12-01): the row-local C3DVector replaced by engine/C3DVector.h (same X/Y/Z, default and component constructors) and the
+//          row's own fabs / fabsf declarations by <math.h> (the header includes it); the 0x00880200 callee respelled to the PDB
+//          GetGroundSizeZAt (protected const). The CTCPhysicsBase / CTCPhysicsStandard models stay row-local: the engine headers declare
+//          no slot 90 and no GetOnSurfaceParameters (header lane).
 // Shape: the hit record (inline ctor, Fraction = 1) is built between `down` and `lowest`, which makes VC store -radius and
 //          reload it (`fstp ; fld`) instead of `fst`.
-extern "C" double __cdecl fabs(double);
-inline float fabsf(float x) { return (float)fabs(x); }
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() {}
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
-};
+#include <math.h>
+#include "engine/C3DVector.h"
 struct CSurfaceHit {                                // descriptive: the probe's out record
     C3DVector Pos;
     C3DVector Normal;
@@ -51,7 +50,8 @@ public:
     virtual bool ProbeSurface(CTCPhysicsBase* other, const C3DVector& pos, const C3DVector& start, CSurfaceHit& hit);   // slot 90 (+0x168)
     unsigned char _pad04[0x34 - 0x04];
     float         Radius;                           // +0x34
-    float GetGroundHeight(const C3DVector& pos);    // 0x00880200
+protected:
+    float GetGroundSizeZAt(const C3DVector& pos) const;   // 0x00880200 Ego_r.pdb / FableWin.pdb ?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z (wfn3: was the public non-const GetGroundHeight, in no PDB set)
 };
 class CTCPhysicsStandard : public CTCPhysicsBase {
 public:
@@ -61,7 +61,7 @@ public:
 void CTCPhysicsStandard::GetOnSurfaceParameters(const CThingVector& things, bool& onSurface, bool& onGround, const C3DVector& pos, CTCPhysicsBase*& surface)
 {
     surface = 0;
-    float groundHeight = GetGroundHeight(pos);
+    float groundHeight = GetGroundSizeZAt(pos);
     if (CollidesWithThings() || CollidesWithThingsOneWay()) {
         onSurface = false;
         float radius = Radius;

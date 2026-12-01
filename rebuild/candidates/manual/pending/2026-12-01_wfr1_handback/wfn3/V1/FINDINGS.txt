@@ -1,0 +1,40 @@
+V1 verifier of wfn3 P1 batch N1 (2026-12-01, HEAD 15be84dc4f). 7 rows / 4 units. No block, no fix. All 7 cleared.
+Re-grade (evidence/vland_N1{h,n}.txt, strict_N1{h,n}.txt; batches/N1/evidence objcmp, pk, name_gate, syms):
+  vland HEAD = new: RELOCATION_MATCH PASS x5, MATCH PASS x2 both sides; strict HEAD HEADER_POLICY x3 + PASS x4 -> new PASS x7.
+  leaf RAW_EQUAL + RELOC_OFFSETS_EQUAL x7; every Leaf defined by its new object; name_gate 5/3/3/4/2/4/2 -> PASS/PASS/PASS/2/1/2/1.
+  purity genuine -> genuine x7 (crawl/purity.py). .drectve differs only on 004df9cc / 004df9ef (/alternatename of the declaration-only
+  __destroy_aux; RHS ?__destroy_aux@std@@YIXPAV<T>@@0ABU__false_type@1@@Z in no table line; landed precedent 0x005BC0D3 same form).
+PDB names (exact-field grep of the three sets): ??_GCDefPointeeBase egod; ??_ECDefPointeeBase fablewin; ??0CHitLocationsDef egor+fablewin;
+  ??_GCHitLocationsDef fablewin; ??_ECHitLocationsDef egod; ??1CHitLocationsDef fablewin; Transfer egor+fablewin; GetSizeofClass fablewin;
+  both ~vector selves fablewin. The two __destroy_aux selves: no PDB set, std-scoped (135 table lines of the same PAV form).
+  rtti-vtables-full: 0x0042D9A0 and 0x00453BA8 are slot 0 of one vftable each (no fold).
+Old-spelling census: ?CHitLocationsDef_dtor only in 00453ba8's source (delete ok). Rewitness targets compiled at HEAD (witness501s one):
+  0042dab0 emits ?g_vtable -> 01230ba0; 004eabc2 / 004eaf10 emit ?AutoTinyFinishRead_004da5e2 / _004da5fe; 00453b15 emits
+  ??_7CDefPointeeBase slot 0 ??_ECDefPointeeBase. apply_table --dry on the final files: misses 0, multi-target 21 -> 21.
+New-self census (41 landed rows that include the Def headers / name the vectors, compiled at HEAD; evidence/newself_census_*):
+  no landed row object defines either ~vector self or either fastcall __destroy_aux self (only cdecl YAX forms); ??1CHitLocationsDef
+  only in its own row 00453bc4 (pick-any).
+Slots (evidence/slots/PAIRS.tsv, my derive against the HEAD table / lwb1 records): 10 + 25 slots, all resolved; tabled slots 0 / 18 / 20
+  of ??_7CHitLocationsDef have target selves in the batch (??_G) or agree_pdb at HEAD; six stand-in-target pairs withheld.
+pk --addrs on all 7 new objects: 0 NEQ; ??_GCDefPointeeBase EQ 36/36 @0042d9a0, ??_GCHitLocationsDef EQ 28/28 @00453ba8,
+  ??0CHitLocationsDef EQ 29/29 @0045264e, ??1CHitLocationsDef EQ 31/31 @00453bc4 (reach y), ~vector<long> EQ @00cd2d0b.
+Definer: self_symbols lookup of all 47 new defined names -> only 0045264e (in run) and 00453bc4 (pick-any both sides).
+T3 (43 addresses, every column): the same 7 lines as T3_PULL; none names a batch row. HOLDS / HEADER_QUEUE / UNMATCHED_ROWS: no batch row
+  (HOLDS line 333 names 0x004DF9CC only inside 0x004E108C's route text). Locks: all 7 `released`. Claims: only wfn3 pool 1.
+Not re-run by me: the tracker dry run (EXPECTED_MOVES = the porter's trkdiff_N1.tsv status moves; HEAD statuses checked in lwb1 after.json),
+  laymove (porter's 11 numeric lines read), the 3,705-row ??_7CDefPointeeBase census (RN-WN3A-5).
+NOTES for the coordinator: see the structured hand-back.
+
+Addendum (after the last checks):
+FIX  004da5e2 / 004da5fe (comment only): the Identity lines list 0x004DBCFD and 0x004DD641 as callers ("the other ... vector members").
+     They are not: evidence/callers.txt attributes the call sites 0x004DBD99 / 0x004DBDA8 / 0x004DD698 / 0x004DD6A5 to the nearest preceding
+     landed row; 0x004DD641 is 49 bytes (ends 0x004DD672; its source line 3) and neither row's source or object references 0x004DA5E2 /
+     0x004DA5FE (oldspelling_census.tsv: `-`). Drop the two addresses from both comments (no object change).
+NF531-1 src half: the /alternatename right-hand sides ?__destroy_aux@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@1@@Z and the
+     CShoveHaPennyRegionDef one are in no rebuild/src file, no self_symbols line, no table line; every landed caller of the two targets
+     (004eaad0, 004eabc2, 004edab7, 004eae1e, 004eaf10) is tabled under another spelling.
+Definer cross-check against lwb1 after.json `(self)` spellings of the 47 new defined names: only 0045264e and 00453bc4.
+RN-WN3A-3: no landed row has a `// Leaf: ??0` with `delete new`; the landed precedent is `delete new X;` in ??_G rows (0x0046EF6B ...)
+     and the thin-row pattern 0x0044F65A (owner 0x0044C108 still row-local). Unit 0045264e rests on that open ruling.
+NOTE HOLDS.tsv:333 (0x004E108C route "one unit: 0x004E108C + 0x004DF9CC + 0x004E2D89") goes stale: rewrite at landing (RN-WN3A-1).
+NOTE the wfn3 pool 1 claim line does not name the co-rows 0045264e, 004da5e2, 004df9ef, 004da5fe.

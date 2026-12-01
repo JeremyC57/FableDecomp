@@ -1,0 +1,4 @@
+004df9cc	std::vector<CPrizeScoreDef>	~vector
+004da5e2	std	__destroy_aux<CPrizeScoreDef*>
+004df9ef	std::vector<CShoveHaPennyRegionDef>	~vector
+004da5fe	std	__destroy_aux<CShoveHaPennyRegionDef*>

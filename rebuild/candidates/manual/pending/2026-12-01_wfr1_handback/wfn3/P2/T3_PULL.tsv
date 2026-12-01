@@ -1,0 +1,18 @@
+batch	tag	address	line	action	note
+N2	nf290	0x006AC390	265	pull_and_restore	0x004365B0 (the const LowerBound) is a relocation target of 0x0087B910, HEAD and new alike; the line is about other rows; unchanged by N2
+N2	nf303	0x00A01B50	583	pull_and_restore	0x00A01B50 (CBaseIntelligentPointer::GetPItem) is a relocation target of 0x0087B910 and 0x0096AAD0, HEAD and new alike; census port item, not answered here
+N2	nf303	0x004C73D0	789	pull_and_restore	0x004C73D0 (CThing::GetPos) is a relocation target of 0x0096AAD0, HEAD and new alike; census port item, not answered here
+N2	nf303	0x0049D810	819	pull_and_restore	0x0049D810 (CWorld::GetWorldSeed) is a relocation target of 0x0096AAD0, HEAD and new alike; census port item, not answered here
+N2	nf303	0x0063A300	822	pull_and_restore	0x0063A300 (CWorldMap::GetGroundSizeZAt) is a relocation target of the new 0x00880200 (bound by its PDB self; the @FableSpellConsume_880200@4 stand-in line is deleted: 3 -> 2 spellings); the line is a census port item for its other binder (0x006CD9C0), not answered here
+N2	nf308	0x006AF630	1041	close	the line asks for the port of binder 0x00880200 off its extern "C" _FableSpellWrap_880200@4 stub for 0x006AF630: N2 re-ports 0x00880200 onto engine/CTCPhysicsBase.h, where it binds ?GetWorldMap@CTCPhysicsBase@@IBEABVCWorldMap@@XZ (the self of 0x006AF630); the stub line is deleted and 0x006AF630 closes to agree_pdb in the dry run
+N2	nf315	0x0084D080	1377	close	the line asks for 0x0087B910 to stop binding ?Refresh_0084d080@CTrack@NCameraModes@@QAEXXZ: N2 ports the row onto engine/NCameraModes_CBase.h (CTools type and CBase base in its model), it binds the PDB ?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ; 0x0084D080 closes to agree_pdb
+N2	route4-identity	0x005E0010	1717	close	identity answered: 0x005E0010 is re-landed as ??_GCAnimComponentStrikeSpeedMultiplier@@UAEPAXI@Z (FableWin, slot 0 of the RTTI vftable 0x01255800) on the engine header; rtti_conflict -> agree_pdb
+N2	nf321	0x00904EE0	2045	pull_and_restore	names 0x004365B0 in its text only (relocation target of 0x0087B910, unchanged); the line's own address 0x00904EE0 is not touched
+N2	nf321	0x00965520	2050	pull_and_restore	names 0x004365B0 in its text only (relocation target of 0x0087B910, unchanged); the line's own address 0x00965520 is not touched
+N2	nf324	0x005DB470	2273	close	0x005DB470 is ported to ?Clone@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ on the engine header (the skipped port the line records; laymove r3 reads the new source with numeric offsets, the lander's own precheck decides)
+N2	nf324	0x00A19B50	2408	close	0x00A19B50 is ported to the FableWin const GetNeighbours spelling; the unit reason of the line (the stand-in shared with 0x00A19B60) is answered by porting both rows in one unit
+N2	nf324	0x00A19B60	2409	close	0x00A19B60 is ported to the FableWin GetNeighbours spelling, in one unit with 0x00A19B50
+N2	nf340	0x0040F020	2744	pull_and_restore	0x0040F020 (non-const LowerBound) is a relocation target of 0x0096AAD0 and a pick-any copy its object keeps (HEAD and new, EQ at 0x0040F020); the pick-any debt item is not answered here
+N2	nf418	floatpool	3163	pull_and_restore	float-pool line (column 2 is `floatpool`): names 0x0122DED4 / 0x0122DEDC, __real constants 0x0087B910 and 0x007243C0 read, HEAD and new alike; not touched
+N2	nf418	0x006CFEC0	3164	pull_and_restore	names the float constant 0x0122DEDC in its text (read by 0x007243C0, unchanged); the line's own address 0x006CFEC0 is not touched
+N2	nf435	family	3265	pull_and_restore	family line (column 2 is `family`): the two CVectorMap<ETCInterfaceType> LowerBound addresses are relocation targets of 0x0096AAD0 / 0x0087B910, unchanged by N2

@@ -335,13 +335,14 @@ address	set	witnessed_by_other_row	symbol
 004520c7	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EUIInventoryCategory@@@@QAEXAAVCMemoryDataInputStream@@AAW4EUIInventoryCategory@@@Z
 004521f3	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ENoiseType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ENoiseType@@@Z
 00452593	fablewin	n	?Transfer@CSpecialAbilitiesDrainLifeDataDef@@UAEXAAVCPersistContext@@@Z
-0045266b	fablewin	n	?GetSizeofClass@CHitLocationsDef@@UAEKXZ
+0045266b	fablewin	y	?GetSizeofClass@CHitLocationsDef@@UAEKXZ
 00452738	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EContextSensitiveType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EContextSensitiveType@@@Z
 0045294b	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EHeroTitle@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHeroTitle@@@Z
 00452aa1	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECompositeBlendType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECompositeBlendType@@@Z
 00452d8e	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EObjectAugmentationType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EObjectAugmentationType@@@Z
 00452e42	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EHeroAbility@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHeroAbility@@@Z
 00453884	fablewin	n	?GetSizeofClass@CDegradableDef@@UAEKXZ
+00453bc4	fablewin	y	??1CHitLocationsDef@@UAE@XZ
 00453e1a	fablewin	y	??1CCombatAbilityBlockingData@@UAE@XZ
 00453e6a	fablewin	n	??0CCombatAbilityBlockUnarmedAttackDef@@QAE@XZ
 00453e84	fablewin	n	??0CCombatAbilityBlockLightWeaponAttackDef@@QAE@XZ
@@ -4148,6 +4149,8 @@ address	set	witnessed_by_other_row	symbol
 00a18b50	fablewin	n	?HasCollidedWithTriangleAt@CPhysicsMesh@@ABE_NABVC3DTriangle2@@MABVC3DVector@@1MAAV3@2@Z
 00a19ab0	fablewin	n	?Save@CClass@@UAEXAAVCCharString@@@Z
 00a19b10	fablewin	n	?UpdateLastPosition@CNavigatorFlyer@@UAEXABVC3DVector@@@Z
+00a19b50	fablewin	y	?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+00a19b60	fablewin	y	?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
 00a19b70	fablewin	y	?IsNeighbourOf@CANavQuadTreeNode@@UBE_NPBV1@@Z
 00a19b80	fablewin	y	?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ
 00a19ba0	fablewin	y	?IsSwitchable@CANavQuadTreeNode@@UBE_NXZ

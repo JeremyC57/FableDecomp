@@ -2988,8 +2988,6 @@ _SpiritHelper	00694d10	008545f0
 ??_7CCreatureAction_InterruptableMidAttackAutoTurn@@6B@	012778cc	0087e690
 ??_7CCreatureAction_StabbedToDeath@@6B@	01277b74	0087e7a0
 ??_7CCombatAction_StabThing@@6B@	01277e84	0087fdf0
-@FableSpellConsume_880200@4	0063a300	00880200
-_FableSpellWrap_880200@4	006af630	00880200
 ??_7CStackEntry@@6B@	01277ff0	008808e0
 ??_7ICustomProcessInterface@@6B@	01278000	00880920
 ??$Process@U?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAU?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@01@PAVICustomProcessInterface@01@@Z	00883640	00880e50
@@ -5750,7 +5748,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CVtable_012b5a84@@6B@	012b5a84	00c3cea0
 ??1CAIStateGroupBase_00c3cf40@@QAE@XZ	00c4cf40	00c3cf40
 ?Cleanup@CAIStateGroup_CreatureUseCoverBase@@QAEXXZ	00c44170	00c3cf40
-?dtor@RM@@QAEXXZ	00c4cf40	00c3d7b0
 ??_7SExpSpendUndo_00c3d7d0@@6B@	012b5870	00c3d7d0
 ??0CIcicleData@@QAE@XZ	00c42d60	00c3d970
 ??_7C3DAnimationUtil@@6B@	012b5ab0	00c3d970
@@ -6330,7 +6327,7 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ?BaseDtor_0099a300@@YIXPAX@Z	0099a300	004016b0
 ?Member599270@@YIXPAX@Z	0099a920	004016b0
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	0041bd80
-?g_vtable@@3PAPAXA	01230ba0	0042d9a0
+?g_vtable@@3PAPAXA	01230ba0	0042dab0
 ??1CCharString@@QAE@XZ	0099eae0	00443cf0
 ??1CMiniMapDisplay@@UAE@XZ	00442610	00443cf0
 ??1CDraw2DText@NPlayerGui@@QAE@XZ	00443140	00444d70
@@ -14590,7 +14587,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CModeBase@@QAE@AAVCThing@@@Z	0073eac0	008e1150
 ?resize@C3DVectorVector@@QAEXKABVC3DVector@@@Z	0075c040	008e1150
 ??0CModeDragonFlying@NCreatureMode@@QAE@PAVCThing@@ABU?$vector@VC3DVector@@@@ABVC3DVector@@MV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008e1150	008e1580
-?GetGroundHeight@CTCPhysicsBase@@QAEMABVC3DVector@@@Z	00880200	008e5480
+?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z	00880200	008e5480
 ?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z	008e5480	008e55e0
 ?Erase@IntelligentThingVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@PAV2@0@Z	004ac0f0	008e6940
 ??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@PAVCThingCreatureBase@@0@Z	008c2cb0	008e8760
@@ -15584,7 +15581,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 @CTattooDef_dtor@4	0044fa6d	0044fa51
 ?CGameDefinitionManager_dtor@@YIXPAX@Z	00450bff	00450be3
 ?CVillagePeopleDef_dtor@@YIXPAVCVillagePeopleDef@@@Z	00453b15	00453af9
-?CHitLocationsDef_dtor@@YIXPAVCHitLocationsDef@@@Z	00453bc4	00453ba8
 ?CDegradableDef_dtor@@YIXPAX@Z	0045460a	004545ee
 ?CMaterialDef_dtor@@YIXPAVCMaterialDef@@@Z	00455d44	00455d28
 @CSimVoice_dtor@4	00455e59	00455e90
@@ -15972,8 +15968,8 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CActiveFile_helper_004dbc3a@@YIXPAUCActiveFile@@@Z	004dbc3a	004dd56c
 ?AutoTinyFinishRead_004da5a1@@YIXPAX0PAD@Z	004da5a1	004df88a
 ?AutoTinyFinishRead@@YIXPAX0PAD@Z	004da5bd	004df907
-?AutoTinyFinishRead_004da5e2@@YIXPAX0PAD@Z	004da5e2	004df9cc
-?AutoTinyFinishRead_004da5fe@@YIXPAX0PAD@Z	004da5fe	004df9ef
+?AutoTinyFinishRead_004da5e2@@YIXPAX0PAD@Z	004da5e2	004eabc2
+?AutoTinyFinishRead_004da5fe@@YIXPAX0PAD@Z	004da5fe	004eaf10
 ?AutoTinyFinishRead_004da61a@@YIXPAX0PAD@Z	004da61a	004dfa12
 ?Consume_004da636@@YIXPAX0PAD@Z	004da636	004dfa35
 ?AutoTinyFinishRead_004da655@@YIXPAX0PAD@Z	004da655	004dfa66
@@ -25187,8 +25183,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?StopCurrentSpeech@CTCTalk@@QAEXXZ	006e2e60	0095f660
 ?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	006edc50	00962a90
 ??$GetSubDef@UCWhisperRetreatDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCWhisperRetreatDef@@@@@Z	00956590	0096a7a0
-?FindValidCombatPositions@CAIStateGroup_WhisperPotionCombat@@QAE_NPAVC3DVector@@@Z	0096a3c0	0096aad0
-?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ	00666d10	0096aad0
+?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ	00666d10	008b8bc0
 ?DivideByGameSpeed@@YGMM@Z	00415fd3	0096f570
 ?CanBeTargeted@CTCLightningTarget@@QAE_NPAUSMatch@1@ABQAVCThing@@@Z	00970190	0096f770
 ?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAMPAPAVCThing@@J_N@Z	00877c40	0096f770
@@ -34238,7 +34233,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?g_LightningBeamLargeEffect@@3JA	013bae14	007a09b0
 ?DisplayMiniGameInfo@CDrawQuestInfo@@QAEX_NJJ@Z	00654593	007b0950
 ?StopSound@CTCSoundEmitter@@QAEXK@Z	0066add0	007b0950
-?Refresh_0084d080@CTrack@NCameraModes@@QAEXXZ	0084d080	0087b910
 ?GetPullBackAmount@CTCHeroRangedAttacks@@QBEMXZ	00789a70	008ea220
 ?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	008e9950	008ea220
 ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	007e7450	00dd6440
@@ -40784,3 +40778,17 @@ __imp___strrev	014401b8	00c0c950
 ?ProcessCommandLine@CConsoleVariable@@EAE_NABVCCharString@@AAVCConsole@@@Z	009ec430	00413780
 ?GetFormattedName@CConsoleVariable@@EBE?AVCCharString@@XZ	009ea490	00413780
 ?GetHelp@CConsoleVariable@@EAE?AVCCharString@@XZ	009ea3c0	00413780
+??1CHitLocationsDef@@UAE@XZ	00453bc4	00453ba8
+??_ECHitLocationsDef@@UAEPAXI@Z	00453ba8	0045264e
+?Transfer@CHitLocationsDef@@UAEXAAVCPersistContext@@@Z	0046c6e0	0045264e
+?GetSizeofClass@CHitLocationsDef@@UAEKXZ	0045266b	0045264e
+??$__destroy_aux@PAVCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z	004da5e2	004df9cc
+??$__destroy_aux@PAVCShoveHaPennyRegionDef@@@std@@YIXPAVCShoveHaPennyRegionDef@@0ABU__false_type@0@@Z	004da5fe	004df9ef
+??_7CCodaListener@@6B@	012b5a80	00c3d7b0
+?Clone@CAnimComponentStrikeSpeedMultiplier@@UBEPAVCAnimComponentBase@@XZ	005db470	005e0010
+??_ECDefPointeeBase@@UAEPAXI@Z	0042d9a0	00453b15
+?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	00a19b50	0122aad0
+?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ	00a19b60	0122aad0
+?DoLock@CVertexBufferWin32@@EAEPAEKKK@Z	00a63240	009e2830
+?DoSizeof@CVertexBufferWin32@@EBEKXZ	00a63140	009e2830
+??_E?$CDynamicObjectHeap@$0JM@$0IDE@@@UAEPAXI@Z	00af8a70	00af89f0
