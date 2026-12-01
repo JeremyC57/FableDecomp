@@ -1,0 +1,23 @@
+# leaf ??0CExplosionDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	bf,c	pickany	36	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCExplosionRing@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCExplosionRing@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCExplosionRing@@V1@V?$allocator@VCExplosionRing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCExplosionRing@@@std@@QAEXPAVCExplosionRing@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCExplosionRing@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCExplosionRing@@@std@@YAXPAVCExplosionRing@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCExplosionRing@@V1@V?$allocator@VCExplosionRing@@@std@@@std@@QAE@ABV?$allocator@VCExplosionRing@@@1@PAVCExplosionRing@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAE@ABV?$allocator@VCExplosionRing@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCExplosionRing@@V1@@std@@YAXPAVCExplosionRing@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAE@ABV?$allocator@VCExplosionRing@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCExplosionRing@@@std@@YAXPAVCExplosionRing@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	36	-	n	n	?EmitCExplosionDef@?A0xf0af9789@@YAXXZ
+EQ	EQ	004e30ac	o	pickany	28	28	n	n	??_GCExplosionDef@@UAEPAXI@Z
+EQ	EQ	004e30c8	a2,c,o	pickany	31	31	n	n	??1CExplosionDef@@UAE@XZ

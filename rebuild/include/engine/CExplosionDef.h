@@ -40,6 +40,16 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CEXPLOSIONDEF_VIRTUAL_DECLS
+    // Opt-in (wfh5 F-WN3A-1; unit 0x004E1341 the implicit constructor + 0x004E30AC the scalar deleting destructor): declarations only, no
+    // layout change. The overrides retail's vftable 0x012425F4 holds in slots 18 / 19 (rebuild/manifest/rtti-vtables-full.tsv:
+    // Transfer 0x004EB02F, Copy 0x004E2ECA; GetSizeofClass 0x004E135E is the FABLE_RETAIL_CEXPLOSIONDEF_RTTI_DECLS opt-in above, define both), in the
+    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
+    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(24, sizeof(CExplosionDef)==0x70);
 #endif

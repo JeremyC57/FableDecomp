@@ -1,0 +1,2 @@
+# leaf ??0CTextureReplacementDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0SZeroed@@QAE@XZ

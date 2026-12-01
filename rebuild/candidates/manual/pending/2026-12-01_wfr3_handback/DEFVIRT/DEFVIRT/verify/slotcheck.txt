@@ -1,0 +1,50 @@
+SLOTADD ??_ECVillagePeopleDef@@UAEPAXI@Z 00453af9 witness 004525b3 -> EMITTED slot 0 by 004525b3
+SLOTADD ?Transfer@CVillagePeopleDef@@UAEXAAVCPersistContext@@@Z 0046a80e witness 004525b3 -> EMITTED slot 18 by 004525b3
+SLOTADD ?GetSizeofClass@CVillagePeopleDef@@UAEKXZ 004525e3 witness 004525b3 -> EMITTED slot 20 by 004525b3
+SLOTADD ??_ECTextureReplacementDef@@UAEPAXI@Z 004563ad witness 00454673 -> EMITTED slot 0 by 00454673
+SLOTADD ?GetSizeofClass@CTextureReplacementDef@@UAEKXZ 00454690 witness 00454673 -> EMITTED slot 20 by 00454673
+SLOTADD ??_ECCreatureGeneratorDef@@UAEPAXI@Z 004e0529 witness 004de1df -> EMITTED slot 0 by 004de1df
+SLOTADD ?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z 0074c5f0 witness 004de1df -> EMITTED slot 18 by 004de1df
+SLOTADD ?Copy@CCreatureGeneratorDef@@UAEXPBVCDefClassBase@@@Z 004e2442 witness 004de1df -> EMITTED slot 19 by 004de1df
+SLOTADD ?GetSizeofClass@CCreatureGeneratorDef@@UAEKXZ 004de200 witness 004de1df -> EMITTED slot 20 by 004de1df
+SLOTADD ??_ECFishingDef@@UAEPAXI@Z 004e0dcf witness 004de8f5 -> EMITTED slot 0 by 004de8f5
+SLOTADD ?Transfer@CFishingDef@@UAEXAAVCPersistContext@@@Z 007b1f10 witness 004de8f5 -> EMITTED slot 18 by 004de8f5
+SLOTADD ?Copy@CFishingDef@@UAEXPBVCDefClassBase@@@Z 004e2c4d witness 004de8f5 -> EMITTED slot 19 by 004de8f5
+SLOTADD ??_ECTurncoatDef@@UAEPAXI@Z 004e0fb2 witness 004deba3 -> EMITTED slot 0 by 004deba3
+SLOTADD ?Transfer@CTurncoatDef@@UAEXAAVCPersistContext@@@Z 004e7f24 witness 004deba3 -> EMITTED slot 18 by 004deba3
+SLOTADD ?Copy@CTurncoatDef@@UAEXPBVCDefClassBase@@@Z 004e2cdf witness 004deba3 -> EMITTED slot 19 by 004deba3
+SLOTADD ?GetSizeofClass@CTurncoatDef@@UAEKXZ 004debc0 witness 004deba3 -> EMITTED slot 20 by 004deba3
+SLOTADD ??_ECExplosionDef@@UAEPAXI@Z 004e30ac witness 004e1341 -> EMITTED slot 0 by 004e1341
+SLOTADD ?Transfer@CExplosionDef@@UAEXAAVCPersistContext@@@Z 004eb02f witness 004e1341 -> EMITTED slot 18 by 004e1341
+SLOTADD ?Copy@CExplosionDef@@UAEXPBVCDefClassBase@@@Z 004e2eca witness 004e1341 -> EMITTED slot 19 by 004e1341
+SLOTADD ?GetSizeofClass@CExplosionDef@@UAEKXZ 004e135e witness 004e1341 -> EMITTED slot 20 by 004e1341
+SLOTADD ??_ECReplaceableMeshDef@@UAEPAXI@Z 004e3e6d witness 004e3e4c -> EMITTED slot 0 by 004e3e4c
+slot adds checked 21 bad 0
+UNTABLED 004525b3 CVillagePeopleDef slot 19 ?Copy@CVillagePeopleDef@@UAEXPBVCDefClassBase@@@Z 0045473a
+UNTABLED 00454673 CTextureReplacementDef slot 18 ?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z 00469c2e
+UNTABLED 00454673 CTextureReplacementDef slot 19 ?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z 00456244
+UNTABLED 004de8f5 CFishingDef slot 20 ?GetSizeofClass@CFishingDef@@UAEKXZ 004de912
+UNTABLED 004e3e4c CReplaceableMeshDef slot 1 ?Delete@CIVCountedPointeeBase@@UBEXXZ 0042d930
+UNTABLED 004e3e4c CReplaceableMeshDef slot 2 ?UnloadResource@CDefClassBase@@UAE_NXZ 009ace90
+UNTABLED 004e3e4c CReplaceableMeshDef slot 3 ?GetUnloadableMemory@CResource@@UBEKXZ 009fbef0
+UNTABLED 004e3e4c CReplaceableMeshDef slot 4 ?IsResourceLoaded@CResource@@UBE_NXZ 0042d950
+UNTABLED 004e3e4c CReplaceableMeshDef slot 5 ?OnResourceLoaded@CResource@@UAEXXZ 0042d960
+UNTABLED 004e3e4c CReplaceableMeshDef slot 6 ?CanAbortResourceLoad@CResource@@UBE_NJ@Z 0042d970
+UNTABLED 004e3e4c CReplaceableMeshDef slot 7 ?OnResourceLoadAborted@CResource@@UAEXXZ 0042d980
+UNTABLED 004e3e4c CReplaceableMeshDef slot 8 ?GetDebugMemoryInUse@CResource@@UBEKXZ 009fbf00
+UNTABLED 004e3e4c CReplaceableMeshDef slot 9 ?ResetDebugMemoryInUse@CResource@@UAEXXZ 009fbf10
+UNTABLED 004e3e4c CReplaceableMeshDef slot 10 ?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ 0042da10
+UNTABLED 004e3e4c CReplaceableMeshDef slot 11 ?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z 0042da20
+UNTABLED 004e3e4c CReplaceableMeshDef slot 12 ?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z 0042da30
+UNTABLED 004e3e4c CReplaceableMeshDef slot 13 ?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z 0042da40
+UNTABLED 004e3e4c CReplaceableMeshDef slot 14 ?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z 0042da60
+UNTABLED 004e3e4c CReplaceableMeshDef slot 15 ?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z 0042da50
+UNTABLED 004e3e4c CReplaceableMeshDef slot 16 ?IsParentDef@CDefClassBase@@UBE_NXZ 0042da70
+UNTABLED 004e3e4c CReplaceableMeshDef slot 17 ?PostTransfer@CDefClassBase@@UAEXXZ 0042da80
+UNTABLED 004e3e4c CReplaceableMeshDef slot 18 ?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z 004ea20e
+UNTABLED 004e3e4c CReplaceableMeshDef slot 19 ?Copy@CReplaceableMeshDef@@UAEXPBVCDefClassBase@@@Z 004e5f51
+UNTABLED 004e3e4c CReplaceableMeshDef slot 20 ?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ 004e3e69
+UNTABLED 004e3e4c CReplaceableMeshDef slot 21 ?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z 009acab0
+UNTABLED 004e3e4c CReplaceableMeshDef slot 22 ?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z 009acb20
+UNTABLED 004e3e4c CReplaceableMeshDef slot 23 ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z 0042da90
+UNTABLED 004e3e4c CReplaceableMeshDef slot 24 ?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ 0042daa0

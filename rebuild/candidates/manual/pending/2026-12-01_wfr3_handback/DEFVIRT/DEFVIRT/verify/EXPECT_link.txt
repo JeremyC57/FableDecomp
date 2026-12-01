@@ -1,0 +1,5 @@
+EXPECTED (verifier, written 2026-12-01T22:55:42Z BEFORE the link):
+siblings SIB = HEAD objects of the 7 destructor rows, 0042d9a0, the three explicit-base-dtor rows 0046cdfc 004d8072 004e2869, and every
+vftable slot 18/19/20 target row of the seven classes (tabled and withheld).
+unit: set0 = SIB + 14 HEAD unit objects; set1 = SIB + 14 new unit objects. Expected duplicates ADDED by set1 = 0.
+control: set0 = SIB + 14 new unit objects; set1 = same + a planted byte copy of the new 004e1341 object. Expected ADDED = exactly 1: ?EmitCExplosionDef@?A0xf0af9789@@YAXXZ

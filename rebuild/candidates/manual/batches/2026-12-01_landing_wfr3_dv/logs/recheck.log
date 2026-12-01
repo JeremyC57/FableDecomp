@@ -1,0 +1,42 @@
+addr       parity           behav  name
+004525b3   RELOCATION_MATCH PASS   CVillagePeopleDef
+00454673   RELOCATION_MATCH PASS   CTextureReplacementDef
+004de1df   RELOCATION_MATCH PASS   CCreatureGeneratorDef
+004de8f5   RELOCATION_MATCH PASS   CFishingDef
+004deba3   RELOCATION_MATCH PASS   CTurncoatDef
+004e1341   RELOCATION_MATCH PASS   CExplosionDef
+004e3e4c   RELOCATION_MATCH PASS   CReplaceableMeshDef
+
+WINS: 7
+  004525b3 RELOCATION_MATCH CVillagePeopleDef::??0CVillagePeopleDef@@QAE@XZ
+  00454673 RELOCATION_MATCH CTextureReplacementDef::??0CTextureReplacementDef@@QAE@XZ
+  004de1df RELOCATION_MATCH CCreatureGeneratorDef::??0CCreatureGeneratorDef@@QAE@XZ
+  004de8f5 RELOCATION_MATCH CFishingDef::??0CFishingDef@@QAE@XZ
+  004deba3 RELOCATION_MATCH CTurncoatDef::??0CTurncoatDef@@QAE@XZ
+  004e1341 RELOCATION_MATCH CExplosionDef::??0CExplosionDef@@QAE@XZ
+  004e3e4c RELOCATION_MATCH CReplaceableMeshDef::??0CReplaceableMeshDef@@QAE@XZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00453af9   WARN STANDIN_LEAF ??_GCVillagePeopleDef@@UAEPAXI@Z (catalog CVillagePeopleDef::`scalar_deleting_destructor'; names another function)
+00453af9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004563ad   WARN STANDIN_LEAF ??_GCTextureReplacementDef@@UAEPAXI@Z (catalog CTextureReplacementDef::`scalar_deleting_destructor'; names another function)
+004563ad   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e0529   WARN STANDIN_LEAF ??_GCCreatureGeneratorDef@@UAEPAXI@Z (catalog CCreatureGeneratorDef::`scalar_deleting_destructor'; names another function)
+004e0529   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e0dcf   WARN STANDIN_LEAF ??_GCFishingDef@@UAEPAXI@Z (catalog CFishingDef::`scalar_deleting_destructor'; names another function)
+004e0dcf   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e0fb2   WARN STANDIN_LEAF ??_GCTurncoatDef@@UAEPAXI@Z (catalog CTurncoatDef::`scalar_deleting_destructor'; names another function)
+004e0fb2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e30ac   WARN STANDIN_LEAF ??_GCExplosionDef@@UAEPAXI@Z (catalog CExplosionDef::`scalar_deleting_destructor'; names another function)
+004e30ac   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e3e6d   WARN STANDIN_LEAF ??_GCReplaceableMeshDef@@UAEPAXI@Z (catalog CReplaceableMeshDef::`scalar_deleting_destructor'; names another function)
+004e3e6d   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  00453af9 RELOCATION_MATCH CVillagePeopleDef::??_GCVillagePeopleDef@@UAEPAXI@Z
+  004563ad RELOCATION_MATCH CTextureReplacementDef::??_GCTextureReplacementDef@@UAEPAXI@Z
+  004e0529 RELOCATION_MATCH CCreatureGeneratorDef::??_GCCreatureGeneratorDef@@UAEPAXI@Z
+  004e0dcf RELOCATION_MATCH CFishingDef::??_GCFishingDef@@UAEPAXI@Z
+  004e0fb2 RELOCATION_MATCH CTurncoatDef::??_GCTurncoatDef@@UAEPAXI@Z
+  004e30ac RELOCATION_MATCH CExplosionDef::??_GCExplosionDef@@UAEPAXI@Z
+  004e3e6d RELOCATION_MATCH CReplaceableMeshDef::??_GCReplaceableMeshDef@@UAEPAXI@Z

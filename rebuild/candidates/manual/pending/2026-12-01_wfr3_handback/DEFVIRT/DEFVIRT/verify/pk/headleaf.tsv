@@ -1,0 +1,14 @@
+004525b3	??0CVillagePeopleDef@@QAE@XZ
+00453af9	?CVillagePeopleDef_vecdel@CVillagePeopleDef_shim@@QAEPAXI@Z
+00454673	??0CTextureReplacementDef@@QAE@XZ
+004563ad	?CTextureReplacementDef_scalar_deleting_destructor@@YIPAXPAXHI@Z
+004de1df	??0CCreatureGeneratorDef@@QAE@XZ
+004e0529	?CCreatureGeneratorDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+004de8f5	??0CFishingDef@@QAE@XZ
+004e0dcf	?CFishingDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+004deba3	??0CTurncoatDef@@QAE@XZ
+004e0fb2	?CTurncoatDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+004e1341	??0CExplosionDef@@QAE@XZ
+004e30ac	?CExplosionDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+004e3e4c	??0CReplaceableMeshDef@@QAE@XZ
+004e3e6d	?CReplaceableMeshDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z

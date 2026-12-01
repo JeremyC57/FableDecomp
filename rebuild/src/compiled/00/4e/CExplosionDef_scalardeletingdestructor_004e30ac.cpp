@@ -1,9 +1,10 @@
-#pragma optimize("s", on)
-extern void __fastcall CExplosionDef_Destruct(void* def);
-void* __fastcall CExplosionDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
-{
-    CExplosionDef_Destruct(def);
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// CExplosionDef::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the out-of-line
+//   ~CExplosionDef 0x004E30C8, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCExplosionDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E30AC, 28 bytes, thiscall, `ret 4`; vftable 0x012425F4 slot 0 (RTTI .?AVCExplosionDef@@).
+// Name (wfh5 F-WN3A-1; draft wfn3 F-B1-4): FableWin.pdb ??_G (one PDB); Ego_r.pdb ??_E, the vftable slot spelling. Was a stand-in calling a stand-in destructor spelling; now the
+//   member VC7.1 emits for the shared header class (engine/CExplosionDef.h under FABLE_RETAIL_CEXPLOSIONDEF_VIRTUAL_DECLS), calling ??1CExplosionDef@@UAE@XZ (the self of 0x004E30C8).
+// TU: VC7.1 emits ??_GCExplosionDef@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr.
+//   0x004E1341 ??0CExplosionDef@@QAE@XZ stores vftable 0x012425F4, so this function is produced by that translation unit,
+//   included below with no code of its own (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+#include "../src/compiled/00/4e/CExplosionDef_CExplosionDef_004e1341.cpp"

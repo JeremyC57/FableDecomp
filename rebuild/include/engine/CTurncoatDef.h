@@ -28,6 +28,16 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CTURNCOATDEF_VIRTUAL_DECLS
+    // Opt-in (wfh5 F-WN3A-1; unit 0x004DEBA3 the implicit constructor + 0x004E0FB2 the scalar deleting destructor): declarations only, no
+    // layout change. The overrides retail's vftable 0x0124193C holds in slots 18 / 19 (rebuild/manifest/rtti-vtables-full.tsv:
+    // Transfer 0x004E7F24, Copy 0x004E2CDF; GetSizeofClass 0x004DEBC0 is the FABLE_RETAIL_CTURNCOATDEF_RTTI_DECLS opt-in above, define both), in the
+    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
+    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(24, offsetof(CTurncoatDef, TurncoatDeactivateEffect) == 0x30);
 FABLE_STATIC_ASSERT_AT(25, offsetof(CTurncoatDef, TurncoatStageEffects) == 0x40);

@@ -1,0 +1,38 @@
+Verifier wh5a_defvirt (F-WN3A-1), HEAD b64c6d6203, 2026-12-01
+1 headers: patch --dry-run clean on copies of the current 7 repo headers (no fuzz); patched == HEADERS/ (both copies); macros new (only pending drafts);
+  pin_asserts re-run vs repo: 0; CReplaceableMeshDef #ifndef/#else wrap = body change, includers proven (below). No new header.
+2 leaves/PDB: 14 Leaf lines each defined in its new object (llvm-nm); all 56 self/table spellings in PDB sets as stated (pdbsets_mine.tsv; Ego_d demangles=1).
+3 vland (log/): HEAD 14 PASS non-strict, strict 6 PASS + 8 HEADER_POLICY; new 14/14 RELOCATION_MATCH PASS non-strict and strict; S rows STRICT_LEAF 7/7. purity genuine 14/14.
+  STANDIN_LEAF warn = same as landed 0x00453BA8 (wfn3_n1 recheck.log).
+4 no row-local class; no tests edited (HEAD tests standalone: debt as stated).
+5 includers: own list = porter's 43; 24 graded HEAD v overlay (all of Village 2, Creature 2, ReplaceableMesh 4, Turncoat 4; 4 each of the rest), objeq SYMS_EQUAL SECTIONS_EQUAL 24/24;
+  token-plant control: overlay reached 24/24 objects (plant_tokens.txt).
+6 pk_all --leaf: new NEQ 0 on all 14; gained reach-y copies (??1<Class>) EQ at the dtor rows; 004de1df HEAD NEQ ??0CDefString -> new EQ.
+  definer link (EXPECT_link.txt written first): 32 siblings, unit ADDED 0; control ADDED exactly 1 = stated ?EmitCExplosionDef@?A0xf0af9789@@YAXXZ; unresolved diff empty.
+  every landed row whose self is a gained symbol is in the porter's 122-row link and in mine where relevant.
+7 table: target selves of all 21 adds match (tracker after.json / Leaf); apply_table --dry on a copy: delete 7 add 28 misses 0, multi-target 21 -> 21; HAND empty, 21 -> 21;
+  deleted stand-in spellings emitted only by the thin rows (src) and their standalone tests. T3 (76 targets incl. all vftable slots, every column, +/-0x): 10 lines = T3_PULL exactly.
+8 HOLDS: 0 lines; claims: only wfn3 pool 1 (done) and this round's wfh5; locks: 14 released. No __asm/naked/_emit/volatile. EXPECTED_MOVES == porter trkdiff MOVE lines (14).
+
+ADDENDUM (23:05-23:10Z)
+- HEAD MOVED during verification: landing 2026-12-01_landing_wfr3_n1 at 22:58-22:59Z (reloc_bindings, build_candidates.ps1, T3_PORT_QUEUE changed;
+  rows 0042da10 0042da50 0042da60 0042da70 0042daa0 00454993 004eabc2 004eaf10 respelled). The 7 headers and the 14 orig sources are unchanged.
+  vland rerun at the new HEAD (log/; first run in log1/): HEAD 14 / strict 6 PASS + 8 HEADER_POLICY; new 14/14 PASS both modes; S 7/7. apply_table --dry (23:02, new table) misses 0, 21 -> 21.
+- Leaves: all 14 Leaf symbols defined in their new objects (syms/*.new). pdb_sets.tsv vs own lookup: 0 mismatches; RESULTS attributions consistent.
+- Slot adds (witness501s obj_vftables + rtti-vtables-full.tsv): 21/21 emitted by the stated witness at the stated slot and target (slotcheck.txt).
+- T3 with the objects' full relocation-target set (llvm-nm -u of the 14 new objects mapped through reloc_bindings; t3all2.txt, 80 addresses):
+  lines at the new HEAD: 727 2166 2215 2239 2242 2787 2812 3018 3144 (T3_SCAN_mine2.txt).
+  * 727 nf303 0x009FC550 (col2, port census, ~CResource) is NOT in T3_PULL: ??1CResource@@UAE@XZ (table target 0x009FC550) is in the union of the
+    14 new objects' undefined symbols and is the tail jump of the gained, leaf-referenced ??1<Class> copy (read in 0x004E3E6D's object). Not a leaf
+    target; the porter's stated 77-address scope (which does include 0x01230BA0 and the CDefClassBase slot targets) left it out.
+  * T3_PULL lines 2144 / 2145 (0x0042DA10 / 0x0042DAA0) no longer exist (retired by wfr3_n1); the other 8 moved by -3.
+- D-WH5A-4 is stale for the five CDefClassBase slot targets (0042da10/50/60/70/aa0 respelled by wfr3_n1; their pairs are in the table).
+- The #error plant (work/plantc) hung cl.exe under Wine; replaced by the symbol-token plant (plant_tokens.txt, 24/24 reached).
+- HEAD of each check: old HEAD b64c6d6203 = pk_all, includer objeq, definer link (and the porter's tracker run); new HEAD (after wfr3_n1) = vland rerun,
+  apply_table dry run, T3 rescan, slot check, token plant. Carry-over reads: wfr3_n1 TABLE_CHANGES / RESULTS symbols intersect the unit objects'
+  defined symbols = empty; out-of-line definer grep unchanged (OOL_SAME); no rebuild/include file modified since 22:30Z.
+- HEAD moved again at 23:07-23:08Z (landing 2026-12-01_landing_wfr3_c01: 12 rows, none in the unit / target set; no TABLE_CHANGES symbol
+  among the unit objects' definitions; headers and orig/ unchanged; out-of-line definer grep unchanged). At this HEAD: apply_table --dry misses 0,
+  multi-target 21 -> 21; T3 lines 722 (nf303 0x009FC550, missing from T3_PULL) 2161 2210 2234 2237 2782 2807 3012 3138 (the 8 surviving T3_PULL
+  lines, renumbered -7 from T3_PULL's numbers).
+- plantc job ended by timeout at 23:12Z; cl.exe pid 2796 gone; plantc cleaned.

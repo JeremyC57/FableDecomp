@@ -1,0 +1,15 @@
+?AutoTinyFinishRead_004da5e2@@YIXPAX0PAD@Z
+?AutoTinyFinishRead_004da5fe@@YIXPAX0PAD@Z
+?CDefClassBase_GetInstantiationName@@YGPAHPAH@Z
+?CDefClassBase_GetPSubDefInfoMap@@YIPAUCVectorMap_ulong_CSubDefInfo@@PAVCDefClassBase@@@Z
+?CHitLocationsDef_Copy@@YIXPAVCHitLocationsDef@@HPBV1@@Z
+?Copy@CHitLocationsDef@@UAEXPBVCDefClassBase@@@Z
+?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ
+?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z
+?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z
+?GetPSubDefInfo@T@@QAEPAXH@Z
+?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
+?IsParentDef@CDefClassBase@@UBE_NXZ
+?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+?_M_clear@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEXXZ
+?_M_clear@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXXZ

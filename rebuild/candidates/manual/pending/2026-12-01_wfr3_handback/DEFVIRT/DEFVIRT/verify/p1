@@ -1,0 +1,56 @@
+??0CVillagePeopleDef@@QAE@XZ	y	owner self (unchanged)
+??_GCVillagePeopleDef@@UAEPAXI@Z	y	thin row self (new)
+??_ECVillagePeopleDef@@UAEPAXI@Z	n	slot 0 spelling (table add; folds to ??_G)
+??1CVillagePeopleDef@@UAE@XZ	y	destructor row self (leaf pair add)
+??_7CVillagePeopleDef@@6B@	n	vftable (HEAD line reproduces)
+?Transfer@CVillagePeopleDef@@UAEXAAVCPersistContext@@@Z	y	slot 18
+?Copy@CVillagePeopleDef@@UAEXPBVCDefClassBase@@@Z	y	slot 19
+?GetSizeofClass@CVillagePeopleDef@@UAEKXZ	y	slot 20
+??0CTextureReplacementDef@@QAE@XZ	y	owner self (unchanged)
+??_GCTextureReplacementDef@@UAEPAXI@Z	n	thin row self (new)
+??_ECTextureReplacementDef@@UAEPAXI@Z	n	slot 0 spelling (table add; folds to ??_G)
+??1CTextureReplacementDef@@UAE@XZ	n	destructor row self (leaf pair add)
+??_7CTextureReplacementDef@@6B@	n	vftable (HEAD line reproduces)
+?Transfer@CTextureReplacementDef@@UAEXAAVCPersistContext@@@Z	y	slot 18
+?Copy@CTextureReplacementDef@@UAEXPBVCDefClassBase@@@Z	y	slot 19
+?GetSizeofClass@CTextureReplacementDef@@UAEKXZ	n	slot 20
+??0CCreatureGeneratorDef@@QAE@XZ	y	owner self (unchanged)
+??_GCCreatureGeneratorDef@@UAEPAXI@Z	n	thin row self (new)
+??_ECCreatureGeneratorDef@@UAEPAXI@Z	y	slot 0 spelling (table add; folds to ??_G)
+??1CCreatureGeneratorDef@@UAE@XZ	n	destructor row self (leaf pair add)
+??_7CCreatureGeneratorDef@@6B@	n	vftable (HEAD line reproduces)
+?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z	y	slot 18
+?Copy@CCreatureGeneratorDef@@UAEXPBVCDefClassBase@@@Z	y	slot 19
+?GetSizeofClass@CCreatureGeneratorDef@@UAEKXZ	n	slot 20
+??0CFishingDef@@QAE@XZ	y	owner self (unchanged)
+??_GCFishingDef@@UAEPAXI@Z	n	thin row self (new)
+??_ECFishingDef@@UAEPAXI@Z	n	slot 0 spelling (table add; folds to ??_G)
+??1CFishingDef@@UAE@XZ	y	destructor row self (leaf pair add)
+??_7CFishingDef@@6B@	n	vftable (HEAD line reproduces)
+?Transfer@CFishingDef@@UAEXAAVCPersistContext@@@Z	y	slot 18
+?Copy@CFishingDef@@UAEXPBVCDefClassBase@@@Z	y	slot 19
+?GetSizeofClass@CFishingDef@@UAEKXZ	n	slot 20
+??0CTurncoatDef@@QAE@XZ	y	owner self (unchanged)
+??_GCTurncoatDef@@UAEPAXI@Z	y	thin row self (new)
+??_ECTurncoatDef@@UAEPAXI@Z	n	slot 0 spelling (table add; folds to ??_G)
+??1CTurncoatDef@@UAE@XZ	y	destructor row self (leaf pair add)
+??_7CTurncoatDef@@6B@	n	vftable (HEAD line reproduces)
+?Transfer@CTurncoatDef@@UAEXAAVCPersistContext@@@Z	y	slot 18
+?Copy@CTurncoatDef@@UAEXPBVCDefClassBase@@@Z	y	slot 19
+?GetSizeofClass@CTurncoatDef@@UAEKXZ	n	slot 20
+??0CExplosionDef@@QAE@XZ	y	owner self (unchanged)
+??_GCExplosionDef@@UAEPAXI@Z	n	thin row self (new)
+??_ECExplosionDef@@UAEPAXI@Z	y	slot 0 spelling (table add; folds to ??_G)
+??1CExplosionDef@@UAE@XZ	y	destructor row self (leaf pair add)
+??_7CExplosionDef@@6B@	n	vftable (HEAD line reproduces)
+?Transfer@CExplosionDef@@UAEXAAVCPersistContext@@@Z	y	slot 18
+?Copy@CExplosionDef@@UAEXPBVCDefClassBase@@@Z	y	slot 19
+?GetSizeofClass@CExplosionDef@@UAEKXZ	n	slot 20
+??0CReplaceableMeshDef@@QAE@XZ	y	owner self (unchanged)
+??_GCReplaceableMeshDef@@UAEPAXI@Z	n	thin row self (new)
+??_ECReplaceableMeshDef@@UAEPAXI@Z	y	slot 0 spelling (table add; folds to ??_G)
+??1CReplaceableMeshDef@@UAE@XZ	n	destructor row self (leaf pair add)
+??_7CReplaceableMeshDef@@6B@	n	vftable (HEAD line reproduces)
+?Transfer@CReplaceableMeshDef@@UAEXAAVCPersistContext@@@Z	y	slot 18
+?Copy@CReplaceableMeshDef@@UAEXPBVCDefClassBase@@@Z	y	slot 19
+?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ	n	slot 20

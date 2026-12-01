@@ -1,0 +1,15 @@
+## set 0: 46 objects, duplicates 6 
+  DUP ?KillDefBase@@YAXPAVCDefClassBase@@@Z 004d8072.obj 0046cdfc.obj;
+  DUP ?KillDefBase@@YAXPAVCDefClassBase@@@Z 004e2869.obj 0046cdfc.obj;
+  DUP ?KillSubDef@@YAXPAVCSubDefClassBase@@@Z 004d8072.obj 0046cdfc.obj;
+  DUP ?KillSubDef@@YAXPAVCSubDefClassBase@@@Z 004e2869.obj 0046cdfc.obj;
+  DUP ?MakeOne@@YAPAXXZ 004d8072.obj 0046cdfc.obj;
+  DUP ?MakeOne@@YAPAXXZ 004e2869.obj 0046cdfc.obj;
+## set 1: 46 objects, duplicates 6 
+  DUP ?KillDefBase@@YAXPAVCDefClassBase@@@Z 004d8072.obj 0046cdfc.obj;
+  DUP ?KillDefBase@@YAXPAVCDefClassBase@@@Z 004e2869.obj 0046cdfc.obj;
+  DUP ?KillSubDef@@YAXPAVCSubDefClassBase@@@Z 004d8072.obj 0046cdfc.obj;
+  DUP ?KillSubDef@@YAXPAVCSubDefClassBase@@@Z 004e2869.obj 0046cdfc.obj;
+  DUP ?MakeOne@@YAPAXXZ 004d8072.obj 0046cdfc.obj;
+  DUP ?MakeOne@@YAPAXXZ 004e2869.obj 0046cdfc.obj;
+## added by set 1: 0

@@ -356,7 +356,7 @@ address	set	witnessed_by_other_row	symbol
 00453ece	fablewin	n	?GetSizeofClass@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEKXZ
 00454038	fablewin	n	?Copy@CDragonActionNapalmDef@@UAEXPBVCDefClassBase@@@Z
 00454643	fablewin	n	?GetSizeofClass@CSpecialEffectsDef@@UAEKXZ
-00454690	fablewin	n	?GetSizeofClass@CTextureReplacementDef@@UAEKXZ
+00454690	fablewin	y	?GetSizeofClass@CTextureReplacementDef@@UAEKXZ
 00454b88	fablewin	n	?GetSizeofClass@CThingBuildingDef@@UAEKXZ
 00454d3b	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EReverbEnvironmentType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EReverbEnvironmentType@@@Z
 00454e1b	fablewin	n	?GetSizeofClass@CThingMarkerDef@@UAEKXZ
@@ -377,6 +377,7 @@ address	set	witnessed_by_other_row	symbol
 00455c60	fablewin	y	?GetSizeofClass@CEnvironmentThemeDaySetDef@@UAEKXZ
 00455ca7	fablewin	y	?GetSizeofClass@CEngineLocalDetailGeneratorDef@@UAEKXZ
 00455e8c	fablewin	y	?GetSizeofClass@CSimVoicesDef@@UAEKXZ
+004563c9	fablewin	y	??1CTextureReplacementDef@@UAE@XZ
 004564b1	fablewin	n	?GetSizeofClass@CEntitySoundDef@@UAEKXZ
 004564e5	fablewin	y	?GetSizeofClass@CRegionDef@@UAEKXZ
 00456511	fablewin	y	?GetSizeofClass@CFactionDef@@UAEKXZ
@@ -1181,7 +1182,7 @@ address	set	witnessed_by_other_row	symbol
 004ddc11	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EDoorTriggerType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EDoorTriggerType@@@Z
 004ddded	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EPointLightChannelEffect@@@@QAEXAAVCMemoryDataInputStream@@AAW4EPointLightChannelEffect@@@Z
 004de05a	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EPerceivedThingType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EPerceivedThingType@@@Z
-004de200	fablewin	n	?GetSizeofClass@CCreatureGeneratorDef@@UAEKXZ
+004de200	fablewin	y	?GetSizeofClass@CCreatureGeneratorDef@@UAEKXZ
 004de5a7	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EGiftType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EGiftType@@@Z
 004de623	fablewin	n	??0CTCActivationReceptorCreatureGenerator@@QAE@AAVCThing@@@Z
 004de647	fablewin	n	?HasFrameUpdate@CTCActivationReceptorBase@@UBE_NXZ
@@ -1199,7 +1200,7 @@ address	set	witnessed_by_other_row	symbol
 004de7f9	fablewin	n	?GetSizeofClass@CCreatureModeDef@@UAEKXZ
 004de87e	fablewin	n	?HasFrameUpdate@CTCAnimatingObject@@UBE_NXZ
 004de8f1	fablewin	n	?GetSizeofClass@CBossDef@@UAEKXZ
-004debc0	fablewin	n	?GetSizeofClass@CTurncoatDef@@UAEKXZ
+004debc0	fablewin	y	?GetSizeofClass@CTurncoatDef@@UAEKXZ
 004debf7	fablewin	n	?BulletTimeFrameUpdate@CTCTargetingBase@@UAEXXZ
 004debfc	fablewin	n	?GetPBestEnemyCreatureForAttack@CTCTargetingBase@@UBEPAVCThingCreatureBase@@XZ
 004dec19	fablewin	n	?HasFrameUpdate@CTCTargetingSpirit@@UBE_NXZ
@@ -1222,6 +1223,7 @@ address	set	witnessed_by_other_row	symbol
 004e00e9	fablewin	n	?GetSizeofClass@CQuestCardDef@@UAEKXZ
 004e01c0	fablewin	n	?Copy@CWifeDef@@UAEXPBVCDefClassBase@@@Z
 004e0350	fablewin	y	??0CTCSingleUserActionPoints@@QAE@AAVCThing@@@Z
+004e0545	fablewin	y	??1CCreatureGeneratorDef@@UAE@XZ
 004e064e	fablewin	n	?Copy@CEnemyDef@@UAEXPBVCDefClassBase@@@Z
 004e074b	fablewin	n	?Copy@CTimeAppearanceFadeDef@@UAEXPBVCDefClassBase@@@Z
 004e07e3	fablewin	y	??0CTCActivationReceptorChest@@QAE@AAVCThing@@@Z
@@ -1241,7 +1243,7 @@ address	set	witnessed_by_other_row	symbol
 004e10a8	fablewin	n	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
 004e11bd	fablewin	n	?GetSizeofClass@CTavernGameCardBaseDef@@UAEKXZ
 004e1225	fablewin	n	?Copy@CDecapitationDef@@UAEXPBVCDefClassBase@@@Z
-004e135e	fablewin	n	?GetSizeofClass@CExplosionDef@@UAEKXZ
+004e135e	fablewin	y	?GetSizeofClass@CExplosionDef@@UAEKXZ
 004e14fd	fablewin	n	?Copy@CAICreatureWillPowerIndicatorDef@@UAEXPBVCDefClassBase@@@Z
 004e1533	fablewin	n	?GetSizeofClass@CMultiStaticMeshDef@@UAEKXZ
 004e159b	fablewin	n	?Copy@CFishingRodDef@@UAEXPBVCDefClassBase@@@Z
@@ -1280,6 +1282,7 @@ address	set	witnessed_by_other_row	symbol
 004e3cb3	fablewin	y	??1CContainerRewardHeroDef@@UAE@XZ
 004e3d12	fablewin	n	?HasFrameUpdate@CTCEntityEvents@@UBE_NXZ
 004e3e48	fablewin	n	?GetSizeofClass@CTrapDef@@UAEKXZ
+004e3e89	fablewin	y	??1CReplaceableMeshDef@@UAE@XZ
 004e3f3b	fablewin	y	?GetSizeofClass@CIdleSchedulerDef@@UAEKXZ
 004e3f65	fablewin	n	??0CAreaOfEffectAttackDef@@QAE@XZ
 004e3f77	fablewin	n	?GetSizeofClass@CAreaOfEffectAttackDef@@UAEKXZ

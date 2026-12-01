@@ -17,6 +17,17 @@ public:
     long GetNoEntries() const { return Entries.size(); }
     const CEntry& GetEntry(long index) const { return Entries[index]; }
 #endif
+#ifdef FABLE_RETAIL_CTEXTUREREPLACEMENTDEF_VIRTUAL_DECLS
+    // Opt-in (wfh5 F-WN3A-1; unit 0x00454673 the implicit constructor + 0x004563AD the scalar deleting destructor): declarations only, no
+    // layout change. The overrides retail's vftable 0x01233074 holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:
+    // Transfer 0x00469C2E, Copy 0x00456244, GetSizeofClass 0x00454690), in the
+    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
+    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #endif
 #endif

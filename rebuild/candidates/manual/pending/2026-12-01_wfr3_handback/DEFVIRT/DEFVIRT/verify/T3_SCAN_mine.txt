@@ -1,0 +1,17 @@
+2144	col2	0042da10	|	nf324	0x0042DA10	port
+2144	col4	0042da10	|	nf324	0x0042DA10	port
+2145	col2	0042daa0	|	nf324	0x0042DAA0	port
+2145	col4	0042daa0	|	nf324	0x0042DAA0	port
+2168	col2	0045473a	|	nf324	0x0045473A	port
+2168	col4	0045473a	|	nf324	0x0045473A	port
+2218	col2	004de912	|	nf324	0x004DE912	port
+2218	col4	004de912	|	nf324	0x004DE912	port
+2242	col2	004e3e69	|	nf324	0x004E3E69	port
+2242	col4	004e3e69	|	nf324	0x004E3E69	port
+2245	col2	004e5f51	|	nf324	0x004E5F51	port
+2245	col4	004e5f51	|	nf324	0x004E5F51	port
+2790	col4	0044c0c0	|	nf359	0x0044C1BB	debt (pick-any copy, PRIORITY)
+2815	col4	0044c0c0	|	nf372	0x004E0A05	standin_alias port
+3021	col2	0045473a	|	nf386	0x0045473A	Copy moves behind a _PASS class switch (6)
+3021	col4	0045473a	|	nf386	0x0045473A	Copy moves behind a _PASS class switch (6)
+3147	col4	01230ba0	|	nf415	vtable	port

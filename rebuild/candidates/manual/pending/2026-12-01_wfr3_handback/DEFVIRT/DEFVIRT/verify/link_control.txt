@@ -1,0 +1,17 @@
+## set 0: 46 objects, duplicates 6 
+  DUP ?KillDefBase@@YAXPAVCDefClassBase@@@Z 004d8072.obj 0046cdfc.obj;
+  DUP ?KillDefBase@@YAXPAVCDefClassBase@@@Z 004e2869.obj 0046cdfc.obj;
+  DUP ?KillSubDef@@YAXPAVCSubDefClassBase@@@Z 004d8072.obj 0046cdfc.obj;
+  DUP ?KillSubDef@@YAXPAVCSubDefClassBase@@@Z 004e2869.obj 0046cdfc.obj;
+  DUP ?MakeOne@@YAPAXXZ 004d8072.obj 0046cdfc.obj;
+  DUP ?MakeOne@@YAPAXXZ 004e2869.obj 0046cdfc.obj;
+## set 1: 47 objects, duplicates 7 
+  DUP ?EmitCExplosionDef@?A0xf0af9789@@YAXXZ plant_004e1341.obj 004e1341.obj;
+  DUP ?KillDefBase@@YAXPAVCDefClassBase@@@Z 004d8072.obj 0046cdfc.obj;
+  DUP ?KillDefBase@@YAXPAVCDefClassBase@@@Z 004e2869.obj 0046cdfc.obj;
+  DUP ?KillSubDef@@YAXPAVCSubDefClassBase@@@Z 004d8072.obj 0046cdfc.obj;
+  DUP ?KillSubDef@@YAXPAVCSubDefClassBase@@@Z 004e2869.obj 0046cdfc.obj;
+  DUP ?MakeOne@@YAPAXXZ 004d8072.obj 0046cdfc.obj;
+  DUP ?MakeOne@@YAPAXXZ 004e2869.obj 0046cdfc.obj;
+## added by set 1: 1
+  NEWDUP ?EmitCExplosionDef@?A0xf0af9789@@YAXXZ plant_004e1341.obj 004e1341.obj;

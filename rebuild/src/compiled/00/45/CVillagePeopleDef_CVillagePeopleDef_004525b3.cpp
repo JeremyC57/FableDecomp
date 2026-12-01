@@ -1,49 +1,25 @@
-// CVillagePeopleDef::CVillagePeopleDef() -- def default constructor: CSubDefClassBase base, vtable, then the two guard-respawn vectors emptied
+// CVillagePeopleDef::CVillagePeopleDef() -- the compiler-generated default constructor of the header class: the out-of-line CSubDefClassBase()
+//   0x0044C0C0, this class's vftable 0x01232C4C, then the members default-constructed
 // Leaf: ??0CVillagePeopleDef@@QAE@XZ
-// Retail: Fable.exe @ 0x004525B3, 48 bytes (/Os def module: unaligned entry), thiscall `ret`, returns this.
-// Identity: the stored vtable 0x01232C4C is RTTI .?AVCVillagePeopleDef@@ (rtti-vtables.tsv); PDB name set
-// `??0CVillagePeopleDef@@QAE@XZ`; its only caller is the def factory thunk at 0x00453AF1 (`jmp`). The catalog
-// label CAIStateGroup_HoverHornetQueen is propagated across a byte-similar body.
-// Callee: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
-// Layout: Ego_r.pdb CVillagePeopleDef: GuardRespawnType vector<long> +0xA8, GuardRespawnQuantity vector<long> Ego_r
-// +0xB8 -> retail +0xB4 (STLport vector 12 bytes). The scalar members are left uninitialised by the default ctor.
-// Shape: STLport 4.6 vector() -> _Vector_base(a): _M_start(0), _M_finish(0), _M_end_of_storage(a, 0); inlined
-// through each vector's `this` (lea eax,[esi+N]).
-#pragma optimize("s", on)
-namespace std {
-template <class _Tp> class allocator { public:
-    allocator() {}
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
-};
-template <class _Tp, class _Alloc> class _Vector_base { public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) {}
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector : protected _Vector_base<_Tp, _Alloc> { public:
-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) {}
-};
-}
-#pragma pack(push, 1)
-class CSubDefClassBase { public:                         // packed 0x25 bytes in retail (CDefClassBase ends in a bit-field byte)
-    CSubDefClassBase();                                  // 0x0044C0C0
-    virtual ~CSubDefClassBase();
-    unsigned char _pad04[0x21];                          // CResource / CDefClassBase members, packed to 0x25
-};
-#pragma pack(pop)
-class CVillagePeopleDef : public CSubDefClassBase { public:
-    CVillagePeopleDef();
-    unsigned char      _pad25[0x83];                     // Enable .. NumGhosts (+0x25 .. +0xA7)
-    std::vector<long>  GuardRespawnType;                 // +0xA8
-    std::vector<long>  GuardRespawnQuantity;             // +0xB4
-    long               GuardRespawnMaxRenownBasedOffset; // +0xC0
-};
-CVillagePeopleDef::CVillagePeopleDef()
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004525B3, thiscall. Identity: stores vtable 0x01232C4C, RTTI .?AVCVillagePeopleDef@@ :
+//   CSubDefClassBase; Ego_r.pdb / FableWin.pdb ??0CVillagePeopleDef@@QAE@XZ.
+// Port (wfh5 F-WN3A-1; draft wfn3 F-B1-4; unit with the scalar deleting destructor 0x00453AF9): the implicit constructor VC7.1 emits for the shared
+//   header class (engine/CVillagePeopleDef.h under FABLE_RETAIL_CVILLAGEPEOPLEDEF_VIRTUAL_DECLS). This TU also emits the class's vftable and
+//   ??_GCVillagePeopleDef@@UAEPAXI@Z, which is the row 0x00453AF9 (an include of this file, the Option S thin-row pattern of 0x0044F65A).
+#define FABLE_RETAIL_CVILLAGEPEOPLEDEF_VIRTUAL_DECLS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CREATE_VILLAGER_PASS27
+#include "fable_string.h"
+#include "engine/CVillagePeopleDef.h"
+#pragma optimize("s",on)
+// (the pragma follows the includes, F519-3: the header inline copies this TU emits keep the default optimisation)
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit default constructor (this row's leaf), the class's vftable and its
+// scalar deleting destructor (the leaf of 0x00453AF9).
+// Internal to this TU (anonymous namespace, so no two rows define the same harness symbol); never called.
+void EmitCVillagePeopleDef()
 {
+    delete new CVillagePeopleDef;   // implicit default constructor (the copy-constructor form of 0x00459AA2 gains a NEQ vector copy constructor, NF559-1)
+}
 }

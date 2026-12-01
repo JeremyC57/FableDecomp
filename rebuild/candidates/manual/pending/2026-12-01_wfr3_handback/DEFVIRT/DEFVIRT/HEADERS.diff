@@ -1,0 +1,157 @@
+--- a/rebuild/include/engine/CVillagePeopleDef.h
++++ b/rebuild/include/engine/CVillagePeopleDef.h
+@@ -42,8 +42,19 @@
+     std::vector<long> GuardRespawnType;
+     std::vector<long> GuardRespawnQuantity;
+     long GuardRespawnMaxRenownBasedOffset;
++#ifdef FABLE_RETAIL_CVILLAGEPEOPLEDEF_VIRTUAL_DECLS
++    // Opt-in (wfh5 F-WN3A-1; unit 0x004525B3 the implicit constructor + 0x00453AF9 the scalar deleting destructor): declarations only, no
++    // layout change. The overrides retail's vftable 0x01232C4C holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:
++    // Transfer 0x0046A80E, Copy 0x0045473A, GetSizeofClass 0x004525E3), in the
++    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
++    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
++public:
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++#endif
+ };
+-FABLE_STATIC_ASSERT(offsetof(CVillagePeopleDef,ProbabilityOfHomsexualityPerDialogueEnabledMan)==0x34);
+-FABLE_STATIC_ASSERT(sizeof(CVillagePeopleDef)==0xc4);
++FABLE_STATIC_ASSERT_AT(46, offsetof(CVillagePeopleDef,ProbabilityOfHomsexualityPerDialogueEnabledMan)==0x34);
++FABLE_STATIC_ASSERT_AT(47, sizeof(CVillagePeopleDef)==0xc4);
+ #endif
+ #endif
+--- a/rebuild/include/engine/CTextureReplacementDef.h
++++ b/rebuild/include/engine/CTextureReplacementDef.h
+@@ -17,6 +17,17 @@
+     long GetNoEntries() const { return Entries.size(); }
+     const CEntry& GetEntry(long index) const { return Entries[index]; }
+ #endif
++#ifdef FABLE_RETAIL_CTEXTUREREPLACEMENTDEF_VIRTUAL_DECLS
++    // Opt-in (wfh5 F-WN3A-1; unit 0x00454673 the implicit constructor + 0x004563AD the scalar deleting destructor): declarations only, no
++    // layout change. The overrides retail's vftable 0x01233074 holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:
++    // Transfer 0x00469C2E, Copy 0x00456244, GetSizeofClass 0x00454690), in the
++    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
++    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
++public:
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++#endif
+ };
+ #endif
+ #endif
+--- a/rebuild/include/engine/CCreatureGeneratorDef.h
++++ b/rebuild/include/engine/CCreatureGeneratorDef.h
+@@ -9,6 +9,17 @@
+     CDefString RandomSoundCriteria;
+     long SecondsBetweenEffects;
+     long SecondsBetweenSoundEffects;
++#ifdef FABLE_RETAIL_CCREATUREGENERATORDEF_VIRTUAL_DECLS
++    // Opt-in (wfh5 F-WN3A-1; unit 0x004DE1DF the implicit constructor + 0x004E0529 the scalar deleting destructor): declarations only, no
++    // layout change. The overrides retail's vftable 0x01241384 holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:
++    // Transfer 0x0074C5F0, Copy 0x004E2442, GetSizeofClass 0x004DE200), in the
++    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
++    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
++public:
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureGeneratorDef)==0x40);
++FABLE_STATIC_ASSERT_AT(13, sizeof(CCreatureGeneratorDef)==0x40);
+ #endif
+--- a/rebuild/include/engine/CFishingDef.h
++++ b/rebuild/include/engine/CFishingDef.h
+@@ -13,9 +13,20 @@
+  float BaseWaitPeriodSeconds,MaxRandomWaitPeriodSeconds,HookWindowSeconds;
+  long BaseHookPresses,MaxRandomHookPresses;
+  float StrainIncreasePerPress;
++#ifdef FABLE_RETAIL_CFISHINGDEF_VIRTUAL_DECLS
++    // Opt-in (wfh5 F-WN3A-1; unit 0x004DE8F5 the implicit constructor + 0x004E0DCF the scalar deleting destructor): declarations only, no
++    // layout change. The overrides retail's vftable 0x012418C4 holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:
++    // Transfer 0x007B1F10, Copy 0x004E2C4D, GetSizeofClass 0x004DE912), in the
++    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
++    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
++public:
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++#endif
+ };
+-FABLE_STATIC_ASSERT(offsetof(CFishingDef,FishingSpotMinDepth)==0x38);
+-FABLE_STATIC_ASSERT(sizeof(CFishingDef)==0x7c);
++FABLE_STATIC_ASSERT_AT(17, offsetof(CFishingDef,FishingSpotMinDepth)==0x38);
++FABLE_STATIC_ASSERT_AT(18, sizeof(CFishingDef)==0x7c);
+ #endif
+ #endif
+ // Retail opt-in (Codex pass22): full both-PDB CFishingDef,existing retail base and12-byte vector; no new packing.
+--- a/rebuild/include/engine/CTurncoatDef.h
++++ b/rebuild/include/engine/CTurncoatDef.h
+@@ -28,6 +28,16 @@
+ public:
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CTURNCOATDEF_VIRTUAL_DECLS
++    // Opt-in (wfh5 F-WN3A-1; unit 0x004DEBA3 the implicit constructor + 0x004E0FB2 the scalar deleting destructor): declarations only, no
++    // layout change. The overrides retail's vftable 0x0124193C holds in slots 18 / 19 (rebuild/manifest/rtti-vtables-full.tsv:
++    // Transfer 0x004E7F24, Copy 0x004E2CDF; GetSizeofClass 0x004DEBC0 is the FABLE_RETAIL_CTURNCOATDEF_RTTI_DECLS opt-in above, define both), in the
++    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
++    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
++public:
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(24, offsetof(CTurncoatDef, TurncoatDeactivateEffect) == 0x30);
+ FABLE_STATIC_ASSERT_AT(25, offsetof(CTurncoatDef, TurncoatStageEffects) == 0x40);
+--- a/rebuild/include/engine/CExplosionDef.h
++++ b/rebuild/include/engine/CExplosionDef.h
+@@ -40,6 +40,16 @@
+ public:
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CEXPLOSIONDEF_VIRTUAL_DECLS
++    // Opt-in (wfh5 F-WN3A-1; unit 0x004E1341 the implicit constructor + 0x004E30AC the scalar deleting destructor): declarations only, no
++    // layout change. The overrides retail's vftable 0x012425F4 holds in slots 18 / 19 (rebuild/manifest/rtti-vtables-full.tsv:
++    // Transfer 0x004EB02F, Copy 0x004E2ECA; GetSizeofClass 0x004E135E is the FABLE_RETAIL_CEXPLOSIONDEF_RTTI_DECLS opt-in above, define both), in the
++    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
++    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
++public:
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(24, sizeof(CExplosionDef)==0x70);
+ #endif
+--- a/rebuild/include/engine/CReplaceableMeshDef.h
++++ b/rebuild/include/engine/CReplaceableMeshDef.h
+@@ -5,9 +5,24 @@
+ #include "engine/CEngineGraphic.h"
+ #include "engine/CArray.h"
+ namespace NGraphicAppearance { class CReplaceableMeshes {public:CArray<CEngineGraphic> Vector;}; }
++#ifndef FABLE_RETAIL_CREPLACEABLEMESHDEF_VIRTUAL_DECLS
+ class CReplaceableMeshDef:public CSubDefClassBase {public:NGraphicAppearance::CReplaceableMeshes Meshes;};
+-FABLE_STATIC_ASSERT(offsetof(CReplaceableMeshDef,Meshes)==0x28);
+-FABLE_STATIC_ASSERT(sizeof(CReplaceableMeshDef)==0x34);
++#else
++// Opt-in (wfh5 F-WN3A-1; unit 0x004E3E4C the implicit constructor + 0x004E3E6D the scalar deleting destructor): declarations only, no
++// layout change. The overrides retail's vftable 0x012430BC holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:
++// Transfer 0x004EA20E, Copy 0x004E5F51, GetSizeofClass 0x004E3E69), in the
++// spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
++// abstract and VC7.1 cannot emit its vftable or its deleting destructor.
++// The class text above is repeated here with the three declarations added (same base, same member).
++class CReplaceableMeshDef:public CSubDefClassBase {public:NGraphicAppearance::CReplaceableMeshes Meshes;
++public:
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++    virtual unsigned long GetSizeofClass();
++};
++#endif
++FABLE_STATIC_ASSERT_AT(9, offsetof(CReplaceableMeshDef,Meshes)==0x28);
++FABLE_STATIC_ASSERT_AT(10, sizeof(CReplaceableMeshDef)==0x34);
+ #endif
+ #endif
+ // Retail opt-in (Codex pass22): both original TPI types; native def Meshes.Vector at28,retail12-byte CArray.

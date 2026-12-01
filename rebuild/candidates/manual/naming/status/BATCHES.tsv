@@ -491,7 +491,6 @@ T1	other	CThingPhysical	2	2	engine/CThingPhysical.h	005296b0 006a6880
 T1	other	CVectorMap	2	2	engine/CVectorMap.h	009e79e0 00a83fd0
 T1	other	CVertexShaderInputAnimated	2	2		00a90630 0129dfb0
 T1	other	CVertexShaderInputStatic	2	2		00a90560 0129dfb8
-T1	other	CVillagePeopleDef	2	2	engine/CVillagePeopleDef.h	00453b15 0045473f
 T1	other	CVsyncCallbackTimer	2	1	engine/CVsyncCallbackTimer.h	009f70e0 009f7330
 T1	other	CWound	2	1		007573c0 00757570
 T1	other	GetPBestThing	2	2		0065f744 009107b0
@@ -572,7 +571,6 @@ T1	other	CCreatureAction_UnsheatheWeapons	1	1	engine/CCreatureAction_UnsheatheWe
 T1	other	CCreatureAction_UseWallMount	1	1	engine/CCreatureAction_UseWallMount.h	00843610
 T1	other	CCreatureAction_WaspQueenLashOutAttack	1	1	engine/CCreatureAction_WaspQueenLashOutAttack.h	0095cac0
 T1	other	CCreatureGenerationFamilyDef	1	1	engine/CCreatureGenerationFamilyDef.h	00456010
-T1	other	CCreatureGeneratorDef	1	1	engine/CCreatureGeneratorDef.h	004e0545
 T1	other	CCreatureModeDef	1	1	engine/CCreatureModeDef.h	004e0b7d
 T1	other	CData	1	1		00a42ea0
 T1	other	CDataBank	1	1		009c8990
@@ -614,12 +612,10 @@ T1	other	CEnvironmentThemeSetDay	1	1		00888260
 T1	other	CEventBase	1	1		0124f2c4
 T1	other	CEventHitBase	1	1		00811760
 T1	other	CEventShownItem	1	1		012723d8
-T1	other	CExplosionDef	1	1	engine/CExplosionDef.h	004e30c8
 T1	other	CFadeInFadeOutBase	1	4	engine/CFadeInFadeOutBase.h	00436560
 T1	other	CFileInstaller	1	1	engine/CFileInstaller.h	009c4120
 T1	other	CFillEvents	1	1		006fcc80
 T1	other	CFireHeartPatternDef	1	1	engine/CFireHeartPatternDef.h	012ccc50
-T1	other	CFishingDef	1	1	engine/CFishingDef.h	004e0deb
 T1	other	CGameDefinitionManager	1	2	engine/CGameDefinitionManager.h	0044c6b0
 T1	other	CGameEvent	1	1	engine/CGameEvent.h	009f1760
 T1	other	CGenericVar	1	2	engine/CGenericVar.h	0129c3e4
@@ -704,7 +700,6 @@ T1	other	CRedefinerList	1	1		00556a40
 T1	other	CRenderManager2D	1	2	engine/CRenderManager2D.h	009d9a30
 T1	other	CRenderStateCaptureBlock	1	5	engine/CRenderStateCaptureBlock.h	013cb508
 T1	other	CReplaceSerialise	1	1		00826560
-T1	other	CReplaceableMeshDef	1	1	engine/CReplaceableMeshDef.h	004e3e89
 T1	other	CResourceBank	1	1	engine/CResourceBank.h	009fc690
 T1	other	CSUMMONED_CREATURE	1	1		00d890a0
 T1	other	CScreenFilterParams	1	1		00882fe0
@@ -761,7 +756,6 @@ T1	other	CTCSummonSpell	1	1	engine/CTCSummonSpell.h	0138306c
 T1	other	CTCVillage	1	1	engine/CTCVillage.h	0065914b
 T1	other	CTestTheInventoryScript	1	1	engine/CTestTheInventoryScript.h	00eeec00
 T1	other	CTextureManager	1	1	engine/CTextureManager.h	013d28e8
-T1	other	CTextureReplacementDef	1	1	engine/CTextureReplacementDef.h	004563c9
 T1	other	CThemeChannel	1	1		006b6010
 T1	other	CThingAICreature	1	1	engine/CThingAICreature.h	006d5ab0
 T1	other	CThingBaseDef	1	2	engine/CThingBaseDef.h	00463950
@@ -774,7 +768,6 @@ T1	other	CThingPlayerCreature	1	1	engine/CThingPlayerCreature.h	006ac200
 T1	other	CThreadedFile	1	3		013bc870
 T1	other	CTools	1	3		00877c40
 T1	other	CTriangleStripifier2	1	2	engine/CTriangleStripifier2.h	00f3ea50
-T1	other	CTurncoatDef	1	1	engine/CTurncoatDef.h	004e0fce
 T1	other	CUIDef	1	1		0062fe60
 T1	other	CUIInterface	1	1		01246044
 T1	other	CUIScreenUnitConverter	1	1		0052e580
@@ -785,6 +778,7 @@ T1	other	CVertexShader	1	3	engine/CVertexShader.h	0129b3d0
 T1	other	CVertexShaderConstantLayout	1	1	engine/CVertexShaderConstantLayout.h	0098d710
 T1	other	CVertexShaderInput	1	3	engine/CVertexShaderInput.h	00ab3b10
 T1	other	CView3DThirdPerson	1	1		0069e940
+T1	other	CVillagePeopleDef	1	1	engine/CVillagePeopleDef.h	0045473f
 T1	other	CVolume	1	1	engine/CVolume.h	00a67440
 T1	other	CWorldMap	1	1	engine/CWorldMap.h	0063a300
 T1	other	GFDataIsInsideBlock	1	1		00bfb750
@@ -5840,7 +5834,6 @@ T3	emit ??_GCMaterialDef@@UAEPAXI@Z	(none)	1	1		00455d28
 T3	emit ??_GCSimVoice@@UAEPAXI@Z	(none)	1	1		00455e90
 T3	emit ??_ECCreatureGenerationFamilyDef@@UAEPAXI@Z	(none)	1	1		00455ff4
 T3	emit ??_GCHeroStatsDef@@UAEPAXI@Z	(none)	1	1		00456182
-T3	emit ??_ECTextureReplacementDef@@UAEPAXI@Z	(none)	1	1		004563ad
 T3	emit ?GetSizeofClass@CCameraModeDef@@UAEKXZ	(none)	1	1		0045655e
 T3	emit ??_ECCameraModeDef@@UAEPAXI@Z	(none)	1	1		00456779
 T3	emit ??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z	(none)	1	1		00456948
@@ -6017,7 +6010,6 @@ T3	emit ??_ECCarryingDef@@UAEPAXI@Z	(none)	1	1		004dfe78
 T3	emit ?Copy@CReadableDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e00a3
 T3	emit ??_ECBuyableHouseDef@@UAEPAXI@Z	(none)	1	1		004e015e
 T3	emit ?Copy@CHeroDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e0331
-T3	emit ??_ECCreatureGeneratorDef@@UAEPAXI@Z	(none)	1	1		004e0529
 T3	emit ?GetSizeofClass@CShopDef@@UAEKXZ	(none)	1	1		004e0701
 T3	emit ?GetSizeofClass@CExperienceDef@@UAEKXZ	(none)	1	1		004e088a
 T3	emit ?GetSizeofClass@CHeroSuitDef@@UAEKXZ	(none)	1	1		004e091a
@@ -6027,12 +6019,10 @@ T3	emit ??_ECCreatureModeDef@@UAEPAXI@Z	(none)	1	1		004e0b61
 T3	emit ?Copy@CSummonableCreatureDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e0cc0
 T3	emit ?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e0d33
 T3	emit ??_GCBossDef@@UAEPAXI@Z	(none)	1	1		004e0d62
-T3	emit ??_GCFishingDef@@UAEPAXI@Z	(none)	1	1		004e0dcf
 T3	emit ?Copy@CActivateQuestDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e0e79
 T3	emit ?Copy@CTavernTableDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e0ee3
 T3	emit ?Copy@CTavernDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e0f02
 T3	emit ?Copy@CDrunkennessDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e0f1b
-T3	emit ??_GCTurncoatDef@@UAEPAXI@Z	(none)	1	1		004e0fb2
 T3	emit ??_ECTavernGameSpotTheAdditionDef@@UAEPAXI@Z	(none)	1	1		004e11dc
 T3	emit ?Copy@CResurrectionItemDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e1394
 T3	emit ??_GCKrakenDef@@UAEPAXI@Z	(none)	1	1		004e13c3
@@ -6045,7 +6035,6 @@ T3	emit ??_GCExperienceDef@@UAEPAXI@Z	(none)	1	1		004e27c4
 T3	emit ??_ECHeroSuitDef@@UAEPAXI@Z	(none)	1	1		004e281f
 T3	emit ?Copy@CSkeletalMorphDef@@UAEXPBVCDefClassBase@@@Z	(none)	1	1		004e28b6
 T3	emit ??_ECParticleAttacherDef@@UAEPAXI@Z	(none)	1	1		004e2b10
-T3	emit ??_GCExplosionDef@@UAEPAXI@Z	(none)	1	1		004e30ac
 T3	emit ??_GCMultiStaticMeshDef@@UAEPAXI@Z	(none)	1	1		004e3210
 T3	emit ??_ECSoundAtmospheresDef@@UAEPAXI@Z	(none)	1	1		004e32f9
 T3	emit ??_ECMazeBattleDef@@UAEPAXI@Z	(none)	1	1		004e38b2
@@ -6061,7 +6050,6 @@ T3	emit ??_ECContainerRewardHeroDef@@UAEPAXI@Z	(none)	1	1		004e3c97
 T3	emit ??_GCWeaponDef@@UAEPAXI@Z	(none)	1	1		004e3d2e
 T3	emit ??_GCSkeletalMorphDef@@UAEPAXI@Z	(none)	1	1		004e3def
 T3	emit ?GetSizeofClass@CReplaceableMeshDef@@UAEKXZ	(none)	1	1		004e3e69
-T3	emit ??_GCReplaceableMeshDef@@UAEPAXI@Z	(none)	1	1		004e3e6d
 T3	emit ??_GCIdleSchedulerDef@@UAEPAXI@Z	(none)	1	1		004e3f3f
 T3	emit ?Transfer@CAreaOfEffectAttackDef@@UAEXAAVCPersistContext@@@Z	(none)	1	1		004e3f7b
 T3	emit ??_GCAreaOfEffectAttackDef@@UAEPAXI@Z	(none)	1	1		004e3fb4
@@ -7764,7 +7752,6 @@ T3	emit ?GenerateTriangleListAndStrip@CTriangleStripifier2@@UAEXABV?$CArray@VC3D
 T3	emit ?PeekName@CVertexShaderConstantLayout@@UBE?AVCCharString@@XZ	CVertexShaderConstantLayout	1	1	engine/CVertexShaderConstantLayout.h	0098d6f0
 T3	RTTI names ??_ECVertexShaderData@@EAEPAXI@Z	CVertexShaderData	1	2		00a630d0
 T3	emit ??_ECVertexShaderInput@@UAEPAXI@Z	CVertexShaderInput	1	1	engine/CVertexShaderInput.h	00ab4690
-T3	emit ??_GCVillagePeopleDef@@UAEPAXI@Z	CVillagePeopleDef_shim	1	1		00453af9
 T3	emit ?IsCreatureAssignedToTask@CVillageTaskCarryCrate@@UBE_NABVCThing@@@Z	CVillageTaskCarryCrate	1	1	engine/CVillageTaskCarryCrate.h	00860500
 T3	emit ?AssignCreatureToTask@CVillageTaskCarryCrate@@UAEXABVCThing@@@Z	CVillageTaskCarryCrate	1	1	engine/CVillageTaskCarryCrate.h	00860fd0
 T3	emit ?IsCreatureAssignedToTask@CVillageTaskHorn@@UBE_NABVCThing@@@Z	CVillageTaskHorn	1	1	engine/CVillageTaskHorn.h	0065ee2d

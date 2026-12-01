@@ -1,46 +1,25 @@
-// CCreatureGeneratorDef::CCreatureGeneratorDef() -- the definition's default constructor: CSubDefClassBase, the vtable, then the empty member vector and the unset string
+// CCreatureGeneratorDef::CCreatureGeneratorDef() -- the compiler-generated default constructor of the header class: the out-of-line CSubDefClassBase()
+//   0x0044C0C0, this class's vftable 0x01241384, then the members default-constructed
 // Leaf: ??0CCreatureGeneratorDef@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004DE1DF, 33 bytes, thiscall, plain `ret` (size-optimised module).
-// Identity (proven): stores vtable 0x01241384 (RTTI .?AVCCreatureGeneratorDef@@); the zeroed vector at +0x28 is Ego_r.pdb
-//   CCreatureGeneratorDef's vector member RandomEffects; the -1 store at +0x34 = Ego_r.pdb RandomSoundCriteria (CDefString, TablePos -1) (12-byte retail vectors after the 0x25-byte CSubDefClassBase part).
-// Callees: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
-// Shape (family M066, representative 0x00479574): `optimize("s", on)` -- the base constructor out of line, the vtable
-//   store, then each STLport vector's inline default constructor (three zero stores; CDefString's inline constructor is the `or -1`).
-// Header debt: the base is modelled by its retail size, the scalar members before the first vector as opaque bytes
-//   (Ego_r.pdb: none).
-#pragma optimize("s", on)
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _STLP_alloc_proxy(const _Alloc& __a, _Tp __p) : _Alloc(__a), _M_data(__p) { }
-    _Tp _M_data;
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
-};
-}
-class CDefString { public: CDefString() : TablePos(-1) { } long TablePos; };   // Ego_r.pdb { long TablePos; }
-class CSubDefClassBase {
-public:
-    CSubDefClassBase();                                              // 0x0044C0C0
-    virtual ~CSubDefClassBase();
-    unsigned char _base[0x25 - 4];
-};
-class CCreatureGeneratorDef : public CSubDefClassBase {
-public:
-    CCreatureGeneratorDef();
-    std::vector<long> RandomEffects;             // +0x28
-    CDefString RandomSoundCriteria; // +0x34
-};
-CCreatureGeneratorDef::CCreatureGeneratorDef()
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DE1DF, thiscall. Identity: stores vtable 0x01241384, RTTI .?AVCCreatureGeneratorDef@@ :
+//   CSubDefClassBase; Ego_r.pdb / FableWin.pdb ??0CCreatureGeneratorDef@@QAE@XZ.
+// Port (wfh5 F-WN3A-1; draft wfn3 F-B1-4; unit with the scalar deleting destructor 0x004E0529): the implicit constructor VC7.1 emits for the shared
+//   header class (engine/CCreatureGeneratorDef.h under FABLE_RETAIL_CCREATUREGENERATORDEF_VIRTUAL_DECLS). This TU also emits the class's vftable and
+//   ??_GCCreatureGeneratorDef@@UAEPAXI@Z, which is the row 0x004E0529 (an include of this file, the Option S thin-row pattern of 0x0044F65A).
+#define FABLE_RETAIL_CCREATUREGENERATORDEF_VIRTUAL_DECLS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CCreatureGeneratorDef.h"
+#pragma optimize("s",on)
+// (the pragma follows the includes, F519-3: the header inline copies this TU emits keep the default optimisation)
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit default constructor (this row's leaf), the class's vftable and its
+// scalar deleting destructor (the leaf of 0x004E0529).
+// Internal to this TU (anonymous namespace, so no two rows define the same harness symbol); never called.
+void EmitCCreatureGeneratorDef()
 {
+    delete new CCreatureGeneratorDef;   // implicit default constructor (the copy-constructor form of 0x00459AA2 gains a NEQ vector copy constructor, NF559-1)
+}
 }

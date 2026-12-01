@@ -1,0 +1,17 @@
+owner WH5ADEFVIRT; taken 2026-12-01T21:35:49Z (marker absent)
+OK 004525b3
+OK 00453af9
+OK 00454673
+OK 004563ad
+OK 004de1df
+OK 004e0529
+OK 004de8f5
+OK 004e0dcf
+OK 004deba3
+OK 004e0fb2
+OK 004e1341
+OK 004e30ac
+OK 004e3e4c
+OK 004e3e6d
+
+released 2026-12-01T21:59:45Z (all 14, hand-back complete)
