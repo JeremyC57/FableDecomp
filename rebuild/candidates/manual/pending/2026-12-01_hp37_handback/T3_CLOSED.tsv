@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf295	0x00905fd0	348	unit 00905fd0	Reset_00905fd0 stand-in ported (TABLE_CHANGES delete; 0x00905FD0 self = PDB Reset<CCombatActionBase>)

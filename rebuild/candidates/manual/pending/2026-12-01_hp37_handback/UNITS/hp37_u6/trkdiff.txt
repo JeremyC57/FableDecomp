@@ -1,0 +1,5 @@
+coord_base v my_base diffs 0
+my_base v unit diffs 1
+  00933250 split_unknown -> agree_pdb | spellings 79 -> 118 | fix,klass,n_spellings,names,pdb_sets,pdb_spelling,self_leaf,spellings,status,tier
+status totals changed: {'agree_pdb': '32663 -> 32664', 'split_unknown': '6200 -> 6199'}
+NEW_SPLIT 0

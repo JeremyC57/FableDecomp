@@ -3834,6 +3834,7 @@ address	set	witnessed_by_other_row	symbol
 0092e3d0	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_GetInBed@@UBE_NXZ
 0092e540	fablewin	y	??RCIsFreeBed@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
 009326d0	fablewin	y	??$sort_heap@PAPBVCThing@@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@0P6I_NPBV1@1@Z@Z
+00933250	fablewin	y	??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
 00934000	fablewin	n	??0CCreatureAction_KickCreature@@QAE@ABV0@@Z
 00935500	fablewin	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z
 00935a40	fablewin	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z

@@ -1,7 +1,8 @@
-address	kind	count_head	count_new	note
-00a61f20	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
-00a61f40	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
-00a62020	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
-00a620d0	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
-00b24690	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
-00b50c60	strict SHARED_HEADER_AVAILABLE (RHP37-3)	0	1	RELOCATION_MATCH -> HEADER_POLICY; identity suspect (HOLDS): re-attribute first
+item	debt	note
+hp37_u4	HEAD duplicate ?GetDriveFromPath@CDriveManager@@AAEGPBG@Z defined by 0x009E4DA0 and 0x009E4C70	seen in both definer-link sets; not this unit; the one-address-one-name owner should pick one definer
+hp37_u4	0x009A6610 strict HEADER_POLICY: row-local CInputManagerInit / CDisplayManagerInit / CSystemManagerInit views (shared headers exist)	unchanged HEAD views (RHP35-2 / R522-7 keep them); a later header item
+hp37_u4 / hp37_u5	HEAD tests model the old stand-ins (009a6e80 CDriveManager_scalar_deleting_destructor; the three CreateCRC Helper tests)	self-contained, not linked to the rows; refresh in a test pass
+hp37_u4	self_symbols.tsv has no 0x009E4D90 line	lander adds it with the SELF_SYMBOLS line
+hp37_u5	0x00B50C60 strict HEADER_POLICY since engine/CShaderBankStateBlock.h exists (row-local model; +1 SHARED_HEADER_AVAILABLE on 0x00A61F20 / 0x00A61F40 / 0x00A62020 / 0x00A620D0 / 0x00B24690 too)	RHP37-3; non-strict unaffected (no include); port the six rows onto the header
+hp37_u6	@Is_94b330@8: strong free stand-in defined by 4 other landed rows (0x0084A950 / 0x005CBDFA / 0x0094B330 / 0x00654CB9), duplicates in any full link	the u6 unit drops the 5th definer (0x00933250); the four siblings are likely other instances of the same template (operator==(const CBaseObject*, const CIntelligentPointer<T>&)); a follow-up can port them on the new opt-in
+hp37_u6	0x0095EF80 declares the raw-item-first operator== template row-locally (line 72)	switch to FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST once landed

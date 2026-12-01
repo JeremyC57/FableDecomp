@@ -1,0 +1,8 @@
+00932990 pairs_head 23 pairs_new 23 vftables_equal False
+   - 01231c4c ??_7CIntelligentPointer@@6B@
+   - 00933250 ??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z
+   + 01231c4c ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@
+   + 00933250 ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+   vft head [["??_7CIntelligentPointer@@6B@", [[0, "?v00@CIntelligentPointer@@UAEXXZ"], [1, "??_ECIntelligentPointer@@UAEPAXI@Z"]]]]
+   vft new  [["??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@", [[0, "??_E?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z"]]]]
+00933250 pairs_head 1 pairs_new 1 vftables_equal True

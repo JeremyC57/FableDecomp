@@ -1,0 +1,10 @@
+# HP37 item 4 F564-4 (unit 00932990), stated before the definer-link and tracker runs (R504-8), HEAD 4595ddac5e
+Definer link: extras (HEAD objects, both sets) = the four other landed definers of the strong @Is_94b330@8 (0x0084A950, 0x005CBDFA, 0x0094B330,
+0x00654CB9), and the addresses the gained copies read EQ at: 0x0048BD00 (ctor), 0x0048BD20 (operator=), 0x0044AA60 (??_G),
+0x00410DE0 (bitset::test), 0x00961550 (the CIntelligentPointer<CThingPlayerCreature> table witness).
+Set 0 (HEAD) carries the @Is_94b330@8 duplicates among the five HEAD definers (HEAD debt). The new 0x00933250 object defines no strong
+symbol (its self is the template instance, a pick-any COMDAT) and the new 0x00932990 object only pick-any copies plus its own self, so the unit
+adds 0 duplicates and set 1 has one fewer @Is_94b330@8 definer.
+Control (new set + a second copy of the new 0x00932990 object): exactly +1, ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ.
+Tracker: 0x00933250 -> agree_pdb (FableWin, one PDB) or its split closes; 0x00932990 status unchanged (self untouched, agree_unverified);
+0 NEW_SPLIT.

@@ -1,0 +1,11 @@
+item	rows_unblocked	ported	held	reason
+1 RHP34-3 (CCountedPointer Reset decl-only; no header hunk needed)	9	9 (UNITS/hp37_u2, landed 24020883b3)	-	regraded HP36 rows/f2 at HEAD; all gates
+2 F567-1 + F567-1b (CThingCompare ctor opt-in + typed PTargetThing opt-in)	2 (+2 sort rows closed by table)	2 (UNITS/hp37_u3, landed 6a897337fb)	-	RN567-1..3; all gates
+3 F567-2 (CDriveManager.h FABLE_RETAIL_CDRIVEMANAGER_INITIALISE)	3	3 (UNITS/hp37_u4: 009a6610 009a6e80 009e4d90)	-	NF532-3 census clean; all gates; agree_pdb +3
+4b F-HP36-1 (C{StreamingFont,Font,Shader}BankStateBlock retail classes onto CalcCRC)	3	3 (UNITS/hp37_u5: 00a5f6a0 00a62580 00a63890)	-	all gates; agree_pdb +4
+4 F564-4 (CIntelligentPointer.h FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST(_BODY); engine CThing + fable_string FABLE_RETAIL_CCHARSTRING)	2	2 (UNITS/hp37_u6: 00932990 00933250)	-	RHP35-2 probe FABLE_RETAIL_CCHARSTRING passed first time (leaf raw-equal 435 / 21)
+4 F564-2 / F564-3 (CDiskFileWin32 GetPosition; 12 NEQ ??_GCDiskFileWin32 emitters; 0x009CBC50 / 0x004016B0 / 0x0099ABD0)	3+	-	-	not attempted (budget); next HP round
+4 RHP34-4 (0x00AA5A60 / 0x00AC4FE0 / 0x00ABC8E0 onto their engine headers)	3	-	-	not attempted (budget)
+4 F565-1..5 (0x00BABF70 RN565-1, 0x00961790, 0x008C8F70, 0x008CD820 / 0x008CDA30, 0x008F47E0)	6	-	-	not attempted (budget)
+5 HEADER_QUEUE (incl. the new "RHP37-3 CShaderBankStateBlock users": 0x00A61F20 / 0x00A61F40 / 0x00A62020 / 0x00A620D0 / 0x00B24690)	5+	-	-	not attempted; note: those rows read State.ShaderTarget / EnableShaderOptimisation, so the port needs a typed CStateBlock State under a new CShaderBankStateBlock.h opt-in (RN567-1 shape), not just the include
+5 F569-1..4 (NF569 overlays + drafts ready: 0x006D8770, 0x00576C0B, 0x00736AE0, 0x004E284B)	4	-	-	not attempted (budget); coordinator: cheapest yield, after RHP37-3

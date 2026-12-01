@@ -1,0 +1,11 @@
+## set 0: 11 objects, duplicates 3 
+  DUP @Is_94b330@8 00654cb9.obj 005cbdfa.obj;
+  DUP @Is_94b330@8 0084a950.obj 005cbdfa.obj;
+  DUP @Is_94b330@8 0094b330.obj 005cbdfa.obj;
+## set 1: 12 objects, duplicates 4 
+  DUP ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ plant_00932990.obj 00932990.obj;
+  DUP @Is_94b330@8 00654cb9.obj 005cbdfa.obj;
+  DUP @Is_94b330@8 0084a950.obj 005cbdfa.obj;
+  DUP @Is_94b330@8 0094b330.obj 005cbdfa.obj;
+## added by set 1: 1
+  NEWDUP ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ plant_00932990.obj 00932990.obj;

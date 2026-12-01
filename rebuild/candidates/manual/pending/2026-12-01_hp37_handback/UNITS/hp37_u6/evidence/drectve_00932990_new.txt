@@ -1,0 +1,4 @@
+/alternatename:??$IS_THING_ALIVE@VCThing@@@@YI_NABQAVCThing@@@Z=?IS_THING_ALIVE@@YI_NABQAVCThing@@@Z
+/alternatename:??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z=??8@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+/DEFAULTLIB:"LIBC"
+/DEFAULTLIB:"OLDNAMES" 

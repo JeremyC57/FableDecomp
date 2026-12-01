@@ -22,3 +22,28 @@ RELEASE 008bfd60 [RELEASED 008bfd60]
 # 2026-12-01T07:38:57Z item 2 locks, marker checked absent, HEAD 9e5f3ba28b
 LOCK 00979260 [OK 00979260]   # item 2
 LOCK 0097aae0 [OK 0097aae0]   # item 2
+# 2026-12-01T07:44:35Z item 2 locks released (unit hp37_u3 handed back)
+RELEASE 00979260 [RELEASED 00979260]
+RELEASE 0097aae0 [RELEASED 0097aae0]
+# 2026-12-01T07:50:02Z items 3 / 4b locks, marker checked absent, HEAD 6a897337fb
+LOCK 009a6610 [OK 009a6610]   # u4
+LOCK 009a6e80 [OK 009a6e80]   # u4
+LOCK 009e4d90 [OK 009e4d90]   # u4
+LOCK 00a5f6a0 [OK 00a5f6a0]   # u5
+LOCK 00a62580 [OK 00a62580]   # u5
+LOCK 00a63890 [OK 00a63890]   # u5
+# 2026-12-01T08:00:17Z item 4b locks released (unit hp37_u5 handed back)
+RELEASE 00a5f6a0 [RELEASED 00a5f6a0]
+RELEASE 00a62580 [RELEASED 00a62580]
+RELEASE 00a63890 [RELEASED 00a63890]
+# 2026-12-01T08:01:58Z item 3 locks released (unit hp37_u4 handed back)
+RELEASE 009a6610 [RELEASED 009a6610]
+RELEASE 009a6e80 [RELEASED 009a6e80]
+RELEASE 009e4d90 [RELEASED 009e4d90]
+# 2026-12-01T08:07:16Z items 4 (F564-4) locks, marker checked absent, HEAD 4595ddac5e
+LOCK 00932990 [OK 00932990]   # u6
+LOCK 00933250 [OK 00933250]   # u6
+# 2026-12-01T08:14:19Z NOTE: the u6 link-extras census compile (work/cen_u6) and the definer link ran while LANDING_IN_PROGRESS was up (my check printed it but did not gate). Both are void; rerun after 'HEAD moved'.
+# 2026-12-01T08:16:01Z item 4 F564-4 locks released (unit hp37_u6 handed back)
+RELEASE 00932990 [RELEASED 00932990]
+RELEASE 00933250 [RELEASED 00933250]

@@ -31701,7 +31701,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00932990	IsRunnable	CAIStateGroup_MinionGuardReactToCriminal	__thiscall	bool	1	CAIStateGroup_MinionGuardReactToCriminal *	1	yes	accepted									
 00932b50	Update	CAIStateGroup_MinionGuardReactToCriminal	__thiscall	void	1	CAIStateGroup_MinionGuardReactToCriminal *	1	yes	accepted									
 009331e0	OnReplace	CAIStateGroup_MinionGuardReactToCriminal	__thiscall	void	1	CAIStateGroup_MinionGuardReactToCriminal *	1	yes	accepted									
-00933250	IsCreatureAssignedToTask	CVillageTaskCarryCrate	__thiscall	bool	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\93\CVillageTaskCarryCrate_IsCreatureAssignedToTask_00933250.cpp
+00933250	operator==<CThingPlayerCreature>	_global	__thiscall	bool	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\93\CVillageTaskCarryCrate_IsCreatureAssignedToTask_00933250.cpp
 00933280	AssignTarget_00933280	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 00933300	InitStateGroup	CAIStateGroup_MinionGuardReactToBribe	__thiscall	void	3	CAIStateGroup_MinionGuardReactToBribe *,CWorld const &,CThingAICreature &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\93\CAIStateGroupMinionGuardReactToBribe_InitStateGroup_00933300.cpp
 00933310	IsRunnable	CAIStateGroup_MinionGuardReactToBribe	__thiscall	bool	1	CAIStateGroup_MinionGuardReactToBribe *	1	yes	accepted									

@@ -25220,7 +25220,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?IsTooNearToThePlayer@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_NPAVCThing@@@Z	0092ed40	00930a70
 ?TestOrDoInteraction@CAIStateGroup_MinionReactToPlayerInteraction@@QAE_N_NPAVCThing@@@Z	0092fab0	00930a70
 ??$IS_THING_ALIVE@VCThing@@@@YI_NABQAVCThing@@@Z	004a88f0	00932990
-??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z	00933250	00932990
+??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	00933250	00932990
 ?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z	0065a075	00932990
 ?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@UCThingFilter_IsNotThing@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z	00934e50	00934920
 ?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z	0090e090	00934920

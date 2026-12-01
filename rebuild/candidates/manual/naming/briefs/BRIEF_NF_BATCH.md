@@ -2082,6 +2082,15 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     its model writes at +0x12F8 on a 0xC-byte class): HOLDS "identity first, never port_onto_header". New rule for header units: a unit that
     adds a NEW header runs the same-named-local-class census, grades those rows strict HEAD v new and states the flips before landing; a
     flip is debt with a queue line, not a hold.
+  - **RHP37-4: accept, scoped (hp37_u6).** A kept row-local model may retype one member to an engine class the same unit moves onto its
+    header when: the member is declared with the moved class, T is proven from the PDB member type (Ego_r: PHero is
+    CIntelligentPointer<CThingPlayerCreature> at +0x14), the offset and the class sizeof stay (laymove: +0x14, 28), and the edit changes no other
+    text. Coordinator checks: struct_layouts_egor line, the diff hunks (moved classes, the PHero line, includes, body), the callee pairs
+    (only the operator== spelling and the vftable leaf move), and the five byte-identical `@Is_94b330@8` copies (0x0084A950, 0x005CBDFA,
+    0x0094B330, 0x00654CB9, 0x00933250) each defining it at its own address, so one `replace` line is right. Relabel fixed to NF566's form
+    (module `_global`, name `operator==<CThingPlayerCreature>`). Includers: stratified sample of the 6,663-row closure (8 rows that define
+    other CINTELLIGENTPOINTER opt-ins, 6 that compare pointers, the four other Is_94b330 copies): 18 / 18 grades equal both sides, 35 / 36
+    objects SYMS_EQUAL / SECTIONS_EQUAL, the other differs only in an anonymous-namespace hash; pin_asserts 0.
 - **NF569 (2026-12-01; coordinator via the advisor): 2 ported (P1, P2), 15 header_lane, 4 held, 7 not reached (budget).**
   - **RN569-1: accept as a respell (NF544-1 / R522-7).** A row-local forward declaration of a std template (`namespace std { template<class
     T> class allocator; template<class T, class A> class vector; }`), used only by reference or pointer, has no layout that can disagree

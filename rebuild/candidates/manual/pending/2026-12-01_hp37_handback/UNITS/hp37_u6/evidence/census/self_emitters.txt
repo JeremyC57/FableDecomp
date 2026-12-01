@@ -1,0 +1,8 @@
+# NF532-3 census for the spelling this unit makes 0x00933250's self
+## text: the new spelling
+## text: an operator== taking (const CBaseObject*, ... CIntelligentPointer ...) in rows / tests
+rebuild/src/compiled/00/95/CAIStateGroupOpinionReactionRoot_IsRunnable_0095ef80.cpp
+rebuild/tests/00/95/CAIStateGroupOpinionReactionRoot_IsRunnable_0095ef80_test.cpp
+## FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST users: (new opt-in; none at HEAD)
+0
+## 0x0095EF80 declares the same template (declaration only, line 72, T = const CThing): it cannot define a copy; follow-up: take the new opt-in instead of the row-local declaration

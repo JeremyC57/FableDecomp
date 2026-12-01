@@ -1,0 +1,12 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00932990	CThing	m_presentBits	32	CThing	UsingComponents	32	SAME_OFFSET
+00932990	CThing	m_interfaces	68	CThing	Components	68	SAME_OFFSET
+00932990	CBaseIntelligentPointer	m_pItem	4	CBaseIntelligentPointer	PData	4	SAME_OFFSET
+00932990	CBaseIntelligentPointer	sizeof	sizeof=8	CBaseIntelligentPointer	sizeof	sizeof=8	SAME_OFFSET
+00932990	CIntelligentPointer	sizeof	sizeof=8	CIntelligentPointer<CThingPlayerCreature>	sizeof	sizeof=8	SAME_OFFSET
+00932990	CCharString	PStringData	0	CCharString	PStringData	0	SAME_OFFSET
+00932990	CCharString	sizeof	sizeof=4	CCharString	sizeof	sizeof=4	SAME_OFFSET
+00932990	CAIStateGroup_MinionGuardReactToCriminal	PHero	20	CAIStateGroup_MinionGuardReactToCriminal	PHero	20	SAME_OFFSET
+00932990	CAIStateGroup_MinionGuardReactToCriminal	sizeof	sizeof=28	CAIStateGroup_MinionGuardReactToCriminal	sizeof	sizeof=28	SAME_OFFSET
+00932990	CTCVillage	PCriminalHandler	220	CTCVillage	PCriminalHandler	220	SAME_OFFSET
+00933250	CBaseIntelligentPointer	sizeof	sizeof=8	CBaseIntelligentPointer	sizeof	sizeof=8	SAME_OFFSET

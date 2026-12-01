@@ -1,0 +1,31 @@
+00932990 CAIStateGroup_MinionGuardReactToCriminal::IsRunnable RELOCATION_MATCH
+FAIL 0040f020 +28    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004115a0 +167   split_fixable    ??8?$CBasicString@D@@QBE_NPBD@Z   [landed: ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z,?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z]
+FAIL 004365b0 +89    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00449970 +a8    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +af    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+FAIL 004a88f0 +198   split_fixable    ??$IS_THING_ALIVE@VCThing@@@@YI_NABQAVCThing@@@Z   [landed: ??$IS_THING_ALIVE@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z,?IS_THING_ALIVE@@YI_NPBUCThingHolder@@@Z]
+OK   0065a075 +142   agree_pdb        ?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z
+OK   0065bfce +57    agree_pdb        ?IsHeroCriminal@CTCVillage@@QAE_NXZ
+FAIL 00661600 +126   split_fixable    ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing@@QBE_NXZ   [landed: ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing@@QAE_NXZ,?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ]
+OK   007446a0 +10e   agree_pdb        ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+OK   007ee540 +46    agree_pdb        ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+OK   008fcf90 +a1    split_fixable    ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ   [landed: ?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ,?GetPPlayerManager@CAIStateGroup_BanditKingCharge@@QAEPAVCPlayerManager]
+FAIL 00932990 self   agree_unverified ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ
+OK   00933250 +117   split_fixable    ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z   [landed: ??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z]
+OK   0099eae0 +172   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   00a01b10 +ba    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +18b   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +cc    split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   00a01c10 +e9    split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   01231c4c +c7    split_fixable    ??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@   [landed: ??_7CIntelligentPointer@@6B@,??_7CIntelligentPointerHero@@6B@,??_7CIntelligentPointerPlayer@@6B@,??_7CIntelligentPointerPlayerCreature@@6B@]
+FAIL RELOC_NAME: ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z -> 00933250 labelled 'CVillageTaskCarryCrate::IsCreatureAssignedToTask'
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillage: #include "engine/CTCVillage.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillageMember: #include "engine/CTCVillageMember.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPerceiveThing: #include "engine/CTCPerceiveThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_MinionGuardReactToCriminal: #include "engine/CAIStateGroup_MinionGuardReactToCriminal.h"
+NAME_GATE FAIL (14)

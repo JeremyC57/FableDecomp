@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00932990   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00932990   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGuardReactToCriminal (engine/CAIStateGroup_MinionGuardReactToCriminal.h)
+00932990   WARN RELOC_NAME: ??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z -> 00933250 labelled 'CVillageTaskCarryCrate::IsCreatureAssignedToTask'
+00932990   RELOCATION_MATCH PASS   IsRunnable
+  WARN leaf 'IsCreatureAssignedToTask' matches no symbol in 00933250.obj; graded the largest function
+  WARN leaf 'IsCreatureAssignedToTask' matches no symbol in 00933250.obj; graded the largest function
+00933250   WARN STANDIN_LEAF @Is_94b330@8 (catalog CVillageTaskCarryCrate::IsCreatureAssignedToTask; names another function)
+00933250   RELOCATION_MATCH PASS   IsCreatureAssignedToTask
+
+WINS: 2
+  00932990 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToCriminal::IsRunnable
+  00933250 RELOCATION_MATCH CVillageTaskCarryCrate::IsCreatureAssignedToTask
+rc=0

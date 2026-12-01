@@ -1,0 +1,33 @@
+address	verdict	unit	note
+00905fd0	ACCEPT	hp37_u2	?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z -> ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+00909ba0	ACCEPT	hp37_u2	?OnCreate@CCombatSequenceWhisperAdvance@@QAEXXZ -> ?OnCreate@CCombatSequenceWhisperAdvance@@QAEXXZ
+009064b0	ACCEPT	hp37_u2	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@QAEXXZ -> ?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@QAEXXZ
+00908a20	ACCEPT	hp37_u2	?OnCreate@CCombatSequence_VillagerCombo@@QAEXXZ -> ?OnCreate@CCombatSequence_VillagerCombo@@QAEXXZ
+00908b50	ACCEPT	hp37_u2	?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ -> ?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ
+008bfc40	ACCEPT	hp37_u2	??0CCreatureAction_DiagonalStrafeBL@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z -> ??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z
+008bfca0	ACCEPT	hp37_u2	??0CCreatureAction_DiagonalStrafeBR@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z -> ??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@0@Z
+008bfd00	ACCEPT	hp37_u2	??0CCreatureAction_StrafeForward@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z -> ??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@0@Z
+008bfd60	ACCEPT	hp37_u2	??0CCreatureAction_StrafeBackward@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z -> ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z
+00979260	ACCEPT	hp37_u3	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAUCThingVector@@@Z -> ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+0097aae0	ACCEPT	hp37_u3	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAUCThingVector@@@Z -> ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+009a6610	ACCEPT	hp37_u4	?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z -> ?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
+009a6e80	ACCEPT	hp37_u4	?CDriveManager_scalar_deleting_destructor@@YIPAXPAVCDriveManager@@HI@Z -> ??_GCDriveManager@@UAEPAXI@Z
+009e4d90	ACCEPT	hp37_u4	??1T@@QAE@XZ -> ??1CDriveManager@@UAE@XZ
+00a5f6a0	ACCEPT	hp37_u5	?CreateCRC@CStreamingFontBankStateBlock@@QAEHXZ -> ?CreateCRC@CStreamingFontBankStateBlock@@UAEKXZ
+00a62580	ACCEPT	hp37_u5	?CreateCRC@CShaderBankStateBlock@@QAEHXZ -> ?CreateCRC@CShaderBankStateBlock@@UAEKXZ
+00a63890	ACCEPT	hp37_u5	?CreateCRC@CFontBankStateBlock@@QAEHXZ -> ?CreateCRC@CFontBankStateBlock@@UAEKXZ
+00932990	ACCEPT	hp37_u6	?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ -> ?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ
+00933250	ACCEPT	hp37_u6	@Is_94b330@8 -> ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+00b50c60	hold	-	RHP37-3 identity hold (re-attribute)
+009cbc50	not_attempted	-	budget (item 4 remainder)
+004016b0	not_attempted	-	budget (item 4 remainder)
+0099abd0	not_attempted	-	budget (item 4 remainder)
+00aa5a60	not_attempted	-	budget (item 4 remainder)
+00ac4fe0	not_attempted	-	budget (item 4 remainder)
+00abc8e0	not_attempted	-	budget (item 4 remainder)
+00babf70	not_attempted	-	budget (item 4 remainder)
+00961790	not_attempted	-	budget (item 4 remainder)
+008c8f70	not_attempted	-	budget (item 4 remainder)
+008cd820	not_attempted	-	budget (item 4 remainder)
+008cda30	not_attempted	-	budget (item 4 remainder)
+008f47e0	not_attempted	-	budget (item 4 remainder)

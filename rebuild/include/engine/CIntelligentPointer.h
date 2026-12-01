@@ -235,6 +235,17 @@ template<class T,class U> inline bool FABLE_FASTCALL operator==(const CIntellige
 // FableWin01cfe990, exact free comparison: pointer first, raw base item second.
 template<class T> inline bool FABLE_FASTCALL operator==(const CIntelligentPointer<T>& pointer,const CBaseObject* item) { return pointer.GetPItem()==item; }
 #endif
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST
+// HP37 header-lane opt-in (F564-4, rows 0x00933250 / 0x00932990): FableWin.pdb
+// ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z, the free comparison with the raw item
+// first (retail 0x00933250, 21 bytes, out of line: 0x00932990 calls it with ecx = the item, edx = the pointer). Declaration only; the body
+// under _BODY for the owner row (NF564 overlay probe: leaf raw-equal 21 / 21, 0 of 10 instructions differ).
+#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST_BODY
+template<class T> bool FABLE_FASTCALL operator==(const CBaseObject* item,const CIntelligentPointer<T>& pointer) { return item==pointer.GetPItem(); }
+#else
+template<class T> bool FABLE_FASTCALL operator==(const CBaseObject* item,const CIntelligentPointer<T>& pointer);
+#endif
+#endif
 #ifdef FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
 // Fidelity: scaffolding, not retail. Size owner 0065E133 sets optimize("s",on).
 // The restore below uses optimize("",on); include this header before any TU-specific modes.

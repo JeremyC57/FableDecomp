@@ -1,0 +1,4 @@
+# NF531-1 check for the gained /alternatename in 0x00932990's new object (RHP35-4: a declaration added to the shared header by the same run meets condition 1)
+cond1: declared in engine/CIntelligentPointer.h under FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST (this run's hunk)
+cond2: right-hand side ??8@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z in table / rebuild/src: 0 files
+cond3: T3 lines naming drectve and 0x00933250: 0

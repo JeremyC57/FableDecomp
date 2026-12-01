@@ -1,0 +1,16 @@
+# NF532-4: gained NOADDR copies of 0x00932990's new object v reloc_bindings (symbol column) and self_symbols
+??8CCharString@@QBE_NPBD@Z | table: none | self: none
+?__stl_throw_out_of_range@std@@YAXPBD@Z | table: none | self: none
+??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ | table: none | self: none
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ | table: none | self: none
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ | table: none | self: none
+?SetPointer@?$CIntelligentPointer@VCThingPlayerCreature@@@@AAEXPBVCThingPlayerCreature@@@Z | table: none | self: none
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z | table: none | self: none
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z | table: none | self: none
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ | table: none | self: none
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ | table: none | self: none
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z | table: none | self: none
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z | table: none | self: none
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z | table: none | self: none
+??$GetTC@UCTCVillager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAUCTCVillager@@@Z | table: none | self: none
+??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCPerceiveThing@@@Z | table: none | self: none

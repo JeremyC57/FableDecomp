@@ -1,0 +1,2 @@
+# equiv_check (exact) repo include v repo+overlay over the CIntelligentPointer.h closure (6663 rows): differing rows
+real_diff_rows: 0

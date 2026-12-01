@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z -> ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	00933250	00932990	HP37 unit 00932990 (F564-4): 0x00932990 now calls the FableWin template instance (engine/CIntelligentPointer.h FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST); 0x00933250's self respelled to it in this unit (one PDB: FableWin); census: no other landed object emits the stand-in

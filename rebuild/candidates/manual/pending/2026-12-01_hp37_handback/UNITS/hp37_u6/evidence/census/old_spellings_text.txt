@@ -1,0 +1,22 @@
+## ??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z
+rebuild/oracles/reloc_bindings.tsv:25223:??8@YI_NPBVCThing@@ABUCIntelligentPointer@@@Z	00933250	00932990
+## Is_94b330
+rebuild/src/compiled/00/84/CVillageTaskCarryCrate_IsCreatureAssignedToTask_0084a950.cpp:6:extern "C" bool FABLE_FASTCALL Is_94b330(void* self, void* arg){ void* r=((CBaseIntelligentPointer*)arg)->GetP
+rebuild/src/compiled/00/93/CVillageTaskCarryCrate_IsCreatureAssignedToTask_00933250.cpp:6:extern "C" bool FABLE_FASTCALL Is_94b330(void* self, void* arg){ void* r=((CBaseIntelligentPointer*)arg)->GetP
+rebuild/src/compiled/00/5c/CVillageTaskCarryCrate_IsCreatureAssignedToTask_005cbdfa.cpp:6:extern "C" bool FABLE_FASTCALL Is_94b330(void* self, void* arg){ void* r=((CBaseIntelligentPointer*)arg)->GetP
+rebuild/src/compiled/00/94/CVillageTaskCarryCrate_IsCreatureAssignedToTask_0094b330.cpp:6:extern "C" bool FABLE_FASTCALL Is_94b330(void* self, void* arg){ void* r=((CBaseIntelligentPointer*)arg)->GetP
+rebuild/src/compiled/00/65/CVillageTaskCarryCrate_IsCreatureAssignedToTask_00654cb9.cpp:6:extern "C" bool FABLE_FASTCALL Is_94b330(void* self, void* arg){ void* r=((CBaseIntelligentPointer*)arg)->GetP
+rebuild/oracles/self_symbols.tsv:5957:005cbdfa	@Is_94b330@8	RELOCATION_MATCH	IsCreatureAssignedToTask
+rebuild/oracles/self_symbols.tsv:6960:00654cb9	@Is_94b330@8	RELOCATION_MATCH	IsCreatureAssignedToTask
+rebuild/oracles/self_symbols.tsv:12589:0084a950	@Is_94b330@8	RELOCATION_MATCH	IsCreatureAssignedToTask
+rebuild/oracles/self_symbols.tsv:16602:00933250	@Is_94b330@8	RELOCATION_MATCH	IsCreatureAssignedToTask
+rebuild/oracles/self_symbols.tsv:16787:0094b330	@Is_94b330@8	RELOCATION_MATCH	IsCreatureAssignedToTask
+rebuild/tests/00/94/CVillageTaskCarryCrate_IsCreatureAssignedToTask_0094b330_test.cpp:5:extern "C" bool FABLE_FASTCALL Is_94b330(void* self, void* arg){ void* r=Task_94b330_A(arg); return self==r; }
+rebuild/tests/00/94/CVillageTaskCarryCrate_IsCreatureAssignedToTask_0094b330_test.cpp:6:int main(){ int s,a; rv=&s; if(Is_94b330(&s,&a)!=1){std::printf("B1");return 1;} rv=&a; if(Is_94b330(&s,&a)!=0){
+## ?v00@CIntelligentPointer@@UAEXXZ
+## ??_7CIntelligentPointer@@6B@
+rebuild/oracles/reloc_bindings.tsv:191:??_7CIntelligentPointer@@6B@	01231c4c	00487b80
+rebuild/oracles/reloc_bindings.tsv:38654:??_7CIntelligentPointer@@6B@	01238c6c	006f8560
+rebuild/oracles/reloc_bindings.tsv:38656:??_7CIntelligentPointer@@6B@	0123e7d8	0079fe90
+## operator==(const CThing* thing, const CIntelligentPointer& pointer)
+rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_IsRunnable_00932990.cpp:75:bool __fastcall operator==(const CThing* thing, const CIntelligentPointer& pointer);   // 0x00933250

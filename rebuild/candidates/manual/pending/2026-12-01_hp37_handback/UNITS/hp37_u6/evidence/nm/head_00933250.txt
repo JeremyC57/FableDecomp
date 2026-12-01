@@ -1,0 +1,4 @@
+         U ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00000000 T @Is_94b330@8
+00600c05 a @comp.id
+00000001 a @feat.00

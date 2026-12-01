@@ -1276,3 +1276,8 @@ from its saved partial (run dirs rebuilt from drafts, fingerprinted against its 
 (`batches/2026-12-01_landing_nf566_r1/README.md`). Relaunched: NF568 (saved brief), HP37 (HP36's item 2, F567-1, F567-2, HP36's rest,
 HEADER_QUEUE) and NF569 (28 one-binder closure binders, 68 targets; bin recomputed: 918 clean binders, 15 close 3 targets, 89 close 2).
 HP36's unit u1 lands next (RHP36-1: as debt).
+
+### HP37 round closed (2026-12-01)
+HP37 landed six units (u2..u6): agree_pdb 32,647 -> 32,664 with NF569's four, agree_std 5,340 -> 5,342. u6 (F564-4) adds
+CIntelligentPointer.h `FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST` / `_BODY` and moves 0x00932990 onto engine CThing /
+CIntelligentPointer / fable_string; 0x00933250 takes the FableWin template spelling (RHP37-4, scoped). Includer sample 18 rows, all equal.

@@ -91385,7 +91385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00933250'
-        Module = 'CVillageTaskCarryCrate'
+        Module = '_global'
         Source = '00/93/CVillageTaskCarryCrate_IsCreatureAssignedToTask_00933250.cpp'
         TestSource = '00/93/CVillageTaskCarryCrate_IsCreatureAssignedToTask_00933250_test.cpp'
         PassPattern = 'PASS_00933250'

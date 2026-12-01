@@ -1,0 +1,4 @@
+00000000 T ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+         U ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+00600c05 a @comp.id
+00000001 a @feat.00

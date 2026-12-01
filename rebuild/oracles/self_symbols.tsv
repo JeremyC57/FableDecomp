@@ -16598,8 +16598,8 @@ address	symbol	status	leaf_given
 00932770	??$__partial_sort@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@000P6I_NPBV1@1@Z@Z	RELOCATION_MATCH	??$__partial_sort@PAPBVCThing@@PBV1@P6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@000P6I_NPBV1@1@Z@Z
 009327f0	??$__introsort_loop@PAPBVCThing@@PBV1@HP6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@00HP6I_NPBV1@1@Z@Z	RELOCATION_MATCH	??$__introsort_loop@PAPBVCThing@@PBV1@HP6I_NPBV1@0@Z@std@@YIXPAPBVCThing@@00HP6I_NPBV1@1@Z@Z
 00932960	?InitStateGroup@CAIStateGroup_MinionGuardReactToCriminal@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	MATCH	?InitStateGroup@CAIStateGroup_MinionGuardReactToCriminal@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
-00932990	?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
-00933250	@Is_94b330@8	RELOCATION_MATCH	IsCreatureAssignedToTask
+00932990	?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@QAE_NXZ
+00933250	??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	RELOCATION_MATCH	??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
 00933280	?AssignTarget_00933280@CClass_00933280@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_00933280
 00933470	?IsStillValid@CAIStateGroup_MinionGuardReactToBribe@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_MinionGuardReactToBribe@@UBE_NXZ
 00933a40	?MoveToCuriosityProximity@CAIStateGroup_MinionCuriosity@@AAE_NM@Z	RELOCATION_MATCH	?MoveToCuriosityProximity@CAIStateGroup_MinionCuriosity@@AAE_NM@Z

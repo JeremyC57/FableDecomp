@@ -1,0 +1,26 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00932990	40	DISP32	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	other_witness	self	func	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEP	leaf	-
+00932990	70	DISP32	?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	007ee540	other_witness	self	func	agree_pdb	?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	leaf	-
+00932990	87	DISP32	?IsHeroCriminal@CTCVillage@@QAE_NXZ	0065bfce	other_witness	self	func	agree_pdb	?IsHeroCriminal@CTCVillage@@QAE_NXZ	leaf	-
+00932990	137	DISP32	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	other_witness	self	func	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEP	leaf	-
+00932990	161	DISP32	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	008fcf90	other_witness	other_spelling	func	split_fixable	?M@C008fcf90@@QAEKXZ	leaf	-
+00932990	168	DISP32	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	00449970	other_witness	self	func	agree_pdb	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	leaf	-
+00932990	175	DISP32	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	other_witness	self	func	agree_pdb	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	leaf	-
+00932990	186	DISP32	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	other_witness	self	func	split_fixable	??0CBaseIntelligentPointer@@QAE@XZ	leaf	-
+00932990	199	dir32	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	01231c4c	other_witness	no_self	vftable	split_fixable		leaf	-
+00932990	204	DISP32	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	other_witness	self	func	split_fixable	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	leaf	-
+00932990	213	DISP32	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	other_witness	self	func	split_fixable	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	leaf	-
+00932990	224	DISP32	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	other_witness	self	func	split_fixable	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	leaf	-
+00932990	233	DISP32	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	other_witness	self	func	split_fixable	??1CBaseIntelligentPointer@@UAE@XZ	leaf	-
+00932990	240	DISP32	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	other_witness	self	func	split_fixable	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	leaf	-
+00932990	255	DISP32	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	007446a0	other_witness	self	func	agree_pdb	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	leaf	-
+00932990	270	DISP32	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	007446a0	other_witness	self	func	agree_pdb	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	leaf	-
+00932990	279	DISP32	??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	00933250	missing	other_spelling	func	split_unknown	@Is_94b330@8	leaf	-
+00932990	294	DISP32	?CanSeeOrSmellPerceivedThing@CTCPerceiveThing@@QBE_NXZ	00661600	other_witness	other_spelling	func	split_fixable	?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ	leaf	-
+00932990	322	DISP32	?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z	0065a075	same_witness	self	func	agree_pdb	?GetWarningStringForCurrentCrimes@CTCVillage@@QBE?AVCCharString@@JAA_NAAJ@Z	leaf	-
+00932990	359	DISP32	??8?$CBasicString@D@@QBE_NPBD@Z	004115a0	other_witness	self	func	split_fixable	??8?$CBasicString@D@@QBE_NPBD@Z	leaf	-
+00932990	370	DISP32	??1CCharString@@QAE@XZ	0099eae0	other_witness	self	func	split_fixable	??1CCharString@@QAE@XZ	leaf	-
+00932990	395	DISP32	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	other_witness	self	func	split_fixable	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	leaf	-
+00932990	408	DISP32	??$IS_THING_ALIVE@VCThing@@@@YI_NABQAVCThing@@@Z	004a88f0	same_witness	other_spelling	func	split_fixable	?IS_THING_ALIVE@@YI_NPBUCThingHolder@@@Z	leaf	-
+00933250	6	DISP32	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	other_witness	self	func	split_fixable	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	leaf	-
+00932990	-	slot	??_E?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z	0044aa60	other_witness	self	slot	agree_pdb	??_G?$CIntelligentPointer@VCThingPlayerCreature@@@@UAEPAXI@Z	slot	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@#0
