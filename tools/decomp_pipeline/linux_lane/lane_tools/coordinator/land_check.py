@@ -171,7 +171,7 @@ def stage_stale(rep, run, work):
         o = glob.glob(f"{work}/headwd/**/{a}.obj", recursive=True)
         if not o: miss.append(a); continue
         lf = res[a][2] if a in res else ""
-        cmd = ["python3", f"{LT}/pk_all/pk_all.py", o[0], a, "--tsv"] + ([f"--leaf={lf}"] if lf else [])
+        cmd = ["python3", f"{LT}/pk_all/pk_all.py", o[0], a, "--tsv", "--merge-anon"] + ([f"--leaf={lf}"] if lf else [])
         (Path(work) / f"pk_head_{a}.tsv").write_text(sh(cmd, timeout=900).stdout)
     if miss: rep.bad(f"stale: no HEAD object for {len(miss)} row(s) (timed out? rerun alone)", miss)
     rep.ok(f"stale: HEAD graded into headwd/ and pk_all run on all {len(A)} HEAD objects (pk_head_<addr>.tsv)")
@@ -225,9 +225,11 @@ def stage_pk(rep, run, batch, hw):
     for a, r in res.items():
         o = landed_obj(batch, a); lf = r[3]
         if not o: bad.append(f"{a}: no landed object"); continue
-        t = sh(["python3", f"{LT}/pk_all/pk_all.py", o, a, f"--leaf={lf}", "--tsv"], timeout=900).stdout
+        t = sh(["python3", f"{LT}/pk_all/pk_all.py", o, a, f"--leaf={lf}", "--tsv", "--merge-anon"], timeout=900).stdout
         (rep.work / f"pk_{a}.tsv").write_text(t)
-        if not any(l.startswith(f"# leaf {lf}") for l in t.splitlines()): bad.append(f"{a}: `# leaf` line does not name {lf}")
+        # --merge-anon (FINDINGS_LOG 2026-12-01 A): the object may carry another ?A0x token than the recorded self
+        anon = lambda x: re.sub(r"\?A0x[0-9a-f]{8}@", "?A0x@", x)
+        if not any(anon(l).startswith(f"# leaf {anon(lf)}") for l in t.splitlines()): bad.append(f"{a}: `# leaf` line does not name {lf}")
         hp = Path(hw) / f"pk_head_{a}.tsv"
         if not hp.exists(): bad.append(f"{a}: no HEAD pk output ({hp}; run pre with this --work)"); continue
         hneq = {l.split("\t")[2] for l in hp.read_text().splitlines() if l.startswith("NEQ")}
