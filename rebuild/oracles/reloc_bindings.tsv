@@ -40773,3 +40773,11 @@ __purecall	00bfea08	00418b7a
 ?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z	00b65a20	00b66190
 ??A?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@5@@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABVCPendingObjectSortKey@3@@Z	00991350	0098f0f0
 ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	007070d0	00707930
+??$__find_if@PAVC3DVector@@V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@std@@@std@@YIPAVC3DVector@@PAV1@0V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@0@ABUrandom_access_iterator_tag@0@@Z	0096b820	0096a3c0
+??$remove_copy_if@PAVC3DVector@@PAV1@V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@std@@@std@@YIPAVC3DVector@@PAV1@00V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@0@@Z	0096ba30	0096a3c0
+?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x1dd4b904@@3VC3DVector@@A	013d27d0	00a1b5a0
+?DeallocateUnusedMemory@?$CArray@VC3DVector@@@@QAEXXZ	00a725d0	00a6cc10
+?FindFirstSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@XZ	00a9b030	00a6cc10
+?FindNextSubMesh@C3DMeshFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@ABV2@@Z	00a9b0c0	00a6cc10
+?reserve@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXI@Z	00a70bc0	00a6cc10
+?CalcSpotLightClipVolume@CEngineShadowRenderer@@AAEXABUCEngineLightingManagerSpotlightParams@@@Z	00b4c550	00b4ef80

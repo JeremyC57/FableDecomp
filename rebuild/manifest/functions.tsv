@@ -32615,7 +32615,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0096a250	Initialise	CAIStateGroup_WhisperRetreat	__thiscall	void	6	CAIStateGroup_WhisperRetreat *,CAIBrain &,CThingAICreature &,long,EScriptAIPriority,CCharString const &	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\96\CAIStateGroupWhisperRetreat_Initialise_0096a250.cpp
 0096a260	FindHitEvent	CAIStateGroup_WhisperRetreat	__thiscall	bool	1	CAIStateGroup_WhisperRetreat *	1	yes	accepted									
 0096a350	Cleanup	CAIStateGroup_WhisperRetreat	__thiscall	void	1	CAIStateGroup_WhisperRetreat *	1	yes	accepted									
-0096a3c0	FindValidCombatPositions	CAIStateGroup_WhisperPotionCombat	unknown	undefined	0		0	yes	accepted									
+0096a3c0	GetValidJumpPosition	CAIStateGroup_WhisperPotionCombat	unknown	undefined	0		0	yes	accepted									
 0096a730	Cleanup	CAIStateGroup_WhisperPotionCombat	__thiscall	void	1	CAIStateGroup_WhisperPotionCombat *	1	yes	accepted									
 0096a7a0	IsRunnableLeaf	CAIStateGroup_WhisperRetreat	__thiscall	bool	1	CAIStateGroup_WhisperRetreat *	1	yes	accepted									
 0096a8b0	?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	CAIStateGroup_WhisperPotionCombat	__thiscall	void	6	CAIStateGroup_WhisperPotionCombat *,CAIBrain *,CThingAICreature *,long,EScriptAIPriority,CCharString *	1	yes	accepted									
@@ -36125,7 +36125,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a1aff0	Process	CSteeringAgent	__thiscall	void	1	CSteeringAgent *	1	yes	accepted									
 00a1b470	CreateLineList	CSteeringAgent	unknown	undefined	0		0	unmeasured	accepted									
 00a1b4e0	GetSpeedReducedForStartAndEnd	CNavigatorAStar	__thiscall	float	4	CNavigatorAStar *,float,float,C2DVector *	1	yes	accepted									
-00a1b5a0	CNavigatorAStar::GetRandomNavigablePos	CNavigatorAStar	__thiscall	C3DVector	4	CNavigatorAStar *,C3DVector const &,float,bool	1	yes	accepted									
+00a1b5a0	GetRandomNavigablePos	CNavigatorAStar	__thiscall	C3DVector	4	CNavigatorAStar *,C3DVector const &,float,bool	1	yes	accepted									
 00a1ba10	?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z	CNavigatorAStar	__thiscall	C3DVector	5	CNavigatorAStar *,C3DVector *,float,C2DVector *,float	1	yes	accepted									
 00a1bca0	CanNavigateToPos	CNavigatorAStar	__thiscall	bool	5	CNavigatorAStar *,C3DVector *,C3DVector *,float,bool	1	yes	accepted									
 00a1be10	SmoothCorners	CNavigatorAStar	__thiscall	void	1	CNavigatorAStar *	1	yes	accepted									

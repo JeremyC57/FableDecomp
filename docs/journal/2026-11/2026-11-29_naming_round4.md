@@ -1327,3 +1327,10 @@ and 0x00880200 (a self claimed as a PDB name that is in no PDB set; the PDBs say
 for the same cast pattern. The first land_all run landed W1 and then stopped at W2: pools 2 and 4 wrote RELOCATION_MATCH in RESULTS.tsv's
 verdict column, so the lander accepted nothing. The column was corrected and W2-W4 rerun; W1's pk and witness stages were run by hand.
 The disk reached 285 MB free before this landing; old hand-off zips and old-session build products were deleted on the owner's order.
+
+### Matched parked rows: batch grade and first new-row landing (2026-12-01)
+Owner order: every unlanded row whose draft matches gets fixed. A batch grade (one draft per row, then retries) covered the 421 parked
+rows: 57 quick matches, 50 still matching with the stock grader at HEAD, 21 strict. wfm2 (finisher + verifier, two pools) took the 19
+strict rows with no blocking copy; the verifiers confirmed nine, which landed as new rows (agree_pdb 32,800). Ruling R-LINKORDER-1
+(owner delegated) lets 0x009F3DA0 land with its discarded `??_G` copy. Ten rows are held with routes (naming splits, tests that do not
+exercise the row, two new duplicate pairs). The other 28 non-strict matches fail strict on callee names: naming-lane work.

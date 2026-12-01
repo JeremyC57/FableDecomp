@@ -1,4 +1,15 @@
 
+- **wfm2 new-row landing (2026-12-01; coordinator via the advisor): 9 parked rows whose saved draft matches land as new rows.**
+  Batch: `batches/2026-12-01_landing_wfm2_new9/README.md`. Gates: stock strict regrade of the exact landing payload at HEAD, purity
+  genuine on all 9, finisher + adversarial verifier per pool (pk_all, definer, name_gate, tests).
+  - **R-WFM2-DUP: a pick-any copy beside a NoDuplicates landed owner is debt only when HEAD already carries that pair** (0x0079E300's
+    CDefString::GetString, nine HEAD rows; 0x00A1B5A0's C3DVector::Initialise, ten HEAD rows). A pair no HEAD object has is a new
+    duplicate: the row waits for the owner's pick-any port in the same unit (0x00881C90 / 0x00884B60, 0x0097A1B0 / 0x0097B3F0).
+  - **R-M2P2-1: a new row whose PDB self splits a landed binder's stand-in may land** when the binder's respell is queued with a
+    PRIORITY note (coordinator README, 2026-11-02), or it lands in one unit with the respell. 0x0096A3C0 lands (binder 0x0096AAD0's
+    FindValidCombatPositions stand-in was already a split); 0x00A79B30 and 0x00C604E0 may come back on this ruling.
+  - **R-WFM2P1-3 (open):** is a test that compiles the row's statements against test collaborator classes enough? Until ruled, such a
+    row is held (0x0076CCE0, 0x00E70460, 0x00EBE620).
 - **wfn2 naming workflow (2026-12-01; coordinator via the advisor): four screened pools of 15, porter -> adversarial verifier per pool.**
   26 rows land in W1-W4 (29 moves). Landing: `batches/2026-12-01_landing_wfn2_w1/README.md`.
   - **Pulled:** 0x00815C40 (verifier: a C-style cast of a stand-in `const void*` parameter to the real type is not R499-4's cast; RWN1B-2,

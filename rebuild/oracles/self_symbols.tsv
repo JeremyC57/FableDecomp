@@ -28812,3 +28812,12 @@ address	symbol	status	leaf_given
 007d7ec0	?DrawPreparePrimitivesForRendering@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 00870750	?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z	RELOCATION_MATCH	?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z
 008a8eb0	?EntitySetAttackThingImmediately@CGameScriptInterface@@UBEXABVCScriptThing@@0_N1@Z	RELOCATION_MATCH	?EntitySetAttackThingImmediately@CGameScriptInterface@@UBEXABVCScriptThing@@0_N1@Z
+009f3da0	?CopyToMemoryB8G8R8A8@CSurface@@QAEXPAEPBVC2DBoxI@@@Z	RELOCATION_MATCH	?CopyToMemoryB8G8R8A8@CSurface@@QAEXPAEPBVC2DBoxI@@@Z
+0096a3c0	?GetValidJumpPosition@CAIStateGroup_WhisperPotionCombat@@IAE_NAAVC3DVector@@@Z	RELOCATION_MATCH	?GetValidJumpPosition@CAIStateGroup_WhisperPotionCombat@@IAE_NAAVC3DVector@@@Z
+00a1b5a0	?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@M_N@Z	RELOCATION_MATCH	?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@M_N@Z
+00a4cec0	?CalcLocalTransformations@C3DAnimation2@@QBEXPAVC3DKeyframe@@KM@Z	RELOCATION_MATCH	?CalcLocalTransformations@C3DAnimation2@@QBEXPAVC3DKeyframe@@KM@Z
+00a4d330	?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z	RELOCATION_MATCH	?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z
+00a6cc10	?GetMeshDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z	RELOCATION_MATCH	?GetMeshDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z
+00ab4bb0	?GetNonExclusiveModeDeviceMouseEvent@CMouseDX@@IAE_NPAVCMouseEvent@@@Z	RELOCATION_MATCH	?GetNonExclusiveModeDeviceMouseEvent@CMouseDX@@IAE_NPAVCMouseEvent@@@Z
+00b4ef80	?UpdateSpotLightShadowSpace@CEngineShadowRenderer@@AAEXABUCEngineLightingManagerSpotlightParams@@@Z	RELOCATION_MATCH	?UpdateSpotLightShadowSpace@CEngineShadowRenderer@@AAEXABUCEngineLightingManagerSpotlightParams@@@Z
+00d89710	?DealWithCreatureGeneration@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DealWithCreatureGeneration@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ

@@ -405818,6 +405818,73 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /d2inlT70'
         PassPattern = '009f57a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009f3da0'
+        Module = 'CSurface'
+        Source = '00/9f/CSurface_CopyToMemoryB8G8R8A8_009f3da0.cpp'
+        TestSource = '00/9f/CSurface_CopyToMemoryB8G8R8A8_009f3da0_test.cpp'
+        PassPattern = '009f3da0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0096a3c0'
+        Module = 'CAIStateGroup_WhisperPotionCombat'
+        Source = '00/96/CAIStateGroupWhisperPotionCombat_GetValidJumpPosition_0096a3c0.cpp'
+        TestSource = '00/96/CAIStateGroupWhisperPotionCombat_GetValidJumpPosition_0096a3c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0096a3c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a1b5a0'
+        Module = 'CNavigatorAStar'
+        Source = '00/a1/CNavigatorAStar_GetRandomNavigablePos_00a1b5a0.cpp'
+        TestSource = '00/a1/CNavigatorAStar_GetRandomNavigablePos_00a1b5a0_test.cpp'
+        PassPattern = '00a1b5a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a4cec0'
+        Module = 'C3DAnimation2'
+        Source = '00/a4/C3DAnimation2_CalcLocalTransformations_00a4cec0.cpp'
+        TestSource = '00/a4/C3DAnimation2_CalcLocalTransformations_00a4cec0_test.cpp'
+        PassPattern = '00a4cec0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a4d330'
+        Module = 'C3DAnimation2'
+        Source = '00/a4/C3DAnimation2_CalcLocalBoneTransformation_00a4d330.cpp'
+        TestSource = '00/a4/C3DAnimation2_CalcLocalBoneTransformation_00a4d330_test.cpp'
+        PassPattern = '00a4d330_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a6cc10'
+        Module = 'CPhysicsMesh'
+        Source = '00/a6/CPhysicsMesh_GetMeshDataFromFileData_00a6cc10.cpp'
+        TestSource = '00/a6/CPhysicsMesh_GetMeshDataFromFileData_00a6cc10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
+        PassPattern = '00a6cc10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ab4bb0'
+        Module = 'CMouseDX'
+        Source = '00/ab/CMouseDX_GetNonExclusiveModeDeviceMouseEvent_00ab4bb0.cpp'
+        TestSource = '00/ab/CMouseDX_GetNonExclusiveModeDeviceMouseEvent_00ab4bb0_test.cpp'
+        PassPattern = '00ab4bb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b4ef80'
+        Module = 'CEngineShadowRenderer'
+        Source = '00/b4/CEngineShadowRenderer_UpdateSpotLightShadowSpace_00b4ef80.cpp'
+        TestSource = '00/b4/CEngineShadowRenderer_UpdateSpotLightShadowSpace_00b4ef80_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT314'
+        PassPattern = '00b4ef80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d89710'
+        Module = 'NScript::CQ_HeroSoulsNostroScript'
+        Source = '00/d8/NScriptCQHeroSoulsNostroScript_DealWithCreatureGeneration_00d89710.cpp'
+        TestSource = '00/d8/NScriptCQHeroSoulsNostroScript_DealWithCreatureGeneration_00d89710_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT64'
+        PassPattern = '00d89710_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

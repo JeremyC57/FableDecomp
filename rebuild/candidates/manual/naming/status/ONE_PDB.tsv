@@ -4230,7 +4230,7 @@ address	set	witnessed_by_other_row	symbol
 00a6e570	fablewin	n	??_GCCharString@@QAEPAXI@Z
 00a6eae0	fablewin	n	??4?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@QAEAAV0@ABV0@@Z
 00a6f960	fablewin	n	??_G?$pair@JVC3DMeshVolume@@@std@@QAEPAXI@Z
-00a70bc0	fablewin	n	?reserve@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXI@Z
+00a70bc0	fablewin	y	?reserve@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXI@Z
 00a71f40	fablewin	y	?DeallocateMemory@?$CArray@VC3DVector@@@@QAEXXZ
 00a73c40	fablewin	n	?Sort@?$CVectorMap@JVC3DMeshVolume@@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@@QAEXXZ
 00a73c60	fablewin	n	?Sort@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEXXZ

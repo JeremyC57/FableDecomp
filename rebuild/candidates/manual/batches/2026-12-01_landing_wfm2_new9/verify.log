@@ -1,0 +1,33 @@
+addr       parity           behav  name
+009f3da0   RELOCATION_MATCH PASS   CopyToMemoryB8G8R8A8
+0096a3c0   WARN STANDIN_LEAF ?GetValidJumpPosition@CAIStateGroup_WhisperPotionCombat@@IAE_NAAVC3DVector@@@Z (catalog CAIStateGroup_WhisperPotionCombat::FindValidCombatPositions; names another function)
+0096a3c0   RELOCATION_MATCH PASS   GetValidJumpPosition
+00a1b5a0   RELOCATION_MATCH PASS   GetRandomNavigablePos
+00a4cec0   RELOCATION_MATCH PASS   CalcLocalTransformations
+00a4d330   RELOCATION_MATCH PASS   CalcLocalBoneTransformation
+00a6cc10   RELOCATION_MATCH PASS   GetMeshDataFromFileData
+00ab4bb0   RELOCATION_MATCH PASS   GetNonExclusiveModeDeviceMouseEvent
+00b4ef80   RELOCATION_MATCH PASS   UpdateSpotLightShadowSpace
+00d89710   RELOCATION_MATCH PASS   DealWithCreatureGeneration
+
+WINS: 9
+  009f3da0 RELOCATION_MATCH CSurface::?CopyToMemoryB8G8R8A8@CSurface@@QAEXPAEPBVC2DBoxI@@@Z
+  0096a3c0 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?GetValidJumpPosition@CAIStateGroup_WhisperPotionCombat@@IAE_NAAVC3DVector@@@Z
+  00a1b5a0 RELOCATION_MATCH CNavigatorAStar::?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@M_N@Z
+  00a4cec0 RELOCATION_MATCH C3DAnimation2::?CalcLocalTransformations@C3DAnimation2@@QBEXPAVC3DKeyframe@@KM@Z
+  00a4d330 RELOCATION_MATCH C3DAnimation2::?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z
+  00a6cc10 RELOCATION_MATCH CPhysicsMesh::?GetMeshDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z
+  00ab4bb0 RELOCATION_MATCH CMouseDX::?GetNonExclusiveModeDeviceMouseEvent@CMouseDX@@IAE_NPAVCMouseEvent@@@Z
+  00b4ef80 RELOCATION_MATCH CEngineShadowRenderer::?UpdateSpotLightShadowSpace@CEngineShadowRenderer@@AAEXABUCEngineLightingManagerSpotlightParams@@@Z
+  00d89710 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::?DealWithCreatureGeneration@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ
+
+LANDED 9 wins into src/compiled + tests + catalog + oracle
+  CSurface_CopyToMemoryB8G8R8A8_009f3da0
+  CAIStateGroupWhisperPotionCombat_GetValidJumpPosition_0096a3c0
+  CNavigatorAStar_GetRandomNavigablePos_00a1b5a0
+  C3DAnimation2_CalcLocalTransformations_00a4cec0
+  C3DAnimation2_CalcLocalBoneTransformation_00a4d330
+  CPhysicsMesh_GetMeshDataFromFileData_00a6cc10
+  CMouseDX_GetNonExclusiveModeDeviceMouseEvent_00ab4bb0
+  CEngineShadowRenderer_UpdateSpotLightShadowSpace_00b4ef80
+  NScriptCQHeroSoulsNostroScript_DealWithCreatureGeneration_00d89710
