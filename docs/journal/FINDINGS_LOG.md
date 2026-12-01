@@ -1713,3 +1713,9 @@ against CODAApi.lib, or stay compiled C++?
   tokened instance) are unreliable.
 - Tools item: make pk_all's leaf lookup (and V.obj_text's name match) merge `?A0x<hex>@` the way witness501s does, then re-run pk on
   0x00979870 / 0x0097B660. Until then RN563-1's own-token port stays held (NF563-1).
+- **Fixed (opt-in, 2026-12-01):** pk_all `--merge-anon` resolves a tokened `--leaf` to the object's own spelling with the token merged
+  (one hit used; several reported, not merged). On the coordinator's 0x00979870 object the `# leaf` line now names the sort instance
+  (`...?A0xf3360943@@...`, "leaf token merged") instead of the GetScore helper. Equivalence: on the 26 objects NF563 and HP33 just
+  landed (their HEAD objects and leaves), the output with and without the flag is byte-identical and identical to the landing's own
+  pk_head output (`r29/pk_merge_check.sh`). Next: make it land_check's default at a landing boundary, then the four NF563-1 rows can
+  be pooled.
