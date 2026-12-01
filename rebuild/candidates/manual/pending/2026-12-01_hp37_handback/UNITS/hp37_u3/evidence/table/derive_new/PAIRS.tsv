@@ -1,0 +1,13 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00979260	18	DISP32	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	other_witness	self	func	split_fixable	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	leaf	-
+00979260	27	DISP32	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	other_witness	self	func	split_fixable	?GetPos@CThing@@QBEABVC3DVector@@XZ	leaf	-
+00979260	36	DISP32	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	other_witness	self	func	split_fixable	?GetPos@CThing@@QBEABVC3DVector@@XZ	leaf	-
+00979260	65	DISP32	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	other_witness	self	func	split_fixable	?GetPos@CThing@@QBEABVC3DVector@@XZ	leaf	-
+00979260	101	DISP32	?Normalise@C2DVector@@QAEAAV1@XZ	00a14540	same_witness	self	func	agree_pdb	?Normalise@C2DVector@@QAEAAV1@XZ	leaf	-
+00979260	117	DISP32	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe125e443@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe125e443@@@Z	00979870	missing_anon	self	func	split_unknown	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x419a5acd@@@std@@YIXPAPAVCThing@@0VCThing	leaf	-
+0097aae0	18	DISP32	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	other_witness	self	func	split_fixable	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	leaf	-
+0097aae0	27	DISP32	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	other_witness	self	func	split_fixable	?GetPos@CThing@@QBEABVC3DVector@@XZ	leaf	-
+0097aae0	36	DISP32	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	other_witness	self	func	split_fixable	?GetPos@CThing@@QBEABVC3DVector@@XZ	leaf	-
+0097aae0	65	DISP32	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	other_witness	self	func	split_fixable	?GetPos@CThing@@QBEABVC3DVector@@XZ	leaf	-
+0097aae0	101	DISP32	?Normalise@C2DVector@@QAEAAV1@XZ	00a14540	other_witness	self	func	agree_pdb	?Normalise@C2DVector@@QAEAAV1@XZ	leaf	-
+0097aae0	117	DISP32	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x9a5859cd@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x9a5859cd@@@Z	0097b660	missing_anon	self	func	split_unknown	??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x84d5aaf1@@@std@@YIXPAPAVCThing@@0VCThing	leaf	-

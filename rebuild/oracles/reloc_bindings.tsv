@@ -14822,7 +14822,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z	008afc40	00970610
 ?GetPPlayerManager@CAIStateGroup_JackOfBladesBase@@QAEPAVCPlayerManager@@XZ	008fcf90	00972280
 ?GetSubDef@CDefClassBase@@QAE_NPAPAVCAICreatureWillPowerIndicatorDef@@@Z	008c33e0	00972340
-?SortCoverThings@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z	00979870	00979260
 ??RCThingFilter_HasScriptedControl@@QBE_NABVCThing@@@Z	006a8560	00982450
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@PAVCMessageEventFilter_IsOfType@@@Z	004ab8b0	009825f0
 ??0CCreatureAction_SendMessage@@QAE@ABV0@@Z	00982750	00982720
@@ -15490,7 +15489,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CMessageEventFilter_IsOriginatedByThing@N_006af2b0@@QAE@PBVCThing@@@Z	006af2b0	0090ee20
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@UCMessageEventFilter_IsForThing@@@@@Z	0090edc0	0090ee20
 ?GetEvent_008af0a0@CTCEntityEvents@@QAE_NPAPBVCEventHitBy@NEntityEvents@@ABVCEventFilter_None@3@@Z	008af0a0	00911c20
-?SortCoverThings_0097b660@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z	0097b660	0097aae0
 ?CSurface_vftable@@3PBXB	0122f84c	0041c9c0
 ?CPhysicsDef_vftable@@3QAXA	01230ba0	0044f6ba
 ?CHairCardDef_vftable@@3QAXA	01230ba0	0044faba

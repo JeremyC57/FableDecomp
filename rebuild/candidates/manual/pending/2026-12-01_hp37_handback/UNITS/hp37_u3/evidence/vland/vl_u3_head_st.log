@@ -1,0 +1,10 @@
+00979260   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00979260   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00979260   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00979260   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CreatureAdvanceInCover (engine/CAIStateGroup_CreatureAdvanceInCover.h)
+00979260   HEADER_POLICY    -      ProcessCoverThingList
+0097aae0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0097aae0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0097aae0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0097aae0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CreatureTakeCover (engine/CAIStateGroup_CreatureTakeCover.h)
+0097aae0   HEADER_POLICY    -      ProcessCoverThingList

@@ -1,0 +1,13 @@
+0097aae0 CAIStateGroup_CreatureTakeCover::ProcessCoverThingList RELOCATION_MATCH
+OK   004c73d0 +1b    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+FAIL 0097aae0 self   agree_unverified ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAUCThingVector@@@Z
+FAIL 0097b660 +75    standin          ?SortCoverThings_0097b660@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z
+OK   00a01b50 +12    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a14540 +65    agree_pdb        ?Normalise@C2DVector@@QAEAAV1@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_CreatureTakeCover: #include "engine/CAIStateGroup_CreatureTakeCover.h"
+FAIL LOCAL_CLASS CCoverThingCompare: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

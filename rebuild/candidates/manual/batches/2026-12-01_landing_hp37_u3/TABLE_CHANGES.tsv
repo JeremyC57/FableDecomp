@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SortCoverThings@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z	00979870	00979260	HP37 unit 00979260 (F567-1, RN567-2): 0x00979260 now calls the anonymous-namespace std::sort<CThing**, CThingCompare_InDirectionOfAndNearestToHeuristicBitch> (its TU-token ??$sort spelling, merged with 0x00979870's self by --merge-anon / the tracker); census: no other landed object emits the stand-in; the tokened add is derived by the witness stage at landing (RN567-2)
+delete	?SortCoverThings_0097b660@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z	0097b660	0097aae0	HP37 unit 00979260: as above for 0x0097AAE0 -> 0x0097B660

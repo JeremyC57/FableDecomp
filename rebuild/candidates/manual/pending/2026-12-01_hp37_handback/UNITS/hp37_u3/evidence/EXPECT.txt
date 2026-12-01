@@ -1,0 +1,10 @@
+# HP37 item 2 (unit 00979260, F567-1 + F567-1b), stated before the definer-link and tracker runs (R504-8), HEAD 9e5f3ba28b
+Definer link: extras (HEAD objects, both sets) = 0x00979870 / 0x0097B660 (the two sort instances), 0x00902F9A (base ProcessCoverThingList),
+0x009710D0 (RefreshCoverList, the virtual caller), 0x00978FD0 (GetCoverThingList). The two new objects' strong defs change name only (the PDB
+ProcessCoverThingList spellings; no other landed source defines them: grep); gained copies are pick-any (comparator ctor in the TU's
+anonymous namespace, CIntelligentPointer<CThingCreatureBase>::Get, GetCreature x2, vector begin / end). Unit added duplicates: 0.
+Control (new set + a second copy of the new 0x00979260 object): exactly +1,
+?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z.
+Tracker: 0x00979260 / 0x0097AAE0 rtti_identified -> agree_pdb (selves = Ego_r + FableWin spellings). 0x00979870 / 0x0097B660: the
+SortCoverThings stand-ins leave with the two deletes, so each keeps one spelling, its own tokened ??$sort self; split_unknown -> closed
+(agree_pdb or the merged-token status naming_status gives; required check: not split_pdb_multi). 0 NEW_SPLIT.

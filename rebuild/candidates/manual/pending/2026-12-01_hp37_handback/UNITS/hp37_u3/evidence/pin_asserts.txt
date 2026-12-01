@@ -1,0 +1,5 @@
+engine/CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h pinned 0
+engine/CAIStateGroup_EnemyCreatureBase.h           pinned 0
+total pinned 0
+CThingCompare_InDirectionOfAndNearestToHeuristicBitch.h unchanged by pin_asserts
+CAIStateGroup_EnemyCreatureBase.h unchanged by pin_asserts

@@ -1,0 +1,18 @@
+# NF531-1 check (HEAD 9e5f3ba28b)
+## RHS ?sort@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch in table:
+0
+## in rebuild/src (files):
+0
+## T3 'drectve' lines naming 00979870 / 0097b660:
+0
+## declaration: stlport/fable_containers.h
+2385:#elif defined(FABLE_RETAIL_STLP_SORT_FASTCALL)
+2386-// Retail opt-in (chunk 796, row 0x008E18D0): the std::sort instantiations are __fastcall in retail (first in ecx, last in edx, the
+2387-// comparator pushed: 0x0076C000 / 0x0076C1A0 are bound as ??$sort@...@std@@YIX...; the landed 0x00767DA0 local model spells the
+2388-// same). A declaration only.
+--
+2390:#ifdef FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+2391-// NF72 opt-in (row 0x00A84160 sort<pair<unsigned __int64, bool>*, CKeyPairCompareLess<unsigned __int64, bool> >): STLport 4.6 _algo.c
+2392-// sort(first, last, comp), the __fastcall COMDAT itself (first in ecx, last in edx, the comparator pushed, `ret 4`): the empty-range
+## landed rows defining FABLE_RETAIL_STLP_SORT_FASTCALL:
+101

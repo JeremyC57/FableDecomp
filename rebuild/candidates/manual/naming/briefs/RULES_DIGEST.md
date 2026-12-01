@@ -30,6 +30,8 @@ a case needs it. The coordinator keeps this page current.
 - pk_all `--leaf=<Leaf>` on every new object, with its `# leaf` line checked (R508-5).
   - A leaf-referenced NEQ copy (column 8) is a hold (R502-2).
   - A reach-only NEQ is debt if HEAD's object has it too, and a hold if it is new (RHP25-2).
+- Layout (R484-1): `lane_tools/layout/laymove.py` (laymove548 is lost; RHP37-2). A line counts only with numeric offsets; NO_FIELD /
+  NO_RECORD means the gate is not met. Equal sizeof pairs + raw-equal leaves meet NF531-2's sizeof condition (RHP37-1).
 - Definer link: 0 new duplicates. State the planted control's expected count before the run (RHP8-6, R504-8).
 - Callee pairs differential and absolute. Read vftable slots with the witness501 slot reader (`witness501s.py`), never raw
   `llvm-objdump -r` (HP26).

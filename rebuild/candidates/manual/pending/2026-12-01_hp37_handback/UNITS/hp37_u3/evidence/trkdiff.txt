@@ -1,0 +1,6 @@
+00979260 rtti_identified -> agree_pdb 1 -> 1 names ['?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z']
+00979870 split_unknown -> agree_std 2 -> 1 names ['??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x419a5acd@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x419a5acd@@@Z']
+0097aae0 rtti_identified -> agree_pdb 1 -> 1 names ['?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z']
+0097b660 split_unknown -> agree_std 2 -> 1 names ['??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x84d5aaf1@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x84d5aaf1@@@Z']
+agree_pdb 32648 -> 32650
+NEW_SPLIT: []

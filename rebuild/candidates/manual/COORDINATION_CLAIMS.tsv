@@ -819,3 +819,5 @@ date	account	item	kind	status	note
 2026-12-01	A	HP36 header round (continued): CalcCRC unit, Reset unit, 0x00932990 CCharString probe, CDiskFileWin32, NF562-1, F565-1..5, HEADER_QUEUE	header	done	unit u1 landed by the coordinator from the saved partial; the rest continues as HP37
 2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	done	unit hp37_u2 landing (claim reopened after it)
 2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	claimed	agent HP37 continues after hp37_u2
+2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	done	unit hp37_u3 landing (claim reopened after it)
+2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	claimed	agent HP37 continues after hp37_u3

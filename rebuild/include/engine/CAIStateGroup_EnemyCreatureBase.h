@@ -68,6 +68,10 @@ FABLE_STATIC_ASSERT_AT(42, sizeof(CAIStateGroup_EnemyCreatureBase)==0x1c);
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF429 NOTES).
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_CAISTATEGROUPBASE, FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS.
 #include "engine/CAIStateGroupBase.h"
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING
+#include "engine/CIntelligentPointer.h"
+class CThingCreatureBase;
+#endif
 class CAIBrain;
 class CCharString;
 class CThingAICreature;
@@ -91,11 +95,18 @@ protected:
     virtual bool IsCombatStateGroup() const = 0;                          // slot 20 0x00BFEA08 pure (FableWin LF_ONEMETHOD; override ?IsCombatStateGroup@CAIStateGroup_CreatureAdvanceInCover@@MBE_NXZ)
     virtual bool IsRequireDirectAwarenessOfThing() const;                 // slot 21 0x008FE102 ?IsRequireDirectAwarenessOfThing@CAIStateGroup_EnemyCreatureBase@@MBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_TYPED_PTARGETTHING
+    // HP37 header-lane opt-in (drafted by HP36) (F567-1, RN567-1; rows 0x00979260 / 0x0097AAE0 ProcessCoverThingList, which read the target through it):
+    // the member's Ego_r.pdb type (CIntelligentPointer<CThingCreatureBase>, 8 bytes: vptr + item; Ego_r protected, kept public as the
+    // opaque line below). Needs engine/CIntelligentPointer.h's prerequisites (FABLE_RETAIL_CINTELLIGENTPOINTER). Same offset (+0x14).
+    CIntelligentPointer<CThingCreatureBase> PTargetThing;    // +0x14
+#else
     unsigned char PTargetThing[0x8];                         // +0x14 CIntelligentPointer<CThingCreatureBase>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_EnemyCreatureBase) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_EnemyCreatureBase, PTargetThing) == 0x14);
+FABLE_STATIC_ASSERT_AT(97, sizeof(CAIStateGroup_EnemyCreatureBase) == 0x1c);
+FABLE_STATIC_ASSERT_AT(98, offsetof(CAIStateGroup_EnemyCreatureBase, PTargetThing) == 0x14);
 #else
 #pragma pack(push, 1)
 struct CAIStateGroup_EnemyCreatureBase {

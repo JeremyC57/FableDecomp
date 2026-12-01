@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00979260   RELOCATION_MATCH PASS   ProcessCoverThingList
+0097aae0   RELOCATION_MATCH PASS   ProcessCoverThingList
+
+WINS: 2
+  00979260 RELOCATION_MATCH CAIStateGroup_CreatureAdvanceInCover::?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  0097aae0 RELOCATION_MATCH CAIStateGroup_CreatureTakeCover::?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

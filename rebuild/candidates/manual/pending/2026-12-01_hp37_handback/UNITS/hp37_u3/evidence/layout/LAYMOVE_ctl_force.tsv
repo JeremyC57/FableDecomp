@@ -1,0 +1,4 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00a00940	C	f4	4	CGraphicBankStateBlock	State	4	SAME_OFFSET
+00a00940	C	f0	0	CGraphicBankStateBlock	State	4	DIFF
+00a00940	C	sizeof	sizeof=8	CGraphicBankStateBlock	sizeof	sizeof=100	DIFF

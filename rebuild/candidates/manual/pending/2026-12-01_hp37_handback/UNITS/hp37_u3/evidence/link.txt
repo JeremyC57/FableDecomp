@@ -1,0 +1,8 @@
+## set 0: 7 objects, duplicates 0 
+## set 1: 7 objects, duplicates 0 
+## added by set 1: 0
+## set 0: 7 objects, duplicates 0 
+## set 1: 8 objects, duplicates 1 
+  DUP ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z plant_00979260.obj 00979260.obj;
+## added by set 1: 1
+  NEWDUP ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z plant_00979260.obj 00979260.obj;

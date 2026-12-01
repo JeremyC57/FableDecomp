@@ -1,0 +1,3 @@
+tag	line	address	unit_row	relation	action	note
+nf303	604	0x00A01B50	00979260 0097aae0	reloc_target (col 2)	pull_and_restore	CBaseIntelligentPointer::GetPItem, a relocation target of both rows; pair unchanged HEAD v new (R505-1)
+nf303	836	0x004C73D0	00979260 0097aae0	reloc_target (col 2)	pull_and_restore	CThing::GetPos, a relocation target of both rows; pair unchanged HEAD v new (R505-1)

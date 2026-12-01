@@ -2071,3 +2071,6 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     segfaults on 17 of 23 sources). Interim: a layout line counts only when the tool returns offsets; NO_FIELD / NO_RECORD = gate not met,
     never dropped from the spec. Acceptance: line-for-line on `$S/laycal/{r1,r2,u1}.spec` (26 lines), then the tool is committed under
     lane_tools as the single layout tool; every agent's layout tool must pass the same set.
+  - **RHP37-2 accepted (later the same day).** HP37's r2 tool resolves members through base subobjects and falls back to forcing mode when
+    `-complete` crashes; the coordinator's own rerun: 26 / 26 on the calibration set, hp37_u3 22 / 22. Committed as
+    `lane_tools/layout/laymove.py` (748dcd5d96), the single layout tool; any change re-passes the calibration set.

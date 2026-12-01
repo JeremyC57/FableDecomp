@@ -1,0 +1,10 @@
+00000000 T ??0C2DVector@@QAE@ABVC3DVector@@@Z
+00000000 T ??0C3DVector@@QAE@MMM@Z
+00000000 T ??0CThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe125e443@@QAE@ABVC3DVector@@0@Z
+00000000 T ??GC3DVector@@QBE?BV0@ABV0@@Z
+00000000 T ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+00000000 T ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+00000000 T ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+00000000 T ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+00000000 T ?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+00000000 T ?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ

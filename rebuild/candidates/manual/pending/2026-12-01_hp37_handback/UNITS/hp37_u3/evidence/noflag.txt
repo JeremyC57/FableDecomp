@@ -1,0 +1,23 @@
+# closure rows (hclosure superset, 97) whose preprocessed source AND test do not contain the planted token: the edited headers are
+# reached only through #if branches these rows do not select (cpp -E of the token tree, grep hp37_equiv_token)
+008fd77c 00/8f/CAIStateGroupCreatureFindCover_GetName_008fd77c.cpp token_in_pp=False pp_bytes=1350
+008fe127 00/8f/CAIStateGroupHoverWanderAroundThing_GetName_008fe127.cpp token_in_pp=False pp_bytes=1566
+008fe13a 00/8f/CAIStateGroupHoverWander_GetName_008fe13a.cpp token_in_pp=False pp_bytes=1170
+008fe14d 00/8f/CAIStateGroupHoverAttack_GetName_008fe14d.cpp token_in_pp=False pp_bytes=1152
+008fe16b 00/8f/CAIStateGroupHoverAttackUnlessTargetIsFleeing_GetName_008fe16b.cpp token_in_pp=False pp_bytes=1318
+008fe1a3 00/8f/CAIStateGroupHoverKeepInArea_GetName_008fe1a3.cpp token_in_pp=False pp_bytes=1779
+008fe1b6 00/8f/CAIStateGroupHoverAttackArea_GetName_008fe1b6.cpp token_in_pp=False pp_bytes=1778
+008fe1c9 00/8f/CAIStateGroupHoverHornetQueenTakeDamage_GetName_008fe1c9.cpp token_in_pp=False pp_bytes=2090
+008fe1dc 00/8f/CAIStateGroupHoverHornetQueen_GetName_008fe1dc.cpp token_in_pp=False pp_bytes=3639
+008fe239 00/8f/CAIStateGroupCreatureAdvanceInCover_GetName_008fe239.cpp token_in_pp=False pp_bytes=1386
+008fe2ad 00/8f/CAIStateGroupCreatureTakeCover_GetName_008fe2ad.cpp token_in_pp=False pp_bytes=1363
+008fe547 00/8f/CAIStateGroupWhisperRetreat_GetName_008fe547.cpp token_in_pp=False pp_bytes=1961
+008fe55a 00/8f/CAIStateGroupWhisperPotionCombat_GetName_008fe55a.cpp token_in_pp=False pp_bytes=2134
+00902fb9 00/90/CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00902fb9.cpp token_in_pp=False pp_bytes=5239
+00903137 00/90/CAIStateGroupHoverHornetQueen_GetStateGroupType_00903137.cpp token_in_pp=False pp_bytes=3357
+0091e480 00/91/CAIStateGroupHoverAttackUnlessTargetIsFleeing_IsRunnableLeaf_0091e480.cpp token_in_pp=False pp_bytes=1130
+0095ab30 00/95/CAIStateGroupHoverHornetQueen_OnReplace_0095ab30.cpp token_in_pp=False pp_bytes=3839
+0095b280 00/95/CAIStateGroupHoverHornetQueenTakeDamage_Update_0095b280.cpp token_in_pp=False pp_bytes=30656
+00970610 00/97/CAIStateGroupCreatureUseCoverBase_OnActivate_00970610.cpp token_in_pp=False pp_bytes=5201
+00970930 00/97/CAIStateGroupCreatureUseCoverBase_GetHiddenCoverPos_00970930.cpp token_in_pp=False pp_bytes=31922
+0121f86f 01/21/CAIBrain_dynamicinitializerforStateGroupInfoobjectsymbolE_0121f86f.cpp token_in_pp=False pp_bytes=175807

@@ -1,0 +1,23 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00979260	CAIStateGroupBase	PBrain	4	CAIStateGroupBase	PBrain	4	SAME_OFFSET
+00979260	CAIStateGroup_CreatureAdvanceInCover	PThreat	20	CAIStateGroup_EnemyCreatureBase	PTargetThing	20	SAME_OFFSET
+00979260	CAIBrain	Creature	24	CAIBrain	Creature	24	SAME_OFFSET
+00979260	CCoverThingCompare	Origin	0	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch	Pos	0	SAME_OFFSET
+00979260	CCoverThingCompare	Direction	8	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch	Dir	8	SAME_OFFSET
+00979260	CCoverThingCompare	sizeof	sizeof=16	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch	sizeof	sizeof=16	SAME_OFFSET
+00979260	CThingVector	m_pFirst	0	std::_Vector_base<CThing *, std::allocator<CThing *> >	_M_start	0	SAME_OFFSET
+00979260	CThingVector	m_pLast	4	std::_Vector_base<CThing *, std::allocator<CThing *> >	_M_finish	4	SAME_OFFSET
+00979260	C2DVector	X	0	C2DVector	X	0	SAME_OFFSET
+00979260	C2DVector	Y	4	C2DVector	Y	4	SAME_OFFSET
+0097aae0	CAIStateGroupBase	PBrain	4	CAIStateGroupBase	PBrain	4	SAME_OFFSET
+0097aae0	CAIStateGroup_CreatureTakeCover	PThreat	20	CAIStateGroup_EnemyCreatureBase	PTargetThing	20	SAME_OFFSET
+0097aae0	CAIBrain	Creature	24	CAIBrain	Creature	24	SAME_OFFSET
+0097aae0	CCoverThingCompare	Origin	0	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch	Pos	0	SAME_OFFSET
+0097aae0	CCoverThingCompare	Direction	8	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch	Dir	8	SAME_OFFSET
+0097aae0	CCoverThingCompare	sizeof	sizeof=16	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch	sizeof	sizeof=16	SAME_OFFSET
+0097aae0	CThingVector	m_pFirst	0	std::_Vector_base<CThing *, std::allocator<CThing *> >	_M_start	0	SAME_OFFSET
+0097aae0	CThingVector	m_pLast	4	std::_Vector_base<CThing *, std::allocator<CThing *> >	_M_finish	4	SAME_OFFSET
+0097aae0	C2DVector	X	0	C2DVector	X	0	SAME_OFFSET
+0097aae0	C2DVector	Y	4	C2DVector	Y	4	SAME_OFFSET
+00979260	CThingVector	sizeof	sizeof=12	std::vector<CThing *>	sizeof	sizeof=12	SAME_OFFSET
+0097aae0	CThingVector	sizeof	sizeof=12	std::vector<CThing *>	sizeof	sizeof=12	SAME_OFFSET

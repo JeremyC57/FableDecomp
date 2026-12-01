@@ -28782,3 +28782,5 @@ address	symbol	status	leaf_given
 008421c0	?FinishAction@CCreatureAction_GetOutOfBed@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_GetOutOfBed@@UAEXXZ
 008448e0	?PerformAction@CCreatureAction_OpenChest@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_OpenChest@@UAEXXZ
 00848db0	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
+00979260	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+0097aae0	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

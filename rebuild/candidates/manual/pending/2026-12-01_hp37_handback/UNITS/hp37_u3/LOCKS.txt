@@ -1,0 +1,27 @@
+# HP37 locks (owner HP37)
+# 2026-12-01T07:29:05Z item 1 locks, marker checked absent, HEAD 2d04a754c2 (coordinator 'HEAD moved')
+LOCK 00905fd0 [OK 00905fd0]   # item 1
+LOCK 00909ba0 [OK 00909ba0]   # item 1
+LOCK 009064b0 [OK 009064b0]   # item 1
+LOCK 00908a20 [OK 00908a20]   # item 1
+LOCK 00908b50 [OK 00908b50]   # item 1
+LOCK 008bfc40 [OK 008bfc40]   # item 1
+LOCK 008bfca0 [OK 008bfca0]   # item 1
+LOCK 008bfd00 [OK 008bfd00]   # item 1
+LOCK 008bfd60 [OK 008bfd60]   # item 1
+# 2026-12-01T07:38:06Z item 1 locks released (unit hp37_u2 handed back)
+RELEASE 00905fd0 [RELEASED 00905fd0]
+RELEASE 00909ba0 [RELEASED 00909ba0]
+RELEASE 009064b0 [RELEASED 009064b0]
+RELEASE 00908a20 [RELEASED 00908a20]
+RELEASE 00908b50 [RELEASED 00908b50]
+RELEASE 008bfc40 [RELEASED 008bfc40]
+RELEASE 008bfca0 [RELEASED 008bfca0]
+RELEASE 008bfd00 [RELEASED 008bfd00]
+RELEASE 008bfd60 [RELEASED 008bfd60]
+# 2026-12-01T07:38:57Z item 2 locks, marker checked absent, HEAD 9e5f3ba28b
+LOCK 00979260 [OK 00979260]   # item 2
+LOCK 0097aae0 [OK 0097aae0]   # item 2
+# 2026-12-01T07:44:35Z item 2 locks released (unit hp37_u3 handed back)
+RELEASE 00979260 [RELEASED 00979260]
+RELEASE 0097aae0 [RELEASED 0097aae0]

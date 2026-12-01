@@ -1,0 +1,8 @@
+00000000 T ??0C2DVector@@QAE@ABVC3DVector@@@Z
+00000000 T ??0C3DVector@@QAE@MMM@Z
+00000000 T ??0CCoverThingCompare@@QAE@ABVC3DVector@@0@Z
+00000000 T ??GC3DVector@@QBE?BV0@ABV0@@Z
+00000000 T ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00000000 T ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAUCThingVector@@@Z
+00000000 T ?begin@CThingVector@@QAEPAPAVCThing@@XZ
+00000000 T ?end@CThingVector@@QAEPAPAVCThing@@XZ

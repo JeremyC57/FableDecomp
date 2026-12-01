@@ -4081,7 +4081,6 @@ T3	-	_Vector_base	14	29		00450e3a 00471fd9 004774ab 004cd9d0 004ebe62 004ec4f2 0
 T3	-	CRetailList_node0x10	13	26		0059330e 00655c13 00655c34 0065f317 0065f338 0065f359 0065f37a 0065f39b 0065f3bc 0065f3dd 0065f3fe 0065f41f 0065fe17
 T3	-	__copy_backward_ptrs	13	26		00476497 0049b180 004edcc2 00614970 006e49d0 007587a0 0081a4f0 0081a710 00a00460 00ab13d0 00ad19c0 00b7af60 00f37d30
 T3	-	map	13	26		0042cdc3 0042d201 0042d2a9 00594821 0059483e 0059b559 005b2ea7 005bbadc 005f9ca5 007ea1a0 009b7bc0 009f0e80 00bd9110
-T3	-	sort	13	31		004d2570 006257c0 00721fe0 00827710 0095e010 00979870 0097b660 009b8440 00a6c080 00a84cf0 00bef5c0 00befc20 00cbdf70
 T3	-	CAudioObject	12	25		00c42dd0 00c43370 00c436c0 00c43780 00c437a0 00c43810 00c43980 00c43a10 00c43b30 00c43de0 00c43e20 00c43f80
 T3	-	GFSerialiseVectorBinaryIn	12	24		00466beb 0046712b 00469cb2 0046ab33 0046b03a 0046b4ab 0046b9b0 0046be89 0046c31c 004e9d71 004eb219 00569b30
 T3	-	S	12	23		0047e186 004fd000 0057a5a5 0059299d 006d65c0 009fc160 00a5d7a0 00a5f0a0 00a61fb0 00a635d0 00bdc4f0 00c463c0
@@ -4089,6 +4088,7 @@ T3	-	CCountedPointer	11	24	engine/CCountedPointer.h	004d76b8 004d78ed 004d799a 0
 T3	-	CHandleBasedMemoryPool_Methods	11	22		00a01da0 00a01e40 00a01ed0 00a02410 00a02470 00a028b0 00c27e60 00c27ea0 00c27f50 00c27f80 00c28240
 T3	-	List	11	24		0042a168 0042a1e3 0044b770 00479359 004da1a4 0056cad0 0057f58e 0057f5e1 00592ba7 00613b20 00a20e10
 T3	-	fill	11	22		0048521a 0052bca0 005664b0 00623110 0067c720 006b6560 0086d980 008895f0 00a85810 00ad04a0 00ad6b50
+T3	-	sort	11	27		004d2570 006257c0 00721fe0 00827710 0095e010 009b8440 00a6c080 00a84cf0 00bef5c0 00befc20 00cbdf70
 T3	-	CArrayPair	10	21		00469e00 0046b144 0046bf98 0046c430 00470a28 00475e92 00477dea 00656d20 00656f6d 00656fab
 T3	-	CNodePool	10	25		00c3c8a0 00c3c8c0 00c3c930 00c3c9a0 00c3c9b0 00c3c9e0 00c3ca00 00c3ca30 00c3caa0 012b586c
 T3	-	CTCInventoryBase_Retail	10	20		005bca46 005bcea4 005bcef8 005bf414 005bf4ed 005bfa44 005bfa69 005bfa8e 005bfac6 005bfc90
@@ -7071,10 +7071,8 @@ T3	emit ??_ECAIStateGroup_BuyFromSeller@@UAEPAXI@Z	CAIStateGroup_BuyFromSeller	1
 T3	emit ?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_Clean	1	1		009174d0
 T3	emit ?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	CAIStateGroup_Clean	1	2		00917a10
 T3	emit ?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_CleanHouse	1	1	engine/CAIStateGroup_CleanHouse.h	00917af0
-T3	emit ?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAV	CAIStateGroup_CreatureAdvanceInCover	1	1	engine/CAIStateGroup_CreatureAdvanceInCover.h	00979260
 T3	emit ?GetStateGroupType@CAIStateGroup_CreatureRangedCombat2@@MBE?AW4EAIStateGroupType	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		00900e42
 T3	emit ?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAIC	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		0091e970
-T3	emit ?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThin	CAIStateGroup_CreatureTakeCover	1	1	engine/CAIStateGroup_CreatureTakeCover.h	0097aae0
 T3	emit ?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_EatAtTable	1	1		0096c870
 T3	emit ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ	CAIStateGroup_EatAtTavern	1	1		0096d260
 T3	emit ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J	CAIStateGroup_FireflyWander	1	1		00911f20

@@ -1,0 +1,6 @@
+00979260 pairs_head 4 pairs_new 4 vftables_equal True
+   - 00979870 ?SortCoverThings@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z
+   + 00979870 ??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe125e443@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0xe125e443@@@Z
+0097aae0 pairs_head 4 pairs_new 4 vftables_equal True
+   - 0097b660 ?SortCoverThings_0097b660@@YIXPAPAVCThing@@0UCCoverThingCompare@@@Z
+   + 0097b660 ??$sort@PAPAVCThing@@VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x9a5859cd@@@std@@YIXPAPAVCThing@@0VCThingCompare_InDirectionOfAndNearestToHeuristicBitch@?A0x9a5859cd@@@Z
