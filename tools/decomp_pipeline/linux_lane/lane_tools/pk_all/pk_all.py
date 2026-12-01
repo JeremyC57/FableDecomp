@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pk_all.py <row.obj> <row-address> [--leaf=SUBSTR] [--funclet] [--no-leaf-relocs] [--tsv] [--row-length=N] [--addrs=FILE]
+"""pk_all.py <row.obj> <row-address> [--leaf=SUBSTR] [--funclet] [--no-leaf-relocs] [--tsv] [--row-length=N] [--addrs=FILE] [--merge-anon]
 
 All-copies pick-any checker (agent NF340, 2026-11-24). Compares EVERY function the row object defines (other than the row's own
 leaf) with Fable.exe at that function's retail address, relocation fields masked on both sides (pickany_vs_retail.py's masking).
@@ -154,13 +154,22 @@ def target_of(kind_reloc, at, off, retail, built):
         return (struct.unpack_from('<I', retail, off)[0] - struct.unpack_from('<I', built, off)[0]) & 0xFFFFFFFF
     return None
 
-def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=None, overrides=None):
+ANON_TOKEN = re.compile(r'\?A0x[0-9a-f]{8}@')
+
+def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=None, overrides=None, merge_anon=False):
     """Return dict(leaf=symbol|None, leaf_note=str, lines=[dict(...)])."""
     row = int(str(row), 16) if isinstance(row, str) else row
     syms, secs, raw, relocs = coff(obj)
     fns = functions(syms, secs)
     btab, ctab, cat = tables()
     note = []
+    # 0. --merge-anon (FINDINGS_LOG 2026-12-01 A): the ?A0x token follows the compile path, so a landed self's token can differ from
+    #    this object's. Resolve the --leaf string to the one function symbol that matches it with the token merged (witness501s normsym).
+    if merge_anon and leaf and ANON_TOKEN.search(leaf):
+        want = ANON_TOKEN.sub('?A0x@', leaf)
+        hits = [n for n in fns if want in ANON_TOKEN.sub('?A0x@', n)]
+        if len(hits) == 1 and hits[0] != leaf: note.append('leaf token merged'); leaf = hits[0]
+        elif len(hits) > 1: note.append(f'leaf token merge ambiguous ({len(hits)} symbols): not merged')
     # 1. the grader's leaf
     leafsym = None; leafbuilt = None
     if not funclet:
@@ -278,7 +287,7 @@ def main():
     res = check(a[0], a[1], leaf=opt.get('--leaf'), funclet=bool(opt.get('--funclet')), use_leaf_relocs=not opt.get('--no-leaf-relocs'),
                 row_length=int(opt['--row-length']) if opt.get('--row-length') else None,
                 overrides={l.split('\t')[0]: int(l.split('\t')[1], 16) for l in open(opt['--addrs']).read().splitlines() if '\t' in l}
-                if opt.get('--addrs') else None)
+                if opt.get('--addrs') else None, merge_anon=bool(opt.get('--merge-anon')))
     print(f'# leaf {res["leaf"]}  source_a={"yes" if res["leaf_ok"] else "no"}  {res["leaf_note"]}')
     for l in res['lines']:
         if opt.get('--tsv'): print('\t'.join(str(l[f]) for f in FIELDS))
