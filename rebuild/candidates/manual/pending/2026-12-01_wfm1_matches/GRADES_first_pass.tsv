@@ -1,0 +1,441 @@
+address	candidate_path	grade_at_HEAD	overlay	notes
+00502e90	rebuild/candidates/manual/pending/2026-11-16_acctC_open/wfE10/00502e90.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 13622; mode ns
+00509a20	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00509a20.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 3120; mode ns
+005ac10e	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/005ac10e/005ac10e.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 3532; mode ns
+00677970	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00677970/00677970.cpp	DIFFER(2304v2272) nosweep	none	oracle_len 2272; mode ns
+0067e290	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0067e290/0067e290.cpp	DIFFER(273v583) nosweep	none	oracle_len 583; mode ns
+0068dd00	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0068dd00/0068dd00.cpp	DIFFER(1617v1471) nosweep	none	oracle_len 1471; mode ns
+00698170	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00698170/00698170.cpp	DIFFER(693v693) nosweep	none	oracle_len 693; mode ns
+00699670	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00699670/00699670.cpp	DIFFER(759v761) nosweep	none	oracle_len 761; mode ns
+0069a2a0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/0069a2a0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1452; mode ns
+006a03a0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/006a03a0/006a03a0.cpp	DIFFER(855v825) nosweep	none	oracle_len 825; mode ns
+006a64d0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/006a64d0/006a64d0.cpp	DIFFER(865v929) nosweep	none	oracle_len 929; mode ns
+006aa720	rebuild/candidates/manual/pending/2026-11-03_linux_hand732/work/006aa720_p8.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1212; mode ns
+006af7d0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/006af7d0/006af7d0.cpp	DIFFER(612v612) nosweep	none	oracle_len 612; mode ns
+006b97e0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/006b97e0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1455; mode ns
+006bb390	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec2/differ/006bb390.cpp	DIFFER(259v537) nosweep	none	oracle_len 537; mode ns
+006cddf0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/006cddf0.cpp	OBJDUMP_ERR	none	oracle_len 1044; mode ns
+006e3890	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/006e3890/006e3890.cpp	DIFFER(546v529) nosweep	none	oracle_len 529; mode ns
+00701010	<scratchpad>/p30in/rows/00701010/00701010.cpp	DIFFER(1405v1405) nosweep	none	oracle_len 1405; mode ns
+0070e2a0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0070e2a0/0070e2a0.cpp	DIFFER(618v629) nosweep	none	oracle_len 629; mode ns
+00723e50	rebuild/candidates/manual/pending/2026-11-22_codex_pass26_open/00723e50/00723e50.cpp	DIFFER(310v310) nosweep	none	oracle_len 310; mode ns
+0072fb70	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0072fb70/0072fb70.cpp	DIFFER(1319v1278) nosweep	none	oracle_len 1278; mode ns
+007348c0	<scratchpad>/p30in/rows/007348c0/007348c0.cpp	RELOCATION_MATCH	none	oracle_len 920; mode ns
+00745840	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/00745840.cpp	OBJDUMP_ERR	none	oracle_len 1068; mode ns
+0074a4e0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0074a4e0/0074a4e0.cpp	DIFFER(232v234) nosweep	none	oracle_len 234; mode ns
+00752b00	<scratchpad>/p30in/rows/00752b00/00752b00.cpp	DIFFER(758v757) nosweep	none	oracle_len 757; mode ns
+007542b0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/007542b0/007542b0.cpp	DIFFER(2220v2266) nosweep	none	oracle_len 2266; mode ns
+00762620	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00762620.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1160; mode ns
+00766dd0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00766dd0/00766dd0.cpp	DIFFER(1161v1067) nosweep	none	oracle_len 1067; mode ns
+0076cce0	<scratchpad>/p30in/rows/0076cce0/0076cce0.cpp	RELOCATION_MATCH	none	oracle_len 754; mode ns
+00775350	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00775350.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1988; mode ns
+007877e0	rebuild/candidates/manual/pending/2026-10-27_linux_hand691/differ/007877e0.cpp	DIFFER(487v531) nosweep	none	oracle_len 531; mode ns
+0078891d	rebuild/candidates/manual/pending/2026-10-27_linux_hand682/differ/0078891d.cpp	NOT_PORTABLE	none	oracle_len 466; mode ns
+00793370	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/00793370.cpp	NOT_PORTABLE	none	oracle_len 341; mode ns
+007981b0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/007981b0.cpp	NOT_PORTABLE	none	oracle_len 341; mode ns
+007a76f0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/007a76f0/007a76f0.cpp	DIFFER(1219v1239) nosweep	none	oracle_len 1239; mode ns
+007aa880	rebuild/candidates/manual/pending/2026-10-24_linux_hand478/differ/007aa880.cpp	NOT_PORTABLE	none	oracle_len 346; mode ns
+007afe20	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/007afe20.cpp	DIFFER(302v302) nosweep	none	oracle_len 302; mode ns
+007b6b10	rebuild/candidates/manual/pending/2026-10-24_linux_hand478/differ/007b6b10.cpp	NOT_PORTABLE	none	oracle_len 333; mode ns
+007b9b40	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/007b9b40.cpp	DIFFER(302v457) nosweep	none	oracle_len 457; mode ns
+007bb1f0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/007bb1f0/007bb1f0.cpp	DIFFER(958v1031) nosweep	none	oracle_len 1031; mode ns
+007bbc9f	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/007bbc9f.cpp	NOT_PORTABLE	none	oracle_len 299; mode ns
+007bee40	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/007bee40.cpp	NOT_PORTABLE	none	oracle_len 344; mode ns
+007c0ad0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/007c0ad0/007c0ad0.cpp	DIFFER(936v938) nosweep	none	oracle_len 938; mode ns
+007c5110	rebuild/candidates/manual/pending/2026-10-24_linux_hand470/differ/007c5110.cpp	NOT_PORTABLE	none	oracle_len 697; mode ns
+007c81f0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/007c81f0/007c81f0.cpp	DIFFER(768v786) nosweep	none	oracle_len 786; mode ns
+007d00f0	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/007d00f0/007d00f0.cpp	DIFFER(1016v1016) nosweep	none	oracle_len 1016; mode ns
+007d2ff0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/007d2ff0.cpp	OBJDUMP_ERR	none	oracle_len 1192; mode ns
+007d3f80	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/007d3f80.cpp	OBJDUMP_ERR	none	oracle_len 1153; mode ns
+007db5c0	rebuild/candidates/manual/pending/2026-10-24_linux_hand396/differ/007db5c0.cpp	DIFFER(237v224) nosweep	none	oracle_len 224; mode ns
+007e0f20	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/007e0f20/007e0f20.cpp	DIFFER(531v537) nosweep	none	oracle_len 537; mode ns
+007eda90	rebuild/candidates/manual/pending/2026-10-20_linux_hand205/differ/007eda90.cpp	NOT_PORTABLE	none	oracle_len 239; mode ns
+007f6200	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/007f6200/007f6200.cpp	DIFFER(1458v1458) nosweep	none	oracle_len 1458; mode ns
+007f7ef0	rebuild/candidates/manual/pending/2026-10-24_linux_hand471/differ/007f7ef0.cpp	NOT_PORTABLE	none	oracle_len 450; mode ns
+007fa26c	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/007fa26c.cpp	OBJDUMP_ERR	none	oracle_len 30; mode ns
+007fae34	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/007fae34.cpp	OBJDUMP_ERR	none	oracle_len 32; mode ns
+007fe990	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/007fe990.cpp	DIFFER(351v351) nosweep	none	oracle_len 351; mode ns
+007ff2f0	rebuild/candidates/manual/pending/2026-10-24_linux_hand479/differ/007ff2f0.cpp	DIFFER(358v675) nosweep	none	oracle_len 675; mode ns
+00803540	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00803540/00803540.cpp	DIFFER(1108v1108) nosweep	none	oracle_len 1108; mode ns
+00807c30	rebuild/candidates/manual/pending/2026-10-24_linux_hand479/differ/00807c30.cpp	DIFFER(659v749) nosweep	none	oracle_len 749; mode ns
+00807f20	rebuild/candidates/manual/pending/2026-10-24_linux_hand479/differ/00807f20.cpp	DIFFER(476v501) nosweep	none	oracle_len 501; mode ns
+0080aad1	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/0080aad1.cpp	OBJDUMP_ERR	none	oracle_len 106; mode ns
+0080bfec	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/0080bfec.cpp	OBJDUMP_ERR	none	oracle_len 38; mode ns
+008100d0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/008100d0.cpp	DIFFER(280v280) nosweep	none	oracle_len 280; mode ns
+00816410	rebuild/candidates/manual/pending/2026-11-07_linux_hand846/differ/00816410.cpp	DIFFER(1122v1174) nosweep	none	oracle_len 1174; mode ns
+00825e00	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/hdr/00825e00.cpp	DIFFER(256v286) nosweep	none	oracle_len 286; mode ns
+00828710	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00828710.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1289; mode ns
+00837220	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00837220/00837220.cpp	DIFFER(716v716) nosweep	none	oracle_len 716; mode ns
+00837570	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00837570/00837570.cpp	DIFFER(697v697) nosweep	none	oracle_len 697; mode ns
+008411d0	rebuild/candidates/manual/pending/2026-10-24_linux_hand480/differ/008411d0.cpp	DIFFER(510v510) nosweep	none	oracle_len 510; mode ns
+00844600	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/00844600.cpp	NOT_PORTABLE	none	oracle_len 222; mode ns
+0084ba50	rebuild/candidates/manual/pending/2026-10-24_linux_hand470/differ/0084ba50.cpp	NOT_PORTABLE	none	oracle_len 702; mode ns
+0084e420	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/0084e420.cpp	DIFFER(357v357) nosweep	none	oracle_len 357; mode ns
+0084e810	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/hdr/0084e810.cpp	DIFFER(192v225) nosweep	none	oracle_len 225; mode ns
+00854180	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/00854180.cpp	NOT_PORTABLE	none	oracle_len 398; mode ns
+00856310	rebuild/candidates/manual/pending/2026-10-24_linux_hand480/differ/00856310.cpp	DIFFER(594v600) nosweep	none	oracle_len 600; mode ns
+00858e00	rebuild/candidates/manual/pending/2026-10-24_linux_hand480/differ/00858e00.cpp	DIFFER(575v575) nosweep	none	oracle_len 575; mode ns
+00864ff0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/00864ff0.cpp	DIFFER(227v227) nosweep	none	oracle_len 227; mode ns
+00871a80	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/00871a80.cpp	NOT_PORTABLE	none	oracle_len 571; mode ns
+008722d0	rebuild/candidates/manual/pending/2026-10-24_linux_hand481/differ/008722d0.cpp	DIFFER(417v419) nosweep	none	oracle_len 419; mode ns
+00873690	rebuild/candidates/manual/pending/2026-10-24_linux_hand481/differ/00873690.cpp	DIFFER(603v603) nosweep	none	oracle_len 603; mode ns
+00873e10	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00873e10/00873e10.cpp	DIFFER(2384v2386) nosweep	none	oracle_len 2386; mode ns
+00875fb0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00875fb0/00875fb0.cpp	DIFFER(1315v1315) nosweep	none	oracle_len 1315; mode ns
+00879070	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00879070/00879070.cpp	DIFFER(1249v1251) nosweep	none	oracle_len 1251; mode ns
+00879680	rebuild/candidates/manual/pending/2026-10-24_linux_hand481/differ/00879680.cpp	DIFFER(535v573) nosweep	none	oracle_len 573; mode ns
+00879900	rebuild/candidates/manual/batches/2026-11-22_landing_p28/codex/rows/00879900/00879900.cpp	DIFFER(3430v3769) nosweep	none	oracle_len 3769; mode ns
+0087cfe0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/0087cfe0.cpp	NOT_PORTABLE	none	oracle_len 1447; mode ns
+008818a0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec3/differ/008818a0.cpp	NOT_PORTABLE	none	oracle_len 410; mode ns
+0088ac90	rebuild/candidates/manual/pending/2026-10-24_linux_hand481/differ/0088ac90.cpp	DIFFER(409v417) nosweep	none	oracle_len 417; mode ns
+0089c910	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/0089c910/0089c910.cpp	DIFFER(1016v1016) nosweep	none	oracle_len 1016; mode ns
+0089ce70	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0089ce70/0089ce70.cpp	DIFFER(614v616) nosweep	none	oracle_len 616; mode ns
+008af990	rebuild/candidates/manual/pending/2026-10-24_linux_hand469/differ/008af990.cpp	NOT_PORTABLE	none	oracle_len 688; mode ns
+008de7a0	<scratchpad>/p30in/rows/008de7a0/008de7a0.cpp	RELOCATION_MATCH	none	oracle_len 1239; mode ns
+008e28f0	rebuild/candidates/manual/pending/2026-10-24_linux_hand470/differ/008e28f0.cpp	NOT_PORTABLE	none	oracle_len 402; mode ns
+008e5880	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/008e5880.cpp	OBJDUMP_ERR	none	oracle_len 1210; mode ns
+008e8e50	rebuild/candidates/manual/pending/2026-10-24_linux_hand481/differ/008e8e50.cpp	DIFFER(409v405) nosweep	none	oracle_len 405; mode ns
+008e9b70	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/008e9b70/008e9b70.cpp	DIFFER(1736v1705) nosweep	none	oracle_len 1705; mode ns
+008f12d0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/008f12d0.cpp	OBJDUMP_ERR	none	oracle_len 1095; mode ns
+008f18c0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/008f18c0/008f18c0.cpp	DIFFER(795v770) nosweep	none	oracle_len 770; mode ns
+008f92fd	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/008f92fd.cpp	OBJDUMP_ERR	none	oracle_len 29; mode ns
+008fa800	rebuild/candidates/manual/pending/2026-10-24_linux_hand482/differ/008fa800.cpp	DIFFER(496v496) nosweep	none	oracle_len 496; mode ns
+00903f30	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00903f30/00903f30.cpp	DIFFER(254v254) nosweep	none	oracle_len 254; mode ns
+0090ebe0	rebuild/candidates/manual/pending/2026-10-28_chatgpt_pass8/differ/0090ebe0.cpp	NOT_PORTABLE	none	oracle_len 351; mode ns
+00914d80	rebuild/candidates/manual/pending/2026-10-27_linux_hand993_fable_test/differ/00914d80.cpp	NOT_PORTABLE	none	oracle_len 358; mode ns
+00919240	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00919240/00919240.cpp	DIFFER(508v508) nosweep	none	oracle_len 508; mode ns
+0091b570	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0091b570/0091b570.cpp	DIFFER(515v738) nosweep	none	oracle_len 738; mode ns
+0091e270	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec4/differ/0091e270.cpp	NOT_PORTABLE	none	oracle_len 513; mode ns
+00920200	rebuild/candidates/manual/pending/2026-10-24_linux_hand470/differ/00920200.cpp	NOT_PORTABLE	none	oracle_len 640; mode ns
+009216e0	rebuild/candidates/manual/pending/2026-10-21_linux_hand240/differ/009216e0.cpp	NOT_PORTABLE	none	oracle_len 394; mode ns
+009277cb	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/009277cb.cpp	OBJDUMP_ERR	none	oracle_len 60; mode ns
+00927910	rebuild/candidates/manual/pending/2026-10-24_linux_hand482/differ/00927910.cpp	NOT_PORTABLE	none	oracle_len 388; mode ns
+0092cb30	rebuild/candidates/manual/pending/2026-10-22_linux_hand278/differ/0092cb30.cpp	NOT_PORTABLE	none	oracle_len 610; mode ns
+0092f310	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/0092f310.cpp	COMPILE_FAIL	none	oracle_len 1945; mode ns
+00935580	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00935580/00935580.cpp	DIFFER(605v617) nosweep	none	oracle_len 617; mode ns
+00939670	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec4/differ/00939670.cpp	NOT_PORTABLE	none	oracle_len 358; mode ns
+009397e0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/009397e0/009397e0.cpp	NOT_GENUINE	none	oracle_len 612; mode ns
+0093aa40	rebuild/candidates/manual/pending/2026-10-20_linux_hand218/differ/0093aa40.cpp	NOT_PORTABLE	none	oracle_len 298; mode ns
+0093fcd0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0093fcd0/0093fcd0.cpp	DIFFER(1053v1053) nosweep	none	oracle_len 1053; mode ns
+00941900	rebuild/candidates/manual/pending/2026-10-22_linux_hand278/differ/00941900.cpp	NOT_PORTABLE	none	oracle_len 529; mode ns
+009478a0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec4/differ/009478a0.cpp	NOT_PORTABLE	none	oracle_len 399; mode ns
+0094ab00	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0094ab00/0094ab00.cpp	DIFFER(1949v2083) nosweep	none	oracle_len 2083; mode ns
+009552c0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/009552c0/009552c0.cpp	DIFFER(861v861) nosweep	none	oracle_len 861; mode ns
+00957c30	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec4/differ/00957c30.cpp	NOT_PORTABLE	none	oracle_len 384; mode ns
+00961ca0	rebuild/candidates/manual/pending/2026-10-21_linux_hand240/differ/00961ca0.cpp	NOT_PORTABLE	none	oracle_len 355; mode ns
+009673b0	rebuild/candidates/manual/pending/2026-10-22_linux_hand280/differ/009673b0.cpp	NOT_PORTABLE	none	oracle_len 657; mode ns
+00968650	rebuild/candidates/manual/pending/2026-10-21_linux_hand240/differ/00968650.cpp	NOT_PORTABLE	none	oracle_len 346; mode ns
+0096a8b0	rebuild/candidates/manual/pending/2026-10-22_linux_hand280/differ/0096a8b0.cpp	NOT_PORTABLE	none	oracle_len 542; mode ns
+0096ac20	rebuild/candidates/manual/pending/2026-10-22_linux_hand280/differ/0096ac20.cpp	NOT_PORTABLE	none	oracle_len 557; mode ns
+00970df0	rebuild/candidates/manual/pending/2026-10-30_parked_retry2_sec4/differ/00970df0.cpp	DIFFER(307v307) nosweep	none	oracle_len 307; mode ns
+00971b60	rebuild/candidates/manual/pending/2026-10-27_linux_hand993_fable_test/differ/00971b60.cpp	NOT_PORTABLE	none	oracle_len 368; mode ns
+00981410	rebuild/candidates/manual/pending/2026-11-16_acctC_open/wfA3/00981410.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 2703; mode ns
+009919c0	rebuild/candidates/manual/pending/2026-10-24_linux_hand482/differ/009919c0.cpp	DIFFER(500v579) nosweep	none	oracle_len 579; mode ns
+0099c1e0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0099c1e0/0099c1e0.cpp	DIFFER(613v870) nosweep	none	oracle_len 870; mode ns
+0099e690	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/0099e690.cpp	DIFFER(176v344) nosweep	none	oracle_len 344; mode ns
+0099f570	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/0099f570.cpp	NOT_PORTABLE	none	oracle_len 130; mode ns
+0099f600	rebuild/candidates/manual/pending/2026-10-28_chatgpt_pass8/differ/0099f600.cpp	DIFFER(130v130) nosweep	none	oracle_len 130; mode ns
+0099f7a0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/0099f7a0/0099f7a0.cpp	DIFFER(126v130) nosweep	none	oracle_len 130; mode ns
+0099fb60	rebuild/candidates/manual/pending/2026-10-24_linux_hand482/differ/0099fb60.cpp	DIFFER(390v588) nosweep	none	oracle_len 588; mode ns
+009a01c0	rebuild/candidates/manual/pending/2026-10-27_linux_hand526/differ/009a01c0.cpp	NOT_PORTABLE	none	oracle_len 316; mode ns
+009a2000	rebuild/candidates/manual/pending/2026-10-22_linux_hand298/differ/009a2000.cpp	NOT_PORTABLE	none	oracle_len 982; mode ns
+009a23e0	rebuild/candidates/manual/pending/2026-10-24_linux_hand482/differ/009a23e0.cpp	DIFFER(473v495) nosweep	none	oracle_len 495; mode ns
+009a3460	rebuild/candidates/manual/pending/2026-10-27_linux_hand644/differ/009a3460.cpp	DIFFER(424v471) nosweep	none	oracle_len 471; mode ns
+009bbcc0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/009bbcc0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1106; mode ns
+009c3fb0	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/009c3fb0.cpp	DIFFER(358v359) nosweep	none	oracle_len 359; mode ns
+009c5170	rebuild/candidates/manual/pending/2026-10-27_linux_hand527/differ/009c5170.cpp	DIFFER(416v410) nosweep	none	oracle_len 410; mode ns
+009c8c00	rebuild/candidates/manual/pending/2026-10-27_linux_hand646/differ/009c8c00.cpp	NOT_PORTABLE	none	oracle_len 469; mode ns
+009f18f0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/009f18f0/009f18f0.cpp	DIFFER(166v166) nosweep	none	oracle_len 166; mode ns
+009f39a0	rebuild/candidates/manual/pending/2026-10-27_linux_hand527/differ/009f39a0.cpp	DIFFER(377v346) nosweep	none	oracle_len 346; mode ns
+009f4590	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/009f4590/c0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 895; mode ns
+009f73c0	rebuild/candidates/manual/pending/2026-10-27_linux_hand533/differ/009f73c0.cpp	NOT_PORTABLE	none	oracle_len 732; mode ns
+009fb110	rebuild/candidates/manual/pending/2026-10-27_linux_hand692/differ/009fb110.cpp	DIFFER(737v732) nosweep	none	oracle_len 732; mode ns
+00a04200	rebuild/candidates/manual/pending/2026-10-24_linux_hand483/differ/00a04200.cpp	DIFFER(386v382) nosweep	none	oracle_len 382; mode ns
+00a0be30	rebuild/candidates/manual/pending/2026-10-27_linux_hand518/differ/00a0be30.cpp	DIFFER(70v68) nosweep	none	oracle_len 68; mode ns
+00a0c6f0	rebuild/candidates/manual/pending/2026-10-24_linux_hand483/differ/00a0c6f0.cpp	NOT_PORTABLE	none	oracle_len 315; mode ns
+00a10390	rebuild/candidates/manual/pending/2026-10-24_linux_hand483/differ/00a10390.cpp	DIFFER(396v458) nosweep	none	oracle_len 458; mode ns
+00a10560	rebuild/candidates/manual/pending/2026-10-27_linux_hand644/differ/00a10560.cpp	DIFFER(433v433) nosweep	none	oracle_len 433; mode ns
+00a10b80	rebuild/candidates/manual/pending/2026-10-30_parked_retry1/differ/00a10b80.cpp	DIFFER(458v575) nosweep	none	oracle_len 575; mode ns
+00a112f0	rebuild/candidates/manual/pending/2026-10-27_linux_hand638/differ/00a112f0.cpp	DIFFER(316v316) nosweep	none	oracle_len 316; mode ns
+00a12d20	rebuild/candidates/manual/pending/2026-10-27_linux_hand527/differ/00a12d20.cpp	DIFFER(452v438) nosweep	none	oracle_len 438; mode ns
+00a15890	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00a15890.cpp	DIFFER(1983v1973) nosweep	none	oracle_len 1973; mode ns
+00a18fc0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a18fc0/00a18fc0.cpp	DIFFER(1127v1125) nosweep	none	oracle_len 1125; mode ns
+00a1a260	<scratchpad>/p30in/rows/00a1a260/00a1a260.cpp	RELOCATION_MATCH	none	oracle_len 1399; mode ns
+00a1b5a0	<scratchpad>/p30in/rows/00a1b5a0/00a1b5a0.cpp	RELOCATION_MATCH	none	oracle_len 1136; mode ns
+00a1ba10	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a1ba10/00a1ba10.cpp	DIFFER(642v642) nosweep	none	oracle_len 642; mode ns
+00a1cc30	rebuild/candidates/manual/pending/2026-11-17_egod_open/e05/00a1cc30.cpp	RELOCATION_MATCH	none	oracle_len 632; mode ns
+00a1d6e0	<scratchpad>/p30in/rows/00a1d6e0/00a1d6e0.cpp	RELOCATION_MATCH	none	oracle_len 1863; mode ns
+00a23190	<scratchpad>/p30in/rows/00a23190/00a23190.cpp	DIFFER(1508v1895) nosweep	none	oracle_len 1895; mode ns
+00a24cd0	rebuild/candidates/manual/pending/2026-10-27_linux_hand518/differ/00a24cd0.cpp	DIFFER(82v112) nosweep	none	oracle_len 112; mode ns
+00a2f740	rebuild/candidates/manual/batches/2026-11-22_landing_p28/codex/rows/00a2f740/00a2f740.cpp	DIFFER(3017v4901) nosweep	none	oracle_len 4901; mode ns
+00a357b0	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/00a357b0.cpp	DIFFER(307v318) nosweep	none	oracle_len 318; mode ns
+00a36a80	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a36a80/00a36a80.cpp	DIFFER(747v880) nosweep	none	oracle_len 880; mode ns
+00a3a410	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a3a410/00a3a410.cpp	DIFFER(942v956) nosweep	none	oracle_len 956; mode ns
+00a3c3b0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a3c3b0/00a3c3b0.cpp	DIFFER(777v1163) nosweep	none	oracle_len 1163; mode ns
+00a3f340	rebuild/candidates/manual/pending/2026-10-24_linux_hand418/differ/00a3f340.cpp	DIFFER(183v294) nosweep	none	oracle_len 294; mode ns
+00a43cd0	rebuild/candidates/manual/pending/2026-10-27_linux_hand528/differ/00a43cd0.cpp	DIFFER(300v352) nosweep	none	oracle_len 352; mode ns
+00a43e30	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/00a43e30.cpp	OBJDUMP_ERR	none	oracle_len 225; mode ns
+00a44420	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/00a44420.cpp	DIFFER(418v424) nosweep	none	oracle_len 424; mode ns
+00a446ce	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/00a446ce.cpp	OBJDUMP_ERR	none	oracle_len 38; mode ns
+00a446fa	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/00a446fa.cpp	OBJDUMP_ERR	none	oracle_len 31; mode ns
+00a44719	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/00a44719.cpp	OBJDUMP_ERR	none	oracle_len 37; mode ns
+00a46594	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/00a46594.cpp	OBJDUMP_ERR	none	oracle_len 235; mode ns
+00a4cec0	<scratchpad>/p30in/rows/00a4cec0/00a4cec0.cpp	RELOCATION_MATCH	none	oracle_len 1128; mode ns
+00a4d330	<scratchpad>/p30in/rows/00a4d330/00a4d330.cpp	RELOCATION_MATCH	none	oracle_len 1083; mode ns
+00a53c50	<scratchpad>/p30in/rows/00a53c50/00a53c50.cpp	DIFFER(1055v1201) nosweep	none	oracle_len 1201; mode ns
+00a57030	rebuild/candidates/manual/pending/2026-10-20_linux_hand218/differ/00a57030.cpp	NOT_PORTABLE	none	oracle_len 265; mode ns
+00a57140	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/00a57140.cpp	DIFFER(80v90) nosweep	none	oracle_len 90; mode ns
+00a571a0	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a571a0/00a571a0.cpp	DIFFER(652v654) nosweep	none	oracle_len 654; mode ns
+00a5a9d0	rebuild/candidates/manual/pending/2026-10-30_parked_retry1/differ/00a5a9d0.cpp	DIFFER(209v203) nosweep	none	oracle_len 203; mode ns
+00a60410	rebuild/candidates/manual/pending/2026-10-27_linux_hand504/differ/00a60410.cpp	DIFFER(262v245) nosweep	none	oracle_len 245; mode ns
+00a64ef0	rebuild/candidates/manual/pending/2026-10-20_linux_hand224/differ/00a64ef0.cpp	DIFFER(309v357) nosweep	none	oracle_len 357; mode ns
+00a68690	rebuild/candidates/manual/pending/2026-10-27_linux_hand534/differ/00a68690.cpp	NOT_PORTABLE	none	oracle_len 626; mode ns
+00a68de0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00a68de0.cpp	COMPILE_FAIL	none	oracle_len 1893; mode ns
+00a6cc10	<scratchpad>/p30in/rows/00a6cc10/00a6cc10.cpp	RELOCATION_MATCH	none	oracle_len 1082; mode ns
+00a74180	rebuild/candidates/manual/pending/2026-10-27_linux_hand512/differ/00a74180.cpp	NOT_PORTABLE	none	oracle_len 472; mode ns
+00a77780	rebuild/candidates/manual/pending/2026-10-27_linux_hand512/differ/00a77780.cpp	DIFFER(302v298) nosweep	none	oracle_len 298; mode ns
+00a79b30	<scratchpad>/p30in/rows/00a79b30/00a79b30.cpp	RELOCATION_MATCH	none	oracle_len 1381; mode ns
+00a7a0a0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00a7a0a0.cpp	DIFFER(1270v1222) nosweep	none	oracle_len 1222; mode ns
+00a7a8d0	<scratchpad>/p30in/rows/00a7a8d0/00a7a8d0.cpp	DIFFER(1691v1665) nosweep	none	oracle_len 1665; mode ns
+00a868c0	rebuild/candidates/manual/pending/2026-10-27_linux_hand534/differ/00a868c0.cpp	DIFFER(652v620) nosweep	none	oracle_len 620; mode ns
+00a90260	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00a90260/00a90260.cpp	DIFFER(498v496) nosweep	none	oracle_len 496; mode ns
+00ab1cc0	rebuild/candidates/manual/pending/2026-10-27_linux_hand534/differ/00ab1cc0.cpp	DIFFER(612v612) nosweep	none	oracle_len 612; mode ns
+00ab4bb0	<scratchpad>/p30in/rows/00ab4bb0/00ab4bb0.cpp	RELOCATION_MATCH	none	oracle_len 1152; mode ns
+00ac8360	rebuild/candidates/manual/pending/2026-10-27_linux_hand677/differ/00ac8360.cpp	DIFFER(481v471) nosweep	none	oracle_len 471; mode ns
+00ac9a60	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00ac9a60/00ac9a60.cpp	DIFFER(743v745) nosweep	none	oracle_len 745; mode ns
+00acc490	<scratchpad>/p30in/rows/00acc490/00acc490.cpp	RELOCATION_MATCH	none	oracle_len 1888; mode ns
+00accbf0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00accbf0.cpp	DIFFER(1282v1264) nosweep	none	oracle_len 1264; mode ns
+00ace600	<scratchpad>/p30in/rows/00ace600/00ace600.cpp	RELOCATION_MATCH	none	oracle_len 1820; mode ns
+00ad8af0	rebuild/candidates/manual/pending/2026-10-27_linux_hand629/differ/00ad8af0.cpp	DIFFER(188v312) nosweep	none	oracle_len 312; mode ns
+00add690	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00add690/00add690.cpp	DIFFER(646v648) nosweep	none	oracle_len 648; mode ns
+00ade080	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00ade080/00ade080.cpp	DIFFER(2696v2878) nosweep	none	oracle_len 2878; mode ns
+00ae1a90	rebuild/candidates/manual/pending/2026-10-27_linux_hand681/differ/00ae1a90.cpp	DIFFER(296v292) nosweep	none	oracle_len 292; mode ns
+00ae2e20	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00ae2e20.cpp	DIFFER(1389v1293) nosweep	none	oracle_len 1293; mode ns
+00afae50	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00afae50/00afae50.cpp	DIFFER(2413v2405) nosweep	none	oracle_len 2405; mode ns
+00b17410	<scratchpad>/p30in/rows/00b17410/00b17410.cpp	DIFFER(459v932) nosweep	none	oracle_len 932; mode ns
+00b1bc80	rebuild/candidates/manual/pending/2026-10-30_parked_retry1/differ/00b1bc80.cpp	NOT_GENUINE	none	oracle_len 280; mode ns
+00b22f30	rebuild/candidates/manual/pending/2026-10-27_linux_hand596/differ/00b22f30.cpp	NOT_GENUINE	none	oracle_len 395; mode ns
+00b277a0	<scratchpad>/p30in/rows/00b277a0/00b277a0.cpp	RELOCATION_MATCH	none	oracle_len 1446; mode ns
+00b2f760	rebuild/candidates/manual/pending/2026-10-28_retry535/differ/00b2f760.cpp	DIFFER(101v95) nosweep	none	oracle_len 95; mode ns
+00b30610	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00b30610/00b30610.cpp	DIFFER(678v710) nosweep	none	oracle_len 710; mode ns
+00b33390	rebuild/candidates/manual/pending/2026-10-27_linux_hand600/differ/00b33390.cpp	DIFFER(396v396) nosweep	none	oracle_len 396; mode ns
+00b4ef80	<scratchpad>/p30in/rows/00b4ef80/00b4ef80.cpp	RELOCATION_MATCH	none	oracle_len 1028; mode ns
+00b50370	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00b50370/00b50370.cpp	DIFFER(406v406) nosweep	none	oracle_len 406; mode ns
+00b84b20	rebuild/candidates/manual/pending/2026-10-24_linux_hand428/differ/00b84b20.cpp	DIFFER(221v479) nosweep	none	oracle_len 479; mode ns
+00ba4c10	<scratchpad>/p30in/rows/00ba4c10/00ba4c10.cpp	RELOCATION_MATCH	none	STANDIN_LEAF ?PreloadPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z (catalog CEnginePrimitiveManager; oracle_len 1159; mode ns
+00baa870	rebuild/candidates/manual/pending/2026-11-22_codex_pass26_open/00baa870/00baa870.cpp	DIFFER(4600v4600) nosweep	none	oracle_len 4600; mode ns
+00bc7660	rebuild/candidates/manual/pending/2026-11-18_egod3/return/differ/00bc7660.cpp	NOT_PORTABLE	none	oracle_len 692; mode ns
+00bca510	rebuild/candidates/manual/pending/2026-10-27_linux_hand600/differ/00bca510.cpp	NOT_PORTABLE	none	oracle_len 414; mode ns
+00bcee20	rebuild/candidates/manual/pending/2026-10-27_linux_hand530/differ/00bcee20.cpp	DIFFER(342v351) nosweep	none	oracle_len 351; mode ns
+00bd2360	<scratchpad>/p30in/rows/00bd2360/00bd2360.cpp	RELOCATION_MATCH	none	oracle_len 1159; mode ns
+00bd3070	rebuild/candidates/manual/pending/2026-11-22_auth21/00bd3070/00bd3070.cpp	COMPILE_FAIL	none	oracle_len 11288; mode ns
+00be37e0	rebuild/candidates/manual/pending/2026-10-20_linux_hand224/differ/00be37e0.cpp	DIFFER(285v289) nosweep	none	oracle_len 289; mode ns
+00bebca0	rebuild/candidates/manual/pending/2026-10-27_linux_hand675/differ/00bebca0.cpp	NOT_PORTABLE	none	oracle_len 484; mode ns
+00bf32b0	rebuild/candidates/manual/pending/2026-10-24_linux_hand466/differ/00bf32b0.cpp	NOT_PORTABLE	none	oracle_len 196; mode ns
+00bfeea9	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/00bfeea9.cpp	OBJDUMP_ERR	none	oracle_len 46; mode ns
+00bfef20	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/00bfef20.cpp	OBJDUMP_ERR	none	oracle_len 24; mode ns
+00c0af90	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/01210e95/01210e95.cpp	RELOCATION_MATCH	none	oracle_len 193; mode ns
+00c0b570	rebuild/candidates/manual/pending/2026-10-21_linux_hand265/differ/00c0b570.cpp	DIFFER(417v562) nosweep	none	LEAF_FALLBACK; oracle_len 562; mode ns
+00c0b7b0	rebuild/candidates/manual/pending/2026-10-24_linux_hand431/differ/00c0b7b0.cpp	DIFFER(175v200) nosweep	none	oracle_len 200; mode ns
+00c12e50	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012117a5/012117a5.cpp	DIFFER(741v741) nosweep	none	oracle_len 741; mode ns
+00c1c460	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/01212472/01212472.cpp	RELOCATION_MATCH	none	STANDIN_LEAF ?UpdateSourcePositions@CUnprovenSoundWorld_00c1c460@@QAEXXZ (catalog ParticleMorphs_UpdateEditor; address-only name); oracle_len 445; mode ns
+00c20580	rebuild/candidates/manual/pending/2026-10-27_linux_hand595/differ/00c20580.cpp	DIFFER(332v344) nosweep	none	oracle_len 344; mode ns
+00c20720	rebuild/candidates/manual/pending/2026-10-24_linux_hand434/differ/00c20720.cpp	DIFFER(3v43) nosweep	none	oracle_len 43; mode ns
+00c213c0	rebuild/candidates/manual/pending/2026-10-27_linux_hand601/differ/00c213c0.cpp	DIFFER(413v415) nosweep	none	oracle_len 415; mode ns
+00c298d0	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/00c29a3c/00c29a3c.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 352; mode ns
+00c29a30	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/00c29a3c/00c29a3c.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 12; mode ns
+00c29a3c	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/00c29a3c/00c29a3c.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 178; mode ns
+00c2cbd0	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012139db/012139db.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 132; mode ns
+00c35290	rebuild/candidates/manual/pending/2026-10-27_linux_hand505/differ/00c35290.cpp	DIFFER(251v220) nosweep	none	oracle_len 220; mode ns
+00c371c0	rebuild/candidates/manual/pending/2026-10-27_linux_hand505/differ/00c371c0.cpp	DIFFER(242v255) nosweep	none	oracle_len 255; mode ns
+00c425e0	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012152d0/012152d0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 217; mode ns
+00c461e0	rebuild/candidates/manual/pending/2026-11-04_linux_hand760/differ/00c461e0.cpp	DIFFER(116v256) nosweep	none	oracle_len 256; mode ns
+00c51f50	<scratchpad>/p30in/rows/00c51f50/00c51f50.cpp	RELOCATION_MATCH	none	STANDIN_LEAF ?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z (catalog CDrawGuildSeal_SetProperty; names another function); oracle_len 2288; mode ns
+00c52c40	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00c52c40/00c52c40.cpp	DIFFER(75v75) nosweep	none	oracle_len 75; mode ns
+00c590e0	rebuild/candidates/manual/pending/2026-10-27_linux_hand632/differ/00c590e0.cpp	DIFFER(217v217) nosweep	none	oracle_len 217; mode ns
+00c5b7c0	<scratchpad>/p30in/rows/00c5b7c0/00c5b7c0.cpp	RELOCATION_MATCH	none	oracle_len 1330; mode ns
+00c5e2c0	rebuild/candidates/manual/pending/2026-10-27_linux_hand605/differ/00c5e2c0.cpp	DIFFER(102v269) nosweep	none	oracle_len 269; mode ns
+00c5e4e0	rebuild/candidates/manual/pending/2026-10-27_linux_hand595/differ/00c5e4e0.cpp	DIFFER(336v332) nosweep	none	oracle_len 332; mode ns
+00c5f6a0	rebuild/candidates/manual/pending/2026-10-27_linux_hand595/differ/00c5f6a0.cpp	DIFFER(327v327) nosweep	none	oracle_len 327; mode ns
+00c604e0	<scratchpad>/p30in/rows/00c604e0/00c604e0.cpp	RELOCATION_MATCH	none	STANDIN_LEAF ??0CEAXListener@@QAE@W4EAXVERSION@@@Z (catalog CEnvironmentSpellEffectInterface::CEnvironmentSpellEffectInterface; names another function); oracle_len 1093; mode ns
+00c61d10	rebuild/candidates/manual/pending/2026-10-27_linux_hand687/differ/00c61d10.cpp	DIFFER(579v581) nosweep	none	oracle_len 581; mode ns
+00c64420	rebuild/candidates/manual/pending/2026-10-27_linux_hand601/differ/00c64420.cpp	DIFFER(424v426) nosweep	none	oracle_len 426; mode ns
+00c69a70	rebuild/candidates/manual/pending/2026-10-24_linux_hand342/differ/00c69a70.cpp	DIFFER(240v236) nosweep	none	oracle_len 236; mode ns
+00c6ad10	rebuild/candidates/manual/pending/2026-10-24_linux_hand443/differ/00c6ad10.cpp	DIFFER(92v89) nosweep	none	oracle_len 89; mode ns
+00c6dba0	rebuild/candidates/manual/pending/2026-10-27_linux_hand693/differ/00c6dba0.cpp	DIFFER(689v689) nosweep	none	oracle_len 689; mode ns
+00c6e050	rebuild/candidates/manual/pending/2026-10-27_linux_hand598/differ/00c6e050.cpp	DIFFER(367v369) nosweep	none	oracle_len 369; mode ns
+00c6e8f0	rebuild/candidates/manual/pending/2026-10-27_linux_hand693/differ/00c6e8f0.cpp	DIFFER(673v673) nosweep	none	oracle_len 673; mode ns
+00c71e10	rebuild/candidates/manual/pending/2026-10-28_chatgpt_pass8/differ/00c71e10.cpp	DIFFER(126v126) nosweep	none	oracle_len 126; mode ns
+00c71e90	rebuild/candidates/manual/pending/2026-10-28_chatgpt_pass8/differ/00c71e90.cpp	DIFFER(126v126) nosweep	none	oracle_len 126; mode ns
+00c72200	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec6b/differ/00c72200.cpp	DIFFER(741v741) nosweep	none	oracle_len 741; mode ns
+00c72d00	rebuild/candidates/manual/pending/2026-10-27_linux_hand634/differ/00c72d00.cpp	DIFFER(256v256) nosweep	none	oracle_len 256; mode ns
+00c733d0	rebuild/candidates/manual/pending/2026-10-27_linux_hand687/differ/00c733d0.cpp	DIFFER(610v610) nosweep	none	oracle_len 610; mode ns
+00c74ee0	rebuild/candidates/manual/pending/2026-10-30_parked_retry1/differ/00c74ee0.cpp	NOT_GENUINE	none	oracle_len 128; mode ns
+00c75050	rebuild/candidates/manual/pending/2026-10-24_linux_hand444/differ/00c75050.cpp	DIFFER(237v232) nosweep	none	oracle_len 232; mode ns
+00c755b0	rebuild/candidates/manual/pending/2026-10-30_parked_retry1/differ/00c755b0.cpp	NOT_GENUINE	none	oracle_len 178; mode ns
+00c77c80	rebuild/candidates/manual/pending/2026-10-27_linux_hand609/differ/00c77c80.cpp	NOT_GENUINE	none	oracle_len 259; mode ns
+00c780c0	rebuild/candidates/manual/pending/2026-10-24_linux_hand445/differ/00c780c0.cpp	DIFFER(116v133) nosweep	none	oracle_len 133; mode ns
+00cb2590	rebuild/candidates/manual/pending/2026-10-24_linux_hand450/differ/00cb2590.cpp	DIFFER(105v211) nosweep	none	oracle_len 211; mode ns
+00cbe5f0	rebuild/candidates/manual/pending/2026-10-24_linux_hand451/differ/00cbe5f0.cpp	NOT_PORTABLE	none	oracle_len 163; mode ns
+00cbf13c	rebuild/candidates/manual/pending/2026-10-27_linux_hand597/differ/00cbf13c.cpp	NOT_PORTABLE	none	oracle_len 355; mode ns
+00cbf29f	<scratchpad>/p30in/rows/00cbf29f/00cbf29f.cpp	RELOCATION_MATCH	none	oracle_len 936; mode ns
+00cbf7fe	rebuild/candidates/manual/pending/2026-10-27_linux_hand674/differ/00cbf7fe.cpp	NOT_PORTABLE	none	oracle_len 465; mode ns
+00cf0d20	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00cf0d20.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 2755; mode ns
+00cf4ec0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00cf4ec0.cpp	NOT_PORTABLE	none	oracle_len 6164; mode ns
+00cfbdf0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00cfbdf0.cpp	NOT_PORTABLE	none	oracle_len 2317; mode ns
+00d05a60	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/00d05a60/00d05a60.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1400; mode ns
+00d06130	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/00d06130/00d06130.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1400; mode ns
+00d07e50	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00d07e50.cpp	NOT_PORTABLE	none	oracle_len 2068; mode ns
+00d0ee70	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00d0ee70/00d0ee70.cpp	DIFFER(1991v1989) nosweep	none	oracle_len 1989; mode ns
+00d21040	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00d21040.cpp	NOT_PORTABLE	none	oracle_len 2758; mode ns
+00d24a40	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00d24a40.cpp	NOT_PORTABLE	none	oracle_len 2403; mode ns
+00d2d1a0	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/00d2d1a0/c0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 906; mode ns
+00d34b30	rebuild/candidates/manual/pending/2026-10-27_linux_hand582/differ/00d34b30.cpp	NOT_PORTABLE	none	oracle_len 480; mode ns
+00d67890	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00d67890.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 3426; mode ns
+00d6bac0	rebuild/candidates/manual/pending/2026-10-27_linux_hand507/differ/00d6bac0.cpp	DIFFER(174v187) nosweep	none	oracle_len 187; mode ns
+00d6bb91	rebuild/candidates/manual/pending/2026-11-04_linux_hand761/differ/00d6bb91.cpp	OBJDUMP_ERR	none	oracle_len 645; mode ns
+00d6d080	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00d6d080.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1516; mode ns
+00d886b0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00d886b0.cpp	DIFFER(2128v2064) nosweep	none	oracle_len 2064; mode ns
+00d89710	<scratchpad>/p30in/rows/00d89710/00d89710.cpp	RELOCATION_MATCH	none	oracle_len 960; mode ns
+00d9c680	<scratchpad>/p30in/rows/00d9c680/00d9c680.cpp	DIFFER(2045v2048) nosweep	none	oracle_len 2048; mode ns
+00da71e0	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/00da71e0/c0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1549; mode ns
+00da8bf0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00da8bf0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1447; mode ns
+00daadd0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00daadd0.cpp	DIFFER(3406v3306) nosweep	none	oracle_len 3306; mode ns
+00db1f00	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00db1f00.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 2714; mode ns
+00db3fa0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00db3fa0.cpp	NOT_PORTABLE	none	oracle_len 4042; mode ns
+00dc93f0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00dc93f0.cpp	DIFFER(4485v4714) nosweep	none	oracle_len 4714; mode ns
+00ddd430	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00ddd430.cpp	NOT_PORTABLE	none	oracle_len 2044; mode ns
+00de4710	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00de4710.cpp	DIFFER(1900v1428) nosweep	none	oracle_len 1428; mode ns
+00df5000	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00df5000.cpp	NOT_PORTABLE	none	oracle_len 3071; mode ns
+00e01900	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00e01900.cpp	NOT_PORTABLE	none	oracle_len 2697; mode ns
+00e0ca50	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/00e0ca50/c0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1223; mode ns
+00e19560	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00e19560.cpp	NOT_PORTABLE	none	oracle_len 2078; mode ns
+00e20600	rebuild/candidates/manual/pending/2026-11-21_codex_pass25_open/00e20600/00e20600.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 14510; mode ns
+00e2ec30	rebuild/candidates/manual/pending/2026-11-03_linux_hand730/src/00e2ec30.cpp	DIFFER(1053v1336) nosweep	none	oracle_len 1336; mode ns
+00e5e5a0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00e5e5a0.cpp	DIFFER(1594v1580) nosweep	none	oracle_len 1580; mode ns
+00e70460	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/00e70460/c0.cpp	RELOCATION_MATCH	none	oracle_len 1665; mode ns
+00e93eb0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00e93eb0.cpp	DIFFER(5173v5321) nosweep	none	oracle_len 5321; mode ns
+00eb55d0	rebuild/candidates/manual/pending/2026-10-27_linux_hand578/differ/00eb55d0.cpp	DIFFER(362v370) nosweep	none	oracle_len 370; mode ns
+00eb5750	rebuild/candidates/manual/pending/2026-10-23_linux_hand320/differ/00eb5750.cpp	NOT_PORTABLE	none	oracle_len 1536; mode ns
+00ebe620	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/00ebe620/c0.cpp	RELOCATION_MATCH	none	oracle_len 1482; mode ns
+00ee3140	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00ee3140.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1366; mode ns
+00ee4dd0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00ee4dd0.cpp	NOT_PORTABLE	none	oracle_len 1946; mode ns
+00ee82d0	rebuild/candidates/manual/pending/2026-10-27_linux_hand508/differ/00ee82d0.cpp	DIFFER(172v181) nosweep	none	oracle_len 181; mode ns
+00ee8390	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00ee8390.cpp	NOT_PORTABLE	none	oracle_len 1240; mode ns
+00ee91e0	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/00ee91e0/c0.cpp	DIFFER(593v670) nosweep	none	oracle_len 670; mode ns
+00eeaef0	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00eeaef0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1906; mode ns
+00ef9280	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00ef9280.cpp	DIFFER(1972v3158) nosweep	none	oracle_len 3158; mode ns
+00f0a960	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00f0a960.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1985; mode ns
+00f1eed0	rebuild/candidates/manual/pending/2026-11-21_codex_pass25_open/00f1eed0/00f1eed0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 9262; mode ns
+00f277f0	rebuild/candidates/manual/pending/2026-11-28_codex_pass31/auth30b_archive/00f277f0/c0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 493; mode ns
+00f3c990	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00f3c990.cpp	DIFFER(1427v1463) nosweep	none	oracle_len 1463; mode ns
+00f3d200	rebuild/candidates/manual/pending/2026-10-27_linux_hand580/differ/00f3d200.cpp	DIFFER(285v284) nosweep	none	oracle_len 284; mode ns
+00f3d980	rebuild/candidates/manual/pending/2026-11-03_linux_hand730/src/00f3d980.cpp	DIFFER(2301v1947) nosweep	none	oracle_len 1947; mode ns
+00f3e120	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00f3e120/00f3e120.cpp	DIFFER(1411v1411) nosweep	none	oracle_len 1411; mode ns
+00f3ea50	rebuild/candidates/manual/pending/2026-11-03_linux_hand730/src/00f3ea50.cpp	DIFFER(2603v2379) nosweep	none	oracle_len 2379; mode ns
+00f3fbe0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/00f3fbe0.cpp	OBJDUMP_ERR	none	oracle_len 24; mode ns
+01210e95	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/01210e95/01210e95.cpp	DIFFER(193v18) nosweep	none	oracle_len 18; mode ns
+012117a5	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012117a5/012117a5.cpp	DIFFER(741v8) nosweep	none	oracle_len 8; mode ns
+012117ad	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012117ad/012117ad.cpp	DIFFER(741v21) nosweep	none	oracle_len 21; mode ns
+01212472	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/01212472/01212472.cpp	DIFFER(445v21) nosweep	none	oracle_len 21; mode ns
+012139db	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012139db/012139db.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 8; mode ns
+012139e3	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012139e3/012139e3.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 8; mode ns
+012139eb	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012139eb/012139eb.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 11; mode ns
+012139f6	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012139f6/012139f6.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 21; mode ns
+012152d0	rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012152d0/012152d0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 18; mode ns
+01223cb0	rebuild/candidates/manual/pending/2026-10-27_linux_hand955/differ/01223cb0.cpp	DIFFER(12v11) nosweep	none	LEAF_FALLBACK; oracle_len 11; mode ns
+01223f00	rebuild/candidates/manual/pending/2026-10-27_linux_hand502/differ/01223f00.cpp	DIFFER(71v88) nosweep	none	LEAF_FALLBACK; oracle_len 88; mode ns
+01223f60	rebuild/candidates/manual/pending/2026-10-27_linux_hand502/differ/01223f60.cpp	DIFFER(71v93) nosweep	none	LEAF_FALLBACK; oracle_len 93; mode ns
+0122a2f0	rebuild/candidates/manual/pending/2026-11-04_linux_hand767/differ/0122a2f0.cpp	OBJDUMP_ERR	none	LEAF_FALLBACK; oracle_len 10; mode ns
+0132d470	rebuild/candidates/manual/pending/2026-11-04_linux_hand767/differ/0132d470.cpp	OBJDUMP_ERR	none	oracle_len 4096; mode ns
+0078891d	<scratchpad>/um3/np/0078891d/0078891d.cpp	DIFFER(463v466) nosweep	none	oracle_len 466; mode ns
+00793370	<scratchpad>/um3/np/00793370/00793370.cpp	DIFFER(300v341) nosweep	none	oracle_len 341; mode ns
+007981b0	<scratchpad>/um3/np/007981b0/007981b0.cpp	DIFFER(300v341) nosweep	none	oracle_len 341; mode ns
+007aa880	<scratchpad>/um3/np/007aa880/007aa880.cpp	DIFFER(350v346) nosweep	none	oracle_len 346; mode ns
+007b6b10	<scratchpad>/um3/np/007b6b10/007b6b10.cpp	DIFFER(343v333) nosweep	none	oracle_len 333; mode ns
+007bbc9f	<scratchpad>/um3/np/007bbc9f/007bbc9f.cpp	DIFFER(299v299) nosweep	none	oracle_len 299; mode ns
+007bee40	<scratchpad>/um3/np/007bee40/007bee40.cpp	DIFFER(344v344) nosweep	none	oracle_len 344; mode ns
+007c5110	<scratchpad>/um3/np/007c5110/007c5110.cpp	DIFFER(697v697) nosweep	none	oracle_len 697; mode ns
+007eda90	<scratchpad>/um3/np/007eda90/007eda90.cpp	DIFFER(233v239) nosweep	none	oracle_len 239; mode ns
+007f7ef0	<scratchpad>/um3/np/007f7ef0/007f7ef0.cpp	DIFFER(430v450) nosweep	none	oracle_len 450; mode ns
+00844600	<scratchpad>/um3/np/00844600/00844600.cpp	DIFFER(222v222) nosweep	none	oracle_len 222; mode ns
+0084ba50	<scratchpad>/um3/np/0084ba50/0084ba50.cpp	DIFFER(702v702) nosweep	none	oracle_len 702; mode ns
+00854180	<scratchpad>/um3/np/00854180/00854180.cpp	DIFFER(364v398) nosweep	none	oracle_len 398; mode ns
+00871a80	<scratchpad>/um3/np/00871a80/00871a80.cpp	DIFFER(547v571) nosweep	none	oracle_len 571; mode ns
+0087cfe0	<scratchpad>/um3/np/0087cfe0/0087cfe0.cpp	DIFFER(1468v1447) nosweep	none	oracle_len 1447; mode ns
+008818a0	<scratchpad>/um3/np/008818a0/008818a0.cpp	DIFFER(366v410) nosweep	none	oracle_len 410; mode ns
+008af990	<scratchpad>/um3/np/008af990/008af990.cpp	DIFFER(687v688) nosweep	none	oracle_len 688; mode ns
+008e28f0	<scratchpad>/um3/np/008e28f0/008e28f0.cpp	DIFFER(369v402) nosweep	none	oracle_len 402; mode ns
+0090ebe0	<scratchpad>/um3/np/0090ebe0/0090ebe0.cpp	DIFFER(208v351) nosweep	none	oracle_len 351; mode ns
+00914d80	<scratchpad>/um3/np/00914d80/00914d80.cpp	DIFFER(343v358) nosweep	none	oracle_len 358; mode ns
+0091e270	<scratchpad>/um3/np/0091e270/0091e270.cpp	DIFFER(497v513) nosweep	none	oracle_len 513; mode ns
+00920200	<scratchpad>/um3/np/00920200/00920200.cpp	DIFFER(640v640) nosweep	none	oracle_len 640; mode ns
+009216e0	<scratchpad>/um3/np/009216e0/009216e0.cpp	DIFFER(382v394) nosweep	none	oracle_len 394; mode ns
+00927910	<scratchpad>/um3/np/00927910/00927910.cpp	DIFFER(276v388) nosweep	none	oracle_len 388; mode ns
+0092cb30	<scratchpad>/um3/np/0092cb30/0092cb30.cpp	DIFFER(610v610) nosweep	none	oracle_len 610; mode ns
+00939670	<scratchpad>/um3/np/00939670/00939670.cpp	DIFFER(358v358) nosweep	none	oracle_len 358; mode ns
+0093aa40	<scratchpad>/um3/np/0093aa40/0093aa40.cpp	DIFFER(306v298) nosweep	none	oracle_len 298; mode ns
+00941900	<scratchpad>/um3/np/00941900/00941900.cpp	DIFFER(529v529) nosweep	none	oracle_len 529; mode ns
+009478a0	<scratchpad>/um3/np/009478a0/009478a0.cpp	DIFFER(386v399) nosweep	none	oracle_len 399; mode ns
+00957c30	<scratchpad>/um3/np/00957c30/00957c30.cpp	DIFFER(373v384) nosweep	none	oracle_len 384; mode ns
+00961ca0	<scratchpad>/um3/np/00961ca0/00961ca0.cpp	DIFFER(356v355) nosweep	none	oracle_len 355; mode ns
+009673b0	<scratchpad>/um3/np/009673b0/009673b0.cpp	DIFFER(657v657) nosweep	none	oracle_len 657; mode ns
+00968650	<scratchpad>/um3/np/00968650/00968650.cpp	DIFFER(368v346) nosweep	none	oracle_len 346; mode ns
+0096a8b0	<scratchpad>/um3/np/0096a8b0/0096a8b0.cpp	DIFFER(536v542) nosweep	none	oracle_len 542; mode ns
+0096ac20	<scratchpad>/um3/np/0096ac20/0096ac20.cpp	DIFFER(557v557) nosweep	none	oracle_len 557; mode ns
+00971b60	<scratchpad>/um3/np/00971b60/00971b60.cpp	DIFFER(392v368) nosweep	none	oracle_len 368; mode ns
+0099f570	<scratchpad>/um3/np/0099f570/0099f570.cpp	DIFFER(130v130) nosweep	none	oracle_len 130; mode ns
+009a01c0	<scratchpad>/um3/np/009a01c0/009a01c0.cpp	DIFFER(312v316) nosweep	none	oracle_len 316; mode ns
+009a2000	<scratchpad>/um3/np/009a2000/009a2000.cpp	DIFFER(1004v982) nosweep	none	oracle_len 982; mode ns
+009c8c00	<scratchpad>/um3/np/009c8c00/009c8c00.cpp	DIFFER(469v469) nosweep	none	oracle_len 469; mode ns
+009f73c0	<scratchpad>/um3/np/009f73c0/009f73c0.cpp	DIFFER(724v732) nosweep	none	oracle_len 732; mode ns
+00a0c6f0	<scratchpad>/um3/np/00a0c6f0/00a0c6f0.cpp	DIFFER(318v315) nosweep	none	oracle_len 315; mode ns
+00a57030	<scratchpad>/um3/np/00a57030/00a57030.cpp	DIFFER(271v265) nosweep	none	oracle_len 265; mode ns
+00a68690	<scratchpad>/um3/np/00a68690/00a68690.cpp	DIFFER(626v626) nosweep	none	oracle_len 626; mode ns
+00a74180	<scratchpad>/um3/np/00a74180/00a74180.cpp	DIFFER(489v472) nosweep	none	oracle_len 472; mode ns
+00bc7660	<scratchpad>/um3/np/00bc7660/00bc7660.cpp	DIFFER(695v692) nosweep	none	oracle_len 692; mode ns
+00bca510	<scratchpad>/um3/np/00bca510/00bca510.cpp	DIFFER(405v414) nosweep	none	oracle_len 414; mode ns
+00bebca0	<scratchpad>/um3/np/00bebca0/00bebca0.cpp	DIFFER(445v484) nosweep	none	oracle_len 484; mode ns
+00bf32b0	<scratchpad>/um3/np/00bf32b0/00bf32b0.cpp	DIFFER(194v196) nosweep	none	oracle_len 196; mode ns
+00cbe5f0	<scratchpad>/um3/np/00cbe5f0/00cbe5f0.cpp	DIFFER(113v163) nosweep	none	oracle_len 163; mode ns
+00cbf13c	<scratchpad>/um3/np/00cbf13c/00cbf13c.cpp	NOT_PORTABLE	none	oracle_len 355; mode ns
+00cbf7fe	<scratchpad>/um3/np/00cbf7fe/00cbf7fe.cpp	DIFFER(465v465) nosweep	none	oracle_len 465; mode ns
+00cf4ec0	<scratchpad>/um3/np/00cf4ec0/00cf4ec0.cpp	DIFFER(6244v6164) nosweep	none	oracle_len 6164; mode ns
+00cfbdf0	<scratchpad>/um3/np/00cfbdf0/00cfbdf0.cpp	COMPILE_FAIL	none	oracle_len 2317; mode ns
+00d07e50	<scratchpad>/um3/np/00d07e50/00d07e50.cpp	DIFFER(2016v2068) nosweep	none	oracle_len 2068; mode ns
+00d21040	<scratchpad>/um3/np/00d21040/00d21040.cpp	DIFFER(2742v2758) nosweep	none	oracle_len 2758; mode ns
+00d24a40	<scratchpad>/um3/np/00d24a40/00d24a40.cpp	DIFFER(2440v2403) nosweep	none	oracle_len 2403; mode ns
+00d34b30	<scratchpad>/um3/np/00d34b30/00d34b30.cpp	DIFFER(474v480) nosweep	none	oracle_len 480; mode ns
+00db3fa0	<scratchpad>/um3/np/00db3fa0/00db3fa0.cpp	COMPILE_FAIL	none	oracle_len 4042; mode ns
+00ddd430	<scratchpad>/um3/np/00ddd430/00ddd430.cpp	COMPILE_FAIL	none	oracle_len 2044; mode ns
+00df5000	<scratchpad>/um3/np/00df5000/00df5000.cpp	DIFFER(3039v3071) nosweep	none	oracle_len 3071; mode ns
+00e01900	<scratchpad>/um3/np/00e01900/00e01900.cpp	DIFFER(2641v2697) nosweep	none	oracle_len 2697; mode ns
+00e19560	<scratchpad>/um3/np/00e19560/00e19560.cpp	DIFFER(2159v2078) nosweep	none	oracle_len 2078; mode ns
+00eb5750	<scratchpad>/um3/np/00eb5750/00eb5750.cpp	DIFFER(1542v1536) nosweep	none	oracle_len 1536; mode ns
+00ee4dd0	<scratchpad>/um3/np/00ee4dd0/00ee4dd0.cpp	COMPILE_FAIL	none	oracle_len 1946; mode ns
+00ee8390	<scratchpad>/um3/np/00ee8390/00ee8390.cpp	DIFFER(1224v1240) nosweep	none	oracle_len 1240; mode ns
+00502e90	<scratchpad>/codex31/fabledecomp_codex_pass31_2026-11-28/rows/00502e90/prior/pending__2026-11-22_auth22__00502e90__b3.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 13622; mode ns
+00509a20	<scratchpad>/codex31/fabledecomp_codex_pass31_2026-11-28/rows/00509a20/prior/pending__2026-11-24_acctB_b24__progress__00509a20__best_draft.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 3120; mode ns
+005ac10e	<scratchpad>/codex31/fabledecomp_codex_pass31_2026-11-28/rows/005ac10e/prior/pending__2026-11-19_open_escalated__005ac10e__005ac10e_fw.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 3532; mode ns
+006aa720	rebuild/candidates/manual/pending/2026-11-03_linux_hand732/differ/006aa720.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1212; mode ns
+00775350	rebuild/candidates/manual/pending/2026-11-07_linux_hand839/differ/00775350.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1988; mode ns
+00981410	rebuild/candidates/manual/pending/2026-11-14_acctC_wfA3b/open/00981410.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 2703; mode ns
+009f4590	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec5/differ/009f4590.cpp	DIFFER(900v895) nosweep	none	oracle_len 895; mode ns
+00a68de0	rebuild/candidates/manual/pending/2026-11-22_auth23/00a68de0/p3_00a68de0.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1893; mode ns
+00bd3070	<scratchpad>/codex31/fabledecomp_codex_pass31_2026-11-28/rows/00bd3070/prior/pending__2026-11-20_p25_open__00bd3070__p25S__b4.cpp	NOT_GENUINE	none	oracle_len 11288; mode ns
+00c298d0	rebuild/candidates/manual/pending/2026-10-27_linux_hand597/differ/00c298d0.cpp	DIFFER(542v352) nosweep	none	oracle_len 352; mode ns
+00c29a3c	rebuild/candidates/manual/pending/2026-11-14_codex_pass22/return/matched_test_port/00c29a3c/00c29a3c.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 178; mode ns
+00c2cbd0	rebuild/candidates/manual/pending/2026-10-27_linux_hand626/differ/00c2cbd0.cpp	DIFFER(132v132) nosweep	none	oracle_len 132; mode ns
+00c425e0	rebuild/candidates/manual/pending/2026-10-24_linux_hand438/differ/00c425e0.cpp	DIFFER(221v217) nosweep	none	oracle_len 217; mode ns
+00cf0d20	rebuild/candidates/manual/pending/2026-11-02_codex_pass13/unmatched/00cf0d20/00cf0d20.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 2755; mode ns
+00d05a60	rebuild/candidates/manual/pending/2026-10-23_linux_hand314/differ/00d05a60.cpp	DIFFER(1448v1400) nosweep	none	oracle_len 1400; mode ns
+00d06130	rebuild/candidates/manual/pending/2026-10-23_linux_hand314/differ/00d06130.cpp	DIFFER(1448v1400) nosweep	none	oracle_len 1400; mode ns
+00d2d1a0	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec6b/differ/00d2d1a0.cpp	NOT_PORTABLE	none	oracle_len 906; mode ns
+00d67890	<scratchpad>/p31/g/g3/work/00/d6/00d67890/00d67890.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 3426; mode ns
+00d6d080	rebuild/candidates/manual/pending/2026-11-02_codex_pass11/retry_a_differ/00d6d080.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1516; mode ns
+00da71e0	rebuild/candidates/manual/pending/2026-10-31_parked_retry2_sec6/hdr/00da71e0.cpp	NOT_PORTABLE	none	oracle_len 1549; mode ns
+00db1f00	rebuild/candidates/manual/pending/2026-11-02_codex_pass13/unmatched/00db1f00/00db1f00.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 2714; mode ns
+00e0ca50	rebuild/candidates/manual/pending/2026-11-04_linux_hand770/differ/00e0ca50.cpp	NOT_PORTABLE	none	oracle_len 1223; mode ns
+00e20600	<scratchpad>/codex31/fabledecomp_codex_pass31_2026-11-28/rows/00e20600/prior/pending__2026-11-21_codex_pass25_open__00e20600__alternative_exact_size__00e20600.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 14510; mode ns
+00f0a960	rebuild/candidates/manual/pending/2026-11-02_codex_pass13/unmatched/00f0a960/00f0a960.cpp	COMPILE_FAIL	none	compile timeout seen in batch; oracle_len 1985; mode ns
+00f1eed0	<scratchpad>/codex31/fabledecomp_codex_pass31_2026-11-28/rows/00f1eed0/prior/pending__2026-11-24_acctB_b24__progress__00f1eed0__best_draft.cpp	DIFFER(9262v9262) nosweep	none	oracle_len 9262; mode ns
+00f277f0	rebuild/candidates/manual/pending/2026-10-27_linux_hand581/differ/00f277f0.cpp	NOT_PORTABLE	none	oracle_len 493; mode ns

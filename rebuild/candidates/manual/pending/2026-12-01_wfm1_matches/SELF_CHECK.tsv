@@ -1,0 +1,58 @@
+address	leaf	pdb_sets	descriptive	strong_dup_landed_self
+004184bd	?Init@CMainGameComponent@@UAEXXZ	egor,fablewin	n	
+00490494	?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	egor,fablewin	n	
+00524ec0	?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	egor,fablewin	n	
+005458a0	?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z	egor,fablewin	n	
+0064822a	?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	egor,fablewin	n	
+0064a9c8	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ	egor,fablewin	n	
+0064ccb3	?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	egor,fablewin	n	
+0064fdb4	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	egor,fablewin	n	
+006a40d0	?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z	egor,fablewin	n	
+006cbac0	?GetNextNavPosOnRoute@CTCCreatureNavigation@@QAE?AVCCreatureNavOutput@1@ABVCNavigationInput@@_N1111@Z	egor,fablewin	n	
+00700ae0	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	egor,fablewin	n	
+007348c0	?IsToBlock@CTCCombat@@ABE_NABVCHitParameters@@@Z	egor,fablewin	n	
+0076cce0	?IsEnemyOf@CTCEnemy@@ABE_NABVCThing@@@Z	egor,fablewin	n	
+0078fd60	?FrameUpdate@CTCDivineWrath@@UAEXXZ	egor,fablewin	n	
+00795300	?FrameUpdate@CTCUnholyPower@@UAEXXZ	egor,fablewin	n	
+007b5e50	?FrameUpdate@CTCWaterWader@@UAEXXZ	egor,fablewin	n	
+007c2d10	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_ShotsToCheckForCollisionWith@?A0x8bf1f8f7@@VCThingFilter_SolidToThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_ShotsToCheckForCollisionWith@?A0x8bf1f8f7@@VCThingFilter_SolidToThing@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z		n	
+0080c6d0	?UpdateDynamicHitThings@CTCDExplosion@@AAEXMM@Z	egor,fablewin	n	
+00816ac0	?OnInitialActivate@CTCHitLocations@@UAEXXZ	egor,fablewin	n	
+0082afa0	?InitialiseRegionExitMarkers@CMiniMapDisplay@@IAEXXZ	egor,fablewin	n	
+00848020	?PerformAction@CCreatureAction_UseWallMount@@UAEXXZ	egor,fablewin	n	
+008637d0	?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ	egor,fablewin	n	
+0087d590	?Initialise@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ	egor,fablewin	n	
+00881c90	?InsertScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABUCScreenFilterParams@CEnvironmentSpellEffectInterface@@ABV?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@W4ScreenEffectPriority@2@@Z	egor,fablewin	n	
+00888a60	?Build@CEnvironmentThemeResourcePallette@NEnvironmentInternal@@QAEXABVCGameDefinitionManager@@ABVCEnvironmentDef@@ABUCEnvironmentLookupTexture@2@@Z	egor,fablewin	n	
+008de7a0	?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ	egor,fablewin	n	
+008dfb00	?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	egor,fablewin	n	
+008fc050	??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z	egor,fablewin	n	
+0096a3c0	?GetValidJumpPosition@CAIStateGroup_WhisperPotionCombat@@IAE_NAAVC3DVector@@@Z	egor,fablewin	n	
+00973900	?SummonPillarsOld@CAIStateGroup_JackOfBladesBase@@IAEXXZ	egor,fablewin	n	
+0097a1b0	?MoveFromCoverToFiringPosition@CAIStateGroup_CreatureTakeCover@@AAE_NABVC3DVector@@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	egor,fablewin	n	
+0098e7d0	?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z	egor,fablewin	n	
+009f3da0	?CopyToMemoryB8G8R8A8@CSurface@@QAEXPAEPBVC2DBoxI@@@Z	egor,fablewin	n	
+00a1a260	?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z	egor,fablewin	n	
+00a1b5a0	?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@M_N@Z	egor,fablewin	n	
+00a1cc30	?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z	egor,fablewin	n	
+00a1d6e0	?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z	egor,fablewin	n	
+00a4cec0	?CalcLocalTransformations@C3DAnimation2@@QBEXPAVC3DKeyframe@@KM@Z	egor,fablewin	n	
+00a4d330	?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z	egor,fablewin	n	
+00a6cc10	?GetMeshDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z	egor,fablewin	n	
+00a79b30	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	egor,fablewin	n	
+00ab4bb0	?GetNonExclusiveModeDeviceMouseEvent@CMouseDX@@IAE_NPAVCMouseEvent@@@Z	egor,fablewin	n	
+00acc490	?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z	egor,fablewin	n	
+00ace600	??0COptimisedMesh@QuadricOptimiserInternals@@QAE@AAVC3DMeshFile@@@Z	egor,fablewin	n	
+00b277a0	?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z	egor,fablewin	n	
+00b4ef80	?UpdateSpotLightShadowSpace@CEngineShadowRenderer@@AAEXABUCEngineLightingManagerSpotlightParams@@@Z	egor,fablewin	n	
+00ba4c10	?PreloadPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z	egor,fablewin	n	
+00bd2360	?PreloadPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z	egor,fablewin	n	
+00c0af90	?ReadSecond@CUnprovenAudioChannelBank@@UAEMI@Z		n	
+00c1c460	?UpdateSourcePositions@CUnprovenSoundWorld_00c1c460@@QAEXXZ		n	
+00c51f50	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z		n	
+00c5b7c0	?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z		n	
+00c604e0	??0CEAXListener@@QAE@W4EAXVERSION@@@Z		n	
+00cbf29f	?CutsceneCameraPreloader@@YI_NAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NPAJ@Z	egor,fablewin	n	
+00d89710	?DealWithCreatureGeneration@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ	egor,fablewin	n	
+00e70460	?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ	egor,fablewin	n	
+00ebe620	?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ	egor,fablewin	n	
