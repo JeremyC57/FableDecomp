@@ -208,6 +208,16 @@ def landed_obj(batch, a):
     o = glob.glob(f"{S}/land_{batch}/wd*/**/{a}.obj", recursive=True)
     return o[0] if o else None
 
+def func_dis(o):
+    """symbol -> disassembly lines with relocations (llvm-objdump -d -r), section offsets stripped, for RN564-2's identity check"""
+    d = {}; cur = None
+    for l in sh(["llvm-objdump", "-d", "-r", o]).stdout.splitlines():
+        m = re.match(r"^[0-9a-f]+ <(.+)>:$", l.strip())
+        if m: cur = m.group(1); d.setdefault(cur, []); continue
+        if l.startswith("Disassembly of section"): cur = None; continue
+        if cur is not None and l.strip(): d[cur].append(re.sub(r"^\s*[0-9a-f]+:", "", l).strip())
+    return d
+
 def stage_pk(rep, run, batch, hw):
     """a leaf-referenced NEQ copy is a hold (R502-2); a reach-only NEQ is debt when HEAD's own object has it NEQ too, else a hold
     (RHP25-2): HEAD's pk output comes from `pre` (pk_head_<addr>.tsv in --head-work)"""
@@ -231,17 +241,36 @@ def stage_pk(rep, run, batch, hw):
             # NF532-4: a gained copy that reads NEQ at a table address can become another landed row's definer, whatever its reach
             elif f[0] != "EQ" and f[2] not in ("-", ""): bad.append(f"{a}: gained copy, not EQ, at a table address (NF532-4): {l}")
             elif f[0] != "EQ": rep.note(f"{a}: gained copy, not EQ, leafref n / reach n (R524-1, may land): {l}")
+        # RN564-2: a leaf-referenced NEQ copy is debt, not a hold, when (1) HEAD's object has the same symbol NEQ and
+        # leaf-referenced, (2) its disassembly with relocations is identical in HEAD's and the new object, (3) the new object's NEQ
+        # symbols are a subset of HEAD's, and (4) the run gives the symbol no self and no table line. Each condition is checked here.
+        hneq_leaf = {l.split("\t")[9] for l in hp.read_text().splitlines() if l.startswith("NEQ") and l.count("\t") >= 9
+                     and l.split("\t")[7] == "y"}
+        neq_new = {l.split("\t")[9] for l in t.splitlines() if l.startswith("NEQ") and l.count("\t") >= 9}
+        neq_head = {l.split("\t")[9] for l in hp.read_text().splitlines() if l.startswith("NEQ") and l.count("\t") >= 9}
+        run_text = "".join(Path(run, n).read_text() for n in ("TABLE_CHANGES.tsv", "HAND_TABLE_CHANGES.tsv", "SELF_SYMBOLS.tsv")
+                           if Path(run, n).exists())
+        ho = glob.glob(f"{hw}/headwd/**/{a}.obj", recursive=True)
+        hdis = func_dis(ho[0]) if ho else {}; ndis = None
         for l in t.splitlines():
             if not l.startswith("NEQ"): continue
             f = l.split("\t")
             if len(f) > 9 and f[9] not in hsyms: continue      # gained: handled above
-            if len(f) > 7 and f[7] == "y": bad.append(f"{a}: leaf-referenced NEQ {l}")
+            if len(f) > 7 and f[7] == "y":
+                if ndis is None: ndis = func_dis(o)
+                why = [c for c, ok in (("HEAD has it NEQ leaf-referenced", f[9] in hneq_leaf),
+                                       ("identical in HEAD and new", bool(hdis.get(f[9])) and hdis.get(f[9]) == ndis.get(f[9])),
+                                       ("new NEQ set within HEAD's", neq_new <= neq_head),
+                                       ("no self / table line in the run", f[9] not in run_text)) if not ok]
+                if not why: debt.append(f"{a}: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): {l}")
+                else: bad.append(f"{a}: leaf-referenced NEQ ({'; '.join('not ' + w for w in why)}) {l}")
+                continue
             elif f[2] in hneq: debt.append(f"{a}: reach-only NEQ, also NEQ in HEAD (debt): {l}")
             else: bad.append(f"{a}: reach-only NEQ that HEAD's object does not have: {l}")
     for d in debt: rep.note(d)
     if bad: rep.bad(f"pk_all --leaf: {len(bad)} finding(s)", bad)
-    rep.ok(f"pk_all --leaf on all {len(res)} landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ; "
-           f"{len(debt)} reach-only NEQ, each also NEQ in HEAD's object (debt, listed in UNEXPECTED.txt)")
+    rep.ok(f"pk_all --leaf on all {len(res)} landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; "
+           f"{len(debt)} NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)")
 
 def obj_syms(o):
     """GNU objdump -t on a COFF object: `[ n](sec k)(fl ..)(ty ..)(scl c) (nx x) 0xvalue name`; section 0 = undefined"""
