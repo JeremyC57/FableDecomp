@@ -1700,3 +1700,16 @@ against CODAApi.lib, or stay compiled C++?
   catalog counts as landed. So the README's landed total includes rows the lane has never matched. The remedy is a dashboard-tool
   change (count a landed row that grades DIFFER on the lane apart), never a hand edit of the numbers. The flags / toolset check still
   comes first for each row.
+
+## 2026-12-01 A: pk_all's `--leaf` lookup does not merge anonymous-namespace tokens (RN563-1 checks)
+- VC7.1's `?A0x<8 hex>@` token is deterministic per compile path (NF563's probe, `pending/` copy to follow: same path twice gives the
+  same token; another directory, base name or including wrapper gives another). A landed self that carries a token records the token of
+  the grading path that wrote self_symbols.tsv.
+- The coordinator graded the landed 0x00979870 (STL sort, self `...?A0x419a5acd@@...`) with gradeaddrs.sh: vland RELOCATION_MATCH PASS,
+  but the object carries `?A0xf3360943`, and pk_all `--leaf=<self>` reported `# leaf ?GetScore@CThingCompare_...@?A0xf3360943@@...`: it
+  did not find the sort leaf and took a helper. 0x0097B660 is the same case.
+- Tokens are already merged by naming_status.py (481-491), witness501s.py (`normsym`, the table lookup) and reloc_rename.py; pk_all and
+  any leaf-by-name lookup are not. So pk's leaf / reach readings for tokened rows (the two sort rows, and any future caller binding a
+  tokened instance) are unreliable.
+- Tools item: make pk_all's leaf lookup (and V.obj_text's name match) merge `?A0x<hex>@` the way witness501s does, then re-run pk on
+  0x00979870 / 0x0097B660. Until then RN563-1's own-token port stays held (NF563-1).

@@ -1939,3 +1939,12 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Coordinator slip (relabels):** relabel.tsv's third column is the bare method name and the second the full class (as functions.tsv
     stores them); NF561's four relabels used qualified names and produced doubled prefixes in auto-re-candidates.tsv. This landing's
     relabel.tsv repairs them.
+- **NF563 (2026-12-01; coordinator via the advisor):**
+  - **NF563-1 (RN563-1), provisional: the RN561-1 callers may port with their own token's std::sort spelling, once pk_all merges tokens.**
+    NF563's probe shows the `?A0x` token is set per compile path, so a same-TU unit cannot reproduce a landed token and NF561-1's route
+    is withdrawn. Of the four conditions, three hold: token-only differences are one name (naming_status.py 481-491, witness501s.py's
+    merged table lookup, reloc_rename.py); the comparator `CThingCompare_InDirectionOfAndNearestToHeuristicBitch` is in Ego_r and
+    FableWin; a declaration-only use gains no sort copy. The fourth fails today: pk_all's `--leaf` does not merge tokens (FINDINGS_LOG
+    2026-12-01 A), so the caller's and the sort rows' pk readings cannot be trusted. The four rows stay held until that tools item lands.
+  - NF563 handed back ungated after an instruction the coordinator never sent; it was resumed to regate S1 / F8 on b235edf632.
+    0x00401690 moved to NF564's CDiskFileWin32 unit (R527-1 needs every slot target's respell in the same run).
