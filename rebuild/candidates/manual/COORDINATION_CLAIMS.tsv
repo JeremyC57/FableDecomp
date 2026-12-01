@@ -945,3 +945,4 @@ date	account	item	kind	status	note
 2026-12-01	A	wfr3-N1 batch N1 (0x0042DA10 0x0042DA50 0x0042DA60 0x0042DA70 0x0042DAA0 0x00454993 0x004EABC2 0x004EAF10)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C01 batch C01 (pool C01 binder rows, 0x009E7BD0 pulled)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-DV unit wh5a_defvirt (F-WN3A-1: 0x004525B3 0x00453AF9 0x00454673 0x004563AD 0x004DE1DF 0x004E0529 0x004DE8F5 0x004E0DCF 0x004DEBA3 0x004E0FB2 0x004E1341 0x004E30AC 0x004E3E4C 0x004E3E6D)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfm4 closest-12 unmatched rows (units ENEMY SCRIPTS SFX COVER OPIN EAX NAVQT SPELL STAM AUDIO TFM; rows and co-rows in pending/2026-12-01_wfm4_handback/BRIEF.md)	author	claimed	owner order 2026-12-01: work these until they match, PDB names and engine headers, hand-authored; each unit lands on its own
