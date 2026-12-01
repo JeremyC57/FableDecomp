@@ -330,7 +330,9 @@ def stage_hand(rep, run):
         elif act == "delete" and (sym, tg) in tab: bad.append(f"delete still in the table: {sym} {tg}")
         elif act == "replace":
             old, new = [s.strip() for s in sym.split(" -> ")]
-            if (new, tg) not in tab or (old, tg) in tab: bad.append(f"replace not applied: {sym} {tg}")
+            if old == new:      # a same-symbol replace re-witnesses the line (apply_table writes the new witness)
+                if wit.get((new, tg)) != w: bad.append(f"replace (rewitness) not applied: {sym} {tg} -> {w} (table {wit.get((new, tg))})")
+            elif (new, tg) not in tab or (old, tg) in tab: bad.append(f"replace not applied: {sym} {tg}")
         elif act == "rewitness" and wit.get((sym, tg)) != w: bad.append(f"rewitness not applied: {sym} {tg} -> {w} (table {wit.get((sym, tg))})")
     if bad: rep.bad(f"hand table lines: {len(bad)} of {len(hl)} not applied (apply HAND_TABLE_CHANGES.tsv before post)", bad)
     rep.ok(f"hand table lines: all {len(hl)} HAND_TABLE_CHANGES lines are in the table")
