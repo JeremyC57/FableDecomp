@@ -1,0 +1,9 @@
+# HP37 item 3 (unit 009a6610, F567-2), stated before the definer-link and tracker runs (R504-8), HEAD 6a897337fb
+Definer link: extras (HEAD objects, both sets) = the 21 other compiled rows that name CDriveManager (census_u4 minus the unit: 004a5a40 004a34f0
+004a21f0 009a6c20 009e4cb0 009e4bc0 004a05c0 004a2d70 0049e740 00406e30 00407040 009e4c70 009e4da0 009e4ae0 009e4b70 009a60d0 009a73d0 01224160
+0122a830 009e4ad0 009a6b70). New strong defs: ??1CDriveManager@@UAE@XZ (009e4d90; no HEAD object defines it: census_nm.txt) and
+?MakeOne_009a6e80@@YAPAXXZ (unique; not the shared ?MakeOne@@YAPAXXZ). ??_GCDriveManager is pick-any in 009a6e80 and 009a6610 (EQ). Gained base
+template copies (??0 / ??1 / ??_7 / ??_G CTBaseSingletonNoDefaultAlloc<CDriveManager>) are pick-any, same as 009a6b70's. Unit added duplicates: 0.
+Control (new set + a second copy of the new 0x009E4D90 object): exactly +1, ??1CDriveManager@@UAE@XZ.
+Tracker: 0x009E4D90 standin (??1T) -> agree_pdb; 0x009A6E80 rtti_identified/stand-in -> agree_pdb (FableWin, one PDB set); 0x009E4AD0's split
+narrows or closes (the CDriveManager Initialise stand-in line leaves); 0x009A6610 status unchanged. 0 NEW_SPLIT.

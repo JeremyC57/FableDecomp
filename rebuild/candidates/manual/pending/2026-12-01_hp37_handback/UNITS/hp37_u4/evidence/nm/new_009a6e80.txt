@@ -1,0 +1,17 @@
+00000000 T ??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ
+00000000 T ??0CDriveManager@@QAE@XZ
+00000000 T ??1?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAE@XZ
+         U ??1CDriveManager@@UAE@XZ
+         U ??2@YAPAXI@Z
+         U ??3@YAXPAX@Z
+00000000 R ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@
+00000000 R ??_7CDriveManager@@6B@
+         w ??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+         w ??_ECDriveManager@@UAEPAXI@Z
+         U ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+00000000 T ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+         U ??_GCDriveManager@@UAEPAXI@Z
+00000000 T ??_GCDriveManager@@UAEPAXI@Z
+00000000 T ?MakeOne_009a6e80@@YAPAXXZ
+00600c05 a @comp.id
+00000001 a @feat.00

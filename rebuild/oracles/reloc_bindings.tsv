@@ -26707,7 +26707,7 @@ _NAV_QUAD_TREE_FILE_VERSION	0129dcc8	00a78b20
 ?InitGUIDFromName@CSystemManager@@AAEXPBD@Z	009a52f0	009a6610
 ?InitSystemColours@CSystemManager@@AAEXXZ	009a5490	009a6610
 ?InitWindow@CSystemManager@@AAE_NJJ@Z	009a64b0	009a6610
-?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z	009e4ad0	009a6610
+?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z	009e4ad0	009a6610
 ?Initialise@CInitBaseClass@@IAE_NXZ	0099a350	009a6610
 ?Initialise@CScratchBuffer@@QAE_NJ@Z	009f4910	009a6610
 ?GFInitMaths@@YIXXZ	00a0db60	009a6610
@@ -40826,3 +40826,6 @@ __purecall	00bfea08	00418b7a
 ?RelocateData@CLandscapeLayerMesh@@EAEXJPAX0J@Z	00bfde80	00bfde20
 ??_ECLandscapeLayerMesh@@UAEPAXI@Z	00bfe900	00bfde20
 ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	00a00950	00a00940
+??1CDriveManager@@UAE@XZ	009e4d90	009a6e80
+??_ECDriveManager@@UAEPAXI@Z	009a6e80	009a6610
+??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z	009a6b70	009a6610

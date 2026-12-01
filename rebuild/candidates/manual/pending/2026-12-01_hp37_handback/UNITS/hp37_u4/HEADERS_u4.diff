@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CDriveManager.h
++++ b/rebuild/include/engine/CDriveManager.h
+@@ -25,6 +25,12 @@
+  bool GetItemFromPath(const wchar_t* pathname,unsigned long directory_number,wchar_t* directory_name);
+ public:
+  virtual ~CDriveManager();
++#ifdef FABLE_RETAIL_CDRIVEMANAGER_INITIALISE
++ // HP37 header-lane opt-in (F567-2, row 0x009A6610 on this PATH class): Ego_r.pdb + FableWin.pdb
++ // ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z (public; the landed self of 0x009E4AD0), the declaration HP34's
++ // FABLE_RETAIL_CDRIVEMANAGER_INITIALISE gives the flat branch below. Declaration only; no layout change (the forward enum is above).
++ ESystemCode Initialise(CSystemManager* system_manager);      // 0x009E4AD0
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(26, sizeof(CDriveManager)==8);
+ #else

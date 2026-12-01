@@ -1,0 +1,4 @@
+tag	line	address	unit_row	relation	action	note
+nf303	865	0x0099B510	009a6610	reloc_target (col 2)	pull_and_restore	~CWideString, a relocation target of 0x009A6610; pair unchanged HEAD v new (R505-1)
+nf404	3194	0x0099B510 0x0099EAE0	009a6610	reloc_target (col 2)	pull_and_restore	one address one name sweep over ~CWideString; 0x009A6610 binds the PDB ??1CWideString@@QAE@XZ, unchanged HEAD v new
+nf297	413	0x009BF7E0	009a6610	reloc_target 0x009C0E50 named in col 4 (binder)	pull_and_restore	0x009C0E50 (CDisplayManager::Init) is a relocation target of 0x009A6610; pair unchanged HEAD v new; the line is about 0x009BF7E0 / its binder, not this unit

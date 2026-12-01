@@ -1,0 +1,20 @@
+addr       parity           behav  name
+009a6610   WARN SHARED_HEADER_AVAILABLE CInputManagerInit (engine/CInputManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDisplayManagerInit (engine/CDisplayManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CSystemManagerInit (engine/CSystemManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDeviceResetCallback (engine/CDeviceResetCallback.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CMeshBankManager (engine/CMeshBankManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009a6610   HEADER_POLICY    -      Initialise
+009a6e80   WARN STANDIN_LEAF ??_GCDriveManager@@UAEPAXI@Z (catalog CDriveManager::`scalar_deleting_destructor'; names another function)
+009a6e80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009e4d90   RELOCATION_MATCH PASS   ~CDriveManager
+
+WINS: 2
+  009a6e80 RELOCATION_MATCH CDriveManager::??_GCDriveManager@@UAEPAXI@Z
+  009e4d90 RELOCATION_MATCH CDriveManager::??1CDriveManager@@UAE@XZ
+rc=0

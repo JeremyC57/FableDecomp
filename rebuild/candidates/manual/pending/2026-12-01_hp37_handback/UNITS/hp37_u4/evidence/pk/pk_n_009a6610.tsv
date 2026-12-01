@@ -1,0 +1,11 @@
+# leaf ?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?IsEmpty@CCharString@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CDisplayManagerInit@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDriveManager@@QAE@XZ
+EQ	EQ	009a6e80	o	pickany	30	30	n	n	??_GCDriveManager@@UAEPAXI@Z
+EQ	EQ	009a6b70	c	pickany	31	31	n	n	??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ

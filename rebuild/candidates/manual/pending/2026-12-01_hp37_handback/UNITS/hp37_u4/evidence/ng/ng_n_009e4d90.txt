@@ -1,0 +1,4 @@
+009e4d90 CDriveManager::~CDriveManager RELOCATION_MATCH
+OK   009e4d90 self   agree_pdb        ??1CDriveManager@@UAE@XZ
+OK   0129afec +2     agree_pdb        ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@
+NAME_GATE PASS

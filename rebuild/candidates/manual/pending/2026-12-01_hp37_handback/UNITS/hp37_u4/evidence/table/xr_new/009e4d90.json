@@ -1,0 +1,1 @@
+{"addr": "009e4d90", "status": "RELOCATION_MATCH(obj)", "leaf": "??1CDriveManager@@UAE@XZ", "extra": [], "pairs": [[2, "dir32", "??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@", "0129afec"]], "hard": [], "unchecked": [], "vftables": [["??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@", [[0, "??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z"]]]]}

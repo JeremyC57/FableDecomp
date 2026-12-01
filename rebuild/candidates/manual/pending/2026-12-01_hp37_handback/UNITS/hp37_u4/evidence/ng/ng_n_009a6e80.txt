@@ -1,0 +1,5 @@
+009a6e80 CDriveManager::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   009a6e80 self   agree_pdb        ??_GCDriveManager@@UAEPAXI@Z
+OK   009e4d90 +4     split_fixable    ??1CDriveManager@@UAE@XZ   [landed: ??1T@@QAE@XZ]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

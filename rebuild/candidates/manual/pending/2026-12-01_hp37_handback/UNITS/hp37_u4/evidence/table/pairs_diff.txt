@@ -1,0 +1,15 @@
+009a6610 pairs_head 50 pairs_new 50 vftables_equal False
+   - 009e4ad0 ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z
+   + 009e4ad0 ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z
+   vft head [["??_7CDriveManager@@6B@", [[0, "?v00@CDriveManager@@UAEXXZ"]]]]
+   vft new  [["??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@", [[0, "??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z"]]], ["??_7CDriveManager@@6B@", [[0, "??_ECDriveManager@@UAEPAXI@Z"]]]]
+009a6e80 pairs_head 2 pairs_new 2 vftables_equal False
+   - 009e4d90 ?CDriveManager_dtor@@YIXPAVCDriveManager@@@Z
+   + 009e4d90 ??1CDriveManager@@UAE@XZ
+   vft head []
+   vft new  [["??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@", [[0, "??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z"]]], ["??_7CDriveManager@@6B@", [[0, "??_ECDriveManager@@UAEPAXI@Z"]]]]
+009e4d90 pairs_head 1 pairs_new 1 vftables_equal False
+   - 0129afec ??_7T@@6B@
+   + 0129afec ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@
+   vft head [["??_7T@@6B@", [[0, "?Method@T@@UAEXXZ"]]]]
+   vft new  [["??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@", [[0, "??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z"]]]]

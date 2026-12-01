@@ -1,0 +1,16 @@
+graded False ?CDriveManager_scalar_deleting_destructor@@YIPAXPAVCDriveManager@@HI@Z -> ??_GCDriveManager@@UAEPAXI@Z
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ - -> pickany/code
+DEF ??0CDriveManager@@QAE@XZ - -> pickany/code
+DEF ??1?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAE@XZ - -> pickany/code
+DEF ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@ - -> pickany/data
+DEF ??_7CDriveManager@@6B@ - -> pickany/data
+DEF ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCDriveManager@@UAEPAXI@Z - -> pickany/code
+DEF ?CDriveManager_scalar_deleting_destructor@@YIPAXPAVCDriveManager@@HI@Z strong/code -> -
+DEF ?MakeOne_009a6e80@@YAPAXXZ - -> strong/code
+UND ??1CDriveManager@@UAE@XZ - new
+UND ??2@YAPAXI@Z - new
+UND ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z - new
+UND ??_GCDriveManager@@UAEPAXI@Z - new
+UND ?CDriveManager_dtor@@YIXPAVCDriveManager@@@Z head -

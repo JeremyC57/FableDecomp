@@ -1,0 +1,9 @@
+00000000 T ??1?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAE@XZ
+00000000 T ??1CDriveManager@@UAE@XZ
+         U ??3@YAXPAX@Z
+00000000 R ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@
+         w ??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+         U ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+00000000 T ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+00600c05 a @comp.id
+00000001 a @feat.00

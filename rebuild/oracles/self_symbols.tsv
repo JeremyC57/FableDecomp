@@ -17627,11 +17627,11 @@ address	symbol	status	leaf_given
 009a6370	?UpdateActive@CSystemManager@@QAEXXZ	RELOCATION_MATCH	UpdateActive
 009a6460	?Update@CSystemManager@@QAE?AW4ESystemReturn@@XZ	RELOCATION_MATCH	Update
 009a64b0	?InitWindow@CSystemManager@@AAE_NJJ@Z	RELOCATION_MATCH	?InitWindow@CSystemManager@@AAE_NJJ@Z
-009a6610	?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z	RELOCATION_MATCH	Initialise
+009a6610	?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z	RELOCATION_MATCH	?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
 009a6a00	??0CDisplayManagerInit@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CDisplayManagerInit@
 009a6b90	?FreeSelf_009a6b90@CClass_009a6b90@@QAEXXZ	RELOCATION_MATCH	FreeSelf_009a6b90
 009a6c00	@DeleteIfSet@4	MATCH	sub_009a6c00
-009a6e80	?CDriveManager_scalar_deleting_destructor@@YIPAXPAVCDriveManager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009a6e80	??_GCDriveManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDriveManager@@UAEPAXI@Z
 009a6ee0	?Reset@CCountedPointer_009a6b90@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 009a72d0	?Reset@CCountedPointer_009a6c00@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 009a73b0	?OnDie@@YIXPAVCTCMapwho@@@Z	RELOCATION_MATCH	OnDie
@@ -28784,3 +28784,4 @@ address	symbol	status	leaf_given
 00848db0	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
 00979260	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 0097aae0	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+009e4d90	??1CDriveManager@@UAE@XZ	RELOCATION_MATCH	??1CDriveManager@@UAE@XZ

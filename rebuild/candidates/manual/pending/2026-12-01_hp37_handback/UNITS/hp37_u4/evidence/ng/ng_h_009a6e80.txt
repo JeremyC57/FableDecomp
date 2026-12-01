@@ -1,0 +1,6 @@
+009a6e80 CDriveManager::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 009a6e80 self   agree_unverified ?CDriveManager_scalar_deleting_destructor@@YIPAXPAVCDriveManager@@HI@Z
+FAIL 009e4d90 +4     split_unknown    ?CDriveManager_dtor@@YIXPAVCDriveManager@@@Z   [landed: ??1T@@QAE@XZ]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CDriveManager: #include "engine/CDriveManager.h"
+NAME_GATE FAIL (3)

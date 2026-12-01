@@ -1,0 +1,14 @@
+# NF532-3 census (HEAD 6a897337fb): llvm-nm of the 24 compiled rows naming CDriveManager (census_u4 list; the 3 other text mentions are comments).
+# Defined ??_G / ??_E / ??1 / ??0 / ??_7 CDriveManager (incl. the base template) symbols:
+009a6610 00000000 T ??0CDriveManager@@QAE@XZ
+009a6610 00000000 R ??_7CDriveManager@@6B@
+009a6b70 00000000 T ??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ
+009a6b70 00000000 R ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@
+009a6b70          w ??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+009a6b70 00000000 T ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+01224160 00000000 T ??0?$CCountedPointer@VCDriveManager@@@@QAE@XZ
+01224160 00000000 T ??1?$CCountedPointer@VCDriveManager@@@@QAE@XZ
+0122a830 00000000 T ??0?$CCountedPointer@VCDriveManager@@@@QAE@XZ
+0122a830 00000000 T ??1?$CCountedPointer@VCDriveManager@@@@QAE@XZ
+# => no HEAD object defines ??_GCDriveManager, ??_ECDriveManager or ??1CDriveManager (any spelling, --fold-eg). Only 0x009A6B70 defines the base ??_G.
+# 0x009A6610's HEAD object defined ??0CDriveManager / ??_7CDriveManager (stand-in slot ?v00); its new object reads ??_GCDriveManager EQ 0x009A6E80 and base ??_G EQ 0x009A6B70 (pk/pk_n_009a6610.tsv, --addrs pk/addrs_u4.tsv).

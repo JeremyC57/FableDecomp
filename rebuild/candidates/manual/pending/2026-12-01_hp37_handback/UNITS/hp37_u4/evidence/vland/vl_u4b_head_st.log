@@ -1,0 +1,20 @@
+addr       parity           behav  name
+009a6610   WARN SHARED_HEADER_AVAILABLE CInputManagerInit (engine/CInputManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDisplayManagerInit (engine/CDisplayManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CSystemManagerInit (engine/CSystemManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDeviceResetCallback (engine/CDeviceResetCallback.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CMeshBankManager (engine/CMeshBankManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDriveManager (engine/CDriveManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009a6610   HEADER_POLICY    -      Initialise
+009a6e80   WARN SHARED_HEADER_AVAILABLE CDriveManager (engine/CDriveManager.h)
+009a6e80   HEADER_POLICY    -      `scalar_deleting_destructor'
+009e4d90   WARN GENERIC_STRUCT module=CDriveManager (use engine/CDriveManager.h)
+009e4d90   HEADER_POLICY    -      ~CDriveManager
+
+WINS: 0
+rc=0

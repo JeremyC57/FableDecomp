@@ -1,0 +1,6 @@
+# leaf ??_GCDriveManager@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDriveManager@@QAE@XZ
+EQ	EQ	009a6b70	c	pickany	31	31	n	n	??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne_009a6e80@@YAPAXXZ

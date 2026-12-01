@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+009a6610	?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z	RELOCATION_MATCH	?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
+009a6e80	??_GCDriveManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDriveManager@@UAEPAXI@Z
+009e4d90	??1CDriveManager@@UAE@XZ	RELOCATION_MATCH	??1CDriveManager@@UAE@XZ

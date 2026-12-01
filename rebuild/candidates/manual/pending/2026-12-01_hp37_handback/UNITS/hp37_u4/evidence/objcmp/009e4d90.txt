@@ -1,0 +1,11 @@
+graded False ??1T@@QAE@XZ -> ??1CDriveManager@@UAE@XZ
+leaf_raw_equal True leaf_masked_equal True 7 7
+DEF ??1?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAE@XZ - -> pickany/code
+DEF ??1CDriveManager@@UAE@XZ - -> strong/code
+DEF ??1T@@QAE@XZ strong/code -> -
+DEF ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@ - -> pickany/data
+DEF ??_7T@@6B@ pickany/data -> -
+DEF ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z - -> pickany/code
+DEF ?Method@T@@UAEXXZ pickany/code -> -
+UND ??3@YAXPAX@Z - new
+UND ??_G?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z - new

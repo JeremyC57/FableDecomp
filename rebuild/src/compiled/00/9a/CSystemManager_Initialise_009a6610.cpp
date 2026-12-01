@@ -1,5 +1,5 @@
 // CSystemManager::Initialise(const CSystemManagerInit& init) -- bring the system layer up: copy the init settings, then (once) create the fibre, COM and critical section, the window, scratch buffer, display, input, drive, sound, font, graphic-bank and mesh-bank managers; always create the profile manager, maths tables, system colours and application name
-// Leaf: Initialise
+// Leaf: ?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009A6610, 998 bytes, `ret 4`. Real C++ reconstruction of a row previously held only as an oracle.
 // Callees: CWideString::operator= 0x0099B7D0 / dtor 0x0099B510, CInitBaseClass::Initialise 0x0099A350 (manifest label CXMVPlaybackInfo ctor
 //   is propagated), ConvertThreadToFiber [0x0143FD68], CoInitialize [0x01440644], InitializeCriticalSection [0x0143FEE4], GetCurrentProcess
@@ -94,10 +94,21 @@ class CDisplayManager { public:                       // 0x2c8 bytes
 //   each storing its DeleteData (FAM10), declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL); were the stand-in wrappers
 //   CPDisplay / CPInput / CPDrive / CPFont / CPGraphic / CPMesh and the global g_DriveManager. The sound and profile pointers keep
 //   their stand-in wrappers (CPSound 0x009A72D0, CPProfile 0x009A7510: T not proven, not in the FAM10 list).
+// HP37 (F567-2, carries F559-5; unit 009a6610): the row-local CDriveManager (stand-in slot ?v00@CDriveManager@@UAEXXZ, callee
+//   ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z) dropped for engine/CDriveManager.h's PATH class (Ego_r complete type: the
+//   CTBaseSingletonNoDefaultAlloc<CDriveManager> base, SystemManager +4, virtual ~CDriveManager; 8 bytes asserted) with HP37's
+//   FABLE_RETAIL_CDRIVEMANAGER_INITIALISE declaration in that branch: the call binds Ego_r + FableWin
+//   ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z (0x009E4AD0's landed self). `new CDriveManager` now emits the
+//   class's vftable and ??_GCDriveManager (0x009A6E80, respelled in this unit) and, with FABLE_RETAIL_SINGLETON_INLINE_DTOR (the
+//   landed 0x009A6B70 form), the base template's ??_G (EQ at 0x009A6B70); ??1CDriveManager is 0x009E4D90 (respelled in this unit).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
 #define FABLE_RETAIL_SINGLETON_SET
+#define FABLE_RETAIL_SINGLETON_INLINE_DTOR
+#define FABLE_RETAIL_CDRIVEMANAGER_PATH
+#define FABLE_RETAIL_CDRIVEMANAGER_INITIALISE
 #include "engine/CCountedPointer.h"
 #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+#include "engine/CDriveManager.h"
 #include "engine/CInputManager.h"
 class CDebugManager;
 class CInputManagerDX : public CInputManager { public: unsigned char _own[0x84 - 0x80]; CInputManagerDX(const CInputManagerInit& init, bool exclusive); };   // 0x00A60050
@@ -106,12 +117,6 @@ class CFontManager { public: unsigned char _body[0x3c]; CFontManager(const CChar
 class CGraphicBankManager { public: unsigned char _body[8]; CGraphicBankManager(); };   // 0x009F8690
 class CMeshBankManager { public: void* Base0; CDeviceResetCallback ResetCallback; long Pad8; CMeshBankManager(); };   // 0x00A0A110
 class CProfileManager { public: unsigned char _body[0x78]; CProfileManager(); };   // 0x009F9160
-class CDriveManager { public:                             // 8 bytes, vtable 0x0129AFF4
-    virtual void v00();
-    long Pad;
-    CDriveManager() { }
-    long Initialise(CSystemManager* owner);        // 0x009E4AD0
-};
 struct CPSound : CCountedPointer<CSoundManager> { void Reset(CSoundManager* p); };           // 0x009A72D0
 struct CPProfile : CCountedPointer<CProfileManager> { void Reset(CProfileManager* p); };     // 0x009A7510
 class CInitBaseClass { public:

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z	009e4ad0	009a6610	NF501 witness: leaf relocation of landed row 009a6610 (func, self; target split_fixable)
+add	??1CDriveManager@@UAE@XZ	009e4d90	009a6e80	NF501 witness: leaf relocation of landed row 009a6e80 (func, other_spelling; target standin)

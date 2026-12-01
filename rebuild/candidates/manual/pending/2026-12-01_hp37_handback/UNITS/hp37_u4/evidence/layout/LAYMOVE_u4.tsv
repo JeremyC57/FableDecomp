@@ -1,0 +1,2 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+009a6610	CDriveManager	sizeof	sizeof=8	CDriveManager	sizeof	sizeof=8	SAME_OFFSET

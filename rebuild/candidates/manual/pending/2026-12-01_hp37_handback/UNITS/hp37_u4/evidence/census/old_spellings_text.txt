@@ -1,0 +1,24 @@
+## ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z
+rebuild/oracles/reloc_bindings.tsv:26713:?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z	009e4ad0	009a6610
+## CDriveManager_scalar_deleting_destructor
+rebuild/src/compiled/00/9a/CDriveManager_scalardeletingdestructor_009a6e80.cpp:8:void* __fastcall CDriveManager_scalar_deleting_destructor(CDriveManager* manager, int edx_unused, unsigned int flags)
+rebuild/oracles/self_symbols.tsv:17634:009a6e80	?CDriveManager_scalar_deleting_destructor@@YIPAXPAVCDriveManager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+rebuild/tests/00/9a/CDriveManager_scalardeletingdestructor_009a6e80_test.cpp:23:void* __fastcall CDriveManager_scalar_deleting_destructor(CDriveManager* manager, int edx_unused, unsigned int flags)
+rebuild/tests/00/9a/CDriveManager_scalardeletingdestructor_009a6e80_test.cpp:37:    void* r = CDriveManager_scalar_deleting_destructor(&a, 0, 0);
+rebuild/tests/00/9a/CDriveManager_scalardeletingdestructor_009a6e80_test.cpp:47:    void* r2 = CDriveManager_scalar_deleting_destructor(&b, 0, 1);
+## CDriveManager_dtor
+rebuild/src/compiled/00/9a/CDriveManager_scalardeletingdestructor_009a6e80.cpp:5:void __fastcall CDriveManager_dtor(CDriveManager* manager);
+rebuild/src/compiled/00/9a/CDriveManager_scalardeletingdestructor_009a6e80.cpp:10:    CDriveManager_dtor(manager);
+rebuild/tests/00/9a/CDriveManager_scalardeletingdestructor_009a6e80_test.cpp:11:void __fastcall CDriveManager_dtor(CDriveManager* manager)
+rebuild/tests/00/9a/CDriveManager_scalardeletingdestructor_009a6e80_test.cpp:25:    CDriveManager_dtor(manager);
+## v00@CDriveManager
+## Initialise(CSystemManager
+rebuild/src/compiled/00/9a/CSystemManager_Initialise_009a6610.cpp:113:    long Initialise(CSystemManager* owner);        // 0x009E4AD0
+rebuild/src/compiled/00/9e/CDriveManager_Initialise_009e4ad0.cpp:1:// CDriveManager::Initialise(CSystemManager* system_manager) -- remember the owning system manager and report success
+rebuild/src/compiled/00/9e/CDriveManager_Initialise_009e4ad0.cpp:14:ESystemCode CDriveManager::Initialise(CSystemManager* system_manager)
+rebuild/tests/00/9e/CDriveManager_Initialise_009e4ad0_test.cpp:2:class CSystemManager; struct S { char pad[4]; void* f4; int Initialise(CSystemManager* manager); };
+rebuild/tests/00/9e/CDriveManager_Initialise_009e4ad0_test.cpp:3:int S::Initialise(CSystemManager* manager){ this->f4 = manager; return 1; }
+## self_symbols lines of the unit rows
+009a6610	?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z	RELOCATION_MATCH	Initialise
+009a6e80	?CDriveManager_scalar_deleting_destructor@@YIPAXPAVCDriveManager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009e4ad0	?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z	MATCH	?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z

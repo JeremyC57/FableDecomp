@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??_E?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@UAEPAXI@Z	009a6b70	009a6610	HP26 slot witness: ??_7?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@6B@ slot 0 emitted by landed row 009a6610 (self; target agree_pdb)
+add	??_ECDriveManager@@UAEPAXI@Z	009a6e80	009a6610	HP26 slot witness: ??_7CDriveManager@@6B@ slot 0 emitted by landed row 009a6610 (other_spelling; target rtti_identified)

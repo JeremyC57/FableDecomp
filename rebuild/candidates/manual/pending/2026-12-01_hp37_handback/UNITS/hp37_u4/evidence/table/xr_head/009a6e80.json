@@ -1,0 +1,1 @@
+{"addr": "009a6e80", "status": "RELOCATION_MATCH(obj)", "leaf": "?CDriveManager_scalar_deleting_destructor@@YIPAXPAVCDriveManager@@HI@Z", "extra": [], "pairs": [[4, "DISP32", "?CDriveManager_dtor@@YIXPAVCDriveManager@@@Z", "009e4d90"], [17, "DISP32", "??3@YAXPAX@Z", "00bfe9bc"]], "hard": [], "unchecked": [], "vftables": []}

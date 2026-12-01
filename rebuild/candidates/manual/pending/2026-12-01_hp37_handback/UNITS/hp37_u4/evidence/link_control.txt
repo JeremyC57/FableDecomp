@@ -1,0 +1,7 @@
+## set 0: 24 objects, duplicates 1 
+  DUP ?GetDriveFromPath@CDriveManager@@AAEGPBG@Z 009e4da0.obj 009e4c70.obj;
+## set 1: 25 objects, duplicates 2 
+  DUP ??1CDriveManager@@UAE@XZ plant_009e4d90.obj 009e4d90.obj;
+  DUP ?GetDriveFromPath@CDriveManager@@AAEGPBG@Z 009e4da0.obj 009e4c70.obj;
+## added by set 1: 1
+  NEWDUP ??1CDriveManager@@UAE@XZ plant_009e4d90.obj 009e4d90.obj;

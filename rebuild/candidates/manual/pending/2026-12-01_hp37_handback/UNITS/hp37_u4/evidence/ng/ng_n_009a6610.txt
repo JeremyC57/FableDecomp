@@ -1,0 +1,64 @@
+009a6610 CSystemManager::Initialise RELOCATION_MATCH
+OK   0099a350 +9c    agree_pdb        ?Initialise@CInitBaseClass@@IAE_NXZ
+OK   0099b510 +20e   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b7d0 +7d    agree_pdb        ??4CWideString@@QAEABV0@ABV0@@Z
+DEBT 009a5260 +110   agree_unverified ?DefaultErrorFunc@@YA_NJ@Z
+OK   009a52f0 +fc    agree_pdb        ?InitGUIDFromName@CSystemManager@@AAEXPBD@Z
+OK   009a5340 +3b2   agree_pdb        ?InitApplicationName@CSystemManager@@AAEXXZ
+OK   009a5490 +3a5   agree_pdb        ?InitSystemColours@CSystemManager@@AAEXXZ
+OK   009a60d0 +16a   agree_pdb        ?Uninitialise@CSystemManager@@QAEXXZ
+OK   009a64b0 +15f   agree_pdb        ?InitWindow@CSystemManager@@AAE_NJJ@Z
+FAIL 009a6610 self   split_fixable    ?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z   [landed: ?Initialise@CSystemManager@@QAE?AW4ESystemCode@@PBVCSystemManagerInit@@@Z]
+OK   009a6a00 +1b6   agree_pdb        ??0CDisplayManagerInit@@QAE@ABV0@@Z
+OK   009a6fd0 +1ef   agree_pdb        ?Reset@?$CCountedPointer@VCDisplayManager@@@@QAEXPAVCDisplayManager@@@Z
+OK   009a7180 +246   agree_pdb        ?Reset@?$CCountedPointer@VCInputManager@@@@QAEXPAVCInputManager@@@Z
+OK   009a71f0 +331   agree_pdb        ?Reset@?$CCountedPointer@VCGraphicBankManager@@@@QAEXPAVCGraphicBankManager@@@Z
+OK   009a7260 +355   agree_pdb        ?Reset@?$CCountedPointer@VCMeshBankManager@@@@QAEXPAVCMeshBankManager@@@Z
+DEBT 009a72d0 +2c6   agree_unverified ?Reset@CPSound@@QAEXPAUCSoundManager@@@Z
+OK   009a7340 +30f   agree_pdb        ?Reset@?$CCountedPointer@VCFontManager@@@@QAEXPAVCFontManager@@@Z
+OK   009a73d0 +269   agree_pdb        ?Reset@?$CCountedPointer@VCDriveManager@@@@QAEXPAVCDriveManager@@@Z
+DEBT 009a7510 +394   agree_unverified ?Reset@CPProfile@@QAEXPAVCProfileManager@@@Z
+OK   009c0190 +36f   agree_pdb        ?AddDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z
+OK   009c0880 +1e0   agree_pdb        ??0CDisplayManager@@QAE@AAVCSystemManager@@@Z
+OK   009c0e50 +205   agree_pdb        ?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z
+OK   009e2e30 +2ff   agree_pdb        ??0CFontManager@@QAE@ABVCCharString@@0@Z
+OK   009e4ad0 +275   split_fixable    ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z   [landed: ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z]
+OK   009f4910 +1a3   agree_pdb        ?Initialise@CScratchBuffer@@QAE_NJ@Z
+OK   009f8690 +324   agree_pdb        ??0CGraphicBankManager@@QAE@XZ
+OK   009f9160 +384   agree_pdb        ??0CProfileManager@@QAE@XZ
+OK   00a0a110 +346   agree_pdb        ??0CMeshBankManager@@QAE@XZ
+OK   00a0db60 +399   agree_pdb        ?GFInitMaths@@YIXXZ
+DEBT 00a3ef00 +2b9   split_unknown    ??0CSoundManager@@QAE@PBX_N@Z   [landed: ??0CSoundManagerLH@@QAE@ABUCSoundManagerInit@@_N@Z]
+OK   00a5b850 +39e   agree_pdb        ?GFInitVectorMath@NVectorMath@@YAXXZ
+OK   00a60050 +239   agree_pdb        ??0CInputManagerDX@@QAE@ABVCInputManagerInit@@_N@Z
+OK   00bfea1a +1d1   agree_pdb        ??2@YAPAXI@Z
+OK   0129aff4 +25a   agree_pdb        ??_7CDriveManager@@6B@
+DEBT 013ca608 +3ab   agree_unverified ?g_SystemInitialiseCount@@3EA
+OK   013caa28 +264   split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A   [landed: ?g_DriveManager@@3V?$CCountedPointer@VCDriveManager@@@@A]
+FAIL 013cb498 +19e   split_fixable    ?g_ScratchBuffer@@3VCScratchBuffer@@A   [landed: ?CUnprovenGlobal_013CB498@@3VCScratchBuffer@@A,?GScratchBuffer@@3VCScratchBuffer@@A]
+OK   0143fd68 +ab    agree_std        __imp__ConvertThreadToFiber@4
+OK   0143fd6c +18e   agree_std        __imp__GetCurrentProcess@0
+OK   0143fee4 +bf    agree_std        __imp__InitializeCriticalSection@4
+OK   01440644 +b5    agree_std        __imp__CoInitialize@4
+FAIL SHARED_HEADER_AVAILABLE (row) CInputManagerInit: #include "engine/CInputManagerInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayManagerInit: #include "engine/CDisplayManagerInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSystemManagerInit: #include "engine/CSystemManagerInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDeviceResetCallback: #include "engine/CDeviceResetCallback.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayManager: #include "engine/CDisplayManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFontManager: #include "engine/CFontManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicBankManager: #include "engine/CGraphicBankManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMeshBankManager: #include "engine/CMeshBankManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInitBaseClass: #include "engine/CInitBaseClass.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSystemManager: #include "engine/CSystemManager.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CStringDataC: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInputManagerDX: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSoundManager: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CProfileManager: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPSound: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPProfile: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScratchBuffer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _RTL_CRITICAL_SECTION: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (23)

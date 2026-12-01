@@ -1,0 +1,3 @@
+address	note
+009a6e80	HEAD body touches no data member (passes the pointer to the destructor and operator delete); the new object's ??_G is compiler-generated
+009e4d90	HEAD body touches only the vptr at +0 (a vftable store); the new class's vptr is at +0 (CTBaseSingletonNoDefaultAlloc base, asserted sizeof 8 for CDriveManager)

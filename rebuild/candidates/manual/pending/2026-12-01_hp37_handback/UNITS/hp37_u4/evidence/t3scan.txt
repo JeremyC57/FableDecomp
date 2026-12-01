@@ -1,0 +1,4 @@
+# T3 scan at HEAD 6a897337fb: lines naming a unit row, a relocation / slot target, or 009e4ad0 009a6b70
+0099b510	865:nf303	0x0099B510	port (census)	binder -: entry 575: every stand-in table line binds through a made-up scope, a free function or another real class (FREE 4, STANDIN 1; tools/census303.py, evidence/census.tsv).
+0099b510	3194:nf404	0x0099B510 0x0099EAE0	sweep	one address, one name: reloc_bindings still binds many local-model names to ~CWideString 0x0099B510 (@dtorA_0099b510@4, @SubMemberDtor@4, @NodeSub_Dtor@4, @FableMemberDtor_006568bb@4, ...) and ~CCharString 0x0099EAE0 (@dtorB@4, ?Ring_dtor@@YIXPAURing@@
+009c0e50	413:nf297	0x009BF7E0	T3: binder 0x009C0E50 models ECreateDeviceSuccess / CCreateDeviceParameters at global scope (PDB nested in CDisplayManager, @1@); 0x009C1050 takes the parameters by pointer and returns long (stand-in model)	NF297 entry 27 (skipped-port)
