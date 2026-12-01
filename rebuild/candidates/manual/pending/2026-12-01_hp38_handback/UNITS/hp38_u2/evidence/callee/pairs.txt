@@ -1,0 +1,9 @@
+## 004e284b HEAD leaf ??0CFlammableDef@@QAE@XZ -> new leaf ??0CFlammableDef@@QAE@XZ; pairs HEAD 3 new 3
+  - 0044c0c0 ??0CBase_0044c0c0@@QAE@XZ
+  - 004e0a05 ??0CMember_004e0a05@@QAE@XZ
+  + 0044c0c0 ??0CSubDefClassBase@@QAE@XZ
+  + 004e0a05 ??0CFireEffectCreationSet@@QAE@XZ
+  absolute (new pair symbol v target self, base l568):
+    0044c0c0 ??0CSubDefClassBase@@QAE@XZ | self ??0CSubDefClassBase@@QAE@XZ | SELF | status split_fixable
+    004e0a05 ??0CFireEffectCreationSet@@QAE@XZ | self ??0CFireEffectCreationSet@@QAE@XZ | SELF | status split_fixable
+    01242984 ??_7CFlammableDef@@6B@ | self  | OTHER | status agree_pdb

@@ -1,0 +1,3 @@
+?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ
+@comp.id
+@feat.00

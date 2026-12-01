@@ -833,3 +833,4 @@ date	account	item	kind	status	note
 2026-12-01	A	NF568 naming: CCreatureAction_PlayAnimation ctor unit (F567-4, 26 rows) + 13 one-binder closure binders (56 targets)	naming	done	landing U1 / C3 / C2 (RN568-1..3); C4 held (RN568-4)
 2026-12-01	A	HP38 header round: F569-1..16, HP37 not-done list (F564-2/-3, RHP34-4, F565-1..5), RHP37-3 shader users, HEADER_QUEUE	header	done	unit hp38_u1 landing (claim reopened after it)
 2026-12-01	A	HP38 header round: F569-1..16, HP37 not-done list (F564-2/-3, RHP34-4, F565-1..5), RHP37-3 shader users, HEADER_QUEUE	header	claimed	agent HP38 continues after hp38_u1
+2026-12-01	A	HP38 header round: F569-1..16, HP37 not-done list (F564-2/-3, RHP34-4, F565-1..5), RHP37-3 shader users, HEADER_QUEUE	header	done	HP38 handed back (hp38_u1 landed, hp38_u2 held RHP38-1); rest returns to HEADER_QUEUE

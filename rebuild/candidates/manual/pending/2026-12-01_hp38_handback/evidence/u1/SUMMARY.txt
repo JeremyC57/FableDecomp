@@ -1,0 +1,5 @@
+006d8770	leaf=?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ defined=1	leaf_raw_equal True leaf_masked_equal True 25 25	DRECTVE_EQUAL	neq_new=0 neq_head=0
+00576c0b	leaf=?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ defined=1	leaf_raw_equal True leaf_masked_equal True 46 46	DRECTVE_EQUAL	neq_new=0 neq_head=0
+00736ae0	leaf=?FrameUpdate@CTCCombat@@EAEXXZ defined=1	leaf_raw_equal True leaf_masked_equal True 23 23	DRECTVE_EQUAL	neq_new=0 neq_head=0
+004e284b	leaf=??0CFlammableDef@@QAE@XZ defined=1	leaf_raw_equal True leaf_masked_equal True 26 26	DRECTVE_EQUAL	neq_new=0 neq_head=0
+G38_DONE

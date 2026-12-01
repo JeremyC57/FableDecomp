@@ -1,0 +1,6 @@
+## set 0: 2 objects, duplicates 1 
+  DUP ??0CFlammableDef@@QAE@XZ 004e284b.obj 004e2869.obj;
+## set 1: 3 objects, duplicates 2 
+  DUP ??0CFlammableDef@@QAE@XZ 004e284b.obj 004e2869.obj;
+  DUP ??0CFlammableDef@@QAE@XZ plant_004e284b.obj 004e2869.obj;
+## added by set 1: 0

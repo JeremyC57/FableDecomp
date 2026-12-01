@@ -1,0 +1,58 @@
+# HP38 old-spelling census (text, HEAD be45d099a0)
+== CBase_0044c0c0
+rebuild/src/compiled/00/44/CDragonActionHoverDef_Alloc_0044fec7.cpp
+rebuild/src/compiled/00/44/CContextSensitiveItemDef_Alloc_0044f969.cpp
+rebuild/src/compiled/00/45/CSpecialEffectsDef_CSpecialEffectsDef_00454629.cpp
+rebuild/src/compiled/00/45/CAppearanceModifierDef_CAppearanceModifierDef_004546af.cpp
+rebuild/src/compiled/00/45/CDegradableDef_CDegradableDef_00453867.cpp
+rebuild/src/compiled/00/45/CTargetingDef_CTargetingDef_004538cb.cpp
+rebuild/src/compiled/00/45/CHitLocationsDef_CHitLocationsDef_0045264e.cpp
+rebuild/src/compiled/00/45/CTextureReplacementDef_CTextureReplacementDef_00454673.cpp
+rebuild/src/compiled/00/4d/CCreatureModeDef_CCreatureModeDef_004de7dc.cpp
+rebuild/src/compiled/00/4d/CTurncoatDef_CTurncoatDef_004deba3.cpp
+rebuild/src/compiled/00/4d/CBuyHouseDef_Alloc_004d7b5b.cpp
+rebuild/src/compiled/00/4d/CStockItemDef_Alloc_004d8482.cpp
+rebuild/src/compiled/00/4d/CChestDef_CChestDef_004d3826.cpp
+rebuild/src/compiled/00/4d/CCameraCollisionDef_Alloc_004d9465.cpp
+rebuild/src/compiled/00/4d/CTavernGameSpotTheAdditionDef_CTavernGameSpotTheAdditionDef_004ded22.cpp
+rebuild/src/compiled/00/4d/COccupiableDef_Alloc_004d88fc.cpp
+rebuild/src/compiled/00/4d/CFishingDef_CFishingDef_004de8f5.cpp
+rebuild/src/compiled/00/4d/CKrakenDef_CKrakenDef_004def86.cpp
+rebuild/src/compiled/00/4d/CBuyableHouseDef_CBuyableHouseDef_004ddb2c.cpp
+rebuild/src/compiled/00/4d/CVillageMemberDef_Alloc_004da7ad.cpp
+rebuild/src/compiled/00/4e/CAnimatingObjectDef_CAnimatingObjectDef_004ea1f0.cpp
+rebuild/src/compiled/00/4e/CFlammableDef_CFlammableDef_004e284b.cpp
+rebuild/src/compiled/00/4e/CSkeletalMorphDef_CSkeletalMorphDef_004e2895.cpp
+rebuild/src/compiled/00/4e/CReplaceableMeshDef_CReplaceableMeshDef_004e3e4c.cpp
+rebuild/src/compiled/00/4e/CHeroSuitDef_CHeroSuitDef_004e0900.cpp
+rebuild/src/compiled/00/4e/CExplosionDef_CExplosionDef_004e1341.cpp
+rebuild/src/compiled/00/4e/CContainerRewardHeroDef_CContainerRewardHeroDef_004e247a.cpp
+rebuild/src/compiled/00/4e/CSoundAtmospheresDef_CSoundAtmospheresDef_004e1748.cpp
+rebuild/src/compiled/00/4e/CParticleAttacherDef_CParticleAttacherDef_004e0b9c.cpp
+rebuild/src/compiled/00/4e/CClockDef_CClockDef_004e380e.cpp
+rebuild/src/compiled/00/4e/CMultiStaticMeshDef_CMultiStaticMeshDef_004e1516.cpp
+== CMember_004e0a05
+rebuild/src/compiled/00/4e/CFlammableDef_CFlammableDef_004e284b.cpp
+== v00@CFlammableDef
+== 'virtual void v00' in CFlammableDef models
+rebuild/src/compiled/00/78/CFlammableDef_GetEffectAtHelperPoint_007817f0.cpp
+rebuild/src/compiled/00/78/CFlammableDef_GetAllFireHelpers_00781b90.cpp
+rebuild/src/compiled/00/78/CTCFlammable_ExtinguishFire_00780c80.cpp
+rebuild/src/compiled/00/78/CDefPointerconstCFlammableDef_CDefPointer_00781260.cpp
+rebuild/src/compiled/00/78/CDefPointerconstCFlammableDef_Release_007810b0.cpp
+rebuild/src/compiled/00/78/CDefClassBase_GetSubDefCFlammableDef_007815a0.cpp
+rebuild/src/compiled/00/78/CTCFlammable_OnInitialActivate_00780d20.cpp
+rebuild/src/compiled/00/4e/CFlammableDef_CFlammableDef_004e284b.cpp
+rebuild/src/compiled/00/4e/CFlammableDef_operator_004e5839.cpp
+rebuild/src/compiled/00/4e/CTCBase_RegisterTCs_004ee23f.cpp
+rebuild/src/compiled/00/4e/CFlammableDef_scalardeletingdestructor_004e2869.cpp
+rebuild/src/compiled/00/4e/CFlammableDef_Transfer_004e599d.cpp
+rebuild/src/compiled/00/4e/CFlammableDef_Copy_004e5834.cpp
+rebuild/tests/00/78/CTCFlammable_InitFirePoints_007808b0_test.cpp
+rebuild/tests/00/78/CDefPointerconstCFlammableDef_Release_007810b0_test.cpp
+rebuild/tests/00/78/CTCFlammable_OnInitialActivate_00780d20_test.cpp
+rebuild/tests/00/78/CTCFlammable_ExtinguishFire_00780c80_test.cpp
+rebuild/tests/00/78/CDefPointerconstCFlammableDef_CDefPointer_00781260_test.cpp
+rebuild/tests/00/78/CFlammableDef_GetEffectAtHelperPoint_007817f0_test.cpp
+rebuild/tests/00/4e/CTCBase_RegisterTCs_004ee23f_test.cpp
+rebuild/tests/00/4e/CFlammableDef_operator_004e5839_test.cpp

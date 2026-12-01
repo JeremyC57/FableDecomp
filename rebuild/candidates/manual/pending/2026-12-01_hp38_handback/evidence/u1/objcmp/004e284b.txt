@@ -1,0 +1,42 @@
+graded True ??0CFlammableDef@@QAE@XZ
+leaf_raw_equal True leaf_masked_equal True 26 26
+DEF ??1CDefClassBase@@UAE@XZ - -> pickany/code
+DEF ??1CDefPointeeBase@@UAE@XZ - -> pickany/code
+DEF ??1CSubDefClassBase@@UAE@XZ - -> pickany/code
+DEF ??_7CDefPointeeBase@@6B@ - -> pickany/data
+DEF ??_GCDefPointeeBase@@UAEPAXI@Z - -> pickany/code
+DEF ??_GCFlammableDef@@UAEPAXI@Z - -> pickany/code
+UND ??0CBase_0044c0c0@@QAE@XZ head -
+UND ??0CFireEffectCreationSet@@QAE@XZ - new
+UND ??0CMember_004e0a05@@QAE@XZ head -
+UND ??0CSubDefClassBase@@QAE@XZ - new
+UND ??1CFireEffectCreationSet@@UAE@XZ - new
+UND ??1CResource@@UAE@XZ - new
+UND ??3@YAXPAX@Z - new
+UND ??_GCDefPointeeBase@@UAEPAXI@Z - new
+UND ??_GCFlammableDef@@UAEPAXI@Z - new
+UND ?AddSubDef@CDefClassBase@@UAEXABVCCharString@@JJ@Z - new
+UND ?CanAbortResourceLoad@CResource@@UBE_NJ@Z - new
+UND ?Delete@CIVCountedPointeeBase@@UBEXXZ - new
+UND ?GetDebugMemoryInUse@CResource@@UBEKXZ - new
+UND ?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ - new
+UND ?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z - new
+UND ?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ - new
+UND ?GetSizeofClass@CFlammableDef@@UAEKXZ - new
+UND ?GetUnloadableMemory@CResource@@UBEKXZ - new
+UND ?InternalLoadBinary@CDefClassBase@@UAEXAAVCDataInputStream@@@Z - new
+UND ?InternalSaveBinary@CDefClassBase@@UAEXAAVCDataOutputStream@@@Z - new
+UND ?IsParentDef@CDefClassBase@@UBE_NXZ - new
+UND ?IsResourceLoaded@CResource@@UBE_NXZ - new
+UND ?OnResourceLoadAborted@CResource@@UAEXXZ - new
+UND ?OnResourceLoaded@CResource@@UAEXXZ - new
+UND ?PostTransfer@CDefClassBase@@UAEXXZ - new
+UND ?RemoveSubDef@CDefClassBase@@UAEXABVCCharString@@@Z - new
+UND ?ResetDebugMemoryInUse@CResource@@UAEXXZ - new
+UND ?SetInstantiationName@CDefClassBase@@UAEXVCDefString@@@Z - new
+UND ?UnloadResource@CDefClassBase@@UAE_NXZ - new
+UND ?UnloadResource@CResource@@UAE_NXZ - new
+UND ?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z - new
+UND ?v00@CFlammableDef@@UAEXXZ head -
+UND __purecall - new

@@ -1,0 +1,6 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+006d8770	CTCElectrocutedEffect	f30	48	CTCHeroExperience	ExperienceMultiplierParam	48	SAME_OFFSET
+00576c0b	CTCInventoryExperience_Methods	sizeof	sizeof=624	CTCInventoryExperience	sizeof	sizeof=624	SAME_OFFSET
+00736ae0	CTCCombat_Methods	sizeof	sizeof=152	CTCCombat	sizeof	sizeof=152	SAME_OFFSET
+004e284b	CFlammableDef	m_member	56	CFlammableDef	EffectCreationSet	56	SAME_OFFSET
+004e284b	CFlammableDef	sizeof	sizeof=60	CFlammableDef	sizeof	sizeof=76	DIFF

@@ -1,0 +1,11 @@
+004e284b CFlammableDef::CFlammableDef RELOCATION_MATCH
+FAIL 0044c0c0 +4     split_fixable    ??0CBase_0044c0c0@@QAE@XZ   [landed: ??0CSubDefClassBase@@QAE@XZ]
+FAIL 004e0a05 +12    split_fixable    ??0CMember_004e0a05@@QAE@XZ   [landed: ??0CFireEffectCreationSet@@QAE@XZ]
+OK   004e284b self   agree_pdb        ??0CFlammableDef@@QAE@XZ
+OK   01242984 +d     agree_pdb        ??_7CFlammableDef@@6B@
+FAIL RELOC_NAME: ??0CBase_0044c0c0@@QAE@XZ -> 0044c0c0 labelled 'CSubDefClassBase::CSubDefClassBase'
+FAIL RELOC_NAME: ??0CMember_004e0a05@@QAE@XZ -> 004e0a05 labelled 'CFireEffectCreationSet::CFireEffectCreationSet'
+FAIL SHARED_HEADER_AVAILABLE (row) CFlammableDef: #include "engine/CFlammableDef.h"
+FAIL LOCAL_CLASS CBase_0044c0c0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMember_004e0a05: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

@@ -1,0 +1,5 @@
+address	verdict	unit	note
+006d8770	ported	hp38_u1	F569-1 landed bf1dcff62c
+00576c0b	ported	hp38_u1	F569-2 landed bf1dcff62c
+00736ae0	ported	hp38_u1	F569-3 landed bf1dcff62c
+004e284b	held	hp38_u2	F569-4: all gates met except the gained pick-any NEQ ??_GCFlammableDef at table address 0x004E2869 (NF532-4); RULINGS_NEEDED RHP38-1

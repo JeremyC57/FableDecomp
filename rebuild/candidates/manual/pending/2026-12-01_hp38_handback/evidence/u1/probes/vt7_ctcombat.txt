@@ -1,0 +1,5 @@
+head tables ['??_7FableVt7Probe@@6B@'] FableVt7Probe slots 28
+new tables ['??_7FableVt7Probe@@6B@'] FableVt7Probe slots 28
+ctl tables ['??_7FableVt7Probe@@6B@'] FableVt7Probe slots 28
+retail CTCCombat 0x0126724C slots: 28
+slot 9 head ?FrameUpdate@CTCBase@@UAEXXZ | new ?FrameUpdate@CTCCombat@@EAEXXZ | ctl ?FrameUpdate@CTCBase@@UAEXXZ | head v new DIFF | new v ctl DIFF

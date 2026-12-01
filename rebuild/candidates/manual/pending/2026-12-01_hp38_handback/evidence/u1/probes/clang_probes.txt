@@ -1,0 +1,12 @@
+== probe_real
+rc=0
+== probe_ctl
+probe_ctl.cpp:16:68: error: only virtual member functions can be marked 'override'
+1 error generated.
+rc=1
+== fl_on
+rc=0
+== fl_off
+rc=0
+# probe_real: struct : CTCBase { void FrameUpdate() override; } under 0x00736AE0's defines compiles (CTCBase slot 9 FrameUpdate is virtual, same signature); probe_ctl (made-up name FrameUpdateHP38Control override) fails as it must; both assert sizeof(CTCCombat)==0x98.
+# fl_on / fl_off: 0x004E284B's defines with and without the two _CTOR opt-ins: sizeof(CFlammableDef)==76 (= retail GetSizeofClass 0x004E2865, landed), offsetof EffectCreationSet==0x38, sizeof(CFireEffectCreationSet)==0x14 on both sides: the declared virtual dtor adds no vfptr (CBaseClass already polymorphic).

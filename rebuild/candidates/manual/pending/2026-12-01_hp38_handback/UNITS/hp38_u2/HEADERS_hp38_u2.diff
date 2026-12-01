@@ -1,0 +1,30 @@
+--- a/rebuild/include/engine/CFireEffectCreationSet.h
++++ b/rebuild/include/engine/CFireEffectCreationSet.h
+@@ -10,6 +10,12 @@
+ class CFireEffectCreationSet : public CInitBaseClass {
+ public:
+     typedef std::map<CDefString, long, CCompareDefString<long> > TContainmentMap;
++#ifdef FABLE_RETAIL_CFIREEFFECTCREATIONSET_CTOR
++    // Opt-in (HP38, F569-4, row 0x004E284B): Ego_r.pdb / FableWin.pdb ??0CFireEffectCreationSet@@QAE@XZ, out of line in retail (0x004E0A05).
++    // Declaration only.
++    CFireEffectCreationSet();                                            // 0x004E0A05
++    virtual ~CFireEffectCreationSet();                                   // 0x004E0A1F (FableWin.pdb; declaration only: keeps the map dtor out of the ctor TU)
++#endif
+     TContainmentMap ContainmentMap;
+ };
+ #endif
+--- a/rebuild/include/engine/CFlammableDef.h
++++ b/rebuild/include/engine/CFlammableDef.h
+@@ -27,6 +27,12 @@
+ #else
+     float FireDamagePeriod;                                              // +0x34
+ #endif
++#if defined(FABLE_RETAIL_CFLAMMABLEDEF_CTOR) && defined(FABLE_RETAIL_FLAMMABLE_INIT_FIRE_POINTS_PASS29)
++    // Opt-in (HP38, F569-4, row 0x004E284B): Ego_r.pdb / FableWin.pdb ??0CFlammableDef@@QAE@XZ, out of line in retail (0x004E284B: the
++    // CSubDefClassBase ctor 0x0044C0C0, the vftable store 0x01242984, then EffectCreationSet's ctor 0x004E0A05). Declaration only.
++public:
++    CFlammableDef();                                                     // 0x004E284B
++#endif
+ #ifdef FABLE_RETAIL_CFLAMMABLEDEF_RTTI_DECLS
+     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
+     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

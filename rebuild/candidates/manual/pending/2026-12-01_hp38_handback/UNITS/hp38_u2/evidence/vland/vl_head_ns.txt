@@ -1,0 +1,6 @@
+004e284b   WARN SHARED_HEADER_AVAILABLE CFlammableDef (engine/CFlammableDef.h)
+004e284b   WARN RELOC_NAME: ??0CBase_0044c0c0@@QAE@XZ -> 0044c0c0 labelled 'CSubDefClassBase::CSubDefClassBase'
+004e284b   WARN RELOC_NAME: ??0CMember_004e0a05@@QAE@XZ -> 004e0a05 labelled 'CFireEffectCreationSet::CFireEffectCreationSet'
+004e284b   RELOCATION_MATCH PASS   CFlammableDef
+  004e284b RELOCATION_MATCH CFlammableDef::??0CFlammableDef@
+rc=0

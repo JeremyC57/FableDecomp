@@ -1,0 +1,10 @@
+# defined: lost < / gained >
+< ?CTCElectrocutedEffect_OnInitialActivate@@YIXPAVCTCElectrocutedEffect@@@Z
+> ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ
+# undefined: lost < / gained >
+< ?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z
+< ?helper_6d7f20@@YGXH@Z
+> ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ
+> ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z
+> __fltused
+# ??_7/??_G/??_E/??_R defs HEAD: 0 new: 0

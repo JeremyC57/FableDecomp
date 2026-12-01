@@ -1,0 +1,5 @@
+## set 0: 6 objects, duplicates 0 
+## set 1: 7 objects, duplicates 1 
+  DUP ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ plant_006d8770.obj 006d8770.obj;
+## added by set 1: 1
+  NEWDUP ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ plant_006d8770.obj 006d8770.obj;

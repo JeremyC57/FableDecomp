@@ -1,0 +1,3 @@
+??0CBase_0044c0c0@@QAE@XZ
+??0CMember_004e0a05@@QAE@XZ
+?v00@CFlammableDef@@UAEXXZ

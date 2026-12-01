@@ -1,0 +1,2 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00a00940	C	f4	4	CGraphicBankStateBlock	State	4	SAME_OFFSET

@@ -1,0 +1,3 @@
+tag	line	address	unit_row	relation	action	note
+nf359	2876	0x0044C1BB	004e284b	reloc_target 0x0044C0C0 named in col 4 (??0CTCNoiseDef pick-any debt text)	pull_and_restore	0x0044C0C0 is a relocation target of 0x004E284B (pair now ??0CSubDefClassBase@@QAE@XZ, the target's self); the line is about 0x00749810's NEQ ??0CTCNoiseDef copy, not this unit
+nf303	698	0x004E0A1F	004e284b	reloc_target (col 2) of the new object's gained ??_GCFlammableDef copy (??1CFireEffectCreationSet@@UAE@XZ, not a leaf pair)	pull_and_restore	not answered: 0x004E0A1F's self stays @FableDestVal_004e0a1f@4; the unit adds no table line for it

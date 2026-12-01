@@ -1,0 +1,7 @@
+(sec  0)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??_GCDefPointeeBase@@UAEPAXI@Z
+(sec  4)(fl 0x00)(ty   0)(scl   2) (nx 0) 0x00000000 ??_7CDefPointeeBase@@6B@
+(sec  6)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??_GCDefPointeeBase@@UAEPAXI@Z
+(sec 18)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??0CFlammableDef@@QAE@XZ
+(sec  0)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??_GCFlammableDef@@UAEPAXI@Z
+(sec 19)(fl 0x00)(ty   0)(scl   2) (nx 0) 0x00000000 ??_7CFlammableDef@@6B@
+(sec 21)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??_GCFlammableDef@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+# HP38 RHP10-7-form probe, hp38_u2: dtor-only derived classes of CFlammableDef / CFireEffectCreationSet, VC7.1, 0x004E284B defines; HEAD = repo headers without the two _CTOR defines, new = HEADERS overlay with them
+??_7CDefPointeeBase@@6B@ slots head 10 new 10 EQUAL
+??_7FableVt7Probe@@6B@ slots head 25 new 25 EQUAL
+??_7FableVt7ProbeB@@6B@ slots head 1 new 1 EQUAL
+retail: CFlammableDef 0x01242984 25 slots; CFireEffectCreationSet 0x012421D4 (rtti-vtables-full)

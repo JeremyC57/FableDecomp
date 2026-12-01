@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+add	??_ECDefPointeeBase@@UAEPAXI@Z	0042d9a0	004e284b	HP26 slot witness: ??_7CDefPointeeBase@@6B@ slot 0 emitted by landed row 004e284b (other_spelling; target rtti_identified)
+add	?GetInstantiationName@CDefClassBase@@UBE?AVCDefString@@XZ	0042da10	004e284b	HP26 slot witness: ??_7CFlammableDef@@6B@ slot 10 emitted by landed row 004e284b (other_spelling; target rtti_identified)
+add	?GetPSubDefInfo@CDefClassBase@@UAEPAVCSubDefInfo@1@ABVCCharString@@@Z	0042da50	004e284b	HP26 slot witness: ??_7CFlammableDef@@6B@ slot 15 emitted by landed row 004e284b (other_spelling; target rtti_identified)
+add	?GetPSubDefInfo@CDefClassBase@@UBEPBVCSubDefInfo@1@ABVCCharString@@@Z	0042da60	004e284b	HP26 slot witness: ??_7CFlammableDef@@6B@ slot 14 emitted by landed row 004e284b (other_spelling; target rtti_identified)
+add	?IsParentDef@CDefClassBase@@UBE_NXZ	0042da70	004e284b	HP26 slot witness: ??_7CFlammableDef@@6B@ slot 16 emitted by landed row 004e284b (other_spelling; target rtti_identified)
+add	?GetPSubDefInfoMap@CDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	0042daa0	004e284b	HP26 slot witness: ??_7CFlammableDef@@6B@ slot 24 emitted by landed row 004e284b (other_spelling; target rtti_identified)
+add	?GetSizeofClass@CFlammableDef@@UAEKXZ	004e2865	004e284b	HP26 slot witness: ??_7CFlammableDef@@6B@ slot 20 emitted by landed row 004e284b (self; target agree_pdb)
+add	??_ECFlammableDef@@UAEPAXI@Z	004e2869	004e284b	HP26 slot witness: ??_7CFlammableDef@@6B@ slot 0 emitted by landed row 004e284b (self; target agree_pdb)
+add	__purecall	004e5834	004e284b	HP26 slot witness: ??_7CFlammableDef@@6B@ slot 19 emitted by landed row 004e284b (purecall; target agree_pdb)
+add	__purecall	004e599d	004e284b	HP26 slot witness: ??_7CFlammableDef@@6B@ slot 18 emitted by landed row 004e284b (purecall; target agree_pdb)

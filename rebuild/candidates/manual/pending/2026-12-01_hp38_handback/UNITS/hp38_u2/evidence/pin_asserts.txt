@@ -1,0 +1,6 @@
+engine/CTCHeroExperience.h                         pinned 0
+engine/CTCInventoryExperience.h                    pinned 0
+engine/CTCCombat.h                                 pinned 0
+engine/CFireEffectCreationSet.h                    pinned 0
+engine/CFlammableDef.h                             pinned 0
+total pinned 0

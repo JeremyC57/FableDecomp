@@ -1,0 +1,10 @@
+graded False ?ProcessExperienceActionAssign@CTCInventoryExperience_Methods@@QAEXXZ -> ?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 46 46
+DEF ?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ - -> strong/code
+DEF ?ProcessExperienceActionAssign@CTCInventoryExperience_Methods@@QAEXXZ strong/code -> -
+UND ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z - new
+UND ?SpendExperienceOnAbility@CTCInventoryExperience_Methods@@QAEXJ@Z head -
+UND ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z - new
+UND ?SpendExperienceOnStat@CTCInventoryExperience_Methods@@QAEXJ@Z head -
+UND ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ - new
+UND ?UpdateExperienceSpendLevelUp@CTCInventoryExperience_Methods@@QAEXXZ head -

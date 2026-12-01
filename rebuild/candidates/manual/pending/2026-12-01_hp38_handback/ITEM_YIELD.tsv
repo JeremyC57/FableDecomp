@@ -1,0 +1,9 @@
+item	rows_unblocked	ported	held	reason
+F569-1 (CTCHeroExperience.h COMBODECREASE)	1 (0x006D8770)	1 (UNITS/hp38_u1, landed bf1dcff62c)	-	all gates; 0x006D7E70 / 0x006D7F20 -> agree_pdb
+F569-2 (CTCInventoryExperience.h SPENDACTIONS)	1 (0x00576C0B)	1 (UNITS/hp38_u1, landed bf1dcff62c)	-	all gates; 0x005721FA / 0x005746F7 / 0x005747A3 -> agree_pdb
+F569-3 (CTCCombat.h FRAMEUPDATE)	1 (0x00736AE0)	1 (UNITS/hp38_u1, landed bf1dcff62c)	-	all gates incl. RHP10-7 probe; 0x00736AE0 / 0x007339E0 / 0x00736590 / 0x00736760 -> agree_pdb
+F569-4 (CFlammableDef.h + CFireEffectCreationSet.h CTOR)	1 (0x004E284B)	-	1 (UNITS/hp38_u2, complete run dir)	gained pick-any NEQ ??_GCFlammableDef at table address 0x004E2869 (NF532-4); RHP38-1; two pragma probes failed; fix route F-HP38-2
+F569-5..16	12	-	-	not attempted (budget). Text screen only: I opened six rows. 0x00418C3B (F569-14): GetSoundDir belongs in the existing fable_resource_directories.h namespace, which pulls in fable_string.h's CWideString over the row-local model. 0x00675B60 (F569-8): typed CArray / CVectorMap callee spellings plus the 0x006741E0 stand-in. 0x0064F885, 0x00896A30, 0x00658020 and 0x006CC6B0: large row-local models (80-160 lines). Line counts only for 0x0064FB47, 0x00827040, 0x00A26660, 0x006B4900. Not opened: 0x0065EE66 (F569-5, NF569 hold), 0x00557D20 (F569-15, NUISystem: RP-9 skip)
+HP37 not-done (F564-2/-3, RHP34-4, F565-1..5)	-	-	-	not attempted (budget). Screened F565-2: 0x00961790 is still on row-local CBaseIntelligentPointer / CAIStateGroupBase models, so it needs a full port onto CAIStateGroup_BanditKingCharge.h plus the typed Player opt-in
+RHP37-3 CShaderBankStateBlock users	5	-	-	not attempted (budget)
+HEADER_QUEUE rest	-	-	-	not attempted

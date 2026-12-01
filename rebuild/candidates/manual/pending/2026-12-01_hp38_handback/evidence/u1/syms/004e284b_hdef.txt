@@ -1,0 +1,4 @@
+??0CFlammableDef@@QAE@XZ
+??_7CFlammableDef@@6B@
+@comp.id
+@feat.00

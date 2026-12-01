@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+006d8770	CTCHeroExperience::ResetExperiencePickUpMultiplier	CTCHeroExperience	was _global::Dtor_OnComboMultiplierDecreaseBase_006d8770 (source file CTCElectrocutedEffect_OnInitialActivate_006d8770.cpp); the self is now the Ego_r + FableWin member (relabel.tsv)

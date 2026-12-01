@@ -1,0 +1,3 @@
+?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z
+?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z
+?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ

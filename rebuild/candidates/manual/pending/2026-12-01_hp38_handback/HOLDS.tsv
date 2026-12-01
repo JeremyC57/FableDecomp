@@ -1,0 +1,2 @@
+address	unit	reason	unblock
+004e284b	hp38_u2	gained pick-any ??_GCFlammableDef@@UAEPAXI@Z reads NEQ 46 v 44 at 0x004E2869 (a table address; 0x004E2869 defines it pick-any too: whichever object links first defines it), NF532-4 / land_check stage_pk; two optimize("s") probes failed	RHP38-1 ruling, or a combined unit with 0x004E2869 (F-HP38-2)

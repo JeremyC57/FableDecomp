@@ -1,0 +1,10 @@
+??0CFlammableDef@@QAE@XZ
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+??1CSubDefClassBase@@UAE@XZ
+??_7CDefPointeeBase@@6B@
+??_7CFlammableDef@@6B@
+??_GCDefPointeeBase@@UAEPAXI@Z
+??_GCFlammableDef@@UAEPAXI@Z
+@comp.id
+@feat.00

@@ -1,0 +1,3 @@
+?UpdateCombatTimers@CTCCombat@@AAEXXZ
+?UpdateFlourishParticles@CTCCombat@@AAEXXZ
+?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ

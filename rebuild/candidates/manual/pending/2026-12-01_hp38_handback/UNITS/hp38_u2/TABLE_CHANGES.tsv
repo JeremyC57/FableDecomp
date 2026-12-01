@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??0CBase_0044c0c0@@QAE@XZ	0044c0c0	004e284b	HP38 hp38_u2 (F569-4): 0x004E284B now calls ??0CSubDefClassBase@@QAE@XZ (Ego_r + FableWin; 0x0044C0C0's landed self, tabled under witness 0044c57d: no add); census: CBase_0044c0c0 is declared (as code) only in HEAD's 0x004E284B, the other 30 files name it in comments only
+delete	??0CMember_004e0a05@@QAE@XZ	004e0a05	004e284b	HP38 hp38_u2 (F569-4): 0x004E284B now calls ??0CFireEffectCreationSet@@QAE@XZ (0x004E0A05's landed self, tabled under witness 004e59e1: no add); census: CMember_004e0a05 appears only in HEAD's 0x004E284B
+add	??_ECFlammableDef@@UAEPAXI@Z	004e2869	004e284b	HP38 hp38_u2: HP26 slot pair, ??_7CFlammableDef@@6B@ (0x01242984, tabled under 004e284b) slot 0; ??_E folds to ??_G and 0x004E2869's self is ??_GCFlammableDef@@UAEPAXI@Z (agree_pdb); witness501s derive
+add	?GetSizeofClass@CFlammableDef@@UAEKXZ	004e2865	004e284b	HP38 hp38_u2: HP26 slot pair, ??_7CFlammableDef@@6B@ slot 20 = 0x004E2865, whose self is this spelling (agree_pdb, FableWin); witness501s derive

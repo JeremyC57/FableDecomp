@@ -1,0 +1,2 @@
+item	address	debt	note
+006d8770	hp38_u1 (landed bf1dcff62c)	test debt by class (RHP11-3): tests/006d8770_test.cpp is a self-contained flat copy of the body (HeroExperienceModel), not bound to the row symbol; the HEAD test bound the old free stand-in, which the new object no longer defines (LINK_FAIL)	follow-up: a test that includes engine/CTCHeroExperience.h under the row defines and calls the real member

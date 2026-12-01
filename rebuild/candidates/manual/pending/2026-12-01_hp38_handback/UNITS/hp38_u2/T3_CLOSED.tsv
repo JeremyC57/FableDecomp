@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf372	0x004E0A05	2901	004e284b	entry 118: binder 0x004E284B's member type was the stand-in CMember_004e0a05; the row now uses engine/CFireEffectCreationSet.h, the stand-in line is deleted, 0x004E0A05 -> agree_pdb

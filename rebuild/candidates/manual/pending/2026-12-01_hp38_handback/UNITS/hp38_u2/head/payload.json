@@ -1,0 +1,15 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "004e284b",
+    "module": "CFlammableDef",
+    "name": "CFlammableDef",
+    "source_cpp": "// CFlammableDef::CFlammableDef() -- base CBase_0044c0c0(), this vtable, then the embedded CMember_004e0a05 member at +0x38\n// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E284B, oracle length 26 bytes.\n// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK\n//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.\n//\n// Retail bytes:  push esi ; mov esi,ecx ; call CBase_0044c0c0::CBase_0044c0c0 ; lea ecx,[esi+0x38] ; mov dword ptr [esi],offset CFlammableDef::`vftable' ; call CMember_004e0a05::CMember_004e0a05 ; mov eax,esi ; pop esi ; ret\n// Default constructor: base CBase_0044c0c0() @ 0x0044C0C0, this class's vtable (0x01242984, named\n// through rtti-vtables.tsv), then the member object at +0x38 is constructed out of line\n// @ 0x004E0A05. Base and member class names come from unique manifest labels, else from the\n// callee address. One of 16 bodies of this shape.\nstruct CBase_0044c0c0 {\n    virtual void v00();\n    CBase_0044c0c0();                           // 0x0044C0C0\n};\n\nstruct CMember_004e0a05 {\n    CMember_004e0a05();                              // 0x004E0A05\n};\n\nclass CFlammableDef : public CBase_0044c0c0 { public:\n    unsigned char _pad[0x34];\n    CMember_004e0a05 m_member;                       // +0x38\n    virtual void v00();\n    CFlammableDef();\n};\n\nCFlammableDef::CFlammableDef()\n    : CBase_0044c0c0()\n    , m_member()\n{\n}",
+    "test_cpp": "#include <cstdio>\nstatic int g_b = 0, g_m = 0; struct Base { virtual void v00() {} Base() { ++g_b; } };\nstruct M { M() { ++g_m; } }; struct D : Base { unsigned char pad[0x70]; M m; virtual void v00() {} D() : Base(), m() {} };\nint main()\n{\n    D d; if (g_b != 1 || g_m != 1) { std::printf(\"004e284b_TEST FAIL\\n\"); return 1; }\n\n    std::printf(\"004e284b_TEST PASS\\n\");\n    return 0;\n}",
+    "pass_pattern": "004e284b_TEST PASS",
+    "leaf": "??0CFlammableDef@"
+   }
+  ]
+ }
+}

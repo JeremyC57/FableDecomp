@@ -2121,3 +2121,21 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     type is shared by other landed rows or blocked by a header gap; when the row alone owns it, retype in the row.
   - **Follow-ups:** F568-1..6 and F568-10 in HEADER_QUEUE; F568-7..9 and 0x004175E5 in HOLDS; F568-11 (0x0061AB30 / 0x0061AC60, binders of
     0x00414C90) and F568-12 (0x00B662F0, the PBV RenderSky binder) are naming items for a later pool.
+  - **Correction (coordinator, same day): the C2 / C3 derived table adds are applied.** The landing README called them self-resolved; seven of the
+    eleven targets (0x00660787..0x00660A6C, 0x00B64FA0, 0x00B65A20) have neither a self line nor a table line, so the PDB bindings were untabled
+    (R495-2). The 11 adds were applied in a `fix:` commit: apply_table misses 0, multi-target 21 -> 21, tracker 0 moves. U1's adds stay
+    unapplied (stand-ins: NF530-7; slot lines: their targets' selves differ).
+- **HP38 (2026-12-01; coordinator via the advisor): hp38_u1 landed (F569-1..3); hp38_u2 held.**
+  - **RHP38-1: hold hp38_u2 (0x004E284B).** The gained pick-any `??_GCFlammableDef@@UAEPAXI@Z` reads NEQ (46 v 44 bytes, `add esp,4` v
+    `pop ecx`) and is landed 0x004E2869's self: new in this unit, so not debt (RHP25-2); the ctor-port rule needs a gained `??_G` to read EQ at
+    its address; R524-1's "leafref n, reach n" does not cover another row's self (link order would pick, NF532-4; NF569's 0x0065EE66 is the same
+    case). Coordinator read of 0x004E2869: a row-local CFlammableDef model under `#pragma optimize("s")` with a MakeOne construction device;
+    retail size 0x4C. So F-HP38-2 is a row rewrite as much as header work: one unit that moves 0x004E2869 onto engine/CFlammableDef.h with
+    hp38_u2's opt-ins and compiles the pair the way retail did. It passes only if the ctor object's copy reads EQ at 0x004E2869 under `--addrs`
+    and the definer link shows 0 new duplicates (NF531-3). Also note: hp38_u2's own layout evidence reads CFlammableDef sizeof 60 -> 76 (HEAD's
+    view is truncated; retail 0x4C = 76), so NF531-2's conditions must be stated in that unit.
+  - **RHP38-2: accept.** laymove.py r3 (aeae632ff7) names empty-class members; coordinator calibration: r1 / r2 / u1 26 / 26 identical to the
+    accepted r2 outputs, plus a 27th line (0x004E284B `CFlammableDef m_member`: r2 NO_FIELD, r3 56 / 56 SAME_OFFSET).
+  - **Pool check correction:** the NF570 / NF571 pool subtraction matched only `0x`-prefixed addresses, so HOLDS and HEADER_QUEUE (bare hex)
+    were not subtracted. Rerun with bare-or-prefixed matching: no pool binder or target is in HOLDS, HEADER_QUEUE, FOLLOWUPS or an open claim;
+    two binders (0x006E11F0, 0x00434F60) are named in T3 lines, and their agents were told to list them in T3_PULL.

@@ -1,0 +1,5 @@
+# HP38 hp38_u2 tracker expectation, written BEFORE the dry run (base l568/post_trk/trk/after.json, HEAD be45d099a0)
+0044c0c0 split_fixable -> agree_pdb (CBase_0044c0c0 line deleted)
+004e0a05 split_fixable -> agree_pdb (CMember_004e0a05 line deleted)
+004e284b agree_pdb unchanged; 004e2869 / 004e2865 agree_pdb unchanged (slot spellings fold onto their selves)
+0 NEW_SPLIT

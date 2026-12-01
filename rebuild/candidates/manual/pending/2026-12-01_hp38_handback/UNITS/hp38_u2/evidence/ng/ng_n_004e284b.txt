@@ -1,0 +1,6 @@
+004e284b CFlammableDef::CFlammableDef RELOCATION_MATCH
+OK   0044c0c0 +4     split_fixable    ??0CSubDefClassBase@@QAE@XZ   [landed: ??0CBase_0044c0c0@@QAE@XZ]
+OK   004e0a05 +12    split_fixable    ??0CFireEffectCreationSet@@QAE@XZ   [landed: ??0CMember_004e0a05@@QAE@XZ]
+OK   004e284b self   agree_pdb        ??0CFlammableDef@@QAE@XZ
+OK   01242984 +d     agree_pdb        ??_7CFlammableDef@@6B@
+NAME_GATE PASS
