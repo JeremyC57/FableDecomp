@@ -1,0 +1,3 @@
+009e4ad0 CDriveManager::Initialise MATCH
+OK   009e4ad0 self   split_fixable    ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z   [landed: ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z]
+NAME_GATE PASS

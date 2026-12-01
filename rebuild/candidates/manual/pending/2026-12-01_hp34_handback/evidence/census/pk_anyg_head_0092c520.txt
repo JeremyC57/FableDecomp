@@ -1,0 +1,4 @@
+# leaf ?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetGameTimeManager@CWorld@@QAEAAVCGameTimeManager@@XZ

@@ -1,0 +1,10 @@
+HP34 tracker dry run (base_r1 = HEAD 0ad48190b1, agree_pdb 32,611), expectation stated before the run:
+- 007712f0 split_unknown -> agree_pdb (self + the 0x0089C560 binding both ?PostVirtualDeed@CTCOpinionSource@@...; 2 -> 1 spelling)
+- 0089c560 rtti_identified -> agree_pdb (self respelled to the PDB CGameScriptInterface spelling)
+- 00834cd0 rtti_conflict -> agree_pdb (self ??_GCAnimFilterAnyGroup = the RTTI slot name; + the ??_E slot pair, folded)
+- 00a00940 rtti_identified -> agree_pdb
+- 00b481e0 rtti_identified -> agree_pdb
+- 009e4ad0 split_unknown -> split (self PDB + 0x009A6610's QAEJ stand-in binding: 2 -> 2 spellings, a narrowing, not a new split)
+- 00a00950 split_unknown stays split_unknown [RESULT: split_unknown -> split_fixable, same 5 spellings: met except this status label] (5 -> 5 spellings: ?Helper@C@@ replaced by ?CalcCRC@CBankStateBlock@@; a narrowing)
+- 008350d0 / 0089cd70 agree_pdb unchanged (selves unchanged)
+- 0 NEW_SPLIT; agree_pdb +5 expected (007712f0, 0089c560, 00834cd0, 00a00940, 00b481e0)

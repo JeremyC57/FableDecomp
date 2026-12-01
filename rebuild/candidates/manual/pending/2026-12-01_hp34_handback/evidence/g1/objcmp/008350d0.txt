@@ -1,0 +1,9 @@
+graded True ?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ
+leaf_raw_equal True leaf_masked_equal True 24 24
+DEF ??1CAnimFilterBase@@UAE@XZ - -> pickany/code
+UND ??1CAnimFilterBase@@UAE@XZ head -
+UND ??RCAnimFilterBase@@UBE_NABVCAnimationEntry@@@Z head -
+UND ?Clone@CAnimFilterBase@@UBEPAV1@XZ head -
+UND __purecall - new
+BODY_DIFF ??_GCAnimFilterAnyGroup@@UAEPAXI@Z 30 31
+BODY_DIFF ??_GCAnimFilterBase@@UAEPAXI@Z 30 31

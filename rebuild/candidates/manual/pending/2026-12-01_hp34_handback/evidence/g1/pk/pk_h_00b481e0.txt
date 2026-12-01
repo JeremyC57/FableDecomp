@@ -1,0 +1,1 @@
+# leaf ?RenderPrimitive@CEngineLightingManager@@QAEJPAVCEngineInternalPrimitiveBase@@JJ@Z  source_a=yes  

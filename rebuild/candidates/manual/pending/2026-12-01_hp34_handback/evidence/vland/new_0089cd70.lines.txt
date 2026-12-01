@@ -1,0 +1,2 @@
+0089cd70   RELOCATION_MATCH PASS   CanThingBe_Heard_ByOtherThing
+  0089cd70 RELOCATION_MATCH CGameScriptInterface::?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z

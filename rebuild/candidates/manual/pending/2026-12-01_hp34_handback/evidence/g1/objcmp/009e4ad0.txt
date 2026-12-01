@@ -1,0 +1,4 @@
+graded False ?Initialise@CDriveManager_Methods@@QAEHPAVCSystemManager@@@Z -> ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z
+leaf_raw_equal True leaf_masked_equal True 15 15
+DEF ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z - -> strong/code
+DEF ?Initialise@CDriveManager_Methods@@QAEHPAVCSystemManager@@@Z strong/code -> -

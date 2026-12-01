@@ -1,0 +1,5 @@
+# leaf ??_GCAnimFilterBase@@UAEPAXI@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CAnimFilterBase@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??0CAnimFilterAnyGroup@@QAE@XZ
+NEQ       NEQ                00834cd0 o        pickany     30 leaf=n reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        strong      24 leaf=n reach=n ?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ

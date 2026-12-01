@@ -1,0 +1,3 @@
+address	item	reason
+0x00909BA0	3 (F-HP33-1)	RHP34-3: the Reset stand-in ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z is spelled by 0x00908A20 (table witness) and 0x00908B50 as well, so this row is not its sole emitter (RHP33-1's condition); the StrafeBackward / StrafeForward AAVCThing ctor stand-ins are emitted only by 0x009064B0 / 0x00909BA0 (jointly sole). No header edit or probe made.
+0x009064B0	3 (F-HP33-1)	As 0x00909BA0; DiagonalStrafeBL / BR AAVCThing stand-ins emitted only by this row (sole), their PDB spellings ..@AAVCThingCreatureBase@@0@Z untabled.

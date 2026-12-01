@@ -1,0 +1,18 @@
+## OpinionSourceMethods
+rebuild/src/compiled/00/89/CGameScriptInterfaceMethods_EntityPostOpinionDeedToAll_0089c560.cpp
+rebuild/tests/00/89/CGameScriptInterfaceMethods_EntityPostOpinionDeedToAll_0089c560_test.cpp
+## CTCOpinionSource_007712f0
+rebuild/src/compiled/00/77/CTCOpinionSource007712f0_OnActivate_007712f0.cpp
+rebuild/tests/00/77/CTCOpinionSource007712f0_OnActivate_007712f0_test.cpp
+## CDriveManager_Methods
+rebuild/src/compiled/00/9e/CDriveManager_Initialise_009e4ad0.cpp
+## CGameScriptInterfaceMethods::EntityPostOpinionDeedToAll
+rebuild/src/compiled/00/89/CGameScriptInterfaceMethods_EntityPostOpinionDeedToAll_0089c560.cpp
+rebuild/tests/00/89/CGameScriptInterfaceMethods_EntityPostOpinionDeedToAll_0089c560_test.cpp
+## int Helper(void\* p, int n)
+## long RenderPrimitive(CEngineInternalPrimitiveBase\* primitive, long
+## struct C ... Helper(void* p, int n) (?Helper@C@@QAEHPAXH@Z)
+rebuild/src/compiled/00/a0/CGraphicBankStateBlock_CreateCRC_00a00940.cpp
+rebuild/tests/00/a0/CGraphicBankStateBlock_CreateCRC_00a00940_test.cpp
+## RenderPrimitive(CEngineInternalPrimitiveBase* primitive, long (the stand-in QAEJ self)
+rebuild/src/compiled/00/b4/CEngineLightingManager_RenderPrimitive_00b481e0.cpp

@@ -25084,7 +25084,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetGroundFaceNormalAt@CWorldMap@@QBE?AVC3DVector@@ABV2@@Z	0063ab10	00880220
 ?GetWorldMap@CTCPhysicsBase@@IBEABVCWorldMap@@XZ	006af630	00880220
 ?RemapUIDForSerialisation@CThingManager@@QBE_K_N0K_K@Z	0051e210	0088ae40
-?PostDeed@OpinionSourceMethods@@QAEXJM@Z	007712f0	0089c560
 ?CreateShot@@YIPAVCThing@@PAV1@000MMMPAU?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@J@Z	007c0e80	008c89d0
 ?EnableNavigator@CTCPhysicsNavigator@@QAEX_N@Z	007bed30	008c89d0
 ?Initialise@CCreatureAction_UnsheatheWeapons@@UAEXXZ	008b7ed0	008cb620
@@ -40830,3 +40829,4 @@ __purecall	00bfea08	00418b7a
 ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	004720f1	004720c3
 ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	004720c3	0067cdb0
 ??$GFSerialiseVectorBinaryIn@W4EOpinionAttitudeType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	00472123	004720c3
+?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z	007712f0	0089c560

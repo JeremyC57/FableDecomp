@@ -1,0 +1,3 @@
+address	catalog_name	module	note
+007712f0	CTCOpinionSource::PostVirtualDeed	CTCOpinionSource	catalog was the placeholder CTCOpinionSource_007712f0::OnActivate; the self is now Ego_r + FableWin ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z (F562-1 / F560-11)
+0089c560	CGameScriptInterface::EntityPostOpinionDeedToAll	CGameScriptInterface	catalog Module was the stand-in CGameScriptInterfaceMethods; the self is now Ego_r + FableWin ?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z (auto-re-candidates name already CGameScriptInterface::EntityPostOpinionDeedToAll)

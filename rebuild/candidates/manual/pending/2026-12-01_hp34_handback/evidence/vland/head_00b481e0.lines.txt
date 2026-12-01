@@ -1,0 +1,3 @@
+00b481e0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b481e0   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00b481e0   HEADER_POLICY    -      RenderPrimitive

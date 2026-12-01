@@ -1,0 +1,3 @@
+007712f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007712f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007712f0   HEADER_POLICY    -      OnActivate

@@ -1,0 +1,2 @@
+00b481e0   RELOCATION_MATCH PASS   RenderPrimitive
+  00b481e0 RELOCATION_MATCH CEngineLightingManager::?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z

@@ -250,3 +250,8 @@ bin: 2 rows	NF563 header_lane	0x00A00940 (F563-2), 0x00B481E0 (F563-3)	HP34 item
 00401670 00401680 00401690	NF564 split (RN564-3)	plain self respells, no slot lines	NF566 pool	RN564-3
 00934920 00935040	NF564 held (F564-7)	source shape open (GetTC key slot, a scheduling window) and 0x0090E090's QAE / QBE self (F564-8)	later pool after F564-8 (NF566)	R499-2
 00932990 00933250	NF564 header_lane (F564-4)	the operator==(const CBaseObject*, const CIntelligentPointer<T>&) opt-in (overlay probe raw-equal)	HP34	-
+00a00940 00a00950 00a25040	HP34 pulled at landing (RHP34-1)	0x00A25040's landed CalcCRC copy reads NEQ at 0x00A00950	one unit: 0x00A00950's self, 0x00A25040 declaration-only CalcCRC, then 0x00A00940 (HP35)	NF532-4 / NF559-1
+00834cd0 008350d0 00429a45	HP34 pulled at landing (RHP34-2)	both new objects still define ??_GCAnimFilterBase@@UAEPAXI@Z, NEQ at 0x00429A45 once 0x00834CD0 leaves that name	one unit with 0x00429A45's respell to ??_GCAnimFilterNoGroup@@UAEPAXI@Z (HP35)	RHP34-2
+00909ba0 009064b0 00908a20 00908b50 00905fd0	HP34 held (RHP34-3)	the Reset stand-in is spelled by four landed rows	four-row unit with a declaration-only CCountedPointer Reset (HP35), under RHP34-3's three conditions	RHP34-3
+00aa5a60 00ac4fe0 00abc8e0	HP34 not started (RHP34-4)	full row-local chunk class models	three-header port; 0x00AA7690 unchanged	RHP34-4
+0089c560 007712f0	correction (HP34)	HP33's line said 0x007712F0 binds a stand-in ?GetFrame@CWorld@@SIJXZ: it is the PDB spelling, 0x0049D870 agree_pdb	landed in HP34	-

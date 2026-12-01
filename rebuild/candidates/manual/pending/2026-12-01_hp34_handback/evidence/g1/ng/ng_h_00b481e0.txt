@@ -1,0 +1,7 @@
+00b481e0 CEngineLightingManager::RenderPrimitive RELOCATION_MATCH
+OK   00b47fd0 +e     agree_pdb        ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveLight@@@Z
+OK   00b480e0 +21    agree_pdb        ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z
+FAIL 00b481e0 self   agree_unverified ?RenderPrimitive@CEngineLightingManager@@QAEJPAVCEngineInternalPrimitiveBase@@JJ@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineInternalPrimitiveBase: #include "engine/CEngineInternalPrimitiveBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineLightingManager: #include "engine/CEngineLightingManager.h"
+NAME_GATE FAIL (3)

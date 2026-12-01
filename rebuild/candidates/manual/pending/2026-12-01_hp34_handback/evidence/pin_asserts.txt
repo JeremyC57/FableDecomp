@@ -1,0 +1,5 @@
+engine/CBankStateBlock.h                           pinned 0
+engine/CEngineLightingManager.h                    pinned 0
+engine/CTCOpinionSource.h                          pinned 0
+engine/CDriveManager.h                             pinned 4
+total pinned 4

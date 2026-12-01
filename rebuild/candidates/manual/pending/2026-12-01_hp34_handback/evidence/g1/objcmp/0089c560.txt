@@ -1,0 +1,6 @@
+graded False ?EntityPostOpinionDeedToAll@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@J@Z -> ?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z
+leaf_raw_equal True leaf_masked_equal True 269 269
+DEF ?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z - -> strong/code
+DEF ?EntityPostOpinionDeedToAll@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@J@Z strong/code -> -
+UND ?PostDeed@OpinionSourceMethods@@QAEXJM@Z head -
+UND ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z - new

@@ -6086,7 +6086,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8077	land1011bw	00692980	?GetThingManager@CCreatureActionBase@@IAEAAVCThingManager@@XZ	closed	
 8078	land1011bw	00487dd0	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	partial	?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ
 8079	land1011bw	005bf654	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z	no_binding	
-8080	land1011bw	0089c560	?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z	no_binding	
+8080	land1011bw	0089c560	?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z	closed	
 8081	land1011bw	00898db0	?TakeObjectFromHero@CGameScriptInterface@@UBEXABVCCharString@@@Z	closed	
 8082	land1011bw	007edee0	?OnActionUseCommon@CTCCarriedActionUseTrophy@@AAEXAAVCThing@@@Z	closed	
 8083	land1011bw	008e5670	?PerformForceUpdates@CTCPhysicsStandard@@IAEXXZ	closed	

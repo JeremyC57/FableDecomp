@@ -1,0 +1,12 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+007712f0	CTCOpinionSource_007712f0	m_sourceId	128	CTCOpinionSource	VirtualDeed	128	SAME_OFFSET
+007712f0	CTCOpinionSource_007712f0	m_activations	132	CTCOpinionSource	VirtualDeedID	132	SAME_OFFSET
+007712f0	CTCOpinionSource_007712f0	m_expiryFrame	136	CTCOpinionSource	FrameToClearVirtualDeed	136	SAME_OFFSET
+00a00940	C	f4	4	CGraphicBankStateBlock	State	4	SAME_OFFSET
+00b481e0	CEngineInternalPrimitiveBase	m_type	8	CEngineInternalPrimitiveBase	Type	8	SAME_OFFSET
+0089cd70	CThingNative	UsingComponents	32	CThing	UsingComponents	32	SAME_OFFSET
+0089cd70	CThingNative	Components	68	CThing	Components	68	SAME_OFFSET
+009e4ad0	CDriveManager_Methods	SystemManager	4	CDriveManager	SystemManager	4	SAME_OFFSET
+0089c560	ScriptMethods	PImp	4	CScriptThing	PImp	4	SAME_OFFSET (read from the dumps: the tool's spec named PImp_Data, the FABLE_RETAIL_NSCRIPT branch names the member PImp; sizeof 12 both)
+00834cd0	CAnimFilterBase	(vfptr only)	0	CAnimFilterAnyGroup	(vfptr only, primary base CAnimFilterBase)	0	SAME (no named field; sizeof 4 both)
+008350d0	CAnimFilterAnyGroup	(vfptr only)	0	CAnimFilterAnyGroup	(vfptr only)	0	SAME (no named field; sizeof 4 both)

@@ -62,6 +62,12 @@ public:
     // retail (FrameUpdate stores 1 to +0x77 of the attached berserk opinion source in place, 0x0078D337). No layout change.
     void SetReactNonstop(bool value) { ReactNonstopFlag = value; }
 #endif
+#ifdef FABLE_RETAIL_CTCOPINIONSOURCE_POSTVIRTUALDEED
+    // HP34 header-lane opt-in (F562-1 / F560-3; rows 0x007712F0 and its caller 0x0089C560 CGameScriptInterface::EntityPostOpinionDeedToAll):
+    // Ego_r.pdb + FableWin.pdb ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z, out of line at retail 0x007712F0 (`ret 8`:
+    // ++VirtualDeedID, VirtualDeed = deed, FrameToClearVirtualDeed = CWorld::GetFrame() + ConstantFPS * duration). Declaration only.
+    void PostVirtualDeed(EOpinionDeedType deed, float duration);         // 0x007712F0
+#endif
 private:
     unsigned long    DefStack_[3];                       // +0x0c std::vector<long> DefStack (retail STLport, 12 bytes)
     bool             UseNavLineOfSight;                  // +0x18

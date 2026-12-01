@@ -189591,7 +189591,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007712f0'
-        Module = 'CTCOpinionSource_007712f0'
+        Module = 'CTCOpinionSource'
         Source = '00/77/CTCOpinionSource007712f0_OnActivate_007712f0.cpp'
         TestSource = '00/77/CTCOpinionSource007712f0_OnActivate_007712f0_test.cpp'
         PassPattern = '007712f0_TEST PASS'
@@ -237892,7 +237892,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0089c560'
-        Module = 'CGameScriptInterfaceMethods'
+        Module = 'CGameScriptInterface'
         Source = '00/89/CGameScriptInterfaceMethods_EntityPostOpinionDeedToAll_0089c560.cpp'
         TestSource = '00/89/CGameScriptInterfaceMethods_EntityPostOpinionDeedToAll_0089c560_test.cpp'
         PassPattern = '0089c560_TEST PASS'

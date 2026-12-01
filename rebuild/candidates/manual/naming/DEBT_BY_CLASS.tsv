@@ -566,3 +566,5 @@ CGameScriptInterface / CThing	0x0089CD70	row-local model (HEAD, unchanged)	RHP33
 CAnimFilterBase	0x0092D7C0	pick-any NEQ (HEAD)	R525-1 / RHP25-2	??_GCAnimFilterBase@@UAEPAXI@Z reads EQ_AMBIG (NEQ 0x00429A45, EQ 0x00834CD0), leaf=n reach=n, same line in HEAD's object
 CCombatSequence*	0x00909A00	row-local model (retired)	NF560-4	retired by HP33 (plain include of engine/CCombatSequenceBase.h with the _ACCESSORS opt-in)
 CWorldMap / std::set<CCharString>	0x00501450	leaf-referenced NEQ (HEAD, identical)	RN564-2	insert_unique 0x004AC380 and _M_erase (ADDR_CONFLICT 0x00CD2919) copies, identical to HEAD's object; the run removed three other NEQ copies
+CGameScriptInterface / CThing	0x0089CD70	row-local model (retired)	RHP33-2	retired by HP34 (engine CThing GetTC form)
+CGameScriptInterface	0x0089C560	strict WARN 2 (HEAD views)	HP34	HEADER_POLICY WARN 2 on both sides (HEAD's row-local views kept); the engine form clears it (HP34 NOTES)

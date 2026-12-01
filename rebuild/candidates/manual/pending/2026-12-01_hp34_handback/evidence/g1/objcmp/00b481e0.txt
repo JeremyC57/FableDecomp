@@ -1,0 +1,6 @@
+graded False ?RenderPrimitive@CEngineLightingManager@@QAEJPAVCEngineInternalPrimitiveBase@@JJ@Z -> ?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+leaf_raw_equal True leaf_masked_equal True 50 50
+DEF ??_H@YGXPAXIHP6EPAX0@Z@Z - -> pickany/code
+DEF ?GetType@CEnginePersistentPrimitiveBase@@QBEJXZ - -> pickany/code
+DEF ?RenderPrimitive@CEngineLightingManager@@QAEJPAVCEngineInternalPrimitiveBase@@JJ@Z strong/code -> -
+DEF ?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z - -> strong/code

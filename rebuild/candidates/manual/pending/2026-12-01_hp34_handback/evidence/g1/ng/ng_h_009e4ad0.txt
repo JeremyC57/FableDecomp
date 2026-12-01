@@ -1,0 +1,4 @@
+009e4ad0 CDriveManager::Initialise MATCH
+FAIL 009e4ad0 self   split_unknown    ?Initialise@CDriveManager_Methods@@QAEHPAVCSystemManager@@@Z   [landed: ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z]
+FAIL LOCAL_CLASS CDriveManager_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

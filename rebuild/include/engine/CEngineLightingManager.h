@@ -208,6 +208,12 @@ public:
     // ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveLight@@@Z (the point-light overload). Declaration only.
     void AddLightPrimitive(const CEngineInternalPrimitiveLight& light);   // 0x00B47FD0
 #endif
+#ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_ADDSPOTLIGHTPRIMITIVE
+    // NF563 header-lane opt-in (row 0x00B481E0 RenderPrimitive): Ego_r.pdb 0x009BD5D0 / FableWin.pdb
+    // ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z (the spot-light overload, retail 0x00B480E0,
+    // agree_pdb). Declaration only.
+    void AddLightPrimitive(const class CEngineInternalPrimitiveShadowedSpotLight& light);   // 0x00B480E0
+#endif
 #ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_SPOTLIGHT
     // Opt-in (bwf1 / agentC2, row 0x00BB3E80): Ego_r.pdb / FableWin.pdb ?SetupShaderSpotLight@CEngineLightingManager@@QAEXABVCMatrix3x4@@@Z (0x00B47390).
     void SetupShaderSpotLight(const CMatrix3x4& transform);              // 0x00B47390

@@ -1,0 +1,4 @@
+00a00940   WARN RELOC_NAME: ?Helper@C@@QAEHPAXH@Z -> 00a00950 labelled 'CCRC::Calc'
+00a00940   WARN STANDIN_LEAF ?CreateCRC@C@@QAEHXZ (catalog CGraphicBankStateBlock::CreateCRC; generic placeholder)
+00a00940   RELOCATION_MATCH PASS   CreateCRC
+  00a00940 RELOCATION_MATCH CGraphicBankStateBlock::CreateCRC

@@ -1,0 +1,28 @@
+## ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z
+self_symbols: 0  reloc_bindings: 0
+src/tests text definers of 'PostVirtualDeed':
+include (declarations/bodies):
+## ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z
+self_symbols: 0  reloc_bindings: 0
+src/tests text definers of 'CDriveManager::Initialise':
+rebuild/src/compiled/00/9a/CSystemManager_Initialise_009a6610.cpp
+include (declarations/bodies):
+## ?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z
+self_symbols: 0  reloc_bindings: 0
+src/tests text definers of 'CGameScriptInterface::EntityPostOpinionDeedToAll':
+rebuild/src/compiled/00/89/CGameScriptInterfaceMethods_EntityPostOpinionDeedToAll_0089c560.cpp
+rebuild/tests/00/89/CGameScriptInterfaceMethods_EntityPostOpinionDeedToAll_0089c560_test.cpp
+include (declarations/bodies):
+## ?CreateCRC@CGraphicBankStateBlock@@UAEKXZ
+self_symbols: 0  reloc_bindings: 0
+src/tests text definers of 'CGraphicBankStateBlock::CreateCRC':
+include (declarations/bodies):
+## ?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+self_symbols: 0  reloc_bindings: 0
+src/tests text definers of 'CEngineLightingManager::RenderPrimitive':
+rebuild/src/compiled/00/b4/CEngineLightingManager_RenderPrimitive_00b481e0.cpp
+rebuild/tests/00/b4/CEngineLightingManager_UpdateShadowedSpotLights_00b47bc0_test.cpp
+rebuild/tests/00/b4/CEnginePrimitiveRenderer2D_Render_00b4a700_test.cpp
+rebuild/tests/00/b4/CEngineShadowRenderer_UpdateShadowSpace_00b4d370_test.cpp
+include (declarations/bodies):
+Note: the three test-file hits for CEngineLightingManager::RenderPrimitive are stub definitions inside other rows' tests (their own TUs, not row objects; R508-1); the 0x009A6610 / 0x0089C560 hits are comments or the row itself. No second definer of any new self.

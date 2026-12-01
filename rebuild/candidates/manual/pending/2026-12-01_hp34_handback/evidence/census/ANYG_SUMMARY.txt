@@ -1,0 +1,14 @@
+0041cd13 0  | # leaf ??RCAnimFilterNoGroup@@UBE_NABVCAnimationEntry@@@Z  source_a=yes  
+00834cc0 0  | # leaf ??RCAnimFilterAnyGroup@@UBE_NABVCAnimationEntry@@@Z  source_a=yes  
+00830dd0 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?InitialiseMovementSpeeds@CThingAICreature@@QAEXXZ  source_a=yes  
+008619c0 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?AddCombinationIdles@?A0x31ba57cb@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z  
+008a8c60 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?EntitySetAsSittingOnFloor@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z  source_
+0090cc40 0  | # leaf ?IsRunnable@CAIStateGroup_MinionGossip@@MAE_NXZ  source_a=yes  
+0090d030 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?Update@CAIStateGroup_MinionGossip@@MAEXXZ  source_a=no  source a unavailable: relo
+0092c520 0  | # leaf ?IsInSleepTime@CAIStateGroup_MinionSleep@@QBE_NXZ  source_a=yes  
+0092d7c0 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?Update@CAIStateGroup_GoToBed@@UAEXXZ  source_a=yes  
+0092da20 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?Update@CAIStateGroup_MinionSleep@@UAEXXZ  source_a=yes  
+00938380 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ  source_a=yes  
+009392a0 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?Update@CAIStateGroup_SitRoundCampfire@@UAEXXZ  source_a=yes  
+0093b1d0 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?Update@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ  source_a=yes  
+00970610 1 EQ reach=n ??_GCAnimFilterAnyGroup@@UAEPAXI@Z | # leaf ?OnActivate@CAIStateGroupCreatureUseCoverBaseMethods@@QAEXXZ  source_a=yes  

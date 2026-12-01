@@ -1,0 +1,11 @@
+address	verdict	unit	reason
+00a00940	ready pending RHP34-1	hp34_r1	RELOCATION_MATCH both, leaf raw-equal 12, strict PASS both, all gates; RHP34-1 (the only CalcCRC body a link finds is 0x00A25040's NEQ pick-any copy): default HELD. If held, these leave with it: TABLE_CHANGES delete ?Helper@C@@QAEHPAXH@Z and add ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (witness 0x00A00940), EXPECTED_MOVES 0x00A00940 and 0x00A00950 (agree_pdb +4 instead of +5), and the CBankStateBlock.h opt-in (its only user)
+00b481e0	ready	hp34_r1	RELOCATION_MATCH both, leaf raw-equal 50, strict HEADER_POLICY -> PASS, all gates
+007712f0	ready	hp34_r1	RELOCATION_MATCH both, leaf raw-equal 69, strict HEADER_POLICY -> PASS, all gates; unit with 0x0089C560
+0089c560	ready	hp34_r1	RELOCATION_MATCH both, leaf raw-equal 269, strict HEADER_POLICY both (WARN 2 = 2, HEAD's views: DEBT), non-strict PASS both, all gates
+00834cd0	ready	hp34_r1	RELOCATION_MATCH both, leaf raw-equal 31, strict HEADER_POLICY -> PASS, all gates; unit with 0x008350D0 (RULINGS RHP34-2)
+008350d0	ready	hp34_r1	RELOCATION_MATCH both, leaf raw-equal 24, strict HEADER_POLICY -> PASS, all gates; can land alone (only the ??_E slot line needs 0x00834CD0's respell)
+0089cd70	ready	hp34_r1	RELOCATION_MATCH both, leaf raw-equal 247, strict HEADER_POLICY -> PASS (HP33's DEBT RHP33-2 retired), all gates
+009e4ad0	ready	hp34_r1	MATCH both (15), strict PASS both, all gates
+00909ba0	held	-	item 3: RHP34-3 (Reset_00905fd0 stand-in has two other emitters, 0x00908A20 / 0x00908B50); not probed this round
+009064b0	held	-	item 3: as 0x00909BA0

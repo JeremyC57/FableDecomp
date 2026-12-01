@@ -10541,7 +10541,7 @@ address	symbol	status	leaf_given
 00771230	?DrawPreparePrimitivesForRendering@CTCDriverBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
 00771250	?ScalarDeletingDestructor@CTCDriverBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00771290	?FrameUpdate@CTCOpinionSource@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
-007712f0	?OnActivate@CTCOpinionSource_007712f0@@QAEXJM@Z	RELOCATION_MATCH	OnActivate
+007712f0	?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z	RELOCATION_MATCH	?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z
 007713c0	?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z	RELOCATION_MATCH	SetupFromDef
 007714b0	?PushNewSourceDef@CTCOpinionSource@@QAE_NJ@Z	RELOCATION_MATCH	PushNewSourceDef
 00771510	?PopState@CStateStackOwner_00771510@@QAE_NXZ	RELOCATION_MATCH	PopState
@@ -13775,7 +13775,7 @@ address	symbol	status	leaf_given
 0089b330	?IsHeroNaked@CGameScriptInterface@@UBE_NXZ	RELOCATION_MATCH	?IsHeroNaked@CGameScriptInterface@@UBE_NXZ
 0089b390	?RemoveHeroClothing@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	?RemoveHeroClothing@CGameScriptInterface@@UBEXXZ
 0089b4d0	?RemoveHeroHairstyle@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	RemoveHeroHairstyle@CGameScriptInterface
-0089c560	?EntityPostOpinionDeedToAll@CGameScriptInterfaceMethods@@QBEXABUScriptMethods@@J@Z	RELOCATION_MATCH	EntityPostOpinionDeedToAll
+0089c560	?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z	RELOCATION_MATCH	?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z
 0089c670	?EntityPostOpinionDeedToRecipient@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@0@Z	RELOCATION_MATCH	EntityPostOpinionDeedToRecipient
 0089c710	?EntityPostOpinionDeedToRecipientVillage@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@0@Z	RELOCATION_MATCH	EntityPostOpinionDeedToRecipientVillage
 0089c7b0	?EntityPostOpinionDeedKeepSearchingForWitnesses@CGameScriptInterface@@UBEJABVCScriptThing@@W4EOpinionDeedType@@0@Z	RELOCATION_MATCH	EntityPostOpinionDeedKeepSearchingForWitnesses
@@ -18193,7 +18193,7 @@ address	symbol	status	leaf_given
 009e4940	?Clear@CJoystick@@UAEXXZ	MATCH	?Clear@CJoystick@@UAEXXZ
 009e4950	?SetHasInputFocus@CJoystick@@UAEX_N@Z	MATCH	?SetHasInputFocus@CJoystick@@UAEX_N@Z
 009e4980	?ScalarDeletingDestructor@CJoystick@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-009e4ad0	?Initialise@CDriveManager_Methods@@QAEHPAVCSystemManager@@@Z	MATCH	Initialise
+009e4ad0	?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z	MATCH	?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z
 009e4ae0	?DriveExists@CDriveManager@@QAEJG@Z	RELOCATION_MATCH	DriveExists
 009e4b70	?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z	RELOCATION_MATCH	DeleteDirectory
 009e4f80	?Error@CSymbolMap@@IAAXABVCWideString@@JPBDZZ	RELOCATION_MATCH	?Error@CSymbolMap@@IAAXABVCWideString@@JPBDZZ
@@ -21404,7 +21404,7 @@ address	symbol	status	leaf_given
 00b47980	?FrameEnd@CEngineLightingManager@@UAEXJ@Z	RELOCATION_MATCH	FrameEnd@CEngineLightingManager
 00b47bc0	?UpdateShadowedSpotLights@CEngineLightingManager@@AAEXXZ	RELOCATION_MATCH	?UpdateShadowedSpotLights@CEngineLightingManager@@AAEXXZ
 00b480e0	?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z	RELOCATION_MATCH	AddLightPrimitive
-00b481e0	?RenderPrimitive@CEngineLightingManager@@QAEJPAVCEngineInternalPrimitiveBase@@JJ@Z	RELOCATION_MATCH	RenderPrimitive
+00b481e0	?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	RELOCATION_MATCH	?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
 00b48e10	?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@UAEXXZ	RELOCATION_MATCH	Release
 00b49010	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	RELOCATION_MATCH	CreateMoreBlocks
 00b49300	??_GCShaderLight@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

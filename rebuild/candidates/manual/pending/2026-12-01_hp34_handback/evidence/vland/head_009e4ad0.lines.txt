@@ -1,0 +1,2 @@
+009e4ad0   MATCH            PASS   Initialise
+  009e4ad0 MATCH CDriveManager::Initialise

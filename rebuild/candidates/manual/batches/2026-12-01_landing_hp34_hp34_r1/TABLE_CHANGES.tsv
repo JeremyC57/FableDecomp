@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?PostDeed@OpinionSourceMethods@@QAEXJM@Z	007712f0	0089c560	F560-3 / F562-1: 0x0089C560 now calls ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z; census: the stand-in is in no other table line and only 0x0089C560's HEAD source and self-contained test spell it
+add	?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z	007712f0	0089c560	the pair the new object binds; 0x007712F0's self is respelled to the same Ego_r + FableWin spelling in this run (unit 007712f0)

@@ -1,0 +1,5 @@
+00b481e0 CEngineLightingManager::RenderPrimitive RELOCATION_MATCH
+OK   00b47fd0 +e     agree_pdb        ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveLight@@@Z
+OK   00b480e0 +21    agree_pdb        ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z
+OK   00b481e0 self   agree_pdb        ?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+NAME_GATE PASS

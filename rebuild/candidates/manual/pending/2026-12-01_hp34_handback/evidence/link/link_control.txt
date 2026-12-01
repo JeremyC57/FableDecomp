@@ -1,0 +1,7 @@
+## set 0: 11 objects, duplicates 0 
+## set 1: 13 objects, duplicates 2 
+  DUP ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z plant_009e4ad0.obj 009e4ad0.obj;
+  DUP ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z plant_007712f0.obj 007712f0.obj;
+## added by set 1: 2
+  NEWDUP ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z plant_009e4ad0.obj 009e4ad0.obj;
+  NEWDUP ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z plant_007712f0.obj 007712f0.obj;

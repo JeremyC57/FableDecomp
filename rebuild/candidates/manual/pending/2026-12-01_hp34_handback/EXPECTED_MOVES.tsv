@@ -1,0 +1,8 @@
+address	head_status	new_status	note
+007712f0	split_unknown	agree_pdb	SPLIT_CLOSED 2->1 spellings (unit:007712f0,unit:0089c560)
+00834cd0	rtti_conflict	agree_pdb	CHANGED 1->1 spellings (unit:00834cd0,unit:008350d0)
+0089c560	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:0089c560)
+009e4ad0	split_unknown	split_fixable	CHANGED 2->2 spellings (unit:009e4ad0)
+00a00940	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:00a00940)
+00a00950	split_unknown	split_fixable	CHANGED 5->5 spellings (unit:00a00940)
+00b481e0	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:00b481e0)

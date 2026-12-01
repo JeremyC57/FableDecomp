@@ -267,6 +267,7 @@ T1	signature	CBankFileAsyncData	2	1	engine/CBankFileAsyncData.h	0129b8a0 0129b8b
 T1	signature	CCombatManager	2	4	engine/CCombatManager.h	006e9360 006edc50
 T1	signature	CDisplayManager	2	3	engine/CDisplayManager.h	009be750 009bf7e0
 T1	signature	CDraggableInto	2	1		0124b2a8 0124b2b0
+T1	signature	CDriveManager	2	2	engine/CDriveManager.h	009e4ad0 009e4da0
 T1	signature	CEnginePrimitiveManagerOcclusionBase	2	3	engine/CEnginePrimitiveManagerOcclusionBase.h	00b90270 00b903d0
 T1	signature	CGameTimeManager	2	1	engine/CGameTimeManager.h	006bb860 006bb940
 T1	signature	CManager	2	2	engine/CManager.h	0041db84 0066e9e9
@@ -307,7 +308,6 @@ T1	signature	CDataBank	1	1		0129b528
 T1	signature	CDefinitionManager	1	1	engine/CDefinitionManager.h	009adae0
 T1	signature	CDiskFileWin32	1	1	engine/CDiskFileWin32.h	0099a6a0
 T1	signature	CDrawQuestInfo	1	1		0064a3ed
-T1	signature	CDriveManager	1	1	engine/CDriveManager.h	009e4da0
 T1	signature	CEngineInternalPrimitiveOcclusionBase	1	1	engine/CEngineInternalPrimitiveOcclusionBase.h	00b9c660
 T1	signature	CEnginePrimitiveManager	1	2	engine/CEnginePrimitiveManager.h	00bacdb0
 T1	signature	CEnginePrimitiveRenderer	1	1	engine/CEnginePrimitiveRenderer.h	00b32ad0
@@ -4388,7 +4388,7 @@ T3	-	SContext_00c62500	2	3		00c47170 00c471c0
 T3	-	SEventKey	2	4		00c25ce0 00c25d50
 T3	-	SortHeap	2	4		00a71a40 00cbc470
 T3	-	TransferMapBinary	2	3		006327a0 00632af0
-T3	-	TransferVector	2	6		00464841 004720c3
+T3	-	TransferVector	2	7		00464841 004720c3
 T3	-	_Insert	2	5		0053caa0 005794c3
 T3	-	_Rb_tree_node_base	2	4		0041c7e0 0041c800
 T3	-	_String_base	2	7		00565a30 0099c550
@@ -4762,7 +4762,6 @@ T3	-	CDistanceFalloff_00c1bda0	1	3		00c1bda0
 T3	-	CDrawAutoPickups	1	2		00c43fd0
 T3	-	CDrawQuestInfo	1	2		0064fc23
 T3	-	CDriveManager	1	2	engine/CDriveManager.h	009e4ae0
-T3	-	CDriveManager_Methods	1	2		009e4ad0
 T3	-	CDspGain	1	3		00c69680
 T3	-	CEAXBuffer	1	2	engine/CEAXBuffer.h	00c61610
 T3	-	CEAXListener	1	3	engine/CEAXListener.h	00c60410
@@ -5291,7 +5290,6 @@ T3	-	CTCInventory_Retail	1	2		00581d2a
 T3	-	CTCKrakenTentacle	1	2	engine/CTCKrakenTentacle.h	004dcd2b
 T3	-	CTCMapwho_00c2bb10	1	2		00c2bb10
 T3	-	CTCMeshAutomaticEntityCreator	1	2		0072e4c0
-T3	-	CTCOpinionSource_007712f0	1	2		007712f0
 T3	-	CTCPhysicsBase	1	3	engine/CTCPhysicsBase.h	008803e0
 T3	-	CTCPhysicsNavigator	1	2	engine/CTCPhysicsNavigator.h	00863260
 T3	-	CTCPhysicsStandard	1	2	engine/CTCPhysicsStandard.h	00c1bad0
@@ -7477,7 +7475,6 @@ T3	emit ?CanRelocateData@CEngineLandscapePatch@@EBE_NJ@Z	CEngineLandscapePatch	1
 T3	emit ?PeekSceneFilterFlags@CEngineLandscapeRenderer@@UBEKXZ	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b6ca10
 T3	emit ??_ECEngineLandscapeRenderer@@UAEPAXI@Z	CEngineLandscapeRenderer	1	1	engine/CEngineLandscapeRenderer.h	00b6cab0
 T3	emit ?FrameEnd@CEngineLightingManager@@UAEXABVCEngineComponentParams@@@Z	CEngineLightingManager	1	1	engine/CEngineLightingManager.h	00b47980
-T3	emit ?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPri	CEngineLightingManager	1	1	engine/CEngineLightingManager.h	00b481e0
 T3	emit ?FrameStart@CEngineOcclusionManager@@UAEXABVCEngineComponentParams@@@Z	CEngineOcclusionManager_FrameStart	1	1		00b8dbe0
 T3	emit ?IsBusy@CEngineParticleSimulationRenderData@@UBE_NXZ	CEngineParticleSimulationRenderData	1	1	engine/CEngineParticleSimulationRenderData.h	00bb6420
 T3	emit ?RenderPrimitive@CEnginePrimitiveChangerManager@@UAE?AW4ERendered@@AAVCEngineInt	CEnginePrimitiveChangerManager	1	1		00bc5970
@@ -7571,7 +7568,6 @@ T3	emit ?GetScriptingStateGroup@CGameScriptInterface@@UAE?AW4EScriptingStateGrou
 T3	emit ?SetKillSelfAndStealableItemAfterReachingDestination@CGameScriptInterface@@UAEXV	CGameScriptInterface	1	1	engine/CGameScriptInterface.h	008a5ff0
 T3	emit ?SetQuestCardObjective@CGameScriptInterface@@UBEXABVCCharString@@000@Z	CGameScriptInterfaceMethods	1	1		00896a30
 T3	emit ?StartMovieSequence@CGameScriptInterface@@UAEXABVCCharString@@AAVCScriptGameReso	CGameScriptInterfaceMethods	1	1		0089b110
-T3	emit ?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinio	CGameScriptInterfaceMethods	1	1		0089c560
 T3	emit ?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@00_	CGameScriptInterfaceMethods	1	1		0089f910
 T3	emit ?CreateEffect@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVe	CGameScriptInterfaceMethods	1	1		0089f9e0
 T3	emit ?CreateExperienceOrb@CGameScriptInterface@@UBE?AVCScriptThing@@ABVC3DVector@@J@Z	CGameScriptInterfaceMethods	1	1		0089fbb0

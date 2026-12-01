@@ -1,0 +1,2 @@
+00a00940   RELOCATION_MATCH PASS   CreateCRC
+  00a00940 RELOCATION_MATCH CGraphicBankStateBlock::?CreateCRC@CGraphicBankStateBlock@@UAEKXZ

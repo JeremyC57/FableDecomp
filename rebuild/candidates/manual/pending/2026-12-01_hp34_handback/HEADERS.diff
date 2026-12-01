@@ -1,0 +1,88 @@
+--- a/rebuild/include/engine/CBankStateBlock.h
++++ b/rebuild/include/engine/CBankStateBlock.h
+@@ -18,6 +18,10 @@
+ protected:
+ #ifdef FABLE_RETAIL_MESHBANK_STATE_CALCCRC_PASS29
+     unsigned long CalcCRC(void* data, unsigned long length) { return CCRC::Calc(0, data, length); }
++#elif defined(FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE)
++    // NF563 header-lane opt-in (row 0x00A00940 CGraphicBankStateBlock::CreateCRC): FableWin.pdb ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z, out of
++    // line at retail 0x00A00950 (thiscall, `ret 8`, CCRC::Calc expanded in it; CreateCRC 0x00A00940 calls it with `this` left in ecx). Declaration only.
++    unsigned long CalcCRC(void* data, unsigned long length);             // 0x00A00950
+ #endif
+     virtual void Set(const CBankStateBlock* block) = 0;                  // slot 3
+ };
+--- a/rebuild/include/engine/CDriveManager.h
++++ b/rebuild/include/engine/CDriveManager.h
+@@ -14,6 +14,9 @@
+ class CWideString;
+ enum EDriveReturn;                                           // MS forward enum
+ #endif
++#ifdef FABLE_RETAIL_CDRIVEMANAGER_INITIALISE
++enum ESystemCode;                                            // MS forward enum (defined in engine/CSystemManager.h)
++#endif
+ #ifdef FABLE_RETAIL_CDRIVEMANAGER_PATH
+ #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+ // Original Ego_r complete type a411: singleton base4 and private SystemManager+4.
+@@ -23,7 +26,7 @@
+ public:
+  virtual ~CDriveManager();
+ };
+-FABLE_STATIC_ASSERT(sizeof(CDriveManager)==8);
++FABLE_STATIC_ASSERT_AT(26, sizeof(CDriveManager)==8);
+ #else
+ #pragma pack(push, 1)
+ class CDriveManager {
+@@ -35,14 +38,20 @@
+     // Reached through CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get() (PClass 0x013CAA28; Ego_r dynamic initializer).
+     EDriveReturn DeleteFileW(const CWideString& path);           // 0x009E4BC0
+ #endif
++#ifdef FABLE_RETAIL_CDRIVEMANAGER_INITIALISE
++    // HP34 header-lane opt-in (F562-2, row 0x009E4AD0): Ego_r.pdb + FableWin.pdb ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z
++    // (out of line at retail 0x009E4AD0: `mov [ecx+4],arg ; mov eax,1 ; ret 4`, byte-identical to Ego_r 0x00B36590; called by
++    // CSystemManager::Initialise 0x009A6610 where Ego_r 0x00AF46B0 calls it). Declaration only; no layout change.
++    ESystemCode Initialise(CSystemManager* system_manager);      // 0x009E4AD0
++#endif
+     void*           __vftable;                               // +0x00 vptr, or first dword of a flattened base subobject
+     CSystemManager* SystemManager;                           // +0x04
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CDriveManager) == 0x8);
+-FABLE_STATIC_ASSERT(offsetof(CDriveManager, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CDriveManager, SystemManager) == 0x4);
++FABLE_STATIC_ASSERT_AT(43, sizeof(CDriveManager) == 0x8);
++FABLE_STATIC_ASSERT_AT(44, offsetof(CDriveManager, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(45, offsetof(CDriveManager, SystemManager) == 0x4);
+ 
+ #endif // FABLE_RETAIL_CDRIVEMANAGER_PATH
+ #endif // FABLE_ENGINE_CDRIVEMANAGER_H
+--- a/rebuild/include/engine/CEngineLightingManager.h
++++ b/rebuild/include/engine/CEngineLightingManager.h
+@@ -208,6 +208,12 @@
+     // ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveLight@@@Z (the point-light overload). Declaration only.
+     void AddLightPrimitive(const CEngineInternalPrimitiveLight& light);   // 0x00B47FD0
+ #endif
++#ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_ADDSPOTLIGHTPRIMITIVE
++    // NF563 header-lane opt-in (row 0x00B481E0 RenderPrimitive): Ego_r.pdb 0x009BD5D0 / FableWin.pdb
++    // ?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z (the spot-light overload, retail 0x00B480E0,
++    // agree_pdb). Declaration only.
++    void AddLightPrimitive(const class CEngineInternalPrimitiveShadowedSpotLight& light);   // 0x00B480E0
++#endif
+ #ifdef FABLE_RETAIL_CENGINELIGHTINGMANAGER_SPOTLIGHT
+     // Opt-in (bwf1 / agentC2, row 0x00BB3E80): Ego_r.pdb / FableWin.pdb ?SetupShaderSpotLight@CEngineLightingManager@@QAEXABVCMatrix3x4@@@Z (0x00B47390).
+     void SetupShaderSpotLight(const CMatrix3x4& transform);              // 0x00B47390
+--- a/rebuild/include/engine/CTCOpinionSource.h
++++ b/rebuild/include/engine/CTCOpinionSource.h
+@@ -62,6 +62,12 @@
+     // retail (FrameUpdate stores 1 to +0x77 of the attached berserk opinion source in place, 0x0078D337). No layout change.
+     void SetReactNonstop(bool value) { ReactNonstopFlag = value; }
+ #endif
++#ifdef FABLE_RETAIL_CTCOPINIONSOURCE_POSTVIRTUALDEED
++    // HP34 header-lane opt-in (F562-1 / F560-3; rows 0x007712F0 and its caller 0x0089C560 CGameScriptInterface::EntityPostOpinionDeedToAll):
++    // Ego_r.pdb + FableWin.pdb ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z, out of line at retail 0x007712F0 (`ret 8`:
++    // ++VirtualDeedID, VirtualDeed = deed, FrameToClearVirtualDeed = CWorld::GetFrame() + ConstantFPS * duration). Declaration only.
++    void PostVirtualDeed(EOpinionDeedType deed, float duration);         // 0x007712F0
++#endif
+ private:
+     unsigned long    DefStack_[3];                       // +0x0c std::vector<long> DefStack (retail STLport, 12 bytes)
+     bool             UseNavLineOfSight;                  // +0x18

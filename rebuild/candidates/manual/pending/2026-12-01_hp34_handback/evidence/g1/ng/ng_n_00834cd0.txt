@@ -1,0 +1,5 @@
+00834cd0 CAnimFilterAnyGroup::`scalar deleting destructor' RELOCATION_MATCH
+OK   00834cd0 self   agree_pdb        ??_GCAnimFilterAnyGroup@@UAEPAXI@Z
+OK   00bfe9bc +12    agree_pdb        ??3@YAXPAX@Z
+OK   0122ffcc +a     split_fixable    ??_7CAnimFilterBase@@6B@   [landed: ??_7CAnimFilter@@6B@]
+NAME_GATE PASS

@@ -1226,3 +1226,14 @@ passed. Tools this round: pk_all `--merge-anon` (land_check's default now: ident
 0x00979870), the RN564-2 exemption, the hand-check fix, and precheck's relabel format check. NF564 departures (its NOTES): edits and
 gates before its lock (the marker blocked it); a `cp` naming /dev/null (refused); a `ps | grep` check; an unquoted heredoc (fixed before
 gates); EXPECT_link.txt restored from the session record after a cleanup. NF565 and NF566 (two naming agents) and HP34 run.
+
+**HP34 landed** (2026-12-01, RHP34-1..4): three add-only header opt-ins and 5 rows; agree_pdb 32,615 -> 32,618. Before the run the
+coordinator first applied NF564's two derived self-equal leaf pairs (tracker 0 moves; advisor: omitted adds, not unneeded lines). Then
+the advisor's checks: llvm-nm found `??_GCAnimFilterBase@@UAEPAXI@Z` still defined in both new objects of the 0x00834CD0 / 0x008350D0
+unit, so it was pulled (RHP34-2; it returns with 0x00429A45's NoGroup respell); 0x00A00940 was held (RHP34-1, NF532-4) and
+CBankStateBlock.h's opt-in left with it. 0x007712F0's GetFrame callee, which HP33's HOLDS called a stand-in, is the PDB spelling at
+agree_pdb 0x0049D870, so that unit stayed. Includers: all six CDriveManager.h includers outside the run (its asserts are pinned with
+FABLE_STATIC_ASSERT_AT) and two each for CEngineLightingManager.h / CTCOpinionSource.h, graded before and after: 10 of 10 objects
+identical. T3: nf374 0x00B480E0 closed; HP34's route4-identity close went with the pulled unit. Every land_all stage passed first time.
+HP34 departures (its NOTES): one `sleep 0`; an unquoted heredoc (repaired); census objects compiled while NF564's marker was up (none of
+their sources were NF564 rows). HP35 takes the header slot.

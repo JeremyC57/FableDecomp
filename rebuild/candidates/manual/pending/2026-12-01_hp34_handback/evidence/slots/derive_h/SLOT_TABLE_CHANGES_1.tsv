@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??_ECAnimFilterAnyGroup@@UAEPAXI@Z	00834cd0	008350d0	HP26 slot witness: ??_7CAnimFilterAnyGroup@@6B@ slot 2 emitted by landed row 008350d0 (other_spelling; target rtti_conflict)
+add	??RCAnimFilterBase@@UBE_NABVCAnimationEntry@@@Z	00bfea08	008350d0	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 0 emitted by landed row 008350d0 (other_spelling; target agree_std)
+add	??_ECAnimFilterBase@@UAEPAXI@Z	00bfea08	00834cd0	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 0 emitted by landed row 00834cd0 (other_spelling; target agree_std)
+add	?Clone@CAnimFilterBase@@UBEPAV1@XZ	00bfea08	008350d0	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 1 emitted by landed row 008350d0 (other_spelling; target agree_std)

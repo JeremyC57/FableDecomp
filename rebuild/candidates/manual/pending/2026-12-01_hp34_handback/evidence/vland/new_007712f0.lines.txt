@@ -1,0 +1,3 @@
+007712f0   WARN STANDIN_LEAF ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z (catalog CTCOpinionSource_007712f0::OnActivate; names another function)
+007712f0   RELOCATION_MATCH PASS   OnActivate
+  007712f0 RELOCATION_MATCH CTCOpinionSource_007712f0::?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z

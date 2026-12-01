@@ -1,0 +1,11 @@
+RHP10-7 probe (HP34, 2026-12-01) for ??_7CAnimFilterAnyGroup@@6B@ (new definers 0x00834CD0 / 0x008350D0 on engine/CAnimFilterAnyGroup.h):
+probe = destructor-only FableVt7Probe : CAnimFilterAnyGroup (destructor passes `this` out so the table is emitted), VC7.1 /O2 /Oy /W3.
+probe   ??_7FableVt7Probe@@6B@: slot 0 ??RCAnimFilterAnyGroup@@UBE_NABVCAnimationEntry@@@Z, slot 1 ?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ,
+        slot 2 ??_EFableVt7Probe@@UAEPAXI@Z  -> 3 slots = retail 0x0127261C's count (rtti-vtables-full: 0x00834CC0 / 0x008350D0 / 0x00834CD0);
+        override slots carry symbols scoped to CAnimFilterAnyGroup (HP11 scope check), the destructor slot the probe's own.
+control (header copy with the Clone override dropped): slot 1 __purecall -> DIFF from retail slot 1 (0x008350D0), as required.
+Unit objects (witness501s slots_obj, evidence/slots/derive_n/PAIRS.tsv): new 0x00834CD0 / 0x008350D0 ??_7CAnimFilterAnyGroup = [??R -> 00834cc0,
+  Clone -> 008350d0, ??_E -> 00834cd0], ??_7CAnimFilterBase = [__purecall, __purecall, ??_ECAnimFilterBase -> 0041cce4] = retail; HEAD's
+  0x00834CD0 object emitted a one-slot ??_7CAnimFilterBase (??_E at slot 0 -> 0x00BFEA08, wrong), HEAD's 0x008350D0 object a ??_7CAnimFilterBase
+  with stand-in slot names (??RCAnimFilterBase / ?Clone@CAnimFilterBase -> purecall). The new form is the one the ten landed engine-header
+  emitters already link (HP33 census: 0x008A8C60, 0x0090D030, 0x0092DA20, 0x00938380, 0x009392A0 ...), so no new ??_7 form enters the link.

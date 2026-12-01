@@ -1,0 +1,11 @@
+HP34 definer link (RHP8-6), stated before the run (2026-12-01):
+Set 0 = the eight HEAD objects (work/obj_gh) + HEAD objects of the landed selves of symbols the unit gains (0x0040F020 and 0x006804C0
+  ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@... , 0x00410DE0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z; gained pick-any by 0x0089CD70).
+Set 1 = the eight new objects (work/obj_gn) + the same three HEAD objects.
+unit: expected 0 duplicates added by set 1 over set 0.
+control: set 1 v set 1 + planted copies of the new 0x007712F0 and 0x009E4AD0 objects: expected exactly 2 NEWDUPs,
+  ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z and ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z.
+Second run (after the advisor review, stated before it): both sets also take the HEAD objects of the 13 other landed rows whose source names
+CAnimFilterAnyGroup (0x0041CD13, 0x00834CC0, 0x00830DD0, 0x008619C0, 0x008A8C60, 0x0090CC40, 0x0090D030, 0x0092C520, 0x0092D7C0,
+0x0092DA20, 0x00938380, 0x009392A0, 0x0093B1D0, 0x00970610 -- 0x00834CD0 / 0x008350D0 are the unit) -- every landed emitter of the new self
+??_GCAnimFilterAnyGroup@@UAEPAXI@Z (pick-any). Expected: unit 0 added; control exactly the same 2 NEWDUPs.

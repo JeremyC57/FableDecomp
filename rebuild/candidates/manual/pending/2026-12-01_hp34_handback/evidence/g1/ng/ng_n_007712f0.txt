@@ -1,0 +1,6 @@
+007712f0 CTCOpinionSource_007712f0::OnActivate RELOCATION_MATCH
+OK   0049d870 +1f    agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   007712f0 self   split_fixable    ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z   [landed: ?PostDeed@OpinionSourceMethods@@QAEXJM@Z]
+OK   00bfea70 +36    agree_pdb        __ftol2
+OK   01375550 +16    split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+NAME_GATE PASS

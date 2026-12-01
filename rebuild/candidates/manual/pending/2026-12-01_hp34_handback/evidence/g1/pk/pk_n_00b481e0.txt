@@ -1,0 +1,3 @@
+# leaf ?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z  source_a=yes  
+EQ        EQ                 004038c0 b        pickany     48 leaf=n reach=n ??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetType@CEnginePersistentPrimitiveBase@@QBEJXZ

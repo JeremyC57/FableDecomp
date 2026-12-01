@@ -1,0 +1,5 @@
+008350d0 CAnimFilterAnyGroup::Clone RELOCATION_MATCH
+OK   008350d0 self   agree_pdb        ?Clone@CAnimFilterAnyGroup@@UBEPAVCAnimFilterBase@@XZ
+OK   00bfea1a +3     agree_pdb        ??2@YAPAXI@Z
+OK   0127261c +10    split_fixable    ??_7CAnimFilterAnyGroup@@6B@   [landed: ??_7CAnimFilterSit@@6B@]
+NAME_GATE PASS

@@ -1,0 +1,7 @@
+009e4ad0	src	DIFF		rebuild/src/compiled/00/9e/CDriveManager_Initialise_009e4ad0.cpp
+009a6c20	src	DIFF		rebuild/src/compiled/00/9a/CCountedPointer_DeleteData_009a6c20.cpp
+009e4bc0	src	DIFF		rebuild/src/compiled/00/9e/CDriveManager_DeleteFile_009e4bc0.cpp
+004a5a40	src	DIFF		rebuild/src/compiled/00/4a/CWorld_UpdateFrame_004a5a40.cpp
+004a34f0	src	DIFF		rebuild/src/compiled/00/4a/CWorld_AutoLoadRegionLeaving_004a34f0.cpp
+009e4cb0	src	DIFF		rebuild/src/compiled/00/9e/CDriveManager_GetItemFromPath_009e4cb0.cpp
+004a21f0	src	DIFF		rebuild/src/compiled/00/4a/CWorld_LoadGameStateInternal_004a21f0.cpp

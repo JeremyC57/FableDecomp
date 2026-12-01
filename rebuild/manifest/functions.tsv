@@ -20873,7 +20873,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00771230	DrawPreparePrimitivesForRendering	CTCDriverBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00771250	`scalar_deleting_destructor'	CTCDriverBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\77\CLandscapeBackgroundPatch_vectordeletingdestructor_00771250.cpp
 00771290	FrameUpdate	CTCOpinionSource	__thiscall	void	1	CTCOpinionSource *	1	yes	accepted									
-007712f0	OnActivate	CTCOpinionSource_007712f0	__thiscall	void	1	CAIStateGroup_KidWatchHopscotch *	1	yes	accepted									
+007712f0	PostVirtualDeed	CTCOpinionSource	__thiscall	void	1	CAIStateGroup_KidWatchHopscotch *	1	yes	accepted									
 00771360	CTCOpinionSource	CTCOpinionSource	__thiscall	undefined	2	CTCOpinionSource *,CThing *	0	yes	accepted									
 007713c0	SetupFromDef	CTCOpinionSource	__thiscall	bool	2	CTCOpinionSource *,long	1	yes	accepted									
 007714b0	PushNewSourceDef	CTCOpinionSource	__thiscall	bool	2	CTCCreatureGroupTag *,CThingAICreature *	1	yes	accepted									

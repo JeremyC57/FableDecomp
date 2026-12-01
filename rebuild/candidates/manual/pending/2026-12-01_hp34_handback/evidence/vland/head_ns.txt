@@ -1,0 +1,11 @@
+00a00940 rc=0 00a00940   RELOCATION_MATCH PASS   CreateCRC
+00b481e0 rc=0 00b481e0   RELOCATION_MATCH PASS   RenderPrimitive
+007712f0 rc=0 007712f0   RELOCATION_MATCH PASS   OnActivate
+0089c560 rc=0 0089c560   RELOCATION_MATCH PASS   EntityPostOpinionDeedToAll
+00834cd0 rc=0 00834cd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008350d0 rc=0 008350d0   RELOCATION_MATCH PASS   Clone
+0089cd70 rc=0 0089cd70   RELOCATION_MATCH PASS   CanThingBe_Heard_ByOtherThing
+009e4ad0 rc=0 009e4ad0   MATCH            PASS   Initialise
+ALLDONE
+009e4ad0 rc=0 009e4ad0   MATCH            PASS   Initialise
+ALLDONE

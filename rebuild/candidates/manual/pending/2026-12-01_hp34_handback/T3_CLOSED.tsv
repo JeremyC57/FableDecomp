@@ -1,0 +1,3 @@
+tag	column2	line_at_HEAD	answered_by	note
+route4-identity	0x00834CD0	1827	00834cd0	answered: 0x00834CD0 respelled to ??_GCAnimFilterAnyGroup@@UAEPAXI@Z in this run (+ the ??_E slot pair)
+nf374	0x00B480E0	2966	00b481e0	answered: binder 0x00B481E0 moved off its row-local CEngineLightingManager / CEngineInternalPrimitiveBase stand-ins onto engine/CEngineLightingManager.h; its self and both AddLightPrimitive bindings are PDB spellings

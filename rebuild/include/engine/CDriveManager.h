@@ -14,6 +14,9 @@ class CSystemManager;
 class CWideString;
 enum EDriveReturn;                                           // MS forward enum
 #endif
+#ifdef FABLE_RETAIL_CDRIVEMANAGER_INITIALISE
+enum ESystemCode;                                            // MS forward enum (defined in engine/CSystemManager.h)
+#endif
 #ifdef FABLE_RETAIL_CDRIVEMANAGER_PATH
 #include "engine/CTBaseSingletonNoDefaultAlloc.h"
 // Original Ego_r complete type a411: singleton base4 and private SystemManager+4.
@@ -23,7 +26,7 @@ class CDriveManager:public CTBaseSingletonNoDefaultAlloc<CDriveManager>{
 public:
  virtual ~CDriveManager();
 };
-FABLE_STATIC_ASSERT(sizeof(CDriveManager)==8);
+FABLE_STATIC_ASSERT_AT(26, sizeof(CDriveManager)==8);
 #else
 #pragma pack(push, 1)
 class CDriveManager {
@@ -35,14 +38,20 @@ public:
     // Reached through CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get() (PClass 0x013CAA28; Ego_r dynamic initializer).
     EDriveReturn DeleteFileW(const CWideString& path);           // 0x009E4BC0
 #endif
+#ifdef FABLE_RETAIL_CDRIVEMANAGER_INITIALISE
+    // HP34 header-lane opt-in (F562-2, row 0x009E4AD0): Ego_r.pdb + FableWin.pdb ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z
+    // (out of line at retail 0x009E4AD0: `mov [ecx+4],arg ; mov eax,1 ; ret 4`, byte-identical to Ego_r 0x00B36590; called by
+    // CSystemManager::Initialise 0x009A6610 where Ego_r 0x00AF46B0 calls it). Declaration only; no layout change.
+    ESystemCode Initialise(CSystemManager* system_manager);      // 0x009E4AD0
+#endif
     void*           __vftable;                               // +0x00 vptr, or first dword of a flattened base subobject
     CSystemManager* SystemManager;                           // +0x04
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CDriveManager) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CDriveManager, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CDriveManager, SystemManager) == 0x4);
+FABLE_STATIC_ASSERT_AT(43, sizeof(CDriveManager) == 0x8);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CDriveManager, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(45, offsetof(CDriveManager, SystemManager) == 0x4);
 
 #endif // FABLE_RETAIL_CDRIVEMANAGER_PATH
 #endif // FABLE_ENGINE_CDRIVEMANAGER_H

@@ -1,0 +1,2 @@
+0089cd70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0089cd70   HEADER_POLICY    -      CanThingBe_Heard_ByOtherThing

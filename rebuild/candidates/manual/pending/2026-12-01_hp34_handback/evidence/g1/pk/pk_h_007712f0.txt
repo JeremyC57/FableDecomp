@@ -1,0 +1,2 @@
+# leaf ?OnActivate@CTCOpinionSource_007712f0@@QAEXJM@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?GetConstantFPS@CMainGameComponent@@SIJXZ

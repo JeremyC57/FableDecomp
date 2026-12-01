@@ -1985,3 +1985,19 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Coordinator slip:** the PeekAllThings re-witness (witness 0x004ACF90, outside the run) was left in TABLE_CHANGES.tsv, so the lander
     stopped before writing; it moved to HAND_TABLE_CHANGES.tsv. land_check's hand check then read the same-symbol `replace` as unapplied;
     it now checks the witness for that case (tools commit).
+- **HP34 (2026-12-01; coordinator via the advisor):**
+  - **RHP34-1 (0x00A00940): held.** The add would give `?CalcCRC@CBankStateBlock@@IAEKPAXK@Z` a table address (0x00A00950) where the
+    landed 0x00A25040's pick-any copy reads NEQ (NF532-4 / NF559-1); the CBankStateBlock.h opt-in leaves with it. Route, one unit:
+    0x00A00950's self (identity first), 0x00A25040 onto a declaration-only CalcCRC, then 0x00A00940.
+  - **RHP34-2 (0x00834CD0 + 0x008350D0): a same-run port is enough for the new spelling** (unit 0048d400 the precedent), **but held:**
+    llvm-nm shows both new objects still define `??_GCAnimFilterBase@@UAEPAXI@Z`, which reads NEQ at 0x00429A45 once 0x00834CD0 stops
+    carrying that name (HEAD's pk had it EQ_AMBIG). They return with 0x00429A45's respell to `??_GCAnimFilterNoGroup@@UAEPAXI@Z`, after
+    which the Base spelling has no address. No exemption for this.
+  - **RHP34-3: a four-row unit yes, the two OnCreate rows alone no** (that would split 0x00905FD0 across landed rows). Conditions:
+    0x00905FD0's self respelled in the same unit if landed; every landed emitter of the PDB Reset spelling reads EQ there (`--addrs`);
+    0x009064B0's two ctor spellings get the same treatment.
+  - **RHP34-4: HP34's scope accepted.** An in-class InitNewInstance body does not retire 0x00AA7690's nf88 helper (GOTCHAS nf88 / nf387);
+    the item is the three chunk rows' port onto their engine headers, with 0x00AA7690 unchanged. HEADER_QUEUE NF562-1 corrected.
+  - **Checks (coordinator):** `?GetFrame@CWorld@@SIJXZ` (0x007712F0's callee) is the Ego_r / FableWin spelling and 0x0049D870 is
+    agree_pdb (6-byte getter as Ego_r 0x004A6BD0); HP33's HOLDS line calling it a stand-in was wrong. CDriveManager.h's assert lines are
+    pinned with `FABLE_STATIC_ASSERT_AT` (rebuild_abi.h; 1,452 headers use it); its includers were graded before and after.

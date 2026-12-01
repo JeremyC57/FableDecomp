@@ -1,0 +1,7 @@
+0089cd70 CGameScriptInterface::CanThingBe_Heard_ByOtherThing RELOCATION_MATCH
+FAIL 0040f020 +61    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004c73d0 +9c    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00744440 +91    split_fixable    ?GetSoundRadius@CTCPerceiveThing@@QBEMXZ   [landed: ?GetHearingRadius@CTCHearing_Retail@@QAEMXZ]
+OK   007446a0 +79    agree_pdb        ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+OK   0089cd70 self   agree_pdb        ?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+NAME_GATE FAIL (1)

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+007712f0   WARN STANDIN_LEAF ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z (catalog CTCOpinionSource_007712f0::OnActivate; names another function)
+007712f0   RELOCATION_MATCH PASS   OnActivate
+0089c560   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0089c560   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0089c560   WARN RELOC_NAME: ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z -> 007712f0 labelled 'CTCOpinionSource_007712f0::OnActivate'
+0089c560   RELOCATION_MATCH PASS   EntityPostOpinionDeedToAll
+0089cd70   RELOCATION_MATCH PASS   CanThingBe_Heard_ByOtherThing
+009e4ad0   MATCH            PASS   Initialise
+00b481e0   RELOCATION_MATCH PASS   RenderPrimitive
+
+WINS: 5
+  007712f0 RELOCATION_MATCH CTCOpinionSource_007712f0::?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z
+  0089c560 RELOCATION_MATCH CGameScriptInterfaceMethods::?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z
+  0089cd70 RELOCATION_MATCH CGameScriptInterface::?CanThingBe_Heard_ByOtherThing@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+  009e4ad0 MATCH CDriveManager::?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z
+  00b481e0 RELOCATION_MATCH CEngineLightingManager::?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z

@@ -1,0 +1,3 @@
+0089c560   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0089c560   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0089c560   HEADER_POLICY    -      EntityPostOpinionDeedToAll

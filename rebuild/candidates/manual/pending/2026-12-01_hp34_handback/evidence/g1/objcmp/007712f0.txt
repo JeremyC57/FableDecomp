@@ -1,0 +1,4 @@
+graded False ?OnActivate@CTCOpinionSource_007712f0@@QAEXJM@Z -> ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z
+leaf_raw_equal True leaf_masked_equal True 69 69
+DEF ?OnActivate@CTCOpinionSource_007712f0@@QAEXJM@Z strong/code -> -
+DEF ?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z - -> strong/code

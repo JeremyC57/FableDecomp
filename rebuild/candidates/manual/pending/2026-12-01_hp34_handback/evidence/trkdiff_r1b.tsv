@@ -1,0 +1,8 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	007712f0	split_unknown	agree_pdb	2	1	unit:007712f0,unit:0089c560	?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z (0089c560,self)
+CHANGED	00834cd0	rtti_conflict	agree_pdb	1	1	unit:00834cd0,unit:008350d0	??_GCAnimFilterAnyGroup@@UAEPAXI@Z (008350d0,self)
+CHANGED	0089c560	rtti_identified	agree_pdb	1	1	unit:0089c560	?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z (self)
+CHANGED	009e4ad0	split_unknown	split_fixable	2	2	unit:009e4ad0	?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z (self) || ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z (009a6610)
+CHANGED	00a00940	rtti_identified	agree_pdb	1	1	unit:00a00940	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ (self)
+CHANGED	00a00950	split_unknown	split_fixable	5	5	unit:00a00940	?Calc@CCRC@@SGKPBXK@Z (self) || ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (00a00940) || ?Helper@CFontBankStateBlock@@QAEHPAXH@Z (00a63890) || ?Helper@CShaderBankStateBlock@@QAEHPAXH@Z (00a62580) || ?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z (00a5f6a0)
+CHANGED	00b481e0	rtti_identified	agree_pdb	1	1	unit:00b481e0	?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z (self)
