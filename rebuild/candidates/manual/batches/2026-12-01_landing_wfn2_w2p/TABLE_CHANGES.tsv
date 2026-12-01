@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?PlayEffect@CTCPhysicalShieldSpell@@QAEXJABVCCharString@@0PAVCThing@@J@Z	0079deb0	0079e300	WN2B W2: 0x0079E300 and its co-binder 0x0079EB30 (the only other emitter, in this run) ported onto engine/CTCPhysicalShieldSpell.h bind the PDB protected PlayEffect (self of 0x0079DEB0); delete (NF517): the new pair is tabled under 0x0079E5F0; census: no other landed source declares PlayEffect(long, ..)

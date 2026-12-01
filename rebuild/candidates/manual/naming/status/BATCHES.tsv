@@ -323,7 +323,6 @@ T1	signature	CTCHero	1	1	engine/CTCHero.h	006c9fa0
 T1	signature	CTCIdleScheduler	1	1	engine/CTCIdleScheduler.h	00801920
 T1	signature	CTCInventoryBase	1	1		005bf482
 T1	signature	CTCInventoryExperience	1	1	engine/CTCInventoryExperience.h	0124f11c
-T1	signature	CTCPhysicalShieldSpell	1	1	engine/CTCPhysicalShieldSpell.h	0079deb0
 T1	signature	CTCRandomAppearanceMorph	1	1	engine/CTCRandomAppearanceMorph.h	0126653c
 T1	signature	CTCScriptedControl	1	2	engine/CTCScriptedControl.h	007137d0
 T1	signature	CTCShapeManager	1	1	engine/CTCShapeManager.h	00762580

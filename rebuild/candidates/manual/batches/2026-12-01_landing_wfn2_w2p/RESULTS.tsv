@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0079e300	ACCEPT	?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ	?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ	pool row: rebind 0x0079DEB0 to the PDB protected PlayEffect (port onto engine/CTCPhysicalShieldSpell.h); self unchanged; pending RN-W2B-2
+0079eb30	ACCEPT	?FrameUpdate@CTCPhysicalShieldSpell@@QAEXXZ	?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ	co-binder of 0x0079DEB0 (same PlayEffect stand-in); self QAE -> the PDB virtual UAE (Ego_r + FableWin); pending RN-W2B-2

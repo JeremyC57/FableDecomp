@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0079e300   RELOCATION_MATCH PASS   CancelMove
+0079eb30   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 2
+  0079e300 RELOCATION_MATCH CTCPhysicalShieldSpell::?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ
+  0079eb30 RELOCATION_MATCH CTCPhysicalShieldSpell::?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ

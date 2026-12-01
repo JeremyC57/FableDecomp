@@ -12,3 +12,4 @@ nf310	0x00662B10	port	binder 0x008D6780 declares GetAnimFromName returning CAnim
 nf309	0x0079DDB0	port	binder 0079e500: census (tools/census309.py, NF299 Q4): every stand-in binder binds through a class / scope in neither PDB name set, the wrong class, or a free stand-in where the PDB has a member: 0079e500:FREE
 nf309	0x00787BF1	port	binder 00787c0c: census (tools/census309.py, NF299 Q4): every stand-in binder binds through a class / scope in neither PDB name set, the wrong class, or a free stand-in where the PDB has a member: 00787c0c:FREE
 nf374	0x0082FB90	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0082EA50: stand-in class/namespace in the binder (NF299 Q4)
+nf307	0x0079DEB0	port	binder 0x0079E300 declares PlayEffect(long, const CCharString&, const CCharString&, CThing*, long) public; the PDB is protected (CIntelligentPointer<CThing>*, ..., CThingCreatureBase*, long): different types, port

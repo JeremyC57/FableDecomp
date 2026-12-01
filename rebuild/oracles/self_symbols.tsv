@@ -10966,7 +10966,7 @@ address	symbol	status	leaf_given
 0079dcb0	?IsShieldActive@CTCPhysicalShieldSpell@@QAE_NXZ	MATCH	HasPhysicsMesh
 0079dd80	?Contains@CTreeOwner_0079dd80@@QAEJJ@Z	RELOCATION_MATCH	Contains
 0079e250	?TakeDamage@CTCPhysicalShieldSpell@@QAEXM@Z	RELOCATION_MATCH	TakeDamage
-0079e300	?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ	RELOCATION_MATCH	CancelMove
+0079e300	?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ	RELOCATION_MATCH	?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ
 0079e3a0	?Pause@CTCPhysicalShieldSpell@@QAEXXZ	RELOCATION_MATCH	Pause
 0079e420	?PlayShieldEffects@CTCPhysicalShieldSpell@@IAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	PlayShieldEffects
 0079e500	?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ	RELOCATION_MATCH	?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ
@@ -28821,3 +28821,4 @@ address	symbol	status	leaf_given
 00ab4bb0	?GetNonExclusiveModeDeviceMouseEvent@CMouseDX@@IAE_NPAVCMouseEvent@@@Z	RELOCATION_MATCH	?GetNonExclusiveModeDeviceMouseEvent@CMouseDX@@IAE_NPAVCMouseEvent@@@Z
 00b4ef80	?UpdateSpotLightShadowSpace@CEngineShadowRenderer@@AAEXABUCEngineLightingManagerSpotlightParams@@@Z	RELOCATION_MATCH	?UpdateSpotLightShadowSpace@CEngineShadowRenderer@@AAEXABUCEngineLightingManagerSpotlightParams@@@Z
 00d89710	?DealWithCreatureGeneration@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ	RELOCATION_MATCH	?DealWithCreatureGeneration@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ
+0079eb30	?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ
