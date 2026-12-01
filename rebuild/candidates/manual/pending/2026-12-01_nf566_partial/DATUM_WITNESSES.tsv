@@ -1,0 +1,10 @@
+datum	value	witness
+agree_pdb at base4 (32e80dc364)	32630	work/trk/base4/status/SUMMARY.md; coordinator "HEAD moved: NF565 landed"
+agree_pdb at base5 (aa96289278)	32631	work/trk/base5/status/SUMMARY.md; coordinator "HEAD moved: HP35 landed"
+agree_pdb after R1 (dry run)	32646	work/trk/t_R1 log; tracker/out/trkdiff_R1.txt (12 CHANGED, 4 SPLIT_CLOSED, 2 SPLIT_NARROWED, 0 NEW_SPLIT)
+agree_pdb after R2 (dry run)	+1 (008cafa0)	tracker/out/trkdiff_R2b.txt (0x0080C460 unchanged)
+0x00694430 status after R1	agree_pdb	work/trk/t_R1/status/rec.json (n_spellings 1)
+0x00692DB0 status	agree_pdb	work/trk/t_R1/status/rec.json
+multi-target symbols	21 -> 21	batches/R1/evidence/apply_table_dry.txt; batches/R2/evidence/apply_table_dry_hand.txt
+R1 definer link	unit 0; 11 plants +1	batches/R1/evidence/link/RESULT_link.txt
+R2 definer link	unit 0; plant +1	batches/R2/evidence/link/RESULT_link.txt

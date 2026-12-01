@@ -1,0 +1,1 @@
+census grep: grep -rlE "CCountedPointer< *CCombatActionBase *>|Reset_00905fd0" rebuild/src/compiled (the instance must be spelled; macro-renamed _PDB classes are other instances)

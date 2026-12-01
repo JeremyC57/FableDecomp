@@ -1,0 +1,4 @@
+graded False ?PerformAction@CCreatureAction_OpenChest@@QAEXXZ -> ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 332 332
+DEF ?PerformAction@CCreatureAction_OpenChest@@QAEXXZ strong/code -> -
+DEF ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ - -> strong/code

@@ -1,0 +1,3 @@
+address	head_status	new_status	note
+00a00940	rtti_identified	agree_pdb	CHANGED 1->1 spellings (unit:00a00940)
+00a00950	split_unknown	split_fixable	SPLIT_NARROWED 5->4 spellings (unit:00a00940,unit:00a00950); the three ?Helper@C*BankStateBlock callers 0x00A5F6A0 / 0x00A62580 / 0x00A63890 remain

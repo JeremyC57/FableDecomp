@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00a00950	CBankStateBlock::CalcCRC	CBankStateBlock	catalog was CCRC::Calc (module CCRC, the stand-in ?Calc@CCRC@@SGKPBXK@Z); the self is now FableWin ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (one PDB)

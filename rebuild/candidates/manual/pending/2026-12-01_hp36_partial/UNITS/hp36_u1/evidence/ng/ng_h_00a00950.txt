@@ -1,0 +1,5 @@
+00a00950 CCRC::Calc RELOCATION_MATCH
+FAIL 00a00950 self   split_unknown    ?Calc@CCRC@@SGKPBXK@Z   [landed: ?Helper@C@@QAEHPAXH@Z,?Helper@CFontBankStateBlock@@QAEHPAXH@Z,?Helper@CShaderBankStateBlock@@QAEHPAXH@Z,?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z]
+OK   0129a168 +31    split_fixable    ?CRC32TAB@@3QBKB   [landed: ?g_CRCTable@@3PAKA]
+FAIL SHARED_HEADER_AVAILABLE (row) CCRC: #include "engine/CCRC.h"
+NAME_GATE FAIL (2)

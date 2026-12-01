@@ -1,0 +1,5 @@
+# NF566 R2 definer link (RHP8-6 / R504-8), written 2026-12-01T03:41:59Z before the run. Census: work/cen_r2 (83 landed sources: every source naming
+# CCreatureAction_SummonerFlameSlice, CTCDExplosion or CreateThing(, plus every binder of 0x008CAFA0 and 0x0080C460; the row excluded), compiled
+# at the current HEAD.
+# unit: census objects + HEAD row object  v  census objects + new row object: expected 0 added duplicate strong definitions.
+# Plant: 008cafa0 (?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ, strong) expected +1.

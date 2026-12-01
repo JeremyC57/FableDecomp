@@ -1,0 +1,8 @@
+graded False ?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z -> ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 50 50
+DEF ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z - -> pickany/code
+DEF ??A?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEAAW4EOpinionAttitudeType@@I@Z - -> pickany/code
+DEF ?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z strong/code -> -
+DEF ?TransferBinaryOut@?$CPersistTraits@W4EOpinionAttitudeType@@@@QAEXAAVCDataOutputStream@@W4EOpinionAttitudeType@@@Z - -> pickany/code
+DEF ?begin@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEPAW4EOpinionAttitudeType@@XZ - -> pickany/code
+DEF ?size@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QBEIXZ - -> pickany/code

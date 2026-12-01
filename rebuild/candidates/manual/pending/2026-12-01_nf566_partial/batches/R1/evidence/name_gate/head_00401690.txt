@@ -1,0 +1,6 @@
+00401690 CDiskFileWin32::GetPathname RELOCATION_MATCH
+FAIL 00401690 self   standin          ?GetPathname@CDiskFileWin32@@QBE?AUCWideString@N_0099b720@@XZ
+FAIL 0099b720 +c     split_fixable    ??0CWideString@N_0099b720@@QAE@PBD@Z   [landed: ??0CWideString@@QAE@ABV0@@Z,??0CWideString@@QAE@ABVCWideStringText@@@Z,??0CWideString@FableCopy_006be700@@QAE@ABU01@@Z,??0CWideString@N0047b5c0@@QAE@ABU01@@Z,??]
+FAIL SHARED_HEADER_AVAILABLE (row) CDiskFileWin32: #include "engine/CDiskFileWin32.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

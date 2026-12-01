@@ -1,0 +1,7 @@
+008448e0	slot	?v00@CEventBase@NEntityEvents@@UAEXXZ	0084b0d0	missing	other_spelling	slot
+008448e0	slot	??_ECIntelligentThingPointer@@UAEPAXI@Z	004a9710	missing	other_spelling	slot
+00848db0	slot	??_ECModeSleepBed@@UAEPAXI@Z	0084b820	missing	other_spelling	slot
+00848db0	slot	?GetType@CModeSleepBed@@UBEKXZ	0084b800	missing	other_spelling	slot
+# The 4 missing slot pairs (job run on 19 rows) sit in vftables that HEAD's objects emit identically: 008448e0 HEAD and new both define
+# ??_7CEventOpenedChest@NEntityEvents@@6B@ and ??_7CIntelligentThingPointer@@6B@; 00848db0 HEAD and new both define ??_7CModeSleepBed@@6B@
+# (HEAD's unchanged helper models, llvm-nm of work/R1/obj_h v obj_n). Existing debt, not gained; no SLOT add line is handed back.

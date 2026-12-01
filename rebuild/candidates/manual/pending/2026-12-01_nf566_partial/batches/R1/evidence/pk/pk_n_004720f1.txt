@@ -1,0 +1,5 @@
+# leaf ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ?TransferBinaryOut@?$CPersistTraits@W4EOpinionAttitudeType@@@@QAEXAAVCDataOutputStream@@W4EOpinionAttitudeType@@@Z
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ?size@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QBEIXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEPAW4EOpinionAttitudeType@@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??A?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEAAW4EOpinionAttitudeType@@I@Z

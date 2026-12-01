@@ -1,0 +1,6 @@
+009fcef0	src	NOT_INCLUDED	engine/CGraphicBankStateBlock.h engine/CPixelFormat.h
+009fcef0	test	NOT_INCLUDED	
+009febc0	src	NOT_INCLUDED	engine/_quarantine/CGraphicDataBank.h engine/CBankFile.h engine/CResourceList.h engine/CGraphicBankStateBlock.h engine/CTexture.h engine/CPixelFormat.h fable_string.h engine/CBaseClass.h
+009febc0	test	NOT_INCLUDED	
+00a013d0	src	NOT_INCLUDED	engine/_quarantine/CGraphicDataBank.h engine/CBankFile.h engine/CResourceList.h engine/CGraphicBankStateBlock.h engine/CTexture.h engine/CPixelFormat.h fable_string.h engine/CBaseClass.h
+00a013d0	test	NOT_INCLUDED	

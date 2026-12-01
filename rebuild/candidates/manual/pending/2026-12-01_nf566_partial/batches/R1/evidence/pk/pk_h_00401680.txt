@@ -1,0 +1,1 @@
+# leaf ?CDiskFileWin32_IsOpen@@YI_NPBVCDiskFileWin32@@@Z  source_a=yes  

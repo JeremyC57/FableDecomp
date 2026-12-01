@@ -1,0 +1,19 @@
+# leaf ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z  source_a=yes  
+EQ        EQ                 0041c780 b,o      pickany     11 leaf=n reach=n ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+EQ        EQ                 0041c7a0 b,o      pickany      7 leaf=n reach=n ?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ        EQ                 0041c7c0 b,o      pickany     22 leaf=n reach=n ??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetTypeFlags@CThing@@QBEKXZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?StatGetTypeFlags@CThingAICreature@@SIKXZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ??D?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QBEABVCMessageEvent@@XZ
+NOADDR    NOADDR                    - -        pickany      9 leaf=n reach=n ??E?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAEAAU01@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??$GFDebugPDynamicCast@PAVCThing@@PAVCThingAICreature@@@@YIPAVCThingAICreature@@PAVCThing@@PAV0@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?begin@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?end@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+EQ        EQ                 0090df30 b,o      pickany     48 leaf=n reach=n ??$GetPOriginator@VCThingAICreature@@@CMessageEvent@@QBEPAVCThingAICreature@@XZ
+EQ        EQ                 0090df60 o        pickany     69 leaf=n reach=n ??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@QBE_NABVCMessageEvent@@@Z
+NOADDR    NOADDR                    - -        pickany     63 leaf=n reach=n ??$?RVCMessageEvent@@@?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@QBE_NABVCMessageEvent@@@Z

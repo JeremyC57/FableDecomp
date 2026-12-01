@@ -1,0 +1,5 @@
+# leaf ??_GCStrikeEvent@CCombatActionBase@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCThingGameObject@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??1CStrikeEvent@CCombatActionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	52	-	n	n	?DeleteStrikeEvent@@YAXPAVCStrikeEvent@CCombatActionBase@@@Z

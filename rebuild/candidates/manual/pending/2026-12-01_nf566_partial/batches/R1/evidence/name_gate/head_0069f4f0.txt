@@ -1,0 +1,22 @@
+0069f4f0 CCreatureAction_SheatheItemToInventory::PerformAction RELOCATION_MATCH
+FAIL 0040f020 +12b   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00487520 +158   agree_pdb        ?IsMainPlayer@CPlayer@@QBE_NXZ
+OK   00487eb0 +173   agree_pdb        ?SetAggressiveMode@CPlayer@@QAEX_N@Z
+OK   004c7a30 +151   agree_pdb        ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ
+OK   005c9962 +c1    agree_pdb        ?RefreshSheathedWeapons@CTCInventoryWeapons@@QAEXXZ
+FAIL 0069f4f0 self   agree_unverified ?PerformAction@CCreatureAction_SheatheItemToInventory@@QAEXXZ
+OK   006a1e00 +42    agree_pdb        ?RemoveThingFromPrimarySlot@CTCCarrying@@QAEPAVCThing@@_N@Z
+OK   00733e10 +102   agree_pdb        ?SetMeleeFlourishValid@CTCCombat@@QAEX_N@Z
+OK   0073a840 +143   split_fixable    ?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ   [landed: ?RestartCurrentMode@CTCCreatureModeManager@@QAEXXZ,?UpdateFrontMode@CTCCreatureModeManager@@QAEXXZ]
+OK   00780c80 +84    agree_pdb        ?ExtinguishFire@CTCFlammable@@QAEXXZ
+OK   00a01b50 +10b   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL RELOC_NAME: ?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ -> 0073a840 labelled 'CTCCreatureModeManager::RestartCurrentMode'
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCarrying: #include "engine/CTCCarrying.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCFlammable: #include "engine/CTCFlammable.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryWeapons: #include "engine/CTCInventoryWeapons.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCombat: #include "engine/CTCCombat.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_SheatheItemToInventory: #include "engine/CCreatureAction_SheatheItemToInventory.h"
+NAME_GATE FAIL (11)

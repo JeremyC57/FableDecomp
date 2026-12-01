@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008cafa0	ACCEPT	?PerformAction@CCreatureAction_SummonerFlameSlice@@QAEXXZ	?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ	NF566 (NF554 slot row; F566-3 closed without a header edit): CCreatureAction_SummonerFlameSlice::PerformAction onto the header VIRTUAL_MODEL (PObstruction read through its CBaseIntelligentPointer view); binds 0x0080C460's own PDB self ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z in place of the stand-in (narrowing 3 -> 2)

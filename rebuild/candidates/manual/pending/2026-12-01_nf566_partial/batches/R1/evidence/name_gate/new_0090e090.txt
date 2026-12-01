@@ -1,0 +1,7 @@
+0090e090 CMessageEventManager::FindMostRecentMessage<CFilter_Bind3<CMessageEventFilter_IsOfType,CMessageEventFilter_IsOriginatedByThing,CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange> > > RELOCATION_MATCH
+OK   006a76b0 +64    agree_pdb        ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z
+OK   006af1c0 +1f    agree_pdb        ??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z
+OK   006af200 +2c    agree_pdb        ??RCMessageEventFilter_IsOriginatedByThing@@QBE_NABVCMessageEvent@@@Z
+OK   0090e090 self   split_fixable    ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z   [landed: ?FindMostRecentMessage@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?]
+OK   00a01b50 +3d    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE PASS

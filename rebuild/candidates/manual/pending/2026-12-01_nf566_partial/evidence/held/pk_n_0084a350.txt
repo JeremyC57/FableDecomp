@@ -1,0 +1,4 @@
+# leaf ?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ  source_a=yes  
+EQ        EQ                 0040f020 a,b      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+EQ        EQ                 006804c0 c,o      pickany     60 leaf=y reach=y ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NEQ       NEQ                005cc10e a,b,o    pickany    182 leaf=y reach=y ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z

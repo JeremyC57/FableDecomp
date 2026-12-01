@@ -1,0 +1,20 @@
+00845900 CCreatureAction_PlayerInteractionGreet::PerformAction RELOCATION_MATCH
+FAIL 0040f020 +7c    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00687540 +158   agree_pdb        ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z
+OK   00692940 +133   agree_pdb        ?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ
+OK   006a4d00 +14c   agree_pdb        ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+OK   008113c0 +118   agree_pdb        ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+OK   00845900 self   agree_pdb        ?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ
+OK   0084af90 +ac    agree_pdb        ??0CEventTalkedTo@NEntityEvents@@QAE@AAVCThing@@@Z
+OK   0084b100 +10c   split_fixable    ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z   [landed: ??0CEventTalkedToBy@NEntityEvents@@QAE@PAVCThing@@@Z]
+OK   00a01b50 +104   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00bfea1a +94    agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCEntityEvents: #include "engine/CTCEntityEvents.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMessageEventManager: #include "engine/CMessageEventManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL LOCAL_CLASS CEventBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEventTalkedTo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEventTalkedToAnyone: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

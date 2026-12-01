@@ -1,0 +1,12 @@
+graded False ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ -> ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 145 145
+DEF ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z - -> pickany/code
+DEF ??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ - -> pickany/code
+DEF ?GetAutoTurn@CCreatureAction_InterruptableMidAttackAutoTurn@@QBE_NXZ pickany/code -> -
+DEF ?GetPAnimationEntry@CCombatActionBase@@QAEAAV?$CCountedPointer@VCAnimationEntry@@@@XZ - -> pickany/code
+DEF ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z pickany/code -> -
+DEF ?IsMeleeFlourish@CAnimComponentCombatMisc@@QBE_NXZ - -> pickany/code
+DEF ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ strong/code -> -
+DEF ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ - -> strong/code

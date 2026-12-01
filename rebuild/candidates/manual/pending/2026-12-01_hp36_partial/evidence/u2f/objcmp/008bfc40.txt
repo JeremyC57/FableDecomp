@@ -1,0 +1,4 @@
+graded False ??0CCreatureAction_DiagonalStrafeBL@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z -> ??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z
+leaf_raw_equal True leaf_masked_equal True 55 55
+DEF ??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z - -> strong/code
+DEF ??0CCreatureAction_DiagonalStrafeBL@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z strong/code -> -

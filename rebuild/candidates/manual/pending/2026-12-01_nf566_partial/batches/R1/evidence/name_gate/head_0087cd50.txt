@@ -1,0 +1,12 @@
+0087cd50 CCreatureAction_InterruptableMidAttackAutoTurn::PerformAction RELOCATION_MATCH
+FAIL 0040f020 +60    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00738a00 +d     agree_pdb        ??$GetComponent@VCAnimComponentCombatMisc@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatMisc@@@Z
+OK   0073ae10 +7a    agree_pdb        ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+FAIL 0087cd50 self   agree_unverified ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ
+OK   00a01b50 +25    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAnimationEntry: #include "engine/CAnimationEntry.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_InterruptableMidAttackAutoTurn: #include "engine/CCreatureAction_InterruptableMidAttackAutoTurn.h"
+FAIL LOCAL_CLASS CAnimationParameters: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

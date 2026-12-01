@@ -1,0 +1,5 @@
+graded False ?CDiskFileWin32_IsOpen@@YI_NPBVCDiskFileWin32@@@Z -> ?IsOpen@CDiskFileWin32@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?CDiskFileWin32_IsOpen@@YI_NPBVCDiskFileWin32@@@Z strong/code -> -
+DEF ?IsOpen@CDiskFileWin32@@UBE_NXZ - -> pickany/code
+DEF ?ReferenceDiskFileWin32IsOpen@?A0x3d378132@@YA_NABVCDiskFileWin32@@@Z - -> strong/code

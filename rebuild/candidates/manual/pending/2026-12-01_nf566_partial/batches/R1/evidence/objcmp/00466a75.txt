@@ -1,0 +1,8 @@
+graded False ?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z -> ??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 50 50
+DEF ??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z - -> pickany/code
+DEF ??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJI@Z - -> pickany/code
+DEF ?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z strong/code -> -
+DEF ?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z - -> pickany/code
+DEF ?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ - -> pickany/code
+DEF ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ - -> pickany/code

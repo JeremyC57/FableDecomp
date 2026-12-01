@@ -1,0 +1,12 @@
+# leaf ?OnCreate@CCombatSequence_TrollDoubleSwipe@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??0CCreatureAction_TrollSwipe@@QAE@AAVCThingCreatureBase@@0@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCCreatureAction_TrollSwipe@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+EQ	EQ	0085a890	c	pickany	53	53	n	n	??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+NEQ	NEQ	0085a640	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+EQ	EQ	0085a5a0	a2,b	pickany	11	11	n	y	?DeleteData@?$CCountedPointer@VCCombatActionBase@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCombatAction@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCombatAction@@QAE@XZ
+EQ	EQ	00905fd0	a,b,o	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z

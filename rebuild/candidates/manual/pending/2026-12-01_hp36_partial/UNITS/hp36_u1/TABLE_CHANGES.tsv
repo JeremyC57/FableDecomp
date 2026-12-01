@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Helper@C@@QAEHPAXH@Z	00a00950	00a00940	RHP34-1 unit: 0x00A00940 now calls ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE); census: the stand-in is in no other table line and only 0x00A00940's HEAD source and self-contained test spell it
+add	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	00a00950	00a00940	the pair the new object binds (FableWin.pdb, one PDB); 0x00A00950's self respelled to the same spelling in this unit; 0x00A25040 no longer emits a copy of it

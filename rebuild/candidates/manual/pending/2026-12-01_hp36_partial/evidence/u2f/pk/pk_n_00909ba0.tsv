@@ -1,0 +1,10 @@
+# leaf ?OnCreate@CCombatSequenceWhisperAdvance@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008ae160	b	pickany	58	58	n	n	??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCCreatureAction_InterruptableMidAttack@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTarget@CCombatSequenceBase@@QBEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+EQ	EQ	0085a890	c	pickany	53	53	n	n	??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCombatAction@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCombatAction@@QAE@XZ

@@ -1,0 +1,16 @@
+# NF566 R1 definer link rerun (after 0x006CEAE0 recompiled at aa96289278): link_dups.py, work/link_R1 (objects and link outputs stay in work/).
+census objects: 907; rows 16
+unit: ## added by set 1: 0
+control_00401690: ## added by set 1: 1
+control_00472095: ## added by set 1: 1
+control_0069f4f0: ## added by set 1: 1
+control_008421c0: ## added by set 1: 1
+control_008448e0: ## added by set 1: 1
+control_00845900: ## added by set 1: 1
+control_00848db0: ## added by set 1: 1
+control_008492b0: ## added by set 1: 1
+control_0087c8b0: ## added by set 1: 1
+control_0087cd50: ## added by set 1: 1
+control_00b806c0: ## added by set 1: 1
+# first run (work/link_R1_first, since removed with clean.py; census before the recompile): unit 0; the same 11 plants +1; the three dropped rows' plants +0 (vacuous, as stated).
+unit2 (census 911: + 0x0041C780 / 0x0041C7A0 / 0x0041C7C0 / 0x0090DF30, amendment 3): ## added by set 1: 0

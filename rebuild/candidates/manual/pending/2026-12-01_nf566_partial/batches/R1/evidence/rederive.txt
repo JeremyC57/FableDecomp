@@ -1,0 +1,28 @@
+00401670 pairs 0
+00401680 pairs 0
+00401690 pairs 1
+00472095 GONE ?Transfer@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z 004720c3
+00472095 pairs 3
+004720f1 pairs 1
+00466a75 pairs 1
+00b806c0 REPRODUCES ?g_object_01436e68@@3PAUCGlobalObject@@A 01436e68
+00b806c0 pairs 1
+0087c8b0 pairs 0
+0087cd50 pairs 4
+0069f4f0 REPRODUCES ?ExtinguishFire@CTCFlammable@@QAEXXZ 00780c80
+0069f4f0 REPRODUCES ?RefreshSheathedWeapons@CTCInventoryWeapons@@QAEXXZ 005c9962
+0069f4f0 REPRODUCES ?SetAggressiveMode@CPlayer@@QAEX_N@Z 00487eb0
+0069f4f0 pairs 10
+008448e0 REPRODUCES ??_7CEventOpenedChest@NEntityEvents@@6B@ 01274258
+008448e0 pairs 9
+0090e090 REPRODUCES ??RCMessageEventFilter_IsOfType@@QBE_NABVCMessageEvent@@@Z 006af1c0
+0090e090 pairs 4
+008421c0 GONE ?CCreatureAction_Base_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z 00694430
+008421c0 pairs 1
+008492b0 pairs 1
+00848db0 REPRODUCES ??_7CModeSleepBed@@6B@ 01275760
+00848db0 REPRODUCES ?StartGetInBedAnimation@CTCBed@@QAEXJJ@Z 007469c0
+00848db0 pairs 10
+00845900 GONE ??0CEventTalkedToBy@NEntityEvents@@QAE@PAVCThing@@@Z 0084b100
+00845900 NEWPAIR ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z 0084b100
+00845900 pairs 9

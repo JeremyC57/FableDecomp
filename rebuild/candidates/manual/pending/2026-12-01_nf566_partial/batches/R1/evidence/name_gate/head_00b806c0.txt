@@ -1,0 +1,6 @@
+00b806c0 CEngineSimulationBase::GetMaximumIterations RELOCATION_MATCH
+FAIL 00b806c0 self   agree_unverified ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ
+FAIL 01436e68 +1     split_unknown    ?g_object_01436e68@@3PAUCGlobalObject@@A   [landed: ?g_SimulationManager@@3PAUCEngineSimulationManager_Methods@@A,?g_pEngineSimulationManager@@3PAVCEngineSimulationManager@@A,?g_pPhysicsSettings@@3PAUSPhysicsSett]
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineSimulationBase: #include "engine/CEngineSimulationBase.h"
+FAIL LOCAL_CLASS CGlobalObject: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

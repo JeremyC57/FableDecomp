@@ -1,0 +1,4 @@
+address	old	new	evidence	note
+00a5f6a0	?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z (callee at 0x00A00950)	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	FableWin 0x033B29A0 CreateCRC; 0x00A00950's self is CalcCRC after unit 00a00950	follow-up F-HP36-1: port onto engine/CStreamingFontBankStateBlock.h with the CALCCRC_OUTOFLINE opt-in (closes 0x00A00950's split with the two below)
+00a62580	?Helper@CShaderBankStateBlock@@QAEHPAXH@Z (callee at 0x00A00950)	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	FableWin 0x0336E880 CreateCRC	F-HP36-1; no engine/CShaderBankStateBlock.h (header lane needs one)
+00a63890	?Helper@CFontBankStateBlock@@QAEHPAXH@Z (callee at 0x00A00950)	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	FableWin 0x033B9460 CreateCRC	F-HP36-1: engine/CFontBankStateBlock.h exists

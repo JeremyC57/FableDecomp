@@ -1,0 +1,9 @@
+# leaf ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NEQ	NEQ	008b3350	a,b,c	pickany	39	218	y	y	?_M_insert_overflow@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@IAEXPAVCCombatAction@@ABV3@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@ABV0@@Z
+EQ	EQ	0085a890	c	pickany	53	53	n	n	??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCombatAction@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@VCCombatAction@@V1@@std@@YAXPAVCCombatAction@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?push_back@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAEXABVCCombatAction@@@Z

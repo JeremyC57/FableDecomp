@@ -1,0 +1,10 @@
+# retail vft 012a3924 9 slots; egor vft 010b4fcc 9 slots
+  0 retail 00b84120 ret=4     ??_GCEngineClothSimulationMeshBase@@UAEPAXI@Z [agree_pdb] | egor 00a2b490 ret=?     ??_ECEngineClothSimulationStaticMesh@@UAEPAXI@Z
+  1 retail 00b80f90 ret=4     ?GetGravityVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ [agree_pdb] | egor 00a29490 ret=4     ?GetGravityVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ
+  2 retail 00b80fe0 ret=4     ?GetWindVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ [agree_pdb] | egor 00a294f0 ret=4     ?GetWindVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ
+  3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | egor 00a291d0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z
+  4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | egor 00a28ab0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+  5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | egor 00a28ac0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ
+  6 retail 00bfea08 ret=0     __purecall [agree_std] | egor 00c96020 ret=?     MSVCR100.DLL::purecall
+  7 retail 00b80930 ret=0     ?IsRunning@CEngineClothSimulationMeshBase@@UBE_NXZ [agree_pdb] | egor 00a28b40 ret=0     ?IsRunning@CEngineClothSimulationMeshBase@@UBE_NXZ
+  8 retail 00bfea08 ret=0     __purecall [agree_std] | egor 00c96020 ret=?     MSVCR100.DLL::purecall

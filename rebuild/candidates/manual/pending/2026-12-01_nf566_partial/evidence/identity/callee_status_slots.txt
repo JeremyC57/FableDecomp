@@ -1,0 +1,32 @@
+== 0087c8b0
+== 0087cd50
+== 008c0fb0
+== 008448e0
+   01274258 agree_pdb        bind=??_7CEventOpenedChest@NEntityEvents@@6B@ | pdb=same
+== 00848730
+   0073fce0 agree_descriptive bind=??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z << | pdb=-
+== 0084a350
+== 00845900
+   0084b100 split_fixable    bind=??0CEventTalkedToBy@NEntityEvents@@QAE@PAVCThing@@@Z << | pdb=??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z
+== 0084a4a0
+== 008c55b0
+   008c4f50 agree_unverified bind=??0CCreatureAction_ScorpionChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z << | pdb=-
+== 0069f4f0
+   00780c80 agree_pdb        bind=?ExtinguishFire@CTCFlammable@@QAEXXZ | pdb=same
+   005c9962 agree_pdb        bind=?RefreshSheathedWeapons@CTCInventoryWeapons@@QAEXXZ | pdb=same
+   00487eb0 agree_pdb        bind=?SetAggressiveMode@CPlayer@@QAEX_N@Z | pdb=same
+== 008f5060
+   004ad520 split_fixable    bind=?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointerThing@@@Z << | pdb=?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@st
+== 008f5220
+   0080c500 split_fixable    bind=?CreateThing@@YIPAVCThing@@JPBVC3DVector@@0@Z << | pdb=?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z
+== 008cafa0
+   0080c460 split_fixable    bind=?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z << | pdb=?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z
+== 008cf610
+   01284dac agree_pdb        bind=??_7CCreatureAction_TentacleIdle@@6B@ | pdb=same
+== 008cf700
+   01284ef4 agree_pdb        bind=??_7CCreatureAction_TentacleStrikeLoop@@6B@ | pdb=same
+   007f1170 agree_pdb        bind=?QueueStrikeDamage@CTCKrakenTentacle@@QAEXXZ | pdb=same
+== 008c67a0
+== 008ec700
+== 00b806c0
+   01436e68 split_unknown    bind=?g_object_01436e68@@3PAUCGlobalObject@@A << | pdb=-

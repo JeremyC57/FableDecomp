@@ -1,0 +1,5 @@
+graded False ?CDiskFileWin32_GetLength@@YIJPBVCDiskFileWin32@@@Z -> ?GetLength@CDiskFileWin32@@UBEJXZ
+leaf_raw_equal True leaf_masked_equal True 4 4
+DEF ?CDiskFileWin32_GetLength@@YIJPBVCDiskFileWin32@@@Z strong/code -> -
+DEF ?GetLength@CDiskFileWin32@@UBEJXZ - -> pickany/code
+DEF ?ReferenceDiskFileWin32GetLength@?A0xcb7ff1db@@YAJABVCDiskFileWin32@@@Z - -> strong/code

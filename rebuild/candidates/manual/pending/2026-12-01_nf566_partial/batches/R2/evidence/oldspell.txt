@@ -1,0 +1,4 @@
+# Old-spelling census (R522-6 / R522-8 / NF514) for the spelling R2 stops emitting: ?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z -> 0x0080C460.
+# work/cen_r2 (83 landed sources at aa96289278) llvm-nm: 008cb500 U, 008cb940 U (both declare `CThing* __fastcall CreateThing(long, const
+# C3DVector&); // 0x0080C460`). work/cen_r1 (907): none. The table line (witness 008cafa0, the only line of this spelling) is therefore
+# rewitnessed to 008cb500 in HAND_TABLE_CHANGES.tsv, not deleted; apply_table --dry: rewitness 1, misses 0, multi-target 21 -> 21.

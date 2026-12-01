@@ -1,0 +1,4 @@
+# NF531-1 recheck at aa96289278 / 266677671b: 0x00472095 new object .drectve v HEAD's (llvm-objcopy dump, alternatename lines):
+2a3
+> /alternatename:??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z=?TransferVector@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
+# right side in reloc_bindings.tsv: 0 lines; in self_symbols.tsv: 0 lines; in rebuild/src *.cpp: 0 files; T3_PORT_QUEUE drectve lines naming TransferVector / 0x004720C3: 0.

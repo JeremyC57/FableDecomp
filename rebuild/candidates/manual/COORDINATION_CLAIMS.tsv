@@ -807,8 +807,8 @@ date	account	item	kind	status	note
 2026-12-01	A	HP33 header round: HEADER_QUEUE largest first (F560-1 first)	header	done	agent HP33
 2026-12-01	A	HP34 header round (continued): F563-2/3, F562-1 + F560-3, OnCreate rows, NF562-1, 0x00834CD0, then HEADER_QUEUE	header	done	agent HP34
 2026-12-01	A	NF565 naming: CEngineLandscapeMap reissue (4), F563-4 / F563-7, 18 single-N slot-named rows	naming	done	agent NF565
-2026-12-01	A	NF566 naming: CDiskFileWin32 self respells, F564-5 / -6 / -8, 18 single-N slot-named rows	naming	claimed	agent NF566
+2026-12-01	A	NF566 naming: CDiskFileWin32 self respells, F564-5 / -6 / -8, 18 single-N slot-named rows	naming	stopped	agent NF566
 2026-12-01	A	HP35 header round (continued): F564-1, F564-4, the AnyGroup / CalcCRC / Reset units, CDiskFileWin32, NF562-1, then HEADER_QUEUE	header	done	agent HP35
 2026-12-01	A	NF567 naming: RN561-1 sort rows, PlayAnimation ctor census, 0x008C8180, 0x009A6610	naming	done	agent NF567
-2026-12-01	A	HP36 header round (continued): CalcCRC unit, Reset unit, 0x00932990 CCharString probe, CDiskFileWin32, NF562-1, F565-1..5, HEADER_QUEUE	header	claimed	agent HP36
-2026-12-01	A	NF568 naming: CCreatureAction_PlayAnimation ctor unit (F567-4, 26 rows) + 13 one-binder closure binders (56 targets)	naming	claimed	agent NF568
+2026-12-01	A	HP36 header round (continued): CalcCRC unit, Reset unit, 0x00932990 CCharString probe, CDiskFileWin32, NF562-1, F565-1..5, HEADER_QUEUE	header	stopped	agent HP36
+2026-12-01	A	NF568 naming: CCreatureAction_PlayAnimation ctor unit (F567-4, 26 rows) + 13 one-binder closure binders (56 targets)	naming	stopped	agent NF568

@@ -1,0 +1,4 @@
+00466a75 GFSerialiseVectorBinaryOut<float> RELOCATION_MATCH
+OK   00466a75 self   split_fixable    ??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z   [landed: ?GFSerialiseVectorBinaryOutLong@@YIXPAVCDataOutputStream@@PAUCLongVector@@@Z]
+OK   00993eb0 +12    split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+NAME_GATE PASS

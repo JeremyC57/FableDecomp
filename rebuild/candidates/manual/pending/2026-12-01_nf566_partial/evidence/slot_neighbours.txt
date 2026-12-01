@@ -1,0 +1,184 @@
+== 0087c8b0 CCreatureAction_InterruptableMidAttackAutoTurn slot 47 egor | # retail vft 012778cc 81 slots; egor vft 01087414 81 slots
+     46 retail 0087c850 ret=0     ?IsToCauseRecoil@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ [agree_pdb] | egor 0083fce0 ret=0     ?IsToCauseRecoil@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
+     47 retail 0087c8b0 ret=0     ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@QBE_NXZ [rtti_identified] | egor 0083fd40 ret=0     ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
+     48 retail 00692660 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ [agree_pdb] | egor 00518fc0 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ
+== 0087c8b0 CCreatureAction_InterruptableMidAttackAutoTurn slot 47 fw | # retail vft 012778cc 81 slots; fw vft 04317d84 0 slots
+     46 retail 0087c850 ret=0     ?IsToCauseRecoil@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ [agree_pdb] | fw 00000000 ret=-     ?
+     47 retail 0087c8b0 ret=0     ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@QBE_NXZ [rtti_identified] | fw 00000000 ret=-     ?
+     48 retail 00692660 ret=0     ?IsPlayHitResponse@CCreatureActionBase@@UBE_NXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 0087cd50 CCreatureAction_InterruptableMidAttackAutoTurn slot 3 egor | # retail vft 012778cc 81 slots; egor vft 01087414 81 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 0087cd50 ret=0     ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ [rtti_identified] | egor 00840240 ret=0     ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+      4 retail 0087c770 ret=?     ?FinishAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ [agree_pdb] | egor 00838670 ret=?     ?FinishAction@CCombatActionBase@@MAEXXZ
+== 0087cd50 CCreatureAction_InterruptableMidAttackAutoTurn slot 3 fw | # retail vft 012778cc 81 slots; fw vft 04317d84 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 0087cd50 ret=0     ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 0087c770 ret=?     ?FinishAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 008c0fb0 CCreatureAction_JackFloatUp slot 3 egor | # retail vft 01297f54 82 slots; egor vft 010adc74 82 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 008c0fb0 ret=0     ?PerformAction@CCreatureAction_JackFloatUp@@QAEXXZ [rtti_identified] | egor 008f9130 ret=0     ?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ
+      4 retail 008c1180 ret=0     ?FinishAction@CCreatureAction_JackFloatUp@@UAEXXZ [agree_pdb] | egor 008f9370 ret=?     ?FinishAction@CCreatureAction_JackFloatUp@@UAEXXZ
+== 008c0fb0 CCreatureAction_JackFloatUp slot 3 fw | # retail vft 01297f54 82 slots; fw vft 04404a0c 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 008c0fb0 ret=0     ?PerformAction@CCreatureAction_JackFloatUp@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 008c1180 ret=0     ?FinishAction@CCreatureAction_JackFloatUp@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 008448e0 CCreatureAction_OpenChest slot 3 egor | # retail vft 0127173c 70 slots; egor vft 0108311c 70 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 008448e0 ret=0     ?PerformAction@CCreatureAction_OpenChest@@QAEXXZ [rtti_identified] | egor 0051f540 ret=0     ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ
+      4 retail 00842b60 ret=0     ?FinishAction@CCreatureAction_OpenChest@@UAEXXZ [agree_pdb] | egor 0051d0a0 ret=?     ?FinishAction@CCreatureAction_OpenChest@@UAEXXZ
+== 008448e0 CCreatureAction_OpenChest slot 3 fw | # retail vft 0127173c 70 slots; fw vft 042685cc 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 008448e0 ret=0     ?PerformAction@CCreatureAction_OpenChest@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 00842b60 ret=0     ?FinishAction@CCreatureAction_OpenChest@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 00848730 CCreatureAction_PickUpGoods slot 3 egor | # retail vft 0128fbf4 70 slots; egor vft 010a5824 70 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 00848730 ret=0     ?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ [rtti_identified] | egor 00523870 ret=0     ?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
+      4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable] | egor 0051b5c0 ret=?     ?FinishAction@CCreatureActionBase@@UAEXXZ
+== 00848730 CCreatureAction_PickUpGoods slot 3 fw | # retail vft 0128fbf4 70 slots; fw vft 043ea4fc 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 00848730 ret=0     ?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable] | fw 00000000 ret=-     ?
+== 0084a350 CCreatureAction_PickUpJugToFill slot 3 egor | # retail vft 01275504 70 slots; egor vft 0105189c 70 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 0084a350 ret=0     ?PerformAction@CCreatureAction_PickUpJugToFill@@QAEXXZ [rtti_identified] | egor 00525830 ret=0     ?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
+      4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable] | egor 0051b5c0 ret=?     ?FinishAction@CCreatureActionBase@@UAEXXZ
+== 0084a350 CCreatureAction_PickUpJugToFill slot 3 fw | # retail vft 01275504 70 slots; fw vft 040f8574 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 0084a350 ret=0     ?PerformAction@CCreatureAction_PickUpJugToFill@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable] | fw 00000000 ret=-     ?
+== 00845900 CCreatureAction_PlayerInteractionGreet slot 3 egor | # retail vft 012592d4 70 slots; egor vft 01068c64 70 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 00845900 ret=0     ?PerformAction@CCreatureAction_PlayerInteractionGreet@@QAEXXZ [rtti_identified] | egor 00520750 ret=0     ?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ
+      4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable] | egor 0051b5c0 ret=?     ?FinishAction@CCreatureActionBase@@UAEXXZ
+== 00845900 CCreatureAction_PlayerInteractionGreet slot 3 fw | # retail vft 012592d4 70 slots; fw vft 041ffb64 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 00845900 ret=0     ?PerformAction@CCreatureAction_PlayerInteractionGreet@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable] | fw 00000000 ret=-     ?
+== 0084a4a0 CCreatureAction_PutDownJugFromFilling slot 3 egor | # retail vft 01275634 70 slots; egor vft 010519cc 70 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 0084a4a0 ret=0     ?PerformAction@CCreatureAction_PutDownJugFromFilling@@QAEXXZ [rtti_identified] | egor 005259b0 ret=0     ?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ
+      4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable] | egor 0051b5c0 ret=?     ?FinishAction@CCreatureActionBase@@UAEXXZ
+== 0084a4a0 CCreatureAction_PutDownJugFromFilling slot 3 fw | # retail vft 01275634 70 slots; fw vft 040f86cc 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 0084a4a0 ret=0     ?PerformAction@CCreatureAction_PutDownJugFromFilling@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 00694430 ret=0     ?FinishAction@CCreatureActionBase@@UAEXXZ [split_fixable] | fw 00000000 ret=-     ?
+== 008c55b0 CCreatureAction_ScorpionCharge slot 4 egor | # retail vft 01281024 83 slots; egor vft 0109891c 83 slots
+      3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb] | egor 009060a0 ret=0     ?Init@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+      4 retail 008c55b0 ret=0     ?FinishAction@CCreatureAction_ScorpionCharge@@QAEXXZ [rtti_identified] | egor 008fd300 ret=0     ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ
+      5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb] | egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+== 008c55b0 CCreatureAction_ScorpionCharge slot 4 fw | # retail vft 01281024 83 slots; fw vft 04378f34 0 slots
+      3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+      4 retail 008c55b0 ret=0     ?FinishAction@CCreatureAction_ScorpionCharge@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 0069f4f0 CCreatureAction_SheatheItemToInventory slot 3 egor | # retail vft 0125c83c 70 slots; egor vft 0106c4e4 70 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 0069f4f0 ret=0     ?PerformAction@CCreatureAction_SheatheItemToInventory@@QAEXXZ [rtti_identified] | egor 006c4510 ret=0     ?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ
+      4 retail 0069f670 ret=0     ?FinishAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ [agree_pdb] | egor 006c46e0 ret=0     ?FinishAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ
+== 0069f4f0 CCreatureAction_SheatheItemToInventory slot 3 fw | # retail vft 0125c83c 70 slots; fw vft 041afb2c 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 0069f4f0 ret=0     ?PerformAction@CCreatureAction_SheatheItemToInventory@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 0069f670 ret=0     ?FinishAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 0069f4f0 CCreatureAction_SheatheTrophy slot 3 egor | # retail vft 0125fb14 70 slots; egor vft 01071afc 70 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 0069f4f0 ret=0     ?PerformAction@CCreatureAction_SheatheItemToInventory@@QAEXXZ [rtti_identified] | egor 006c4510 ret=0     ?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ
+      4 retail 0069f670 ret=0     ?FinishAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ [agree_pdb] | egor 006c46e0 ret=0     ?FinishAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ
+== 0069f4f0 CCreatureAction_SheatheTrophy slot 3 fw | # retail vft 0125fb14 70 slots; fw vft 04228b0c 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 0069f4f0 ret=0     ?PerformAction@CCreatureAction_SheatheItemToInventory@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 0069f670 ret=0     ?FinishAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 008f5060 CCreatureAction_SnapDragon slot 3 egor | # retail vft 0129354c 82 slots; egor vft 010a9254 82 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 008f5060 ret=0     ?PerformAction@CCreatureAction_SnapDragon@@QAEXXZ [rtti_identified] | egor 0091a640 ret=0     ?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ
+      4 retail 00859a20 ret=?     ?FinishAction@CCombatActionBase@@MAEXXZ [split_fixable] | egor 00838670 ret=?     ?FinishAction@CCombatActionBase@@MAEXXZ
+== 008f5060 CCreatureAction_SnapDragon slot 3 fw | # retail vft 0129354c 82 slots; fw vft 043fe5bc 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 008f5060 ret=0     ?PerformAction@CCreatureAction_SnapDragon@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 00859a20 ret=?     ?FinishAction@CCombatActionBase@@MAEXXZ [split_fixable] | fw 00000000 ret=-     ?
+== 008f5220 CCreatureAction_SnapDragonFast slot 3 egor | # retail vft 0129369c 82 slots; egor vft 010a93a4 82 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 008f5220 ret=0     ?PerformAction@CCreatureAction_SnapDragonFast@@QAEXXZ [rtti_identified] | egor 0091a820 ret=0     ?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ
+      4 retail 00859a20 ret=?     ?FinishAction@CCombatActionBase@@MAEXXZ [split_fixable] | egor 00838670 ret=?     ?FinishAction@CCombatActionBase@@MAEXXZ
+== 008f5220 CCreatureAction_SnapDragonFast slot 3 fw | # retail vft 0129369c 82 slots; fw vft 043fe74c 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 008f5220 ret=0     ?PerformAction@CCreatureAction_SnapDragonFast@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 00859a20 ret=?     ?FinishAction@CCombatActionBase@@MAEXXZ [split_fixable] | fw 00000000 ret=-     ?
+== 008cafa0 CCreatureAction_SummonerFlameSlice slot 3 egor | # retail vft 01264214 81 slots; egor vft 01075444 81 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | egor 00519750 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z
+      3 retail 008cafa0 ret=0     ?PerformAction@CCreatureAction_SummonerFlameSlice@@QAEXXZ [rtti_identified] | egor 00902360 ret=0     ?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ
+      4 retail 008cad10 ret=0     ?FinishAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ [agree_pdb] | egor 00902430 ret=0     ?FinishAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ
+== 008cafa0 CCreatureAction_SummonerFlameSlice slot 3 fw | # retail vft 01264214 81 slots; fw vft 042066b4 0 slots
+      2 retail 00692db0 ret=4     ?EditUpdate@CCreatureActionBase@@UAEXM@Z [agree_pdb] | fw 00000000 ret=-     ?
+      3 retail 008cafa0 ret=0     ?PerformAction@CCreatureAction_SummonerFlameSlice@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      4 retail 008cad10 ret=0     ?FinishAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 008cf610 CCreatureAction_TentacleRise slot 4 egor | # retail vft 01290304 81 slots; egor vft 010a5f2c 81 slots
+      3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb] | egor 009060a0 ret=0     ?Init@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+      4 retail 008cf610 ret=0     ?FinishAction@CCreatureAction_TentacleRise@@QAEXXZ [rtti_identified] | egor 00906970 ret=0     ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ
+      5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb] | egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+== 008cf610 CCreatureAction_TentacleRise slot 4 fw | # retail vft 01290304 81 slots; fw vft 0442b1bc 0 slots
+      3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+      4 retail 008cf610 ret=0     ?FinishAction@CCreatureAction_TentacleRise@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 008cf700 CCreatureAction_TentacleStrikeInto slot 4 egor | # retail vft 0129044c 81 slots; egor vft 010a6074 81 slots
+      3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb] | egor 009060a0 ret=0     ?Init@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+      4 retail 008cf700 ret=0     ?FinishAction@CCreatureAction_TentacleStrikeInto@@QAEXXZ [rtti_identified] | egor 00906a80 ret=0     ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ
+      5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb] | egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+== 008cf700 CCreatureAction_TentacleStrikeInto slot 4 fw | # retail vft 0129044c 81 slots; fw vft 0442b34c 0 slots
+      3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+      4 retail 008cf700 ret=0     ?FinishAction@CCreatureAction_TentacleStrikeInto@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 008c67a0 CCreatureAction_TrollThrowProjectile slot 56 egor | # retail vft 01281694 82 slots; egor vft 01098f84 82 slots
+     55 retail 00692820 ret=0     ?PreventSneaking@CCreatureActionBase@@UBE_NXZ [agree_pdb] | egor 00519180 ret=0     ?PreventSneaking@CCreatureActionBase@@UBE_NXZ
+     56 retail 008c67a0 ret=0     ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@QAEXXZ [rtti_identified] | egor 008fdcd0 ret=?     ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ
+     57 retail 008562f0 ret=0     ?CCombatActionBase_IsUsingAnimationMovement@@YI_NXZ [rtti_identified] | egor 00836450 ret=0     ?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ
+== 008c67a0 CCreatureAction_TrollThrowProjectile slot 56 fw | # retail vft 01281694 82 slots; fw vft 0437b3dc 0 slots
+     55 retail 00692820 ret=0     ?PreventSneaking@CCreatureActionBase@@UBE_NXZ [agree_pdb] | fw 00000000 ret=-     ?
+     56 retail 008c67a0 ret=0     ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+     57 retail 008562f0 ret=0     ?CCombatActionBase_IsUsingAnimationMovement@@YI_NXZ [rtti_identified] | fw 00000000 ret=-     ?
+== 008ec700 CCreatureAction_UndeadReturnToEarth slot 4 egor | # retail vft 01287ddc 81 slots; egor vft 0109d6bc 81 slots
+      3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb] | egor 009060a0 ret=0     ?Init@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+      4 retail 008ec700 ret=0     ?FinishAction@CCreatureAction_UndeadReturnToEarth@@QAEXXZ [rtti_identified] | egor 00912710 ret=0     ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
+      5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb] | egor 005191b0 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ
+== 008ec700 CCreatureAction_UndeadReturnToEarth slot 4 fw | # retail vft 01287ddc 81 slots; fw vft 043b0b7c 0 slots
+      3 retail 0062e9f0 ret=0     ?PerformAction@CCombatActionBase@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+      4 retail 008ec700 ret=0     ?FinishAction@CCreatureAction_UndeadReturnToEarth@@QAEXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      5 retail 00692850 ret=0     ?IsPlayingAnimation@CCreatureActionBase@@UBE_NXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 00b806c0 CEngineSimulationBase slot 4 egor | # retail vft 012a38fc 9 slots; egor vft 010b4f98 9 slots
+      3 retail 00bfea08 ret=0     __purecall [agree_std] | egor 00c96020 ret=?     MSVCR100.DLL::purecall
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | egor 00a28ab0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | egor 00a28ac0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ
+== 00b806c0 CEngineSimulationBase slot 4 fw | # retail vft 012a38fc 9 slots; fw vft 04454580 0 slots
+      3 retail 00bfea08 ret=0     __purecall [agree_std] | fw 00000000 ret=-     ?
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 00b806c0 CEngineClothSimulationMeshBase slot 4 egor | # retail vft 012a3924 9 slots; egor vft 010b4fcc 9 slots
+      3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | egor 00a291d0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | egor 00a28ab0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | egor 00a28ac0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ
+== 00b806c0 CEngineClothSimulationMeshBase slot 4 fw | # retail vft 012a3924 9 slots; fw vft 044545d4 0 slots
+      3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | fw 00000000 ret=-     ?
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 00b806c0 CEngineClothSimulationStaticMesh slot 4 egor | # retail vft 012a3998 9 slots; egor vft 010b50e4 9 slots
+      3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | egor 00a291d0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | egor 00a28ab0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | egor 00a28ac0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ
+== 00b806c0 CEngineClothSimulationStaticMesh slot 4 fw | # retail vft 012a3998 9 slots; fw vft 04454604 0 slots
+      3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | fw 00000000 ret=-     ?
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 00b806c0 CEngineClothSimulationAnimatedMesh slot 4 egor | # retail vft 012a39c0 10 slots; egor vft 010b510c 10 slots
+      3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | egor 00a291d0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | egor 00a28ab0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | egor 00a28ac0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ
+== 00b806c0 CEngineClothSimulationAnimatedMesh slot 4 fw | # retail vft 012a39c0 10 slots; fw vft 04454634 0 slots
+      3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | fw 00000000 ret=-     ?
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | fw 00000000 ret=-     ?
+== 00b806c0 CEngineClothSimulation2DAnimatedMesh slot 4 egor | # retail vft 012a39ec 10 slots; egor vft 010b5138 10 slots
+      3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | egor 00a291d0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | egor 00a28ab0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | egor 00a28ac0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ
+== 00b806c0 CEngineClothSimulation2DAnimatedMesh slot 4 fw | # retail vft 012a39ec 10 slots; fw vft 04454668 0 slots
+      3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | fw 00000000 ret=-     ?
+      4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | fw 00000000 ret=-     ?
+      5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | fw 00000000 ret=-     ?

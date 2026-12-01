@@ -1,0 +1,16 @@
+00401670 rc=0 00401670   MATCH            PASS   GetLength
+00401680 rc=0 00401680   MATCH            PASS   IsOpen
+00401690 rc=0 00401690   RELOCATION_MATCH PASS   GetPathname
+00472095 rc=0 00472095   RELOCATION_MATCH PASS   Transfer
+004720f1 rc=0 004720f1   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<float>
+00466a75 rc=0 00466a75   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<float>
+00b806c0 rc=0 00b806c0   RELOCATION_MATCH PASS   GetMaximumIterations
+0087c8b0 rc=0 0087c8b0   MATCH            PASS   IsAbleToBeAttacked
+0087cd50 rc=0 0087cd50   RELOCATION_MATCH PASS   PerformAction
+0069f4f0 rc=0 0069f4f0   HEADER_POLICY    -      PerformAction
+008448e0 rc=0 008448e0   HEADER_POLICY    -      PerformAction
+0090e090 rc=0 0090e090   RELOCATION_MATCH PASS   FindMostRecentMessage<CFilter_Bind3<CMessageEventFilter_IsOfType,CMessageEventFilter_IsOriginatedByThing,CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange> > >
+008421c0 rc=0 008421c0   RELOCATION_MATCH LINK_FAIL FinishAction
+008492b0 rc=0 008492b0   RELOCATION_MATCH PASS   PerformAction
+00848db0 rc=0 00848db0   HEADER_POLICY    -      PerformAction
+00845900 rc=0 00845900   HEADER_POLICY    -      PerformAction

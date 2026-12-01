@@ -1,0 +1,7 @@
+0087c8b0 CCreatureAction_InterruptableMidAttackAutoTurn::IsAbleToBeAttacked MATCH
+FAIL 0087c8b0 self   agree_unverified ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@QBE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CMeleeCombatAbilityDef: #include "engine/CMeleeCombatAbilityDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_InterruptableMidAttackAutoTurn: #include "engine/CCreatureAction_InterruptableMidAttackAutoTurn.h"
+FAIL LOCAL_CLASS CCountedAbilityPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

@@ -1,0 +1,4 @@
+graded True ?Transfer@COpinionDeedReactionDef@@UAEXAAVCPersistContext@@@Z
+leaf_raw_equal True leaf_masked_equal True 46 46
+UND ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z - new
+UND ?Transfer@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z head -

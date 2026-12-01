@@ -1,0 +1,4 @@
+graded False ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEPAVCBaseObject@@XZ -> ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 8 8
+DEF ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEPAVCBaseObject@@XZ strong/code -> -
+DEF ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ - -> strong/code

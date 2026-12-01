@@ -1,0 +1,3 @@
+# leaf ?GetNextActionInSequence@CCombatSequenceBase_Retail@@QAEPAVCCombatActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@VCCombatAction@@@@QBEKXZ

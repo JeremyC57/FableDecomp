@@ -1,0 +1,22 @@
+p8_008c0fb0 008c0fb0 1796094384-1796094384s flags[] ovl[] rc 2 | 
+ALLDONE
+fable_string.h(569) : error C2011: 'CCharString' : 'class' type redefinition
+CIntelligentPointer.h(211) : error C2011: 'CBaseIntelligentPointer' : 'class' type redefinition
+CIntelligentPointer.h(222) : error C2953: 'CIntelligentPointer' : template class has already been defined
+CCreatureActionBase.h(316) : error C2955: 'CIntelligentPointer' : use of class template requires template argument list
+CCreatureActionBase.h(330) : error C2955: 'CIntelligentPointer' : use of class template requires template argument list
+CCreatureActionBase.h(355) : error C3203: 'CIntelligentPointer' : class template invalid as template argument for template parameter '_Tp', expected a real type
+CCreatureActionBase.h(355) : error C3203: 'CIntelligentPointer' : class template invalid as template argument for template parameter '_Tp', expected a real type
+CCreatureActionBase.h(403) : error C2118: negative subscript
+CDefPointer.h(217) : error C2953: 'CDefPointer' : template class has already been defined
+CDefPointer.h(219) : error C2955: 'CDefPointer' : use of class template requires template argument list
+CDefPointer.h(219) : error C2027: use of undefined type 'CDefPointer'
+CDefPointer.h(219) : error C2118: negative subscript
+CCombatActionBase.h(98) : error C2955: 'CDefPointer' : use of class template requires template argument list
+CCombatActionBase.h(105) : error C2955: 'CDefPointer' : use of class template requires template argument list
+CCombatActionBase.h(108) : error C2955: 'CIntelligentPointer' : use of class template requires template argument list
+CCombatActionBase.h(109) : error C2955: 'CIntelligentPointer' : use of class template requires template argument list
+CCombatActionBase.h(110) : error C2955: 'CDefPointer' : use of class template requires template argument list
+CCombatActionBase.h(133) : error C2955: 'CIntelligentPointer' : use of class template requires template argument list
+CCombatActionBase.h(140) : error C2118: negative subscript
+CCreatureAction_JackFloatUp.h(63) : error C2118: negative subscript

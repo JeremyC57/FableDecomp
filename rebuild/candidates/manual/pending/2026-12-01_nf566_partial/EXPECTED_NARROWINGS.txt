@@ -1,0 +1,3 @@
+# status unchanged, spelling count narrowed (R513-2 / R516-2: not a new split); from tracker/out/trkdiff_R1.tsv
+00466a75	split_fixable 3 -> 2 spellings (0x0074C5F0's stand-in binding stays; F566-5)
+0090e090	split_fixable 3 -> 2 spellings (0x00934920's non-template stand-in binding stays; F566-6)

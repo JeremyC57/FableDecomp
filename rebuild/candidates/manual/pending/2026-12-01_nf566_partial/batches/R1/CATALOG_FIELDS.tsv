@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+R1	004720f1	Name	GFSerialiseVectorBinaryOut<float>	GFSerialiseVectorBinaryOut<EOpinionAttitudeType>	module _global unchanged
+R1	00466a75	Name	GFSerialiseVectorBinaryOut<float>	GFSerialiseVectorBinaryOut<long>	module _global unchanged

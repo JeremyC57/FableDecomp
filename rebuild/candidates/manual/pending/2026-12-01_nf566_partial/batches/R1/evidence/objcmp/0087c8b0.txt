@@ -1,0 +1,14 @@
+graded False ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@QBE_NXZ -> ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
+leaf_raw_equal True leaf_masked_equal True 74 74
+DEF ??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0CCountedAbilityPointer@@QAE@ABU0@@Z pickany/code -> -
+DEF ??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ - -> pickany/code
+DEF ??1CCountedAbilityPointer@@QAE@XZ pickany/code -> -
+DEF ?AddRef@CIVCountedPointeeBase@@QBEXXZ - -> pickany/code
+DEF ?GetPItem@CCountedAbilityPointer@@QBEPAVCMeleeCombatAbilityDef@@XZ pickany/code -> -
+DEF ?GetPMeleeAbility@CCombatActionBase@@IBE?AV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@XZ - -> pickany/code
+DEF ?GetPMeleeAbilityDef@CCombatActionBase@@QBE?AUCCountedAbilityPointer@@XZ pickany/code -> -
+DEF ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@QBE_NXZ strong/code -> -
+DEF ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ - -> strong/code
+DEF ?IsNull@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QBE_NXZ - -> pickany/code
+DEF ?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ - -> pickany/code

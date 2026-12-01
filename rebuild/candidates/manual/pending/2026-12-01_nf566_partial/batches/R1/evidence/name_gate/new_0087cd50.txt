@@ -1,0 +1,7 @@
+0087cd50 CCreatureAction_InterruptableMidAttackAutoTurn::PerformAction RELOCATION_MATCH
+FAIL 0040f020 +60    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00738a00 +d     agree_pdb        ??$GetComponent@VCAnimComponentCombatMisc@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatMisc@@@Z
+OK   0073ae10 +7a    agree_pdb        ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+OK   0087cd50 self   agree_pdb        ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+OK   00a01b50 +25    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE FAIL (1)

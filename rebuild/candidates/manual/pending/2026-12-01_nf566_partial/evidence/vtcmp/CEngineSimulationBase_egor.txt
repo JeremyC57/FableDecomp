@@ -1,0 +1,10 @@
+# retail vft 012a38fc 9 slots; egor vft 010b4f98 9 slots
+  0 retail 00b829d0 ret=4     ??_GCEngineSimulationBase@@UAEPAXI@Z [agree_pdb] | egor 00cb5f70 ret=?     ??_EC3DAnimationUtil@@UAEPAXI@Z
+  1 retail 00bfea08 ret=0     __purecall [agree_std] | egor 00c96020 ret=?     MSVCR100.DLL::purecall
+  2 retail 00bfea08 ret=0     __purecall [agree_std] | egor 00c96020 ret=?     MSVCR100.DLL::purecall
+  3 retail 00bfea08 ret=0     __purecall [agree_std] | egor 00c96020 ret=?     MSVCR100.DLL::purecall
+  4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | egor 00a28ab0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+  5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | egor 00a28ac0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ
+  6 retail 00bfea08 ret=0     __purecall [agree_std] | egor 00c96020 ret=?     MSVCR100.DLL::purecall
+  7 retail 00bfea08 ret=0     __purecall [agree_std] | egor 00c96020 ret=?     MSVCR100.DLL::purecall
+  8 retail 00bfea08 ret=0     __purecall [agree_std] | egor 00c96020 ret=?     MSVCR100.DLL::purecall

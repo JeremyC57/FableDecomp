@@ -1,0 +1,16 @@
+# engine/CBankStateBlock.h includer closure (hclosure.py on the overlay mirror inc_new_u1, at HEAD 266677671b): 14 rows; token flags 11 (12 lines), real 0;
+# unflagged 0x009FCEF0 / 0x009FEBC0 / 0x00A013D0: NOT_INCLUDED (CGraphicBankStateBlock.h without FABLE_RETAIL_CGRAPHICBANKSTATEBLOCK does not include CBankStateBlock.h; evidence/u1/noflag.txt)
+009fcef0	00/9f/CGraphicBankStateBlock_GetDefault_009fcef0.cpp	NOT_INCLUDED
+009febc0	00/9f/CGraphicDataBank_CGraphicDataBank_009febc0.cpp	NOT_INCLUDED
+00a013d0	00/a0/CGraphicDataBank_vectordeletingdestructor_00a013d0.cpp	NOT_INCLUDED
+00a25040	00/a2/CMeshBankStateBlock_CreateCRC_00a25040.cpp	token_flagged
+00b2aef0	00/b2/CEngineSurfaceCompositionManager_GetDimensionsAndAdjustMipmapLevel_00b2aef0.cpp	token_flagged
+00b2b050	00/b2/CEngineSurfaceCompositionManager_IsNearlyIdentical_00b2b050.cpp	token_flagged
+00b2d330	00/b2/CEngineSurfaceCompositionManager_UpdateDiskCacheTexture_00b2d330.cpp	token_flagged
+00b3bc90	00/b3/CEngineResourceManager_SetupEditorAnimation_00b3bc90.cpp	token_flagged
+00b3e580	00/b3/CCountedPointerCMeshBankStateBlock_CCountedPointer_00b3e580.cpp	token_flagged
+00b3ff70	00/b3/CEngineWorldMap_CreateNewBankMap_00b3ff70.cpp	token_flagged
+00b430a0	00/b4/CCountedPointer_DeleteData_00b430a0.cpp	token_flagged
+00b43390	00/b4/CStaticMapBankStateBlock_GetDefault_00b43390.cpp	token_flagged
+00b433a0	00/b4/CStaticMapBankStateBlock_CreateCRC_00b433a0.cpp	token_flagged
+00b433b0	00/b4/CStaticMapBankStateBlock_Set_00b433b0.cpp	token_flagged

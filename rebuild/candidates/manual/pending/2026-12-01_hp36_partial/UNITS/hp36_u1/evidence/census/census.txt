@@ -1,0 +1,15 @@
+## ?Calc@CCRC@@SGKPBXK@Z (old self of 0x00A00950)
+rebuild/oracles/self_symbols.tsv:18565:00a00950	?Calc@CCRC@@SGKPBXK@Z	RELOCATION_MATCH	?Calc@CCRC@@
+text definers/callers of a __stdcall CCRC::Calc (2 args):
+rebuild/src/compiled/00/a0/CCRC_Calc_00a00950.cpp
+## ?Helper@C@@QAEHPAXH@Z (old callee of 0x00A00940)
+rebuild/oracles/reloc_bindings.tsv:4227:?Helper@C@@QAEHPAXH@Z	00a00950	00a00940
+text: 'struct C {' with Helper(void* p, int n):
+rebuild/src/compiled/00/a0/CGraphicBankStateBlock_CreateCRC_00a00940.cpp
+rebuild/tests/00/a0/CGraphicBankStateBlock_CreateCRC_00a00940_test.cpp
+## ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (new spelling) definers / emitters
+rebuild/src/compiled/00/a2/CMeshBankStateBlock_CreateCRC_00a25040.cpp
+rebuild/tests/00/8d/NCreatureModeCModeThunderLightningStorm_CreateLightningBeams_008ddad0_test.cpp
+rebuild/tests/00/a2/CMeshBankStateBlock_CreateCRC_00a25040_test.cpp
+rebuild/include/engine/CBankStateBlock.h
+note: rebuild/tests/00/8d/..._008ddad0_test.cpp has an unrelated static CalcCRC (its own TU, not a landed object); the one landed source with a 'struct C' Helper(void*, int) member is 0x00A00940.

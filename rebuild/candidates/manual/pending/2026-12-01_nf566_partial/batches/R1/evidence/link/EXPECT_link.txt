@@ -1,0 +1,23 @@
+# NF566 R1 definer link (RHP8-6 / R504-8), written 2026-12-01T03:23:13Z before the run. One run dir for B1 + B2 + B3 (19 rows).
+# Census: work/cen_r1 (907 landed sources, incl. 0x004CC340 whose Leaf is the PDB IS_THING_ALIVE<CIntelligentPointer<CThing> > pick-any that 0x00848DB0 newly emits, the 19 rows excluded): the B1 list (CDiskFileWin32 includers, every source naming
+# GFSerialiseVectorBinaryOut, GetMaximumIterations, CEngineSimulationBase, COpinionDeedReactionDef or TransferVector), the B2 list (every source
+# naming CCreatureAction_InterruptableMidAttackAutoTurn, CCreatureAction_SheatheItemToInventory, CCreatureAction_OpenChest, CThingFilter_In2DRange
+# or FindMostRecentMessage) and the B3 list (every source naming the seven B3 classes, CEventTalkedToAnyone / CEventTalkedToBy,
+# CCreatureAction_Base_FinishAction or CModeSleepBed, plus every binder of the rows, of 0x00694430 and of 0x0084B100), compiled at HEAD 32e80dc364.
+# unit: census objects + HEAD row objects  v  census objects + new row objects: expected 0 added duplicate strong definitions.
+# Plants (a second copy of one new row object on the new side; each leaf is a strong out-of-line definition): expected +1 each for
+#   00401690 00472095 00b806c0 0087c8b0 0087cd50 0069f4f0 008448e0 008421c0 008492b0 00848db0 0084a350 0084a4a0 00848730 00845900
+# Not planted: 00401670 / 00401680 / 004720f1 / 00466a75 / 0090e090 define their leaf pick-any (COMDAT select any; a plant is vacuous, +0); their
+# evidence is the unit line plus pk_all --addrs on every census object that emits the leaf (NF532-3).
+# Amendment 2026-12-01T03:28:52Z, before the link step ran: 0084a350 / 0084a4a0 / 00848730 left R1 (held: their objects keep the leaf-referenced
+# NEQ GetSubDef<CCarryableDef> copy 0x005CC10E, R502-2 / RHP18-4). The unit now has 16 rows; the chain's plant list was fixed at launch, so the
+# plants of those three run against a new side without their row object: expected +0 each (vacuous; not evidence). Every other plant: +1.
+# Amendment 2 2026-12-01T03:38:54Z, before the rerun: HP35 landed (aa96289278) while the census compiled. One census source differs from the tree
+# now (0x006CEAE0, changed by HP35); it is recompiled at the current HEAD and the link is rerun (work/link_R1_first is the first run: unit 0,
+# plants +1 each, the three dropped rows +0 as stated). Rerun: unit 0 added duplicate strong definitions; plants (11, strong leaves)
+#   00401690 00472095 00b806c0 0087c8b0 0087cd50 0069f4f0 008448e0 008421c0 008492b0 00848db0 00845900   expected +1 each.
+# Census header correction: compiled at 32e80dc364 (906 sources) and aa96289278 (0x006CEAE0 recompiled; 0x004CC340 compiled after HP35 landed).
+# Amendment 3 2026-12-01T03:50:43Z, before the run: four landed rows whose Leaf is a pick-any 0x0090E090's object newly defines were missing from
+# the census (0x0041C780 / 0x0041C7A0 / 0x0041C7C0 _List_iterator_base members, 0x0090DF30 CMessageEvent::GetPOriginator<CThingAICreature>;
+# evidence/gained.txt self_leaf tags). They are compiled into cen_r1 at the current HEAD (911 objects) and the unit link is rerun (unit2):
+# expected 0 added duplicate strong definitions (the plants need no rerun: each plant's leaf is the row's own strong self).

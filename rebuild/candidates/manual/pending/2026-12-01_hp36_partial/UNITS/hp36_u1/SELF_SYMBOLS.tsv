@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00a00950	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	RELOCATION_MATCH	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z
+00a00940	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ
+00a25040	?CreateCRC@CMeshBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CMeshBankStateBlock@@UAEKXZ

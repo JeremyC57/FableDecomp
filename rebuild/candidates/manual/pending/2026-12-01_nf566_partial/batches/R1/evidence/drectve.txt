@@ -1,0 +1,16 @@
+00401670 drectve EQUAL
+00401680 drectve EQUAL
+00401690 drectve EQUAL
+00472095 drectve DIFF
+004720f1 drectve EQUAL
+00466a75 drectve EQUAL
+00b806c0 drectve EQUAL
+0087c8b0 drectve EQUAL
+0087cd50 drectve EQUAL
+0069f4f0 drectve EQUAL
+008448e0 drectve EQUAL
+0090e090 drectve EQUAL
+008421c0 drectve EQUAL
+008492b0 drectve EQUAL
+00848db0 drectve EQUAL
+00845900 drectve EQUAL

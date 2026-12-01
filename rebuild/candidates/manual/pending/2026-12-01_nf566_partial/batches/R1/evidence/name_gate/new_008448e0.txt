@@ -1,0 +1,17 @@
+008448e0 CCreatureAction_OpenChest::PerformAction RELOCATION_MATCH
+FAIL 0040f020 +55    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00750540 +6d    agree_pdb        ?Open@CTCChest@@QAEXXZ
+OK   008113c0 +132   agree_pdb        ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+OK   008448e0 self   agree_pdb        ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ
+OK   00a01b10 +11c   split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +103   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +12a   split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   00bfea1a +f3    agree_pdb        ??2@YAPAXI@Z
+FAIL 01238c6c +125   split_fixable    ??_7CIntelligentThingPointer@@6B@   [landed: ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@,??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@,??_7?$CIntelligentPointer@VCTh]
+OK   01274258 +117   agree_pdb        ??_7CEventOpenedChest@NEntityEvents@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CTCChest: #include "engine/CTCChest.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCEntityEvents: #include "engine/CTCEntityEvents.h"
+FAIL LOCAL_CLASS CIntelligentThingPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInterface8: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEventOpenedChest: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

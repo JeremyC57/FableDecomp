@@ -1,0 +1,13 @@
+# HP36 item 2 (unit 00905fd0), stated before the run (R504-8)
+Definer link: extras (HEAD objects, both sides) = the nine landed pick-any emitters of ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+(0x009066C0 0x009069E0 0x00906940 0x009068A0 0x00907840 0x00907750 0x00909CB0 0x0090A0B0 0x0090A150), 0x0085A5A0 (DeleteData owner) and 0x008B0B10
+(PushAction owner). The new 0x00905FD0 defines that Reset as a pick-any COMDAT (explicit instantiation), as the nine do; the four ctor rows' strong
+defs change name only; no other landed object defines the PDB ctor spellings (grep). Unit added duplicates: 0. Control (new set + a second copy of
+the new 0x008BFD60 object): exactly +1, ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z.
+Leaves: every row raw-equal to HEAD (the edits change only symbol names: Reset callee, ctor params, AddAction -> PushAction).
+pk: the four OnCreate rows use the declaration-only Reset (no Reset copy); 0x00905FD0's own copy is its leaf (EQ at 0x00905FD0).
+Tracker: 0x00905FD0 stand-in -> PDB Reset<CCombatActionBase>: the stand-in spellings ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z and
+?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z leave; the ?Reset@CCountedPointer@@QAEXPAV... and ?Reset@?$CCountedPointer@VCCreatureActionBase@@...
+lines of other witnesses stay (a narrowing); the four ctors become their PDB spelling with the AAVCThing stand-ins gone (narrowings / closings);
+0x008B0B10 loses the ?AddAction@...ABUCCountedPointer@@@Z stand-in (narrowing). 0 NEW_SPLIT.
+r2 (u2f): 0x00905FD0 with FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (r1's object emitted a ReleaseData copy NEQ at 0x0085A640, leaf n reach n, new: RHP25-2 hold); expectations above unchanged; the new 0x00905FD0 object's ReleaseData copy now EQ at 0x0085A640 (pick-any, as the owner's explicit instantiation: no duplicate).

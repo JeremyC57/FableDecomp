@@ -1,0 +1,5 @@
+004720f1 GFSerialiseVectorBinaryOut<float> RELOCATION_MATCH
+FAIL 004720f1 self   split_fixable    ?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z   [landed: ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@]
+OK   00993eb0 +12    split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+FAIL LOCAL_CLASS FloatVecRange: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

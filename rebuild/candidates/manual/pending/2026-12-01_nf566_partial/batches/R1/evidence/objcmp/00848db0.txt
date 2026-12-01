@@ -1,0 +1,9 @@
+graded False ?PerformAction@CCreatureAction_GetInBed@@QAEXXZ -> ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 343 343
+DEF ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ - -> pickany/code
+DEF ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z pickany/code -> -
+DEF ?PerformAction@CCreatureAction_GetInBed@@QAEXXZ strong/code -> -
+DEF ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ - -> strong/code

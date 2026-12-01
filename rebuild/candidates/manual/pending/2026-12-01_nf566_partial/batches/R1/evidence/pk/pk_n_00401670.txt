@@ -1,0 +1,2 @@
+# leaf ?GetLength@CDiskFileWin32@@UBEJXZ  source_a=yes  
+NOADDR    NOADDR                    - -        strong       9 leaf=n reach=n ?ReferenceDiskFileWin32GetLength@?A0xcb7ff1db@@YAJABVCDiskFileWin32@@@Z

@@ -1,0 +1,1325 @@
+#### retail 0087c8b0 (74 bytes) label CCreatureAction_InterruptableMidAttackAutoTurn::?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
+  ret ['0', '0']
+    call vcall[+0xb4]
+    call vcall[+0xb8]
+    call vcall[+4]
+  egor 0083fd40 (80 bytes)
+    ret ['0', '0']
+      call ind[edx]
+      call ind[edx]
+      call ind[edx]
+  fw 0180afb1 5 bytes (thunk)
+  fw 02870b20 (121 bytes)
+    ret ['0']
+      call ind[eax]
+      call ind[edx]
+      call 017dc760 ?GetPMeleeAbility@CCombatActionBase@@IBE?AV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@XZ
+      call 01818e4f ?IsNull@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QBE_NXZ
+      call 017d96dc ??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+#### retail 0087cd50 (145 bytes) label ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
+  ret ['0', '0']
+    call 00738a00 ??$GetComponent@VCAnimComponentCombatMisc@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatMisc@@@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 0073ae10 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z [agree_pdb]
+    call 0073ae10 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z [agree_pdb]
+  egor 00840240 (169 bytes)
+    ret ['0', '0']
+      call 007501f0 ??$GetComponent@VCAnimComponentCombatMisc@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatMisc@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00751900 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+      call 00751900 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+  fw 017b1506 5 bytes (thunk)
+  fw 02873580 (916 bytes)
+    ret ['0']
+      call 017e5711 ?GetPAnimationEntry@CCreatureActionBase@@QAEAAV?$CCountedPointer@VCAnimationEntry@@@@XZ
+      call 0182cdc3 ?Get@?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017f8bae ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+      call 017dc6fc ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017dc1d4 ??$GetComponent@VCAnimComponentCombatMisc@@@CAnimationEntry@@QBEXPAPBVCAnimComponentCombatMisc@@@Z
+      call 017f6e80 ?IsMeleeFlourish@CAnimComponentCombatMisc@@QBE_NXZ
+      call 017cebbf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+      call ind[edx]
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017f8bae ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+      call 017dc6fc ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 017ab6e2 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017d2959 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+#### retail 008c0fb0 (454 bytes) label CCreatureAction_JackFloatUp::?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call vcall[+0x1c]
+    call 006627f0 ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00669580 ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z [split_fixable]
+    call vcall[+4]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 00669d30 ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z [agree_pdb]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 006e0880 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z [split_fixable]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 00669d30 ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z [agree_pdb]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 006e0880 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 007af6c0 ?AddEffect@CTCBoss@@QAEXAAVCThing@@@Z [agree_pdb]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 006e0be0 ?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z [split_fixable]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call vcall[+4]
+  egor 008f9130 (574 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call ind[edx]
+      call 0053d6d0 ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00526490 ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+      call ind[eax]
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 00403c00 ?GetCRC@CCharString@@QBEKXZ
+      call 00526c30 ?find@?$_Tree@V?$_Tmap_traits@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@$0A@@std@@@std@@QBE?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tmap_traits@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@$0A@@std@@@std@@@2@ABK@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00534c30 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 00403c00 ?GetCRC@CCharString@@QBEKXZ
+      call 00526c30 ?find@?$_Tree@V?$_Tmap_traits@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@$0A@@std@@@std@@QBE?AV?$_Tree_const_iterator@V?$_Tree_val@V?$_Tmap_traits@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@$0A@@std@@@std@@@2@ABK@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00534c30 ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 007b0e10 ?AddEffect@CTCBoss@@QAEXAAVCThing@@@Z
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00535290 ?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      jmp ind[eax]
+  fw 0181a20e 5 bytes (thunk)
+  fw 02a0cae0 (2056 bytes)
+    ret ['0']
+      call ind[eax]
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 0184d474 ?GetAnimDuration@CThingCreatureBase@@QBEMJ@Z
+      call 0180ab15 ??0?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@W4ENullDef@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017efe4b ?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+      call 0185922e ??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+      call 017a4004 ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+      call 018483b1 ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0183d6cd ?Get@?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QBEPBVCSpecialEffectsDef@@XZ
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017d953d ??C?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QBEPBVCSpecialEffectsDef@@XZ
+      call 017c66fe ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 0181105f ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017d953d ??C?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QBEPBVCSpecialEffectsDef@@XZ
+      call 017c66fe ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 0181105f ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z
+      call 01833a10 ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01823aa7 ??$GetTC@VCTCBoss@@@CThing@@QAE_NPAPAVCTCBoss@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0184496e ?AddEffect@CTCBoss@@QAEXAAVCThing@@@Z
+      call 017b7627 ??$GetTCDriver@VCTCDParticleEmitter@@@CThing@@QAE_NPAPAVCTCDParticleEmitter@@@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 0183414a ?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017d5839 ??1?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QAE@XZ
+#### retail 008448e0 (332 bytes) label ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ
+  ret ['0', '0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00750540 ?Open@CTCChest@@QAEXXZ [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call vcall[+0x88]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00bfea1a ??2@YAPAXI@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b10 ??0CBaseIntelligentPointer@@QAE@XZ [split_fixable]
+    call 00a01b90 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z [split_fixable]
+    call 008113c0 ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z [agree_pdb]
+    call 008113c0 ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z [agree_pdb]
+  egor 0051f540 (395 bytes)
+    ret ['0', '0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00761b30 ?Open@CTCChest@@QAEXXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call ind[eax]
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00c96026 MSVCR100.DLL::operator_new
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7a0 ??0CBaseIntelligentPointer@@QAE@XZ
+      call 00b4c820 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+      call 00807480 ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+      call 00807480 ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+  fw 017dff91 5 bytes (thunk)
+  fw 01dc5120 (1675 bytes)
+    ret ['0']
+      call 017cebbf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 0180b439 ??$GetTC@VCTCChest@@@CThing@@QAE_NPAPAVCTCChest@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0179c4d5 ?Open@CTCChest@@QAEXXZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017b5ed0 ??$GetTC@VCTCTargetingBase@@@CThing@@QAE_NPAPAVCTCTargetingBase@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call ind[eax]
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 0180bb0a ??$GetTC@VCTCEntityEvents@@@CThing@@QAE_NPAPAVCTCEntityEvents@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01838538 MSVCR100D.DLL::operator_new
+      call 01834b09 ??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+      call 017961e3 ??0CEventOpenedChest@NEntityEvents@@QAE@AAVCThing@@@Z
+      call 0184137c ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+#### retail 00848730 (275 bytes) label ?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 005cc10e ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z [agree_pdb]
+    call 006a1f80 ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00bfea1a ??2@YAPAXI@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0073fce0 ??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z [agree_descriptive]
+    call 00718a00 ??0CCountedPointer_007180b0@@QAE@PAX@Z [split_fixable]
+    call 0073acc0 ?AddMode@CTCCreatureModeManager@@QAE_NUCModePointer@@@Z [split_fixable]
+    call vcall[+4]
+  egor 00523870 (373 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00526550 ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+      call 006c6d40 ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00c96026 MSVCR100.DLL::operator_new
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00526ad0 ??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z
+      call 00c96026 MSVCR100.DLL::operator_new
+      call 00751760 ?AddMode@CTCCreatureModeManager@@QAE_NV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z
+      jmp ind[edx]
+  fw 017d6310 5 bytes (thunk)
+  fw 01dd5bf0 (1698 bytes)
+    ret ['0']
+      call 017ba818 ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 01833a10 ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017af80a ??$GetTC@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017ecc6e ??0?$CDefPointer@$$CBVCCarryableDef@@@@QAE@W4ENullDef@@@Z
+      call 0180aa7a ?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ
+      call 0181bba9 ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01817680 ??C?$CDefPointer@$$CBVCCarryableDef@@@@QBEPBVCCarryableDef@@XZ
+      call 017d1c66 ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017ab6e2 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01838538 MSVCR100D.DLL::operator_new
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 0179c4c6 ??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z
+      call 017d8c00 ??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z
+      call 0181483b ?AddMode@CTCCreatureModeManager@@QAE_NV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z
+      call 017da474 ??1?$CDefPointer@$$CBVCCarryableDef@@@@QAE@XZ
+#### retail 0084a350 (321 bytes) label ?PerformAction@CCreatureAction_PickUpJugToFill@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 005cc10e ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 006a1f80 ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 0073ae10 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call vcall[+4]
+  egor 00525830 (380 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00526550 ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 006c6d40 ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00751900 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      jmp ind[eax]
+  fw 0180d8e7 5 bytes (thunk)
+  fw 01de3900 (2361 bytes)
+    ret ['0']
+      call 017cebbf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017af80a ??$GetTC@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017ecc6e ??0?$CDefPointer@$$CBVCCarryableDef@@@@QAE@W4ENullDef@@@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 0180aa7a ?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ
+      call 0181bba9 ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01817680 ??C?$CDefPointer@$$CBVCCarryableDef@@@@QBEPBVCCarryableDef@@XZ
+      call 017ee7cb ?IsCarrySlotFree@CTCCarrying@@QBE_NJ@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017f8bae ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+      call 017dc6fc ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01834b09 ??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+      call 017d1c66 ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017ab6e2 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017d2959 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 0181390e ??$GetTC@VCTCTavernJug@@@CThing@@QAE_NPAPAVCTCTavernJug@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017da474 ??1?$CDefPointer@$$CBVCCarryableDef@@@@QAE@XZ
+#### retail 00845900 (356 bytes) label ?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00bfea1a ??2@YAPAXI@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0084af90 ??0CEventTalkedTo@NEntityEvents@@QAE@AAVCThing@@@Z [agree_pdb]
+    call 008113c0 ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00bfea1a ??2@YAPAXI@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0084b100 ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z [split_fixable]
+    call 008113c0 ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00692940 ?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 006a4d00 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ [agree_pdb]
+    call 00687540 ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z [agree_pdb]
+  egor 00520750 (396 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00c96026 MSVCR100.DLL::operator_new
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00526230 ??0CEventTalkedTo@NEntityEvents@@QAE@AAVCThing@@@Z
+      call 00807480 ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00c96026 MSVCR100.DLL::operator_new
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 005262d0 ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z
+      call 00807480 ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 005192a0 ?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ
+      call 00683d40 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+      call 006b2740 ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z
+  fw 01850836 5 bytes (thunk)
+  fw 01dc88c0 (407 bytes)
+    ret ['0']
+      call 0184c763 ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+      call 017cebbf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 0180bb0a ??$GetTC@VCTCEntityEvents@@@CThing@@QAE_NPAPAVCTCEntityEvents@@@Z
+      call 01838538 MSVCR100D.DLL::operator_new
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 017b1768 ??0CEventTalkedTo@NEntityEvents@@QAE@AAVCThing@@@Z
+      call 0184137c ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 0180bb0a ??$GetTC@VCTCEntityEvents@@@CThing@@QAE_NPAPAVCTCEntityEvents@@@Z
+      call 01838538 MSVCR100D.DLL::operator_new
+      call 01834b09 ??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+      call 017d6f6d ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z
+      call 0184137c ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+      call 017ba818 ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 0182f2bc ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 0184efae ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+      call 017ba372 ?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ
+      call 01840d78 ?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+      call 017b86df ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z
+#### retail 0084a4a0 (325 bytes) label ?PerformAction@CCreatureAction_PutDownJugFromFilling@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 005cc10e ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z [agree_pdb]
+    call 006a16a0 ?RemoveThingInCarrySlot@CTCCarrying@@QAEPAVCThing@@J_N@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call vcall[+0x90]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 0073aba0 ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call vcall[+4]
+  egor 005259b0 (390 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00526550 ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+      call 006c6530 ?RemoveThingInCarrySlot@CTCCarrying@@QAEPAVCThing@@J_N@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call ind[eax]
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00751610 ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      jmp ind[eax]
+  fw 0181f7bd 5 bytes (thunk)
+  fw 01de4740 (1678 bytes)
+    ret ['0']
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017af80a ??$GetTC@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017ecc6e ??0?$CDefPointer@$$CBVCCarryableDef@@@@QAE@W4ENullDef@@@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 0180aa7a ?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ
+      call 0181bba9 ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01817680 ??C?$CDefPointer@$$CBVCCarryableDef@@@@QBEPBVCCarryableDef@@XZ
+      call 017b17ef ?RemoveThingInCarrySlot@CTCCarrying@@QAEPAVCThing@@J_N@Z
+      call 017cebbf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 017df690 ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+      call ind[eax]
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017ab6e2 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0181af47 ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 0181390e ??$GetTC@VCTCTavernJug@@@CThing@@QAE_NPAPAVCTCTavernJug@@@Z
+      call 017da474 ??1?$CDefPointer@$$CBVCCarryableDef@@@@QAE@XZ
+#### retail 008c55b0 (461 bytes) label ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 00859a20 ?FinishAction@CCombatActionBase@@MAEXXZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0079e580 ?AllowReactionsOnHitFromAttacker@CTCPhysicalShieldSpell@@QAEXPAVCThing@@_N@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00661e70 ?CTCPhysicsStandard_CanCollideWithLandscape@@YIEPBUCTCPhysicsStandard@@@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 008c4ea0 ??0CCreatureAction_ScorpionCharge@@QAE@PAVCThingCreatureBase@@PAVCThing@@M@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c9840 ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00661e70 ?CTCPhysicsStandard_CanCollideWithLandscape@@YIEPBUCTCPhysicsStandard@@@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 008c4f50 ??0CCreatureAction_ScorpionChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z [agree_unverified]
+    call 006644f0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z [split_fixable]
+    call 0062e900 ??1CCombatActionBase@@UAE@XZ [agree_pdb]
+  egor 008fd300 (514 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00c961b6 MSVCR100.DLL::_CIsqrt
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00838670 ?FinishAction@CCombatActionBase@@MAEXXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 007a3910 ?AllowReactionsOnHitFromAttacker@CTCPhysicalShieldSpell@@QAEXPAVCThing@@_N@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0053ccc0 ?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 008fcbb0 ??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004cb990 ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0053ccc0 ?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 008fcc60 ??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+      call 00542800 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+      call 00545ce0 ??1CCombatActionBase@@UAE@XZ
+  fw 017eafcc 5 bytes (thunk)
+  fw 02a23920 (687 bytes)
+    ret []
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017cc20c ??GC3DVector@@QBE?BV0@ABV0@@Z
+      call 017c6cd5 ?GetMagnitude2D@C3DVector@@QBEMXZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017cc20c ??GC3DVector@@QBE?BV0@ABV0@@Z
+      call 01811064 ??0C3DVector@@QAE@ABV0@@Z
+      call 0180fac5 ?Normalise@C3DVector@@QAEAAV1@XZ
+      call 0184aed6 ?FinishAction@CCombatActionBase@@MAEXXZ
+      call 017cebbf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 01796d0f ??$GetTC@VCTCPhysicalShieldSpell@@@CThing@@QAE_NPAPAVCTCPhysicalShieldSpell@@@Z
+      call 0182f2bc ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017cbc8a ?AllowReactionsOnHitFromAttacker@CTCPhysicalShieldSpell@@QAEXPAVCThing@@_N@Z
+      call 017cebbf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 018467a0 ?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ
+      call 01834b09 ??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 01849298 ??0CCreatureAction_ScorpionCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@M@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01846782 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+      call 017fe40f ??1CCreatureAction_ScorpionCharge@@UAE@XZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017b29a6 ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 018467a0 ?IsAbortingCurrentAction@CThingCreatureBase@@QBE_NXZ
+      call 01834b09 ??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 017d75e4 ??0CCreatureAction_ScorpionChargeStrike@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01846782 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+      call 018394a6 ??1CCreatureAction_ScorpionChargeStrike@@UAE@XZ
+#### retail 0069f4f0 (379 bytes) label CCreatureAction_SheatheItemToInventory::?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 006a1e00 ?RemoveThingFromPrimarySlot@CTCCarrying@@QAEPAVCThing@@_N@Z [agree_pdb]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00780c80 ?ExtinguishFire@CTCFlammable@@QAEXXZ [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 005c9962 ?RefreshSheathedWeapons@CTCInventoryWeapons@@QAEXXZ [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00733e10 ?SetMeleeFlourishValid@CTCCombat@@QAEX_N@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 0073a840 ?func_0073a840@CTCCreatureModeManager@@QAEXXZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c7a30 ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ [agree_pdb]
+    call 00487520 ?IsMainPlayer@CPlayer@@QBE_NXZ [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c7a30 ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ [agree_pdb]
+    call 00487eb0 ?SetAggressiveMode@CPlayer@@QAEX_N@Z [agree_pdb]
+  egor 006c4510 (457 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 006c6b70 ?RemoveThingFromPrimarySlot@CTCCarrying@@QAEPAVCThing@@_N@Z
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00594ec0 ?ExtinguishFire@CTCFlammable@@QAEXXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 0062927e ?RefreshSheathedWeapons@CTCInventoryWeapons@@QAEXXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 0074cbe0 ?SetMeleeFlourishValid@CTCCombat@@QAEX_N@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00751260 ?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c95d0 ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ
+      call 00492d10 ?IsMainPlayer@CPlayer@@QBE_NXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c95d0 ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ
+      call 00493750 ?SetAggressiveMode@CPlayer@@QAEX_N@Z
+  egor 006c4800 5 bytes (thunk)
+  egor 006c48f0 5 bytes (thunk)
+  fw 017f6601 5 bytes (thunk)
+  fw 02210150 (1418 bytes)
+    ret ['0']
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017af80a ??$GetTC@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0181e345 ?RemoveThingFromPrimarySlot@CTCCarrying@@QAEPAVCThing@@_N@Z
+      call 01833a10 ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017f8bae ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+      call 017dc6fc ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 01833a10 ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+      call 0184a201 ??$GetTC@VCTCFlammable@@@CThing@@QAE_NPAPAVCTCFlammable@@@Z
+      call 017cad99 ?ExtinguishFire@CTCFlammable@@QAEXXZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017afdfa ??$GetTC@VCTCInventoryWeapons@@@CThing@@QAE_NPAPAVCTCInventoryWeapons@@@Z
+      call 01812031 ?RefreshSheathedWeapons@CTCInventoryWeapons@@QAEXXZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017a24b6 ??$GetTC@VCTCCombat@@@CThing@@QAE_NPAPAVCTCCombat@@@Z
+      call 017ab12e ?SetMeleeFlourishValid@CTCCombat@@QAEX_N@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017ab6e2 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 018279d1 ?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 0181c4d2 ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ
+      call 0182f249 ?IsMainPlayer@CPlayer@@QBE_NXZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 0181c4d2 ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ
+      call 01841c46 ?SetAggressiveMode@CPlayer@@QAEX_N@Z
+#### retail 008f5060 (445 bytes) label CCreatureAction_SnapDragon::?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c08c0 ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z [split_fixable]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 007fd4b0 ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z [split_fixable]
+    call 007fd3d0 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b10 ??0CBaseIntelligentPointer@@QAE@XZ [split_fixable]
+    call 00a01b90 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z [split_fixable]
+    call 004ad520 ?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z [split_fixable]
+    call 00a01c10 ??1CBaseIntelligentPointer@@UAE@XZ [split_fixable]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 0044c6b0 ?Get@CGameDefinitionManager@@SIAAV1@XZ [split_fixable]
+    call 009ad410 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z [split_fixable]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call vcall[+0x118]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 0080c500 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0080cbf0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z [split_fixable]
+  egor 0091a640 (473 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c1b40 ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 007f8750 ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z
+      call 007f8680 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7a0 ??0CBaseIntelligentPointer@@QAE@XZ
+      call 00b4c820 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+      call 004b3970 ?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEX$$QAV?$CIntelligentPointer@VCThing@@@@@Z
+      call 00b4c8a0 ??1CBaseIntelligentPointer@@UAE@XZ
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 00451f4f ?Get@CGameDefinitionManager@@SIAAV1@XZ
+      call 00b05360 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call ind[edx]
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 008081d0 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 008089e0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+  fw 017a095e 5 bytes (thunk)
+  fw 02af7980 (2205 bytes)
+    ret ['0']
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 01811064 ??0C3DVector@@QAE@ABV0@@Z
+      call 01810e11 ??0CRightHandedSet@@QAE@XZ
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 018576ef ?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+      call 0182ad4d ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017c797d ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z
+      call 0183c0c5 ??$GetTCDriver@VCTCDPhysicalObstruction@@@CThing@@QAE_NPAPAVCTCDPhysicalObstruction@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0181d616 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+      call 0182f2bc ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 0181c6c6 ?SetThingToIgnoreObstruction@CTCDPhysicalObstruction@@QAEXPAVCThing@@@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017c2180 ?Get@CGameDefinitionManager@@SIAAV1@XZ
+      call 017f14ee ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017df690 ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+      call ind[eax]
+      call 017da064 ??DC3DVector@@QBE?BV0@M@Z
+      call 017cc20c ??GC3DVector@@QBE?BV0@ABV0@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017f67d2 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017f8bae ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+      call 017dc6fc ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0181d7b0 ??$GetTCDriver@VCTCDExplosion@@@CThing@@QAE_NPAPAVCTCDExplosion@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 017d9812 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+#### retail 008f5220 (528 bytes) label CCreatureAction_SnapDragonFast::?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c08c0 ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z [split_fixable]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call vcall[+0x118]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 007fd4b0 ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z [split_fixable]
+    call 007fd3d0 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b10 ??0CBaseIntelligentPointer@@QAE@XZ [split_fixable]
+    call 00a01b90 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z [split_fixable]
+    call 004ad520 ?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z [split_fixable]
+    call 00a01c10 ??1CBaseIntelligentPointer@@UAE@XZ [split_fixable]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 0044c6b0 ?Get@CGameDefinitionManager@@SIAAV1@XZ [split_fixable]
+    call 009ad410 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z [split_fixable]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call vcall[+0x118]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 0080c500 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0080cbf0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z [split_fixable]
+  egor 0091a820 (566 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c1b40 ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call ind[edx]
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 007f8750 ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z
+      call 007f8680 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7a0 ??0CBaseIntelligentPointer@@QAE@XZ
+      call 00b4c820 ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+      call 004b3970 ?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEX$$QAV?$CIntelligentPointer@VCThing@@@@@Z
+      call 00b4c8a0 ??1CBaseIntelligentPointer@@UAE@XZ
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 00451f4f ?Get@CGameDefinitionManager@@SIAAV1@XZ
+      call 00b05360 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call ind[edx]
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 008081d0 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 008089e0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+  fw 0183679c 5 bytes (thunk)
+  fw 02af84f0 (2294 bytes)
+    ret ['0']
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 01811064 ??0C3DVector@@QAE@ABV0@@Z
+      call 01810e11 ??0CRightHandedSet@@QAE@XZ
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 018576ef ?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+      call 0182ad4d ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017df690 ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+      call ind[edx]
+      call 017da064 ??DC3DVector@@QBE?BV0@M@Z
+      call 017dd16f ??YC3DVector@@QAEABV0@ABV0@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017c797d ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z
+      call 0183c0c5 ??$GetTCDriver@VCTCDPhysicalObstruction@@@CThing@@QAE_NPAPAVCTCDPhysicalObstruction@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0181d616 ?SetLifeTimeSeconds@CTCDPhysicalObstruction@@QAEXM@Z
+      call 0182f2bc ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 0181c6c6 ?SetThingToIgnoreObstruction@CTCDPhysicalObstruction@@QAEXPAVCThing@@@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017c2180 ?Get@CGameDefinitionManager@@SIAAV1@XZ
+      call 017f14ee ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017df690 ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+      call ind[eax]
+      call 017da064 ??DC3DVector@@QBE?BV0@M@Z
+      call 017cc20c ??GC3DVector@@QBE?BV0@ABV0@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 017f67d2 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@0@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017f8bae ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+      call 017dc6fc ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 0181d7b0 ??$GetTCDriver@VCTCDExplosion@@@CThing@@QAE_NPAPAVCTCDExplosion@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 017d9812 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+#### retail 008cafa0 (188 bytes) label ?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ
+  ret ['0', '0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c9b80 ?Kill@CThing@@QAEX_N@Z [split_fixable]
+    call 0099ebf0 ??0CCharString@@QAE@PBDJ@Z [split_fixable]
+    call 0044c6b0 ?Get@CGameDefinitionManager@@SIAAV1@XZ [split_fixable]
+    call 009ad410 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z [split_fixable]
+    call 0099eae0 ??1CCharString@@QAE@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004c73d0 ?GetPos@CThing@@QBEABVC3DVector@@XZ [split_fixable]
+    call 0080c460 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0080cbf0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0080cbf0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z [split_fixable]
+  egor 00902360 (200 bytes)
+    ret ['0', '0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004cb630 ?Kill@CThing@@QAEX_N@Z
+      call 00afa5b0 ??0CCharString@@QAE@PBDJ@Z
+      call 00451f4f ?Get@CGameDefinitionManager@@SIAAV1@XZ
+      call 00b05360 ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+      call 00afa3f0 ??1CCharString@@QAE@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c9070 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 00808130 ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 008089e0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 008089e0 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+  fw 01822251 5 bytes (thunk)
+  fw 029f0460 (582 bytes)
+    ret ['0']
+      call 017cebbf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 017ae5c2 ?Kill@CThing@@QAEX_N@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 017c2180 ?Get@CGameDefinitionManager@@SIAAV1@XZ
+      call 017f14ee ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01829074 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+      call 01850b2e ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z
+      call 01833a10 ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+      call 0181d7b0 ??$GetTCDriver@VCTCDExplosion@@@CThing@@QAE_NPAPAVCTCDExplosion@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 017d9812 ?SetThingAsImmune@CTCDExplosion@@QAEXAAVCThing@@@Z
+#### retail 008cf610 (231 bytes) label ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 0073aba0 ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 00859a20 ?FinishAction@CCombatActionBase@@MAEXXZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00858030 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 006644f0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z [split_fixable]
+    call 0062e900 ??1CCombatActionBase@@UAE@XZ [agree_pdb]
+  egor 00906970 (267 bytes)
+    ret ['0']
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00751610 ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00838670 ?FinishAction@CCombatActionBase@@MAEXXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00838dd0 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00542800 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+      call 00545ce0 ??1CCombatActionBase@@UAE@XZ
+  fw 017d7dd7 5 bytes (thunk)
+  fw 02a04450 (675 bytes)
+    ret ['0']
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017ab6e2 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+      call 0181af47 ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 0183620b ??$GetTC@VCTCTargeted@@@CThing@@QAE_NPAPAVCTCTargeted@@@Z
+      call 017f059e ??0CWideString@@QAE@PB_W@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 0181c126 ??0CCharString@@QAE@PBDJ@Z
+      call 01841205 ??H@YI?AVCCharString@@ABV0@PBD@Z
+      call 0183552c ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 01822233 ??1CCharString@@QAE@XZ
+      call 017ea333 ??1CWideString@@QAE@XZ
+      call vcall[+0]
+      call 017e8f56 ?SetTargetable@CTCTargeted@@QAEX_N@Z
+      call 0184aed6 ?FinishAction@CCombatActionBase@@MAEXXZ
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 017d5474 ??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01846782 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+      call 017d5906 ??1CCreatureAction_TentacleIdle@@UAE@XZ
+#### retail 008cf700 (203 bytes) label ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ
+  ret ['0']
+    call 00859a20 ?FinishAction@CCombatActionBase@@MAEXXZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 0073ae10 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z [agree_pdb]
+    call 007f1170 ?QueueStrikeDamage@CTCKrakenTentacle@@QAEXXZ [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00858030 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 006644f0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z [split_fixable]
+    call 0062e900 ??1CCombatActionBase@@UAE@XZ [agree_pdb]
+  egor 00906a80 (225 bytes)
+    ret ['0']
+      call 00838670 ?FinishAction@CCombatActionBase@@MAEXXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 00751900 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+      call 007eace0 ?QueueStrikeDamage@CTCKrakenTentacle@@QAEXXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00838dd0 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00542800 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+      call 00545ce0 ??1CCombatActionBase@@UAE@XZ
+  fw 0178f48d 5 bytes (thunk)
+  fw 02a04bb0 (219 bytes)
+    ret ['0']
+      call 0184aed6 ?FinishAction@CCombatActionBase@@MAEXXZ
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017ab6e2 ??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@@Z
+      call 017d2959 ?AddMode@CTCCreatureModeManager@@QAE_NK@Z
+      call 0183330d ?QueueStrikeDamage@CTCKrakenTentacle@@QAEXXZ
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 018289e4 ??0CCreatureAction_TentacleStrikeLoop@@QAE@AAVCThingCreatureBase@@J@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01846782 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+      call 01802c8f ??1CCreatureAction_TentacleStrikeLoop@@UAE@XZ
+#### retail 008c67a0 (190 bytes) label ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ
+  ret ['0']
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z [split_unknown]
+    call 006a1440 ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 004bfac0 ?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z [agree_pdb]
+    call 00859d80 ?FrameUpdate@CCombatActionBase@@UAEXXZ [agree_pdb]
+  egor 008fdcd0 (213 bytes)
+    ret []
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 0040d7d0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@@std@@ABW4ETCInterfaceType@@@Z
+      call 006c5ce0 ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 004c49a0 ?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z
+      jmp 0083a360 ?FrameUpdate@CCombatActionBase@@UAEXXZ
+  fw 017b8671 5 bytes (thunk)
+  fw 02a29630 (199 bytes)
+    ret ['0']
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 017af80a ??$GetTC@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@@Z
+      call 017be454 ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+      call 017cebbf ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z
+      call 01801f33 ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+      call 018576ef ?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+      call 01853711 ?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z
+      call 017ad47e ?FrameUpdate@CCombatActionBase@@UAEXXZ
+#### retail 008ec700 (103 bytes) label ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
+  ret ['0']
+    call 00859a20 ?FinishAction@CCombatActionBase@@MAEXXZ [split_fixable]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 00858030 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z [agree_pdb]
+    call 00a01b50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ [split_fixable]
+    call 006644f0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z [split_fixable]
+    call 0062e900 ??1CCombatActionBase@@UAE@XZ [agree_pdb]
+  egor 00912710 (102 bytes)
+    ret ['0']
+      call 00838670 ?FinishAction@CCombatActionBase@@MAEXXZ
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00838dd0 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+      call 00b4c7e0 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+      call 00542800 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+      call 00545ce0 ??1CCombatActionBase@@UAE@XZ
+  fw 0182c3d2 5 bytes (thunk)
+  fw 02ae1020 (178 bytes)
+    ret ['0']
+      call 0184aed6 ?FinishAction@CCombatActionBase@@MAEXXZ
+      call 018357b6 ??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+      call 0184a7ab ??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z
+      call 017bf705 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+      call 01846782 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+      call 0182ed7b ??1CCreatureAction_UndeadIdleUnderground@@UAE@XZ
+#### retail 00b806c0 (9 bytes) label ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+  ret ['0']
+  egor 00a28ab0 (9 bytes)
+    ret ['0']
+  fw 017efdab 5 bytes (thunk)
+  fw 02d79c60 (22 bytes)
+    ret ['0']
+      call 01845a80 ?GetMaximumIterations@CEngineSimulationManager@@QBEKXZ

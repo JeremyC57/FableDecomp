@@ -1,0 +1,3 @@
+address	change	symbol	target
+008cafa0	gained	?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z	0080c460
+008cafa0	lost	?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z	0080c460

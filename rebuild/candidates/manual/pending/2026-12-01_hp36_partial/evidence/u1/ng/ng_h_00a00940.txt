@@ -1,0 +1,6 @@
+00a00940 CGraphicBankStateBlock::CreateCRC RELOCATION_MATCH
+FAIL 00a00940 self   agree_unverified ?CreateCRC@C@@QAEHXZ
+DEBT 00a00950 +7     split_unknown    ?Helper@C@@QAEHPAXH@Z   [landed: ?Helper@CFontBankStateBlock@@QAEHPAXH@Z,?Helper@CShaderBankStateBlock@@QAEHPAXH@Z,?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z]
+FAIL RELOC_NAME: ?Helper@C@@QAEHPAXH@Z -> 00a00950 labelled 'CCRC::Calc'
+FAIL LOCAL_CLASS C: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

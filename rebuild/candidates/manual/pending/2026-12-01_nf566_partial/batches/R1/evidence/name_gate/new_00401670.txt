@@ -1,0 +1,3 @@
+00401670 CDiskFileWin32::GetLength MATCH
+OK   00401670 self   agree_pdb        ?GetLength@CDiskFileWin32@@UBEJXZ
+NAME_GATE PASS

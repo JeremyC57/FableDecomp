@@ -1,0 +1,10 @@
+# HP36 item 1 (unit 00a00950), stated before the run (R504-8), 2026-12-01
+Definer link: sets = HEAD objects of 0x00A5F6A0 (a Helper caller) + 0x004014A0 (CCRC::Calc owner) + the three unit rows (HEAD) v the same
+extras + the three new objects. The new set gains one strong definition (?CalcCRC@CBankStateBlock@@IAEKPAXK@Z, 0x00A00950) and loses
+HEAD 0x00A25040's pick-any copy of it, so: unit added duplicates = 0. Control (new set + a second copy of the new 0x00A00950 object):
+exactly +1 duplicate, ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (the planted copy's two strong definitions; it also redefines nothing else).
+Leaves: 0x00A00950 leaf raw-equal (HEAD statements, only the symbol name moves); 0x00A25040 raw-equal (probe E4); 0x00A00940 raw-equal
+(call to CalcCRC in place of ?Helper@C@@, relocation target unchanged 0x00A00950).
+Tracker: 0x00A00950 ?Calc@CCRC@@SGKPBXK@Z -> ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (FableWin one PDB) : agree_pdb, its split narrowed
+5 -> 4 spellings (the three ?Helper@C*BankStateBlock callers stay); 0x00A00940 stand-in -> ?CreateCRC@CGraphicBankStateBlock@@UAEKXZ
+agree_pdb; 0x00A25040 unchanged self. 0 NEW_SPLIT.

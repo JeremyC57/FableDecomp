@@ -1,0 +1,5 @@
+# leaf ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetEvent@SMessageNode@@QAEPAVCMessageEvent@@XZ
+NOADDR    NOADDR                    - -        pickany      8 leaf=n reach=n ?GetOriginator@@YAABVCBaseIntelligentPointer@@PAVCMessageEvent@@@Z
+NOADDR    NOADDR                    - -        pickany     69 leaf=n reach=n ??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@QBE_NPAVCMessageEvent@@@Z
+NOADDR    NOADDR                    - -        pickany     63 leaf=n reach=n ??R?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@QBE_NPAVCMessageEvent@@@Z

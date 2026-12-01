@@ -1,0 +1,28 @@
+tag	address	line	action	note
+nf284	deferred-12	56	pull_and_restore	target of 00848db0 [R1]: the line stays open after R1 (R1 does not answer it)
+nf294	0x0099ec30	307	pull_and_restore	target of 00848db0 [R1]: the line stays open after R1 (R1 does not answer it)
+nf296	0x0073A840	384	pull_and_restore	target of 0069f4f0 [R1]: the line stays open after R1 (R1 does not answer it)
+nf296	0x0073a840	400	pull_and_restore	target of 0069f4f0 [R1]: the line stays open after R1 (R1 does not answer it)
+nf298	0x0073eac0	441	pull_and_restore	target of 00848db0 [R1]: the line stays open after R1 (R1 does not answer it)
+nf303	0x00A01B10	603	pull_and_restore	target of 008448e0 [R1]: the line stays open after R1 (R1 does not answer it)
+nf303	0x00A01B50	604	pull_and_restore	target of 0069f4f0 [R1]; target of 008448e0 [R1]; target of 00845900 [R1]; target of 00848db0 [R1]; target of 008492b0 [R1]; target of 0087cd50 [R1]; target of 0090e090 [R1]: the line stays open after R1 (R1 does not answer it); also a relocation target of R2 0x008CAFA0
+nf303	0x00694430	646	close	R1 deletes the only stand-in binding of 0x00694430 (the FREE one, witness 0x008421C0); 0x00694430 is left with its PDB spelling only (target of 008421c0 [R1])
+nf303	0x00993EB0	663	pull_and_restore	target of 00466a75 [R1]; target of 004720f1 [R1]: the line stays open after R1 (R1 does not answer it)
+nf303	0x0084B100	700	close	R1 replaces the only stand-in binding of 0x0084B100 (witness 0x00845900) with its PDB self (target of 00845900 [R1])
+nf303	0x00466A75	877	pull_and_restore	pool/unit address 00466a75; row 00466a75 [R1]: the line stays open after R1 (R1 does not answer it)
+nf311	0x0099B720	1262	pull_and_restore	pool/unit address 0099b720; target of 00401690 [R1]: the line stays open after R1 (R1 does not answer it)
+nf324	0x00401670	2238	close	the nf86 pick-any form answers "a strong self would collide": R1 lands ?GetLength@CDiskFileWin32@@UBEJXZ (pool/unit address 00401670; row 00401670 [R1])
+nf324	0x00401680	2239	close	the nf86 pick-any form answers it: R1 lands ?IsOpen@CDiskFileWin32@@UBE_NXZ (pool/unit address 00401680; row 00401680 [R1])
+nf324	0x008421C0	2410	close	R1 ports 0x008421C0 with a new test (tests/008421c0_test.cpp) that calls the PDB member, which answers the triage reason (row 008421c0 [R1])
+nf340	0x0040F020	2840	pull_and_restore	target of 0069f4f0 [R1]; target of 008448e0 [R1]; target of 00845900 [R1]; target of 00848db0 [R1]; target of 0087cd50 [R1]: the line stays open after R1 (R1 does not answer it)
+nf374	0x00A01B90	2953	pull_and_restore	target of 008448e0 [R1]: the line stays open after R1 (R1 does not answer it)
+nf415	0x00451E11 0x0045228F	3259	pull_and_restore	target of 00472095 [R1]: the line stays open after R1 (R1 does not answer it)
+nf303	0x0099EAE0	611	pull_and_restore	R2: target of 008cafa0 [R2]: the line stays open after R2
+nf303	0x009AD410	671	pull_and_restore	R2: target of 008cafa0 [R2]: the line stays open after R2
+nf303	0x0044C6B0	707	pull_and_restore	R2: target of 008cafa0 [R2]: the line stays open after R2
+nf303	0x0080C460	800	pull_and_restore	R2: target of 008cafa0 [R2]: the line stays open after R2
+nf303	0x0080CBF0	802	pull_and_restore	R2: target of 008cafa0 [R2]: the line stays open after R2
+nf303	0x004C73D0	838	pull_and_restore	R2: target of 008cafa0 [R2]: the line stays open after R2
+nf305	0x004C9B80	1037	pull_and_restore	R2: target of 008cafa0 [R2]: the line stays open after R2
+nf314	0x0099EBF0	1448	pull_and_restore	R2: target of 008cafa0 [R2]: the line stays open after R2
+nf404	0x0099B510 0x0099EAE0	3200	pull_and_restore	R2: target of 008cafa0 [R2]: the line stays open after R2

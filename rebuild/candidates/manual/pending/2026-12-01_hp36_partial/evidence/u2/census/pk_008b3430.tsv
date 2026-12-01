@@ -1,0 +1,13 @@
+# leaf ??_GCCombatSequenceBase@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Vector_base@VCCombatAction@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCombatAction@@@std@@QAE@XZ
+EQ	EQ	0085a890	c	pickany	53	53	n	n	??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCCombatAction@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCombatAction@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_GCCombatAction@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@VCCombatAction@@@std@@YAXPAVCCombatAction@@@Z
+EQ	EQ	008b3010	a,b	pickany	76	76	y	y	??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@VCCombatAction@@@std@@YAXPAVCCombatAction@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@VCCombatAction@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	20	-	n	n	??0CCombatSequenceBase@@QAE@XZ

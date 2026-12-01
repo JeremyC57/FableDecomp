@@ -1,0 +1,3 @@
+00401680 CDiskFileWin32::IsOpen MATCH
+FAIL 00401680 self   agree_unverified ?CDiskFileWin32_IsOpen@@YI_NPBVCDiskFileWin32@@@Z
+NAME_GATE FAIL (1)

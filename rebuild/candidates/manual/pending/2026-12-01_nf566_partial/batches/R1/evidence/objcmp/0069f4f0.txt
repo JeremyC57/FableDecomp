@@ -1,0 +1,6 @@
+graded False ?PerformAction@CCreatureAction_SheatheItemToInventory@@QAEXXZ -> ?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 379 379
+DEF ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ - -> pickany/code
+DEF ?PerformAction@CCreatureAction_SheatheItemToInventory@@QAEXXZ strong/code -> -
+DEF ?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ - -> strong/code

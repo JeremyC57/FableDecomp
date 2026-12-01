@@ -1,0 +1,38 @@
+# NF532-3: repo pk_all --merge-anon --fold-eg on every census object (work/cen_r1, 907) that defines a pick-any R1 leaf, with --addrs = base5-era addrs.tsv plus R1's 16 new selves and 0x00694430's PDB spelling (work/addrs_R1.tsv). Columns: row, emitter, verdict, address, leafref, reach.
+00401670 emitter 00402510: EQ 00401670 reach=n leaf=n
+00401670 emitter 00416953: EQ 00401670 reach=n leaf=n
+00401670 emitter 0047f58b: EQ 00401670 reach=n leaf=n
+00401670 emitter 004959e0: EQ 00401670 reach=n leaf=n
+00401670 emitter 0049a0b0: EQ 00401670 reach=n leaf=n
+00401670 emitter 0049f4c0: EQ 00401670 reach=n leaf=n
+00401670 emitter 004a1840: EQ 00401670 reach=n leaf=n
+00401670 emitter 004a21f0: EQ 00401670 reach=n leaf=n
+00401670 emitter 004fe2a0: EQ 00401670 reach=n leaf=n
+00401670 emitter 00501450: EQ 00401670 reach=n leaf=n
+00401670 emitter 00507650: EQ 00401670 reach=n leaf=n
+00401670 emitter 0055cfb0: EQ 00401670 reach=n leaf=n
+00401670 emitter 0055d180: EQ 00401670 reach=n leaf=n
+00401670 emitter 00597228: EQ 00401670 reach=n leaf=n
+00401670 emitter 00598463: EQ 00401670 reach=n leaf=n
+00401670 emitter 006c3620: EQ 00401670 reach=n leaf=n
+00401670 emitter 006c37d0: EQ 00401670 reach=n leaf=n
+00401670 emitter 006fa4e0: EQ 00401670 reach=n leaf=n
+00401670 emitter 009a8840: EQ 00401670 reach=n leaf=n
+00401670 emitter 009bd460: EQ 00401670 reach=n leaf=n
+00401670 emitter 009c47a0: EQ 00401670 reach=n leaf=n
+00401670 emitter 009d0380: EQ 00401670 reach=n leaf=n
+00401670 emitter 009d4c30: EQ 00401670 reach=n leaf=n
+00401670 emitter 00a38c20: EQ 00401670 reach=n leaf=n
+00401670 emitter 00a60d40: EQ 00401670 reach=n leaf=n
+00401670 emitter 00a60fb0: EQ 00401670 reach=n leaf=n
+00401670 emitter 00b3c5d0: EQ 00401670 reach=n leaf=n
+00401670 emitter 00b61ff0: EQ 00401670 reach=n leaf=n
+00401670 emitters=28
+00401680 emitter 00402510: EQ 00401680 reach=n leaf=n
+00401680 emitter 004959e0: EQ 00401680 reach=n leaf=n
+00401680 emitter 0049a0b0: EQ 00401680 reach=n leaf=n
+00401680 emitters=3
+004720f1 emitters=0
+00466a75 emitters=0
+0090e090 emitter 0090cc40: EQ 0090e090 reach=y leaf=y
+0090e090 emitters=1

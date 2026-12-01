@@ -1,0 +1,9 @@
+p10_008cafa0 008cafa0 1796094461-1796094461s flags[] ovl[y] rc 0 | leaf_raw_equal True leaf_masked_equal True 188 188
+ALLDONE
+graded False ?PerformAction@CCreatureAction_SummonerFlameSlice@@QAEXXZ -> ?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 188 188
+DEF ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?PerformAction@CCreatureAction_SummonerFlameSlice@@QAEXXZ strong/code -> -
+DEF ?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ - -> strong/code
+UND ?Create@CTCDExplosion@@SIPAVCThing@@JABVC3DVector@@@Z - new
+UND ?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z head -

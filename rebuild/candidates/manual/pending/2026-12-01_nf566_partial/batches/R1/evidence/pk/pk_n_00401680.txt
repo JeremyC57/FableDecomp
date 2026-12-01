@@ -1,0 +1,2 @@
+# leaf ?IsOpen@CDiskFileWin32@@UBE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        strong       9 leaf=n reach=n ?ReferenceDiskFileWin32IsOpen@?A0x3d378132@@YA_NABVCDiskFileWin32@@@Z

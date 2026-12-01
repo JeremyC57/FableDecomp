@@ -1,0 +1,5 @@
+# leaf ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@QBE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ??0CCountedAbilityPointer@@QAE@ABU0@@Z
+NOADDR    NOADDR                    - -        pickany     24 leaf=n reach=n ??1CCountedAbilityPointer@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?GetPItem@CCountedAbilityPointer@@QBEPAVCMeleeCombatAbilityDef@@XZ
+NOADDR    NOADDR                    - -        pickany     22 leaf=n reach=n ?GetPMeleeAbilityDef@CCombatActionBase@@QBE?AUCCountedAbilityPointer@@XZ

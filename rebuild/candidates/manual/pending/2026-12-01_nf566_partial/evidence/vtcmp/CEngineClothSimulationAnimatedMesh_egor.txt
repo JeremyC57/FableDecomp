@@ -1,0 +1,11 @@
+# retail vft 012a39c0 10 slots; egor vft 010b510c 10 slots
+  0 retail 00b84190 ret=4     ??_GCEngineClothSimulationAnimatedMesh@@UAEPAXI@Z [agree_pdb] | egor 00a2b490 ret=?     ??_ECEngineClothSimulationStaticMesh@@UAEPAXI@Z
+  1 retail 00b80f90 ret=4     ?GetGravityVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ [agree_pdb] | egor 00a29490 ret=4     ?GetGravityVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ
+  2 retail 00b80fe0 ret=4     ?GetWindVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ [agree_pdb] | egor 00a294f0 ret=4     ?GetWindVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ
+  3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | egor 00a291d0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z
+  4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | egor 00a28ab0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ
+  5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | egor 00a28ac0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ
+  6 retail 00b82100 ret=0     ?RunSimulation@CEngineClothSimulationAnimatedMesh@@UAEXXZ [agree_pdb] | egor 00a2acf0 ret=0     ?RunSimulation@CEngineClothSimulationAnimatedMesh@@UAEXXZ
+  7 retail 00b80930 ret=0     ?IsRunning@CEngineClothSimulationMeshBase@@UBE_NXZ [agree_pdb] | egor 00a28b40 ret=0     ?IsRunning@CEngineClothSimulationMeshBase@@UBE_NXZ
+  8 retail 00b81230 ret=0     ?CalcAndSetRunState@CEngineClothSimulationAnimatedMesh@@MAE_NXZ [agree_pdb] | egor 00a29770 ret=0     ?CalcAndSetRunState@CEngineClothSimulationAnimatedMesh@@MAE_NXZ
+  9 retail 00b814b0 ret=0x20  ?Render@CEngineClothSimulationAnimatedMesh@@UAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveAnimatedMesh@@ABVC3DMe [agree_pdb] | egor 00a29a00 ret=?     ?Render@CEngineClothSimulationAnimatedMesh@@UAEXABVC3DPrimitive2@@ABVCEngineSubPrimitiveAnimatedMesh@@ABVC3DMe

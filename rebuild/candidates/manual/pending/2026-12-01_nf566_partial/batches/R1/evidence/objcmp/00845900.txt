@@ -1,0 +1,9 @@
+graded False ?PerformAction@CCreatureAction_PlayerInteractionGreet@@QAEXXZ -> ?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 356 356
+DEF ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z pickany/code -> -
+DEF ?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z - -> pickany/code
+DEF ?PerformAction@CCreatureAction_PlayerInteractionGreet@@QAEXXZ strong/code -> -
+DEF ?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ - -> strong/code
+UND ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z - new
+UND ??0CEventTalkedToBy@NEntityEvents@@QAE@PAVCThing@@@Z head -

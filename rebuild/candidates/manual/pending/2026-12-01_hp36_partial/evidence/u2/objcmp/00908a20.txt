@@ -1,0 +1,13 @@
+graded True ?OnCreate@CCombatSequence_VillagerCombo@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 297 297
+DEF ??0?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ - -> pickany/code
+DEF ??0CCombatAction@@QAE@XZ - -> pickany/code
+DEF ??0CCountedPointer@@QAE@XZ pickany/code -> -
+DEF ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ - -> pickany/code
+DEF ??1CCombatAction@@QAE@XZ - -> pickany/code
+DEF ??1CCountedPointer@@QAE@XZ pickany/code -> -
+DEF ??4CCountedPointer@@QAEAAU0@PAX@Z pickany/code -> -
+UND ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z head -
+UND ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z - new
+UND ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z - new
+UND ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z head -

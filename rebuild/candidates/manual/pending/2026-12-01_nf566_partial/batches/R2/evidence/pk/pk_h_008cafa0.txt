@@ -1,0 +1,3 @@
+# leaf ?PerformAction@CCreatureAction_SummonerFlameSlice@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ?GetTCDriver@CThing@@QAE_NPAPAUCExplosionDriver@@@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ

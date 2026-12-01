@@ -1,0 +1,69 @@
+0087c8b0 retail vft 012778cc slot 47 class .?AVCCreatureAction_InterruptableMidAttackAutoTurn@@ off 0
+    egor vft 01087414 off 0
+    fw vft 04317d84 off 0
+0087cd50 retail vft 012778cc slot 3 class .?AVCCreatureAction_InterruptableMidAttackAutoTurn@@ off 0
+    egor vft 01087414 off 0
+    fw vft 04317d84 off 0
+008c0fb0 retail vft 01297f54 slot 3 class .?AVCCreatureAction_JackFloatUp@@ off 0
+    egor vft 010adc74 off 0
+    fw vft 04404a0c off 0
+008448e0 retail vft 0127173c slot 3 class .?AVCCreatureAction_OpenChest@@ off 0
+    egor vft 0108311c off 0
+    fw vft 042685cc off 0
+00848730 retail vft 0128fbf4 slot 3 class .?AVCCreatureAction_PickUpGoods@@ off 0
+    egor vft 010a5824 off 0
+    fw vft 043ea4fc off 0
+0084a350 retail vft 01275504 slot 3 class .?AVCCreatureAction_PickUpJugToFill@@ off 0
+    egor vft 0105189c off 0
+    fw vft 040f8574 off 0
+00845900 retail vft 012592d4 slot 3 class .?AVCCreatureAction_PlayerInteractionGreet@@ off 0
+    egor vft 01068c64 off 0
+    fw vft 041ffb64 off 0
+0084a4a0 retail vft 01275634 slot 3 class .?AVCCreatureAction_PutDownJugFromFilling@@ off 0
+    egor vft 010519cc off 0
+    fw vft 040f86cc off 0
+008c55b0 retail vft 01281024 slot 4 class .?AVCCreatureAction_ScorpionCharge@@ off 0
+    egor vft 0109891c off 0
+    fw vft 04378f34 off 0
+0069f4f0 retail vft 0125c83c slot 3 class .?AVCCreatureAction_SheatheItemToInventory@@ off 0
+    egor vft 0106c4e4 off 0
+    fw vft 041afb2c off 0
+0069f4f0 retail vft 0125fb14 slot 3 class .?AVCCreatureAction_SheatheTrophy@@ off 0
+    egor vft 01071afc off 0
+    fw vft 04228b0c off 0
+008f5060 retail vft 0129354c slot 3 class .?AVCCreatureAction_SnapDragon@@ off 0
+    egor vft 010a9254 off 0
+    fw vft 043fe5bc off 0
+008f5220 retail vft 0129369c slot 3 class .?AVCCreatureAction_SnapDragonFast@@ off 0
+    egor vft 010a93a4 off 0
+    fw vft 043fe74c off 0
+008cafa0 retail vft 01264214 slot 3 class .?AVCCreatureAction_SummonerFlameSlice@@ off 0
+    egor vft 01075444 off 0
+    fw vft 042066b4 off 0
+008cf610 retail vft 01290304 slot 4 class .?AVCCreatureAction_TentacleRise@@ off 0
+    egor vft 010a5f2c off 0
+    fw vft 0442b1bc off 0
+008cf700 retail vft 0129044c slot 4 class .?AVCCreatureAction_TentacleStrikeInto@@ off 0
+    egor vft 010a6074 off 0
+    fw vft 0442b34c off 0
+008c67a0 retail vft 01281694 slot 56 class .?AVCCreatureAction_TrollThrowProjectile@@ off 0
+    egor vft 01098f84 off 0
+    fw vft 0437b3dc off 0
+008ec700 retail vft 01287ddc slot 4 class .?AVCCreatureAction_UndeadReturnToEarth@@ off 0
+    egor vft 0109d6bc off 0
+    fw vft 043b0b7c off 0
+00b806c0 retail vft 012a38fc slot 4 class .?AVCEngineSimulationBase@@ off 0
+    egor vft 010b4f98 off 0
+    fw vft 04454580 off 0
+00b806c0 retail vft 012a3924 slot 4 class .?AVCEngineClothSimulationMeshBase@@ off 0
+    egor vft 010b4fcc off 0
+    fw vft 044545d4 off 0
+00b806c0 retail vft 012a3998 slot 4 class .?AVCEngineClothSimulationStaticMesh@@ off 0
+    egor vft 010b50e4 off 0
+    fw vft 04454604 off 0
+00b806c0 retail vft 012a39c0 slot 4 class .?AVCEngineClothSimulationAnimatedMesh@@ off 0
+    egor vft 010b510c off 0
+    fw vft 04454634 off 0
+00b806c0 retail vft 012a39ec slot 4 class .?AVCEngineClothSimulation2DAnimatedMesh@@ off 0
+    egor vft 010b5138 off 0
+    fw vft 04454668 off 0

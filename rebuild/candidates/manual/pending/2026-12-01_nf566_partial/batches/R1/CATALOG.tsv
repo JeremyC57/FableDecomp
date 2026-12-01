@@ -1,0 +1,3 @@
+batch	address	old_label	new_label	note
+R1	004720f1	GFSerialiseVectorBinaryOut<float>	GFSerialiseVectorBinaryOut<EOpinionAttitudeType>	propagated <float> label -> the FableWin.pdb template instance (one PDB); module _global unchanged
+R1	00466a75	GFSerialiseVectorBinaryOut<float>	GFSerialiseVectorBinaryOut<long>	propagated <float> label -> the FableWin.pdb template instance (one PDB); module _global unchanged

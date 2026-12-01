@@ -1,0 +1,61 @@
+00401670.obj GAINED ?GetLength@CDiskFileWin32@@UBEJXZ -
+00401670.obj GAINED ?ReferenceDiskFileWin32GetLength@?A0xcb7ff1db@@YAJABVCDiskFileWin32@@@Z -
+00401680.obj GAINED ?IsOpen@CDiskFileWin32@@UBE_NXZ -
+00401680.obj GAINED ?ReferenceDiskFileWin32IsOpen@?A0x3d378132@@YA_NABVCDiskFileWin32@@@Z -
+00401690.obj GAINED ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ -
+004720f1.obj GAINED ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z 004720f1:binding
+004720f1.obj GAINED ??A?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEAAW4EOpinionAttitudeType@@I@Z -
+004720f1.obj GAINED ?TransferBinaryOut@?$CPersistTraits@W4EOpinionAttitudeType@@@@QAEXAAVCDataOutputStream@@W4EOpinionAttitudeType@@@Z -
+004720f1.obj GAINED ?begin@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAEPAW4EOpinionAttitudeType@@XZ -
+004720f1.obj GAINED ?size@?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QBEIXZ -
+00466a75.obj GAINED ??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z 00466a75:binding
+00466a75.obj GAINED ??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJI@Z -
+00466a75.obj GAINED ?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z -
+00466a75.obj GAINED ?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ -
+00466a75.obj GAINED ?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ -
+00b806c0.obj GAINED ?GetMaximumIterations@CEngineSimulationBase@@UBEJXZ -
+0087c8b0.obj GAINED ??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@ABV0@@Z -
+0087c8b0.obj GAINED ??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ -
+0087c8b0.obj GAINED ?AddRef@CIVCountedPointeeBase@@QBEXXZ -
+0087c8b0.obj GAINED ?GetPMeleeAbility@CCombatActionBase@@IBE?AV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@XZ -
+0087c8b0.obj GAINED ?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ -
+0087c8b0.obj GAINED ?IsNull@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QBE_NXZ -
+0087c8b0.obj GAINED ?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ -
+0087cd50.obj GAINED ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z -
+0087cd50.obj GAINED ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z 004cc340:binding 004cc340:self_leaf
+0087cd50.obj GAINED ??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ -
+0087cd50.obj GAINED ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ -
+0087cd50.obj GAINED ?GetPAnimationEntry@CCombatActionBase@@QAEAAV?$CCountedPointer@VCAnimationEntry@@@@XZ -
+0087cd50.obj GAINED ?IsMeleeFlourish@CAnimComponentCombatMisc@@QBE_NXZ -
+0087cd50.obj GAINED ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ -
+0069f4f0.obj GAINED ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ -
+0069f4f0.obj GAINED ?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ -
+008448e0.obj GAINED ?PerformAction@CCreatureAction_OpenChest@@UAEXXZ -
+0090e090.obj GAINED ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z -
+0090e090.obj GAINED ??$?RVCMessageEvent@@@?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@QBE_NABVCMessageEvent@@@Z -
+0090e090.obj GAINED ??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z 0090e090:binding
+0090e090.obj GAINED ??$GFDebugPDynamicCast@PAVCThing@@PAVCThingAICreature@@@@YIPAVCThingAICreature@@PAVCThing@@PAV0@@Z -
+0090e090.obj GAINED ??$GetPOriginator@VCThingAICreature@@@CMessageEvent@@QBEPAVCThingAICreature@@XZ 0090df30:binding 0090df30:self_leaf
+0090e090.obj GAINED ??0?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAE@PAU_List_node_base@1@@Z -
+0090e090.obj GAINED ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z 0041c780:binding 0041c780:self_leaf
+0090e090.obj GAINED ??9_List_iterator_base@std@@QBE_NABU01@@Z 0041c7c0:binding 0041c7c0:self_leaf
+0090e090.obj GAINED ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ -
+0090e090.obj GAINED ??D?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QBEABVCMessageEvent@@XZ -
+0090e090.obj GAINED ??E?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@std@@QAEAAU01@XZ -
+0090e090.obj GAINED ??R?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@QBE_NABVCMessageEvent@@@Z 0090df60:binding 0090df60:self_leaf
+0090e090.obj GAINED ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ -
+0090e090.obj GAINED ?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ -
+0090e090.obj GAINED ?GetTypeFlags@CThing@@QBEKXZ -
+0090e090.obj GAINED ?StatGetTypeFlags@CThingAICreature@@SIKXZ -
+0090e090.obj GAINED ?_M_incr@_List_iterator_base@std@@QAEXXZ 0041c7a0:binding 0041c7a0:self_leaf
+0090e090.obj GAINED ?begin@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ -
+0090e090.obj GAINED ?end@?$list@VCMessageEvent@@V?$allocator@VCMessageEvent@@@std@@@std@@QBE?AU?$_List_iterator@VCMessageEvent@@U?$_Const_traits@VCMessageEvent@@@std@@@2@XZ -
+008421c0.obj GAINED ?FinishAction@CCreatureAction_GetOutOfBed@@UAEXXZ -
+008492b0.obj GAINED ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEXXZ -
+00848db0.obj GAINED ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z -
+00848db0.obj GAINED ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z 004cc340:binding 004cc340:self_leaf
+00848db0.obj GAINED ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ -
+00848db0.obj GAINED ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ -
+00848db0.obj GAINED ?PerformAction@CCreatureAction_GetInBed@@UAEXXZ -
+00845900.obj GAINED ?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z -
+00845900.obj GAINED ?PerformAction@CCreatureAction_PlayerInteractionGreet@@UAEXXZ -

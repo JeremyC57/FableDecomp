@@ -1,0 +1,6 @@
+graded False ?CCreatureAction_GetOutOfBed_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z -> ?FinishAction@CCreatureAction_GetOutOfBed@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 23 23
+DEF ?CCreatureAction_GetOutOfBed_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z strong/code -> -
+DEF ?FinishAction@CCreatureAction_GetOutOfBed@@UAEXXZ - -> strong/code
+UND ?CCreatureAction_Base_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z head -
+UND ?FinishAction@CCreatureActionBase@@UAEXXZ - new

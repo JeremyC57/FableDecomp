@@ -1,0 +1,3 @@
+00401680 CDiskFileWin32::IsOpen MATCH
+OK   00401680 self   agree_pdb        ?IsOpen@CDiskFileWin32@@UBE_NXZ
+NAME_GATE PASS

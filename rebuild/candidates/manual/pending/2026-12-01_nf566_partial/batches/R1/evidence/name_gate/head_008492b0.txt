@@ -1,0 +1,5 @@
+008492b0 CCreatureAction_DeclarePlayerACriminal::PerformAction RELOCATION_MATCH
+FAIL 008492b0 self   agree_unverified ?PerformAction@CCreatureAction_DeclarePlayerACriminal@@UAEPAVCBaseObject@@XZ
+OK   00a01b50 +4     split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_DeclarePlayerACriminal: #include "engine/CCreatureAction_DeclarePlayerACriminal.h"
+NAME_GATE FAIL (2)

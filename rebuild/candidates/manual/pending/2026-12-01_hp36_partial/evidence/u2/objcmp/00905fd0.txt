@@ -1,0 +1,7 @@
+graded False ?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z -> ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+leaf_raw_equal True leaf_masked_equal True 103 103
+DEF ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z - -> pickany/code
+DEF ??0SCountBlock@@QAE@PAX@Z pickany/code -> -
+DEF ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ - -> pickany/code
+DEF ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z - -> pickany/code
+DEF ?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z strong/code -> -

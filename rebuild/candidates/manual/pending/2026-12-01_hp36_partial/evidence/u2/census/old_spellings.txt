@@ -1,0 +1,28 @@
+## ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z: text emitters (grep Reset_00905fd0 rebuild/src rebuild/tests)
+rebuild/src/compiled/00/90/CCombatSequenceVillagerCombo_OnCreate_00908a20.cpp
+rebuild/src/compiled/00/90/CCombatSequenceNonInterruptableBoxStrafe_OnCreate_009064b0.cpp
+rebuild/src/compiled/00/90/CCombatSequenceWhisperAdvance_OnCreate_00909ba0.cpp
+rebuild/src/compiled/00/90/CCombatSequenceVillagerComboUnblockable_OnCreate_00908b50.cpp
+rebuild/tests/00/90/CCombatSequenceNonInterruptableBoxStrafe_OnCreate_009064b0_test.cpp
+rebuild/tests/00/90/CCombatSequenceVillagerComboUnblockable_OnCreate_00908b50_test.cpp
+rebuild/tests/00/90/CCombatSequenceVillagerCombo_OnCreate_00908a20_test.cpp
+rebuild/tests/00/90/CCombatSequenceWhisperAdvance_OnCreate_00909ba0_test.cpp
+## ?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z (old self): grep CCountedPointer_0085a5a0
+rebuild/src/compiled/00/90/CCountedPointer0085a5a0_Reset_00905fd0.cpp
+rebuild/src/compiled/00/85/CCountedPointerCCombatActionBase_CCountedPointer_0085a840.cpp
+## ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z: grep 'AddAction(const CCountedPointer&' in files whose sequence base class is CCombatSequenceBase
+rebuild/src/compiled/00/90/CCombatSequenceVillagerCombo_OnCreate_00908a20.cpp
+rebuild/src/compiled/00/90/CCombatSequenceWillForcePushLongRange_OnCreate_00909520.cpp
+rebuild/src/compiled/00/90/CCombatSequenceVillagerNearAttack_OnCreate_00908c80.cpp
+rebuild/src/compiled/00/90/CCombatSequenceBanditUnblockableAttack_OnCreate_00906380.cpp
+rebuild/src/compiled/00/90/CCombatSequenceBattleCharge_OnCreate_00909070.cpp
+rebuild/src/compiled/00/90/CCombatSequenceVillagerComboUnblockable_OnCreate_00908b50.cpp
+rebuild/src/compiled/00/90/CCombatSequenceWillEnflame_OnCreate_009091d0.cpp
+## AAVCThing ctor stand-ins: grep '(CThingCreatureBase& owner, CThing& target)' for the four classes
+rebuild/src/compiled/00/90/CCombatSequenceNonInterruptableBoxStrafe_OnCreate_009064b0.cpp
+rebuild/src/compiled/00/90/CCombatSequenceWhisperAdvance_OnCreate_00909ba0.cpp
+## PAVCThing ctor self stand-ins: grep '(CThingCreatureBase\* owner, CThing\* thing)' for the four classes
+rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBL_CCreatureActionDiagonalStrafeBL_008bfc40.cpp
+rebuild/src/compiled/00/8b/CCreatureActionDiagonalStrafeBR_CCreatureActionDiagonalStrafeBR_008bfca0.cpp
+rebuild/src/compiled/00/8b/CCreatureActionStrafeBackward_CCreatureActionStrafeBackward_008bfd60.cpp
+rebuild/src/compiled/00/8b/CCreatureActionStrafeForward_CCreatureActionStrafeForward_008bfd00.cpp

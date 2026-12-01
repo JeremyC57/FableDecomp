@@ -1,0 +1,4 @@
+004720f1 GFSerialiseVectorBinaryOut<float> RELOCATION_MATCH
+OK   004720f1 self   agree_pdb        ??$GFSerialiseVectorBinaryOut@W4EOpinionAttitudeType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z
+OK   00993eb0 +12    split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+NAME_GATE PASS

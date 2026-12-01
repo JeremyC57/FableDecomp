@@ -1264,3 +1264,7 @@ name_gate FAIL goes to HP36 first (RN567-3). 0x009A6610 goes to the header lane 
 `??_G` / `??1CDriveManager` emitters first). 0x008C8180 is held (F567-3: the key slot follows GetEffectFromString's visibility; DEBT line
 for 0x00669D30's strong definers). 0x008424F0's 26-row unit goes to NF568. Records: pending/2026-12-01_nf567_handback, HOLDS, HEADER_QUEUE,
 BRIEF_NF_BATCH (RN567-1..3), DEBT_BY_CLASS.
+
+### Agents stopped (2026-12-01, owner: usage running out)
+NF566, HP36 and NF568 were stopped mid-work and their locks released. Their text state is saved in `pending/2026-12-01_{nf566,hp36,nf568}_partial/`
+with resume notes in `pending/2026-12-01_STOPPED_AGENTS.md`. Nothing of theirs landed; HEAD stays at agree_pdb 32,631.

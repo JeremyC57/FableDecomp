@@ -1,0 +1,5 @@
+## set 0: 5 objects, duplicates 0 
+## set 1: 6 objects, duplicates 1 
+  DUP ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z plant_00a00950.obj 00a00950.obj;
+## added by set 1: 1
+  NEWDUP ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z plant_00a00950.obj 00a00950.obj;

@@ -1,0 +1,6 @@
+00472095 COpinionDeedReactionDef::Transfer RELOCATION_MATCH
+DEBT 00431020 +25    agree_unverified ??$Transfer@K@CPersistContext@@QAEXAAK@Z
+DEBT 0045228f +1a    split_unknown    ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z   [landed: ?Transfer@CPersistContext@@QAEXAAVCDefString@@@Z]
+OK   00472095 self   agree_pdb        ?Transfer@COpinionDeedReactionDef@@UAEXAAVCPersistContext@@@Z
+FAIL 004720c3 +f     split_unknown    ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z   [landed: ?Transfer@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z]
+NAME_GATE FAIL (1)

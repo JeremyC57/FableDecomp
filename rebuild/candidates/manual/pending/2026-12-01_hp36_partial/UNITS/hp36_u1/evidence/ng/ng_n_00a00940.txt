@@ -1,0 +1,4 @@
+00a00940 CGraphicBankStateBlock::CreateCRC RELOCATION_MATCH
+OK   00a00940 self   agree_pdb        ?CreateCRC@CGraphicBankStateBlock@@UAEKXZ
+OK   00a00950 +7     split_fixable    ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z   [landed: ?Helper@C@@QAEHPAXH@Z,?Helper@CFontBankStateBlock@@QAEHPAXH@Z,?Helper@CShaderBankStateBlock@@QAEHPAXH@Z,?Helper@CStreamingFontBankStateBlock@@QAEHPAXH@Z]
+NAME_GATE PASS

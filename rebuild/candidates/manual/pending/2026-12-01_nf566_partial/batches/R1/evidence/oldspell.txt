@@ -1,0 +1,16 @@
+# Old-spelling census (R522-6 / NF514): census objects work/cen_r1 (907 landed sources compiled at 32e80dc364 / aa96289278) and landed sources, for each spelling R1 drops.
+?Transfer@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z	census_objects: none
+?CCreatureAction_Base_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z	census_objects: none
+??0CEventTalkedToBy@NEntityEvents@@QAE@PAVCThing@@@Z	census_objects: none
+?CCreatureAction_GetOutOfBed_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z	census_objects: none
+?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z	census_objects: 00463f6a:T 0046486f:T 00465820:T 00469728:T 0046cac2:T 004e85dc:T 004e89c5:T 004e95f5:T 
+?CDiskFileWin32_GetLength@@YIJPBVCDiskFileWin32@@@Z	census_objects: none
+?CDiskFileWin32_IsOpen@@YI_NPBVCDiskFileWin32@@@Z	census_objects: none
+# Landed sources naming the C++ stand-ins: CCreatureAction_Base_FinishAction / CCreatureAction_GetOutOfBed_FinishAction only 0x008421C0
+# (and its HEAD test, replaced); CEventTalkedToBy only 0x00845900; CDiskFileWin32_GetLength / _IsOpen only 0x00401670 / 0x00401680;
+# CPersistContext::Transfer(vector<EOpinionAttitudeType>&) only 0x00472095 (0x00472123 names it in a comment; its object does not emit it).
+# The table lines R1 deletes / replaces (Transfer -> 0x004720C3, CCreatureAction_Base_FinishAction -> 0x00694430, CEventTalkedToBy ->
+# 0x0084B100) are emitted by no census object: deleted, not rewitnessed.
+# ?GFSerialiseVectorBinaryOut_float@@YIXPAVCDataOutputStream@@PAX@Z (0x004720F1 / 0x00466A75's old self, no table line) stays defined in
+# 8 census objects (the same-TU stand-in body other GFSerialiseVectorBinaryOut rows carry as their own selves); R1 drops it only as these two
+# rows' Leaf. No table line moves; the tracker dry run reads its effect.

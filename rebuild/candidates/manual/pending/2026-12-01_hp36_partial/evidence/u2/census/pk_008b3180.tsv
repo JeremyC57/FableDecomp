@@ -1,0 +1,20 @@
+# leaf ??4?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCCombatAction@@@std@@QAEPAVCCombatAction@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCombatAction@@@std@@QAEXPAVCCombatAction@@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4CCombatAction@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CCombatAction@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCombatAction@@QAE@XZ
+NEQ	NEQ	008b2140	a,b	pickany	53	115	y	y	??$__copy@PBVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCCombatAction@@V1@@std@@YAXPAVCCombatAction@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCCombatAction@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PBVCCombatAction@@PAV1@@std@@YAPAVCCombatAction@@PBV1@0PAV1@ABU__false_type@0@@Z
+NEQ	NEQ	008b2580	a,b	pickany	46	50	y	y	??$__uninitialized_copy@PBVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCCombatAction@@@std@@YAXPAVCCombatAction@@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?_M_allocate_and_copy@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAEPAVCCombatAction@@IPBV3@0@Z
+NEQ	NEQ	008b3010	a,b	pickany	35	76	y	y	??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAEXXZ

@@ -1,0 +1,4 @@
+008421c0 CCreatureAction_GetOutOfBed::FinishAction RELOCATION_MATCH
+OK   00694430 +13    split_fixable    ?FinishAction@CCreatureActionBase@@UAEXXZ   [landed: ?CCreatureAction_Base_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z]
+OK   008421c0 self   agree_pdb        ?FinishAction@CCreatureAction_GetOutOfBed@@UAEXXZ
+NAME_GATE PASS

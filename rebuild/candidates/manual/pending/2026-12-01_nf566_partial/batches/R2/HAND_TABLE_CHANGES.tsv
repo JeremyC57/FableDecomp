@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?CreateThing@@YIPAVCThing@@JABVC3DVector@@@Z	0080c460	008cb500	NF566 R2 (R522-6 / R522-8): 0x008CAFA0 no longer emits this stand-in (rederive GONE; it binds 0x0080C460's PDB self, a pair already tabled under 00788229), but the landed objects of 0x008CB500 and 0x008CB940 still reference it for 0x0080C460 (old-spelling object census, evidence/oldspell.txt): the line is rewitnessed to 0x008CB500, not deleted. Spelling count of 0x0080C460 unchanged (3)

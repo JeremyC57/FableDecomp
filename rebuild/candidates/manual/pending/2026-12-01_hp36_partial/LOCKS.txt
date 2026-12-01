@@ -1,0 +1,15 @@
+# HP36 locks (owner HP36)
+# taken 2026-12-01T03:38:10Z at HEAD 266677671b (tools-only since aa96289278); marker checked absent
+LOCK 00a00950 [OK 00a00950]   # item 1
+LOCK 00a00940 [OK 00a00940]   # item 1
+LOCK 00a25040 [OK 00a25040]   # item 1
+# 2026-12-01T03:47:50Z item 2 locks, marker absent
+LOCK 00905fd0 [OK 00905fd0]   # item 2
+LOCK 00909ba0 [OK 00909ba0]   # item 2
+LOCK 009064b0 [OK 009064b0]   # item 2
+LOCK 00908a20 [OK 00908a20]   # item 2
+LOCK 00908b50 [OK 00908b50]   # item 2
+LOCK 008bfc40 [OK 008bfc40]   # item 2
+LOCK 008bfca0 [OK 008bfca0]   # item 2
+LOCK 008bfd00 [OK 008bfd00]   # item 2
+LOCK 008bfd60 [OK 008bfd60]   # item 2

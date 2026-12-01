@@ -1,0 +1,10 @@
+# retail vft 012a3998 9 slots; fw vft 04454604 0 slots
+  0 retail 00b84170 ret=4     ??_GCEngineClothSimulationStaticMesh@@UAEPAXI@Z [agree_pdb] | fw 00000000 ret=-     ?
+  1 retail 00b80f90 ret=4     ?GetGravityVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ [agree_pdb] | fw 00000000 ret=-     ?
+  2 retail 00b80fe0 ret=4     ?GetWindVector@CEngineClothSimulationMeshBase@@UBE?AVC3DVector@@XZ [agree_pdb] | fw 00000000 ret=-     ?
+  3 retail 00b80ce0 ret=4     ?GetDeltaTransform@CEngineClothSimulationMeshBase@@UBEXAAVCMatrix3x4@@@Z [agree_pdb] | fw 00000000 ret=-     ?
+  4 retail 00b806c0 ret=0     ?GetMaximumIterations@CEngineSimulationBase@@QAEPAXXZ [rtti_identified] | fw 00000000 ret=-     ?
+  5 retail 00b806d0 ret=0     ?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ [agree_pdb] | fw 00000000 ret=-     ?
+  6 retail 00b81f30 ret=0     ?RunSimulation@CEngineClothSimulationStaticMesh@@UAEXXZ [agree_pdb] | fw 00000000 ret=-     ?
+  7 retail 00b80930 ret=0     ?IsRunning@CEngineClothSimulationMeshBase@@UBE_NXZ [agree_pdb] | fw 00000000 ret=-     ?
+  8 retail 00b81180 ret=0     ?CalcAndSetRunState@CEngineClothSimulationStaticMesh@@MAE_NXZ [agree_pdb] | fw 00000000 ret=-     ?

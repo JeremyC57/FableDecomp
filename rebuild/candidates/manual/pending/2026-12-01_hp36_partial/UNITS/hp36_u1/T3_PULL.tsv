@@ -1,0 +1,5 @@
+tag	line	address	unit_row	relation	action	note
+nf294	307	0x0099ec30	00a25040	reloc_target (col 2)	pull_and_restore	CCharString copy ctor, a relocation target of 0x00A25040; the pair is unchanged HEAD v new (leaf raw-equal); the line concerns other binders: pulled for the run and restored byte-identical (R505-1)
+nf303	611	0x0099EAE0	00a25040	reloc_target (col 2)	pull_and_restore	~CCharString, a relocation target of 0x00A25040; pair unchanged HEAD v new; the line concerns other binders (R505-1)
+nf404	3200	0x0099EAE0	00a25040	reloc_target (col 2)	pull_and_restore	~CCharString, a relocation target of 0x00A25040; pair unchanged HEAD v new; the line concerns other binders (R505-1)
+nf418	3272	0x0099EAE0	00a25040	reloc_target (col 3 text)	pull_and_restore	~CCharString named in the text of 0x00438570's line; pair unchanged HEAD v new (R505-1)

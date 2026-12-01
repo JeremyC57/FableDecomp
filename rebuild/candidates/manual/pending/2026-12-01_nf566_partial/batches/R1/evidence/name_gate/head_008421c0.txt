@@ -1,0 +1,5 @@
+008421c0 CCreatureAction_GetOutOfBed::FinishAction RELOCATION_MATCH
+FAIL 00694430 +13    split_fixable    ?CCreatureAction_Base_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z   [landed: ?FinishAction@CCreatureActionBase@@UAEXXZ]
+FAIL 008421c0 self   agree_unverified ?CCreatureAction_GetOutOfBed_FinishAction@@YIXPAVCCreatureAction_GetOutOfBed@@@Z
+FAIL LOCAL_CLASS CCreatureActionGetOutOfBedVTable: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

@@ -1,0 +1,12 @@
+row	side	symbol	target	state
+00a00950	both	?CRC32TAB@@3QBKB	0129a168	other_witness
+00a00950	status	RELOCATION_MATCH	-	RELOCATION_MATCH
+00a00940	only_head	?Helper@C@@QAEHPAXH@Z	00a00950	-
+00a00940	only_new	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	00a00950	missing
+00a00940	TABLE_LINE	?Helper@C@@QAEHPAXH@Z	00a00950	TABLE_NOT_REPRODUCED
+00a00940	status	RELOCATION_MATCH	-	RELOCATION_MATCH
+00a25040	both	??0CCharString@@QAE@ABV0@@Z	0099ec30	other_witness
+00a25040	both	??1CCharString@@QAE@XZ	0099eae0	other_witness
+00a25040	both	?CRC32TAB@@3QBKB	0129a168	other_witness
+00a25040	both	?NullChar@CCharString@@1DB	0129aaf4	other_witness
+00a25040	status	RELOCATION_MATCH	-	RELOCATION_MATCH

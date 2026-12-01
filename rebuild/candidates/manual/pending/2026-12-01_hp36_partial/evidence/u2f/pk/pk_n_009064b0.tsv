@@ -1,0 +1,10 @@
+# leaf ?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??0CCreatureAction_CombatIdle@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCCreatureAction_CombatIdle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTarget@CCombatSequenceBase@@QBEAAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+EQ	EQ	0085a890	c	pickany	53	53	n	n	??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCombatAction@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCombatAction@@QAE@XZ

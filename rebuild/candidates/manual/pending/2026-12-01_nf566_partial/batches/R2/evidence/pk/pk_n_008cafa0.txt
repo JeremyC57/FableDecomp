@@ -1,0 +1,2 @@
+# leaf ?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     25 leaf=n reach=n ?GetTCDriver@CThing@@QAE_NPAPAUCExplosionDriver@@@Z

@@ -1,0 +1,14 @@
+00472095 COpinionDeedReactionDef::Transfer RELOCATION_MATCH
+DEBT 00431020 +25    agree_unverified ??$Transfer@K@CPersistContext@@QAEXAAK@Z
+DEBT 0045228f +1a    split_unknown    ??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z   [landed: ?Transfer@CPersistContext@@QAEXAAVCDefString@@@Z]
+OK   00472095 self   agree_pdb        ?Transfer@COpinionDeedReactionDef@@UAEXAAVCPersistContext@@@Z
+FAIL 004720c3 +f     split_unknown    ?Transfer@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z   [landed: ??$TransferVector@W4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CDefString: #include "engine/CDefString.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (row) COpinionDeedReactionDef: #include "engine/COpinionDeedReactionDef.h"
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS less: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS pair: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS map: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)
