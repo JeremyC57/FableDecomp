@@ -1,0 +1,3 @@
+00000000 T ??0CCreatureAction_StrafeForward@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+00000000 T ??0CSoundPair@@QAE@XZ
+00000000 R ??_7CCreatureAction_StrafeForward@@6B@

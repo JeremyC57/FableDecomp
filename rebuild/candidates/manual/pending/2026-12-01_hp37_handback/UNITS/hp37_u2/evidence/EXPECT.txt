@@ -1,0 +1,17 @@
+# HP37 item 1 (unit 00905fd0, RHP34-3), stated before the definer-link and tracker runs (R504-8), HEAD 2d04a754c2
+Definer link: extras (HEAD objects, both sets) = the 30 census rows (work/census_u2.txt): the nine landed pick-any emitters of
+?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z (0x009066C0 0x009069E0 0x00906940 0x009068A0 0x00907840
+0x00907750 0x00909CB0 0x0090A0B0 0x0090A150), the owners 0x0085A5A0 (DeleteData), 0x0085A640 (ReleaseData), 0x0085A890 (dtor),
+0x008B0B10 (PushAction), the other CCountedPointer<CCombatActionBase> users, and the four rows still emitting the
+?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z stand-in (0x00909520 0x00908C80 0x00909070 0x009091D0).
+The new 0x00905FD0 defines that Reset as a pick-any COMDAT (explicit instantiation) as the nine do, and pick-any ReleaseData / CCPPointerInfo
+ctor; the four OnCreate rows gain pick-any CCountedPointer<CCombatActionBase> ctor / dtor and CCombatAction ctor / dtor (the 0x009068A0
+family's); the four ctor rows' strong defs change name only (no other landed source defines the PDB ctor spellings: grep). Unit added
+duplicates: 0. Control (new set + a second copy of the new 0x008BFD60 object): exactly +1,
+??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z.
+Tracker (expected, from the table census): 0x00905FD0 self ?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z -> the PDB Reset; spellings 6 -> 4
+(stand-ins ?Reset@CCountedPointer_0085a5a0 and ?Reset_00905fd0@CCountedPointer leave; the two non-template ?Reset@CCountedPointer@@ lines
+of 0x00906150 / 0x00906380 and the CCreatureActionBase line of 0x009093F0 stay): status stays split (narrowing). 0x008BFC40 / 0x008BFCA0:
+2 -> 1 spelling (the PDB form), split_unknown -> agree_pdb. 0x008BFD00: 4 -> 2 (CCombatAction_008bfd00 stand-in of 0x00906DB0 + PDB);
+0x008BFD60: 5 -> 3 (two stand-ins of 0x00906D20 / 0x00909FD0 + PDB): narrowings. 0x008B0B10: unchanged (the AddAction@CCombatSequenceBase
+line is rewitnessed, still emitted by four landed rows). 0 NEW_SPLIT.

@@ -1,0 +1,6 @@
+00905fd0 CCountedPointer_0085a5a0::Reset RELOCATION_MATCH
+OK   0085a5a0 +50    agree_pdb        ?DeleteData@?$CCountedPointer@VCCombatActionBase@@@@SIXPAX@Z
+OK   00905fd0 self   split_pdb_multi  ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z   [landed: ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z,?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z,?Reset@CCountedPointer@@QAE]
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+NAME_GATE PASS

@@ -1,0 +1,11 @@
+00000000 T ??0?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+00000000 T ??0CCombatAction@@QAE@XZ
+00000000 T ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+00000000 T ??0CSoundPair@@QAE@XZ
+00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+00000000 T ??1CCombatAction@@QAE@XZ
+00000000 R ??_7CCreatureAction_InterruptableMidAttack@@6B@
+00000000 T ??_GCCreatureAction_InterruptableMidAttack@@UAEPAXI@Z
+00000000 T ?GetCreature@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+00000000 T ?GetTarget@CCombatSequenceBase@@QBEAAVCThing@@XZ
+00000000 T ?OnCreate@CCombatSequenceWhisperAdvance@@QAEXXZ

@@ -1,0 +1,8 @@
+008bfd00 CCreatureAction_StrafeForward::CCreatureAction_StrafeForward RELOCATION_MATCH
+FAIL 00857f30 +24    split_fixable    ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z   [landed: ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z]
+FAIL 008bfd00 self   split_fixable    ??0CCreatureAction_StrafeForward@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z   [landed: ??0CCombatAction_008bfd00@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z,??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@0@Z,??0CCreatureAction_StrafeFo]
+OK   0127fc84 +2a    agree_pdb        ??_7CCreatureAction_StrafeForward@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_StrafeForward: #include "engine/CCreatureAction_StrafeForward.h"
+NAME_GATE FAIL (5)

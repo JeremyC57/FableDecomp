@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z	008bfc40	009064b0	NF501 witness: leaf relocation of landed row 009064b0 (func, other_spelling; target split_unknown)
+add	??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@0@Z	008bfca0	009064b0	NF501 witness: leaf relocation of landed row 009064b0 (func, other_spelling; target split_unknown)

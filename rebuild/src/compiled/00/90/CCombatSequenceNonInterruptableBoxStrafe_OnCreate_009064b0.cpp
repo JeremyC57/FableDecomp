@@ -1,6 +1,6 @@
 class CCombatAction;
 // CCombatSequence_NonInterruptableBoxStrafe::OnCreate() -- queue the box strafe: strafe backward, diagonal back-right, diagonal back-left, strafe backward, then a combat idle (code 50, no sounds) through AddAction, then the base OnCreate; the counted-pointer temporary is released inline
-// Leaf: ?OnCreate@CCombatSequence_NonInterruptableBoxStrafe
+// Leaf: ?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009064B0, 382 bytes (384 with padding).
 // Callees: operator new 0x00BFEA1A (0x114 bytes each); the out-of-line action ctors (owner, target)
 //          CCreatureAction_StrafeBackward 0x008BFD60, CCreatureAction_DiagonalStrafeBR 0x008BFCA0,
@@ -15,6 +15,12 @@ class CCombatAction;
 // AddAction `lea` stays in eax instead of rotating eax/ecx/edx); edi is only saved for the inline CombatIdle.
 // Layout: local model (engine/CCombatSequence_NonInterruptableBoxStrafe.h is a flattened base blob);
 // CCombatSequenceBase owner +0x1c / target +0x20 as the landed family.
+// HP36 (RHP34-3 unit 00905fd0): the row-local SCountBlock / CCountedPointer stand-in (callee ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z) moved
+//   onto engine/CCountedPointer.h's CCountedPointer<CCombatActionBase> with the declaration-only Reset (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL):
+//   the call binds FableWin.pdb ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z (0x00905FD0, respelled in the same unit);
+//   the local is Ego_r.pdb's CCombatAction {CreatureAction} (the landed 0x009068A0 family form), handed to PushAction as itself.
+//   The StrafeBackward / DiagonalStrafeBR / DiagonalStrafeBL ctor declarations take the FableWin.pdb + Ego_r.pdb spelling (CThingCreatureBase&,
+//   CThingCreatureBase&) (selves 0x008BFD60 / 0x008BFCA0 / 0x008BFC40 respelled in the same unit); the target is passed as the same reference.
 class CThingCreatureBase;
 class CThing;
 
@@ -30,13 +36,13 @@ class CCombatActionBase : public CCreatureActionBase { public:
     CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sounds); // 0x00857F30
 };
 class CCreatureAction_StrafeBackward : public CCombatActionBase { public:   // vtable 0x0127FDCC
-    CCreatureAction_StrafeBackward(CThingCreatureBase& owner, CThing& target);   // 0x008BFD60
+    CCreatureAction_StrafeBackward(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFD60
 };
 class CCreatureAction_DiagonalStrafeBR : public CCombatActionBase { public:   // vtable 0x0127FB3C
-    CCreatureAction_DiagonalStrafeBR(CThingCreatureBase& owner, CThing& target);  // 0x008BFCA0
+    CCreatureAction_DiagonalStrafeBR(CThingCreatureBase& owner, CThingCreatureBase& target);  // 0x008BFCA0
 };
 class CCreatureAction_DiagonalStrafeBL : public CCombatActionBase { public:   // vtable 0x0127F9F4
-    CCreatureAction_DiagonalStrafeBL(CThingCreatureBase& owner, CThing& target);  // 0x008BFC40
+    CCreatureAction_DiagonalStrafeBL(CThingCreatureBase& owner, CThingCreatureBase& target);  // 0x008BFC40
 };
 class CCreatureAction_CombatIdle : public CCombatActionBase { public:         // vtable 0x012632B4, 0x114 bytes
     virtual ~CCreatureAction_CombatIdle();
@@ -44,27 +50,11 @@ class CCreatureAction_CombatIdle : public CCombatActionBase { public:         //
         : CCombatActionBase(owner, target, 50, CSoundPair()) { }
 };
 
-struct SCountBlock {
-    long references;
-    void (__fastcall* destroy)(void*);
-    void* object;
-};
-struct CCountedPointer {
-    void* object;
-    SCountBlock* count;
-    CCountedPointer() : object(0), count(0) { }
-    CCountedPointer& operator=(void* value) { Reset_00905fd0(value); return *this; }
-    void Reset_00905fd0(void* value);                // 0x00905FD0
-    ~CCountedPointer()
-    {
-        if (count) {
-            --count->references;
-            if (count->references == 0) {
-                count->destroy(count->object);
-                delete count;
-            }
-        }
-    }
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#include "engine/CCountedPointer.h"
+class CCombatAction {                                    // Ego_r.pdb, 8 bytes (the CCountedPointer the sequence queues)
+public:
+    CCountedPointer<CCombatActionBase> CreatureAction;   // +0x00
 };
 
 class CCombatSequenceBase { public:
@@ -84,16 +74,16 @@ struct CCombatSequence_NonInterruptableBoxStrafe : CCombatSequenceBase {
 
 void CCombatSequence_NonInterruptableBoxStrafe::OnCreate()
 {
-    CCountedPointer action;
-    action = new CCreatureAction_StrafeBackward(GetCreature(), GetTarget());
-    CCombatSequenceBase::PushAction(*(CCombatAction*)&(action));
-    action = new CCreatureAction_DiagonalStrafeBR(GetCreature(), GetTarget());
-    CCombatSequenceBase::PushAction(*(CCombatAction*)&(action));
-    action = new CCreatureAction_DiagonalStrafeBL(GetCreature(), GetTarget());
-    CCombatSequenceBase::PushAction(*(CCombatAction*)&(action));
-    action = new CCreatureAction_StrafeBackward(GetCreature(), GetTarget());
-    CCombatSequenceBase::PushAction(*(CCombatAction*)&(action));
-    action = new CCreatureAction_CombatIdle(GetCreature(), GetTarget());
-    CCombatSequenceBase::PushAction(*(CCombatAction*)&(action));
+    CCombatAction action;
+    action.CreatureAction.Reset(new CCreatureAction_StrafeBackward(GetCreature(), reinterpret_cast<CThingCreatureBase&>(GetTarget())));
+    CCombatSequenceBase::PushAction(action);
+    action.CreatureAction.Reset(new CCreatureAction_DiagonalStrafeBR(GetCreature(), reinterpret_cast<CThingCreatureBase&>(GetTarget())));
+    CCombatSequenceBase::PushAction(action);
+    action.CreatureAction.Reset(new CCreatureAction_DiagonalStrafeBL(GetCreature(), reinterpret_cast<CThingCreatureBase&>(GetTarget())));
+    CCombatSequenceBase::PushAction(action);
+    action.CreatureAction.Reset(new CCreatureAction_StrafeBackward(GetCreature(), reinterpret_cast<CThingCreatureBase&>(GetTarget())));
+    CCombatSequenceBase::PushAction(action);
+    action.CreatureAction.Reset(new CCreatureAction_CombatIdle(GetCreature(), GetTarget()));
+    CCombatSequenceBase::PushAction(action);
     CCombatSequenceBase::OnCreate();
 }

@@ -1,0 +1,20 @@
+00908b50 CCombatSequence_VillagerComboUnblockable::OnCreate RELOCATION_MATCH
+OK   00857f30 +42    split_fixable    ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z   [landed: ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z]
+OK   008b0650 +f8    split_fixable    ?OnCreate@CCombatSequenceBase@@UAEXXZ   [landed: ?OnCreate@CCombatSequenceBase@@QAEXXZ,?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ,?OnCreateBase@CCombatSequence_WillPhysicalShield@@QAEXXZ,?OnCreateBase@CCom]
+OK   008b0b10 +62    split_fixable    ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z   [landed: ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z,?AddAction@CCombatSequenceBase_008b0650@@QAEXABUCCountedPointer@@@Z,?AddAction@CCombatSequence_Bandit]
+OK   00905fd0 +56    split_pdb_multi  ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z   [landed: ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z,?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z,?Reset@CCountedPointer@@QAE]
+OK   00908b50 self   agree_pdb        ?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ
+OK   0097cf90 +d7    agree_pdb        ??0CCreatureAction_VillagerAttackKnockdown@@QAE@AAVCThingCreatureBase@@0_N@Z
+OK   00bfe9bc +11a   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +18    agree_pdb        ??2@YAPAXI@Z
+OK   01262edc +48    agree_pdb        ??_7CCreatureAction_InterruptableMidAttack@@6B@
+FAIL RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_VillagerAttackKnockdown: #include "engine/CCreatureAction_VillagerAttackKnockdown.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_InterruptableMidAttack: #include "engine/CCreatureAction_InterruptableMidAttack.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatSequenceBase: #include "engine/CCombatSequenceBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatSequence_VillagerComboUnblockable: #include "engine/CCombatSequence_VillagerComboUnblockable.h"
+FAIL LOCAL_CLASS CCombatAction: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

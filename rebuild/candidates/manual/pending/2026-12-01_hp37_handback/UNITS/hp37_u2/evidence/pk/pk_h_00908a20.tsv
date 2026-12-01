@@ -1,0 +1,9 @@
+# leaf ?OnCreate@CCombatSequence_VillagerCombo@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008ae160	b	pickany	58	58	n	n	??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCCreatureAction_InterruptableMidAttack@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4CCountedPointer@@QAEAAU0@PAX@Z
+NEQ	NEQ	0048c5c0	b	pickany	40	53	n	n	??1CCountedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTarget@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ

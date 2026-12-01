@@ -1,0 +1,5 @@
+## set 0: 39 objects, duplicates 1 
+  DUP ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 008b0b60.obj 008b0b10.obj;
+## set 1: 39 objects, duplicates 1 
+  DUP ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 008b0b60.obj 008b0b10.obj;
+## added by set 1: 0

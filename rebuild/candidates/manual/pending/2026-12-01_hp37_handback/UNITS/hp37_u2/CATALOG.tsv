@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00905fd0	CCountedPointer<CCombatActionBase>::Reset	CCountedPointer<CCombatActionBase>	was CCountedPointer_0085a5a0::Reset (module CCountedPointer_0085a5a0, a row-local stand-in); self now FableWin.pdb ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z (one PDB); the sibling catalog lines 0x0085A5A0 / 0x0085A640 / 0x0085A890 use this module spelling

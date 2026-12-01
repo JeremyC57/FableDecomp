@@ -150132,7 +150132,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00905fd0'
-        Module = 'CCountedPointer_0085a5a0'
+        Module = 'CCountedPointer<CCombatActionBase>'
         Source = '00/90/CCountedPointer0085a5a0_Reset_00905fd0.cpp'
         TestSource = '00/90/CCountedPointer0085a5a0_Reset_00905fd0_test.cpp'
         PassPattern = '00905fd0_TEST PASS'

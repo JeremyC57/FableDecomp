@@ -1,0 +1,62 @@
+00905fd0   RELOCATION_MATCH PASS   Reset
+00909ba0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00909ba0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00909ba0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00909ba0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StrafeBackward (engine/CCreatureAction_StrafeBackward.h)
+00909ba0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StrafeForward (engine/CCreatureAction_StrafeForward.h)
+00909ba0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_InterruptableMidAttack (engine/CCreatureAction_InterruptableMidAttack.h)
+00909ba0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00909ba0   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00909ba0   WARN SHARED_HEADER_AVAILABLE CCombatSequenceWhisperAdvance (engine/CCombatSequenceWhisperAdvance.h)
+00909ba0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@QAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00909ba0   RELOCATION_MATCH PASS   OnCreate
+009064b0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+009064b0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009064b0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+009064b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StrafeBackward (engine/CCreatureAction_StrafeBackward.h)
+009064b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DiagonalStrafeBR (engine/CCreatureAction_DiagonalStrafeBR.h)
+009064b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DiagonalStrafeBL (engine/CCreatureAction_DiagonalStrafeBL.h)
+009064b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_CombatIdle (engine/CCreatureAction_CombatIdle.h)
+009064b0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009064b0   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+009064b0   WARN SHARED_HEADER_AVAILABLE CCombatSequence_NonInterruptableBoxStrafe (engine/CCombatSequence_NonInterruptableBoxStrafe.h)
+009064b0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@QAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+009064b0   RELOCATION_MATCH PASS   OnCreate
+00908a20   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00908a20   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00908a20   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00908a20   WARN SHARED_HEADER_AVAILABLE CCreatureAction_VillagerAttackKnockdown (engine/CCreatureAction_VillagerAttackKnockdown.h)
+00908a20   WARN SHARED_HEADER_AVAILABLE CCreatureAction_InterruptableMidAttack (engine/CCreatureAction_InterruptableMidAttack.h)
+00908a20   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00908a20   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00908a20   WARN SHARED_HEADER_AVAILABLE CCombatSequence_VillagerCombo (engine/CCombatSequence_VillagerCombo.h)
+00908a20   WARN RELOC_NAME: ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z -> 008b0b10 labelled 'CCombatSequenceBase::PushAction'
+00908a20   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@QAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00908a20   RELOCATION_MATCH PASS   OnCreate
+00908b50   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_VillagerAttackKnockdown (engine/CCreatureAction_VillagerAttackKnockdown.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCreatureAction_InterruptableMidAttack (engine/CCreatureAction_InterruptableMidAttack.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+00908b50   WARN SHARED_HEADER_AVAILABLE CCombatSequence_VillagerComboUnblockable (engine/CCombatSequence_VillagerComboUnblockable.h)
+00908b50   WARN RELOC_NAME: ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z -> 008b0b10 labelled 'CCombatSequenceBase::PushAction'
+00908b50   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00908b50   RELOCATION_MATCH PASS   OnCreate
+008bfc40   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bfc40   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bfc40   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DiagonalStrafeBL (engine/CCreatureAction_DiagonalStrafeBL.h)
+008bfc40   RELOCATION_MATCH PASS   CCreatureAction_DiagonalStrafeBL
+008bfca0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bfca0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bfca0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DiagonalStrafeBR (engine/CCreatureAction_DiagonalStrafeBR.h)
+008bfca0   RELOCATION_MATCH PASS   CCreatureAction_DiagonalStrafeBR
+008bfd00   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bfd00   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bfd00   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StrafeForward (engine/CCreatureAction_StrafeForward.h)
+008bfd00   RELOCATION_MATCH PASS   CCreatureAction_StrafeForward
+008bfd60   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bfd60   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bfd60   WARN SHARED_HEADER_AVAILABLE CCreatureAction_StrafeBackward (engine/CCreatureAction_StrafeBackward.h)
+008bfd60   RELOCATION_MATCH PASS   CCreatureAction_StrafeBackward

@@ -1,0 +1,31 @@
+008bfc40 pairs_head 2 pairs_new 2 vftables_equal True
+008bfca0 pairs_head 2 pairs_new 2 vftables_equal True
+008bfd00 pairs_head 2 pairs_new 2 vftables_equal True
+008bfd60 pairs_head 2 pairs_new 2 vftables_equal True
+00905fd0 pairs_head 3 pairs_new 3 vftables_equal True
+009064b0 pairs_head 10 pairs_new 10 vftables_equal True
+   - 008bfc40 ??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+   - 008bfca0 ??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+   - 008bfd60 ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+   - 00905fd0 ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z
+   + 008bfc40 ??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z
+   + 008bfca0 ??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@0@Z
+   + 008bfd60 ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z
+   + 00905fd0 ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+00908a20 pairs_head 8 pairs_new 8 vftables_equal True
+   - 008b0b10 ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z
+   - 00905fd0 ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z
+   + 008b0b10 ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z
+   + 00905fd0 ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+00908b50 pairs_head 8 pairs_new 8 vftables_equal True
+   - 008b0b10 ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z
+   - 00905fd0 ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z
+   + 008b0b10 ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z
+   + 00905fd0 ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+00909ba0 pairs_head 9 pairs_new 9 vftables_equal True
+   - 008bfd60 ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+   - 008bfd00 ??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+   - 00905fd0 ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z
+   + 008bfd60 ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z
+   + 008bfd00 ??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@0@Z
+   + 00905fd0 ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z

@@ -1,0 +1,44 @@
+00857430 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+0085a640 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+0085a840 00000000 T ??0CCountedPointer_0085a5a0@@QAE@PAX@Z
+0085a890 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+008b0ab0 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+008b0ab0 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+008b0b10 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+008b0b60 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+008b0b60 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+008b16f0 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+008b3180          U ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+008b3350 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+008b3430 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+009066c0 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+009066c0 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+009066c0 00000000 T ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+009068a0 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+009068a0 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+009068a0 00000000 T ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+00906940 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+00906940 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+00906940 00000000 T ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+009069e0 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+009069e0 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+009069e0 00000000 T ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+00907750 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+00907750 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+00907750 00000000 T ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+00907840 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+00907840 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+00907840 00000000 T ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+00908c80          U ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z
+00909070          U ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z
+009091d0          U ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z
+00909520          U ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z
+00909cb0 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+00909cb0 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+00909cb0 00000000 T ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+0090a0b0 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+0090a0b0 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+0090a0b0 00000000 T ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+0090a150 00000000 T ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+0090a150 00000000 T ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+0090a150 00000000 T ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z

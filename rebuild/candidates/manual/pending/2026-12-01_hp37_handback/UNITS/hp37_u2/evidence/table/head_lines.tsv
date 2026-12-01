@@ -1,0 +1,8 @@
+??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfc40	009064b0
+??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfca0	009064b0
+??0CCreatureAction_VillagerAttackKnockdown@@QAE@AAVCThingCreatureBase@@0_N@Z	0097cf90	00908a20
+?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z	008b0b10	00908a20
+?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	00856240	00908a20
+?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z	00905fd0	00908a20
+??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfd60	00909ba0
+??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfd00	00909ba0

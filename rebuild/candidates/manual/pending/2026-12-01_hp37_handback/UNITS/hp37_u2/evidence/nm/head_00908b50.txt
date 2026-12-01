@@ -1,0 +1,10 @@
+00000000 T ??0CCountedPointer@@QAE@XZ
+00000000 T ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+00000000 T ??0CSoundPair@@QAE@XZ
+00000000 T ??1CCountedPointer@@QAE@XZ
+00000000 T ??4CCountedPointer@@QAEAAU0@PAX@Z
+00000000 R ??_7CCreatureAction_InterruptableMidAttack@@6B@
+00000000 T ??_GCCreatureAction_InterruptableMidAttack@@UAEPAXI@Z
+00000000 T ?GetCreature@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+00000000 T ?GetTarget@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+00000000 T ?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ

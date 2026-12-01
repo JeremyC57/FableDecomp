@@ -1,0 +1,2 @@
+00000000 T ??0SCountBlock@@QAE@PAX@Z
+00000000 T ?Reset@CCountedPointer_0085a5a0@@QAEXPAX@Z

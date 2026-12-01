@@ -1,0 +1,7 @@
+## set 0: 39 objects, duplicates 1 
+  DUP ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 008b0b60.obj 008b0b10.obj;
+## set 1: 40 objects, duplicates 2 
+  DUP ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z plant_008bfd60.obj 008bfd60.obj;
+  DUP ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 008b0b60.obj 008b0b10.obj;
+## added by set 1: 1
+  NEWDUP ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z plant_008bfd60.obj 008bfd60.obj;

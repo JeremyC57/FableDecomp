@@ -1,0 +1,8 @@
+sandbox base == coordinator base (status, names): 0 diffs
+008bfc40 split_unknown -> agree_pdb 2 -> 1 self ??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z
+008bfca0 split_unknown -> agree_pdb 2 -> 1 self ??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@0@Z
+008bfd00 split_fixable -> split_fixable 4 -> 2 self ??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@0@Z
+008bfd60 split_fixable -> split_fixable 5 -> 3 self ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z
+00905fd0 split_pdb_multi -> split_pdb_multi 6 -> 4 self ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z
+agree_pdb 32648 -> 32650
+NEW_SPLIT check: statuses starting split in new but not in base: []

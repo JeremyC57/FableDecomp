@@ -1,0 +1,7 @@
+tag	line	address	unit_row	relation	action	note
+nf295	348	0x00905fd0	00905fd0	row (col 2)	close	the line's stand-in (non-template CCountedPointer::Reset_00905fd0(void*), binder 0x00908A20) is gone: the four OnCreate rows bind the PDB Reset<CCombatActionBase> and 0x00905FD0's self is that spelling (R504-3)
+nf284	56	0x0085A5A0 (deferred-12 list)	00905fd0	reloc_target (col 3 text)	pull_and_restore	DeleteData<CCombatActionBase>, stored by 0x00905FD0; pair unchanged HEAD v new; the line concerns other CCountedPointer stand-ins (R505-1)
+nf303	654	0x008BFD60	008bfd60	row (col 2)	pull_and_restore	the self moves to the PDB ctor, but the stand-in lines of 0x00906D20 (CCombatAction_008bfd60) and 0x00909FD0 (CCombatAction_GenericResponseToDrain) stay: not answered (R505-1)
+nf303	655	0x008BFD00	008bfd00	row (col 2)	pull_and_restore	the self moves to the PDB ctor; the stand-in line of 0x00906DB0 (CCombatAction_008bfd00) stays: not answered (R505-1)
+nf303	618	0x008B0B10	00908a20 00908b50	reloc_target (col 2)	pull_and_restore	PushAction, callee of 0x00908A20 / 0x00908B50 (now its PDB spelling); the AddAction stand-ins of other binders stay (R505-1)
+nf303	648	0x008AE160	00909ba0 00908a20 00908b50	reloc_target (col 2)	pull_and_restore	CCreatureAction_InterruptableMidAttack ctor, a relocation target and EQ pick-any copy of three unit rows; pair unchanged HEAD v new (R505-1)

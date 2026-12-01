@@ -30850,7 +30850,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00905550	CanLungeThisFrame	NBalverineCombat	__fastcall	bool	1	CThingCreatureBase *	1	yes	accepted									
 00905600	GetPRangedWeaponFromCreature	_global	__fastcall	CThing *	1	CThingCreatureBase *	1	yes	accepted									
 00905d10	GetAllThingsInRoughArea	CThingSearchTools	__thiscall	void	4	CThingSearchTools *,C2DBoxI *,CFilter_Bind4<CThingFilter_InMap,CThingFilter_IsSelectableBasedOnEditorMode,CThingFilter_BoundingRadiusIntersectsInfiniteLine,CThingFilter_IsSelectable> *,list<CThing*,std::allocator<CThing*>_> *	1	yes	accepted									
-00905fd0	Reset	CCountedPointer_0085a5a0	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
+00905fd0	Reset	CCountedPointer<CCombatActionBase>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 00906050	OnCreate	CCombatSequence_GenericRangedAttack	__thiscall	void	1	CCombatSequence_GenericRangedAttack *	1	yes	accepted									
 00906150	OnCreate	CCombatSequence_GenericLeader	__thiscall	void	1	CCombatSequenceWhisperLunge *	1	yes	accepted									
 009061e0	OnCreate	CCombatSequence_BanditAdvanceFar	__thiscall	void	1	CCombatSequenceWhisperStrafeAround *	1	yes	accepted									

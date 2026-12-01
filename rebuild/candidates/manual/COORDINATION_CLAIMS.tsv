@@ -817,3 +817,5 @@ date	account	item	kind	status	note
 2026-12-01	A	NF569 naming: 28 one-binder closure binders (68 targets)	naming	claimed	agent NF569
 2026-12-01	A	NF566 naming: CDiskFileWin32 self respells, F564-5 / -6 / -8, 18 single-N slot-named rows	naming	done	landed by the coordinator from the saved partial (R1 / R2)
 2026-12-01	A	HP36 header round (continued): CalcCRC unit, Reset unit, 0x00932990 CCharString probe, CDiskFileWin32, NF562-1, F565-1..5, HEADER_QUEUE	header	done	unit u1 landed by the coordinator from the saved partial; the rest continues as HP37
+2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	done	unit hp37_u2 landing (claim reopened after it)
+2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	claimed	agent HP37 continues after hp37_u2

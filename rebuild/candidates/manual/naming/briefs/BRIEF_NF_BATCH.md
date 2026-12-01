@@ -2061,3 +2061,13 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     header-inline CalcCRC over an inlinable CCRC::Calc; the out-of-line declaration (`FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE`) and
     0x00A00950's hand-expanded loop are lane devices. Each of the two rows carries a DEBT line, and HEADER_QUEUE gets an item for a
     CCRC::Calc form VC7.1 expands. Condition: 0x00A25040's object defines and references no CalcCRC copy (post pk).
+- **HP37 (2026-12-01; coordinator via the advisor):**
+  - **RHP37-1: accept, scoped.** NF531-2's sizeof bar guards against a truncated view growing into the header class. It does not apply
+    when every moved class's clang sizeof pair reads equal (compiled with the rows' own opt-in defines) AND the leaves are raw-equal
+    (the `new` operand and the stack frame sit inside retail-equal bytes). An unequal pair stays barred. Checked by hand on hp37_u2's dumps.
+  - **RHP37-2: not accepted as worded; interim rule.** laymove548.py is lost. HP37's re-implementation (laymove_hp37.py), calibrated by
+    the coordinator against saved laymove548 outputs: HP36 u1 1 / 1, NF566 R1 14 / 23, R2 1 / 2 equal; every value it produced agrees,
+    the rest are NO_FIELD (members inherited from a base subobject are not resolved) or, in `-complete` mode, NO_RECORD (clang 18
+    segfaults on 17 of 23 sources). Interim: a layout line counts only when the tool returns offsets; NO_FIELD / NO_RECORD = gate not met,
+    never dropped from the spec. Acceptance: line-for-line on `$S/laycal/{r1,r2,u1}.spec` (26 lines), then the tool is committed under
+    lane_tools as the single layout tool; every agent's layout tool must pass the same set.

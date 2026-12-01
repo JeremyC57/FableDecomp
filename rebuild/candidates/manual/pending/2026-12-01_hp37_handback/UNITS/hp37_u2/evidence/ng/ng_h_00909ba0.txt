@@ -1,0 +1,23 @@
+00909ba0 CCombatSequenceWhisperAdvance::OnCreate RELOCATION_MATCH
+OK   00857f30 +b6    split_fixable    ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z   [landed: ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z]
+FAIL 008b0650 +dd    split_fixable    ?OnCreate@CCombatSequenceBase@@QAEXXZ   [landed: ?OnCreate@CCombatSequenceBase@@UAEXXZ,?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ,?OnCreateBase@CCombatSequence_WillPhysicalShield@@QAEXXZ,?OnCreateBase@CCom]
+OK   008b0b10 +47    split_fixable    ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z   [landed: ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z,?AddAction@CCombatSequenceBase_008b0650@@QAEXABUCCountedPointer@@@Z,?AddAction@CCombatSequence_Bandit]
+FAIL 008bfd00 +67    split_fixable    ??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z   [landed: ??0CCombatAction_008bfd00@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z,??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@0@Z]
+FAIL 008bfd60 +2d    split_fixable    ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z   [landed: ??0CCombatAction_008bfd60@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z,??0CCombatAction_GenericResponseToDrain@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z,??0CCreatu]
+FAIL 00905fd0 +3b    split_pdb_multi  ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z   [landed: ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z,?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z,?Res]
+FAIL 00909ba0 self   agree_unverified ?OnCreate@CCombatSequenceWhisperAdvance@@QAEXXZ
+OK   00bfe9bc +100   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +17    agree_pdb        ??2@YAPAXI@Z
+OK   01262edc +bc    agree_pdb        ??_7CCreatureAction_InterruptableMidAttack@@6B@
+FAIL RELOC_NAME: ?OnCreate@CCombatSequenceBase@@QAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_StrafeBackward: #include "engine/CCreatureAction_StrafeBackward.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_StrafeForward: #include "engine/CCreatureAction_StrafeForward.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_InterruptableMidAttack: #include "engine/CCreatureAction_InterruptableMidAttack.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatSequenceBase: #include "engine/CCombatSequenceBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatSequenceWhisperAdvance: #include "engine/CCombatSequenceWhisperAdvance.h"
+FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (16)

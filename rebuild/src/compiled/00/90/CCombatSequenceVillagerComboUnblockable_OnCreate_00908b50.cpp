@@ -25,6 +25,11 @@
 #include "engine/_quarantine/CThing.h"
 #undef CThing
 #include "fable_string.h"
+// HP36 (RHP34-3 unit 00905fd0): the row-local SCountBlock / CCountedPointer stand-in (callee ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z) moved
+//   onto engine/CCountedPointer.h's CCountedPointer<CCombatActionBase> with the declaration-only Reset (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL):
+//   the call binds FableWin.pdb ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z (0x00905FD0, respelled in the same unit);
+//   the local is Ego_r.pdb's CCombatAction {CreatureAction} (the landed 0x009068A0 family form), handed to PushAction as itself.
+//   AddAction(const CCountedPointer&) respelled PushAction(CCombatAction&) (0x008B0B10's PDB self).
 
 class CThingCreatureBase;
 class CThing;
@@ -175,27 +180,11 @@ typedef char CCreatureAction_VillagerAttackKnockdownNativeSize[(sizeof(CCreature
 #ifdef _MSC_VER
 typedef char CCreatureAction_InterruptableMidAttackNativeSize[(sizeof(CCreatureAction_InterruptableMidAttack) == 0x118) ? 1 : -1];
 #endif
-struct SCountBlock {
-    long references;
-    void (__fastcall* destroy)(void*);
-    void* object;
-};
-struct CCountedPointer {
-    void* object;
-    SCountBlock* count;
-    CCountedPointer() : object(0), count(0) { }
-    CCountedPointer& operator=(void* value) { Reset_00905fd0(value); return *this; }
-    void Reset_00905fd0(void* value); // 0x00905fd0
-    ~CCountedPointer()
-    {
-        if (count) {
-            --count->references;
-            if (count->references == 0) {
-                count->destroy(count->object);
-                delete count;
-            }
-        }
-    }
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#include "engine/CCountedPointer.h"
+class CCombatAction {                                    // Ego_r.pdb, 8 bytes (the CCountedPointer the sequence queues)
+public:
+    CCountedPointer<CCombatActionBase> CreatureAction;   // +0x00
 };
 class CCombatSequenceBase { public:
     virtual void _v00(); // slot 0 (not modelled); no sequence vtable is emitted by this caller
@@ -204,7 +193,9 @@ class CCombatSequenceBase { public:
     CThingCreatureBase* Target;               // native +0x20
     CThingCreatureBase& GetCreature()const{return *Creature;}
     CThingCreatureBase& GetTarget()const{return *Target;}
-    void AddAction(const CCountedPointer& action); // 0x008B0B10
+    // HP36: callee 0x008B0B10 binds its PDB spelling ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z (its self; was the stand-in
+    // ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z, the NF439 respell the sibling rows took).
+    protected: void PushAction(CCombatAction& action); public: // 0x008B0B10
     virtual void OnCreate(); // 0x008B0650 ?OnCreate@CCombatSequenceBase@@UAEXXZ (both PDBs; called qualified below)
 };
 struct CCombatSequence_VillagerComboUnblockable : CCombatSequenceBase {
@@ -215,12 +206,12 @@ void* operator new(size_t); // 0x00BFEA1A
 void operator delete(void*) throw(); // 0x00BFE9BC
 void CCombatSequence_VillagerComboUnblockable::OnCreate()
 {
-    CCountedPointer action;
-    action = new CCreatureAction_InterruptableMidAttack(*Creature, reinterpret_cast<CThing&>(*Target));
-    CCombatSequenceBase::AddAction(action);
-    action = new CCreatureAction_InterruptableMidAttack(*Creature, reinterpret_cast<CThing&>(*Target));
-    CCombatSequenceBase::AddAction(action);
-    action = new CCreatureAction_VillagerAttackKnockdown(GetCreature(),GetTarget(),false);
-    CCombatSequenceBase::AddAction(action);
+    CCombatAction action;
+    action.CreatureAction.Reset(new CCreatureAction_InterruptableMidAttack(*Creature, reinterpret_cast<CThing&>(*Target)));
+    CCombatSequenceBase::PushAction(action);
+    action.CreatureAction.Reset(new CCreatureAction_InterruptableMidAttack(*Creature, reinterpret_cast<CThing&>(*Target)));
+    CCombatSequenceBase::PushAction(action);
+    action.CreatureAction.Reset(new CCreatureAction_VillagerAttackKnockdown(GetCreature(),GetTarget(),false));
+    CCombatSequenceBase::PushAction(action);
     CCombatSequenceBase::OnCreate();
 }

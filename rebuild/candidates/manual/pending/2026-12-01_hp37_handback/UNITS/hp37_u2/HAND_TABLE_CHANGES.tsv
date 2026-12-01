@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z	008b0b10	00908a20 -> 00908c80	HP37 unit 00905fd0: 0x00908A20 / 0x00908B50 now call ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z (tabled under 0x009068A0); the stand-in is still emitted (UND, llvm-nm of HEAD objects) by landed 0x00908C80 / 0x00909070 / 0x009091D0 / 0x00909520, so the line stays, rewitnessed to 0x00908C80 (NF514 / R522-6)

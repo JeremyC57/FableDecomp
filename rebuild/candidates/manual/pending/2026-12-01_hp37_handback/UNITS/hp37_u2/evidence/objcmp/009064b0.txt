@@ -1,0 +1,17 @@
+graded True ?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 382 382
+DEF ??0?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ - -> pickany/code
+DEF ??0CCombatAction@@QAE@XZ - -> pickany/code
+DEF ??0CCountedPointer@@QAE@XZ pickany/code -> -
+DEF ??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ - -> pickany/code
+DEF ??1CCombatAction@@QAE@XZ - -> pickany/code
+DEF ??1CCountedPointer@@QAE@XZ pickany/code -> -
+DEF ??4CCountedPointer@@QAEAAU0@PAX@Z pickany/code -> -
+UND ??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z - new
+UND ??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z head -
+UND ??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@0@Z - new
+UND ??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z head -
+UND ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@0@Z - new
+UND ??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z head -
+UND ?Reset@?$CCountedPointer@VCCombatActionBase@@@@QAEXPAVCCombatActionBase@@@Z - new
+UND ?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z head -

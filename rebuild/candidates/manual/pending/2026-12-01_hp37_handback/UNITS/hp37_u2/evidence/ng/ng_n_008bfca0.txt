@@ -1,0 +1,8 @@
+008bfca0 CCreatureAction_DiagonalStrafeBR::CCreatureAction_DiagonalStrafeBR RELOCATION_MATCH
+FAIL 00857f30 +24    split_fixable    ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z   [landed: ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z]
+OK   008bfca0 self   split_fixable    ??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@0@Z   [landed: ??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z]
+OK   0127fb3c +2a    agree_pdb        ??_7CCreatureAction_DiagonalStrafeBR@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_DiagonalStrafeBR: #include "engine/CCreatureAction_DiagonalStrafeBR.h"
+NAME_GATE FAIL (4)

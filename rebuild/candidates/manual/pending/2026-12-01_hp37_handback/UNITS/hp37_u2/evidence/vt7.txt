@@ -1,0 +1,9 @@
+00905fd0 vt7 same: 
+00909ba0 vt7 same: R ??_7CCreatureAction_InterruptableMidAttack@@6B@
+009064b0 vt7 same: R ??_7CCreatureAction_CombatIdle@@6B@
+00908a20 vt7 same: R ??_7CCreatureAction_InterruptableMidAttack@@6B@
+00908b50 vt7 same: R ??_7CCreatureAction_InterruptableMidAttack@@6B@
+008bfc40 vt7 same: R ??_7CCreatureAction_DiagonalStrafeBL@@6B@
+008bfca0 vt7 same: R ??_7CCreatureAction_DiagonalStrafeBR@@6B@
+008bfd00 vt7 same: R ??_7CCreatureAction_StrafeForward@@6B@
+008bfd60 vt7 same: R ??_7CCreatureAction_StrafeBackward@@6B@

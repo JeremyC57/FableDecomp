@@ -1,0 +1,4 @@
+00908c80 ?OnCreate@CCombatSequence_VillagerNearAttack@@UAEXXZ [('008b0b10', '?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z'), ('008b0b10', '?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z')]
+00909070 ?OnCreate@CCombatSequence_BattleCharge@@UAEXXZ [('008b0b10', '?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z')]
+009091d0 ?OnCreate@CCombatSequence_WillEnflame@@UAEXXZ [('008b0b10', '?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z'), ('008b0b10', '?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z')]
+00909520 ?OnCreate@CCombatSequence_WillForcePushLongRange@@UAEXXZ [('008b0b10', '?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z'), ('008b0b10', '?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z')]

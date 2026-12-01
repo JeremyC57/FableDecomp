@@ -3676,7 +3676,7 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ	008b0650	00906150
 ?AddAction@CCombatSequence_BanditUnblockableAttack_NativeView@@QAEXABUCCountedPointer@@@Z	008b0b10	00906380
 ?OnCreate@CCombatSequenceBase@@QAEXXZ	008b0650	00906380
-?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z	008b0b10	00908a20
+?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z	008b0b10	00908c80
 ?OnCreate@CCombatSequenceBase@@UAEXXZ	008b0650	009067b0
 ??_7CCreatureAction_BanditKingBackOff@@6B@	0128da6c	00906d20
 ??_7CCreatureAction_BanditKingAdvance@@6B@	0128d924	00906db0
@@ -3695,7 +3695,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CCreatureAction_TrollPursue@@6B@	0128ea4c	00908340
 ??_7CCreatureAction_WalkOutOf@@6B@	0128eba4	009083a0
 ??_7CCreatureAction_WalkInto@@6B@	0128ecfc	00908400
-?Reset_00905fd0@CCountedPointer@@QAEXPAX@Z	00905fd0	00908a20
 ?OnCreateBase@CCombatSequence_WillPhysicalShield@@QAEXXZ	008b0650	009092c0
 ?OnCreateBase@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXXZ	008b0650	009093f0
 @BaseGroupOnReplace@4	0090ca60	0090e590
@@ -14668,8 +14667,8 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	00857f30	00906380
 ??0CCreatureAction_UnblockableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfbe0	00906380
 ?Reset@CCountedPointer@@QAEXPAVCCreatureActionBase@@@Z	00905fd0	00906380
-??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfc40	009064b0
-??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfca0	009064b0
+??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z	008bfc40	009064b0
+??0CCreatureAction_DiagonalStrafeBR@@QAE@AAVCThingCreatureBase@@0@Z	008bfca0	009064b0
 ??0CCombatAction_00906b40@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00906b40	00906630
 ??0CCombatAction_008bfd60@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfd60	00906d20
 ??0CCombatAction_008bfd00@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfd00	00906db0
@@ -14699,8 +14698,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABUCRetailString@@_N@Z	008b7f80	009092c0
 ?AddAction@CCombatSequence_WillPhysicalShield@@QAEXABV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008b0b10	009092c0
 ?AddAction@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXABV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008b0b10	009093f0
-??0CCreatureAction_StrafeBackward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfd60	00909ba0
-??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008bfd00	00909ba0
 ??0CCombatAction_0090a700@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0090a700	00909da0
 ??0CCombatAction_GenericResponseToDrain@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfd60	00909fd0
 ??0CCombatAction_0090a690@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0090a690	0090a4c0

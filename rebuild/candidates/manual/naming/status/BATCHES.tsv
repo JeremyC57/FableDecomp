@@ -57,6 +57,7 @@ T1	standin_alias	CCharString	2	4		0099efe0 0099f2e0
 T1	standin_alias	CChunkedFileSuperChunk	2	2	engine/CChunkedFileSuperChunk.h	00aa8400 0129e4f0
 T1	standin_alias	CCompressorZlib	2	2	engine/CCompressorZlib.h	00a3aa40 01245974
 T1	standin_alias	CCreatureAction_DeclarePlayerACriminal	2	1	engine/CCreatureAction_DeclarePlayerACriminal.h	00910b20 00910c30
+T1	standin_alias	CCreatureAction_StrafeForward	2	2	engine/CCreatureAction_StrafeForward.h	008bfce0 008bfd00
 T1	standin_alias	CDynamicObjectHeap	2	1	engine/CDynamicObjectHeap.h	00b48d40 012a20f0
 T1	standin_alias	CEngineInternalPrimitiveAnimatedMesh	2	2	engine/CEngineInternalPrimitiveAnimatedMesh.h	00bd2920 00bd9250
 T1	standin_alias	CItem	2	2	engine/CItem.h	005bd82e 005c08e6
@@ -116,7 +117,6 @@ T1	standin_alias	CCreatureAction_JackGetUp	1	1		008c3810
 T1	standin_alias	CCreatureAction_LeapLong	1	1	engine/CCreatureAction_LeapLong.h	008b8190
 T1	standin_alias	CCreatureAction_StopEatingAtTable	1	1		0096c820
 T1	standin_alias	CCreatureAction_StrafeBackward	1	1	engine/CCreatureAction_StrafeBackward.h	008bfd40
-T1	standin_alias	CCreatureAction_StrafeForward	1	1	engine/CCreatureAction_StrafeForward.h	008bfce0
 T1	standin_alias	CCreatureAction_SummonerFlameSlice	1	1	engine/CCreatureAction_SummonerFlameSlice.h	012b8fcc
 T1	standin_alias	CCreatureAction_TrollWhackGroundBase	1	1	engine/CCreatureAction_TrollWhackGroundBase.h	008c61c0
 T1	standin_alias	CCreatureAction_VillagerAdvance	1	1	engine/CCreatureAction_VillagerAdvance.h	0097cff0
@@ -607,6 +607,7 @@ T1	other	CCreatureAction_ShowItemToThing	1	1		007ed780
 T1	other	CCreatureAction_StartEatingAtTable	1	1		01296c9c
 T1	other	CCreatureAction_StartFillingTankard	1	1	engine/CCreatureAction_StartFillingTankard.h	00842a80
 T1	other	CCreatureAction_StopFillingTankard	1	1	engine/CCreatureAction_StopFillingTankard.h	00842af0
+T1	other	CCreatureAction_StrafeBackward	1	2	engine/CCreatureAction_StrafeBackward.h	008bfd60
 T1	other	CCreatureAction_TrollGroundPound	1	1	engine/CCreatureAction_TrollGroundPound.h	0094e5f0
 T1	other	CCreatureAction_UnsheatheWeapons	1	1	engine/CCreatureAction_UnsheatheWeapons.h	008b7cf0
 T1	other	CCreatureAction_UseWallMount	1	1	engine/CCreatureAction_UseWallMount.h	00843610
@@ -1603,8 +1604,6 @@ T3	other	CCreatureAction_KrakenLowAttackOutOf	1	2		00925680
 T3	other	CCreatureAction_MidAttack360	1	2		0090a700
 T3	other	CCreatureAction_MidAttackFacing	1	2	engine/CCreatureAction_MidAttackFacing.h	0090a690
 T3	other	CCreatureAction_ShopkeeperPutAway	1	1	engine/CCreatureAction_ShopkeeperPutAway.h	00927dd0
-T3	other	CCreatureAction_StrafeBackward	1	4	engine/CCreatureAction_StrafeBackward.h	008bfd60
-T3	other	CCreatureAction_StrafeForward	1	3	engine/CCreatureAction_StrafeForward.h	008bfd00
 T3	other	CCreatureAction_SummonerLightningOrbInto	1	1	engine/CCreatureAction_SummonerLightningOrbInto.h	00719c30
 T3	other	CCreatureAction_UnsheatheItemFromInventory	1	3	engine/CCreatureAction_UnsheatheItemFromInventory.h	005cc091
 T3	other	CCreatureInteraction	1	1	engine/CCreatureInteraction.h	008631b0
@@ -4710,8 +4709,6 @@ T3	-	CCreatureAction_BalverineLungeAttack	1	3	engine/CCreatureAction_BalverineLu
 T3	-	CCreatureAction_BanditKingAttack	1	3	engine/CCreatureAction_BanditKingAttack.h	008c9410
 T3	-	CCreatureAction_CastWillDrainLifeSpell	1	2		008bbba0
 T3	-	CCreatureAction_CastWillLightningSpell	1	2	engine/CCreatureAction_CastWillLightningSpell.h	008bc8c0
-T3	-	CCreatureAction_DiagonalStrafeBL	1	2	engine/CCreatureAction_DiagonalStrafeBL.h	008bfc40
-T3	-	CCreatureAction_DiagonalStrafeBR	1	2	engine/CCreatureAction_DiagonalStrafeBR.h	008bfca0
 T3	-	CCreatureAction_DragonTakeOffIntoFlying	1	2	engine/CCreatureAction_DragonTakeOffIntoFlying.h	009533e0
 T3	-	CCreatureAction_GenericLeaderCommand	1	2	engine/CCreatureAction_GenericLeaderCommand.h	008bfb80
 T3	-	CCreatureAction_InterruptableFarAttack	1	2	engine/CCreatureAction_InterruptableFarAttack.h	00906b40
