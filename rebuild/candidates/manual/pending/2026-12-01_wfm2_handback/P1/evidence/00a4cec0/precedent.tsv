@@ -1,0 +1,7 @@
+symbol	mine	owner_row	owner_selection	owner_vs_mine	head_pickany_emitters_in_sample
+?GFFastArcCos@@YIMM@Z	comdat:Any	00a22530	NoDuplicates	owner_body_identical	00a22590:differs,00a4d770:identical,00a4d920:identical,00a52760:identical,00a53860:identical
+?GFFastSin@@YIMM@Z	comdat:Any	00a147e0	NoDuplicates	owner_body_identical	00a22590:identical,00a4d770:identical,00a4d920:identical,00a52760:identical,00a53860:identical
+?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	comdat:Any	00a22590	NoDuplicates	owner_body_same_bytes_reloc_names_differ	00a4d770:identical,00a4d920:identical,00a52760:identical,00a53860:identical
+?InlineGetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@KM@Z	comdat:Any	00a52760	NoDuplicates	owner_body_identical	00a4d770:identical,00a4d920:identical,00a53860:identical
+?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z	comdat:Any	00a53860	NoDuplicates	owner_body_identical	00a4d770:identical,00a4d920:identical
+?ConvertTimeToFrames@C3DAnimation2@@QBEXMAAJAAM@Z	comdat:Any	00a52650	NoDuplicates	owner_body_identical	00a4d770:identical,00a4d920:identical

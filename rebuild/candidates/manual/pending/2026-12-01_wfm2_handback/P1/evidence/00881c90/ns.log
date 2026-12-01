@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00881c90   WARN STANDIN_LEAF ?InsertScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABUCScreenFilterParams@CEnvironmentSpellEffectInterface@@ABV?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@W4ScreenEffectPriority@2@@Z (catalog _global::CEnvironmentSpellEffectInterface_AddScreenFilter; names another function)
+00881c90   RELOCATION_MATCH PASS   CEnvironmentSpellEffectInterface_AddScreenFilter
+
+WINS: 1
+  00881c90 RELOCATION_MATCH _global::?InsertScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABUCScreenFilterParams@CEnvironmentSpellEffectInterface@@ABV?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@W4ScreenEffectPriority@2@@Z

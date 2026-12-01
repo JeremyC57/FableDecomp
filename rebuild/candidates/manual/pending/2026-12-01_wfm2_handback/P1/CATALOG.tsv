@@ -1,0 +1,11 @@
+address	module	name
+00700ae0	COpinionReactionManager	GetOpinions
+0076cce0	CTCEnemy	IsEnemyOf
+00881c90	NScreenEffect::CScreenEffectPriorityStack	InsertScreenFilterEntry
+0096a3c0	CAIStateGroup_WhisperPotionCombat	GetValidJumpPosition
+0097a1b0	CAIStateGroup_CreatureTakeCover	MoveFromCoverToFiringPosition
+0098e7d0	CThreadedFileManager	CloseAllStreamsForFile
+009f3da0	CSurface	CopyToMemoryB8G8R8A8
+00a1b5a0	CNavigatorAStar	GetRandomNavigablePos
+00a4cec0	C3DAnimation2	CalcLocalTransformations
+00a4d330	C3DAnimation2	CalcLocalBoneTransformation

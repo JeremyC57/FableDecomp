@@ -1,0 +1,88 @@
+symbol	section	kind	self	landed_definer_rows
+??0__false_type@std@@QAE@XZ	.text	comdat:Any		
+??0forward_iterator_tag@std@@QAE@XZ	.text	comdat:Any		
+??0bidirectional_iterator_tag@std@@QAE@XZ	.text	comdat:Any		
+?__stl_throw_out_of_range@std@@YAXPBD@Z	.text	comdat:Any		
+?IsDead@CThing@@QBE_NXZ	.text	comdat:Any		
+@fabsf@4	.text	comdat:Any		
+?fabs@@YAMM@Z	.text	comdat:Any		00415a10
+??0C3DVector@@QAE@MMM@Z	.text	comdat:Any		
+??0C3DVector@@QAE@ABV0@@Z	.text	comdat:Any		
+??GC3DVector@@QBE?BV0@ABV0@@Z	.text	comdat:Any		
+?GetSquaredMagnitude2D@C3DVector@@QBEMXZ	.text	comdat:Any		
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	.text	comdat:Any		
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ	.text	comdat:Any		
+?PeekThingSearchTools@CWorld@@QBEABVCThingSearchTools@@XZ	.text	comdat:Any		
+?StatGetInterfaceType@CTCCreatureNavigation@@SI?AW4ETCInterfaceType@@XZ	.text	comdat:Any		
+??0CVectorFilter_FurtherFromPointThan@@QAE@ABVC3DVector@@M@Z	.text	comdat:Any		
+??RCVectorFilter_FurtherFromPointThan@@QBE_NABVC3DVector@@@Z	.text	comdat:Any		
+??0CVectorFilter_IsWithinHeightRange@@QAE@MM@Z	.text	comdat:Any		
+??RCVectorFilter_IsWithinHeightRange@@QBE_NABVC3DVector@@@Z	.text	comdat:Any		
+?GFRandom@@YIKKPAK@Z	.text	comdat:Any		004cdae0
+?size@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ	.text	comdat:Any		
+?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ	.text	comdat:Any		
+?end@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ	.text	comdat:Any		
+?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ	.text	comdat:Any		
+?empty@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBE_NXZ	.text	comdat:Any		
+??A?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAVC3DVector@@I@Z	.text	comdat:Any		
+??0?$allocator@VC3DVector@@@std@@QAE@XZ	.text	comdat:Any		
+??1?$allocator@VC3DVector@@@std@@QAE@XZ	.text	comdat:Any		
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	.text	comdat:Any		
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	.text	comdat:Any		
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	.text	comdat:Any		
+?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ	.text	comdat:Any		
+??1?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	.text	comdat:Any		
+?deallocate@?$allocator@VC3DVector@@@std@@QAEXPAVC3DVector@@I@Z	.text	comdat:Any		
+?_S_whichword@?$_Base_bitset@$08@std@@SIII@Z	.text	comdat:Any		
+?_S_whichbit@?$_Base_bitset@$08@std@@SIII@Z	.text	comdat:Any		
+??0?$allocator@VC3DVector@@@std@@QAE@ABV01@@Z	.text	comdat:Any		
+??$_Destroy@VC3DVector@@@std@@YIXPAVC3DVector@@@Z	.text	comdat:Any		
+??0CVectorFilter_FurtherFromPointThan@@QAE@ABV0@@Z	.text	comdat:Any		
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	.text	comdat:Any		
+?size@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEIXZ	.text	comdat:Any		
+??R?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@QBE_NABW4ETCInterfaceType@@0@Z	.text	comdat:Any		
+??0?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@std@@QAE@ABVCVectorFilter_FurtherFromPointThan@@@Z	.text	comdat:Any		
+??0?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@std@@QAE@ABVCVectorFilter_IsWithinHeightRange@@@Z	.text	comdat:Any		
+??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z	.text	comdat:Any		
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z	.text	comdat:Any		
+??$__copy@PAVC3DVector@@PAV1@H@std@@YIPAVC3DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	.text	comdat:Any		0074ca20
+??R?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@std@@QBE_NABVC3DVector@@@Z	.text	comdat:Any		008aabc0
+??R?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@std@@QBE_NABVC3DVector@@@Z	.text	comdat:Any		
+??$__find_if@PAVC3DVector@@V?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@std@@@std@@YIPAVC3DVector@@PAV1@0V?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@0@ABUrandom_access_iterator_tag@0@@Z	.text	comdat:Any		008aac50
+??$__find_if@PAVC3DVector@@V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@std@@@std@@YIPAVC3DVector@@PAV1@0V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@0@ABUrandom_access_iterator_tag@0@@Z	.text	comdat:Any		0096b820
+??$__destroy_aux@PAVC3DVector@@@std@@YIXPAVC3DVector@@0ABU__false_type@0@@Z	.text	comdat:Any		
+??0random_access_iterator_tag@std@@QAE@XZ	.text	comdat:Any		
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	.text	comdat:Any		
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	.text	comdat:Any		
+??A?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCThing@@@@I@Z	.text	comdat:Any		
+??1?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	.text	comdat:Any		
+?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z	.text	comdat:Any		
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	.text	comdat:Any		
+??0?$_STLP_alloc_proxy@PAVC3DVector@@V1@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@PAVC3DVector@@@Z	.text	comdat:Any		
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	.text	comdat:Any		0040f020,006804c0
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	.text	comdat:Any		006961f0
+??$not1@VCVectorFilter_FurtherFromPointThan@@@std@@YI?AV?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@0@ABVCVectorFilter_FurtherFromPointThan@@@Z	.text	comdat:Any		
+??$not1@VCVectorFilter_IsWithinHeightRange@@@std@@YI?AV?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@0@ABVCVectorFilter_IsWithinHeightRange@@@Z	.text	comdat:Any		
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	.text	comdat:Any		004cc340
+??$__copy_ptrs@PAVC3DVector@@PAV1@@std@@YIPAVC3DVector@@PAV1@00ABU__false_type@0@@Z	.text	comdat:Any		
+??0?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@std@@QAE@ABV01@@Z	.text	comdat:Any		
+??$find_if@PAVC3DVector@@V?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@std@@@std@@YIPAVC3DVector@@PAV1@0V?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@0@@Z	.text	comdat:Any		
+??$remove_copy_if@PAVC3DVector@@PAV1@V?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@std@@@std@@YIPAVC3DVector@@PAV1@00V?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@0@@Z	.text	comdat:Any		008ab710
+??$find_if@PAVC3DVector@@V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@std@@@std@@YIPAVC3DVector@@PAV1@0V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@0@@Z	.text	comdat:Any		
+??$remove_copy_if@PAVC3DVector@@PAV1@V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@std@@@std@@YIPAVC3DVector@@PAV1@00V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@0@@Z	.text	comdat:Any		0096ba30
+??$__destroy@PAVC3DVector@@V1@@std@@YIXPAVC3DVector@@00@Z	.text	comdat:Any		
+?erase@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@PAV3@@Z	.text	comdat:Any		
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	.text	comdat:Any		
+??0?$_Vector_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	.text	comdat:Any		
+??$remove_if@PAVC3DVector@@V?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@std@@@std@@YIPAVC3DVector@@PAV1@0V?$unary_negate@VCVectorFilter_FurtherFromPointThan@@@0@@Z	.text	comdat:Any		008ac060
+??$remove_if@PAVC3DVector@@V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@std@@@std@@YIPAVC3DVector@@PAV1@0V?$unary_negate@VCVectorFilter_IsWithinHeightRange@@@0@@Z	.text	comdat:Any		
+??$_Destroy@PAVC3DVector@@@std@@YIXPAVC3DVector@@0@Z	.text	comdat:Any		
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	.text	comdat:Any		00410de0
+??_C@_06CBNGNPJL@bitset?$AA@	.rdata	comdat:Any		
+??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV?$allocator@VC3DVector@@@1@@Z	.text	comdat:Any		
+??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ	.text	comdat:Any		
+?erase@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@PAV3@0@Z	.text	comdat:Any		
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	.text	comdat:Any		
+??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureNavigation@@@Z	.text	comdat:Any		
+??$GetTC@VCTCCreatureNavigation@@@CThing@@QAE_NPAPAVCTCCreatureNavigation@@@Z	.text	comdat:Any		
+?GetValidJumpPosition@CAIStateGroup_WhisperPotionCombat@@IAE_NAAVC3DVector@@@Z	.text	comdat:NoDuplicates	SELF	

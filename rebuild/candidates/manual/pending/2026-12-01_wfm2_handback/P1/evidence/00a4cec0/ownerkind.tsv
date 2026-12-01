@@ -1,0 +1,8 @@
+symbol	mine	owner_row	owner_selection	verdict
+?GFFastArcCos@@YIMM@Z	comdat:Any	00a22530	NoDuplicates	DUPLICATE
+?GFFastSin@@YIMM@Z	comdat:Any	00a147e0	NoDuplicates	DUPLICATE
+?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	comdat:Any	00a22590	NoDuplicates	DUPLICATE
+?InlineGetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@KM@Z	comdat:Any	00a52760	NoDuplicates	DUPLICATE
+?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z	comdat:Any	00a53860	NoDuplicates	DUPLICATE
+?GFFloatToLongFloor@@YIJM@Z	comdat:Any	0048d940	Any	ok
+?ConvertTimeToFrames@C3DAnimation2@@QBEXMAAJAAM@Z	comdat:Any	00a52650	NoDuplicates	DUPLICATE

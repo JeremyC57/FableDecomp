@@ -1,0 +1,7 @@
+symbol	mine	owner_row	owner_selection	verdict
+??$GFLimitReturn@M@@YIABMABM00@Z	comdat:Any	0057ef86	Any	ok
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	comdat:Any	004365b0	Any	ok
+??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z	comdat:Any	00450e3a	Any	ok
+??0?$vector@MV?$allocator@M@std@@@std@@QAE@IABMABV?$allocator@M@1@@Z	comdat:Any	004516e7	Any	ok
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	comdat:Any	00410de0	Any	ok
+??0COpinionSet@@QAE@XZ	comdat:Any	004538eb	NoDuplicates	DUPLICATE

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009f3da0   RELOCATION_MATCH PASS   CopyToMemoryB8G8R8A8
+
+WINS: 1
+  009f3da0 RELOCATION_MATCH CSurface::?CopyToMemoryB8G8R8A8@CSurface@@QAEXPAEPBVC2DBoxI@@@Z

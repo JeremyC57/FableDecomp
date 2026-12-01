@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0098e7d0   WARN STANDIN_LEAF ?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z (catalog _global::CThreadedFileManager_ProcessPendingRequests; names another function)
+0098e7d0   RELOCATION_MATCH PASS   CThreadedFileManager_ProcessPendingRequests
+
+WINS: 1
+  0098e7d0 RELOCATION_MATCH _global::?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z

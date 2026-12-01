@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a4d330   RELOCATION_MATCH PASS   CalcLocalBoneTransformation
+
+WINS: 1
+  00a4d330 RELOCATION_MATCH C3DAnimation2::?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z

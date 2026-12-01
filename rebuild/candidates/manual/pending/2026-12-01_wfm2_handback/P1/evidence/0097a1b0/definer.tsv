@@ -1,0 +1,51 @@
+symbol	section	kind	self	landed_definer_rows
+_sqrtf	.text	comdat:Any		
+?sqrt@@YAMM@Z	.text	comdat:Any		
+?GFFastSqrt@@YIMM@Z	.text	comdat:Any		
+?GFRoot@@YIMM@Z	.text	comdat:Any		
+??0C3DVector@@QAE@XZ	.text	comdat:Any		
+??0C3DVector@@QAE@MMM@Z	.text	comdat:Any		
+??0C3DVector@@QAE@ABV0@@Z	.text	comdat:Any		
+??GC3DVector@@QBE?BV0@ABV0@@Z	.text	comdat:Any		
+??HC3DVector@@QBE?BV0@ABV0@@Z	.text	comdat:Any		
+??DC3DVector@@QBE?BV0@M@Z	.text	comdat:Any		
+?CrossWithUp@C3DVector@@QBE?AV1@XZ	.text	comdat:Any		
+?Dot@C3DVector@@QBE?BMABV1@@Z	.text	comdat:Any		
+??XC3DVector@@QAEABV0@M@Z	.text	comdat:Any		
+??_0C3DVector@@QAEABV0@M@Z	.text	comdat:Any		
+__real@3f800000	.rdata	comdat:Any		
+?GetAccurateMagnitude@C3DVector@@QBEMXZ	.text	comdat:Any		
+?GetMagnitude2D@C3DVector@@QBEMXZ	.text	comdat:Any		
+?IsDead@CThing@@QBE_NXZ	.text	comdat:Any		
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ	.text	comdat:Any		
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ	.text	comdat:Any		
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	.text	comdat:Any		
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ	.text	comdat:Any		
+??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	.text	comdat:Any		0097b3f0
+??_7CCreatureAction_JumpOutFromCover@@6B@	.rdata	comdat:Any		
+??_C@_0M@PGBMBOGC@SWORD_SWING?$AA@	.rdata	comdat:Any		
+??1CCreatureAction_JumpOutFromCover@@UAE@XZ	.text	comdat:Any		
+?GFSin@@YINM@Z	.text	comdat:Any		
+?GFCos@@YINM@Z	.text	comdat:Any		
+??0CMeshIntersectionData@@QAE@XZ	.text	comdat:Any		
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	.text	comdat:Any		
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	.text	comdat:Any		
+?GetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@ABEPAVCThingCreatureBase@@XZ	.text	comdat:Any		
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ	.text	comdat:Any		
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z	.text	comdat:Any		
+??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z	.text	comdat:Any		
+??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@H@Z	.text	comdat:Any		
+??_GCCreatureAction_JumpOutFromCover@@UAEPAXI@Z	.text	comdat:Any		
+??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ	.text	comdat:Any		
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	.text	comdat:Any		
+??C?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ	.text	comdat:Any		
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	.text	comdat:Any		006961f0
+??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	.text	comdat:Any		0069ce20
+??$?0VCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	.text	comdat:Any		0091f990
+??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	.rdata	comdat:Any		
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	.text	comdat:Any		0048a4f0
+?MoveFromCoverToFiringPosition@CAIStateGroup_CreatureTakeCover@@AAE_NABVC3DVector@@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	.text	comdat:NoDuplicates	SELF	
+__real@3ccccccd	.rdata	comdat:Any		
+__real@3f000000	.rdata	comdat:Any		
+__real@bf800000	.rdata	comdat:Any		
+__real@00000000	.rdata	comdat:Any		

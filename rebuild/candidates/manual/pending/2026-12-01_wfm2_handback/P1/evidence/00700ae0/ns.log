@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00700ae0   RELOCATION_MATCH PASS   GetOpinions
+
+WINS: 1
+  00700ae0 RELOCATION_MATCH COpinionReactionManager::?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z

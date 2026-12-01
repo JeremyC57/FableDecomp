@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0076cce0   RELOCATION_MATCH PASS   IsEnemyOf
+
+WINS: 1
+  0076cce0 RELOCATION_MATCH CTCEnemy::?IsEnemyOf@CTCEnemy@@ABE_NABVCThing@@@Z

@@ -1,0 +1,22 @@
+# leaf ?CopyToMemoryB8G8R8A8@CSurface@@QAEXPAEPBVC2DBoxI@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DExtentsI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DExtentsI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPixelFormat@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CSurface@@QAE@XZ
+EQ	EQ	009f2e20	b,c	pickany	32	32	n	n	?Uninitialise@CSurface@@QAEXXZ
+EQ	EQ	009f2f90	b	pickany	39	39	n	n	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+NEQ	NEQ	00415bd0	b	pickany	24	18	n	n	?GetWidth@CSurface@@QBEKXZ
+NEQ	NEQ	00415bf0	b	pickany	24	19	n	n	?GetHeight@CSurface@@QBEKXZ
+EQ	EQ	009f2f60	b,c	pickany	43	43	n	n	?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ
+EQ	EQ	009f2dc0	b,c	pickany	10	10	n	n	?Unlock@CSurface@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CSurfaceLockedRect@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CSurfaceLockedRect@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??1CSurface@@UAE@XZ
+NEQ	NEQ	0041c9c0	o	pickany	58	36	n	n	??_GCSurface@@UAEPAXI@Z
+EQ	EQ	009f33e0	a,b,c	pickany	141	141	y	y	?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z

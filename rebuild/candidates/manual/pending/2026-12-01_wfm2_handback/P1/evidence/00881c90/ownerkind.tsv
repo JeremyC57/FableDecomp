@@ -1,0 +1,17 @@
+symbol	mine	owner_row	owner_selection	verdict
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	comdat:Any	0041c780	Any	ok
+?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	comdat:Any	004294e2	Any	ok
+??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z	comdat:Any	004a9760	Any	ok
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	comdat:Any	004a9730	Any	ok
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	comdat:Any	006a2ba0	Any	ok
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	comdat:Any	0080dec0	Any	ok
+??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z	comdat:Any	0080e1a0	Any	ok
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	comdat:Any	004a9710	Any	ok
+??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z	comdat:Any	004a96f0	Any	ok
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	comdat:Any	004cc340	Any	ok
+?_M_erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@@Z	comdat:Any	008834f0	Any	ok
+?insert_unique@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@_N@2@ABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	comdat:Any	00883fd0	Any	ok
+??A?$map@PAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@7@@std@@QAEAAVCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@ABQAVCThing@@@Z	comdat:Any	00884c70	Any	ok
+??1?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@QAE@XZ	comdat:Any	008842d0	Any	ok
+??0CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z	comdat:Any	00884d40	Any	ok
+??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ	comdat:Any	00884b60	NoDuplicates	DUPLICATE

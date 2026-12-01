@@ -1,0 +1,6 @@
+00a4d330 C3DAnimation2::CalcLocalBoneTransformation RELOCATION_MATCH
+OK   00a4d330 self   agree_pdb        ?CalcLocalBoneTransformation@C3DAnimation2@@QBEXAAVC3DKeyframe@@KM@Z
+OK   00a52650 +1f    agree_pdb        ?ConvertTimeToFrames@C3DAnimation2@@QBEXMAAJAAM@Z
+OK   013cb530 +140   agree_pdb        ?GFastArcCosTable@@3PAMA
+OK   013cd550 +1c0   split_fixable    ?GFastCosTable@@3PAMA   [landed: ?g_CosTable@@3PAMA]
+NAME_GATE PASS

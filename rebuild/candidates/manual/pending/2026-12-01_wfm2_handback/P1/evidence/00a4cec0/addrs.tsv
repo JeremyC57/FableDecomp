@@ -1,0 +1,5 @@
+?GFFastArcCos@@YIMM@Z	00a22530
+?GFFastSin@@YIMM@Z	00a147e0
+?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	00a22590
+?InlineGetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@KM@Z	00a52760
+?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z	00a53860

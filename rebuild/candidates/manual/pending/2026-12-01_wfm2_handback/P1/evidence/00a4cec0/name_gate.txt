@@ -1,0 +1,6 @@
+00a4cec0 C3DAnimation2::CalcLocalTransformations RELOCATION_MATCH
+OK   00a4cec0 self   agree_pdb        ?CalcLocalTransformations@C3DAnimation2@@QBEXPAVC3DKeyframe@@KM@Z
+OK   00a52650 +1d    agree_pdb        ?ConvertTimeToFrames@C3DAnimation2@@QBEXMAAJAAM@Z
+OK   013cb530 +153   agree_pdb        ?GFastArcCosTable@@3PAMA
+OK   013cd550 +1d3   split_fixable    ?GFastCosTable@@3PAMA   [landed: ?g_CosTable@@3PAMA]
+NAME_GATE PASS

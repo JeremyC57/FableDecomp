@@ -1,0 +1,3 @@
+symbol	mine	owner_row	owner_selection	owner_vs_mine	head_pickany_emitters_in_sample
+?fabs@@YAMM@Z	comdat:Any	00415a10	NoDuplicates	owner_body_identical	0096b820:identical,0096ba30:identical
+?GFRandom@@YIKKPAK@Z	comdat:Any	004cdae0	NoDuplicates	owner_body_identical	0097a630:identical

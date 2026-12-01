@@ -1,0 +1,80 @@
+symbol	section	kind	self	landed_definer_rows
+?GetType@CClass@@QBEKXZ	.text	comdat:Any		
+?AddRef@CIVCountedPointeeBase@@QBEXXZ	.text	comdat:Any		
+??0forward_iterator_tag@std@@QAE@XZ	.text	comdat:Any		
+??0bidirectional_iterator_tag@std@@QAE@XZ	.text	comdat:Any		
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	.text	comdat:Any		0041c780
+?_M_incr@_List_iterator_base@std@@QAEXXZ	.text	comdat:Any		0041c7a0
+??9_List_iterator_base@std@@QBE_NABU01@@Z	.text	comdat:Any		0041c7c0
+?__stl_throw_out_of_range@std@@YAXPBD@Z	.text	comdat:Any		
+?GetTypeFlags@CThing@@QBEKXZ	.text	comdat:Any		
+?GetParentThing@CTCBase@@QBEABVCThing@@XZ	.text	comdat:Any		
+?StatGetInterfaceType@CTCEnemy@@SI?AW4ETCInterfaceType@@XZ	.text	comdat:Any		
+??0CIsIntelligentPointerToThing@@QAE@ABVCThing@@@Z	.text	comdat:Any		
+?StatGetInterfaceType@CTCCreatureOpinionOfHero@@SI?AW4ETCInterfaceType@@XZ	.text	comdat:Any		
+?StatGetInterfaceType@CTCVillageMember@@SI?AW4ETCInterfaceType@@XZ	.text	comdat:Any		
+?IsHeroEnemyBecauseOfCrime@CTCVillage@@QBE_NXZ	.text	comdat:Any		
+?StatGetInterfaceType@CTCScriptedControl@@SI?AW4ETCInterfaceType@@XZ	.text	comdat:Any		
+?StatGetTypeName@CCreatureDef@@SI?AVCCharString@@XZ	.text	comdat:Any		
+??_C@_0N@IFBGKOGI@CCreatureDef?$AA@	.rdata	comdat:Any		
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	.text	comdat:Any		
+??0?$CDefPointer@$$CBVCRegionDef@@@@QAE@ABV0@@Z	.text	comdat:Any		
+?Get@?$CDefPointer@$$CBVCRegionDef@@@@QBEPBVCRegionDef@@XZ	.text	comdat:Any		
+??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@W4ENullDef@@@Z	.text	comdat:Any		
+?IsNull@?$CDefPointer@$$CBVCCreatureDef@@@@QBE_NXZ	.text	comdat:Any		
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	.text	comdat:Any		
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ	.text	comdat:Any		
+?Release@?$CDefPointer@$$CBVCRegionDef@@@@QAEXXZ	.text	comdat:Any		
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ	.text	comdat:Any		
+?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ	.text	comdat:Any		
+?Get@?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ	.text	comdat:Any		
+?Release@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXXZ	.text	comdat:Any		
+??0?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z	.text	comdat:Any		
+?_S_whichword@?$_Base_bitset@$08@std@@SIII@Z	.text	comdat:Any		
+?_S_whichbit@?$_Base_bitset@$08@std@@SIII@Z	.text	comdat:Any		
+??$?8$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@PBVCBaseObject@@@Z	.text	comdat:Any		
+??$GFDebugDynamicCast@$$CBVCThing@@$$CBVCThingCreatureBase@@@@YIPBVCThingCreatureBase@@PBVCThing@@PBV0@@Z	.text	comdat:Any		
+??$GFDebugPDynamicCast@PBVCThing@@PBVCThingAICreature@@@@YIPBVCThingAICreature@@PBVCThing@@PBV0@@Z	.text	comdat:Any		
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	.text	comdat:Any		
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	.text	comdat:Any		
+?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ	.text	comdat:Any		
+?Assign@?$CDefPointer@$$CBVCCreatureDef@@@@AAEXPAVCDefPointeeBase@@@Z	.text	comdat:Any		
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCCreatureOpinionOfHero@@@@YIPBVCTCCreatureOpinionOfHero@@PBVCTCBase@@PBV0@@Z	.text	comdat:Any		
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCVillageMember@@@@YIPBVCTCVillageMember@@PBVCTCBase@@PBV0@@Z	.text	comdat:Any		
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCScriptedControl@@@@YIPBVCTCScriptedControl@@PBVCTCBase@@PBV0@@Z	.text	comdat:Any		
+??$GFDebugPDynamicCast@PBVCTCBase@@PBVCTCEnemy@@@@YIPBVCTCEnemy@@PBVCTCBase@@PBV0@@Z	.text	comdat:Any		
+??D?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEABV?$CIntelligentPointer@$$CBVCThing@@@@XZ	.text	comdat:Any		
+??E?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEAAU01@XZ	.text	comdat:Any		
+?GetPLastAttackedByCreature@CThingCreatureBase@@QBEPAV1@XZ	.text	comdat:Any		
+??RCIsIntelligentPointerToThing@@QBE_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	.text	comdat:Any		
+??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ	.text	comdat:Any		
+?begin@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@XZ	.text	comdat:Any		
+?end@?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBE?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@XZ	.text	comdat:Any		
+??1?$CDefPointer@$$CBVCRegionDef@@@@QAE@XZ	.text	comdat:Any		
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ	.text	comdat:Any		
+??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ	.text	comdat:Any		
+??1?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ	.text	comdat:Any		
+??C?$CDefPointer@$$CBVCCreatureDef@@@@QBEPBVCCreatureDef@@XZ	.text	comdat:Any		
+?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z	.text	comdat:Any		
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	.text	comdat:Any		
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	.text	comdat:Any		004365b0
+??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z	.text	comdat:Any		
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	.text	comdat:Any		
+??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@ABUinput_iterator_tag@0@@Z	.text	comdat:Any		
+??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@ABUinput_iterator_tag@0@@Z	.text	comdat:Any		0076d760
+?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ	.text	comdat:Any		00419650
+?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ	.text	comdat:Any		
+??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	.text	comdat:Any		00485815
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	.text	comdat:Any		
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	.text	comdat:Any		
+??$find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@@Z	.text	comdat:Any		
+??$find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@@Z	.text	comdat:Any		
+?GetTC@CThing@@QBEABVCTCBase@@W4ETCInterfaceType@@@Z	.text	comdat:Any		
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	.text	comdat:Any		00410de0
+??_C@_06CBNGNPJL@bitset?$AA@	.rdata	comdat:Any		
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	.text	comdat:Any		
+??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPBVCTCCreatureOpinionOfHero@@@Z	.text	comdat:Any		
+??$PeekTC@$$CBVCTCVillageMember@@@CThing@@QBE_NPAPBVCTCVillageMember@@@Z	.text	comdat:Any		
+??$PeekTC@$$CBVCTCScriptedControl@@@CThing@@QBE_NPAPBVCTCScriptedControl@@@Z	.text	comdat:Any		
+??$PeekTC@$$CBVCTCEnemy@@@CThing@@QBE_NPAPBVCTCEnemy@@@Z	.text	comdat:Any		
+?IsEnemyOf@CTCEnemy@@ABE_NABVCThing@@@Z	.text	comdat:NoDuplicates	SELF	

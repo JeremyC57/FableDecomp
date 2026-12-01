@@ -1,0 +1,78 @@
+symbol	section	kind	self	landed_definer_rows
+??E@YIAAW4EOpinion@@AAW40@@Z	.text	comdat:Any		
+??$GFLimitReturn@M@@YIABMABM00@Z	.text	comdat:Any		0057ef86
+?AddRef@CIVCountedPointeeBase@@QBEXXZ	.text	comdat:Any		
+??0__true_type@std@@QAE@XZ	.text	comdat:Any		
+?__stl_throw_out_of_range@std@@YAXPBD@Z	.text	comdat:Any		
+?allocate@?$allocator@M@std@@QAEPAMIPBX@Z	.text	comdat:Any		
+??$fill_n@PAMIM@std@@YIPAMPAMIABM@Z	.text	comdat:Any		
+?GetParentThing@CTCBase@@QBEABVCThing@@XZ	.text	comdat:Any		
+?StatGetInterfaceType@CTCCreatureOpinionOfHero@@SI?AW4ETCInterfaceType@@XZ	.text	comdat:Any		
+?StatGetInterfaceType@CTCVillageMember@@SI?AW4ETCInterfaceType@@XZ	.text	comdat:Any		
+_fabsf	.text	comdat:Any		
+?StatGetInterfaceType@CTCVillage@@SI?AW4ETCInterfaceType@@XZ	.text	comdat:Any		
+?IsHeroEnemyBecauseOfCrime@CTCVillage@@QBE_NXZ	.text	comdat:Any		
+?PeekBypassesPersonality@CTCOpinionSource@@QBE_NXZ	.text	comdat:Any		
+?PeekRelativeEffect@CTCOpinionSource@@QBE_NXZ	.text	comdat:Any		
+?GetCombinedOpinion@COpinionReactionManager@@ABEMMMM@Z	.text	comdat:Any		
+??4?$CArray@M@@QAEAAV0@ABV0@@Z	.text	comdat:Any		
+??1?$allocator@M@std@@QAE@XZ	.text	comdat:Any		
+??0?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@QAE@ABV0@@Z	.text	comdat:Any		
+?Get@?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@QBEPBVCOpinionPersonalityDef@@XZ	.text	comdat:Any		
+??C?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@QBEPBVCOpinionPersonalityDef@@XZ	.text	comdat:Any		
+??D?$CCountedPointer@VCOpinionSet@@@@QBEAAVCOpinionSet@@XZ	.text	comdat:Any		
+??0?$allocator@M@std@@QAE@XZ	.text	comdat:Any		
+??0?$allocator@M@std@@QAE@ABV01@@Z	.text	comdat:Any		
+?deallocate@?$allocator@M@std@@QAEXPAMI@Z	.text	comdat:Any		
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	.text	comdat:Any		
+?Release@?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@QAEXXZ	.text	comdat:Any		
+?begin@?$vector@MV?$allocator@M@std@@@std@@QAEPAMXZ	.text	comdat:Any		
+?begin@?$vector@MV?$allocator@M@std@@@std@@QBEPBMXZ	.text	comdat:Any		
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	.text	comdat:Any		
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	.text	comdat:Any		
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ	.text	comdat:Any		
+??$__uninitialized_fill_n@PAMIM@std@@YAPAMPAMIABMABU__true_type@0@@Z	.text	comdat:Any		
+??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z	.text	comdat:Any		
+??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ	.text	comdat:Any		
+?PeekOpinionProduced@CTCOpinionSource@@QBEABVCOpinionSet@@XZ	.text	comdat:Any		
+??4COpinionSet@@QAEAAV0@ABV0@@Z	.text	comdat:Any		
+??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ	.text	comdat:Any		
+??0?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@ABV?$allocator@M@1@PAM@Z	.text	comdat:Any		
+??1?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@QAE@XZ	.text	comdat:Any		
+??A?$vector@MV?$allocator@M@std@@@std@@QAEAAMI@Z	.text	comdat:Any		
+??A?$vector@MV?$allocator@M@std@@@std@@QBEABMI@Z	.text	comdat:Any		
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	.text	comdat:Any		
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	.text	comdat:Any		
+??$uninitialized_fill_n@PAMIM@std@@YAPAMPAMIABM@Z	.text	comdat:Any		
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	.text	comdat:Any		004365b0
+??$__destroy@PAMM@std@@YAXPAM00@Z	.text	comdat:Any		
+??0?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@IABV?$allocator@M@1@@Z	.text	comdat:Any		00450e3a
+??0?$vector@MV?$allocator@M@std@@@std@@QAE@IABMABV?$allocator@M@1@@Z	.text	comdat:Any		004516e7
+?PeekPPersonalityDef@CTCCreatureOpinionOfHero@@QBE?AV?$CDefPointer@$$CBVCOpinionPersonalityDef@@@@XZ	.text	comdat:Any		
+??A?$CArray@M@@QAEAAMI@Z	.text	comdat:Any		
+??A?$CArray@M@@QBEABMI@Z	.text	comdat:Any		
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	.text	comdat:Any		
+??$_Destroy@PAM@std@@YAXPAM0@Z	.text	comdat:Any		
+??ACOpinionSet@@QAEAAMJ@Z	.text	comdat:Any		
+??ACOpinionSet@@QBEMJ@Z	.text	comdat:Any		
+?GetRelativeOpinion@CTCCreatureOpinionOfHero@@QBEMW4EOpinion@@_N@Z	.text	comdat:Any		
+??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ	.text	comdat:Any		
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	.text	comdat:Any		00410de0
+??_C@_06CBNGNPJL@bitset?$AA@	.rdata	comdat:Any		
+??0?$CArray@M@@QAE@I@Z	.text	comdat:Any		
+?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	.text	comdat:Any		
+??1?$CArray@M@@QAE@XZ	.text	comdat:Any		
+??1COpinionSet@@QAE@XZ	.text	comdat:Any		
+??$PeekTC@$$CBVCTCVillageMember@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCVillageMember@@@Z	.text	comdat:Any		
+??$PeekTC@$$CBVCTCVillage@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCVillage@@@Z	.text	comdat:Any		
+??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCCreatureOpinionOfHero@@@Z	.text	comdat:Any		
+??0COpinionSet@@QAE@XZ	.text	comdat:Any		004538eb
+??$PeekTC@$$CBVCTCVillageMember@@@CThing@@QBE_NPAPBVCTCVillageMember@@@Z	.text	comdat:Any		
+??$PeekTC@$$CBVCTCVillage@@@CThing@@QBE_NPAPBVCTCVillage@@@Z	.text	comdat:Any		
+??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPBVCTCCreatureOpinionOfHero@@@Z	.text	comdat:Any		
+?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	.text	comdat:NoDuplicates	SELF	
+__real@3fc00000	.rdata	comdat:Any		
+__real@3f800000	.rdata	comdat:Any		
+__real@bf800000	.rdata	comdat:Any		
+__real@40000000	.rdata	comdat:Any		
+__real@c0000000	.rdata	comdat:Any		

@@ -1,0 +1,5 @@
+symbol	mine	owner_row	owner_selection	owner_vs_mine	head_pickany_emitters_in_sample
+?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	comdat:Any	009f2f90	NoDuplicates	owner_body_identical	009f33e0:identical,009f3b00:identical
+?GetWidth@CSurface@@QBEKXZ	comdat:Any	00415bd0	NoDuplicates	owner_body_differs	009f3b00:identical,00b7ad20:differs
+?GetHeight@CSurface@@QBEKXZ	comdat:Any	00415bf0	NoDuplicates	owner_body_differs	009f3b00:identical,00b7ad20:differs
+?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	comdat:Any	009f2f60	NoDuplicates	owner_body_identical	009f3b00:identical

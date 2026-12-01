@@ -1,0 +1,15 @@
+00700ae0	FAIL	004365b0	split_unknown	ALREADY_BOUND by 005c47d5	mine:std/lib	landed_others:8 ['other']	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInter
+0076cce0	FAIL	004365b0	split_unknown	ALREADY_BOUND by 005c47d5	mine:std/lib	landed_others:8 ['other']	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInter
+00881c90	FAIL	00883fd0	split_unknown	ALREADY_BOUND by 00881690	mine:std/lib	landed_others:1 ['other']	?insert_unique@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@
+0096a3c0	FAIL	0040f020	split_unknown	ALREADY_BOUND by 00635080	mine:std/lib	landed_others:2 ['other']	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInter
+0097a1b0	DEBT	0124f2b8	split_unknown	ALREADY_BOUND by 00853830	mine:other	landed_others:1 ['other']	?TWO_PI@@3NB
+0097a1b0	FAIL	01298860	agree_unverified	NEW_SPELLING	mine:other	landed_others:0 []	_MAX_JUMP_OUT_DISTANCE
+0097a1b0	FAIL	01298864	agree_unverified	NEW_SPELLING	mine:other	landed_others:0 []	_MIN_JUMP_OUT_DISTANCE
+0098e7d0	FAIL	0042a34e	split_unknown	ALREADY_BOUND by 004b9c10	mine:std/lib	landed_others:9 ['other', 'standin', 'std']	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+0098e7d0	FAIL	00464ace	split_unknown	ALREADY_BOUND by 00aa65a0	mine:std/lib	landed_others:3 ['other', 'standin']	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+0098e7d0	FAIL	0098fca0	split_unknown	NEW_SPELLING	mine:std/lib	landed_others:1 ['std']	?_M_upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPend
+0098e7d0	FAIL	0098fe70	split_unknown	NEW_SPELLING	mine:std/lib	landed_others:1 ['other']	?_M_find@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObje
+0098e7d0	FAIL	009902d0	split_unknown	NEW_SPELLING	mine:std/lib	landed_others:2 ['other']	?find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?
+0098e7d0	FAIL	0143fe0c	split_unknown	ALREADY_BOUND by 0098e0d0	mine:std/lib	landed_others:1 ['other']	__imp__EnterCriticalSection@4
+0098e7d0	FAIL	0143fe10	split_unknown	ALREADY_BOUND by 0098e0d0	mine:std/lib	landed_others:1 ['other']	__imp__LeaveCriticalSection@4
+00a1b5a0	FAIL	013d27d0	split_unknown	NEW_SPELLING	mine:other	landed_others:2 ['other']	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb95dc199@@3VC3DVector@@A

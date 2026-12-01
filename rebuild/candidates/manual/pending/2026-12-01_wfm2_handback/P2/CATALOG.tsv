@@ -1,0 +1,10 @@
+address	module	name
+00a6cc10	CPhysicsMesh	GetMeshDataFromFileData
+00a79b30	CNavQuadTreeNode	Initialise
+00ab4bb0	CMouseDX	GetNonExclusiveModeDeviceMouseEvent
+00b4ef80	CEngineShadowRenderer	UpdateSpotLightShadowSpace
+00c0af90	_gapscan	sub_00c0af90
+00c604e0	CEAXListener	CEAXListener
+00d89710	NScript::CQ_HeroSoulsNostroScript	DealWithCreatureGeneration
+00e70460	NScript::CV_DemonDoorsScript::CDF_BeEvil	Main
+00ebe620	NScript::CV_OracleScript::CVO_Woman	Main

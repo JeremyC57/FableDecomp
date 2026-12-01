@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0097a1b0   RELOCATION_MATCH PASS   MoveFromCoverToFiringPosition
+
+WINS: 1
+  0097a1b0 RELOCATION_MATCH CAIStateGroup_CreatureTakeCover::?MoveFromCoverToFiringPosition@CAIStateGroup_CreatureTakeCover@@AAE_NABVC3DVector@@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z

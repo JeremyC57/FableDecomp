@@ -1,0 +1,27 @@
+symbol	section	kind	self	landed_definer_rows
+_sqrtf	.text	comdat:Any		
+?sqrt@@YAMM@Z	.text	comdat:Any		
+??0C3DVector@@QAE@MMM@Z	.text	comdat:Any		
+??HC3DVector@@QBE?BV0@ABV0@@Z	.text	comdat:Any		
+?GFFloatToLongNear@@YIJM@Z	.text	comdat:Any		
+?GFFastArcCos@@YIMM@Z	.text	comdat:Any		00a22530
+__real@3e22f983	.rdata	comdat:Any		
+__real@3f000000	.rdata	comdat:Any		
+__real@44002000	.rdata	comdat:Any		
+__real@3f800000	.rdata	comdat:Any		
+?GFFastSin@@YIMM@Z	.text	comdat:Any		00a147e0
+__real@44800000	.rdata	comdat:Any		
+?Dot@CQuaternion@@QBEMABV1@@Z	.text	comdat:Any		
+?SetIdentity@CQuaternion@@QAEXXZ	.text	comdat:Any		
+?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	.text	comdat:Any		00a22590
+__real@3d4ccccd	.rdata	comdat:Any		
+__real@00000000	.rdata	comdat:Any		
+?Initialise@C4DVector@@QAEXABVC3DVector@@M@Z	.text	comdat:Any		
+?SetPosition@C3DKeyframe@@QAEXABVC3DVector@@@Z	.text	comdat:Any		
+??DC3DVectorWord@C3DAnimationSequenceData@@QBE?AVC3DVector@@M@Z	.text	comdat:Any		
+?InlineGetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@KM@Z	.text	comdat:Any		00a52760
+?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z	.text	comdat:Any		00a53860
+?GFFloatToLongFloor@@YIJM@Z	.text	comdat:Any		0048d940
+?ConvertTimeToFrames@C3DAnimation2@@QBEXMAAJAAM@Z	.text	comdat:Any		00a52650
+?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@Z	.text	comdat:Any		
+?CalcLocalTransformations@C3DAnimation2@@QBEXPAVC3DKeyframe@@KM@Z	.text	comdat:NoDuplicates	SELF	

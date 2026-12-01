@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0096a3c0   WARN STANDIN_LEAF ?GetValidJumpPosition@CAIStateGroup_WhisperPotionCombat@@IAE_NAAVC3DVector@@@Z (catalog CAIStateGroup_WhisperPotionCombat::FindValidCombatPositions; names another function)
+0096a3c0   RELOCATION_MATCH PASS   FindValidCombatPositions
+
+WINS: 1
+  0096a3c0 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?GetValidJumpPosition@CAIStateGroup_WhisperPotionCombat@@IAE_NAAVC3DVector@@@Z

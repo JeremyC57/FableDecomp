@@ -1,0 +1,8 @@
+symbol	mine	owner_row	owner_selection	verdict
+?Uninitialise@CSurface@@QAEXXZ	comdat:Any	009f2e20	Any	ok
+?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	comdat:Any	009f2f90	NoDuplicates	DUPLICATE
+?GetWidth@CSurface@@QBEKXZ	comdat:Any	00415bd0	NoDuplicates	DUPLICATE
+?GetHeight@CSurface@@QBEKXZ	comdat:Any	00415bf0	NoDuplicates	DUPLICATE
+?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	comdat:Any	009f2f60	NoDuplicates	DUPLICATE
+?Unlock@CSurface@@QBEXXZ	comdat:Any	009f2dc0	Any	ok
+?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z	comdat:Any	009f33e0	Any	ok

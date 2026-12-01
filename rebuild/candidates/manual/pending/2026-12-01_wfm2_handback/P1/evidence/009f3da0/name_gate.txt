@@ -1,0 +1,9 @@
+009f3da0 CSurface::CopyToMemoryB8G8R8A8 RELOCATION_MATCH
+OK   009e3830 +7f    split_fixable    ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z   [landed: ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z]
+OK   009f3230 +110   agree_pdb        ?InitialiseAsImage@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@_N@Z
+OK   009f33e0 +12d   agree_pdb        ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z
+OK   009f37e0 +11e   agree_pdb        ?CopyFromSurface@CSurface@@QAEXPBVC2DBoxI@@ABV1@0K@Z
+OK   009f3da0 self   agree_pdb        ?CopyToMemoryB8G8R8A8@CSurface@@QAEXPAEPBVC2DBoxI@@@Z
+OK   0122f84c +233   split_fixable    ??_7CSurface@@6B@   [landed: ?CSurface_vftable@@3PBXB,?g_CSurfaceVtable@@3PAPAXA]
+OK   0129ba40 +8d    split_fixable    ?GD3DFormats@@3QBVCD3DFormatInfo@@B   [landed: ?g_FablePixelFormatTable@@3PAUFablePixelFormatRecord@@A,?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A,?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A,?g_texFormatTa]
+NAME_GATE PASS

@@ -1,0 +1,6 @@
+symbol	mine	owner_row	owner_selection	verdict
+??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	comdat:Any	0097b3f0	NoDuplicates	DUPLICATE
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	comdat:Any	006961f0	Any	ok
+??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	comdat:Any	0069ce20	Any	ok
+??$?0VCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	comdat:Any	0091f990	Any	ok
+??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	comdat:Any	0048a4f0	Any	ok

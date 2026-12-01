@@ -1,0 +1,11 @@
+00700ae0 COpinionReactionManager::GetOpinions RELOCATION_MATCH
+FAIL 004365b0 +102   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004538eb +20e   agree_pdb        ??0COpinionSet@@QAE@XZ
+OK   0045ef2d +40a   agree_pdb        ??4?$vector@MV?$allocator@M@std@@@std@@QAEAAV01@ABV01@@Z
+OK   00681790 +43d   agree_pdb        ?TransformForcedOpinion@CTCCreatureOpinionOfHero@@QBEMW4EOpinion@@M@Z
+OK   006817c0 +288   agree_pdb        ?TransformOpinionFromHeroStats@CTCCreatureOpinionOfHero@@QBEMW4EOpinion@@M@Z
+OK   007009d0 +27c   agree_pdb        ?GetHeroStatsInOpinionFormat@COpinionReactionManager@@QBEMW4EOpinion@@@Z
+OK   00700ae0 +4af   agree_pdb        ?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z
+OK   007ee540 +11a   agree_pdb        ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+OK   00bfea14 +346   agree_std        _free
+NAME_GATE FAIL (1)

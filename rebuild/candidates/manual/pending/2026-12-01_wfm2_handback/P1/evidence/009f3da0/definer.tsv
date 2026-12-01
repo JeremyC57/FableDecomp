@@ -1,0 +1,24 @@
+symbol	section	kind	self	landed_definer_rows
+??0C2DExtentsI@@QAE@XZ	.text	comdat:Any		
+??0C2DExtentsI@@QAE@JJ@Z	.text	comdat:Any		
+??0C2DExtentsI@@QAE@ABV0@@Z	.text	comdat:Any		
+??0C2DBoxI@@QAE@XZ	.text	comdat:Any		
+?Initialise@CRGBColour@@QAEXEEEE@Z	.text	comdat:Any		
+??0CPixelFormat@@QAE@XZ	.text	comdat:Any		
+??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z	.text	comdat:Any		
+?GetAsD3DPixelFormat@CPixelFormat@@QBE?AW4_D3DFORMAT@@XZ	.text	comdat:Any		
+??0CSurface@@QAE@XZ	.text	comdat:Any		
+??_7CSurface@@6B@	.rdata	comdat:Any		
+?Uninitialise@CSurface@@QAEXXZ	.text	comdat:Any		009f2e20
+?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	.text	comdat:Any		009f2f90
+?GetWidth@CSurface@@QBEKXZ	.text	comdat:Any		00415bd0
+?GetHeight@CSurface@@QBEKXZ	.text	comdat:Any		00415bf0
+?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ	.text	comdat:Any		009f2f60
+?Unlock@CSurface@@QBEXXZ	.text	comdat:Any		009f2dc0
+??0CSurfaceLockedRect@@QAE@XZ	.text	comdat:Any		
+??0CSurfaceLockedRect@@QAE@ABV0@@Z	.text	comdat:Any		
+??0CRGBColour@@QAE@ABV0@@Z	.text	comdat:Any		
+??1CSurface@@UAE@XZ	.text	comdat:Any		
+??_GCSurface@@UAEPAXI@Z	.text	comdat:Any		
+?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z	.text	comdat:Any		009f33e0
+?CopyToMemoryB8G8R8A8@CSurface@@QAEXPAEPBVC2DBoxI@@@Z	.text	comdat:NoDuplicates	SELF	

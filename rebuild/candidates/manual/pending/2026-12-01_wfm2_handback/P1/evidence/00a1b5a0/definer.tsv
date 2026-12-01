@@ -1,0 +1,29 @@
+symbol	section	kind	self	landed_definer_rows
+_sqrtf	.text	comdat:Any		
+?sqrt@@YAMM@Z	.text	comdat:Any		
+??0C2DVector@@QAE@ABV0@@Z	.text	comdat:Any		
+?GFFastSqrt@@YIMM@Z	.text	comdat:Any		
+?GFFastOneOverSqrt@@YIMM@Z	.text	comdat:Any		
+__real@3f000000	.rdata	comdat:Any		
+__real@40400000	.rdata	comdat:Any		
+??0C3DVector@@QAE@MMM@Z	.text	comdat:Any		
+??0C3DVector@@QAE@ABV0@@Z	.text	comdat:Any		
+?Initialise@C3DVector@@QAEXMMM@Z	.text	comdat:Any		0043ce90
+??GC3DVector@@QBE?BV0@ABV0@@Z	.text	comdat:Any		
+??HC3DVector@@QBE?BV0@ABV0@@Z	.text	comdat:Any		
+??DC3DVector@@QBE?BV0@M@Z	.text	comdat:Any		
+?GetSquaredMagnitude@C3DVector@@QBEMXZ	.text	comdat:Any		
+??XC3DVector@@QAEABV0@M@Z	.text	comdat:Any		
+?GetMagnitude2D@C3DVector@@QBEMXZ	.text	comdat:Any		
+?Normalise@C3DVector@@QAEAAV1@XZ	.text	comdat:Any		
+??0C2DVector@@QAE@ABVC3DVector@@@Z	.text	comdat:Any		
+?IsNavigable@CANavQuadTreeNode@@QBE_NXZ	.text	comdat:Any		
+?GetPosition@CANavQuadTreeNode@@QBEABVC2DVector@@XZ	.text	comdat:Any		
+?GetNavLayer@CANavQuadTreeNode@@QBEJXZ	.text	comdat:Any		
+?FindPosZAt@CNavigatorBase@@QBEMABVC3DVector@@_N@Z	.text	comdat:Any		
+?GetNavigationLevelAt@CNavigatorBase@@IBEJABVC3DVector@@@Z	.text	comdat:Any		
+?GetNodeAt@CNavigatorAStar@@ABEPBVCANavQuadTreeNode@@ABVC3DVector@@@Z	.text	comdat:Any		
+?size@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEJXZ	.text	comdat:Any		
+??A?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QBEABQBVCANavQuadTreeNode@@K@Z	.text	comdat:Any		
+?GetMyNodeAt@CNavigatorAStar@@ABEPBVCANavQuadTreeNode@@ABVC3DVector@@@Z	.text	comdat:Any		
+?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@M_N@Z	.text	comdat:NoDuplicates	SELF	

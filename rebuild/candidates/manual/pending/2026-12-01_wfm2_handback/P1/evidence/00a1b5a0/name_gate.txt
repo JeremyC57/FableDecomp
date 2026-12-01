@@ -1,0 +1,13 @@
+00a1b5a0 CNavigatorAStar::CNavigatorAStar::GetRandomNavigablePos RELOCATION_MATCH
+OK   004978a0 +136   split_fixable    ?GFFloatRandom@@YIMMPAK@Z   [landed: ?FloatRandom@@YIMMPAUCQuakeRandom@@@Z]
+OK   004cdae0 +23b   agree_pdb        ?GFRandom@@YIKKPAK@Z
+OK   00a14260 +143   agree_pdb        ?Rotate@C3DVector@@QAEXMM@Z
+OK   00a14f70 +1a6   agree_pdb        ?GetNodeAt@CNavigatorManager@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@E@Z
+OK   00a14fd0 +203   agree_pdb        ?IsInSameMap@CNavigatorManager@@QBE_NABVC2DVector@@0@Z
+OK   00a1b5a0 self   agree_pdb        ?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@M_N@Z
+OK   00a47100 +12a   agree_pdb        ?GetSeed@CNavigatorBase@@IBEPAKXZ
+OK   00a475c0 +103   agree_pdb        ?FindNearestNavigableNode@CNavigatorBase@@IBEPBVCANavQuadTreeNode@@PBV2@0ABVC3DVector@@MPBVCNavigatorManager@@@Z
+OK   00a75b30 +297   agree_pdb        ?GetSize@CANavQuadTreeNode@@QBEMXZ
+OK   013ce558 +379   agree_pdb        ?GFastOneOverSqrtTable@@3PAKA
+FAIL 013d27d0 +41f   split_unknown    ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0xb95dc199@@3VC3DVector@@A   [landed: ?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x3ed47f30@@3VC3DVector@@A,?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x6f9f172e@@3VC3DVector@@A]
+NAME_GATE FAIL (1)
