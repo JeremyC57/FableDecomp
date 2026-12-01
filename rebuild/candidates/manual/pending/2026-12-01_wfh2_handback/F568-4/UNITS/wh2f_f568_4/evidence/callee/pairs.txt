@@ -1,0 +1,42 @@
+# HEAD grade RELOCATION_MATCH (892 bytes), new grade RELOCATION_MATCH (892 bytes)
+# differential: pairs lost (<) / gained (>), (symbol, target); offsets: HEAD [31, 91, 149, 160, 211, 223, 240, 268, 279, 290, 296, 303, 317, 322, 328, 337, 343, 348, 360, 391, 402, 413, 430, 441, 452, 458, 467, 479, 492, 501, 535, 544, 555, 564, 575, 582, 596, 601, 611, 620, 626, 631, 710, 721, 729, 739, 760, 767, 777, 782, 788, 797, 803, 808, 816, 821, 827, 836, 848, 857, 864, 870, 875] / new [31, 91, 149, 160, 211, 223, 240, 268, 279, 290, 296, 303, 317, 322, 328, 337, 343, 348, 360, 391, 402, 413, 430, 441, 452, 458, 467, 479, 492, 501, 535, 544, 555, 564, 575, 582, 596, 601, 611, 620, 626, 631, 710, 721, 729, 739, 760, 767, 777, 782, 788, 797, 803, 808, 816, 821, 827, 836, 848, 857, 864, 870, 875]
+< ?ClearList@CEngineSubPrimitiveRenderer@@QAEXJ@Z 00b847b0
+< ?GetListSize@CEngineSubPrimitiveRenderer@@QAEKJ@Z 00b842b0
+< ?GetRenderInfo@CEngineOcclusionRenderer@@QAE?AUSSceneRenderInfo@@XZ 00b38890
+< ?RenderList@CEngineSubPrimitiveRenderer@@QAEXJ_N@Z 00b849f0
+< ?RenderOcclusion@CEngineScene@@QAEXJAAY0BDA@$$CBE@Z 00b94060
+< ?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A 01436e74
+< ?g_pOcclusionRenderer@@3PAUCEngineOcclusionRenderer@@A 01436e60
+< ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A 013cb508
+> ?ClearType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@@Z 00b847b0
+> ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A 01436e60
+> ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A 01436e74
+> ?GetCount@CEngineSubPrimitiveRenderer@@QBEKW4ESubPrimitiveType@@@Z 00b842b0
+> ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ 00b38890
+> ?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z 00b94060
+> ?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z 00b849f0
+> ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A 013cb508
+# absolute: every new pair v its target self (tracker base rec)
+SELF_NE 00b87680 ?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAE_NXZ self=?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer_Begin@@QAE_NXZ status=split_fixable
+SELF_EQ 00b871b0 ?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ self=?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ status=agree_pdb
+SELF_NE 00b89a20 ?BeginOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ self=?BeginOutlineRendering@CEngineScreenEffectOutlineGlow_Begin@@QAEXXZ status=split_fixable
+SELF_NE 00b847b0 ?ClearType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@@Z self=?ConsVal@ConsAlloc@@QAEXI@Z status=split_unknown
+SELF_EQ 00b869a0 ?FinishDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ self=?FinishDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ status=agree_pdb
+SELF_EQ 00b86bb0 ?FinishDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ self=?FinishDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ status=agree_pdb
+SELF_NE 00b89140 ?FinishOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ self=?FinishOutlineRendering@CEngineScreenEffectOutlineGlow_Finish@@QAEXXZ status=split_fixable
+SELF_NE 01436ea0 ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A self= status=agree_pdb
+SELF_NE 01436e38 ?GPScreenEffectDisplacementRenderer@NEngineInternal@@3PAVCEngineScreenEffectDisplacementRenderer@@A self= status=agree_pdb
+SELF_NE 01436e3c ?GPScreenEffectOutlineGlow@NEngineInternal@@3PAVCEngineScreenEffectOutlineGlow@@A self= status=agree_pdb
+SELF_NE 01436e60 ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A self= status=split_fixable
+SELF_NE 01436e74 ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A self= status=split_fixable
+SELF_EQ 00b842b0 ?GetCount@CEngineSubPrimitiveRenderer@@QBEKW4ESubPrimitiveType@@@Z self=?GetCount@CEngineSubPrimitiveRenderer@@QBEKW4ESubPrimitiveType@@@Z status=split_fixable
+SELF_EQ 00b38890 ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ self=?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ status=split_fixable
+SELF_NE 00b32230 ?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ self=?PostRenderLayer@CEnginePrimitiveRenderer_Methods@@QAEXXZ status=split_fixable
+SELF_NE 00b32ad0 ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z self=?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z status=split_fixable
+SELF_EQ 00b32610 ?RenderNonsortedPrimitives@CEnginePrimitiveRenderer@@QAEXXZ self=?RenderNonsortedPrimitives@CEnginePrimitiveRenderer@@QAEXXZ status=agree_pdb
+SELF_EQ 00b93f40 ?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z self=?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z status=agree_pdb
+SELF_EQ 00b942a0 ?RenderSceneAndCheckVisibility@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@W4EEngineOcclusionLayer@@_N@Z self=?RenderSceneAndCheckVisibility@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@W4EEngineOcclusionLayer@@_N@Z status=agree_pdb
+SELF_EQ 00b94060 ?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z self=?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z status=split_fixable
+SELF_EQ 00b849f0 ?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z self=?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z status=split_fixable
+SELF_NE 00a05840 ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ self=?RestoreCaptureBlock@CRenderStateManagerCaptureView@@QAEXXZ status=split_fixable
+SELF_NE 013cb508 ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A self= status=split_fixable

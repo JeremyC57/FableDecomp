@@ -1,0 +1,14 @@
+self ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ: instructions + relocation symbols, this unit's new object v WH1A's new object (held unit wh1a_f568_1):
+IDENTICAL
+
+four instances: instructions + relocation symbols, this unit's new object v the HEAD instance row objects (compiled at HEAD, no overlay):
+00739030 IDENTICAL (101 instructions)
+00739140 IDENTICAL (101 instructions)
+00739250 IDENTICAL (101 instructions)
+00739360 IDENTICAL (101 instructions)
+
+gained NEQ pick-any ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z (pk: our size 54, catalog_len 44 at 0x004292C0):
+  identical to the copy HEAD's landed instance row 00739030 already defines (Any)
+  identical to the copy HEAD's landed instance row 00739140 already defines (Any)
+  identical to the copy HEAD's landed instance row 00739250 already defines (Any)
+  identical to the copy HEAD's landed instance row 00739360 already defines (Any)

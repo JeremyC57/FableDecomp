@@ -1,0 +1,3 @@
+address	verdict	unit	note
+0x00B33010	ported	wh2f_f568_4	F568-4: step one (RWH1D-2) CEngineComponentRenderParams / CCamera view onto engine/CEngineComponentRenderParams.h (+ add-only _RENDERLAYER; the three casts gone) + the held wh1d_f568_4 port re-applied on the current headers (3 add-only opt-ins + the capture block on CRenderStateCaptureBlock.h); first probe RELOCATION_MATCH, leaf raw-equal 892/892; closes 0x00B842B0 / 0x00B38890 / 0x00B94060 / 0x01436E60 (agree_pdb), narrows 0x00B849F0 3->2, 0x00B847B0 split_unknown->split_fixable
+0x00B32AD0	not_closed	-	PreRenderLayer(long) kept in the row-local self model (R522-7); needs F-WH1D-1 (self onto engine/CEnginePrimitiveRenderer.h) or a ruling (RWH2F-1)

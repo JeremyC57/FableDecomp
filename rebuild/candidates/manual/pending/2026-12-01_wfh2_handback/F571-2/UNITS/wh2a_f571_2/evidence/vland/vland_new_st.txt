@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00407040   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00407040   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00407040   HEADER_POLICY    -      DeleteProfile
+009e4b70   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009e4b70   HEADER_POLICY    -      DeleteDirectory
+WINS: 0
+rc=0

@@ -1,0 +1,10 @@
+009e4b70 CDriveManager::DeleteDirectory RELOCATION_MATCH
+OK   00999110 +9     agree_pdb        ?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z
+DEBT 0099af00 +12    agree_unverified ??BCWideString@@QBEPBGXZ
+OK   0099b510 +26    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   009e4b70 self   split_fixable    ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z   [landed: ?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z]
+OK   0143fd54 +19    agree_std        __imp__RemoveDirectoryW@4
+OK   0143fd58 +34    agree_std        __imp__GetLastError@0
+FAIL SHARED_HEADER_AVAILABLE (row) CAFile: #include "engine/CAFile.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (2)

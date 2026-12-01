@@ -1,0 +1,5 @@
+## set 0: 2 objects, duplicates 0 
+## set 1: 3 objects, duplicates 1 
+  DUP ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z plant_004554aa.obj new_004554aa.obj;
+## added by set 1: 1
+  NEWDUP ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z plant_004554aa.obj new_004554aa.obj;

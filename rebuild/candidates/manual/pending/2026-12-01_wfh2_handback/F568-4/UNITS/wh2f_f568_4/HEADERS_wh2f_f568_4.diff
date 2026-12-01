@@ -1,0 +1,89 @@
+--- a/rebuild/include/engine/CEngineComponentRenderParams.h
++++ b/rebuild/include/engine/CEngineComponentRenderParams.h
+@@ -36,10 +36,21 @@
+ };
+ FABLE_STATIC_ASSERT_AT(1195,sizeof(CEngineComponentLoadNewSceneParams)==140);
+ #endif
++#ifdef FABLE_RETAIL_CENGINECOMPONENTRENDERPARAMS_RENDERLAYER
++// Opt-in (wfh2 WH2F, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): RenderLayer typed as Ego_r.pdb's EEngineRenderLayer
++// (struct_layouts_egor CEngineComponentRenderParams +4; engine/CEnginePrimitiveEnums.h), so a binder passes it to the PDB
++// EEngineRenderLayer parameters (CEngineScene::RenderScene / RenderSceneShadowBuffer / RenderSceneAndCheckVisibility) without a cast.
++// Same size and offset (an int-sized enum); no layout change.
++#include "engine/CEnginePrimitiveEnums.h"
++#endif
+ class CEngineComponentRenderParams {
+ public:
+     CEngineComponentParams* Params;                                      // +0x00
++#ifdef FABLE_RETAIL_CENGINECOMPONENTRENDERPARAMS_RENDERLAYER
++    EEngineRenderLayer      RenderLayer;                                 // +0x04
++#else
+     long                    RenderLayer;                                 // +0x04 EEngineRenderLayer
++#endif
+     unsigned long           RenderLayerFlags;                            // +0x08 ERenderRenderLayerFlags
+ };
+ FABLE_STATIC_ASSERT_AT(32, sizeof(CEngineComponentRenderParams) == 0xc);
+--- a/rebuild/include/engine/CEngineShadowRenderer.h
++++ b/rebuild/include/engine/CEngineShadowRenderer.h
+@@ -109,6 +109,13 @@
+     // out-of-line copy constructor 0x00B38600 into its own frame, 0x00B9A71D..0x00B9A72B).
+     const CShadowRendererSceneData PeekSceneData() { return SceneData; }
+ #endif
++#if defined(FABLE_RETAIL_CENGINESHADOWRENDERER_PEEKSCENEDATA_DECL) && !defined(FABLE_RETAIL_CENGINESHADOWRENDERER_PEEKSCENEDATA)
++    // Opt-in (wfh1 WH1D, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): the same Ego_r.pdb / FableWin.pdb
++    // ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ, called out of line there (retail 0x00B38890, the landed
++    // self; 0x00B330E9 `lea edx,[esp+14h] ; push edx ; call 0x00B38890`, then `add eax,110h` = CasterClipVolume). Declaration only; the
++    // _PEEKSCENEDATA inline body above is the same function.
++    const CShadowRendererSceneData PeekSceneData();                      // 0x00B38890
++#endif
+ private:
+ #ifdef FABLE_RETAIL_CENGINESHADOWRENDERER_INITIALISETEXTURES
+     // Retail opt-in (Codex pass 24): both PDB names and call at 0x00B504FB.
+--- a/rebuild/include/engine/CEngineSubPrimitiveRenderer.h
++++ b/rebuild/include/engine/CEngineSubPrimitiveRenderer.h
+@@ -19,6 +19,14 @@
+  // Both original publics, native00b849f0.
+  void RenderType(ESubPrimitiveType,bool);
+ #endif
++#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_GETCOUNT_CLEARTYPE
++ // Opt-in (wfh1 WH1D, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): Ego_r.pdb / FableWin.pdb
++ // ?ClearType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@@Z (retail 0x00B847B0: list = this + (3 * type + 3) * 8, then a tail
++ // jump to DeleteList 0x00B84400) and ?GetCount@CEngineSubPrimitiveRenderer@@QBEKW4ESubPrimitiveType@@@Z (retail 0x00B842B0, the landed
++ // self), both public and out of line in retail. Declarations only; no layout change.
++ void ClearType(ESubPrimitiveType type);                               // 0x00B847B0
++ unsigned long GetCount(ESubPrimitiveType type) const;                 // 0x00B842B0
++#endif
+  virtual unsigned long PeekSceneFilterFlags()const;
+  void AddSubPrimitive(CEngineSubPrimitiveBase*,float,unsigned char,unsigned long,CEnginePrimitiveManager*);
+ #ifdef FABLE_RETAIL_PASS22_STATIC_MESH_RENDER
+--- a/rebuild/include/engine/CEngineScene.h
++++ b/rebuild/include/engine/CEngineScene.h
+@@ -6,6 +6,11 @@
+ #include "fable_string.h"
+ #include "engine/CEnginePrimitiveEnums.h"
+ class CEngineInternalPrimitiveBase;
++#ifdef FABLE_RETAIL_CENGINESCENE_RENDERSCENE
++#include "engine/EEngineOcclusionLayer.h"
++class CEngineCamera;
++class CShadowClipVolume;
++#endif
+ #ifdef FABLE_RETAIL_CENGINESCENE_GETMAPAT
+ // Opt-in (hand3c, row 0x00B94BF0 CEngineScene::GetMapAt): MapList typed as Ego_r.pdb's map<long, map<long, CCountedPointer<CEngineSceneMap> > >
+ // (12 bytes in retail STLport: the landed outer / inner map rows 0x00B98850 / 0x00B981F0, and the out-of-line subscripts 0x00B988E0 /
+@@ -20,6 +25,17 @@
+ public:
+     void RenderEntireScene(EEngineRenderLayer layer);
+     void InvalidateBoundingBoxesAndDrawDistances(); // Ego_r00A46C40/FableWin02E21B80; native00B93500
++#ifdef FABLE_RETAIL_CENGINESCENE_RENDERSCENE
++    // Opt-in (wfh1 WH1D, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): Ego_r.pdb / FableWin.pdb publics
++    // ?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z (Ego_r 0x00A46EA0 / FableWin 0x02E1DB90; retail 0x00B93F40),
++    // ?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z (0x00A46FC0 / 0x02E1E050; retail 0x00B94060)
++    // and ?RenderSceneAndCheckVisibility@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@W4EEngineOcclusionLayer@@_N@Z
++    // (0x00A47270 / 0x02E1E7E0; retail 0x00B942A0); each is a landed self. Declarations only: no layout change.
++    void RenderScene(EEngineRenderLayer layer, const CEngineCamera& camera);                                   // 0x00B93F40
++    void RenderSceneShadowBuffer(EEngineRenderLayer layer, const CShadowClipVolume& clip_volume);              // 0x00B94060
++    void RenderSceneAndCheckVisibility(EEngineRenderLayer layer, const CEngineCamera& camera,
++                                       EEngineOcclusionLayer occlusion_layer, bool check_visibility);          // 0x00B942A0
++#endif
+ #ifdef FABLE_RETAIL_CENGINESCENE_PRELOADPRIMITIVES
+     // hand3c opt-in (row 0x00B328C0 CEnginePrimitiveRenderer::LoadNewScene): Ego_r.pdb / FableWin.pdb ?PreloadPrimitives@CEngineScene@@QAE_N...K@Z
+     // overloads (camera / bounding sphere / shadow clip volume + position), out of line in retail. Declarations only: no layout change.

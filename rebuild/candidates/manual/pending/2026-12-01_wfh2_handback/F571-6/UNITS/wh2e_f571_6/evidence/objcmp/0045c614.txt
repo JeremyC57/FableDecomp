@@ -1,0 +1,6 @@
+graded True ??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z
+leaf_raw_equal True leaf_masked_equal True 57 57
+UND ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z - new
+UND ??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z - new
+UND ??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z head -
+UND ??4CLongVector@@QAEAAU0@ABU0@@Z head -

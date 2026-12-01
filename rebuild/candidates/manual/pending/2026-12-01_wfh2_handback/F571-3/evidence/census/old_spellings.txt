@@ -1,0 +1,25 @@
+# old spelling ?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ
+## reloc_bindings lines:
+8951:?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ	00410ed0	0040bb30
+## self_symbols lines:
+1
+## source/test text naming CRetailDeque (any T) and pop_front in the same file:
+rebuild/src/compiled/00/7b/stdDequebase_Minitializemap_007b4420.cpp 0 pop_front-lines, ETutorialCategory: 0
+rebuild/src/compiled/00/7b/CTCGuard_CTCGuard_007b2db0.cpp 0 pop_front-lines, ETutorialCategory: 0
+rebuild/src/compiled/00/59/stddeque_Mpopbackaux_0059ad35.cpp 0 pop_front-lines, ETutorialCategory: 0
+rebuild/src/compiled/00/41/stddeque_Mreallocatemap_00411630.cpp 0 pop_front-lines, ETutorialCategory: 6
+rebuild/src/compiled/00/41/stdqueue_pop_00410ed0.cpp 8 pop_front-lines, ETutorialCategory: 6
+rebuild/src/compiled/00/41/stddequeETutorialCategory_Mpushbackauxv_004127e0.cpp 0 pop_front-lines, ETutorialCategory: 5
+rebuild/src/compiled/00/a0/CRetailDeque00a0e620_PopBackAux_00a0e620.cpp 0 pop_front-lines, ETutorialCategory: 0
+rebuild/src/compiled/00/91/CRetailDeque009138b0_PopFrontAux_009138b0.cpp 1 pop_front-lines, ETutorialCategory: 0
+rebuild/src/compiled/00/40/CRetailDeque0040f560_PopFrontAux_0040f560.cpp 1 pop_front-lines, ETutorialCategory: 0
+rebuild/src/compiled/00/40/CUserProfileManager_ProcessPendingTutorials_0040bb30.cpp 5 pop_front-lines, ETutorialCategory: 6
+rebuild/tests/00/59/stddeque_Mpopbackaux_0059ad35_test.cpp 0 pop_front-lines, ETutorialCategory: 0
+rebuild/tests/00/41/stddequeETutorialCategory_Mpushbackauxv_004127e0_test.cpp 0 pop_front-lines, ETutorialCategory: 10
+rebuild/tests/00/a0/CRetailDeque00a0e620_PopBackAux_00a0e620_test.cpp 0 pop_front-lines, ETutorialCategory: 0
+rebuild/tests/00/91/CRetailDeque009138b0_PopFrontAux_009138b0_test.cpp 0 pop_front-lines, ETutorialCategory: 0
+rebuild/tests/00/40/CRetailDeque0040f560_PopFrontAux_0040f560_test.cpp 0 pop_front-lines, ETutorialCategory: 0
+## tracker base spellings at 00410ed0 (OPEN.tsv spellings column):
+?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ (self) || ?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ (0040bb30)
+## verdict: the old spelling is bound only by 0x0040BB30 (one table line, 8951); the only other text naming CRetailDeque + ETutorialCategory + pop_front is 0x00410ED0's comment (its code is std::deque / std::queue); 00411630 / 004127e0 use CRetailDeque<ETutorialCategory> without pop_front. After the unit no landed object emits it: the line is replaced, not kept.
+

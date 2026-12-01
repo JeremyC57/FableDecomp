@@ -1,0 +1,11 @@
+# Old-spelling census (NF514 / R522-6), HEAD cce341f68e, source text of every landed row, test and header
+## ??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z (dropped by 0x0045C614): grep -rl 'CGenerateTypeVector' rebuild/src/compiled rebuild/tests rebuild/include
+rebuild/src/compiled/00/45/CCreatureGenerationFamilyDef_operator_0045c614.cpp
+=> only the unit row; after landing no landed object emits it. Its one table line (witness 0045c614) is replaced (TABLE_CHANGES), not kept.
+## ??4CLongVector@@QAEAAU0@ABU0@@Z (dropped by 0x0045C614): rows whose source declares CLongVector& operator=( (grep -rlE): 25 files
+005bfb96 00462e2d 0046051d 00460a19 0057c9c4 006d8ca0 005f3dc6 0052c300 00583a6d 0045c2e8 0045cb1c 0045473f 0045c614 0045d505 004e1ddc 004e316d 004e2391 004e2447 004e2c08 004e4299 004e2c52 004ec174 004e2ce4 004e2e0d 004e1e06 
+=> still emitted by other landed rows. Its table line (??4CLongVector..., 00454886, witness 004ec174) is not witnessed by 0x0045C614 and is unchanged; 0x0045C614's HEAD pair was an untabled duplicate of it (NF517).
+## hash-keyed lists: grep -i 0045c614 in datum_witnesses / einit_anchors / einit_thunks:
+rebuild/oracles/datum_witnesses.tsv:0
+rebuild/oracles/einit_anchors.tsv:0
+rebuild/oracles/einit_thunks.tsv:0

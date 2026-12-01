@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z -> ??1CInventoryDef@@UAE@XZ	004554c6	004554aa	WH2B F571-5: 0x004554AA now binds the Ego_r.pdb / FableWin.pdb destructor (= 0x004554C6 landed self) through engine/CInventoryDef.h FABLE_RETAIL_CINVENTORYDEF_DTOR_DECL (witness501s grade_src derive); the new pair is in no table line: replace, same target and witness; census: no other landed object emits the old spelling

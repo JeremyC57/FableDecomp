@@ -1,0 +1,17 @@
+--- a/rebuild/include/engine/CInventoryDef.h
++++ b/rebuild/include/engine/CInventoryDef.h
+@@ -433,6 +433,14 @@
+ // ?Alloc@CInventoryDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
+ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+ #endif
++#ifdef FABLE_RETAIL_CINVENTORYDEF_DTOR_DECL
++    // Opt-in (WH2B F571-5, from NF571; row 0x004554AA, CInventoryDef's scalar deleting destructor, which calls it): the destructor
++    // Ego_r.pdb / FableWin.pdb ??1CInventoryDef@@UAE@XZ, out of line in retail at 0x004554C6 (the landed compiler-generated destructor row).
++    // Declaration only; no layout change and no new slot (the base CParentDefClassBase's destructor is already virtual). Needs
++    // FABLE_RETAIL_DEF_CLASS_BASE: the flattened base is not polymorphic (the offset asserts below fail without it).
++public:
++    virtual ~CInventoryDef();                                   // 0x004554C6
++#endif
+ #ifdef FABLE_RETAIL_CINVENTORYDEF_RTTI_DECLS
+     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
+     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

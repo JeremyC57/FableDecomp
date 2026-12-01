@@ -1176,7 +1176,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1191	588	00b92790	?RenderCellClippedOcclusion@CEngineSceneGrid@@QAE_NKKW4EEngineRenderLayer@@KABVCEngineCamera@@_NAAVCEngineSceneRenderStats@@@Z	closed	
 1192	588	00b91760	?RenderPrimitiveList@CEngineScene@@AAEXPAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@ABVCEngineCamera@@AAVCEngineSceneRenderStats@@@Z	closed	
 1193	588	00b93f40	?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z	closed	
-1194	588	00b94060	?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z	partial	?RenderOcclusion@CEngineScene@@QAEXJAAY0BDA@$$CBE@Z
+1194	588	00b94060	?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z	closed	
 1195	588	0143e8c0	?g_pszIndicatior@@3PBGB	partial	?g_scaled_0143e8c0@@3JA
 1196	588	013ac74c	?g_aszIndicator@@3PAPBGA	partial	?g_013ac74c@@3JA
 1197	588	0143e8b8	?g_hklCurrent@@3PAUHKL__@@A	open	_g_hklCurrent
@@ -4030,7 +4030,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4564	c725	00c4cf40	??1CVtable_012B8778@@UAE@XZ	partial	??1CAIStateGroupBase_00c3cf40@@QAE@XZ || ??1CVtable_012B8778 || ?dtor@RM@@QAEXXZ
 4565	c723	00f3ea50	?GenerateTriangleListAndStrip@CTriangleStripifier2@@QAEXAAV?$CArray@G@@00@Z	partial	?GenerateStrips@CTriangleStripifier2@@QAEXABV?$CArray@G@@AAV2@AAV?$CArray@J@@@Z || ?GenerateTriangleListAndStrip@CTriangleStripifier2@@QAEXAAUCIndexArray@@00@Z
 4566	c722	01436e44	?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A	partial	?g_pShaderBankStateBlock@@3PAUCShaderBankStateBlock@@A
-4567	c722	01436e60	?g_pEngineShadowRenderer@@3PAVCEngineShadowRenderer@@A	open	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A || ?g_pOcclusionRenderer@@3PAUCEngineOcclusionRenderer@@A
+4567	c722	01436e60	?g_pEngineShadowRenderer@@3PAVCEngineShadowRenderer@@A	open	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A
 4568	c722	01436e7c	?g_pEnginePrimitiveRenderer2D@@3PAVCEnginePrimitiveRenderer2D@@A	open	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A
 4569	c722	01436e8c	?g_pEngineWorldMap@@3PAVCEngineWorldMap@@A	open	?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A || ?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A || ?g_pEngineState_01436e8c@@3PAUSEngineState_01436e8c@@A
 4570	c722	01436ea0	?g_pEngineCamera@@3PAVCEngineCamera@@A	open	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A
@@ -7789,7 +7789,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9894	land1115ga	01436e18	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	partial	?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A || ?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A || ?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A
 9895	land1115ga	01436e50	?GPSkyRenderer@NEngineInternal@@3PAVCEngineSkyRenderer@@A	closed	
 9896	land1115ga	01436e5c	?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A	closed	
-9897	land1115ga	01436e60	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	partial	?g_pOcclusionRenderer@@3PAUCEngineOcclusionRenderer@@A
+9897	land1115ga	01436e60	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A	closed	
 9899	land1115ga	01436e78	?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A	closed	
 9900	land1115ga	01436e7c	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A	closed	
 9901	land1115ga	01436e80	?GPPrimitiveRenderer@NEngineInternal@@3PAVCEnginePrimitiveRenderer@@A	closed	

@@ -1,0 +1,7 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00407040	CDriveManager	sizeof	sizeof=8	CDriveManager	sizeof	sizeof=8	SAME_OFFSET
+00407040	CDriveManager	__vftable	0	CDriveManager	__vftable	0	SAME_OFFSET
+00407040	CDriveManager	SystemManager	4	CDriveManager	SystemManager	4	SAME_OFFSET
+009e4b70	CDriveManager	sizeof	sizeof=8	CDriveManager	sizeof	sizeof=8	SAME_OFFSET
+009e4b70	CDriveManager	__vftable	0	CDriveManager	__vftable	0	SAME_OFFSET
+009e4b70	CDriveManager	SystemManager	4	CDriveManager	SystemManager	4	SAME_OFFSET

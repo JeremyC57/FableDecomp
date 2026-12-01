@@ -1,0 +1,8 @@
+# WH2B F571-5 tracker dry run: expectation written BEFORE the run (2026-12-01)
+- own sandbox base v lwh1/post_trk/trk/after.json: 0 addresses differ (HEAD cce341f68e).
+- base v unit (TABLE_CHANGES 1 replace applied, rows/004554aa.cpp over the landed source, SELF_SYMBOLS unchanged):
+  - 004554c6: split_fixable -> agree_pdb, n_spellings 2 -> 1 (?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z (004554aa) goes; the
+    binding is now ??1CInventoryDef@@UAE@XZ = self). agree_pdb +1, split_fixable -1.
+  - 004554aa: status unchanged (rtti_identified, n 1, self the stand-in ?CInventoryDef_scalar_deleting_destructor@@...); possibly only
+    a non-status field such as the source text hash changes.
+  - no other address moves. 0 NEW_SPLIT.

@@ -1,0 +1,6 @@
+graded True ?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
+leaf_raw_equal True leaf_masked_equal True 382 382
+UND ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z - new
+UND ?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z head -
+UND ?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z head -
+UND ?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z - new

@@ -1,0 +1,5 @@
+unit set 0: 24 unresolved; CDriveManager ones:
+  ?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z
+  ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+unit set 1: 23 unresolved; CDriveManager ones:
+  ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A

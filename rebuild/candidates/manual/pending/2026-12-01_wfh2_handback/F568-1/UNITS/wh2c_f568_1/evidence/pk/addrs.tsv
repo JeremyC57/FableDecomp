@@ -1,0 +1,9 @@
+??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ	00739030
+??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739140
+??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739250
+??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739360
+??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockUnarmedAttackDef@@@@@Z	007380d0
+??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockLightWeaponAttackDef@@@@@Z	007381f0
+??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockHeavyWeaponAttackDef@@@@@Z	007382b0
+??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockProjectileWeaponAttackDef@@@@@Z	00738370
+?lower_bound@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@2@ABW4ECombatAbilityDataType@@@Z	00738d10

@@ -1,0 +1,7 @@
+land_check pre (repo coordinator/land_check.py, --claim wfh2, locks released first):
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh2/F571-2/UNITS/wh2a_f571_2): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: claim wfh2 is still claimed (set it to done first)
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh2/F571-2/work/lcpre3/UNEXPECTED.txt
+
+--handback screen of the folder: every finding is under work/ (scratch objects, link outputs, tracker sandboxes; not hand-back); none in UNITS/, evidence/, tools/, HEADERS/ (grep of the finding paths).
+Stage 3 (stale) not reached: own check in ../../evidence/stale_check.txt (orig/, tests, header base cmp-equal to the repo; head/payload.json source/test equal to the repo).

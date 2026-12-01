@@ -1,0 +1,3 @@
+address	verdict	unit	note
+0x0040BB30	ready	wh2d_f571_3	binder respell to the FableWin queue<ETutorialCategory>::pop via the new fable_deque.h opt-in; self unchanged
+0x00410ED0	target	wh2d_f571_3	unchanged source; tracker split_fixable -> agree_pdb (n 2 -> 1)

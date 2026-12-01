@@ -1,0 +1,6 @@
+tag	line	address	unit_row	relation	action	note
+nf303	658	0x009E4BC0	00407040	relocation target of 0x00407040 (column 2); no unit row in column 2 / 3	pull_and_restore	not answered: 0x00407040 stops binding the QAEJ DeleteFile stand-in, but the landed 0x004A2D70 still binds it (HAND rewitness 00407040 -> 004a2d70); 0x009E4BC0 stays split_fixable (tracker dry run), so the line stays open (follow-up F-WH2A-1)
+nf303	843	0x0099B510	00407040,009e4b70	relocation target of both rows (~CWideString; column 2)	pull_and_restore	not answered: both rows keep their ??1CWideString@@QAE@XZ calls unchanged (same pairs HEAD v new)
+nf404	3139	0x0099B510 0x0099EAE0	00407040,009e4b70	relocation target 0x0099B510 of both rows (column 2)	pull_and_restore	not answered: the line is about other binders' local-model names at ~CWideString; the unit's pairs at 0x0099B510 are unchanged
+nf299	495	0x0099B4D0	00407040	names relocation targets 0x0099BE70 / 0x0099BF30 in column 4 only (column 2 is 0x0099B4D0)	pull_and_restore	not answered: about those rows' own UnassignString copies; the unit's operator+ pairs are unchanged
+nf460	3331	family	009e4b70	names relocation target 0x0099AF00 in column 4 only	pull_and_restore	not answered: the PB_W v PBG wchar_t question at 0x0099AF00; 0x009E4B70 keeps its ??BCWideString@@QBEPBGXZ pair unchanged

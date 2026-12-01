@@ -1,0 +1,2 @@
+id	title	note
+F-WH2A-1	0x004A2D70 CWorld::LoadHeroStateInternal onto engine/CDriveManager.h	its row-local CDriveManager declares long DeleteFile and emits ?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z at 0x009E4BC0 (untabled at HEAD; HAND rewitness in wh2a_f571_2). With FABLE_RETAIL_CDRIVEMANAGER + DeleteFileW (already declared) the row binds 0x009E4BC0 self and closes its split and T3 nf303 line 658. Naming lane, no header change.

@@ -1,0 +1,5 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh2/F571-3/UNITS/wh2d_f571_3): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: claim wfh2 is still claimed (set it to done first)
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh2/F571-3/work/lc_pre/UNEXPECTED.txt
+rc=1
+(a first run with --handback /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh2/F571-3 stopped at screen on work/ only: binaries / tracker after.json kept in work/, which is not handed back)

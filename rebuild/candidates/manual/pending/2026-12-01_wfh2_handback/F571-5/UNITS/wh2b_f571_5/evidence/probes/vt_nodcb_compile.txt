@@ -1,0 +1,7 @@
+rc 2
+vt_nodcb.cpp
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfh2\F571-5\HEADERS\rebuild\include\engine\CInventoryDef.h(453) : error C2118: negative subscript
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfh2\F571-5\HEADERS\rebuild\include\engine\CInventoryDef.h(454) : error C2118: negative subscript
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfh2\F571-5\HEADERS\rebuild\include\engine\CInventoryDef.h(455) : error C2118: negative subscript
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfh2\F571-5\HEADERS\rebuild\include\engine\CInventoryDef.h(456) : error C2118: negative subscript
+

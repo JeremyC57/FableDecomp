@@ -1,0 +1,3 @@
+??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z
+??4CLongVector@@QAEAAU0@ABU0@@Z
+??4CParentDefClassBase@@QAEAAV0@ABV0@@Z

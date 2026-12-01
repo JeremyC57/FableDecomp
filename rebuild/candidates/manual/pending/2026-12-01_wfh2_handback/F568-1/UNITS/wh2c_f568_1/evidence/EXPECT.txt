@@ -1,0 +1,10 @@
+Stated expectations for gates NOT RUN in this hand-back (held before them). None of these is a measurement.
+- Definer link (RHP8-6). Set = this unit's object + the four instance rows (0x00739030 / 0x00739140 / 0x00739250 / 0x00739360; their Leafs
+  are gained copies) + the four landed GetSubDef rows (0x007380D0 / 0x007381F0 / 0x007382B0 / 0x00738370; their Leafs are gained copies).
+  Expected: instance symbols Any (instance rows' explicit instantiations) v Any (this unit): silent merge, no LNK line. GetSubDef<T>:
+  the landed rows are explicit specializations (selection NoDuplicates, read from 0x007380D0's object), this unit's copies are Any:
+  LNK4006 per symbol, but HEAD's link already carries the same four symbols' LNK4006 lines from the instance rows' own Any copies
+  (measured for Unarmed: work/lt/mix, 00739030.obj v 007380d0.obj), so added-by-symbol 0, added lines +4 (NF545-2 / RHP29-1: DEBT).
+  Planted control (a second copy of the new object): +1 by symbol, exactly ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ.
+- Tracker: 00734320 agree_unverified -> agree_pdb; 00739030 / 00739140 / 00739250 / 00739360 split_fixable -> agree_pdb (WH1A's
+  statement; not measured here either).

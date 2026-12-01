@@ -1,0 +1,5 @@
+coord_base v my_base diffs 0
+my_base v unit diffs 1
+  004554c6 split_fixable -> agree_pdb | spellings 90 -> 40 | n_spellings,names,pdb_sets,spellings,status,tier
+status totals changed: {'agree_pdb': '32730 -> 32731', 'split_fixable': '3726 -> 3725'}
+NEW_SPLIT 0

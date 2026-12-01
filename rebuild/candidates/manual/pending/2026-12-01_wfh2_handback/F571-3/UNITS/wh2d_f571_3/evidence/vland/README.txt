@@ -1,0 +1,1 @@
+final row/header text (comment-only respell of the PDB attribution after the first grade): vland rerun u2 both sides both modes as above; new u2 object v first new object: SYMS_EQUAL SECTIONS_EQUAL; head u2 v first head: SYMS_EQUAL SECTIONS_EQUAL

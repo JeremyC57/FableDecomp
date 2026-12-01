@@ -1,0 +1,3 @@
+?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+@comp.id
+@feat.00

@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+nf308	1111	0x00739360	00734320	column 3 names the binder 0x00734320 (column 2 = its callee 0x00739360)	close_on_landing	line 1111 at HEAD cce341f68e (grep, case-blind, of T3_PORT_QUEUE.tsv for the five addresses finds only this line); answered by this unit if it lands (0x00734320 then calls the PDB template instance and defines it); held, so nothing is closed now

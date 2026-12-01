@@ -1,0 +1,7 @@
+MOVE 00b38890 split_fixable -> agree_pdb spellings 2 -> 1
+MOVE 00b842b0 split_fixable -> agree_pdb spellings 2 -> 1
+MOVE 00b847b0 split_unknown -> split_fixable spellings 2 -> 2
+SPELLING 00b849f0 split_fixable -> split_fixable spellings 3 -> 2
+MOVE 00b94060 split_fixable -> agree_pdb spellings 2 -> 1
+MOVE 01436e60 split_fixable -> agree_pdb spellings 2 -> 1
+# moves 5 spelling_only 1 NEW_SPLIT 0

@@ -1,0 +1,8 @@
+land_check pre (repo coordinator/land_check.py, --claim wfh2, lock released first):
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh2/F571-6/UNITS/wh2e_f571_6): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: claim wfh2 is still claimed (set it to done first)
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh2/F571-6/work/lcpre/UNEXPECTED.txt
+rc=1
+
+The only hold is the workflow's own claim line (wfh2 header-port workflow, still claimed; it lists F571 items). The row-level holds were checked by hand with land_check's own logic: no T3_PORT_QUEUE line names 0x0045C614 in columns 2 / 3, the lock reads released, and the only other claim naming 0x0045C614 (NF571 one-binder closures) is done.
+Stage 3 (stale) was not reached; see evidence/stale_check.txt (orig/ sources and tests and the header base cmp-equal to the repo; head/payload.json source/test equal to the repo).

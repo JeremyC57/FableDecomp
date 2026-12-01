@@ -1,0 +1,4 @@
+# .drectve HEAD v new (section text, vland ns objects)
+HEAD: /DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" 
+new:  /DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" 
+DRECTVE_EQUAL

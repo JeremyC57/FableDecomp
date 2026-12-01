@@ -283,8 +283,7 @@ bin: 5 rows	NF565 header_lane	0x00961790 (F565-2), 0x008C8F70 (F565-3), 0x008CD8
 00f274d0	NF570 held (RN570-1)	element-class rename respells the row's self, resize 0x00F27710 and agree_std vftable 0x012FB570	one self-port unit	RN570-1
 00af1600	NF570 held (RN570-2)	four other rows emit the old bank-dtor spellings; alone it would give 0x0129F38C a third spelling	one bank-family unit	RN570-2
 007fdb10	NF570 held (RN570-3)	CThingSearchTools_Calls emitters 0x0078954D / 0x0078971D are off-limits T3 witnesses	wait for nf311's T3 port	RN570-3
-00734320	wfh1 held (RWH1A-1)	four gained /alternatename lines whose right-hand side is the row's own self	a _BODY opt-in defining the template in CTCCombat.h; gained copies EQ at the four instances, no gained .drectve line	RWH1A-1
-00b33010	wfh1 held (RWH1D-2)	the RenderSceneShadowBuffer call casts the stand-in Layer member (T3 nf297 line 412 declined it)	port onto engine/CEngineComponentRenderParams.h first, then F568-4's unit (pending/2026-12-01_wfh1_handback/F568-4)	RWH1D-2
+00734320	wfh2 held (RWH2C-1; was RWH1A-1)	the _BODY form clears the /alternatename lines but gains a pick-any _M_increment that reads NEQ at 0x004292C0 (54 v 44; NF559-1)	one probe: the row-level define of the 0x004292C0 size-owner _M_increment block; if EQ, definer link next (do the four instance rows join the unit?), then the unrun gates (fable_map.h closure 6,909)	RWH2C-1 / -2 / -3
 00bdc000	wfh1 held (RF568-6-1)	mislabelled: body is CEngineLandscapeMap::ReleaseLoadingPatchTreeBase; HEAD self shared with 0x00BF6410	relabel + port onto engine/_quarantine/CEngineLandscapeMap.h, respell 0x00BDC180's call	RF568-6-1
 00bf62e0	wfh1 held (RF568-6-2)	the PDB operator new takes CMovableResource*; the model has no CMovableResource base	quarantine CEngineLandscapeMap.h opt-in with the base, with 0x00BDC000's item	RF568-6-2
 00be06b0	wfh1 narrowing (R513-2)	3 -> 2 spellings after F568-6, still split_fixable	its remaining binder	R513-2

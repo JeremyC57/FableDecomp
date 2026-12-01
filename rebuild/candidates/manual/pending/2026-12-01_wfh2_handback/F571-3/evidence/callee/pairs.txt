@@ -1,0 +1,9 @@
+# HEAD grade RELOCATION_MATCH (89 bytes), new grade RELOCATION_MATCH (89 bytes)
+# differential: pairs lost (<) / gained (>), (symbol, target); offsets: HEAD [1, 60, 68, 82] / new [1, 60, 68, 82]
+< ?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ 00410ed0
+> ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ 00410ed0
+# absolute: every new pair v its target self (tracker base rec)
+SELF_EQ 0040b790 ?GiveTutorialForCategory@CUserProfileManager@@QAE_NW4ETutorialCategory@@_N@Z self=?GiveTutorialForCategory@CUserProfileManager@@QAE_NW4ETutorialCategory@@_N@Z status=agree_pdb
+SELF_EQ 00407330 ?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z self=?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z status=agree_pdb
+SELF_NE 01375740 ?g_tutorialsEnabled@@3_NA self= status=split_fixable
+SELF_EQ 00410ed0 ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ self=?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ status=split_fixable

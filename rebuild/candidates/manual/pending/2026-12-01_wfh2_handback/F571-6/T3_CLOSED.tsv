@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf303	0x0045C64D	938	0045c614	the only stand-in binding of 0x0045C64D (0x0045C614 ??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z, a made-up scope) is now ??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z (FableWin.pdb; the landed self) through engine/CCreatureGenerationFamilyDef.h FABLE_RETAIL_CCREATUREGENERATIONFAMILYDEF_ASSIGN_DECL + stlport FABLE_RETAIL_STLP_VECTOR_ASSIGN; table line replaced (TABLE_CHANGES); dry run 0045c64d split_fixable -> agree_pdb

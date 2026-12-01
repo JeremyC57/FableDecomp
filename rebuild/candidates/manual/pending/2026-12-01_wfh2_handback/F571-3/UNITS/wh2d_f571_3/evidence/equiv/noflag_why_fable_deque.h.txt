@@ -1,0 +1,168 @@
+004075c0	src	NOT_INCLUDED	fable_string.h fable_game.h fable_user_profile.h engine/CDefPointer.h engine/CRGBFloatColour.h engine/CIEngine.h engine/CDisplayEngine.h engine/NUISystem_CUIDef.h engine/NUISystem_CManager.h engine/NUISystem_CUIMiscThingsDef.h
+004075c0	test	NOT_INCLUDED	
+004083e0	src	NOT_INCLUDED	fable_string.h engine/CMainGameComponent.h fable_user_profile.h engine/CParentDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CStartupDefinitionManager.h engine/CNewFrontendGameComponent.h
+004083e0	test	NOT_INCLUDED	
+004084b0	src	NOT_INCLUDED	fable_string.h fable_game.h fable_user_profile.h engine/CParentDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CStartupDefinitionManager.h
+004084b0	test	NOT_INCLUDED	
+00408500	src	NOT_INCLUDED	fable_string.h fable_game.h fable_user_profile.h engine/CParentDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CStartupDefinitionManager.h
+00408500	test	NOT_INCLUDED	
+00408550	src	NOT_INCLUDED	fable_string.h fable_game.h fable_user_profile.h engine/CParentDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CStartupDefinitionManager.h
+00408550	test	NOT_INCLUDED	
+004085a0	src	NOT_INCLUDED	fable_string.h fable_game.h fable_user_profile.h engine/CParentDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CStartupDefinitionManager.h
+004085a0	test	NOT_INCLUDED	
+004093e0	src	NOT_INCLUDED	fable_string.h engine/CMainGameComponent.h fable_user_profile.h engine/CParentDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CStartupDefinitionManager.h engine/CSystemManager.h engine/Direct3D9Types.h engine/CDisplayManager.h engine/CNewFrontendGameComponent.h
+004093e0	test	NOT_INCLUDED	
+00409fd0	src	INCLUDED	fable_string.h fable_user_profile.h engine/CPersistContext.h engine/CDataOutputStream.h engine/CMemoryDataOutputStream.h engine/CAFile.h engine/CCRC.h
+00409fd0	test	NOT_INCLUDED	
+0040b790	src	INCLUDED	fable_user_profile.h stlport/fable_algorithm.h engine/CGameScriptInterface.h engine/CMainGameComponent.h engine/CWorld.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CPlayerManager.h engine/CPlayer.h engine/CHeroLogBook.h
+0040b790	test	NOT_INCLUDED	
+0040bca0	src	INCLUDED	fable_string.h engine/CMainGameComponent.h fable_user_profile.h engine/CConfigOptionsDefaultsDef.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CStartupDefinitionManager.h engine/CSystemManager.h engine/CDisplayManager.h engine/CAFile.h engine/CFileDataInputStream.h engine/CStringParser.h engine/CPersistContext.h engine/CNewFrontendGameComponent.h
+0040bca0	test	NOT_INCLUDED	
+0040c790	src	INCLUDED	fable_string.h engine/CMainGameComponent.h fable_user_profile.h engine/CParentDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CStartupDefinitionManager.h engine/CSystemManager.h engine/Direct3D9Types.h engine/CDisplayManager.h engine/CNewFrontendGameComponent.h engine/CConfigOptionsDefaultsDef.h
+0040c790	test	NOT_INCLUDED	
+0040cec0	src	INCLUDED	engine/CArray.h engine/CDisplayModeDesc.h fable_string.h engine/CMainGameComponent.h fable_user_profile.h engine/CParentDefClassBase.h engine/CDefPointer.h engine/CGameDefinitionManager.h engine/CStartupDefinitionManager.h engine/CSystemManager.h engine/Direct3D9Types.h engine/CDisplayManager.h engine/CNewFrontendGameComponent.h engine/CConfigOptionsDefaultsDef.h
+0040cec0	test	NOT_INCLUDED	
+0040d2a0	src	NOT_INCLUDED	fable_string.h engine/CCountedPointer.h fable_user_profile.h
+0040d2a0	test	NOT_INCLUDED	
+0040d400	src	NOT_INCLUDED	fable_user_profile.h
+0040d400	test	NOT_INCLUDED	fable_user_profile.h
+0041a8d0	src	NOT_INCLUDED	engine/CSprite.h engine/CFrontEndManager.h engine/_quarantine/CGraphicDataBank.h
+0041a8d0	test	NOT_INCLUDED	engine/CSprite.h engine/CFrontEndManager.h engine/_quarantine/CGraphicDataBank.h
+0042dc94	src	NOT_INCLUDED	fable_string.h engine/CFrontEndManager.h
+0042dc94	test	NOT_INCLUDED	
+0042df9e	src	NOT_INCLUDED	fable_string.h engine/C2DBoxF.h engine/CRGBColour.h engine/CCountedPointer.h engine/CIEngine.h engine/CDisplayManager.h engine/CRenderManager.h engine/NUISystem_CManager.h engine/CFrontEndManager.h engine/GFFPUSetRoundingNearest.h
+0042df9e	test	NOT_INCLUDED	
+0042e98f	src	NOT_INCLUDED	engine/CFrontEndManager.h engine/CCountedPointer.h
+0042e98f	test	NOT_INCLUDED	
+0042ec7c	src	NOT_INCLUDED	fable_string.h fable_profile.h fable_retail_banks.h engine/CRGBColour.h engine/CCountedPointer.h engine/CSystemManager.h engine/CRenderManager.h engine/CDisplayManager.h engine/CRenderManager.h engine/CFontBank.h engine/CFontManager.h engine/CInputManager.h engine/CASoundManager.h engine/CFrontEndManager.h engine/NUISystem_CUIScreenUnitConverter.h engine/CTBaseSingleton.h engine/CFrontEndDef.h engine/CMovieInfo.h engine/CXMVPlayer.h engine/CXMVPlayerBuffers.h engine/CEngineInterpolationInfo.h engine/CMainGameComponentInit.h engine/CMainGameComponent.h engine/CFrontendGameComponent.h engine/CNewFrontendGameComponent.h
+0042ec7c	test	NOT_INCLUDED	
+00437800	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h engine/NPlayerGui_CDrawGuildSeal.h
+00437800	test	NOT_INCLUDED	
+0043b570	src	INCLUDED	fable_string.h stlport/fable_containers.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/NPlayerGui_CDrawNPCName.h engine/CDefinitionManager.h engine/CGameDefinitionManager.h engine/CMainGameComponent.h engine/NPlayerGui_CDrawStatUpdates.h engine/NPlayerGui_CDrawStamina.h engine/NPlayerGui_CDrawHealth.h engine/NPlayerGui_CDrawPerceivers.h engine/NPlayerGui_CDraw2DText.h engine/NPlayerGui_CDrawQuickAccessIcons.h engine/NPlayerGui_CDrawAbilityButtons.h engine/NPlayerGui_CDrawGuildSeal.h engine/NPlayerGui_CDrawMeleeActionButtonEffects.h engine/CDrawMiniMap.h engine/NPlayerGui_CDrawSpiritTargetingCursor.h engine/NPlayerGui_CDrawQuestInfo.h engine/NPlayerGui_CDrawDamage.h engine/NPlayerGui_CDrawHighlightingTargetingCursor.h engine/NPlayerGui_CCrimeStatBar.h engine/NPlayerGui_CMultiStatBar.h engine/NPlayerGui_CAutoPickupBar.h
+0043b570	test	NOT_INCLUDED	
+00444ed0	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h engine/NPlayerGui_CDrawGuildSeal.h engine/CCountedPointer.h
+00444ed0	test	NOT_INCLUDED	
+00445390	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h engine/NPlayerGui_CDrawGuildSeal.h engine/CCountedPointer.h
+00445390	test	NOT_INCLUDED	
+004454e0	src	INCLUDED	engine/NPlayerGui_CDrawBase.h engine/CEnginePrimitiveHandle.h engine/NPlayerGui_CDrawGuildSeal.h engine/CCountedPointer.h
+004454e0	test	NOT_INCLUDED	
+00492973	src	INCLUDED	fable_string.h stlport/fable_containers.h stlport/fable_deque.h engine/ThingAlive.h engine/CThing.h engine/CTCBase.h engine/CThingCreatureBase.h engine/CThingPlayerCreature.h engine/CPlayer.h engine/CPlayerManager.h engine/CMainGameComponent.h engine/CWorld.h engine/CMessageEvent.h engine/CMessageEventManager.h engine/CMessageEventFilters.h engine/CTCHeroReceiveItems.h engine/CFontBank.h engine/CSubtitleRenderer.h
+00492973	test	NOT_INCLUDED	
+00497b30	src	NOT_INCLUDED	fable_user_profile.h engine/C2DVector.h engine/C2DExtentsF.h engine/C2DBoxF.h engine/CRGBColour.h engine/CPixelFormat.h engine/CTexture.h engine/CSystemManager.h engine/CDisplayManager.h engine/CRenderManager.h engine/CFontBank.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CMainGameComponent.h engine/CNewFrontendGameComponent.h engine/NGameText_CDataBank.h engine/CProgressDisplay.h
+00497b30	test	NOT_INCLUDED	fable_user_profile.h engine/C2DVector.h engine/C2DExtentsF.h engine/C2DBoxF.h engine/CRGBColour.h engine/CPixelFormat.h engine/CTexture.h engine/CSystemManager.h engine/CDisplayManager.h engine/CRenderManager.h engine/CFontBank.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CMainGameComponent.h engine/CNewFrontendGameComponent.h engine/NGameText_CDataBank.h engine/CProgressDisplay.h
+00497b60	src	NOT_INCLUDED	fable_user_profile.h engine/C2DVector.h engine/C2DExtentsF.h engine/C2DBoxF.h engine/CRGBColour.h engine/CPixelFormat.h engine/CTexture.h engine/CSystemManager.h engine/CDisplayManager.h engine/CRenderManager.h engine/CFontBank.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CMainGameComponent.h engine/CNewFrontendGameComponent.h engine/NGameText_CDataBank.h engine/CProgressDisplay.h
+00497b60	test	NOT_INCLUDED	
+00498490	src	NOT_INCLUDED	fable_user_profile.h engine/C2DVector.h engine/C2DExtentsF.h engine/C2DBoxF.h engine/CRGBColour.h engine/CPixelFormat.h engine/CTexture.h engine/CSystemManager.h engine/CDisplayManager.h engine/CRenderManager.h engine/CFontBank.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CMainGameComponent.h engine/CNewFrontendGameComponent.h engine/NGameText_CDataBank.h engine/CProgressDisplay.h
+00498490	test	NOT_INCLUDED	
+004a0780	src	NOT_INCLUDED	fable_user_profile.h engine/CWorld.h engine/CQuestManager.h engine/CAFile.h fable_string.h
+004a0780	test	NOT_INCLUDED	
+004a21f0	src	NOT_INCLUDED	fable_string.h engine/C3DVector.h engine/CWorld.h engine/NProgressDisplay.h engine/GFGetTime.h engine/CArray.h engine/CPersistContext.h engine/CDataInputStream.h engine/CMemoryDataInputStream.h engine/CFileDataInputStream.h engine/CStringParser.h engine/CPersistContextReadSection.h engine/CDataOutputStream.h engine/CPersistTraits.h engine/CAFile.h engine/CDiskFileWin32.h engine/CTBaseSingletonNoDefaultAlloc.h engine/CDriveManager.h engine/CWorldMap.h engine/CGameTimeManager.h engine/CThingManager.h engine/CQuestManager.h engine/CFactionManager.h engine/CPlayerManager.h engine/CPlayer.h engine/ETCInterfaceType.h engine/CThing.h engine/CTCInGameMenu.h fable_user_profile.h fable_resource_directories.h engine/CThingPlayerCreature.h
+004a21f0	test	NOT_INCLUDED	
+004a34f0	src	NOT_INCLUDED	engine/CWorld.h engine/CQuestManager.h engine/CAFile.h engine/CDriveManager.h fable_user_profile.h fable_resource_directories.h fable_string.h
+004a34f0	test	NOT_INCLUDED	
+004a5e90	src	NOT_INCLUDED	engine/CWorld.h engine/CQuestManager.h engine/CAFile.h fable_user_profile.h fable_resource_directories.h fable_string.h
+004a5e90	test	NOT_INCLUDED	
+0054a4f0	src	NOT_INCLUDED	fable_user_profile.h
+0054a4f0	test	NOT_INCLUDED	fable_user_profile.h
+0054e640	src	NOT_INCLUDED	engine/CFrontEndManager.h engine/_quarantine/CGraphicDataBank.h
+0054e640	test	NOT_INCLUDED	engine/CFrontEndManager.h engine/_quarantine/CGraphicDataBank.h
+00594fa9	src	INCLUDED	engine/CFrontEndManager.h engine/CVirtualKeyboard.h
+00594fa9	test	NOT_INCLUDED	
+005952c3	src	INCLUDED	stlport/fable_containers.h stlport/fable_map.h stlport/fable_deque.h fable_string.h engine/CFrontEndManager.h
+005952c3	test	INCLUDED	stlport/fable_containers.h stlport/fable_map.h stlport/fable_deque.h fable_string.h engine/CFrontEndManager.h
+005952d8	src	INCLUDED	stlport/fable_containers.h stlport/fable_map.h stlport/fable_deque.h fable_string.h engine/CFrontEndManager.h engine/NUISystem_CEditBox.h
+005952d8	test	NOT_INCLUDED	
+005954ad	src	INCLUDED	engine/CFrontEndManager.h engine/NUISystem_CManager.h
+005954ad	test	NOT_INCLUDED	
+005955ab	src	INCLUDED	fable_string.h stlport/fable_containers.h stlport/fable_map.h engine/CAFile.h fable_resource_directories.h engine/CFrontEndManager.h
+005955ab	test	NOT_INCLUDED	fable_compiler.h
+00595a03	src	NOT_INCLUDED	fable_string.h fable_profile.h fable_retail_banks.h engine/CRGBColour.h engine/CCountedPointer.h engine/CSystemManager.h engine/CRenderManager.h engine/CDisplayManager.h engine/CRenderManager.h engine/CFontBank.h engine/CFontManager.h engine/CInputManager.h engine/CASoundManager.h engine/CFrontEndManager.h engine/NUISystem_CUIScreenUnitConverter.h engine/CTBaseSingleton.h engine/CFrontEndDef.h engine/CMovieInfo.h engine/CXMVPlayer.h engine/CXMVPlayerBuffers.h engine/CEngineInterpolationInfo.h engine/CMainGameComponentInit.h engine/CMainGameComponent.h engine/CFrontendGameComponent.h engine/CNewFrontendGameComponent.h
+00595a03	test	NOT_INCLUDED	
+00595cc1	src	INCLUDED	engine/ETCInterfaceType.h stlport/fable_containers.h stlport/fable_map.h fable_string.h engine/CDateAndTime.h engine/CFrontEndManager.h engine/NUISystem_CManager.h engine/CDefPointer.h engine/NUISystem_CUIMiscThingsDef.h engine/CText.h engine/NUISystem_CViewport.h engine/NUISystem_CSprite.h engine/CAFile.h engine/CUserProfileManager.h engine/CNewFrontendGameComponent.h engine/NGameText_CDataBank.h engine/CXBConfig.h engine/CTCInventoryStats.h
+00595cc1	test	NOT_INCLUDED	
+0059672a	src	INCLUDED	stlport/fable_deque.h
+0059672a	test	NOT_INCLUDED	
+00596763	src	INCLUDED	stlport/fable_containers.h stlport/fable_map.h stlport/fable_deque.h fable_string.h engine/CFrontEndManager.h engine/NUISystem_CManager.h engine/NUISystem_CUIMiscThingsDef.h engine/CDefPointer.h engine/CASoundManager.h
+00596763	test	NOT_INCLUDED	fable_compiler.h
+0059686d	src	INCLUDED	stlport/fable_deque.h
+0059686d	test	NOT_INCLUDED	
+00596cce	src	INCLUDED	stlport/fable_containers.h stlport/fable_map.h fable_string.h engine/CFrontEndManager.h engine/NUISystem_CManager.h engine/NUISystem_CDeletion.h engine/NUISystem_CAction.h engine/NUISystem_EActionType.h engine/NUISystem_CActionParamString.h engine/NUISystem_CScrollableList.h engine/CUserProfileManager.h
+00596cce	test	NOT_INCLUDED	
+00597006	src	INCLUDED	stlport/fable_containers.h stlport/fable_map.h engine/CCountedPointer.h fable_string.h engine/CFrontEndManager.h engine/NUISystem_CManager.h engine/NUISystem_CDeletion.h engine/NUISystem_CAction.h engine/NUISystem_EActionType.h engine/NUISystem_CActionParamString.h engine/NUISystem_CScrollableList.h
+00597006	test	NOT_INCLUDED	
+00597228	src	NOT_INCLUDED	stlport/fable_containers.h fable_string.h engine/CFrontEndManager.h engine/CAFile.h engine/CDiskFileWin32.h engine/CFileDataInputStream.h engine/CMemoryDataInputStream.h engine/CStringParser.h engine/CPersistContext.h engine/CPersistContextReadSection.h engine/CArray.h engine/C3DVector.h
+00597228	test	NOT_INCLUDED	
+00597b20	src	INCLUDED	stlport/fable_deque.h stlport/fable_map.h
+00597b20	test	NOT_INCLUDED	
+00597df7	src	INCLUDED	stlport/fable_containers.h stlport/fable_map.h fable_string.h engine/CDateAndTime.h engine/CFrontEndManager.h engine/CAFile.h engine/CUserProfileManager.h
+00597df7	test	NOT_INCLUDED	
+00598463	src	INCLUDED	stlport/fable_containers.h stlport/fable_map.h fable_string.h engine/CFrontEndManager.h engine/NUISystem_CManager.h engine/NUISystem_CDeletion.h engine/NUISystem_CAction.h engine/NUISystem_CActionParamString.h engine/CText.h engine/CAFile.h engine/CDiskFileWin32.h engine/CUserProfileManager.h engine/CNewFrontendGameComponent.h engine/NGameText_CDataBank.h
+00598463	test	NOT_INCLUDED	
+00598a1c	src	INCLUDED	fable_compiler.h stlport/fable_containers.h engine/CDisplayManager.h engine/CUserProfileManager.h engine/CSystemManager.h engine/CNewFrontendGameComponent.h engine/NGameText_CDataBank.h engine/NUISystem_CManager.h engine/NUISystem_CComponent.h engine/NUISystem_CText.h engine/NUISystem_CSlider.h engine/NUISystem_CTextSlider.h engine/NUISystem_CRedefinerList.h engine/NUISystem_CUIState.h engine/NUISystem_CAction.h engine/CCountedPointer.h stlport/fable_map.h engine/CFrontEndManager.h
+00598a1c	test	NOT_INCLUDED	
+00599e3f	src	INCLUDED	stlport/fable_containers.h stlport/fable_map.h stlport/fable_deque.h fable_string.h engine/CFrontEndManager.h engine/NUISystem_CManager.h engine/NUISystem_CUIMiscThingsDef.h engine/CDefPointer.h engine/CRGBColour.h engine/CUserProfileManager.h engine/CVirtualKeyboard.h engine/CTBaseSingleton.h engine/CFileInstaller.h engine/CNewFrontendGameComponent.h engine/GFGetTime.h
+00599e3f	test	NOT_INCLUDED	
+0059a8f3	src	INCLUDED	stlport/fable_deque.h
+0059a8f3	test	NOT_INCLUDED	
+0059aae3	src	INCLUDED	stlport/fable_deque.h
+0059aae3	test	NOT_INCLUDED	
+0059ac41	src	INCLUDED	stlport/fable_deque.h
+0059ac41	test	NOT_INCLUDED	
+0059ad35	src	INCLUDED	stlport/fable_deque.h
+0059ad35	test	NOT_INCLUDED	
+0059aee5	src	INCLUDED	stlport/fable_deque.h
+0059aee5	test	NOT_INCLUDED	
+0059af53	src	INCLUDED	stlport/fable_deque.h
+0059af53	test	NOT_INCLUDED	
+0059afd7	src	INCLUDED	stlport/fable_deque.h
+0059afd7	test	NOT_INCLUDED	
+0059b039	src	INCLUDED	stlport/fable_deque.h
+0059b039	test	NOT_INCLUDED	
+0059b2cc	src	INCLUDED	stlport/fable_deque.h
+0059b2cc	test	NOT_INCLUDED	
+0059b49b	src	INCLUDED	stlport/fable_deque.h
+0059b49b	test	NOT_INCLUDED	
+0059b4d8	src	INCLUDED	stlport/fable_deque.h
+0059b4d8	test	NOT_INCLUDED	
+0059b4fe	src	INCLUDED	stlport/fable_deque.h
+0059b4fe	test	NOT_INCLUDED	
+0059b576	src	INCLUDED	stlport/fable_deque.h
+0059b576	test	NOT_INCLUDED	
+0059b61c	src	INCLUDED	stlport/fable_deque.h
+0059b61c	test	NOT_INCLUDED	
+006286f0	src	NOT_INCLUDED	fable_string.h fable_game.h fable_user_profile.h engine/CAFile.h engine/CPlayerManager.h engine/CPlayer.h engine/CThingPlayerCreature.h engine/CTCBulletTime.h engine/CASoundManager.h engine/CVideoSys.h engine/CTextureRenderer.h engine/CSystemManager.h engine/CInputManager.h engine/CInputEvent.h engine/CInputEventScanInfo.h engine/CDisplayManager.h engine/CRenderManager.h engine/CRGBColour.h engine/C2DBoxF.h engine/C2DExtentsI.h engine/CUVBox.h engine/CTexture.h engine/CPixelFormat.h engine/ESurfacePool.h
+006286f0	test	NOT_INCLUDED	
+0064a639	src	INCLUDED	engine/EEnginePrimitiveType.h engine/C2DVector.h engine/CRGBColour.h engine/CEnginePrimitive2DSprite.h engine/CEnginePrimitivePrepareInfo.h engine/NPlayerGui_CDrawGuildSeal.h engine/CIEngine.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CPlayerManager.h engine/CPlayer.h engine/CThingPlayerCreature.h engine/CTCInventory.h engine/CWorld.h engine/CGameDefinitionManager.h engine/ThingAlive.h engine/NPlayerGui_Graphics.h engine/Win32Types.h engine/Direct3D9Types.h engine/CDisplayManager.h
+0064a639	test	INCLUDED	engine/EPlayerMode.h engine/EEnginePrimitiveType.h engine/C2DVector.h engine/CRGBColour.h engine/CEnginePrimitive2DSprite.h engine/CEnginePrimitivePrepareInfo.h engine/NPlayerGui_CDrawGuildSeal.h engine/CIEngine.h engine/CPlayerGui.h engine/CPlayerGuiDef.h engine/CPlayerManager.h engine/CPlayer.h engine/CThingPlayerCreature.h engine/CTCInventory.h engine/CWorld.h engine/CGameDefinitionManager.h engine/ThingAlive.h engine/NPlayerGui_Graphics.h engine/Win32Types.h engine/Direct3D9Types.h engine/CDisplayManager.h engine/CDefString.h engine/CGame.h engine/CMainGameComponent.h engine/CGraphicDataBank.h engine/CMainGameComponentInit.h engine/CWorldInit.h engine/CSystemManager.h engine/CRGBFloatColour.h engine/CDateAndTime.h
+00682810	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h engine/ETCInterfaceType.h engine/C3DVector.h engine/CThing.h engine/CTCBase.h engine/CIntelligentPointer.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CThingPlayerCreature.h engine/CMainGameComponent.h engine/CWorld.h engine/CWorldMap.h engine/CRegion.h engine/CRegionDef.h engine/CPlayer.h engine/CPlayerManager.h engine/CDefinitionManager.h engine/CGameDefinitionManager.h engine/COpinionReactionManager.h engine/CTCPhysicsBase.h engine/CTCVillage.h engine/CTCVillageMember.h engine/CTCShopKeeper.h engine/CTCGuard.h engine/CTCWife.h engine/CTCTargetingBase.h engine/CTCPerceiveThing.h engine/CHeroMarriageInfo.h engine/CTCHeroStats.h engine/CTCCreatureGroup.h engine/CTCCreatureGroupBoastingCrowd.h engine/CTCBoastingCrowdControl.h engine/CTCDInternalMarker.h engine/COpinionDeed.h engine/COpinionDeedEffectsDef.h engine/CTCHeroOpinionDeedLog.h engine/COpinionOfHeroDef.h engine/COpinionPersonalityDef.h engine/CTCCreatureOpinionOfHero.h engine/ThingAlive.h
+00682810	test	NOT_INCLUDED	
+007b2990	src	NOT_INCLUDED	fable_string.h engine/ETCInterfaceType.h engine/CTCGuard.h
+007b2990	test	NOT_INCLUDED	fable_string.h engine/ETCInterfaceType.h engine/CTCGuard.h
+007b3120	src	INCLUDED	engine/EThingCreatureProperty.h engine/CDefString.h engine/CExpressionDef.h engine/NEntityEvents_EEventType.h engine/NEntityEvents_CEventExpressionPerformedTo.h engine/NEntityEvents_CEventApologyReceived.h engine/ETCInterfaceType.h engine/CTCEntityEvents.h engine/CRegionDef.h engine/CRegion.h engine/CThing.h engine/CThingPhysical.h engine/CThingGameObject.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CThingPlayerCreature.h engine/ThingAlive.h engine/CMainGameComponent.h engine/CPlayerManager.h engine/CPlayer.h engine/CTCHeroStats.h engine/CPlayerGui.h engine/NGameText_CDataBank.h engine/fable_script_text.h engine/CTCVillage.h engine/CTCVillageMember.h engine/CTCPerceiveThing.h engine/CWorldMap.h engine/CWorld.h engine/CTCHeroOnlineScoreboard.h engine/CRGBColour.h engine/CDisplayEngine.h engine/CTCEmoteIcon.h engine/NCreatureAI.h engine/CTCGuard.h engine/GFLimit.h engine/CBaseObjectPointer.h engine/CThingCreatureDef.h stlport/fable_map.h engine/CTCHeroOpinionDeedLog.h engine/CTCCreatureOpinionOfHero.h engine/COpinionDeedEffectsDef.h
+007b3120	test	NOT_INCLUDED	
+007b4ff0	src	NOT_INCLUDED	fable_string.h engine/CThing.h engine/CTCGuard.h
+007b4ff0	test	NOT_INCLUDED	
+007b5010	src	NOT_INCLUDED	engine/ETCInterfaceType.h engine/CTCGuard.h
+007b5010	test	NOT_INCLUDED	
+00839940	src	NOT_INCLUDED	engine/CThingCreatureBase.h engine/CHitParameters.h engine/CDefClassBase.h engine/CTCBase.h engine/CIntelligentPointer.h engine/CCountedPointer.h engine/CRGBColour.h engine/CEnginePrimitive.h engine/CEnginePrimitiveHandle.h engine/CIEngine.h engine/CDisplayEngine.h engine/CMainGameComponent.h engine/CThingManager.h engine/EHeroExperienceStatCategory.h engine/CGameDefinitionManager.h engine/CCombatManager.h engine/CPlayerManager.h engine/CPlayer.h engine/CThingBaseDef.h engine/CDefClassBase_GetSubDef.h engine/CTCDExplosion.h engine/CTCOwnedEntity.h stlport/fable_map.h engine/CMaterialDef.h engine/CArmourDef.h engine/CHeroExperienceDef.h engine/CCreatureDef.h engine/NHitLocations_CHitLocation.h engine/NThingShot_CTCShotDefinitionBase.h engine/CTCHitLocations.h engine/CTCPerceiveThing.h engine/CTCActionUseWindow.h engine/CTCElectrocuteOnTouch.h engine/CTCHeroExperience.h engine/CTCWeapon.h engine/CTCFlammable.h engine/CTCBerserk.h engine/CTCCombat.h engine/CTCEmoteIcon.h engine/CTCMultiStrike.h engine/CTCGuard.h engine/CTCHero.h engine/CTCVillage.h engine/CTCVillageMember.h engine/CTCAbsorbHits.h engine/CTCWound.h engine/CTCDegradableBase.h engine/CTCHeroOpinionDeedLog.h engine/CTCSummonableCreature.h engine/CTCGhostSword.h engine/NHeroStatModifierEvent_CHitThing.h engine/CTCHeroStats.h engine/NEntityEvents_CEventHitBy.h engine/CTCEntityEvents.h engine/CTCSoundPlayer.h engine/CInputManager.h engine/CPlayerGui.h engine/ThingAlive.h fable_assert.h engine/CEngineRenderEnums.h engine/CEnginePrimitiveEnums.h engine/CEnginePrimitiveLine.h
+00839940	test	NOT_INCLUDED	
+00850a80	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h engine/EOpinionDeedType.h engine/ECreatureType.h engine/C3DVector.h engine/C2DVector.h engine/C2DCoordI.h engine/C2DBoxI.h engine/GFFloatToLongCeil.h engine/GFSqr.h engine/CThing.h engine/CThingBaseDef.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CThingPlayerCreature.h engine/CTCMapwho.h engine/NThingMap_CThingMap.h engine/CThingMarker.h engine/CContextSensitiveItemDef.h engine/CMainGameComponent.h engine/CWorld.h engine/CThingSearchTools.h engine/CThingFilter_HasTC.h engine/CTCTargetingBase.h engine/CTCHeroStats.h engine/CTCDoor.h engine/CTCStockItem.h engine/CTCFollowed.h engine/CTCCreatureOpinionOfHero.h engine/CTCGuard.h engine/CTCWife.h engine/CTCHeroOpinionDeedLog.h engine/COpinionDeedEffectsDef.h engine/CTCInventory.h engine/CGameDefinitionManager.h engine/CGiftDef.h engine/CTrophyDef.h engine/CTCDiggingSpot.h engine/CTCCarriedActionUseFishingRod.h engine/CTCCarriedActionUseSpade.h engine/CTCCarrying.h engine/CTCTrophy.h engine/ThingAlive.h
+00850a80	test	NOT_INCLUDED	
+00912700	src	INCLUDED	fable_string.h engine/C3DVector.h engine/CThing.h engine/CTCBase.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CIntelligentPointer.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CWorldMap.h engine/CTCCreatureNavigation.h engine/CAIStateGroup_FlyingThingBase.h
+00912700	test	NOT_INCLUDED	fable_compiler.h engine/CAIStateGroupBase.h engine/CAIBrain.h
+00912840	src	INCLUDED	fable_string.h engine/C3DVector.h engine/CThing.h engine/CTCBase.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CIntelligentPointer.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CWorldMap.h engine/GFFloatRandom.h engine/CAIStateGroup_FlyingThingBase.h
+00912840	test	NOT_INCLUDED	
+00912ba0	src	INCLUDED	engine/CThingAICreature.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/C3DVector.h engine/GFRandom.h engine/GFFloatRandom.h engine/CBezierCurve.h stlport/fable_deque.h engine/CAIStateGroup_FlyingThingBase.h
+00912ba0	test	NOT_INCLUDED	
+009130d0	src	INCLUDED	fable_assert.h engine/EAIAction.h engine/EMovementType.h fable_string.h engine/C3DVector.h engine/CThing.h engine/CTCBase.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CIntelligentPointer.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CWorldMap.h engine/CTCCreatureNavigation.h engine/CAIStateGroup_FlyingThingBase.h engine/CBrainUpdateZone.h engine/CTCPhysicsBase.h engine/GFRandom.h engine/GFFloatRandom.h engine/CBezierCurve.h stlport/fable_deque.h engine/GFPower.h
+009130d0	test	NOT_INCLUDED	
+00913f30	src	INCLUDED	fable_compiler.h fable_string.h stlport/fable_containers.h engine/C3DVector.h engine/CThing.h engine/CTCBase.h engine/CIntelligentPointer.h engine/CThingCreatureBase.h engine/CThingAICreature.h engine/CThingDeadCreature.h engine/CThingMarker.h engine/CWorld.h engine/CMainGameComponent.h engine/CThingSearchTools.h engine/CThingFilter_None.h engine/CThingFilter_HasScriptName.h engine/CThingCompare_Nearest.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CTCCreatureNavigation.h engine/CAIStateGroup_FlyingThingBase.h
+00913f30	test	NOT_INCLUDED	fable_compiler.h
+00914650	src	INCLUDED	engine/CThingAICreature.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CTCMapwho.h engine/NThingMap_CThingMap.h engine/CThingSearchTools.h engine/CThingDeadCreature.h engine/C2DBoxI.h engine/CThingCompare_Nearest.h engine/CTCCreatureNavigation.h engine/GFFloatToLongCeil.h engine/GFWorldDistance.h engine/CThingFilter_ScaresBirds.h engine/CAIStateGroup_BirdStartled.h
+00914650	test	NOT_INCLUDED	
+009147e0	src	INCLUDED	engine/CThingAICreature.h engine/CAIStateGroupBase.h engine/CAIBrain.h engine/CTCMapwho.h engine/NThingMap_CThingMap.h engine/CThingSearchTools.h engine/CThingDeadCreature.h engine/C2DBoxI.h engine/CThingCompare_Nearest.h engine/CTCCreatureNavigation.h engine/GFFloatToLongCeil.h engine/GFWorldDistance.h engine/CThingFilter_ScaresBirds.h engine/CAIStateGroup_BirdStartled.h
+009147e0	test	NOT_INCLUDED	
+00932b50	src	NOT_INCLUDED	fable_string.h stlport/fable_containers.h engine/fable_ai_action_enums.h engine/CThingAICreature.h engine/CThingPlayerCreature.h engine/ThingAlive.h engine/CAIStateGroup_MinionGuardReactToCriminal.h engine/CAIBrain.h engine/CMainGameComponent.h engine/CWorld.h engine/CTCVillageMember.h engine/CTCVillage.h engine/CTCGuard.h engine/NCreatureAI.h engine/GFFloatRandom.h
+00932b50	test	NOT_INCLUDED	
+009334f0	src	NOT_INCLUDED	fable_string.h engine/CIntelligentPointer.h engine/CIntelligentPointer_CreatureSizes.h engine/CThingAICreature.h engine/CThingPlayerCreature.h engine/CAIStateGroup_MinionGuardReactToBribe.h engine/CAIBrain.h engine/CTCGuard.h engine/CTCVillageMember.h engine/CMainGameComponent.h engine/CWorld.h engine/EAIAction.h engine/EMovementType.h engine/NCreatureAI.h
+009334f0	test	NOT_INCLUDED	fable_string.h engine/CIntelligentPointer.h engine/CIntelligentPointer_CreatureSizes.h engine/CThingAICreature.h engine/CThingPlayerCreature.h engine/CAIStateGroup_MinionGuardReactToBribe.h engine/CAIBrain.h engine/CTCGuard.h engine/CTCVillageMember.h engine/CMainGameComponent.h engine/CWorld.h engine/EAIAction.h engine/EMovementType.h engine/NCreatureAI.h engine/CSoundPair.h engine/CAnimationEntry.h

@@ -19,6 +19,14 @@ public:
  // Both original publics, native00b849f0.
  void RenderType(ESubPrimitiveType,bool);
 #endif
+#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_GETCOUNT_CLEARTYPE
+ // Opt-in (wfh1 WH1D, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): Ego_r.pdb / FableWin.pdb
+ // ?ClearType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@@Z (retail 0x00B847B0: list = this + (3 * type + 3) * 8, then a tail
+ // jump to DeleteList 0x00B84400) and ?GetCount@CEngineSubPrimitiveRenderer@@QBEKW4ESubPrimitiveType@@@Z (retail 0x00B842B0, the landed
+ // self), both public and out of line in retail. Declarations only; no layout change.
+ void ClearType(ESubPrimitiveType type);                               // 0x00B847B0
+ unsigned long GetCount(ESubPrimitiveType type) const;                 // 0x00B842B0
+#endif
  virtual unsigned long PeekSceneFilterFlags()const;
  void AddSubPrimitive(CEngineSubPrimitiveBase*,float,unsigned char,unsigned long,CEnginePrimitiveManager*);
 #ifdef FABLE_RETAIL_PASS22_STATIC_MESH_RENDER

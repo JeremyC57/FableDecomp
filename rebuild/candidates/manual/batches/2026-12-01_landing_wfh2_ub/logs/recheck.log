@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004554aa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  004554aa RELOCATION_MATCH CInventoryDef::?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z

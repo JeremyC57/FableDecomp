@@ -1,0 +1,10 @@
+# HEAD grade RELOCATION_MATCH (57 bytes), new grade RELOCATION_MATCH (57 bytes)
+# differential: pairs lost (<) / gained (>), (symbol, target); offsets: HEAD [10, 22, 46] / new [10, 22, 46]
+< ??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z 0045c64d
+< ??4CLongVector@@QAEAAU0@ABU0@@Z 00454886
+> ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z 00454886
+> ??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z 0045c64d
+# absolute: every new pair v its target self (tracker base rec)
+SELF_EQ 00454886 ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z self=??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z status=split_fixable
+SELF_EQ 0045c64d ??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z self=??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z status=split_fixable
+SELF_EQ 00431ed0 ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z self=??4CParentDefClassBase@@QAEAAV0@ABV0@@Z status=split_fixable

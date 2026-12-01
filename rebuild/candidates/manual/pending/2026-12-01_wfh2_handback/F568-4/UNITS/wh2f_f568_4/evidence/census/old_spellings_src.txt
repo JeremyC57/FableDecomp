@@ -1,0 +1,26 @@
+# source census at HEAD cce341f68e (rebuild/src/compiled + rebuild/tests): landed files naming each old spelling's declaration
+## CRenderManagerCoreView\* *g_pRenderStateManager
+00b33010 00bad2e0 00bcb800 
+## CEngineSubPrimitiveRenderer\* *g_pEngineSubPrimitiveRenderer
+00b33010 00b9a4a0 00babf70 00babf70_test 00bb6ab0 00bb6ab0_test 00bba340 00bbbf70 00bbddd0 00bcc700 00be0cd0 00be0cd0_test 
+## g_pOcclusionRenderer
+00b33010 
+## CEngineOcclusionRenderer
+00b33010 
+## GetRenderInfo
+00b33010 00b9a4a0 00b9ac30 00b9e950 00ba1140 00ba1140_test 00ba6240 00ba6ff0 00bd1f70 00bd2d90 00bd2d90_test 00bd5c90 00bd71b0 00bd71b0_test 
+## RenderOcclusion
+00b33010 00b33010_test 00b6e260 00b6e260_test 00b6fa40 00b70230 00b8d420 00b8d420_test 00be79d0 00be79d0_test 00bf6640 00bf6640_test 00bf6930_test 00bf6d50 00bf6d50_test 00bf7100 00bf7100_test 
+## ClearList
+005567b0 005567b0_test 00557000 00557000_test 00557080 00557080_test 006e31e0_test 0070ec30_test 0074ab00 0074ab00_test 007773a0 009f9020_test 00b33010 00b33010_test 
+## GetListSize
+00b33010 00b33010_test 
+## RenderList\(long
+00b33010 00b33010_test 
+# refined: the other RenderOcclusion files name RenderOcclusionBox (other classes); no other ClearList file names CEngineSubPrimitiveRenderer;
+#   CEngineOcclusionRenderer (so ?GetRenderInfo@CEngineOcclusionRenderer / ?g_pOcclusionRenderer) occurs only in 0x00B33010.
+# => the five stand-in callee spellings and ?g_pOcclusionRenderer@@3PAUCEngineOcclusionRenderer@@A have no other landed emitter (table: replace / delete);
+#    ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A (0x00BAD2E0, 0x00BCB800) and ?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A
+#    (0x00B9A4A0, 0x00BABF70, 0x00BB6AB0, 0x00BBA340, 0x00BBBF70, 0x00BBDDD0, 0x00BCC700, 0x00BE0CD0) are still emitted: rewitness (R522-6),
+#    proven on the witnesses' own grade_src (evidence/callee/gsrc_gw_*.out).
+# The params port itself drops no emitted spelling: CCamera / the row-local CEngineComponentRenderParams named no symbol (objcmp: no DEF / UND line).

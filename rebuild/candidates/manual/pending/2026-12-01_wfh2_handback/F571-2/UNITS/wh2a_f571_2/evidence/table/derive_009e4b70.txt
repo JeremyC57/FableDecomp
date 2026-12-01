@@ -1,0 +1,15 @@
+# table lines witnessed by 009e4b70 at HEAD, re-derived from the new object
+REPRODUCED	__imp__GetLastError@0	0143fd58	009e4b70
+REPRODUCED	__imp__RemoveDirectoryW@4	0143fd54	009e4b70
+# new pairs v table
+other_witness	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+other_witness	??BCWideString@@QBEPBGXZ	0099af00	00406e30
+other_witness	?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z	00999110	006b3350
+same_witness	__imp__GetLastError@0	0143fd58	009e4b70
+same_witness	__imp__RemoveDirectoryW@4	0143fd54	009e4b70
+# control: HEAD pairs v table
+other_witness	??1CWideString@@QAE@XZ	0099b510	00406e30,009979e0
+other_witness	??BCWideString@@QBEPBGXZ	0099af00	00406e30
+other_witness	?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z	00999110	006b3350
+same_witness	__imp__GetLastError@0	0143fd58	009e4b70
+same_witness	__imp__RemoveDirectoryW@4	0143fd54	009e4b70

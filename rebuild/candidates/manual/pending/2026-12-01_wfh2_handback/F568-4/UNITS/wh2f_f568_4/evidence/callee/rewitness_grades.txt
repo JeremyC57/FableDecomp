@@ -1,0 +1,2 @@
+grade_00bad2e0_CEnginePrimitiveManagerSprites_RenderSubPrimitive_00bad2e0.json RELOCATION_MATCH 908 [('?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A', '013cb508')]
+grade_00bbddd0_CEnginePrimitiveManagerParticleSpriteTrailGroup_RenderPrimitive_00bbddd0.json RELOCATION_MATCH 699 [('?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A', '01436e74')]

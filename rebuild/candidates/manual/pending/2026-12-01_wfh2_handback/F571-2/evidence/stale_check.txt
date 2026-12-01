@@ -1,0 +1,8 @@
+orig 00407040.cpp = repo
+orig 00407040_test = repo
+orig 009e4b70.cpp = repo
+orig 009e4b70_test = repo
+header base = repo engine/CDriveManager.h
+HEADERS diff regenerates equal
+00407040 payload source_cpp == repo True test_cpp == repo True leaf ?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
+009e4b70 payload source_cpp == repo True test_cpp == repo True leaf DeleteDirectory

@@ -1,0 +1,9 @@
+unit_0 objects=5 unresolved=9
+unit_1 objects=5 unresolved=7
+control_0 objects=5 unresolved=7
+control_1 objects=6 unresolved=7
+# unresolved in HEAD set (unit_0), resolved in new set (unit_1):
+??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z
+??4CLongVector@@QAEAAU0@ABU0@@Z
+# unresolved in new set only:
+# objects: HEAD 0045c64d 00454886 00431ed0 0045c60f + HEAD (set 0) / new (set 1) 0045c614; control set 1 adds plant_0045c614.obj

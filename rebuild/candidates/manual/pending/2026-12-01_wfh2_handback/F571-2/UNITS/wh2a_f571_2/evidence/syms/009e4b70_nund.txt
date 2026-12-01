@@ -1,0 +1,5 @@
+??1CWideString@@QAE@XZ
+??BCWideString@@QBEPBGXZ
+?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z
+__imp__GetLastError@0
+__imp__RemoveDirectoryW@4

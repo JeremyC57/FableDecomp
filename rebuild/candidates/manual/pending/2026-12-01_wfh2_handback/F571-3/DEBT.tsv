@@ -1,0 +1,3 @@
+address	debt	note
+0040bb30	strict HEADER_POLICY (SHARED_HEADER_AVAILABLE CUserProfileManager: row-local view of a class with engine/CUserProfileManager.h)	pre-existing, identical HEAD v new (not worse)
+0040bb30	name_gate RELOC_NAME 0x01375740 ?g_tutorialsEnabled@@3_NA v landed ?GEnableTutorials@NGlobalConsole@@3_NA	pre-existing, unchanged; a separate datum respell (not this item)

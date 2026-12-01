@@ -1,0 +1,5 @@
+## set 0: 4 objects, duplicates 1 
+  DUP ?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z 0040b790.obj 00407330.obj;
+## set 1: 4 objects, duplicates 1 
+  DUP ?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z 0040b790.obj 00407330.obj;
+## added by set 1: 0

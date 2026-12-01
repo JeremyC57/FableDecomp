@@ -1,0 +1,2 @@
+address	verdict	target	note	item
+0x004554AA	ready	0x004554C6	unit wh2b_f571_5: callee respelled to ??1CInventoryDef@@UAE@XZ through engine/CInventoryDef.h FABLE_RETAIL_CINVENTORYDEF_DTOR_DECL; all gates in UNITS/wh2b_f571_5/README.md	F571-5

@@ -1,0 +1,22 @@
+# HEAD grade RELOCATION_MATCH (382 bytes), new grade RELOCATION_MATCH (382 bytes)
+# differential: pairs lost (<) / gained (>), (symbol, target); offsets: HEAD [7, 42, 52, 63, 74, 83, 92, 101, 119, 137, 159, 171, 189, 201, 232, 249, 271, 282, 287, 296, 314, 328, 338, 347, 356, 369] / new [7, 42, 52, 63, 74, 83, 92, 101, 119, 137, 159, 171, 189, 201, 232, 249, 271, 282, 287, 296, 314, 328, 338, 347, 356, 369]
+< ?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z 009e4b70
+< ?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z 009e4bc0
+> ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z 009e4b70
+> ?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z 009e4bc0
+# absolute: every new pair v its target self (tracker base rec)
+SELF_EQ 0099b6b0 ??0CWideString@@QAE@PBG@Z self=??0CWideString@@QAE@PBG@Z status=agree_descriptive
+SELF_EQ 0099b510 ??1CWideString@@QAE@XZ self=??1CWideString@@QAE@XZ status=split_fixable
+SELF_EQ 0099be70 ??H@YI?AVCWideString@@ABV0@0@Z self=??H@YI?AVCWideString@@ABV0@0@Z status=agree_pdb
+SELF_EQ 0099bf30 ??H@YI?AVCWideString@@ABV0@PBG@Z self=??H@YI?AVCWideString@@ABV0@PBG@Z status=agree_descriptive
+SELF_NE 009e4b70 ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z self=?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z status=agree_unverified
+SELF_EQ 009e4bc0 ?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z self=?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z status=split_fixable
+SELF_EQ 0041a540 ?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ self=?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ status=agree_pdb
+SELF_EQ 00406350 ?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z self=?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z status=agree_pdb
+SELF_EQ 00999a30 ?IsPathFile@CAFile@@SI_NABVCWideString@@@Z self=?IsPathFile@CAFile@@SI_NABVCWideString@@@Z status=agree_pdb
+SELF_NE 013caa28 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A self= status=split_fixable
+SELF_EQ 00999230 ?PathExists@CAFile@@SI_NABVCWideString@@@Z self=?PathExists@CAFile@@SI_NABVCWideString@@@Z status=agree_pdb
+SELF_EQ 00999850 ?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z self=?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z status=agree_descriptive
+SELF_EQ 00999760 ?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z self=?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z status=agree_descriptive
+SELF_EQ 00bfe9f9 @__security_check_cookie@4 self=@__security_check_cookie@4 status=agree_pdb
+SELF_NE 0139c8a8 ___security_cookie self= status=agree_unverified

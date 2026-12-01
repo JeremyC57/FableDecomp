@@ -1,0 +1,4 @@
+CEngineRendererBase IDENTICAL 391 391
+CEnginePrimitiveRenderer IDENTICAL 670 670
+CCamera REMOVED (moved onto engine/CEngineComponentRenderParams.h) 117 0
+CEngineComponentRenderParams REMOVED (moved onto engine/CEngineComponentRenderParams.h) 228 0

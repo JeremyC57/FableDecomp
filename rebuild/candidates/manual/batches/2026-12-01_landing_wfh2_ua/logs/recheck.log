@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00407040   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00407040   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00407040   RELOCATION_MATCH PASS   DeleteProfile
+009e4b70   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009e4b70   RELOCATION_MATCH PASS   DeleteDirectory
+
+WINS: 2
+  00407040 RELOCATION_MATCH CUserProfileManager::?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
+  009e4b70 RELOCATION_MATCH CDriveManager::?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z

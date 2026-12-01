@@ -1,0 +1,4 @@
+# given base (lwh1/post_trk) v own sandbox base addresses differing: 0
+# own base v unit addresses differing: 1
+00410ed0 n_spellings: 2 -> 1 | names: ['?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ', '?pop_front@?$CRetailDeque@W4ETut -> ['?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ'] | pdb_sets: None -> fablewin | spellings: ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ (self) || ?pop_front@?$CRetailDeque@W -> ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ (0040bb30,self) | status: split_fixable -> agree_pdb | tier: T1 -> 
+# NEW_SPLIT 0 []

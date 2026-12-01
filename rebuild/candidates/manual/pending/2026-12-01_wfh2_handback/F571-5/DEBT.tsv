@@ -1,0 +1,3 @@
+address	kind	note
+004554aa	self_standin	pre-existing, unchanged: the self is the free stand-in ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z (tracker rtti_identified, fix: emit ??_GCInventoryDef@@UAEPAXI@Z); name_gate keeps that one FAIL (also in HEAD). Not this item: emitting ??_G needs the class vftable in the TU (a later header-lane / port item)
+004554aa	test_label	pre-existing, unchanged: the HEAD test prints CLandscapeBackgroundPatch_004554aa_TEST PASS (a stale label); the test is a standalone model and does not link the row

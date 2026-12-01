@@ -1,0 +1,4 @@
+graded True ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z
+leaf_raw_equal True leaf_masked_equal True 28 28
+UND ??1CInventoryDef@@UAE@XZ - new
+UND ?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z head -

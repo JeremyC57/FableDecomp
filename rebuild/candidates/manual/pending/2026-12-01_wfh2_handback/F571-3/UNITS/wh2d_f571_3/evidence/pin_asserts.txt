@@ -1,0 +1,3 @@
+stlport/fable_deque.h                              pinned 0
+total pinned 0
+pin_asserts left the overlay unchanged

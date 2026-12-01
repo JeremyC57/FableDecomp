@@ -1,0 +1,6 @@
+coord_base v my_base diffs 0
+my_base v unit diffs 2
+  009e4b70 agree_unverified -> agree_pdb | spellings 70 -> 87 | fix,names,pdb_sets,pdb_spelling,self_leaf,spellings,status
+  009e4bc0 split_fixable -> split_fixable | spellings 156 -> 156 | spellings
+status totals changed: {'agree_pdb': '32730 -> 32731', 'agree_unverified': '3611 -> 3610'}
+NEW_SPLIT 0

@@ -1,0 +1,4 @@
+graded False ?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z -> ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+leaf_raw_equal True leaf_masked_equal True 70 70
+DEF ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z - -> strong/code
+DEF ?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z strong/code -> -

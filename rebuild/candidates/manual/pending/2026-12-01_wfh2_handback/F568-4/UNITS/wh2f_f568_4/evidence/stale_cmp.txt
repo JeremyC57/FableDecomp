@@ -1,0 +1,8 @@
+# stale check (cmp, no git) at hand-back: orig/ and the four header bases v the repo working tree
+orig/00b33010.cpp EQUAL
+orig/00b33010_test.cpp EQUAL
+engine/CEngineComponentRenderParams.h base EQUAL
+engine/CEngineShadowRenderer.h base EQUAL
+engine/CEngineSubPrimitiveRenderer.h base EQUAL
+engine/CEngineScene.h base EQUAL
+unit HEADERS = top HEADERS file list

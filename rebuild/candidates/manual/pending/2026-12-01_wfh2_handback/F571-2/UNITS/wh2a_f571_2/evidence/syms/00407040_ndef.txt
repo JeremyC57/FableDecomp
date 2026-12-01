@@ -1,0 +1,7 @@
+??D?$CCountedPointer@VCDriveManager@@@@QBEAAVCDriveManager@@XZ
+??_C@_13BBDEGPLJ@?$AA?$CK?$AA?$AA@
+??_C@_13FPGAJAPJ@?$AA?2?$AA?$AA@
+?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIAAVCDriveManager@@XZ
+@comp.id
+@feat.00

@@ -1,0 +1,3 @@
+?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z
+@comp.id
+@feat.00

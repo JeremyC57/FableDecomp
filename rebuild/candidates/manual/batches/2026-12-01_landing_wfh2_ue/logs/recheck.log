@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0045c614   RELOCATION_MATCH PASS   operator=
+
+WINS: 1
+  0045c614 RELOCATION_MATCH CCreatureGenerationFamilyDef::??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z

@@ -1,0 +1,4 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf303	0x00B94060	671	00b33010	answered: the stand-in RenderOcclusion line is replaced by the self ?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z (same target, same witness)
+nf303	0x00B38890	673	00b33010	answered: the stand-in GetRenderInfo line is replaced by the self ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+nf303	0x00B842B0	677	00b33010	answered: the stand-in GetListSize line is replaced by the self ?GetCount@CEngineSubPrimitiveRenderer@@QBEKW4ESubPrimitiveType@@@Z

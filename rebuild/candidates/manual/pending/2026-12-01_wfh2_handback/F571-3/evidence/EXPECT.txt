@@ -1,0 +1,7 @@
+# WH2D F571-3 tracker expectation, written before the dry run (2026-12-01)
+# Unit wh2d_f571_3: row 0x0040BB30 (self unchanged), TABLE_CHANGES replace pop_front(CRetailDeque) -> queue<ETutorialCategory>::pop at 00410ed0.
+00410ed0	split_fixable -> agree_pdb	n_spellings 2 -> 1 (the only other spelling, 0x0040BB30's ?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ, becomes the PDB self spelling)
+0040bb30	no move	agree_pdb, self unchanged
+00407330 / 0040b790 / 01375740	no move	pairs unchanged
+NEW_SPLIT	0
+counters	agree_pdb +1, split_fixable -1, nothing else

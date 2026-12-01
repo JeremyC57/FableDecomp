@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0045c614   WARN SHARED_HEADER_AVAILABLE CCreatureGenerationFamilyDef (engine/CCreatureGenerationFamilyDef.h)
+0045c614   RELOCATION_MATCH PASS   operator=
+
+WINS: 1
+  0045c614 RELOCATION_MATCH CCreatureGenerationFamilyDef::??4CCreatureGenerationFamilyDef@
+rc=0

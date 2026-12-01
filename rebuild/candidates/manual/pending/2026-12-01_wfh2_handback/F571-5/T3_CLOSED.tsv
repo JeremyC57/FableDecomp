@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf303	0x004554C6	706	004554aa	the only stand-in binding of 0x004554C6 (0x004554AA ?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z, a free function) is now ??1CInventoryDef@@UAE@XZ (Ego_r.pdb + FableWin.pdb; the landed self) through engine/CInventoryDef.h FABLE_RETAIL_CINVENTORYDEF_DTOR_DECL; table line replaced; 0x004554C6 n_spellings 2 -> 1, agree_pdb (tracker dry run)

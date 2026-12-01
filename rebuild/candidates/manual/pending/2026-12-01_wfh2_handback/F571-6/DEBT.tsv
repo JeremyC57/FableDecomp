@@ -1,0 +1,2 @@
+address	kind	note
+0045c614	test_selfcontained	pre-existing, unchanged: the HEAD test is a self-contained host model of CParentDefClassBase / the containers / CCreatureGenerationFamilyDef and does not include the engine header (RHP11-3 debt by class); PASS in both vland runs

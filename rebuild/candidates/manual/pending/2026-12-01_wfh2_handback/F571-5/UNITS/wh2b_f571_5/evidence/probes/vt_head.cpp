@@ -1,0 +1,4 @@
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CInventoryDef.h"
+class FableVt5Probe : public CInventoryDef { public: ~FableVt5Probe(); };
+FableVt5Probe::~FableVt5Probe() { }

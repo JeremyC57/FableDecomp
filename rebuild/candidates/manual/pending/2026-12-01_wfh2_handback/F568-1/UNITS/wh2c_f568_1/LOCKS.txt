@@ -1,0 +1,2 @@
+lock	owner	taken	released	note
+00734320	WH2C	2026-12-01 11:19:50 UTC (LANDING_IN_PROGRESS absent)	2026-12-01 11:28:55 UTC	unit wh2c_f568_1 held; orig/ cmp-equal to the repo at release

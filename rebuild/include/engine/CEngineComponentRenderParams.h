@@ -36,10 +36,21 @@ public:
 };
 FABLE_STATIC_ASSERT_AT(1195,sizeof(CEngineComponentLoadNewSceneParams)==140);
 #endif
+#ifdef FABLE_RETAIL_CENGINECOMPONENTRENDERPARAMS_RENDERLAYER
+// Opt-in (wfh2 WH2F, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): RenderLayer typed as Ego_r.pdb's EEngineRenderLayer
+// (struct_layouts_egor CEngineComponentRenderParams +4; engine/CEnginePrimitiveEnums.h), so a binder passes it to the PDB
+// EEngineRenderLayer parameters (CEngineScene::RenderScene / RenderSceneShadowBuffer / RenderSceneAndCheckVisibility) without a cast.
+// Same size and offset (an int-sized enum); no layout change.
+#include "engine/CEnginePrimitiveEnums.h"
+#endif
 class CEngineComponentRenderParams {
 public:
     CEngineComponentParams* Params;                                      // +0x00
+#ifdef FABLE_RETAIL_CENGINECOMPONENTRENDERPARAMS_RENDERLAYER
+    EEngineRenderLayer      RenderLayer;                                 // +0x04
+#else
     long                    RenderLayer;                                 // +0x04 EEngineRenderLayer
+#endif
     unsigned long           RenderLayerFlags;                            // +0x08 ERenderRenderLayerFlags
 };
 FABLE_STATIC_ASSERT_AT(32, sizeof(CEngineComponentRenderParams) == 0xc);

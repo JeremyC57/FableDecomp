@@ -1,0 +1,2 @@
+address	verdict	unit	note
+0x0045C614	ported	wh2e_f571_6	F571-6: onto engine/CCreatureGenerationFamilyDef.h (new ASSIGN_DECL opt-in); self unchanged; callee 0x0045C64D respelled to its FableWin self (split closed); ready to land

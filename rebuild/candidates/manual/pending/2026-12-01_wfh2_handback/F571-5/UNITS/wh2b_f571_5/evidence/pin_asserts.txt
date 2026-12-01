@@ -1,0 +1,6 @@
+engine/CInventoryDef.h                             pinned 0
+total pinned 0
+pin_asserts left the overlay unchanged
+# every FABLE_STATIC_ASSERT in the header is already _AT (grep):
+0
+10

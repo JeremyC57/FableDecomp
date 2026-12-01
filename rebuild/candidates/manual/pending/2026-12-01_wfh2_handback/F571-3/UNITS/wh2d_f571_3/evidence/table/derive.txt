@@ -1,0 +1,14 @@
+# table lines witnessed by 0040bb30 at HEAD, re-derived from the new object
+REPRODUCED	?g_tutorialsEnabled@@3_NA	01375740	0040bb30
+REPRODUCED	?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z	00407330	0040bb30
+NOT_REPRODUCED	?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ	00410ed0	0040bb30
+# new pairs v table
+other_witness	?GiveTutorialForCategory@CUserProfileManager@@QAE_NW4ETutorialCategory@@_N@Z	0040b790	006c9fa0
+same_witness	?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z	00407330	0040bb30
+same_witness	?g_tutorialsEnabled@@3_NA	01375740	0040bb30
+missing	?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ	00410ed0	
+# control: HEAD pairs v table
+other_witness	?GiveTutorialForCategory@CUserProfileManager@@QAE_NW4ETutorialCategory@@_N@Z	0040b790	006c9fa0
+same_witness	?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z	00407330	0040bb30
+same_witness	?g_tutorialsEnabled@@3_NA	01375740	0040bb30
+same_witness	?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ	00410ed0	0040bb30

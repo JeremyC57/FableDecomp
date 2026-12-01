@@ -29,5 +29,12 @@ public:
 // ?Alloc@CCreatureGenerationFamilyDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
 public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
+#ifdef FABLE_RETAIL_CCREATUREGENERATIONFAMILYDEF_ASSIGN_DECL
+// Opt-in (wfh2 WH2E, 2026-12-01, item F571-6, row 0x0045C614 CCreatureGenerationFamilyDef::operator=): Ego_r.pdb / FableWin.pdb
+// ??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z, the out-of-line copy assignment (retail 0x0045C614; slot 19 Copy 0x0045C60F jumps to it).
+// Declaration only; no layout change. Its member assignments are calls only with FABLE_RETAIL_STLP_VECTOR_ASSIGN (retail: vector<long>
+// 0x00454886, vector<ECreatureGeneratorGenerateType> 0x0045C64D).
+public: CCreatureGenerationFamilyDef& operator=(const CCreatureGenerationFamilyDef& other);
+#endif
 };
 #endif

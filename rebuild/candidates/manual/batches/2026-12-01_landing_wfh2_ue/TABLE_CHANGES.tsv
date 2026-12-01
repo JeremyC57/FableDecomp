@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z -> ??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z	0045c64d	0045c614	WH2E F571-6: 0x0045C614 now calls the PDB vector<ECreatureGeneratorGenerateType>::operator= (= 0x0045C64D's landed self) through stlport FABLE_RETAIL_STLP_VECTOR_ASSIGN; same target, same witness; the stand-in is emitted by no other landed object (census), and the new pair is tabled nowhere else

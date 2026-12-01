@@ -1,0 +1,7 @@
+# stale check 10:58Z, marker absent
+orig/0045c614.cpp == repo source
+orig/0045c614_test.cpp == repo test
+header base (overlay minus the new block) == repo header
+0045c614 payload source == repo: True test == repo: True
+reloc_bindings.tsv mtime 2026-12-01 10:19:53 (tracker base after.json 2026-12-01 10:19:58)
+self_symbols.tsv mtime 2026-12-01 10:19:52 (tracker base after.json 2026-12-01 10:19:58)

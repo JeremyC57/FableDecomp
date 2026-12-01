@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ -> ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ	00410ed0	0040bb30	WH2D F571-3: 0x0040BB30 now binds the Ego_r spelling (= 0x00410ED0 landed self) through stlport/fable_deque.h FABLE_RETAIL_STLP_QUEUE_POP_DECL_ONLY (witness501s grade_src derive); the new pair is in no table line: replace, same target and witness; census: no other landed object emits the old spelling

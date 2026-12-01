@@ -1,0 +1,2 @@
+tag	address	line	action	note
+nf303	0x00410ED0	926	close	target:00410ed0 (column 2) [wh2d_f571_3]: the census line is the stand-in table binding ?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ (made-up scope) of binder 0x0040BB30; the unit replaces it with the FableWin.pdb spelling = the landed self; tracker dry run 00410ed0 n_spellings 2 -> 1, split_fixable -> agree_pdb; see T3_CLOSED.tsv

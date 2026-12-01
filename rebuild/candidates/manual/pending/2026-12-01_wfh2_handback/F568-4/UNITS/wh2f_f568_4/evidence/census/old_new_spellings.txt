@@ -1,0 +1,67 @@
+# Old- and new-spelling census at HEAD cce341f68e (R522-6 / R522-8 / NF514, type-scoped R504-5; new spellings R508-2 / RHP14-5).
+# Text: grep -E over rebuild/src/compiled, rebuild/tests, rebuild/include, kept to files that also name CEngineSubPrimitiveRenderer|CEngineScene|CEngineOcclusionRenderer. Objects: llvm-nm (below).
+## /RenderList/ in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_FrameEnd_00b32820.cpp
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_RenderType_00b849f0.cpp
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_RenderList_00b842d0.cpp
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_RenderListTwoPass_00b84320.cpp
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_CEngineSubPrimitiveRenderer_00b84390.cpp
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_DeleteList_00b84400.cpp
+  rebuild/tests/00/b3/CEnginePrimitiveRenderer_FrameEnd_00b32820_test.cpp
+  rebuild/tests/00/b8/CEngineSubPrimitiveRenderer_RenderType_00b849f0_test.cpp
+  rebuild/tests/00/b8/CEngineSubPrimitiveRenderer_RenderList_00b842d0_test.cpp
+  rebuild/tests/00/b8/CEngineSubPrimitiveRenderer_RenderListTwoPass_00b84320_test.cpp
+  rebuild/include/engine/RECONCILE.tsv
+## /ClearList/ in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## /GetListSize/ in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## /RenderOcclusion\b/ in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## /GetRenderInfo/ in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140.cpp
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+  rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_RenderPrimitive_00b9a4a0.cpp
+  rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_RenderSubPrimitive_00b9ac30.cpp
+  rebuild/src/compiled/00/b9/CEnginePrimitiveManager2DStaticMeshes_Render2DPrimitive_00b9e950.cpp
+  rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_RenderPrimitive_00bd71b0.cpp
+  rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_Render2DPrimitive_00bd1f70.cpp
+  rebuild/tests/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140_test.cpp
+  rebuild/tests/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_RenderPrimitive_00bd71b0_test.cpp
+## /CEngineOcclusionRenderer/ in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## /g_pOcclusionRenderer/ in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## RenderList hits outside 0x00B33010 checked by hand: their RenderList names are other classes' members (listed with the symbol each file uses):
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_FrameEnd_00b32820.cpp: ResetRenderLists();
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_RenderType_00b849f0.cpp: RenderList(CSubList&,int);RenderList(list,list.RenderPass);RenderListTwoPass(CSubList&,int,int);
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_RenderList_00b842d0.cpp: CEngineSubPrimitiveRenderer::RenderList(CRetailEntryVector* list, void* params);CEngineSubPrimitiveRenderer::RenderList(CRetailEntryVector_00b842d0* list, void* params);RenderList(CRetailEntryVector_00b842d0* list, void* params);
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_RenderListTwoPass_00b84320.cpp: CEngineSubPrimitiveRenderer::RenderListTwoPass(CRetailEntryVector*, void*, void*);CEngineSubPrimitiveRenderer::RenderListTwoPass(CRetailEntryVector_00b84320* list, void* firstPassParams, void* secondPassParams);RenderListTwoPass(CRetailEntryVector_00b84320* list, void* firstPassParams, void* secondPassParams);
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_CEngineSubPrimitiveRenderer_00b84390.cpp: 
+  rebuild/src/compiled/00/b8/CEngineSubPrimitiveRenderer_DeleteList_00b84400.cpp: 
+  rebuild/tests/00/b3/CEnginePrimitiveRenderer_FrameEnd_00b32820_test.cpp: ResetRenderLists();
+  rebuild/tests/00/b8/CEngineSubPrimitiveRenderer_RenderType_00b849f0_test.cpp: CEngineSubPrimitiveRenderer::RenderList(CSubList& list,int pass);CEngineSubPrimitiveRenderer::RenderListTwoPass(CSubList& list,int pre,int pass);RenderList(CSubList&,int);
+  rebuild/tests/00/b8/CEngineSubPrimitiveRenderer_RenderList_00b842d0_test.cpp: CEngineSubPrimitiveRenderer::RenderList(&v, &params);RenderList(CRetailEntryVector_00b842d0* list, void* params);
+  rebuild/tests/00/b8/CEngineSubPrimitiveRenderer_RenderListTwoPass_00b84320_test.cpp: RenderListTwoPass(&v, &pa, &pb);RenderListTwoPass(CVec* list, void* a, void* b);
+  rebuild/include/engine/RECONCILE.tsv: 
+## GetRenderInfo outside 0x00B33010: other classes' GetRenderInfo members (CEnginePrimitiveManager*), not ?GetRenderInfo@CEngineOcclusionRenderer; the stand-in class name occurs only in 0x00B33010 (above).
+## The HEAD test rebuild/tests/00/b3/CEnginePrimitiveRenderer_Render_00b33010_test.cpp is self-contained (its own local structs; includes neither the row nor a header): no retail spelling.
+## New spellings: other landed files declaring / defining them
+### ClearType: 0 files: 
+### RenderSceneShadowBuffer: 3 files: CEngineScene_RenderSceneShadowBuffer_00b94060.cpp CEngineScene_RenderSceneOcclusion_00b94180.cpp CEngineScene_RenderPrimitiveListToShadowBuffer_00b917e0.cpp 
+### GPShadowRenderer: 34 files: CEngineClothRenderer_FrameStart_00bb1ef0.cpp CEngineClothRenderer_Render2DClothPrimitive_00bb30a0.cpp CEngineClothRenderer_RenderClothPrimitive_00bb3e80.cpp CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140.cpp CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitiveToShadowBuffer_00ba6240.cpp CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp 
+### GPSubPrimitiveRenderer: 20 files: CEnginePrimitiveManager2DSprites_RenderSpritePrim_00bb0970.cpp CEngineInternalPrimitive2DViewport_Render_00be1e70.cpp CEnginePrimitive2DViewportManager_Render2DPrimitive_00be1ba0.cpp CEnginePrimitiveOcclusionGroupManager_RenderPrimitive_00bacc50.cpp CEnginePrimitiveManager2DSprites_RenderClockPrim_00bafa00.cpp CEnginePrimitiveManagerSprites_RenderSprite_00bade40.cpp CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140.cpp CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp 
+### PeekSceneData: 11 files: CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140.cpp CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitiveToShadowBuffer_00ba6240.cpp CEnginePrimitiveRenderer_LoadNewScene_00b328c0.cpp CEngineShadowRenderer_PeekSceneData_00b38890.cpp CEnginePrimitiveManagerRepeatedStaticMeshes_RenderPrimitive_00b9a4a0.cpp CEnginePrimitiveManagerAnimatedMeshesBase_RenderPrimitiveToShadowBuffer_00bd5c90.cpp CEnginePrimitiveManagerAnimatedMeshesBase_RenderPrimitive_00bd71b0.cpp CEngineLightingManager_SetupShaderSpotLight_00b47390.cpp 
+### RenderType: 7 files: CEngineInternalPrimitive2DViewport_Render_00be1e70.cpp CEngineSubPrimitiveRenderer_RenderType_00b849f0.cpp CEngineSubPrimitiveRenderer_AddSubPrimitive_00b84580.cpp CEngineSubPrimitiveRenderer_GetCount_00b842b0.cpp CEnginePrimitiveRenderer2D_Render_00b4a700.cpp CEngineSubPrimitiveRenderer_RenderType_00b849f0_test.cpp CEnginePrimitiveRenderer2D_Render_00b4a700_test.cpp 
+### GetCount / StateManager: common words; spelled-out symbols in self_symbols: 0 / reloc_bindings: 1
+## Objects (HEAD sources, compiled at cce341f68e, work/census_obj; llvm-nm) emitting ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A:
+ 00bad2e0(U) 00bcb800(U)
+## Objects (HEAD sources, compiled at cce341f68e, work/census_obj; llvm-nm) emitting ?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A:
+ 00b9a4a0(U) 00babf70(U) 00bb6ab0(U) 00bba340(U) 00bbbf70(U) 00bbddd0(U) 00bcc700(U) 00be0cd0(U)
+## RenderList(long, bool) = ?RenderList@CEngineSubPrimitiveRenderer@@QAEXJ_N@Z: the other RenderList files declare RenderList(CSubList&, int) / (CRetailEntryVector*, void*) (type-scoped, R504-5); llvm-nm of the HEAD 0x00B849F0 object (work/link_ext): 0 lines
+## Gained pick-any copies (??0 / ??1CRenderStateScopedCaptureBlock, ?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z, ?PeekRenderingTechnique@CEngineShadowRenderer@@QBE?AW4EShadowRenderingTechnique@1@XZ) v landed selves:
+  ??0CRenderStateScopedCaptureBlock@@QAE@XZ: landed // Leaf: lines 0, self_symbols 0, reloc_bindings 0, base rec self_leaf 0
+  ??1CRenderStateScopedCaptureBlock@@QAE@XZ: landed // Leaf: lines 0, self_symbols 0, reloc_bindings 0, base rec self_leaf 0
+  ?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z: landed // Leaf: lines 0, self_symbols 0, reloc_bindings 0, base rec self_leaf 0
+  ?PeekRenderingTechnique@CEngineShadowRenderer@@QBE?AW4EShadowRenderingTechnique@1@XZ: landed // Leaf: lines 0, self_symbols 0, reloc_bindings 0, base rec self_leaf 0

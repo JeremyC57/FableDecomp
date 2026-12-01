@@ -1,0 +1,1 @@
+rc=1 (grep -i 0040bb30 over datum_witnesses / einit_anchors / einit_thunks)

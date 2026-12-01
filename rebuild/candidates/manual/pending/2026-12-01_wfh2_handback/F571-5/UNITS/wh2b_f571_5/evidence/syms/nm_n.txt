@@ -1,0 +1,5 @@
+         U ??1CInventoryDef@@UAE@XZ
+         U ??3@YAXPAX@Z
+00000000 T ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z
+00600c05 a @comp.id
+00000001 a @feat.00

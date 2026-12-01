@@ -1,0 +1,28 @@
+# grep -n -i of rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv (HEAD, 3361 lines) for 0x<addr> of the unit rows and every relocation target of both rows (HEAD and new pairs), any column
+## 0x00407040: none
+## 0x009e4b70: none
+## 0x009e4bc0: hit
+658:nf303	0x009E4BC0	port (census)	binder -: entry 189: every stand-in table line binds through a made-up scope, a free function or another real class (SAME_TYPEDIFF 1; tools/census303.py, evidence/census.tsv).
+## 0x0099b6b0: none
+## 0x0099b510: hit
+843:nf303	0x0099B510	port (census)	binder -: entry 575: every stand-in table line binds through a made-up scope, a free function or another real class (FREE 4, STANDIN 1; tools/census303.py, evidence/census.tsv).
+3139:nf404	0x0099B510 0x0099EAE0	sweep	one address, one name: reloc_bindings still binds many local-model names to ~CWideString 0x0099B510 (@dtorA_0099b510@4, @SubMemberDtor@4, @NodeSub_Dtor@4, @FableMemberDtor_006568bb@4, ...) and ~CCharString 0x0099EAE0 (@dtorB@4, ?Ring_dtor@@YIXPAURing@@@Z, ??1InitGuard@@QAE@XZ, ??1StrA@@QAE@XZ, ??1CCharString@NUISystem@@QAE@XZ, ...); respell their witnesses on
+## 0x0099be70: hit
+495:nf299	0x0099B4D0	port	landed rows 0x0099BE70 / 0x0099BF30 / 0x0099BFF0 (global CWideString operator rows) each DEFINE their own public ?UnassignString@CWideString@@QAEXXZ copy (PDB: ?UnassignString@CWideString@@IAEXXZ, protected): same-TU copy carrying a non-PDB spelling (NF299 landing)
+## 0x0099bf30: hit
+495:nf299	0x0099B4D0	port	landed rows 0x0099BE70 / 0x0099BF30 / 0x0099BFF0 (global CWideString operator rows) each DEFINE their own public ?UnassignString@CWideString@@QAEXXZ copy (PDB: ?UnassignString@CWideString@@IAEXXZ, protected): same-TU copy carrying a non-PDB spelling (NF299 landing)
+## 0x0041a540: none
+## 0x00406350: none
+## 0x00999a30: none
+## 0x013caa28: none
+## 0x00999230: none
+## 0x00999850: none
+## 0x00999760: none
+## 0x00bfe9f9: none
+## 0x0139c8a8: none
+## 0x0099af00: hit
+3331:nf460	family	NF460 held units | port	r460d (declined as built): the 7 NParticleEngine Alloc factories + 4 DatabaseClone callers (NF460 bB, 11 rows) used local models plus reinterpret_cast to an incomplete CPSCBase where class headers exist; redo on header opt-ins declaring Alloc (as the Orbit header does). r460c: 0x006F5610 (base ctor CCreatureAction_StrafeForward 0x008BFCE0) holds until it i
+## 0x00999110: none
+## 0x0143fd58: none
+## 0x0143fd54: none
+# grep of T3 lines: evidence/t3_grep.txt (no line names 0x00407040 or 0x009E4B70 in any column)

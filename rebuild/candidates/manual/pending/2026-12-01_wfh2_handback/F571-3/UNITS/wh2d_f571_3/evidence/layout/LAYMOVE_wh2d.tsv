@@ -1,0 +1,13 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0040bb30	CUserProfileManager	sizeof	sizeof=216	CUserProfileManager	sizeof	sizeof=216	SAME_OFFSET
+0040bb30	CUserProfileManager	UseNewProfileValues	12	CUserProfileManager	UseNewProfileValues	12	SAME_OFFSET
+0040bb30	CUserProfileManager	TutorialSystemEnabled	23	CUserProfileManager	TutorialSystemEnabled	23	SAME_OFFSET
+0040bb30	CUserProfileManager	PendingTutorialCategories	152	CUserProfileManager	PendingTutorialCategories	152	SAME_OFFSET
+0040bb30	CUserProfileManager	TutorialSystemEnabledNewProfile	215	CUserProfileManager	TutorialSystemEnabledNewProfile	215	SAME_OFFSET
+0040bb30	CUserProfileManager	PendingTutorialCategories.c	152	CUserProfileManager	PendingTutorialCategories.c	152	SAME_OFFSET
+0040bb30	CUserProfileManager	PendingTutorialCategories.c._M_start	152	CUserProfileManager	PendingTutorialCategories.c._M_start	152	SAME_OFFSET
+0040bb30	CUserProfileManager	PendingTutorialCategories.c._M_start._M_cur	152	CUserProfileManager	PendingTutorialCategories.c._M_start._M_cur	152	SAME_OFFSET
+0040bb30	CUserProfileManager	PendingTutorialCategories.c._M_finish	168	CUserProfileManager	PendingTutorialCategories.c._M_finish	168	SAME_OFFSET
+0040bb30	CUserProfileManager	PendingTutorialCategories.c._M_finish._M_cur	168	CUserProfileManager	PendingTutorialCategories.c._M_finish._M_cur	168	SAME_OFFSET
+0040bb30	CRetailQueue<ETutorialCategory>	sizeof	sizeof=40	std::queue<ETutorialCategory>	sizeof	sizeof=40	SAME_OFFSET
+0040bb30	CRetailDeque<ETutorialCategory>	sizeof	sizeof=40	std::deque<ETutorialCategory>	sizeof	sizeof=40	SAME_OFFSET

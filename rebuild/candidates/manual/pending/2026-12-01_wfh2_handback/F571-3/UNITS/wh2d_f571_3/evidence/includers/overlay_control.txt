@@ -1,0 +1,6 @@
+# overlay control for the ccl.py / job_obj.sh path used by the includer sample
+rows/0040bb30.cpp with FABLE_HDR_OVERLAY=<HEADERS>: 0040bb30 rc 0; object v vland new object: SYMS_EQUAL SECTIONS_EQUAL
+rows/0040bb30.cpp without overlay: 0040bb30 rc 2
+rows/0040bb30.cpp(54) : error C2039: 'empty' : is not a member of 'std::queue<T>'
+rows/0040bb30.cpp(56) : error C2039: 'front' : is not a member of 'std::queue<T>'
+rows/0040bb30.cpp(57) : error C2039: 'pop' : is not a member of 'std::queue<T>'

@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CDriveManager.h
++++ b/rebuild/include/engine/CDriveManager.h
+@@ -43,6 +43,12 @@
+     // <windows.h>'s macro made it DeleteFileW in both PDBs (likewise CreateDirectoryW). Retail 0x009E4BC0 (landed as DeleteFile).
+     // Reached through CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get() (PClass 0x013CAA28; Ego_r dynamic initializer).
+     EDriveReturn DeleteFileW(const CWideString& path);           // 0x009E4BC0
++#ifdef FABLE_RETAIL_CDRIVEMANAGER_DELETEDIRECTORY
++    // WH2A header-lane opt-in (F571-2, NF571; rows 0x00407040 CUserProfileManager::DeleteProfile and 0x009E4B70): Ego_r.pdb 0x00B36610 /
++    // FableWin.pdb 0x03088260 ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z, retail 0x009E4B70 (landed as
++    // ...QAEJ...). Declaration only; no layout change. Nested in FABLE_RETAIL_CDRIVEMANAGER (its forward enum EDriveReturn).
++    EDriveReturn DeleteDirectory(const CWideString& path);       // 0x009E4B70
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CDRIVEMANAGER_INITIALISE
+     // HP34 header-lane opt-in (F562-2, row 0x009E4AD0): Ego_r.pdb + FableWin.pdb ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z

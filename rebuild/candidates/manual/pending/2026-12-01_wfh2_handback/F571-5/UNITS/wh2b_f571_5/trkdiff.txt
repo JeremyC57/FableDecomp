@@ -1,0 +1,15 @@
+coord_base v my_base diffs 0
+my_base v unit diffs 1
+  004554c6 split_fixable -> agree_pdb | spellings 90 -> 40 | n_spellings,names,pdb_sets,spellings,status,tier
+status totals changed: {'agree_pdb': '32730 -> 32731', 'split_fixable': '3726 -> 3725'}
+NEW_SPLIT 0
+004554c6 status 'split_fixable' -> 'agree_pdb'
+004554c6 tier 'T1' -> ''
+004554c6 n_spellings 2 -> 1
+004554c6 spellings '??1CInventoryDef@@UAE@XZ (self) || ?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z (004554aa)' -> '??1CInventoryDef@@UAE@XZ (004554aa,self)'
+004554c6 pdb_sets None -> 'egor,fablewin'
+004554aa status 'rtti_identified' -> 'rtti_identified'
+004554aa tier 'T3' -> 'T3'
+004554aa n_spellings 1 -> 1
+004554aa spellings '?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z (self)' -> '?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z (self)'
+004554aa pdb_sets None -> None

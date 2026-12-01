@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf303	0x00410ED0	926	0040bb30	the only stand-in binding of 0x00410ED0 (0x0040BB30 ?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ, a made-up scope) is now ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ (FableWin.pdb; the landed self) through stlport/fable_deque.h FABLE_RETAIL_STLP_QUEUE_POP_DECL_ONLY; table line replaced; 0x00410ED0 n_spellings 2 -> 1, agree_pdb (tracker dry run)

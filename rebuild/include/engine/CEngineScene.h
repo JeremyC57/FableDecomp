@@ -6,6 +6,11 @@
 #include "fable_string.h"
 #include "engine/CEnginePrimitiveEnums.h"
 class CEngineInternalPrimitiveBase;
+#ifdef FABLE_RETAIL_CENGINESCENE_RENDERSCENE
+#include "engine/EEngineOcclusionLayer.h"
+class CEngineCamera;
+class CShadowClipVolume;
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_GETMAPAT
 // Opt-in (hand3c, row 0x00B94BF0 CEngineScene::GetMapAt): MapList typed as Ego_r.pdb's map<long, map<long, CCountedPointer<CEngineSceneMap> > >
 // (12 bytes in retail STLport: the landed outer / inner map rows 0x00B98850 / 0x00B981F0, and the out-of-line subscripts 0x00B988E0 /
@@ -20,6 +25,17 @@ class CEngineScene : public CBaseClassNonCopyable {
 public:
     void RenderEntireScene(EEngineRenderLayer layer);
     void InvalidateBoundingBoxesAndDrawDistances(); // Ego_r00A46C40/FableWin02E21B80; native00B93500
+#ifdef FABLE_RETAIL_CENGINESCENE_RENDERSCENE
+    // Opt-in (wfh1 WH1D, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): Ego_r.pdb / FableWin.pdb publics
+    // ?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z (Ego_r 0x00A46EA0 / FableWin 0x02E1DB90; retail 0x00B93F40),
+    // ?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z (0x00A46FC0 / 0x02E1E050; retail 0x00B94060)
+    // and ?RenderSceneAndCheckVisibility@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@W4EEngineOcclusionLayer@@_N@Z
+    // (0x00A47270 / 0x02E1E7E0; retail 0x00B942A0); each is a landed self. Declarations only: no layout change.
+    void RenderScene(EEngineRenderLayer layer, const CEngineCamera& camera);                                   // 0x00B93F40
+    void RenderSceneShadowBuffer(EEngineRenderLayer layer, const CShadowClipVolume& clip_volume);              // 0x00B94060
+    void RenderSceneAndCheckVisibility(EEngineRenderLayer layer, const CEngineCamera& camera,
+                                       EEngineOcclusionLayer occlusion_layer, bool check_visibility);          // 0x00B942A0
+#endif
 #ifdef FABLE_RETAIL_CENGINESCENE_PRELOADPRIMITIVES
     // hand3c opt-in (row 0x00B328C0 CEnginePrimitiveRenderer::LoadNewScene): Ego_r.pdb / FableWin.pdb ?PreloadPrimitives@CEngineScene@@QAE_N...K@Z
     // overloads (camera / bounding sphere / shadow clip volume + position), out of line in retail. Declarations only: no layout change.

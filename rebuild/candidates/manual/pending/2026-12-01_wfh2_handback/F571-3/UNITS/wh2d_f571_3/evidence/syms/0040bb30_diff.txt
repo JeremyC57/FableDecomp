@@ -1,0 +1,17 @@
+0a1
+> 00000000 T ??D?$_Deque_iterator@W4ETutorialCategory@@U?$_Nonconst_traits@W4ETutorialCategory@@@std@@@std@@QBEAAW4ETutorialCategory@@XZ
+5,8c6,9
+< 00000000 T ?empty@?$CRetailDeque@W4ETutorialCategory@@@@QBE_NXZ
+< 00000000 T ?empty@?$CRetailQueue@W4ETutorialCategory@@@@QBE_NXZ
+< 00000000 T ?front@?$CRetailDeque@W4ETutorialCategory@@@@QAEAAW4ETutorialCategory@@XZ
+< 00000000 T ?front@?$CRetailQueue@W4ETutorialCategory@@@@QAEAAW4ETutorialCategory@@XZ
+---
+> 00000000 T ?empty@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QBE_NXZ
+> 00000000 T ?empty@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QBE_NXZ
+> 00000000 T ?front@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEAAW4ETutorialCategory@@XZ
+> 00000000 T ?front@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEAAW4ETutorialCategory@@XZ
+10,11c11
+< 00000000 T ?pop@?$CRetailQueue@W4ETutorialCategory@@@@QAEXXZ
+<          U ?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ
+---
+>          U ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ

@@ -1,0 +1,10 @@
+# table lines witnessed by 0045c614 at HEAD, re-derived from the new object
+NOT_REPRODUCED	??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z	0045c64d	0045c614
+# new pairs v table
+other_witness	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z	00454886	00afe660
+missing	??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z	0045c64d	
+other_witness	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	00431ed0	00471e17
+# control: HEAD pairs v table
+same_witness	??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z	0045c64d	0045c614
+other_witness	??4CLongVector@@QAEAAU0@ABU0@@Z	00454886	004ec174
+other_witness	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z	00431ed0	00471e17

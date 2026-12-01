@@ -1,0 +1,15 @@
+??0CWideString@@QAE@PBG@Z
+??1CWideString@@QAE@XZ
+??H@YI?AVCWideString@@ABV0@0@Z
+??H@YI?AVCWideString@@ABV0@PBG@Z
+?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z
+?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z
+?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ
+?GetValidProfileName@@YI?AVCWideString@@ABV1@@Z
+?IsPathFile@CAFile@@SI_NABVCWideString@@@Z
+?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A
+?PathExists@CAFile@@SI_NABVCWideString@@@Z
+?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z
+?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z
+@__security_check_cookie@4
+___security_cookie

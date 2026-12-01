@@ -1,0 +1,4 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh2/F571-5/UNITS/wh2b_f571_5): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: claim wfh2 is still claimed (set it to done first)
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh2/F571-5/work/lc_pre/UNEXPECTED.txt
+rc=1

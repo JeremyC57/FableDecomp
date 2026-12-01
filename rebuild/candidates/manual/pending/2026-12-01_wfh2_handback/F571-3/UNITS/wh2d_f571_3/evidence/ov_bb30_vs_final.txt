@@ -1,0 +1,7 @@
+# NF571 ov/bb30 fable_deque.h v this unit's final overlay (the only change after the gates ran: one comment word, same line count)
+257c257
+<  // inline, pop() declared only: retail calls the out-of-line queue<ETutorialCategory>::pop COMDAT 0x00410ED0 (Ego_r.pdb
+---
+>  // inline, pop() declared only: retail calls the out-of-line queue<ETutorialCategory>::pop COMDAT 0x00410ED0 (FableWin.pdb
+290
+290

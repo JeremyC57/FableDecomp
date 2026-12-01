@@ -1,0 +1,6 @@
+## apply_table.py TABLE_CHANGES.tsv --dry
+{'replace': 4, 'delete': 2} misses 0
+multi-target before 21 after 21 new []
+## apply_table.py HAND_TABLE_CHANGES.tsv --dry
+{'rewitness': 2} misses 0
+multi-target before 21 after 21 new []

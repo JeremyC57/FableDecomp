@@ -109,6 +109,13 @@ public:
     // out-of-line copy constructor 0x00B38600 into its own frame, 0x00B9A71D..0x00B9A72B).
     const CShadowRendererSceneData PeekSceneData() { return SceneData; }
 #endif
+#if defined(FABLE_RETAIL_CENGINESHADOWRENDERER_PEEKSCENEDATA_DECL) && !defined(FABLE_RETAIL_CENGINESHADOWRENDERER_PEEKSCENEDATA)
+    // Opt-in (wfh1 WH1D, F568-4, row 0x00B33010 CEnginePrimitiveRenderer::Render): the same FableWin.pdb (one PDB set)
+    // ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ, called out of line there (retail 0x00B38890, the landed
+    // self; 0x00B330E9 `lea edx,[esp+14h] ; push edx ; call 0x00B38890`, then `add eax,110h` = CasterClipVolume). Declaration only; the
+    // _PEEKSCENEDATA inline body above is the same function.
+    const CShadowRendererSceneData PeekSceneData();                      // 0x00B38890
+#endif
 private:
 #ifdef FABLE_RETAIL_CENGINESHADOWRENDERER_INITIALISETEXTURES
     // Retail opt-in (Codex pass 24): both PDB names and call at 0x00B504FB.

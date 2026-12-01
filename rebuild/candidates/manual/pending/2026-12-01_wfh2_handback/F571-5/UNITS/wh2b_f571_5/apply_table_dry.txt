@@ -1,0 +1,6 @@
+## TABLE_CHANGES.tsv (apply_table.py --dry, FABLE_ROOT=/home/user/FableDecomp)
+{'replace': 1} misses 0
+multi-target before 21 after 21 new []
+## HAND_TABLE_CHANGES.tsv (apply_table.py --dry, FABLE_ROOT=/home/user/FableDecomp)
+{} misses 0
+multi-target before 21 after 21 new []

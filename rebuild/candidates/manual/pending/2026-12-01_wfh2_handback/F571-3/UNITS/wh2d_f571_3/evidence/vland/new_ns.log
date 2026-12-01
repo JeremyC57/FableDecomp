@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0040bb30   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0040bb30   RELOCATION_MATCH PASS   ProcessPendingTutorials
+
+WINS: 1
+  0040bb30 RELOCATION_MATCH CUserProfileManager::?ProcessPendingTutorials@CUserProfileManager@@QAEXXZ
+rc=0

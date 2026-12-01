@@ -1,0 +1,5 @@
+## set 0: 6 objects, duplicates 0 
+## set 1: 7 objects, duplicates 1 
+  DUP ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z plant_00b33010.obj new_00b33010.obj;
+## added by set 1: 1
+  NEWDUP ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z plant_00b33010.obj new_00b33010.obj;

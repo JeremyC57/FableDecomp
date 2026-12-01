@@ -1,0 +1,7 @@
+engine/CDriveManager.h                             pinned 0
+total pinned 0
+header unchanged by pin_asserts (cmp equal)
+35:FABLE_STATIC_ASSERT_AT(26, sizeof(CDriveManager)==8);
+64:FABLE_STATIC_ASSERT_AT(43, sizeof(CDriveManager) == 0x8);
+65:FABLE_STATIC_ASSERT_AT(44, offsetof(CDriveManager, __vftable) == 0x0);
+66:FABLE_STATIC_ASSERT_AT(45, offsetof(CDriveManager, SystemManager) == 0x4);

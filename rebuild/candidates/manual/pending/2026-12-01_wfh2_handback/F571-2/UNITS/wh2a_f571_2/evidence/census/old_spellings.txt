@@ -1,0 +1,53 @@
+# old-spelling census (text) over rebuild/src rebuild/include rebuild/tests at HEAD
+## ?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z: files declaring a CDriveManager::DeleteDirectory member (grep -rn 'DeleteDirectory')
+rebuild/src/compiled/00/40/CUserProfileManager_DeleteProfile_00407040.cpp:9://          `__fastcall`), CDriveManager::DeleteFile @ 0x009E4BC0 and DeleteDirectory @ 0x009E4B70 on the drive manager held
+rebuild/src/compiled/00/40/CUserProfileManager_DeleteProfile_00407040.cpp:52:    long DeleteDirectory(const CWideString& path);  // 0x009E4B70
+rebuild/src/compiled/00/40/CUserProfileManager_DeleteProfile_00407040.cpp:76:    CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteDirectory(directory);
+rebuild/src/compiled/00/9e/CDriveManager_CreateDirectoryW_009e4da0.cpp:14://   the same layout, as the landed siblings DriveExists 0x009E4AE0 / DeleteDirectory 0x009E4B70 / GetDriveFromPath 0x009E4C70.
+rebuild/src/compiled/00/9e/CDriveManager_DeleteDirectory_009e4b70.cpp:1:// CDriveManager::DeleteDirectory(const CWideString&) -- remove the directory at the full path of the given path; on failure read the last error and
+rebuild/src/compiled/00/9e/CDriveManager_DeleteDirectory_009e4b70.cpp:28:    long DeleteDirectory(const CWideString& path);
+rebuild/src/compiled/00/9e/CDriveManager_DeleteDirectory_009e4b70.cpp:31:long CDriveManager::DeleteDirectory(const CWideString& path)
+rebuild/src/compiled/00/9e/CDriveManager_DeleteFile_009e4bc0.cpp:1:// CDriveManager::DeleteFileW(const CWideString&) -- (the chunk label repeats "DeleteDirectory"; the import at 0x0143FE34 is DeleteFileW) delete the file
+rebuild/tests/00/40/CUserProfileManager_DeleteProfile_00407040_test.cpp:38:    long DeleteDirectory(const CWideString& p) { std::strcat(g_log, "D:"); std::strcat(g_log, p.s); std::strcat(g_log, ";"); return 1; }
+rebuild/tests/00/40/CUserProfileManager_DeleteProfile_00407040_test.cpp:55:    g_pDriveManager->DeleteDirectory(directory);
+rebuild/tests/00/9e/CDriveManager_DeleteDirectory_009e4b70_test.cpp:13:class CDriveManager { public: void* vt; void* sm; long DeleteDirectory(const CWideString& path) { CWideString fullPath = ConvertPathToFullPath(path);
+rebuild/tests/00/9e/CDriveManager_DeleteDirectory_009e4b70_test.cpp:14:int main() { wchar_t16 raw[2] = { 'x', 0 }; CWideString in; in.m_pchData = raw; CDriveManager d; g_apiOk = 1; long r1 = d.DeleteDirectory(in); int d1
+## ?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z: non-comment 'DeleteFile' (not DeleteFileW) lines
+rebuild/src/compiled/00/4a/CWorld_LoadHeroStateInternal_004a2d70.cpp:9:// CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteFile(autosave) (0x009E4BC0, static counted pointer 0x013CAA28). ~CWideString 0x0099B510.
+rebuild/src/compiled/00/4a/CWorld_LoadHeroStateInternal_004a2d70.cpp:62:    long DeleteFile(const CWideString& path);           // 0x009E4BC0
+rebuild/src/compiled/00/4a/CWorld_LoadHeroStateInternal_004a2d70.cpp:88:                CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteFile(autosave);
+rebuild/src/compiled/00/40/CUserProfileManager_DeleteProfile_00407040.cpp:9://          `__fastcall`), CDriveManager::DeleteFile @ 0x009E4BC0 and DeleteDirectory @ 0x009E4B70 on the drive manager held
+rebuild/src/compiled/00/40/CUserProfileManager_DeleteProfile_00407040.cpp:51:    long DeleteFile(const CWideString& path);       // 0x009E4BC0
+rebuild/src/compiled/00/40/CUserProfileManager_DeleteProfile_00407040.cpp:73:                CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().DeleteFile(data.FileName);
+rebuild/src/compiled/00/9e/CDriveManager_DriveExists_009e4ae0.cpp:7:// the same layout (as the landed CDriveManager::DeleteFile 0x009E4BC0). wchar_t is `unsigned short` under the era defaults.
+rebuild/src/compiled/00/9e/CDriveManager_DeleteFile_009e4bc0.cpp:24:// the source wrote DeleteFile and <windows.h>'s macro renamed the member and the API call alike; the call is the global import (`::`).
+rebuild/tests/00/4a/CWorld_LoadHeroStateInternal_004a2d70_test.cpp:39:    long DeleteFile(const CWideString& path);           // 0x009E4BC0
+rebuild/tests/00/4a/CWorld_LoadHeroStateInternal_004a2d70_test.cpp:68:                g_pDriveManager->DeleteFile(autosave);
+rebuild/tests/00/4a/CWorld_LoadHeroStateInternal_004a2d70_test.cpp:137:long CDriveManager::DeleteFile(const CWideString& path)
+rebuild/tests/00/6c/CLevelLoaderCObjectCLevelFiles_operator_006c2940_test.cpp:6:static void DeleteFile(void* p) { ++g_freedFiles; (void)p; }
+rebuild/tests/00/6c/CLevelLoaderCObjectCLevelFiles_operator_006c2940_test.cpp:23:    Info i1 = { 1, DeleteFile, &f1 }, i2 = { 2, DeleteFile, &f2 }, i3 = { 1, DeleteFile, &f3 }, i4 = { 1, DeleteFile, &f4 };
+rebuild/tests/00/a2/CPhysicsMeshData_BuildMesh_00a25d20_test.cpp:129:static void __fastcall DeleteFile(void* data) { if (data == kFile) ++g_fileDeletes; }
+rebuild/tests/00/a2/CPhysicsMeshData_BuildMesh_00a25d20_test.cpp:137:    r.Info->RefCount = 1; r.Info->DeleteFunc = DeleteFile; r.Info->Data = kFile;
+rebuild/tests/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24470_test.cpp:7:static void DeleteFile(void*) { g_log[g_n++] = 'F'; }
+rebuild/tests/00/a2/C3DMeshLODInfo_C3DMeshLODInfo_00a24470_test.cpp:26:    p->FileData.Data = &d; p->FileData.Info_ = MakeInfo(DeleteFile, 1);
+rebuild/tests/00/52/CThingManager_LoadFromFile_00521ae0_test.cpp:198:static void __fastcall DeleteFile(void* object) { (void)object; ++g_deleted; }
+rebuild/tests/00/52/CThingManager_LoadFromFile_00521ae0_test.cpp:225:        CCountedData* data = new CCountedData; data->Count = 1; data->Deleter = DeleteFile; data->Object = 0;
+rebuild/tests/00/52/CThingManager_LoadFromFile_00521ae0_test.cpp:236:        CCountedData* data = new CCountedData; data->Count = 2; data->Deleter = DeleteFile; data->Object = 0;
+rebuild/tests/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0_test.cpp:9:static void DeleteFile(void*) { ++g_fileDeletes; Log('D'); }
+rebuild/tests/00/9f/CGraphicInfoFrameCFrameData_CFrameData_009fe6c0_test.cpp:36:    f->FileData.Data = 0; f->FileData.Info = new CCPPointerInfo; f->FileData.Info->RefCount = 1; f->FileData.Info->DeleteFunc = DeleteFile; 
+rebuild/tests/00/40/CUserProfileManager_DeleteProfile_00407040_test.cpp:37:    long DeleteFile(const CWideString& p) { std::strcat(g_log, "F:"); std::strcat(g_log, p.s); std::strcat(g_log, ";"); return 1; }
+rebuild/tests/00/40/CUserProfileManager_DeleteProfile_00407040_test.cpp:52:                g_pDriveManager->DeleteFile(data.FileName);
+## table lines naming either old spelling (reloc_bindings.tsv)
+32581:?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z	009e4b70	00407040
+32582:?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z	009e4bc0	00407040
+## self_symbols lines naming either old spelling
+18198:009e4b70	?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z	RELOCATION_MATCH	DeleteDirectory
+## object check: 0x004A2D70 HEAD source graded (witness501s grade_src, catalog flags none): status / pairs naming CDriveManager
+status RELOCATION_MATCH leaf ?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z
+pair [201, 'dir32', '?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A', '013caa28']
+pair [211, 'DISP32', '?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z', '009e4bc0']
+## verdict
+- QAEJ DeleteDirectory: emitted by 0x00407040 (call) and defined by 0x009E4B70 (self) only; both respell in this run. The HEAD tests of 0x009E4B70 /
+  0x00407040 carry their own host-only CDriveManager (test objects, not landed rows). After the unit no landed object emits it: the table line is replaced.
+- QAEJ DeleteFile: still emitted by the landed 0x004A2D70 (untabled at HEAD). The 00407040 line is kept and rewitnessed to 004a2d70 (HAND_TABLE_CHANGES);
+  0x009E4BC0 stays split_fixable with 2 spellings (follow-up: 0x004A2D70 onto engine/CDriveManager.h FABLE_RETAIL_CDRIVEMANAGER, no header change needed).

@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F571-3	1 (0x0040BB30; target 0x00410ED0 moves split_fixable -> agree_pdb)	1	0	add-only opt-in FABLE_RETAIL_STLP_QUEUE_POP_DECL_ONLY in stlport/fable_deque.h; unit wh2d_f571_3, full gates passed

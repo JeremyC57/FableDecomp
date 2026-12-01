@@ -1,0 +1,17 @@
+# EXPECT (WH2F F568-4), written before the callee / link / name_gate / tracker runs; HEAD cce341f68e. Probe 1 (vland) and objcmp already ran.
+callee pairs: HEAD RELOCATION_MATCH 892 v new RELOCATION_MATCH 892, same offsets; differential exactly the held unit's 8 lost / 8 gained
+  (ClearList->ClearType, GetListSize->GetCount, GetRenderInfo->PeekSceneData, RenderOcclusion->RenderSceneShadowBuffer, RenderList->RenderType,
+  g_pOcclusionRenderer->GPShadowRenderer, g_pEngineSubPrimitiveRenderer->GPSubPrimitiveRenderer, g_pRenderStateManager->CRenderStateCaptureBlock::StateManager).
+  The params port adds no pair (CEngineComponentRenderParams / CEngineComponentParams are reached through `params` only, no symbol).
+definer link: unit set = HEAD objects of 0x00B842B0 / 0x00B38890 / 0x00B94060 / 0x00B849F0 / 0x00B847B0 + HEAD 0x00B33010 v the same + new
+  0x00B33010: duplicates 0 -> 0, added 0. Control = new set + a planted second copy of the new 0x00B33010 object: added exactly 1,
+  ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z (the only strong definition in the object; the rest are pick-any).
+name_gate: HEAD FAIL with SHARED_HEADER CRenderStateManager / CEngineSubPrimitiveRenderer / CEngineScene / CCamera /
+  CEngineComponentRenderParams / CEnginePrimitiveRenderer; new: only the kept CEnginePrimitiveRenderer SHARED_HEADER (+ its LOCAL_CLASS
+  CEngineRendererBase), the kept PreRenderLayer(long) pair and catalog RELOC_NAME labels: strictly fewer findings than HEAD and than the
+  held unit's FAIL(8).
+includer sample objeq: every sampled row SYMS_EQUAL SECTIONS_EQUAL (the new opt-in macros are defined by no landed row).
+tracker dry run (base = own sandbox base at HEAD): moves 0x00B38890 / 0x00B842B0 / 0x00B94060 / 0x01436E60 split_fixable -> agree_pdb,
+  0x00B847B0 split_unknown -> split_fixable (RWH1D-4, accepted narrowing); 0x00B32AD0 stays split_fixable; 0 NEW_SPLIT; 0x00B849F0
+  spelling count 3 -> 2 (no status move).
+apply_table --dry: replace 4, delete 2, misses 0, multi-target 21 -> 21; HAND rewitness 2, misses 0, 21 -> 21.

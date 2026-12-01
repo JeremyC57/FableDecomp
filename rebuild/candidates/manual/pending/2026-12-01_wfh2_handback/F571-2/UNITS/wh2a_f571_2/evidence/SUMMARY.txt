@@ -1,0 +1,3 @@
+00407040	leaf=?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z defined=1	leaf_raw_equal True leaf_masked_equal True 382 382	DRECTVE_EQUAL	neq_new=0 neq_head=0
+009e4b70	leaf=?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z defined=1	leaf_raw_equal True leaf_masked_equal True 70 70	DRECTVE_EQUAL	neq_new=0 neq_head=0
+G38_DONE

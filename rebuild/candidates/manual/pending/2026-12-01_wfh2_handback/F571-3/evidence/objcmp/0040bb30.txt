@@ -1,0 +1,14 @@
+graded True ?ProcessPendingTutorials@CUserProfileManager@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 89 89
+DEF ??D?$_Deque_iterator@W4ETutorialCategory@@U?$_Nonconst_traits@W4ETutorialCategory@@@std@@@std@@QBEAAW4ETutorialCategory@@XZ - -> pickany/code
+DEF ?empty@?$CRetailDeque@W4ETutorialCategory@@@@QBE_NXZ pickany/code -> -
+DEF ?empty@?$CRetailQueue@W4ETutorialCategory@@@@QBE_NXZ pickany/code -> -
+DEF ?empty@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QBE_NXZ - -> pickany/code
+DEF ?empty@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QBE_NXZ - -> pickany/code
+DEF ?front@?$CRetailDeque@W4ETutorialCategory@@@@QAEAAW4ETutorialCategory@@XZ pickany/code -> -
+DEF ?front@?$CRetailQueue@W4ETutorialCategory@@@@QAEAAW4ETutorialCategory@@XZ pickany/code -> -
+DEF ?front@?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAEAAW4ETutorialCategory@@XZ - -> pickany/code
+DEF ?front@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEAAW4ETutorialCategory@@XZ - -> pickany/code
+DEF ?pop@?$CRetailQueue@W4ETutorialCategory@@@@QAEXXZ pickany/code -> -
+UND ?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ - new
+UND ?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ head -

@@ -1,0 +1,7 @@
+# HEAD grade RELOCATION_MATCH (28 bytes), new grade RELOCATION_MATCH (28 bytes)
+# differential: pairs lost (<) / gained (>), (symbol, target); offsets: HEAD [4, 17] / new [4, 17]
+< ?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z 004554c6
+> ??1CInventoryDef@@UAE@XZ 004554c6
+# absolute: every new pair v its target self (tracker base rec)
+SELF_EQ 004554c6 ??1CInventoryDef@@UAE@XZ self=??1CInventoryDef@@UAE@XZ status=split_fixable
+SELF_EQ 00bfe9bc ??3@YAXPAX@Z self=??3@YAXPAX@Z status=agree_pdb

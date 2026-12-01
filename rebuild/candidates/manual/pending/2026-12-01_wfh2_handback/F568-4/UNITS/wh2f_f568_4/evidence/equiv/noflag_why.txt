@@ -1,0 +1,66 @@
+00b23bc0	src	NOT_INCLUDED	engine/CEngine.h engine/CEnginePrimitiveRenderer.h
+00b23bc0	test	NOT_INCLUDED	
+00b31e90	src	NOT_INCLUDED	engine/CEnginePrimitiveRenderer.h
+00b31e90	test	NOT_INCLUDED	
+00b31ec0	src	NOT_INCLUDED	engine/CEnginePrimitiveRenderer.h
+00b31ec0	test	NOT_INCLUDED	
+00b31ef0	src	NOT_INCLUDED	engine/CEnginePrimitiveRenderer.h
+00b31ef0	test	NOT_INCLUDED	
+00b31f20	src	NOT_INCLUDED	engine/CEnginePrimitiveRenderer.h
+00b31f20	test	NOT_INCLUDED	
+00b31f50	src	NOT_INCLUDED	engine/CEnginePrimitiveRenderer.h
+00b31f50	test	NOT_INCLUDED	
+00b31f70	src	NOT_INCLUDED	engine/CEnginePrimitiveRenderer.h
+00b31f70	test	NOT_INCLUDED	
+00b31fa0	src	NOT_INCLUDED	engine/CEnginePrimitiveRenderer.h
+00b31fa0	test	NOT_INCLUDED	
+00b32100	src	NOT_INCLUDED	engine/CRenderManager.h engine/CEnginePrimitiveRenderer.h engine/C3DVector.h
+00b32100	test	NOT_INCLUDED	
+00b32230	src	NOT_INCLUDED	fable_compiler.h engine/CRenderManager.h engine/CEnginePrimitiveRenderer.h engine/CEngineLightingManager.h
+00b32230	test	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveRenderer.h engine/CRenderStateManager.h engine/CEngineLightingManager.h
+00b32300	src	NOT_INCLUDED	fable_compiler.h engine/CEngineLightingManager.h engine/CRenderManager.h engine/CRGBColour.h engine/CEnginePrimitiveRenderer.h
+00b32300	test	NOT_INCLUDED	
+00b32ad0	src	NOT_INCLUDED	engine/CEngineLightingManager.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CEnginePrimitiveRenderer.h
+00b32ad0	test	NOT_INCLUDED	
+00b32e90	src	NOT_INCLUDED	engine/CBaseClass.h engine/CEnginePrimitiveRenderer.h
+00b32e90	test	NOT_INCLUDED	
+00b32f20	src	NOT_INCLUDED	stlport/fable_containers.h engine/CCountedPointer.h engine/CEnginePrimitiveHandle.h engine/CEngineInternalPrimitiveStaticMesh.h engine/CEnginePrimitiveManagerStaticMeshesBase.h engine/CEnginePrimitiveRenderer.h
+00b32f20	test	NOT_INCLUDED	
+00b38cb0	src	NOT_INCLUDED	engine/CEnginePrimitiveRenderer.h
+00b38cb0	test	NOT_INCLUDED	
+00b482a0	src	NOT_INCLUDED	engine/CEngineLightingManager.h engine/CEnginePrimitiveRenderer.h engine/CEnginePrimitiveTypeInfo.h engine/CMemoryAllocator.h
+00b482a0	test	NOT_INCLUDED	
+00b8b780	src	NOT_INCLUDED	fable_compiler.h fable_assert.h engine/Direct3D9Types.h engine/CSurface.h engine/CTexture.h engine/CBaseClass.h engine/CRenderTarget.h engine/CDisplayManager.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CRenderStateCaptureBlock.h engine/CScopedShadersEnable.h engine/CEngineCamera.h engine/CMatrix3x4.h engine/C3DVector.h engine/C4DVector.h engine/CRGBColour.h engine/C3DBoundingSphere.h engine/CTVertexRHWColTex1.h engine/CVertexBufferWin32.h engine/CEnginePrimitiveManagerMeshBase.h engine/CEnginePrimitiveManagerStaticMeshesBase.h engine/C3DPrimitive2.h engine/C3DMesh2.h engine/C3DTextureStages.h engine/CGraphicInfo.h engine/CGraphicDataBank.h engine/CEngineResourceManager.h engine/CEnginePrimitiveRenderer.h engine/CEnginePrimitiveRenderUtil.h engine/CEngine.h engine/CEngineBillboardGenerator.h engine/GFFloatToLongFloor.h
+00b8b780	test	NOT_INCLUDED	
+00ba1b00	src	NOT_INCLUDED	fable_compiler.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CIndexBuffer.h engine/CTexture.h engine/CVertexBufferWin32.h engine/CVertexShader.h engine/CPixelShader.h engine/CRGBFloatColour.h engine/C4DVector.h engine/CEnginePrimitiveRenderUtil.h engine/CEnginePrimitiveRendererSharedData.h engine/CEnginePrimitiveRenderer.h engine/CEnginePrimitiveManagerStaticMeshesBase.h engine/CArray.h
+00ba1b00	test	NOT_INCLUDED	
+00ba48f0	src	NOT_INCLUDED	engine/CEnginePrimitiveManagerMeshBase.h engine/CEnginePrimitiveManagerStaticMeshesBase.h engine/C3DPrimitive2.h engine/C3DMesh2.h engine/CGraphicInfo.h engine/CEnginePrimitiveRenderer.h
+00ba48f0	test	NOT_INCLUDED	
+00ba6fa0	src	NOT_INCLUDED	fable_compiler.h fable_assert.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CRenderStateCaptureBlock.h engine/CEngineLightingManager.h engine/CEngineCamera.h engine/CEnginePrimitiveRenderer.h engine/CEngineOcclusionManager.h engine/CEnginePrimitiveManagerStaticMeshesBase.h engine/CEngineSubPrimitiveStaticMesh.h engine/CEngineInternalPrimitiveMorphedStaticMesh.h engine/CGraphicInfo.h engine/CMeshDataBank.h engine/C3DMeshInfo.h engine/C3DMesh2.h engine/C3DPrimitive2.h engine/C3DTextureStages.h engine/CVertexBufferWin32.h engine/GFFloatToLongFloor.h engine/GFLimit.h engine/CEngineMeshEffect.h engine/CEngineInternalPrimitiveStaticMesh.h engine/C3DMeshMaterial.h engine/C3DClothPrimitive.h
+00ba6fa0	test	NOT_INCLUDED	
+00ba77b0	src	NOT_INCLUDED	fable_compiler.h fable_assert.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CRenderStateCaptureBlock.h engine/CEngineLightingManager.h engine/CEngineCamera.h engine/CEnginePrimitiveRenderer.h engine/CEngineOcclusionManager.h engine/CEnginePrimitiveManagerStaticMeshesBase.h engine/CEngineSubPrimitiveStaticMesh.h engine/CEngineInternalPrimitiveMorphedStaticMesh.h engine/CGraphicInfo.h engine/CMeshDataBank.h engine/C3DMeshInfo.h engine/C3DMesh2.h engine/C3DPrimitive2.h engine/C3DTextureStages.h engine/CVertexBufferWin32.h engine/GFFloatToLongFloor.h engine/GFLimit.h engine/CEngineMeshEffect.h engine/CEngineInternalPrimitiveStaticMesh.h engine/C3DMeshMaterial.h engine/C3DClothPrimitive.h
+00ba77b0	test	NOT_INCLUDED	
+00ba9830	src	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveRenderer.h engine/CEnginePrimitiveManagerMeshBase.h engine/C3DMeshMaterial.h engine/CGraphicDataBank.h engine/CGraphicInfo.h engine/CGraphicInfoFrame.h
+00ba9830	test	NOT_INCLUDED	
+00bae2d0	src	NOT_INCLUDED	fable_compiler.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CRenderStateCaptureBlock.h engine/CScopedShadersEnable.h engine/CEnginePrimitiveRenderer.h engine/CEngineRenderEnums.h engine/CEnginePrimitiveEnums.h engine/CEngineInternalPrimitiveBase.h engine/CEnginePrimitiveManager2DSprites.h engine/CEngineSubPrimitive2DSprite.h engine/CEngineSubPrimitive2DClockSprite.h engine/CVertexShader.h engine/CPixelShader.h engine/CRGBColour.h engine/CRGBFloatColour.h engine/C4DVector.h engine/CEnginePrimitiveRenderUtil.h engine/CEnginePrimitiveTypeInfo.h engine/CEnginePrimitive2DViewportManager.h engine/C2DAlphaMaskInfo.h engine/GFDebugPDynamicCast.h
+00bae2d0	test	NOT_INCLUDED	
+00bc25f0	src	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveManagerParticleMeshGroup.h engine/CEngineInternalPrimitiveParticleMeshGroup.h engine/CEngineInternalPrimitiveParticleMesh.h engine/CEngineSubPrimitiveBase.h engine/CEngineRenderEnums.h engine/CEnginePrimitiveManagerParticleGroup.h engine/CEnginePrimitiveTypeInfo.h engine/CEnginePrimitiveRenderer.h engine/CEngineLightingManager.h engine/CEngineScreenEffectDisplacementRenderer.h engine/CEngineCamera.h engine/CCountedPointer.h engine/CBankFile.h engine/CGraphicDataBank.h engine/CMeshDataBank.h engine/C3DMeshInfo.h engine/C3DMesh2.h engine/CRGBFloatColour.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/GFDebugPDynamicCast.h
+00bc25f0	test	NOT_INCLUDED	
+00bf12a0	src	NOT_INCLUDED	stlport/fable_containers.h engine/CCountedPointer.h engine/CEnginePrimitiveHandle.h engine/CEngineInternalPrimitiveStaticMesh.h engine/CEnginePrimitiveManagerStaticMeshesBase.h engine/CBankFile.h engine/CMeshDataBank.h engine/C3DMeshInfo.h engine/C3DMeshStats.h engine/C3DMesh2.h engine/CEngineResourceManager.h engine/CEnginePrimitiveRenderer.h engine/CEnginePrimitiveRenderUtil.h
+00bf12a0	test	NOT_INCLUDED	
+00bf18b0	src	NOT_INCLUDED	stlport/fable_containers.h engine/CCountedPointer.h engine/CEnginePrimitiveHandle.h engine/CEngineInternalPrimitiveStaticMesh.h engine/CEnginePrimitiveManagerStaticMeshesBase.h engine/CBankFile.h engine/CMeshDataBank.h engine/C3DMeshInfo.h engine/C3DMeshStats.h engine/C3DMesh2.h engine/CEngineInternalPrimitiveAnimatedMesh.h engine/CEngineResourceManager.h engine/CEnginePrimitiveRenderer.h engine/CEnginePrimitiveRenderUtil.h
+00bf18b0	test	NOT_INCLUDED	
+00bf9cc0	src	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveRenderer.h engine/CMovableResource.h engine/CIVCountedPointeeBase.h engine/CEnginePersistentPrimitiveBase.h engine/CBaseClass.h
+00bf9cc0	test	NOT_INCLUDED	fable_compiler.h
+00bfa920	src	NOT_INCLUDED	fable_compiler.h engine/CBaseClassNonCopyable.h engine/CMovableResource.h engine/CEnginePrimitiveHandle.h engine/CEnginePrimitiveRenderer.h engine/CEngineFadeDistance.h engine/CRGBColour.h engine/CMatrix3x4.h engine/C3DBoundingBox.h engine/C3DBoundingSphere.h engine/C3DMeshInfo.h
+00bfa920	test	NOT_INCLUDED	
+00bfaae0	src	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveRenderer.h engine/CMovableResource.h engine/CIVCountedPointeeBase.h engine/CEnginePersistentPrimitiveBase.h engine/CBaseClass.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfaae0	test	NOT_INCLUDED	fable_compiler.h
+00bfaba0	src	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveRenderer.h engine/CMovableResource.h engine/CIVCountedPointeeBase.h engine/CEnginePersistentPrimitiveBase.h engine/CBaseClass.h
+00bfaba0	test	NOT_INCLUDED	fable_compiler.h
+00bfacc0	src	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveRenderer.h engine/CMovableResource.h engine/CIVCountedPointeeBase.h engine/CEnginePersistentPrimitiveBase.h engine/CBaseClass.h
+00bfacc0	test	NOT_INCLUDED	fable_compiler.h
+00bfad90	src	NOT_INCLUDED	engine/C3DVector.h engine/C3DMeshInfo.h engine/CBaseClassNonCopyable.h engine/CEngineCamera.h engine/CEnginePrimitiveRenderer.h engine/CEngineLocalDetailGenerator.h engine/CEngineFadeDistance.h engine/CRGBColour.h engine/CLocalDetailPrimitiveMeshZSpriteBatch.h engine/GFFloatToLongNear.h
+00bfad90	test	NOT_INCLUDED	engine/C3DVector.h engine/C3DMeshInfo.h engine/CBaseClassNonCopyable.h engine/CEngineCamera.h engine/CEnginePrimitiveRenderer.h engine/CEngineLocalDetailGenerator.h engine/CEngineFadeDistance.h engine/CRGBColour.h engine/CLocalDetailPrimitiveMeshZSpriteBatch.h engine/GFFloatToLongNear.h
+00bfb590	src	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveRenderer.h engine/CMovableResource.h engine/CIVCountedPointeeBase.h engine/CEnginePersistentPrimitiveBase.h engine/CBaseClass.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfb590	test	NOT_INCLUDED	

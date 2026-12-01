@@ -1,0 +1,27 @@
+# old spelling ?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z: text census (rebuild/src, rebuild/tests, rebuild/include), table and self_symbols
+rebuild/src/compiled/00/45/CInventoryDef_scalardeletingdestructor_004554aa.cpp:3:extern void __fastcall CInventoryDef_dtor(CInventoryDef* def);
+rebuild/src/compiled/00/45/CInventoryDef_scalardeletingdestructor_004554aa.cpp:7:    CInventoryDef_dtor(def);
+rebuild/tests/00/45/CInventoryDef_scalardeletingdestructor_004554aa_test.cpp:5:static void __fastcall CInventoryDef_dtor(CInventoryDef* def) { (void)def; g_dtor_called++; }
+rebuild/tests/00/45/CInventoryDef_scalardeletingdestructor_004554aa_test.cpp:10:    CInventoryDef_dtor(def);
+# reloc_bindings lines:
+38354:?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z	004554c6	004554aa
+# self_symbols lines:
+# tracker base names containing it:
+004554c6 split_fixable 2
+# new spelling ??1CInventoryDef@@UAE@XZ: table lines, self_symbols, text
+rebuild/src/compiled/00/56/CTCInventoryExperience_GetExperienceStatName_0056f26f.cpp
+rebuild/src/compiled/00/56/CTCInventoryExperience_GetExperienceAbilityName_0056f2bd.cpp
+rebuild/src/compiled/00/57/CTCInventoryExperience_ProcessButtonAHeld_00574647.cpp
+rebuild/src/compiled/00/57/CTCInventoryExperience_ProcessButtonXHeld_0057469f.cpp
+rebuild/src/compiled/00/57/CTCInventoryExperience_UpdateExperienceSpendStat_0057229b.cpp
+rebuild/src/compiled/00/57/CTCInventoryExperience_UpdateExperienceSpendAbility_0057238f.cpp
+rebuild/src/compiled/00/59/CTCInventory_GlobalUpdate_00591e8c.cpp
+rebuild/src/compiled/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004554c6.cpp
+rebuild/tests/00/56/CTCInventoryExperience_GetExperienceStatName_0056f26f_test.cpp
+rebuild/tests/00/56/CTCInventoryExperience_GetExperienceAbilityName_0056f2bd_test.cpp
+rebuild/tests/00/57/CTCInventoryExperience_UpdateExperienceSpendStat_0057229b_test.cpp
+rebuild/tests/00/57/CTCInventoryExperience_ProcessButtonAHeld_00574647_test.cpp
+rebuild/tests/00/57/CTCInventoryExperience_UpdateExperienceSpendAbility_0057238f_test.cpp
+rebuild/tests/00/57/CTCInventoryExperience_ProcessButtonXHeld_0057469f_test.cpp
+rebuild/tests/00/59/CTCInventory_GlobalUpdate_00591e8c_test.cpp
+rebuild/tests/00/45/CPatchTesselationEdgeStrip_CPatchTesselationEdgeStrip_004554c6_test.cpp

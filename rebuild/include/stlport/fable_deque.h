@@ -252,6 +252,15 @@ public:
  void pop(){c.pop_front();}
 #endif
  void push(const value_type& x){c.push_back(x);}
+#if defined(FABLE_RETAIL_STLP_QUEUE_POP_DECL_ONLY) && !defined(FABLE_RETAIL_STLP_DEQUE_PASS22_POP) && !defined(FABLE_RETAIL_DISPLAYNEXTMESSAGE_PASS30)
+ // NF571 header-lane opt-in (F571-3, row 0x0040BB30 CUserProfileManager::ProcessPendingTutorials): STLport 4.6 _queue.h empty() / front()
+ // inline, pop() declared only: retail calls the out-of-line queue<ETutorialCategory>::pop COMDAT 0x00410ED0 (FableWin.pdb
+ // ?pop@?$queue@W4ETutorialCategory@@V?$deque@...@std@@@std@@QAEXXZ). Needs deque empty() / front() (FABLE_RETAIL_STLP_STACK_EMPTY,
+ // FABLE_RETAIL_FLIGHT_PASS29).
+ bool empty()const{return c.empty();}
+ typename Sequence::reference front(){return c.front();}
+ void pop();
+#endif
 protected:
  Sequence c;
 };

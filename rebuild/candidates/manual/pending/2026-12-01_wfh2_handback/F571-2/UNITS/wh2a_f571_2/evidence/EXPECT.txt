@@ -1,0 +1,7 @@
+# Tracker dry-run expectation, written BEFORE the run (WH2A F571-2; sandbox base at HEAD v base + unit wh2a_f571_2; catalog: no relabel lines)
+- 009e4b70: agree_unverified -> agree_pdb (self ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z is an Ego_r + FableWin name;
+  its only other binder 00407040 binds the same spelling after the TABLE_CHANGES replace; n_spellings 1 -> 1).
+- 009e4bc0: split_fixable -> split_fixable, n_spellings 2 -> 2 (the QAEJ DeleteFile stand-in is rewitnessed 00407040 -> 004a2d70, HAND line; the
+  status and spelling count do not move; only the witness list changes).
+- 00407040: agree_pdb -> agree_pdb (self unchanged; its datum_witnesses line rehashed, so 013caa28's datum record is unchanged).
+- every other address: no status change. agree_pdb +1. NEW_SPLIT 0.

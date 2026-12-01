@@ -1300,3 +1300,9 @@ F568-10, F568-6 and F568-4 verified landable and F568-1 held on RWH1A-1.
 wfh1 (header ports, porter + verifier per item): F568-10 and F568-6 landed, agree_pdb 32,723 -> 32,730. F568-1 held (RWH1A-1: gained
 `/alternatename` lines aliasing to the row's own self), F568-4 held (RWH1D-2: the cast on the stand-in Layer member, declined by T3 nf297).
 0x00BDC000 found mislabelled (it shares a self with 0x00BF6410): its own queue item. The naming workflow wfn1 runs four screened pools of 15.
+
+### wfh2 landed (2026-12-01)
+wfh2 (header ports, porter + verifier per item): F571-2, F571-3, F571-5, F571-6 and F568-4 landed, agree_pdb 32,730 -> 32,738 (9 moves,
+exactly). F568-1 stays held: the `_BODY` form removes the `/alternatename` lines but gains an `_M_increment` copy that reads NEQ at 0x004292C0
+(NF559-1 has no carve-out for copies other landed rows already define). F568-4 discharged RWH1D-2 by typing the params model through
+CEngineComponentRenderParams.h. No tool applies a unit's HASHLIST_CHANGES.tsv: the coordinator applied UA's `row_sha1` replacement by hand.

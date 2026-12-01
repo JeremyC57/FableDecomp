@@ -1,0 +1,8 @@
+# Tracker dry-run expectation, written BEFORE the run (WH2E F571-6; own sandbox base at HEAD v base + unit wh2e_f571_6; catalog: no relabel lines)
+- 0045c64d: split_fixable -> agree_pdb (pdb_sets fablewin: its self ??4?$vector@W4ECreatureGeneratorGenerateType@@...@std@@QAEAAV01@ABV01@@Z is a
+  FableWin.pdb name, one PDB set, as the 12 one-spelling vector operator= analogues in the base read agree_pdb/fablewin); n_spellings 2 -> 1
+  (the only stand-in ??4CGenerateTypeVector@@QAEAAU0@ABU0@@Z, witness 0045c614, is replaced by the PDB spelling, same target / witness).
+- 00454886: split_fixable -> split_fixable, n_spellings 3 -> 3 (the CLongVector stand-in stays witnessed by 004ec174 and SArray0C by 00517200;
+  0045c614's new PDB vector<long> pair duplicates the 00afe660 line: NF517, no add).
+- 00431ed0: no change (0045c614's ??4CParentDefClassBase pair is unchanged). 0045c614: agree_pdb -> agree_pdb (self unchanged).
+- every other address: no status change. agree_pdb +1. NEW_SPLIT 0.

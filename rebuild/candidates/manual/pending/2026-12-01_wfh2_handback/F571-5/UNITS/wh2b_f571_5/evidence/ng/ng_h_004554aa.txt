@@ -1,0 +1,5 @@
+004554aa CInventoryDef::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 004554aa self   agree_unverified ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z
+FAIL 004554c6 +4     split_fixable    ?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z   [landed: ??1CInventoryDef@@UAE@XZ]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE FAIL (2)

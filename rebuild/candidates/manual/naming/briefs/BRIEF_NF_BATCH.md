@@ -2185,3 +2185,23 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     a naming pool.
   - F568-10's four respelled `/alternatename` lines: their non-template right-hand side `?LoadVerts@CPatchTesselationEdgeStrip@@...` is in no
     PDB set (coordinator grep), so NF531-1 holds.
+- **wfh2 header-port workflow (2026-12-01; coordinator via the advisor): F571-2, F571-3, F571-5, F571-6 and F568-4 landed; F568-1 held.**
+  Each item ran porter -> adversarial verifier. Landing: `batches/2026-12-01_landing_wfh2_ua/README.md`.
+  - **RWH2F-2 (F568-4): confirmed.** Row-local CCamera 0x79 v CEngineComponentParams 0x80 is a pointer-only sizeof DIFF with the size
+    asserted (0x80), PDB-proven (128) and the leaf raw-equal: NF531-2 (truncated view grows to the header class), not RHP37-1. Same
+    conditions as RWH1D-3.
+  - **RWH2F-1 (F568-4): default.** The unit lands as verified; T3 nf297 line 412 (0x00B32AD0) is restored. Its remaining step is the kept
+    row-local `PreRenderLayer(long)`. engine/CEnginePrimitiveRenderer.h already declares `PreRenderLayer(EEngineRenderLayer)` (NF68
+    opt-in), so the follow-up is R520-2's port onto that header (F-WH1D-1), not a row-local parameter retype.
+  - **RWH2C-1 (F568-1, 0x00734320): hold stands.** NF559-1 reads "whatever its reach, and the address's own landed row defining it too does
+    not remove that": the gained `_M_increment` copy that reads NEQ at 0x004292C0 (54 v 44) is a hold, with no carve-out for the four
+    instance rows that already define the same copy. One probe is authorised in the next round: the row-level define of the repo's
+    0x004292C0 size-owner `_M_increment` block. If it reads EQ, run the definer link next, before any closure work: how the four instance
+    rows' own definitions of the four instances resolve is still unanswered, and it decides whether they join the unit.
+  - **RWH2C-2: allowed** (six headers, all add-only, new opt-ins), on the gates not yet run. fable_map.h (closure 6,909) needs the token
+    equiv over its closure plus an objeq sample led by rows defining the sibling `_NOINLINE` opt-ins. The four
+    `StatGetTypeName` spellings are FableWin-only, so they are used as proven one-PDB names.
+  - **RWH2C-3: noted.** Five compiles were spent against a budget of two. The next F568-1 brief makes the budget one probe, hard.
+  - **Coordinator fixes at landing:** UD's TABLE_CHANGES note and UF's PeekSceneData attribution now say FableWin.pdb only (one PDB set);
+    the new CEngineShadowRenderer.h comment says so too. HOLDS line 00b33010 (RWH1D-2) is retired, and UA's datum_witnesses `row_sha1`
+    line is replaced, checked against the unit row's raw sha1. No tool applies HASHLIST_CHANGES.tsv: the coordinator applies it by hand.

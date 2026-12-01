@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0045c614   WARN SHARED_HEADER_AVAILABLE CCreatureGenerationFamilyDef (engine/CCreatureGenerationFamilyDef.h)
+0045c614   HEADER_POLICY    -      operator=
+
+WINS: 0
+rc=0

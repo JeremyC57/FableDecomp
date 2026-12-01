@@ -1,0 +1,4 @@
+# grep -i -c 00b33010 in the hash-keyed lists (HEAD cce341f68e)
+rebuild/oracles/datum_witnesses.tsv 0
+rebuild/oracles/einit_anchors.tsv 0
+rebuild/oracles/einit_thunks.tsv 0

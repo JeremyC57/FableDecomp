@@ -1,0 +1,2 @@
+file	row	datum_target	symbol	old_row_sha1	new_row_sha1	note
+rebuild/oracles/datum_witnesses.tsv	00407040	013caa28	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	8f19fc6f3a093a59e169276bdb143d594e2a4896	9cdf5c96a4034f36433f05d71e0eaef6aa5ddc09	replace the row_sha1 field of the existing line (one line, not a second); the note field is kept; the new object still binds the datum (evidence/hashlists.txt)

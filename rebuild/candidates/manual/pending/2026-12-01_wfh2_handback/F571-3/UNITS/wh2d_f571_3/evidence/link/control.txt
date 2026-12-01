@@ -1,0 +1,7 @@
+## set 0: 4 objects, duplicates 1 
+  DUP ?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z 0040b790.obj 00407330.obj;
+## set 1: 5 objects, duplicates 2 
+  DUP ?IsTutorialCategoryGiven@CUserProfileManager@@QBE_NW4ETutorialCategory@@@Z 0040b790.obj 00407330.obj;
+  DUP ?ProcessPendingTutorials@CUserProfileManager@@QAEXXZ plant_0040bb30.obj new_0040bb30.obj;
+## added by set 1: 1
+  NEWDUP ?ProcessPendingTutorials@CUserProfileManager@@QAEXXZ plant_0040bb30.obj new_0040bb30.obj;

@@ -1150,7 +1150,7 @@ address	symbol	status	leaf_given
 00454f7c	??0CThingPhysicalSwitchDef@@QAE@XZ	RELOCATION_MATCH	??0CThingPhysicalSwitchDef
 00454fbd	?GetSizeofClass@CThingPhysicalSwitchDef@@UAEKXZ	MATCH	?GetSizeofClass@CThingPhysicalSwitchDef@@UAEKXZ
 004554a4	?GetSizeofClass@CInventoryDef@@UAEKXZ	MATCH	?GetSizeofClass@CInventoryDef@@UAEKXZ
-004554aa	?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+004554aa	?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z	RELOCATION_MATCH	?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z
 00455584	?CInventoryCategoryDef_GetSizeofClass@@YIKPAVCInventoryCategoryDef@@@Z	MATCH	GetSizeofClass
 0045569c	?CInventoryCategoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryCategoryDef@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004556ca	?GetSizeofClass@CMessageEventDef@@UAEKXZ	MATCH	?GetSizeofClass@CMessageEventDef@@UAEKXZ
@@ -1398,7 +1398,7 @@ address	symbol	status	leaf_given
 0045c5f6	?EndAttackBeam@CTCKraken@@QAEXXZ	RELOCATION_MATCH	EndAttackBeam
 0045c5f6	??1CThingNoiseDef@@UAE@XZ	RELOCATION_MATCH	??1CThingNoiseDef@@UAE@XZ
 0045c60f	?Copy@CCreatureGenerationFamilyDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CCreatureGenerationFamilyDef@@UAEXPBVCDefClassBase@@@Z
-0045c614	??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CCreatureGenerationFamilyDef@
+0045c614	??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z
 0045c75b	?OnReadFinished_0045c75b@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 0045c8c3	?Transfer@S@@QAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 0045c8d3	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z	RELOCATION_MATCH	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@
@@ -18195,7 +18195,7 @@ address	symbol	status	leaf_given
 009e4980	?ScalarDeletingDestructor@CJoystick@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 009e4ad0	?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z	MATCH	?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z
 009e4ae0	?DriveExists@CDriveManager@@QAEJG@Z	RELOCATION_MATCH	DriveExists
-009e4b70	?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z	RELOCATION_MATCH	DeleteDirectory
+009e4b70	?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	RELOCATION_MATCH	?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
 009e4f80	?Error@CSymbolMap@@IAAXABVCWideString@@JPBDZZ	RELOCATION_MATCH	?Error@CSymbolMap@@IAAXABVCWideString@@JPBDZZ
 009e5200	??0CSymbolMap@@QAE@XZ	RELOCATION_MATCH	??0CSymbolMap
 009e5250	?Clear@CSymbolMap@@QAEXXZ	RELOCATION_MATCH	?Clear@CSymbolMap@@QAEXXZ
@@ -28801,3 +28801,5 @@ address	symbol	status	leaf_given
 00434a00	?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ	RELOCATION_MATCH	?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ
 004550ac	??0CInventoryDef@@QAE@XZ	RELOCATION_MATCH	??0CInventoryDef@@QAE@XZ
 00edc720	?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ
+0040bb30	?ProcessPendingTutorials@CUserProfileManager@@QAEXXZ	RELOCATION_MATCH	?ProcessPendingTutorials@CUserProfileManager@@QAEXXZ
+00b33010	?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z	RELOCATION_MATCH	?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z

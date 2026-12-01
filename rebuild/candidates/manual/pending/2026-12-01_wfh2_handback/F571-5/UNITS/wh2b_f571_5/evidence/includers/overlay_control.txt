@@ -1,0 +1,13 @@
+# overlay control: rows/004554aa.cpp compiled by job_obj.sh / ccl.py with and without FABLE_HDR_OVERLAY (job_d.sh step 3)
+## without overlay (repo header: no DTOR_DECL member; the qualified call makes VC7.1 emit the partial class's implicit destructor):
+00000000 T ??1CInventoryDef@@UAE@XZ
+00000000 T ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z
+## with overlay:
+         U ??1CInventoryDef@@UAE@XZ
+00000000 T ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z
+## ctl_ov v vland new object:
+SYMS_EQUAL
+SECTIONS_EQUAL
+## ctl_noov v vland new object:
+SYMS_DIFF 31
+SECTIONS_DIFF 49

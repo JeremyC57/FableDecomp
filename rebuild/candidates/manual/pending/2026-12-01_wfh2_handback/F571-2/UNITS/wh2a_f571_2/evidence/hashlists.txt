@@ -1,0 +1,7 @@
+# hash-keyed lists (datum_witnesses / einit_anchors / einit_thunks), case-blind grep for 00407040 / 009e4b70
+rebuild/oracles/datum_witnesses.tsv 1
+rebuild/oracles/einit_anchors.tsv 0
+rebuild/oracles/einit_thunks.tsv 0
+datum_witnesses 00407040 line at HEAD (sha1 8f19fc6f3a093a59e169276bdb143d594e2a4896 = naming_status.row_sha1 of the HEAD source: 8f19fc6f3a093a59e169276bdb143d594e2a4896)
+replacement (HASHLIST_CHANGES.tsv): sha1 of the new rows/00407040.cpp = 9cdf5c96a4034f36433f05d71e0eaef6aa5ddc09 (no ../src/compiled include: row_sha1 = sha1 of the raw file bytes)
+the datum binding reproduces in the new object: 1 PClass pair lines at 013caa28 (callee/00407040/pairs.txt: SELF_NE only because a datum has no tracker self; other_witness 004a5a40 in the table)

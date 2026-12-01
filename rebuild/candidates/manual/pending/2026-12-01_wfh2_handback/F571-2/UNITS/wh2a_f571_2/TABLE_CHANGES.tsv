@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z -> ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	009e4b70	00407040	WH2A F571-2: 0x00407040 now calls the Ego_r + FableWin DeleteDirectory spelling through engine/CDriveManager.h FABLE_RETAIL_CDRIVEMANAGER_DELETEDIRECTORY (= 0x009E4B70's new self, respelled in this run); same target, same witness

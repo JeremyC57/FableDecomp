@@ -1,0 +1,8 @@
+# HEAD grade RELOCATION_MATCH (70 bytes), new grade RELOCATION_MATCH (70 bytes)
+# differential: pairs lost (<) / gained (>), (symbol, target); offsets: HEAD [9, 18, 25, 38, 52, 61] / new [9, 18, 25, 38, 52, 61]
+# absolute: every new pair v its target self (tracker base rec)
+SELF_EQ 0099b510 ??1CWideString@@QAE@XZ self=??1CWideString@@QAE@XZ status=split_fixable
+SELF_EQ 0099af00 ??BCWideString@@QBEPBGXZ self=??BCWideString@@QBEPBGXZ status=agree_descriptive
+SELF_EQ 00999110 ?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z self=?ConvertPathToFullPath@CAFile@@SI?AVCWideString@@ABV2@@Z status=agree_pdb
+SELF_NE 0143fd58 __imp__GetLastError@0 self= status=agree_std
+SELF_NE 0143fd54 __imp__RemoveDirectoryW@4 self= status=agree_std

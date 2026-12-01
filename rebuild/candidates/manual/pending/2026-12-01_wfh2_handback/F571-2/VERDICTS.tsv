@@ -1,0 +1,3 @@
+address	verdict	unit	note
+0x00407040	ready	wh2a_f571_2	binder onto engine/CDriveManager.h (FABLE_RETAIL_CDRIVEMANAGER + _DELETEDIRECTORY); calls DeleteFileW / DeleteDirectory PDB spellings
+0x009E4B70	ready	wh2a_f571_2	self respelled to the Ego_r + FableWin EDriveReturn spelling on the header flat class

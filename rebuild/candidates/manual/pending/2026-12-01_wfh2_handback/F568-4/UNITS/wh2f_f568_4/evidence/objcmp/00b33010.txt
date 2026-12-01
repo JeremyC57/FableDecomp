@@ -1,0 +1,23 @@
+graded True ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+leaf_raw_equal True leaf_masked_equal True 892 892
+DEF ??0CRenderStateScopedCaptureBlock@@QAE@XZ - -> pickany/code
+DEF ??1CRenderStateScopedCaptureBlock@@QAE@XZ - -> pickany/code
+DEF ?OpenCaptureBlock@CRenderManagerCoreView@@QAEXXZ pickany/code -> -
+DEF ?PeekRenderingTechnique@CEngineShadowRenderer@@QBE?AW4EShadowRenderingTechnique@1@XZ - -> pickany/code
+DEF ?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z - -> pickany/code
+UND ?ClearList@CEngineSubPrimitiveRenderer@@QAEXJ@Z head -
+UND ?ClearType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@@Z - new
+UND ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A - new
+UND ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A - new
+UND ?GetCount@CEngineSubPrimitiveRenderer@@QBEKW4ESubPrimitiveType@@@Z - new
+UND ?GetListSize@CEngineSubPrimitiveRenderer@@QAEKJ@Z head -
+UND ?GetRenderInfo@CEngineOcclusionRenderer@@QAE?AUSSceneRenderInfo@@XZ head -
+UND ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ - new
+UND ?RenderList@CEngineSubPrimitiveRenderer@@QAEXJ_N@Z head -
+UND ?RenderOcclusion@CEngineScene@@QAEXJAAY0BDA@$$CBE@Z head -
+UND ?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z - new
+UND ?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z - new
+UND ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A - new
+UND ?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A head -
+UND ?g_pOcclusionRenderer@@3PAUCEngineOcclusionRenderer@@A head -
+UND ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A head -

@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F571-2	00407040 (binder) + 009e4b70 (target, respelled in the same unit) / 009e4bc0 (target, unchanged)	00407040 009e4b70 (unit wh2a_f571_2)	-	landable; tracker agree_pdb +1 (009e4b70), 0 NEW_SPLIT; 009e4bc0 stays split_fixable through the landed 0x004A2D70 stand-in (follow-up F-WH2A-1)

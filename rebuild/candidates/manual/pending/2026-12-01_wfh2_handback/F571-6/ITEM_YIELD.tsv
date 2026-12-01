@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F571-6	0x0045C614 (binder; closes the 0x0045C64D split)	1 (0x0045C614, unit wh2e_f571_6)	0	header opt-in FABLE_RETAIL_CCREATUREGENERATIONFAMILYDEF_ASSIGN_DECL + STLP_VECTOR_ASSIGN: RELOCATION_MATCH both modes, every gate passed; 0x0045C64D split_fixable -> agree_pdb

@@ -1,0 +1,7 @@
+# defined: lost < / gained >
+# undefined: lost < / gained >
+< ?DeleteDirectory@CDriveManager@@QAEJABVCWideString@@@Z
+< ?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z
+> ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+> ?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z
+# ??_7/??_G/??_E/??_R defs HEAD: 0 new: 0

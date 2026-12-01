@@ -1,0 +1,4 @@
+# ??_7 / ??_G / ??_E / ??_R symbols (llvm-nm), HEAD v new 0x00B33010 object
+head: 0
+new: 0
+# none on either side: no vftable / slot reloc to compare (no witness501s slot probe needed)

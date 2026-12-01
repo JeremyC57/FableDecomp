@@ -1,0 +1,4 @@
+engine/CCreatureGenerationFamilyDef.h              pinned 0
+total pinned 0
+header unchanged by pin_asserts (cmp equal)
+FABLE_STATIC_ASSERT lines in the header: 0

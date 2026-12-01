@@ -34,6 +34,7 @@ address	set	witnessed_by_other_row	symbol
 004107c0	fablewin	y	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z
 00410820	fablewin	y	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCControlsDef@@@@@Z
 00410890	fablewin	y	??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z
+00410ed0	fablewin	y	?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ
 00412210	fablewin	y	??1?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ
 00412c50	fablewin	y	?Resize@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXJ@Z
 00413200	fablewin	n	??0CGame@@QAE@XZ
@@ -437,6 +438,7 @@ address	set	witnessed_by_other_row	symbol
 004599f0	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EWaterType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EWaterType@@@Z
 00459abe	fablewin	y	??1CBrainDef@@UAE@XZ
 00459b53	fablewin	n	?GetSizeofClass@CPlayerInventoryDef@@UAEKXZ
+0045c64d	fablewin	y	??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z
 0045d183	fablewin	y	??4?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
 0045dadb	fablewin	y	??$GFSerialiseMapBinaryIn@MW4ETargetingType@@U?$less@W4ETargetingType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETargetingType@@MU?$less@W4ETargetingType@@@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@@Z
 0045db8f	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ETargetingType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETargetingType@@@Z
@@ -4564,6 +4566,7 @@ address	set	witnessed_by_other_row	symbol
 00b38840	fablewin	y	?RenderNonsortedPrimitives@CEnginePrimitiveManager@@UAEXXZ
 00b38850	fablewin	y	?AddStaticShadowData@CEnginePrimitiveManager@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCShadowSceneContext@NEngineShadowRenderer@@@Z
 00b38860	fablewin	n	?RenderSubPrimitive@CEnginePrimitiveOcclusionGroupManager@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+00b38890	fablewin	y	?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
 00b38cb0	fablewin	y	?PeekSceneFilterFlags@CEnginePrimitiveRenderer@@UBEKXZ
 00b3a9b0	fablewin	y	?PostRender@CEngineInternalPrimitiveBase@@UAEXXZ
 00b3a9c0	fablewin	y	?GetWorldPosition@CEngineInternalPrimitiveBase@@UAE_NAAVC3DVector@@@Z
@@ -9588,6 +9591,7 @@ address	set	witnessed_by_other_row	symbol
 01436e3c	egod	y	?GPScreenEffectOutlineGlow@NEngineInternal@@3PAVCEngineScreenEffectOutlineGlow@@A
 01436e50	egod	y	?GPSkyRenderer@NEngineInternal@@3PAVCEngineSkyRenderer@@A
 01436e5c	egod	y	?GPOcclusionManager@NEngineInternal@@3PAVCEngineOcclusionManager@@A
+01436e60	egod	y	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A
 01436e70	egod	y	?GPPrimitiveAttachmentManager@NEngineInternal@@3PAVCEnginePrimitiveAttachmentManager@@A
 01436e78	egod	y	?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A
 01436e7c	egod	y	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A

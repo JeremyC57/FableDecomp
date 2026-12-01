@@ -1,0 +1,2 @@
+00407040 CUserProfileManager::DeleteProfile DIFFER(365v382)
+NAME_GATE FAIL (row does not match: DIFFER(365v382))

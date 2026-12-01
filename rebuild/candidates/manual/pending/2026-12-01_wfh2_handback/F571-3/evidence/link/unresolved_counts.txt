@@ -1,0 +1,3 @@
+unresolved HEAD set 24, new set 23
+24d23
+< ?pop_front@?$CRetailDeque@W4ETutorialCategory@@@@QAEXXZ

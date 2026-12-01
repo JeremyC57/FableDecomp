@@ -1,0 +1,8 @@
+# table lines witnessed by 004554aa at HEAD, re-derived from the new object
+NOT_REPRODUCED	?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z	004554c6	004554aa
+# new pairs v table
+missing	??1CInventoryDef@@UAE@XZ	004554c6	
+other_witness	??3@YAXPAX@Z	00bfe9bc	00403db0
+# control: HEAD pairs v table
+other_witness	??3@YAXPAX@Z	00bfe9bc	00403db0
+same_witness	?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z	004554c6	004554aa

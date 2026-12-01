@@ -1,0 +1,2 @@
+item	address	verdict	unit	reason
+F568-1	00734320	HELD	wh2c_f568_1	_BODY route works for the item gate (.drectve EQUAL; four instance copies EQ at their addresses under --addrs) but a gained pick-any _M_increment reads NEQ at table address 0x004292C0 (NF559-1); RWH2C-1 / -2 / -3
