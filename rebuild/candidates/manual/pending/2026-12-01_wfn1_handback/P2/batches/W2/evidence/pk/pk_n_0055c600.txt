@@ -1,0 +1,2 @@
+# leaf ?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z

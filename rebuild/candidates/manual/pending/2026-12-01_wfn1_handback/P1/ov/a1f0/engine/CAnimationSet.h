@@ -1,0 +1,69 @@
+#ifndef FABLE_ENGINE_CANIMATIONSET_H
+#define FABLE_ENGINE_CANIMATIONSET_H
+// CAnimationSet (new shared header, chunk 1006, row 0x005B3E4E CTCInventoryClothing::GlobalUpdate): a def's animation bank (the
+// Animation member of CAppearanceDef +0x34). Ego_r.pdb layout (36 bytes): Anims +0x00 (CVectorMap<unsigned long, CAnimationEntry>,
+// 0x10 in retail), DefaultFlags +0x10, DefaultTransitionTime +0x14, DefaultDelay +0x18, DefaultGroup +0x1C (CDefString) -- kept opaque
+// here. Out of line: ?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z (Ego_r.pdb / FableWin.pdb,
+// retail 0x005DC340: the entry with that name and variation index that the filter accepts; returned by reference).
+#include "rebuild_abi.h"
+class CCharString;
+class CAnimationEntry;
+class CAnimFilterBase;
+#ifdef FABLE_RETAIL_CANIMATIONSET_QUERIES
+#include "stlport/fable_containers.h"
+#endif
+#ifdef FABLE_RETAIL_CANIMATIONSET_ANIMS
+// Retail opt-in (chunk 1014, row 0x005DCC00 GetRandomAnim): Anims as the Ego_r.pdb CVectorMap<unsigned long, CAnimationEntry> (0x14-byte
+// pairs; retail 0x10 bytes: CArray + compare + dirty). Needs the complete CAnimationEntry (engine/CAnimationEntry.h) first.
+#include "engine/CVectorMap.h"
+#endif
+class CAnimationSet {
+public:
+#ifdef FABLE_RETAIL_CANIMATIONSET_CTOR
+    // Add-only opt-in (wfn1 WN1A, row 0x004EA1F0 CAnimatingObjectDef::CAnimatingObjectDef): Ego_r.pdb ??0CAnimationSet@@QAE@XZ, the default
+    // constructor retail calls out of line at 0x005DD2E0 (landed row 0x005DD2E0 defines it; the member at CAnimatingObjectDef +0x28).
+    // Declaration only: no layout change.
+    CAnimationSet();                                         // 0x005DD2E0
+#endif
+#ifdef FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
+    bool AnimExists(const CCharString&,const CAnimFilterBase&)const;
+#endif
+    const CAnimationEntry& GetAnim(const CCharString& name, long index, const CAnimFilterBase& filter) const;   // 0x005DC340
+#ifdef FABLE_RETAIL_CANIMATIONSET_GETNOANIMS
+    // Retail opt-in (agentNF9, rows 0x006631C0 / 0x00663610): Ego_r.pdb / FableWin.pdb
+    // ?GetNoAnims@CAnimationSet@@QBEJABVCCharString@@ABVCAnimFilterBase@@@Z (public const, out of line at 0x005DC290: Ego_r donor order
+    // GetNoAnims / AnimExists / GetAnim = 0x0063BC30 / 0x0063BCC0 / 0x0063BD40, retail GetAnim is 0x005DC340). Declaration only.
+    long GetNoAnims(const CCharString& name, const CAnimFilterBase& filter) const;   // 0x005DC290
+#endif
+#ifdef FABLE_RETAIL_CANIMATIONSET_QUERIES
+    // Retail opt-in (agentNF8, rows 0x00662C10 / 0x00662FA0): Ego_r.pdb
+    // ?GetAnimsWithNameStartingWith@CAnimationSet@@QBEXABVCCharString@@AAV?$vector@PBVCAnimationEntry@@..@std@@ABVCAnimFilterBase@@@Z (0x005DCB00)
+    // and ?GetRandomLoadedAnim@CAnimationSet@@QBEPBVCAnimationEntry@@ABVCCharString@@AAK_NABVCAnimFilterBase@@@Z (0x005DCD10), out of line.
+    // Declarations only (needs std::vector from stlport/fable_containers.h).
+    void GetAnimsWithNameStartingWith(const CCharString& prefix, std::vector<const CAnimationEntry*>& anims, const CAnimFilterBase& filter) const;   // 0x005DCB00
+    const CAnimationEntry* GetRandomLoadedAnim(const CCharString& name, unsigned long& seed, bool flag, const CAnimFilterBase& filter) const;      // 0x005DCD10
+#endif
+#ifdef FABLE_RETAIL_CANIMATIONSET_ANIMS
+    typedef CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry> > TAnimMap;
+    // Ego_r.pdb ?FindFirstAnimWithName@CAnimationSet@@QBE (public const; retail 0x005DC020 ?FindFirstAnimWithName@CAnimationSet@@QBEPBU?$pair@KVCAnimationEntry@@@std@@ABVCCharString@@@Z,
+    // returns the first pair with the name's key) and ?GetRandomAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@AAKABVCAnimFilterBase@@J@Z.
+    TAnimMap::const_iterator FindFirstAnimWithName(const CCharString& name) const;                                   // 0x005DC020
+    const CAnimationEntry& GetRandomAnim(const CCharString& name, unsigned long& seed, const CAnimFilterBase& filter,
+                                         long avoidBankIndex) const;                                                 // 0x005DCC00
+#ifdef FABLE_RETAIL_CANIMATIONSET_QUERY_LOADED_PASS29
+private:
+    bool IsAnimLoaded(const CAnimationEntry&) const;
+    void BeginLoading(const CAnimationEntry&) const;
+public:
+#endif
+    TAnimMap Anims;                                          // +0x00
+#else
+    unsigned char Anims[0x10];                               // +0x00 CVectorMap<unsigned long,CAnimationEntry,...>
+#endif
+    long          DefaultFlags;                              // +0x10
+    long          DefaultTransitionTime;                     // +0x14
+    long          DefaultDelay;                              // +0x18
+    unsigned char DefaultGroup[0x4];                         // +0x1c CDefString
+};
+FABLE_STATIC_ASSERT_AT(56, sizeof(CAnimationSet) == 0x20);
+#endif // FABLE_ENGINE_CANIMATIONSET_H

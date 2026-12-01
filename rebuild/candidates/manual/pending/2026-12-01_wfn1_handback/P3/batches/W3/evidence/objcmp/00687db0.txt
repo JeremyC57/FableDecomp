@@ -1,0 +1,4 @@
+head leaf ?IsInputEventToBeSentToThisInputProcess@CInputProcessGameBase@@MBE_NABVCInputEvent@@@Z 48
+new  leaf ?IsInputEventToBeSentToThisInputProcess@CInputProcessGameBase@@MBE_NABVCInputEvent@@@Z 48
+RENAME ?GetDevice@CInputEvent@@QBEJXZ -> ?GetDeviceType@CInputEvent@@QBE?AW4EInputDeviceType@@XZ
+LEAF RAW_EQUAL 48/48 RELOC_OFFSETS_EQUAL

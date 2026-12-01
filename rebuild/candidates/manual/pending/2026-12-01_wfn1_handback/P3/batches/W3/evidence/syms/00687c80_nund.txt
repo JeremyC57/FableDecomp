@@ -1,0 +1,1 @@
+?IsEventQuickAccessItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z

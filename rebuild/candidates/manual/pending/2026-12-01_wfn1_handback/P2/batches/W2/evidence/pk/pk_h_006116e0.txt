@@ -1,0 +1,19 @@
+# leaf ?OpenInventory@CTCInventoryMap@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+EQ	EQ	0048514c	a2,b	pickany	23	23	n	y	??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YIPAPAVCComponent@NUISystem@@PAPAV12@IABQAV12@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEPAPAVCComponent@NUISystem@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@PAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@ABQAV12@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXXZ
+EQ	EQ	00485dbc	a,a2,b	pickany	137	137	y	y	?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z
+EQ	EQ	00486024	b	pickany	49	49	n	n	?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z

@@ -1,0 +1,5 @@
+address	field	value	note
+00655c86	Module	std::list<CEnginePrimitive2DText>	WN1C W3: the row is STLport list<CEnginePrimitive2DText>::_M_create_node (copy ctor 0x00655048 = Ego_r/FableWin ??0CEnginePrimitive2DText@@QAE@ABV0@@Z, 0x34 node = links + the 0x2C element); module form of 0x006E4CB0
+00655c86	name	std::list<CEnginePrimitive2DText>::_M_create_node	was CRetailList_node0x34::Buynode (auto-re-candidates.tsv)
+00687c80	Module	CInputProcessGameBase	WN1C W3: the row is CInputProcessGameBase::IsEventQuickAccessItemButton (Ego_r.pdb + FableWin.pdb ?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z, the spelling the landed caller 0x0068E510 binds)
+00687c80	name	CInputProcessGameBase::IsEventQuickAccessItemButton	was _global::Forward_IsEventContextSensitiveItemButton_via0x24_00687c80 (auto-re-candidates.tsv; the forward target 0x00446000 is the QuickAccess query, not the ContextSensitive one)

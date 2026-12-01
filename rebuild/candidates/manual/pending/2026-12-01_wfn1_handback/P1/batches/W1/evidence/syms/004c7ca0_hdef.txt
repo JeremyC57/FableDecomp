@@ -1,0 +1,4 @@
+?GetJoystickDeviceNumber@CThing@@QBEJXZ
+?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ
+@comp.id
+@feat.00

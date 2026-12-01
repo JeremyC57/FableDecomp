@@ -1,0 +1,15 @@
+batch	tag	address	line	action	note
+W2	nf294	0x0099e4b0	296	pull_and_restore	relocation target of a W2 row, spelling unchanged by W2
+W2	nf301	0x0041AB00	483	close	port: 0x0055C5B0 binds the PDB self; dry run (tracker/trkdiff_W2.txt) split_fixable -> agree_pdb
+W2	nf302	0x005BD4EA	534	pull_and_restore	relocation target of a W2 row, spelling unchanged by W2
+W2	nf303	0x00A01B10	589	pull_and_restore	relocation target of a W2 row, spelling unchanged by W2
+W2	nf303	0x0099EAE0	597	pull_and_restore	relocation target of a W2 row, spelling unchanged by W2
+W2	nf303	0x0052F1B0	606	close	port (census): 0x0052C8B0 binds the PDB self; dry run (tracker/trkdiff_W2.txt) split_fixable -> agree_pdb
+W2	nf303	0x005BC6ED	795	pull_and_restore	relocation target of a W2 row, spelling unchanged by W2
+W2	nf303	0x005D9630	799	close	port (census): 0x005B5CF8 unit (0x005B5CF8 / 0x005B62FE / 0x005BC6B3) binds the PDB self; dry run (tracker/trkdiff_W2.txt) split_fixable -> agree_pdb
+W2	nf303	0x0060EEB0	802	close	port (census): 0x006116E0 binds the PDB self; dry run (tracker/trkdiff_W2.txt) split_fixable -> agree_pdb
+W2	nf303	0x0099B510	843	pull_and_restore	relocation target of a W2 row, spelling unchanged by W2
+W2	nf314	0x0099EBF0	1397	pull_and_restore	relocation target of a W2 row, spelling unchanged by W2
+W2	nf374	0x0041A850	2931	close	port: 0x0055C600 binds the PDB self; dry run (tracker/trkdiff_W2.txt) split_fixable -> agree_pdb
+W2	nf374	0x005296B0	2955	close	port: 0x005299C0 unit (0x005299C0 / 0x00529B00 / 0x007031C0 / 0x00837C70) binds the PDB self; dry run (tracker/trkdiff_W2.txt) split_fixable -> agree_pdb
+W2	nf404	0x0099B510 0x0099EAE0	3139	pull_and_restore	relocation target of a W2 row, spelling unchanged by W2

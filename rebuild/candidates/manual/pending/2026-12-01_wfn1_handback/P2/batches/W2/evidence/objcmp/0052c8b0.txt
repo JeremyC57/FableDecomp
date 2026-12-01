@@ -1,0 +1,4 @@
+head leaf ?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ 56
+new  leaf ?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ 56
+RENAME ?IsIndependentByDefault40@CChangingStateComponent@@QAE_NXZ -> ?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ
+LEAF RAW_EQUAL 56/56 RELOC_OFFSETS_EQUAL

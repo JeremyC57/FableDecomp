@@ -1,0 +1,2 @@
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?dv_h2_004c7a10@@YIXPAX@Z

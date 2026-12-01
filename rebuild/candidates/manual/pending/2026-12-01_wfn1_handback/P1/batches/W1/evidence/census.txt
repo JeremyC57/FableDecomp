@@ -1,0 +1,18 @@
+addr       parity           behav  name
+004d788d   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004d788d   RELOCATION_MATCH PASS   pair
+004da525   WARN RELOC_NAME: ??0CElement16_004d788d@@QAE@ABU0@@Z -> 004d788d labelled 'std::pair<CCharString, CTCBase::CRegisteredTCInfo>::pair'
+004da525   RELOCATION_MATCH PASS   UninitFillN_CElement16_004d788d_004da525
+004e40c3   WARN RELOC_NAME: ??0CElement16_004d788d@@QAE@ABU0@@Z -> 004d788d labelled 'std::pair<CCharString, CTCBase::CRegisteredTCInfo>::pair'
+004e40c3   WARN RELOC_NAME: ?InsertGrow@CRetailVector_CElement16_004d788d@@QAEXPAUCElement16_004d788d@@ABU2@ABUSScalarTag@@K_N@Z -> 004e3526 labelled '_global::Vector_GrowReserve'
+004e40c3   RELOCATION_MATCH PASS   PushBack_CElement16_004d788d_004e40c3
+0079e5f0   RELOCATION_MATCH PASS   CTCPhysicalShieldSpell
+004d9d2f   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004d9d2f   RELOCATION_MATCH PASS   pair
+
+WINS: 5
+  004d788d RELOCATION_MATCH std::pair::??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z
+  004da525 RELOCATION_MATCH _global::UninitFillN_CElement16_004d788d_004da525
+  004e40c3 RELOCATION_MATCH _global::PushBack_CElement16_004d788d_004e40c3
+  0079e5f0 RELOCATION_MATCH CTCPhysicalShieldSpell::??0CTCPhysicalShieldSpell@@QAE@AAVCThing@@@Z
+  004d9d2f RELOCATION_MATCH std::pair::??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABVCCharString@@ABVCRegisteredTCInfo@CTCBase@@@Z

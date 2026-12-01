@@ -1,0 +1,7 @@
+??0C2DVector@@QAE@ABVC3DVector@@@Z
+??0C3DVector@@QAE@ABV0@@Z
+?GetGameScriptInterface@CWorld@@QBEPAVCGameScriptInterface@@XZ
+?IsInsideAnimationRange@CTCLook@@QBE_NXZ
+?get@?$scoped_ptr@VCGameScriptInterface@@@@QBEPAVCGameScriptInterface@@XZ
+@comp.id
+@feat.00

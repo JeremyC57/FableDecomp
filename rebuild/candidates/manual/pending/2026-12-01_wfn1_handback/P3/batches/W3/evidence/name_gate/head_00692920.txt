@@ -1,0 +1,6 @@
+00692920 std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_> RELOCATION_MATCH
+FAIL 004c7a10 +b     split_fixable    ?dv_h2_004c7a10@@YIXPAX@Z   [landed: ?PeekPlayer@CThing@@QBEABVCPlayer@@XZ]
+FAIL 00692920 self   agree_unverified ?Dest_val@@YIXPAX@Z
+OK   00a01b50 +4     split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL RELOC_NAME: ?dv_h2_004c7a10@@YIXPAX@Z -> 004c7a10 labelled 'CThing::PeekPlayer'
+NAME_GATE FAIL (3)

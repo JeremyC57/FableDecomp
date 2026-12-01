@@ -1,0 +1,4 @@
+004da4fa _global::UninitCopy_CElement16_004d788d_004da4fa RELOCATION_MATCH
+OK   004d788d +15    split_fixable    ??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z   [landed: ??0CElement16_004d788d@@QAE@ABU0@@Z]
+OK   004da4fa self   agree_std        ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z
+NAME_GATE PASS

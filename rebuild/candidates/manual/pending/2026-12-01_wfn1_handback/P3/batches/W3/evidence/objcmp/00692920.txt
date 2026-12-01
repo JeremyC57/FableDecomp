@@ -1,0 +1,4 @@
+head leaf ?Dest_val@@YIXPAX@Z 15
+new  leaf ?Dest_val@@YIXPAX@Z 15
+RENAME ?dv_h2_004c7a10@@YIXPAX@Z -> ?PeekPlayer@CThing@@QBEABVCPlayer@@XZ
+LEAF RAW_EQUAL 15/15 RELOC_OFFSETS_EQUAL

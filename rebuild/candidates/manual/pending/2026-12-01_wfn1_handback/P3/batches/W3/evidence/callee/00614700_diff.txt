@@ -1,0 +1,4 @@
+1c1
+< 005fa610	?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QBEXAAUCDataOutputStreamWriter@@PBVCUIRegionInfo@CTCInventoryMap@@@Z	x1
+---
+> 005fa610	?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z	x1

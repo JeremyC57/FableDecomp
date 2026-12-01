@@ -1,0 +1,8 @@
+# defined: lost / gained
+< ?FormatTextForVWindow@CProgressDisplayFormatTextView@@QBE_NABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z
+> ?FormatTextForVWindow@CProgressDisplay@@ABE_NABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z
+# undefined: lost / gained
+< ?WordWrapText@CProgressDisplayFormatTextView@@QBE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z
+> ?WordWrapText@CProgressDisplay@@ABE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

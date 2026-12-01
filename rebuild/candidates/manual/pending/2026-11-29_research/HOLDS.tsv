@@ -289,3 +289,16 @@ bin: 5 rows	NF565 header_lane	0x00961790 (F565-2), 0x008C8F70 (F565-3), 0x008CD8
 00be06b0	wfh1 narrowing (R513-2)	3 -> 2 spellings after F568-6, still split_fixable	its remaining binder	R513-2
 00bf6f80	wfh1 narrowing (R513-2)	split_unknown -> split_fixable (binder now the PDB BuildDefaultSection spelling; self still the stand-in)	self re-identification	R513-2
 00bf7400	wfh1 narrowing (R513-2)	split_unknown -> split_fixable (binder now the PDB LoadHeader spelling; self still the stand-in)	self re-identification	R513-2
+005299c0	wfn1 pulled (RWN1B-1)	unit with 00529b00 / 007031c0 / 00837c70 renames its row-local base to CThingPhysical while CThingPhysical.h / CThingGameObject.h declare the target spelling; header port never probed (RN571-1)	port onto CThingPhysical.h + CThingGameObject.h FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR (+ CThingTrackNode.h CTOR for 00837c70); F-WN1B-10	RWN1B-1
+00529b00	wfn1 pulled (RWN1B-1)	co-binder in unit 005299c0	with 005299c0	RWN1B-1
+007031c0	wfn1 pulled (RWN1B-1)	co-binder in unit 005299c0 (renames the defined inline ??0CThingGameObject J -> K)	with 005299c0	RWN1B-1
+00837c70	wfn1 pulled (RWN1B-1)	co-binder in unit 005299c0	with 005299c0 (CThingTrackNode.h FABLE_RETAIL_CTHINGTRACKNODE_CTOR)	RWN1B-1
+0055c5b0	wfn1 pulled (RP-9)	row-local NUISystem sprite model (148 virtuals) respelled into namespace NUISystem: no local-model respell for the NUISystem emitters	header queue (NUISystem; header agents skip it for now)	RP-9
+0052c8b0	wfn1 pulled (RP-9)	row-local NUISystem::CComponent model with a slot renamed (IsZoomIndependent); identity F-WN1B-9	header queue (NUISystem)	RP-9
+00675be0	wfn1 pulled (RN-W3-2 / RN-W3-1)	gains a NEQ ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ at table address 0x006755A0 (5 v 58; NF559-1); CRandomAppearanceMorph size 60 not asserted (egor 76)	a form whose object emits no CArray dtor copy; assert the TLC size in CRandomAppearanceMorph.h	RN-W3-2
+006baa40	wfn1 pulled (RN-W3-1)	made-up owner stub grows 1 -> 28 with no record and embeds CFaction by value (NF565-1)	identify the owner class first	RN-W3-1
+00714730	wfn1 pulled (NF559-1)	unit with 00715710 gains a NEQ ??1CTCParamsPhysicsBase@@UAE@XZ at table address 0x0099A300 (5 v 7)	a form whose objects emit no ??1CTCParamsPhysicsBase copy	NF559-1
+00715710	wfn1 pulled (NF559-1)	same unit as 00714730, same NEQ copy	with 00714730	NF559-1
+006e0fa0	wfn1 pulled (R522-7)	row-local CTCDParticleEmitter gains SendDestructionCriteriaSound and retypes ParentThing; engine/CTCDParticleEmitter.h declares the callee	port onto engine/CTCDParticleEmitter.h	R522-7 / RHP35-2
+00703590	wfn1 pulled (R521-1)	stand-in to real-class respell (NGraphicAppearance::CTCGraphicAppearance::Draw) inside a row-local model, no header probe	re-port onto engine/NGraphicAppearance_CTCGraphicAppearance.h with FABLE_RETAIL_CTHINGMARKER_DRAW_PASS29 (naming pool)	R521-1 / R522-7
+00751bc0	wfn1 pulled (R521-1)	stand-in class respelled into namespace NGraphicAppearance inside a row-local model, no header probe	re-port with FABLE_RETAIL_CTCGRAPHICAPPEARANCE_WASRENDERED (naming pool)	R521-1 / R522-7

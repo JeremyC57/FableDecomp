@@ -3,6 +3,9 @@
 // the emitter is gone or the die-off timer expires, follow an independent object's physics, die with a vanished attached
 // thing, then refresh the attachment (hidden state, thing or camera) and re-arm the position/orientation resets
 // Leaf: ?FrameUpdate@CTCDParticleEmitter@@UAEXXZ
+// Naming (WN1C wfn1, 2026-12-01, census co-binder of 0x006E0DB0): the callee 0x006E0230 binds its Ego_r.pdb / FableWin.pdb spelling
+//   ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z (private, as engine/CTCDParticleEmitter.h declares it); was the public
+//   ...@@QAEX_N@Z. Access-only respell in the row-local model (R522-7): no layout change.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, PCount->Info are the header CCountedPointer's (same offsets).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 //
@@ -186,7 +189,9 @@ class CTCDParticleEmitter : public CTCBase { public:
     void SetParticleCreationDisabled(bool disabled);
     public:
          // 0x006E0690
+    private:
     void UpdateEmitterCameraAttachment(bool interpolate);    // 0x006E0230
+    public:
     FABLE_FORCEINLINE void SetPositionFrom(C3DVector position)
     {
         NParticleEngine::CParticleEmitter* emitter = PEmitter.GetPItem();

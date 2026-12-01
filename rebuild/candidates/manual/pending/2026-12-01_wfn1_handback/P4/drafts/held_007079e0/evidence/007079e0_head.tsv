@@ -1,0 +1,13 @@
+00485815	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	x1
+0049d870	?GetFrame@CWorld@@SIJXZ	x1
+004bf9e0	?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	x1
+006869d0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	x1
+00686a80	?PeekWorld@CTCBase@@IBEABVCWorld@@XZ	x1
+00706040	?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	x1
+00706510	?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	x1
+00706880	?AddAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	x2
+007070d0	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	x1
+0099eae0	??1CCharString@@QAE@XZ	x1
+0099ebf0	??0CCharString@@QAE@PBDJ@Z	x1
+009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	x1
+01264f90	??_C@_0BC@BKHLOIFF@OBJECT_HERO_HORNS?$AA@	x1

@@ -1,0 +1,5 @@
+head leaf ?ProcessEvent@CScrollableList@NUISystem@@UAEXH@Z 438
+new  leaf ?ProcessEvent@CScrollableList@NUISystem@@UAEXH@Z 438
+RENAME ?GetUserProfileManager@NUISystem@@YIPAUCUserProfileManager@1@XZ -> ?Get@CUserProfileManager@@SIAAV1@XZ
+RENAME ?Save@CUserProfileManager@NUISystem@@QAEXXZ -> ?Save@CUserProfileManager@@QAEXXZ
+LEAF RAW_EQUAL 438/438 RELOC_OFFSETS_EQUAL

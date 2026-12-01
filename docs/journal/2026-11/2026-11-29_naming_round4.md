@@ -1306,3 +1306,9 @@ wfh2 (header ports, porter + verifier per item): F571-2, F571-3, F571-5, F571-6 
 exactly). F568-1 stays held: the `_BODY` form removes the `/alternatename` lines but gains an `_M_increment` copy that reads NEQ at 0x004292C0
 (NF559-1 has no carve-out for copies other landed rows already define). F568-4 discharged RWH1D-2 by typing the params model through
 CEngineComponentRenderParams.h. No tool applies a unit's HASHLIST_CHANGES.tsv: the coordinator applied UA's `row_sha1` replacement by hand.
+
+### wfn1 landed (2026-12-01)
+wfn1 (four screened pools of 15, porter + verifier per pool): 27 rows landed, agree_pdb 32,738 -> 32,762. The verifiers blocked 11 rows
+(two NEQ copies at table addresses, one made-up owner growing, one unprobed base rename, three row-local respells that a header serves);
+the coordinator pulled two more under RP-9 (NUISystem local-model respells). RN-W1A-1 extends RHP23-2 to implicitly-declared std copy
+ctors only. The first land_all run stopped at `pre` on a payload that lacked a late co-binder; nothing had landed.

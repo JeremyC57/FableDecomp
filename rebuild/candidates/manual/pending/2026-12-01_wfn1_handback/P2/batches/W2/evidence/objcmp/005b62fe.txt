@@ -1,0 +1,4 @@
+head leaf ?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z 1129
+new  leaf ?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z 1129
+RENAME ?GetItemDefDescription@@YI?AVCWideString@@J@Z -> ?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z
+LEAF RAW_EQUAL 1129/1129 RELOC_OFFSETS_EQUAL

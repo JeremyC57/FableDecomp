@@ -1,0 +1,4 @@
+# leaf ?OnAppearanceClear@CTCHeroAttachableAppearanceModifiers@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?CopyTrivial@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@CPrimitiveVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ

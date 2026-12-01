@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z
+> ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z
+# vt/dtor defs HEAD: 2 new: 2
+# VTDEF_EQUAL

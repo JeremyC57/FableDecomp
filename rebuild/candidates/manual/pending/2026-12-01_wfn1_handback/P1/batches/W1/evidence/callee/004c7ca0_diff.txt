@@ -1,0 +1,6 @@
+1,2c1,2
+< 00449910	?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z	x1
+< 00487510	?GetDeviceNumber@CInputProvider@@QAEJXZ	x1
+---
+> 00449910	?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z	x1
+> 00487510	?GetJoystickDeviceNumber@CPlayer@@QBEJXZ	x1

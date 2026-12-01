@@ -1,0 +1,18 @@
+coord_base v my_base diffs 23
+my_base v unit diffs 7
+  004bd200 split_fixable -> split_fixable | spellings 152 -> 152 | spellings
+  004be490 split_fixable -> agree_pdb | spellings 320 -> 160 | n_spellings,names,pdb_sets,spellings,status,tier
+  004c9d60 split_fixable -> agree_pdb | spellings 159 -> 84 | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  006e0f10 split_fixable -> agree_pdb | spellings 121 -> 83 | n_spellings,names,pdb_sets,spellings,status,tier
+  007070d0 split_fixable -> split_fixable | spellings 142 -> 151 | spellings NEW_SPLIT
+  0072f750 split_fixable -> agree_pdb | spellings 213 -> 107 | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  0125c818 split_fixable -> agree_pdb | spellings 80 -> 40 | n_spellings,names,pdb_sets,spellings,status,tier
+status totals changed: {'agree_pdb': '32738 -> 32743', 'split_fixable': '3720 -> 3715'}
+NEW_SPLIT 1
+# WN1D note: base5 (fresh, post-wfh2 HEAD) and W4b carry the same repo stamp (a918ec12...), so the compare is same-tree. W4b = W4 without
+#   0x006EB9F0 (severed to header_lane, R521-1), no catalog line; spec tracker/W4b_spec.json, table_add tracker/W4_table_add.tsv (the 2 HAND lines).
+# coord_base v my_base 23 diffs are coordinator landings after after.json (wfh1 / wfh2); none is a W4 row or target.
+# NEW_SPLIT 1 = 007070d0, a trkcmp false flag: split_fixable -> split_fixable, n_spellings 2 -> 2; only the witness lists change (the AAE
+#   self is now also witnessed by 00707930; the QAE spelling is rewitnessed 00707930 -> 007079e0, HAND line). No new split.
+# Moves equal EXPECTED_MOVES.tsv: 5 to agree_pdb (006e0f10 004be490 0072f750 004c9d60 0125c818); 007070d0 / 004bd200 stay split_fixable.
+# The earlier W4 run with 0x006EB9F0 (pre-wfh2 base4, stamp c745666b...) is tracker/trkdiff_W4_with_006eb9f0.txt.

@@ -1,0 +1,10 @@
+006e0fa0	leaf=[?OnDie@CTCDParticleEmitter@@QAEXXZ] defined=[?OnDie@CTCDParticleEmitter@@QAEXXZ ]	LEAF RAW_EQUAL 26/26 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00703590	leaf=[?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z] defined=[?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z ]	LEAF RAW_EQUAL 492/492 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00707930	leaf=[?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ] defined=[?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ ]	LEAF RAW_EQUAL 49/49 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00730070	leaf=[?OnInitialActivate@CTCDummyVillager@@UAEXXZ] defined=[?OnInitialActivate@CTCDummyVillager@@UAEXXZ ]	LEAF RAW_EQUAL 737/737 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=1 neq_head=1	callee_diff=2
+00751bc0	leaf=[?IsInsideAnimationRange@CTCLook@@QBE_NXZ] defined=[?IsInsideAnimationRange@CTCLook@@QBE_NXZ ]	LEAF RAW_EQUAL 169/169 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00707970	leaf=[?OnAppearanceClear@CTCHeroAttachableAppearanceModifiers@@UAEXXZ] defined=[?OnAppearanceClear@CTCHeroAttachableAppearanceModifiers@@UAEXXZ ]	LEAF RAW_EQUAL 106/106 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00707ad0	leaf=[?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ] defined=[?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ ]	LEAF RAW_EQUAL 49/49 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00714730	leaf=[?OnCleanup@CActionMoveTo@@QAEXXZ] defined=[?OnCleanup@CActionMoveTo@@QAEXXZ ]	LEAF RAW_EQUAL 464/464 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=1 neq_head=0	callee_diff=4
+00715710	leaf=[?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ] defined=[?OnActivate@CActionFollowCreature@NTCScriptedControl@@UAEXXZ ]	LEAF RAW_EQUAL 468/468 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=1 neq_head=0	callee_diff=4
+G569_DONE

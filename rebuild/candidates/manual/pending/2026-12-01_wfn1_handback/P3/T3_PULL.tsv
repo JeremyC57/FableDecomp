@@ -1,0 +1,18 @@
+batch	tag	address	line	action	note
+W3	nf291	0x004c7a10	164	close	W3: 0x00692920 rebinds the call to the Ego_r + FableWin self of 0x004c7a10; dry run split_fixable -> agree_pdb
+W3	nf290	0x006AC390	267	pull_and_restore	names 0x004365B0 (column 3), a relocation target of W3 row 0x0068F9D0 whose binding W3 does not change; 0x006AC390 untouched
+W3	nf303	0x0099A2D0	587	pull_and_restore	relocation target of W3 row(s) 006e1620; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run
+W3	nf303	0x0099A2E0	588	pull_and_restore	relocation target of W3 row(s) 006e1620; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run
+W3	nf303	0x00A01B50	590	pull_and_restore	relocation target of W3 row(s) 0068f9d0 / 00692920 / 006e1620; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run
+W3	nf303	0x00993EB0	648	pull_and_restore	relocation target of W3 row(s) 00614700; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run
+W3	nf303	0x00655048	668	close	W3: 0x00655C86 rebinds the call to the Ego_r + FableWin self of 0x00655048; dry run split_fixable -> agree_pdb
+W3	nf303	0x00A03B50	699	close	W3: 0x00687DB0 rebinds the call to the Ego_r + FableWin self of 0x00A03B50; dry run split_fixable -> agree_pdb
+W3	nf303	0x00634160	732	pull_and_restore	relocation target of W3 row(s) 0068e4d0; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run
+W3	nf303	0x0086C4D0	740	close	W3: 0x00675BE0 rebinds the call to the Ego_r + FableWin self of 0x0086C4D0; dry run split_fixable -> agree_pdb
+W3	nf303	0x006A1620	773	pull_and_restore	relocation target of W3 row(s) 0068f9d0; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run
+W3	nf303	0x004BFA50	790	close	W3: 0x006A4B80 rebinds the call to the Ego_r + FableWin self of 0x004BFA50; dry run split_fixable -> agree_pdb
+W3	nf303	0x004C73D0	813	pull_and_restore	relocation target of W3 row(s) 006e1620; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run
+W3	nf305	0x004C9B80	1008	pull_and_restore	relocation target of W3 row(s) 006e1620; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run
+W3	nf311	0x0086EA80	1181	pull_and_restore	names the W3 target 0x0086C4D0 in a later column (binder text); 0x0086EA80 itself is not changed by W3
+W3	nf311	0x006A1440	1218	pull_and_restore	relocation target of W3 row(s) 0068f9d0; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run
+W3	nf340	0x0040F020	2784	pull_and_restore	relocation target of W3 row(s) 0068f9d0 / 006e1620; the binding is the same in HEAD and new (callee diff), status unchanged in the dry run

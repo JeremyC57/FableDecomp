@@ -1,0 +1,4 @@
+head leaf ?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ 49
+new  leaf ?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ 49
+RENAME ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ -> ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+LEAF RAW_EQUAL 49/49 RELOC_OFFSETS_EQUAL

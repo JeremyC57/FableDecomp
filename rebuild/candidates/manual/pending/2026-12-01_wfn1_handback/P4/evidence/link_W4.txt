@@ -1,0 +1,64 @@
+## HEAD set: 006e0fa0.obj 006eb9f0.obj 00703590.obj 00707930.obj 00707970.obj 00707ad0.obj 00714730.obj 00715710.obj 00730070.obj 00751bc0.obj plant_h_00730070.obj 004bd200.obj 004be490.obj 004c9d60.obj 0069eed0.obj 006a06e0.obj 006a0730.obj 006e0f10.obj 006eae20.obj 007070d0.obj 00714370.obj 0072f750.obj 0083b7f0.obj
+duplicates 6
+  DUP plant_h_00730070.obj ?OnInitialActivate@CTCDummyVillager@@UAEXXZ in 00730070.obj;
+  DUP 006a0730.obj ??0CTCParamsBase@@QAE@XZ in 0069eed0.obj;
+  DUP 006a0730.obj ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z in 006a06e0.obj;
+  DUP 00714370.obj ??0CTCParamsBase@@QAE@XZ in 0069eed0.obj;
+  DUP 00714370.obj ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z in 006a06e0.obj;
+  DUP 0083b7f0.obj ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z in 006a06e0.obj;
+UNRESOLVED 1 ??2CThing@@KIPAXI_N@Z
+UNRESOLVED 2 ?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z
+UNRESOLVED 3 ?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z
+UNRESOLVED 1 ?AllocateTC@CTCBase@@SIPAV1@ABVCCharString@@AAVCThing@@@Z
+UNRESOLVED 2 ?CanBeRecreated@CTCDummyVillager@@QAE_NXZ
+UNRESOLVED 2 ?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@PAVCTCVillage@@ABVC3DVector@@_N@Z
+UNRESOLVED 1 ?DoActivationSequence@CThing@@QAE_NXZ
+UNRESOLVED 1 ?GetBestSequenceIndexAttackerOnDefender@CCombatManager_Retail@@QAEJAAUCCombatantInfo@@0@Z
+UNRESOLVED 1 ?GetFreeActionPoint@CTCUserActionPointBase@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ@Z
+UNRESOLVED 2 ?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z
+UNRESOLVED 5 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+UNRESOLVED 1 ?InitTC@CThing@@AAEXPAVCTCBase@@@Z
+UNRESOLVED 2 ?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z
+UNRESOLVED 1 ?IsCreatureOnOuterRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z
+UNRESOLVED 1 ?IsDefenderDueForAttack@CCombatManager@@QBE_NABUCCombatantInfo@@@Z
+UNRESOLVED 1 ?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z
+UNRESOLVED 1 ?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z
+UNRESOLVED 1 ?PrepareForRenderIfNeeded@CTCGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@PAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@@Z
+UNRESOLVED 2 ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z
+UNRESOLVED 3 ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z
+UNRESOLVED 1 ?SetPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z
+UNRESOLVED 1 ?TCsToBeRemoved@CThing@@0V?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@A
+UNRESOLVED 3 ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+UNRESOLVED 3 ?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+UNRESOLVED 3 ?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+UNRESOLVED 1 ?UpdateRenderedLastFrameFlag@CTCGraphicAppearance@NGraphicAppearance@@QBEXXZ
+UNRESOLVED 1 ?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ
+UNRESOLVED 1 ?v00@CTCParamsPhysicsBase@@UAEXXZ
+## new set: 006e0fa0.obj 006eb9f0.obj 00703590.obj 00707930.obj 00707970.obj 00707ad0.obj 00714730.obj 00715710.obj 00730070.obj 00751bc0.obj plant_n_00730070.obj 004bd200.obj 004be490.obj 004c9d60.obj 0069eed0.obj 006a06e0.obj 006a0730.obj 006e0f10.obj 006eae20.obj 007070d0.obj 00714370.obj 0072f750.obj 0083b7f0.obj
+duplicates 3
+  DUP plant_n_00730070.obj ?OnInitialActivate@CTCDummyVillager@@UAEXXZ in 00730070.obj;
+  DUP 0069eed0.obj ??0CTCParamsBase@@QAE@XZ in 00714730.obj;
+  DUP 006a06e0.obj ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z in 00714730.obj;
+UNRESOLVED 1 ??2CThing@@KIPAXI_N@Z
+UNRESOLVED 3 ?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z
+UNRESOLVED 1 ?AllocateTC@CTCBase@@SIPAV1@ABVCCharString@@AAVCThing@@@Z
+UNRESOLVED 2 ?CanBeRecreated@CTCDummyVillager@@QAE_NXZ
+UNRESOLVED 1 ?DoActivationSequence@CThing@@QAE_NXZ
+UNRESOLVED 1 ?GetFreeActionPoint@CTCUserActionPointBase@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ@Z
+UNRESOLVED 2 ?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z
+UNRESOLVED 5 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+UNRESOLVED 1 ?InitTC@CThing@@AAEXPAVCTCBase@@@Z
+UNRESOLVED 2 ?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z
+UNRESOLVED 1 ?IsCreatureOnOuterRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z
+UNRESOLVED 1 ?IsDefenderDueForAttack@CCombatManager@@QBE_NABUCCombatantInfo@@@Z
+UNRESOLVED 1 ?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z
+UNRESOLVED 1 ?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z
+UNRESOLVED 2 ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z
+UNRESOLVED 3 ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z
+UNRESOLVED 1 ?SetPrimitive@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z
+UNRESOLVED 1 ?TCsToBeRemoved@CThing@@0V?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@@2@@std@@A
+UNRESOLVED 3 ?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+UNRESOLVED 3 ?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+UNRESOLVED 1 ?UpdateRenderedLastFrameFlag@CTCGraphicAppearance@NGraphicAppearance@@QBEXXZ
+UNRESOLVED 1 ?v00@CTCParamsPhysicsBase@@UAEXXZ
+LK_DONE

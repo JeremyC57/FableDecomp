@@ -1,0 +1,4 @@
+head leaf ?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z 25
+new  leaf ?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z 25
+RENAME ?sub_4bfa50@@YIXPAUSub64@@HM@Z -> ?SetScale@CTCGraphicAppearance@NGraphicAppearance@@QAEXM@Z
+LEAF RAW_EQUAL 25/25 RELOC_OFFSETS_EQUAL

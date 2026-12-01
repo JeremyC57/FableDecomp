@@ -1,0 +1,4 @@
+head leaf ?OnCreate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ 234
+new  leaf ?OnCreate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ 234
+RENAME ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ -> ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+LEAF RAW_EQUAL 234/234 RELOC_OFFSETS_EQUAL

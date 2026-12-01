@@ -1,0 +1,4 @@
+head leaf ?HasSequenceAgainstAttacked@CCombatManager_Retail@@QAE_NABUCThingCreatureBase_Retail@@@Z 101
+new  leaf ?IsCreatureWithValidCombatSequence@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z 101
+RENAME ?GetBestSequenceIndexAttackerOnDefender@CCombatManager_Retail@@QAEJAAUCCombatantInfo@@0@Z -> ?GetBestSequenceIndexAttackerOnDefender@CCombatManager@@ABEJABUCCombatantInfo@@0@Z
+LEAF RAW_EQUAL 101/101 RELOC_OFFSETS_EQUAL

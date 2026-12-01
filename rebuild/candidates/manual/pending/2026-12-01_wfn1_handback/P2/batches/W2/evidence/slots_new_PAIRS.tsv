@@ -1,0 +1,13 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+005299c0	-	slot	??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	004a9710	other_witness	self	slot	agree_pdb	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	slot	??_7?$CIntelligentPointer@VCThing@@@@6B@#0
+005299c0	-	slot	?v00@CThingGameObject@@UAEXXZ	005298c0	missing	other_spelling	slot	agree_unverified	?ScalarDeletingDestructor@CThingGameObject@@QAEPAXI@Z	slot	??_7CThingGameObject@@6B@#0
+005299c0	-	slot	?v00@CThingVillage@@UAEXXZ	00529a40	missing	other_spelling	slot	agree_unverified	?ScalarDeletingDestructor@CThingVillage@@QAEPAXI@Z	slot	??_7CThingVillage@@6B@#0
+00529b00	-	slot	??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	004a9710	other_witness	self	slot	agree_pdb	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	slot	??_7?$CIntelligentPointer@VCThing@@@@6B@#0
+00529b00	-	slot	?v00@CThingGameObject@@UAEXXZ	005298c0	missing	other_spelling	slot	agree_unverified	?ScalarDeletingDestructor@CThingGameObject@@QAEPAXI@Z	slot	??_7CThingGameObject@@6B@#0
+00529b00	-	slot	?v00@CThingSwitch@@UAEXXZ	00529ba0	missing	other_spelling	slot	agree_pdb	??_GCThingSwitch@@UAEPAXI@Z	slot	??_7CThingSwitch@@6B@#0
+007031c0	-	slot	??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	004a9710	other_witness	self	slot	agree_pdb	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	slot	??_7?$CIntelligentPointer@VCThing@@@@6B@#0
+007031c0	-	slot	?v00@CThingGameObject@@UAEXXZ	005298c0	missing	other_spelling	slot	agree_unverified	?ScalarDeletingDestructor@CThingGameObject@@QAEPAXI@Z	slot	??_7CThingGameObject@@6B@#0
+007031c0	-	slot	?v00@CThingObject@@UAEXXZ	00704280	missing	other_spelling	slot	agree_unverified	?CThingObject_scalar_deleting_destructor@@YIPAXPAVCThingObject@@HI@Z	slot	??_7CThingObject@@6B@#0
+00837c70	-	slot	??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	004a9710	other_witness	self	slot	agree_pdb	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z	slot	??_7?$CIntelligentPointer@VCThing@@@@6B@#0
+00837c70	-	slot	?v00@CThingGameObject@@UAEXXZ	005298c0	missing	other_spelling	slot	agree_unverified	?ScalarDeletingDestructor@CThingGameObject@@QAEPAXI@Z	slot	??_7CThingGameObject@@6B@#0
+00837c70	-	slot	?v00@CThingTrackNode@@UAEXXZ	00838500	missing	other_spelling	slot	agree_pdb	??_GCThingTrackNode@@UAEPAXI@Z	slot	??_7CThingTrackNode@@6B@#0

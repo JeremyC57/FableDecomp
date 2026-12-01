@@ -1,0 +1,25 @@
+## HEAD set: 00614700.obj 00655c86.obj 006755a0.obj 00675be0.obj 00687c80.obj 00687db0.obj 0068e4d0.obj 0068f9d0.obj 00692920.obj 006a4b80.obj 006baa40.obj 006e0db0.obj 006e1620.obj plant_h_0068e4d0.obj
+duplicates 1
+  DUP plant_h_0068e4d0.obj ?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ in 0068e4d0.obj;
+UNRESOLVED 1 ??0CRandomAppearanceMorphMember@@QAE@XZ
+UNRESOLVED 2 ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@QAEXXZ
+UNRESOLVED 1 ?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@QAEXABVCInputEvent@@AAVCProcessedInput@@PAVCThing@@@Z
+UNRESOLVED 1 ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QBEXAAUCDataOutputStreamWriter@@PBVCUIRegionInfo@CTCInventoryMap@@@Z
+UNRESOLVED 2 ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z
+UNRESOLVED 1 ?_M_fill_insert@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@IABV34@@Z
+## new set: 00614700.obj 00655c86.obj 006755a0.obj 00675be0.obj 00687c80.obj 00687db0.obj 0068e4d0.obj 0068f9d0.obj 00692920.obj 006a4b80.obj 006baa40.obj 006e0db0.obj 006e1620.obj plant_n_0068e4d0.obj
+duplicates 1
+  DUP plant_n_0068e4d0.obj ?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ in 0068e4d0.obj;
+UNRESOLVED 1 ??0CEnginePrimitive2DText@@QAE@ABV0@@Z
+UNRESOLVED 1 ??0CFaction@@QAE@XZ
+UNRESOLVED 1 ??0CRandomAppearanceMorph@@QAE@XZ
+UNRESOLVED 2 ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ
+UNRESOLVED 1 ?GetDeviceType@CInputEvent@@QBE?AW4EInputDeviceType@@XZ
+UNRESOLVED 1 ?IsEventQuickAccessItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z
+UNRESOLVED 1 ?PeekPlayer@CThing@@QBEABVCPlayer@@XZ
+UNRESOLVED 1 ?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@AAEXABVCInputEvent@@AAVCProcessedInput@@ABVCThing@@@Z
+UNRESOLVED 1 ?SetScale@CTCGraphicAppearance@NGraphicAppearance@@QAEXM@Z
+UNRESOLVED 1 ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z
+UNRESOLVED 2 ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z
+UNRESOLVED 1 ?_M_fill_insert@?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAEXPAVCBodyPartMesh@CRandomAppearanceMorph@@IABV34@@Z
+LK_DONE

@@ -1,0 +1,5 @@
+?GFGet2DDistance@@YIMABVC2DVector@@0@Z
+?GetPos@CThing@@QBEABVC3DVector@@XZ
+?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ
+__fltused

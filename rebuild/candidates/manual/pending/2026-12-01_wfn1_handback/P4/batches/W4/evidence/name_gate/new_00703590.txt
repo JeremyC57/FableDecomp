@@ -1,0 +1,29 @@
+00703590 CThingObject::DrawPreparePrimitivesForRendering RELOCATION_MATCH
+FAIL 0040f020 +16f   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004365b0 +10a   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004be490 +1c2   split_fixable    ?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z   [landed: ?PrepareForRenderIfNeeded@CTCGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@PAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@@Z]
+OK   006a64d0 +d     agree_pdb        ?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+OK   006b0250 +19d   agree_pdb        ?GetPositionInterpolator@CTCPhysicsBase@@QBEXAAVC3DPositionInterpolator@@@Z
+OK   006b0460 +1aa   agree_pdb        ?GetOrientationInterpolator@CTCPhysicsBase@@QBEXAAVC3DOrientationInterpolator@@@Z
+OK   00703590 self   agree_pdb        ?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+DEBT 00705b00 +135   agree_unverified ?GetCarriedPositionInfo@CTCCarryable@@QAE_NPAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@M@Z
+OK   0071a9c0 +18e   agree_pdb        ?UpdateAttachedParticles@CTCParticleAttachmentTracker@@QAEXM@Z
+OK   0076e6a0 +57    agree_pdb        ?DrawAddWeaponTrails@CTCWeaponTrail@@QBEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   0099a2d0 +cf    split_fixable    ??0CBaseClass@@QAE@XZ   [landed: ??0CBase@N_0099a2d0@@QAE@XZ,??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ,??0CBaseClass@NFoot008f7bd0@@QAE@XZ,??0CBaseNative@@QAE@XZ]
+OK   0099a2e0 +1cb   split_fixable    ??1CBaseClass@@UAE@XZ   [landed: ??1CBase@@UAE@XZ,??1CBase@NParticleEngine@@QAE@XZ,??1CBase_0099a2e0@@QAE@XZ]
+OK   0123981c +db    agree_pdb        ??_7C3DPositionInterpolator@@6B@
+OK   01239824 +e8    agree_pdb        ??_7C3DOrientationInterpolator@@6B@
+DEBT 0137548e +1a    agree_unverified ?g_ShowWeaponTrails@@3_NA
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitivePrepareInfo: #include "engine/CEnginePrimitivePrepareInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DPositionInterpolator: #include "engine/C3DPositionInterpolator.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C3DOrientationInterpolator: #include "engine/C3DOrientationInterpolator.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCWeaponTrail: #include "engine/CTCWeaponTrail.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCarryable: #include "engine/CTCCarryable.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingObject: #include "engine/CThingObject.h"
+FAIL LOCAL_CLASS CTCDrawPreparer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCParticleAttachmentTracker: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (14)

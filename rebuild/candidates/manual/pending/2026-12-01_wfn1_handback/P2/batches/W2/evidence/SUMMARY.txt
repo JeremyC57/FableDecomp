@@ -1,0 +1,14 @@
+006116e0	leaf=[?OpenInventory@CTCInventoryMap@@QAEXXZ] defined=[?OpenInventory@CTCInventoryMap@@QAEXXZ ]	LEAF RAW_EQUAL 535/535 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+005b5cf8	leaf=[?GetItemDescription@CTCInventoryClothing@@QAEXAAVCWideString@@J_N@Z] defined=[?GetItemDescription@CTCInventoryClothing@@QAEXAAVCWideString@@J_N@Z ]	LEAF RAW_EQUAL 1542/1542 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+005b62fe	leaf=[?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z] defined=[?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z ]	LEAF RAW_EQUAL 1129/1129 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+005bc6b3	leaf=[?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z] defined=[?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z ]	LEAF RAW_EQUAL 35/35 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+0055c5b0	leaf=[?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ] defined=[?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ ]	LEAF RAW_EQUAL 23/23 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+0052c8b0	leaf=[?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ] defined=[?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ ]	LEAF RAW_EQUAL 56/56 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+0055c600	leaf=[?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ] defined=[?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ ]	LEAF RAW_EQUAL 80/80 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+005299c0	leaf=[??0CThingVillage@@QAE@XZ] defined=[??0CThingVillage@@QAE@XZ ]	LEAF RAW_EQUAL 79/79 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=1 neq_head=1	callee_diff=2
+00529b00	leaf=[??0CThingSwitch@@QAE@XZ] defined=[??0CThingSwitch@@QAE@XZ ]	LEAF RAW_EQUAL 69/69 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=1 neq_head=1	callee_diff=2
+007031c0	leaf=[??0CThingObject@@QAE@XZ] defined=[??0CThingObject@@QAE@XZ ]	LEAF RAW_EQUAL 67/67 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=1 neq_head=1	callee_diff=2
+00837c70	leaf=[??0CThingTrackNode@@QAE@XZ] defined=[??0CThingTrackNode@@QAE@XZ ]	LEAF RAW_EQUAL 108/108 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=1 neq_head=1	callee_diff=2
+G569_DONE
+objgate: nf.py proof ALL_EQ on 8 rows. 005299c0, 007031c0 and 00837c70 read NOT_EQ there because nf.py pairs the two renames in sorted order and mispairs them. Under the explicit map (tools/proofmap.py, objgate_W2_map.txt) all three read ALL_EQ, and the negative control (the mispaired map) reads NOT_EQ.
+orig/ re-derived at hand-back (recheck.py): 11/11 source+test equal. Inputs md5 OK.

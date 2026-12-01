@@ -1,0 +1,16 @@
+??0CBaseClass@@QAE@XZ
+??1CBaseClass@@UAE@XZ
+??3@YAXPAX@Z
+??_EC3DOrientationInterpolator@@UAEPAXI@Z
+??_EC3DPositionInterpolator@@UAEPAXI@Z
+??_GC3DOrientationInterpolator@@UAEPAXI@Z
+??_GC3DPositionInterpolator@@UAEPAXI@Z
+?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z
+?DrawAddWeaponTrails@CTCWeaponTrail@@QBEXABVCEnginePrimitivePrepareInfo@@@Z
+?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+?GetCarriedPositionInfo@CTCCarryable@@QAE_NPAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@M@Z
+?GetOrientationInterpolator@CTCPhysicsBase@@QBEXAAVC3DOrientationInterpolator@@@Z
+?GetPositionInterpolator@CTCPhysicsBase@@QBEXAAVC3DPositionInterpolator@@@Z
+?UpdateAttachedParticles@CTCParticleAttachmentTracker@@QAEXM@Z
+?g_ShowWeaponTrails@@3_NA
+__fltused

@@ -1,0 +1,12 @@
+??0CCharString@@QAE@PBDJ@Z
+??1CCharString@@QAE@XZ
+?AddAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z
+?FindDef_CDefClassBase_GetSubDef_1@@YAPAXXZ
+?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ
+?GetFrame@CWorld@@SIJXZ
+?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z
+?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ

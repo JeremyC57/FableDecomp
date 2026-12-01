@@ -1,0 +1,5 @@
+head leaf ?OnCleanup@CActionMoveTo@@QAEXXZ 464
+new  leaf ?OnCleanup@CActionMoveTo@@QAEXXZ 464
+RENAME ??_7CPhysicsSnapshot@@6B@ -> ??_7CTCParamsPhysicsBase@@6B@
+RENAME ?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z -> ?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z
+LEAF RAW_EQUAL 464/464 RELOC_OFFSETS_EQUAL

@@ -1,0 +1,2 @@
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?Notify@Target4@@QAEXXZ

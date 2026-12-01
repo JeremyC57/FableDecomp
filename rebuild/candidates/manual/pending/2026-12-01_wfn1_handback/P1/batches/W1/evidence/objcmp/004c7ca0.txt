@@ -1,0 +1,5 @@
+head leaf ?GetJoystickDeviceNumber@CThing@@QBEJXZ 29
+new  leaf ?GetJoystickDeviceNumber@CThing@@QBEJXZ 29
+RENAME ?GetDeviceNumber@CInputProvider@@QAEJXZ -> ?GetJoystickDeviceNumber@CPlayer@@QBEJXZ
+RENAME ?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z -> ?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z
+LEAF RAW_EQUAL 29/29 RELOC_OFFSETS_EQUAL

@@ -1,0 +1,12 @@
+0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	x3
+009fbf90	?ListInsert@CResource@@AAEXPAV1@0@Z	x2
+009fbfb0	?ListRemove@CResource@@AAEXXZ	x2
+009fcba0	?Uninitialise@CGraphicFrameData@@QAEXXZ	x1
+009fde80	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	x2
+009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	x1
+009fe620	?BeginLoading@CGraphicInfoFrame@@QBEXKK@Z	x1
+009ff6b0	?InternalGetFrameForcedLoading@CGraphicInfoFrame@@ABE_NK@Z	x1
+00bfe9bc	??3@YAXPAX@Z	x5
+00bfea1a	??2@YAPAXI@Z	x1
+00bfea70	__ftol2	x2
+0122dcb4	__real@4f800000	x2

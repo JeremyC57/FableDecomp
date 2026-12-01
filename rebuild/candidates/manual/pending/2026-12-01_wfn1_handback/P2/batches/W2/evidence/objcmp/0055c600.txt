@@ -1,0 +1,4 @@
+head leaf ?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ 80
+new  leaf ?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ 80
+RENAME ?GetSize@CSprite@@QAE?AVC2DVector@@XZ -> ?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ
+LEAF RAW_EQUAL 80/80 RELOC_OFFSETS_EQUAL

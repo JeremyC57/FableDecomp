@@ -1,0 +1,4 @@
+??0C2DVector@@QAE@ABV0@@Z
+?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ
+@comp.id
+@feat.00

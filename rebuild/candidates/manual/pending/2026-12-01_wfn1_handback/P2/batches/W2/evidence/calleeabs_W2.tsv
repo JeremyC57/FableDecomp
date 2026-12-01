@@ -1,0 +1,96 @@
+005299c0_new.tsv	005296b0	??0CThingPhysical@@QAE@K@Z	SELF	split_fixable
+005299c0_new.tsv	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	SELF	split_fixable
+005299c0_new.tsv	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TABLE	split_fixable
+005299c0_new.tsv	01244f7c	??_7CThingGameObject@@6B@	TABLE	agree_pdb
+005299c0_new.tsv	012451bc	??_7CThingVillage@@6B@	TABLE	split_fixable
+00529b00_new.tsv	005296b0	??0CThingPhysical@@QAE@K@Z	SELF	split_fixable
+00529b00_new.tsv	0099e4b0	??0CCharString@@QAE@XZ	SELF	split_fixable
+00529b00_new.tsv	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	SELF	split_fixable
+00529b00_new.tsv	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TABLE	split_fixable
+00529b00_new.tsv	01244f7c	??_7CThingGameObject@@6B@	TABLE	agree_pdb
+00529b00_new.tsv	012453fc	??_7CThingSwitch@@6B@	TABLE	agree_pdb
+0052c8b0_new.tsv	0052f1b0	?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ	SELF	split_fixable
+0055c5b0_new.tsv	0041ab00	?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ	SELF	split_fixable
+0055c600_new.tsv	0041a850	?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ	SELF	split_fixable
+0055c600_new.tsv	0041cf47	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	SELF	agree_pdb
+0055c600_new.tsv	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	SELF	agree_pdb
+005b5cf8_new.tsv	00405f00	?GFIntToWideString@@YI?AVCWideString@@J@Z	SELF	agree_pdb
+005b5cf8_new.tsv	005b336a	??0ArgPasser@CTCInventoryClothing@@QAE@XZ	SELF	agree_pdb
+005b5cf8_new.tsv	005b4eba	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z	SELF	agree_pdb
+005b5cf8_new.tsv	005d9630	?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z	SELF	split_fixable
+005b5cf8_new.tsv	0099b510	??1CWideString@@QAE@XZ	SELF	split_fixable
+005b5cf8_new.tsv	0099b6b0	??0CWideString@@QAE@PBG@Z	SELF	agree_descriptive
+005b5cf8_new.tsv	0099b8d0	??YCWideString@@QAEABV0@ABV0@@Z	SELF	agree_pdb
+005b5cf8_new.tsv	0099be70	??H@YI?AVCWideString@@ABV0@0@Z	SELF	agree_pdb
+005b5cf8_new.tsv	0099eae0	??1CCharString@@QAE@XZ	SELF	split_fixable
+005b5cf8_new.tsv	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF	split_fixable
+005b5cf8_new.tsv	009c95e0	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	SELF	agree_pdb
+005b5cf8_new.tsv	00bfea70	__ftol2	SELF	agree_pdb
+005b5cf8_new.tsv	0122d820	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	0122de74	??_C@_13CGOKJPIL@?$AA?1?$AA?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	0122dedc	__real@00000000	NOT_BOUND	standin
+005b5cf8_new.tsv	01231728	??_C@_13LBAGMAIH@?$AA?6?$AA?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	01231760	??_C@_13KJIIAINM@?$AA?$CL?$AA?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	0124e824	??_C@_0CB@IGGICOHH@TEXT_GUI_MENU_ALIGNMENT_MODIFIER@	NOT_BOUND	
+005b5cf8_new.tsv	012501a0	??_C@_0BI@KCAFMNFH@TEXT_GUI_MENU_SCARINESS?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	012501bc	??_C@_15CMBHNMLL@?$AA?5?$AA?$CI?$AA?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	012501c4	??_C@_0BN@HCGIOBDO@TEXT_GUI_MENU_ATTRACTIVENESS?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	012539f0	??_C@_0BE@IONKLDBI@TEXT_GUI_MENU_PRICE?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	01253a04	??_C@_0BN@DKBAFOEI@TEXT_GUI_MENU_PARTS_ACQUIRED?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	01253a24	??_C@_15BCDOKMG@?$AA?$CJ?$AA?6?$AA?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	01253a2c	??_C@_0BM@JIOABFCK@TEXT_GUI_MENU_ARMOUR_RATING?$AA@	NOT_BOUND	
+005b5cf8_new.tsv	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	TABLE	split_fixable
+005b62fe_new.tsv	00405f00	?GFIntToWideString@@YI?AVCWideString@@J@Z	SELF	agree_pdb
+005b62fe_new.tsv	005b336a	??0ArgPasser@CTCInventoryClothing@@QAE@XZ	SELF	agree_pdb
+005b62fe_new.tsv	005b4eba	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z	SELF	agree_pdb
+005b62fe_new.tsv	005d9630	?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z	SELF	split_fixable
+005b62fe_new.tsv	0099b510	??1CWideString@@QAE@XZ	SELF	split_fixable
+005b62fe_new.tsv	0099b6b0	??0CWideString@@QAE@PBG@Z	SELF	agree_descriptive
+005b62fe_new.tsv	0099b8d0	??YCWideString@@QAEABV0@ABV0@@Z	SELF	agree_pdb
+005b62fe_new.tsv	0099eae0	??1CCharString@@QAE@XZ	SELF	split_fixable
+005b62fe_new.tsv	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF	split_fixable
+005b62fe_new.tsv	009c95e0	?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z	SELF	agree_pdb
+005b62fe_new.tsv	00bfea70	__ftol2	SELF	agree_pdb
+005b62fe_new.tsv	0122d820	??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@	NOT_BOUND	
+005b62fe_new.tsv	0122de74	??_C@_13CGOKJPIL@?$AA?1?$AA?$AA@	NOT_BOUND	
+005b62fe_new.tsv	0122dedc	__real@00000000	NOT_BOUND	standin
+005b62fe_new.tsv	01231728	??_C@_13LBAGMAIH@?$AA?6?$AA?$AA@	NOT_BOUND	
+005b62fe_new.tsv	01231760	??_C@_13KJIIAINM@?$AA?$CL?$AA?$AA@	NOT_BOUND	
+005b62fe_new.tsv	0124e824	??_C@_0CB@IGGICOHH@TEXT_GUI_MENU_ALIGNMENT_MODIFIER@	NOT_BOUND	
+005b62fe_new.tsv	012501a0	??_C@_0BI@KCAFMNFH@TEXT_GUI_MENU_SCARINESS?$AA@	NOT_BOUND	
+005b62fe_new.tsv	012501bc	??_C@_15CMBHNMLL@?$AA?5?$AA?$CI?$AA?$AA@	NOT_BOUND	
+005b62fe_new.tsv	012501c4	??_C@_0BN@HCGIOBDO@TEXT_GUI_MENU_ATTRACTIVENESS?$AA@	NOT_BOUND	
+005b62fe_new.tsv	01253a04	??_C@_0BN@DKBAFOEI@TEXT_GUI_MENU_PARTS_ACQUIRED?$AA@	NOT_BOUND	
+005b62fe_new.tsv	01253a24	??_C@_15BCDOKMG@?$AA?$CJ?$AA?6?$AA?$AA@	NOT_BOUND	
+005b62fe_new.tsv	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	TABLE	split_fixable
+005bc6b3_new.tsv	005d9630	?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z	SELF	split_fixable
+005bc6b3_new.tsv	0099b510	??1CWideString@@QAE@XZ	SELF	split_fixable
+005bc6b3_new.tsv	0099b7d0	??4CWideString@@QAEABV0@ABV0@@Z	SELF	agree_pdb
+006116e0_new.tsv	0041d122	?OnOpenMenus@CManager@NUISystem@@SIXXZ	SELF	agree_pdb
+006116e0_new.tsv	0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	SELF	agree_pdb
+006116e0_new.tsv	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	SELF	agree_pdb
+006116e0_new.tsv	00437cd0	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	SELF	agree_pdb
+006116e0_new.tsv	00485dbc	?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z	SELF	agree_std
+006116e0_new.tsv	005bc6ed	?ResetOpenState@CTCInventoryBase@@QAEXXZ	TABLE	split_fixable
+006116e0_new.tsv	005bd4ea	?OpenInventory@CTCInventoryBase@@QAEXXZ	TABLE	split_fixable
+006116e0_new.tsv	005fc620	?FindTeleports@CTCInventoryMap@@AAEXXZ	SELF	agree_pdb
+006116e0_new.tsv	0060eeb0	?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z	SELF	split_fixable
+006116e0_new.tsv	0066e799	?SelectScreenOfType@CManager@NHeroInformationScreens@@QAEXW4EScreenType@2@@Z	SELF	agree_pdb
+006116e0_new.tsv	0066e7bd	?GetCurrentScreen@CManager@NHeroInformationScreens@@QAEPBVCBase@2@XZ	SELF	agree_pdb
+006116e0_new.tsv	0099eae0	??1CCharString@@QAE@XZ	SELF	split_fixable
+006116e0_new.tsv	0099ebf0	??0CCharString@@QAE@PBDJ@Z	SELF	split_fixable
+006116e0_new.tsv	0124dfb4	??_C@_0BB@MPLNHFFA@UI_MOUSE_POINTER?$AA@	NOT_BOUND	
+006116e0_new.tsv	013b8394	?PSoundManager@@3PAVCASoundManager@@A	TABLE	agree_descriptive
+006116e0_new.tsv	013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	TABLE	split_fixable
+006116e0_new.tsv	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	TABLE	split_fixable
+007031c0_new.tsv	005296b0	??0CThingPhysical@@QAE@K@Z	SELF	split_fixable
+007031c0_new.tsv	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	SELF	split_fixable
+007031c0_new.tsv	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TABLE	split_fixable
+007031c0_new.tsv	01244f7c	??_7CThingGameObject@@6B@	TABLE	agree_pdb
+007031c0_new.tsv	01264dcc	??_7CThingObject@@6B@	TABLE	agree_pdb
+00837c70_new.tsv	005296b0	??0CThingPhysical@@QAE@K@Z	SELF	split_fixable
+00837c70_new.tsv	0099e4b0	??0CCharString@@QAE@XZ	SELF	split_fixable
+00837c70_new.tsv	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	SELF	split_fixable
+00837c70_new.tsv	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	TABLE	split_fixable
+00837c70_new.tsv	01244f7c	??_7CThingGameObject@@6B@	TABLE	agree_pdb
+00837c70_new.tsv	01272ce4	??_7CThingTrackNode@@6B@	TABLE	agree_pdb

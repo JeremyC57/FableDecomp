@@ -1,0 +1,8 @@
+# defined: lost / gained
+< ?CTCPhysicalShieldSpell_Alloc@@YIPAVCTCPhysicalShieldSpell@@PAVCThing@@@Z
+> ?Alloc@CTCPhysicalShieldSpell@@SIPAVCTCBase@@AAVCThing@@@Z
+# undefined: lost / gained
+< ??0CTCPhysicalShieldSpell@@QAE@PAVCThing@@@Z
+> ??0CTCPhysicalShieldSpell@@QAE@AAVCThing@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

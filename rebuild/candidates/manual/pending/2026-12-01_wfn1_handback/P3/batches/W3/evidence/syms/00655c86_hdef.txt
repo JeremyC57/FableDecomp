@@ -1,0 +1,4 @@
+??2@YAPAXIPAX@Z
+?Buynode@CRetailList_node0x34@@QAEPAUnode@1@ABUvalue_type@1@@Z
+@comp.id
+@feat.00

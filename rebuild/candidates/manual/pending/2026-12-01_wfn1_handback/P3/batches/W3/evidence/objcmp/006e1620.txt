@@ -1,0 +1,4 @@
+head leaf ?FrameUpdate@CTCDParticleEmitter@@UAEXXZ 608
+new  leaf ?FrameUpdate@CTCDParticleEmitter@@UAEXXZ 608
+RENAME ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z -> ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z
+LEAF RAW_EQUAL 608/608 RELOC_OFFSETS_EQUAL

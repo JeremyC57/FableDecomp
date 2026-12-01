@@ -1,0 +1,4 @@
+1c1
+< 00821850	?sub_821850@@YIXPAX@Z	x1
+---
+> 00821850	?InitCachedVolumes@CMap@@IAEXXZ	x1

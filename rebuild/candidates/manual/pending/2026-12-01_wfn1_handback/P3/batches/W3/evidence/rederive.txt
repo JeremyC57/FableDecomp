@@ -1,0 +1,43 @@
+00614700	?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QBEXAAUCDataOutputStreamWriter@@PBVCUIRegionInfo@CTCInventoryMap@@@Z	005fa610	GONE
+00614700	?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z	005fa610	NEW (untabled)
+00614700	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	00993eb0	NEW (tabled under another witness)
+00655c86	??0value_type@CRetailList_node0x34@@QAE@ABU01@@Z	00655048	GONE
+00655c86	??0CEnginePrimitive2DText@@QAE@ABV0@@Z	00655048	NEW (tabled under another witness)
+00655c86	_malloc	00bfea0e	NEW (tabled under another witness)
+00675be0	??0CRandomAppearanceMorphMember@@QAE@XZ	0086c4d0	GONE
+00675be0	??0CRandomAppearanceMorph@@QAE@XZ	0086c4d0	NEW (tabled under another witness)
+00687c80	?Run_00446000@Sub@@QAEXXZ	00446000	GONE
+00687c80	?IsEventQuickAccessItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z	00446000	NEW (untabled)
+00687db0	?GetDevice@CInputEvent@@QBEJXZ	00a03b50	GONE
+00687db0	?GetDeviceNumber@CInputEvent@@QBEJXZ	00a03b60	REPRODUCES
+00687db0	?IsUsingJoystickDeviceNumber@CPlayer@@QBE_NJ@Z	004874f0	REPRODUCES
+00687db0	?GetDeviceType@CInputEvent@@QBE?AW4EInputDeviceType@@XZ	00a03b50	NEW (tabled under another witness)
+0068e4d0	?g_quickAccessChargeItem_0137ee78@@3JA	0137ee78	REPRODUCES
+0068e4d0	?g_quickAccessChargeSlot_0137ee7c@@3JA	0137ee7c	REPRODUCES
+0068e4d0	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@QAEXXZ	0068e3c0	GONE
+0068e4d0	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ	0068e3c0	NEW (tabled under another witness)
+0068e4d0	?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z	00634160	NEW (tabled under another witness)
+0068f9d0	?CancelAimingWeapon@CTCHeroRangedAttacks@@QAEXXZ	00789ff0	REPRODUCES
+0068f9d0	?GetPlayer@CThing@@QAEAAVCPlayer@@XZ	004c7a30	REPRODUCES
+0068f9d0	?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@QAEXABVCInputEvent@@AAVCProcessedInput@@PAVCThing@@@Z	0068ef50	GONE
+0068f9d0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	NEW (tabled under another witness)
+0068f9d0	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	006a1440	NEW (tabled under another witness)
+0068f9d0	?IsProjectileWeapon@CTCWeapon@@QBE_NXZ	005daa40	NEW (tabled under another witness)
+0068f9d0	?IsProjectileWeaponAutoLoading@CTCWeapon@@QBE_NXZ	005da950	NEW (tabled under another witness)
+0068f9d0	?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ	005da980	NEW (tabled under another witness)
+0068f9d0	?IsThingCarryingRangedWeapon@CTCCarrying@@SI_NABVCThing@@@Z	006a1620	NEW (tabled under another witness)
+0068f9d0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	NEW (tabled under another witness)
+0068f9d0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	NEW (tabled under another witness)
+0068f9d0	?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@AAEXABVCInputEvent@@AAVCProcessedInput@@ABVCThing@@@Z	0068ef50	NEW (untabled)
+0068f9d0	?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z	00634190	NEW (tabled under another witness)
+0068f9d0	?ResetProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ	00789b30	NEW (tabled under another witness)
+00692920	?dv_h2_004c7a10@@YIXPAX@Z	004c7a10	GONE
+00692920	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	NEW (tabled under another witness)
+00692920	?PeekPlayer@CThing@@QBEABVCPlayer@@XZ	004c7a10	NEW (tabled under another witness)
+006a4b80	?sub_4bfa50@@YIXPAUSub64@@HM@Z	004bfa50	GONE
+006a4b80	?SetScale@CTCGraphicAppearance@NGraphicAppearance@@QAEXM@Z	004bfa50	NEW (tabled under another witness)
+006baa40	??0CMember_006ba420Member@@QAE@XZ	006ba420	GONE
+006baa40	??0CFaction@@QAE@XZ	006ba420	NEW (tabled under another witness)
+006e0db0	?ClearAttachments@CTCDParticleEmitter@@QAEXXZ	006e0af0	REPRODUCES
+006e0db0	?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z	006e0230	GONE
+006e0db0	?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z	006e0230	NEW (untabled)

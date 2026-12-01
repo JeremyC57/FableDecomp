@@ -1,0 +1,4 @@
+head leaf ?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ 55
+new  leaf ?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ 55
+RENAME ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@QAEXXZ -> ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ
+LEAF RAW_EQUAL 55/55 RELOC_OFFSETS_EQUAL

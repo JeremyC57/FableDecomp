@@ -1,0 +1,1 @@
+PLANT expected: 1 duplicate (?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ, the plant's only external non-inline function; /Gy COMDAT select NODUPLICATES) in the new set; 0 in HEAD

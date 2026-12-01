@@ -1,0 +1,41 @@
+addr       parity           behav  name
+006116e0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+006116e0   HEADER_POLICY    -      OpenInventory
+005b5cf8   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005b5cf8   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b5cf8   HEADER_POLICY    -      GetItemDescription
+005b62fe   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005b62fe   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b62fe   HEADER_POLICY    -      GetItemDescriptionNoArmourRating
+005bc6b3   RELOCATION_MATCH PASS   GetItemDescription
+0055c5b0   WARN SHARED_HEADER_AVAILABLE CSprite (engine/CSprite.h)
+0055c5b0   HEADER_POLICY    -      vfunc_151
+0052c8b0   RELOCATION_MATCH PASS   IsStateFlag40Independent
+0055c600   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0055c600   HEADER_POLICY    -      GetScaledSize
+005299c0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+005299c0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+005299c0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+005299c0   WARN SHARED_HEADER_AVAILABLE CThingVillage (engine/CThingVillage.h)
+005299c0   HEADER_POLICY    -      CThingVillage
+00529b00   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00529b00   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00529b00   WARN SHARED_HEADER_AVAILABLE CThingSwitch (engine/CThingSwitch.h)
+00529b00   HEADER_POLICY    -      CThingSwitch
+007031c0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+007031c0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+007031c0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+007031c0   HEADER_POLICY    -      CThingObject
+00837c70   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00837c70   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00837c70   WARN SHARED_HEADER_AVAILABLE CThingTrackNode (engine/CThingTrackNode.h)
+00837c70   HEADER_POLICY    -      CThingTrackNode
+
+WINS: 2
+  005bc6b3 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z
+  0052c8b0 RELOCATION_MATCH CChangingStateComponent::?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ

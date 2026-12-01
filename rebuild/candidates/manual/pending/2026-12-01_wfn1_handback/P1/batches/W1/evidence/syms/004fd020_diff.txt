@@ -1,0 +1,10 @@
+# defined: lost / gained
+< ?ConsVal_ParticleMorphs@@YIXPAUObj@@HH@Z
+> ??A?$CArray@VCMapInfo@@@@QAEAAVCMapInfo@@I@Z
+> ??C?$CCountedPointer@VCMap@@@@QBEPAVCMap@@XZ
+> ?PostLoadInitialise@CWorldMap@@QAEXJ@Z
+# undefined: lost / gained
+< ?sub_821850@@YIXPAX@Z
+> ?InitCachedVolumes@CMap@@IAEXXZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

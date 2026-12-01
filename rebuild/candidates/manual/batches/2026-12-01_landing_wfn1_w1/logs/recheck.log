@@ -1,0 +1,34 @@
+addr       parity           behav  name
+0047eee4   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0047eee4   WARN LITERAL_DIFF +2d ??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@: object '.', retail 0x01236A74 '.hs'
+0047eee4   WARN LITERAL_DIFF +de ??_C@_13EBCNDICG@?$AA?3?$AA?$AA@: object ':', retail 0x01236A50 ': '
+0047eee4   RELOCATION_MATCH PASS   ConstructSaveGameFileDescription
+00497f80   RELOCATION_MATCH PASS   FormatTextForVWindow
+004c7ca0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004c7ca0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004c7ca0   RELOCATION_MATCH PASS   GetJoystickDeviceNumber
+004d4c88   RELOCATION_MATCH PASS   Alloc
+004da4fa   RELOCATION_MATCH PASS   UninitCopy_CElement16_004d788d_004da4fa
+004fd020   WARN STANDIN_LEAF ?PostLoadInitialise@CWorldMap@@QAEXJ@Z (catalog std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>; names another function)
+004fd020   RELOCATION_MATCH PASS   CEntry>_const&>
+005063d0   RELOCATION_MATCH PASS   ForceLoad
+00520c80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00520c80   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00520c80   RELOCATION_MATCH PASS   OnThingKill
+
+WINS: 8
+  0047eee4 RELOCATION_MATCH CTCInGameMenu::?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z
+  00497f80 RELOCATION_MATCH CProgressDisplay::?FormatTextForVWindow@CProgressDisplay@@ABE_NABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z
+  004c7ca0 RELOCATION_MATCH CThing::?GetJoystickDeviceNumber@CThing@@QBEJXZ
+  004d4c88 RELOCATION_MATCH CTCPhysicalShieldSpell::?Alloc@CTCPhysicalShieldSpell@@SIPAVCTCBase@@AAVCThing@@@Z
+  004da4fa RELOCATION_MATCH _global::??$__uninitialized_copy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z
+  004fd020 RELOCATION_MATCH _Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::?PostLoadInitialise@CWorldMap@@QAEXJ@Z
+  005063d0 RELOCATION_MATCH CWorldMap::?ForceLoad@CWorldMap@@UAEXJ@Z
+  00520c80 RELOCATION_MATCH CThingManager::?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z

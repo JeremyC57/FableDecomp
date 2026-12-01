@@ -1,0 +1,6 @@
+??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@@Z
+??A?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@QAEAAVCUIRegionInfo@CTCInventoryMap@@I@Z
+?begin@?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@QAEPAVCUIRegionInfo@CTCInventoryMap@@XZ
+?size@?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@QBEIXZ
+@comp.id
+@feat.00

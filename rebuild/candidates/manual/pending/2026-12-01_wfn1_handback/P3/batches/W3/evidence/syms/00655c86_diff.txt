@@ -1,0 +1,9 @@
+# defined: lost / gained
+< ?Buynode@CRetailList_node0x34@@QAEPAUnode@1@ABUvalue_type@1@@Z
+> ?_M_create_node@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@IAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@ABVCEnginePrimitive2DText@@@Z
+> ?allocate@?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@IPBX@Z
+# undefined: lost / gained
+< ??0value_type@CRetailList_node0x34@@QAE@ABU01@@Z
+> ??0CEnginePrimitive2DText@@QAE@ABV0@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

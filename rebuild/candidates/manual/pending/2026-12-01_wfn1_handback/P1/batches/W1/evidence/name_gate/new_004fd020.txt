@@ -1,0 +1,4 @@
+004fd020 std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&> RELOCATION_MATCH
+OK   004fd020 self   agree_pdb        ?PostLoadInitialise@CWorldMap@@QAEXJ@Z
+OK   00821850 +f     split_fixable    ?InitCachedVolumes@CMap@@IAEXXZ   [landed: ?sub_821850@@YIXPAX@Z]
+NAME_GATE PASS

@@ -1,0 +1,8 @@
+004c7ca0 CThing::GetJoystickDeviceNumber RELOCATION_MATCH
+OK   00449910 +12    split_fixable    ?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z   [landed: ?GetPlayer@CPlayerManager@@QBEPBVCPlayer@@J@Z,?GetPlayer_00449910@CPlayerManager@@QAEPAVCPlayer@@J@Z,?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z]
+OK   00487510 +19    split_fixable    ?GetJoystickDeviceNumber@CPlayer@@QBEJXZ   [landed: ?GetDeviceNumber@CInputProvider@@QAEJXZ]
+OK   004c7ca0 self   agree_pdb        ?GetJoystickDeviceNumber@CThing@@QBEJXZ
+OK   013b8a1c +9     split_fixable    ?PCurrentThingManager@CThing@@0PAVCThingManager@@A   [landed: ?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A,?global@NFactory008385b0@@3PAUGlobal@1@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingManager: #include "engine/CThingManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+NAME_GATE FAIL (2)

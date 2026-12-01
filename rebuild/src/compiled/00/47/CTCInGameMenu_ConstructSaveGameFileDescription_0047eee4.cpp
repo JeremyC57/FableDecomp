@@ -31,7 +31,7 @@
 //   (FABLE_RETAIL_STLP_BITSET_TEST_DECL). The file-name substitution 0x009C7980 is NGameText::ConstructString(CWideString&, const
 //   CWideString&) (Ego_r.pdb 0x00B156F0 + FableWin.pdb 0x02F6E6F0, __fastcall, returns bool; FABLE_RETAIL_NGAMETEXT_CONSTRUCTSTRING); the
 //   landed made-up SubstituteFileName is dropped. The local CRefCounted / CDefPtr / CIVCountedPointer / CRetailVector / CGroupEntry /
-//   CTextEntry / CDataBank / CManager / CUIDef / CWideString / CCharString / bitset models are gone; CAFile, CDateAndTime, CTCHeroStats,
+//   CTextEntry / CDataBank / CManager / CUIDef / CWideString / CCharString / bitset models are gone; CAFile, CDateAndTime, CTCHeroStats (now CTCInventoryStats),
 //   CUserProfileManager, CMainGameComponent, CThing, CTCBase and CTCInGameMenu stay local (no change asked here).
 #include "fable_compiler.h"
 #pragma optimize("s", on)
@@ -67,8 +67,12 @@ class CDateAndTime { public:
     _FILETIME ToFileTime() const;                       // 0x009E9D40
 };
 void __fastcall FormatDateTime(const _FILETIME& time, wchar_t* dateText, wchar_t* timeText, long flags);   // 0x00A0D980
-class CTCHeroStats { public:
-    static CWideString __fastcall GetTimeSpentInGame(long seconds, bool brief);    // 0x005CCC91
+// wfn1 WN1A (2026-12-01, NF544-1 respell): the time-spent formatter 0x005CCC91 is Ego_r.pdb
+//   ?GetTimeSpentInGame@CTCInventoryStats@@SI?AVCWideString@@KPBVCDataBank@NGameText@@@Z (public static __fastcall), the declaration
+//   engine/CTCInventoryStats.h FABLE_RETAIL_CTCINVENTORYSTATS_TIMESPENT carries (was the stand-in CTCHeroStats::GetTimeSpentInGame(long,
+//   bool)); the interface fetched before it is TCI_INVENTORY_STATS (20 = 0x14). The null bank pushes the same 0 the bool did.
+class CTCInventoryStats { public:
+    static CWideString __fastcall GetTimeSpentInGame(unsigned long time, const NGameText::CDataBank* bank);   // 0x005CCC91
 };
 
 template<class T> struct CRetailVector {
@@ -161,8 +165,8 @@ void CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, l
             region = FileRegionNames[index].ToWideString();
         description += region;
         description += L"\n";
-        CTCHeroStats* stats = ParentThing->GetTC<CTCHeroStats>(0x14);
-        description += stats->GetTimeSpentInGame(FilePlayTimes[index], false);
+        CTCInventoryStats* stats = ParentThing->GetTC<CTCInventoryStats>(0x14);
+        description += stats->GetTimeSpentInGame(FilePlayTimes[index], 0);
     } else {
         description = GetTextBank()->GetTextBySymbol("TEXT_GUI_MENU_INVALID_SAVE");
         NGameText::ConstructString(description, FileNames[index]);

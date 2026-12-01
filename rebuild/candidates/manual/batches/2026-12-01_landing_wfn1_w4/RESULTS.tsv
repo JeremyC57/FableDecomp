@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00707930	ACCEPT	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	WN1D W4 (pool, 0x007070D0): access respell of UpdateGraphics to private (Ego_r + FableWin AAE); self unchanged; narrowing (0x007079E0 still emits QAE, held)
+00730070	ACCEPT	?OnInitialActivate@CTCDummyVillager@@UAEXXZ	?OnInitialActivate@CTCDummyVillager@@UAEXXZ	WN1D W4 (pool, 0x0072F750): CreateVillager takes the village by reference (Ego_r + FableWin, engine/CTCDummyVillager.h; NF544-1); self unchanged
+00707970	ACCEPT	?OnAppearanceClear@CTCHeroAttachableAppearanceModifiers@@UAEXXZ	?OnAppearanceClear@CTCHeroAttachableAppearanceModifiers@@UAEXXZ	WN1D W4 (extra binder of 0x007070D0): access respell of UpdateGraphics to private (Ego_r + FableWin AAE); self unchanged
+00707ad0	ACCEPT	?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ	?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ	WN1D W4 (extra binder of 0x007070D0): access respell of UpdateGraphics to private (Ego_r + FableWin AAE); self unchanged

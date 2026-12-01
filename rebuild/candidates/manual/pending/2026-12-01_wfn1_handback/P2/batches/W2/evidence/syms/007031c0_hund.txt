@@ -1,0 +1,8 @@
+??0CBaseIntelligentPointer@@QAE@XZ
+??0CThing@@QAE@J@Z
+??1CBaseIntelligentPointer@@UAE@XZ
+??3@YAXPAX@Z
+??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+?v00@CThingGameObject@@UAEXXZ
+?v00@CThingObject@@UAEXXZ

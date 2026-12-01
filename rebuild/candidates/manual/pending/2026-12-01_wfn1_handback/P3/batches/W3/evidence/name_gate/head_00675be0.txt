@@ -1,0 +1,7 @@
+00675be0 _unattributed::CStringOwner_00675be0 RELOCATION_MATCH
+FAIL 00675be0 self   standin          ??0CStringOwner_00675be0@@QAE@XZ
+FAIL 0086c4d0 +4     split_fixable    ??0CRandomAppearanceMorphMember@@QAE@XZ   [landed: ??0CRandomAppearanceMorph@@QAE@XZ]
+FAIL RELOC_NAME: ??0CRandomAppearanceMorphMember@@QAE@XZ -> 0086c4d0 labelled 'CRandomAppearanceMorph::CRandomAppearanceMorph'
+FAIL LOCAL_CLASS CRandomAppearanceMorphMember: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CStringOwner_00675be0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

@@ -1,0 +1,9 @@
+0042af3c	??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z	x1
+0042af9e	??$GetSubDef@VCObjectAugmentationsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@@Z	x1
+004428f0	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z	x1
+0044c6b0	?Get@CGameDefinitionManager@@SIAAV1@XZ	x1
+005c14a6	??0CPerItemData@NInventory@@QAE@XZ	x1
+005c1946	?Reset@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInventory@@@Z	x1
+005d97f0	?IsAugmentation@@YI_NJ@Z	x1
+005d99f0	?GetMaxNumberOfItems@CTCInventoryItem@@SIJJ@Z	x1
+00bfea1a	??2@YAPAXI@Z	x1

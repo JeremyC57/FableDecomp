@@ -1,0 +1,7 @@
+0041a850 ('split_fixable', 2) -> ('agree_pdb', 1) | ?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ (0054c050,self)
+0041ab00 ('split_fixable', 2) -> ('agree_pdb', 1) | ?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ (0041e6d3,self)
+005296b0 ('split_fixable', 2) -> ('agree_pdb', 1) | ??0CThingPhysical@@QAE@K@Z (0083d460,self)
+0052f1b0 ('split_fixable', 2) -> ('agree_pdb', 1) | ?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ (0052c8b0,self)
+005d9630 ('split_fixable', 2) -> ('agree_pdb', 1) | ?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z (005c3444,self)
+0060eeb0 ('split_fixable', 2) -> ('agree_pdb', 1) | ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z (00589a30,self)
+SUMMARY {('split_fixable', 'agree_pdb'): 6}

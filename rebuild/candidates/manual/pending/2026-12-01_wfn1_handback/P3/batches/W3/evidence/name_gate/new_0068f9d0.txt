@@ -1,0 +1,24 @@
+0068f9d0 CInputProcessUseRangedWeapon::ProcessInput RELOCATION_MATCH
+FAIL 0040f020 +17f   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004365b0 +138   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004c7a30 +1aa   agree_pdb        ?GetPlayer@CThing@@QAEAAVCPlayer@@XZ
+OK   005da950 +15b   agree_pdb        ?IsProjectileWeaponAutoLoading@CTCWeapon@@QBE_NXZ
+OK   005da980 +150   agree_pdb        ?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ
+OK   005daa40 +a6    agree_pdb        ?IsProjectileWeapon@CTCWeapon@@QBE_NXZ
+OK   00634190 +1b1   agree_pdb        ?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z
+OK   0068ef50 +c0    split_fixable    ?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@AAEXABVCInputEvent@@AAVCProcessedInput@@ABVCThing@@@Z   [landed: ?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@QAEXABVCInputEvent@@AAVCProcessedInput@@PAVCThing@@@Z]
+OK   0068f9d0 self   agree_pdb        ?ProcessInput@CInputProcessUseRangedWeapon@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+OK   006a1440 +10c   split_fixable    ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ   [landed: ?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ,?GetWeaponInHand@CTCInventoryAbilities@@QBEPAVCThing@@XZ]
+OK   006a1620 +ce    split_fixable    ?IsThingCarryingRangedWeapon@CTCCarrying@@SI_NABVCThing@@@Z   [landed: ?EntityWieldsRanged@@YI_NPAUEntity@@@Z]
+OK   00789b30 +1a1   agree_pdb        ?ResetProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ
+OK   00789ff0 +19a   agree_pdb        ?CancelAimingWeapon@CTCHeroRangedAttacks@@QAEXXZ
+OK   00a01b50 +d     split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCWeapon: #include "engine/CTCWeapon.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroRangedAttacks: #include "engine/CTCHeroRangedAttacks.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputProcessGameBase: #include "engine/CInputProcessGameBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputProcessUseRangedWeapon: #include "engine/CInputProcessUseRangedWeapon.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

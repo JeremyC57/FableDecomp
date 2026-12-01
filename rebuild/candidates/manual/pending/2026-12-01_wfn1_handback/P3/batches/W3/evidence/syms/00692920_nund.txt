@@ -1,0 +1,2 @@
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?PeekPlayer@CThing@@QBEABVCPlayer@@XZ

@@ -1,0 +1,4 @@
+00687c80 _global::Forward_IsEventContextSensitiveItemButton_via0x24_00687c80 RELOCATION_MATCH
+OK   00446000 +4     split_fixable    ?IsEventQuickAccessItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z   [landed: ?Run_00446000@Sub@@QAEXXZ]
+OK   00687c80 self   agree_pdb        ?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
+NAME_GATE PASS

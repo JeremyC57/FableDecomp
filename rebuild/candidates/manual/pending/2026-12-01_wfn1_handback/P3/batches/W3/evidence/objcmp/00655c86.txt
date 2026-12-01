@@ -1,0 +1,4 @@
+head leaf ?Buynode@CRetailList_node0x34@@QAEPAUnode@1@ABUvalue_type@1@@Z 33
+new  leaf ?_M_create_node@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@IAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@ABVCEnginePrimitive2DText@@@Z 33
+RENAME ??0value_type@CRetailList_node0x34@@QAE@ABU01@@Z -> ??0CEnginePrimitive2DText@@QAE@ABV0@@Z
+LEAF RAW_EQUAL 33/33 RELOC_OFFSETS_EQUAL

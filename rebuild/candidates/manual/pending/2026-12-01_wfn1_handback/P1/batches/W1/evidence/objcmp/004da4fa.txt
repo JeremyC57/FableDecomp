@@ -1,0 +1,4 @@
+head leaf ?UninitCopy_CElement16_004d788d_004da4fa@@YIPAUCElement16_004d788d@@PAU1@00UCRetailAllocator@@@Z 43
+new  leaf ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z 43
+RENAME ??0CElement16_004d788d@@QAE@ABU0@@Z -> ??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z
+LEAF RAW_EQUAL 43/43 RELOC_OFFSETS_EQUAL

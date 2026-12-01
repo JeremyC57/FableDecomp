@@ -1,0 +1,5 @@
+??2@YAPAXIPAX@Z
+?_M_create_node@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@IAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@ABVCEnginePrimitive2DText@@@Z
+?allocate@?$allocator@U?$_List_node@VCEnginePrimitive2DText@@@std@@@std@@QAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@IPBX@Z
+@comp.id
+@feat.00

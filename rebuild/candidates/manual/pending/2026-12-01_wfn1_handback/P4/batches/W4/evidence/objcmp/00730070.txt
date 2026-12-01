@@ -1,0 +1,4 @@
+head leaf ?OnInitialActivate@CTCDummyVillager@@UAEXXZ 737
+new  leaf ?OnInitialActivate@CTCDummyVillager@@UAEXXZ 737
+RENAME ?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@PAVCTCVillage@@ABVC3DVector@@_N@Z -> ?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@AAVCTCVillage@@ABVC3DVector@@_N@Z
+LEAF RAW_EQUAL 737/737 RELOC_OFFSETS_EQUAL

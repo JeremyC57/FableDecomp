@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@QAEXABVCInputEvent@@AAVCProcessedInput@@PAVCThing@@@Z
+> ?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@AAEXABVCInputEvent@@AAVCProcessedInput@@ABVCThing@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

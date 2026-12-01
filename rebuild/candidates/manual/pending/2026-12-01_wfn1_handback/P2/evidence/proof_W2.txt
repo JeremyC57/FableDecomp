@@ -1,0 +1,22 @@
+##### 006116e0 renames: ?BuildMapMenu@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@JJ@Z=?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
+ALL_EQ sections=21 DEF=20 tables=-
+##### 005b5cf8 renames: ?GetItemDefDescription@@YI?AVCWideString@@J@Z=?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z
+ALL_EQ sections=16 DEF=15 tables=-
+##### 005b62fe renames: ?GetItemDefDescription@@YI?AVCWideString@@J@Z=?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z
+ALL_EQ sections=14 DEF=13 tables=-
+##### 005bc6b3 renames: ?GetItemDefDescription@@YI?AVCWideString@@J@Z=?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z
+ALL_EQ sections=2 DEF=1 tables=-
+##### 0055c5b0 renames: ?GetDefaultGraphicIndex@CSprite@@QAEKXZ=?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ
+ALL_EQ sections=2 DEF=1 tables=-
+##### 0052c8b0 renames: ?IsIndependentByDefault40@CChangingStateComponent@@QAE_NXZ=?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ
+ALL_EQ sections=2 DEF=1 tables=-
+##### 0055c600 renames: ?GetSize@CSprite@@QAE?AVC2DVector@@XZ=?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ
+ALL_EQ sections=3 DEF=2 tables=-
+##### 005299c0 renames: ??0CThing@@QAE@J@Z=??0CThingGameObject@@QAE@K@Z ??0CThingGameObject@@QAE@J@Z=??0CThingPhysical@@QAE@K@Z
+NOT_EQ section .text relocs; section .text relocs; DEF sets differ: ['??0CThingGameObject@@QAE@K@Z', '??0CThingPhysical@@QAE@K@Z'] sections=11 DEF=10 tables=??_7?$CIntelligentPointer@VCThing@@@@6B@,??_7CThingGameObject@@6B@,??_7CThingVillage@@6B@
+##### 00529b00 renames: ??0CThing@@QAE@J@Z=??0CThingPhysical@@QAE@K@Z
+ALL_EQ sections=10 DEF=9 tables=??_7?$CIntelligentPointer@VCThing@@@@6B@,??_7CThingGameObject@@6B@,??_7CThingSwitch@@6B@
+##### 007031c0 renames: ??0CThing@@QAE@J@Z=??0CThingGameObject@@QAE@K@Z ??0CThingGameObject@@QAE@J@Z=??0CThingPhysical@@QAE@K@Z
+NOT_EQ section .text relocs; section .text relocs; DEF sets differ: ['??0CThingGameObject@@QAE@K@Z', '??0CThingPhysical@@QAE@K@Z'] sections=11 DEF=10 tables=??_7?$CIntelligentPointer@VCThing@@@@6B@,??_7CThingGameObject@@6B@,??_7CThingObject@@6B@
+##### 00837c70 renames: ??0CThing@@QAE@J@Z=??0CThingGameObject@@QAE@K@Z ??0CThingGameObject@@QAE@J@Z=??0CThingPhysical@@QAE@K@Z
+NOT_EQ section .text relocs; section .text relocs; DEF sets differ: ['??0CThingGameObject@@QAE@K@Z', '??0CThingPhysical@@QAE@K@Z'] sections=10 DEF=9 tables=??_7?$CIntelligentPointer@VCThing@@@@6B@,??_7CThingGameObject@@6B@,??_7CThingTrackNode@@6B@

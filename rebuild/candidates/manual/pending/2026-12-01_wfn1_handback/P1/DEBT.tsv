@@ -1,0 +1,3 @@
+address	kind	debt	ruling
+0047eee4	R505-3 accessor	the object gains the non-PDB inline COMDAT ??$GetTC@VCTCInventoryStats@@@CThing@@QAEPAVCTCInventoryStats@@J@Z (raw-equal under the rename, leafref n); FableWin spells GetTC<CTCInventoryStats> ?..QAE_NPAPAV.. (another signature). The row keeps a row-local CTCInventoryStats model (header /Zs fails while the CTCBase chain is row-local; F-W1A-2)	RN-W1A-2 / R505-3
+004da4fa	RHP23-2 header body	declaration-only explicit specialization of the implicit std::pair<CCharString, CTCBase::CRegisteredTCInfo> copy constructor keeps the inline body out of the object; 0x004D788D (self = that spelling) is the definer	RN-W1A-1 / RHP23-2

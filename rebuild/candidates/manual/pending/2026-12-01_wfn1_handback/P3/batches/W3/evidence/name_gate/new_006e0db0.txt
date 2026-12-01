@@ -1,0 +1,6 @@
+006e0db0 CTCDParticleEmitter::AttachToCamera RELOCATION_MATCH
+OK   006e0230 +24    split_fixable    ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z   [landed: ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z]
+DEBT 006e0af0 +4     agree_unverified ?ClearAttachments@CTCDParticleEmitter@@QAEXXZ
+OK   006e0db0 self   agree_pdb        ?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDParticleEmitter: #include "engine/CTCDParticleEmitter.h"
+NAME_GATE FAIL (1)

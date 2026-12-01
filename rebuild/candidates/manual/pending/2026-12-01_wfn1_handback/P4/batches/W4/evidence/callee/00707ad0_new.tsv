@@ -1,0 +1,4 @@
+004bf9e0	?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	x1
+00706040	?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	x1
+00706510	?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	x1
+007070d0	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	x1

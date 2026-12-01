@@ -1,0 +1,3 @@
+?OnDie@CTCDParticleEmitter@@QAEXXZ
+@comp.id
+@feat.00

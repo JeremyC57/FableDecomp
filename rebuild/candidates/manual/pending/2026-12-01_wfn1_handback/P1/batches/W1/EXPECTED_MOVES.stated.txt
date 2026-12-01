@@ -1,0 +1,15 @@
+# W1 expected tracker moves, stated before the dry run (2026-12-01, WN1A)
+005ccc91	split_fixable	agree_pdb	0x0047EEE4 was the only binder of ?GetTimeSpentInGame@CTCHeroStats@@ (screen + source census)
+00497a60	split_fixable	agree_pdb	0x00497F80 was the only binder of the CProgressDisplayFormatTextView WordWrapText spelling
+00497f80	split_fixable	agree_pdb	self respelled to FableWin ?FormatTextForVWindow@CProgressDisplay@@ABE.. (0x00498490 binds it)
+00487510	split_fixable	agree_pdb	0x004C7CA0 was the only binder of ?GetDeviceNumber@CInputProvider@@
+00449910	split_fixable	split_fixable	narrowing only (?GetProvider@CInputManager gone; 0x0083C690 / 0x0044A2A0 stand-ins stay)
+0079e5f0	split_fixable	agree_pdb	the stale ??0CClass_0079e5f0 line becomes the PDB ctor spelling
+004d4c88	split_fixable	agree_pdb	self respelled to ?Alloc@CTCPhysicalShieldSpell@@SI.. (0x004EE23F binds it)
+004d788d	split_fixable	split_fixable	no move: 0x004DA525 / 0x004E40C3 still emit ??0CElement16_004d788d (HAND rewitness to 0x004DA525)
+004da4fa	split_unknown	agree_std	self becomes the std::__uninitialized_copy spelling 0x004E3526 binds (one spelling left)
+00821850	split_fixable	agree_pdb	0x004FD020 was the only binder of ?sub_821850
+004fd020	split_fixable	agree_pdb	self respelled to ?PostLoadInitialise@CWorldMap@@QAEXJ@Z (0x006C2170 binds it)
+00502620	split_fixable	agree_pdb	0x005063D0 was the only binder of ?fl_helper
+00520330	split_fixable	agree_pdb	0x00520C80 was the only binder of the global-scope CEntityRuntimePersistence spelling
+# no other address moves; 0 new splits

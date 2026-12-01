@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?BuildMapMenu@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@JJ@Z	0060eeb0	006116e0	WN1B: 0x006116E0 now binds the target's self ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z (already tabled under 0x00589A30: NF517 duplicate key); census: no other landed source names BuildMapMenu
+delete	?GetItemDefDescription@@YI?AVCWideString@@J@Z	005d9630	005b5cf8	WN1B: 0x005B5CF8 and its co-binders 0x005B62FE / 0x005BC6B3 (untabled, R495-2; same unit) now bind ?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z (tabled under 0x005C3444); census: no other landed object emits the free stand-in (evidence/census)
+delete	?GetSize@CSprite@@QAE?AVC2DVector@@XZ	0041a850	0055c600	WN1B: 0x0055C600 now binds ?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ (tabled under 0x0054C050); census (0x0041C660 object): no other emitter

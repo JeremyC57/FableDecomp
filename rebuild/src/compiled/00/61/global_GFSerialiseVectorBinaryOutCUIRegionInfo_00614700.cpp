@@ -1,5 +1,5 @@
 // _global::GFSerialiseVectorBinaryOut<CUIRegionInfo>(CDataOutputStream& stream, vector<CTCInventoryMap::CUIRegionInfo>& value) -- write the element count, then every region-info record through its persist traits
-// Leaf: ??$GFSerialiseVectorBinaryOut@
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00614700, 78 bytes (+2 int3), `ret` (__fastcall: the stream in ecx, the
 //   vector in edx). Caller: the CPersistContext transfer 0x006197D0 (CTCInventoryMap::UIRegionsInfo), whose binary-in
 //   arm is GFSerialiseVectorBinaryIn<CUIRegionInfo> 0x00619560 (this chunk).
@@ -11,6 +11,10 @@
 //   i.e. CPersistTraits<T> holds an uninitialised `T DefaultVal` (CUIRegionInfo is a POD); the loop is strength-reduced
 //   (byte offset in ebx, opened inside the count guard; count down in esi). Speed TU, no pragma.
 // Model: engine/CDataOutputStream.h + a methods-only writer adapter; CUIRegionInfo as the landed traits 0x005FA610.
+// Naming (WN1C wfn1, 2026-12-01): the traits callee 0x005FA610 binds its Ego_r.pdb self
+//   ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z
+//   (non-const member, the stream as CDataOutputStream&, the record by const reference: engine/CPersistTraits.h
+//   FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF's form); was ...@@QBEXAAUCDataOutputStreamWriter@@PBV... Pointer -> reference (R489-3).
 #define CDataOutputStream CDataOutputStreamLayout
 #include "engine/CDataOutputStream.h"
 #undef CDataOutputStream
@@ -50,7 +54,7 @@ public:
 }
 template <class T> struct CPersistTraits {
     T DefaultVal;
-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const T* value) const;   // 0x005FA610
+    void TransferBinaryOut(CDataOutputStream& stream, const T& value);   // 0x005FA610
 };
 template <class T>
 void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std::vector<T>& value)
@@ -59,7 +63,7 @@ void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std:
     long count = value.size();
     stream.WriteSLONG(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryOut(stream, &value[i]);
+        traits.TransferBinaryOut(stream, value[i]);
 }
 template void __fastcall GFSerialiseVectorBinaryOut<CTCInventoryMap::CUIRegionInfo>(CDataOutputStreamWriter& stream,
                                                                                     std::vector<CTCInventoryMap::CUIRegionInfo>& value);

@@ -1,0 +1,13 @@
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+004c9d60	?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	x1
+00686fa0	?Clone@CTCBase@@QAEPAV1@XZ	x1
+00713d50	?SetAsSneaking@CActionFollowCreature@NTCScriptedControl@@AAEX_N@Z	x1
+0085f3e0	?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z	x1
+0085f600	?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z	x1
+0099a2f0	??0CBaseClassNonCopyable@@IAE@XZ	x1
+0099a300	??1CBaseClassNonCopyable@@MAE@XZ	x1
+0099e960	??9CCharString@@QBE_NPBD@Z	x1
+0099eae0	??1CCharString@@QAE@XZ	x2
+0099ebf0	??0CCharString@@QAE@PBDJ@Z	x1
+01239f64	??_C@_0BE@GOFLODKE@CTCPhysicsNavigator?$AA@	x2
+0125c818	??_7CPhysicsSnapshot@@6B@	x1

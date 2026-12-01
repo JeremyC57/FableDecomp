@@ -1,0 +1,7 @@
+0052c6a0	?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXI@Z	x1
+00a3a7d0	?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ	x1
+00a3aa10	?Initialise@CCompressorZlib@@AAEXXZ	x1
+00a3acc0	??1CCompressorZlib@@UAE@XZ	x1
+00a3add0	?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z	x1
+00a3aea0	??0CACompressor@@QAE@J@Z	x1
+01245974	??_7CCompressorZlib@@6B@	x1

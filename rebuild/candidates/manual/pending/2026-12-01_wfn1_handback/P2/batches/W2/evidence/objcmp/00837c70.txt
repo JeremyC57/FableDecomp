@@ -1,0 +1,4 @@
+head leaf ??0CThingTrackNode@@QAE@XZ 108
+new  leaf ??0CThingTrackNode@@QAE@XZ 108
+RENAME ??0CThing@@QAE@J@Z -> ??0CThingPhysical@@QAE@K@Z
+LEAF RAW_EQUAL 108/108 RELOC_OFFSETS_EQUAL

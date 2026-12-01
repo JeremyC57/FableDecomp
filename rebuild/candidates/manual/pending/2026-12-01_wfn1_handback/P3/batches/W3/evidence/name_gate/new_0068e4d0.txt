@@ -1,0 +1,9 @@
+0068e4d0 CInputProcessQuickAccessItems::Cleanup RELOCATION_MATCH
+OK   00634160 +9     split_fixable    ?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z   [landed: ?Method2@CResult@@QAE_NH@Z]
+OK   0068e3c0 +1d    split_fixable    ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ   [landed: ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@QAEXXZ]
+OK   0068e4d0 self   agree_pdb        ?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ
+FAIL 0137ee78 +13    split_unknown    ?g_quickAccessChargeItem_0137ee78@@3JA   [landed: ?g_QuickAccessChargeSlot@@3JA]
+FAIL 0137ee7c +2d    split_unknown    ?g_quickAccessChargeSlot_0137ee7c@@3JA   [landed: ?g_QuickAccessChargeButton@@3JA]
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CInputProcessQuickAccessItems: #include "engine/CInputProcessQuickAccessItems.h"
+NAME_GATE FAIL (4)

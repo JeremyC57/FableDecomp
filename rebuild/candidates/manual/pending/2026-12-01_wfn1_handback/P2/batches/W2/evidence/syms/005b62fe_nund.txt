@@ -1,0 +1,13 @@
+??0ArgPasser@CTCInventoryClothing@@QAE@XZ
+??0CCharString@@QAE@PBDJ@Z
+??0CWideString@@QAE@PBG@Z
+??1CCharString@@QAE@XZ
+??1CWideString@@QAE@XZ
+??YCWideString@@QAEABV0@ABV0@@Z
+?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+?GFIntToWideString@@YI?AVCWideString@@J@Z
+?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z
+?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+?PMainGameComponent@CMainGameComponent@@1PAV1@A
+__fltused
+__ftol2

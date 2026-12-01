@@ -1,0 +1,4 @@
+7c7
+< 005ccc91	?GetTimeSpentInGame@CTCHeroStats@@SI?AVCWideString@@J_N@Z	x1
+---
+> 005ccc91	?GetTimeSpentInGame@CTCInventoryStats@@SI?AVCWideString@@KPBVCDataBank@NGameText@@@Z	x1

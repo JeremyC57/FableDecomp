@@ -1,0 +1,5 @@
+005063d0 CWorldMap::ForceLoad RELOCATION_MATCH
+FAIL 00502620 +8     split_fixable    ?fl_helper@@YGXJH@Z   [landed: ?LoadLevel@CWorldMap@@IAEXJW4ELoadType@1@@Z]
+OK   005063d0 self   agree_pdb        ?ForceLoad@CWorldMap@@UAEXJ@Z
+FAIL RELOC_NAME: ?fl_helper@@YGXJH@Z -> 00502620 labelled 'CWorldMap::LoadLevel'
+NAME_GATE FAIL (2)

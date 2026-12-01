@@ -1,0 +1,11 @@
+# W4 expected tracker moves, stated before the dry run (2026-12-01, WN1D)
+006e0f10	split_fixable	agree_pdb	0x006E0FA0 was the only emitter of ?Notify@Target4@@QAEXXZ (source census)
+006eae20	split_fixable	agree_pdb	0x006EB9F0 was the only emitter of the CCombatManager_Retail spelling
+006eb9f0	standin	agree_pdb	self respelled to Ego_r + FableWin ?IsCreatureWithValidCombatSequence@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z (catalog relabel)
+004be490	split_fixable	agree_pdb	0x00703590 was the only emitter of ?PrepareForRenderIfNeeded@CTCGraphicAppearance@@ (object census c1)
+0072f750	split_fixable	agree_pdb	0x00730070 was the only emitter of the CTCVillage* form
+004c9d60	split_fixable	agree_pdb	0x00714730 and 0x00715710 (both in W4, one unit) were the emitters of the CPhysicsSnapshot AddTC form
+0125c818	split_fixable	agree_pdb	the ??_7CPhysicsSnapshot@@6B@ reference (0x00714730 / 0x00715710) becomes ??_7CTCParamsPhysicsBase@@6B@
+007070d0	split_fixable	split_fixable	no move: 0x007079E0 (held) still emits the public UpdateGraphics (HAND rewitness)
+004bd200	split_fixable	split_fixable	no move: 0x007B5CA0 (T3 nf302 col 3) still emits the global-scope WasRenderedLastFrame (HAND rewitness)
+# 2026-12-01 later: 0x006EB9F0 severed from W4 (header_lane, R521-1); its two lines (006eae20, 006eb9f0) are no longer expected moves of W4

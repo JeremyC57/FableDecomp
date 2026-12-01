@@ -1,0 +1,14 @@
+00707ad0 CTCHeroAttachableAppearanceModifiers::FrameUpdate RELOCATION_MATCH
+OK   004bf9e0 +2b    split_fixable    ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z   [landed: ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z]
+OK   00706040 +10    agree_pdb        ?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+OK   00706510 +17    agree_pdb        ?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+FAIL 007070d0 +1e    split_fixable    ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ   [landed: ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ]
+OK   00707ad0 self   agree_pdb        ?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCHeroAttachableAppearanceModifiers: #include "engine/CTCHeroAttachableAppearanceModifiers.h"
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWorld_Calls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModifierEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModifierVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModifierVectorVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

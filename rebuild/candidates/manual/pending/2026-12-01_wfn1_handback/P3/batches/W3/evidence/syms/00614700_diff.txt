@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QBEXAAUCDataOutputStreamWriter@@PBVCUIRegionInfo@CTCInventoryMap@@@Z
+> ?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

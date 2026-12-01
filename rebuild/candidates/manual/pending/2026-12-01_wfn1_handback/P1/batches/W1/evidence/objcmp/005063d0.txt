@@ -1,0 +1,4 @@
+head leaf ?ForceLoad@CWorldMap@@UAEXJ@Z 15
+new  leaf ?ForceLoad@CWorldMap@@UAEXJ@Z 15
+RENAME ?fl_helper@@YGXJH@Z -> ?LoadLevel@CWorldMap@@IAEXJW4ELoadType@1@@Z
+LEAF RAW_EQUAL 15/15 RELOC_OFFSETS_EQUAL

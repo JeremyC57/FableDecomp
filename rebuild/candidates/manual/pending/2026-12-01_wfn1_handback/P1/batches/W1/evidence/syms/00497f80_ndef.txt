@@ -1,0 +1,3 @@
+?FormatTextForVWindow@CProgressDisplay@@ABE_NABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z
+@comp.id
+@feat.00

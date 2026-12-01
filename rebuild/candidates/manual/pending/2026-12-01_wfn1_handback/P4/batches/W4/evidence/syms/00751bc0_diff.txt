@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ
+> ?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

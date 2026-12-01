@@ -1,0 +1,4 @@
+2c2
+< 0068e3c0	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@QAEXXZ	x1
+---
+> 0068e3c0	?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ	x1

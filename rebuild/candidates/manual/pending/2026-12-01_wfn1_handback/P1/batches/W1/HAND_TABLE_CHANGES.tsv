@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??0CElement16_004d788d@@QAE@ABU0@@Z	004d788d	004da525	WN1A W1 (R495-2 / R522-6 / R522-8): 0x004DA4FA now binds the PDB ??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z (self of 0x004D788D, already tabled under 0x004DA6FC), but the landed 0x004DA525 and 0x004E40C3 still emit the stand-in (census probe, evidence/census.txt WARN RELOC_NAME lines: U ??0CElement16_004d788d@@QAE@ABU0@@Z), so the line is rewitnessed, not deleted; 0x004D788D stays split_fixable (2 spellings before and after)

@@ -1,0 +1,2 @@
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z

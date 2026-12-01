@@ -1,0 +1,15 @@
+214	nf291	004d788d	target	0x004d788d	entry 76: binder(s) opened: local CElement16_004d788d copy-ctor stand-in for pair<CCharString, CRegisteredTCInfo>'s. A respell needs the real class / parameter 
+352	nf295	00520330	target	0x00520330	entry 46 (ENTRIES line 47): NF294 entry 102: global local struct CEntityRuntimePersistence; the shared engine/NThingManager_CEntityRuntimePersistence.h pulls CA
+465	nf301	00449910	target	0x00449910	port (rest of done-partial)
+536	nf302	005ccc91	target	0x005CCC91	port
+597	nf303	0099eae0	target	0x0099EAE0	port (census)
+710	nf303	00821850	target	0x00821850	port (census)
+731	nf303	00487510	target	0x00487510	port (census)
+837	nf303	0040d2a0	target	0x0040D2A0	port (census)
+842	nf303	0099aed0	target	0x0099AED0	port (census)
+843	nf303	0099b510	target	0x0099B510	port (census)
+847	nf303	00502620	target	0x00502620	port (census)
+1397	nf314	0099ebf0	target	0x0099EBF0	port (census)
+2925	nf374	00497a60	target	0x00497A60	standin_alias port
+3139	nf404	0099b510	target	0x0099B510 0x0099EAE0	sweep
+3139	nf404	0099eae0	target	0x0099B510 0x0099EAE0	sweep

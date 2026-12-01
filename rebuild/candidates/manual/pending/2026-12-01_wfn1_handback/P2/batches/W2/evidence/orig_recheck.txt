@@ -1,0 +1,13 @@
+# orig/ and head/payload.json v the repo catalog (recheck.py, 2026-12-01T11:01:41Z UTC); True = equal
+addr	orig_src	orig_test	head_src	head_test
+006116e0	True	True	True	True
+005b5cf8	True	True	True	True
+005b62fe	True	True	True	True
+005bc6b3	True	True	True	True
+0055c5b0	True	True	True	True
+0052c8b0	True	True	True	True
+0055c600	True	True	True	True
+005299c0	True	True	True	True
+00529b00	True	True	True	True
+007031c0	True	True	True	True
+00837c70	True	True	True	True

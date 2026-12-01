@@ -1,0 +1,6 @@
+00497f80 FormatTextForVWindow RELOCATION_MATCH
+OK   00497a60 +16    split_fixable    ?WordWrapText@CProgressDisplay@@ABE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z   [landed: ?WordWrapText@CProgressDisplayFormatTextView@@QBE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z]
+OK   00497f80 self   agree_pdb        ?FormatTextForVWindow@CProgressDisplay@@ABE_NABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z
+OK   0099b510 +29    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b7d0 +20    agree_pdb        ??4CWideString@@QAEABV0@ABV0@@Z
+NAME_GATE PASS

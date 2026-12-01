@@ -1,0 +1,11 @@
+??0CBaseClassNonCopyable@@IAE@XZ
+??1CBaseClassNonCopyable@@MAE@XZ
+??1CCharString@@QAE@XZ
+??3@YAXPAX@Z
+??_ECPhysicsSnapshot@@UAEPAXI@Z
+??_GCPhysicsSnapshot@@UAEPAXI@Z
+?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z
+?InterruptNavigation@CTCCreatureNavigation@@QAEXXZ
+?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z
+?v000@CPhysicsSnapshot@@UAEXXZ
+__fltused

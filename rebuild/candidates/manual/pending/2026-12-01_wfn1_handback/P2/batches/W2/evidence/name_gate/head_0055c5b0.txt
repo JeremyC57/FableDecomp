@@ -1,0 +1,6 @@
+0055c5b0 NUISystem::CMouseCursor::vfunc_151 RELOCATION_MATCH
+FAIL 0041ab00 +7     split_fixable    ?GetDefaultGraphicIndex@CSprite@@QAEKXZ   [landed: ?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ]
+OK   0055c5b0 self   agree_pdb        ?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CSprite: #include "engine/CSprite.h"
+FAIL LOCAL_CLASS CMouseCursor: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

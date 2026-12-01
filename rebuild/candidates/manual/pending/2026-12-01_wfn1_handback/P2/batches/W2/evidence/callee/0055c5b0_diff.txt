@@ -1,0 +1,4 @@
+1c1
+< 0041ab00	?GetDefaultGraphicIndex@CSprite@@QAEKXZ	x1
+---
+> 0041ab00	?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ	x1

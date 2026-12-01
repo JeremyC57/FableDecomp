@@ -1,0 +1,16 @@
+164	nf291	004c7a10	target	0x004c7a10	entry 18: binder(s) opened: free __fastcall dv_h2_004c7a10(void*) called from a Dest_val helper with an intelligent pointer's item, for the PDB thiscall const C
+267	nf290	004365b0	target	0x006AC390	entry 7 unit with 0x00805890: const self respells the strong same-TU stand-in CInterfaceMap::LowerBound 0x004365B0
+587	nf303	0099a2d0	target	0x0099A2D0	port (census)
+588	nf303	0099a2e0	target	0x0099A2E0	port (census)
+590	nf303	00a01b50	target	0x00A01B50	port (census)
+648	nf303	00993eb0	target	0x00993EB0	port (census)
+668	nf303	00655048	target	0x00655048	port (census)
+699	nf303	00a03b50	target	0x00A03B50	port (census)
+732	nf303	00634160	target	0x00634160	port (census)
+740	nf303	0086c4d0	target	0x0086C4D0	port (census)
+773	nf303	006a1620	target	0x006A1620	port (census)
+790	nf303	004bfa50	target	0x004BFA50	port (census)
+813	nf303	004c73d0	target	0x004C73D0	port (census)
+1008	nf305	004c9b80	target	0x004C9B80	port
+1218	nf311	006a1440	target	0x006A1440	port
+2784	nf340	0040f020	target	0x0040F020	pick-any debt (copy)

@@ -1,0 +1,8 @@
+00687db0 CInputProcessGameBase::IsInputEventToBeSentToThisInputProcess RELOCATION_MATCH
+OK   004874f0 +20    agree_pdb        ?IsUsingJoystickDeviceNumber@CPlayer@@QBE_NJ@Z
+OK   00687db0 self   agree_pdb        ?IsInputEventToBeSentToThisInputProcess@CInputProcessGameBase@@MBE_NABVCInputEvent@@@Z
+FAIL 00a03b50 +b     split_fixable    ?GetDevice@CInputEvent@@QBEJXZ   [landed: ?GetDeviceType@CInputEvent@@QBE?AW4EInputDeviceType@@XZ]
+OK   00a03b60 +17    agree_pdb        ?GetDeviceNumber@CInputEvent@@QBEJXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CInputEvent: #include "engine/CInputEvent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayer: #include "engine/CPlayer.h"
+NAME_GATE FAIL (3)

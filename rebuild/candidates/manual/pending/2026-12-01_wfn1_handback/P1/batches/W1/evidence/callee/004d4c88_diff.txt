@@ -1,0 +1,4 @@
+1c1
+< 0079e5f0	??0CTCPhysicalShieldSpell@@QAE@PAVCThing@@@Z	x1
+---
+> 0079e5f0	??0CTCPhysicalShieldSpell@@QAE@AAVCThing@@@Z	x1

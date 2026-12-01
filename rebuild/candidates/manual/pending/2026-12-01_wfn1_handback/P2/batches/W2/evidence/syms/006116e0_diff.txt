@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?BuildMapMenu@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@JJ@Z
+> ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

@@ -1,0 +1,4 @@
+head leaf ?OnDie@CTCDParticleEmitter@@QAEXXZ 26
+new  leaf ?OnDie@CTCDParticleEmitter@@QAEXXZ 26
+RENAME ?Notify@Target4@@QAEXXZ -> ?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z
+LEAF RAW_EQUAL 26/26 RELOC_OFFSETS_EQUAL

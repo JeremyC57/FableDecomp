@@ -5,7 +5,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005B62FE, 1129 bytes, `ret 8`. Frame-pointer size TU: optimize("s", on).
 // Callees: ArgPasser::ArgPasser 0x005B336A, CTCInventoryClothing::CalculateArmorValues(ArgPasser&, long) 0x005B4EBA,
 //   CDataBank::GetTextBySymbol 0x009C95E0 (text bank at CMainGameComponent::Get() 0x013B86A0 +0x14), GFIntToWideString 0x00405F00,
-//   GetItemDefDescription 0x005D9630 (both `__fastcall`, CWideString by hidden pointer), CWideString(const wchar*) 0x0099B6B0 /
+//   CTCInventoryItem::GetDetails 0x005D9630 (both `__fastcall`, CWideString by hidden pointer), CWideString(const wchar*) 0x0099B6B0 /
 //   += 0x0099B8D0 / ~ 0x0099B510, CCharString 0x0099EBF0 / ~ 0x0099EAE0, __ftol2 0x00BFEA70 (the float-to-long casts).
 // Shape: each piece is `out += <temporary>` (the temporary built into the dead `out` / defIndex argument slots, `out`
 //   itself kept in esi); the change is ONE local re-assigned per stat, computed before each label (its first value
@@ -15,6 +15,16 @@
 //   is a method-only local model.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: this row's object is byte-identical without it (size mode keeps the
 //   leaf's frame; T3 nf416 audit).
+// WN1B (wfn1, 2026-12-01; one-binder closure, co-binder of 0x005B5CF8 found by the old-spelling census): the description callee
+//   0x005D9630 is the static `__fastcall` CTCInventoryItem::GetDetails(long) (Ego_r.pdb / FableWin.pdb
+//   ?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z, the target's self), declared by engine/CTCInventoryItem.h's
+//   FABLE_RETAIL_CTCINVENTORYITEM_DETAILS opt-in (as the landed 0x005C3444 binds it). Was the free stand-in
+//   ?GetItemDefDescription@@YI?AVCWideString@@J@Z.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_DETAILS
+class CWideString;
+#include "engine/CTCInventoryItem.h"
 #pragma optimize("s", on)
 class CCharString { public:
     void* PStringData;
@@ -28,7 +38,6 @@ class CWideString { public:
     const CWideString& operator+=(const CWideString& other);   // 0x0099B8D0
 };
 CWideString __fastcall GFIntToWideString(long value);     // 0x00405F00
-CWideString __fastcall GetItemDefDescription(long defIndex);   // 0x005D9630
 namespace NGameText {
 class CDataBank { public:
     const CWideString GetTextBySymbol(const CCharString& symbol) const;   // 0x009C95E0
@@ -113,5 +122,5 @@ void CTCInventoryClothing::GetItemDescriptionNoArmourRating(CWideString& out, lo
         out += CWideString(L"+");
     out += GFIntToWideString(change);
     out += CWideString(L")\n");
-    out += GetItemDefDescription(defIndex);
+    out += CTCInventoryItem::GetDetails(defIndex);
 }

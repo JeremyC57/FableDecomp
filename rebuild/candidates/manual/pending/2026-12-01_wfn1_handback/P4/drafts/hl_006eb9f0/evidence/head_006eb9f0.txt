@@ -1,0 +1,9 @@
+006eb9f0 CCombatManager::HasSequenceAgainstAttacked RELOCATION_MATCH
+FAIL 006eae20 +53    split_fixable    ?GetBestSequenceIndexAttackerOnDefender@CCombatManager_Retail@@QAEJAAUCCombatantInfo@@0@Z   [landed: ?GetBestSequenceIndexAttackerOnDefender@CCombatManager@@ABEJABUCCombatantInfo@@0@Z]
+FAIL 006eb9f0 self   standin          ?HasSequenceAgainstAttacked@CCombatManager_Retail@@QAE_NABUCThingCreatureBase_Retail@@@Z
+FAIL 006f0250 +25    split_unknown    ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z   [landed: ?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z,?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CAttackingCombatantInfo: #include "engine/CAttackingCombatantInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatantInfo: #include "engine/CCombatantInfo.h"
+FAIL LOCAL_CLASS CThingCreatureBase_Retail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCombatManager_Retail: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

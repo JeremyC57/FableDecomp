@@ -1,0 +1,7 @@
+004da4fa _global::UninitCopy_CElement16_004d788d_004da4fa RELOCATION_MATCH
+FAIL 004d788d +15    split_fixable    ??0CElement16_004d788d@@QAE@ABU0@@Z   [landed: ??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z]
+FAIL 004da4fa self   split_unknown    ?UninitCopy_CElement16_004d788d_004da4fa@@YIPAUCElement16_004d788d@@PAU1@00UCRetailAllocator@@@Z   [landed: ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00A]
+FAIL RELOC_NAME: ??0CElement16_004d788d@@QAE@ABU0@@Z -> 004d788d labelled 'std::pair<CCharString, CTCBase::CRegisteredTCInfo>::pair'
+FAIL LOCAL_CLASS CElement16_004d788d: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailAllocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

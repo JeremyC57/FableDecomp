@@ -1,0 +1,4 @@
+?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@QAEXXZ
+?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z
+?g_quickAccessChargeItem_0137ee78@@3JA
+?g_quickAccessChargeSlot_0137ee7c@@3JA

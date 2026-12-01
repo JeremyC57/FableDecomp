@@ -1,0 +1,5 @@
+??A?$CArray@VCMapInfo@@@@QAEAAVCMapInfo@@I@Z
+??C?$CCountedPointer@VCMap@@@@QBEPAVCMap@@XZ
+?PostLoadInitialise@CWorldMap@@QAEXJ@Z
+@comp.id
+@feat.00

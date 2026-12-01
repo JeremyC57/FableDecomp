@@ -1,0 +1,34 @@
+# WN1D census c1 (HEAD objects compiled by census569.sh c1: 007b5ca0 006e2ed0 0092bf30 00707970 00707ad0 007079e0 00706ec0 0051eab0 004be4e0); llvm-nm lines matching WasRenderedLastFrame|UpdateGraphics|PrepareForRenderIfNeeded|Draw@CTCGraphicAppearance (.t.obj = the row's test object)
+== 007b5ca0.obj
+         U ?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ
+== 007b5ca0.t.obj
+00000200 T ?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ
+== 006e2ed0.obj
+         U ?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ
+== 006e2ed0.t.obj
+00000000 T ?WasRenderedLastFrame@CGraphic@@QBE_NXZ
+== 004be4e0.obj
+00000000 T ?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00000000 T ?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z
+== 004be4e0.t.obj
+00000000 T ?Draw@CTCGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+== 00707ad0.obj
+         U ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+== 00707ad0.t.obj
+00000000 T ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+== 00707970.obj
+         U ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+== 00707970.t.obj
+== 00706ec0.t.obj
+== 00706ec0.obj
+== 007079e0.t.obj
+00000000 T ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+== 007079e0.obj
+         U ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+== 0051eab0.t.obj
+== 0051eab0.obj
+== 0092bf30.obj
+         U ?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ
+== 0092bf30.t.obj
+
+# source census (grep -rl over rebuild/src/compiled): Target4 -> only 0x006E0FA0; CCombatManager_Retail + GetBestSequenceIndexAttackerOnDefender -> only 0x006EB9F0; CreateVillager(CTCVillage* -> only 0x00730070 (0x0065B349 / 0x0065C45A pass *this); CPhysicsSnapshot -> 0x00714730 / 0x00715710 (both in W4)

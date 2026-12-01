@@ -1,0 +1,6 @@
+??_C@_00CNPNBAHC@?$AA@
+?GetLength@CCharString@@QBEKXZ
+?GetString@CCharString@@QBEPBDXZ
+?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z
+@comp.id
+@feat.00

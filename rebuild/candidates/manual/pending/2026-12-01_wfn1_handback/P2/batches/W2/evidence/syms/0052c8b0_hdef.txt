@@ -1,0 +1,3 @@
+?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ
+@comp.id
+@feat.00

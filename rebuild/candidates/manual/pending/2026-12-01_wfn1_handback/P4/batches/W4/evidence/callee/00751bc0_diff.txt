@@ -1,0 +1,4 @@
+1c1
+< 004bd200	?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ	x1
+---
+> 004bd200	?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ	x1

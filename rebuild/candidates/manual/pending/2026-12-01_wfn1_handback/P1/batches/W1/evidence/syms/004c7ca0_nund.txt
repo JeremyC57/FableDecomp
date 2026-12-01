@@ -1,0 +1,3 @@
+?GetJoystickDeviceNumber@CPlayer@@QBEJXZ
+?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z
+?PCurrentThingManager@CThing@@0PAVCThingManager@@A

@@ -1,0 +1,4 @@
+009e42c0	?ClearAllMaintainedEvents@CJoystick@@QAEXXZ	x1
+009f67e0	?erase@?$CRetailVector@VCInputEvent@@@@QAEPAVCInputEvent@@PAV2@0@Z	x2
+00a66860	?ClearAllMaintainedEvents@CKeyboard@@QAEXXZ	x1
+00a66c00	?ClearAllMaintainedEvents@CMouse@@QAEXXZ	x1

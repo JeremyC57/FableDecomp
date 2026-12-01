@@ -1,0 +1,2 @@
+address	field	value	note
+006eb9f0	name	CCombatManager::IsCreatureWithValidCombatSequence	was CCombatManager::HasSequenceAgainstAttacked (descriptive); Ego_r.pdb 0x00714E40 + FableWin.pdb 0x024164E0 ?IsCreatureWithValidCombatSequence@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z (TU order after GetNextActionForCreature 0x006EB600, shape)

@@ -1,0 +1,12 @@
+address	symbol	status	leaf_given	current_line
+006116e0	?OpenInventory@CTCInventoryMap@@QAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventoryMap@@QAEXXZ	006116e0 | ?OpenInventory@CTCInventoryMap@@QAEXXZ | RELOCATION_MATCH | ?OpenInventory@CTCInventoryMap@@QAEXXZ
+005b5cf8	?GetItemDescription@CTCInventoryClothing@@QAEXAAVCWideString@@J_N@Z	RELOCATION_MATCH	?GetItemDescription@CTCInventoryClothing@@QAEXAAVCWideString@@J_N@Z	005b5cf8 | ?GetItemDescription@CTCInventoryClothing@@QAEXAAVCWideString@@J_N@Z | RELOCATION_MATCH | GetItemDescription@CTCInventoryClothing
+005b62fe	?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z	RELOCATION_MATCH	?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z	005b62fe | ?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z | RELOCATION_MATCH | ?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z
+005bc6b3	?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z	RELOCATION_MATCH	?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z	005bc6b3 | ?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z | RELOCATION_MATCH | GetItemDescription
+0055c5b0	?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ	RELOCATION_MATCH	?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ	0055c5b0 | ?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ | RELOCATION_MATCH | ?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ
+0052c8b0	?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ	RELOCATION_MATCH	?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ	0052c8b0 | ?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ | RELOCATION_MATCH | IsStateFlag40Independent
+0055c600	?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ	RELOCATION_MATCH	?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ	0055c600 | ?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ | RELOCATION_MATCH | GetScaledSize
+005299c0	??0CThingVillage@@QAE@XZ	RELOCATION_MATCH	??0CThingVillage@@QAE@XZ	005299c0 | ??0CThingVillage@@QAE@XZ | RELOCATION_MATCH | ??0CThingVillage
+00529b00	??0CThingSwitch@@QAE@XZ	RELOCATION_MATCH	??0CThingSwitch@@QAE@XZ	00529b00 | ??0CThingSwitch@@QAE@XZ | RELOCATION_MATCH | ??0CThingSwitch@
+007031c0	??0CThingObject@@QAE@XZ	RELOCATION_MATCH	??0CThingObject@@QAE@XZ	007031c0 | ??0CThingObject@@QAE@XZ | RELOCATION_MATCH | ??0CThingObject
+00837c70	??0CThingTrackNode@@QAE@XZ	RELOCATION_MATCH	??0CThingTrackNode@@QAE@XZ	00837c70 | ??0CThingTrackNode@@QAE@XZ | RELOCATION_MATCH | ??0CThingTrackNode

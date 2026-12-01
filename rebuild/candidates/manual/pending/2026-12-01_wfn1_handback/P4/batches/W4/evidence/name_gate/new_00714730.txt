@@ -1,0 +1,20 @@
+00714730 NTCScriptedControl::CActionMoveTo::OnCleanup RELOCATION_MATCH
+FAIL 0040f020 +1b0   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004c9d60 +139   split_fixable    ?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z   [landed: ?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z]
+OK   006cb6b0 +1c6   agree_pdb        ?InterruptNavigation@CTCCreatureNavigation@@QAEXXZ
+FAIL 00714730 self   agree_unverified ?OnCleanup@CActionMoveTo@@QAEXXZ
+OK   007fef40 +64    agree_pdb        ?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z
+OK   0099a2f0 +c7    split_fixable    ??0CBaseClassNonCopyable@@IAE@XZ   [landed: ??0CBaseClass@N_0099a2f0@@QAE@XZ,??0CBaseObject@N_0099a2f0@@QAE@XZ]
+OK   0099a300 +15f   split_pdb_multi  ??1CBaseClassNonCopyable@@MAE@XZ   [landed: ??1CAFile@@UAE@XZ,??1CBaseClass@NFactory006ac910@@UAE@XZ,??1CBaseClass@N_0099a300@@UAE@XZ,??1CBaseClassNonCopyable@@QAE@XZ,??1CBaseClassNonCopyable@@UAE@XZ,??1C]
+OK   0099eae0 +142   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0125c818 +122   split_fixable    ??_7CTCParamsPhysicsBase@@6B@   [landed: ??_7CPhysicsSnapshot@@6B@]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCUserActionPointBase: #include "engine/CTCUserActionPointBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CScriptThing: #include "engine/CScriptThing.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBoundingBox: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPhysicsObject: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCreaturePointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CActionMoveTo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

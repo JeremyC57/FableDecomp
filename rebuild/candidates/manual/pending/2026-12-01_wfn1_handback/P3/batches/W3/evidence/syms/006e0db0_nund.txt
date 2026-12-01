@@ -1,0 +1,3 @@
+?ClearAttachments@CTCDParticleEmitter@@QAEXXZ
+?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z
+__fltused

@@ -1,0 +1,8 @@
+# defined: lost / gained
+< ??$GetTC@VCTCHeroStats@@@CThing@@QAEPAVCTCHeroStats@@J@Z
+> ??$GetTC@VCTCInventoryStats@@@CThing@@QAEPAVCTCInventoryStats@@J@Z
+# undefined: lost / gained
+< ?GetTimeSpentInGame@CTCHeroStats@@SI?AVCWideString@@J_N@Z
+> ?GetTimeSpentInGame@CTCInventoryStats@@SI?AVCWideString@@KPBVCDataBank@NGameText@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

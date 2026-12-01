@@ -1,0 +1,23 @@
+005b5cf8 CTCInventoryClothing::GetItemDescription RELOCATION_MATCH
+OK   00405f00 +17b   agree_pdb        ?GFIntToWideString@@YI?AVCWideString@@J@Z
+OK   005b336a +f     agree_pdb        ??0ArgPasser@CTCInventoryClothing@@QAE@XZ
+OK   005b4eba +1d    agree_pdb        ?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+FAIL 005b5cf8 self   agree_unverified ?GetItemDescription@CTCInventoryClothing@@QAEXAAVCWideString@@J_N@Z
+FAIL 005d9630 +5eb   split_fixable    ?GetItemDefDescription@@YI?AVCWideString@@J@Z   [landed: ?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z]
+OK   0099b510 +116   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+DEBT 0099b6b0 +106   agree_unverified ??0CWideString@@QAE@PBG@Z
+OK   0099b8d0 +10e   agree_pdb        ??YCWideString@@QAEABV0@ABV0@@Z
+OK   0099be70 +240   agree_pdb        ??H@YI?AVCWideString@@ABV0@0@Z
+OK   0099eae0 +157   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +12f   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009c95e0 +13f   agree_pdb        ?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+OK   00bfea70 +288   agree_pdb        __ftol2
+OK   013b86a0 +22    split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL RELOC_NAME: ?GetItemDefDescription@@YI?AVCWideString@@J@Z -> 005d9630 labelled 'CTCInventoryItem::GetDetails'
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryClothing: #include "engine/CTCInventoryClothing.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDataBank: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS ArgPasser: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

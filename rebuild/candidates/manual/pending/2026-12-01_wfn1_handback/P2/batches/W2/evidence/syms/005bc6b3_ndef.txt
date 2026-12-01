@@ -1,0 +1,3 @@
+?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z
+@comp.id
+@feat.00

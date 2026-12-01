@@ -1,0 +1,9 @@
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x2
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	x2
+005d9830	?IsExpression@CTCInventoryItem@@SI_NJ@Z	x1
+005d98b0	?IsTutorialSubDefItem@@YI_NJ@Z	x1
+005d9b70	?GetTutorialCategory@CTCInventoryItem@@SI?AW4ETutorialCategory@@J@Z	x1
+006c9fa0	?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z	x3
+008113c0	?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z	x1
+00bfea1a	??2@YAPAXI@Z	x1
+01253c8c	??_7CEventReceivedItemInInventory@NEntityEvents@@6B@	x1

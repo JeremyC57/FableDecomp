@@ -1,0 +1,2 @@
+??0value_type@CRetailList_node0x34@@QAE@ABU01@@Z
+_malloc

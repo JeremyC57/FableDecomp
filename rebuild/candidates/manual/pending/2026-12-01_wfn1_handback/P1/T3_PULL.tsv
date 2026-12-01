@@ -1,0 +1,15 @@
+batch	tag	address	line	action	note
+W1	nf291	0x004d788d	214	pull_and_restore	target of 0x004DA4FA; 0x004DA4FA now binds the PDB pair copy ctor, but 0x004DA525 / 0x004E40C3 still emit the CElement16 stand-in (HAND rewitness): stays split_fixable
+W1	nf295	0x00520330	352	close	port: 0x00520C80 binds the Ego_r self ?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z (dry run split_fixable -> agree_pdb)
+W1	nf301	0x00449910	465	pull_and_restore	relocation target of 0x004C7CA0, respelled to the PDB const GetPlayer (R499-2); 0x0083C690 / 0x0044A2A0 stand-ins remain: stays split_fixable (4 -> 3 spellings)
+W1	nf302	0x005CCC91	536	close	port: 0x0047EEE4 binds the Ego_r self ?GetTimeSpentInGame@CTCInventoryStats@@SI?AVCWideString@@KPBVCDataBank@NGameText@@@Z (dry run split_fixable -> agree_pdb)
+W1	nf303	0x0099EAE0	597	pull_and_restore	relocation target of a W1 row, spelling unchanged by W1
+W1	nf303	0x00821850	710	close	port: 0x004FD020 binds ?InitCachedVolumes@CMap@@IAEXXZ (dry run split_fixable -> agree_pdb)
+W1	nf303	0x00487510	731	close	port: 0x004C7CA0 binds ?GetJoystickDeviceNumber@CPlayer@@QBEJXZ (dry run split_fixable -> agree_pdb)
+W1	nf303	0x0040D2A0	837	pull_and_restore	relocation target of a W1 row, spelling unchanged by W1
+W1	nf303	0x0099AED0	842	pull_and_restore	relocation target of a W1 row, spelling unchanged by W1
+W1	nf303	0x0099B510	843	pull_and_restore	relocation target of a W1 row, spelling unchanged by W1
+W1	nf303	0x00502620	847	close	port: 0x005063D0 binds ?LoadLevel@CWorldMap@@IAEXJW4ELoadType@1@@Z (dry run split_fixable -> agree_pdb)
+W1	nf314	0x0099EBF0	1397	pull_and_restore	relocation target of a W1 row, spelling unchanged by W1
+W1	nf374	0x00497A60	2925	close	port: 0x00497F80 binds ?WordWrapText@CProgressDisplay@@ABE.. (dry run split_fixable -> agree_pdb)
+W1	nf404	0x0099B510 0x0099EAE0	3139	pull_and_restore	one T3 line naming two relocation targets of W1 rows (0x0099B510 ??1CWideString, 0x0099EAE0 ??1CCharString): spellings unchanged by W1

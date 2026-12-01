@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?dv_h2_004c7a10@@YIXPAX@Z
+> ?PeekPlayer@CThing@@QBEABVCPlayer@@XZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

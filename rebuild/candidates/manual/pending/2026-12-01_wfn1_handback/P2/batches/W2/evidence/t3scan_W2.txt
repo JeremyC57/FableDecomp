@@ -1,0 +1,15 @@
+296	nf294	0099e4b0	target	0x0099e4b0	entry 43: CCharString default ctor: four stand-ins (SubB::Release, C3DAnimationBlendState::HelperReset, SubInit::Init, N006d41f0::CCharString), each a different
+483	nf301	0041ab00	target	0x0041AB00	port
+534	nf302	005bd4ea	target	0x005BD4EA	port
+589	nf303	00a01b10	target	0x00A01B10	port (census)
+597	nf303	0099eae0	target	0x0099EAE0	port (census)
+606	nf303	0052f1b0	target	0x0052F1B0	port (census)
+795	nf303	005bc6ed	target	0x005BC6ED	port (census)
+799	nf303	005d9630	target	0x005D9630	port (census)
+802	nf303	0060eeb0	target	0x0060EEB0	port (census)
+843	nf303	0099b510	target	0x0099B510	port (census)
+1397	nf314	0099ebf0	target	0x0099EBF0	port (census)
+2931	nf374	0041a850	target	0x0041A850	port
+2955	nf374	005296b0	target	0x005296B0	port
+3139	nf404	0099b510	target	0x0099B510 0x0099EAE0	sweep
+3139	nf404	0099eae0	target	0x0099B510 0x0099EAE0	sweep

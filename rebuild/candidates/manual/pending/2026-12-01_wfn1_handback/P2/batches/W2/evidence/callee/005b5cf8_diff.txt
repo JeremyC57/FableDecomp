@@ -1,0 +1,4 @@
+4c4
+< 005d9630	?GetItemDefDescription@@YI?AVCWideString@@J@Z	x1
+---
+> 005d9630	?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z	x1

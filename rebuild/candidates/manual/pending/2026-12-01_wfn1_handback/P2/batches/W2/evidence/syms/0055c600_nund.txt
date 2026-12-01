@@ -1,0 +1,4 @@
+?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ
+?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ
+__fltused

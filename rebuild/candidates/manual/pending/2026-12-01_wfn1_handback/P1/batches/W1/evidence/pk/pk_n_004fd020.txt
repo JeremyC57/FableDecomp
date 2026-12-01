@@ -1,0 +1,3 @@
+# leaf ?PostLoadInitialise@CWorldMap@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCMapInfo@@@@QAEAAVCMapInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCMap@@@@QBEPAVCMap@@XZ

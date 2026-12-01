@@ -3,11 +3,13 @@
 #include <cstdio>
 #include <cstring>
 static char g_seq[32] = ""; static long g_asked = -1;
+// WN1C wfn1 (2026-12-01): the row now calls ?GetDeviceType@CInputEvent@@QBE?AW4EInputDeviceType@@XZ (was the made-up GetDevice).
+enum EInputDeviceType { };
 class CInputEvent { public: long m_device; long m_number;
-    long GetDevice() const;
+    EInputDeviceType GetDeviceType() const;
     long GetDeviceNumber() const;
 };
-long CInputEvent::GetDevice() const { std::strcat(g_seq, "D"); return m_device; }
+EInputDeviceType CInputEvent::GetDeviceType() const { std::strcat(g_seq, "D"); return (EInputDeviceType)m_device; }
 long CInputEvent::GetDeviceNumber() const { std::strcat(g_seq, "N"); return m_number; }
 class CPlayer { public: long m_using;
     bool IsUsingJoystickDeviceNumber(long deviceNumber) const;

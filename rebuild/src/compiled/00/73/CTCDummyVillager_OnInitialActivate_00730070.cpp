@@ -133,7 +133,7 @@ public:
     bool Respawnable;                               // +0x48
     bool Guard;                                     // +0x49
     bool CanBeRecreated();                          // 0x0072F9E0
-    CThingAICreature* CreateVillager(CTCVillage* village, const C3DVector& position, bool autoPlace);   // 0x0072F750
+    CThingAICreature* CreateVillager(CTCVillage& village, const C3DVector& position, bool autoPlace);   // 0x0072F750 (WN1D: Ego_r + FableWin take the village by reference, engine/CTCDummyVillager.h; was a pointer)
     virtual void OnInitialActivate();
 };
 
@@ -180,6 +180,6 @@ void CTCDummyVillager::OnInitialActivate()
         Thing->HasTC(0x23)) {
         CTCVillage* village = ((CTCVillageMember*)Thing->GetTC(0x23))->GetPVillage();
         if (village)
-            CreateVillager(village, village->Thing->GetPos(), false);
+            CreateVillager(*village, village->Thing->GetPos(), false);
     }
 }

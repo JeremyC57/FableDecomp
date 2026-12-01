@@ -1,0 +1,8 @@
+2c2
+< 004c9d60	?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	x1
+---
+> 004c9d60	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	x1
+8c8
+< 0125c818	??_7CPhysicsSnapshot@@6B@	x1
+---
+> 0125c818	??_7CTCParamsPhysicsBase@@6B@	x1

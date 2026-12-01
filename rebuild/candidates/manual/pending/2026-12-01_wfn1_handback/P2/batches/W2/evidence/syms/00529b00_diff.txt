@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ??0CThing@@QAE@J@Z
+> ??0CThingPhysical@@QAE@K@Z
+# vt/dtor defs HEAD: 4 new: 4
+# VTDEF_EQUAL

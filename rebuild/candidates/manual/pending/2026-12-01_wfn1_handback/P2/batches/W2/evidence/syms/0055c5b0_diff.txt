@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?GetDefaultGraphicIndex@CSprite@@QAEKXZ
+> ?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

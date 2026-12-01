@@ -1,0 +1,13 @@
+00520c80 CThingManager::OnThingKill RELOCATION_MATCH
+OK   004014a0 +50    agree_pdb        ?Calc@CCRC@@SIKKPBXK@Z
+OK   004c8280 +14    agree_pdb        ?IsGameStatePersisted@CThing@@QBE_NXZ
+OK   004c82a0 +1f    agree_pdb        ?IsLevelPersistent@CThing@@QBE_NXZ
+FAIL 00520330 +66    split_fixable    ?AddPersistedDeadEntity@CEntityRuntimePersistence@@QAEX_K_NK@Z   [landed: ?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z]
+OK   00520c80 self   split_fixable    ?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z   [landed: ?OnThingKill@CThingManager_Retail@@QAEXPAUCThing_Retail@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CCRC: #include "engine/CCRC.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingManager: #include "engine/CThingManager.h"
+FAIL LOCAL_CLASS CCharStringData: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEntityRuntimePersistence: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

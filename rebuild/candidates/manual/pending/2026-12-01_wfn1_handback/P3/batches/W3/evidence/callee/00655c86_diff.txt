@@ -1,0 +1,4 @@
+1c1
+< 00655048	??0value_type@CRetailList_node0x34@@QAE@ABU01@@Z	x1
+---
+> 00655048	??0CEnginePrimitive2DText@@QAE@ABV0@@Z	x1

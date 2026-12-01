@@ -1,0 +1,6 @@
+0041b800	??0CSprite@NUISystem@@QAE@J@Z	x1
+005542f0	?GetDataFromDef@CMorphingSprite@NUISystem@@QAEXXZ	x1
+00bfea0e	_malloc	x2
+0124a46c	??_7CMorphingSprite@NUISystem@@6BISecondaryB_005545d0@@@	x1
+0124a474	??_7CMorphingSprite@NUISystem@@6BCObserver@@@	x1
+0124a49c	??_7CMorphingSprite@NUISystem@@6BIPrimary_005545d0@@@	x1

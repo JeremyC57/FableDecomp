@@ -1,0 +1,4 @@
+head leaf ?Run@T@@QAEXXZ 8
+new  leaf ?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z 8
+RENAME ?Run_00446000@Sub@@QAEXXZ -> ?IsEventQuickAccessItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z
+LEAF RAW_EQUAL 8/8 RELOC_OFFSETS_EQUAL

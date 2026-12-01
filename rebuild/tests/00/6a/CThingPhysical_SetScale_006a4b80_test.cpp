@@ -1,7 +1,9 @@
 #include <stdio.h>
 
-struct Sub64;
-extern void __fastcall sub_4bfa50(Sub64* p, int edx, float scale);
+// WN1C wfn1 (2026-12-01): the row now tail-calls NGraphicAppearance::CTCGraphicAppearance::SetScale(float) 0x004BFA50
+// (?SetScale@CTCGraphicAppearance@NGraphicAppearance@@QAEXM@Z); the test supplies that member instead of the stand-in sub_4bfa50.
+namespace NGraphicAppearance { class CTCGraphicAppearance { public: void SetScale(float scale); }; }
+typedef NGraphicAppearance::CTCGraphicAppearance Sub64;
 
 class CThingPhysical { public:
     char pad[0x64];
@@ -15,7 +17,7 @@ void __fastcall CThingPhysical_SetScale(CThingPhysical* physical, int edx, float
 static int g_called = 0;
 static Sub64* g_arg = 0;
 static float g_scale = 0.0f;
-void __fastcall sub_4bfa50(Sub64* p, int edx, float scale) { g_called++; g_arg = p; g_scale = scale; }
+void NGraphicAppearance::CTCGraphicAppearance::SetScale(float scale) { g_called++; g_arg = this; g_scale = scale; }
 
 int main()
 {

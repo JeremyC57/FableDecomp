@@ -1,0 +1,9 @@
+006e0fa0 CTCDParticleEmitter::OnDie RELOCATION_MATCH
+FAIL 006e0f10 +14    split_fixable    ?Notify@Target4@@QAEXXZ   [landed: ?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z]
+FAIL 006e0fa0 self   agree_unverified ?OnDie@CTCDParticleEmitter@@QAEXXZ
+OK   00a01b50 +7     split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL RELOC_NAME: ?Notify@Target4@@QAEXXZ -> 006e0f10 labelled 'CTCDParticleEmitter::SendDestructionCriteriaSound'
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDParticleEmitter: #include "engine/CTCDParticleEmitter.h"
+FAIL LOCAL_CLASS Sub14: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Target4: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,5 @@
+head leaf ?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z 113
+new  leaf ?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z 113
+RENAME ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB
+RENAME ?AddPersistedDeadEntity@CEntityRuntimePersistence@@QAEX_K_NK@Z -> ?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z
+LEAF RAW_EQUAL 113/113 RELOC_OFFSETS_EQUAL

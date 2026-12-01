@@ -1,0 +1,9 @@
+006eb9f0 CCombatManager::HasSequenceAgainstAttacked RELOCATION_MATCH
+OK   006eae20 +53    split_fixable    ?GetBestSequenceIndexAttackerOnDefender@CCombatManager@@ABEJABUCCombatantInfo@@0@Z   [landed: ?GetBestSequenceIndexAttackerOnDefender@CCombatManager_Retail@@QAEJAAUCCombatantInfo@@0@Z]
+OK   006eb9f0 self   agree_pdb        ?IsCreatureWithValidCombatSequence@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z
+FAIL 006f0250 +25    split_unknown    ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z   [landed: ?find@CCombatantMap@@QBEPAUnode@1@AB_K@Z,?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAttackingCombatantInfo: #include "engine/CAttackingCombatantInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatantInfo: #include "engine/CCombatantInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatManager: #include "engine/CCombatManager.h"
+NAME_GATE FAIL (5)

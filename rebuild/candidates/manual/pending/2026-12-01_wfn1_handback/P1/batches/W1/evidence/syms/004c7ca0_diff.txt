@@ -1,0 +1,8 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?GetDeviceNumber@CInputProvider@@QAEJXZ
+< ?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z
+> ?GetJoystickDeviceNumber@CPlayer@@QBEJXZ
+> ?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

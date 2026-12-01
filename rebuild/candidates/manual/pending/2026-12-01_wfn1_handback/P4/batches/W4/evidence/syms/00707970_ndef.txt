@@ -1,0 +1,6 @@
+?CopyTrivial@@YAPAXPBX0PAX@Z
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?OnAppearanceClear@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+?clear@CPrimitiveVector@@QAEXXZ
+@comp.id
+@feat.00

@@ -1,0 +1,14 @@
+0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	x3
+0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	x1
+00428b10	?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z	x1
+00429c15	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z	x2
+0042d5b1	??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEAAVCUIState@NUISystem@@ABK@Z	x3
+0099eae0	??1CCharString@@QAE@XZ	x3
+0099ebf0	??0CCharString@@QAE@PBDJ@Z	x3
+00bfe9bc	??3@YAXPAX@Z	x3
+00bfea1a	??2@YAPAXI@Z	x1
+0122dcb4	__real@4f800000	x1
+0123088c	__real@40800000	x1
+01247d34	??_C@_0BJ@GOHGJIFL@UI_TEXT_SPRITE_CONTAINER?$AA@	x1
+01247d50	??_C@_0CA@KNENBALL@UI_TEXT_SPRITE_CONTAINER_SPRITE?$AA@	x1
+01247d70	??_C@_0CC@BLJOJLCC@UI_TEXT_INSIDE_CONTAINER_TEMPLAT@	x1

@@ -1,0 +1,2 @@
+# leaf ?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ

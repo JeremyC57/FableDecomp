@@ -1,0 +1,2 @@
+?TransferBinaryOut@?$CPersistTraits@VCUIRegionInfo@CTCInventoryMap@@@@QAEXAAVCDataOutputStream@@ABVCUIRegionInfo@CTCInventoryMap@@@Z
+?WriteSLONG@CDataOutputStream@@QAEXJ@Z

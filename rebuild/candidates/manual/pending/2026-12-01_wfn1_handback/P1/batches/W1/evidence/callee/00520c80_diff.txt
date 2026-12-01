@@ -1,0 +1,6 @@
+4,5c4,5
+< 00520330	?AddPersistedDeadEntity@CEntityRuntimePersistence@@QAEX_K_NK@Z	x1
+< 0129aaf4	??_C@_00CNPNBAHC@?$AA@	x1
+---
+> 00520330	?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z	x1
+> 0129aaf4	?NullChar@CCharString@@1DB	x1

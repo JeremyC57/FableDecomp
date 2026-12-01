@@ -1,0 +1,4 @@
+1c1
+< 004d788d	??0CElement16_004d788d@@QAE@ABU0@@Z	x1
+---
+> 004d788d	??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABU01@@Z	x1

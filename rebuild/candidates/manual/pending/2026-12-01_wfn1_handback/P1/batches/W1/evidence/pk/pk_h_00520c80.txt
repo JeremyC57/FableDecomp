@@ -1,0 +1,3 @@
+# leaf ?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetString@CCharString@@QBEPBDXZ

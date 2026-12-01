@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?Notify@Target4@@QAEXXZ
+> ?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

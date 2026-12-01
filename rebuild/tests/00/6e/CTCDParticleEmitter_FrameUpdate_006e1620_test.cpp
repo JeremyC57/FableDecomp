@@ -1,3 +1,4 @@
+// WN1C wfn1 (2026-12-01): UpdateEmitterCameraAttachment is private in the model, as the row (the row object binds the private spelling).
 // Behaviour test for 006e1620 CTCDParticleEmitter::FrameUpdate: final.cpp body verbatim; the engine calls are stubs
 // recording their arguments.
 #include "fable_compiler.h"
@@ -186,7 +187,9 @@ class CTCDParticleEmitter { public:
     void CreateParticleWaitingFor();                         // 0x006E14E0
     bool IsParticleCreationDisabled();                       // 0x006E0DF0
     void SetParticleCreationDisabled(bool disabled);         // 0x006E0690
+    private:
     void UpdateEmitterCameraAttachment(bool interpolate);    // 0x006E0230
+    public:
     FABLE_FORCEINLINE void SetPositionFrom(C3DVector position)
     {
         NParticleEngine::CParticleEmitter* emitter = PEmitter.GetPItem();

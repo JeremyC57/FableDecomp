@@ -1,0 +1,1 @@
+PLANT: the 0068e4d0 object linked twice in each set -> expected duplicates = 1 per set (?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ, a non-COMDAT member function); everything else expected 0. Both sets also hold 0x006755A0's object (landed definer of ??1?$vector<CBodyPartMesh>, a symbol 0x00675BE0 newly emits as a pick-any COMDAT).

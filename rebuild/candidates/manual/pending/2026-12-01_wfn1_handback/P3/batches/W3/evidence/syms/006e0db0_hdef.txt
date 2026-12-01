@@ -1,0 +1,3 @@
+?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z
+@comp.id
+@feat.00

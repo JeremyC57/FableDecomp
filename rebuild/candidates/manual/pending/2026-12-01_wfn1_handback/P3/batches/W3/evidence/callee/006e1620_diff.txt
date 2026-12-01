@@ -1,0 +1,4 @@
+9c9
+< 006e0230	?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@QAEX_N@Z	x1
+---
+> 006e0230	?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z	x1

@@ -1,0 +1,52 @@
+addr       parity           behav  name
+00614700   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00614700   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00614700   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00614700   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<CUIRegionInfo>
+00655c86   WARN STANDIN_LEAF ?_M_create_node@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@IAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@ABVCEnginePrimitive2DText@@@Z (catalog CRetailList_node0x34::Buynode; names another function)
+00655c86   RELOCATION_MATCH PASS   Buynode
+00687c80   RELOCATION_MATCH PASS   Forward_IsEventContextSensitiveItemButton_via0x24_00687c80
+00687db0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00687db0   RELOCATION_MATCH PASS   IsInputEventToBeSentToThisInputProcess
+0068e4d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0068e4d0   WARN SHARED_HEADER_AVAILABLE CInputProcessQuickAccessItems (engine/CInputProcessQuickAccessItems.h)
+0068e4d0   RELOCATION_MATCH PASS   Cleanup
+0068f9d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0068f9d0   WARN SHARED_HEADER_AVAILABLE CTCWeapon (engine/CTCWeapon.h)
+0068f9d0   WARN SHARED_HEADER_AVAILABLE CTCHeroRangedAttacks (engine/CTCHeroRangedAttacks.h)
+0068f9d0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0068f9d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0068f9d0   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+0068f9d0   WARN SHARED_HEADER_AVAILABLE CInputProcessUseRangedWeapon (engine/CInputProcessUseRangedWeapon.h)
+0068f9d0   RELOCATION_MATCH PASS   ProcessInput
+00692920   RELOCATION_MATCH PASS   CRegisteredMusicEntry>_>
+006a4b80   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+006a4b80   RELOCATION_MATCH PASS   SetScale
+006e0db0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e0db0   RELOCATION_MATCH PASS   AttachToCamera
+006e1620   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE C3DOrientationInterpolator (engine/C3DOrientationInterpolator.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006e1620   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e1620   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 10
+  00614700 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCUIRegionInfo@CTCInventoryMap@@@std@@@Z
+  00655c86 RELOCATION_MATCH CRetailList_node0x34::?_M_create_node@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@IAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@ABVCEnginePrimitive2DText@@@Z
+  00687c80 RELOCATION_MATCH _global::?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
+  00687db0 RELOCATION_MATCH CInputProcessGameBase::?IsInputEventToBeSentToThisInputProcess@CInputProcessGameBase@@MBE_NABVCInputEvent@@@Z
+  0068e4d0 RELOCATION_MATCH CInputProcessQuickAccessItems::?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ
+  0068f9d0 RELOCATION_MATCH CInputProcessUseRangedWeapon::?ProcessInput@CInputProcessUseRangedWeapon@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  00692920 RELOCATION_MATCH _global::?Dest_val@@YIXPAX@Z
+  006a4b80 RELOCATION_MATCH CThingPhysical::?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z
+  006e0db0 RELOCATION_MATCH CTCDParticleEmitter::?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z
+  006e1620 RELOCATION_MATCH CTCDParticleEmitter::?FrameUpdate@CTCDParticleEmitter@@UAEXXZ

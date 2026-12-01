@@ -1,0 +1,11 @@
+# proofmap (explicit rename map) for the three rows nf.py proof mispaired
+## 005299c0
+ALL_EQ sections=11 map=??0CThing@@QAE@J@Z=??0CThingPhysical@@QAE@K@Z ??0CThingGameObject@@QAE@J@Z=??0CThingGameObject@@QAE@K@Z
+## 007031c0
+ALL_EQ sections=11 map=??0CThing@@QAE@J@Z=??0CThingPhysical@@QAE@K@Z ??0CThingGameObject@@QAE@J@Z=??0CThingGameObject@@QAE@K@Z
+## 00837c70
+ALL_EQ sections=10 map=??0CThing@@QAE@J@Z=??0CThingPhysical@@QAE@K@Z ??0CThingGameObject@@QAE@J@Z=??0CThingGameObject@@QAE@K@Z
+## control 00529b00 (one rename)
+ALL_EQ sections=10 map=??0CThing@@QAE@J@Z=??0CThingPhysical@@QAE@K@Z
+## negative control 007031c0 with the mispaired map
+NOT_EQ section .text relocs; section .text relocs; DEF differ ['??0CThingGameObj

@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@PAVCTCVillage@@ABVC3DVector@@_N@Z
+> ?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@AAVCTCVillage@@ABVC3DVector@@_N@Z
+# vt/dtor defs HEAD: 4 new: 4
+# VTDEF_EQUAL

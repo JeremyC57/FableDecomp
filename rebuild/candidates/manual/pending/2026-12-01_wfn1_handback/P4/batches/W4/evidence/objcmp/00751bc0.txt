@@ -1,0 +1,4 @@
+head leaf ?IsInsideAnimationRange@CTCLook@@QBE_NXZ 169
+new  leaf ?IsInsideAnimationRange@CTCLook@@QBE_NXZ 169
+RENAME ?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ -> ?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ
+LEAF RAW_EQUAL 169/169 RELOC_OFFSETS_EQUAL

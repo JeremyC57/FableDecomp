@@ -1,0 +1,5 @@
+006a4b80 CThingPhysical::SetScale RELOCATION_MATCH
+OK   004bfa50 +12    split_fixable    ?SetScale@CTCGraphicAppearance@NGraphicAppearance@@QAEXM@Z   [landed: ?sub_4bfa50@@YIXPAUSub64@@HM@Z]
+FAIL 006a4b80 self   split_fixable    ?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z   [landed: ?SetScale@CThingPhysical@@QAEXM@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+NAME_GATE FAIL (2)

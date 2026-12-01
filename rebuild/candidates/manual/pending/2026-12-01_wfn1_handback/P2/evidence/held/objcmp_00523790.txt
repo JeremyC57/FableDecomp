@@ -1,0 +1,4 @@
+head leaf ?SetLevelPersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z 81
+new  leaf ?SetLevelPersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z 81
+RENAME ?resize@CEntityScriptArray@CEntityRuntimePersistence@NThingManager@@QAEXI@Z -> ?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXI@Z
+LEAF RAW_EQUAL 81/81 RELOC_OFFSETS_EQUAL

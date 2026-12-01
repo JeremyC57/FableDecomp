@@ -1,0 +1,18 @@
+coord_base v my_base diffs 10
+my_base v unit diffs 9
+  004bd200 split_fixable -> split_fixable | spellings 152 -> 152 | spellings
+  004be490 split_fixable -> agree_pdb | spellings 320 -> 160 | n_spellings,names,pdb_sets,spellings,status,tier
+  004c9d60 split_fixable -> agree_pdb | spellings 159 -> 84 | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  006e0f10 split_fixable -> agree_pdb | spellings 121 -> 83 | n_spellings,names,pdb_sets,spellings,status,tier
+  006eae20 split_fixable -> agree_pdb | spellings 202 -> 98 | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  006eb9f0 standin -> agree_pdb | spellings 95 -> 88 | catalog,fix,klass,names,pdb_sets,pdb_spelling,self_leaf,spellings,status,tier
+  007070d0 split_fixable -> split_fixable | spellings 142 -> 151 | spellings NEW_SPLIT
+  0072f750 split_fixable -> agree_pdb | spellings 213 -> 107 | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  0125c818 split_fixable -> agree_pdb | spellings 80 -> 40 | n_spellings,names,pdb_sets,spellings,status,tier
+status totals changed: {'agree_pdb': '32730 -> 32737', 'split_fixable': '3726 -> 3720', 'standin': '8392 -> 8391'}
+NEW_SPLIT 1
+# WN1D note: base4 and W4 carry the same repo-stability stamp (c745666b...), so the compare is same-tree.
+# coord_base v my_base 10 diffs are all 0x00BExxxx/0x00BFxxxx (coordinator landings after after.json); none is a W4 row or target.
+# NEW_SPLIT 1 = 007070d0 is a tool false flag: status split_fixable -> split_fixable, n_spellings 2 -> 2; only the witness lists change
+#   (AAE private self now also witnessed by 00707930; the QAE spelling is rewitnessed 00707930 -> 007079e0, HAND line). No new split.
+# Moves match EXPECTED_MOVES.stated.txt exactly: 7 to agree_pdb (6 split_fixable + 006eb9f0 standin), 007070d0 / 004bd200 stay split_fixable.

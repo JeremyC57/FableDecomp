@@ -1,0 +1,1 @@
+PLANT: 005063d0 object linked twice in each set -> expected duplicates = 1 per set (?ForceLoad@CWorldMap@@UAEXJ@Z); everything else expected 0

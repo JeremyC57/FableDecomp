@@ -1,0 +1,2 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+006e1620	-	slot	??_EC3DOrientationInterpolator@@UAEPAXI@Z	004c2130	missing	other_spelling	slot	rtti_identified	?ScalarDeletingDestructor@C3DOrientationInterpolator@@QAEPAXI@Z	slot	??_7C3DOrientationInterpolator@@6B@#0

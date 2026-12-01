@@ -1,0 +1,8 @@
+0055c600 CMouseCursor::GetScaledSize RELOCATION_MATCH
+OK   0041a850 +8     split_fixable    ?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ   [landed: ?GetSize@CSprite@@QAE?AVC2DVector@@XZ]
+OK   0041cf47 +19    agree_pdb        ?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ
+OK   0041e5f2 +12    agree_pdb        ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+FAIL 0055c600 self   agree_unverified ?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ
+FAIL SHARED_HEADER_AVAILABLE (row) CManager: #include "engine/CManager.h"
+FAIL LOCAL_CLASS CMouseCursor: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

@@ -1,0 +1,13 @@
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x4
+004c7a30	?GetPlayer@CThing@@QAEAAVCPlayer@@XZ	x1
+005da950	?IsProjectileWeaponAutoLoading@CTCWeapon@@QBE_NXZ	x1
+005da980	?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ	x1
+005daa40	?IsProjectileWeapon@CTCWeapon@@QBE_NXZ	x1
+00634190	?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z	x1
+0068ef50	?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@QAEXABVCInputEvent@@AAVCProcessedInput@@PAVCThing@@@Z	x1
+006a1440	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	x2
+006a1620	?IsThingCarryingRangedWeapon@CTCCarrying@@SI_NABVCThing@@@Z	x1
+00789b30	?ResetProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ	x1
+00789ff0	?CancelAimingWeapon@CTCHeroRangedAttacks@@QAEXXZ	x1
+00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	x1

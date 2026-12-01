@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ??0CMember_006ba420Member@@QAE@XZ
+> ??0CFaction@@QAE@XZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

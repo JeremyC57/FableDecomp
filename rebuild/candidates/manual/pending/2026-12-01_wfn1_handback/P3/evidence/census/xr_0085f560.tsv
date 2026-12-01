@@ -1,0 +1,7 @@
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+004497c0	?IsThingMainPlayer@CPlayerManager@@QBE_NABVCThing@@@Z	x1
+006622a0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	x1
+0073a6e0	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ	x1
+0085ef70	?IsCarryingTooHeavyWeapon@NCreatureMode@@YI_NABVCThing@@@Z	x1
+013756ea	?g_bHeroRunOption@@3_NA	x1
+013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	x1

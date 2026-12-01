@@ -1,5 +1,7 @@
 // CTCHeroAttachableAppearanceModifiers::FrameUpdate() -- per-frame: when the Changed bit is set, clear it and push the changes to the graphics (UploadChangesToGraphics inlined)
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+// WN1D (wfn1 P4, 2026-12-01): UpdateGraphics 0x007070D0 is private in both PDB name sets (Ego_r 0x0055C3E0 + FableWin 0x01E065D0
+//   ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ, its self's spelling); access only (R522-7 rename), was public (QAE).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00707AD0, length 49 bytes (+ int3 padding). Vtable 0x01264F0C slot 9
 // (referenced only from the vtable at 0x01264F30); Ego_r.pdb ?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ.
 // Manifest label "EditFrameUpdate" is a guess shared with 0x00707930.
@@ -102,7 +104,9 @@ class CTCHeroAttachableAppearanceModifiers : public CTCBase { public:
     void UpdateHiddenMaterials();
     public:
                 // 0x00706510
+    private:
     void UpdateGraphics();                       // 0x007070D0
+    public:
     void UploadChangesToGraphics();
     virtual void FrameUpdate();
     virtual void Copy(const CTCBase& other);

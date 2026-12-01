@@ -1,0 +1,4 @@
+head leaf ?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ 23
+new  leaf ?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ 23
+RENAME ?GetDefaultGraphicIndex@CSprite@@QAEKXZ -> ?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ
+LEAF RAW_EQUAL 23/23 RELOC_OFFSETS_EQUAL

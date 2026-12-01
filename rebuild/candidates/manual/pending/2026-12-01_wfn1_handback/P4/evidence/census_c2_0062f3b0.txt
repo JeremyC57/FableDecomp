@@ -1,0 +1,11 @@
+# WN1D census c2 (HEAD objects, census569.sh c2): count of ??0CBase_0062f3b0@@QAE@ABU0@@Z in each landed copy-ctor object of the 0x006F8560 shape
+CENSUS_DONE c2
+008c3d10.obj 1
+006f8890.obj 1
+006f89f0.obj 1
+008e8de0.obj 1
+00957480.obj 1
+00957400.obj 1
+008b9240.obj 1
+008be820.obj 1
+

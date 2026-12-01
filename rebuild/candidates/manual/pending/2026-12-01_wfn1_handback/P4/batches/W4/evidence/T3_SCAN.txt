@@ -1,0 +1,34 @@
+# addresses scanned: 62 (rows 9)
+23	nf285	0099a2f0	target	col23	0x0099A2F0	standin_alias port
+267	nf290	004365b0	target	col23	0x006AC390	entry 7 unit with 0x00805890: const self respells the strong same-TU stand-in CInterfaceMap::LowerBound 0x004365B0
+377	nf296	0051ed80	target	col23	0x0051ed80	entry 621: unit 2. Local CThingManager: GetThingByUID / FindThingByUID -> GetPThingWithUID (Ego_r + FableWin QAE; each d
+587	nf303	0099a2d0	target	col23	0x0099A2D0	port (census)
+588	nf303	0099a2e0	target	col23	0x0099A2E0	port (census)
+589	nf303	00a01b10	target	col23	0x00A01B10	port (census)
+590	nf303	00a01b50	target	col23	0x00A01B50	port (census)
+597	nf303	0099eae0	target	col23	0x0099EAE0	port (census)
+776	nf303	006e0f10	target	col23	0x006E0F10	port (census)
+783	nf303	004bd200	target	col23	0x004BD200	port (census)
+784	nf303	004be490	target	col23	0x004BE490	port (census)
+809	nf303	004c73d0	target	col23	0x004C73D0	port (census)
+814	nf303	00512210	target	col23	0x00512210	port (census)
+815	nf303	00512260	target	col23	0x00512260	port (census)
+894	nf303	0085f3e0	target	col23	0x0085F3E0	port (census)
+1097	nf308	0085f600	target	col23	0x0085F600	port
+1148	nf311	004be490	target	other_col	0x004BD6E0	port
+1214	nf311	004c9d60	target	col23	0x004C9D60	port
+1214	nf311	00714730	row	other_col	0x004C9D60	port
+1391	nf314	0099ebf0	target	col23	0x0099EBF0	port (census)
+1397	nf314	0099e960	target	col23	0x0099E960	port (census)
+2078	nf321	004365b0	target	other_col	0x00904EE0	port
+2083	nf321	004365b0	target	other_col	0x00965520	port
+2778	nf340	0040f020	target	col23	0x0040F020	pick-any debt (copy)
+2854	nf372	00a01b10	target	other_col	0x00C35170	identity
+2891	nf374	00a01b90	target	col23	0x00A01B90	standin_alias port
+3128	nf406	0099ebf0	target	other_col	0x0066122E	identity
+3133	nf404	0099eae0	target	col23	0x0099B510 0x0099EAE0	sweep
+3205	nf418	0099eae0	target	other_col	0x00438570	port
+3205	nf418	0099ebf0	target	other_col	0x00438570	port
+3306	nf435	0040f020	target	other_col	family	CVectorMap<ETCInterfaceType> LowerBound split | respell
+3306	nf435	004365b0	target	other_col	family	CVectorMap<ETCInterfaceType> LowerBound split | respell
+3339	nf480	00714730	row	other_col	family	emitted ??_7 sub-vftable spelling: class or scope of the vftable differs | port

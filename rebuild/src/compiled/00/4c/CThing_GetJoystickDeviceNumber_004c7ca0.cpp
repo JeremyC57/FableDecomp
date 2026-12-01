@@ -7,17 +7,18 @@
 // Naming wave 18: the global stand-in g_inputHolder (0x013B8A1C) is the private static CThing::PCurrentThingManager, read through the inline
 //   static accessor GetPCurrentThingManager() as retail code outside CThing does (name-only: the bytes are unchanged).
 
-struct CInputProvider {
-    long GetDeviceNumber();          // 0x487510 __fastcall -> long
-};
-
-class CInputManager { public:
-    CInputProvider* GetProvider(int deviceIndex); // 0x449910 __fastcall(byte arg)
-};
+// wfn1 WN1A (2026-12-01): the two callees are their PDB members from the shared headers: 0x00487510 Ego_r.pdb / FableWin.pdb
+//   ?GetJoystickDeviceNumber@CPlayer@@QBEJXZ (engine/CPlayer.h FABLE_RETAIL_PLAYER; was the stand-in ?GetDeviceNumber@CInputProvider@@QAEJXZ)
+//   and 0x00449910 ?GetPlayer@CPlayerManager@@QBEABVCPlayer@@J@Z (engine/CPlayerManager.h, the const overload; was the stand-in
+//   ?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z). The reference return is the same pointer in eax.
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CPLAYERMANAGER
+#include "engine/CPlayer.h"
+#include "engine/CPlayerManager.h"
 
 class CThingManager { public:
     char pad[0x30];
-    CInputManager* mgr;   // +0x30
+    const CPlayerManager* mgr;   // +0x30
 };
 
 
@@ -34,5 +35,5 @@ private: public:
 
 long CThing::GetJoystickDeviceNumber() const
 {
-    return CThing::GetPCurrentThingManager()->mgr->GetProvider(this->joystickDeviceNumber)->GetDeviceNumber();
+    return CThing::GetPCurrentThingManager()->mgr->GetPlayer(this->joystickDeviceNumber).GetJoystickDeviceNumber();
 }

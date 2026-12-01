@@ -1,0 +1,4 @@
+2c2
+< 00a03b50	?GetDevice@CInputEvent@@QBEJXZ	x1
+---
+> 00a03b50	?GetDeviceType@CInputEvent@@QBE?AW4EInputDeviceType@@XZ	x1

@@ -1,0 +1,3 @@
+?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ
+@comp.id
+@feat.00

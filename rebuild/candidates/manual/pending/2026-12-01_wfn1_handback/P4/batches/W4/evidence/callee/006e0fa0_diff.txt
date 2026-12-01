@@ -1,0 +1,4 @@
+1c1
+< 006e0f10	?Notify@Target4@@QAEXXZ	x1
+---
+> 006e0f10	?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z	x1

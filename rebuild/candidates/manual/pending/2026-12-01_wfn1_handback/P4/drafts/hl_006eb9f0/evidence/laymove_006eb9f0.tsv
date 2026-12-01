@@ -1,0 +1,4 @@
+006eb9f0	CCombatManager_Retail	Combatants	16	CCombatManager	Combatants	16	SAME_OFFSET
+006eb9f0	CCombatManager_Retail	sizeof	sizeof=28	CCombatManager	sizeof	sizeof=28	SAME_OFFSET
+006eb9f0	CThingCreatureBase_Retail	UniqueID	24	CThingCreatureBase	UniqueID	24	SAME_OFFSET
+006eb9f0	CThingCreatureBase_Retail	sizeof	sizeof=32	CThingCreatureBase	sizeof	sizeof=32	SAME_OFFSET

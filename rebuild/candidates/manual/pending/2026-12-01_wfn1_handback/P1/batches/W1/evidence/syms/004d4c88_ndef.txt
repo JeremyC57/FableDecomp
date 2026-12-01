@@ -1,0 +1,3 @@
+?Alloc@CTCPhysicalShieldSpell@@SIPAVCTCBase@@AAVCThing@@@Z
+@comp.id
+@feat.00

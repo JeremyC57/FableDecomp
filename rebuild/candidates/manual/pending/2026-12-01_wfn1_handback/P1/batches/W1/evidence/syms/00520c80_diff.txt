@@ -1,0 +1,14 @@
+# defined: lost / gained
+< ??_C@_00CNPNBAHC@?$AA@
+< ?GetLength@CCharString@@QBEKXZ
+< ?GetString@CCharString@@QBEPBDXZ
+> ?GetAsCharArray@CCharString@@QBEPBDXZ
+> ?GetLength@?$CBasicString@D@@QBEKXZ
+> ?GetLength@CCharString@@QBEJXZ
+> ?PeekData@?$CBasicString@D@@QBEPBDXZ
+# undefined: lost / gained
+< ?AddPersistedDeadEntity@CEntityRuntimePersistence@@QAEX_K_NK@Z
+> ?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z
+> ?NullChar@CCharString@@1DB
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

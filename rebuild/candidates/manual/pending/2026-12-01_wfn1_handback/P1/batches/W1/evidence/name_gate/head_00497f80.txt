@@ -1,0 +1,8 @@
+00497f80 FormatTextForVWindow RELOCATION_MATCH
+FAIL 00497a60 +16    split_fixable    ?WordWrapText@CProgressDisplayFormatTextView@@QBE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z   [landed: ?WordWrapText@CProgressDisplay@@ABE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z]
+FAIL 00497f80 self   split_fixable    ?FormatTextForVWindow@CProgressDisplayFormatTextView@@QBE_NABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z   [landed: ?FormatTextForVWindow@CProgressDisplay@@ABE_NABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z]
+OK   0099b510 +29    split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b7d0 +20    agree_pdb        ??4CWideString@@QAEABV0@ABV0@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxF: #include "engine/C2DBoxF.h"
+FAIL LOCAL_CLASS CProgressDisplayFormatTextView: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

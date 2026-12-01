@@ -1,0 +1,13 @@
+## TABLE_CHANGES.tsv
+{'replace': 4, 'delete': 7} misses 0
+multi-target before 21 after 21 new []
+## HAND_TABLE_CHANGES.tsv
+{} misses 0
+multi-target before 21 after 21 new []
+## rerun 2026-12-01T11:46:10Z against the live table (reloc_bindings.tsv changed by coordinator landings after the first dry run)
+## TABLE_CHANGES.tsv
+{'replace': 4, 'delete': 7} misses 0
+multi-target before 21 after 21 new []
+## HAND_TABLE_CHANGES.tsv
+{} misses 0
+multi-target before 21 after 21 new []

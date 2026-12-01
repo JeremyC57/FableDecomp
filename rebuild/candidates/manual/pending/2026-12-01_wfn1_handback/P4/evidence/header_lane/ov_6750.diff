@@ -1,0 +1,15 @@
+--- /home/user/FableDecomp/rebuild/include/engine/CTCPhysicsNavigator.h	2026-11-24 03:05:52.654945986 +0000
++++ ov/6750/engine/CTCPhysicsNavigator.h	2026-12-01 11:31:33.618535025 +0000
+@@ -55,6 +55,12 @@
+     virtual void SetForcedToMovePos(const C3DVector&, bool);        // slot 34, 0x00727120
+     virtual void EnableNavigator(bool);                             // slot 40, 0x00727110
+     virtual bool IsNavigationEnabled() const;                       // slot 41, 0x00727100
++#ifdef FABLE_RETAIL_CTCPHYSICSNAVIGATOR_SETPOSITION
++    // Nested opt-in (WN1D, wfn1 P4 probe; row 0x00726750): Ego_r + FableWin ?SetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z, the
++    // slot 30 override of vtable 0x01266314 (rtti-vtables-full: slot 30 = 0x00726750 here, 0x006B0C10 CTCPhysicsBase::SetPosition in the
++    // base tables). Declaration only; no layout change.
++    virtual void SetPosition(const C3DVector&);                     // slot 30, 0x00726750
++#endif
+ #ifdef FABLE_RETAIL_CTCPHYSICSNAVIGATOR_MOVE_PASS27
+     // 00726CE0: both donor PDBs, native vtable slot 87, and the three native movement helpers.
+     virtual void Move();

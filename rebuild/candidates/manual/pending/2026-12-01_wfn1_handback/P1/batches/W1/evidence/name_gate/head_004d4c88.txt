@@ -1,0 +1,6 @@
+004d4c88 CTCPhysicalShieldSpell::Alloc RELOCATION_MATCH
+FAIL 004d4c88 self   split_fixable    ?CTCPhysicalShieldSpell_Alloc@@YIPAVCTCPhysicalShieldSpell@@PAVCThing@@@Z   [landed: ?Alloc@CTCPhysicalShieldSpell@@SIPAVCTCBase@@AAVCThing@@@Z]
+FAIL 0079e5f0 +13    split_fixable    ??0CTCPhysicalShieldSpell@@QAE@PAVCThing@@@Z   [landed: ??0CClass_0079e5f0@@QAE@PAUCThing@@@Z,??0CTCPhysicalShieldSpell@@QAE@AAVCThing@@@Z]
+OK   00bfea1a +6     agree_pdb        ??2@YAPAXI@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicalShieldSpell: #include "engine/CTCPhysicalShieldSpell.h"
+NAME_GATE FAIL (3)

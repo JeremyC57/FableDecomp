@@ -1,0 +1,15 @@
+??0CBaseClassNonCopyable@@IAE@XZ
+??0CCharString@@QAE@PBDJ@Z
+??1CBaseClassNonCopyable@@MAE@XZ
+??1CCharString@@QAE@XZ
+??3@YAXPAX@Z
+??9CCharString@@QBE_NPBD@Z
+??_ECPhysicsSnapshot@@UAEPAXI@Z
+??_GCPhysicsSnapshot@@UAEPAXI@Z
+?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z
+?Clone@CTCBase@@QAEPAV1@XZ
+?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z
+?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z
+?SetAsSneaking@CActionFollowCreature@NTCScriptedControl@@AAEX_N@Z
+?v000@CPhysicsSnapshot@@UAEXXZ
+__fltused

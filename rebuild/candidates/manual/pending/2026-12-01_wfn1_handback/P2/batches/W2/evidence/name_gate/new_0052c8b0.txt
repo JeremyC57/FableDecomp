@@ -1,0 +1,8 @@
+0052c8b0 CChangingStateComponent::IsStateFlag40Independent RELOCATION_MATCH
+FAIL 0052c8b0 self   agree_unverified ?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ
+OK   0052f1b0 +5     split_fixable    ?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ   [landed: ?IsIndependentByDefault40@CChangingStateComponent@@QAE_NXZ]
+FAIL LOCAL_CLASS SStateInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCountedComponentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CChangingStateComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

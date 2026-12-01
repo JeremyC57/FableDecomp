@@ -1,5 +1,5 @@
 // CInputProcessUseRangedWeapon::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- outside ranged mode, forward the input to ProcessRangedAttackInput when the hero's primary carried thing is a live projectile weapon; in ranged mode, when the hero carries a melee weapon and the primary weapon is not an unloaded analogue-loading projectile weapon, cancel aiming, reset the projectile mode and leave player mode 0x22
-// Leaf: ProcessInput
+// Leaf: ?ProcessInput@CInputProcessUseRangedWeapon@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 // Naming (NF173, 2026-11-20): q11685: 0x005DA950 is FableWin.pdb 0x0239B3E0 / Ego_r.pdb 0x0063A790 ?IsProjectileWeaponAutoLoading@CTCWeapon@@QBE_NXZ (IsAnalogueLoading is 0x005DA8F0); respelled in place in the existing local CTCWeapon model.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0068F9D0, length 444 bytes (`ret 8`).
@@ -16,6 +16,10 @@
 //   temporaries share one stack slot (first half: the 4-byte frame word; second half: the dead `event` slot) -- chaining
 //   `GetConstInterface(0x46)->GetThingInPrimarySlot()` gives each key its own slot (8-byte frame).
 // Name fix (agentNF5 2026-11-10): CPlayer::RemoveMode 0x00634190 takes EPlayerMode (?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z, Ego_r.pdb / FableWin.pdb), was long.
+// Naming (WN1C wfn1, 2026-12-01): the callee 0x0068EF50 binds its Ego_r.pdb / FableWin.pdb spelling
+//   ?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@AAEXABVCInputEvent@@AAVCProcessedInput@@ABVCThing@@@Z (private, the weapon by
+//   const reference, as engine/CInputProcessUseRangedWeapon.h FABLE_RETAIL_RANGED_ATTACK_INPUT_PASS29 declares it); was the public
+//   ...@@QAEXABVCInputEvent@@AAVCProcessedInput@@PAVCThing@@@Z. Pointer -> reference (R489-3): the same address is pushed.
 enum EPlayerMode;                                  // MS forward enum (CPlayer::RemoveMode 0x00634190 takes it)
 #include "fable_compiler.h"
 // NF240 (q12673): 0x006A1620 is ?IsThingCarryingRangedWeapon@CTCCarrying@@SI_NABVCThing@@@Z (Ego_r.pdb 0x006C60F0 / FableWin.pdb
@@ -117,7 +121,9 @@ public:
 };
 class CInputProcessUseRangedWeapon : public CInputProcessGameBase {
 public:
-    void ProcessRangedAttackInput(const CInputEvent& event, CProcessedInput& processed, CThing* weapon);   // 0x0068EF50
+private:
+    void ProcessRangedAttackInput(const CInputEvent& event, CProcessedInput& processed, const CThing& weapon);   // 0x0068EF50
+public:
     virtual void ProcessInput(const CInputEvent& event, CProcessedInput& processed);
 };
 
@@ -129,7 +135,7 @@ void CInputProcessUseRangedWeapon::ProcessInput(const CInputEvent& event, CProce
         CThing* weapon = carrying->GetThingInPrimarySlot();
         CTCWeapon* tcWeapon;
         if (weapon && !(weapon->m_flags91 & 1) && weapon->GetInterface(&tcWeapon, 0x48) && tcWeapon->IsProjectileWeapon())
-            ProcessRangedAttackInput(event, processed, weapon);
+            ProcessRangedAttackInput(event, processed, *weapon);
         return;
     }
     if (!CTCCarrying::IsThingCarryingRangedWeapon(*hero))

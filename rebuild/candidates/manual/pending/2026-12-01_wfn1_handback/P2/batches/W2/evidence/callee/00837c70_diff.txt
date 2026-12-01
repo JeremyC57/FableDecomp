@@ -1,0 +1,4 @@
+1c1
+< 005296b0	??0CThing@@QAE@J@Z	x1
+---
+> 005296b0	??0CThingPhysical@@QAE@K@Z	x1

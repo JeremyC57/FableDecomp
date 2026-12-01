@@ -1,0 +1,4 @@
+head leaf ??0CStringOwner_00675be0@@QAE@XZ 12
+new  leaf ??0CStringOwner_00675be0@@QAE@XZ 12
+RENAME ??0CRandomAppearanceMorphMember@@QAE@XZ -> ??0CRandomAppearanceMorph@@QAE@XZ
+LEAF RAW_EQUAL 12/12 RELOC_OFFSETS_EQUAL

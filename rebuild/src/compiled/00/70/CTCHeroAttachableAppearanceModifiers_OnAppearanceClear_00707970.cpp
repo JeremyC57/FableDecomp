@@ -1,5 +1,7 @@
 // CTCHeroAttachableAppearanceModifiers::OnAppearanceClear() -- the appearance was cleared: if the modifiers were loaded, mark them unloaded, rebuild hidden modifiers / materials / graphics and flag the appearance changed; then empty the primitive-handle vector and mark it for reload
 // Leaf: ?OnAppearanceClear@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+// WN1D (wfn1 P4, 2026-12-01): UpdateGraphics 0x007070D0 is private in both PDB name sets (Ego_r 0x0055C3E0 + FableWin 0x01E065D0
+//   ?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ, its self's spelling); access only (R522-7 rename), was public (QAE).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00707970, length 106 bytes (+6 int3 padding).
 // Callees: CTCHeroAttachableAppearanceModifiers::UpdateHiddenModifiers @ 0x00706040, UpdateHiddenMaterials @ 0x00706510,
 // UpdateGraphics @ 0x007070D0, NGraphicAppearance::CTCGraphicAppearance::SetAsChanged(unsigned long) @ 0x004BF9E0 (mask 0xF),
@@ -62,7 +64,9 @@ public:
     void UpdateHiddenMaterials();
     public:
                // 0x00706510
+    private:
     void UpdateGraphics();                      // 0x007070D0
+    public:
     virtual void OnAppearanceClear();
 };
 

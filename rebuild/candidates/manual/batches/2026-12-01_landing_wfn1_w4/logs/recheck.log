@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00707930   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00707930   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+00707930   RELOCATION_MATCH PASS   UploadChangesToGraphics
+00707970   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00707970   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+00707970   RELOCATION_MATCH PASS   OnAppearanceClear
+00707ad0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00707ad0   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+00707ad0   RELOCATION_MATCH PASS   FrameUpdate
+00730070   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00730070   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00730070   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+00730070   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00730070   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00730070   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00730070   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00730070   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00730070   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00730070   WARN SHARED_HEADER_AVAILABLE CTCDummyVillager (engine/CTCDummyVillager.h)
+00730070   WARN RELOC_NAME: ?SetWorkBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z -> 00512260 labelled '_unattributed::AssignTarget_00512260'
+00730070   WARN RELOC_NAME: ?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z -> 00512210 labelled '_unattributed::AssignTarget_00512210'
+00730070   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 4
+  00707930 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+  00707970 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?OnAppearanceClear@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+  00707ad0 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+  00730070 RELOCATION_MATCH CTCDummyVillager::?OnInitialActivate@CTCDummyVillager@@UAEXXZ

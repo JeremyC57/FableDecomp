@@ -1,0 +1,12 @@
+005299c0 CThingVillage::CThingVillage RELOCATION_MATCH
+OK   005296b0 +7     split_fixable    ??0CThingPhysical@@QAE@K@Z   [landed: ??0CThing@@QAE@J@Z]
+OK   005299c0 self   agree_pdb        ??0CThingVillage@@QAE@XZ
+OK   00a01b10 +1a    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   01238c6c +20    split_fixable    ??_7?$CIntelligentPointer@VCThing@@@@6B@   [landed: ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@,??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@,??_7?$CIntelligentPointer@VCTh]
+OK   01244f7c +15    agree_pdb        ??_7CThingGameObject@@6B@
+OK   012451bc +28    split_fixable    ??_7CThingVillage@@6B@   [landed: ?g_vtbl@@3HA]
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingGameObject: #include "engine/CThingGameObject.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineGraphic: #include "engine/CEngineGraphic.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingVillage: #include "engine/CThingVillage.h"
+NAME_GATE FAIL (4)

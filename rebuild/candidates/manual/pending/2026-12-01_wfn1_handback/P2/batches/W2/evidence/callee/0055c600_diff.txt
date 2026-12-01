@@ -1,0 +1,4 @@
+1c1
+< 0041a850	?GetSize@CSprite@@QAE?AVC2DVector@@XZ	x1
+---
+> 0041a850	?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ	x1

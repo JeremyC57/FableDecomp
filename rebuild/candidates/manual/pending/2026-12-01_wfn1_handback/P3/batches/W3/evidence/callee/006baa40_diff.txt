@@ -1,0 +1,4 @@
+1c1
+< 006ba420	??0CMember_006ba420Member@@QAE@XZ	x1
+---
+> 006ba420	??0CFaction@@QAE@XZ	x1

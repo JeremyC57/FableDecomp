@@ -1,0 +1,7 @@
+## live table after the wfh2 landing, W4 without 0x006EB9F0 (2026-12-01)
+## TABLE_CHANGES.tsv --dry
+{'delete': 5, 'add': 1} misses 0
+multi-target before 21 after 21 new []
+## HAND_TABLE_CHANGES.tsv --dry
+{'rewitness': 2} misses 0
+multi-target before 21 after 21 new []

@@ -1,0 +1,9 @@
+# leaf ?OnCreate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLongVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACLongVector@@QBEABJK@Z
+NEQ	NEQ	00485815	a,b	strong	25	162	y	y	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+EQ	EQ	00707930	b,c	pickany	49	49	n	n	?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefHolder@VCCreatureDef@@@@QAE@PAVCCreatureDef@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefHolder@VCCreatureDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefHolder@VCCreatureDef@@@@QBEPAVCCreatureDef@@XZ

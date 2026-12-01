@@ -1,0 +1,28 @@
+--- /home/user/FableDecomp/rebuild/include/engine/CCreatureAction_ScreamerAdvance.h	2026-11-25 13:06:29.603357449 +0000
++++ ov/5610/engine/CCreatureAction_ScreamerAdvance.h	2026-12-01 11:28:25.371269411 +0000
+@@ -32,6 +32,11 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_ScreamerAdvance : public CCreatureAction_StrafeForward {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERADVANCE_CTOR
++    // Nested opt-in (WN1D, wfn1 P4 probe; row 0x006F5610): FableWin.pdb ??0CCreatureAction_ScreamerAdvance@@QAE@XZ, the default constructor out of
++    // line at 0x006F5610 (base constructor call + vftable store). Declaration only; no layout change.
++    CCreatureAction_ScreamerAdvance();                                   // 0x006F5610
++#endif
+     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x006F5640 ?GetAnimationTransitionInTime@CCreatureAction_ScreamerAdvance@@UBEJXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8330 ?Clone@CCreatureAction_ScreamerAdvance@@UBEPAVCCreatureActionBase@@XZ
+     virtual void FrameUpdate();                                           // slot 56 0x008B8CB0 ?FrameUpdate@CCreatureAction_ScreamerAdvance@@UAEXXZ
+--- /home/user/FableDecomp/rebuild/include/engine/CCreatureAction_StrafeForward.h	2026-11-25 14:11:33.578936441 +0000
++++ ov/5610/engine/CCreatureAction_StrafeForward.h	2026-12-01 11:28:25.371116863 +0000
+@@ -44,6 +44,11 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_StrafeForward : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_STRAFEFORWARD_CTOR
++    // Nested opt-in (WN1D, wfn1 P4 probe; row 0x006F5610): FableWin.pdb ??0CCreatureAction_StrafeForward@@QAE@XZ, the default constructor out of
++    // line at 0x008BFCE0 (base constructor call + vftable store). Declaration only; no layout change.
++    CCreatureAction_StrafeForward();                                   // 0x008BFCE0
++#endif
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0270 ?Clone@CCreatureAction_StrafeForward@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008BEE60 ?Initialise@CCreatureAction_StrafeForward@@UAEXXZ
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x008BFF70 ?IsToFaceTarget@CCreatureAction_StrafeForward@@UBE_NXZ

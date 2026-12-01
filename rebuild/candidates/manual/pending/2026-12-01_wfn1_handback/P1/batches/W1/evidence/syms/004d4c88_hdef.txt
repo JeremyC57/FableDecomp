@@ -1,0 +1,3 @@
+?CTCPhysicalShieldSpell_Alloc@@YIPAVCTCPhysicalShieldSpell@@PAVCThing@@@Z
+@comp.id
+@feat.00

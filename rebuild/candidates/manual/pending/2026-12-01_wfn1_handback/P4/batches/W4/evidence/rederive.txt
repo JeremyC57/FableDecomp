@@ -1,0 +1,82 @@
+006e0fa0	?Notify@Target4@@QAEXXZ	006e0f10	GONE
+006e0fa0	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	NEW (tabled under another witness)
+006e0fa0	?SendDestructionCriteriaSound@CTCDParticleEmitter@@CIXAAVCThing@@@Z	006e0f10	NEW (tabled under another witness)
+00703590	?UpdateAttachedParticles@CTCParticleAttachmentTracker@@QAEXM@Z	0071a9c0	REPRODUCES
+00703590	?g_ShowWeaponTrails@@3_NA	0137548e	REPRODUCES
+00703590	?GetCarriedPositionInfo@CTCCarryable@@QAE_NPAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@M@Z	00705b00	REPRODUCES
+00703590	?GetOrientationInterpolator@CTCPhysicsBase@@QBEXAAVC3DOrientationInterpolator@@@Z	006b0460	REPRODUCES
+00703590	?PrepareForRenderIfNeeded@CTCGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@PAVC3DPositionInterpolator@@PAVC3DOrientationInterpolator@@@Z	004be490	GONE
+00703590	??0CBaseClass@@QAE@XZ	0099a2d0	NEW (tabled under another witness)
+00703590	??1CBaseClass@@UAE@XZ	0099a2e0	NEW (tabled under another witness)
+00703590	??_7C3DOrientationInterpolator@@6B@	01239824	NEW (tabled under another witness)
+00703590	??_7C3DPositionInterpolator@@6B@	0123981c	NEW (tabled under another witness)
+00703590	?Draw@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC3DPositionInterpolator@@ABVC3DOrientationInterpolator@@@Z	004be490	NEW (tabled under another witness)
+00703590	?DrawAddWeaponTrails@CTCWeaponTrail@@QBEXABVCEnginePrimitivePrepareInfo@@@Z	0076e6a0	NEW (tabled under another witness)
+00703590	?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	006a64d0	NEW (tabled under another witness)
+00703590	?GetPositionInterpolator@CTCPhysicsBase@@QBEXAAVC3DPositionInterpolator@@@Z	006b0250	NEW (tabled under another witness)
+00703590	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	NEW (tabled under another witness)
+00703590	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	NEW (tabled under another witness)
+00707930	?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	004bf9e0	REPRODUCES
+00707930	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	007070d0	GONE
+00707930	?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	00706510	REPRODUCES
+00707930	?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	00706040	REPRODUCES
+00707930	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	007070d0	NEW (untabled)
+00730070	?CanBeRecreated@CTCDummyVillager@@QAE_NXZ	0072f9e0	REPRODUCES
+00730070	?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z	00512210	REPRODUCES
+00730070	?SetWorkBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z	00512260	REPRODUCES
+00730070	?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@PAVCTCVillage@@ABVC3DVector@@_N@Z	0072f750	GONE
+00730070	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingBuilding@@@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@@Z	0065f8ca	NEW (tabled under another witness)
+00730070	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	NEW (tabled under another witness)
+00730070	??1CBaseIntelligentPointer@@UAE@XZ	00a01c10	NEW (tabled under another witness)
+00730070	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@	0123e7e0	NEW (tabled under another witness)
+00730070	??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@	01244344	NEW (tabled under another witness)
+00730070	?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z	0065b854	NEW (tabled under another witness)
+00730070	?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@AAVCTCVillage@@ABVC3DVector@@_N@Z	0072f750	NEW (tabled under another witness)
+00730070	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	NEW (tabled under another witness)
+00730070	?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z	0051ed80	NEW (tabled under another witness)
+00730070	?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	007ee540	NEW (tabled under another witness)
+00730070	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	NEW (tabled under another witness)
+00730070	?GetThingManager@CTCBase@@IAEAAVCThingManager@@XZ	00686ae0	NEW (tabled under another witness)
+00730070	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	NEW (tabled under another witness)
+00730070	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	NEW (tabled under another witness)
+00730070	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	NEW (tabled under another witness)
+00751bc0	?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ	004bd200	GONE
+00751bc0	?GFGet2DDistance@@YIMABVC2DVector@@0@Z	009e2460	NEW (tabled under another witness)
+00751bc0	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	NEW (tabled under another witness)
+00751bc0	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	00686a70	NEW (tabled under another witness)
+00751bc0	?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ	004bd200	NEW (tabled under another witness)
+006eb9f0	?GetBestSequenceIndexAttackerOnDefender@CCombatManager_Retail@@QAEJAAUCCombatantInfo@@0@Z	006eae20	GONE
+006eb9f0	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCCombatantInfo@@@std@@@1@AB_K@Z	006f0250	NEW (tabled under another witness)
+006eb9f0	?GetBestSequenceIndexAttackerOnDefender@CCombatManager@@ABEJABUCCombatantInfo@@0@Z	006eae20	NEW (tabled under another witness)
+00707970	?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	004bf9e0	NEW (tabled under another witness)
+00707970	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	007070d0	NEW (untabled)
+00707970	?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	00706510	NEW (tabled under another witness)
+00707970	?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	00706040	NEW (tabled under another witness)
+00707970	_memmove	00bfeae6	NEW (tabled under another witness)
+00707ad0	?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	004bf9e0	NEW (tabled under another witness)
+00707ad0	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	007070d0	NEW (untabled)
+00707ad0	?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	00706510	NEW (tabled under another witness)
+00707ad0	?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	00706040	NEW (tabled under another witness)
+00714730	??_7CPhysicsSnapshot@@6B@	0125c818	GONE
+00714730	?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	004c9d60	GONE
+00714730	??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	NEW (tabled under another witness)
+00714730	??1CBaseClassNonCopyable@@MAE@XZ	0099a300	NEW (tabled under another witness)
+00714730	??1CCharString@@QAE@XZ	0099eae0	NEW (tabled under another witness)
+00714730	??_7CTCParamsPhysicsBase@@6B@	0125c818	NEW (tabled under another witness)
+00714730	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	004c9d60	NEW (tabled under another witness)
+00714730	?InterruptNavigation@CTCCreatureNavigation@@QAEXXZ	006cb6b0	NEW (tabled under another witness)
+00714730	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	NEW (tabled under another witness)
+00714730	?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z	007fef40	NEW (tabled under another witness)
+00715710	??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	NEW (tabled under another witness)
+00715710	??0CCharString@@QAE@PBDJ@Z	0099ebf0	NEW (tabled under another witness)
+00715710	??1CBaseClassNonCopyable@@MAE@XZ	0099a300	NEW (tabled under another witness)
+00715710	??1CCharString@@QAE@XZ	0099eae0	NEW (tabled under another witness)
+00715710	??9CCharString@@QBE_NPBD@Z	0099e960	NEW (tabled under another witness)
+00715710	??_7CTCParamsPhysicsBase@@6B@	0125c818	NEW (tabled under another witness)
+00715710	??_C@_0BE@GOFLODKE@CTCPhysicsNavigator?$AA@	01239f64	NEW (untabled)
+00715710	?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z	004c9d60	NEW (tabled under another witness)
+00715710	?Clone@CTCBase@@QAEPAV1@XZ	00686fa0	NEW (tabled under another witness)
+00715710	?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z	0085f3e0	NEW (tabled under another witness)
+00715710	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	NEW (tabled under another witness)
+00715710	?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z	0085f600	NEW (tabled under another witness)
+00715710	?SetAsSneaking@CActionFollowCreature@NTCScriptedControl@@AAEX_N@Z	00713d50	NEW (tabled under another witness)

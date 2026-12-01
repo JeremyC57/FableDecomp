@@ -1,0 +1,25 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0047eee4	CTCHeroStats	sizeof	sizeof=1	CTCInventoryStats	sizeof	sizeof=1	SAME_OFFSET
+0047eee4	CTCInGameMenu	FilePlayTimes	144	CTCInGameMenu	FilePlayTimes	144	SAME_OFFSET
+00497f80	CProgressDisplayFormatTextView	sizeof	sizeof=1	CProgressDisplay	sizeof	sizeof=136	DIFF
+00497f80	C2DBoxF	left	0	C2DBoxF	TLX	0	SAME_OFFSET
+00497f80	C2DBoxF	top	4	C2DBoxF	TLY	4	SAME_OFFSET
+00497f80	C2DBoxF	right	8	C2DBoxF	BRX	8	SAME_OFFSET
+00497f80	C2DBoxF	bottom	12	C2DBoxF	BRY	12	SAME_OFFSET
+00497f80	C2DBoxF	sizeof	sizeof=16	C2DBoxF	sizeof	sizeof=16	SAME_OFFSET
+004c7ca0	CThingManager	mgr	48	CThingManager	mgr	48	SAME_OFFSET
+004c7ca0	CThing	joystickDeviceNumber	144	CThing	joystickDeviceNumber	144	SAME_OFFSET
+004c7ca0	CInputProvider	sizeof	sizeof=1	CPlayer	sizeof	sizeof=556	DIFF
+004c7ca0	CInputManager	sizeof	sizeof=1	CPlayerManager	sizeof	sizeof=44	DIFF
+004d4c88	CTCPhysicalShieldSpell	sizeof	sizeof=84	CTCPhysicalShieldSpell	sizeof	sizeof=84	SAME_OFFSET
+004da4fa	CElement16_004d788d	sizeof	sizeof=16	std::pair<CCharString, CTCBase::CRegisteredTCInfo>	sizeof	sizeof=16	SAME_OFFSET
+004fd020	Obj	table	32	CWorldMap	Maps	32	SAME_OFFSET
+004fd020	Entry	p	16	CMapInfo	PMap	16	SAME_OFFSET
+004fd020	Entry	sizeof	sizeof=72	CMapInfo	sizeof	sizeof=72	SAME_OFFSET
+005063d0	CWorldMap	sizeof	sizeof=216	CWorldMap	sizeof	sizeof=216	SAME_OFFSET
+00520c80	CThingManager	EntityRuntimePersistence	160	CThingManager	EntityRuntimePersistence	160	SAME_OFFSET
+00520c80	CEntityRuntimePersistence	sizeof	sizeof=1	NThingManager::CEntityRuntimePersistence	sizeof	sizeof=40	DIFF
+00520c80	CThing	UID	24	CThing	UID	24	SAME_OFFSET
+00520c80	CThing	SectionName	88	CThing	SectionName	88	SAME_OFFSET
+00520c80	CThing	m_flags93	147	CThing	m_flags93	147	SAME_OFFSET
+00520c80	CCharString	sizeof	sizeof=4	CCharString	sizeof	sizeof=4	SAME_OFFSET

@@ -1,0 +1,4 @@
+head leaf ?ConsVal_ParticleMorphs@@YIXPAUObj@@HH@Z 22
+new  leaf ?PostLoadInitialise@CWorldMap@@QAEXJ@Z 22
+RENAME ?sub_821850@@YIXPAX@Z -> ?InitCachedVolumes@CMap@@IAEXXZ
+LEAF RAW_EQUAL 22/22 RELOC_OFFSETS_EQUAL

@@ -1,0 +1,23 @@
+# leaf ?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetTextBank@@YAPAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QBEPBVCGroupEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCWideString@@@@QAEPAVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCDateAndTime@@@@QAEPAVCDateAndTime@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCCharString@@@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@J@@QAEPAJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QBEPAVCUIMiscThingsDef@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$GetTC@VCTCInventoryStats@@@CThing@@QAEPAVCTCInventoryStats@@J@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@J@@QBEABJI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@VCWideString@@@@QAEAAVCWideString@@K@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@VCDateAndTime@@@@QAEAAVCDateAndTime@@K@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@VCCharString@@@@QAEAAVCCharString@@K@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@J@@QAEAAJK@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QBEPAVCUIMiscThingsDef@NUISystem@@XZ

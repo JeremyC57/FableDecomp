@@ -1,0 +1,5 @@
+00655c86 CRetailList_node0x34::Buynode RELOCATION_MATCH
+OK   00655048 +17    split_fixable    ??0CEnginePrimitive2DText@@QAE@ABV0@@Z   [landed: ??0value_type@CRetailList_node0x34@@QAE@ABU01@@Z]
+FAIL 00655c86 self   split_unknown    ?_M_create_node@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@IAEPAU?$_List_node@VCEnginePrimitive2DText@@@2@ABVCEnginePrimitive2DText@@@Z   [landed: ?AllocateInsertNode_0065600a@@YGPAUInsertNode_0065600a@@K@Z]
+OK   00bfea0e +4     agree_std        _malloc
+NAME_GATE FAIL (1)

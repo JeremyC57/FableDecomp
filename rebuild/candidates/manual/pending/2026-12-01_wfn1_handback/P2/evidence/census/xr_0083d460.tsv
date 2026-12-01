@@ -1,0 +1,10 @@
+004c7380	??2CThing@@KIPAXI_N@Z	x1
+004c9ca0	?DoActivationSequence@CThing@@QAE_NXZ	x1
+005296b0	??0CThingPhysical@@QAE@K@Z	x1
+006a06e0	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z	x1
+008388d0	?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z	x1
+0099a300	??1CBaseClassNonCopyable@@MAE@XZ	x1
+00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	x1
+01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	x1
+01244f7c	??_7CThingGameObject@@6B@	x1
+01245524	??_7CThingMarker@@6B@	x1

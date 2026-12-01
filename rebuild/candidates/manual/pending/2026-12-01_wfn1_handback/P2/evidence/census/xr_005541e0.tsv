@@ -1,0 +1,6 @@
+0041ab40	??1CSprite@NUISystem@@UAE@XZ	x1
+0042fe07	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKK@std@@@2@@Z	x1
+00bfea14	_free	x4
+0124a46c	??_7CMorphingSprite@NUISystem@@6BCActionParam@1@@	x1
+0124a474	??_7CMorphingSprite@NUISystem@@6BCObserver@1@@	x1
+0124a49c	??_7CMorphingSprite@NUISystem@@6BCUIInterface@1@@	x1

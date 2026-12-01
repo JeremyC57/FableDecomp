@@ -1,0 +1,4 @@
+005063d0 CWorldMap::ForceLoad RELOCATION_MATCH
+OK   00502620 +8     split_fixable    ?LoadLevel@CWorldMap@@IAEXJW4ELoadType@1@@Z   [landed: ?fl_helper@@YGXJH@Z]
+OK   005063d0 self   agree_pdb        ?ForceLoad@CWorldMap@@UAEXJ@Z
+NAME_GATE PASS

@@ -1,0 +1,4 @@
+4c4
+< 007070d0	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	x1
+---
+> 007070d0	?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	x1

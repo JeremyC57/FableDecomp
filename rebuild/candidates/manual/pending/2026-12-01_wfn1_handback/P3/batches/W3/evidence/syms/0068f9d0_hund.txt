@@ -1,0 +1,11 @@
+?CancelAimingWeapon@CTCHeroRangedAttacks@@QAEXXZ
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?GetPlayer@CThing@@QAEAAVCPlayer@@XZ
+?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+?IsProjectileWeapon@CTCWeapon@@QBE_NXZ
+?IsProjectileWeaponAutoLoading@CTCWeapon@@QBE_NXZ
+?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ
+?IsThingCarryingRangedWeapon@CTCCarrying@@SI_NABVCThing@@@Z
+?ProcessRangedAttackInput@CInputProcessUseRangedWeapon@@QAEXABVCInputEvent@@AAVCProcessedInput@@PAVCThing@@@Z
+?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z
+?ResetProjectileWeaponMode@CTCHeroRangedAttacks@@QAEXXZ

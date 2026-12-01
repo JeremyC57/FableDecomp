@@ -1,0 +1,3 @@
+?GetDeviceNumber@CInputProvider@@QAEJXZ
+?GetProvider@CInputManager@@QAEPAUCInputProvider@@H@Z
+?PCurrentThingManager@CThing@@0PAVCThingManager@@A

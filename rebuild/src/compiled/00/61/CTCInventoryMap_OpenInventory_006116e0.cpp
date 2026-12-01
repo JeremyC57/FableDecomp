@@ -39,6 +39,10 @@
 //   0x0066E7BD the const-return ?GetCurrentScreen@CManager@NHeroInformationScreens@@QAEPBVCBase@2@XZ (was QAEPAV), both PDBs (Ego_r.pdb
 //   0x006A0C9B / 0x006A0CAB, FableWin.pdb 0x02115ADC / 0x0211514F) and the reloc_bindings witness 0x00577216. The secondary base's slot 3
 //   is the header's IsInventoryScreen (was the stand-in IsActive; 0x00577216 calls it there), PreviousScreenType is EScreenType (Ego_r.pdb).
+// WN1B (wfn1, 2026-12-01; one-binder closure): the map-menu callee 0x0060EEB0 is CTCInventoryMap::ConstructPCMapList(bool, bool*)
+//   (Ego_r.pdb / FableWin.pdb ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z, the target's self; the
+//   declaration engine/CTCInventoryMap.h carries and the landed 0x00589A30 binds), respelled in the row-local model (NF544-1); the
+//   two `push 0` are (false, 0). Was ?BuildMapMenu@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@JJ@Z.
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
 #define FABLE_RETAIL_STLP_FILL_N_FASTCALL
@@ -128,7 +132,7 @@ class CTCInventoryMap : public CTCInventoryBase, public NHeroInformationScreens:
 private:
     void FindTeleports();                               // 0x005FC620 (private: Ego_r.pdb / FableWin.pdb AAE)
 public:
-    NUISystem::CComponent* BuildMapMenu(long a, long b);   // 0x0060EEB0
+    NUISystem::CComponent* ConstructPCMapList(bool a, bool* b);   // 0x0060EEB0 ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z (WN1B)
     void OpenInventory();
 };
 void CTCInventoryMap::OpenInventory()
@@ -158,7 +162,7 @@ void CTCInventoryMap::OpenInventory()
     }
     NUISystem::CManager::OnOpenMenus();
     CMainGameComponent::Get()->Display->Input->SetEnabled(false);
-    NUISystem::CComponent* screen = BuildMapMenu(0, 0);
+    NUISystem::CComponent* screen = ConstructPCMapList(false, 0);
     if (screen) {
         NUISystem::CComponent* pointer = NUISystem::CManager::GetInstance()->CreateComponent("UI_MOUSE_POINTER", false);
         pointer->Reset();

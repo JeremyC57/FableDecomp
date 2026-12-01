@@ -1,0 +1,4 @@
+head leaf ?AddItem@CItem@NInventory@@QAEXJJJ@Z 313
+new  leaf ?AddItem@CItem@NInventory@@QAEXJJJ@Z 313
+RENAME ?IsAugmentation@@YI_NJ@Z -> ?IsWeapon@CTCInventoryItem@@SI_NJ@Z
+LEAF RAW_EQUAL 313/313 RELOC_OFFSETS_EQUAL

@@ -1,0 +1,59 @@
+addr       parity           behav  name
+006116e0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006116e0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+006116e0   WARN RELOC_NAME: ?ResetOpenState@CTCInventoryBase@@QAEXXZ -> 005bc6ed labelled 'CTCInventoryBase::ScreenHook_5bc6ed'
+006116e0   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+006116e0   WARN RELOC_NAME: ?BuildMapMenu@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@JJ@Z -> 0060eeb0 labelled 'CTCInventoryMap::ConstructPCMapList'
+006116e0   RELOCATION_MATCH PASS   OpenInventory
+005b5cf8   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005b5cf8   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b5cf8   WARN RELOC_NAME: ?GetItemDefDescription@@YI?AVCWideString@@J@Z -> 005d9630 labelled 'CTCInventoryItem::GetDetails'
+005b5cf8   RELOCATION_MATCH PASS   GetItemDescription
+005b62fe   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005b62fe   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+005b62fe   WARN RELOC_NAME: ?GetItemDefDescription@@YI?AVCWideString@@J@Z -> 005d9630 labelled 'CTCInventoryItem::GetDetails'
+005b62fe   RELOCATION_MATCH PASS   GetItemDescriptionNoArmourRating
+005bc6b3   WARN RELOC_NAME: ?GetItemDefDescription@@YI?AVCWideString@@J@Z -> 005d9630 labelled 'CTCInventoryItem::GetDetails'
+005bc6b3   RELOCATION_MATCH PASS   GetItemDescription
+0055c5b0   WARN SHARED_HEADER_AVAILABLE CSprite (engine/CSprite.h)
+0055c5b0   RELOCATION_MATCH PASS   vfunc_151
+0052c8b0   WARN RELOC_NAME: ?IsIndependentByDefault40@CChangingStateComponent@@QAE_NXZ -> 0052f1b0 labelled 'NUISystem::CComponent::IsZoomIndependent'
+0052c8b0   RELOCATION_MATCH PASS   IsStateFlag40Independent
+0055c600   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0055c600   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0055c600   WARN SHARED_HEADER_AVAILABLE CSprite (engine/CSprite.h)
+0055c600   RELOCATION_MATCH PASS   GetScaledSize
+005299c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005299c0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+005299c0   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+005299c0   WARN SHARED_HEADER_AVAILABLE CThingVillage (engine/CThingVillage.h)
+005299c0   RELOCATION_MATCH PASS   CThingVillage
+00529b00   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00529b00   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00529b00   WARN SHARED_HEADER_AVAILABLE CThingSwitch (engine/CThingSwitch.h)
+00529b00   RELOCATION_MATCH PASS   CThingSwitch
+007031c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007031c0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+007031c0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+007031c0   RELOCATION_MATCH PASS   CThingObject
+00837c70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00837c70   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00837c70   WARN SHARED_HEADER_AVAILABLE CThingTrackNode (engine/CThingTrackNode.h)
+00837c70   RELOCATION_MATCH PASS   CThingTrackNode
+
+WINS: 11
+  006116e0 RELOCATION_MATCH CTCInventoryMap::?OpenInventory@CTCInventoryMap@@QAEXXZ
+  005b5cf8 RELOCATION_MATCH CTCInventoryClothing::GetItemDescription@CTCInventoryClothing
+  005b62fe RELOCATION_MATCH CTCInventoryClothing::?GetItemDescriptionNoArmourRating@CTCInventoryClothing@@QBEXAAVCWideString@@J@Z
+  005bc6b3 RELOCATION_MATCH NInventory::CTCInventoryBase::GetItemDescription
+  0055c5b0 RELOCATION_MATCH NUISystem::CMouseCursor::?TurnToPointer@CMouseCursor@NUISystem@@UAEXXZ
+  0052c8b0 RELOCATION_MATCH CChangingStateComponent::IsStateFlag40Independent
+  0055c600 RELOCATION_MATCH CMouseCursor::GetScaledSize
+  005299c0 RELOCATION_MATCH CThingVillage::??0CThingVillage
+  00529b00 RELOCATION_MATCH CThingSwitch::??0CThingSwitch@
+  007031c0 RELOCATION_MATCH CThingObject::??0CThingObject
+  00837c70 RELOCATION_MATCH CThingTrackNode::??0CThingTrackNode

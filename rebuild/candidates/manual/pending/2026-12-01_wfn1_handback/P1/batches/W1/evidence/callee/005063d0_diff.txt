@@ -1,0 +1,4 @@
+1c1
+< 00502620	?fl_helper@@YGXJH@Z	x1
+---
+> 00502620	?LoadLevel@CWorldMap@@IAEXJW4ELoadType@1@@Z	x1

@@ -1,0 +1,4 @@
+1c1
+< 004bfa50	?sub_4bfa50@@YIXPAUSub64@@HM@Z	x1
+---
+> 004bfa50	?SetScale@CTCGraphicAppearance@NGraphicAppearance@@QAEXM@Z	x1

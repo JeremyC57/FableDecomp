@@ -4,6 +4,10 @@
 // @ 0x006E0230 (manifest names, both CTCDParticleEmitter-unique).
 // PDB CTCDParticleEmitter: AttachmentFlags +0x24, FloatOffset +0x30, bitfield byte +0x44 (bit 6 AttachedToCamera).
 // Signature from ghidra_out/egor_signatures.tsv (`?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z`).
+// Leaf: ?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z
+// Naming (WN1C wfn1, 2026-12-01): the callee 0x006E0230 binds its Ego_r.pdb / FableWin.pdb spelling
+//   ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z (private, as engine/CTCDParticleEmitter.h declares it); was the public
+//   ...@@QAEX_N@Z. Access-only respell in the row-local model (R522-7): no layout change.
 // Shape: `ret 8`; the bool:1 set is `or cl,40h`; the float argument is copied with integer moves; the three
 // stores are interleaved by the scheduler around the argument loads.
 class CTCDParticleEmitter { public:
@@ -26,7 +30,9 @@ class CTCDParticleEmitter { public:
     bool AttachedToCamera : 1;                              // bit 6
     bool Moving : 1;
     void ClearAttachments();                                // 0x006E0AF0
+private:
     void UpdateEmitterCameraAttachment(bool force);         // 0x006E0230
+public:
     void AttachToCamera(long attachmentFlags, float offset);
 };
 

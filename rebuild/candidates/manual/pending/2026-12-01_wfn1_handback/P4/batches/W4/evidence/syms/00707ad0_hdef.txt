@@ -1,0 +1,4 @@
+?FrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+@comp.id
+@feat.00

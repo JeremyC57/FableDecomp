@@ -1,0 +1,8 @@
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x2
+004c9d60	?AddTC@CThing@@QAEXABVCCharString@@_NABVCPhysicsSnapshot@@@Z	x1
+006cb6b0	?InterruptNavigation@CTCCreatureNavigation@@QAEXXZ	x1
+007fef40	?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z	x1
+0099a2f0	??0CBaseClassNonCopyable@@IAE@XZ	x1
+0099a300	??1CBaseClassNonCopyable@@MAE@XZ	x1
+0099eae0	??1CCharString@@QAE@XZ	x1
+0125c818	??_7CPhysicsSnapshot@@6B@	x1

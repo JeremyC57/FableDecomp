@@ -1,0 +1,13 @@
+00529b00 CThingSwitch::CThingSwitch RELOCATION_MATCH
+OK   005296b0 +7     split_fixable    ??0CThingPhysical@@QAE@K@Z   [landed: ??0CThing@@QAE@J@Z]
+OK   00529b00 self   agree_pdb        ??0CThingSwitch@@QAE@XZ
+OK   0099e4b0 +31    split_fixable    ??0CCharString@@QAE@XZ   [landed: ??0CCharString@N006d41f0@@QAE@XZ,?HelperReset@C3DAnimationBlendState@@QAEXXZ,?Init@SubInit@@QAEXXZ,?Release@SubB@@QAE_JXZ]
+OK   00a01b10 +1a    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   01238c6c +20    split_fixable    ??_7?$CIntelligentPointer@VCThing@@@@6B@   [landed: ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@,??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@,??_7?$CIntelligentPointer@VCTh]
+OK   01244f7c +15    agree_pdb        ??_7CThingGameObject@@6B@
+OK   012453fc +2c    agree_pdb        ??_7CThingSwitch@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingGameObject: #include "engine/CThingGameObject.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingSwitch: #include "engine/CThingSwitch.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

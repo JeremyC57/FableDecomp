@@ -1,0 +1,5 @@
+?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z
+?Calc@CCRC@@SIKKPBXK@Z
+?IsGameStatePersisted@CThing@@QBE_NXZ
+?IsLevelPersistent@CThing@@QBE_NXZ
+?NullChar@CCharString@@1DB

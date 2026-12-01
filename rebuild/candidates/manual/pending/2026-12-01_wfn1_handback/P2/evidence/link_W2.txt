@@ -1,0 +1,36 @@
+## HEAD set: 006116e0.obj 005b5cf8.obj 005b62fe.obj 005bc6b3.obj 0055c5b0.obj 0052c8b0.obj 0055c600.obj 005299c0.obj 00529b00.obj 007031c0.obj 00837c70.obj 0083d460.obj
+duplicates 0
+UNRESOLVED 4 ??0CThing@@QAE@J@Z
+UNRESOLVED 1 ??0CThingPhysical@@QAE@K@Z
+UNRESOLVED 1 ??2CThing@@KIPAXI_N@Z
+UNRESOLVED 1 ?ConstructFromLevelScript@CThingGameObject@@UAE_NPBD@Z
+UNRESOLVED 1 ?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z
+UNRESOLVED 1 ?DoActivationSequence@CThing@@QAE_NXZ
+UNRESOLVED 1 ?GetDefaultGraphicIndex@CSprite@@QAEKXZ
+UNRESOLVED 1 ?GetSize@CSprite@@QAE?AVC2DVector@@XZ
+UNRESOLVED 1 ?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z
+UNRESOLVED 4 ?v00@CThingGameObject@@UAEXXZ
+UNRESOLVED 1 ?v00@CThingObject@@UAEXXZ
+UNRESOLVED 1 ?v00@CThingSwitch@@UAEXXZ
+UNRESOLVED 1 ?v00@CThingTrackNode@@UAEXXZ
+UNRESOLVED 1 ?v00@CThingVillage@@UAEXXZ
+## new set: 006116e0.obj 005b5cf8.obj 005b62fe.obj 005bc6b3.obj 0055c5b0.obj 0052c8b0.obj 0055c600.obj 005299c0.obj 00529b00.obj 007031c0.obj 00837c70.obj 0083d460.obj 0052c8b0_plant.obj
+duplicates 1
+  DUP 0052c8b0_plant.obj ?IsStateFlag40Independent@CChangingStateComponent@@QAE_NXZ in 0052c8b0.obj;
+UNRESOLVED 5 ??0CThingPhysical@@QAE@K@Z
+UNRESOLVED 1 ??2CThing@@KIPAXI_N@Z
+UNRESOLVED 1 ?ConstructFromLevelScript@CThingGameObject@@UAE_NPBD@Z
+UNRESOLVED 1 ?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z
+UNRESOLVED 1 ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
+UNRESOLVED 1 ?DoActivationSequence@CThing@@QAE_NXZ
+UNRESOLVED 1 ?GetDefaultGraphicIndex@CSprite@NUISystem@@QAEKXZ
+UNRESOLVED 3 ?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z
+UNRESOLVED 1 ?GetSize@CSprite@NUISystem@@UBE?AVC2DVector@@XZ
+UNRESOLVED 2 ?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ
+UNRESOLVED 1 ?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z
+UNRESOLVED 4 ?v00@CThingGameObject@@UAEXXZ
+UNRESOLVED 1 ?v00@CThingObject@@UAEXXZ
+UNRESOLVED 1 ?v00@CThingSwitch@@UAEXXZ
+UNRESOLVED 1 ?v00@CThingTrackNode@@UAEXXZ
+UNRESOLVED 1 ?v00@CThingVillage@@UAEXXZ
+LK_DONE

@@ -1,0 +1,30 @@
+006116e0 CTCInventoryMap::OpenInventory RELOCATION_MATCH
+OK   0041d122 +118   agree_pdb        ?OnOpenMenus@CManager@NUISystem@@SIXXZ
+OK   0041db1d +169   agree_pdb        ?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z
+OK   0041e5f2 +162   agree_pdb        ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+OK   00437cd0 +4f    agree_pdb        ?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ
+OK   00485dbc +1b1   agree_std        ?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z
+FAIL 005bc6ed +2a    split_fixable    ?ResetOpenState@CTCInventoryBase@@QAEXXZ   [landed: ?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ,?PrepareScreen@CTCInventoryExperience@@QAEXXZ,?PrepareScreen@CTCInventoryTrade@@QAEXXZ,@Dest_val]
+FAIL 005bd4ea +ab    split_fixable    ?OpenInventory@CTCInventoryBase@@QAEXXZ   [landed: ?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ,?OpenInventory@CTCInventoryBase_Stats@@QAEXXZ,?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ]
+OK   005fc620 +7d    agree_pdb        ?FindTeleports@CTCInventoryMap@@AAEXXZ
+OK   0060eeb0 +138   split_fixable    ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z   [landed: ?BuildMapMenu@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@JJ@Z]
+FAIL 006116e0 self   agree_unverified ?OpenInventory@CTCInventoryMap@@QAEXXZ
+OK   0066e799 +a4    agree_pdb        ?SelectScreenOfType@CManager@NHeroInformationScreens@@QAEXW4EScreenType@2@@Z
+OK   0066e7bd +56    agree_pdb        ?GetCurrentScreen@CManager@NHeroInformationScreens@@QAEPBVCBase@2@XZ
+OK   0099eae0 +178   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +156   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+DEBT 013b8394 +cd    agree_unverified ?PSoundManager@@3PAVCASoundManager@@A
+OK   013b86a0 +11d   split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+OK   013b8790 +4a    split_fixable    ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A,?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A,?g_MovieT]
+FAIL RELOC_NAME: ?ResetOpenState@CTCInventoryBase@@QAEXXZ -> 005bc6ed labelled 'CTCInventoryBase::ScreenHook_5bc6ed'
+FAIL RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+FAIL SHARED_HEADER_AVAILABLE (row) CManager: #include "engine/CManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTBaseSingletonNoDefaultAlloc: #include "engine/CTBaseSingletonNoDefaultAlloc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryMap: #include "engine/CTCInventoryMap.h"
+FAIL LOCAL_CLASS CComponent: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInputController: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCInventoryBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (14)

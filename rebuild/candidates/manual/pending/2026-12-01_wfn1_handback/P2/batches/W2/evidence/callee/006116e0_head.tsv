@@ -1,0 +1,17 @@
+0041d122	?OnOpenMenus@CManager@NUISystem@@SIXXZ	x1
+0041db1d	?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z	x1
+0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	x3
+00437cd0	?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ	x2
+00485dbc	?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z	x2
+005bc6ed	?ResetOpenState@CTCInventoryBase@@QAEXXZ	x1
+005bd4ea	?OpenInventory@CTCInventoryBase@@QAEXXZ	x1
+005fc620	?FindTeleports@CTCInventoryMap@@AAEXXZ	x1
+0060eeb0	?BuildMapMenu@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@JJ@Z	x1
+0066e799	?SelectScreenOfType@CManager@NHeroInformationScreens@@QAEXW4EScreenType@2@@Z	x1
+0066e7bd	?GetCurrentScreen@CManager@NHeroInformationScreens@@QAEPBVCBase@2@XZ	x1
+0099eae0	??1CCharString@@QAE@XZ	x1
+0099ebf0	??0CCharString@@QAE@PBDJ@Z	x1
+0124dfb4	??_C@_0BB@MPLNHFFA@UI_MOUSE_POINTER?$AA@	x1
+013b8394	?PSoundManager@@3PAVCASoundManager@@A	x3
+013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	x1
+013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	x2

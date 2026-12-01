@@ -1,0 +1,8 @@
+## apply_table --dry TABLE_CHANGES.tsv (FABLE_ROOT=sandbox copy of HEAD reloc_bindings.tsv)
+{'delete': 5, 'replace': 1} misses 0
+multi-target before 21 after 21 new []
+rc=0
+## apply_table --dry HAND_TABLE_CHANGES.tsv
+{} misses 0
+multi-target before 21 after 21 new []
+rc=0

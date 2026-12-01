@@ -1,0 +1,43 @@
+0047eee4 CTCInGameMenu::ConstructSaveGameFileDescription RELOCATION_MATCH
+OK   00404310 +26d   agree_pdb        ?GetCRC@CCharString@@QBEKXZ
+OK   00408120 +47    agree_pdb        ?GetPathNameFromFileName@CUserProfileManager@@QBE?AVCWideString@@ABV2@_N@Z
+OK   0040d2a0 +11f   split_fixable    ?Get@CUserProfileManager@@SIAAV1@XZ   [landed: ?GFGetSaveGameDirectoryName@@YG?AVCWideString@@XZ,?GetUserProfileManager@NUISystem@@YIPAUCUserProfileManager@1@XZ,@Dest_val_music_resolve@4]
+OK   00410de0 +36c   agree_pdb        ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+OK   0041e5f2 +bf    agree_pdb        ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+OK   0047ed0a +8b    agree_pdb        ?VerifySignatureCached@CTCInGameMenu@@QAE_NABVCWideString@@@Z
+OK   0047eee4 self   agree_pdb        ?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z
+OK   005ccc91 +385   split_fixable    ?GetTimeSpentInGame@CTCInventoryStats@@SI?AVCWideString@@KPBVCDataBank@NGameText@@@Z   [landed: ?GetTimeSpentInGame@CTCHeroStats@@SI?AVCWideString@@J_N@Z]
+OK   00999230 +64    agree_pdb        ?PathExists@CAFile@@SI_NABVCWideString@@@Z
+OK   0099aed0 +255   split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+OK   0099b510 +10a   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+DEBT 0099b6b0 +175   agree_unverified ??0CWideString@@QAE@PBG@Z
+OK   0099b7d0 +102   agree_pdb        ??4CWideString@@QAEABV0@ABV0@@Z
+OK   0099b8d0 +12e   agree_pdb        ??YCWideString@@QAEABV0@ABV0@@Z
+DEBT 0099b940 +13f   agree_unverified ??YCWideString@@QAEABV0@PBG@Z
+DEBT 0099bf30 +226   agree_unverified ??H@YI?AVCWideString@@ABV0@PBG@Z
+OK   0099e480 +330   agree_pdb        ?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+OK   0099eae0 +11a   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +203   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009c7980 +407   agree_pdb        ?ConstructString@NGameText@@YI_NAAVCWideString@@ABV2@@Z
+OK   009c7a40 +2ee   agree_pdb        ?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ
+OK   009c8890 +2a5   agree_pdb        ?GetPGroupEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@K_N@Z
+OK   009c9070 +2de   agree_pdb        ?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z
+OK   009c95e0 +21c   agree_pdb        ?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+OK   009cc210 +28b   agree_pdb        ?GetEntryDataType@CBankFile@@QBEKK@Z
+OK   009cc410 +275   agree_pdb        ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z
+OK   009e9d40 +15f   agree_pdb        ?ToFileTime@CDateAndTime@@QBE?AU_FILETIME@@XZ
+DEBT 00a0d980 +169   split_unknown    ?FormatDateTime@@YIXABU_FILETIME@@PAG1J@Z   [landed: ?FormatDateTime@CXBConfig@@SIXABU_FILETIME@@PAG1H@Z]
+OK   00bfe9f9 +41d   agree_pdb        @__security_check_cookie@4
+DEBT 0139c8a8 +f     agree_unverified ___security_cookie
+OK   013b86a0 +208   split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) CAFile: #include "engine/CAFile.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDateAndTime: #include "engine/CDateAndTime.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInventoryStats: #include "engine/CTCInventoryStats.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CUserProfileManager: #include "engine/CUserProfileManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCBase: #include "engine/CTCBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCInGameMenu: #include "engine/CTCInGameMenu.h"
+FAIL LOCAL_CLASS _FILETIME: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

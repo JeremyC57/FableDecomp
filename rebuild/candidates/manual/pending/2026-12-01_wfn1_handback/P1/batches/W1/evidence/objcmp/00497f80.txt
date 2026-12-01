@@ -1,0 +1,4 @@
+head leaf ?FormatTextForVWindow@CProgressDisplayFormatTextView@@QBE_NABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z 77
+new  leaf ?FormatTextForVWindow@CProgressDisplay@@ABE_NABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@AAV2@@Z 77
+RENAME ?WordWrapText@CProgressDisplayFormatTextView@@QBE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z -> ?WordWrapText@CProgressDisplay@@ABE?AVCWideString@@ABVC2DBoxF@@ABVCFontBank@@ABV2@@Z
+LEAF RAW_EQUAL 77/77 RELOC_OFFSETS_EQUAL

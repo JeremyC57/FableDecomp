@@ -1,0 +1,8 @@
+# defined: lost / gained
+< ?Run@T@@QAEXXZ
+> ?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
+# undefined: lost / gained
+< ?Run_00446000@Sub@@QAEXXZ
+> ?IsEventQuickAccessItemButton@CGamePlayerInterface@@QBE_NABVCInputEvent@@AAJ@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

@@ -1,0 +1,12 @@
+0042abaf	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	x1
+0042abca	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ	x1
+005947b6	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z	x1
+005bf482	?GetAllItems@CTCInventoryBase@NInventory@@QBEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z	x1
+005c4f42	?ConstructAugmentationsLeftDescription@CTCInventoryWeapons@@QAEXAAVCWideString@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@_N@Z	x2
+005d9870	?IsAugmentation@CTCInventoryItem@@SI_NJ@Z	x1
+0099aed0	??0CWideString@@QAE@XZ	x2
+0099b510	??1CWideString@@QAE@XZ	x2
+0099ec30	??0CCharString@@QAE@ABV0@@Z	x2
+00bfea14	_free	x2
+013b8bb8	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M@?A0x34f8a1a6@@3VCCharString@@B	x1
+013b8bbc	?AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R@?A0x34f8a1a6@@3VCCharString@@B	x1

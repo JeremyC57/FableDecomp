@@ -1,0 +1,4 @@
+head leaf ?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z 35
+new  leaf ?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z 35
+RENAME ?GetItemDefDescription@@YI?AVCWideString@@J@Z -> ?GetDetails@CTCInventoryItem@@SI?AVCWideString@@J@Z
+LEAF RAW_EQUAL 35/35 RELOC_OFFSETS_EQUAL

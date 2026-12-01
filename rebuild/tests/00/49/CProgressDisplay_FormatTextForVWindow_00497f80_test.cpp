@@ -14,9 +14,11 @@ class CFontBank
 {
 };
 
-class CProgressDisplayFormatTextView
+// wfn1 WN1A: the row is CProgressDisplay's private const member pair (FableWin.pdb ABE spellings); main is a friend so it can call them.
+class CProgressDisplay
 {
-public:
+    friend int main();
+private:
     CWideString WordWrapText(
         const C2DBoxF& window,
         const CFontBank& fontBank,
@@ -55,7 +57,7 @@ const CWideString& CWideString::operator=(const CWideString& other)
     return *this;
 }
 
-CWideString CProgressDisplayFormatTextView::WordWrapText(
+CWideString CProgressDisplay::WordWrapText(
     const C2DBoxF&,
     const CFontBank&,
     const CWideString&) const
@@ -69,7 +71,7 @@ CWideString CProgressDisplayFormatTextView::WordWrapText(
 
 int main()
 {
-    CProgressDisplayFormatTextView display;
+    CProgressDisplay display;
     CFontBank font;
     CWideString input;
     CWideString output;

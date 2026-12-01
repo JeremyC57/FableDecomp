@@ -1,0 +1,4 @@
+004bd200	?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ	x1
+004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	x1
+00686a70	?GetWorld@CTCBase@@IBEAAVCWorld@@XZ	x2
+009e2460	?GFGet2DDistance@@YIMABVC2DVector@@0@Z	x1

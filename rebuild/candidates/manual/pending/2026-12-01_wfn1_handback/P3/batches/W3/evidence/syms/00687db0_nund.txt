@@ -1,0 +1,3 @@
+?GetDeviceNumber@CInputEvent@@QBEJXZ
+?GetDeviceType@CInputEvent@@QBE?AW4EInputDeviceType@@XZ
+?IsUsingJoystickDeviceNumber@CPlayer@@QBE_NJ@Z

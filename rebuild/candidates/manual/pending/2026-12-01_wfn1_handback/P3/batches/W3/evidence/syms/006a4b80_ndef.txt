@@ -1,0 +1,3 @@
+?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z
+@comp.id
+@feat.00

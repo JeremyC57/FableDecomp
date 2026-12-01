@@ -42233,7 +42233,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004fd020'
-        Module = '_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs'
+        Module = 'CWorldMap'
         Source = '00/4f/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004fd020.cpp'
         TestSource = '00/4f/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004fd020_test.cpp'
         PassPattern = 'OK_004fd020'
@@ -75831,7 +75831,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00687c80'
-        Module = '_global'
+        Module = 'CInputProcessGameBase'
         Source = '00/68/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00687c80.cpp'
         TestSource = '00/68/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00687c80_test.cpp'
         PassPattern = 'PASS_00687c80'
@@ -156143,7 +156143,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004da4fa'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4d/global_UninitCopyCElement16004d788d004da4fa_004da4fa.cpp'
         TestSource = '00/4d/global_UninitCopyCElement16004d788d004da4fa_004da4fa_test.cpp'
         PassPattern = '004da4fa_TEST PASS'
@@ -158181,7 +158181,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655c86'
-        Module = 'CRetailList_node0x34'
+        Module = 'std::list<CEnginePrimitive2DText>'
         Source = '00/65/CRetailListnode0x34_Buynode_00655c86.cpp'
         TestSource = '00/65/CRetailListnode0x34_Buynode_00655c86_test.cpp'
         PassPattern = '00655c86_TEST PASS'

@@ -1,0 +1,48 @@
+== pr_eb9f0.log
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CAttackingCombatantInfo (engine/CAttackingCombatantInfo.h)
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CCombatantInfo (engine/CCombatantInfo.h)
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+006eb9f0   WARN STANDIN_LEAF ?IsCreatureWithValidCombatSequence@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z (catalog CCombatManager::HasSequenceAgainstAttacked; names another function)
+006eb9f0   RELOCATION_MATCH PASS   HasSequenceAgainstAttacked
+== pr_eb9f0b.log
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CAttackingCombatantInfo (engine/CAttackingCombatantInfo.h)
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CCombatantInfo (engine/CCombatantInfo.h)
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+006eb9f0   WARN STANDIN_LEAF ?IsCreatureWithValidCombatSequence@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z (catalog CCombatManager::HasSequenceAgainstAttacked; names another function)
+006eb9f0   RELOCATION_MATCH PASS   HasSequenceAgainstAttacked
+== pr_eb9f0c.log
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CAttackingCombatantInfo (engine/CAttackingCombatantInfo.h)
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CCombatantInfo (engine/CCombatantInfo.h)
+006eb9f0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+006eb9f0   DIFFER(101v101)  PASS   HasSequenceAgainstAttacked
+== pr_p0cb0.log
+00720cb0   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+00720cb0   DIFFER(122v121)  PASS   __linear_insert
+== pr_p42a0.log
+007042a0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+007042a0   DIFFER(47v41)    PASS   ~CSharedOwner_007042a0
+== pr_p4730.log
+00714730   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00714730   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+00714730   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00714730   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00714730   RELOCATION_MATCH PASS   OnCleanup
+== pr_p5610.log
+006f5610   RELOCATION_MATCH PASS   CCreatureAction_ScreamerAdvance
+== pr_p5650.log
+006f5650   RELOCATION_MATCH PASS   CCreatureAction_ScreamerBackOff
+== pr_p5ac0.log
+006f5ac0   RELOCATION_MATCH PASS   CCreatureAction_HobbeSpellcasterFire
+== pr_p6750.log
+00726750   RELOCATION_MATCH PASS   SetPosition
+== pr_p8560.log
+006f8560   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006f8560   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+006f8560   RELOCATION_MATCH PASS   CCreatureAction_WaspQueenDeath
+== pr_p9420.log
+00759420   WARN SHARED_HEADER_AVAILABLE CWoundMorphs (engine/CWoundMorphs.h)
+00759420   WARN RELOC_NAME: ??$sort_heap@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z -> 007590c0
+00759420   RELOCATION_MATCH PASS   __partial_sort

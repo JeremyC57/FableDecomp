@@ -1,0 +1,4 @@
+?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z
+?UpdateGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+?UpdateHiddenMaterials@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ

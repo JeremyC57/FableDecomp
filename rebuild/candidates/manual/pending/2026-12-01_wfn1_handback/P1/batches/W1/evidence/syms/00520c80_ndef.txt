@@ -1,0 +1,7 @@
+?GetAsCharArray@CCharString@@QBEPBDXZ
+?GetLength@?$CBasicString@D@@QBEKXZ
+?GetLength@CCharString@@QBEJXZ
+?OnThingKill@CThingManager@@QAEXAAVCThing@@@Z
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+@comp.id
+@feat.00

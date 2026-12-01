@@ -1,0 +1,12 @@
+??0CBaseClassNonCopyable@@IAE@XZ
+??1CBaseClassNonCopyable@@MAE@XZ
+??1CCharString@@QAE@XZ
+??3@YAXPAX@Z
+??_ECTCParamsBase@@UAEPAXI@Z
+??_ECTCParamsPhysicsBase@@UAEPAXI@Z
+??_GCTCParamsBase@@UAEPAXI@Z
+??_GCTCParamsPhysicsBase@@UAEPAXI@Z
+?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z
+?InterruptNavigation@CTCCreatureNavigation@@QAEXXZ
+?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z
+__fltused

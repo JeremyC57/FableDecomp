@@ -1,0 +1,4 @@
+1c1
+< 0052f1b0	?IsIndependentByDefault40@CChangingStateComponent@@QAE_NXZ	x1
+---
+> 0052f1b0	?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ	x1

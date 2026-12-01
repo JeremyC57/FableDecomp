@@ -1,0 +1,4 @@
+head leaf ?SetHighlightedItemAsQuickAccessItem@CTCInventory@@QAEXJ@Z 30
+new  leaf ?SetHighlightedItemAsQuickAccessItem@CTCInventory@@QAEXJ@Z 30
+RENAME ?AddQuickAccess@CTCInventory@@QAEXPAUCItem@@JH@Z -> ?SetThingAsQuickAccessItem@CTCInventory@@QAEXJJ_N@Z
+LEAF RAW_EQUAL 30/30 RELOC_OFFSETS_EQUAL

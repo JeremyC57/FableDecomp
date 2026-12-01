@@ -1,0 +1,12 @@
+??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+??0CEngineGraphic@@QAE@XZ
+??0CThingGameObject@@QAE@J@Z
+??0CThingVillage@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CThingGameObject@@QAE@XZ
+??_7?$CIntelligentPointer@VCThing@@@@6B@
+??_7CThingGameObject@@6B@
+??_7CThingVillage@@6B@
+??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+@comp.id
+@feat.00

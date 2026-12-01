@@ -1,0 +1,4 @@
+head leaf ?OnItemSelected@CTCInventoryWeapons@@QAEXJPA_N@Z 40
+new  leaf ?OnItemSelected@CTCInventoryWeapons@@QAEXJPA_N@Z 40
+RENAME ?IsAugmentation@@YI_NJ@Z -> ?IsWeapon@CTCInventoryItem@@SI_NJ@Z
+LEAF RAW_EQUAL 40/40 RELOC_OFFSETS_EQUAL

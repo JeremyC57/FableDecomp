@@ -1,0 +1,4 @@
+1c1
+< 0086c4d0	??0CRandomAppearanceMorphMember@@QAE@XZ	x1
+---
+> 0086c4d0	??0CRandomAppearanceMorph@@QAE@XZ	x1

@@ -1,0 +1,4 @@
+head leaf ?CTCPhysicalShieldSpell_Alloc@@YIPAVCTCPhysicalShieldSpell@@PAVCThing@@@Z 29
+new  leaf ?Alloc@CTCPhysicalShieldSpell@@SIPAVCTCBase@@AAVCThing@@@Z 29
+RENAME ??0CTCPhysicalShieldSpell@@QAE@PAVCThing@@@Z -> ??0CTCPhysicalShieldSpell@@QAE@AAVCThing@@@Z
+LEAF RAW_EQUAL 29/29 RELOC_OFFSETS_EQUAL

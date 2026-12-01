@@ -1,0 +1,15 @@
+== pr_p4c88: 004d4c88 RELOCATION_MATCH PASS Alloc
+== pr_p5063: 005063d0 RELOCATION_MATCH PASS ForceLoad
+== pr_p520c80: 00520c80 RELOCATION_MATCH PASS OnThingKill
+== pr_p6505: 00476505 RELOCATION_MATCH PASS _Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+== pr_p6d8a: 004e6d8a RELOCATION_MATCH PASS Register
+== pr_p6d8ad: 004e6d8a RELOCATION_MATCH PASS Register
+== pr_p7ca0: 004c7ca0 RELOCATION_MATCH PASS GetJoystickDeviceNumber
+== pr_p97f80: 00497f80 RELOCATION_MATCH PASS FormatTextForVWindow
+== pr_pa1f0: 004ea1f0 RELOCATION_MATCH PASS CAnimatingObjectDef
+== pr_pa4fa: 004da4fa RELOCATION_MATCH PASS UninitCopy_CElement16_004d788d_004da4fa
+== pr_pbdf1: 004ebdf1 RELOCATION_MATCH PASS CCardPositionsDef
+== pr_pdf40: 004adf40 RELOCATION_MATCH PASS PushBack_CElement28_004a89d0_004adf40
+== pr_peee4: 0047eee4 RELOCATION_MATCH PASS ConstructSaveGameFileDescription
+== pr_pf50c: 0048f50c RELOCATION_MATCH PASS FormatTextForVWindow
+== pr_pfd020: 004fd020 RELOCATION_MATCH PASS CEntry>_const&>

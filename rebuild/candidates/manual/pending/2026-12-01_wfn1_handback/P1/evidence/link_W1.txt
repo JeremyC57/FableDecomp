@@ -1,0 +1,30 @@
+## HEAD set: 0047eee4.obj 00497f80.obj 004c7ca0.obj 004d4c88.obj 004da4fa.obj 004fd020.obj 005063d0.obj 00520c80.obj 004d788d.obj 0079e5f0.obj plant_h_005063d0.obj
+duplicates 1
+  DUP plant_h_005063d0.obj ?ForceLoad@CWorldMap@@UAEXJ@Z in 005063d0.obj;
+UNRESOLVED 1 ??0CTCPhysicalShieldSpell@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??1CTCPhysicalShieldSpell@@UAE@XZ
+UNRESOLVED 1 ?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ
+UNRESOLVED 1 ?GetClassTypeName@CTCPhysicalShieldSpell@@UBE?AVCCharString@@XZ
+UNRESOLVED 1 ?GetInterfaceType@CTCPhysicalShieldSpell@@UBE?AW4ETCInterfaceType@@XZ
+UNRESOLVED 1 ?HasFrameUpdate@CTCPhysicalShieldSpell@@UBE_NXZ
+UNRESOLVED 1 ?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z
+UNRESOLVED 1 ?OnKill@CTCPhysicalShieldSpell@@UAEXXZ
+UNRESOLVED 1 ?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ
+UNRESOLVED 1 ?PlayEffect@CTCPhysicalShieldSpell@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABVCCharString@@1PAVCThingCreatureBase@@J@Z
+UNRESOLVED 1 ?PlayShieldEffects@CTCPhysicalShieldSpell@@IAEXPAVCThingCreatureBase@@@Z
+UNRESOLVED 1 ?PlaySoundW@CTCPhysicalShieldSpell@@IAEKABVCCharString@@_N@Z
+## new set: 0047eee4.obj 00497f80.obj 004c7ca0.obj 004d4c88.obj 004da4fa.obj 004fd020.obj 005063d0.obj 00520c80.obj 004d788d.obj 0079e5f0.obj plant_n_005063d0.obj
+duplicates 1
+  DUP plant_n_005063d0.obj ?ForceLoad@CWorldMap@@UAEXJ@Z in 005063d0.obj;
+UNRESOLVED 1 ??1CTCPhysicalShieldSpell@@UAE@XZ
+UNRESOLVED 1 ?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ
+UNRESOLVED 1 ?GetClassTypeName@CTCPhysicalShieldSpell@@UBE?AVCCharString@@XZ
+UNRESOLVED 1 ?GetInterfaceType@CTCPhysicalShieldSpell@@UBE?AW4ETCInterfaceType@@XZ
+UNRESOLVED 1 ?HasFrameUpdate@CTCPhysicalShieldSpell@@UBE_NXZ
+UNRESOLVED 1 ?OnHitAtPos@CTCPhysicalShieldSpell@@UAEXABVC3DVector@@@Z
+UNRESOLVED 1 ?OnKill@CTCPhysicalShieldSpell@@UAEXXZ
+UNRESOLVED 1 ?OnRemove@CTCPhysicalShieldSpell@@UAEXXZ
+UNRESOLVED 1 ?PlayEffect@CTCPhysicalShieldSpell@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABVCCharString@@1PAVCThingCreatureBase@@J@Z
+UNRESOLVED 1 ?PlayShieldEffects@CTCPhysicalShieldSpell@@IAEXPAVCThingCreatureBase@@@Z
+UNRESOLVED 1 ?PlaySoundW@CTCPhysicalShieldSpell@@IAEKABVCCharString@@_N@Z
+LK_DONE

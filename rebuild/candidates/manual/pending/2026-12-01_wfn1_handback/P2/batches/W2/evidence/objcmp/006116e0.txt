@@ -1,0 +1,4 @@
+head leaf ?OpenInventory@CTCInventoryMap@@QAEXXZ 535
+new  leaf ?OpenInventory@CTCInventoryMap@@QAEXXZ 535
+RENAME ?BuildMapMenu@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@JJ@Z -> ?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
+LEAF RAW_EQUAL 535/535 RELOC_OFFSETS_EQUAL

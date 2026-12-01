@@ -1,0 +1,7 @@
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	x1
+005bf060	?AddItem@CCategory@NInventory@@QAE_NJ_NJJ@Z	x1
+005c08d3	??$find_if@PAVCCategory@NInventory@@VCIsInventoryCategory@2@@std@@YIPAVCCategory@NInventory@@PAV12@0VCIsInventoryCategory@2@@Z	x1
+005d97b0	?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z	x1
+005d98f0	?IsHeroTitle@CTCInventoryItem@@SI_NJ@Z	x1
+006ca400	?SetTitle@CTCHero@@QAEXJ@Z	x1

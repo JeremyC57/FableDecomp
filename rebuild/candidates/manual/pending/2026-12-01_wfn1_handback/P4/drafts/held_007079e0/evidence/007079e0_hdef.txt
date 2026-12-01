@@ -1,0 +1,12 @@
+??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+??0?$CDefHolder@VCCreatureDef@@@@QAE@PAVCCreatureDef@@@Z
+??1?$CDefHolder@VCCreatureDef@@@@QAE@XZ
+??ACLongVector@@QBEABJK@Z
+??C?$CDefHolder@VCCreatureDef@@@@QBEPAVCCreatureDef@@XZ
+??_C@_0BC@BKHLOIFF@OBJECT_HERO_HORNS?$AA@
+?OnCreate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ
+?Release@CDefBase@@QAEXXZ
+?UploadChangesToGraphics@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+?size@CLongVector@@QBEKXZ
+@comp.id
+@feat.00

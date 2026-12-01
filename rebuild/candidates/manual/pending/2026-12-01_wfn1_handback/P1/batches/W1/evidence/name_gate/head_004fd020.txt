@@ -1,0 +1,7 @@
+004fd020 std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&> RELOCATION_MATCH
+FAIL 004fd020 self   split_fixable    ?ConsVal_ParticleMorphs@@YIXPAUObj@@HH@Z   [landed: ?PostLoadInitialise@CWorldMap@@QAEXJ@Z]
+FAIL 00821850 +f     split_fixable    ?sub_821850@@YIXPAX@Z   [landed: ?InitCachedVolumes@CMap@@IAEXXZ]
+FAIL RELOC_NAME: ?sub_821850@@YIXPAX@Z -> 00821850 labelled 'CMap::InitCachedVolumes'
+FAIL LOCAL_CLASS Entry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Obj: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

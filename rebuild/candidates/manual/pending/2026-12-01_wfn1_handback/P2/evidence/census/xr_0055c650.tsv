@@ -1,0 +1,6 @@
+0041b800	??0CSprite@NUISystem@@QAE@J@Z	x1
+0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	x2
+0052da20	?ObserveEvent@CObserver@@QAEXJ@Z	x1
+0124c200	??_7CMouseCursor@NUISystem@@6BISecondaryB_0055c650@@@	x1
+0124c208	??_7CMouseCursor@NUISystem@@6BCObserver@@@	x1
+0124c22c	??_7CMouseCursor@NUISystem@@6BIPrimary_0055c650@@@	x1

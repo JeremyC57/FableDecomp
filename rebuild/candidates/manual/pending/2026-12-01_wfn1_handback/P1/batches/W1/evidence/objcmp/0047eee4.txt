@@ -1,0 +1,4 @@
+head leaf ?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z 1067
+new  leaf ?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z 1067
+RENAME ?GetTimeSpentInGame@CTCHeroStats@@SI?AVCWideString@@J_N@Z -> ?GetTimeSpentInGame@CTCInventoryStats@@SI?AVCWideString@@KPBVCDataBank@NGameText@@@Z
+LEAF RAW_EQUAL 1067/1067 RELOC_OFFSETS_EQUAL
