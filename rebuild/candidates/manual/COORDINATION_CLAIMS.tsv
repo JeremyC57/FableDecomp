@@ -806,3 +806,4 @@ date	account	item	kind	status	note
 2026-12-01	A	NF564 naming: 15-row pool of reissue units (NF561 / NF562 pulls and holds)	naming	claimed	agent NF564
 2026-12-01	A	HP33 header round: HEADER_QUEUE largest first (F560-1 first)	header	done	agent HP33
 2026-12-01	A	HP34 header round (continued): F563-2/3, F562-1 + F560-3, OnCreate rows, NF562-1, 0x00834CD0, then HEADER_QUEUE	header	claimed	agent HP34
+2026-12-01	A	NF565 naming: CEngineLandscapeMap reissue (4), F563-4 / F563-7, 18 single-N slot-named rows	naming	claimed	agent NF565

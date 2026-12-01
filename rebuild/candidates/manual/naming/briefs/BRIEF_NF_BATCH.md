@@ -1951,9 +1951,8 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Checks (coordinator):** F8's `/alternatename` right-hand side is the const QBEPBV non-template FindMostRecentDeed; 0x00930A70
     defines only the QAEPAV form, so NF531-1 holds (F563-7 tracks that row's stand-in). 0x0087EBD0 tail-calls
     CCombatActionBase::FinishAction (Ego_r 0x00838670). F8's three GONE lines match its three table deletes.
-  - **NF563-2: a slot-order tie is accepted for a leaf** when the PDB build's vftable slot holds a body of the same shape and the
-    agree_pdb neighbours on both sides bracket it (S1's "slot order tie" rows: 0x00A0D400, 0x006CB5F0 and the call-sequence ties).
-    A tie with an unbracketed neighbour stays a hold.
+  - **NF563-2: a slot-order tie is accepted for a leaf when agree_pdb neighbours bracket it** (advisor). Coordinator's reading, as
+    S1 applied it: the PDB build's vftable is read slot by slot and both neighbouring slots are agree_pdb.
   - **NF563-3 (RN563-2): 0x00BEAA50 pulled.** The quarantined `engine/_quarantine/CEngineLandscapeMap.h` counts as an existing header
     that declares the member, so NF561-2 applies (no row-local model under that PDB class name). Reissue with the quarantine include
     (NF565). The three landed rows with the same model (0x00BFD390 / 0x00BFDDB0 / 0x00BF7F70) are debt (DEBT_BY_CLASS, F563-5).
