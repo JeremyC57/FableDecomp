@@ -1,0 +1,67 @@
+# WN2D probe parity lines (vland --recheck-landed, new side; HEAD side RELOCATION_MATCH for every pool row, work/vland_PRh.log)
+## vland_PRn
+00880200   RELOCATION_MATCH PASS   AddChild
+0088a070   SRC_FAIL         PASS   InsertGrow_0088a070
+  TIMEOUT cl.exe home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR/00/88/0088ed20/0088ed20.cpp
+  TIMEOUT cl.exe home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR/00/88/0088ed20/0088ed20.cpp
+  TIMEOUT cl.exe home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR/00/88/0088ed20/0088ed20.cpp
+  TIMEOUT cl.exe home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR/00/88/0088ed20/0088ed20.cpp
+## vland_PR2n
+008a8eb0   RELOCATION_MATCH PASS   EntitySetAttackThingImmediately
+  TIMEOUT cl.exe ome-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR2/00/8a/008a9db0/008a9db0.cpp
+  TIMEOUT cl.exe ome-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR2/00/8a/008a9db0/008a9db0.cpp
+  TIMEOUT cl.exe ome-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR2/00/8a/008a9db0/008a9db0.cpp
+## vland_PR3n
+  TIMEOUT cl.exe ome-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR3/00/8c/008c0900/008c0900.cpp
+  TIMEOUT cl.exe ome-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR3/00/8c/008c0900/008c0900.cpp
+  TIMEOUT cl.exe ome-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/work/wd_PR3/00/8c/008c0900/008c0900.cpp
+## vland_PR4n
+008d6780   RELOCATION_MATCH PASS   AnimUpdate
+008f0280   RELOCATION_MATCH PASS   UninitCopy_CElement60_008eff40_008f0280
+008d9530   RELOCATION_MATCH PASS   FrameUpdate
+008a9dd0   RELOCATION_MATCH PASS   AddNewRumourToCategory
+008a9e30   RELOCATION_MATCH PASS   AddGossipVillage
+008a9e60   RELOCATION_MATCH PASS   AddGossipFactionToCategory
+008d03a0   RELOCATION_MATCH PASS   SetToKillOnLevelUnload
+0088a070   RELOCATION_MATCH PASS   InsertGrow_0088a070
+0088ed20   RELOCATION_MATCH PASS   CameraEarthquakeIntensityAtPos
+## probe 9db0ov (overlay ov/gossip1)
+008a9db0   RELOCATION_MATCH PASS   AddRumourCategory
+  008a9db0 RELOCATION_MATCH CGameScriptInterface::?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z
+## clang -fsyntax-only (nf.py pre)
+0088ed20 FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/0088ed20.cpp', 1 clang++: error: no input files] draft
+008a9db0 FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008a9db0.cpp', 1 clang++: error: no input files] draft
+008a9dd0 FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008a9dd0.cpp', 1 clang++: error: no input files] draft
+008a9e30 FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008a9e30.cpp', 1 clang++: error: no input files] draft
+008a9e60 FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008a9e60.cpp', 1 clang++: error: no input files] draft
+008c0900_hdr FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008c0900_hdr.cpp', 1 clang++: error: no input file
+008d03a0 FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008d03a0.cpp', 1 clang++: error: no input files] draft
+008d6780 FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008d6780.cpp', 1 clang++: error: no input files] draft
+008d9530 FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008d9530.cpp', 1 clang++: error: no input files] draft
+008f0280 FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008f0280.cpp', 1 clang++: error: no input files] draft
+0088a070_hdr FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/0088a070_hdr.cpp', 1 clang++: error: no input file
+9db0ov FAIL errors=2 [1 clang++: error: no such file or directory: 'drafts/008a9db0_ov.cpp', 1 clang++: error: no input files] draf
+0088ed20 FAIL errors=3 [1 INC:engine/CDefPointer.h, 2 INC:engine/CTCDRumble.h] 0088ed20.cpp
+008a9db0 FAIL errors=6 [1 INC:engine/CDefPointer.h, 4 INC:engine/CTCAIScratchpad.h, 1 OWN] 008a9db0.cpp
+008a9dd0 FAIL errors=5 [1 INC:engine/CDefPointer.h, 4 INC:engine/CTCAIScratchpad.h] 008a9dd0.cpp
+008a9e30 FAIL errors=5 [1 INC:engine/CDefPointer.h, 4 INC:engine/CTCAIScratchpad.h] 008a9e30.cpp
+008a9e60 FAIL errors=5 [1 INC:engine/CDefPointer.h, 4 INC:engine/CTCAIScratchpad.h] 008a9e60.cpp
+008c0900_hdr FAIL errors=16 [1 INC:engine/CDefPointer.h, 2 INC:engine/CThingShotDef.h, 13 OWN] 008c0900_hdr.cpp
+008d03a0 FAIL errors=1 [1 OWN] 008d03a0.cpp
+008d6780 PASS errors=0 [] 008d6780.cpp
+008d9530 FAIL errors=2 [1 INC:engine/ETCInterfaceType.h, 1 INC:engine/CTCCarrying.h] 008d9530.cpp
+008f0280 PASS errors=0 [] 008f0280.cpp
+0088a070_hdr FAIL errors=1 [1 VC71:new] 0088a070_hdr.cpp
+9db0ov FAIL errors=5 [1 INC:engine/CDefPointer.h, 4 CTCAIScratchpad.h] /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f
+0088ed20 PASS errors=0 [] 0088ed20.cpp
+008a9db0 FAIL errors=1 [1 OWN] 008a9db0.cpp
+008a9dd0 PASS errors=0 [] 008a9dd0.cpp
+008a9e30 PASS errors=0 [] 008a9e30.cpp
+008a9e60 PASS errors=0 [] 008a9e60.cpp
+008d03a0 PASS errors=0 [] 008d03a0.cpp
+008d9530 PASS errors=0 [] 008d9530.cpp
+0088a070_hdr PASS errors=0 [] 0088a070_hdr.cpp
+9db0ov PASS errors=0 [] 008a9db0_ov.cpp
+f280v2 PASS errors=0 [] 008f0280_v2.cpp
+PROBE_DONE 9db0ov 008a9db0   RELOCATION_MATCH PASS   AddRumourCategory   008a9db0 RELOCATION_MATCH CGameScriptInterface::?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z 
+## probe f280v2 (final 0x008F0280 text): RELOCATION_MATCH (??$__uninitialized_copy@PAVCoin@@... defined, U ??0Coin@@QAE@ABV0@@Z)

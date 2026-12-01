@@ -1,4 +1,5 @@
 // CTCFishing::GoFishing(bool arg) -- when the hero creature exists, is alive and a fish could be created, put the hero's player into fishing mode (0x1d) and move the minigame to stage 1
+// Leaf: ?GoFishing@CTCFishing@@QAEX_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007B1EB0, length 92 bytes.
 // Callees: CTCBase::GetPlayerManager() @ 0x00686D50 (`[g_0x013B8A1C]+0x30`), CPlayerManager::GetMainPlayer() @ 0x00449960
 // (`GetPlayer(MainPlayer)`, a byte-identical copy of the landed 0x00449970), CPlayer::GetPControlledCreature() @ 0x00487DC0
@@ -38,7 +39,9 @@ class CTCFishing : public CTCBase { public:
     unsigned char PFish[8];                        // +0x0c CIntelligentPointer<CThing>
     long          Stage;                           // +0x14 EFishingStage
     bool          StageInitialised;                // +0x18
-    bool CreateFish(bool arg);                     // 0x007B1A30
+protected:
+    bool CreateFish(bool arg);                     // 0x007B1A30 (Ego_r.pdb ?CreateFish@CTCFishing@@IAE_N_N@Z, protected; WN2B wfn2: was public)
+public:
     void SetStage(long stage)
     {
         if (Stage != stage) {

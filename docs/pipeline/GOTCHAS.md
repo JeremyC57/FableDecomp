@@ -654,3 +654,4 @@
 - A  in a header makes cl.exe under Wine hang for minutes instead of failing: clang-precheck drafts before a VC7.1 grade (NF570, 2026-12-01).
 - A unit's `HASHLIST_CHANGES.tsv` (row_sha1 replacements in datum_witnesses / einit lists) is applied by no tool, land_all included: the coordinator applies it by hand before land_all (the tracker expects it), checking the new sha1 with `naming_status.row_sha1` on the unit row (wfh2, 2026-12-01).
 - A co-binder a porter adds to a batch after building `head/payload.json` makes land_check `pre` stop with "row(s) missing from a payload": rebuild the payload from HEAD (land_check writes a fresh one under `<L>/pre_<run>/head/`), checking every shared entry is equal (wfn1, 2026-12-01).
+- land_scripted lands only RESULTS.tsv lines whose verdict column reads `ACCEPT`; a hand-back that writes the grade there (`RELOCATION_MATCH`) lands 0 rows and fails only at the table-count check (wfn2 W2 / W4, 2026-12-01).

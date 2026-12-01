@@ -1,0 +1,12 @@
+# tools/zs.py (VC7.1 /Zs, lane include set) on drafts/007bdac7_hdr.cpp (the row's body over engine/NThingShot_CTCShotDefinitionDrainLife.h,
+# FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT + _COLLISION; the self respelled UpdateCollision(bool&) in namespace NThingShot)
+zs_dac7.cpp(42) : error C2509: 'UpdateCollision' : member function not declared in 'NThingShot::CTCShotDefinitionDrainLife'
+RC 2
+# the same with the overlay ov/dac7 (DrainLife opt-in FABLE_RETAIL_CTCSHOTDEFINITIONDRAINLIFE_UPDATECOLLISION declaring the override):
+zs_dac7b.cpp(45) : error C2248: 'NThingShot::CTCShotDefinitionBase::PTargetThing' : cannot access private member declared in class 'NThingShot::CTCShotDefinitionBase'
+zs_dac7b.cpp(46) : error C2248: 'NThingShot::CTCShotDefinitionBase::PBestCollisionThing' : cannot access private member declared in class 'NThingShot::CTCShotDefinitionBase'
+zs_dac7b.cpp(53) : error C2039: 'm_flags6c' : is not a member of 'CThing'
+zs_dac7b.cpp(54) : error C2039: 'Heal' : is not a member of 'CThing'
+zs_dac7b.cpp(59) : error C2248: 'NThingShot::CTCShotDefinitionBase::BestCollisionType' : cannot access private member declared in class 'NThingShot::CTCShotDefinitionBase'
+zs_dac7b.cpp(59) : error C2440: '=' : cannot convert from 'int' to 'ECollideType'
+RC 2

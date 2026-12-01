@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00705190   WARN SHARED_HEADER_AVAILABLE CTCCarryable (engine/CTCCarryable.h)
+00705190   RELOCATION_MATCH PASS   GetInterpolatedPickupOffsetAndOrientationAt
+0071ab20   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0071ab20   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+0071ab20   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveText (engine/CEnginePrimitiveText.h)
+0071ab20   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderer (engine/CEnginePrimitiveRenderer.h)
+0071ab20   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0071ab20   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0071ab20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0071ab20   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0071ab20   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0071ab20   WARN SHARED_HEADER_AVAILABLE CTCEmoteIcon (engine/CTCEmoteIcon.h)
+0071ab20   RELOCATION_MATCH PASS   DrawEmoteTypeText
+00787c0c   RELOCATION_MATCH PASS   ManualReset
+00798310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00705190 RELOCATION_MATCH CTCCarryable::?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@ABEXABVC3DVector@@ABVCRightHandedSet@@AAV2@AAV3@_N@Z
+  0071ab20 RELOCATION_MATCH CTCEmoteIcon::?DrawEmoteTypeText@CTCEmoteIcon@@ABEXABVCEnginePrimitivePrepareInfo@@@Z
+  00787c0c RELOCATION_MATCH CTCTrapBase::?ManualReset@CTCTrapBase@@QAEXXZ
+  00798310 RELOCATION_MATCH CTCUnholyPower::?CTCUnholyPower_scalar_deleting_destructor@@YIPAXPAVCTCUnholyPower@@HI@Z

@@ -1,0 +1,13 @@
+--- /home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/agent_tools/nf491/nf.py	2026-12-01 07:04:58.721011386 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/agentNF569/tools/nf.py	2026-12-01 07:33:54.212279029 +0000
+@@ -15,8 +15,8 @@
+ # Every compile here is a grade step: launch the whole command in the background with `timeout 900` on its own line.
+ import sys, os, re, struct, subprocess, collections, json, shutil
+ from pathlib import Path
+-A = Path('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w22/agentNF491')
+-S = Path('/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad')
++A = Path('/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/agentNF569')
++S = Path('/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad')
+ R = Path('/home/user/FableDecomp')
+ W = A / 'work'; W.mkdir(exist_ok=True)
+ sys.path.insert(0, str(R / 'tools/decomp_pipeline'))

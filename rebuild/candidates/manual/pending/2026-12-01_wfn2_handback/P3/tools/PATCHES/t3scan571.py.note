@@ -1,0 +1,5 @@
+t3scan571.py (copied from wfn1/P1/tools, retargeted w22/wfn1/P1 -> w22/wfn2/P1): one functional change.
+wfn1's copy globbed evidence/*/callee/*_{head,new}.tsv (wfn1 kept per-unit evidence subdirs). This run dir keeps the callee files flat
+(evidence/callee/<addr>_head.tsv / <addr>_new.tsv), so that glob matched nothing and the scan saw only rows.txt addresses. Now:
+  glob(f"{B}/evidence/callee/*_head.tsv") + glob(f"{B}/evidence/callee/*_new.tsv")
+which covers every HEAD / new relocation target, data references included (the brief's T3 rule). Nothing else changed (diff: lines 5, 9).

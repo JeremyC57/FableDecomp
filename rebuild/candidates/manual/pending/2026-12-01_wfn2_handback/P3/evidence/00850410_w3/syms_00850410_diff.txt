@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z
+> ??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z
+# vt/dtor defs HEAD: 1 new: 1
+# VTDEF_EQUAL

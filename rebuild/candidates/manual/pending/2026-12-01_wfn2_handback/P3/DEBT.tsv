@@ -1,0 +1,4 @@
+address	kind	ruling	note
+008326a0	no_header_retype	NF533-2 / R489-3 / NF544-1	UpdateAI `CBrainOutput*` / `C3DVector*` -> `const CBrainOutput&` / `C3DVector&` in the row-local CThingAICreature model (header-exact line of engine/CThingAICreature.h under FABLE_RETAIL_AI_CREATURE_UPDATE_PASS29); call sites pass the objects instead of their addresses
+0084db30	no_header_retype	NF533-2 / R489-3 / NF544-1	IsCameraOcclusionFromTo `C3DVector*` x3 -> `const C3DVector&` x2 + `C3DVector&` (const member) in the row-local NCameraModes::CBase model (header-exact line of engine/NCameraModes_CBase.h)
+0085ecf0	standin_cast	-	the self stays HEAD's stand-in member ?ScalarDeletingDestructor@CThingMap@@QAEPAXI@Z of a global CThingMap; it reinterpret_casts `this` to NThingMap::CThingMap to call the PDB destructor (as P2's 0x00815C40 standin_cast)

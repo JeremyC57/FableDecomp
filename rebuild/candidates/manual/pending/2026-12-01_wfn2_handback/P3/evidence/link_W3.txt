@@ -1,0 +1,23 @@
+## HEAD set: h_008270c0.obj h_0082ea50.obj h_008326a0.obj h_0084db30.obj h_0085ecf0.obj h_00870750.obj h_00873030.obj h_00873030_plant.obj h_0087ed70.obj 0084d2f0.obj 00872af0.obj 00746ec0.obj 00686f60.obj 006d5d30.obj 0085d0a0.obj 0082fb90.obj 0082e780.obj
+duplicates 1
+  DUP h_00873030_plant.obj ?Update@CZTargetNew@NCameraModes@@UAEXXZ in h_00873030.obj;
+UNRESOLVED 1 ??$__default_constructed@VCThingPosAndOrientation@CScriptedMapBrush@@@std@@YI?AVCThingPosAndOrientation@CScriptedMapBrush@@PAV12@@Z
+UNRESOLVED 1 ??ACThingsToMoveMap@@QAEAAUCThingPosAndOrientation@@AB_K@Z
+UNRESOLVED 1 ?CScriptedMapBrush_dtor@@YIXPAVCScriptedMapBrush@@@Z
+UNRESOLVED 1 ?Dtor@CThingMap@@QAEXXZ
+UNRESOLVED 1 ?EnableUpdateAI@NGlobalConsole@@3_NA
+UNRESOLVED 1 ?FindRegisteredTCInfo@@YIPBUCRegisteredTCInfo@@ABVCCharString@@@Z
+UNRESOLVED 2 ?GetCameraPosition@CZTargetNew@NCameraModes@@QAE?AVC3DVector@@XZ
+UNRESOLVED 1 ?GetPositionToMoveToForStabOn@CTCStealth@@QBE?AVC3DVector@@AAUCreature@@AAM@Z
+UNRESOLVED 1 ?IsCameraOcclusionFromTo@CBase@NCameraModes@@QAE_NPAVC3DVector@@00@Z
+UNRESOLVED 1 ?UpdateAI@CThingAICreature@@QAE_N_NPAVCBrainOutput@@PAVC3DVector@@@Z
+UNRESOLVED 1 ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@Z
+UNRESOLVED 1 ?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QBEPAU_Rb_tree_node_base@2@AB_K@Z
+## new set: n_008270c0.obj n_0082ea50.obj n_008326a0.obj n_0084db30.obj n_0085ecf0.obj n_00870750.obj n_00873030.obj n_00873030_plant.obj n_0087ed70.obj 0084d2f0.obj 00872af0.obj 00746ec0.obj 00686f60.obj 006d5d30.obj 0085d0a0.obj 0082fb90.obj 0082e780.obj
+duplicates 1
+  DUP n_00873030_plant.obj ?Update@CZTargetNew@NCameraModes@@UAEXXZ in n_00873030.obj;
+UNRESOLVED 1 ??$__default_constructed@VCThingPosAndOrientation@CScriptedMapBrush@@@std@@YI?AVCThingPosAndOrientation@CScriptedMapBrush@@PAV12@@Z
+UNRESOLVED 1 ?EnableUpdateAI@NGlobalConsole@@3_NA
+UNRESOLVED 1 ?_M_erase@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@Z
+UNRESOLVED 1 ?_M_lower_bound@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@QBEPAU_Rb_tree_node_base@2@AB_K@Z
+LK_DONE

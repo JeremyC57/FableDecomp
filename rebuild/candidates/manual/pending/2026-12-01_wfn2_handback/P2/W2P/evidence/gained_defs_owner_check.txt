@@ -1,0 +1,8 @@
+# gained defined symbols per W2 row (syms/*_diff.txt) v landed self_leaf owners (tracker base rec)
+0079e300	??C?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ	-
+0079e300	?Get@?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ	-
+0079e300	?GetString@CDefString@@QBE?AVCCharString@@XZ	00415d70
+0079eb30	??C?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ	-
+0079eb30	?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ	-
+0079eb30	?Get@?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ	-
+0079eb30	?GetString@CDefString@@QBE?AVCCharString@@XZ	00415d70

@@ -62,9 +62,16 @@ class CWorld { public:
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual C3DVector GetPosition() const;      // slot 8 (+0x20)
 };
-struct CTCGraphicAppearance {
-    bool GetStaticFocalPosIfLoaded(C3DVector* pos);   // 0x004C11F0
+// wfn2 WN2A (2026-12-01; NF544-1 row-local respell, header-exact): 0x004C11F0 is ?GetStaticFocalPosIfLoaded@CTCGraphicAppearance@NGraphicAppearance@@QBE_NAAVC3DVector@@@Z
+//   (Ego_r + FableWin; engine/NGraphicAppearance_CTCGraphicAppearance.h FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL declares exactly this: const,
+//   output by reference -- R489-3: the row passes its own local), was the global stand-in ?GetStaticFocalPosIfLoaded@CTCGraphicAppearance@@QAE_NPAVC3DVector@@@Z.
+//   The header cannot be included over this row's local C3DVector / CTCBase models (probe zi0071ab20: C2011).
+namespace NGraphicAppearance {
+class CTCGraphicAppearance { public:
+    bool GetStaticFocalPosIfLoaded(C3DVector& position) const;   // 0x004C11F0
 };
+}
+using NGraphicAppearance::CTCGraphicAppearance;
 class CThing { public:
     unsigned char _pad00[0x18];
     unsigned __int64 UID;                       // +0x18
@@ -105,7 +112,7 @@ void CTCEmoteIcon::DrawEmoteTypeText(const CEnginePrimitivePrepareInfo& info) co
     const C3DVector& pos = ParentThing->GetPos();
     if ((camera->GetPosition() - pos).GetLengthSquared() < 576.0f) {
         C3DVector focal;
-        if (ParentThing->GetGraphicAppearance()->GetStaticFocalPosIfLoaded(&focal)) {
+        if (ParentThing->GetGraphicAppearance()->GetStaticFocalPosIfLoaded(focal)) {
             focal.Z += g_EmoteTextHeight;
             CFontBank* font = PeekComponent().GetEmoteFont();
             CEnginePrimitiveText text(ParentThing->UID, focal, EmoteScale * 1.4f, EmoteText, *font,

@@ -1,0 +1,7 @@
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+00760c40	?GetTrackPosAtLengthFraction@CTrack@NShape@@QBE?AVC3DVector@@M@Z	x1
+00760da0	?GetTrackPosNearest@CTrack@NShape@@QBEXABVC3DVector@@AAV3@AAM@Z	x1
+0084d080	?Refresh_0084d080@CTrack@NCameraModes@@QAEXXZ	x1
+00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	x1
+0122ded4	__real@40400000	x1
+0123078c	__real@3e800000	x1

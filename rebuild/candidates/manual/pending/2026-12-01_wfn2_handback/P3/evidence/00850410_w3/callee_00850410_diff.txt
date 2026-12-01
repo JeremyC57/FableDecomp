@@ -1,0 +1,4 @@
+1c1
+< 008fb170	??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z	x3
+---
+> 008fb170	??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z	x3

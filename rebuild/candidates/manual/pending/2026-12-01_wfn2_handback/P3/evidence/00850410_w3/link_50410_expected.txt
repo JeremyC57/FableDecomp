@@ -1,0 +1,1 @@
+expected (stated before the run): header variant + the five definer objects + a plant copy of 0x00850330: duplicates >= 1 if any strong definer collides with the header variant's pick-any copies (??1CPhysicsCollisionPointsObject, 0x00850330 Leaf), plus the plant's 1

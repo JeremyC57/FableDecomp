@@ -1,0 +1,11 @@
+0079eb30 CTCPhysicalShieldSpell::FrameUpdate RELOCATION_MATCH
+OK   004c9840 +c7    split_fixable    ?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z   [landed: ?Dtor@Sub@@QAEXH@Z,?OnPropertyChanged@CBaseObject@@QAEXH@Z,?OnPropertyChanged@CThingCreature@@QAEXJ@Z,?RemoveTC@CThingTC@NCreatureMode@@QAEXJ@Z,?m@That@@QAEXH@Z]
+OK   0079de00 +6a    agree_pdb        ?PlaySoundW@CTCPhysicalShieldSpell@@IAEKABVCCharString@@_N@Z
+OK   0079deb0 +a9    split_fixable    ?PlayEffect@CTCPhysicalShieldSpell@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABVCCharString@@1PAVCThingCreatureBase@@J@Z   [landed: ?PlayEffect@CTCPhysicalShieldSpell@@QAEXJABVCCharString@@0PAVCThing@@J@Z]
+OK   0079e420 +20    agree_pdb        ?PlayShieldEffects@CTCPhysicalShieldSpell@@IAEXPAVCThingCreatureBase@@@Z
+OK   0079eb30 self   agree_pdb        ?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ
+OK   0099eae0 +73    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +83    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009d49b0 +56    split_fixable    ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z   [landed: ?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z]
+OK   013ca828 +51    split_fixable    ?GDefStringTable@@3VCDefStringTable@@A   [landed: ?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A]
+NAME_GATE PASS

@@ -1,0 +1,10 @@
+004c9840	?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z	x1
+0079de00	?PlaySoundW@CTCPhysicalShieldSpell@@IAEKABVCCharString@@_N@Z	x1
+0079deb0	?PlayEffect@CTCPhysicalShieldSpell@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABVCCharString@@1PAVCThingCreatureBase@@J@Z	x1
+0079e420	?PlayShieldEffects@CTCPhysicalShieldSpell@@IAEXPAVCThingCreatureBase@@@Z	x1
+0099eae0	??1CCharString@@QAE@XZ	x3
+0099ebf0	??0CCharString@@QAE@PBDJ@Z	x2
+009d49b0	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	x1
+0122d70e	??_C@_00CNPNBAHC@?$AA@	x1
+01239b74	??_C@_03JMGAKCCH@END?$AA@	x1
+013ca828	?GDefStringTable@@3VCDefStringTable@@A	x1

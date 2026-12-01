@@ -1,0 +1,320 @@
+{
+ "units": [
+  {
+   "addr": "0079d2d0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P2/batches/W2/rows/0079d2d0.cpp",
+   "relpairs_old": [
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "0040f020"
+    ],
+    [
+     "?erase@CMultiplierMap@@QAEKABQAX@Z",
+     "0058119b"
+    ],
+    [
+     "?RecalculateMultiplier@CTCHaste@@QAEXXZ",
+     "00800020"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "0040f020"
+    ],
+    [
+     "?erase@CMultiplierMap@@QAEKABQAX@Z",
+     "0058119b"
+    ],
+    [
+     "?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ",
+     "00800020"
+    ]
+   ],
+   "head_symbol": "?FinalCleanup@CTCBulletTime@@AAEXXZ",
+   "new_symbol": "?FinalCleanup@CTCBulletTime@@AAEXXZ"
+  },
+  {
+   "addr": "0079e500",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P2/batches/W2/rows/0079e500.cpp",
+   "relpairs_old": [
+    [
+     "_FableUninit_79e500@4",
+     "0079ddb0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?StopSound@CTCPhysicalShieldSpell@@IAEXK@Z",
+     "0079ddb0"
+    ]
+   ],
+   "head_symbol": "?UninitWindow@CSystemManager@@QAEXXZ",
+   "new_symbol": "?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ"
+  },
+  {
+   "addr": "007b1eb0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P2/batches/W2/rows/007b1eb0.cpp",
+   "relpairs_old": [
+    [
+     "?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ",
+     "00449960"
+    ],
+    [
+     "?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ",
+     "00487dc0"
+    ],
+    [
+     "?GetPlayer@CThing@@QAEAAVCPlayer@@XZ",
+     "004c7a30"
+    ],
+    [
+     "?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z",
+     "006345c0"
+    ],
+    [
+     "?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ",
+     "00686d50"
+    ],
+    [
+     "?CreateFish@CTCFishing@@QAE_N_N@Z",
+     "007b1a30"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ",
+     "00449960"
+    ],
+    [
+     "?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ",
+     "00487dc0"
+    ],
+    [
+     "?GetPlayer@CThing@@QAEAAVCPlayer@@XZ",
+     "004c7a30"
+    ],
+    [
+     "?AddMode@CPlayer@@QAEXW4EPlayerMode@@_N@Z",
+     "006345c0"
+    ],
+    [
+     "?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ",
+     "00686d50"
+    ],
+    [
+     "?CreateFish@CTCFishing@@IAE_N_N@Z",
+     "007b1a30"
+    ]
+   ],
+   "head_symbol": "?GoFishing@CTCFishing@@QAEX_N@Z",
+   "new_symbol": "?GoFishing@CTCFishing@@QAEX_N@Z"
+  },
+  {
+   "addr": "007d4a60",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P2/batches/W2/rows/007d4a60.cpp",
+   "relpairs_old": [
+    [
+     "?DrawPreparePrimitivesForRendering@CTCTavernGame@@QAEXPAUCRenderContext@@@Z",
+     "005eca50"
+    ],
+    [
+     "?FadeOutTableOccupants@CTCTavernGameCoinGolf@@AAEX_N@Z",
+     "007d46d0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?DrawPreparePrimitivesForRendering@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@@Z",
+     "005eca50"
+    ],
+    [
+     "?FadeOutTableOccupants@CTCTavernGameCoinGolf@@AAEX_N@Z",
+     "007d46d0"
+    ]
+   ],
+   "head_symbol": "?vfunc_11@CTCTavernGameCoinGolf@@QAEXPAUCRenderContext@@@Z",
+   "new_symbol": "?DrawPreparePrimitivesForRendering@CTCTavernGameCoinGolf@@UAEXABVCEnginePrimitivePrepareInfo@@@Z"
+  },
+  {
+   "addr": "007d7ec0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P2/batches/W2/rows/007d7ec0.cpp",
+   "relpairs_old": [
+    [
+     "?DrawPreparePrimitivesForRendering@CTCTavernGame@@QAEXPAUCRenderContext@@@Z",
+     "005eca50"
+    ],
+    [
+     "??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z",
+     "007d9a80"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?DrawPreparePrimitivesForRendering@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@@Z",
+     "005eca50"
+    ],
+    [
+     "??$GetSubDef@VCTavernGameSpotTheAdditionDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameSpotTheAdditionDef@@@@@Z",
+     "007d9a80"
+    ]
+   ],
+   "head_symbol": "?vfunc_11@CTCTavernGameSpotTheAddition@@QAEXPAUCRenderContext@@@Z",
+   "new_symbol": "?DrawPreparePrimitivesForRendering@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@@Z"
+  },
+  {
+   "addr": "0080d750",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P2/batches/W2/rows/0080d750.cpp",
+   "relpairs_old": [
+    [
+     "?Kill@CThing@@QAEX_N@Z",
+     "004c9b80"
+    ],
+    [
+     "?IsDynamicExplosionFinished@CTCDExplosion@@ABE_NXZ",
+     "0080c350"
+    ],
+    [
+     "?UpdateExplosiveAdditionalImpulse@CTCDExplosion@@AAEXXZ",
+     "0080c590"
+    ],
+    [
+     "?UpdateHitThings@CTCDExplosion@@AAEXABVC3DVector@@0@Z",
+     "0080cd40"
+    ],
+    [
+     "?CreateStaticExplosion@CTCDExplosion@@AAEXXZ",
+     "0080d0b0"
+    ],
+    [
+     "?UpdateDynamicExplosion@CTCDExplosion@@QAEXXZ",
+     "0080d300"
+    ],
+    [
+     "?remove_if@@YIPAUSEmitter@@PAU1@0UCEmitterThingIs@@@Z",
+     "0080e2f0"
+    ],
+    [
+     "?erase@CEmitterVector@@QAEPAUSEmitter@@PAU2@0@Z",
+     "0080e4e0"
+    ],
+    [
+     "??0CBaseIntelligentPointer@@QAE@XZ",
+     "00a01b10"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z",
+     "00a01b90"
+    ],
+    [
+     "??1CBaseIntelligentPointer@@UAE@XZ",
+     "00a01c10"
+    ],
+    [
+     "??_7?$CIntelligentPointer@VCThing@@@@6B@",
+     "01238c6c"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?Kill@CThing@@QAEX_N@Z",
+     "004c9b80"
+    ],
+    [
+     "?IsDynamicExplosionFinished@CTCDExplosion@@ABE_NXZ",
+     "0080c350"
+    ],
+    [
+     "?UpdateExplosiveAdditionalImpulse@CTCDExplosion@@AAEXXZ",
+     "0080c590"
+    ],
+    [
+     "?UpdateHitThings@CTCDExplosion@@AAEXABVC3DVector@@0@Z",
+     "0080cd40"
+    ],
+    [
+     "?CreateStaticExplosion@CTCDExplosion@@AAEXXZ",
+     "0080d0b0"
+    ],
+    [
+     "?UpdateDynamicExplosion@CTCDExplosion@@AAEXXZ",
+     "0080d300"
+    ],
+    [
+     "?remove_if@@YIPAUSEmitter@@PAU1@0UCEmitterThingIs@@@Z",
+     "0080e2f0"
+    ],
+    [
+     "?erase@CEmitterVector@@QAEPAUSEmitter@@PAU2@0@Z",
+     "0080e4e0"
+    ],
+    [
+     "??0CBaseIntelligentPointer@@QAE@XZ",
+     "00a01b10"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ],
+    [
+     "?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z",
+     "00a01b90"
+    ],
+    [
+     "??1CBaseIntelligentPointer@@UAE@XZ",
+     "00a01c10"
+    ],
+    [
+     "??_7?$CIntelligentPointer@VCThing@@@@6B@",
+     "01238c6c"
+    ]
+   ],
+   "head_symbol": "?FrameUpdate@CTCDExplosion@@UAEXXZ",
+   "new_symbol": "?FrameUpdate@CTCDExplosion@@UAEXXZ"
+  },
+  {
+   "addr": "00815c40",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P2/batches/W2/rows/00815c40.cpp",
+   "relpairs_old": [
+    [
+     "?GetCombatRadius@CThingCreatureBase@@QAEMXZ",
+     "00661f90"
+    ],
+    [
+     "?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z",
+     "008158d0"
+    ],
+    [
+     "?GetFirstIntersectionWithTriangle@CCylinder@@QBE_NPBXPAVC3DVector@@1@Z",
+     "00a593f0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetCombatRadius@CThingCreatureBase@@QBEMXZ",
+     "00661f90"
+    ],
+    [
+     "?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z",
+     "008158d0"
+    ],
+    [
+     "?GetFirstIntersectionWithTriangle@CCylinder@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z",
+     "00a593f0"
+    ]
+   ],
+   "head_symbol": "?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@PBXPAVC3DVector@@2J@Z",
+   "new_symbol": "?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveCylinder@@QBE_NPAVCThing@@PBXPAVC3DVector@@2J@Z"
+  }
+ ],
+ "relabel": [
+  [
+   "0079e500",
+   "CTCPhysicalShieldSpell::CancelForCutscene"
+  ]
+ ]
+}

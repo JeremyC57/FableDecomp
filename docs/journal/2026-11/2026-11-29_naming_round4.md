@@ -1320,3 +1320,10 @@ PASS27 size-owner define makes the gained `_M_increment` read EQ at 0x004292C0. 
 still carried HEAD's 0x0041735A text with a spaced-hex comment; nothing had landed. Two slot-table adds the witness stage derived for
 0x00717D40 (other_spelling against targets 0x007132C0 / 0x0071A550) were not applied: a slot line lands only when the target's self has
 that spelling.
+
+### wfn2 landed (2026-12-01)
+wfn2 (four screened pools of 15): 26 rows landed, agree_pdb 32,770 -> 32,798. Verifiers blocked 0x00815C40 (cast on a stand-in parameter)
+and 0x00880200 (a self claimed as a PDB name that is in no PDB set; the PDBs say GetGroundSizeZAt); the coordinator pulled 0x0085ECF0
+for the same cast pattern. The first land_all run landed W1 and then stopped at W2: pools 2 and 4 wrote RELOCATION_MATCH in RESULTS.tsv's
+verdict column, so the lander accepted nothing. The column was corrected and W2-W4 rerun; W1's pk and witness stages were run by hand.
+The disk reached 285 MB free before this landing; old hand-off zips and old-session build products were deleted on the owner's order.

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00873030   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00873030   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00873030   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00873030   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00873030   RELOCATION_MATCH PASS   Update
+
+WINS: 1
+  00873030 RELOCATION_MATCH NCameraModes::CZTargetNew::?Update@CZTargetNew@NCameraModes@@UAEXXZ

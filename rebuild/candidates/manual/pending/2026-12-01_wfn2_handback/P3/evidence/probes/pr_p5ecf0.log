@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0085ecf0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CThingMap@@QAEPAXI@Z (catalog NThingMap::CThingMap::`scalar_deleting_destructor'; names another function)
+0085ecf0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  0085ecf0 RELOCATION_MATCH NThingMap::CThingMap::?ScalarDeletingDestructor@CThingMap@@QAEPAXI@Z

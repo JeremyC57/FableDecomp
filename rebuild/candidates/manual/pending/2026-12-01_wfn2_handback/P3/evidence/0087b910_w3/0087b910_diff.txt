@@ -1,0 +1,4 @@
+4c4
+< 0084d080	?Refresh_0084d080@CTrack@NCameraModes@@QAEXXZ	x1
+---
+> 0084d080	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	x1

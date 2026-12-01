@@ -1,0 +1,16 @@
+/home/user/FableDecomp/rebuild/include/engine/CDefPointer.h:32:2: error: engine/CDefPointer.h is the retail def model: define FABLE_RETAIL_DEF_CLASS_BASE before including it
+/home/user/FableDecomp/rebuild/include/engine/CThingShotDef.h:13:7: error: redefinition of 'CThingShotDef'
+/home/user/FableDecomp/rebuild/include/engine/CThingShotDef.h:82:1: error: 'fable_static_assert_61' declared as an array with a negative size
+008c0900_hdr.cpp:180:8: error: redefinition of 'CBaseIntelligentPointer'
+008c0900_hdr.cpp:188:8: error: redefinition of 'CIntelligentPointer' as different kind of symbol
+008c0900_hdr.cpp:205:5: error: unknown type name 'CIntelligentPointer'; did you mean 'CBaseIntelligentPointer'?
+008c0900_hdr.cpp:217:54: error: member access into incomplete type 'CBaseObject'
+008c0900_hdr.cpp:226:46: error: member access into incomplete type 'CBaseObject'
+008c0900_hdr.cpp:228:5: error: no matching function for call to 'GetDummyObject'
+008c0900_hdr.cpp:229:21: error: no matching function for call to 'CreateThingObject'
+008c0900_hdr.cpp:232:17: error: use of class template 'CIntelligentPointer' requires template arguments
+008c0900_hdr.cpp:233:40: error: member access into incomplete type 'CBaseObject'
+008c0900_hdr.cpp:237:60: error: member access into incomplete type 'CBaseObject'
+008c0900_hdr.cpp:241:21: error: cannot initialize a variable of type 'CThing *' with an rvalue of type 'CBaseObject *'
+008c0900_hdr.cpp:242:24: error: no viable conversion from 'CThingShotDef *' to 'CDefPointer<const CThingShotDef>'
+008c0900_hdr.cpp:88:13: error: 'this' argument to member function 'ReleaseTemporary' has type 'const CMeleeCombatAbilityDef', but function is not marked const

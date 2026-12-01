@@ -1,0 +1,8 @@
+W4 verify (2026-12-01)
+BLOCK 00880200: ?GetGroundHeight@CTCPhysicsBase@@QAEMABVC3DVector@@@Z in none of egor/fablewin/egod (grep GroundHeight: 0 hits in all three); after.json pdb_spelling ''; only basis = reloc_bindings line 14610 (witness 0x008E5480) via egod2 LABELS.tsv:5; no descriptive_names line. Row comment, CATALOG note, VERDICTS, RN-W2D-2 claim Ego_r+FableWin falsely; agree_unverified is the final status, not a relabel artefact.
+NOTE 006a15a0: 008D75D0 (NCreatureModeCModeWading_FrameUpdate_008d75d0.cpp:22,47) calls untabled ?IsThingCarryingMeleeWeapon@@YI_NPAVCThing@@@Z; agree_pdb is table-only (DEBT recorded).
+NOTE 008d9530: Leaf ?FrameUpdate@CModeBerserk@@QAEXXZ is non-PDB (PDB ?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ egor 0081af00); pre-existing.
+NOTE tests: HEAD tests kept (self-contained) still spell stand-ins (00880200_test AddChild/FableSpellWrap; 0088ed20_test CGSI_Rumble_Create; etc.).
+Checked OK: callee spellings PDB; NF520 none; census; T3 23/23; holds/HQ/claims/locks; trkdiff=EXPECTED_MOVES; after.json from cols; shape; laymove.
+UPDATE: 00880200 has a PROVEN PDB name: ?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z (egor 008c1360 line 22399, fablewin 02acfb70); donor order egor 008c1360 -> 008c1380 HasCollidedWithLandscapeAt = retail 00880200 -> 00880220 (self_symbols HasCollidedWithLandscapeAt), +0x20 both. GetGroundHeight = best guess over a proven name -> BLOCK.
+Census re-run: ThingNative form only 008da690/008da890 declare (no call); GetAnimFromName pointer 3-arg form only 008d6780. fold_list/datum_witnesses: no hit. evidence: no binaries / >100k files. 008a8eb0 0x118 asserted in header line 26.

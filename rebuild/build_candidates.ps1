@@ -41041,7 +41041,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0079e500'
-        Module = 'CSystemManager'
+        Module = 'CTCPhysicalShieldSpell'
         Source = '00/79/CSystemManager_UninitWindow_0079e500.cpp'
         TestSource = '00/79/CSystemManager_UninitWindow_0079e500_test.cpp'
         PassPattern = 'UW_79e500_OK'
@@ -156082,7 +156082,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f0280'
-        Module = '_global'
+        Module = 'std'
         Source = '00/8f/global_UninitCopyCElement60008eff40008f0280_008f0280.cpp'
         TestSource = '00/8f/global_UninitCopyCElement60008eff40008f0280_008f0280_test.cpp'
         PassPattern = '008f0280_TEST PASS'

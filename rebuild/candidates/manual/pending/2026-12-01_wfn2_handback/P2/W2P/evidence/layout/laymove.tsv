@@ -1,0 +1,16 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0079e300	CTCPhysicalShieldSpell	ParentThing	4	CTCPhysicalShieldSpell	ParentThing	4	SAME_OFFSET
+0079e300	CTCPhysicalShieldSpell	PDef	12	CTCPhysicalShieldSpell	PDef	12	SAME_OFFSET
+0079e300	CTCPhysicalShieldSpell	Pausable	68	CTCPhysicalShieldSpell	Pausable	68	SAME_OFFSET
+0079e300	CTCPhysicalShieldSpell	sizeof	sizeof=72	CTCPhysicalShieldSpell	sizeof	sizeof=84	DIFF
+0079e300	CSpecialAbilitiesPhysicalShieldDef	CancelSound	96	CSpecialAbilitiesPhysicalShieldDef	EndSound	96	SAME_OFFSET
+0079e300	CSpecialAbilitiesPhysicalShieldDef	sizeof	sizeof=100	CSpecialAbilitiesPhysicalShieldDef	sizeof	sizeof=328	DIFF
+0079eb30	CTCPhysicalShieldSpell	ParentThing	4	CTCPhysicalShieldSpell	ParentThing	4	SAME_OFFSET
+0079eb30	CTCPhysicalShieldSpell	PDef	12	CTCPhysicalShieldSpell	PDef	12	SAME_OFFSET
+0079eb30	CTCPhysicalShieldSpell	CurShieldFadeOutTimer	24	CTCPhysicalShieldSpell	CurShieldFadeOutTimer	24	SAME_OFFSET
+0079eb30	CTCPhysicalShieldSpell	DurationTimer	28	CTCPhysicalShieldSpell	DurationTimer	28	SAME_OFFSET
+0079eb30	CTCPhysicalShieldSpell	Pausable	68	CTCPhysicalShieldSpell	Pausable	68	SAME_OFFSET
+0079eb30	CTCPhysicalShieldSpell	Paused	69	CTCPhysicalShieldSpell	Paused	69	SAME_OFFSET
+0079eb30	CTCPhysicalShieldSpell	sizeof	sizeof=72	CTCPhysicalShieldSpell	sizeof	sizeof=84	DIFF
+0079eb30	CSpecialAbilitiesPhysicalShieldDef	EndSound	96	CSpecialAbilitiesPhysicalShieldDef	EndSound	96	SAME_OFFSET
+0079eb30	CSpecialAbilitiesPhysicalShieldDef	sizeof	sizeof=100	CSpecialAbilitiesPhysicalShieldDef	sizeof	sizeof=328	DIFF

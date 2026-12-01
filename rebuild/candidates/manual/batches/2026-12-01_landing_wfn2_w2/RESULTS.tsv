@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+0079d2d0	ACCEPT	?FinalCleanup@CTCBulletTime@@AAEXXZ	?FinalCleanup@CTCBulletTime@@AAEXXZ	pool row: rebind 0x00800020 to ?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ (row-local respell); self unchanged
+0079e500	ACCEPT	?UninitWindow@CSystemManager@@QAEXXZ	?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ	pool row: rebind 0x0079DDB0 to ?StopSound@CTCPhysicalShieldSpell@@IAEXK@Z; self respelled from the wrong CSystemManager::UninitWindow to the PDB CancelForCutscene (Ego_r + FableWin)
+007b1eb0	ACCEPT	?GoFishing@CTCFishing@@QAEX_N@Z	?GoFishing@CTCFishing@@QAEX_N@Z	pool row: rebind 0x007B1A30 to the protected ?CreateFish@CTCFishing@@IAE_N_N@Z; self unchanged
+007d4a60	ACCEPT	?vfunc_11@CTCTavernGameCoinGolf@@QAEXPAUCRenderContext@@@Z	?DrawPreparePrimitivesForRendering@CTCTavernGameCoinGolf@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	pool row: rebind 0x005ECA50 to the PDB virtual DrawPreparePrimitivesForRendering; self vfunc_11 -> PDB spelling
+007d7ec0	ACCEPT	?vfunc_11@CTCTavernGameSpotTheAddition@@QAEXPAUCRenderContext@@@Z	?DrawPreparePrimitivesForRendering@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	co-binder of 0x005ECA50 (same CRenderContext stand-in); self vfunc_11 -> PDB spelling
+0080d750	ACCEPT	?FrameUpdate@CTCDExplosion@@UAEXXZ	?FrameUpdate@CTCDExplosion@@UAEXXZ	pool row: rebind 0x0080D300 to the private ?UpdateDynamicExplosion@CTCDExplosion@@AAEXXZ; self unchanged

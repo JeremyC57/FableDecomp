@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P3/tools/zs.py", line 9, in <module>
+    r = V.cl(['/nologo', '/Zs', '/W3', '/O2', '/Oy', sys.argv[1]], V.env())
+  File "/home/user/FableDecomp/tools/decomp_pipeline/verify_and_land.py", line 211, in cl
+    def cl(args,e): return run_tool(CL_EXE, args, e)
+                           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user/FableDecomp/tools/decomp_pipeline/verify_and_land.py", line 193, in run_tool
+    return subprocess.run(cmd, capture_output=True, text=True, errors="replace", env=e)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Tools\\vc71/bin/cl.exe'

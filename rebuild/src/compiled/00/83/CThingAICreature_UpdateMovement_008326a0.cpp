@@ -12,6 +12,8 @@
 // `mov eax,[eax+4] ; push 1 ; mov ecx,eax`); the script priority is a named value local read before the _ftol; the
 // ForceReset brain comes from an inline GetBrain() accessor (loaded before the output's address); the output's destructor is
 // called out of line on the scripted exit and inlined on the brain path (the inline-once band).
+// wfn2 WN2C (2026-12-01): UpdateAI respelled to its PDB declaration (protected, const CBrainOutput&, C3DVector&: the
+//   engine/CThingAICreature.h line under FABLE_RETAIL_AI_CREATURE_UPDATE_PASS29, NF544-1); the call sites pass the same addresses.
 // Layout: CBrainOutput from the landed 0x00835620 / 0x006D60C0 / 0x0093DDE0 models; retail CThing interface bitset +0x20,
 // CVectorMap +0x44; CThingAICreature movement component +0x60, Brain +0x1a8, flag byte +0x1c8 (descriptive).
 #include "fable_compiler.h"
@@ -131,7 +133,9 @@ public:
     unsigned char _pad1ac[0x1c8 - 0x1ac];
     unsigned char Flags1c8;                     // +0x1c8
     CAIBrain* GetBrain() const { return Brain; }
-    bool UpdateAI(bool forced, CBrainOutput* output, C3DVector* destination);   // 0x006D5D30
+protected:
+    bool UpdateAI(bool brain_updated, const CBrainOutput& brain_output, C3DVector& to_pos);   // 0x006D5D30 (Ego_r / FableWin, as engine/CThingAICreature.h)
+public:
     bool UpdateBrain(long dt, CBrainOutput* output);   // 0x006D5A90
     protected:
     void UpdateMovement(float dt);
@@ -149,7 +153,7 @@ void CThingAICreature::UpdateMovement(float dt)
         }
         C3DVector destination;
         CBrainOutput output;
-        if (GetBrain()->ForceReset(&output) && UpdateAI(true, &output, &destination))
+        if (GetBrain()->ForceReset(&output) && UpdateAI(true, output, destination))
             Movement->Move(&destination);
         control->Update();
         CTCLook* look;
@@ -161,7 +165,7 @@ void CThingAICreature::UpdateMovement(float dt)
         C3DVector destination;
         CBrainOutput output;
         bool updated = UpdateBrain((long)dt, &output);
-        if (UpdateAI(updated, &output, &destination))
+        if (UpdateAI(updated, output, destination))
             Movement->Move(&destination);
     }
 }

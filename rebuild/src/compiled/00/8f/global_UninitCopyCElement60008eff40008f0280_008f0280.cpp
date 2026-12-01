@@ -1,27 +1,17 @@
-// _Uninit_copy<CElement60_008eff40*> -- placement-copy [first, last) to dest (60-byte elements, copy ctor @ 0x008EFF40)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008F0280, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CElement60_008eff40::CElement60_008eff40(const CElement60_008eff40&) ; S: add esi,60 ; add edi,60 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
-// dest on the stack): copy-constructs every element in place with placement new (hence the null
-// test on the destination) through the out-of-line copy constructor @ 0x008EFF40 and returns
-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
-// type is named from the copy constructor's label when unique. One of 21 bodies.
-#include <new>
-
-struct CElement60_008eff40 {
-    unsigned char _body[0x3c];
-    CElement60_008eff40(const CElement60_008eff40& other);           // 0x008EFF40
-};
-
-struct CRetailAllocator { };
-
-CElement60_008eff40* __fastcall UninitCopy_CElement60_008eff40_008f0280(CElement60_008eff40* first, CElement60_008eff40* last, CElement60_008eff40* dest, CRetailAllocator allocator)
-{
-    CElement60_008eff40* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
-        new (d) CElement60_008eff40(*first);
-    return d;
-}
+// std::__uninitialized_copy(Coin* first, Coin* last, Coin* result, const __false_type&) -- placement-copy [first, last) to result
+// Leaf: ??$__uninitialized_copy@PAVCoin@@PAV1@@std@@YIPAVCoin@@PAV1@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008F0280, oracle length 46 bytes, __fastcall (first ecx, last edx; result and the tag on
+//   the stack), `ret 8`, the end of the constructed range in eax.
+// Identity (WN2D, 2026-12-01, wfn2 pool 4): STLport 4.6 `__uninitialized_copy(.., __false_type)` for vector<Coin>, the spelling the landed
+//   _M_insert_overflow 0x008F0450 binds here (its remainder copy); the element is Ego_r.pdb Coin (engine/Coin.h, 0x3C bytes), copied by
+//   the out-of-line ??0Coin@@QAE@ABV0@@Z 0x008EFF40. Replaces the made-up UninitCopy_CElement60_008eff40_008f0280 / CElement60_008eff40
+//   stand-ins (one of 21 generated bodies). Form: the shared STLport header's template + an explicit instantiation (as the landed 0x0084ECD0 instantiates its own).
+// Shape: the placement new's null test is the `test edi,edi`; increment order `add esi ; add edi`.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C2DVECTOR
+#include "engine/Coin.h"
+// STLport 4.6 (stlport/fable_containers.h, namespace std): the __false_type dispatch tag, _Construct and the non-POD
+//   __uninitialized_copy kept out of line as a __fastcall COMDAT (FABLE_STLP_OUTOFLINE_UNINIT_COPY), instantiated here for Coin*.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "stlport/fable_containers.h"
+template Coin* std::__uninitialized_copy(Coin*, Coin*, Coin*, const std::__false_type&);

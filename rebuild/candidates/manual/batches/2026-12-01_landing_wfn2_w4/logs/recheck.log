@@ -1,0 +1,38 @@
+addr       parity           behav  name
+0088ed20   RELOCATION_MATCH PASS   CameraEarthquakeIntensityAtPos
+008a8eb0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008a8eb0   RELOCATION_MATCH PASS   EntitySetAttackThingImmediately
+008a9dd0   RELOCATION_MATCH PASS   AddNewRumourToCategory
+008a9e30   RELOCATION_MATCH PASS   AddGossipVillage
+008a9e60   RELOCATION_MATCH PASS   AddGossipFactionToCategory
+008cb780   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CCombatTypeDef (engine/CCombatTypeDef.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SheatheWeapons (engine/CCreatureAction_SheatheWeapons.h)
+008cb780   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008cb780   RELOCATION_MATCH PASS   PerformAction
+008d6780   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+008d6780   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+008d6780   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+008d6780   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008d6780   RELOCATION_MATCH PASS   AnimUpdate
+008d9530   RELOCATION_MATCH PASS   FrameUpdate
+008f0280   RELOCATION_MATCH PASS   UninitCopy_CElement60_008eff40_008f0280
+
+WINS: 9
+  0088ed20 RELOCATION_MATCH CGameScriptInterface::?CameraEarthquakeIntensityAtPos@CGameScriptInterface@@UBEXABVC3DVector@@MM@Z
+  008a8eb0 RELOCATION_MATCH CGameScriptInterface::?EntitySetAttackThingImmediately@CGameScriptInterface@@UBEXABVCScriptThing@@0_N1@Z
+  008a9dd0 RELOCATION_MATCH CGameScriptInterface::?AddNewRumourToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z
+  008a9e30 RELOCATION_MATCH CGameScriptInterface::?AddGossipVillage@CGameScriptInterface@@UBEXABVCCharString@@0@Z
+  008a9e60 RELOCATION_MATCH CGameScriptInterface::?AddGossipFactionToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z
+  008cb780 RELOCATION_MATCH CCreatureAction_SummonerSheatheWeapon::?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ
+  008d6780 RELOCATION_MATCH NCreatureMode::CModeExplosiveForcePushed::?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+  008d9530 RELOCATION_MATCH NCreatureMode::CModeBerserk::?FrameUpdate@CModeBerserk@@QAEXXZ
+  008f0280 RELOCATION_MATCH _global::??$__uninitialized_copy@PAVCoin@@PAV1@@std@@YIPAVCoin@@PAV1@00ABU__false_type@0@@Z

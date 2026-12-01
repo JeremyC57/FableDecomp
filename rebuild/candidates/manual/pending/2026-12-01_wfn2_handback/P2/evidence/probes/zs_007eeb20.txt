@@ -1,0 +1,8 @@
+007eeb20_hdr.cpp
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P2\drafts\007eeb20_hdr.cpp(27) : error C2248: 'CTCSmashableBase::Definition' : cannot access private member declared in class 'CTCSmashableBase'
+        Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P2\work\rsroot\rebuild\include\engine\CTCSmashableBase.h(35) : see declaration of 'CTCSmashableBase::Definition'
+        Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P2\work\rsroot\rebuild\include\engine\CTCSmashableBase.h(20) : see declaration of 'CTCSmashableBase'
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P2\drafts\007eeb20_hdr.cpp(28) : error C2248: 'CTCSmashableBase::Definition' : cannot access private member declared in class 'CTCSmashableBase'
+        Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P2\work\rsroot\rebuild\include\engine\CTCSmashableBase.h(35) : see declaration of 'CTCSmashableBase::Definition'
+        Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P2\work\rsroot\rebuild\include\engine\CTCSmashableBase.h(20) : see declaration of 'CTCSmashableBase'
+RC 2

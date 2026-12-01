@@ -1,4 +1,22 @@
 
+- **wfn2 naming workflow (2026-12-01; coordinator via the advisor): four screened pools of 15, porter -> adversarial verifier per pool.**
+  26 rows land in W1-W4 (29 moves). Landing: `batches/2026-12-01_landing_wfn2_w1/README.md`.
+  - **Pulled:** 0x00815C40 (verifier: a C-style cast of a stand-in `const void*` parameter to the real type is not R499-4's cast; RWN1B-2,
+    RN568-4) and 0x0085ECF0 (the same pattern on `this`, a `reinterpret_cast` to NThingMap::CThingMap). 0x00880200: its new self
+    `GetGroundHeight` was claimed as a PDB name and is in no PDB set; Ego_r and FableWin name the body
+    `?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z` (checked by the coordinator). A porter's PDB claim is re-grepped at landing.
+  - **RN-W2B-1: hold.** R502-2 has no "HEAD has it too" carve-out for leaf-referenced NEQ copies; that carve-out is RHP25-2's, for
+    reach-only copies. 0x007E9410 and 0x0064A1AE stay held.
+  - **RN-W2B-2: yes.** Unit 0x0079E300 + 0x0079EB30 may land with the booked-class identical-bytes LNK2005 of CDefString::GetString
+    against owner 0x00415D70 (EXTRA_RULES 2026-11-20), with a DEBT line; it lands as its own landing after W1-W4. F-WN2-415D70 queues the
+    owner's pick-any port.
+  - **RN-W2C-1: yes.** A LOCAL_CLASS line for a header-less intermediate base copied from a landed sibling is an acceptable trade when
+    name_gate is not worse (7 -> 6); DEBT line and a HEADER_QUEUE line for the missing header. 0x0087B910 goes to the next pool.
+  - **RN-W2D-1:** `ported` is the right label for a table-only row. **RN-W2D-2:** moot (0x00880200 pulled).
+  - **0x006A15A0** reads agree_pdb by table spellings only: landed 0x008D75D0 still calls an untabled non-PDB spelling. No hand add
+    (NF530-7); DEBT and F-W2D-6. It is not counted as fully closed.
+  - **Verifier fix items closed by the coordinator:** W2's sizeof DIFF lines cite NF531-2 with the header asserts and allocation sites
+    (the egor sizes are Dinkumware layouts); 0x007D7EC0's two other touched members have laymove lines (SAME_OFFSET).
 - **R-LINKORDER-1 (2026-12-01; owner: "i am unsure, you decide based on how retail did it"): a differing compiler-generated pick-any copy
   is link-order debt, not a hold, when all four conditions are shown.** Case: 0x009F4590 CSurface::SaveAsTGA and 0x009F3DA0, whose objects
   emit a 58-byte `??_GCSurface@@UAEPAXI@Z` where retail 0x0041C9C0 is 36 bytes.

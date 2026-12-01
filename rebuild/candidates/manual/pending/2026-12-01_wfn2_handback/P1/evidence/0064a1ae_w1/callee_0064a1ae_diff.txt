@@ -1,0 +1,4 @@
+10c10
+< 0076d4f0	?AreThingsAllies@@YI_NPBVCThing@@0@Z	x1
+---
+> 0076d4f0	?AreThingsAllies@CTCEnemy@@SI_NABVCThing@@0@Z	x1

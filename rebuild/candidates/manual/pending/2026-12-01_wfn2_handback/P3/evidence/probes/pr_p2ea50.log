@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0082ea50   RELOCATION_MATCH PASS   SetThingToMove
+
+WINS: 1
+  0082ea50 RELOCATION_MATCH CScriptedMapBrush::?SetThingToMove@CScriptedMapBrush@@QAEX_KABVC3DVector@@ABVC3DAngles@@@Z

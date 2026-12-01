@@ -1,0 +1,12 @@
+# WN2B W2 expected tracker moves, stated BEFORE the dry run (2026-12-01), address / from / to:
+00800020	split_fixable	agree_pdb	0x0079D2D0 respells RecalculateMultiplier -> ?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ
+0079deb0	split_fixable	agree_pdb	0x0079E300 + co-binder 0x0079EB30 bind the PDB protected PlayEffect
+0079ddb0	split_fixable	agree_pdb	0x0079E500 binds ?StopSound@CTCPhysicalShieldSpell@@IAEXK@Z
+0079e500	split_fixable	agree_pdb	self -> ?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ (the PDB spelling 0x0072BC60 already binds)
+007b1a30	split_fixable	agree_pdb	0x007B1EB0 binds the protected CreateFish
+005eca50	split_fixable	agree_pdb	0x007D4A60 + co-binder 0x007D7EC0 bind the PDB virtual DrawPreparePrimitivesForRendering
+007d4a60	agree_unverified	agree_pdb	self -> ?DrawPreparePrimitivesForRendering@CTCTavernGameCoinGolf@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+007d7ec0	agree_unverified	agree_pdb	self -> ?DrawPreparePrimitivesForRendering@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+0079eb30	agree_unverified	agree_pdb	self -> ?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ
+0080d300	split_fixable	agree_pdb	0x0080D750 binds the private UpdateDynamicExplosion
+00a593f0	split_fixable	agree_pdb	0x00815C40 binds the NBBBMaths::CCylinder member

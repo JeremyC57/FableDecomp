@@ -1,5 +1,5 @@
 // CModeBerserk::FrameUpdate -- select berserk animation group, restart changed mode, then update base frame.
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CModeBerserk@@QAEXXZ
 // Native008D9530 length278. Genuine mode slots5/6 from VT1267F00=8621A0/8D6830; typed PMF table retains native4/full-host width.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
@@ -27,7 +27,7 @@
 // Generated Thing offsets differ after bitset/vector shrink. Native presence bits20..43, map44..4F, CurrentMap8E,life91.
 struct ThingNative;
 class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#include "engine/ETCInterfaceType.h"                        // CTCBase interface type (the retail enum; CTCCarrying.h needs it)
 namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
@@ -43,7 +43,12 @@ struct ThingNative {
 
 struct WeaponMethods:CTCWeapon{long GetWeaponClass()const;}; //5DA7F0, def+2C (PDB Class), not propagated CCategory label
 struct CarryingMethods{ThingNative*GetThingInPrimarySlot();}; //6A1440: walks carry list and chooses primary entity
-bool __fastcall IsThingCarryingMeleeWeapon(const ThingNative*); //6A15A0, presence70 +liveprimary +weapon72
+// Name fix (WN2D, 2026-12-01, wfn2 pool 4): 0x006A15A0 is Ego_r.pdb / FableWin.pdb ?IsThingCarryingMeleeWeapon@CTCCarrying@@SI_NABVCThing@@@Z
+//   (public static __fastcall, the thing by reference in ecx), declared by engine/CTCCarrying.h under
+//   FABLE_RETAIL_CTCCARRYING_ISTHINGCARRYINGMELEEWEAPON; the free IsThingCarryingMeleeWeapon(const ThingNative*) stand-in is gone. The
+//   parent is still the row's ThingNative view, passed as the CThing it is (never null-tested: R489-3).
+#define FABLE_RETAIL_CTCCARRYING_ISTHINGCARRYINGMELEEWEAPON
+#include "engine/CTCCarrying.h"
 struct NativeStringValue:CCharString {
  NativeStringValue():CCharString(){} //99E4B0
  NativeStringValue(const NativeStringValue&); //99EC30, actual header lacks narrow copy declaration
@@ -67,7 +72,7 @@ FABLE_STATIC_ASSERT(sizeof(ModeSlot)==4);
 struct CModeBerserk:ModeStandNative {CAnimFilterOfGroup Filter;void FrameUpdate();void BaseFrameUpdate();}; //73AC50
 void CModeBerserk::FrameUpdate(){
  NativeStringValue group;
- if(IsThingCarryingMeleeWeapon(ParentThing)){
+ if(CTCCarrying::IsThingCarryingMeleeWeapon(*reinterpret_cast<const CThing*>(ParentThing))){
   CarryingMethods*carrying;
   if(ParentThing->GetInterface(carrying,70)){
    ThingNative*weapon=carrying->GetThingInPrimarySlot();

@@ -1,0 +1,6 @@
+??_C@_00CNPNBAHC@?$AA@
+??_C@_03JMGAKCCH@END?$AA@
+?FrameUpdate@CTCPhysicalShieldSpell@@QAEXXZ
+?GetType@CClass@@QBEKXZ
+@comp.id
+@feat.00

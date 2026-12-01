@@ -1,0 +1,9 @@
+# Definer link W2 (hp37 link_dups.py), expected outcome written BEFORE the run (RHP8-6, planted control). Final-text run (job_w2b objects).
+# set 0 = HEAD row objects (wd_W2h, 9 rows) + HEAD definers (cen_c2: 00800020 0079deb0 0079ddb0 007b1a30 005eca50 0080d300 00a593f0 00415d70;
+#         cen_c3: 00661f90) + plant: a second copy of 0079e500.obj (HEAD)
+# set 1 = new row objects (wd_W2n, 9 rows) + the same definers + plant: a second copy of 0079e500.obj (new)
+# Expected: set 0 duplicates = 1 (?UninitWindow@CSystemManager@@QAEXXZ, the plant only)
+#           set 1 duplicates = 2: the plant (?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ) and the known
+#           ?GetString@CDefString@@QBE?AVCCharString@@XZ (0x00415D70 NoDuplicates owner v the pick-any copy of 0x0079E300 / 0x0079EB30,
+#           measured in the first run; RN-W2B-2). No other: GetCombatRadius const QBEMXZ is only U-referenced by 0x00815C40.
+#           Unresolved externals are expected (partial link, /FORCE) and not counted.

@@ -1,0 +1,7 @@
+??0CCharString@@QAE@PBDJ@Z
+??1CCharString@@QAE@XZ
+?GDefStringTable@@3VCDefStringTable@@A
+?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z
+?PlayEffect@CTCPhysicalShieldSpell@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABVCCharString@@1PAVCThingCreatureBase@@J@Z
+?PlaySoundW@CTCPhysicalShieldSpell@@IAEKABVCCharString@@_N@Z
+?RemoveTC@CThing@@QAEXW4ETCInterfaceType@@@Z

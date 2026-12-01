@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0087ed70   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+0087ed70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0087ed70   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+0087ed70   WARN SHARED_HEADER_AVAILABLE CCombatAction_StabThing (engine/CCombatAction_StabThing.h)
+0087ed70   RELOCATION_MATCH PASS   GetNextPos
+
+WINS: 1
+  0087ed70 RELOCATION_MATCH CCombatAction_StabThing::?GetNextPos@CCombatAction_StabThing@@UBE?AVC3DVector@@XZ

@@ -1,0 +1,9 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00686f60	split_fixable	agree_pdb	2	1	unit:00870750	?GetPTCInfo@CTCBase@@SIPBVCRegisteredTCInfo@1@ABVCCharString@@@Z (00870530,self)
+SPLIT_CLOSED	006d5d30	split_fixable	agree_pdb	2	1	unit:008326a0	?UpdateAI@CThingAICreature@@IAE_N_NABVCBrainOutput@@AAVC3DVector@@@Z (008326a0,self)
+SPLIT_CLOSED	00746ec0	split_fixable	agree_pdb	2	1	unit:0087ed70	?GetPositionToMoveToForStabOn@CTCStealth@@QBE?AVC3DVector@@AAVCThing@@AAM@Z (0087ed70,self)
+SPLIT_CLOSED	0082e780	split_fixable	agree_pdb	2	1	unit:008270c0	??1CScriptedMapBrush@@UAE@XZ (00820f80,self)
+SPLIT_CLOSED	0082fb90	split_fixable	agree_pdb	2	1	unit:0082ea50	??A?$map@_KVCThingPosAndOrientation@CScriptedMapBrush@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@4@@std@@QAE (0082ea50,self)
+SPLIT_CLOSED	0084d2f0	split_fixable	agree_pdb	2	1	unit:0084db30	?IsCameraOcclusionFromTo@CBase@NCameraModes@@IBE_NABVC3DVector@@0AAV3@@Z (0084dc10,self)
+SPLIT_CLOSED	0085d0a0	split_fixable	agree_pdb	2	1	unit:0085ecf0	??1CThingMap@NThingMap@@UAE@XZ (0085ecf0,self)
+SPLIT_CLOSED	00872af0	split_fixable	agree_pdb	2	1	unit:00873030	?GetCameraPosition@CZTargetNew@NCameraModes@@AAE?AVC3DVector@@XZ (00873030,self)

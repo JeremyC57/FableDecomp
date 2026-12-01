@@ -18,6 +18,12 @@
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013BAC34 SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME (global, const; initializer 0x0121E620), was g_LeftHandAttachmentName.
+// wfn2 WN2A (2026-12-01): the callee GetDummyObjectAssumingObjectAt 0x004C0C80 moved off the row-local non-const pointer-output
+//   NGraphicAppearance::CTCGraphicAppearance model onto the shared engine/NGraphicAppearance_CTCGraphicAppearance.h (FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPER_BODY
+//   + FABLE_RETAIL_GRAPHIC_DUMMY_PASS29, the opt-ins of its landed self row, with FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT + STATIC_FOCAL (engine/CEngineGraphic.h branch, not the quarantine header) for the full
+//   retail layout, sizeof 0x5C asserted; the accessor names the class NGraphicAppearance-qualified): ?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QAE_N..PAV4@PAV5@@Z
+//   -> the Ego_r.pdb / FableWin.pdb ?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@ABVC3DVector@@ABVCRightHandedSet@@JKAAV4@AAV5@@Z
+//   (const; both outputs by reference -- R489-3: the callee writes them, the row passes its own local and its own reference).
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/CThing.h"
@@ -25,18 +31,16 @@ extern const CCharString PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME;           //
 extern const CCharString SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME;            // 0x013BAC34
 #include "engine/C3DVector.h"
 class CRightHandedSet;
-namespace NGraphicAppearance {
-struct CTCGraphicAppearance {
-    bool GetDummyObjectAssumingObjectAt(const CCharString& name, const C3DVector& position, const CRightHandedSet& orientation,
-                                        long lod, unsigned long flags, C3DVector* outPosition, CRightHandedSet* outOrientation);   // 0x004C0C80
-};
-}
-using NGraphicAppearance::CTCGraphicAppearance;
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_STATIC_FOCAL
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HELPER_BODY
+#define FABLE_RETAIL_GRAPHIC_DUMMY_PASS29
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
 
 class CTCCarryable { public:
     virtual void v00();
     CThing* ParentThing;                                // +0x04 (CTCBase)
-    CTCGraphicAppearance* GetGraphicAppearance() const { return ParentThing->GetTCGraphicAppearance(); }
+    NGraphicAppearance::CTCGraphicAppearance* GetGraphicAppearance() const { return ParentThing->GetTCGraphicAppearance(); }
 private:
     void GetInterpolatedPickupOffsetAndOrientationAt(const C3DVector& position, const CRightHandedSet& orientation,
                                                      C3DVector& outOffset, CRightHandedSet& outOrientation, bool exact) const;
@@ -49,10 +53,10 @@ void CTCCarryable::GetInterpolatedPickupOffsetAndOrientationAt(const C3DVector& 
     unsigned long flags = 0;
     if (!exact)
         flags = 0x21;
-    if (GetGraphicAppearance()->GetDummyObjectAssumingObjectAt(PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, position, orientation, 0, flags, &dummy, &outOrientation)) {
+    if (GetGraphicAppearance()->GetDummyObjectAssumingObjectAt(PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, position, orientation, 0, flags, dummy, outOrientation)) {
         outOffset = dummy - position;
         return;
     }
-    if (GetGraphicAppearance()->GetDummyObjectAssumingObjectAt(SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, position, orientation, 0, flags, &dummy, &outOrientation))
+    if (GetGraphicAppearance()->GetDummyObjectAssumingObjectAt(SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME, position, orientation, 0, flags, dummy, outOrientation))
         outOffset = dummy - position;
 }

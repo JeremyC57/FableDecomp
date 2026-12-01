@@ -1,0 +1,9 @@
+??C?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ
+??_C@_00CNPNBAHC@?$AA@
+??_C@_03JMGAKCCH@END?$AA@
+?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ
+?Get@?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ
+?GetString@CDefString@@QBE?AVCCharString@@XZ
+?GetType@CClass@@QBEKXZ
+@comp.id
+@feat.00

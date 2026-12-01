@@ -72,7 +72,9 @@ class CTCDExplosion : public CTCDriverBase  { public:
     bool  CreatedEmitter;                       // +0x3c
     bool  NeedToTriggerExplosion;               // +0x3d
     CEmitterVector Emitters;                    // +0x40
-    void UpdateDynamicExplosion();              // 0x0080D300
+    private:
+    void UpdateDynamicExplosion();              // 0x0080D300 (Ego_r.pdb ?UpdateDynamicExplosion@CTCDExplosion@@AAEXXZ, private; WN2B wfn2: was public)
+    public:
     private:
     void CreateStaticExplosion();
     public:

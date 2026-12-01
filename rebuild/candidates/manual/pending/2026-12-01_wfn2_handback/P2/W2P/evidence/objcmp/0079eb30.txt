@@ -1,0 +1,4 @@
+head leaf ?FrameUpdate@CTCPhysicalShieldSpell@@QAEXXZ 209
+new  leaf ?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ 209
+RENAME ?PlayEffect@CTCPhysicalShieldSpell@@QAEXJABVCCharString@@0PAVCThing@@J@Z -> ?PlayEffect@CTCPhysicalShieldSpell@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABVCCharString@@1PAVCThingCreatureBase@@J@Z
+LEAF RAW_EQUAL 209/209 RELOC_OFFSETS_EQUAL

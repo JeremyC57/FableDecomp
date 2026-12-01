@@ -11,22 +11,20 @@
 // Entries} at +0; the registered info is {allocator +0, type +4, CCharString name +8} (`CRegisteredTCInfo(alloc, ulong, name)`).
 // Shape: the entry is a packed 9-byte temporary (frame offset 3 of a 12-byte frame) built by an inline constructor: the
 // type is loaded into esi before the CDefString call, the flag after it, both stored once the push_back argument is out.
-class CThing;
-class CTCBase;
-class CCharString { public: void* m_pData; };
+// wfn2 WN2C (2026-12-01): the registered-TC lookup stand-in (free FindRegisteredTCInfo, row-local CRegisteredTCInfo) replaced by
+//   engine/CTCBase.h's registry (opt-ins as the landed 0x00686F60) and its Ego_r / FableWin static
+//   ?GetPTCInfo@CTCBase@@SIPBVCRegisteredTCInfo@1@ABVCCharString@@@Z (CRegisteredTCInfo: AllocFunc +0, DriverType +4, Name +8).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_REGISTRY
+#define FABLE_RETAIL_CTCBASE_REGISTRY_LOOKUP
+#include "fable_string.h"
+#include "engine/CTCBase.h"
 
 class CDefString { public:
     long TablePos;                             // +0
     CDefString(const CCharString& name);       // 0x009D5060
 };
-
-struct CRegisteredTCInfo {
-    CTCBase* (__fastcall* m_pfnAllocate)(CThing& thing);   // +0x00
-    unsigned long m_type;                      // +0x04
-    CCharString   m_name;                      // +0x08
-};
-
-const CRegisteredTCInfo* __fastcall FindRegisteredTCInfo(const CCharString& name);   // 0x00686F60
 
 #pragma pack(push, 1)
 struct CEntry {                                // CThingComponentSet::CEntry, 9 bytes
@@ -50,7 +48,7 @@ class CThingComponentSet { public:
 
 void CThingComponentSet::Add(const CCharString& name, bool flag)
 {
-    const CRegisteredTCInfo* info = FindRegisteredTCInfo(name);
+    const CTCBase::CRegisteredTCInfo* info = CTCBase::GetPTCInfo(name);
     if (info)
-        Entries.push_back(CEntry(info->m_name, info->m_type, flag));
+        Entries.push_back(CEntry(info->Name, info->DriverType, flag));
 }

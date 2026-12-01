@@ -10775,7 +10775,7 @@ address	symbol	status	leaf_given
 00787a10	?GetClassTypeName@CTCBob@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCBob@@UBE?AVCCharString@@XZ
 00787a40	?CTCBob_scalar_deleting_destructor@@YIPAXPAVCTCBob@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00787c07	?M@C00787c07@@QAEXXZ	MATCH	ManualActivate
-00787c0c	?CTCTrapBase_ManualReset@@YIXPAVCTCTrapBase@@PAX@Z	RELOCATION_MATCH	ManualReset
+00787c0c	?ManualReset@CTCTrapBase@@QAEXXZ	RELOCATION_MATCH	?ManualReset@CTCTrapBase@@QAEXXZ
 00787c1b	?GetTarget_00787c1b@CClass_00787c1b@@UAEPAVCBaseObject@@XZ	RELOCATION_MATCH	IsOpen
 00787c23	?fn_00787c23@@YIHPAUCR@@@Z	MATCH	CanRelocateData
 00787c34	?ResetTrap@CTCProjectileTrap@@QAEXXZ	MATCH	ResetTrap
@@ -10905,7 +10905,7 @@ address	symbol	status	leaf_given
 00797d70	?InsertUnique_CRetailTree_00797d70@CRetailTree_00797d70@@QAE?AUSPairIB@@ABUSValue@@@Z	RELOCATION_MATCH	InsertUnique_CRetailTree_00797d70
 00797e70	??1CRetailTree_erase00797840@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00797840@
 00798160	?GetClassTypeName@CTCUnholyPower@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCUnholyPower@@UBE?AVCCharString@@XZ
-00798310	?CTCUnholyPower_scalar_deleting_destructor@@YIPAXPAVCTCUnholyPower@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00798310	?CTCUnholyPower_scalar_deleting_destructor@@YIPAXPAVCTCUnholyPower@@HI@Z	RELOCATION_MATCH	?CTCUnholyPower_scalar_deleting_destructor@@YIPAXPAVCTCUnholyPower@@HI@Z
 00798330	??AUnholyPowerCreatureMap@@QAEAAUPerCreatureInfo@@ABQAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??A
 00798410	?push_back@?$vector@UPerEffectInfo@CTCUnholyPower@@@@QAEXABUPerEffectInfo@CTCUnholyPower@@@Z	RELOCATION_MATCH	push_back
 00798510	?OnKill@CTCForcePushed@@UAEXXZ	RELOCATION_MATCH	OnKill
@@ -10969,7 +10969,7 @@ address	symbol	status	leaf_given
 0079e300	?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ	RELOCATION_MATCH	CancelMove
 0079e3a0	?Pause@CTCPhysicalShieldSpell@@QAEXXZ	RELOCATION_MATCH	Pause
 0079e420	?PlayShieldEffects@CTCPhysicalShieldSpell@@IAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	PlayShieldEffects
-0079e500	?UninitWindow@CSystemManager@@QAEXXZ	RELOCATION_MATCH	UninitWindow
+0079e500	?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ	RELOCATION_MATCH	?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ
 0079e520	?ResumeForCutscene@CTCPhysicalShieldSpell@@QAEXXZ	RELOCATION_MATCH	ResumeForCutscene
 0079e990	??1CTCPhysicalShieldSpell@@UAE@XZ	RELOCATION_MATCH	??1CTCPhysicalShieldSpell
 0079ec80	_CTCPhysicalShieldSpell_FinalCleanup	RELOCATION_MATCH	FinalCleanup
@@ -11129,7 +11129,7 @@ address	symbol	status	leaf_given
 007b06c0	??_GCTCFishingSpot@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCFishingSpot
 007b0880	?GetPFishingRodDef@CTCFishing@@QBEPBVCFishingRodDef@@XZ	RELOCATION_MATCH	GetPFishingRodDef
 007b0ba0	?ReelInButtonPressed@CTCFishing@@QAEXXZ	RELOCATION_MATCH	ReelInButtonPressed
-007b1eb0	?GoFishing@CTCFishing@@QAEX_N@Z	RELOCATION_MATCH	GoFishing
+007b1eb0	?GoFishing@CTCFishing@@QAEX_N@Z	RELOCATION_MATCH	?GoFishing@CTCFishing@@QAEX_N@Z
 007b1f10	?Transfer@CFishingDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 007b26d0	?GetClassTypeName@CTCFishing@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCFishing@@UBE?AVCCharString@@XZ
 007b2700	?CTCFishing_scalar_deleting_destructor@@YIPAXPAVCTCFishing@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -11417,7 +11417,7 @@ address	symbol	status	leaf_given
 007d3700	?GetAdditionalInfo@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ	RELOCATION_MATCH	?GetAdditionalInfo@CTCTavernGameCoinGolf@@UAE?AVCWideString@@XZ
 007d4410	?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ	RELOCATION_MATCH	?UpdateValues@CTCTavernGameCoinGolf@@UAE_NXZ
 007d49e0	??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCTavernGameCoinGolf
-007d4a60	?vfunc_11@CTCTavernGameCoinGolf@@QAEXPAUCRenderContext@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
+007d4a60	?DrawPreparePrimitivesForRendering@CTCTavernGameCoinGolf@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCTavernGameCoinGolf@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 007d4a90	?LeaveGame@CTCTavernGameCoinGolf@@UAEXXZ	RELOCATION_MATCH	?LeaveGame@CTCTavernGameCoinGolf@@UAEXXZ
 007d4b30	?Release@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAEXXZ
 007d4b70	??1?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCTavernGameCoinGolfDef@@@@QAE@XZ
@@ -12000,7 +12000,7 @@ address	symbol	status	leaf_given
 0080c590	?UpdateExplosiveAdditionalImpulse@CTCDExplosion@@AAEXXZ	RELOCATION_MATCH	?UpdateExplosiveAdditionalImpulse@CTCDExplosion@@AAEXXZ
 0080ca20	?GiveDamageToThing@CTCDExplosion@@AAEXAAVCThingGameObject@@@Z	RELOCATION_MATCH	?GiveDamageToThing@CTCDExplosion@@AAEXAAVCThingGameObject@@@Z
 0080d0b0	?CreateStaticExplosion@CTCDExplosion@@AAEXXZ	RELOCATION_MATCH	?CreateStaticExplosion@CTCDExplosion@@AAEXXZ
-0080d750	?FrameUpdate@CTCDExplosion@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCDExplosion@@UAEXXZ	0080d750 | ?FrameUpdate@CTCDExplosion@@UAEXXZ | RELOCATION_MATCH | ?FrameUpdate@CTCDExplosion@@QAEXXZ
+0080d750	?FrameUpdate@CTCDExplosion@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCDExplosion@@UAEXXZ
 0080d970	??$__find@PAPBVCThing@@PAVCThingCreatureBase@@@std@@YIPAPBVCThing@@PAPBV1@0ABQAVCThingCreatureBase@@ABUrandom_access_iterator_tag@0@@Z	MATCH	Find_0080d970
 0080d9e0	?Find_0080d9e0@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_0080d9e0
 0080da50	??RCApplyAdditionalExplosiveImpulseIfInsideSmearedLine@@QBEXPAVCThing@@@Z	RELOCATION_MATCH	??RCApplyAdditionalExplosiveImpulseIfInsideSmearedLine
@@ -12298,7 +12298,7 @@ address	symbol	status	leaf_given
 00826dd0	??$__linear_insert@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@Z	RELOCATION_MATCH	??$__linear_insert@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@
 00826e50	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@Z	RELOCATION_MATCH	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCContainmentVolume@@
 00827040	??0CScriptedMapBrush@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CScriptedMapBrush
-008270c0	?CScriptedMapBrush_scalar_deleting_destructor@@YIPAXPAVCScriptedMapBrush@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008270c0	?CScriptedMapBrush_scalar_deleting_destructor@@YIPAXPAVCScriptedMapBrush@@HI@Z	RELOCATION_MATCH	?CScriptedMapBrush_scalar_deleting_destructor@@YIPAXPAVCScriptedMapBrush@@HI@Z
 00827350	?FinalInsertionSort_SElement12_00827350@@YIXPAUSElement12@@0USCompare@@@Z	RELOCATION_MATCH	FinalInsertionSort_SElement12_00827350
 008275b0	?ReadFromFile@?$CReplaceSerialise@VCFileFormatHeightMapCell@@VCOldFileFormatHeightMapCell6@@@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z	RELOCATION_MATCH	ReadFromFile
 00827830	?Sort@CVectorMap_T_00827830@@QAEXXZ	RELOCATION_MATCH	?Sort@CVectorMap_T_00827830@
@@ -12384,7 +12384,7 @@ address	symbol	status	leaf_given
 0082e380	?SetTheme@CScriptedMapBrush@@QAEXJJKK@Z	MATCH	SetTheme
 0082e3d0	?GetThemeBlend@CScriptedMapBrush@@QBEEJJK@Z	DIFFER(82v78)	GetThemeBlend
 0082e420	?SetThemeBlend@CScriptedMapBrush@@QAEXJJEK@Z	DIFFER(78v76)	SetThemeBlend
-0082ea50	?SetThingToMove@CScriptedMapBrush@@QAEX_KABVC3DVector@@ABVC3DAngles@@@Z	RELOCATION_MATCH	SetThingToMove
+0082ea50	?SetThingToMove@CScriptedMapBrush@@QAEX_KABVC3DVector@@ABVC3DAngles@@@Z	RELOCATION_MATCH	?SetThingToMove@CScriptedMapBrush@@QAEX_KABVC3DVector@@ABVC3DAngles@@@Z
 0082efe0	?Remove_0082efe0@CRemovalTable_0082efe0@@QAEXPAX@Z	RELOCATION_MATCH	Remove_0082efe0
 0082f020	?Remove_0082f020@CRemovalTable_0082f020@@QAEXPAX@Z	RELOCATION_MATCH	Remove_0082f020
 0082f150	?_M_insert@?$_Rb_tree@_K_KU?$_Identity@_K@std@@U?$less@_K@2@V?$allocator@_K@2@@std@@AAE?AU?$_Rb_tree_iterator@_K@2@PAU_Rb_tree_node_base@2@0AB_K0@Z	RELOCATION_MATCH	?_M_insert@?$_Rb_tree@_K_KU?$_Identity@_K@std@@
@@ -12699,7 +12699,7 @@ address	symbol	status	leaf_given
 0084d270	?AllocMain@CBaseInit@@QAEPAUCBase@@PAVCGameCameraManager@@AAUCDefPointer_CCameraModeDef@@@Z	RELOCATION_MATCH	AllocMain
 0084d2c0	?UpdateSubComponents@CBase@@QAEXXZ	MATCH	UpdateSubComponents
 0084d8b0	?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ	RELOCATION_MATCH	?GetObservedThingCurrentMeshHeight@CBase@NCameraModes@@UBEMXZ
-0084db30	?UpdateCameraOcclusion@CBase@NCameraModes@@IAEXAAVC3DVector@@@Z	RELOCATION_MATCH	UpdateCameraOcclusion
+0084db30	?UpdateCameraOcclusion@CBase@NCameraModes@@IAEXAAVC3DVector@@@Z	RELOCATION_MATCH	?UpdateCameraOcclusion@CBase@NCameraModes@@IAEXAAVC3DVector@@@Z
 0084dfe0	?Reset@CBase@NCameraModes@@QAEXXZ	RELOCATION_MATCH	Reset
 0084e390	?AddPoint@C3DFrustrum@?A0x39530b52@@QAEXABVC3DVector@@M@Z	RELOCATION_MATCH	?AddPoint@C3DFrustrum@
 0084e590	?UpdateTrackMeleeOpponents@CBase@NCameraModes@@QBEXABVC3DVector@@AAV3@@Z	RELOCATION_MATCH	?UpdateTrackMeleeOpponents@CBase@NCameraModes@@
@@ -13889,8 +13889,8 @@ address	symbol	status	leaf_given
 008a99f0	?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterfaceMethods@@QBEXAAUScriptMethods@@PAX@Z	RELOCATION_MATCH	SetThingAndCarriedItemsNotAffectedByScreenFilter
 008a9db0	?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z	RELOCATION_MATCH	?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z
 008a9dd0	?AddNewRumourToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z	RELOCATION_MATCH	?AddNewRumourToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z
-008a9e30	?AddGossipVillage@CGameScriptInterface@@UBEXABVCCharString@@0@Z	RELOCATION_MATCH	AddGossipVillage
-008a9e60	?AddGossipFactionToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z	RELOCATION_MATCH	AddGossipFactionToCategory
+008a9e30	?AddGossipVillage@CGameScriptInterface@@UBEXABVCCharString@@0@Z	RELOCATION_MATCH	?AddGossipVillage@CGameScriptInterface@@UBEXABVCCharString@@0@Z
+008a9e60	?AddGossipFactionToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z	RELOCATION_MATCH	?AddGossipFactionToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z
 008aa0d0	?AddGossip@CGameScriptInterface@@UAEXVCCharString@@@Z	RELOCATION_MATCH	?AddGossip@CGameScriptInterface@@UAEXVCCharString@@@Z
 008aa330	?AddGossipVillages@CGameScriptInterface@@UAEXVCCharString@@@Z	RELOCATION_MATCH	?AddGossipVillages@CGameScriptInterface@@UAEXVCCharString@@@Z
 008aa590	?AddGossipFactions@CGameScriptInterface@@UAEXVCCharString@@@Z	RELOCATION_MATCH	?AddGossipFactions@CGameScriptInterface@@UAEXVCCharString@@@Z
@@ -14891,7 +14891,7 @@ address	symbol	status	leaf_given
 008cafa0	?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_SummonerFlameSlice@@UAEXXZ
 008cb500	?PerformAction@CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@QAEXXZ	RELOCATION_MATCH	PerformAction
 008cb620	?Initialise@CCreatureAction_SummonerUnsheatheStrike@@UAEXXZ	RELOCATION_MATCH	Initialise
-008cb780	?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ	RELOCATION_MATCH	PerformAction
+008cb780	?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ
 008cbb90	?Initialise@CCreatureAction_SummonerFlameSlice@@UAEXXZ	RELOCATION_MATCH	Initialise
 008cbca0	??0CCreatureAction_SummonerFlameSlice@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_SummonerFlameSlice@
 008cbcf0	??0CCreatureAction_SummonerSummonInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_SummonerSummonInto@
@@ -15197,7 +15197,7 @@ address	symbol	status	leaf_given
 008d90b0	?OnDeactivate@CModeCreatureIsProjectile@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnDeactivate
 008d9350	?FrameUpdate@CModeConversation@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeConversation
 008d93c0	?OnDeactivate@CModeConversation@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CModeConversation
-008d9530	?FrameUpdate@CModeBerserk@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
+008d9530	?FrameUpdate@CModeBerserk@@QAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeBerserk@@QAEXXZ
 008d9650	?OnDeactivate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnDeactivate
 008d9740	?OnActivate@CModeJackOfBladesFloat@@QAEXXZ	RELOCATION_MATCH	OnActivate
 008d9870	?OnActivate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnActivate
@@ -15425,7 +15425,7 @@ address	symbol	status	leaf_given
 008ef2f0	?UpdateMeshes@CTCTavernGameCoinBase@@QAEXXZ	RELOCATION_MATCH	UpdateMeshes
 008ef950	?ClearBoard@CTCTavernGameCoinBase@@QAEXXZ	RELOCATION_MATCH	ClearBoard
 008efa00	?AddNewCoin@CTCTavernGameCoinBase@@QAEXABVC2DVector@@@Z	RELOCATION_MATCH	AddNewCoin
-008f0280	?UninitCopy_CElement60_008eff40_008f0280@@YIPAUCElement60_008eff40@@PAU1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CElement60_008eff40_008f0280
+008f0280	??$__uninitialized_copy@PAVCoin@@PAV1@@std@@YIPAVCoin@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCoin@@PAV1@@std@@YIPAVCoin@@PAV1@00ABU__false_type@0@@Z
 008f02e0	??$__copy@PAVCoin@@PAV1@H@std@@YIPAVCoin@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAVCoin@@
 008f03b0	?erase@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@QAEPAVCoin@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@
 008f0450	?_M_insert_overflow@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@IAEXPAVCoin@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCoin@@
@@ -28808,3 +28808,7 @@ address	symbol	status	leaf_given
 00687c80	?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z	RELOCATION_MATCH	?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
 0068e4d0	?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ
 00734320	?ResetBlockPercentageChance@CTCCombat@@QAEXXZ	RELOCATION_MATCH	?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+0079d2d0	?FinalCleanup@CTCBulletTime@@AAEXXZ	RELOCATION_MATCH	?FinalCleanup@CTCBulletTime@@AAEXXZ
+007d7ec0	?DrawPreparePrimitivesForRendering@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForRendering@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+00870750	?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z	RELOCATION_MATCH	?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z
+008a8eb0	?EntitySetAttackThingImmediately@CGameScriptInterface@@UBEXABVCScriptThing@@0_N1@Z	RELOCATION_MATCH	?EntitySetAttackThingImmediately@CGameScriptInterface@@UBEXABVCScriptThing@@0_N1@Z

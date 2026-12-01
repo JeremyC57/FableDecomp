@@ -1,0 +1,24 @@
+batch	tag	address	line	action	note
+W4	nf285	0x0099EFE0	27	pull_and_restore	relocation target of a W4 row (0099efe0); its split is not closed by W4, spelling unchanged by W4
+W4	nf291	0x008eff40	177	pull_and_restore	relocation target of a W4 row (008eff40); its split is not closed by W4 (0x008F0570 still emits the stand-in copy-ctor spelling)
+W4	nf294	0x0099e4b0	295	pull_and_restore	relocation target of a W4 row (0099e4b0); its split is not closed by W4, spelling unchanged by W4
+W4	nf294	0x0099ec30	296	pull_and_restore	relocation target of a W4 row (0099ec30); its split is not closed by W4, spelling unchanged by W4
+W4	nf302	0x006A15A0	516	pull_and_restore	the line names three binders (0x00859D80, 0x008D9530, 0x00890220); W4 ports only 0x008D9530 (the only tabled binder of the split, which the dry run closes: split_fixable -> agree_pdb); the other two are outside this pool
+W4	nf303	0x00A01B50	585	pull_and_restore	relocation target of a W4 row (00a01b50); its split is not closed by W4, spelling unchanged by W4
+W4	nf303	0x0099EAE0	592	pull_and_restore	relocation target of a W4 row (0099eae0); its split is not closed by W4, spelling unchanged by W4
+W4	nf303	0x008AE160	629	close	0x008A8EB0 builds CCreatureAction_InterruptableMidAttack through engine/CCreatureAction_InterruptableMidAttack.h (dry run split_fixable -> agree_pdb)
+W4	nf303	0x009AD410	650	pull_and_restore	relocation target of a W4 row (009ad410); its split is not closed by W4, spelling unchanged by W4
+W4	nf303	0x0073AC50	702	pull_and_restore	relocation target of a W4 row (0073ac50); its split is not closed by W4, spelling unchanged by W4
+W4	nf303	0x008AE5E0	754	close	0x008A9DD0 calls CTCAIScratchpad::AddGossip(CCharString, CCharString) through engine/CTCAIScratchpad.h (dry run split_fixable -> agree_pdb)
+W4	nf303	0x008AE810	756	close	0x008A9E30 calls CTCAIScratchpad::AddGossipVillages through engine/CTCAIScratchpad.h (dry run split_fixable -> agree_pdb)
+W4	nf303	0x008AEA40	757	close	0x008A9E60 calls CTCAIScratchpad::AddGossipFactions through engine/CTCAIScratchpad.h (dry run split_fixable -> agree_pdb)
+W4	nf303	0x007F1AC0	770	close	0x0088ED20 calls CTCDRumble::Create(const C3DVector&, float, float, bool) through engine/CTCDRumble.h (dry run split_fixable -> agree_pdb)
+W4	nf303	0x004C7990	799	close	stale table line of 0x008CB780 deleted (its object already binds PeekDefinitionManager) (dry run split_fixable -> agree_pdb)
+W4	nf303	0x0063A300	831	pull_and_restore	relocation target of a W4 row (0063a300); its split is not closed by W4 (narrowed 3 -> 2 only)
+W4	nf308	0x006AF630	1051	close	0x00880200 is CTCPhysicsBase::GetGroundHeight on engine/CTCPhysicsBase.h and binds the const GetWorldMap (dry run split_fixable -> agree_pdb)
+W4	nf310	0x00662B10	1109	close	0x008D6780 row-local declaration respelled to the PDB const reference GetAnimFromName (NF544-1) (dry run split_fixable -> agree_pdb)
+W4	nf310	0x006644F0	1110	pull_and_restore	relocation target of a W4 row (006644f0); its split is not closed by W4, spelling unchanged by W4
+W4	nf311	0x006A1440	1198	pull_and_restore	relocation target of a W4 row (006a1440); its split is not closed by W4, spelling unchanged by W4
+W4	nf314	0x0099EBF0	1377	pull_and_restore	relocation target of a W4 row (0099ebf0); its split is not closed by W4, spelling unchanged by W4
+W4	nf340	0x0040F020	2764	pull_and_restore	relocation target of a W4 row (0040f020); its split is not closed by W4, spelling unchanged by W4
+W4	nf404	0x0099B510 0x0099EAE0	3117	pull_and_restore	relocation target of a W4 row (0099eae0); its split is not closed by W4, spelling unchanged by W4

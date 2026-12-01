@@ -1,0 +1,164 @@
+{
+ "units": [
+  {
+   "addr": "0071ab20",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P1/batches/W1/rows/0071ab20.cpp",
+   "relpairs_old": [
+    [
+     "?GetStaticFocalPosIfLoaded@CTCGraphicAppearance@@QAE_NPAVC3DVector@@@Z",
+     "004c11f0"
+    ],
+    [
+     "??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z",
+     "004c3120"
+    ],
+    [
+     "?GetPos@CThing@@QBEABVC3DVector@@XZ",
+     "004c73d0"
+    ],
+    [
+     "?PeekWorld@CTCBase@@IBEABVCWorld@@XZ",
+     "00686a80"
+    ],
+    [
+     "?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ",
+     "00686d60"
+    ],
+    [
+     "??1CWideString@@QAE@XZ",
+     "0099b510"
+    ],
+    [
+     "__real@3fb33333",
+     "01265aac"
+    ],
+    [
+     "__real@44100000",
+     "01265ab0"
+    ],
+    [
+     "?g_EmoteTextHeight@@3MA",
+     "01381044"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetStaticFocalPosIfLoaded@CTCGraphicAppearance@NGraphicAppearance@@QBE_NAAVC3DVector@@@Z",
+     "004c11f0"
+    ],
+    [
+     "??0CEnginePrimitiveText@@QAE@_KABVC3DVector@@MABVCWideString@@ABVCFontBank@@ABVCRGBColour@@_NW4EEngineInterpolationSet@@@Z",
+     "004c3120"
+    ],
+    [
+     "?GetPos@CThing@@QBEABVC3DVector@@XZ",
+     "004c73d0"
+    ],
+    [
+     "?PeekWorld@CTCBase@@IBEABVCWorld@@XZ",
+     "00686a80"
+    ],
+    [
+     "?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ",
+     "00686d60"
+    ],
+    [
+     "??1CWideString@@QAE@XZ",
+     "0099b510"
+    ],
+    [
+     "__real@3fb33333",
+     "01265aac"
+    ],
+    [
+     "__real@44100000",
+     "01265ab0"
+    ],
+    [
+     "?g_EmoteTextHeight@@3MA",
+     "01381044"
+    ]
+   ],
+   "head_symbol": "?DrawEmoteTypeText@CTCEmoteIcon@@ABEXABVCEnginePrimitivePrepareInfo@@@Z",
+   "new_symbol": "?DrawEmoteTypeText@CTCEmoteIcon@@ABEXABVCEnginePrimitivePrepareInfo@@@Z"
+  },
+  {
+   "addr": "00705190",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P1/batches/W1/rows/00705190.cpp",
+   "relpairs_old": [
+    [
+     "?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QAE_NABVCCharString@@ABVC3DVector@@ABVCRightHandedSet@@JKPAV4@PAV5@@Z",
+     "004c0c80"
+    ],
+    [
+     "?PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B",
+     "013bac30"
+    ],
+    [
+     "?SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B",
+     "013bac34"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@ABVC3DVector@@ABVCRightHandedSet@@JKAAV4@AAV5@@Z",
+     "004c0c80"
+    ],
+    [
+     "?PRIMARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B",
+     "013bac30"
+    ],
+    [
+     "?SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME@@3VCCharString@@B",
+     "013bac34"
+    ]
+   ],
+   "head_symbol": "?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@ABEXABVC3DVector@@ABVCRightHandedSet@@AAV2@AAV3@_N@Z",
+   "new_symbol": "?GetInterpolatedPickupOffsetAndOrientationAt@CTCCarryable@@ABEXABVC3DVector@@ABVCRightHandedSet@@AAV2@AAV3@_N@Z"
+  },
+  {
+   "addr": "00787c0c",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P1/batches/W1/rows/00787c0c.cpp",
+   "relpairs_old": [
+    [
+     "@Cleanup@8",
+     "00787bf1"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?Reset@CTCTrapBase@@IAEXXZ",
+     "00787bf1"
+    ]
+   ],
+   "head_symbol": "?CTCTrapBase_ManualReset@@YIXPAVCTCTrapBase@@PAX@Z",
+   "new_symbol": "?ManualReset@CTCTrapBase@@QAEXXZ"
+  },
+  {
+   "addr": "00798310",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P1/batches/W1/rows/00798310.cpp",
+   "relpairs_old": [
+    [
+     "?CTCUnholyPower_dtor@@YIXPAVCTCUnholyPower@@@Z",
+     "00794ac0"
+    ],
+    [
+     "??3@YAXPAX@Z",
+     "00bfe9bc"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CTCUnholyPower@@UAE@XZ",
+     "00794ac0"
+    ],
+    [
+     "??3@YAXPAX@Z",
+     "00bfe9bc"
+    ]
+   ],
+   "head_symbol": "?CTCUnholyPower_scalar_deleting_destructor@@YIPAXPAVCTCUnholyPower@@HI@Z",
+   "new_symbol": "?CTCUnholyPower_scalar_deleting_destructor@@YIPAXPAVCTCUnholyPower@@HI@Z"
+  }
+ ]
+}

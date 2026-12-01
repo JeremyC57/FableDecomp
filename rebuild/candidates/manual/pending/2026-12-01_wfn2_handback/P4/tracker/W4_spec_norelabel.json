@@ -1,0 +1,449 @@
+{
+ "units": [
+  {
+   "addr": "00880200",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/00880200.cpp",
+   "relpairs_old": [
+    [
+     "@FableSpellConsume_880200@4",
+     "0063a300"
+    ],
+    [
+     "_FableSpellWrap_880200@4",
+     "006af630"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z",
+     "0063a300"
+    ],
+    [
+     "?GetWorldMap@CTCPhysicsBase@@IBEABVCWorldMap@@XZ",
+     "006af630"
+    ]
+   ],
+   "head_symbol": "?AddChild@CSpellContainerList@@QAEXPAX@Z",
+   "new_symbol": "?GetGroundHeight@CTCPhysicsBase@@QAEMABVC3DVector@@@Z"
+  },
+  {
+   "addr": "008a8eb0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/008a8eb0.cpp",
+   "relpairs_old": [
+    [
+     "??1CCombatActionBase@@UAE@XZ",
+     "0062e900"
+    ],
+    [
+     "?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z",
+     "006644f0"
+    ],
+    [
+     "??0CCreatureAction_AttackThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z",
+     "008ae160"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??1CCombatActionBase@@UAE@XZ",
+     "0062e900"
+    ],
+    [
+     "?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z",
+     "006644f0"
+    ],
+    [
+     "??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z",
+     "008ae160"
+    ]
+   ],
+   "head_symbol": "?EntitySetAttackThingImmediately@CGameScriptInterface@@UBEXABVCScriptThing@@0_N1@Z",
+   "new_symbol": "?EntitySetAttackThingImmediately@CGameScriptInterface@@UBEXABVCScriptThing@@0_N1@Z"
+  },
+  {
+   "addr": "008a9dd0",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/008a9dd0.cpp",
+   "relpairs_old": [
+    [
+     "?CGameScriptInterface_AddRumourToCategoryEx@@YGXVCCharString@@0@Z",
+     "008ae5e0"
+    ],
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?AddGossip@CTCAIScratchpad@@SIXVCCharString@@0@Z",
+     "008ae5e0"
+    ],
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ]
+   ],
+   "head_symbol": "?AddNewRumourToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z",
+   "new_symbol": "?AddNewRumourToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z"
+  },
+  {
+   "addr": "008a9e30",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/008a9e30.cpp",
+   "relpairs_old": [
+    [
+     "?CGameScriptInterface_AddGossipVillageEx@@YGXVCCharString@@0@Z",
+     "008ae810"
+    ],
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?AddGossipVillages@CTCAIScratchpad@@SIXVCCharString@@0@Z",
+     "008ae810"
+    ],
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ]
+   ],
+   "head_symbol": "?AddGossipVillage@CGameScriptInterface@@UBEXABVCCharString@@0@Z",
+   "new_symbol": "?AddGossipVillage@CGameScriptInterface@@UBEXABVCCharString@@0@Z"
+  },
+  {
+   "addr": "008a9e60",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/008a9e60.cpp",
+   "relpairs_old": [
+    [
+     "?AddGossipFactionToCategory_Impl@@YGXVCCharString@@0@Z",
+     "008aea40"
+    ],
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?AddGossipFactions@CTCAIScratchpad@@SIXVCCharString@@0@Z",
+     "008aea40"
+    ],
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ]
+   ],
+   "head_symbol": "?AddGossipFactionToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z",
+   "new_symbol": "?AddGossipFactionToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z"
+  },
+  {
+   "addr": "008cb780",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/008cb780.cpp",
+   "relpairs_old": [
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "0040f020"
+    ],
+    [
+     "?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ",
+     "004c7990"
+    ],
+    [
+     "??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z",
+     "00669640"
+    ],
+    [
+     "?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ",
+     "00692910"
+    ],
+    [
+     "?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ",
+     "006a1440"
+    ],
+    [
+     "?RemoveThing@CTCCarrying@@QAEXAAVCThing@@@Z",
+     "006a19b0"
+    ],
+    [
+     "?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z",
+     "006a1f80"
+    ],
+    [
+     "?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z",
+     "007355f0"
+    ],
+    [
+     "?PerformAction@CCreatureAction_SheatheWeapons@@UAEXXZ",
+     "008b7b10"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "??0CCharString@@QAE@PBDJ@Z",
+     "0099ebf0"
+    ],
+    [
+     "?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z",
+     "009ad410"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "0040f020"
+    ],
+    [
+     "?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ",
+     "004c7990"
+    ],
+    [
+     "??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z",
+     "00669640"
+    ],
+    [
+     "?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ",
+     "00692910"
+    ],
+    [
+     "?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ",
+     "006a1440"
+    ],
+    [
+     "?RemoveThing@CTCCarrying@@QAEXAAVCThing@@@Z",
+     "006a19b0"
+    ],
+    [
+     "?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z",
+     "006a1f80"
+    ],
+    [
+     "?SetCombatType@CTCCombat@@QAEXABV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z",
+     "007355f0"
+    ],
+    [
+     "?PerformAction@CCreatureAction_SheatheWeapons@@UAEXXZ",
+     "008b7b10"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "??0CCharString@@QAE@PBDJ@Z",
+     "0099ebf0"
+    ],
+    [
+     "?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z",
+     "009ad410"
+    ],
+    [
+     "?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ",
+     "00a01b50"
+    ]
+   ],
+   "head_symbol": "?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ",
+   "new_symbol": "?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ"
+  },
+  {
+   "addr": "008d6780",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/008d6780.cpp",
+   "relpairs_old": [
+    [
+     "?GetAnimFromName@CThingCreatureBase@@QAEPAVCAnimationEntry@@ABVCCharString@@PBVCAnimFilterBase@@J@Z",
+     "00662b10"
+    ],
+    [
+     "?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z",
+     "0070c050"
+    ],
+    [
+     "?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z",
+     "0070d580"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "??0CCharString@@QAE@PBDJ@Z",
+     "0099ebf0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@J@Z",
+     "00662b10"
+    ],
+    [
+     "?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z",
+     "0070c050"
+    ],
+    [
+     "?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z",
+     "0070d580"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "??0CCharString@@QAE@PBDJ@Z",
+     "0099ebf0"
+    ]
+   ],
+   "head_symbol": "?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z",
+   "new_symbol": "?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z"
+  },
+  {
+   "addr": "008d9530",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/008d9530.cpp",
+   "relpairs_old": [
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "0040f020"
+    ],
+    [
+     "?GetWeaponClass@WeaponMethods@@QBEJXZ",
+     "005da7f0"
+    ],
+    [
+     "?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ",
+     "006a1440"
+    ],
+    [
+     "?IsThingCarryingMeleeWeapon@@YI_NPBUThingNative@@@Z",
+     "006a15a0"
+    ],
+    [
+     "?BaseFrameUpdate@CModeBerserk@@QAEXXZ",
+     "0073ac50"
+    ],
+    [
+     "?SetCurrentGroupName@CAnimFilterOfGroup@@QAEXABVCCharString@@@Z",
+     "0073dff0"
+    ],
+    [
+     "??0CCharString@@QAE@XZ",
+     "0099e4b0"
+    ],
+    [
+     "??9CCharString@@QBE_NABV0@@Z",
+     "0099e900"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ],
+    [
+     "??4CCharString@@QAEABV0@PBD@Z",
+     "0099efe0"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z",
+     "0040f020"
+    ],
+    [
+     "?GetWeaponClass@WeaponMethods@@QBEJXZ",
+     "005da7f0"
+    ],
+    [
+     "?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ",
+     "006a1440"
+    ],
+    [
+     "?IsThingCarryingMeleeWeapon@CTCCarrying@@SI_NABVCThing@@@Z",
+     "006a15a0"
+    ],
+    [
+     "?BaseFrameUpdate@CModeBerserk@@QAEXXZ",
+     "0073ac50"
+    ],
+    [
+     "?SetCurrentGroupName@CAnimFilterOfGroup@@QAEXABVCCharString@@@Z",
+     "0073dff0"
+    ],
+    [
+     "??0CCharString@@QAE@XZ",
+     "0099e4b0"
+    ],
+    [
+     "??9CCharString@@QBE_NABV0@@Z",
+     "0099e900"
+    ],
+    [
+     "??1CCharString@@QAE@XZ",
+     "0099eae0"
+    ],
+    [
+     "??0CCharString@@QAE@ABV0@@Z",
+     "0099ec30"
+    ],
+    [
+     "??4CCharString@@QAEABV0@PBD@Z",
+     "0099efe0"
+    ]
+   ],
+   "head_symbol": "?FrameUpdate@CModeBerserk@@QAEXXZ",
+   "new_symbol": "?FrameUpdate@CModeBerserk@@QAEXXZ"
+  },
+  {
+   "addr": "008f0280",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/008f0280.cpp",
+   "relpairs_old": [
+    [
+     "??0CElement60_008eff40@@QAE@ABU0@@Z",
+     "008eff40"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "??0Coin@@QAE@ABV0@@Z",
+     "008eff40"
+    ]
+   ],
+   "head_symbol": "?UninitCopy_CElement60_008eff40_008f0280@@YIPAUCElement60_008eff40@@PAU1@00UCRetailAllocator@@@Z",
+   "new_symbol": "??$__uninitialized_copy@PAVCoin@@PAV1@@std@@YIPAVCoin@@PAV1@00ABU__false_type@0@@Z"
+  },
+  {
+   "addr": "0088ed20",
+   "src": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/batches/W4/rows/0088ed20.cpp",
+   "relpairs_old": [
+    [
+     "?CGSI_Rumble_Create@@YIXPBVC3DVector@@EMM@Z",
+     "007f1ac0"
+    ],
+    [
+     "?CGSI_Rumble_Hundred@@3MB",
+     "01230a08"
+    ]
+   ],
+   "relpairs_new": [
+    [
+     "?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@MM_N@Z",
+     "007f1ac0"
+    ],
+    [
+     "?CGSI_Rumble_Hundred@@3MB",
+     "01230a08"
+    ]
+   ],
+   "head_symbol": "?CameraEarthquakeIntensityAtPos@CGameScriptInterface@@UBEXABVC3DVector@@MM@Z",
+   "new_symbol": "?CameraEarthquakeIntensityAtPos@CGameScriptInterface@@UBEXABVC3DVector@@MM@Z"
+  }
+ ],
+ "table_add_file": "/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn2/P4/tracker/W4_table_add.tsv"
+}

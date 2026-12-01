@@ -1,0 +1,9 @@
+?FindRef_free_AreThingsAllies_0@@YAPAXXZ
+?FindRef_free_AreThingsEnemies_1@@YAPAXXZ
+?FindRef_free_IS_THING_ALIVE_2@@YAPAXXZ
+?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ
+?erase@CRetailThingPointerList@@QAE?AUiterator@1@U21@@Z
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z

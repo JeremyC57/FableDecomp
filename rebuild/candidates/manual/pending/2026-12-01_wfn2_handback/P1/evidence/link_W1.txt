@@ -1,0 +1,13 @@
+## HEAD set: 0071ab20.obj 00705190.obj 00787c0c.obj 00798310.obj 00787bf1.obj 00794ac0.obj 004c0c80.obj 004c11f0.obj h_00787c0c_plant.obj
+duplicates 1
+  DUP h_00787c0c_plant.obj ?CTCTrapBase_ManualReset@@YIXPAVCTCTrapBase@@PAX@Z in 00787c0c.obj;
+UNRESOLVED 1 ?CTCUnholyPower_dtor@@YIXPAVCTCUnholyPower@@@Z
+UNRESOLVED 1 ?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QAE_NABVCCharString@@ABVC3DVector@@ABVCRightHandedSet@@JKPAV4@PAV5@@Z
+UNRESOLVED 1 ?GetStaticFocalPosIfLoaded@CTCGraphicAppearance@@QAE_NPAVC3DVector@@@Z
+UNRESOLVED 1 ?_M_erase@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@Z
+UNRESOLVED 2 @Cleanup@8
+## new set: 0071ab20.obj 00705190.obj 00787c0c.obj 00798310.obj 00787bf1.obj 00794ac0.obj 004c0c80.obj 004c11f0.obj n_00787c0c_plant.obj
+duplicates 1
+  DUP n_00787c0c_plant.obj ?ManualReset@CTCTrapBase@@QAEXXZ in 00787c0c.obj;
+UNRESOLVED 1 ?_M_erase@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@Z
+LK_DONE

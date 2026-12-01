@@ -1,0 +1,21 @@
+--- /home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/agent_tools/nf491/runpair481.sh	2026-12-01 07:04:58.721011386 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/agentNF569/tools/runpair481.sh	2026-12-01 07:45:02.514463630 +0000
+@@ -4,7 +4,8 @@
+ # wd_<b>h / wd_<b>n. Runs from work/rsroot (symlinked src/include/tests, COPIED catalog + oracles) with FABLE_ROOT=rsroot, so nothing
+ # it writes can reach the repo. NF443 runpair.sh with clean.py instead of rm (NF481). Launch with nohup; the vland lines carry timeout.
+ set -u
+-: ${S:?}; W=$S/w22/agentNF491; b=$1; B=$W/batches/$b; CLEAN=/home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/clean.py
++[ -e /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/LANDING_IN_PROGRESS ] && { echo "LANDING_IN_PROGRESS: refused"; exit 3; }
++: ${S:?}; W=$S/w22/agentNF569; b=$1; B=$W/batches/$b; CLEAN=/home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/clean.py
+ source $S/wine/env.sh >/dev/null 2>&1; export S; unset TMPDIR TMP; export PYTHONDONTWRITEBYTECODE=1; export FABLE_ROOT=$W/work/rsroot
+ cd $W/work/rsroot
+ LT=tools/decomp_pipeline/linux_lane/lane_tools
+@@ -27,7 +28,7 @@
+ PY
+ for k in h n; do
+   python3 $CLEAN $W $W/work/wd_$b > /dev/null
+-  timeout 3000 env LANDVERIFY_WORK=$W/work/wd_$b python3 -u $LT/vland.py $W/work/p_${b}${k}/payload.json $W/work/p_${b}${k}/oracle.tsv --recheck-landed > $W/work/vland_${b}${k}.log 2>&1
++  timeout 900 env LANDVERIFY_WORK=$W/work/wd_$b python3 -u $LT/vland.py $W/work/p_${b}${k}/payload.json $W/work/p_${b}${k}/oracle.tsv --recheck-landed > $W/work/vland_${b}${k}.log 2>&1
+   python3 $CLEAN $W $W/work/wd_${b}${k} > /dev/null; mv $W/work/wd_$b $W/work/wd_${b}${k}
+ done
+ echo RUNPAIR_DONE > $W/work/runpair_${b}.done

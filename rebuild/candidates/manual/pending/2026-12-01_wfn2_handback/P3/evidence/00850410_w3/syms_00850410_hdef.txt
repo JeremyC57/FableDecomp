@@ -1,0 +1,5 @@
+??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z
+??_7CPhysicsForceModelBase@@6B@
+?Slot00@CPhysicsForceModelBase@@UAEXXZ
+@comp.id
+@feat.00

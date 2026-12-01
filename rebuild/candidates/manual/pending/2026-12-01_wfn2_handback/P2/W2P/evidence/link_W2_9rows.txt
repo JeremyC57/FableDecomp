@@ -1,0 +1,19 @@
+## set 0: 19 objects, duplicates 1 
+  DUP ?UninitWindow@CSystemManager@@QAEXXZ plant_0079e500.obj 0079e500.obj;
+## set 1: 19 objects, duplicates 2 
+  DUP ?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ plant_0079e500.obj 0079e500.obj;
+  DUP ?GetString@CDefString@@QBE?AVCCharString@@XZ 00415d70.obj 0079eb30.obj;
+## added by set 1: 2
+  NEWDUP ?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ plant_0079e500.obj 0079e500.obj;
+  NEWDUP ?GetString@CDefString@@QBE?AVCCharString@@XZ 00415d70.obj 0079eb30.obj;
+
+# Reading (WN2B, final-text objects):
+# - Plant control met: set 0 = 1 (?UninitWindow, the plant), set 1 = plant ?CancelForCutscene + the stated GetString line (link_W2_expected.txt).
+# - set 1 gate result: 1 new duplicate besides the plant: ?GetString@CDefString@@QBE?AVCCharString@@XZ, 0x00415D70 owner object
+#   (COMDAT selection NoDuplicates) v the pick-any (selection Any) copy 0x0079E300 / 0x0079EB30 now emit from the plain engine/CDefString.h
+#   inline body. The copies are identical: llvm-objdump -dr of the symbol (instructions + relocation symbols) md5-equal in 00415d70.obj,
+#   0079e300.obj and 0079eb30.obj (work/gs_md5); pk_all: EQ EQ 00415d70 pickany 25 25 leafref n reach n (R524-1 allows the copy).
+#   Not a row-level fix (OUTOFLINE_GETSTRING turns the leaf's inline expansion into a call; FORCEINLINE_GETSTRING still emits the copy, the
+#   9 HEAD rows of NAME_FIXES_QUEUE land1120nf159 DEBT). The digest gate reads 0 new duplicates, so this is RULINGS_NEEDED RN-W2B-2;
+#   default if no ruling: unit 0079e300 (0x0079E300 + 0x0079EB30) is dropped from W2. Fix: F-W2B-6 (owner copy made pick-any).
+# - 0x00661F90 definer (cen_c3) added for the 0x00815C40 GetCombatRadius const respell: no duplicate on it.

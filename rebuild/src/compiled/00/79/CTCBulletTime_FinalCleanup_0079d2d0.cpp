@@ -11,7 +11,7 @@
 //   `?FinalCleanup@CTCBulletTime@@AAEXXZ` (private). The catalog's "ETCInterface_OnUpdate" is descriptive.
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (two inline GetInterface lookups: 0x8C = CTCHaste,
 //   bitset word +0x30 bit 12; 0x46, byte +0x28 bit 6), CTCHaste's map<void*, float>::erase(const key&) 0x0058119B and
-//   CTCHaste::RecalculateMultiplier 0x00800020 (the inline RemoveMultiplier; its out-of-line /Os copy is 0x0058148D).
+//   CTCHaste::UpdateActionSpeedMultiplier 0x00800020 (the inline RemoveMultiplier; its out-of-line /Os copy is 0x0058148D).
 // Layout: CTCBulletTime (Ego_r.pdb = retail here): Pausable +0x54; CTCHaste Multipliers +0x18; the 0x46 component's bool
 //   +0x1c (the landed Pause 0x0079CF30 / ImmediateCancel 0x0079D020 clear it too; 0x46 is called CTCCarrying elsewhere).
 // Shape: `Pausable = false` first; each component through the out-parameter GetInterface (the single frame word holds the
@@ -32,12 +32,13 @@ class CTCHaste {                                         // interface 0x8C
 public:
     unsigned char  _pad00[0x18];
     CMultiplierMap Multipliers;                          // +0x18
-    void RecalculateMultiplier();                        // 0x00800020
     void RemoveMultiplier(void* source)
     {
         Multipliers.erase(source);
-        RecalculateMultiplier();
+        UpdateActionSpeedMultiplier();
     }
+private:
+    void UpdateActionSpeedMultiplier();                  // 0x00800020 (Ego_r.pdb ?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ, private; WN2B wfn2: was RecalculateMultiplier, public)
 };
 
 class CTCInterface46 {                                   // interface 0x46 component

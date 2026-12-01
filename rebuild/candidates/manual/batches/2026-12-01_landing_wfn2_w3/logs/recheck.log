@@ -1,0 +1,34 @@
+addr       parity           behav  name
+008270c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0082ea50   RELOCATION_MATCH PASS   SetThingToMove
+008326a0   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008326a0   RELOCATION_MATCH PASS   UpdateMovement
+0084db30   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0084db30   RELOCATION_MATCH PASS   UpdateCameraOcclusion
+00870750   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00870750   WARN SHARED_HEADER_AVAILABLE CThingComponentSet (engine/CThingComponentSet.h)
+00870750   WARN RELOC_NAME: ?push_back@CSmallVector_CEntry@@QAEXABUCEntry@@@Z -> 00870480 labelled 'CThingComponentSet::Add'
+00870750   RELOCATION_MATCH PASS   Add
+00873030   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00873030   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00873030   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00873030   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00873030   RELOCATION_MATCH PASS   Update
+0087ed70   WARN SHARED_HEADER_AVAILABLE CTCStealth (engine/CTCStealth.h)
+0087ed70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0087ed70   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+0087ed70   WARN SHARED_HEADER_AVAILABLE CCombatAction_StabThing (engine/CCombatAction_StabThing.h)
+0087ed70   RELOCATION_MATCH PASS   GetNextPos
+
+WINS: 7
+  008270c0 RELOCATION_MATCH CScriptedMapBrush::?CScriptedMapBrush_scalar_deleting_destructor@@YIPAXPAVCScriptedMapBrush@@HI@Z
+  0082ea50 RELOCATION_MATCH CScriptedMapBrush::?SetThingToMove@CScriptedMapBrush@@QAEX_KABVC3DVector@@ABVC3DAngles@@@Z
+  008326a0 RELOCATION_MATCH CThingAICreature::?UpdateMovement@CThingAICreature@@IAEXM@Z
+  0084db30 RELOCATION_MATCH NCameraModes::CBase::?UpdateCameraOcclusion@CBase@NCameraModes@@IAEXAAVC3DVector@@@Z
+  00870750 RELOCATION_MATCH CThingComponentSet::?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z
+  00873030 RELOCATION_MATCH NCameraModes::CZTargetNew::?Update@CZTargetNew@NCameraModes@@UAEXXZ
+  0087ed70 RELOCATION_MATCH CCombatAction_StabThing::?GetNextPos@CCombatAction_StabThing@@UBE?AVC3DVector@@XZ

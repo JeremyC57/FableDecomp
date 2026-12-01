@@ -1,0 +1,10 @@
+addr       parity           behav  name
+008326a0   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008326a0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008326a0   RELOCATION_MATCH PASS   UpdateMovement
+
+WINS: 1
+  008326a0 RELOCATION_MATCH CThingAICreature::?UpdateMovement@CThingAICreature@@IAEXM@Z

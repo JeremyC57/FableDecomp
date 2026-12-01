@@ -1,0 +1,7 @@
+batch	tag	address	line	action	note
+W2P	nf303	0x0099EAE0	594	pull_and_restore	relocation target of a W2P row, spelling unchanged by W2P
+W2P	nf303	0x004C9840	803	pull_and_restore	relocation target of a W2P row, spelling unchanged by W2P
+W2P	nf307	0x0079DEB0	1040	close	port: 0x0079E300 + co-binder 0x0079EB30 bind the PDB protected ?PlayEffect@CTCPhysicalShieldSpell@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABVCCharString@@1PAVCThingCreatureBase@@J@Z on engine/CTCPhysicalShieldSpell.h (batch W2P, pending RN-W2B-2) (dry run split_fixable -> agree_pdb)
+W2P	nf309	0x009D49B0	1283	pull_and_restore	relocation target of a W2P row, spelling unchanged by W2P
+W2P	nf314	0x0099EBF0	1380	pull_and_restore	relocation target of a W2P row, spelling unchanged by W2P
+W2P	nf404	0x0099B510 0x0099EAE0	3120	pull_and_restore	relocation target of a W2P row, spelling unchanged by W2P

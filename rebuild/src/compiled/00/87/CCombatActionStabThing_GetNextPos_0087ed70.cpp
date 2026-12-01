@@ -32,7 +32,10 @@ union PhysicsSlot {void* Address;void(PhysicsView::*SetFacingAngleXY)(float);};
 FABLE_STATIC_ASSERT(sizeof(PhysicsSlot)==4);
 #endif
 struct PhysicsView:CTCPhysicsBase {FABLE_FORCEINLINE void SetFacingAngleXY(const float& angle){(this->*reinterpret_cast<PhysicsSlot*>(__vftable)[66].SetFacingAngleXY)(angle);}}; //slot66=00723760 nativeCTCPhysicsStandard
-class CTCStealth { public:C3DVector GetPositionToMoveToForStabOn(Creature& target,float& angle)const;}; //00746EC0
+class CThing;
+// wfn2 WN2C (2026-12-01): parameter respelled Creature& -> CThing& (Ego_r / FableWin ?GetPositionToMoveToForStabOn@CTCStealth@@QBE?AVC3DVector@@AAVCThing@@AAM@Z,
+//   the engine/CTCStealth.h declaration, NF544-1); the Creature model derives from CThing at offset 0, so the argument is the same address.
+class CTCStealth { public:C3DVector GetPositionToMoveToForStabOn(CThing& target,float& angle)const;}; //00746EC0
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>

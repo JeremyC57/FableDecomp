@@ -1,0 +1,7 @@
+z3c230.cpp
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P3\drafts\z3c230.cpp(15) : error C2039: 'SerialiseGameState' : is not a member of 'CThingSwitch'
+        Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P3\work\rsroot\rebuild\include\engine\CThingSwitch.h(6) : see declaration of 'CThingSwitch'
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P3\drafts\z3c230.cpp(15) : error C2065: 'CPersistContext' : undeclared identifier
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P3\drafts\z3c230.cpp(15) : error C2065: 'context' : undeclared identifier
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P3\drafts\z3c230.cpp(16) : error C2448: 'SerialiseGameState' : function-style initializer appears to be a function definition
+RC 2

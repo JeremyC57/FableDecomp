@@ -1,0 +1,5 @@
+# leaf ?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+EQ	EQ	00415d70	b	pickany	25	25	n	n	?GetString@CDefString@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ

@@ -1,0 +1,11 @@
+## HEAD set: 0048c700.obj 0048ca60.obj 00850330.obj 008501e0.obj 00850280.obj plant_00850330.obj
+duplicates 2
+  DUP 008501e0.obj ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z in 0048ca60.obj;
+  DUP plant_00850330.obj ??1CPhysicsCollisionPointsObject@NCameraModes@@QAE@XZ in 00850330.obj;
+## new set: 00850410.obj 0048c700.obj 0048ca60.obj 00850330.obj 008501e0.obj 00850280.obj plant_00850330.obj
+duplicates 3
+  DUP 00850330.obj ??1CPhysicsCollisionPointsObject@NCameraModes@@QAE@XZ in 00850410.obj;
+  DUP 008501e0.obj ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z in 0048ca60.obj;
+  DUP plant_00850330.obj ??1CPhysicsCollisionPointsObject@NCameraModes@@QAE@XZ in 00850410.obj;
+UNRESOLVED 1 ??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z
+LK_DONE

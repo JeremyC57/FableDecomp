@@ -1,0 +1,5 @@
+00856dd0.cpp
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P3\drafts\00856dd0.cpp(16) : error C2011: 'CMeshDataBank' : 'class' type redefinition
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P3\drafts\00856dd0.cpp(49) : error C2039: 'PeekAnimation' : is not a member of 'CMeshDataBank'
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P3\drafts\00856dd0.cpp(49) : error C2227: left of '->GetNonLoopingDuration' must point to class/struct/union
+RC 2

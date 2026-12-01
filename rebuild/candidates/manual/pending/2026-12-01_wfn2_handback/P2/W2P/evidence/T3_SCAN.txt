@@ -1,0 +1,6 @@
+594	nf303	0099eae0	target	0x0099EAE0	port (census)
+803	nf303	004c9840	target	0x004C9840	port (census)
+1040	nf307	0079deb0	target	0x0079DEB0	port
+1283	nf309	009d49b0	target	0x009D49B0	port
+1380	nf314	0099ebf0	target	0x0099EBF0	port (census)
+3120	nf404	0099eae0	target	0x0099B510 0x0099EAE0	sweep

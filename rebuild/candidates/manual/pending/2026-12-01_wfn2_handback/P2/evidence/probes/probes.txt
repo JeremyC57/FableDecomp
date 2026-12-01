@@ -1,0 +1,20 @@
+d2d0	0079d2d0 RELOCATION_MATCH PASS FinalCleanup
+d2d0r	0079d2d0 RELOCATION_MATCH PASS FinalCleanup
+d750	0080d750 RELOCATION_MATCH PASS FrameUpdate
+1eb0	007b1eb0 RELOCATION_MATCH PASS GoFishing
+9410	007e9410 RELOCATION_MATCH PASS OnKill
+e500	0079e500 RELOCATION_MATCH PASS UninitWindow
+e300	0079e300 DIFFER(178v155) PASS CancelMove
+e300h	0079e300 RELOCATION_MATCH PASS CancelMove
+e300b	0079e300 RELOCATION_MATCH PASS CancelMove
+4a60	007d4a60 RELOCATION_MATCH PASS DrawPreparePrimitivesForRendering
+5c40	00815c40 RELOCATION_MATCH PASS GetFirstIntersectionWithTriangle
+4d90a	00814d90 DIFFER(118v122) PASS GetFirstIntersectionWithTriangle
+4d90b	00814d90 RELOCATION_MATCH PASS GetFirstIntersectionWithTriangle
+9800a	007a9800 RELOCATION_MATCH[/EHsc] PASS `scalar_deleting_destructor'
+9800b	007a9800 RELOCATION_MATCH PASS `scalar_deleting_destructor'
+dac7a	007bdac7 SRC_FAIL PASS UpdateCollision
+# zs (VC7.1 /Zs, verify_and_land include set, FABLE_ROOT=work/rsroot), first diagnostics of the three SRC_FAIL probes (zs_*.txt):
+zs	007eb110	C2259 'CCreatureAction_PickupGameObject' : cannot instantiate abstract class (CCreatureActionBase::PerformAction / Clone pure; engine/CCreatureAction_PickupGameObject.h FABLE_RETAIL_ opt-in declares neither)
+zs	007edcd0	C2259 'CCreatureAction_SheatheItemToInventory' (row-local model on the retail CCreatureActionBase) : cannot instantiate abstract class (PerformAction / Clone pure); engine/CCreatureAction_UseWallMount.h itself is concrete
+zs	007eeb20	C2248 'CTCSmashableBase::Definition' : cannot access private member (engine/CTCSmashableBase.h line 35, private:)

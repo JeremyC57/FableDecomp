@@ -1,0 +1,4 @@
+head leaf ?UpdateDesiredPos@CTrack@NCameraModes@@QAEXAAVC3DVector@@@Z 209
+new  leaf ?UpdateDesiredPos@CTrack@NCameraModes@@QAEXAAVC3DVector@@@Z 209
+RENAME ?Refresh_0084d080@CTrack@NCameraModes@@QAEXXZ -> ?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ
+LEAF RAW_EQUAL 209/209 RELOC_OFFSETS_EQUAL

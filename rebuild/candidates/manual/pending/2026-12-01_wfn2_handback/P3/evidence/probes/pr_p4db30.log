@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0084db30   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0084db30   RELOCATION_MATCH PASS   UpdateCameraOcclusion
+
+WINS: 1
+  0084db30 RELOCATION_MATCH NCameraModes::CBase::?UpdateCameraOcclusion@CBase@NCameraModes@@IAEXAAVC3DVector@@@Z

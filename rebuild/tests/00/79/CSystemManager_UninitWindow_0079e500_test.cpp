@@ -1,10 +1,21 @@
-#include "rebuild_abi.h"
+// Behaviour test for 0x0079E500 CTCPhysicalShieldSpell::CancelForCutscene: the first call sets CutSceneCancelled (+0x46) and stops the
+// looping sound (+0x40); a second call does nothing. Prints the catalog PassPattern UW_79e500_OK (kept from the HEAD test).
 #include <cstdio>
-static int g_called=0; static void *g_h=0;
-extern "C" void FABLE_STDCALL FableUninit_79e500(void *h){ g_called++; g_h=h; }
-class CSystemManager { public: char pad[0x40]; void *m_handle; char pad2[0x46-0x44]; char m_done; void UninitWindow(); };
-void CSystemManager::UninitWindow(){ if(m_done) return; void *h=m_handle; m_done=1; FableUninit_79e500(h); }
-int main(){ CSystemManager o; int x; o.m_handle=&x; o.m_done=0;
- o.UninitWindow(); if(g_called!=1||o.m_done!=1||g_h!=&x){std::printf("B1\n");return 1;}
- o.UninitWindow(); if(g_called!=1){std::printf("B2\n");return 1;}
+static int g_called = 0; static unsigned long g_sound = 0;
+class CTCPhysicalShieldSpell { public:
+    char pad[0x40]; unsigned long LoopingSound; bool Pausable; bool Paused; bool CutSceneCancelled;
+    void StopSound(unsigned long sound) { g_called++; g_sound = sound; }
+    void CancelForCutscene();
+};
+void CTCPhysicalShieldSpell::CancelForCutscene()
+{
+    if (CutSceneCancelled)
+        return;
+    unsigned long sound = LoopingSound;
+    CutSceneCancelled = true;
+    StopSound(sound);
+}
+int main() { CTCPhysicalShieldSpell o; o.LoopingSound = 0x1234; o.CutSceneCancelled = false;
+ o.CancelForCutscene(); if (g_called != 1 || !o.CutSceneCancelled || g_sound != 0x1234) { std::printf("B1\n"); return 1; }
+ o.CancelForCutscene(); if (g_called != 1) { std::printf("B2\n"); return 1; }
  std::printf("UW_79e500_OK\n"); return 0; }

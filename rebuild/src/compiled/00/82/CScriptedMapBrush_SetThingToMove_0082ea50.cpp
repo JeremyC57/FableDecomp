@@ -7,34 +7,20 @@
 // Shape: `ThingsToMove[id].Position = position; ThingsToMove[id].FacingAngles = facingAngles;` -- two
 // lookups (the map member's address `lea esi,[ecx+20h]` is kept in esi), each 12-byte POD copied word by
 // word through edx/ecx (implicit assignment of three floats), the second through `add eax,0Ch`.
-// Retail layout: ThingsToMove sits at +0x20 (the engine header's PDB layout puts it at +0x28: the PDB
-// vector Cells before it is 16 bytes, the retail one 12), so the members are modelled locally with the
-// header's names. CThingPosAndOrientation (PDB, 24 bytes): C3DVector Position +0, C3DAngles FacingAngles +0xC.
-
-#include "engine/C3DVector.h"
-
-class C3DAngles { public:
-    float X, Y, Z;
-};
-
-struct CThingPosAndOrientation {
-    C3DVector Position;                      // +0x00
-    C3DAngles FacingAngles;                  // +0x0C
-};
-
-struct CThingsToMoveMap {                    // std::map<unsigned __int64, CThingPosAndOrientation> (retail 12 bytes)
-    void* _Myhead;
-    void* _Reserved;
-    unsigned long _Mysize;
-    CThingPosAndOrientation& operator[](const unsigned __int64& key);   // 0x0082FB90
-};
-
-class CScriptedMapBrush { public:
-    void* __vftable;                         // +0x00
-    unsigned char _pad_0x04[0x1c];           // +0x04 .. Cells, ThingsToDelete
-    CThingsToMoveMap ThingsToMove;           // +0x20
-    void SetThingToMove(unsigned __int64 thingID, const C3DVector& position, const C3DAngles& facingAngles);
-};
+// Layout: engine/CScriptedMapBrush.h (retail STLport sizes, sizeof 0x54 asserted): ThingsToMove +0x20, its value type the nested
+// PDB CScriptedMapBrush::CThingPosAndOrientation (C3DVector Position +0, C3DAngles FacingAngles +0xC, 24 bytes).
+// wfn2 WN2C (2026-12-01): the row-local CThingsToMoveMap stand-in replaced by engine/CScriptedMapBrush.h's typed ThingsToMove (opt-ins
+//   as the landed 0x0082E4E0 GetThingsMovement), so the subscript binds the PDB-shaped
+//   std::map<unsigned __int64,CScriptedMapBrush::CThingPosAndOrientation>::operator[] (0x0082FB90's self); the subscript stays
+//   declared only (FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY: retail calls the out-of-line COMDAT).
+// Leaf: ?SetThingToMove@CScriptedMapBrush@@QAEX_KABVC3DVector@@ABVC3DAngles@@@Z
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
+#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSETS
+#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGSTOMOVE
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+#include "stlport/fable_map.h"
+#include "engine/CScriptedMapBrush.h"
 
 void CScriptedMapBrush::SetThingToMove(unsigned __int64 thingID, const C3DVector& position, const C3DAngles& facingAngles)
 {

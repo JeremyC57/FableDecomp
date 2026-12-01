@@ -1,4 +1,7 @@
 // CCreatureAction_SummonerSheatheWeapon::PerformAction() -- move the live weapon out of the creature's primary carry slot into the "CARRY_SLOT_PRIMARY_SHEATHE" slot, run CCreatureAction_SheatheWeapons::PerformAction, then give the creature's combat component the attack-style def named by its creature def (+0x124)
+// Leaf: ?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ
+// Table (WN2D, 2026-12-01, wfn2 pool 4): this object already binds 0x004C7990 as ?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ (NF480);
+//   the stale reloc_bindings line ?GetDefinitionManager@CThing@@QAEPAVCDefinitionManager@@XZ (witness 0x008CB780) is deleted. Source unchanged otherwise.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CB780, length 360 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature +8), CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface:

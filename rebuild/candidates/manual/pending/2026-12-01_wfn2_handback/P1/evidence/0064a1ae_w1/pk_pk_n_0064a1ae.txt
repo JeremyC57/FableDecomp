@@ -1,0 +1,15 @@
+# leaf ?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ  source_a=yes  
+NEQ	NEQ	004365b0	a,b	strong	64	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?HasInterface@CThing@@QBE_NJ@Z
+EQ	EQ	00436380	a,b	pickany	21	21	y	y	??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z
+NEQ	NEQ	0076d2f0	a,b	strong	24	356	y	y	?AreThingsEnemies@@YI_NPBVCThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0iterator@CRetailThingPointerList@@QAE@PAUnode@1@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0iterator@CRetailThingPointerList@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CRetailThingPointerList@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@CRetailThingPointerList@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9iterator@CRetailThingPointerList@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@CRetailThingPointerList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@CRetailThingPointerList@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NEQ	NEQ	0043dbf0	a,b	pickany	18	21	y	y	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$GetInterfaceUncheckedConst@VCTCPerceiveThing@@@CThing@@QBEPAVCTCPerceiveThing@@J@Z

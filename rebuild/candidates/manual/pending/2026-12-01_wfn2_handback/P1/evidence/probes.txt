@@ -1,0 +1,23 @@
+# WN2A probe parity lines (vland --recheck-landed of the HEAD payload with the draft source; FABLE_HDR_OVERLAY only where named)
+p7c0c     0x00787C0C drafts/00787c0c.cpp                         RELOCATION_MATCH PASS  self ?ManualReset@CTCTrapBase@@QAEXXZ; UND ?Reset@CTCTrapBase@@IAEXXZ
+p8310     0x00798310 drafts/00798310.cpp                         RELOCATION_MATCH PASS  UND ??1CTCUnholyPower@@UAE@XZ, ??3@YAXPAX@Z only
+p5190     0x00705190 drafts/00705190.cpp                         RELOCATION_MATCH PASS  UND ?GetDummyObjectAssumingObjectAt@CTCGraphicAppearance@NGraphicAppearance@@QBE_N..AAV4@AAV5@@Z
+p00615e10 0x00615E10 drafts/00615e10.cpp (no overlay)            SRC_FAIL: /Zs C2440 CPersistTraits.h(330): the generic inline TransferIn casts long -> CTCInventoryMap::CUIRegionInfo (no class-T specialisation in any header)
+p00614230 0x00614230 drafts/00614230.cpp (no overlay)            SRC_FAIL (same: no CPersistTraits<CUIRegionInfo> specialisation)
+p00614000 0x00614000 drafts/00614000.cpp (no overlay)            SRC_FAIL (same: no CPersistTraits<CUIMiniMapMarker> specialisation)
+o00615e10 0x00615E10 drafts/00615e10.cpp + ov/traits             RELOCATION_MATCH PASS  self ?TransferIn@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAE..J@Z; UND the PDB traits TransferIn
+o00614230 0x00614230 drafts/00614230.cpp + ov/traits             RELOCATION_MATCH PASS  self ?TransferOut@?$CPersistContext_TransferableVector@VCUIRegionInfo@CTCInventoryMap@@@@EAE..J@Z; UND the PDB traits TransferOut
+o00614000 0x00614000 drafts/00614000.cpp + ov/traits             RELOCATION_MATCH PASS  self ?TransferOut@?$CPersistContext_TransferableVector@VCUIMiniMapMarker@CTCInventoryMap@@@@EAE..J@Z; UND the PDB traits TransferOut, ??0/??1CCharString
+nb64a1ae  0x0064A1AE drafts/0064a1ae_nobody.cpp                  RELOCATION_MATCH PASS  (AreThingsAllies stand-in body removed, declaration kept: the body is not load-bearing)
+z64inc    0x0064A1AE drafts/0064a1ae_inc.cpp (/Zs)               ZS_FAIL: engine/CTCEnemy.h (QUERIES) against the row's local models: fable_containers.h C2953 std::pair / std::bitset redefinition, ETCInterfaceType.h C2011, CTCEnemy.h(17) C2146
+nb5bf77d  0x005BF77D drafts/005bf77d_nobody.cpp                  DIFFER(324v334)  (the same-TU GetAllItems stand-in body removed: load-bearing)
+nb6a23e0  0x006A23E0 drafts/006a23e0_nobody.cpp                  DIFFER(310v311)  (the same-TU GetAllCarriedThings stand-in body removed: load-bearing)
+ni6ea60   0x0076EA60 drafts/0076ea60_noinline.cpp                DIFFER(138v160)  (the inline GetLastWeaponTrailPoints(long) body, retail 0x0076E5F0, made out of line: load-bearing)
+z4647     0x00574647 drafts/00574647_hdr.cpp (/Zs)               ZS_FAIL: C2509 'ProcessButtonAHeld' : member function not declared in 'CTCInventoryExperience' (engine/CTCInventoryExperience.h)
+z469f     0x0057469F drafts/0057469f_hdr.cpp (/Zs)               ZS_FAIL: error C2509: 'ProcessButtonXHeld' : member function not declared in 'CTCInventoryExperience'
+p5a530/d  0x0075A530 drafts/0075a530.cpp (+_b,_c,_d)         DIFFER(611v611): C3DMeshObject::GetPositionMatrixFromRHSet (FABLE_RETAIL_C3DMESHOBJECT_POSITIONMATRIXFROMRHSET) + CMatrix3x4::TransformVector; leaf differs from HEAD only by one x87 operand-load order (BoundingRadius product, +0x163: HEAD flds [PPhysicsMeshInfo+4] first, new flds [mesh+0x80] first); _b named copy 625v611, _c const& 625v611, _d swapped operands same diff
+zi0071ab20 0x0071AB20 drafts/0071ab20_inc.cpp (/Zs)        ZS_FAIL: NGraphicAppearance_CTCGraphicAppearance.h (STATIC_FOCAL) against the row's local models: C3DVector.h(211) C2011 C3DVector redefinition, C2011 CTCBase, C2664 (pointer arg) -- needs the full port onto engine/CTCEmoteIcon.h (sibling 0x0071AD20 form)
+p4c10/zh4c10 0x00794C10 drafts/00794c10.cpp                  cl.exe TIMEOUT (vland, 4 variant compiles) and /Zs of the include block alone > 200 s (zh4c10) and without CMainGameComponent.h > 120 s (zh4c10b): the landed 0x00794E60 opt-in set + engine/CSpecialAbilitiesUnholyPowerDef.h hangs VC7.1 (the sibling set alone compiles in seconds, probe p8310)
+p5190sf   0x00705190 drafts/00705190_sf.cpp                     RELOCATION_MATCH PASS  (MOVEMENT + STATIC_FOCAL + HELPER_BODY + GRAPHIC_DUMMY_PASS29; final W1 form)
+W1n(5)    0x0064A1AE drafts/0064a1ae.cpp (5-row runpair new side) RELOCATION_MATCH PASS  (NF544-1 CTCEnemy respell; later held: R502-2, see VERDICTS)
+W1n(5)    0x0071AB20 drafts/0071ab20.cpp (runpair new side)       RELOCATION_MATCH PASS  (NF544-1 NGraphicAppearance respell; ported)

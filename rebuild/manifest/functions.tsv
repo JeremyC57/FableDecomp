@@ -21801,7 +21801,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0079e300	CancelMove	CTCPhysicalShieldSpell	__thiscall	void	1	CTCPhysicalShieldSpell *	1	yes	accepted									
 0079e3a0	Pause	CTCPhysicalShieldSpell	__thiscall	void	1	CTCPhysicalShieldSpell *	1	yes	accepted									
 0079e420	PlayShieldEffects	CTCPhysicalShieldSpell	__thiscall	void	2	CTCPhysicalShieldSpell *,CThingCreatureBase *	1	yes	accepted									
-0079e500	UninitWindow	CSystemManager	__thiscall	void	1	CSystemManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CSystemManager_UninitWindow_0079e500.cpp
+0079e500	CancelForCutscene	CTCPhysicalShieldSpell	__thiscall	void	1	CSystemManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CSystemManager_UninitWindow_0079e500.cpp
 0079e520	ResumeForCutscene	CTCPhysicalShieldSpell	__thiscall	void	1	CTCPhysicalShieldSpell *	1	yes	accepted									
 0079e580	AllowReactionsOnHitFromAttacker	CTCPhysicalShieldSpell	unknown	undefined	0		0	yes	accepted									
 0079e5f0	CTCPhysicalShieldSpell	CTCPhysicalShieldSpell	unknown	undefined	0		0	yes	accepted									
@@ -29701,7 +29701,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008f0080	operator=	Coin	__thiscall	undefined	2	Coin *,Coin *	0	yes	accepted									
 008f00f0	GetSubDef<CTavernGameCoinBaseDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
 008f01b0	GetSubDef<CCoinGameObstacleDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
-008f0280	UninitCopy_CElement60_008eff40_008f0280	_global	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+008f0280	__uninitialized_copy	std	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 008f02e0	__copy	std	__fastcall	Coin *	4	Coin *,Coin *,Coin *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 008f03b0	erase	std::vector	unknown	undefined	0		0	yes	accepted									
 008f0450	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									

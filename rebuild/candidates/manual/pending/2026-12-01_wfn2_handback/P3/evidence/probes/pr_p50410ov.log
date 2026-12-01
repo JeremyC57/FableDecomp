@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00850410   RELOCATION_MATCH PASS   CPhysicsForceModelBase
+
+WINS: 1
+  00850410 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z

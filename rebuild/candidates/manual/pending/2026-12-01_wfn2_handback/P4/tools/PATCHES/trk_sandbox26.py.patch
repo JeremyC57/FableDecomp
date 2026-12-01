@@ -1,0 +1,23 @@
+28c28,29
+< shutil.copy(R + '/rebuild/build_candidates.ps1', sb + '/rebuild/build_candidates.ps1')
+---
+> _NEEDCAT = bool(spec.get('rows'))   # WN2D r26 (disk): copy the 18 MB catalog script only when rows are added, else symlink
+> (shutil.copy if _NEEDCAT else (lambda a, b: subprocess.run(['ln', '-sfn', a, b], check=True)))(R + '/rebuild/build_candidates.ps1', sb + '/rebuild/build_candidates.ps1')
+36a38,40
+> _dold = 'with open(a.dump_rec, "w") as _f: _json.dump(rec, _f)'
+> assert _ns.count(_dold) == 1, 'naming_status dump-rec changed'
+> _ns = _ns.replace(_dold, 'with open(a.dump_rec, "w") as _f: _json.dump({_k: {_x: _v.get(_x) for _x in ("status", "n_spellings", "spellings", "self_leaf", "pdb_spelling")} for _k, _v in rec.items()}, _f)   # WN2D r26 (disk): slim record dump')
+41c45,48
+<     if os.path.exists(R + '/rebuild/oracles/' + f): shutil.copy(R + '/rebuild/oracles/' + f, sb + '/rebuild/oracles/' + f)
+---
+>     if not os.path.exists(R + '/rebuild/oracles/' + f): continue
+>     if f == 'auto-re-candidates.tsv' and not (spec.get('rows') or spec.get('catalog') or spec.get('relabel')):   # WN2D r26 (disk): untouched -> symlink
+>         subprocess.run(['ln', '-sfn', R + '/rebuild/oracles/' + f, sb + '/rebuild/oracles/' + f], check=True); continue
+>     shutil.copy(R + '/rebuild/oracles/' + f, sb + '/rebuild/oracles/' + f)
+71,72c78,80
+< have = {l.split('\t')[0].lower() for l in open(co, encoding='utf-8', errors='replace').read().splitlines()[1:]}
+< with open(co, 'a', encoding='utf-8') as f:
+---
+> have = set() if os.path.islink(co) else {l.split('\t')[0].lower() for l in open(co, encoding='utf-8', errors='replace').read().splitlines()[1:]}
+> assert spec.get('rows') or os.path.islink(co) or True
+> with (open(co, 'a', encoding='utf-8') if spec.get('rows') else open(os.devnull, 'w')) as f:   # WN2D r26: never open a symlinked repo catalog for writing

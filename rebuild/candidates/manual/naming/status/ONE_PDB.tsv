@@ -2902,6 +2902,9 @@ address	set	witnessed_by_other_row	symbol
 008ac4d0	fablewin	n	??1CModeScreamerSuperAttack@NCreatureMode@@UAE@XZ
 008adfe0	fablewin	y	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@@Z
 008ae1b0	fablewin	y	??0CCombatAction_RecoverFromStunned@@QAE@AAVCThingCreatureBase@@_N@Z
+008ae5e0	fablewin	y	?AddGossip@CTCAIScratchpad@@SIXVCCharString@@0@Z
+008ae810	fablewin	y	?AddGossipVillages@CTCAIScratchpad@@SIXVCCharString@@0@Z
+008aea40	fablewin	y	?AddGossipFactions@CTCAIScratchpad@@SIXVCCharString@@0@Z
 008b0000	fablewin	n	?StatGetName@CCombatSequence_BanditKingSpinAround@@SI?AVCCharString@@XZ
 008b0020	fablewin	n	?StatGetName@CCombatSequence_FodderMainAttack@@SI?AVCCharString@@XZ
 008b0440	fablewin	n	?StatGetName@CCombatSequenceWhisperSortYourselfOut@@SI?AVCCharString@@XZ

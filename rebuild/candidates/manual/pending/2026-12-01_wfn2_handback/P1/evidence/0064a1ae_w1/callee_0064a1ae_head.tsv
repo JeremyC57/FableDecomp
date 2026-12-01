@@ -1,0 +1,11 @@
+00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	x1
+00436380	??$IS_THING_ALIVE@PBVCThing@@@@YI_NABQBVCThing@@@Z	x1
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+0043dbf0	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z	x1
+00449970	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ	x1
+00487dd0	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	x1
+00643b3b	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ	x1
+006550e2	?erase@CRetailThingPointerList@@QAE?AUiterator@1@U21@@Z	x1
+0076d2f0	?AreThingsEnemies@@YI_NPBVCThing@@0@Z	x1
+0076d4f0	?AreThingsAllies@@YI_NPBVCThing@@0@Z	x1
+00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	x1

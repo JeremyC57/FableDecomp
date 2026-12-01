@@ -1,0 +1,2 @@
+# leaf ??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	strong	1	-	n	n	?Slot00@CPhysicsForceModelBase@@UAEXXZ

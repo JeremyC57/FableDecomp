@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0087b910   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0087b910   RELOCATION_MATCH PASS   UpdateDesiredPos
+
+WINS: 1
+  0087b910 RELOCATION_MATCH NCameraModes::CTrack::?UpdateDesiredPos@CTrack@NCameraModes@@QAEXAAVC3DVector@@@Z

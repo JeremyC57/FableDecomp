@@ -5,7 +5,9 @@
 // Callees: own virtual slot 6 (+0x18, occlusion enabled), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the camera
 //          manager's observed thing, +0x40 -> +0x100, the inline accessor of the landed GetObservedThingCurrentMeshHeight
 //          0x0084D8B0), CTCGraphicAppearance::GetCameraFocalPos(float) @ 0x004C12D0 (the thing's cached appearance TC +0x64),
-//          CBase::IsCameraOcclusionFromTo(C3DVector*, C3DVector*, C3DVector*) @ 0x0084D2F0.
+//          CBase::IsCameraOcclusionFromTo(const C3DVector&, const C3DVector&, C3DVector&) const @ 0x0084D2F0.
+// wfn2 WN2C (2026-12-01): IsCameraOcclusionFromTo respelled to its PDB declaration (protected const, const C3DVector& x2,
+//          C3DVector&: the engine/NCameraModes_CBase.h line, NF544-1); the call sites pass the same addresses.
 // Layout: CBase camera manager +0x40, Occluded flag +0xA0.
 // Shape: the observed thing is a named local (fetched before the call pushes); C3DVector with a user copy ctor and
 //          no operator=: the focal point (a named return) and the camera position are copied into
@@ -50,8 +52,8 @@ public:
     CCameraManager* m_pManager;                 // +0x40
     unsigned char   _pad44[0x5c];
     bool            Occluded;                   // +0xA0
-    bool IsCameraOcclusionFromTo(C3DVector* from, C3DVector* to, C3DVector* hit);   // 0x0084D2F0
     protected:
+    bool IsCameraOcclusionFromTo(const C3DVector& from, const C3DVector& to, C3DVector& hit) const;   // 0x0084D2F0 (Ego_r / FableWin, as engine/NCameraModes_CBase.h)
     void UpdateCameraOcclusion(C3DVector& cameraPosition);
     public:
 };
@@ -67,10 +69,10 @@ void NCameraModes::CBase::UpdateCameraOcclusion(C3DVector& cameraPosition)
     C3DVector from = focal;
     C3DVector to = cameraPosition;
     C3DVector hit;
-    if (IsCameraOcclusionFromTo(&from, &to, &hit)) {
+    if (IsCameraOcclusionFromTo(from, to, hit)) {
         cameraPosition = hit;
         Occluded = true;
-        if (IsCameraOcclusionFromTo(&from, &cameraPosition, &hit))
+        if (IsCameraOcclusionFromTo(from, cameraPosition, hit))
             cameraPosition = hit;
     }
 }

@@ -1,0 +1,2 @@
+0079e300	leaf=[?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ] defined=[?CancelMove@CTCPhysicalShieldSpell@@QAEXXZ ]	LEAF RAW_EQUAL 155/155 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+0079eb30	leaf=[?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ] defined=[?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ ]	LEAF RAW_EQUAL 209/209 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2

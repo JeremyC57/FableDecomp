@@ -1,0 +1,4 @@
+WN2C tools (copied from wfn2/P1/tools, which carries wfn1/NF569 lineage; see the other PATCHES files):
+- every script: path retarget w22/wfn2/P1 -> w22/wfn2/P3 (sed; no functional change).
+- probes.sh (new): runs probe569.sh for several (tag, addr) pairs in sequence; draft drafts/<tag>.cpp when present, else drafts/<addr>.cpp.
+- zs.py (copied unchanged from wfn2/P2/tools): VC7.1 /Zs syntax check of one source with verify_and_land's include set, optional overlay.

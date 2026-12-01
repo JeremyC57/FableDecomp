@@ -1,0 +1,4 @@
+head leaf ?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ 301
+new  leaf ?Update@CDrawPerceivers@NPlayerGui@@QAEXXZ 301
+RENAME ?AreThingsAllies@@YI_NPBVCThing@@0@Z -> ?AreThingsAllies@CTCEnemy@@SI_NABVCThing@@0@Z
+LEAF RAW_EQUAL 301/301 RELOC_OFFSETS_EQUAL

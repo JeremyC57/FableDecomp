@@ -1,0 +1,8 @@
+007eb110.cpp
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P2\drafts\007eb110.cpp(78) : error C2259: 'CCreatureAction_PickupGameObject' : cannot instantiate abstract class
+        due to following members:
+        'void CCreatureActionBase::PerformAction(void)' : pure virtual function was not defined
+        Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P2\work\rsroot\rebuild\include\engine\CCreatureActionBase.h(76) : see declaration of 'CCreatureActionBase::PerformAction'
+        'CCreatureActionBase *CCreatureActionBase::Clone(void) const' : pure virtual function was not defined
+        Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn2\P2\work\rsroot\rebuild\include\engine\CCreatureActionBase.h(92) : see declaration of 'CCreatureActionBase::Clone'
+RC 2

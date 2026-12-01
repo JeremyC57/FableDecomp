@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0079d2d0   WARN SHARED_HEADER_AVAILABLE CTCHaste (engine/CTCHaste.h)
+0079d2d0   WARN SHARED_HEADER_AVAILABLE CTCBulletTime (engine/CTCBulletTime.h)
+0079d2d0   RELOCATION_MATCH PASS   FinalCleanup
+0079e500   WARN STANDIN_LEAF ?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ (catalog CSystemManager::UninitWindow; names another function)
+0079e500   RELOCATION_MATCH PASS   UninitWindow
+007b1eb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007b1eb0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+007b1eb0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+007b1eb0   WARN SHARED_HEADER_AVAILABLE CTCFishing (engine/CTCFishing.h)
+007b1eb0   RELOCATION_MATCH PASS   GoFishing
+007d4a60   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+007d7ec0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+0080d750   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+0080d750   WARN SHARED_HEADER_AVAILABLE CTCDExplosion (engine/CTCDExplosion.h)
+0080d750   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 6
+  0079d2d0 RELOCATION_MATCH CTCBulletTime::?FinalCleanup@CTCBulletTime@@AAEXXZ
+  0079e500 RELOCATION_MATCH CSystemManager::?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ
+  007b1eb0 RELOCATION_MATCH CTCFishing::?GoFishing@CTCFishing@@QAEX_N@Z
+  007d4a60 RELOCATION_MATCH CTCTavernGameCoinGolf::?DrawPreparePrimitivesForRendering@CTCTavernGameCoinGolf@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  007d7ec0 RELOCATION_MATCH CTCTavernGameSpotTheAddition::?DrawPreparePrimitivesForRendering@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0080d750 RELOCATION_MATCH CTCDExplosion::?FrameUpdate@CTCDExplosion@@UAEXXZ

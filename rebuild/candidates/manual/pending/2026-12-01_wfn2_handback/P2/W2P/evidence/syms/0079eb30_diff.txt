@@ -1,0 +1,11 @@
+# defined: lost / gained
+> ??C?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ
+< ?FrameUpdate@CTCPhysicalShieldSpell@@QAEXXZ
+> ?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ
+> ?Get@?$CDefPointer@$$CBVCSpecialAbilitiesPhysicalShieldDef@@@@QBEPBVCSpecialAbilitiesPhysicalShieldDef@@XZ
+> ?GetString@CDefString@@QBE?AVCCharString@@XZ
+# undefined: lost / gained
+< ?PlayEffect@CTCPhysicalShieldSpell@@QAEXJABVCCharString@@0PAVCThing@@J@Z
+> ?PlayEffect@CTCPhysicalShieldSpell@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABVCCharString@@1PAVCThingCreatureBase@@J@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

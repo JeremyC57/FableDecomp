@@ -1,0 +1,4 @@
+head leaf ??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z 199
+new  leaf ??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z 199
+RENAME ??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z -> ??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z
+LEAF RAW_EQUAL 199/199 RELOC_OFFSETS_EQUAL

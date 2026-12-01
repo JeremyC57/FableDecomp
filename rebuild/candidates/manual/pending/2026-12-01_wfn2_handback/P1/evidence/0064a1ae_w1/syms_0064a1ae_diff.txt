@@ -1,0 +1,7 @@
+# defined: lost / gained
+< ?AreThingsAllies@@YI_NPBVCThing@@0@Z
+# undefined: lost / gained
+< ?FindRef_free_AreThingsAllies_0@@YAPAXXZ
+> ?AreThingsAllies@CTCEnemy@@SI_NABVCThing@@0@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

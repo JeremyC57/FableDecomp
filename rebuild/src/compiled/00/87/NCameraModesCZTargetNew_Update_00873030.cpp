@@ -114,8 +114,9 @@ public:
 };
 class CZTargetNew : public CBase {
 public:
-    C3DVector GetCameraPosition();                      // 0x00872AF0
     virtual void Update();
+private:    // wfn2 WN2C: Ego_r / FableWin ?GetCameraPosition@CZTargetNew@NCameraModes@@AAE?AVC3DVector@@XZ (private; access-only respell, R522-7)
+    C3DVector GetCameraPosition();                      // 0x00872AF0
 };
 }
 

@@ -1,0 +1,7 @@
+00850410 NCameraModes::CPhysicsForceModelBase::CPhysicsForceModelBase RELOCATION_MATCH
+FAIL 00850410 self   split_fixable    ??0CPhysicsForceModelBase@@QAE@PAUCBase@@PAVCGameCameraManager@@PAUCPhysicsState@@@Z   [landed: ??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z]
+OK   008fb170 +26    split_fixable    ??0CPhysicsCollisionPointsObject@NCameraModes@@QAE@JMMJJJ@Z   [landed: ??0CPhysicsForceSubmodel@@QAE@JMMJJJ@Z]
+OK   0127592c +1e    agree_std        ??_7CPhysicsForceModelBase@@6B@
+FAIL SHARED_HEADER_AVAILABLE (row) CPhysicsCollisionPointsObject: #include "engine/CPhysicsCollisionPointsObject.h"
+FAIL LOCAL_CLASS CPhysicsForceModelBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

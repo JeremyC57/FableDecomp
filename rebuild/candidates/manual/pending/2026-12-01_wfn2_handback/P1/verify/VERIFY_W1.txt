@@ -1,0 +1,9 @@
+W1 verify (4 rows 0071ab20 00705190 00787c0c 00798310) -- no block found.
+1 PDB: all new selves/table spellings in egor_pdb_names (17637,17635,17811,4093,4100) + fablewin (77591,77587,78223,31219,31235). PASS
+2 NF520: after.json names for 004c0c80/004c11f0/00787bf1/00794ac0/00787c0c are one class each; @Cleanup@8 not PDB; old label CAIStateGroup_MinionBehaviourCrowdBase::Cleanup is a propagated mislabel (real body landed at 0x00957BE0). PASS
+3 census: reloc_bindings 26438/2568/38460/34060 are the only lines of the old spellings, each witnessed by its batch row; grep rebuild/src finds no other emitter; census.txt nm checks. PASS
+4 T3: queue cols 2-3 hits = lines 523,797,827,1308,3117 = T3_PULL. PASS
+5 HOLDS/HEADER_QUEUE/UNMATCHED: no hit; claims: own wfn2 pool 1 only; locks: owner files 'released'. PASS
+6 EXPECTED_MOVES = 5 SPLIT_CLOSED of trkdiff_W1.tsv; after.json all split_fixable. 2 CHANGED __real lines omitted (sandbox artifact, wfn1 P1 precedent). PASS/note
+7 shape OK; vland/strict logs only in P1/work (strict_W1h/n.log, vland_W1h/n.log), not in batches/W1/evidence. fix
+8 laymove DIFF: CTCTrapBase egor 108 -> 0x60 asserted CTCTrapBase.h:67; CTCUnholyPower egor 220 -> 208 asserted CTCUnholyPower.h:126; CTCGraphicAppearance egor 116 -> 0x5c asserted NGraphicAppearance_CTCGraphicAppearance.h:430 under MOVEMENT. pk gained copies NOADDR only. PASS

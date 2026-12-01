@@ -7,7 +7,7 @@
 // temporary built by 0x008AE160 (owner, target), destroyed by ~CCombatActionBase 0x0062E900.
 // Layout: CThing +0x6c flag byte / +0x91 dead bit and CCombatActionBase (retail 0x114 bytes) as the landed
 // CCreatureAction_BanditKingGetHit::FinishAction 0x008C92C0. The action class (ctor 0x008AE160, callers 0x008A8EF6,
-// 0x00962FEE, 0x00963C84) is not named; modelled as CCreatureAction_AttackThing.
+// 0x00962FEE, 0x00963C84) is CCreatureAction_InterruptableMidAttack (name fix below).
 // Shape: /O2 (16-aligned entry).
 // Name fix (agentNF7 2026-11-10): SetCurrentAction 0x006644F0 takes const CCreatureActionBase& (Ego_r.pdb); the local CCombatActionBase stand-in (no base) replaced by the shared engine/CCombatActionBase.h, so the temporary's dtor binds ??1CCombatActionBase@@UAE@XZ 0x0062E900.
 #define FABLE_RETAIL_CTHING
@@ -24,10 +24,14 @@ class CCreatureActionBase;
 class CThingCreatureBase : public CThing { public:
     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
 };
-struct CCreatureAction_AttackThing : CCombatActionBase {      // retail sizeof 0x118 (name not recovered)
-    unsigned char _body[4];
-    CCreatureAction_AttackThing(CThingCreatureBase* owner, CThing* target);   // 0x008AE160
-};
+// Name fix (WN2D, 2026-12-01, wfn2 pool 4): the 0x118-byte action built by 0x008AE160 is Ego_r.pdb / FableWin.pdb
+//   ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (owner and target by reference), the class
+//   engine/CCreatureAction_InterruptableMidAttack.h models (FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACK_PROTOTYPE: RTTI base
+//   CCombatActionBase, InterruptTime +0x114, sizeof 0x118; the ctor under FABLE_RETAIL_VERSUS_ENEMY_ACTIONS_PASS29). The made-up
+//   CCreatureAction_AttackThing stand-in is gone; neither pointer was null-tested (R489-3).
+#define FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACK_PROTOTYPE
+#define FABLE_RETAIL_VERSUS_ENEMY_ACTIONS_PASS29
+#include "engine/CCreatureAction_InterruptableMidAttack.h"
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
@@ -43,6 +47,6 @@ void CGameScriptInterface::EntitySetAttackThingImmediately(const CScriptThing& a
     if (IS_THING_ALIVE(a) && IS_THING_ALIVE(t) && (a->GetTypeFlags() & 8))
     {
         CThingCreatureBase* creature = static_cast<CThingCreatureBase*>(a);
-        creature->SetCurrentAction(CCreatureAction_AttackThing(creature, t));
+        creature->SetCurrentAction(CCreatureAction_InterruptableMidAttack(*creature, *t));
     }
 }

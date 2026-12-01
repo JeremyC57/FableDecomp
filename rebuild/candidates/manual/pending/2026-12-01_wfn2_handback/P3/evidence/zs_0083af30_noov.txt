@@ -1,0 +1,1 @@
+zs.py /Zs of drafts/0083af30.cpp WITHOUT the overlay: killed by timeout 900 with no diagnostic (VC7.1 does not finish the engine/NEntityEvents_CEventHitBy.h include set)

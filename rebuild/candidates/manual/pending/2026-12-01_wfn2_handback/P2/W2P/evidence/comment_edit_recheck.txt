@@ -1,0 +1,7 @@
+# After the gates, `// Pick-any:` comment lines (3) were added to rows 0079e300 and 0079eb30 (link_W2.txt). Re-probed on the final text
+# (probe569.sh fin300 / fineb30, vland --recheck-landed):
+PROBE_DONE fin300 0079e300 RELOCATION_MATCH PASS CancelMove
+PROBE_DONE fineb30 0079eb30 RELOCATION_MATCH PASS FrameUpdate
+# Section-by-section compare against the gated objects (work/wd_W2n): every section equal except .debug$S section 1 (the object's own
+# path string, 212/213 v 208 bytes: the probe dir name). .text, .rdata, .drectve, relocations identical.
+# Superseded: the whole W2 gate chain (runpair / strict / g569 / name_gate) was re-run on the final row text (work/job_w2b.log), after the 0x00815C40 GetCombatRadius const respell and the Pick-any rewording.

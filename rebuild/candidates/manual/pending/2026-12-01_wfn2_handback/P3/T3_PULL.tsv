@@ -1,0 +1,9 @@
+batch	tag	address	line	action	note
+W3	nf290	0x006AC390	266	pull_and_restore	relocation target 0x004365B0 of 0x00873030 / 0x0087ED70 (LowerBound), spelling unchanged by W3; scan: batches/W3/evidence/T3_SCAN.txt (t3scan571 over rows + every HEAD / new relocation target)
+W3	nf302	0x004C12D0	524	pull_and_restore	relocation target 0x004C12D0 of 0x0084DB30 / 0x00873030, spelling unchanged by W3 (its own binder 0x00853830 is held, not in W3); scan: batches/W3/evidence/T3_SCAN.txt (t3scan571 over rows + every HEAD / new relocation target)
+W3	nf303	0x00A01B50	585	pull_and_restore	relocation target 0x00A01B50 of 0x0084DB30 / 0x0087ED70, spelling unchanged by W3; scan: batches/W3/evidence/T3_SCAN.txt (t3scan571 over rows + every HEAD / new relocation target)
+W3	nf303	0x00686F60	759	close	port: 0x00870750 binds ?GetPTCInfo@CTCBase@@SIPBVCRegisteredTCInfo@1@ABVCCharString@@@Z (dry run: 0x00686F60 split_fixable -> agree_pdb); scan: batches/W3/evidence/T3_SCAN.txt (t3scan571 over rows + every HEAD / new relocation target)
+W3	nf303	0x004C73D0	797	pull_and_restore	relocation target 0x004C73D0 of 0x0087ED70 (GetPos), spelling unchanged by W3; scan: batches/W3/evidence/T3_SCAN.txt (t3scan571 over rows + every HEAD / new relocation target)
+W3	nf310	0x00746EC0	1094	close	port: 0x0087ED70 binds the CThing& PDB spelling (dry run: 0x00746EC0 split_fixable -> agree_pdb); scan: batches/W3/evidence/T3_SCAN.txt (t3scan571 over rows + every HEAD / new relocation target)
+W3	nf340	0x0040F020	2764	pull_and_restore	relocation target 0x0040F020 of 0x008326A0 (LowerBound), spelling unchanged by W3; scan: batches/W3/evidence/T3_SCAN.txt (t3scan571 over rows + every HEAD / new relocation target)
+W3	nf374	0x0082FB90	2955	close	port: 0x0082EA50 binds the PDB std::map<..>::operator[] on engine/CScriptedMapBrush.h (dry run: 0x0082FB90 split_fixable -> agree_pdb); scan: batches/W3/evidence/T3_SCAN.txt (t3scan571 over rows + every HEAD / new relocation target)

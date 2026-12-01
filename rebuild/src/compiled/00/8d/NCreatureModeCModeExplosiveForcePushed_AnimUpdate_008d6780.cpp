@@ -1,6 +1,10 @@
 // NCreatureMode::CModeExplosiveForcePushed::AnimUpdate(CAnimateThing&) -- unless the current main animation is type 1 still running, or the force-pushed type 0x1d, start "ST_IDLE_SUBTLE" through the mode's animation filter as the main animation (type 0x1d, looping, priority 100)
 // Retry 10: RELOCATION_MATCH -- GetAnimFilter() takes no argument and GetAnimFromName(name, filter, 0) has a third long; the CAnimInit is a temporary passed straight to SetMainAnim (a named local colours BankIndex into esi).
 // Leaf: ?AnimUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
+// Name fix (WN2D, 2026-12-01, wfn2 pool 4): the callee 0x00662B10 is Ego_r.pdb / FableWin.pdb
+//   ?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@J@Z (const, the filter and the result
+//   by reference), the declaration engine/CThingCreatureBase.h carries under FABLE_RETAIL_CTHINGCREATUREBASE_ANIMQUERY; the row-local
+//   model's declaration is respelled to agree with it (NF544-1). The filter getter's result is never null-tested (R489-3).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D6780 (`ret 4`).
 // Callees: CCharString(const char*, long) @ 0x0099EBF0, ~CCharString @ 0x0099EAE0, the mode's virtual filter getter (slot 4,
 // `call [eax+10h]`), CThingCreatureBase::GetAnimFromName(const CCharString&, const CAnimFilterBase*, long) @ 0x00662B10,
@@ -63,7 +67,7 @@ class CAnimateThing { public:                     // starts with CCompleteAnimat
 
 class CThingCreatureBase { public:
     CAnimationEntry* GetAnimFromName(const CCharString& name, long flags);                    // 0x00662A00
-    CAnimationEntry* GetAnimFromName(const CCharString& name, const CAnimFilterBase* filter, long flags); // 0x00662B10
+    const CAnimationEntry& GetAnimFromName(const CCharString& name, const CAnimFilterBase& filter, long index) const; // 0x00662B10
 };
 
 struct CModeBase {
@@ -91,10 +95,10 @@ void CModeExplosiveForcePushed::AnimUpdate(CAnimateThing& anim)
     else if (type == 0x1d)
         return;
     CThingCreatureBase* parent = ParentThing;
-    CAnimationEntry* entry;
+    const CAnimationEntry* entry;
     {
         CCharString name("ST_IDLE_SUBTLE");
-        entry = parent->GetAnimFromName(name, GetAnimFilter(), 0);
+        entry = &parent->GetAnimFromName(name, *GetAnimFilter(), 0);
     }
     anim.SetMainAnim(CAnimInit(0x1d, 0, entry->BankIndex, 1, true, 0, 100), 0, 0);
 }

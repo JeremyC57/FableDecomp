@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00870750   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00870750   WARN SHARED_HEADER_AVAILABLE CThingComponentSet (engine/CThingComponentSet.h)
+00870750   WARN RELOC_NAME: ?push_back@CSmallVector_CEntry@@QAEXABUCEntry@@@Z -> 00870480 labelled 'CThingComponentSet::Add'
+00870750   RELOCATION_MATCH PASS   Add
+
+WINS: 1
+  00870750 RELOCATION_MATCH CThingComponentSet::?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z

@@ -1,0 +1,12 @@
+005eca50 ('split_fixable', 2) -> ('agree_pdb', 1) | ?DrawPreparePrimitivesForRendering@CTCTavernGame@@UAEXABVCEnginePrimitivePrepareInfo@@@Z (007d4a60,self)
+0079ddb0 ('split_fixable', 2) -> ('agree_pdb', 1) | ?StopSound@CTCPhysicalShieldSpell@@IAEXK@Z (0079e3a0,self)
+0079deb0 ('split_fixable', 2) -> ('agree_pdb', 1) | ?PlayEffect@CTCPhysicalShieldSpell@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABVCCharString@@1PAVCThingCreatureBase@@J@Z (0079e5f0,self)
+0079e500 ('split_fixable', 2) -> ('agree_pdb', 1) | ?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ (0072bc60,self)
+0079eb30 ('agree_unverified', 1) -> ('agree_pdb', 1) | ?FrameUpdate@CTCPhysicalShieldSpell@@UAEXXZ (self)
+007b1a30 ('split_fixable', 2) -> ('agree_pdb', 1) | ?CreateFish@CTCFishing@@IAE_N_N@Z (007b1eb0,self)
+007d4a60 ('agree_unverified', 1) -> ('agree_pdb', 1) | ?DrawPreparePrimitivesForRendering@CTCTavernGameCoinGolf@@UAEXABVCEnginePrimitivePrepareInfo@@@Z (self)
+007d7ec0 ('agree_unverified', 1) -> ('agree_pdb', 1) | ?DrawPreparePrimitivesForRendering@CTCTavernGameSpotTheAddition@@UAEXABVCEnginePrimitivePrepareInfo@@@Z (self)
+00800020 ('split_fixable', 2) -> ('agree_pdb', 1) | ?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ (008c7280,self)
+0080d300 ('split_fixable', 2) -> ('agree_pdb', 1) | ?UpdateDynamicExplosion@CTCDExplosion@@AAEXXZ (0080d750,self)
+00a593f0 ('split_fixable', 2) -> ('agree_pdb', 1) | ?GetFirstIntersectionWithTriangle@CCylinder@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z (00815c40,self)
+SUMMARY {('split_fixable', 'agree_pdb'): 8, ('agree_unverified', 'agree_pdb'): 3}
