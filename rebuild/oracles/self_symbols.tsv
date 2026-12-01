@@ -28785,3 +28785,6 @@ address	symbol	status	leaf_given
 00979260	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?ProcessCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 0097aae0	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?ProcessCoverThingList@CAIStateGroup_CreatureTakeCover@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 009e4d90	??1CDriveManager@@UAE@XZ	RELOCATION_MATCH	??1CDriveManager@@UAE@XZ
+004a6ab0	??1CWorld@@UAE@XZ	RELOCATION_MATCH	??1CWorld@@UAE@XZ
+004ae8a0	??_ECWorld@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECWorld@@W3AEPAXI@Z
+006bbc30	??0CGameTimeManager@@QAE@AAVCMainGameComponent@@AAVCWorld@@@Z	RELOCATION_MATCH	??0CGameTimeManager@@QAE@AAVCMainGameComponent@@AAVCWorld@@@Z

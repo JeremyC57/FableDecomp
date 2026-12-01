@@ -1,0 +1,8 @@
+# leaf ??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CVillageTaskBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCVillageTaskBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+NEQ	NEQ	0048a4f0	bf	pickany	28	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCVillageTaskPatrol@@UAEPAXI@Z

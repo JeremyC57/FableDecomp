@@ -555,7 +555,9 @@ address	set	witnessed_by_other_row	symbol
 004ad220	fablewin	n	?push_back@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAEXABQAVCThingBuilding@@@Z
 004ad810	fablewin	n	??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
 004adaa0	fablewin	n	?clear@?$vector@VCTestQuest@@V?$allocator@VCTestQuest@@@std@@@std@@QAEXXZ
+004add30	fablewin	y	??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z
 004add90	fablewin	n	??$checked_delete@VCThingSearchTools@@@boost@@YIXPAVCThingSearchTools@@@Z
+004ae080	fablewin	y	??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z
 004ae1c0	fablewin	n	??0?$map@VCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@4@@std@@QAE@XZ
 004ae4d0	fablewin	n	??_GCFactionManager@@QAEPAXI@Z
 004ae810	fablewin	y	??$checked_delete@VCScriptConversationManager@@@boost@@YIXPAVCScriptConversationManager@@@Z

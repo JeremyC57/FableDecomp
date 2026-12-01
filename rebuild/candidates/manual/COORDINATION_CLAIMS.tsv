@@ -825,3 +825,4 @@ date	account	item	kind	status	note
 2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	claimed	agent HP37 continues after hp37_u5
 2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	done	unit hp37_u4 landing (claim reopened after it)
 2026-12-01	A	HP37 header round (continued from HP36): Reset unit, F567-1 / -1b, F567-2, HP36 rest, HEADER_QUEUE	header	claimed	agent HP37 continues after hp37_u4
+2026-12-01	A	NF569 naming: 28 one-binder closure binders (68 targets)	naming	done	handed back (21 of 28 probed; P1 / P2 landed by the coordinator)

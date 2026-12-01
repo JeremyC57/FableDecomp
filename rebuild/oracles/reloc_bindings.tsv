@@ -7328,8 +7328,8 @@ __imp__VirtualFree@12	0143fd40	00caa3c0
 ?SetStringPos@CStringParser@@QAEXK@Z	009b9940	009b9a20
 ??_7?$CConsoleCommand@VCGameTimeManager@@@@6B@	0125d668	006bbc30
 ??_7CConsoleCommandBase@@6B@	0122e638	006bbc30
-?ConsoleSetDaySpeed@CGameTimeManager@@CIXAAV1@ABUCGenericVarVector@@@Z	006bb940	006bbc30
-?ConsoleSetTimeOfDay@CGameTimeManager@@CIXAAV1@ABUCGenericVarVector@@@Z	006bb860	006bbc30
+?ConsoleSetDaySpeed@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	006bb940	006bbc30
+?ConsoleSetTimeOfDay@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	006bb860	006bbc30
 ??1CCreatureAction_PlayIntoLoopOutOfAnimation@@UAE@XZ	0057a545	00843c10
 ?IsBusy@CThingCreatureBase@@QBE_NXZ	00661e70	00843c10
 ?SetOwner@CTCDriver41@@QAEXPAVCThing@@@Z	0080cbf0	008c6b20
@@ -31421,8 +31421,6 @@ __TI1?AUCCreateDeviceFailed@@	013692f8	009c0e50
 ?LoadGameState@CThingManager@@QAEXAAVCPersistContext@@@Z	005253f0	004a21f0
 ?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	005079c0	004a21f0
 ?PrepareForLoad@CWorld@@QAEXXZ	004a0220	004a21f0
-?CheckedDeleteBulletTimeManager@@YIXPAVCBulletTimeManager@@@Z	004ae080	004a6ab0
-?CheckedDeleteGameTimeManager@@YIXPAVCGameTimeManager@@@Z	004add30	004a6ab0
 ?DestroyCTestQuestRange@@YIXPAVCTestQuest@@0AAUCAllocator@@@Z	004abd90	004a6ab0
 ?DestroyFactionRange@@YIXPAUCFactionPair@@0AAUCAllocator@@@Z	004ad9e0	004a6ab0
 ?FlushUnusedBanks@CMeshBankManager@@QAEXXZ	00a09e70	004a6ab0

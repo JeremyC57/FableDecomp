@@ -1,0 +1,14 @@
+## HEAD set: 004a6ab0.obj 004ae8a0.obj
+duplicates 1
+  DUP 004ae8a0.obj ??1CWorld@@UAE@XZ in 004a6ab0.obj;
+UNRESOLVED 2 ??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z
+UNRESOLVED 2 ??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z
+UNRESOLVED 2 ??$checked_delete@VCScriptConversationManager@@@boost@@YIXPAVCScriptConversationManager@@@Z
+## new set: 004a6ab0.obj 004ae8a0.obj plant_004ae8a0.obj
+duplicates 2
+  DUP 004ae8a0.obj ??1CWorld@@UAE@XZ in 004a6ab0.obj;
+  DUP plant_004ae8a0.obj ??1CWorld@@UAE@XZ in 004a6ab0.obj;
+UNRESOLVED 3 ??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z
+UNRESOLVED 3 ??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z
+UNRESOLVED 3 ??$checked_delete@VCScriptConversationManager@@@boost@@YIXPAVCScriptConversationManager@@@Z
+LK_DONE

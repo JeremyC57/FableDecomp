@@ -33,7 +33,11 @@ struct CConsoleCommandBase : CConsoleInputBase {      // vtable 0x0122E638
     virtual ~CConsoleCommandBase();
     CConsoleCommandBase(const CCharString& name, const EGenericVarType& type) : CConsoleInputBase(name), ParamTypes(type) { }
 };
-struct CGenericVarVector;
+class CGenericVar;
+namespace std { template<class T> class allocator; template<class T, class A> class vector; }
+// FableWin.pdb ?ConsoleSetTimeOfDay@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z:
+// the console argument list is the STLport vector<CGenericVar>, as engine/CGameTimeManager.h (FULL branch) declares it.
+typedef std::vector<CGenericVar, std::allocator<CGenericVar> > CGenericVarVector;
 template<class T> struct CConsoleCommand : CConsoleCommandBase {   // vtable 0x0125D668 for CGameTimeManager
     typedef void (__fastcall* Function)(T& object, const CGenericVarVector& args);
     T*       Object;                                  // +0x14
@@ -42,22 +46,20 @@ template<class T> struct CConsoleCommand : CConsoleCommandBase {   // vtable 0x0
         : CConsoleCommandBase(name, type), Object(&object), Callback(callback) { }
     virtual ~CConsoleCommand();
 };
-class CConsole { public:                                     // vtable 0x0129C600, 0x9c bytes
-    unsigned char _pad[0x9c];
+// Console singleton (NF569, R499-2 / NF561-3): the stand-ins CCountedPointer_CConsole::Reset / g_pConsole respelled onto their
+// PDB names ?Reset@?$CCountedPointer@VCConsole@@@@QAEXPAVCConsole@@@Z (0x00413520) and the private static
+// ?PClass@?$CTBaseSingleton@VCConsole@@@@0V?$CCountedPointer@VCConsole@@@@A (0x013CAA40), through the shared engine/CCountedPointer.h
+// and engine/CTBaseSingleton.h (Get inlined, as the landed Get 0x00414C90 body; 0x00634510 models the same).
+#include "engine/CCountedPointer.h"
+#include "engine/CTBaseSingleton.h"
+class CConsole : public CTBaseSingleton<CConsole> { public:  // vtable 0x0129C600, 0x9c bytes
     CConsole();                                       // 0x009ECD80
+    unsigned char _pad04[0x9c - 0x04];
     void AddInput(CConsoleInputBase* input);          // 0x009EC5E0
 };
-struct CCountedPointer_CConsole {
-    CConsole* m_pObject;
-    void*     m_pCount;
-    void Reset(CConsole* object);                     // 0x00413520
-};
-extern CCountedPointer_CConsole g_pConsole;           // 0x013CAA40
 inline CConsole* GetConsole()
 {
-    if (g_pConsole.m_pObject == 0)
-        g_pConsole.Reset(new CConsole());
-    return g_pConsole.m_pObject;
+    return &CTBaseSingleton<CConsole>::Get();
 }
 struct SSetNode {                                     // STLport _Rb_tree_node<long>
     char      Color;

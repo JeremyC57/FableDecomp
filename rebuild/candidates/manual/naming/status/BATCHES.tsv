@@ -267,7 +267,6 @@ T1	signature	CCombatManager	2	4	engine/CCombatManager.h	006e9360 006edc50
 T1	signature	CDisplayManager	2	3	engine/CDisplayManager.h	009be750 009bf7e0
 T1	signature	CDraggableInto	2	1		0124b2a8 0124b2b0
 T1	signature	CEnginePrimitiveManagerOcclusionBase	2	3	engine/CEnginePrimitiveManagerOcclusionBase.h	00b90270 00b903d0
-T1	signature	CGameTimeManager	2	1	engine/CGameTimeManager.h	006bb860 006bb940
 T1	signature	CManager	2	2	engine/CManager.h	0041db84 0066e9e9
 T1	signature	CParticleSystem	2	2	engine/CParticleSystem.h	00af5330 00af59a0
 T1	signature	CQ_AmbushTradersScript	2	2	engine/CQ_AmbushTradersScript.h	00f07b80 00f09950
@@ -540,7 +539,6 @@ T1	other	NCreatureAI	2	2	engine/NCreatureAI.h	008648a0 00864cb0
 T1	other	NResourceDirectoryNames	2	2		0041a2b0 0041a5b0
 T1	other	NThingShot	2	4		007c0ad0 007c0e80
 T1	other	_For_each	2	2		007f7b70 007fda80
-T1	other	checked_delete	2	1		004add30 004ae080
 T1	other	?0VCQuestInfoElementBar	1	1		00654b36
 T1	other	?0VCQuestInfoElementCounter	1	1		00654bc0
 T1	other	?0VCQuestInfoElementMiniGameBar	1	1		00654c8f

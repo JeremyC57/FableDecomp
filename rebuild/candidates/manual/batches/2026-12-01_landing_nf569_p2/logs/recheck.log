@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006bbc30   WARN SHARED_HEADER_AVAILABLE CConsoleCommandBase (engine/CConsoleCommandBase.h)
+006bbc30   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+006bbc30   WARN SHARED_HEADER_AVAILABLE CEnvironmentDef (engine/CEnvironmentDef.h)
+006bbc30   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+006bbc30   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006bbc30   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+006bbc30   RELOCATION_MATCH PASS   CGameTimeManager
+
+WINS: 1
+  006bbc30 RELOCATION_MATCH CGameTimeManager::??0CGameTimeManager@@QAE@AAVCMainGameComponent@@AAVCWorld@@@Z

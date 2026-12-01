@@ -1,0 +1,2 @@
+0065ee66   RELOCATION_MATCH PASS   CVillageTaskPatrol
+  0065ee66 RELOCATION_MATCH CVillageTaskPatrol::??0CVillageTaskPatrol@@QAE@ABVCThingTrackNode@@@Z

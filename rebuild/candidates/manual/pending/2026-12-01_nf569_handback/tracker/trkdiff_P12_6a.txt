@@ -1,0 +1,5 @@
+004add30 ('split_fixable', 2) -> ('agree_pdb', 1) | ??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z (004a6e30,self)
+004ae080 ('split_fixable', 2) -> ('agree_pdb', 1) | ??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z (004a6e30,self)
+006bb860 ('split_fixable', 2) -> ('agree_pdb', 1) | ?ConsoleSetTimeOfDay@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z (006bbc30,self)
+006bb940 ('split_fixable', 2) -> ('agree_pdb', 1) | ?ConsoleSetDaySpeed@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z (006bbc30,self)
+SUMMARY {('split_fixable', 'agree_pdb'): 4}

@@ -2082,3 +2082,14 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     its model writes at +0x12F8 on a 0xC-byte class): HOLDS "identity first, never port_onto_header". New rule for header units: a unit that
     adds a NEW header runs the same-named-local-class census, grades those rows strict HEAD v new and states the flips before landing; a
     flip is debt with a queue line, not a hold.
+- **NF569 (2026-12-01; coordinator via the advisor): 2 ported (P1, P2), 15 header_lane, 4 held, 7 not reached (budget).**
+  - **RN569-1: accept as a respell (NF544-1 / R522-7).** A row-local forward declaration of a std template (`namespace std { template<class
+    T> class allocator; template<class T, class A> class vector; }`), used only by reference or pointer, has no layout that can disagree
+    with the header; only its spelling can, and the object and tracker decide that. Not resting on the 48 landed uses (RN567-1: HEAD debt
+    is not precedent). A row that needs the complete type includes the STLport model header.
+  - **RN569-2: confirm, debt.** P1's three kept stand-in callees (DestroyCTestQuestRange 0x004ABD90, DestroyFactionRange 0x004AD9E0,
+    CAtmosCopyList::clear 0x004AC270) have identical pairs in HEAD's and the new object (callee evidence) and no PDB name in any set.
+    Follow-up: if those targets are STLport instances, their right self is the std-scoped spelling the compiler emits (agree_std), not a
+    descriptive guess: a later unit reads the three bodies first.
+  - **Yield note:** the top of the one-binder closure bin is mostly header work (15 of 21 probed rows). The next closure pool is screened
+    by script first (does the target class's engine header declare the PDB member?), calibrated on NF569's verdicts.

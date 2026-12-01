@@ -7538,8 +7538,8 @@ line	tag	address	correct_symbol	status	other_spellings
 9623	land1113fy	00aa39a0	?ToMatrix@C3DKeyframe@@QBEXAAVCMatrix4x4@@_N@Z	closed	
 9624	land1113fy	009fe620	?BeginLoading@CGraphicInfoFrame@@QBEXKK@Z	closed	
 9625	land1113fy	00b63530	?RenderScreenSpaceSprite@CEngineSkyRenderer@@AAEXPBVCTexture@@MMMMVCRGBColour@@@Z	closed	
-9626	land1113fy	004add30	??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z	partial	?CheckedDeleteGameTimeManager@@YIXPAVCGameTimeManager@@@Z
-9627	land1113fy	004ae080	??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z	partial	?CheckedDeleteBulletTimeManager@@YIXPAVCBulletTimeManager@@@Z
+9626	land1113fy	004add30	??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z	closed	
+9627	land1113fy	004ae080	??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z	closed	
 9628	land1113fy	004ae810	??$checked_delete@VCScriptConversationManager@@@boost@@YIXPAVCScriptConversationManager@@@Z	closed	
 9629	land1113fy	0041df10	?SetInput@CManager@NUISystem@@QAEXW4EInputType@12@@Z	partial	SetInput
 9630	land1113fy	006e8300	?Init@CCombatManager@@QAEXXZ	partial	Init

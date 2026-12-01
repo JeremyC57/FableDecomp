@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?ConsoleSetTimeOfDay@CGameTimeManager@@CIXAAV1@ABUCGenericVarVector@@@Z -> ?ConsoleSetTimeOfDay@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	006bb860	006bbc30	NF569 P2: 0x006BBC30 binds the FableWin.pdb spelling (the self of 0x006BB860); NF544-1 row-local respell CGenericVarVector -> std::vector<CGenericVar> as engine/CGameTimeManager.h (FULL) declares it; the stand-in pair has no other witness (one-binder closure)
+replace	?ConsoleSetDaySpeed@CGameTimeManager@@CIXAAV1@ABUCGenericVarVector@@@Z -> ?ConsoleSetDaySpeed@CGameTimeManager@@CIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	006bb940	006bbc30	NF569 P2: as above, the self of 0x006BB940

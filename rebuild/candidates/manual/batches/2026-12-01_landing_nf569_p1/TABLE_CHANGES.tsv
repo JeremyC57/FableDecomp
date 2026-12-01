@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?CheckedDeleteBulletTimeManager@@YIXPAVCBulletTimeManager@@@Z	004ae080	004a6ab0	NF569 P1: 0x004A6AB0 (and 0x004AE8A0, same unit) now bind the FableWin.pdb ??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z, already tabled -> 0x004AE080 (witness 0x004A6E30); old-spelling census: no landed object emits the stand-in after the unit (evidence/oldspell.txt)
+delete	?CheckedDeleteGameTimeManager@@YIXPAVCGameTimeManager@@@Z	004add30	004a6ab0	NF569 P1: as above, ??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z already tabled -> 0x004ADD30 (witness 0x004A6E30)

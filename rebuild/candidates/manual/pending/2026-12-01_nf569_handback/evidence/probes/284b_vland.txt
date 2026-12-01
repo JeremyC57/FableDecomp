@@ -1,0 +1,2 @@
+004e284b   RELOCATION_MATCH PASS   CFlammableDef
+  004e284b RELOCATION_MATCH CFlammableDef::??0CFlammableDef@@QAE@XZ

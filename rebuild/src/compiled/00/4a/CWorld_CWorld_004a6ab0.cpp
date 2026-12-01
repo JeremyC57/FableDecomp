@@ -228,8 +228,6 @@ CSystemManager* __fastcall GFGetSystemManager(); // 0x009A4EC0
 class C3DAnimationManager { public: virtual ~C3DAnimationManager(); };
 
 void __fastcall DestroyFactionRange(CFactionPair*,CFactionPair*,CAllocator&);
-void __fastcall CheckedDeleteGameTimeManager(CGameTimeManager*); // 0x004ADD30
-void __fastcall CheckedDeleteBulletTimeManager(CBulletTimeManager*); // 0x004AE080
 // Name fix (agentNF54): PScriptConversationManager is boost::scoped_ptr<CScriptConversationManager> (Ego_r.pdb member type) on the shared
 //   boost/scoped_ptr.h, whose inline destructor calls boost::checked_delete<CScriptConversationManager> 0x004AE810 out of line as __fastcall
 //   (opt-in FABLE_RETAIL_SCOPED_PTR_CHECKED_DELETE_FASTCALL): ??$checked_delete@VCScriptConversationManager@@@boost@@YIXPAVCScriptConversationManager@@@Z
@@ -237,17 +235,13 @@ void __fastcall CheckedDeleteBulletTimeManager(CBulletTimeManager*); // 0x004AE0
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_SCOPED_PTR_CHECKED_DELETE_FASTCALL
 #include "boost/scoped_ptr.h"
+// Name fix (NF569, as agentNF54's above): PGameTimeManager / PBulletTimeManager are boost::scoped_ptr<CGameTimeManager> /
+//   boost::scoped_ptr<CBulletTimeManager> (Ego_r.pdb member types; engine/CWorld.h types them so) on the same shared header: the inline
+//   destructors call ??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z (0x004ADD30) and
+//   ??$checked_delete@VCBulletTimeManager@@@boost@@YIXPAVCBulletTimeManager@@@Z (0x004AE080) out of line as __fastcall (FableWin.pdb names;
+//   the target rows' selves), were the free stand-ins ?CheckedDeleteGameTimeManager@@YIXPAVCGameTimeManager@@@Z /
+//   ?CheckedDeleteBulletTimeManager@@YIXPAVCBulletTimeManager@@@Z.
 
-template<> struct CScopedPtr<CGameTimeManager> {
-    CGameTimeManager* Ptr;
-    CScopedPtr() : Ptr(0) { }
-    ~CScopedPtr() { CheckedDeleteGameTimeManager(Ptr); }
-};
-template<> struct CScopedPtr<CBulletTimeManager> {
-    CBulletTimeManager* Ptr;
-    CScopedPtr() : Ptr(0) { }
-    ~CScopedPtr() { CheckedDeleteBulletTimeManager(Ptr); }
-};
 template<> struct CScopedPtr<CFactionManager> {
     CFactionManager* Ptr;
     CScopedPtr() : Ptr(0) { }
@@ -280,7 +274,7 @@ class CWorld : public CBaseClassNonCopyable, public CIDrawWorld { public:
     CMainGameComponent* Component; CPlayerManager* PlayerManager; CGameDefinitionManager* DefinitionManager;
     CScopedPtr<CWorldMap> PWorldMap;
     CScopedPtr<CEnvironment> PEnvironment;
-    CScopedPtr<CGameTimeManager> PGameTimeManager;
+    boost::scoped_ptr<CGameTimeManager> PGameTimeManager;
     CScopedPtr<CThingSearchTools> PThingSearchTools;
     CCountedPointer<CAtmosProcess> PAtmosProcessor;
     CScopedPtr<CAIGameCameraBase> PGameCamera;
@@ -295,7 +289,7 @@ class CWorld : public CBaseClassNonCopyable, public CIDrawWorld { public:
     CScopedPtr<CFactionManager> PFactionManager;
     CCountedPointer<CScriptInfoManager> PScriptInfoManager;
     CCountedPointer<CMessageEventManager> PMessageEventManager;
-    CScopedPtr<CBulletTimeManager> PBulletTimeManager;
+    boost::scoped_ptr<CBulletTimeManager> PBulletTimeManager;
     CCountedPointer<CMusicManager> PMusicManager;
     CCountedPointer<COpinionReactionManager> POpinionReactionManager;
     boost::scoped_ptr<CScriptConversationManager> PScriptConversationManager;
