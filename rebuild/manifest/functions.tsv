@@ -35604,7 +35604,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a00840	__copy_backward	std	__fastcall	CPhysicsMeshInfo *	4	CPhysicsMeshInfo *,CPhysicsMeshInfo *,CPhysicsMeshInfo *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a00920	`scalar deleting destructor'	CGraphicBankStateBlock	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00a00940	CreateCRC	CGraphicBankStateBlock	__thiscall	ulong	1	CGraphicBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a0\CGraphicBankStateBlock_CreateCRC_00a00940.cpp
-00a00950	Calc	CCRC	__fastcall	ulong	3	ulong,void *,ulong	1	yes	accepted									
+00a00950	CalcCRC	CBankStateBlock	__fastcall	ulong	3	ulong,void *,ulong	1	yes	accepted									
 00a009a0	`scalar_deleting_destructor'	CGraphicInfoFrame	__thiscall	void *	2	CThingHolySite *,uint	1	yes	accepted									
 00a00a90	fill	std	__fastcall	CDefPointer<CThingBaseDef_const_> *	4	CDefPointer<class_CThingBaseDef_const_> *,CDefPointer<class_CThingBaseDef_const_> *,CDefPointer<class_CThingBaseDef_const_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a00b20	__copy	std	__fastcall	CGraphicInfoFrame *	4	CGraphicInfoFrame *,CGraphicInfoFrame *,CGraphicInfoFrame *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									

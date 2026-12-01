@@ -1,19 +1,23 @@
-// CCRC::Calc(const void*, unsigned long) -- table-driven CRC-32 of a byte buffer with a zero seed (table 0x0129A168), zero for an empty buffer
-// Leaf: ?Calc@CCRC@@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00950, 80 bytes, two stack arguments, `ret 8`, ecx not read.
-// Name: Ego_r.pdb / Ego_d.pdb CCRC::Calc (the PDBs' builds have __fastcall `SIKPBXK` / seeded `SIKKPBXK` overloads; the retail
-//   TLC body takes data and length on the stack, so it is modelled __stdcall). Callers: 0x00A00946, 0x00A5F6A6, 0x00A62586,
-//   0x00A63896 -- small checksum methods passing `this + 4` and a fixed size.
+// CBankStateBlock::CalcCRC(void*, unsigned long) -- table-driven CRC-32 of a byte buffer with a zero seed (table 0x0129A168), zero for an empty buffer
+// Leaf: ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A00950, 80 bytes, thiscall with two stack arguments, `ret 8`, ecx (this) not read.
+// Name: FableWin.pdb ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (0x02D96850; one PDB; Ego_d carves CBankStateBlock::CalcCRC too): the protected
+//   wrapper `return CCRC::Calc(0, data, length);`. Callers: CGraphicBankStateBlock::CreateCRC 0x00A00946 (FableWin 0x02D96820 calls CalcCRC
+//   with (&State, 0x60) exactly there), 0x00A5F6A6, 0x00A62586, 0x00A63896 -- the small CreateCRC methods passing `this + 4` and a fixed size,
+//   `this` left in ecx. Was the stand-in ?Calc@CCRC@@SGKPBXK@Z (a __stdcall CCRC::Calc no PDB has).
+// HP36 (RHP34-1 unit, RHP36-1): declared through engine/CBankStateBlock.h's FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE (declaration only).
+//   Retail expands CCRC::Calc's loop in this body; VC7.1 RTM does not expand the header's CCRC::Calc into a standalone CalcCRC (probe: a
+//   `return CCRC::Calc(0, data, length);` body compiles to a call), so the body keeps HEAD's statements of that loop, unchanged.
 // Shape: `crc = CRC32TAB[bytes[i] ^ (crc & 0xFF)] ^ (crc >> 8)` over an unsigned index; the explicit empty-buffer `return 0`
 //   ahead of the loop leaves the loop's own `jbe` guard in place.
 // NF479 (Codex pass 29 name fixes): the CRC-32 table at 0x0129A168 is the global ?CRC32TAB@@3QBKB (raw Ego_r / FableWin / Ego_d PDB publics).
-extern const unsigned long CRC32TAB[256];          // 0x0129A168 (was the static member CCRC::Table)
-class CCRC {
-public:
-    static unsigned long __stdcall Calc(const void* data, unsigned long length);
-};
+#define FABLE_RETAIL_CRC32TAB_PASS29
+#define FABLE_RETAIL_CCRC_ORIGINAL_TYPED_LOOP_PASS27
+#define FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE
+#include "engine/CCRC.h"
+#include "engine/CBankStateBlock.h"
 
-unsigned long __stdcall CCRC::Calc(const void* data, unsigned long length)
+unsigned long CBankStateBlock::CalcCRC(void* data, unsigned long length)
 {
     unsigned long crc = 0;
     if (length == 0)

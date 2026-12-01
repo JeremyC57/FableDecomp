@@ -18,6 +18,11 @@ public:
 protected:
 #ifdef FABLE_RETAIL_MESHBANK_STATE_CALCCRC_PASS29
     unsigned long CalcCRC(void* data, unsigned long length) { return CCRC::Calc(0, data, length); }
+#elif defined(FABLE_RETAIL_CBANKSTATEBLOCK_CALCCRC_OUTOFLINE)
+    // HP36 header-lane opt-in (RHP34-1 unit: rows 0x00A00940 / 0x00A00950): FableWin.pdb ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (one PDB),
+    // out of line at retail 0x00A00950 (thiscall, `ret 8`, the CCRC::Calc loop expanded); CGraphicBankStateBlock::CreateCRC 0x00A00940 calls it
+    // with `this` left in ecx. Declaration only.
+    unsigned long CalcCRC(void* data, unsigned long length);             // 0x00A00950
 #endif
     virtual void Set(const CBankStateBlock* block) = 0;                  // slot 3
 };

@@ -299583,7 +299583,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a00950'
-        Module = 'CCRC'
+        Module = 'CBankStateBlock'
         Source = '00/a0/CCRC_Calc_00a00950.cpp'
         TestSource = '00/a0/CCRC_Calc_00a00950_test.cpp'
         PassPattern = '00a00950_TEST PASS'

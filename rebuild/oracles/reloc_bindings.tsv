@@ -4224,7 +4224,6 @@ _Helper_9fc540@4	009fc170	009fc540
 ??_7CManagedTextureOwner@@6B@	0129c848	009ffb50
 ??_7CManagedTexture@@6B@	0129c880	00a00600
 ??1CBase_0099a2e0@@QAE@XZ	0099a2e0	00a006e0
-?Helper@C@@QAEHPAXH@Z	00a00950	00a00940
 ?InsertFreeArea@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@@Z	00a01da0	00a01e40
 __imp__TryEnterCriticalSection@4	0143fd30	00a02140
 ?CombineAreas@CHandleBasedMemoryPool_Methods@@QAEXPAUCHeader@@0@Z	00a01e40	00a02470
@@ -40834,3 +40833,4 @@ __purecall	00bfea08	00418b7a
 ??_ECEngineWaterBackgroundSubPatch@@UAEPAXI@Z	00bfdc90	00bfd480
 ?RelocateData@CLandscapeLayerMesh@@EAEXJPAX0J@Z	00bfde80	00bfde20
 ??_ECLandscapeLayerMesh@@UAEPAXI@Z	00bfe900	00bfde20
+?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	00a00950	00a00940

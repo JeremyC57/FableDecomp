@@ -18561,8 +18561,8 @@ address	symbol	status	leaf_given
 00a00750	?__uninitialized_copy@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABU__false_type@1@@Z	RELOCATION_MATCH	__uninitialized_copy
 00a00840	?__copy_backward@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	MATCH	__copy_backward
 00a00920	??_GCBankStateBlock@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00a00940	?CreateCRC@C@@QAEHXZ	RELOCATION_MATCH	CreateCRC
-00a00950	?Calc@CCRC@@SGKPBXK@Z	RELOCATION_MATCH	?Calc@CCRC@@
+00a00940	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ	RELOCATION_MATCH	?CreateCRC@CGraphicBankStateBlock@@UAEKXZ
+00a00950	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z	RELOCATION_MATCH	?CalcCRC@CBankStateBlock@@IAEKPAXK@Z
 00a009a0	??_GCGraphicInfoFrame@@QAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicInfoFrame
 00a00a90	?fill@std@@YIXPAVCGraphicInfoFrame@@0ABV2@@Z	MATCH	fill
 00a00b20	?__copy@std@@YIPAVCGraphicInfoFrame@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z	MATCH	__copy

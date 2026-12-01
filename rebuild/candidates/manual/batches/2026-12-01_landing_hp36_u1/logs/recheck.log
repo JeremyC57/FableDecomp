@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00a00940   RELOCATION_MATCH PASS   CreateCRC
+00a00950   WARN STANDIN_LEAF ?CalcCRC@CBankStateBlock@@IAEKPAXK@Z (catalog CCRC::Calc; names another function)
+00a00950   RELOCATION_MATCH PASS   Calc
+00a25040   RELOCATION_MATCH PASS   CreateCRC
+
+WINS: 3
+  00a00940 RELOCATION_MATCH CGraphicBankStateBlock::?CreateCRC@CGraphicBankStateBlock@@UAEKXZ
+  00a00950 RELOCATION_MATCH CCRC::?CalcCRC@CBankStateBlock@@IAEKPAXK@Z
+  00a25040 RELOCATION_MATCH CMeshBankStateBlock::?CreateCRC@CMeshBankStateBlock@@UAEKXZ

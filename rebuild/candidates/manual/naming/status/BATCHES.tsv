@@ -467,6 +467,7 @@ T1	other	C3DVector	2	2	engine/C3DVector.h	00a13c60 00c25860
 T1	other	CAIStateGroup_ThrowLogsOnFire	2	2	engine/CAIStateGroup_ThrowLogsOnFire.h	00917050 009170b0
 T1	other	CAnimateThing	2	3	engine/CAnimateThing.h	0070d580 0070e8b0
 T1	other	CAnimationData	2	3		00a24d70 00a25b20
+T1	other	CBankStateBlock	2	4	engine/CBankStateBlock.h	00a00950 0129c82c
 T1	other	CBase	2	5		0084e420 0123a3e0
 T1	other	CBlendedEnvironmentTheme	2	3	engine/CBlendedEnvironmentTheme.h	006b5df0 008864a0
 T1	other	CChangeText	2	2		00654f80 0065564b
@@ -583,7 +584,6 @@ T1	other	CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature	1	1		00
 T1	other	CBS_Teacher	1	1		00e55ce0
 T1	other	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d58d0
 T1	other	CBankFileAsyncData	1	1	engine/CBankFileAsyncData.h	009d5620
-T1	other	CBankStateBlock	1	1	engine/CBankStateBlock.h	0129c82c
 T1	other	CBoast	1	2		004b73a0
 T1	other	CBossDef	1	1	engine/CBossDef.h	004e0d7e
 T1	other	CBulletTimeManager	1	1	engine/CBulletTimeManager.h	004c5fa0
@@ -4594,7 +4594,6 @@ T3	-	CBuffer_00c4c1d0	1	4		00c4c1d0
 T3	-	CBufferedRangeReader	1	3		00c3a9c0
 T3	-	CBufferedReader_00cab6d0	1	2		012bf6e0
 T3	-	CByteVector_00567ac0	1	2		00567ac0
-T3	-	CCRC	1	5	engine/CCRC.h	00a00950
 T3	-	CCallWithSelf_Retail	1	2		00996970
 T3	-	CCamera	1	5	engine/CCamera.h	00992630
 T3	-	CCameraTagVector	1	2		004d1360
@@ -6979,7 +6978,6 @@ T3	emit ?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z	(none
 T3	emit ??_ECPatchTesselationEdgeStrip@@UAEPAXI@Z	(none)	1	1		00bfc860
 T3	emit ?Initialise@CAIStateGroup_WhisperRetreat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@	C	1	1		0096a250
 T3	emit ?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	C	1	1		009ff8b0
-T3	emit ?CreateCRC@CGraphicBankStateBlock@@UAEKXZ	C	1	1		00a00940
 T3	emit ?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	C	1	1		00a5ee40
 T3	emit ?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	C	1	1		00a632f0
 T3	emit ?Update@CEngineInternalPrimitiveMorphedStaticMesh@@UAEXABVCEnginePrimitive@@K@Z	C	1	1		00b9e570
