@@ -1,0 +1,10 @@
+graded False ?FrameUpdate@CTCCombat_Methods@@QAEXXZ -> ?FrameUpdate@CTCCombat@@EAEXXZ
+leaf_raw_equal True leaf_masked_equal True 23 23
+DEF ?FrameUpdate@CTCCombat@@EAEXXZ - -> strong/code
+DEF ?FrameUpdate@CTCCombat_Methods@@QAEXXZ strong/code -> -
+UND ?UpdateCombatTimers@CTCCombat@@AAEXXZ - new
+UND ?UpdateCombatTimers@CTCCombat_Methods@@QAEXXZ head -
+UND ?UpdateFlourishParticles@CTCCombat@@AAEXXZ - new
+UND ?UpdateFlourishParticles@CTCCombat_Methods@@QAEXXZ head -
+UND ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ - new
+UND ?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ head -

@@ -1,0 +1,7 @@
+006d8770   WARN SHARED_HEADER_AVAILABLE CTCElectrocutedEffect (engine/CTCElectrocutedEffect.h)
+006d8770   HEADER_POLICY    -      Dtor_OnComboMultiplierDecreaseBase_006d8770
+00576c0b   RELOCATION_MATCH PASS   ProcessExperienceActionAssign
+00736ae0   RELOCATION_MATCH PASS   FrameUpdate
+  00576c0b RELOCATION_MATCH CTCInventoryExperience::ProcessExperienceActionAssign
+  00736ae0 RELOCATION_MATCH CTCCombat::FrameUpdate
+rc=0

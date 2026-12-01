@@ -1,0 +1,3 @@
+?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ
+?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z
+__fltused

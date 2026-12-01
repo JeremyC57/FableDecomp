@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ	005721fa	00576c0b	NF501 witness: leaf relocation of landed row 00576c0b (func, self; target split_fixable)
+add	?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z	005746f7	00576c0b	NF501 witness: leaf relocation of landed row 00576c0b (func, self; target split_fixable)
+add	?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z	005747a3	00576c0b	NF501 witness: leaf relocation of landed row 00576c0b (func, self; target split_fixable)
+add	?UpdateCombatTimers@CTCCombat@@AAEXXZ	007339e0	00736ae0	NF501 witness: leaf relocation of landed row 00736ae0 (func, self; target split_fixable)
+add	?UpdateFlourishParticles@CTCCombat@@AAEXXZ	00736760	00736ae0	NF501 witness: leaf relocation of landed row 00736ae0 (func, self; target split_fixable)

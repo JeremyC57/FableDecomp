@@ -5225,7 +5225,7 @@ address	symbol	status	leaf_given
 005746f7	?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z	RELOCATION_MATCH	SpendExperienceOnStat
 005747a3	?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z	RELOCATION_MATCH	SpendExperienceOnAbility
 0057598a	?IsTutorialPlayed@CTCInventoryExperience@@QAE_NABVCCharString@@@Z	RELOCATION_MATCH	?IsTutorialPlayed@CTCInventoryExperience@@QAE_NABVCCharString@@@Z
-00576c0b	?ProcessExperienceActionAssign@CTCInventoryExperience_Methods@@QAEXXZ	RELOCATION_MATCH	ProcessExperienceActionAssign
+00576c0b	?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ	RELOCATION_MATCH	?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ
 00576c39	@ProcessButtonBReleased@4	RELOCATION_MATCH	ProcessButtonBReleased
 0057713f	?OnCreate@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	OnCreate
 00578797	?Transfer@CHeroStatsBlock_00578797@@QAEXAAVCPersistContext@@J@Z	RELOCATION_MATCH	Transfer
@@ -8663,7 +8663,7 @@ address	symbol	status	leaf_given
 006d80e0	?SetAsHit@CTCHeroExperience@@QAEXXZ	RELOCATION_MATCH	?SetAsHit@CTCHeroExperience@@QAEXXZ
 006d8580	?FrameUpdate@CTCHeroExperience@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
 006d86d0	?GetOnHitSoundIntensity@CTCHeroExperience@@ABEJXZ	RELOCATION_MATCH	?GetOnHitSoundIntensity@CTCHeroExperience@@ABEJXZ
-006d8770	?CTCElectrocutedEffect_OnInitialActivate@@YIXPAVCTCElectrocutedEffect@@@Z	RELOCATION_MATCH	OnInitialActivate
+006d8770	?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ	RELOCATION_MATCH	?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ
 006d8ad0	?UpdateAbilitiesForAllStats@CTCHeroExperience_Methods@@QAEX_N@Z	RELOCATION_MATCH	UpdateAbilitiesForAllStats
 006d8b00	?OnInitialActivate@CTCHeroExperience_Retail@@QAEXXZ	RELOCATION_MATCH	OnInitialActivate
 006d8b50	?SetExperienceStatus@CTCHeroExperience@@QAEXABU?$CRetailVector@J@@@Z	RELOCATION_MATCH	SetExperienceStatus
@@ -9788,7 +9788,7 @@ address	symbol	status	leaf_given
 007366c0	?RemoveMeleeFlourishAbility@CTCCombat@@QAEXJ@Z	RELOCATION_MATCH	RemoveMeleeFlourishAbility
 00736760	?UpdateFlourishParticles@CTCCombat@@AAEXXZ	RELOCATION_MATCH	UpdateFlourishParticles
 00736910	?GiveHeroMeleeAbility@?A0x96ca0ac0@@YIXJ_N@Z	RELOCATION_MATCH	?GiveHeroMeleeAbility@?A0x
-00736ae0	?FrameUpdate@CTCCombat_Methods@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
+00736ae0	?FrameUpdate@CTCCombat@@EAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCCombat@@EAEXXZ
 00737160	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	MATCH	GetPointType
 00737190	?UninitCopy_00737190@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	MATCH	UninitCopy_00737190
 00737310	?thingbuilding_ip_equal@@YI_NPAUCIntelligentPointer@@0@Z	RELOCATION_MATCH	operator==<CThingBuilding>

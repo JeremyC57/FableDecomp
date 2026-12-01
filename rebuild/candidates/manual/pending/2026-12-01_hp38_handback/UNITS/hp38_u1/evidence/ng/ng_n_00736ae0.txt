@@ -1,0 +1,6 @@
+00736ae0 CTCCombat::FrameUpdate RELOCATION_MATCH
+OK   007339e0 +4     split_fixable    ?UpdateCombatTimers@CTCCombat@@AAEXXZ   [landed: ?UpdateCombatTimers@CTCCombat_Methods@@QAEXXZ]
+OK   00736590 +b     split_fixable    ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ   [landed: ?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ]
+OK   00736760 +13    split_fixable    ?UpdateFlourishParticles@CTCCombat@@AAEXXZ   [landed: ?UpdateFlourishParticles@CTCCombat_Methods@@QAEXXZ]
+OK   00736ae0 self   agree_pdb        ?FrameUpdate@CTCCombat@@EAEXXZ
+NAME_GATE PASS

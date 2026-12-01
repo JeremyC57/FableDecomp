@@ -37,7 +37,6 @@ T1	standin_alias	CThing	6	6	engine/CThing.h	004c78a0 004c7a10 004c7e50 004c9c40 
 T1	standin_alias	GetBestTaskForThing	6	6		0065f856 0065f884 00660034 00660062 00660090 006600be
 T1	standin_alias	remove_if	6	6		006603a0 006603dd 0066041a 00660457 00660494 0082c6e0
 T1	standin_alias	CBankFile	5	4	engine/CBankFile.h	009cbfe0 009ce370 009cfbc0 009d1160 012b87f4
-T1	standin_alias	CTCInventoryExperience	5	3	engine/CTCInventoryExperience.h	0056ff3d 0056ffc5 005721fa 005746f7 005747a3
 T1	standin_alias	CRenderStateManager	4	3	engine/CRenderStateManager.h	00a04630 00a059e0 01396dc8 01396f9c
 T1	standin_alias	FindMostRecentMessage	4	5		008abf20 0090dee0 0090edc0 00939cb0
 T1	standin_alias	C3DAnimationUtil	3	4		00c56d30 00c573e0 00c72600
@@ -45,9 +44,9 @@ T1	standin_alias	CAIStateGroupBase	3	2	engine/CAIStateGroupBase.h	008fd288 0097d
 T1	standin_alias	CHoverable	3	3	engine/CHoverable.h	0055b9a0 0055bae0 0055bde0
 T1	standin_alias	CMesh	3	1		01249f6c 01249f74 01249f9c
 T1	standin_alias	CQuestManager	3	1	engine/CQuestManager.h	004af610 004b0c80 004b0d30
-T1	standin_alias	CTCCombat	3	1	engine/CTCCombat.h	007339e0 00736590 00736760
 T1	standin_alias	CTCHeroOpinionDeedLog	3	1	engine/CTCHeroOpinionDeedLog.h	006c5920 006c59e0 006c5f80
 T1	standin_alias	CTCInventoryAbilities	3	3	engine/CTCInventoryAbilities.h	005edd04 005ee02e 00c22040
+T1	standin_alias	CTCInventoryExperience	3	3	engine/CTCInventoryExperience.h	0056ff3d 0056ffc5 00576c0b
 T1	standin_alias	GFSerialiseVectorBinaryIn	3	3		00463f9c 0046caf4 004e89f7
 T1	standin_alias	ResetBlockPercentageChance	3	1		00739030 00739140 00739250
 T1	standin_alias	C3DMeshFileMaterialChunk	2	1	engine/C3DMeshFileMaterialChunk.h	00ac0e50 00ac0ee0
@@ -419,7 +418,6 @@ T1	other	CSpawnedFunc	4	5	engine/CSpawnedFunc.h	012ccba4 012e35c4 012ea48c 012f5
 T1	other	CTBaseSingleton	4	9	engine/CTBaseSingleton.h	00414c90 00436fb0 0123156c 013caa68
 T1	other	CTCBase	4	9	engine/CTCBase.h	00686800 00686830 00686870 00686f60
 T1	other	CTCCarrying	4	4	engine/CTCCarrying.h	006a1440 006a15a0 006a1620 006a2220
-T1	other	CTCHeroExperience	4	3	engine/CTCHeroExperience.h	006d6570 006d6620 006d7e70 006d7f20
 T1	other	CTCShotDefinitionBase	4	4		007beff0 007bfe30 007c0690 007c1000
 T1	other	CThingManager	4	7	engine/CThingManager.h	0051ed80 00521eb0 005239c0 013b8a80
 T1	other	CThingSearchTools	4	4	engine/CThingSearchTools.h	00436500 0049c6f0 0049c700 0049c770
@@ -451,6 +449,7 @@ T1	other	CSprite	3	3	engine/CSprite.h	0041a850 0041ab00 0041ab40
 T1	other	CSubtitledMessage	3	2	engine/CSubtitledMessage.h	004cdb70 004cebb0 004d1db0
 T1	other	CTCCombat	3	2	engine/CTCCombat.h	00734190 00734210 007352d0
 T1	other	CTCDExplosion	3	3	engine/CTCDExplosion.h	0080c460 0080c500 0080cbf0
+T1	other	CTCHeroExperience	3	3	engine/CTCHeroExperience.h	006d6570 006d6620 006d8770
 T1	other	CTCInventory	3	2	engine/CTCInventory.h	005829cd 00584157 0058502d
 T1	other	CTavernTableDef	3	3	engine/CTavernTableDef.h	00485125 004853bd 005f9bb2
 T1	other	CThingPlayerCreature	3	2	engine/CThingPlayerCreature.h	0052ab20 006a9dd0 006ac200
@@ -1519,7 +1518,6 @@ T3	other	CTCBerserk	2	2	engine/CTCBerserk.h	0078be60 0078bef0
 T3	other	CTCBoastUI	2	2	engine/CTCBoastUI.h	004d5fab 0056a860
 T3	other	CTCCombat	2	3	engine/CTCCombat.h	007331a0 007331e0
 T3	other	CTCEmoteIcon	2	2	engine/CTCEmoteIcon.h	004d3c61 00669390
-T3	other	CTCHeroExperience	2	3	engine/CTCHeroExperience.h	006d6830 006d8770
 T3	other	CTCHitLocations	2	2	engine/CTCHitLocations.h	00814be0 00815870
 T3	other	CTCInventoryItem	2	4	engine/CTCInventoryItem.h	005d9050 005d92d0
 T3	other	CTCPhysicalShieldSpell	2	2	engine/CTCPhysicalShieldSpell.h	004d4c88 0079e500
@@ -1809,6 +1807,7 @@ T3	other	CTCGraphicAppearanceSprite	1	1		004d4488
 T3	other	CTCGraphicAppearanceStaticMesh	1	1		004d4428
 T3	other	CTCGraphicAppearanceStaticMeshFadeOutOnProximity	1	1		004d4458
 T3	other	CTCHeroCentre	1	1	engine/CTCHeroCentre.h	0077d3e0
+T3	other	CTCHeroExperience	1	1	engine/CTCHeroExperience.h	006d6830
 T3	other	CTCHeroStats	1	1	engine/CTCHeroStats.h	0057a5be
 T3	other	CTCHitOnCollision	1	1	engine/CTCHitOnCollision.h	004d56f3
 T3	other	CTCInGameMenu	1	1	engine/CTCInGameMenu.h	004d559d
@@ -2055,7 +2054,6 @@ T3	standin	CSequencePlayer_00c36ea0	3	3		00c36e00 00c36ea0 01214534
 T3	standin	CSoundEmitter_00c37ad0	3	3		00c37a00 00c37a30 00c37a40
 T3	standin	CSoundEventManager	3	3		00c11ac0 0121160a 012116a1
 T3	standin	CTCActivationTrigger_00c37da0	3	3		012146c1 012146cc 012146d7
-T3	standin	CTCCombat_Methods	3	3		00733410 00733910 00736ae0
 T3	standin	CTCDiceGame_00c2bd90	3	3		01213823 0121382b 01213836
 T3	standin	CTCDoor_Methods	3	4		007306c0 00730a00 007311f0
 T3	standin	CTimerHost	3	4		00c25b10 01213262 0121326d
@@ -2278,6 +2276,7 @@ T3	standin	CSoundManagerLH	2	2	engine/CSoundManagerLH.h	00a3e4b0 00a3e800
 T3	standin	CString	2	3	engine/CString.h	00c0ddb0 00c0de50
 T3	standin	CTCCameraPointFixedPoint_00c2c590	2	2		00c2c590 01213910
 T3	standin	CTCCameraPointFixedPoint_00c2c600	2	2		00c2c600 01213922
+T3	standin	CTCCombat_Methods	2	2		00733410 00733910
 T3	standin	CTCGraphicAppearanceAnimatedMesh_00ca7a20	2	2		00ca7a20 01216c00
 T3	standin	CTCGraphicAppearanceSprite_00c15e30	2	2		00c15e30 01211c4e
 T3	standin	CTCGraphicAppearanceSprite_00c15ea0	2	2		00c15ea0 01211c60
@@ -5270,7 +5269,6 @@ T3	-	CTCHeroStats_Retail	1	3		0057ac29
 T3	-	CTCHero_00c12270	1	2		00c12270
 T3	-	CTCInGameMenu_Methods	1	2		0047d5f2
 T3	-	CTCInventory	1	6	engine/CTCInventory.h	013b8b40
-T3	-	CTCInventoryExperience_Methods	1	2		00576c0b
 T3	-	CTCInventoryItem	1	2	engine/CTCInventoryItem.h	00458504
 T3	-	CTCInventoryMagic_00c15c70	1	2		00c15c70
 T3	-	CTCInventoryMagic_00c1c6a0	1	2		00c1c6a0

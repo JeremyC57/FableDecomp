@@ -1,0 +1,7 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf374	0x006D7E70	2976	006d8770	binder 0x006D8770 stand-in base_6d7e70: 0x006D8770 now binds ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ, the stand-in line is deleted, 0x006D7E70 -> agree_pdb (tracker dry run)
+nf303	0x006D7F20	806	006d8770	census entry 444 (FREE 1 = ?helper_6d7f20@@YGXH@Z, binder 0x006D8770): line deleted, 0x006D8770 binds ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z, 0x006D7F20 -> agree_pdb
+nf374	0x005721FA	2980	00576c0b	binder 0x00576C0B _Methods stand-in respelled (replace) to the PDB spelling; 0x005721FA -> agree_pdb
+nf374	0x005746F7	2981	00576c0b	binder 0x00576C0B _Methods stand-in respelled (replace); 0x005746F7 -> agree_pdb
+nf374	0x005747A3	2982	00576c0b	binder 0x00576C0B _Methods stand-in respelled (replace); 0x005747A3 -> agree_pdb
+nf289	0x00736590	137	00736ae0	entry 40 stand-in token ?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ from 0x00736AE0: the row is ported onto engine/CTCCombat.h, the stand-in line is deleted (PDB pair already tabled under 00736640), 0x00736590 -> agree_pdb

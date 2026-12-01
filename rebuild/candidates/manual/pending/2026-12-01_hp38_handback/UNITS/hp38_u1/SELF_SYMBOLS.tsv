@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+006d8770	?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ	RELOCATION_MATCH	?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ
+00576c0b	?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ	RELOCATION_MATCH	?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ
+00736ae0	?FrameUpdate@CTCCombat@@EAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCCombat@@EAEXXZ

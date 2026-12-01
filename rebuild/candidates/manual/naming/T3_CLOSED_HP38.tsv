@@ -1,0 +1,6 @@
+nf289	0x00736590	entry 40: binder(s) opened (tri3): stand-in class token ?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ [00736ae0 defines CTCCombat_Methods]. A respell needs the real class / parameter types (a new or renamed local model, or a port onto the shared header): T3	unchanged (NF373 b2 moved the self to AAE and 00736AD0 with it; the 00736AE0 stand-in is untouched)
+nf303	0x006D7F20	port (census)	binder -: entry 444: every stand-in table line binds through a made-up scope, a free function or another real class (FREE 1; tools/census303.py, evidence/census.tsv).
+nf374	0x006D7E70	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x006D8770: stand-in class/namespace in the binder (NF299 Q4)
+nf374	0x005721FA	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00576C0B: stand-in class/namespace in the binder (NF299 Q4)
+nf374	0x005746F7	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00576C0B: stand-in class/namespace in the binder (NF299 Q4)
+nf374	0x005747A3	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00576C0B: stand-in class/namespace in the binder (NF299 Q4)

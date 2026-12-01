@@ -1,0 +1,6 @@
+00576c0b CTCInventoryExperience::ProcessExperienceActionAssign RELOCATION_MATCH
+OK   005721fa +2a    split_fixable    ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ   [landed: ?UpdateExperienceSpendLevelUp@CTCInventoryExperience_Methods@@QAEXXZ]
+OK   005746f7 +a     split_fixable    ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z   [landed: ?SpendExperienceOnStat@CTCInventoryExperience_Methods@@QAEXJ@Z]
+OK   005747a3 +1b    split_fixable    ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z   [landed: ?SpendExperienceOnAbility@CTCInventoryExperience_Methods@@QAEXJ@Z]
+OK   00576c0b self   split_fixable    ?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ   [landed: @Helper_00576c0b@4]
+NAME_GATE PASS

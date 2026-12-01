@@ -1,0 +1,7 @@
+00576c0b CTCInventoryExperience::ProcessExperienceActionAssign RELOCATION_MATCH
+FAIL 005721fa +2a    standin          ?UpdateExperienceSpendLevelUp@CTCInventoryExperience_Methods@@QAEXXZ
+FAIL 005746f7 +a     standin          ?SpendExperienceOnStat@CTCInventoryExperience_Methods@@QAEXJ@Z
+FAIL 005747a3 +1b    standin          ?SpendExperienceOnAbility@CTCInventoryExperience_Methods@@QAEXJ@Z
+FAIL 00576c0b self   split_unknown    ?ProcessExperienceActionAssign@CTCInventoryExperience_Methods@@QAEXXZ   [landed: @Helper_00576c0b@4]
+FAIL LOCAL_CLASS CTCInventoryExperience_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

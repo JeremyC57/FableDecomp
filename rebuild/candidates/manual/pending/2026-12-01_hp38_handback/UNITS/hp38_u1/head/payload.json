@@ -1,0 +1,33 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "006d8770",
+    "module": "_global",
+    "name": "Dtor_OnComboMultiplierDecreaseBase_006d8770",
+    "source_cpp": "// CTCElectrocutedEffect::OnInitialActivate @ 006d8770\n// Leaf: OnInitialActivate\nclass CTCElectrocutedEffect { public:\n    char pad[0x30];\n    int f30; // +0x30\n};\n\n// helper called with arg 0; no stack cleanup at call site => stdcall\nextern void __stdcall helper_6d7f20(int a);\n// base tail method (this)\nextern void __fastcall base_6d7e70(CTCElectrocutedEffect* self);\n\nvoid __fastcall CTCElectrocutedEffect_OnInitialActivate(CTCElectrocutedEffect* self)\n{\n    self->f30 = 0;\n    helper_6d7f20(0);\n    base_6d7e70(self);\n}",
+    "test_cpp": "#include <stdio.h>\n\nclass CTCElectrocutedEffect { public:\n    char pad[0x30];\n    int f30;\n};\n\nstatic int g_helper_called = 0;\nstatic int g_helper_arg = -999;\nstatic CTCElectrocutedEffect* g_base_self = 0;\n\nvoid __stdcall helper_6d7f20(int a) { g_helper_called++; g_helper_arg = a; }\nvoid __fastcall base_6d7e70(CTCElectrocutedEffect* self) { g_base_self = self; }\n\nvoid __fastcall CTCElectrocutedEffect_OnInitialActivate(CTCElectrocutedEffect* self);\n\nint main() {\n    CTCElectrocutedEffect obj;\n    obj.f30 = 0x12345;\n    CTCElectrocutedEffect_OnInitialActivate(&obj);\n    if (obj.f30 == 0 && g_helper_called == 1 && g_helper_arg == 0 && g_base_self == &obj) {\n        printf(\"006d8770_TEST PASS\\n\");\n    } else {\n        printf(\"FAIL f30=%d hc=%d ha=%d bs=%p self=%p\\n\", obj.f30, g_helper_called, g_helper_arg, g_base_self, &obj);\n    }\n    return 0;\n}",
+    "pass_pattern": "006d8770_TEST PASS",
+    "leaf": "OnInitialActivate"
+   },
+   {
+    "address": "00576c0b",
+    "module": "CTCInventoryExperience",
+    "name": "ProcessExperienceActionAssign",
+    "source_cpp": "#pragma optimize(\"s\",on)\n// CTCInventoryExperience::ProcessExperienceActionAssign()\n// Retail: Fable.exe (TLC, VC7.1) function @ 0x00576C0B, oracle length 46 bytes.\n// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane\n//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.\n//\n// Retail bytes:  push esi ; push edi ; mov edi,ecx ; xor esi,esi ; L1: push esi ; mov ecx,edi ; call SpendExperienceOnStat ; inc esi ; cmp esi,0Ah ; jl L1 ; xor esi,esi ; inc esi ; L2: push esi ; mov ecx,edi ; call SpendExperienceOnAbility ; inc esi ; cmp esi,14h ; jl L2 ; mov ecx,edi ; pop edi ; pop esi ; jmp UpdateExperienceSpendLevelUp\n// Experience screen \"assign\" action: spend the queued experience on every trainable stat (0..9,\n// EHeroTrainableStatType) and every ability (1..19, EHeroAbility; 0 is \"none\"), then refresh the\n// level-up display (0x005721FA, tail call). Callee names are the manifest's.\n#include \"engine/CTCInventoryExperience.h\"\n\nstruct CTCInventoryExperience_Methods : CTCInventoryExperience {\n    void SpendExperienceOnStat(long stat);          // 0x005746F7 (EHeroTrainableStatType)\n    void SpendExperienceOnAbility(long ability);    // 0x005747A3 (EHeroAbility)\n    void UpdateExperienceSpendLevelUp();            // 0x005721FA\n    void ProcessExperienceActionAssign();\n};\n\nvoid CTCInventoryExperience_Methods::ProcessExperienceActionAssign()\n{\n    long i;\n    for (i = 0; i < 10; ++i)\n        SpendExperienceOnStat(i);\n    for (i = 1; i < 20; ++i)\n        SpendExperienceOnAbility(i);\n    UpdateExperienceSpendLevelUp();\n}",
+    "test_cpp": "#include <cstdio>\n\nstatic long g_stat = 0, g_ab = 0, g_up = 0;\nstruct X { void S(long i) { g_stat += i; } void A(long i) { g_ab += i; } void U() { ++g_up; }\n    void Run() { long i; for (i = 0; i < 10; ++i) S(i); for (i = 1; i < 20; ++i) A(i); U(); } };\nint main()\n{\n    X x; x.Run(); if (g_stat != 45 || g_ab != 190 || g_up != 1) { std::printf(\"00576c0b_TEST FAIL\\n\"); return 1; }\n    std::printf(\"00576c0b_TEST PASS\\n\");\n    return 0;\n}",
+    "pass_pattern": "00576c0b_TEST PASS",
+    "leaf": "ProcessExperienceActionAssign"
+   },
+   {
+    "address": "00736ae0",
+    "module": "CTCCombat",
+    "name": "FrameUpdate",
+    "source_cpp": "// CTCCombat::FrameUpdate() -- per-frame combat update: tick the combat timers, refresh the usable melee abilities, update the flourish particles\n// Leaf: FrameUpdate\n// Retail: Fable.exe (TLC, VC7.1) function @ 0x00736AE0, length 23 bytes, `jmp` tail. Identity: CTCCombat vtable 0x0126724C\n// slot 9 (rtti-vtables.tsv) -- slot 9 is FrameUpdate across the CTC family (landed CTCHeroStats 0x0057D5A0, CTCRotate\n// 0x0072A570, CTCPhysicsBase 0x006AFD60 ...). The manifest label (_Dest_val<allocator<pair<CCharString,CSymbolInfo>>>) is\n// propagated over the byte-identical shape (also the landed CTCKrakenTentacle 0x007F0890).\n// Callees: CTCCombat::UpdateCombatTimers @ 0x007339E0, UpdateUsableMeleeCombatAbilities @ 0x00736590,\n// UpdateFlourishParticles @ 0x00736760 (address-unique manifest labels inside the CTCCombat code range).\n// Layout: engine/CTCCombat.h with a method carrier (the header is data-only, its vptr flattened).\n// Shape: three thiscalls on `this` (kept in esi), the last becomes the tail jmp.\n#include \"engine/CTCCombat.h\"\nstruct CTCCombat_Methods : CTCCombat {\n    void UpdateCombatTimers();                               // 0x007339E0\n    void UpdateUsableMeleeCombatAbilities();                 // 0x00736590\n    void UpdateFlourishParticles();                          // 0x00736760\n    void FrameUpdate();\n};\nvoid CTCCombat_Methods::FrameUpdate()\n{\n    UpdateCombatTimers();\n    UpdateUsableMeleeCombatAbilities();\n    UpdateFlourishParticles();\n}",
+    "test_cpp": "// Behaviour test for CTCCombat::FrameUpdate (0x00736AE0): timers, usable abilities, flourish particles, in that order.\n#include <cstdio>\nstatic int g_log[8]; static int g_n = 0;\nclass CTCCombat { public:\n    int frames;\n    void UpdateCombatTimers() { g_log[g_n++] = 1; ++frames; }\n    void UpdateUsableMeleeCombatAbilities() { g_log[g_n++] = 2; }\n    void UpdateFlourishParticles() { g_log[g_n++] = 3; }\n    void FrameUpdate() { UpdateCombatTimers(); UpdateUsableMeleeCombatAbilities(); UpdateFlourishParticles(); }\n};\nint main()\n{\n    CTCCombat c; c.frames = 0;\n    c.FrameUpdate();\n    if (g_n != 3 || g_log[0] != 1 || g_log[1] != 2 || g_log[2] != 3 || c.frames != 1) { std::printf(\"00736ae0_TEST FAIL\\n\"); return 1; }\n    std::printf(\"00736ae0_TEST PASS\\n\");\n    return 0;\n}",
+    "pass_pattern": "00736ae0_TEST PASS",
+    "leaf": "FrameUpdate"
+   }
+  ]
+ }
+}

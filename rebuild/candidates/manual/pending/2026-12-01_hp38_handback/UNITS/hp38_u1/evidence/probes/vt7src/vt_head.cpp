@@ -1,0 +1,16 @@
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOMBATABILITY
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_CTCCOMBAT_ABILITYLIST
+#include "engine/ECombatAbilityDataType.h"
+#include "engine/CTCCombat.h"
+class FableVt7Probe : public CTCCombat { public: ~FableVt7Probe(); };
+FableVt7Probe::~FableVt7Probe() { }

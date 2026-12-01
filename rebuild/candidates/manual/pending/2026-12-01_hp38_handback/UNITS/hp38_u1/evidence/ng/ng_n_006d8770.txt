@@ -1,0 +1,5 @@
+006d8770 _global::Dtor_OnComboMultiplierDecreaseBase_006d8770 RELOCATION_MATCH
+OK   006d7e70 +15    split_fixable    ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ   [landed: ?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z]
+OK   006d7f20 +d     split_fixable    ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z   [landed: ?helper_6d7f20@@YGXH@Z]
+OK   006d8770 self   split_fixable    ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ   [landed: @Sub_ResetExperiencePickUpMultiplier@4]
+NAME_GATE PASS

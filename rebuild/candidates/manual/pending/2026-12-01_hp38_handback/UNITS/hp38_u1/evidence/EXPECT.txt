@@ -1,0 +1,9 @@
+# HP38 hp38_u1 tracker expectation, written BEFORE the dry run (base l568/post_trk/trk/after.json, HEAD be45d099a0)
+006d8770 split_fixable -> split_fixable, spellings 3 -> 2 (narrowing: self becomes the PDB ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ = 007ec710's binding; 00899d50's @Sub_ResetExperiencePickUpMultiplier@4 remains)
+006d7e70 split_fixable -> agree_pdb (base_6d7e70 line deleted)
+006d7f20 split_fixable -> agree_pdb (helper_6d7f20 line deleted)
+00576c0b split_unknown -> split_fixable or split_* with 2 spellings (narrowing: stand-in self -> PDB; 00576c39's @Helper_00576c0b@4 remains)
+005746f7 005747a3 005721fa split_fixable -> agree_pdb
+00736ae0 standin -> agree_pdb
+007339e0 00736590 00736760 split_fixable -> agree_pdb
+0 NEW_SPLIT

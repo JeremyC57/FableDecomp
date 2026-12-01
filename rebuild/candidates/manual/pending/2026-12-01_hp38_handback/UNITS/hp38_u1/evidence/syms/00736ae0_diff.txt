@@ -1,0 +1,11 @@
+# defined: lost < / gained >
+< ?FrameUpdate@CTCCombat_Methods@@QAEXXZ
+> ?FrameUpdate@CTCCombat@@EAEXXZ
+# undefined: lost < / gained >
+< ?UpdateCombatTimers@CTCCombat_Methods@@QAEXXZ
+< ?UpdateFlourishParticles@CTCCombat_Methods@@QAEXXZ
+< ?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ
+> ?UpdateCombatTimers@CTCCombat@@AAEXXZ
+> ?UpdateFlourishParticles@CTCCombat@@AAEXXZ
+> ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ
+# ??_7/??_G/??_E/??_R defs HEAD: 0 new: 0

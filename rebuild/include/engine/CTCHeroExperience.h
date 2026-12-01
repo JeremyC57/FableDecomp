@@ -72,6 +72,11 @@ private:
     const CComboMultiplierData& GetActiveComboMultiplierData()const;
     float GetAttackVariationMultiplier()const;
     void UpdateComboMultiplier(bool increase);
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_COMBODECREASE
+    // Nested opt-in (HP38, F569-1, row 0x006D8770 ResetExperiencePickUpMultiplier): Ego_r.pdb / FableWin.pdb
+    // ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ (private; out of line at 0x006D7E70, tail-called by 0x006D8770). Declaration only.
+    void OnComboMultiplierDecrease();                                    // 0x006D7E70
+#endif
     void AddAttackOfTypeToAttackHistory(EDamageAttribute type) {
         AttackHistory.pop_front();
         AttackHistory.push_back(std::make_pair(type,GetWorld().GetFrame()));

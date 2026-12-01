@@ -1,0 +1,15 @@
+# HP38 hp38_u1 tracker dry run alone (relabel applied in the sandbox: catalog lines first), base l568 (= coordinator base) v unit
+  005721fa split_fixable -> agree_pdb | n_spellings 2 -> 1 | catalog 'CTCInventoryExperience::UpdateExperienceSpendLevelUp' -> 'CTCInventoryExperience::UpdateExperienceSpendLevelUp' | changed fix,n_spellings,names,pdb_sets,spellings,status,tier
+  005746f7 split_fixable -> agree_pdb | n_spellings 2 -> 1 | catalog 'CTCInventoryExperience::SpendExperienceOnStat' -> 'CTCInventoryExperience::SpendExperienceOnStat' | changed fix,n_spellings,names,pdb_sets,spellings,status,tier
+  005747a3 split_fixable -> agree_pdb | n_spellings 2 -> 1 | catalog 'CTCInventoryExperience::SpendExperienceOnAbility' -> 'CTCInventoryExperience::SpendExperienceOnAbility' | changed fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00576c0b split_unknown -> split_fixable | n_spellings 2 -> 2 | catalog 'CTCInventoryExperience::ProcessExperienceActionAssign' -> 'CTCInventoryExperience::ProcessExperienceActionAssign' | changed fix,klass,names,pdb_spelling,self_leaf,spellings,status,tier
+  006d7e70 split_fixable -> agree_pdb | n_spellings 2 -> 1 | catalog 'CTCHeroExperience::OnComboMultiplierDecrease' -> 'CTCHeroExperience::OnComboMultiplierDecrease' | changed n_spellings,names,pdb_sets,spellings,status,tier
+  006d7f20 split_fixable -> agree_pdb | n_spellings 2 -> 1 | catalog 'CTCHeroExperience::UpdateComboMultiplier' -> 'CTCHeroExperience::UpdateComboMultiplier' | changed n_spellings,names,pdb_sets,spellings,status,tier
+  006d8770 split_fixable -> split_fixable | n_spellings 3 -> 2 | catalog '_global::Dtor_OnComboMultiplierDecreaseBase_006d8770' -> 'CTCHeroExperience::ResetExperiencePickUpMultiplier' | changed catalog,n_spellings,names,self_leaf,spellings,tier
+  007339e0 split_fixable -> agree_pdb | n_spellings 2 -> 1 | catalog 'CTCCombat::UpdateCombatTimers' -> 'CTCCombat::UpdateCombatTimers' | changed fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00736590 split_fixable -> agree_pdb | n_spellings 2 -> 1 | catalog 'CTCCombat::UpdateUsableMeleeCombatAbilities' -> 'CTCCombat::UpdateUsableMeleeCombatAbilities' | changed fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00736760 split_fixable -> agree_pdb | n_spellings 2 -> 1 | catalog 'CTCCombat::UpdateFlourishParticles' -> 'CTCCombat::UpdateFlourishParticles' | changed fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00736ae0 standin -> agree_pdb | n_spellings 1 -> 1 | catalog 'CTCCombat::FrameUpdate' -> 'CTCCombat::FrameUpdate' | changed fix,klass,names,pdb_sets,pdb_spelling,self_leaf,spellings,status,tier
+status totals changed: {'agree_pdb': '32676 -> 32685', 'split_fixable': '3775 -> 3768', 'split_unknown': '6199 -> 6198', 'standin': '8393 -> 8392'}
+moves == EXPECTED_MOVES: True | unexpected [] | missing []
+NEW_SPLIT 0

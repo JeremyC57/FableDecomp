@@ -1,0 +1,53 @@
+--- a/rebuild/include/engine/CTCHeroExperience.h
++++ b/rebuild/include/engine/CTCHeroExperience.h
+@@ -72,6 +72,11 @@
+     const CComboMultiplierData& GetActiveComboMultiplierData()const;
+     float GetAttackVariationMultiplier()const;
+     void UpdateComboMultiplier(bool increase);
++#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_COMBODECREASE
++    // Nested opt-in (HP38, F569-1, row 0x006D8770 ResetExperiencePickUpMultiplier): Ego_r.pdb / FableWin.pdb
++    // ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ (private; out of line at 0x006D7E70, tail-called by 0x006D8770). Declaration only.
++    void OnComboMultiplierDecrease();                                    // 0x006D7E70
++#endif
+     void AddAttackOfTypeToAttackHistory(EDamageAttribute type) {
+         AttackHistory.pop_front();
+         AttackHistory.push_back(std::make_pair(type,GetWorld().GetFrame()));
+--- a/rebuild/include/engine/CTCInventoryExperience.h
++++ b/rebuild/include/engine/CTCInventoryExperience.h
+@@ -112,6 +112,17 @@
+     void BuyStat(EHeroTrainableStatType, long);
+     void BuyAbility(EHeroAbility, long);
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDACTIONS
++    // Opt-in (HP38, F569-2, row 0x00576C0B ProcessExperienceActionAssign): Ego_r.pdb + FableWin.pdb, public, out of line in retail:
++    // ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z (0x005746F7),
++    // ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z (0x005747A3),
++    // ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ (0x005721FA) and ?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ
++    // (0x00576C0B). Declarations only: no layout change.
++    void SpendExperienceOnStat(EHeroTrainableStatType stat);               // 0x005746F7
++    void SpendExperienceOnAbility(EHeroAbility ability);                   // 0x005747A3
++    void UpdateExperienceSpendLevelUp();                                   // 0x005721FA
++    void ProcessExperienceActionAssign();                                  // 0x00576C0B
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDVALUES
+     // NF79 opt-in (round 7, row 0x00574576 OpenInventoryOld): Ego_r.pdb + FableWin.pdb ?InitialiseExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
+     // (0x005724CD) and ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ (0x0056F03D), public, out of line. Declarations only.
+--- a/rebuild/include/engine/CTCCombat.h
++++ b/rebuild/include/engine/CTCCombat.h
+@@ -89,6 +89,16 @@
+  // (retail 0x00736640, landed). Declaration only.
+  void AddMeleeFlourishAbility(long def_index);                           // 0x00736640
+ #endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_FRAMEUPDATE
++ // Nested opt-in (HP38, F569-3, row 0x00736AE0 FrameUpdate): Ego_r.pdb / FableWin.pdb ?FrameUpdate@CTCCombat@@EAEXXZ (private override of
++ // CTCBase slot 9, vtable 0x0126724C; needs the polymorphic CTCBase) and the private ?UpdateCombatTimers@CTCCombat@@AAEXXZ (0x007339E0) /
++ // ?UpdateFlourishParticles@CTCCombat@@AAEXXZ (0x00736760), out of line in retail. Declarations only: no layout change, no new slot.
++private:
++ virtual void FrameUpdate();                                            // 0x00736AE0 (slot 9)
++ void UpdateCombatTimers();                                              // 0x007339E0
++ void UpdateFlourishParticles();                                         // 0x00736760
++public:
++#endif
+ #ifdef FABLE_RETAIL_CTCCOMBAT_ABILITYLIST
+  // Nested opt-in (agentNF10, rows 0x00736640 AddMeleeFlourishAbility / 0x007366C0 RemoveMeleeFlourishAbility): Ego_r.pdb / FableWin.pdb
+  // ?RemoveMeleeFlourishAbility@CTCCombat@@QAEXJ@Z (retail 0x007366C0) and the private ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ

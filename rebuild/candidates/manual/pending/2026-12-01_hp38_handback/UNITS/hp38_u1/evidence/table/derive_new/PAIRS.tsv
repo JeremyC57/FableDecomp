@@ -1,0 +1,9 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00576c0b	10	DISP32	?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z	005746f7	missing	self	func	split_fixable	?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z	leaf	-
+00576c0b	27	DISP32	?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z	005747a3	missing	self	func	split_fixable	?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z	leaf	-
+00576c0b	42	DISP32	?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ	005721fa	missing	self	func	split_fixable	?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ	leaf	-
+006d8770	13	DISP32	?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z	006d7f20	other_witness	self	func	split_fixable	?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z	leaf	-
+006d8770	21	DISP32	?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ	006d7e70	other_witness	self	func	split_fixable	?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ	leaf	-
+00736ae0	4	DISP32	?UpdateCombatTimers@CTCCombat@@AAEXXZ	007339e0	missing	self	func	split_fixable	?UpdateCombatTimers@CTCCombat@@AAEXXZ	leaf	-
+00736ae0	11	DISP32	?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ	00736590	other_witness	self	func	split_fixable	?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ	leaf	-
+00736ae0	19	DISP32	?UpdateFlourishParticles@CTCCombat@@AAEXXZ	00736760	missing	self	func	split_fixable	?UpdateFlourishParticles@CTCCombat@@AAEXXZ	leaf	-

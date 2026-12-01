@@ -1,0 +1,30 @@
+## 006d8770 HEAD leaf ?CTCElectrocutedEffect_OnInitialActivate@@YIXPAVCTCElectrocutedEffect@@@Z -> new leaf ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ; pairs HEAD 2 new 2
+  - 006d7e70 ?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z
+  - 006d7f20 ?helper_6d7f20@@YGXH@Z
+  + 006d7e70 ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ
+  + 006d7f20 ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z
+  absolute (new pair symbol v target self, base l568):
+    006d7e70 ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ | self ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ | SELF | status split_fixable
+    006d7f20 ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z | self ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z | SELF | status split_fixable
+## 00576c0b HEAD leaf ?ProcessExperienceActionAssign@CTCInventoryExperience_Methods@@QAEXXZ -> new leaf ?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ; pairs HEAD 3 new 3
+  - 005721fa ?UpdateExperienceSpendLevelUp@CTCInventoryExperience_Methods@@QAEXXZ
+  - 005746f7 ?SpendExperienceOnStat@CTCInventoryExperience_Methods@@QAEXJ@Z
+  - 005747a3 ?SpendExperienceOnAbility@CTCInventoryExperience_Methods@@QAEXJ@Z
+  + 005721fa ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ
+  + 005746f7 ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z
+  + 005747a3 ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z
+  absolute (new pair symbol v target self, base l568):
+    005721fa ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ | self ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ | SELF | status split_fixable
+    005746f7 ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z | self ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z | SELF | status split_fixable
+    005747a3 ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z | self ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z | SELF | status split_fixable
+## 00736ae0 HEAD leaf ?FrameUpdate@CTCCombat_Methods@@QAEXXZ -> new leaf ?FrameUpdate@CTCCombat@@EAEXXZ; pairs HEAD 3 new 3
+  - 007339e0 ?UpdateCombatTimers@CTCCombat_Methods@@QAEXXZ
+  - 00736590 ?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ
+  - 00736760 ?UpdateFlourishParticles@CTCCombat_Methods@@QAEXXZ
+  + 007339e0 ?UpdateCombatTimers@CTCCombat@@AAEXXZ
+  + 00736590 ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ
+  + 00736760 ?UpdateFlourishParticles@CTCCombat@@AAEXXZ
+  absolute (new pair symbol v target self, base l568):
+    007339e0 ?UpdateCombatTimers@CTCCombat@@AAEXXZ | self ?UpdateCombatTimers@CTCCombat@@AAEXXZ | SELF | status split_fixable
+    00736590 ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ | self ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ | SELF | status split_fixable
+    00736760 ?UpdateFlourishParticles@CTCCombat@@AAEXXZ | self ?UpdateFlourishParticles@CTCCombat@@AAEXXZ | SELF | status split_fixable

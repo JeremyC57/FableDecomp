@@ -1,0 +1,25 @@
+// CTCInventoryExperience::ProcessExperienceActionAssign()
+// Leaf: ?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00576C0B, oracle length 46 bytes.
+// Retail bytes:  push esi ; push edi ; mov edi,ecx ; xor esi,esi ; L1: push esi ; mov ecx,edi ; call SpendExperienceOnStat ; inc esi ; cmp esi,0Ah ; jl L1 ; xor esi,esi ; inc esi ; L2: push esi ; mov ecx,edi ; call SpendExperienceOnAbility ; inc esi ; cmp esi,14h ; jl L2 ; mov ecx,edi ; pop edi ; pop esi ; jmp UpdateExperienceSpendLevelUp
+// Experience screen "assign" action: spend the queued experience on every trainable stat (0..9,
+// EHeroTrainableStatType) and every ability (1..19, EHeroAbility; 0 is "none"), then refresh the
+// level-up display (0x005721FA, tail call).
+// HP38 port (F569-2): the engine header's retail branch with the SPENDACTIONS opt-in in place of the
+//   CTCInventoryExperience_Methods carrier; the self and the three callees take their Ego_r.pdb / FableWin.pdb spellings.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDACTIONS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCInventoryExperience.h"
+#pragma optimize("s",on)
+
+void CTCInventoryExperience::ProcessExperienceActionAssign()
+{
+    long i;
+    for (i = 0; i < 10; ++i)
+        SpendExperienceOnStat((EHeroTrainableStatType)i);
+    for (i = 1; i < 20; ++i)
+        SpendExperienceOnAbility((EHeroAbility)i);
+    UpdateExperienceSpendLevelUp();
+}

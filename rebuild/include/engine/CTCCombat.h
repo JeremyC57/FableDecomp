@@ -89,6 +89,16 @@ public:
  // (retail 0x00736640, landed). Declaration only.
  void AddMeleeFlourishAbility(long def_index);                           // 0x00736640
 #endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_FRAMEUPDATE
+ // Nested opt-in (HP38, F569-3, row 0x00736AE0 FrameUpdate): Ego_r.pdb / FableWin.pdb ?FrameUpdate@CTCCombat@@EAEXXZ (private override of
+ // CTCBase slot 9, vtable 0x0126724C; needs the polymorphic CTCBase) and the private ?UpdateCombatTimers@CTCCombat@@AAEXXZ (0x007339E0) /
+ // ?UpdateFlourishParticles@CTCCombat@@AAEXXZ (0x00736760), out of line in retail. Declarations only: no layout change, no new slot.
+private:
+ virtual void FrameUpdate();                                            // 0x00736AE0 (slot 9)
+ void UpdateCombatTimers();                                              // 0x007339E0
+ void UpdateFlourishParticles();                                         // 0x00736760
+public:
+#endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_ABILITYLIST
  // Nested opt-in (agentNF10, rows 0x00736640 AddMeleeFlourishAbility / 0x007366C0 RemoveMeleeFlourishAbility): Ego_r.pdb / FableWin.pdb
  // ?RemoveMeleeFlourishAbility@CTCCombat@@QAEXJ@Z (retail 0x007366C0) and the private ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ

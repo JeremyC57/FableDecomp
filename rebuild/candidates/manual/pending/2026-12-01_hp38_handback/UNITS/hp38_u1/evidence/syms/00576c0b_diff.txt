@@ -1,0 +1,11 @@
+# defined: lost < / gained >
+< ?ProcessExperienceActionAssign@CTCInventoryExperience_Methods@@QAEXXZ
+> ?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ
+# undefined: lost < / gained >
+< ?SpendExperienceOnAbility@CTCInventoryExperience_Methods@@QAEXJ@Z
+< ?SpendExperienceOnStat@CTCInventoryExperience_Methods@@QAEXJ@Z
+< ?UpdateExperienceSpendLevelUp@CTCInventoryExperience_Methods@@QAEXXZ
+> ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z
+> ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z
+> ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ
+# ??_7/??_G/??_E/??_R defs HEAD: 0 new: 0

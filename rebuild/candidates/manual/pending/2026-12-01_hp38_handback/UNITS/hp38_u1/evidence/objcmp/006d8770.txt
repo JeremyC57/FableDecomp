@@ -1,0 +1,9 @@
+graded False ?CTCElectrocutedEffect_OnInitialActivate@@YIXPAVCTCElectrocutedEffect@@@Z -> ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 25 25
+DEF ?CTCElectrocutedEffect_OnInitialActivate@@YIXPAVCTCElectrocutedEffect@@@Z strong/code -> -
+DEF ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ - -> strong/code
+UND ?OnComboMultiplierDecrease@CTCHeroExperience@@AAEXXZ - new
+UND ?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z - new
+UND ?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z head -
+UND ?helper_6d7f20@@YGXH@Z head -
+UND __fltused - new

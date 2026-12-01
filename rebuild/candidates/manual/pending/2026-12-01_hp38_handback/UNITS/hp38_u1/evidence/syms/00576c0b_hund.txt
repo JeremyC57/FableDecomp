@@ -1,0 +1,3 @@
+?SpendExperienceOnAbility@CTCInventoryExperience_Methods@@QAEXJ@Z
+?SpendExperienceOnStat@CTCInventoryExperience_Methods@@QAEXJ@Z
+?UpdateExperienceSpendLevelUp@CTCInventoryExperience_Methods@@QAEXXZ

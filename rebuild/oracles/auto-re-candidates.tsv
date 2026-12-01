@@ -6358,7 +6358,7 @@ address	name	length	bytes
 006c2ce0	_global::StdList_Dtor_006c2ce0	25	568bf1e818ffffff8b3685f6740956e820bd530083c4045ec3
 006c2d20	_global::StdList_Dtor_006c2d20	25	568bf1e8d8feffff8b3685f6740956e8e0bc530083c4045ec3
 006c7dc0	_global::StdList_Dtor_006c7dc0	25	568bf1e8a8f8ffff8b3685f6740956e8406c530083c4045ec3
-006d8770	_global::Dtor_OnComboMultiplierDecreaseBase_006d8770	25	568bf16a00c7463000000000e89ff7ffff8bce5ee9e7f6ffff
+006d8770	CTCHeroExperience::ResetExperiencePickUpMultiplier	25	568bf16a00c7463000000000e89ff7ffff8bce5ee9e7f6ffff
 006faf00	std::_Dest_val<std::allocator<std::pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_>_>,std::pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_>_>	25	568bf18b460450e8103c500033c083c4048946048946085ec3
 006fb710	std::_Dest_val<std::allocator<std::pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_>_>,std::pair<unsigned_long,CSmallVector<NAnimationEvents::CEvent,32>_>_>	25	568bf18b460450e80034500033c083c4048946048946085ec3
 00702bd0	CTCDayOrNightOnlySupport::GetClassTypeName	25	568b7424086aff6858c123018bcee80dc029008bc65ec20400

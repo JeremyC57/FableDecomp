@@ -1,0 +1,3 @@
+?FrameUpdate@CTCCombat@@EAEXXZ
+@comp.id
+@feat.00

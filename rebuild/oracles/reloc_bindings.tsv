@@ -1361,9 +1361,9 @@ _puts	00bfeaf2	00565360
 ?ProcessButtonAHeld@CTCInventoryBase@@QAEXXZ	005bc65b	00574647
 ?ProcessButtonXHeld@CTCInventoryBase@@QAEXXZ	005bc68e	0057469f
 ?RemoveExperienceSpend@CTCInventoryExperience@@QAEXXZ	0057463b	0057469f
-?SpendExperienceOnAbility@CTCInventoryExperience_Methods@@QAEXJ@Z	005747a3	00576c0b
-?SpendExperienceOnStat@CTCInventoryExperience_Methods@@QAEXJ@Z	005746f7	00576c0b
-?UpdateExperienceSpendLevelUp@CTCInventoryExperience_Methods@@QAEXXZ	005721fa	00576c0b
+?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z	005747a3	00576c0b
+?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z	005746f7	00576c0b
+?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ	005721fa	00576c0b
 @Helper_00576c0b@4	00576c0b	00576c39
 @Tail_005bc66f@4	005bc66f	00576c39
 _sub	004292c0	00578df1
@@ -2123,7 +2123,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?DeleteData@?$CCountedPointer@VCBrainOutput@@@@SIXPAX@Z	006d6210	006d6260
 ?GetParameter@CHeroAbilityStatWeight@@QBEMABVCTCHeroExperience@@@Z	00851bd0	006d6ea0
 ?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	006d73d0	006d7de0
-?helper_6d7f20@@YGXH@Z	006d7f20	006d8770
 ?OnStatLevelChange@CTCHeroExperience_Methods@@QAEX_N@Z	006d83b0	006d8ad0
 ?UpdateAbilitiesForStat@CTCHeroExperience_Methods@@QAEXJ_N@Z	006d8170	006d8ad0
 ?OnStatLevelChange@CTCHeroExperience_Retail@@QAEX_N@Z	006d83b0	006d8b00
@@ -8768,9 +8767,8 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	0065fbe1	006600ec
 ?DestroyRange@@YIXPAUCCombatRing@@0ABUSNonscalarPtrIteratorTag@@@Z	006f44e0	006f48a0
 ?Erase@CAttackerTree@@QAEXPAUnode@1@@Z	006efc70	006f48a0
-?UpdateCombatTimers@CTCCombat_Methods@@QAEXXZ	007339e0	00736ae0
-?UpdateFlourishParticles@CTCCombat_Methods@@QAEXXZ	00736760	00736ae0
-?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ	00736590	00736ae0
+?UpdateCombatTimers@CTCCombat@@AAEXXZ	007339e0	00736ae0
+?UpdateFlourishParticles@CTCCombat@@AAEXXZ	00736760	00736ae0
 ??_7CShoveHaPennyRegionDef@@6B@	0124383c	007d26e0
 ??1CRecordVector_0086ee50@@QAE@XZ	006755a0	0086ee50
 ?resize@CRecordVectorVector_0086ee50@@QAEXIABUCRecordVector_0086ee50@@@Z	0086ede0	0086ee50
@@ -14041,7 +14039,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?TransferIn@?$CPersistTraits@U?$pair@VCCharString@@J@@@@QAEXPAVCPersistContext@@PAVCStringParser@@PAU?$pair@VCCharString@@J@@@Z	006d41f0	006d4180
 ?_M_fill_insert@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@J@2@IABU32@@Z	006d4850	006d4aa0
 ?erase@?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEPAU?$pair@VCCharString@@J@2@PAU32@0@Z	006d44f0	006d4aa0
-?base_6d7e70@@YIXPAVCTCElectrocutedEffect@@@Z	006d7e70	006d8770
 ?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAVCMemoryDataInputStream@@PAJ@Z	0040fe60	006dba50
 ?TransferBinaryOut@?$CPersistTraits@VCAttackHistoryCombo@@@@QBEXAAUCDataOutputStreamWriter@@PBVCAttackHistoryCombo@@@Z	006d9ee0	006dc550
 ?TransferBinaryIn@?$CPersistTraits@VCAttackHistoryCombo@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCAttackHistoryCombo@@@Z	006dc6a0	006dd580

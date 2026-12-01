@@ -1,0 +1,32 @@
+# HP38 old-spelling census (text, rebuild/src + rebuild/tests + rebuild/include, HEAD be45d099a0): files naming each dropped stand-in identifier
+== helper_6d7f20
+rebuild/src/compiled/00/6d/CTCElectrocutedEffect_OnInitialActivate_006d8770.cpp
+rebuild/tests/00/6d/CTCElectrocutedEffect_OnInitialActivate_006d8770_test.cpp
+== base_6d7e70
+rebuild/src/compiled/00/6d/CTCElectrocutedEffect_OnInitialActivate_006d8770.cpp
+rebuild/tests/00/6d/CTCElectrocutedEffect_OnInitialActivate_006d8770_test.cpp
+== CTCElectrocutedEffect_OnInitialActivate
+rebuild/src/compiled/00/6d/CTCElectrocutedEffect_OnInitialActivate_006d8770.cpp
+rebuild/tests/00/6d/CTCElectrocutedEffect_OnInitialActivate_006d8770_test.cpp
+== SpendExperienceOnStat(long
+rebuild/src/compiled/00/57/CTCInventoryExperience_ProcessExperienceActionAssign_00576c0b.cpp
+== SpendExperienceOnAbility(long
+rebuild/src/compiled/00/57/CTCInventoryExperience_ProcessExperienceActionAssign_00576c0b.cpp
+== CTCInventoryExperience_Methods
+rebuild/src/compiled/00/57/CTCInventoryExperience_UpdateExternalExperienceSpendAbility_00572689.cpp
+rebuild/src/compiled/00/57/CTCInventoryExperience_ProcessExperienceActionAssign_00576c0b.cpp
+rebuild/src/compiled/00/57/CTCInventoryExperience_GetClassTypeName_0057a23c.cpp
+rebuild/src/compiled/00/57/CTCInventoryExperience_UpdateExternalExperienceSpendStat_00572672.cpp
+== CTCCombat_Methods
+rebuild/src/compiled/00/73/CTCCombat_SetBlocked_00734050.cpp
+rebuild/src/compiled/00/73/CTCCombat_SetPossibleQueuedAction_007332a0.cpp
+rebuild/src/compiled/00/73/CTCCombat_RemoveFromCombat_00733580.cpp
+rebuild/src/compiled/00/73/CTCCombat_FrameUpdate_00736ae0.cpp
+rebuild/src/compiled/00/73/CTCCombat_GetAppropriateCombatAnimationFromList_007345d0.cpp
+rebuild/src/compiled/00/73/CTCCombat_GetClassTypeName_00739cf0.cpp
+rebuild/src/compiled/00/73/CTCCombat_GetCombatReducedDamage_00733410.cpp
+rebuild/src/compiled/00/73/CTCCombat_SetNextComboChainPos_00734570.cpp
+rebuild/src/compiled/00/73/CTCCombat_GetBlockingAnimationEntry_00733690.cpp
+rebuild/src/compiled/00/73/CTCCombat_GetComboMaxStage_00733910.cpp
+rebuild/tests/00/73/CTCCombat_GetBlockingAnimationEntry_00733690_test.cpp
+# CTCInventoryExperience_Methods carriers in 00572689 / 00572672 / 0057a23c declare none of SpendExperienceOnStat / SpendExperienceOnAbility / UpdateExperienceSpendLevelUp / ProcessExperienceActionAssign (grep of their struct bodies); the CTCCombat_Methods carriers in the other nine 0x0073xxxx rows declare none of UpdateCombatTimers / UpdateUsableMeleeCombatAbilities / UpdateFlourishParticles / FrameUpdate. So no landed object other than the unit's rows emits the dropped _Methods / free stand-in spellings.

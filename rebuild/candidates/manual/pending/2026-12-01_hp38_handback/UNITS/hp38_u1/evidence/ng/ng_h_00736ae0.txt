@@ -1,0 +1,7 @@
+00736ae0 CTCCombat::FrameUpdate RELOCATION_MATCH
+FAIL 007339e0 +4     split_fixable    ?UpdateCombatTimers@CTCCombat_Methods@@QAEXXZ   [landed: ?UpdateCombatTimers@CTCCombat@@AAEXXZ]
+FAIL 00736590 +b     split_fixable    ?UpdateUsableMeleeCombatAbilities@CTCCombat_Methods@@QAEXXZ   [landed: ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ]
+FAIL 00736760 +13    standin          ?UpdateFlourishParticles@CTCCombat_Methods@@QAEXXZ
+FAIL 00736ae0 self   standin          ?FrameUpdate@CTCCombat_Methods@@QAEXXZ
+FAIL LOCAL_CLASS CTCCombat_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

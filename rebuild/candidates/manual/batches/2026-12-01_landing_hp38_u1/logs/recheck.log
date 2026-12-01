@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00576c0b   RELOCATION_MATCH PASS   ProcessExperienceActionAssign
+006d8770   RELOCATION_MATCH PASS   Dtor_OnComboMultiplierDecreaseBase_006d8770
+00736ae0   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 3
+  00576c0b RELOCATION_MATCH CTCInventoryExperience::?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ
+  006d8770 RELOCATION_MATCH _global::?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ
+  00736ae0 RELOCATION_MATCH CTCCombat::?FrameUpdate@CTCCombat@@EAEXXZ

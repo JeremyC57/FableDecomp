@@ -44783,7 +44783,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006d8770'
-        Module = '_global'
+        Module = 'CTCHeroExperience'
         Source = '00/6d/CTCElectrocutedEffect_OnInitialActivate_006d8770.cpp'
         TestSource = '00/6d/CTCElectrocutedEffect_OnInitialActivate_006d8770_test.cpp'
         PassPattern = '006d8770_TEST PASS'

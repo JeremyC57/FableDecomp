@@ -17282,7 +17282,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006d83b0	OnStatLevelChange	CTCHeroExperience	__thiscall	void	2	CTCHeroExperience *,bool	1	yes	accepted									
 006d8580	FrameUpdate	CTCHeroExperience	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006d86d0	GetOnHitSoundIntensity	CTCHeroExperience	unknown	undefined	0		0	yes	accepted									
-006d8770	Dtor_OnComboMultiplierDecreaseBase_006d8770	_global	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\CTCElectrocutedEffect_OnInitialActivate_006d8770.cpp
+006d8770	ResetExperiencePickUpMultiplier	CTCHeroExperience	__thiscall	void	1	CTCElectrocutedEffect *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\CTCElectrocutedEffect_OnInitialActivate_006d8770.cpp
 006d8790	AddSuccessfulStrikeOfType	CTCHeroExperience	unknown	undefined	0		0	yes	accepted									
 006d8830	Experience_ProcessMultiHitCombo	_global	unknown	undefined	0		0	yes	accepted									
 006d8980	UpgradeTrainableStat	CTCHeroExperience	__thiscall	void	2	CTCHeroExperience *,EHeroTrainableStatType	1	yes	accepted									

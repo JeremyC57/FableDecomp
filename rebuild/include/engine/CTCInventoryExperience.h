@@ -112,6 +112,17 @@ public:
     void BuyStat(EHeroTrainableStatType, long);
     void BuyAbility(EHeroAbility, long);
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDACTIONS
+    // Opt-in (HP38, F569-2, row 0x00576C0B ProcessExperienceActionAssign): Ego_r.pdb + FableWin.pdb, public, out of line in retail:
+    // ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z (0x005746F7),
+    // ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z (0x005747A3),
+    // ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ (0x005721FA) and ?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ
+    // (0x00576C0B). Declarations only: no layout change.
+    void SpendExperienceOnStat(EHeroTrainableStatType stat);               // 0x005746F7
+    void SpendExperienceOnAbility(EHeroAbility ability);                   // 0x005747A3
+    void UpdateExperienceSpendLevelUp();                                   // 0x005721FA
+    void ProcessExperienceActionAssign();                                  // 0x00576C0B
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDVALUES
     // NF79 opt-in (round 7, row 0x00574576 OpenInventoryOld): Ego_r.pdb + FableWin.pdb ?InitialiseExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
     // (0x005724CD) and ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ (0x0056F03D), public, out of line. Declarations only.
