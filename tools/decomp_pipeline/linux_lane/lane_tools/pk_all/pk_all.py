@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pk_all.py <row.obj> <row-address> [--leaf=SUBSTR] [--funclet] [--no-leaf-relocs] [--tsv] [--row-length=N] [--addrs=FILE] [--merge-anon]
+"""pk_all.py <row.obj> <row-address> [--leaf=SUBSTR] [--funclet] [--no-leaf-relocs] [--tsv] [--row-length=N] [--addrs=FILE] [--merge-anon] [--fold-eg]
 
 All-copies pick-any checker (agent NF340, 2026-11-24). Compares EVERY function the row object defines (other than the row's own
 leaf) with Fable.exe at that function's retail address, relocation fields masked on both sides (pickany_vs_retail.py's masking).
@@ -156,7 +156,7 @@ def target_of(kind_reloc, at, off, retail, built):
 
 ANON_TOKEN = re.compile(r'\?A0x[0-9a-f]{8}@')
 
-def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=None, overrides=None, merge_anon=False):
+def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=None, overrides=None, merge_anon=False, fold_eg=False):
     """Return dict(leaf=symbol|None, leaf_note=str, lines=[dict(...)])."""
     row = int(str(row), 16) if isinstance(row, str) else row
     syms, secs, raw, relocs = coff(obj)
@@ -210,6 +210,12 @@ def check(obj, row, leaf=None, funclet=False, use_leaf_relocs=True, row_length=N
         if tu_local(s, cls): continue
         for t in btab.get(s, ()): add(s, t, 'b')
         for t in ctab.get(s, ()): add(s, t, 'c')
+        # --fold-eg (FINDINGS_LOG 2026-12-01 B): a scalar / vector deleting destructor is one name to the tables (witness501s normsym),
+        # so a ??_G copy also takes the ??_E spelling's addresses and the other way round (sources bf / cf)
+        if fold_eg and s[:4] in ('??_G', '??_E'):
+            o = ('??_E' if s[:4] == '??_G' else '??_G') + s[4:]
+            for t in btab.get(o, ()): add(s, t, 'bf')
+            for t in ctab.get(o, ()): add(s, t, 'cf')
     # 4. leaf reference sets
     leafrefs = set()
     if leafsec is not None:
@@ -287,7 +293,7 @@ def main():
     res = check(a[0], a[1], leaf=opt.get('--leaf'), funclet=bool(opt.get('--funclet')), use_leaf_relocs=not opt.get('--no-leaf-relocs'),
                 row_length=int(opt['--row-length']) if opt.get('--row-length') else None,
                 overrides={l.split('\t')[0]: int(l.split('\t')[1], 16) for l in open(opt['--addrs']).read().splitlines() if '\t' in l}
-                if opt.get('--addrs') else None, merge_anon=bool(opt.get('--merge-anon')))
+                if opt.get('--addrs') else None, merge_anon=bool(opt.get('--merge-anon')), fold_eg=bool(opt.get('--fold-eg')))
     print(f'# leaf {res["leaf"]}  source_a={"yes" if res["leaf_ok"] else "no"}  {res["leaf_note"]}')
     for l in res['lines']:
         if opt.get('--tsv'): print('\t'.join(str(l[f]) for f in FIELDS))
