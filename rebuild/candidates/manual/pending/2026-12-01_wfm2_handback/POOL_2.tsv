@@ -1,0 +1,10 @@
+address	leaf	pdb_sets	test	audit_blocker_2026-11-28	what_clears	pk_counts	pk_NEQ
+00a6cc10	?GetMeshDataFromFileData@CPhysicsMesh@@AAEXABVC3DMeshFile@@@Z	egor,fablewin	own	link / owner hold	per the Codex hold: EXACT_NATIVE__EXTERNAL_OWNER_LINK_HOLD	 7 EQ  60 NOADDR 	
+00a79b30	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	egor,fablewin	own	needs review / ruling	per the Codex hold: EXACT_PRIMARY__INTEGRATION_REVIEW	 16 EQ  2 EQ_AMBIG  71 NOADDR 	
+00ab4bb0	?GetNonExclusiveModeDeviceMouseEvent@CMouseDX@@IAE_NPAVCMouseEvent@@@Z	egor,fablewin	own	link / owner hold	per the Codex hold: EXACT_DEPENDENCY_LINK_HOLD	 7 NOADDR 	
+00b4ef80	?UpdateSpotLightShadowSpace@CEngineShadowRenderer@@AAEXABUCEngineLightingManagerSpotlightParams@@@Z	egor,fablewin	own	link / owner hold	per the Codex hold: EXACT_PRIMARY_TEST_PASS__EXTERNAL_OWNER_LINK	 1 EQ  11 NOADDR 	
+00c0af90	?ReadSecond@CUnprovenAudioChannelBank@@UAEMI@Z		PLACEHOLDER (no sibling test; behaviour unchecked)	naming placeholder (Unproven class)	name the GameCODA classes (SDK + PDB), land with the parent draft	 2 NOADDR 	
+00c604e0	??0CEAXListener@@QAE@W4EAXVERSION@@@Z		own			 1 EQ  3 NOADDR 	
+00d89710	?DealWithCreatureGeneration@CQ_HeroSoulsNostroScript@NScript@@QAEXXZ	egor,fablewin	own	link / owner hold	per the Codex hold: EXACT_BYTES_TESTED__OWNER_LINK_HOLD	 9 EQ  18 NOADDR 	
+00e70460	?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ	egor,fablewin	PLACEHOLDER (no sibling test; behaviour unchecked)	name hold, link / owner hold, strong duplicate	replace the NEW copy / strong body named in the gates (owner header or Option S unit), then re-run pick-any	 18 EQ  32 NOADDR 	
+00ebe620	?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ	egor,fablewin	PLACEHOLDER (no sibling test; behaviour unchecked)	strong duplicate (landed scripts' bodies and Allocs, as 0x00E70460)	drop the other landed scripts' bodies and strong Allocs (as 0x00E70460 ESCALATE.md)	 20 EQ  33 NOADDR 	
