@@ -1,0 +1,251 @@
+== 00663f50 CThingCreatureBase::OnDie self=?OnDie@CThingCreatureBase@@UAEXXZ status=agree_pdb src=00/66/CThingCreatureBase_OnDie_00663f50.cpp
+  T 00669300 NEntityEvents::CEventDied::CEventDied status=split_fixable
+     self=??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z
+     alt=??0CEventDied@@QAE@PAVCThing@@0@Z  witnesses=['00663f50']
+  T 00811190 NEntityEvents::CEventKilledCreature::CEventKilledCreature status=split_fixable
+     self=??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z
+     alt=??0CEventKilledCreature@@QAE@PAVCThing@@0@Z  witnesses=['00663f50']
+  T 00835c80 CThingDeadCreature::Create status=split_fixable
+     self=?Create@CThingDeadCreature@@SIPAV1@JABVC3DVector@@JABVCCharString@@ABVCAnimFilterBase@@@Z
+     alt=?Create@CThingDeadCreature@@SIPAV1@JPBVC3DVector@@JPBVCCharString@@PAVCAnimFilterBase@@@Z  witnesses=['00663f50']
+  TAB ??0CEventDied@@QAE@PAVCThing@@0@Z -> 00669300
+  TAB ??0CEventKilledCreature@@QAE@PAVCThing@@0@Z -> 00811190
+  TAB ?Create@CTCDExperienceOrb@@SIXAAVCThing@@@Z -> 0077a890
+  TAB ?Create@CThingDeadCreature@@SIPAV1@JPBVC3DVector@@JPBVCCharString@@PAVCAnimFilterBase@@@Z -> 00835c80
+  TAB ?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z -> 00669230
+== 006ac910 CThingPlayerCreature::Create self=?Create@CThingPlayerCreature@NFactory006ac910@@SIPAU12@HABUC3DVector@2@HH@Z status=split_fixable src=00/6a/global_Create_006ac910.cpp
+  T 004c7380 CThing::operator new status=split_fixable
+     self=??2CThing@@KIPAXI_N@Z
+     alt=?Allocate@NFactory006ac910@@YIPAXI_N@Z  witnesses=['006ac910']
+  T 0052ab20 CThingPlayerCreature::CThingPlayerCreature status=split_fixable
+     self=??0CThingPlayerCreature@@QAE@XZ
+     alt=??0CThingPlayerCreature@NFactory006ac910@@QAE@XZ  witnesses=['006ac910']
+  T 006a9dd0 CThingPlayerCreature::ConstructFromParams status=split_fixable
+     self=?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
+     alt=?ConstructFromParams@CThingPlayerCreature@NFactory006ac910@@QAE_NHABUC3DVector@2@HH@Z  witnesses=['006ac910']
+  TAB ??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z -> 006a06e0
+  TAB ??0CThingPlayerCreature@NFactory006ac910@@QAE@XZ -> 0052ab20
+  TAB ??1CBaseClass@NFactory006ac910@@UAE@XZ -> 0099a300
+  TAB ?Allocate@NFactory006ac910@@YIPAXI_N@Z -> 004c7380
+  TAB ?ConstructFromParams@CThingPlayerCreature@NFactory006ac910@@QAE_NHABUC3DVector@2@HH@Z -> 006a9dd0
+  TAB ??0CCharString@@QAE@PBDH@Z -> 0099ebf0
+== 006e11f0 CTCDParticleEmitter::Create self=?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z status=split_fixable src=00/6e/CTCDParticleEmitter_Create_006e11f0.cpp
+  T 004c9ca0 CThing::DoActivationSequence status=split_fixable
+     self=?DoActivationSequence@CThing@@QAE_NXZ
+     alt=?DoActivationSequence@CThing@X_006e11f0@@QAE_NXZ  witnesses=['006e11f0']
+  T 004ca1d0 CThing::Create status=split_fixable
+     self=?Create@CThing@@SIPAV1@JJJ_N@Z
+     alt=?Create@X_006e11f0@@YIPAUCThing@1@HHH_N@Z  witnesses=['006e11f0']
+  T 006e1080 CTCDParticleEmitter::SetPEmitter status=split_fixable
+     self=?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z
+     alt=?SetPEmitter@CTCDParticleEmitter@X_006e11f0@@QAEXPAUCParticleEmitter@@@Z  witnesses=['006e11f0']
+  TAB ??0CCharString@X_006e11f0@@QAE@PBDH@Z -> 0099ebf0
+  TAB ??0CParticleCreationParameters@X_006e11f0@@QAE@HHMABUCRightHandedSet@1@@Z -> 006e2640
+  TAB ??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z -> 006a06e0
+  TAB ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ -> 0099a300
+  TAB ??1CCharString@X_006e11f0@@QAE@XZ -> 0099eae0
+  TAB ?Create@X_006e11f0@@YIPAUCThing@1@HHH_N@Z -> 004ca1d0
+  TAB ?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JJMABVC3DVector@@ABVCRightHandedSet@@_N@Z -> 00aeb8c0
+  TAB ?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A -> 01380104
+  TAB ?DoActivationSequence@CThing@X_006e11f0@@QAE_NXZ -> 004c9ca0
+  TAB ?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z -> 009ad410
+  TAB ?Kill@CThing@X_006e11f0@@QAEX_N@Z -> 004c9b80
+  TAB ?Reset@?$CCountedPointer@UCParticleCreationParameters@X_006e11f0@@@X_006e11f0@@QAEXPAUCParticleCreationParameters@2@@Z -> 006e2710
+  TAB ?Scale@X_006e11f0@@3MB -> 0125fedc
+  TAB ?SetPEmitter@CTCDParticleEmitter@X_006e11f0@@QAEXPAUCParticleEmitter@@@Z -> 006e1080
+  TAB ?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A -> 013b8a1c
+== 009c53a0 CFileInstaller::ProcessReads self=?ProcessReads@CFileInstaller@@IAEXXZ status=agree_pdb src=00/9c/CFileInstaller_ProcessReads_009c53a0.cpp
+  T 009c3590 CFileInstaller::StartReadingFile status=split_fixable
+     self=?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
+     alt=?StartRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z  witnesses=['009c53a0']
+  T 009c3ae0 CFileInstaller::ProcessActiveFileForRead status=split_fixable
+     self=?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
+     alt=?ProcessRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z  witnesses=['009c53a0']
+  T 009c4440 CFileInstaller::IsFileCopyNecessary status=split_fixable
+     self=?IsFileCopyNecessary@CFileInstaller@@IBE_NAAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z
+     alt=?IsFileCopyNecessary@CFileInstaller@@QAE_NABUCFileInfoPointer@@@Z  witnesses=['009c53a0']
+  TAB ??0CActiveFile@@QAE@ABU0@@Z -> 009c72b0
+  TAB ??0CActiveFile@@QAE@ABUCFileInfoPointer@@@Z -> 009c4330
+  TAB ?IsFileCopyNecessary@CFileInstaller@@QAE_NABUCFileInfoPointer@@@Z -> 009c4440
+  TAB ?ProcessRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z -> 009c3ae0
+  TAB ?StartRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z -> 009c3590
+  TAB ?insert@CCharStringSet@@QAEPAUCInsertResult@1@PAU21@ABVCCharString@@@Z -> 004ac380
+== 006dd580 _global::GFSerialiseVectorBinaryIn<CAttackHistoryCombo> self=??$GFSerialiseVectorBinaryIn@VCAttackHistoryCombo@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCAttackHistoryCombo@@@std@@@Z status=split_fixable src=00/6d/global_GFSerialiseVectorBinaryInCAttackHistoryCombo_006dd580.cpp
+  T 006dc6a0 CPersistTraits<CAttackHistoryCombo>::TransferBinaryIn status=split_fixable
+     self=?TransferBinaryIn@?$CPersistTraits@VCAttackHistoryCombo@@@@QAEXAAVCMemoryDataInputStream@@AAVCAttackHistoryCombo@@@Z
+     alt=?TransferBinaryIn@?$CPersistTraits@VCAttackHistoryCombo@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCAttackHistoryCombo@@@Z  witnesses=['006dd580']
+  T 006dd4a0 std::vector<CAttackHistoryCombo, std::allocator<CAttackHistoryCombo>>::resize status=split_fixable
+     self=?resize@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXI@Z
+     alt=?resize@?$vector@VCAttackHistoryCombo@@@std@@QAEXI@Z  witnesses=['006dd580']
+  TAB ?TransferBinaryIn@?$CPersistTraits@VCAttackHistoryCombo@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCAttackHistoryCombo@@@Z -> 006dc6a0
+  TAB ?resize@?$vector@VCAttackHistoryCombo@@@std@@QAEXI@Z -> 006dd4a0
+== 00717d40 NTCScriptedControl::CActionTalkToThing::CActionTalkToThing self=??0CActionTalkToThing@NTCScriptedControl@@QAE@AAUCThing@1@PBD1ABUCCharStringValue@1@22_N3@Z status=split_unknown src=00/71/CActionTalkToThing_CActionTalkToThing_00717d40.cpp
+  T 004cdb70 CSubtitledMessage::CSubtitledMessage status=split_fixable
+     self=??0CSubtitledMessage@@QAE@XZ
+     alt=??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ  witnesses=['00717d40']
+  T 004d1db0 CSubtitledMessage::~CSubtitledMessage status=split_fixable
+     self=??1CSubtitledMessage@@QAE@XZ
+     alt=??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ  witnesses=['00717d40']
+  TAB ??0CActionTalkBase@NTCScriptedControl@@QAE@PAUCThing@1@_N11@Z -> 00717950
+  TAB ??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z -> 0099ec30
+  TAB ??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ -> 004cdb70
+  TAB ??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ -> 004d1db0
+  TAB ??4CSubtitledMessageArray@NTCScriptedControl@@QAEAAU01@ABU01@@Z -> 0071a160
+  TAB ??_7CActionTalkToThing@NTCScriptedControl@@6B@ -> 012659c8
+  TAB ?GetMessagesFromTextName@NTCScriptedControl@@YIXPAUCSubtitledMessageArray@1@PBD1J@Z -> 004cebb0
+  TAB ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABUCSubtitledMessage@2@@Z -> 0071a5c0
+  TAB ?g_pPlayerGui@NTCScriptedControl@@3PAVCPlayerGui_DonorPDB@@A -> 013b8790
+  TAB ?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ -> 0071a4e0
+  TAB ?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ -> 00714d30
+  TAB ?OnCleanup@CActionTalkBase@NTCScriptedControl@@UAEXXZ -> 00714e00
+  TAB ?Update@CActionTalkToThing@NTCScriptedControl@@UAEXXZ -> 007173d0
+  TAB ?OnActivate@CActionTalkToThing@NTCScriptedControl@@UAEXXZ -> 00717920
+== 0074c5f0 CCreatureGeneratorDef::Transfer self=?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z status=agree_pdb src=00/74/CCreatureGeneratorDef_Transfer_0074c5f0.cpp
+  T 00466a75 _global::GFSerialiseVectorBinaryOut<long> status=split_fixable
+     self=??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+     alt=?GFSerialiseVectorBinaryOutLong@@YIXPAVCDataOutputStream@@PAUCLongVector@@@Z  witnesses=['0074c5f0']
+  T 00466aa7 GFSerialiseVectorBinaryIn<long> status=split_fixable
+     self=??$GFSerialiseVectorBinaryIn@J@@YIXAAVCMemoryDataInputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+     alt=?GFSerialiseVectorBinaryInLong@@YIXPAVCMemoryDataInputStream@@PAUCLongVector@@@Z  witnesses=['0074c5f0']
+  TAB ?GFSerialiseVectorBinaryInLong@@YIXPAVCMemoryDataInputStream@@PAUCLongVector@@@Z -> 00466aa7
+  TAB ?GFSerialiseVectorBinaryOutLong@@YIXPAVCDataOutputStream@@PAUCLongVector@@@Z -> 00466a75
+== 007fdb10 CThingSearchTools::GetAllThingsInRoughArea<CFilter_Bind3<IsNotList,IsWithinArea,IsAffectedByObstructions>> self=?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z status=split_unknown src=00/7f/GetAllThingsInRoughAreaCThingGameObjectconststdvectorCIntelligentPointerCThingco_allocatorCIntelligentPointerCThingconstCThingFil_007fdb10.cpp
+  T 0049c6f0 CThingSearchTools::GetAllThingMapsInArea status=split_fixable
+     self=?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z
+     alt=?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z  witnesses=['007fdb10']
+  T 0049c700 CThingSearchTools::ClipAndConvertWorldMapAreaToLocalArea status=split_fixable
+     self=?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
+     alt=?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z  witnesses=['007fdb10']
+  TAB ??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z -> 007fd830
+  TAB ?_M_insert_overflow@ThingVector@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABUFalseType@@I_N@Z -> 006f2680
+  TAB ?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z -> 0049c6f0
+  TAB ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z -> 0049c700
+== 00891220 CGameScriptInterface::OverrideMusic self=?OverrideMusic@CGameScriptInterface@@UBEXW4EMusicSetType@@_N1@Z status=agree_pdb src=00/89/CGameScriptInterface_OverrideMusic_00891220.cpp
+  T 006bdea0 CMusicManager::SetOverridingMusicSet status=split_fixable
+     self=?SetOverridingMusicSet@CMusicManager@@QAEXJ_N@Z
+     alt=?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z  witnesses=['00891220']
+  T 006bdf40 CMusicManager::SetCinematicOverridingMusicSet status=split_fixable
+     self=?SetCinematicOverridingMusicSet@CMusicManager@@QAEXJ@Z
+     alt=?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z  witnesses=['00891220']
+  TAB ?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z -> 006bdf40
+  TAB ?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z -> 006bdea0
+== 00935160 Condition::Check self=?Check@Condition@NCondition00935160@@QAE_NXZ status=standin src=00/93/global_CParticleMorphsCanMorphBeQuickAssigned_00935160.cpp
+  T 00449960 CPlayerManager::GetMainPlayer status=split_fixable
+     self=?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ
+     alt=?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ  witnesses=['00935160']
+  T 00487dd0 CPlayer::PeekPControlledCreature status=split_fixable
+     self=?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ
+     alt=?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ  witnesses=['00935160']
+  TAB ?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ -> 00487dd0
+  TAB ?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ -> 00449960
+  TAB ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ -> 004c73d0
+== 0093a080 CAIStateGroup_MinionGuardReactToPlayerWithWeapon::Update self=?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAEXXZ status=rtti_identified src=00/93/CAIStateGroupMinionGuardReactToPlayerWithWeapon_Update_0093a080.cpp
+  T 00910b20 CCreatureAction_DeclarePlayerACriminal::~CCreatureAction_DeclarePlayerACriminal status=split_fixable
+     self=??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ
+     alt=??1CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@XZ  witnesses=['0093a080']
+  T 00910c30 CCreatureAction_DeclarePlayerACriminal::CCreatureAction_DeclarePlayerACriminal status=split_fixable
+     self=??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z
+     alt=??0CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z  witnesses=['0093a080']
+  TAB ??0CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z -> 00910c30
+  TAB ??0CIntelligentPointerThing@@QAE@ABUCBaseIntelligentPointer@@@Z -> 00930d20
+  TAB ??1CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@XZ -> 00910b20
+  TAB ?AIAction_MoveToThingProximity@CAIStateGroupBase@@QAEJJUCIntelligentPointerThing@@MPA_NJ_N222M@Z -> 0097e380
+  TAB ?CheckForOtherGuardsNewWarning@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ -> 00939d70
+  TAB ?IsAnotherGuardAdmonishingPlayer@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ -> 00939d00
+  TAB ?RemoveMessageEventsAdded@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAEXXZ -> 00939dd0
+== 00968230 CAIStateGroup_TavernKeeper::WalkToPoint self=?WalkToPoint@CAIStateGroupTavernKeeperMethods@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z status=split_fixable src=00/96/CAIStateGroupTavernKeeper_WalkToPoint_00968230.cpp
+  T 0097d580 CAIStateGroupBase::AIAction_LookAtPos status=split_fixable
+     self=?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z
+     alt=?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z  witnesses=['00968230']
+  T 0097ec00 CAIStateGroupBase::AIAction_MoveToPos status=split_fixable
+     self=?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z
+     alt=?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z  witnesses=['00968230']
+  TAB ?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z -> 0097d580
+  TAB ?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z -> 0097ec00
+== 0098f0f0 CThreadedFileManager::AddObject self=?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z status=agree_unverified src=00/98/CThreadedFileManager_AddObject_0098f0f0.cpp
+  T 00991350 std::map::operator[] status=split_fixable
+     self=??A?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@5@@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABVCPendingObjectSortKey@3@@Z
+     alt=??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z  witnesses=['0098f0f0']
+  T 009913d0 std::map<unsigned long, CFileObject*>::operator[] status=split_fixable
+     self=??A?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABK@Z
+     alt=??ACObjectMap@@QAEAAPAUCFileObject@@ABK@Z  witnesses=['0098f0f0']
+  TAB ??ACObjectMap@@QAEAAPAUCFileObject@@ABK@Z -> 009913d0
+  TAB ??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z -> 00991350
+== 00af1600 NParticleEngine::CParticleDataBank::~CParticleDataBank self=??1CParticleDataBank@NParticleEngine@@UAE@XZ status=agree_pdb src=00/af/NParticleEngineCParticleDataBank_CParticleDataBank_00af1600.cpp
+  T 009d6490 CBankFileAsync::~CBankFileAsync status=split_fixable
+     self=??1CBankFileAsync@@UAE@XZ
+     alt=??1CBankFile@N_009d6490@@UAE@XZ  witnesses=['00af1600']
+  T 009fc690 CResourceBank::~CResourceBank status=split_fixable
+     self=??1CResourceBank@@UAE@XZ
+     alt=??1CBankSecondaryBase@@UAE@XZ  witnesses=['00af1600']
+  TAB ??1CBankSecondaryBase@@UAE@XZ -> 009fc690
+  TAB ??1CSymbolMap@@QAE@XZ -> 006fd040
+  TAB ??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@ -> 0129f380
+  TAB ?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z -> 00af1d90
+  TAB ??1CBankFile@N_009d6490@@UAE@XZ -> 009d6490
+  TAB ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@ -> 0129f38c
+  TAB ??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z -> 00af2160
+== 00af7ca0 NParticleEngine::CDecal::Delete self=?CDecal_Delete@@YIXPAUCDecal@@@Z status=agree_unverified src=00/af/CDecal_Delete_00af7ca0.cpp
+  T 00af7c10 NParticleEngine::CDecal::~CDecal status=split_fixable
+     self=??1CDecal@NParticleEngine@@QAE@XZ
+     alt=?CDecal_Dtor@@YIXPAUCDecal@@@Z  witnesses=['00af7ca0']
+  T 00af8ad0 NParticleEngine::CDecal::operator delete status=split_fixable
+     self=??3CDecal@NParticleEngine@@SIXPAX@Z
+     alt=?CDecal_OpDelete@@YIXPAUCDecal@@@Z  witnesses=['00af7ca0']
+  TAB ?CDecal_Dtor@@YIXPAUCDecal@@@Z -> 00af7c10
+  TAB ?CDecal_OpDelete@@YIXPAUCDecal@@@Z -> 00af8ad0
+== 00edc720 NScript::CV_TempleOfLightScript::CTOL_AcolyteGood::Init self=?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ status=agree_pdb src=00/ed/NScriptCVTempleOfLightScriptCTOLAcolyteGood_Init_00edc720.cpp
+  T 00edc980 NScript::CV_TempleOfLightScript::WatchForAcolyteDeath status=split_fixable
+     self=?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+     alt=?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z  witnesses=['00edc720']
+  T 00edcb80 NScript::CV_TempleOfLightScript::WatchForAcolyteHit status=split_fixable
+     self=?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+     alt=?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z  witnesses=['00edc720']
+  TAB ?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z -> 00edc980
+  TAB ?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z -> 00edcb80
+== 00f274d0 CPersistContext::Transfer<CCreatureEntry> self=??$Transfer@VCCreatureEntry@@@CPersistContext@@QAEXPBDAAU?$vector@VCCreatureEntry@@@@@Z status=split_fixable src=00/f2/CPersistContext_TransferCCreatureEntry_00f274d0.cpp
+  T 00f270d0 CHeroSoulsCreatureDef::~CHeroSoulsCreatureDef status=split_fixable
+     self=??1CHeroSoulsCreatureDef@@UAE@XZ
+     alt=??1CCreatureEntry@@QAE@XZ  witnesses=['00f274d0']
+  T 00f27650 CHeroSoulsCreatureDef::CHeroSoulsCreatureDef status=split_fixable
+     self=??0CHeroSoulsCreatureDef@@QAE@XZ
+     alt=??0CCreatureEntry@@QAE@XZ  witnesses=['00f274d0']
+  TAB ??0CCreatureEntry@@QAE@XZ -> 00f27650
+  TAB ??1CCreatureEntry@@QAE@XZ -> 00f270d0
+  TAB ??_7?$CPersistContext_TransferableVector@VCCreatureEntry@@@@6B@ -> 012fb570
+  TAB ?resize@?$vector@VCCreatureEntry@@@@QAEXJABVCCreatureEntry@@@Z -> 00f27710
+== 007f6df0 CThingFilter_IsValidAttackTargetForCreature::operator() self=??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z status=split_unknown src=00/7f/CThingFilterIsValidAttackTargetForCreature_operator_007f6df0.cpp
+  T 006a7550 CThingFilter_EnemyCreature::operator() status=split_fixable
+     self=??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z
+     alt=??RCThingFilter_EnemyCreature@@QBE_NPAVCThing@@@Z  witnesses=['007f6df0']
+  T 006a76a0 CThingFilter_IsNot::operator() status=split_fixable
+     self=??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
+     alt=??RCThingFilter_IsNot@@QBE_NPBVCThing@@@Z  witnesses=['007f6df0']
+  TAB ??RCThingFilter_EnemyCreature@@QBE_NPAVCThing@@@Z -> 006a7550
+  TAB ??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NPAVCThing@@@Z -> 006a7570
+  TAB ??RCThingFilter_IsNot@@QBE_NPBVCThing@@@Z -> 006a76a0
+  TAB ??RCThingFilter_IsNotList@@QBE_NPAVCThing@@@Z -> 006a7eb0
+  TAB ??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NPAVCThing@@@Z -> 006a7580
+  TAB ?IsAICreatureAwareOfMoreGenerous_00864600@@YI_NPAVCThingAICreature@@PAVCThing@@_N@Z -> 00864600
+== 00814d10 CPhysicalPrimitiveSphere::GetFirstIntersectionWithFiniteLine self=?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z status=agree_unverified src=00/81/CPhysicalPrimitiveSphere_GetFirstIntersectionWithFiniteLine_00814d10.cpp
+  T 00814c70 NHitLocations::CPhysicalPrimitiveSphere::GetSphereBase status=split_fixable
+     self=?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z
+     alt=?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z  witnesses=['00814d10']
+  T 00a58790 NBBBMaths::CSphere::GetFirstIntersectionWithFiniteLine status=split_fixable
+     self=?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z
+     alt=?GetFirstIntersectionWithFiniteLine@CSphere@@QBE_NABVC3DVector@@0PAV2@1@Z  witnesses=['00814d10']
+  TAB ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z -> 00814c70
+  TAB ?GetFirstIntersectionWithFiniteLine@CSphere@@QBE_NABVC3DVector@@0PAV2@1@Z -> 00a58790
+== 00834760 CThingAICreature::WorldUpdate self=?WorldUpdate@CThingAICreature@@UAE_NXZ status=agree_pdb src=00/83/CThingAICreature_WorldUpdate_00834760.cpp
+  T 004c7ae0 CThing::GetPWorldSeed status=split_fixable
+     self=?GetPWorldSeed@CThing@@IBEPAKXZ
+     alt=?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ  witnesses=['00834760']
+  T 006666a0 CThingCreatureBase::WorldUpdate status=split_fixable
+     self=?WorldUpdate@CThingCreatureBase@@UAE_NXZ
+     alt=?WorldUpdate@CThingCreatureBase@@QAE_NXZ  witnesses=['00834760']
+  TAB ?UpdateMovement@CThingAICreature@@IAEXM@Z -> 008326a0
+  TAB ?g_CombatStressTestEnabled@@3_NA -> 013b86d5
+  TAB ?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ -> 004c7aa0
+  TAB ?CombatStressTestDebug@?A0x4ed42fe4@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z -> 00834530
+  TAB ?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ -> 004c7ae0
+  TAB ?WorldUpdate@CThingCreatureBase@@QAE_NXZ -> 006666a0

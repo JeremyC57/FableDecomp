@@ -1,0 +1,34 @@
+00416c8a CMainGameComponent::InitGraphics RELOCATION_MATCH
+OK   00415b80 +3c    agree_pdb        ??0CGraphicDataBankInit@@QAE@XZ
+OK   00416c8a self   agree_pdb        ?InitGraphics@CMainGameComponent@@IAE_NXZ
+OK   00419108 +1a9   agree_pdb        ?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ
+OK   004194ba +1a1   agree_pdb        ??4?$CCountedPointer@VCGraphicDataBank@@@@QAEAAV0@ABV0@@Z
+OK   004bbfc0 +1e4   agree_pdb        ?SetGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCGraphicDataBank@@@Z
+OK   0099eae0 +169   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +14c   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009be590 +121   agree_pdb        ?GetBestSignedTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z
+OK   009be610 +10c   agree_pdb        ?GetBestOpaqueTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@_N@Z
+OK   009be6c0 +cc    agree_pdb        ?GetBestAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z
+OK   009be750 +e1    split_fixable    ?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z   [landed: ?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKPAVCPixelFormat@@@Z]
+OK   009be800 +47    agree_pdb        ?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ
+OK   009be830 +68    agree_pdb        ?GetBestCompressedOpaqueTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z
+OK   009be870 +7d    agree_pdb        ?GetBestCompressedAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z
+OK   009be8b0 +92    agree_pdb        ?GetBestCompressedBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z
+OK   009e3830 +9f    split_fixable    ?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z   [landed: ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z]
+OK   009e9f40 +161   split_fixable    ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z   [landed: ?DisplayProgress@@YIXABVCCharString@@M_N1@Z,?DisplayProgress@@YIXABVCCharString@@_NM1@Z,?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z]
+OK   009f83d0 +199   agree_pdb        ?OpenGraphicBank@CGraphicBankManager@@QAE?AV?$CCountedPointer@VCGraphicDataBank@@@@ABVCCharString@@ABVCGraphicDataBankInit@@_N2@Z
+DEBT 01375452 +136   agree_unverified ?g_AllowDither@@3_NA
+DEBT 01375453 +51    agree_unverified ?g_AllowCompressedTextures@@3_NA
+DEBT 013b7d60 +12e   split_unknown    ?g_MaxGraphicHeight@@3KA   [landed: ?g_FableDisplayHeight_013B7D60@@3IA,?g_MaxTextureWidth@@3KA]
+DEBT 013b7d64 +126   split_unknown    ?g_MaxGraphicWidth@@3KA   [landed: ?g_FableDisplayWidth_013B7D64@@3IA,?g_MaxTextureHeight@@3KA]
+DEBT 013b7d68 +107   split_unknown    ?g_TextureBitDepth@@3KA   [landed: ?g_FableTextureBitDepth_013B7D68@@3IA,?g_TextureColourDepth@@3JA]
+DEBT 013b837c +17e   agree_unverified ?PGraphicBankManager@@3PAVCGraphicBankManager@@A
+OK   013b8390 +112   agree_pdb        ?GPDisplayManager@@3PAVCDisplayManager@@A
+FAIL SHARED_HEADER_AVAILABLE (row) CPixelFormat: #include "engine/CPixelFormat.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicDataBankInit: #include "engine/CGraphicDataBankInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayManager: #include "engine/CDisplayManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGraphicBankManager: #include "engine/CGraphicBankManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

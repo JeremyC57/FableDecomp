@@ -1,0 +1,4 @@
+1c1
+< 00410460	??0CDisplayModeVector@@QAE@ABU0@@Z	x1
+---
+> 00410460	??0?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@ABV01@@Z	x1

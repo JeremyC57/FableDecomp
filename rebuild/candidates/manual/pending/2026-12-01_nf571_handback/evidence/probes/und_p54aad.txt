@@ -1,0 +1,5 @@
+??1CParentDefClassBase@@UAE@XZ
+__EH_prolog
+___CxxFrameHandler
+__except_list
+_free

@@ -1,0 +1,41 @@
+0093a080 CAIStateGroup_MinionGuardReactToPlayerWithWeapon::Update RELOCATION_MATCH
+OK   0049d870 +122   agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   004c73d0 +194   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00687540 +ff    agree_pdb        ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z
+OK   006a4d00 +ee    agree_pdb        ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+OK   008fcf40 +290   split_fixable    ?Terminate@CAIStateGroupBase@@QAEXXZ   [landed: ?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ,?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ,?Terminate@CJumpAtFleeingMethods@@QAEXXZ,?f4@@Y]
+OK   008fcfa0 +11d   split_fixable    ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ   [landed: @Act_940bd0_A@0,@GetS_946630@0]
+OK   008fcfc0 +d6    agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+OK   00910b20 +289   split_fixable    ??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ   [landed: ??1CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@XZ]
+OK   00910c30 +278   split_fixable    ??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z   [landed: ??0CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z]
+FAIL 00930d20 +1f2   split_fixable    ??0CIntelligentPointerThing@@QAE@ABUCBaseIntelligentPointer@@@Z   [landed: ??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z,??$?0VCThingPlayerCreature@@@?$CIntel]
+OK   00939d00 +b1    agree_pdb        ?IsAnotherGuardAdmonishingPlayer@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ
+OK   00939d70 +325   agree_pdb        ?CheckForOtherGuardsNewWarning@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ
+OK   00939dd0 +2a2   agree_pdb        ?RemoveMessageEventsAdded@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAEXXZ
+OK   00939e70 +176   agree_pdb        ?IsPlayerCarryingWeapon@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@ABE_NXZ
+FAIL 0093a080 self   agree_unverified ?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAEXXZ
+OK   0097d6f0 +22d   split_fixable    ?AIAction_LookAtThing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z   [landed: ?AIAction_LookAtThing@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerConstThing@@JM@Z,?AIAction_LookAtThing@CAIStateGroupBase]
+OK   0097db70 +280   agree_pdb        ?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z
+FAIL 0097e380 +1fb   split_fixable    ?AIAction_MoveToThingProximity@CAIStateGroupBase@@QAEJJUCIntelligentPointerThing@@MPA_NJ_N222M@Z   [landed: ?AIAction_MoveToThingProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@MAA_NW4EMovementType@@_N444M@]
+OK   00a01b10 +20e   split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +12    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +224   split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   01237f1c +217   split_fixable    ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@   [landed: ??_7CConstIntelligentPointer@@6B@,??_7CIntelligentPointerConstThing@@6B@,??_7CIntelligentPointerOfThing@@6B@,??_7CIntelligentPointer_CThingConst@@6B@,??_7CThing]
+OK   01375550 +132   split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+FAIL RELOC_NAME: ??0CIntelligentPointerThing@@QAE@ABUCBaseIntelligentPointer@@@Z -> 00930d20 labelled 'CIntelligentPointer<const CThing>::CIntelligentPointer'
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMessageEventManager: #include "engine/CMessageEventManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_DeclarePlayerACriminal: #include "engine/CCreatureAction_DeclarePlayerACriminal.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CIntelligentPointerThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIStateGroup_MinionGuardReactToPlayerWithWeapon: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (19)

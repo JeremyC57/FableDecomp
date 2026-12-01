@@ -1,0 +1,22 @@
+# leaf ?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@W4ESurfaceMultisampleType@@@@QAEAAW4ESurfaceMultisampleType@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@W4ESurfaceMultisampleType@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@W4ESurfaceMultisampleType@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAW4ESurfaceMultisampleType@@W41@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@W4ESurfaceMultisampleType@@@std@@QAEXPAW4ESurfaceMultisampleType@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@W4ESurfaceMultisampleType@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4ESurfaceMultisampleType@@@std@@YAXPAW4ESurfaceMultisampleType@@@Z
+NOADDR	NOADDR	-	-	static	13	-	n	n	?IsAbove@@YA_NAAV?$CArray@W4ESurfaceMultisampleType@@@@KJ@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAW4ESurfaceMultisampleType@@W41@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAE@ABV?$allocator@W4ESurfaceMultisampleType@@@1@PAW4ESurfaceMultisampleType@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAW4ESurfaceMultisampleType@@@std@@YAXPAW4ESurfaceMultisampleType@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAE@ABV?$allocator@W4ESurfaceMultisampleType@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAW4ESurfaceMultisampleType@@W41@@std@@YAXPAW4ESurfaceMultisampleType@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAE@ABV?$allocator@W4ESurfaceMultisampleType@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAW4ESurfaceMultisampleType@@@std@@YAXPAW4ESurfaceMultisampleType@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@W4ESurfaceMultisampleType@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@W4ESurfaceMultisampleType@@@@QAE@XZ

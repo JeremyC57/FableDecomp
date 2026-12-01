@@ -1,0 +1,14 @@
+00968230 CAIStateGroup_TavernKeeper::WalkToPoint RELOCATION_MATCH
+OK   006a4d00 +b6    agree_pdb        ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+FAIL 00968230 self   split_fixable    ?WalkToPoint@CAIStateGroupTavernKeeperMethods@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z   [landed: ?WalkToPoint@CAIStateGroup_TavernKeeper@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z]
+OK   0097d580 +13c   split_fixable    ?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z   [landed: ?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z]
+OK   0097ec00 +84    split_fixable    ?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z   [landed: ?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z]
+OK   00a01b50 +100   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIStateGroupTavernKeeperMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

@@ -1,0 +1,5 @@
+?Get@CUserProfileManager@@SIAAV1@XZ
+?PSoundManager@@3PAVCASoundManager@@A
+?SetCinematicOverridingMusicSet@CMusicManager@@QAEXJ@Z
+?SetOverridingMusicSet@CMusicManager@@QAEXJ_N@Z
+__fltused

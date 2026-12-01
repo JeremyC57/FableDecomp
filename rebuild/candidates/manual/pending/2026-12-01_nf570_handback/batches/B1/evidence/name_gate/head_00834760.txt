@@ -1,0 +1,24 @@
+00834760 CThingAICreature::WorldUpdate RELOCATION_MATCH
+FAIL 0040f020 +11f   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   004c7a60 +19    agree_pdb        ?PeekThingSearchTools@CThing@@IBEABVCThingSearchTools@@XZ
+FAIL 004c7aa0 +9d    split_fixable    ?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ   [landed: ?CThingCreatureBase_GetCombatBase@@YIPAXPAVCThingCreatureBase@@@Z,?GetWorld@CThing@@IAEAAVCWorld@@XZ,?PeekWorld@CThingAICreature@@QAEPAVCWorld@@XZ]
+FAIL 004c7ae0 +11    split_fixable    ?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ   [landed: ?GetPWorldSeed@CThing@@IBEPAKXZ]
+DEBT 006643c0 +30    agree_unverified ?UpdateAction@CThingCreatureBase@@QAEXXZ
+OK   00665860 +100   agree_pdb        ?UpdateAnimation@CThingCreatureBase@@IAEXM@Z
+FAIL 006666a0 +37    split_fixable    ?WorldUpdate@CThingCreatureBase@@QAE_NXZ   [landed: ?WorldUpdate@CThingCreatureBase@@UAE_NXZ]
+OK   006a4d00 +50    agree_pdb        ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+OK   006a4d10 +47    agree_pdb        ?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ
+OK   0076efa0 +135   agree_pdb        ?UpdateWeaponTrails@CTCWeaponTrail@@QAEXXZ
+OK   008326a0 +f8    agree_pdb        ?UpdateMovement@CThingAICreature@@IAEXM@Z
+FAIL 00834530 +22    split_fixable    ?CombatStressTestDebug@?A0x9fb8c7cd@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z   [landed: ?CombatStressTestDebug@?A0x4ed42fe4@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z]
+OK   00834760 self   agree_pdb        ?WorldUpdate@CThingAICreature@@UAE_NXZ
+DEBT 013b86d5 +1     agree_unverified ?g_CombatStressTestEnabled@@3_NA
+FAIL RELOC_NAME: ?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ -> 004c7ae0 labelled 'CThing::GetPWorldSeed'
+FAIL RELOC_NAME: ?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ -> 004c7aa0 labelled 'CThing::GetWorld'
+FAIL SHARED_HEADER_AVAILABLE (row) CCamera: #include "engine/CCamera.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCWeaponTrail: #include "engine/CTCWeaponTrail.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+NAME_GATE FAIL (13)

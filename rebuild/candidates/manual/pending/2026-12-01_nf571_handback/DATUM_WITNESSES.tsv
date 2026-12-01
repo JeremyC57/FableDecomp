@@ -1,0 +1,4 @@
+address	datum	witness	note
+013b879c	?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A	0044c71f	N571 TABLE_CHANGES replace of ?g_allocator@@3UCAllocator@@A; Ego_d carved name; other readers 0x0044C6B0 / 0x0044C6B6 / 0x01228BA2 spell it differently, untabled (F571-8)
+013b879c	?g_pGameDefinitionManager@@3PAVCGameDefinitionManager@@A	0044c6b0	HAND add (R495-2): untabled reader at HEAD (also 0x0044C6B6, same key)
+013b879c	?g_AutoTinyThunkObject_013b879c@@3UAutoTinyThunkTarget@@A	01228ba2	HAND add (R495-2): untabled reader at HEAD

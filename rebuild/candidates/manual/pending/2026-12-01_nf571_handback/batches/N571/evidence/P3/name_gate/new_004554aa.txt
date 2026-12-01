@@ -1,0 +1,6 @@
+004554aa CInventoryDef::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 004554aa self   agree_unverified ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z
+OK   004554c6 +4     split_fixable    ??1CInventoryDef@@UAE@XZ   [landed: ?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CInventoryDef: #include "engine/CInventoryDef.h"
+NAME_GATE FAIL (2)

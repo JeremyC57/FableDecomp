@@ -1,0 +1,2 @@
+?CDecal_Dtor@@YIXPAUCDecal@@@Z
+?CDecal_OpDelete@@YIXPAUCDecal@@@Z

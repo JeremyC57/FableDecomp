@@ -1,0 +1,2 @@
+address	field	value	note
+006ac910	module	CThingPlayerCreature	NF570 B1: the self moves from NFactory006ac910::CThingPlayerCreature to the global PDB class (catalog module _global; name Create unchanged; relabel.tsv)

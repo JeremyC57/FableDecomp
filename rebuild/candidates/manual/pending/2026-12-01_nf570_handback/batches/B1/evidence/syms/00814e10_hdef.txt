@@ -1,0 +1,6 @@
+?GetPhysicsRadius@CThing@@QAEMXZ
+?GetRadius@CPhysicalPrimitiveSphere@@QBEMPAVCThing@@@Z
+?IsPosInside@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@@Z
+@comp.id
+@feat.00
+__real@38d1b717

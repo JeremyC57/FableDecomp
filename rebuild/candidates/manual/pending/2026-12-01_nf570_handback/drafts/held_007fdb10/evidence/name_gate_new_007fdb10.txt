@@ -1,0 +1,36 @@
+007fdb10 CThingSearchTools::GetAllThingsInRoughArea<CFilter_Bind3<IsNotList,IsWithinArea,IsAffectedByObstructions>> RELOCATION_MATCH
+FAIL 004365b0 +1a7   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   0049c6f0 +1a    split_fixable    ?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z   [landed: ?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z]
+OK   0049c700 +6a    split_fixable    ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z   [landed: ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z]
+OK   006a7eb0 +172   split_fixable    ??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z   [landed: ??RCThingFilter_IsNotList@@QBE_NPAVCThing@@@Z]
+FAIL 006f2680 +1f3   split_unknown    ?_M_insert_overflow@ThingVector@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABUFalseType@@I_N@Z   [landed: ?_M_insert_overflow@?$CResultVector@PAVCThingCreatureBase@@@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABU__true_type@@K_N@Z,?_M_insert_overflow@?$vector@PAVCThingCre]
+OK   0073a6e0 +1bd   split_fixable    ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ   [landed: ?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ,?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCreatureMode@@XZ,?GetCurrentMode@CTCModeOwner@@QAEPAUCM]
+OK   007fd830 +183   agree_pdb        ??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z
+FAIL 007fdb10 self   split_unknown    ?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z   [landed: ??$GetAllThingsInRoughArea@VCThingCreatureBase@@U?$CRetailVector@PAVCThingCreatureBase@@@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@]
+OK   00bfeae6 +29b   agree_std        _memmove
+OK   0137dad8 +87    agree_pdb        ?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B
+OK   013b89a8 +20    agree_pdb        ?NoLookups@CThingSearchTools@@2KA
+OK   013b89ac +34    agree_pdb        ?NoThingsScanned@CThingSearchTools@@2KA
+OK   013b89b0 +144   agree_pdb        ?SearchID@CThingSearchTools@@2KA
+OK   013ba848 +247   split_fixable    ?MaxLayers@NThingMap@@3JA   [landed: ?g_NoMapwhoLevels@NThingMap@@3JA]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DBoxI: #include "engine/C2DBoxI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) C2DExtentsI: #include "engine/C2DExtentsI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsNotList: #include "engine/CThingFilter_IsNotList.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsWithinArea: #include "engine/CThingFilter_IsWithinArea.h"
+FAIL LOCAL_CLASS FalseType: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS RetailVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS ThingVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMapwhoNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingMapCell: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CMapwhoLevelInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingFilter_IsAffectedByObstructions: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Filters: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingSearchTools_Calls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (23)

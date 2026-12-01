@@ -82,25 +82,10 @@ inline CScriptThingRuntime::CScriptThingRuntime(const CScriptThingStored& other)
 
 struct CSpawnedFuncAmbush;
 struct CQ_AcolyteParentScript {
-    void WatchForAcolyteHit_00edcb80(CScriptThingRuntime thing);
-    void WatchForAcolyteDeath_00edc980(CScriptThingRuntime thing);
     void Add(CSpawnedFuncAmbush* function, const CCharString& name); // 0x00CB7E50
     unsigned char _pad00[0x5b];
     bool AcolyteFlag5B;                         // +0x5b (descriptive)
 };
-typedef void (CQ_AcolyteParentScript::*SpawnedScriptCallback)(CScriptThingRuntime);
-struct CSpawnedFuncAmbush : CSpawnedFuncBase {
-    SpawnedScriptCallback Func;
-    CQ_AcolyteParentScript* PClass;
-    CScriptThingStored Par1;
-    virtual void SuspendableProcess(); // vtable 0x012E84D4
-    CSpawnedFuncAmbush(const CCharString& name, unsigned long id,
-                       SpawnedScriptCallback func, CQ_AcolyteParentScript* owner,
-                       CScriptThingRuntime par1);
-};
-#if defined(_MSC_VER)
-FABLE_STATIC_ASSERT(sizeof(CSpawnedFuncAmbush) == 0x48);
-#endif
 
 struct CGameScriptInterfaceCalls {
     virtual void v000();
@@ -967,12 +952,26 @@ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameS
 //   local GetAcolyteTimerTime() accessor).
 inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 
-namespace NScript {
-class CV_TempleOfLightScript {    // the PDB owner script; only its nested entity class is modelled here
-public:
-    class CTOL_AcolyteGood;
+// Naming (NF570, 2026-12-01): the owner script is engine/CV_TempleOfLightScript.h (was a local one-member model), and the two
+//   spawned callbacks take their PDB spellings from it: ?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+//   0x00EDCB80 (was ?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z) and
+//   ?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z 0x00EDC980 (was
+//   ?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z). Only their addresses are taken (a
+//   single-inheritance member pointer, one word); the spawned-func model follows the header so its pointer type names the owner.
+#include "engine/CV_TempleOfLightScript.h"
+typedef void (NScript::CV_TempleOfLightScript::*SpawnedScriptCallback)(CScriptThing);
+struct CSpawnedFuncAmbush : CSpawnedFuncBase {
+    SpawnedScriptCallback Func;
+    CQ_AcolyteParentScript* PClass;
+    CScriptThingStored Par1;
+    virtual void SuspendableProcess(); // vtable 0x012E84D4
+    CSpawnedFuncAmbush(const CCharString& name, unsigned long id,
+                       SpawnedScriptCallback func, CQ_AcolyteParentScript* owner,
+                       CScriptThingRuntime par1);
 };
-}
+#if defined(_MSC_VER)
+FABLE_STATIC_ASSERT(sizeof(CSpawnedFuncAmbush) == 0x48);
+#endif
 using NScript::CV_TempleOfLightScript;
 namespace NScript {
 class CV_TempleOfLightScript::CTOL_AcolyteGood {
@@ -1006,12 +1005,12 @@ void NScript::CV_TempleOfLightScript::CTOL_AcolyteGood::Init()
     ParentClass->Add(
         new CSpawnedFuncAmbush(
             CCharString("ParentClass.", -1) + CCharString("WatchForAcolyteHit", -1),
-            0, &CQ_AcolyteParentScript::WatchForAcolyteHit_00edcb80, ParentClass, Thing),
+            0, &CV_TempleOfLightScript::WatchForAcolyteHit, ParentClass, Thing),
         CCharString("", -1));
     ParentClass->Add(
         new CSpawnedFuncAmbush(
             CCharString("ParentClass.", -1) + CCharString("WatchForAcolyteDeath", -1),
-            0, &CQ_AcolyteParentScript::WatchForAcolyteDeath_00edc980, ParentClass, Thing),
+            0, &CV_TempleOfLightScript::WatchForAcolyteDeath, ParentClass, Thing),
         CCharString("", -1));
     Timer = pGlobalScriptDef->TempleAcolytePrayerTimer;
     GSI->SetThingFlags(Thing, 0, 0, 0);

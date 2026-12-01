@@ -1,0 +1,5 @@
+?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z
+?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+__fltused

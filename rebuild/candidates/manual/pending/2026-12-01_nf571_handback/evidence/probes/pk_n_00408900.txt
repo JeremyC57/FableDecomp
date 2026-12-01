@@ -1,0 +1,14 @@
+# leaf ?GetMaxResolution@CUserProfileManager@@QBEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAEPAVCDisplayModeDesc@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAEPAVCDisplayModeDesc@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCDisplayModeDesc@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCDisplayModeDesc@@@std@@QAEXPAVCDisplayModeDesc@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCDisplayModeDesc@@@std@@YAXPAVCDisplayModeDesc@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCDisplayModeDesc@@V1@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCDisplayModeDesc@@@std@@YAXPAVCDisplayModeDesc@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCDisplayModeDesc@@V1@@std@@YAXPAVCDisplayModeDesc@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCDisplayModeDesc@@@std@@YAXPAVCDisplayModeDesc@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@XZ

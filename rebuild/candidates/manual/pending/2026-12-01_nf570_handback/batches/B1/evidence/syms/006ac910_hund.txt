@@ -1,0 +1,10 @@
+??0CCharString@@QAE@PBDH@Z
+??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z
+??0CThingPlayerCreature@NFactory006ac910@@QAE@XZ
+??1CBaseClass@NFactory006ac910@@UAE@XZ
+??1CCharString@@QAE@XZ
+?Allocate@NFactory006ac910@@YIPAXI_N@Z
+?ConstructFromParams@CThingPlayerCreature@NFactory006ac910@@QAE_NHABUC3DVector@2@HH@Z
+?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+?DoActivationSequence@CThing@@QAE_NXZ
+__fltused

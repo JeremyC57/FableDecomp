@@ -1,0 +1,6 @@
+1,2c1,2
+< 00450142	?Allocate@CAllocator@@QAEPAXI@Z	x1
+< 013b879c	?g_allocator@@3UCAllocator@@A	x1
+---
+> 00450142	?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z	x1
+> 013b879c	?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A	x1

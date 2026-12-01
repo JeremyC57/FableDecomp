@@ -1,0 +1,6 @@
+??0CGameEvent@@QAE@J@Z
+?AddLong@CGameEvent@@QAEXJ@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?ToggleLiveGui@CPlayerGui@@QAEXXZ
+@comp.id
+@feat.00

@@ -1,0 +1,4 @@
+head leaf ?GetLetterBoxAlpha@CDisplayEngine_Methods@@QBEMXZ 9
+new  leaf ?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ 9
+RENAME ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ -> ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+LEAF RAW_EQUAL 9/9 RELOC_OFFSETS_EQUAL

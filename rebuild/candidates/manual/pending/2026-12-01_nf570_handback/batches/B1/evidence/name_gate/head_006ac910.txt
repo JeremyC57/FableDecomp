@@ -1,0 +1,22 @@
+006ac910 CThingPlayerCreature::Create RELOCATION_MATCH
+FAIL 004c7380 +14    split_fixable    ?Allocate@NFactory006ac910@@YIPAXI_N@Z   [landed: ??2CThing@@KIPAXI_N@Z]
+OK   004c9ca0 +c5    split_fixable    ?DoActivationSequence@CThing@@QAE_NXZ   [landed: ?DoActivationSequence@CThing@X_006e11f0@@QAE_NXZ]
+FAIL 0052ab20 +24    split_fixable    ??0CThingPlayerCreature@NFactory006ac910@@QAE@XZ   [landed: ??0CThingPlayerCreature@@QAE@XZ]
+FAIL 006a06e0 +ab    split_fixable    ??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z   [landed: ??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z,??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z]
+FAIL 006a9dd0 +41    split_fixable    ?ConstructFromParams@CThingPlayerCreature@NFactory006ac910@@QAE_NHABUC3DVector@2@HH@Z   [landed: ?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z]
+FAIL 006ac910 self   split_fixable    ?Create@CThingPlayerCreature@NFactory006ac910@@SIPAU12@HABUC3DVector@2@HH@Z   [landed: ?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z]
+FAIL 0099a300 +be    split_pdb_multi  ??1CBaseClass@NFactory006ac910@@UAE@XZ   [landed: ??1CAFile@@UAE@XZ,??1CBaseClass@N_0099a300@@UAE@XZ,??1CBaseClassNonCopyable@@MAE@XZ,??1CBaseClassNonCopyable@@QAE@XZ,??1CBaseClassNonCopyable@@UAE@XZ,??1CBaseCl]
+OK   0099eae0 +73    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+FAIL 0099ebf0 +59    split_fixable    ??0CCharString@@QAE@PBDH@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDJ@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009e9f40 +6a    split_fixable    ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z   [landed: ?DisplayProgress@@YIXABVCCharString@@M_N1@Z,?DisplayProgress@@YIXABVCCharString@@_NM1@Z,?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z]
+FAIL RELOC_NAME: ?Allocate@NFactory006ac910@@YIPAXI_N@Z -> 004c7380 labelled 'CThing::operator new'
+FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCParamsPhysicsBase: #include "engine/CTCParamsPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPlayerCreature: #include "engine/CThingPlayerCreature.h"
+FAIL LOCAL_CLASS Physics: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Extra: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Handle: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (17)

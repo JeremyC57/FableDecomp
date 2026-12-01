@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0044c71f   WARN RELOC_NAME: ?Allocate@CAllocator@@QAEPAXI@Z -> 00450142 labelled 'CCountedPointer<CGameDefinitionManager>::Reset'
+0044c71f   WARN STANDIN_LEAF ?operator_new@@YIPAXI@Z (catalog CEngineSubPrimitiveBase::operator_new; free function lacks its class)
+0044c71f   RELOCATION_MATCH PASS   operator_new
+
+WINS: 1
+  0044c71f RELOCATION_MATCH _global::operator_new

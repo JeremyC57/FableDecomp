@@ -1,0 +1,1 @@
+# leaf ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z  source_a=yes  

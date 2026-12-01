@@ -1,0 +1,8 @@
+# defined: lost / gained
+< ?GetLetterBoxAlpha@CDisplayEngine_Methods@@QBEMXZ
+> ?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ
+# undefined: lost / gained
+< ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ
+> ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

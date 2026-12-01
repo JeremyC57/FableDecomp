@@ -1,0 +1,6 @@
+3,4c3,4
+< 00449960	?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ	x1
+< 00487dd0	?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ	x1
+---
+> 00449960	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	x1
+> 00487dd0	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	x1

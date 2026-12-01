@@ -1,0 +1,17 @@
+# defined: lost / gained
+< ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@
+< ??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@
+> ??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@
+> ??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@
+# undefined: lost / gained
+< ??1CBankFile@N_009d6490@@UAE@XZ
+< ??1CBankSecondaryBase@@UAE@XZ
+> ??1CBankFileAsync@@UAE@XZ
+> ??1CResourceBank@@UAE@XZ
+# vt/dtor defs HEAD: 4 new: 4
+1,2c1,2
+< ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@
+< ??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@
+---
+> ??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@
+> ??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@

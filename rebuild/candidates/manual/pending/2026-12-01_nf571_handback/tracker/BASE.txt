@@ -1,0 +1,1 @@
+N571 dry run base: lh38a/post_trk/trk/after.json (HEAD bf1dcff62c); sandbox base re-run base2 agree_pdb 32685; N571 32699 (+14). rec jsons kept in work/trk_json (42 MB each).

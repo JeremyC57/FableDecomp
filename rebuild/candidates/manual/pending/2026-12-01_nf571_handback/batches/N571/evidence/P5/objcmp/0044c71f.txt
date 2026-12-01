@@ -1,0 +1,5 @@
+head leaf ?operator_new@@YIPAXI@Z 12
+new  leaf ?Set@CGameDefinitionManager@@SIXPAV1@@Z 12
+RENAME ?Allocate@CAllocator@@QAEPAXI@Z -> ?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z
+RENAME ?g_allocator@@3UCAllocator@@A -> ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A
+LEAF RAW_EQUAL 12/12 RELOC_OFFSETS_EQUAL

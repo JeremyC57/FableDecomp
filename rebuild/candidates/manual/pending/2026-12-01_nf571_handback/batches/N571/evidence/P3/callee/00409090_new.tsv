@@ -1,0 +1,4 @@
+009a4ec0	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	x1
+009c05c0	?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z	x1
+00bfea14	_free	x3
+01375080	?g_MaxAntialiasing@@3JA	x1

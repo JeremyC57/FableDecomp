@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0044c030   WARN STANDIN_LEAF ??_GCPlayerManager@@UAEPAXI@Z (catalog CPlayerManager::`scalar_deleting_destructor'; names another function)
+0044c030   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  0044c030 RELOCATION_MATCH CPlayerManager::??_GCPlayerManager@@UAEPAXI@Z

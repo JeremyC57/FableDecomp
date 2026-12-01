@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00407040   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00407040   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00407040   RELOCATION_MATCH PASS   DeleteProfile
+
+WINS: 1
+  00407040 RELOCATION_MATCH CUserProfileManager::?DeleteProfile@CUserProfileManager@@QAEXABVCWideString@@@Z

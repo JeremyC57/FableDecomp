@@ -1,0 +1,6 @@
+head leaf ?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z 490
+new  leaf ?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z 490
+RENAME ?Create@X_006e11f0@@YIPAUCThing@1@HHH_N@Z -> ?Create@CThing@@SIPAV1@JJJ_N@Z
+RENAME ?DoActivationSequence@CThing@X_006e11f0@@QAE_NXZ -> ?DoActivationSequence@CThing@@QAE_NXZ
+RENAME ?SetPEmitter@CTCDParticleEmitter@X_006e11f0@@QAEXPAUCParticleEmitter@@@Z -> ?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z
+LEAF RAW_EQUAL 490/490 RELOC_OFFSETS_EQUAL

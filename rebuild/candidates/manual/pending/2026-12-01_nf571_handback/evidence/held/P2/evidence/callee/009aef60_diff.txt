@@ -1,0 +1,6 @@
+2,3c2,3
+< 00999c50	?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z	x1
+< 00999cb0	?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z	x1
+---
+> 00999c50	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z	x1
+> 00999cb0	?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z	x1

@@ -1,0 +1,4 @@
+?GetBoundingSphere@CPhysicalPrimitiveSphere@@QBEXPAVCThing@@AAVC3DVector@@AAM@Z
+@comp.id
+@feat.00
+__real@38d1b717

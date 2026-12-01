@@ -1,0 +1,7 @@
+# leaf ?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CLongVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CLongVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLongVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACLongVector@@QAEAAJK@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?IsAbove@CLongVector@@QAE_NKJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ

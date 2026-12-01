@@ -1,0 +1,4 @@
+head leaf ?WorldUpdate@CDisplayEngine_Methods@@QAEXXZ 104
+new  leaf ?WorldUpdate@CDisplayEngine@@QAEXXZ 104
+RENAME ?SetAboutToRun@CDisplayEngine_Methods@@QAEXXZ -> ?SetAboutToRun@CDisplayEngine@@QAEXXZ
+LEAF RAW_EQUAL 104/104 RELOC_OFFSETS_EQUAL

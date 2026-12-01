@@ -1,0 +1,14 @@
+# leaf ?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?IsThingAlive@@YA_NABUCBaseIntelligentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@QBEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?IsWithinWarningTime@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+EQ	EQ	00930d20	b	pickany	37	37	n	n	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+EQ	EQ	0048a4f0	bf	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z

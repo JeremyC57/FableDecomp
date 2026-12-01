@@ -1,0 +1,4 @@
+addr       parity           behav  name
+0041735a   DIFFER(189v190)  LINK_FAIL InitWorld
+
+WINS: 0

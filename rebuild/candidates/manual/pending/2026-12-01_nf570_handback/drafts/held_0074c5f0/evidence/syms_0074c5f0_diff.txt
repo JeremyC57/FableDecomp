@@ -1,0 +1,8 @@
+# defined: lost / gained
+# undefined: lost / gained
+> ??$GFSerialiseVectorBinaryIn@J@@YIXAAVCMemoryDataInputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+> ??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+< ?GFSerialiseVectorBinaryInLong@@YIXPAVCMemoryDataInputStream@@PAUCLongVector@@@Z
+< ?GFSerialiseVectorBinaryOutLong@@YIXPAVCDataOutputStream@@PAUCLongVector@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

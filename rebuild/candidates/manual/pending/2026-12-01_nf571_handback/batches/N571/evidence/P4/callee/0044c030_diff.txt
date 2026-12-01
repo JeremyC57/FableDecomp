@@ -1,0 +1,4 @@
+1c1
+< 0044a140	?RealDtor@CPlayerManager@@QAEXXZ	x1
+---
+> 0044a140	??1CPlayerManager@@UAE@XZ	x1

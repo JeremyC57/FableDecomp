@@ -1,0 +1,23 @@
+## HEAD set: 0044c030.obj 0044a140.obj 0044a3b0.obj
+duplicates 0
+UNRESOLVED 1 ??0CBaseClassNonCopyable@@IAE@XZ
+UNRESOLVED 1 ??0CCharString@@QAE@ABV0@@Z
+UNRESOLVED 1 ??0CCharString@@QAE@PBDJ@Z
+UNRESOLVED 1 ??1CBaseClassNonCopyable@@MAE@XZ
+UNRESOLVED 2 ??1CCharString@@QAE@XZ
+UNRESOLVED 3 ??3@YAXPAX@Z
+UNRESOLVED 1 ?DestroyPlayers@CPlayerManager@@AAEXXZ
+UNRESOLVED 1 ?RealDtor@CPlayerManager@@QAEXXZ
+UNRESOLVED 1 _free
+## new set: 0044c030.obj 0044a3b0.obj 0044a140.obj
+duplicates 1
+  DUP 0044a140.obj ??1CPlayerManager@@UAE@XZ in 0044c030.obj;
+UNRESOLVED 1 ??0CBaseClassNonCopyable@@IAE@XZ
+UNRESOLVED 1 ??0CCharString@@QAE@ABV0@@Z
+UNRESOLVED 1 ??0CCharString@@QAE@PBDJ@Z
+UNRESOLVED 2 ??1CBaseClassNonCopyable@@MAE@XZ
+UNRESOLVED 3 ??1CCharString@@QAE@XZ
+UNRESOLVED 3 ??3@YAXPAX@Z
+UNRESOLVED 2 ?DestroyPlayers@CPlayerManager@@AAEXXZ
+UNRESOLVED 2 _free
+LK_DONE

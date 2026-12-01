@@ -1288,3 +1288,10 @@ NF568's U1 (F567-4: the PlayAnimation ctor at 0x008424F0 moves to its PDB refere
 work). Rulings RN568-1..4 via the advisor. Launched HP38 (F569-1..4, HP37's not-done list, RHP37-3 shader users, HEADER_QUEUE) and two naming
 agents on screened one-binder closure pools (NF570, NF571: 20 binders each; the screen keeps binders whose targets' PDB members the engine
 header already declares).
+
+### NF570 / NF571 landed; switch to workflows (2026-12-01)
+Owner: "transition into ultra code workflow as the two current agents finish" / "one workflow for naming fixes and one for header ports".
+The screened one-binder pools yielded 14 / 20 and 11 / 20 ported (against NF569's unscreened 2 / 21). Before landing, a read-only adversarial
+verification workflow (six lenses + critic) found two blocks and several fixes; three rows were pulled (0x00AF7CA0, 0x0044C030, 0x0044C71F)
+and the rest landed: agree_pdb 32,685 -> 32,723. Header-port workflow wfh1 (porter + adversarial verifier per item, two lanes) returned
+F568-10, F568-6 and F568-4 verified landable and F568-1 held on RWH1A-1.

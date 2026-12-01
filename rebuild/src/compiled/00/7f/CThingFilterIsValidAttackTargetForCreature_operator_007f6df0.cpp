@@ -1,5 +1,5 @@
 // CThingFilter_IsValidAttackTargetForCreature::operator()(CThing* thing) const -- a valid attack target is perceived (when awareness is checked), an enemy, attackable by a willing creature, not excluded, not on the ignore list, engageable, and a ghost exactly when the attacker is the ghost-exclaiming kind
-// Leaf: ??RCThingFilter_IsValidAttackTargetForCreature
+// Leaf: ??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007F6DF0, length 237 bytes, `ret 4`, bool in al.
 // Callees: the aware-of test @ 0x00864600 (`__fastcall` creature, thing, false; `ret 4`; the manifest label is propagated,
 //   neighbour of CanCreatureSeeCreature 0x008645E0), the member filters' operator()(CThing*): CThingFilter_EnemyCreature
@@ -73,12 +73,16 @@ struct CThingFilter_IsAICreatureWillingToAttack { CThingAICreature* Creature;
     bool operator()(CThing* thing) const; };                    // 0x006A7570
 struct CThingFilter_IsAICreatureAwareOfMoreGenerous { CThingAICreature* Creature;
     bool operator()(CThing* thing) const { return IsAICreatureAwareOfMoreGenerous_00864600(Creature, thing, false); } };
+// Naming (NF570, 2026-12-01): two member-filter calls take their PDB spellings (engine/CThingFilter_IsNot.h and
+//   engine/CThingFilter_EnemyCreature.h declare them; row-local respell, NF544-1): ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
+//   0x006A76A0 (was ??RCThingFilter_IsNot@@QBE_NPBVCThing@@@Z) and ??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z 0x006A7550
+//   (was ??RCThingFilter_EnemyCreature@@QBE_NPAVCThing@@@Z): the reference passes the same pointer.
 class CThingFilter_IsNot { public: const CThing* Thing;
-    bool operator()(const CThing* thing) const; };              // 0x006A76A0
+    bool operator()(const CThing& thing) const; };              // 0x006A76A0
 class CThingFilter_IsThingAbleToBeEngagedInCombat { public: CThingAICreature* Creature;
     bool operator()(CThing* thing) const; };                    // 0x006A7580
 class CThingFilter_EnemyCreature { public: CThingAICreature* Creature;
-    bool operator()(CThing* thing) const; };                    // 0x006A7550
+    bool operator()(const CThing& thing) const; };                    // 0x006A7550
 class CThingFilter_IsNotList { public: void* Things[2];
     bool operator()(CThing* thing) const; };                    // 0x006A7EB0
 
@@ -96,7 +100,7 @@ struct CThingFilter_IsValidAttackTargetForCreature {
 
 bool CThingFilter_IsValidAttackTargetForCreature::operator()(CThing* thing) const
 {
-    if ((CheckAwareness && !FilterAware(thing)) || !FilterEnemy(thing) || !FilterWilling(thing) || !FilterNot(thing)
+    if ((CheckAwareness && !FilterAware(thing)) || !FilterEnemy(*thing) || !FilterWilling(thing) || !FilterNot(*thing)
         || !FilterNotInList(thing) || !FilterAbleToBeEngaged(thing))
         return false;
     CDefPointer<const CCreatureDef> creatureDef;

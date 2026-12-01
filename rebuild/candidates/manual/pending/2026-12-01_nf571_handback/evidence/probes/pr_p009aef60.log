@@ -1,0 +1,10 @@
+addr       parity           behav  name
+009aef60   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009aef60   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+009aef60   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009aef60   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009aef60   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009aef60   RELOCATION_MATCH PASS   CreateSymbolsFromPathList
+
+WINS: 1
+  009aef60 RELOCATION_MATCH CDefinitionManager::?CreateSymbolsFromPathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@_N@Z

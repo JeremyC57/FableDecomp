@@ -1,0 +1,10 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?Create@X_006e11f0@@YIPAUCThing@1@HHH_N@Z
+> ?Create@CThing@@SIPAV1@JJJ_N@Z
+< ?DoActivationSequence@CThing@X_006e11f0@@QAE_NXZ
+> ?DoActivationSequence@CThing@@QAE_NXZ
+< ?SetPEmitter@CTCDParticleEmitter@X_006e11f0@@QAEXPAUCParticleEmitter@@@Z
+> ?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z
+# vt/dtor defs HEAD: 6 new: 6
+# VTDEF_EQUAL

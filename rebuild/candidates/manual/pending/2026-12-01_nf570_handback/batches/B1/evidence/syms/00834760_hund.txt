@@ -1,0 +1,13 @@
+?CombatStressTestDebug@?A0x1c847288@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z
+?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ
+?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ
+?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ
+?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+?PeekThingSearchTools@CThing@@IBEABVCThingSearchTools@@XZ
+?UpdateAction@CThingCreatureBase@@QAEXXZ
+?UpdateAnimation@CThingCreatureBase@@IAEXM@Z
+?UpdateMovement@CThingAICreature@@IAEXM@Z
+?UpdateWeaponTrails@CTCWeaponTrail@@QAEXXZ
+?WorldUpdate@CThingCreatureBase@@QAE_NXZ
+?g_CombatStressTestEnabled@@3_NA
+__fltused

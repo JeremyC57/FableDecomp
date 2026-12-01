@@ -2139,3 +2139,30 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **Pool check correction:** the NF570 / NF571 pool subtraction matched only `0x`-prefixed addresses, so HOLDS and HEADER_QUEUE (bare hex)
     were not subtracted. Rerun with bare-or-prefixed matching: no pool binder or target is in HOLDS, HEADER_QUEUE, FOLLOWUPS or an open claim;
     two binders (0x006E11F0, 0x00434F60) are named in T3 lines, and their agents were told to list them in T3_PULL.
+- **NF570 / NF571 (2026-12-01; coordinator via the advisor): screened one-binder closure pools. NF570 14 ported of 20 (B1, 16 rows with two census
+  rows), NF571 11 ported of 20 (N571, 12 rows with one census row). Both batches went through a read-only adversarial verification workflow
+  (six lenses + completeness critic) before landing.**
+  - **RN570-1 / RN570-2: hold**, as the proposed family units (0x00F274D0 self-port unit; 0x00AF1600 bank-family unit).
+  - **RN570-3: no.** The T3 witnesses 0x0078954D / 0x0078971D stay off-limits to a naming unit; 0x007FDB10 held.
+  - **RN570-4: not landable as proposed.** RHP37-1 bars an unequal sizeof pair (CDecal 0x74 v the header's NO_CONTAINERS 0x5C), and landed
+    0x00AF7C80's same form is HEAD debt, not precedent (RN567-1). 0x00AF7CA0 lands only through a full-view CDecal branch reading 0x74 = 0x74
+    with the object still equal; otherwise it returns with F570-2.
+  - **RN570-5: rewitness (R522-6) with a DEBT line**, provided the slot reader / re-derive reproduces the pair from 0x0098EFF0's object;
+    otherwise 0x0098F0F0 keeps the old declaration.
+  - **RN571-1: hold.** name_gate gets worse and the reason offered is the port itself (R520-2): the row's CCharString / CWideString /
+    CBaseClassNonCopyable / CDiskFileWin32 models must move onto their headers first. HEADER_QUEUE line.
+  - **RN571-2: keep, unless the address is folded (NF520).** Checked by the verification workflow against the three PDB sets.
+  - **RN571-3: once-per-unit definer link for an Option S unit**, unless R503-1 / R500-3 / R508-4 say otherwise: the thin row's object is
+    symbol-identical to its owner's, so linking both counts the one TU twice.
+  - **RN571-4: NF531-2 (a stub record growing into the real class): accept when** the retail sizes are proven (struct_layouts_egor:
+    CPlayerManager 44, the CCountedPointer datum 8), and neither body accesses a member or uses sizeof / new / arrays of the class.
+  - **Gotcha (NF570):** a `#error` in a header makes cl.exe under Wine hang for minutes instead of failing; clang-precheck drafts first.
+  - **Verification workflow outcome (coordinator):** RN571-2's 0x009F1760 is not folded (no PDB set holds ?Copy@CMemoryBuffer@@QAEXKPBX@Z):
+    0x00438310 kept. 0x00405350's /alternatename right-hand side ?Transfer@CPersistContext@@QAEXPBDAAEABE@Z is in no PDB set, table or source: NF531-1
+    met. Pulled before landing: **0x00AF7CA0** (RN570-4: no full-view CDecal branch; 116 v 92), **0x0044C030** (its Option S object gains eleven
+    `??_GCCharString@@QAEPAXI@Z` copies at table addresses, two NEQ at landed selves 0x004509F8 / 0x00CD22A4; an NF532-4 exemption for an Option S
+    thin row whose copies equal the owner's was never asked: RN571-5, open), **0x0044C71F** (its second layout line, CAllocator 1 v
+    CGameDefinitionManager 0xE0, rests on the header assert, not on a PDB record: RN571-4's condition not met; its two R495-2 datum adds were
+    stand-in spellings, NF530-7). Their table / T3 / expected lines were pulled with them. Fixed in the hand-back: 0x00EDC720's RESULTS old
+    self, nf404's T3 address, the 42 MB tracker dumps left out. Derived adds not applied: slot lines whose targets' selves differ, `__purecall`
+    slots, and ??_7CSpawnedFuncAmbush (not a PDB name).

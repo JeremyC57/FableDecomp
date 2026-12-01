@@ -1,0 +1,7 @@
+00404500	?CheckCRC@CPersistContext@@IAEXPBD@Z	x4
+0040fe60	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z	x2
+0044fc00	?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z	x1
+00466a75	??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z	x1
+00466aa7	??$GFSerialiseVectorBinaryIn@J@@YIXAAVCMemoryDataInputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z	x1
+00993eb0	?WriteSLONG@CDataOutputStream@@QAEXJ@Z	x3
+0122d70e	??_C@_00CNPNBAHC@?$AA@	x4

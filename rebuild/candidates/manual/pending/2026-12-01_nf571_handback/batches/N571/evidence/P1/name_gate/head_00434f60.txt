@@ -1,0 +1,12 @@
+00434f60 CDisplayEngine::WorldUpdate RELOCATION_MATCH
+FAIL 00434cd0 +4a    split_fixable    ?SetAboutToRun@CDisplayEngine_Methods@@QAEXXZ   [landed: ?SetAboutToRun@CDisplayEngine@@QAEXXZ]
+FAIL 00434f60 self   split_fixable    ?WorldUpdate@CDisplayEngine_Methods@@QAEXXZ   [landed: ?WorldUpdate@CDisplayEngine@@QAEXXZ]
+DEBT 0099b800 +2a    agree_unverified ??4CWideString@@QAEABV0@PBG@Z
+OK   009e9f20 +1b    agree_pdb        ?StopProgress@NProgressDisplay@@YIX_N0@Z
+DEBT 013b8774 +63    agree_unverified ?g_primitiveDrawDistanceScale@@3MA
+OK   013b89d8 +25    agree_pdb        ?GResetProgressTipText@@3VCWideString@@A
+OK   013b89dc +34    agree_pdb        ?GResetProgressTipTitleText@@3VCWideString@@A
+FAIL SHARED_HEADER_AVAILABLE (row) CIEngine: #include "engine/CIEngine.h"
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDisplayEngine_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

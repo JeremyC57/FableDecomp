@@ -1,0 +1,7 @@
+head leaf ??1CParticleDataBank@NParticleEngine@@UAE@XZ 104
+new  leaf ??1CParticleDataBank@NParticleEngine@@UAE@XZ 104
+RENAME ??1CBankFile@N_009d6490@@UAE@XZ -> ??1CBankFileAsync@@UAE@XZ
+RENAME ??1CBankSecondaryBase@@UAE@XZ -> ??1CResourceBank@@UAE@XZ
+RENAME ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@ -> ??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@
+RENAME ??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@ -> ??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@
+LEAF RAW_EQUAL 104/104 RELOC_OFFSETS_EQUAL

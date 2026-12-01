@@ -1,0 +1,4 @@
+3c3
+< 009f1760	?Copy@CMemoryBuffer@@QAEXKPBX@Z	x1
+---
+> 009f1760	?AddData@CGameEvent@@QAEXJPBX@Z	x1

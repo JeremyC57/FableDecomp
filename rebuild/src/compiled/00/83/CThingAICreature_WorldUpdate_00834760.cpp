@@ -7,7 +7,7 @@
 // Callees: (anonymous)::CombatStressTestDebug(CThingAICreature&, const CThingSearchTools&, unsigned long*) 0x00834530
 //   (Ego_r.pdb `?CombatStressTestDebug@?A0x4ed42fe4@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z`, __fastcall;
 //   manifest "AnimationBlend_UpdateCombatants"); CThing::PeekThingSearchTools() const 0x004C7A60 (this TU's copy; the
-//   world +0x24 -> +0x20 read); CThing::GetRandomSeed() 0x004C7AE0 (as landed); CThingCreatureBase::UpdateAction
+//   world +0x24 -> +0x20 read); CThing::GetPWorldSeed() const 0x004C7AE0 (protected); CThingCreatureBase::UpdateAction
 //   0x006643C0 and WorldUpdate 0x006666A0 (direct base call); the last-position getter 0x006A4D10 and
 //   CThing::GetPosition() const 0x006A4D00 (as landed); the camera accessor 0x004C7AA0 and the camera's virtual slot 8
 //   (+0x20, position by value) as the landed WorldUpdateBulletTime 0x0082FD90; CThingAICreature::UpdateMovement(float)
@@ -77,9 +77,8 @@ public:
         return ((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
     }
     CCamera* GetCamera() const;                                // 0x004C7AA0
-    unsigned long* GetRandomSeed();                            // 0x004C7AE0
     void UpdateAction();                                       // 0x006643C0
-    bool WorldUpdate();                                        // 0x006666A0
+    virtual bool WorldUpdate();                                // 0x006666A0 (Ego_r.pdb ?WorldUpdate@CThingCreatureBase@@UAE_NXZ: virtual)
     protected: void UpdateAnimation(float distanceToCamera); public:              // 0x00665860
 };
 class CThingAICreature : public CThingCreatureBase {
@@ -96,11 +95,13 @@ public:
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3; q1: the PDB member keeps its protected / private access and a friend line gives the caller access):
 //   0x004C7A60 ?PeekThingSearchTools@CThing@@IBEABVCThingSearchTools@@XZ (was ?PeekThingSearchTools@CThingCreatureBase@@QBEABVCThingSearchTools@@XZ)
 class CThingAICreature;
-class CThing { protected: CThingSearchTools const& PeekThingSearchTools() const; friend class CThingAICreature; };
+//   0x004C7AE0 ?GetPWorldSeed@CThing@@IBEPAKXZ (was ?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ; NF570)
+//   0x006666A0 ?WorldUpdate@CThingCreatureBase@@UAE_NXZ (was the non-virtual ?WorldUpdate@CThingCreatureBase@@QAE_NXZ; the qualified base call stays direct; NF570)
+class CThing { protected: CThingSearchTools const& PeekThingSearchTools() const; unsigned long* GetPWorldSeed() const; friend class CThingAICreature; };
 bool CThingAICreature::WorldUpdate()
 {
     if (g_CombatStressTestEnabled)
-        CombatStressTestDebug(*this, reinterpret_cast<const CThing*>(this)->PeekThingSearchTools(), GetRandomSeed());
+        CombatStressTestDebug(*this, reinterpret_cast<const CThing*>(this)->PeekThingSearchTools(), reinterpret_cast<const CThing*>(this)->GetPWorldSeed());
     CurrentlyFrameUpdating = true;
     UpdateAction();
     CThingCreatureBase::WorldUpdate();

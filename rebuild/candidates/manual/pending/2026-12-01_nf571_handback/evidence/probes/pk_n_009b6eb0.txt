@@ -1,0 +1,24 @@
+# leaf ?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEPAPAVCInstantiatedDefInfo@CDefinitionManager@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEPAPAVCInstantiatedDefInfo@CDefinitionManager@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@QAE@ABV01@@Z
+NEQ	NEQ	009b4430	a,o	pickany	48	496	y	y	?_M_range_insert@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@PBQAV34@1ABUforward_iterator_tag@2@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@std@@YAXAAPAPAVCInstantiatedDefInfo@CDefinitionManager@@0@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@QAEPAPAVCInstantiatedDefInfo@CDefinitionManager@@I@Z
+NEQ	NEQ	009b4b80	a,o	pickany	36	73	y	y	?DeallocateMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?insert@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@PBQAV34@1@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?swap@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAV12@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAE@ABV?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@1@PAPAVCInstantiatedDefInfo@CDefinitionManager@@@Z
+NEQ	NEQ	009b4f30	a,o	pickany	124	179	y	y	?reserve@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAE@ABV?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@QAE@ABV?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAE@XZ

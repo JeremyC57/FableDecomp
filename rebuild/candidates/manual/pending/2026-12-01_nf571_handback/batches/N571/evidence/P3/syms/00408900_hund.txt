@@ -1,0 +1,3 @@
+??0CDisplayModeVector@@QAE@ABU0@@Z
+?g_MaxResolutionWidth@@3JA
+_free

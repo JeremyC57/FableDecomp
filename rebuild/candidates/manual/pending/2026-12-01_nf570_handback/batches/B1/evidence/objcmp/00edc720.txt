@@ -1,0 +1,5 @@
+head leaf ?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ 601
+new  leaf ?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ 601
+RENAME ?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z -> ?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+RENAME ?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z -> ?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+LEAF RAW_EQUAL 601/601 RELOC_OFFSETS_EQUAL

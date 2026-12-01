@@ -1,0 +1,5 @@
+head leaf ?WorldUpdate@CThingAICreature@@UAE_NXZ 328
+new  leaf ?WorldUpdate@CThingAICreature@@UAE_NXZ 328
+RENAME ?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ -> ?GetPWorldSeed@CThing@@IBEPAKXZ
+RENAME ?WorldUpdate@CThingCreatureBase@@QAE_NXZ -> ?WorldUpdate@CThingCreatureBase@@UAE_NXZ
+LEAF RAW_EQUAL 328/328 RELOC_OFFSETS_EQUAL

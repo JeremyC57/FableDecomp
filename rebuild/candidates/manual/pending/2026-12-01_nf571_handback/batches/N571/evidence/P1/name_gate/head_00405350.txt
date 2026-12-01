@@ -1,0 +1,30 @@
+00405350 NUISystem::CIME::LoadIMESettings RELOCATION_MATCH
+OK   004045c0 +2d9   agree_pdb        ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z
+OK   00405220 +11b   agree_pdb        ?TransferIMEColour@@YIKAAVCPersistContext@@ABVCCharString@@K@Z
+OK   00405350 self   agree_pdb        ?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z
+FAIL 00405a60 +1b    split_fixable    ?TransferSignedChar@CPersistContext@@QAEXPBDAACABC@Z   [landed: ??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z]
+OK   0099eae0 +129   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +10b   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+FAIL 013b7cd8 +2e3   split_fixable    _g_FableImeEnabled_013B7CD8   [landed: ?gIME@@3VCIME@NUISystem@@A,?g_primitiveVTableOrData@@3PAEA]
+FAIL 013b7ce4 +c8    split_unknown    _g_FableImeSymbolColour_013B7CE4   [landed: ?DefaultAppearance@CIME@NUISystem@@2UIMEUI_APPEARANCE@@A]
+FAIL 013b7ce8 +f6    standin          _g_FableImeSymbolColourOff_013B7CE8
+FAIL 013b7cec +124   standin          _g_FableImeSymbolColourText_013B7CEC
+FAIL 013b7cf0 +a     standin          _g_FableImeSymbolHeight_013B7CF0
+FAIL 013b7cf1 +25    standin          _g_FableImeSymbolTranslucence_013B7CF1
+FAIL 013b7cf2 +40    standin          _g_FableImeSymbolPlacement_013B7CF2
+FAIL 013b7cf8 +14f   standin          _g_FableImeCandidateColourBase_013B7CF8
+FAIL 013b7cfc +17d   standin          _g_FableImeCandidateColourBorder_013B7CFC
+FAIL 013b7d00 +1a8   standin          _g_FableImeCandidateColourText_013B7D00
+FAIL 013b7d04 +1d6   standin          _g_FableImeCandidateColourInput_013B7D04
+FAIL 013b7d08 +204   standin          _g_FableImeCandidateColourTargetConverted_013B7D08
+FAIL 013b7d0c +232   standin          _g_FableImeCandidateColourConverted_013B7D0C
+FAIL 013b7d10 +260   standin          _g_FableImeCandidateColourTargetNotConverted_013B7D10
+FAIL 013b7d14 +28a   standin          _g_FableImeCandidateColourInputError_013B7D14
+FAIL 013b7d18 +5b    standin          _g_FableImeCompositionTranslucence_013B7D18
+FAIL 013b7d20 +76    standin          _g_FableImeCaretWidth_013B7D20
+FAIL 013b7d21 +91    standin          _g_FableImeCaretYMargin_013B7D21
+FAIL 013b7d28 +2c8   standin          _g_FableImeCancelOnOkClick_013B7D28
+FAIL RELOC_NAME: ?TransferSignedChar@CPersistContext@@QAEXPBDAACABC@Z -> 00405a60 labelled 'CPersistContext::Transfer<unsigned char>'
+FAIL RELOC_NAME: _g_FableImeEnabled_013B7CD8 -> 013b7cd8 labelled 'NUISystem::CIME gIME'
+FAIL LOCAL_CLASS DefaultValue: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (23)

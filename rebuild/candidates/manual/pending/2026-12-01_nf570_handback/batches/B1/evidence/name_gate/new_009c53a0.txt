@@ -1,0 +1,31 @@
+009c53a0 CFileInstaller::ProcessReads RELOCATION_MATCH
+FAIL 004ac380 +1ff   split_unknown    ?insert@CCharStringSet@@QAEPAUCInsertResult@1@PAU21@ABVCCharString@@@Z   [landed: ?Insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABUCSectionName@@@Z,?Insert@CSectionSet@@QAE?AUCSectionInsertResult@@ABVCCharString@@@Z,?insert@CCharStringSet@]
+OK   0099b2c0 +1f1   agree_pdb        ?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+OK   0099eae0 +208   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   009c3590 +19d   split_fixable    ?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z   [landed: ?StartRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z]
+OK   009c3ae0 +296   split_fixable    ?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z   [landed: ?ProcessRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z]
+DEBT 009c4330 +96    agree_unverified ??0CActiveFile@@QAE@ABUCFileInfoPointer@@@Z
+FAIL 009c4440 +80    split_fixable    ?IsFileCopyNecessary@CFileInstaller@@QAE_NABUCFileInfoPointer@@@Z   [landed: ?IsFileCopyNecessary@CFileInstaller@@IBE_NAAV?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@@Z]
+OK   009c53a0 self   agree_pdb        ?ProcessReads@CFileInstaller@@IAEXXZ
+DEBT 009c72b0 +b7    agree_unverified ??0CActiveFile@@QAE@ABU0@@Z
+OK   00a3acc0 +15d   agree_pdb        ??1CCompressorZlib@@UAE@XZ
+OK   00bfe9bc +181   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea0e +1b3   agree_std        _malloc
+OK   00bfea14 +106   agree_std        _free
+OK   0143fe30 +3c    agree_std        __imp__CloseHandle@4
+FAIL SHARED_HEADER_AVAILABLE (row) CCompressorZlib: #include "engine/CCompressorZlib.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CActiveFile: #include "engine/CActiveFile.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CList: #include "engine/CList.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFileInstaller: #include "engine/CFileInstaller.h"
+FAIL LOCAL_CLASS CCountedItem: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCPPointerInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileInfo: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileInfoPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSentinelNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSentinelList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CListNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharStringSet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInsertResult: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (17)

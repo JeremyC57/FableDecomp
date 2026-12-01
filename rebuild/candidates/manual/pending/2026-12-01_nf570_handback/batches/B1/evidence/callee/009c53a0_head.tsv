@@ -1,0 +1,13 @@
+004ac380	?insert@CCharStringSet@@QAEPAUCInsertResult@1@PAU21@ABVCCharString@@@Z	x1
+0099b2c0	?ToCharString@CWideString@@QBE?AVCCharString@@XZ	x1
+0099eae0	??1CCharString@@QAE@XZ	x1
+009c3590	?StartRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z	x1
+009c3ae0	?ProcessRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z	x1
+009c4330	??0CActiveFile@@QAE@ABUCFileInfoPointer@@@Z	x1
+009c4440	?IsFileCopyNecessary@CFileInstaller@@QAE_NABUCFileInfoPointer@@@Z	x1
+009c72b0	??0CActiveFile@@QAE@ABU0@@Z	x1
+00a3acc0	??1CCompressorZlib@@UAE@XZ	x1
+00bfe9bc	??3@YAXPAX@Z	x3
+00bfea0e	_malloc	x2
+00bfea14	_free	x5
+0143fe30	__imp__CloseHandle@4	x1

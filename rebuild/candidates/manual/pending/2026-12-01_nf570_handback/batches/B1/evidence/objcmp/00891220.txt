@@ -1,0 +1,5 @@
+head leaf ?OverrideMusic@CGameScriptInterface@@UBEXW4EMusicSetType@@_N1@Z 125
+new  leaf ?OverrideMusic@CGameScriptInterface@@UBEXW4EMusicSetType@@_N1@Z 125
+RENAME ?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z -> ?SetCinematicOverridingMusicSet@CMusicManager@@QAEXJ@Z
+RENAME ?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z -> ?SetOverridingMusicSet@CMusicManager@@QAEXJ_N@Z
+LEAF RAW_EQUAL 125/125 RELOC_OFFSETS_EQUAL

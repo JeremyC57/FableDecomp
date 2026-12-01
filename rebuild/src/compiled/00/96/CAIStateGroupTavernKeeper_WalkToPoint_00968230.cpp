@@ -1,3 +1,4 @@
+// Leaf: ?WalkToPoint@CAIStateGroupTavernKeeperMethods@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z
 // CAIStateGroup_TavernKeeper::WalkToPoint(const C3DVector&, const CRightHandedSet&) -- while the pub and bar live: walk to the point (retrying while in progress), then turn to look along the point's forward axis; true when both finished
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00968230, length 368 bytes (`ret 8`).
@@ -52,34 +53,45 @@ class CAIBrain { public:
     CThing* PCreature;                          // +0x18
 };
 
-struct CAIStateGroupTavernKeeperMethods : CAIStateGroup_TavernKeeper {
-    CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
+// Naming (NF570, 2026-12-01): callee-only rebind of the two base actions to their PDB spellings (T1 tracker; the target self rows'
+//   Leaf), through engine/CAIStateGroupBase.h's add-only flat-view opt-ins (NF287 / NF295, as the twin 0x0094A6D0 uses them): the
+//   row's member struct derives the flat base (protected access, `this` unchanged) and reads the TavernKeeper fields through the
+//   engine/CAIStateGroup_TavernKeeper.h view at the same address; the enums are engine/fable_ai_action_enums.h's (Ego_r enum records):
+//   0x0097EC00 ?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z
+//     (was ?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z)
+//   0x0097D580 ?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z
+//     (was ?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z)
+#define FABLE_RETAIL_CAISTATEGROUPBASE_FLAT_AIACTION_LOOKATPOS   // NF287: the protected base member 0x0097D580 (declaration only)
+#define FABLE_RETAIL_CAISTATEGROUPBASE_FLAT_AIACTION_MOVETOPOS   // NF295: the protected base member 0x0097EC00 (declaration only)
+#include "engine/CAIStateGroupBase.h"
+#include "engine/fable_ai_action_enums.h"
+struct CAIStateGroupTavernKeeperMethods : CAIStateGroupBase {
+    CAIStateGroup_TavernKeeper* Group() { return reinterpret_cast<CAIStateGroup_TavernKeeper*>(this); }
+    const CAIStateGroup_TavernKeeper* Group() const { return reinterpret_cast<const CAIStateGroup_TavernKeeper*>(this); }
+    CAIBrain* Brain() const { return *(CAIBrain* const*)Group()->_pad_0x04; }
     CThing* GetCreature() const { return Brain()->PCreature; }
-    CIntelligentPointer<CThing>& Bar() { return *(CIntelligentPointer<CThing>*)PBar; }
-    CIntelligentPointer<CThing>& Pub() { return *(CIntelligentPointer<CThing>*)PPub; }
-    long AIAction_MoveToPos(long repeat, C3DVector pos, bool* reached, long movement, bool a, bool b,
-        CThing* avoid, bool c, float speed);    // 0x0097EC00
-    long AIAction_LookAtPos(long repeat, C3DVector pos, long flags, float speed);   // 0x0097D580
+    CIntelligentPointer<CThing>& Bar() { return *(CIntelligentPointer<CThing>*)Group()->PBar; }
+    CIntelligentPointer<CThing>& Pub() { return *(CIntelligentPointer<CThing>*)Group()->PPub; }
     bool WalkToPoint(const C3DVector& point, const CRightHandedSet& orientation);
 };
 
 bool CAIStateGroupTavernKeeperMethods::WalkToPoint(const C3DVector& point, const CRightHandedSet& orientation)
 {
-    long result;
+    EAIActionReturn result;
     do {
         if (!IS_THING_ALIVE(Pub()) || !IS_THING_ALIVE(Bar()))
             return false;
         bool reached;
-        result = AIAction_MoveToPos(2, point, &reached, 3, true, true, 0, true, 0.0f);
-    } while (result == 4);
-    if (result != 2)
+        result = AIAction_MoveToPos(ACTION_REPEAT_CALLBACK, point, reached, AI_MOVEMENT_WALKING, true, true, 0, true, 0.0f);
+    } while (result == AI_ACTION_IN_PROGRESS);
+    if (result != AI_ACTION_FINISHED)
         return false;
     C3DVector forward = orientation.Forward;
     C3DVector look = forward + GetCreature()->PeekPos();
     do {
         if (!IS_THING_ALIVE(Pub()) || !IS_THING_ALIVE(Bar()))
             return false;
-        result = AIAction_LookAtPos(2, look, 0x11, 0.01f);
-    } while (result == 4);
-    return result == 2 ? true : false;
+        result = AIAction_LookAtPos(ACTION_REPEAT_CALLBACK, look, 0x11, 0.01f);
+    } while (result == AI_ACTION_IN_PROGRESS);
+    return result == AI_ACTION_FINISHED ? true : false;
 }

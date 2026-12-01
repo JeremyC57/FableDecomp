@@ -1,0 +1,56 @@
+## HEAD set: 0044c71f.obj 00450142.obj 004175e5.obj 0044c6b0.obj 0044c6b6.obj
+duplicates 0
+UNRESOLVED 1 ??2@YAPAXI@Z
+UNRESOLVED 1 ??3@YAXPAX@Z
+UNRESOLVED 1 ?Allocate@CAllocator@@QAEPAXI@Z
+UNRESOLVED 1 ?CloseAllBanks@CASoundManager@@QAEXXZ
+UNRESOLVED 1 ?GPDisplayManager@@3PAVCDisplayManager@@A
+UNRESOLVED 1 ?Get@CConsole@@SAPAV1@XZ
+UNRESOLVED 1 ?Initialise@CConsole@@QAEXJJPAX@Z
+UNRESOLVED 1 ?IsValid@CInitBaseClass@@QBE_NXZ
+UNRESOLVED 1 ?PMainGameComponent@CMainGameComponent@@1PAV1@A
+UNRESOLVED 1 ?PSoundManager@@3PAVCASoundManager@@A
+UNRESOLVED 1 ?Release@CCountedPointer41915a@@QAEXXZ
+UNRESOLVED 1 ?ReleaseData@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXXZ
+UNRESOLVED 1 ?ReleaseData@?$CCountedPointer@VCFontBank@@@@QAEXXZ
+UNRESOLVED 1 ?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ
+UNRESOLVED 1 ?ReleaseData@?$CCountedPointer@VCLUA@@@@QAEXXZ
+UNRESOLVED 1 ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z
+UNRESOLVED 1 ?Set@CGameDefinitionManager@@SIXPAV1@@Z
+UNRESOLVED 1 ?UninitEventPackageLoading@CMainGameComponent@@IAEXXZ
+UNRESOLVED 1 ?UninitEventPackageSaving@CMainGameComponent@@IAEXXZ
+UNRESOLVED 1 ?Uninitialise@CFrameRateSmoother@@QAEXXZ
+UNRESOLVED 1 ?Uninitialise@CNetworkClient@@QAEXXZ
+UNRESOLVED 1 ?UninitialiseParticles@@YAXXZ
+UNRESOLVED 1 ?UnloadAllBanks@CASoundManager@@QAEXXZ
+UNRESOLVED 1 ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A
+UNRESOLVED 1 ?g_allocator@@3UCAllocator@@A
+UNRESOLVED 2 ?g_pGameDefinitionManager@@3PAVCGameDefinitionManager@@A
+## new set: 0044c71f.obj 00450142.obj 004175e5.obj 0044c6b0.obj 0044c6b6.obj plant_0044c71f.obj
+duplicates 1
+  DUP plant_0044c71f.obj ?Set@CGameDefinitionManager@@SIXPAV1@@Z in 0044c71f.obj;
+UNRESOLVED 1 ??2@YAPAXI@Z
+UNRESOLVED 1 ??3@YAXPAX@Z
+UNRESOLVED 1 ?CloseAllBanks@CASoundManager@@QAEXXZ
+UNRESOLVED 1 ?GPDisplayManager@@3PAVCDisplayManager@@A
+UNRESOLVED 1 ?Get@CConsole@@SAPAV1@XZ
+UNRESOLVED 1 ?Initialise@CConsole@@QAEXJJPAX@Z
+UNRESOLVED 1 ?IsValid@CInitBaseClass@@QBE_NXZ
+UNRESOLVED 2 ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A
+UNRESOLVED 1 ?PMainGameComponent@CMainGameComponent@@1PAV1@A
+UNRESOLVED 1 ?PSoundManager@@3PAVCASoundManager@@A
+UNRESOLVED 1 ?Release@CCountedPointer41915a@@QAEXXZ
+UNRESOLVED 1 ?ReleaseData@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXXZ
+UNRESOLVED 1 ?ReleaseData@?$CCountedPointer@VCFontBank@@@@QAEXXZ
+UNRESOLVED 1 ?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ
+UNRESOLVED 1 ?ReleaseData@?$CCountedPointer@VCLUA@@@@QAEXXZ
+UNRESOLVED 1 ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z
+UNRESOLVED 1 ?UninitEventPackageLoading@CMainGameComponent@@IAEXXZ
+UNRESOLVED 1 ?UninitEventPackageSaving@CMainGameComponent@@IAEXXZ
+UNRESOLVED 1 ?Uninitialise@CFrameRateSmoother@@QAEXXZ
+UNRESOLVED 1 ?Uninitialise@CNetworkClient@@QAEXXZ
+UNRESOLVED 1 ?UninitialiseParticles@@YAXXZ
+UNRESOLVED 1 ?UnloadAllBanks@CASoundManager@@QAEXXZ
+UNRESOLVED 1 ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A
+UNRESOLVED 2 ?g_pGameDefinitionManager@@3PAVCGameDefinitionManager@@A
+LK_DONE

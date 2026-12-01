@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00891220   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00891220   WARN RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+00891220   RELOCATION_MATCH PASS   OverrideMusic
+
+WINS: 1
+  00891220 RELOCATION_MATCH CGameScriptInterface::?OverrideMusic@CGameScriptInterface@@UBEXW4EMusicSetType@@_N1@Z

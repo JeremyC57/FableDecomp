@@ -1,0 +1,14 @@
+## HEAD set: 00834760.obj 00891220.obj 00af7ca0.obj 00edc720.obj 007f6df0.obj 00935160.obj 00968230.obj 0093a080.obj 00814d10.obj 00663f50.obj 009c53a0.obj 006ac910.obj 0098f0f0.obj 006e11f0.obj 00814e10.obj 00814f90.obj
+duplicates 0
+UNRESOLVED 1 ??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z
+UNRESOLVED 1 ??0CThingPlayerCreature@@QAE@XZ
+UNRESOLVED 1 ?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
+UNRESOLVED 1 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ
+## new set: 00834760.obj 00891220.obj 00af7ca0.obj 00edc720.obj 007f6df0.obj 00935160.obj 00968230.obj 0093a080.obj 00814d10.obj 00663f50.obj 009c53a0.obj 006ac910.obj 0098f0f0.obj 006e11f0.obj 00814e10.obj 00814f90.obj plant_006ac910.obj
+duplicates 1
+  DUP plant_006ac910.obj ?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z in 006ac910.obj;
+UNRESOLVED 1 ??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z
+UNRESOLVED 2 ??0CThingPlayerCreature@@QAE@XZ
+UNRESOLVED 2 ?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
+UNRESOLVED 1 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ
+LK_DONE

@@ -1,0 +1,12 @@
+00814f90 NHitLocations::CPhysicalPrimitiveSphere::GetBoundingSphere RELOCATION_MATCH
+OK   00661f90 +4e    agree_pdb        ?GetCombatRadius@CThingCreatureBase@@QBEMXZ
+OK   00814c70 +12    split_fixable    ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z   [landed: ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z]
+FAIL 00814f90 self   agree_unverified ?GetBoundingSphere@CPhysicalPrimitiveSphere@@QBEXPAVCThing@@AAVC3DVector@@AAM@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSphere: #include "engine/CSphere.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefString: #include "engine/CDefString.h"
+FAIL LOCAL_CLASS CThingDef_Physics: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPhysicalPrimitiveSphere: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPhysicalPrimitiveSphere: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

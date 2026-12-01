@@ -17,6 +17,10 @@
 // Layout: CGraphicDataBankInit (PDB, 0x2c) as the landed CNewFrontendGameComponent::InitialiseGraphics 0x0042DDB3;
 //   CMainGameComponent PMainGraphicBank at +0x161C8 (PDB +0x161D0 less 8 bytes of narrower retail members).
 // Shape: the frame-pointer size TU of the landed twin; the progress texts share one frame slot in their own blocks.
+// Respell (NF571, 2026-12-01; one-binder closure, R489-3 pointer -> reference / NF544-1): the row-local GetBestBooleanAlphaTextureFormat
+//   takes `CPixelFormat&` as engine/CDisplayManager.h declares it (Ego_r.pdb / FableWin.pdb
+//   ?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z, the self of 0x009BE750); the body passes the member's
+//   address either way and never null-tests it. Was ...@@QAE_NKPAVCPixelFormat@@@Z.
 enum _D3DFORMAT { D3DFMT_UNKNOWN = 0, D3DFMT_A8R8G8B8 = 21, D3DFMT_D24S8 = 75, D3DFMT_DXT1 = 0x31545844, D3DFMT_DXT3 = 0x33545844, D3DFMT_DXT5 = 0x35545844, D3DFMT_FORCE_DWORD = 0x7fffffff };   // naming wave 25: the D3D format enum (Initialise takes it)
 #pragma optimize("s", on)
 #pragma optimize("y", off)
@@ -53,7 +57,7 @@ class CDisplayManager { public:
     bool GetBestCompressedBooleanAlphaTextureFormat(unsigned long bitDepth, CPixelFormat& out);   // 0x009BE8B0
     bool GetBestOpaqueTextureFormat(unsigned long bitDepth, CPixelFormat& out, bool flag);        // 0x009BE610
     bool GetBestAlphaTextureFormat(unsigned long bitDepth, CPixelFormat& out);                    // 0x009BE6C0
-    bool GetBestBooleanAlphaTextureFormat(unsigned long bitDepth, CPixelFormat* out);             // 0x009BE750
+    bool GetBestBooleanAlphaTextureFormat(unsigned long bitDepth, CPixelFormat& out);             // 0x009BE750
     bool GetBestSignedTextureFormat(unsigned long bitDepth, CPixelFormat& out);                   // 0x009BE590
 };
 class CGraphicDataBank;
@@ -106,7 +110,7 @@ bool CMainGameComponent::InitGraphics()
     } else {
         GPDisplayManager->GetBestOpaqueTextureFormat(g_TextureBitDepth, init.NonAlphaFormat, false);
         GPDisplayManager->GetBestAlphaTextureFormat(g_TextureBitDepth, init.AlphaFormat);
-        GPDisplayManager->GetBestBooleanAlphaTextureFormat(g_TextureBitDepth, &init.BooleanAlphaFormat);
+        GPDisplayManager->GetBestBooleanAlphaTextureFormat(g_TextureBitDepth, init.BooleanAlphaFormat);
     }
     GPDisplayManager->GetBestAlphaTextureFormat(g_TextureBitDepth, init.UncompressedAlphaFormat);
     GPDisplayManager->GetBestOpaqueTextureFormat(g_TextureBitDepth, init.UncompressedNonAlphaFormat, false);

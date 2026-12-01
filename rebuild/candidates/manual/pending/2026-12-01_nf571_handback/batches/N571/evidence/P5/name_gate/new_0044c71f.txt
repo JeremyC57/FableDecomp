@@ -1,0 +1,5 @@
+0044c71f CEngineSubPrimitiveBase::operator_new RELOCATION_MATCH
+OK   0044c71f self   agree_pdb        ?Set@CGameDefinitionManager@@SIXPAV1@@Z
+OK   00450142 +7     split_fixable    ?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z   [landed: ?Allocate@CAllocator@@QAEPAXI@Z]
+OK   013b879c +2     split_fixable    ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A   [landed: ?g_allocator@@3UCAllocator@@A]
+NAME_GATE PASS

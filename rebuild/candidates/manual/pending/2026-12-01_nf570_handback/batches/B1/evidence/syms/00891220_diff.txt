@@ -1,0 +1,8 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z
+< ?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z
+> ?SetCinematicOverridingMusicSet@CMusicManager@@QAEXJ@Z
+> ?SetOverridingMusicSet@CMusicManager@@QAEXJ_N@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

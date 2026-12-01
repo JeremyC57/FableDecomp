@@ -1,0 +1,12 @@
+1c1
+< 004c7380	?Allocate@NFactory006ac910@@YIPAXI_N@Z	x1
+---
+> 004c7380	??2CThing@@KIPAXI_N@Z	x1
+3c3
+< 0052ab20	??0CThingPlayerCreature@NFactory006ac910@@QAE@XZ	x1
+---
+> 0052ab20	??0CThingPlayerCreature@@QAE@XZ	x1
+5c5
+< 006a9dd0	?ConstructFromParams@CThingPlayerCreature@NFactory006ac910@@QAE_NHABUC3DVector@2@HH@Z	x1
+---
+> 006a9dd0	?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z	x1

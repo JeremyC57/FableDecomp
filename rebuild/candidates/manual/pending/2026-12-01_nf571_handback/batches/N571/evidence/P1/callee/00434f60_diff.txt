@@ -1,0 +1,4 @@
+1c1
+< 00434cd0	?SetAboutToRun@CDisplayEngine_Methods@@QAEXXZ	x1
+---
+> 00434cd0	?SetAboutToRun@CDisplayEngine@@QAEXXZ	x1

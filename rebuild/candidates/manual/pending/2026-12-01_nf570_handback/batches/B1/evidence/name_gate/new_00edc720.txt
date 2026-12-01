@@ -1,0 +1,29 @@
+00edc720 NScript::CV_TempleOfLightScript::CTOL_AcolyteGood::Init RELOCATION_MATCH
+FAIL 004aa840 +18b   split_fixable    ??1CScriptThingRuntime@@UAE@XZ   [landed: ??1CScriptThing@@QAE@XZ,??1CScriptThing@@UAE@XZ,??1CScriptThingCopy@@UAE@XZ,??1CScriptThingParam@@UAE@XZ,??1ScriptMethods@@UAE@XZ,??1ScriptThingCopy@@QAE@XZ]
+FAIL 004abe90 +182   split_fixable    ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z   [landed: ??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z,??0CElement12_004abe90@@QAE@ABU0@@Z,??0CScriptThing@@QAE@ABV0@@Z,??0CScriptThing@@QAE@PAX@Z,??0CScriptThingCopy@@Q]
+OK   0099eae0 +1b2   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +13f   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099f570 +15b   agree_pdb        ??H@YI?AVCCharString@@ABV0@0@Z
+OK   00bfea1a +100   agree_pdb        ??2@YAPAXI@Z
+FAIL 00cb7e50 +1a9   split_fixable    ?Add@CQ_AcolyteParentScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z   [landed: ?Add@CQR_EscortTraderScript@NScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z,?Add@CQ_AmbushTradersScript@@QAEXPAUCSpawnedFuncPhase3@@ABVCCharString@@@Z,?A]
+OK   00cdd450 +165   agree_pdb        ??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z
+OK   00edc720 self   agree_pdb        ?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ
+OK   00edc980 +17a   split_fixable    ?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z   [landed: ?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z]
+OK   00edcb80 +8e    split_fixable    ?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z   [landed: ?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z]
+OK   01231710 +223   split_fixable    ??_7CBaseClass@@6B@   [landed: ??_7CBaseClassNative@@6B@,??_7CEventBase@@6B@]
+FAIL 01238c8c +229   split_fixable    ??_7CScriptThingArg@@6B@   [landed: ??_7CEvent_00d97360@@6B@,??_7CEvent_00d9d8f0@@6B@,??_7CEvent_00da29b0@@6B@,??_7CEvent_00dca660@@6B@,??_7CEvent_00de8300@@6B@,??_7CEvent_00e39100@@6B@,??_7CEvent]
+FAIL 01238c8c +120   split_fixable    ??_7CScriptThingRuntime@@6B@   [landed: ??_7CEvent_00d97360@@6B@,??_7CEvent_00d9d8f0@@6B@,??_7CEvent_00da29b0@@6B@,??_7CEvent_00dca660@@6B@,??_7CEvent_00de8300@@6B@,??_7CEvent_00e39100@@6B@,??_7CEvent]
+OK   012f3ecc +173   agree_std        ??_7CSpawnedFuncAmbush@@6B@
+OK   0143e8f8 +1f4   split_fixable    ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A   [landed: ?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A,?g_pScriptTimerManager@@3PAUCTimerManager@@A]
+OK   0143e90c +1e8   split_fixable    ?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A   [landed: ?pGlobalScriptDef@@3PAVCScriptDef@@A]
+FAIL RELOC_NAME: ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+FAIL RELOC_NAME: ??1CScriptThingRuntime@@UAE@XZ -> 004aa840 labelled 'CScriptThing::~CScriptThing'
+FAIL SHARED_HEADER_AVAILABLE (row) CV_TempleOfLightScript: #include "engine/CV_TempleOfLightScript.h"
+FAIL LOCAL_CLASS CCountedPointerWords: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScriptThingArg: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScriptThingRuntime: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CScriptThingStored: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CQ_AcolyteParentScript: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGameScriptInterfaceCalls: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CSpawnedFuncAmbush: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (15)

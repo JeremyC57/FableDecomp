@@ -1,0 +1,11 @@
+00434a00	HEAD NAME_GATE FAIL (5)	NEW NAME_GATE PASS
+00434f60	HEAD NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')	NEW NAME_GATE FAIL (2)
+00416c8a	HEAD NAME_GATE FAIL (7)	NEW NAME_GATE FAIL (7)
+00405350	HEAD NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')	NEW NAME_GATE FAIL (21)
+00438310	HEAD NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')	NEW NAME_GATE FAIL (3)
+00456903	HEAD NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')	NEW NAME_GATE FAIL (7)
+004550ac	HEAD NAME_GATE FAIL (6)	NEW NAME_GATE FAIL (6)
+00434f60	HEAD(rerun, HEAD self) NAME_GATE FAIL (5)	NEW NAME_GATE FAIL (2)
+00405350	HEAD(rerun, HEAD self) NAME_GATE FAIL (23)	NEW NAME_GATE FAIL (21)
+00438310	HEAD(rerun, HEAD self) NAME_GATE FAIL (7)	NEW NAME_GATE FAIL (3)
+00456903	HEAD(rerun, HEAD self) NAME_GATE FAIL (10)	NEW NAME_GATE FAIL (7)

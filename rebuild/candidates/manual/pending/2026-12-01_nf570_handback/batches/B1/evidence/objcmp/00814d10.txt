@@ -1,0 +1,5 @@
+head leaf ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z 127
+new  leaf ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z 127
+RENAME ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z -> ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z
+RENAME ?GetFirstIntersectionWithFiniteLine@CSphere@@QBE_NABVC3DVector@@0PAV2@1@Z -> ?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z
+LEAF RAW_EQUAL 127/127 RELOC_OFFSETS_EQUAL

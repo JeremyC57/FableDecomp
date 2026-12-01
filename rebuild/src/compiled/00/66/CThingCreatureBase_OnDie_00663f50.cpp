@@ -113,14 +113,24 @@ namespace NEntityEvents { class CEventBase; }
 class CTCEntityEvents { public:
     void AddEvent(NEntityEvents::CEventBase* event);                   // 0x008113C0
 };
+// Naming (NF570, 2026-12-01): callee-only rebind of three calls to their PDB spellings (T1 tracker; the target self rows' Leaf;
+//   engine/NEntityEvents_*.h / CThingDeadCreature.h declare them under opt-ins), row-local respells (NF544-1):
+//   0x00669300 ??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z (was ??0CEventDied@@QAE@PAVCThing@@0@Z): the event classes take
+//     their NEntityEvents scope;
+//   0x00811190 ??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z (was ??0CEventKilledCreature@@QAE@PAVCThing@@0@Z): by
+//     reference (the killer is non-null on this path, the victim is `this`);
+//   0x00835C80 ?Create@CThingDeadCreature@@SIPAV1@JABVC3DVector@@JABVCCharString@@ABVCAnimFilterBase@@@Z (was
+//     ?Create@CThingDeadCreature@@SIPAV1@JPBVC3DVector@@JPBVCCharString@@PAVCAnimFilterBase@@@Z): references (same pushed addresses).
+namespace NEntityEvents {
 struct CEventKilledCreature {
     unsigned char _body[0x0c];
-    CEventKilledCreature(CThing* killer, CThing* victim);   // 0x00811190
+    CEventKilledCreature(const CThing& killer, const CThing& victim);   // 0x00811190
 };
 struct CEventDied {
     unsigned char _body[0x18];
     CEventDied(CThing* killer, CThing* body);           // 0x00669300
 };
+}
 class CMessageEvent;
 class CMessageEventManager { public:
     CMessageEvent* AddMessage(EMessageEventType type, unsigned long delay, const C3DVector& position, CThing* from, CThing* to, float value1, float value2, long data);   // 0x00687540
@@ -238,7 +248,7 @@ public:
 };
 class CThingDeadCreature : public CThing {
 public:
-    static CThingDeadCreature* __fastcall Create(long def, const C3DVector* position, long playerNumber, const CCharString* scriptName, CAnimFilterBase* filter);   // 0x00835C80
+    static CThingDeadCreature* __fastcall Create(long def, const C3DVector& position, long playerNumber, const CCharString& scriptName, const CAnimFilterBase& filter);   // 0x00835C80
     void SetKiller(CThing* killer);                     // 0x00669230
 };
 class CTCDExperienceOrb { public:
@@ -266,8 +276,8 @@ void CThingCreatureBase::OnDie()
         CTCCreatureModeManager::CModeBase* mode = &modes->GetCurrentMode();
         long playerNumber = PlayerNumber;
         long definition = DefGlobalIndex;
-        body = CThingDeadCreature::Create(definition, &PeekPos(), playerNumber,
-                                          &(ScriptName + "_DEAD_CREATURE"), mode->GetDeathAnimFilter());
+        body = CThingDeadCreature::Create(definition, PeekPos(), playerNumber,
+                                          ScriptName + "_DEAD_CREATURE", *mode->GetDeathAnimFilter());
         if (body) {
             const CTCBase* component;
             body->GetPhysicsTC()->ResetRHSet(GetPhysicsTC()->GetLastRHSet());
@@ -300,13 +310,13 @@ void CThingCreatureBase::OnDie()
     if (killer && !killer->Dead) {
         if (killer->HasTC(0x42)) {
             CTCEntityEvents* events = (CTCEntityEvents*)killer->GetTC(0x42);
-            events->AddEvent((NEntityEvents::CEventBase*)new CEventKilledCreature(killer, this));
+            events->AddEvent((NEntityEvents::CEventBase*)new NEntityEvents::CEventKilledCreature(*killer, *this));
         }
         if (LeaveExperienceOrbsOverride && killer->HasTC(0xc9) && m_type == 1)
             CTCDExperienceOrb::Create(*this);
     }
     if (HasTC(0x42)) {
         CTCEntityEvents* events = (CTCEntityEvents*)GetTC(0x42);
-        events->AddEvent((NEntityEvents::CEventBase*)new CEventDied(killer, body));
+        events->AddEvent((NEntityEvents::CEventBase*)new NEntityEvents::CEventDied(killer, body));
     }
 }

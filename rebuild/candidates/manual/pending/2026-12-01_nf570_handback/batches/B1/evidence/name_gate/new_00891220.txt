@@ -1,0 +1,11 @@
+00891220 CGameScriptInterface::OverrideMusic RELOCATION_MATCH
+OK   0040d2a0 +15    split_fixable    ?Get@CUserProfileManager@@SIAAV1@XZ   [landed: ?GFGetSaveGameDirectoryName@@YG?AVCWideString@@XZ,?GetUserProfileManager@NUISystem@@YIPAUCUserProfileManager@1@XZ,@Dest_val_music_resolve@4]
+OK   006bdea0 +75    split_fixable    ?SetOverridingMusicSet@CMusicManager@@QAEXJ_N@Z   [landed: ?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z]
+OK   006bdf40 +5c    split_fixable    ?SetCinematicOverridingMusicSet@CMusicManager@@QAEXJ@Z   [landed: ?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z]
+OK   00891220 self   agree_pdb        ?OverrideMusic@CGameScriptInterface@@UBEXW4EMusicSetType@@_N1@Z
+DEBT 013b8394 +39    agree_unverified ?PSoundManager@@3PAVCASoundManager@@A
+FAIL RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+FAIL SHARED_HEADER_AVAILABLE (row) CUserProfileManager: #include "engine/CUserProfileManager.h"
+FAIL LOCAL_CLASS CGSIOverrideMusicCodeSection: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CGSIOverrideMusicInner: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

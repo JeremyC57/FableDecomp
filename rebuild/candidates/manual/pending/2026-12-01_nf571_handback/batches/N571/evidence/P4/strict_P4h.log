@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0044c030   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+0044c030   HEADER_POLICY    -      `scalar_deleting_destructor'
+
+WINS: 0

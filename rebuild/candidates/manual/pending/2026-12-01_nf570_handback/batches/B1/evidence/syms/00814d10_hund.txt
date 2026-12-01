@@ -1,0 +1,4 @@
+?GetCombatRadius@CThingCreatureBase@@QBEMXZ
+?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z
+?GetFirstIntersectionWithFiniteLine@CSphere@@QBE_NABVC3DVector@@0PAV2@1@Z
+__fltused

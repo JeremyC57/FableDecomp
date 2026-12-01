@@ -1,0 +1,16 @@
+# leaf ??_GCPlayerManager@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CMallocVector@PAVCPlayer@@@@QAE@XZ
+EQ_AMBIG	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	004509f8	c	pickany	30	28	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	004b75e0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	004b77e0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	006f8fa0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0073d7a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0077e0a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	009a9940	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00a3f730	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00a6e570	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	00cd22a4	c	pickany	30	28	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@VCCharString@@@@YAXPAVCCharString@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$CMallocVector@VCCharString@@@@QAE@XZ
+EQ	EQ	0044a140	a	strong	88	88	y	y	??1CPlayerManager@@UAE@XZ

@@ -1,0 +1,15 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00408900	CUserProfileManager	sizeof	sizeof=140	CUserProfileManager	sizeof	sizeof=140	SAME_OFFSET
+00408900	CUserProfileManager	DisplayModes	128	CUserProfileManager	DisplayModes	128	SAME_OFFSET
+00408900	CDisplayModeDesc	sizeof	sizeof=16	CDisplayModeDesc	sizeof	sizeof=16	SAME_OFFSET
+00408900	CDisplayModeDesc	Dimensions	0	CDisplayModeDesc	Dimensions	0	SAME_OFFSET
+00408900	CDisplayModeDesc	BitsPerPixel	8	CDisplayModeDesc	BitsPerPixel	8	SAME_OFFSET
+00408900	CDisplayModeDesc	RefreshRate	12	CDisplayModeDesc	RefreshRate	12	SAME_OFFSET
+00408900	CDisplayModeDesc	Dimensions.Width	0	CDisplayModeDesc	Dimensions.X	0	SAME_OFFSET
+00408900	CDisplayModeDesc	Dimensions.Height	4	CDisplayModeDesc	Dimensions.Y	4	SAME_OFFSET
+00409140	CSystemManager	sizeof	sizeof=104	CSystemManager	sizeof	sizeof=104	SAME_OFFSET
+00409140	CSystemManager	PDisplayManager	96	CSystemManager	PDisplayManager	96	SAME_OFFSET
+00409140	CLongVector	sizeof	sizeof=12	CArray<ESurfaceMultisampleType>	sizeof	sizeof=12	SAME_OFFSET
+00409090	CSystemManager	sizeof	sizeof=104	CSystemManager	sizeof	sizeof=104	SAME_OFFSET
+00409090	CSystemManager	PDisplayManager	96	CSystemManager	PDisplayManager	96	SAME_OFFSET
+00409090	CLongVector	sizeof	sizeof=12	CArray<ESurfaceMultisampleType>	sizeof	sizeof=12	SAME_OFFSET

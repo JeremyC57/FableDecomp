@@ -1,0 +1,3 @@
+?OverrideMusic@CGameScriptInterface@@UBEXW4EMusicSetType@@_N1@Z
+@comp.id
+@feat.00

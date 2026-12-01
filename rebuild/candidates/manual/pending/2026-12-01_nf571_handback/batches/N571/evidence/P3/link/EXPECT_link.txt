@@ -1,0 +1,1 @@
+Planted control (stated before the run, 2026-12-01T09:05:10Z, HEAD bf1dcff62c): a byte copy of the new 0x00408900 object added to the new set; its one non-COMDAT external is ?GetMaxResolution@CUserProfileManager@@QBEKXZ (the rest are STLport COMDATs), so the plant set reads the new set's duplicates + 1. Expected unit result: new duplicates = HEAD duplicates (0).

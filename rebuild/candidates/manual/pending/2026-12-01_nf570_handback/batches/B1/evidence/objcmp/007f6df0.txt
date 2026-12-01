@@ -1,0 +1,5 @@
+head leaf ??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z 239
+new  leaf ??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z 239
+RENAME ??RCThingFilter_EnemyCreature@@QBE_NPAVCThing@@@Z -> ??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z
+RENAME ??RCThingFilter_IsNot@@QBE_NPBVCThing@@@Z -> ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
+LEAF RAW_EQUAL 239/239 RELOC_OFFSETS_EQUAL

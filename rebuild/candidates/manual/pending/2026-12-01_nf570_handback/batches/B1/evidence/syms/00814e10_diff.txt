@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z
+> ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

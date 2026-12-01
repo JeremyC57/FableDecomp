@@ -1,0 +1,22 @@
+# defined: lost / gained
+< ?CPlayerManager_scalar_deleting_destructor@CPlayerManager@@QAEPAXI@Z
+> ??$_Destroy@VCCharString@@@@YAXPAVCCharString@@0@Z
+> ??1?$CMallocVector@PAVCPlayer@@@@QAE@XZ
+> ??1?$CMallocVector@VCCharString@@@@QAE@XZ
+> ??1CPlayerManager@@UAE@XZ
+> ??_7CPlayerManager@@6B@
+> ??_GCCharString@@QAEPAXI@Z
+> ??_GCPlayerManager@@UAEPAXI@Z
+# undefined: lost / gained
+> ??1CBaseClassNonCopyable@@MAE@XZ
+> ??1CCharString@@QAE@XZ
+< ?RealDtor@CPlayerManager@@QAEXXZ
+> ??_ECPlayerManager@@UAEPAXI@Z
+> ??_GCPlayerManager@@UAEPAXI@Z
+> ?DestroyPlayers@CPlayerManager@@AAEXXZ
+> _free
+# vt/dtor defs HEAD: 0 new: 3
+0a1,3
+> ??_7CPlayerManager@@6B@
+> ??_GCCharString@@QAEPAXI@Z
+> ??_GCPlayerManager@@UAEPAXI@Z

@@ -1,0 +1,6 @@
+?CheckCRC@CPersistContext@@IAEXPBD@Z
+?GFSerialiseVectorBinaryInLong@@YIXPAVCMemoryDataInputStream@@PAUCLongVector@@@Z
+?GFSerialiseVectorBinaryOutLong@@YIXPAVCDataOutputStream@@PAUCLongVector@@@Z
+?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z
+?WriteSLONG@CDataOutputStream@@QAEXJ@Z

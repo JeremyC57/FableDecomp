@@ -1,0 +1,233 @@
+00834760	?UpdateMovement@CThingAICreature@@IAEXM@Z	008326a0	REPRODUCES
+00834760	?g_CombatStressTestEnabled@@3_NA	013b86d5	REPRODUCES
+00834760	?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ	004c7aa0	REPRODUCES
+00834760	?CombatStressTestDebug@?A0x4ed42fe4@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z	00834530	GONE
+00834760	?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ	004c7ae0	GONE
+00834760	?WorldUpdate@CThingCreatureBase@@QAE_NXZ	006666a0	GONE
+00834760	?CombatStressTestDebug@?A0x1c847288@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z	00834530	NEW (untabled)
+00834760	?GetPWorldSeed@CThing@@IBEPAKXZ	004c7ae0	NEW (tabled under another witness)
+00834760	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	NEW (tabled under another witness)
+00834760	?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d10	NEW (tabled under another witness)
+00834760	?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	NEW (tabled under another witness)
+00834760	?PeekThingSearchTools@CThing@@IBEABVCThingSearchTools@@XZ	004c7a60	NEW (tabled under another witness)
+00834760	?UpdateAction@CThingCreatureBase@@QAEXXZ	006643c0	NEW (tabled under another witness)
+00834760	?UpdateAnimation@CThingCreatureBase@@IAEXM@Z	00665860	NEW (tabled under another witness)
+00834760	?UpdateWeaponTrails@CTCWeaponTrail@@QAEXXZ	0076efa0	NEW (tabled under another witness)
+00834760	?WorldUpdate@CThingCreatureBase@@UAE_NXZ	006666a0	NEW (tabled under another witness)
+00891220	?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z	006bdf40	GONE
+00891220	?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z	006bdea0	GONE
+00891220	?Get@CUserProfileManager@@SIAAV1@XZ	0040d2a0	NEW (tabled under another witness)
+00891220	?PSoundManager@@3PAVCASoundManager@@A	013b8394	NEW (tabled under another witness)
+00891220	?SetCinematicOverridingMusicSet@CMusicManager@@QAEXJ@Z	006bdf40	NEW (untabled)
+00891220	?SetOverridingMusicSet@CMusicManager@@QAEXJ_N@Z	006bdea0	NEW (untabled)
+00af7ca0	?CDecal_Dtor@@YIXPAUCDecal@@@Z	00af7c10	GONE
+00af7ca0	?CDecal_OpDelete@@YIXPAUCDecal@@@Z	00af8ad0	GONE
+00af7ca0	??1CDecal@NParticleEngine@@QAE@XZ	00af7c10	NEW (tabled under another witness)
+00af7ca0	??3CDecal@NParticleEngine@@SIXPAX@Z	00af8ad0	NEW (tabled under another witness)
+00edc720	?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	00edc980	GONE
+00edc720	?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z	00edcb80	GONE
+00edc720	??0CCharString@@QAE@PBDJ@Z	0099ebf0	NEW (tabled under another witness)
+00edc720	??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z	004abe90	NEW (tabled under another witness)
+00edc720	??0CSpawnedFuncBase@@QAE@ABVCCharString@@K@Z	00cdd450	NEW (tabled under another witness)
+00edc720	??1CCharString@@QAE@XZ	0099eae0	NEW (tabled under another witness)
+00edc720	??1CScriptThingRuntime@@UAE@XZ	004aa840	NEW (tabled under another witness)
+00edc720	??2@YAPAXI@Z	00bfea1a	NEW (tabled under another witness)
+00edc720	??H@YI?AVCCharString@@ABV0@0@Z	0099f570	NEW (tabled under another witness)
+00edc720	??_7CBaseClass@@6B@	01231710	NEW (tabled under another witness)
+00edc720	??_7CScriptThingArg@@6B@	01238c8c	NEW (tabled under another witness)
+00edc720	??_7CScriptThingRuntime@@6B@	01238c8c	NEW (tabled under another witness)
+00edc720	??_7CSpawnedFuncAmbush@@6B@	012f3ecc	NEW (untabled)
+00edc720	??_C@_00CNPNBAHC@?$AA@	0122d70e	NEW (untabled)
+00edc720	??_C@_0BD@CIPNHNOC@WatchForAcolyteHit?$AA@	012e84f0	NEW (untabled)
+00edc720	??_C@_0BF@GJNFBPOG@WatchForAcolyteDeath?$AA@	012e84bc	NEW (untabled)
+00edc720	??_C@_0N@ONHAGBFO@ParentClass?4?$AA@	012c9934	NEW (untabled)
+00edc720	?Add@CQ_AcolyteParentScript@@QAEXPAUCSpawnedFuncAmbush@@ABVCCharString@@@Z	00cb7e50	NEW (tabled under another witness)
+00edc720	?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z	00edc980	NEW (untabled)
+00edc720	?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z	00edcb80	NEW (untabled)
+00edc720	?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	0143e8f8	NEW (tabled under another witness)
+00edc720	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	0143e90c	NEW (tabled under another witness)
+007f6df0	??RCThingFilter_EnemyCreature@@QBE_NPAVCThing@@@Z	006a7550	GONE
+007f6df0	??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NPAVCThing@@@Z	006a7570	REPRODUCES
+007f6df0	??RCThingFilter_IsNot@@QBE_NPBVCThing@@@Z	006a76a0	GONE
+007f6df0	??RCThingFilter_IsNotList@@QBE_NPAVCThing@@@Z	006a7eb0	REPRODUCES
+007f6df0	??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NPAVCThing@@@Z	006a7580	REPRODUCES
+007f6df0	?IsAICreatureAwareOfMoreGenerous_00864600@@YI_NPAVCThingAICreature@@PAVCThing@@_N@Z	00864600	REPRODUCES
+007f6df0	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	00485815	NEW (tabled under another witness)
+007f6df0	??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z	006a7550	NEW (tabled under another witness)
+007f6df0	??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z	006a76a0	NEW (tabled under another witness)
+00935160	?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ	00487dd0	GONE
+00935160	?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ	00449960	GONE
+00935160	?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ	004c73d0	REPRODUCES
+00935160	?GetFrame@CWorld@@SIJXZ	0049d870	NEW (tabled under another witness)
+00935160	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	00449960	NEW (tabled under another witness)
+00935160	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	007446a0	NEW (tabled under another witness)
+00935160	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ	00643b3b	NEW (tabled under another witness)
+00935160	?IsAwarenessOfThingDirect@CTCPerceiveThing@@QBE_NXZ	00744430	NEW (tabled under another witness)
+00935160	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	NEW (tabled under another witness)
+00935160	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	NEW (tabled under another witness)
+00935160	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	NEW (tabled under another witness)
+00935160	?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ	008fcf80	NEW (tabled under another witness)
+00968230	?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z	0097d580	GONE
+00968230	?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z	0097ec00	GONE
+00968230	?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z	0097d580	NEW (tabled under another witness)
+00968230	?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z	0097ec00	NEW (tabled under another witness)
+00968230	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	NEW (tabled under another witness)
+00968230	?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	NEW (tabled under another witness)
+0093a080	??0CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z	00910c30	GONE
+0093a080	??0CIntelligentPointerThing@@QAE@ABUCBaseIntelligentPointer@@@Z	00930d20	REPRODUCES
+0093a080	??1CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@XZ	00910b20	GONE
+0093a080	?AIAction_MoveToThingProximity@CAIStateGroupBase@@QAEJJUCIntelligentPointerThing@@MPA_NJ_N222M@Z	0097e380	REPRODUCES
+0093a080	?CheckForOtherGuardsNewWarning@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ	00939d70	REPRODUCES
+0093a080	?IsAnotherGuardAdmonishingPlayer@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAE_NXZ	00939d00	REPRODUCES
+0093a080	?RemoveMessageEventsAdded@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@AAEXXZ	00939dd0	REPRODUCES
+0093a080	??0CBaseIntelligentPointer@@QAE@XZ	00a01b10	NEW (tabled under another witness)
+0093a080	??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z	00910c30	NEW (tabled under another witness)
+0093a080	??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ	00910b20	NEW (tabled under another witness)
+0093a080	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c	NEW (tabled under another witness)
+0093a080	?AIAction_LookAtThing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z	0097d6f0	NEW (tabled under another witness)
+0093a080	?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z	0097db70	NEW (tabled under another witness)
+0093a080	?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z	00687540	NEW (tabled under another witness)
+0093a080	?ConstantFPS@CMainGameComponent@@1JA	01375550	NEW (tabled under another witness)
+0093a080	?GetFrame@CWorld@@SIJXZ	0049d870	NEW (tabled under another witness)
+0093a080	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	NEW (tabled under another witness)
+0093a080	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	NEW (tabled under another witness)
+0093a080	?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ	008fcfc0	NEW (tabled under another witness)
+0093a080	?IsPlayerCarryingWeapon@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@ABE_NXZ	00939e70	NEW (tabled under another witness)
+0093a080	?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	NEW (tabled under another witness)
+0093a080	?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	NEW (tabled under another witness)
+0093a080	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	00a01b90	NEW (tabled under another witness)
+0093a080	?Terminate@CAIStateGroupBase@@QAEXXZ	008fcf40	NEW (tabled under another witness)
+0093a080	__real@41c80000	0123003c	NEW (untabled)
+00af1600	??1CBankSecondaryBase@@UAE@XZ	009fc690	GONE
+00af1600	??1CSymbolMap@@QAE@XZ	006fd040	REPRODUCES
+00af1600	??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@	0129f380	GONE
+00af1600	?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z	00af1d90	REPRODUCES
+00af1600	??1CBankFile@N_009d6490@@UAE@XZ	009d6490	GONE
+00af1600	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@	0129f38c	GONE
+00af1600	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z	00af2160	GONE
+00af1600	??1CBankFileAsync@@UAE@XZ	009d6490	NEW (tabled under another witness)
+00af1600	??1CResourceBank@@UAE@XZ	009fc690	NEW (tabled under another witness)
+00af1600	??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@	0129f38c	NEW (untabled)
+00af1600	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	0129f380	NEW (tabled under another witness)
+00af1600	_free	00bfea14	NEW (tabled under another witness)
+00814d10	?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z	00814c70	GONE
+00814d10	?GetFirstIntersectionWithFiniteLine@CSphere@@QBE_NABVC3DVector@@0PAV2@1@Z	00a58790	GONE
+00814d10	?GetCombatRadius@CThingCreatureBase@@QBEMXZ	00661f90	NEW (tabled under another witness)
+00814d10	?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z	00a58790	NEW (tabled under another witness)
+00814d10	?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z	00814c70	NEW (tabled under another witness)
+00814d10	__real@38d1b717	0129ba3c	NEW (untabled)
+00663f50	??0CEventDied@@QAE@PAVCThing@@0@Z	00669300	GONE
+00663f50	??0CEventKilledCreature@@QAE@PAVCThing@@0@Z	00811190	GONE
+00663f50	?Create@CTCDExperienceOrb@@SIXAAVCThing@@@Z	0077a890	REPRODUCES
+00663f50	?Create@CThingDeadCreature@@SIPAV1@JPBVC3DVector@@JPBVCCharString@@PAVCAnimFilterBase@@@Z	00835c80	GONE
+00663f50	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z	00669230	REPRODUCES
+00663f50	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	00669580	NEW (tabled under another witness)
+00663f50	??0CCharString@@QAE@PBDJ@Z	0099ebf0	NEW (tabled under another witness)
+00663f50	??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z	00669300	NEW (untabled)
+00663f50	??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z	00811190	NEW (untabled)
+00663f50	??1CCharString@@QAE@XZ	0099eae0	NEW (tabled under another witness)
+00663f50	??2@YAPAXI@Z	00bfea1a	NEW (tabled under another witness)
+00663f50	??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600	NEW (tabled under another witness)
+00663f50	??_C@_0BI@BPDABFIM@EXPLODE_ON_KILLING_BLOW?$AA@	0125ab88	NEW (untabled)
+00663f50	??_C@_0P@HOJPFCLJ@_DEAD_CREATURE?$AA@	0125ab78	NEW (untabled)
+00663f50	?AddAndCopyTC@CThing@@QAEXABVCTCBase@@_N@Z	004c9f60	NEW (tabled under another witness)
+00663f50	?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z	008113c0	NEW (tabled under another witness)
+00663f50	?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z	00687540	NEW (tabled under another witness)
+00663f50	?ConstantFPS@CMainGameComponent@@1JA	01375550	NEW (tabled under another witness)
+00663f50	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	006e0880	NEW (tabled under another witness)
+00663f50	?Create@CThingDeadCreature@@SIPAV1@JABVC3DVector@@JABVCCharString@@ABVCAnimFilterBase@@@Z	00835c80	NEW (untabled)
+00663f50	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ	0073a6e0	NEW (tabled under another witness)
+00663f50	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	00669d30	NEW (tabled under another witness)
+00663f50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	NEW (tabled under another witness)
+00663f50	?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	NEW (tabled under another witness)
+00663f50	?GetWorld@CThing@@IAEAAVCWorld@@XZ	004c7aa0	NEW (tabled under another witness)
+00663f50	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	NEW (tabled under another witness)
+00663f50	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	NEW (tabled under another witness)
+00663f50	?OnDie@CThingPhysical@@MAEXXZ	006a4cf0	NEW (tabled under another witness)
+00663f50	?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	NEW (tabled under another witness)
+00663f50	?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z	004bf9e0	NEW (tabled under another witness)
+00663f50	?SetLightingChannel@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitiveThemeChannelDesc@@_N1@Z	004bfb40	NEW (tabled under another witness)
+009c53a0	??0CActiveFile@@QAE@ABU0@@Z	009c72b0	REPRODUCES
+009c53a0	??0CActiveFile@@QAE@ABUCFileInfoPointer@@@Z	009c4330	REPRODUCES
+009c53a0	?IsFileCopyNecessary@CFileInstaller@@QAE_NABUCFileInfoPointer@@@Z	009c4440	REPRODUCES
+009c53a0	?ProcessRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z	009c3ae0	GONE
+009c53a0	?StartRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z	009c3590	GONE
+009c53a0	?insert@CCharStringSet@@QAEPAUCInsertResult@1@PAU21@ABVCCharString@@@Z	004ac380	REPRODUCES
+009c53a0	??1CCharString@@QAE@XZ	0099eae0	NEW (tabled under another witness)
+009c53a0	??1CCompressorZlib@@UAE@XZ	00a3acc0	NEW (tabled under another witness)
+009c53a0	??3@YAXPAX@Z	00bfe9bc	NEW (tabled under another witness)
+009c53a0	?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z	009c3ae0	NEW (untabled)
+009c53a0	?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z	009c3590	NEW (untabled)
+009c53a0	?ToCharString@CWideString@@QBE?AVCCharString@@XZ	0099b2c0	NEW (tabled under another witness)
+009c53a0	__imp__CloseHandle@4	0143fe30	NEW (tabled under another witness)
+009c53a0	_free	00bfea14	NEW (tabled under another witness)
+009c53a0	_malloc	00bfea0e	NEW (tabled under another witness)
+006ac910	??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	006a06e0	REPRODUCES
+006ac910	??0CThingPlayerCreature@NFactory006ac910@@QAE@XZ	0052ab20	GONE
+006ac910	??1CBaseClass@NFactory006ac910@@UAE@XZ	0099a300	REPRODUCES
+006ac910	?Allocate@NFactory006ac910@@YIPAXI_N@Z	004c7380	GONE
+006ac910	?ConstructFromParams@CThingPlayerCreature@NFactory006ac910@@QAE_NHABUC3DVector@2@HH@Z	006a9dd0	GONE
+006ac910	??0CCharString@@QAE@PBDH@Z	0099ebf0	REPRODUCES
+006ac910	??0CThingPlayerCreature@@QAE@XZ	0052ab20	NEW (untabled)
+006ac910	??1CCharString@@QAE@XZ	0099eae0	NEW (tabled under another witness)
+006ac910	??2CThing@@KIPAXI_N@Z	004c7380	NEW (tabled under another witness)
+006ac910	??_C@_0BP@MCLEIALK@CThingPlayerCreature?3?3Create?52?$AA@	0125d1ec	NEW (untabled)
+006ac910	??_C@_0BP@OJJJNDHJ@CThingPlayerCreature?3?3Create?51?$AA@	0125d20c	NEW (untabled)
+006ac910	?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z	006a9dd0	NEW (untabled)
+006ac910	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	009e9f40	NEW (tabled under another witness)
+006ac910	?DoActivationSequence@CThing@@QAE_NXZ	004c9ca0	NEW (tabled under another witness)
+007fdb10	??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z	007fd830	REPRODUCES
+007fdb10	?_M_insert_overflow@ThingVector@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABUFalseType@@I_N@Z	006f2680	REPRODUCES
+007fdb10	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z	0049c6f0	GONE
+007fdb10	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	0049c700	GONE
+007fdb10	??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z	006a7eb0	NEW (tabled under another witness)
+007fdb10	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	0049c700	NEW (tabled under another witness)
+007fdb10	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	0049c6f0	NEW (tabled under another witness)
+007fdb10	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ	0073a6e0	NEW (tabled under another witness)
+007fdb10	?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B	0137dadc	NEW (untabled)
+007fdb10	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	NEW (tabled under another witness)
+007fdb10	?MaxLayers@NThingMap@@3JA	013ba848	NEW (tabled under another witness)
+007fdb10	?NoLookups@CThingSearchTools@@2KA	013b89a8	NEW (tabled under another witness)
+007fdb10	?NoThingsScanned@CThingSearchTools@@2KA	013b89ac	NEW (tabled under another witness)
+007fdb10	?SearchID@CThingSearchTools@@2KA	013b89b0	NEW (tabled under another witness)
+007fdb10	_memmove	00bfeae6	NEW (tabled under another witness)
+0098f0f0	??ACObjectMap@@QAEAAPAUCFileObject@@ABK@Z	009913d0	GONE
+0098f0f0	??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z	00991350	GONE
+0098f0f0	??2@YAPAXI@Z	00bfea1a	NEW (tabled under another witness)
+0098f0f0	??A?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABK@Z	009913d0	NEW (untabled)
+0098f0f0	??A?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@5@@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABVCPendingObjectSortKey@3@@Z	00991350	NEW (untabled)
+0098f0f0	__imp__EnterCriticalSection@4	0143fe0c	NEW (tabled under another witness)
+0098f0f0	__imp__GlobalAlloc@8	0143fdd4	NEW (tabled under another witness)
+0098f0f0	__imp__LeaveCriticalSection@4	0143fe10	NEW (tabled under another witness)
+0098f0f0	__imp__SetEvent@4	0143fde0	NEW (tabled under another witness)
+006e11f0	??0CCharString@X_006e11f0@@QAE@PBDH@Z	0099ebf0	REPRODUCES
+006e11f0	??0CParticleCreationParameters@X_006e11f0@@QAE@HHMABUCRightHandedSet@1@@Z	006e2640	REPRODUCES
+006e11f0	??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	006a06e0	REPRODUCES
+006e11f0	??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ	0099a300	REPRODUCES
+006e11f0	??1CCharString@X_006e11f0@@QAE@XZ	0099eae0	REPRODUCES
+006e11f0	?Create@X_006e11f0@@YIPAUCThing@1@HHH_N@Z	004ca1d0	GONE
+006e11f0	?CreateInterpolatedEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JJMABVC3DVector@@ABVCRightHandedSet@@_N@Z	00aeb8c0	REPRODUCES
+006e11f0	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	01380104	REPRODUCES
+006e11f0	?DoActivationSequence@CThing@X_006e11f0@@QAE_NXZ	004c9ca0	GONE
+006e11f0	?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z	009ad410	REPRODUCES
+006e11f0	?Kill@CThing@X_006e11f0@@QAEX_N@Z	004c9b80	REPRODUCES
+006e11f0	?Reset@?$CCountedPointer@UCParticleCreationParameters@X_006e11f0@@@X_006e11f0@@QAEXPAUCParticleCreationParameters@2@@Z	006e2710	REPRODUCES
+006e11f0	?Scale@X_006e11f0@@3MB	0125fedc	REPRODUCES
+006e11f0	?SetPEmitter@CTCDParticleEmitter@X_006e11f0@@QAEXPAUCParticleEmitter@@@Z	006e1080	GONE
+006e11f0	?g_pThingManager@X_006e11f0@@3PAUCThingManager@1@A	013b8a1c	REPRODUCES
+006e11f0	??2@YAPAXI@Z	00bfea1a	NEW (tabled under another witness)
+006e11f0	??_C@_0BI@JHBPKPKA@PARTICLE_EMITTER_NORMAL?$AA@	0125ff8c	NEW (untabled)
+006e11f0	?ConstantFPS@CMainGameComponent@@1JA	01375550	NEW (tabled under another witness)
+006e11f0	?Create@CThing@@SIPAV1@JJJ_N@Z	004ca1d0	NEW (tabled under another witness)
+006e11f0	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	01380108	NEW (untabled)
+006e11f0	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	0138010c	NEW (untabled)
+006e11f0	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	01380110	NEW (untabled)
+006e11f0	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	01380114	NEW (untabled)
+006e11f0	?DefaultAxes@X_006e11f0@@3UCRightHandedSet@1@A	01380118	NEW (untabled)
+006e11f0	?DoActivationSequence@CThing@@QAE_NXZ	004c9ca0	NEW (tabled under another witness)
+006e11f0	?Get@CGameDefinitionManager@@SIAAV1@XZ	0044c6b0	NEW (tabled under another witness)
+006e11f0	?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ	00aeaaf0	NEW (tabled under another witness)
+006e11f0	?IsLoadingAnyMap@CWorldMap@@QBE_NXZ	004fb4a0	NEW (tabled under another witness)
+006e11f0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	NEW (tabled under another witness)
+006e11f0	?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z	006e1080	NEW (tabled under another witness)
+006e11f0	__ftol2	00bfea70	NEW (tabled under another witness)

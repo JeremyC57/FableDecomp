@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009b6eb0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b6eb0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b6eb0   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+
+WINS: 1
+  009b6eb0 RELOCATION_MATCH CArray<CInstantiatedDefInfo*>::?DeallocateUnusedMemory@?$CArray@PAVCInstantiatedDefInfo@CDefinitionManager@@@@QAEXXZ

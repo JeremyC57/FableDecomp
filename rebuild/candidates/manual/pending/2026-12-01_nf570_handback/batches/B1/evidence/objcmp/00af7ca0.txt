@@ -1,0 +1,5 @@
+head leaf ?CDecal_Delete@@YIXPAUCDecal@@@Z 22
+new  leaf ?CDecal_Delete@@YIXPAUCDecal@@@Z 22
+RENAME ?CDecal_Dtor@@YIXPAUCDecal@@@Z -> ??1CDecal@NParticleEngine@@QAE@XZ
+RENAME ?CDecal_OpDelete@@YIXPAUCDecal@@@Z -> ??3CDecal@NParticleEngine@@SIXPAX@Z
+LEAF RAW_EQUAL 22/22 RELOC_OFFSETS_EQUAL

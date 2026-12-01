@@ -1,0 +1,8 @@
+4c4
+< 004c7ae0	?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ	x1
+---
+> 004c7ae0	?GetPWorldSeed@CThing@@IBEPAKXZ	x1
+7c7
+< 006666a0	?WorldUpdate@CThingCreatureBase@@QAE_NXZ	x1
+---
+> 006666a0	?WorldUpdate@CThingCreatureBase@@UAE_NXZ	x1

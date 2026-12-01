@@ -1,0 +1,6 @@
+??0CFileObject@@QAE@XZ
+??0CPendingObjectSortKey@@QAE@PAUCFileObject@@@Z
+??0CThreadedFileObjectDesc@@QAE@XZ
+?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z
+@comp.id
+@feat.00

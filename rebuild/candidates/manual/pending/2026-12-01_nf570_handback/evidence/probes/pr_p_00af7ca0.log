@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00af7ca0   RELOCATION_MATCH PASS   Delete
+
+WINS: 1
+  00af7ca0 RELOCATION_MATCH CDecal::?CDecal_Delete@@YIXPAUCDecal@@@Z

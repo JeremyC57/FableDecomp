@@ -1,0 +1,4 @@
+head leaf ?InitGraphics@CMainGameComponent@@IAE_NXZ 494
+new  leaf ?InitGraphics@CMainGameComponent@@IAE_NXZ 494
+RENAME ?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKPAVCPixelFormat@@@Z -> ?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z
+LEAF RAW_EQUAL 494/494 RELOC_OFFSETS_EQUAL

@@ -1,0 +1,17 @@
+00af1600 NParticleEngine::CParticleDataBank::~CParticleDataBank RELOCATION_MATCH
+FAIL 006fd040 +1e    split_fixable    ??1CSymbolMap@@QAE@XZ   [landed: ??1CStringKeyedTable_006fd040@@QAE@XZ,??1CSymbolMap@@UAE@XZ]
+OK   009d6490 +60    split_fixable    ??1CBankFileAsync@@UAE@XZ   [landed: ??1CBankFile@N_009d6490@@UAE@XZ]
+OK   009fc690 +59    split_fixable    ??1CResourceBank@@UAE@XZ   [landed: ??1CBankSecondaryBase@@UAE@XZ]
+OK   00af1600 self   agree_pdb        ??1CParticleDataBank@NParticleEngine@@UAE@XZ
+FAIL 00af1d90 +3f    split_unknown    ?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z   [landed: ??$__destroy_aux@PAVCParticleEmitterInfo@NParticleEngine@@@std@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@0@@Z]
+OK   00bfea14 +4f    agree_std        _free
+OK   0129f380 +19    split_fixable    ??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@   [landed: ??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@]
+OK   0129f38c +13    split_fixable    ??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@   [landed: ??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d5f80@@@,??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@]
+FAIL RELOC_NAME: ?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z -> 00af1d90 labelled 'std::__destroy_aux'
+FAIL SHARED_HEADER_AVAILABLE (row) CArray: #include "engine/CArray.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSymbolMap: #include "engine/CSymbolMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBankFileAsync: #include "engine/CBankFileAsync.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CResourceBank: #include "engine/CResourceBank.h"
+FAIL LOCAL_CLASS __false_type: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CParticleDataBank: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z	00991350	0098f0f0 -> 0098eff0	NF570 B1 (R522-6 / R522-8): 0x0098F0F0 now binds the PDB std::map operator[] (the self of 0x00991350), but the landed 0x0098EFF0 (CThreadedFileManager::SetObjectPriority) still defines and calls ??ACPendingMap (its same-TU by-value-key stand-in body, retry helper C); census evidence/census_oldsyms.tsv

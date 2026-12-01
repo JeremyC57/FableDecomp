@@ -1,0 +1,29 @@
+addr       parity           behav  name
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf '??_GCInventoryDef@@UAEPAXI@Z' matches no symbol in 004554aa.obj; graded the largest function
+004554aa   DIFFER(172v28)   PASS   `scalar_deleting_destructor'
+
+WINS: 0

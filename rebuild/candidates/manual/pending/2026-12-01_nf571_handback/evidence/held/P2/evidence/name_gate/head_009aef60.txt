@@ -1,0 +1,38 @@
+009aef60 CDefinitionManager::CreateSymbolsFromPathList RELOCATION_MATCH
+OK   00412330 +b2    agree_std        ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
+FAIL 00999c50 +55    split_fixable    ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z   [landed: ?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z]
+FAIL 00999cb0 +e5    split_fixable    ?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z   [landed: ?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z]
+OK   0099a300 +1ea   split_pdb_multi  ??1CBaseClassNonCopyable@@MAE@XZ   [landed: ??1CAFile@@UAE@XZ,??1CBaseClass@NFactory006ac910@@UAE@XZ,??1CBaseClass@N_0099a300@@UAE@XZ,??1CBaseClassNonCopyable@@QAE@XZ,??1CBaseClassNonCopyable@@UAE@XZ,??1C]
+OK   0099a920 +1d8   split_fixable    ?Close@CDiskFileWin32@@UAEXXZ   [landed: ?Member599270@@YIXPAX@Z]
+OK   0099a960 +13e   split_fixable    ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z   [landed: ?Read@CDiskFileWin32@@QAEXPAXJPAVCASuspendableProcess@@@Z]
+OK   0099ad80 +11d   agree_pdb        ??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+OK   0099aed0 +35    split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+OK   0099b2c0 +195   agree_pdb        ?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+OK   0099b510 +1af   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b720 +187   split_fixable    ??0CWideString@@QAE@ABV0@@Z   [landed: ??0CWideString@@QAE@ABVCWideStringText@@@Z,??0CWideString@FableCopy_006be700@@QAE@ABU01@@Z,??0CWideString@N0047b5c0@@QAE@ABU01@@Z,??0CWideString@N00566180@@QAE@]
+OK   0099e480 +83    agree_pdb        ?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+OK   0099eae0 +1a6   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +17    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099ed10 +7c    split_fixable    ?GetAsLowerCase@CCharString@@QBE?AV1@XZ   [landed: ?GetAsLowerCase@CCharString@X_009eb590@@QBE?AU12@XZ,?ToLower@CCharStringLowerView@@QBE?AVCCharString@@XZ]
+OK   0099efb0 +19d   split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4SymbolString@@QAEAAU0@ABU0@@Z]
+OK   009ade90 +1be   agree_pdb        ?ParseStringForSymbols@CDefinitionManager@@IAEXPBD_N@Z
+OK   009aef60 self   agree_pdb        ?CreateSymbolsFromPathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@_N@Z
+DEBT 009b8440 +fd    agree_unverified ?SortWideStrings@@YIXPAVCWideString@@0@Z
+OK   009e5c30 +254   agree_pdb        ?UpdateDirty@CSymbolMap@@QBEXXZ
+OK   00a60410 +157   agree_pdb        ?GFRemoveComments@@YIXPADPBD1@Z
+OK   00bfea14 +224   agree_std        _free
+OK   00bfeb1c +1c4   agree_pdb        ??_V@YAXPAX@Z
+OK   00bfeb22 +128   agree_pdb        ??_U@YAPAXI@Z
+OK   0122d06c +1d3   split_fixable    ??_7CDiskFileWin32@@6B@   [landed: ?CDiskFileWin32_vftable@@3PBXB]
+FAIL RELOC_NAME: ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z -> 00999c50 labelled 'CAFile::StartFileScan'
+FAIL SHARED_HEADER_AVAILABLE (row) CBaseClassNonCopyable: #include "engine/CBaseClassNonCopyable.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDiskFileWin32: #include "engine/CDiskFileWin32.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSymbolMap: #include "engine/CSymbolMap.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefinitionManager: #include "engine/CDefinitionManager.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CWideString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileScanState: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS allocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS __false_type: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS vector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

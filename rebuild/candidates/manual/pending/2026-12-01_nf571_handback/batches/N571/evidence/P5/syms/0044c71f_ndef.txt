@@ -1,0 +1,3 @@
+?Set@CGameDefinitionManager@@SIXPAV1@@Z
+@comp.id
+@feat.00

@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00834760   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+00834760   WARN SHARED_HEADER_AVAILABLE CTCWeaponTrail (engine/CTCWeaponTrail.h)
+00834760   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00834760   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00834760   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00834760   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00834760   WARN RELOC_NAME: ?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ -> 004c7aa0 labelled 'CThing::GetWorld'
+00834760   RELOCATION_MATCH PASS   WorldUpdate
+
+WINS: 1
+  00834760 RELOCATION_MATCH CThingAICreature::?WorldUpdate@CThingAICreature@@UAE_NXZ

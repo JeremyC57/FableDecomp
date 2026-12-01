@@ -1,0 +1,8 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?CDecal_Dtor@@YIXPAUCDecal@@@Z
+< ?CDecal_OpDelete@@YIXPAUCDecal@@@Z
+> ??1CDecal@NParticleEngine@@QAE@XZ
+> ??3CDecal@NParticleEngine@@SIXPAX@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

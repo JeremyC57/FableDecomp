@@ -1,0 +1,5 @@
+00408900	HEAD NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')	NEW NAME_GATE FAIL (1)
+00409140	HEAD NAME_GATE FAIL (6)	NEW NAME_GATE FAIL (2)
+00409090	HEAD NAME_GATE FAIL (6)	NEW NAME_GATE FAIL (2)
+004554aa	HEAD NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')	NEW NAME_GATE FAIL (2)
+00408900	HEAD(rerun, HEAD self) NAME_GATE FAIL (6)	NEW NAME_GATE FAIL (1) (the one line SHARED_HEADER_AVAILABLE CUserProfileManager is also in HEAD)

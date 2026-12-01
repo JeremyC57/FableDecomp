@@ -1,0 +1,7 @@
+??1CDisplayModeVector@@QAE@XZ
+?GetMaxResolution@CUserProfileManager@@QBEKXZ
+?begin@CDisplayModeVector@@QBEPAVCDisplayModeDesc@@XZ
+?end@CDisplayModeVector@@QBEPAVCDisplayModeDesc@@XZ
+?size@CDisplayModeVector@@QBEKXZ
+@comp.id
+@feat.00

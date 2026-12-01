@@ -1,0 +1,4 @@
+006a4d00	?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	x1
+0097d580	?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z	x1
+0097ec00	?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z	x1
+00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	x8

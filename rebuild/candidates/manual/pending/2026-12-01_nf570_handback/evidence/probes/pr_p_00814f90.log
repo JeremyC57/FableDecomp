@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00814f90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00814f90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00814f90   WARN SHARED_HEADER_AVAILABLE CSphere (engine/CSphere.h)
+00814f90   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00814f90   RELOCATION_MATCH PASS   GetBoundingSphere
+
+WINS: 1
+  00814f90 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveSphere::?GetBoundingSphere@CPhysicalPrimitiveSphere@@QBEXPAVCThing@@AAVC3DVector@@AAM@Z

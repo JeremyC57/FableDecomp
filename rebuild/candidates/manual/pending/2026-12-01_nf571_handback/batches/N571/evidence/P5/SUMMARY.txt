@@ -1,0 +1,2 @@
+0044c71f	leaf=[?Set@CGameDefinitionManager@@SIXPAV1@@Z] defined=[?Set@CGameDefinitionManager@@SIXPAV1@@Z ]	LEAF RAW_EQUAL 12/12 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=4
+G569_DONE

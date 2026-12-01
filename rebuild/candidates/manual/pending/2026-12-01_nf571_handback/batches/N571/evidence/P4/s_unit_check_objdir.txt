@@ -1,0 +1,2 @@
+OK   owner 0044a140 00/44/CPlayerManager_CPlayerManager_0044a140.cpp members 0044c030 implicit 0044c030 (DEF ok) (objects: DEF checked)
+s units: 1 checked, 0 failed, 0 unchecked (inline members, no --objdir), 1 implicit members (1 verified)

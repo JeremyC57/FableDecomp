@@ -1,0 +1,9 @@
+00409090 CUserProfileManager::GetMaxAntialiasing RELOCATION_MATCH
+OK   00409090 self   agree_pdb        ?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ
+OK   009a4ec0 +1e    agree_pdb        ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+OK   009c05c0 +2b    split_fixable    ?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z   [landed: ?GetSupportedAntialiasingLevels@CDisplayManager@@QAEXAAUCLongVector@@@Z]
+OK   00bfea14 +67    agree_std        _free
+DEBT 01375080 +31    agree_unverified ?g_MaxAntialiasing@@3JA
+FAIL SHARED_HEADER_AVAILABLE (row) CSystemManager: #include "engine/CSystemManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CUserProfileManager: #include "engine/CUserProfileManager.h"
+NAME_GATE FAIL (2)

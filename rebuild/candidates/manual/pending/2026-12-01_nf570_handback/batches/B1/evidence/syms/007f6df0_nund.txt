@@ -1,0 +1,7 @@
+??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z
+??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NPAVCThing@@@Z
+??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
+??RCThingFilter_IsNotList@@QBE_NPAVCThing@@@Z
+??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NPAVCThing@@@Z
+?Find_CDefClassBase_GetSubDef@@YAPAXPBX@Z
+?IsAICreatureAwareOfMoreGenerous_00864600@@YI_NPAVCThingAICreature@@PAVCThing@@_N@Z

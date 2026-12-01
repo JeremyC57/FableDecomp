@@ -1,0 +1,6 @@
+head leaf ?OnDie@CThingCreatureBase@@UAEXXZ 1052
+new  leaf ?OnDie@CThingCreatureBase@@UAEXXZ 1052
+RENAME ??0CEventDied@@QAE@PAVCThing@@0@Z -> ??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z
+RENAME ??0CEventKilledCreature@@QAE@PAVCThing@@0@Z -> ??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z
+RENAME ?Create@CThingDeadCreature@@SIPAV1@JPBVC3DVector@@JPBVCCharString@@PAVCAnimFilterBase@@@Z -> ?Create@CThingDeadCreature@@SIPAV1@JABVC3DVector@@JABVCCharString@@ABVCAnimFilterBase@@@Z
+LEAF RAW_EQUAL 1052/1052 RELOC_OFFSETS_EQUAL

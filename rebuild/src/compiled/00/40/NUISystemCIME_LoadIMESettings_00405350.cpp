@@ -1,15 +1,21 @@
 // 00405350 CIME::LoadIMESettings. Existing repository reconstruction, retained for RTM verification.
+// Leaf: ?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z
+// NF571 (2026-12-01; one-binder closure): the six byte settings go through CPersistContext::Transfer<unsigned char> (Ego_r.pdb
+//   ??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z, the self of 0x00405A60, whose RTTI wrapper is
+//   CPersistContext_TransferableComponent<unsigned char>), declared by fable_persist_context.h's `template <class T> Transfer`; was the
+//   stand-in ?TransferSignedChar@CPersistContext@@QAEXPBDAACABC@Z. The six extern "C" globals and the default byte are unsigned char
+//   (C linkage: the symbols do not change); the stored default bytes are the same (0xA0 = -0x60, 0x80 = -0x80).
 #include "fable_ime.h"
 #include "fable_persist_context.h"
 #include "fable_string.h"
 // 0x004045c0 is Transfer<bool> per Ego_r PDB; 0x00405a60 is signed char.
 
-extern "C" signed char g_FableImeSymbolHeight_013B7CF0;
-extern "C" signed char g_FableImeSymbolTranslucence_013B7CF1;
-extern "C" signed char g_FableImeSymbolPlacement_013B7CF2;
-extern "C" signed char g_FableImeCompositionTranslucence_013B7D18;
-extern "C" signed char g_FableImeCaretWidth_013B7D20;
-extern "C" signed char g_FableImeCaretYMargin_013B7D21;
+extern "C" unsigned char g_FableImeSymbolHeight_013B7CF0;
+extern "C" unsigned char g_FableImeSymbolTranslucence_013B7CF1;
+extern "C" unsigned char g_FableImeSymbolPlacement_013B7CF2;
+extern "C" unsigned char g_FableImeCompositionTranslucence_013B7D18;
+extern "C" unsigned char g_FableImeCaretWidth_013B7D20;
+extern "C" unsigned char g_FableImeCaretYMargin_013B7D21;
 extern "C" bool g_FableImeCancelOnOkClick_013B7D28;
 extern "C" bool g_FableImeEnabled_013B7CD8;
 
@@ -33,34 +39,34 @@ unsigned long FABLE_FASTCALL TransferIMEColour(
 void FABLE_FASTCALL NUISystem::CIME::LoadIMESettings(
     CPersistContext& context)
 {
-    union DefaultValue { signed char byteValue; bool boolValue; } fallback;
+    union DefaultValue { unsigned char byteValue; bool boolValue; } fallback;
     fallback.byteValue = 0x18;
-    context.TransferSignedChar(
+    context.Transfer(
         "SymbolHeight",
         g_FableImeSymbolHeight_013B7CF0,
         fallback.byteValue);
-    fallback.byteValue = -0x60;
-    context.TransferSignedChar(
+    fallback.byteValue = 0xA0;
+    context.Transfer(
         "SymbolTranslucence",
         g_FableImeSymbolTranslucence_013B7CF1,
         fallback.byteValue);
     fallback.byteValue = 0;
-    context.TransferSignedChar(
+    context.Transfer(
         "SymbolPlacement",
         g_FableImeSymbolPlacement_013B7CF2,
         fallback.byteValue);
-    fallback.byteValue = -0x80;
-    context.TransferSignedChar(
+    fallback.byteValue = 0x80;
+    context.Transfer(
         "CompTranslucence",
         g_FableImeCompositionTranslucence_013B7D18,
         fallback.byteValue);
     fallback.byteValue = 2;
-    context.TransferSignedChar(
+    context.Transfer(
         "CaretWidth",
         g_FableImeCaretWidth_013B7D20,
         fallback.byteValue);
     fallback.byteValue = 1;
-    context.TransferSignedChar(
+    context.Transfer(
         "CaretYMargin",
         g_FableImeCaretYMargin_013B7D21,
         fallback.byteValue);

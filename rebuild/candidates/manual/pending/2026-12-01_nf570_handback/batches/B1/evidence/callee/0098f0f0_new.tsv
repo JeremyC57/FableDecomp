@@ -1,0 +1,7 @@
+00991350	??A?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@5@@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABVCPendingObjectSortKey@3@@Z	x1
+009913d0	??A?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABK@Z	x1
+00bfea1a	??2@YAPAXI@Z	x1
+0143fdd4	__imp__GlobalAlloc@8	x1
+0143fde0	__imp__SetEvent@4	x1
+0143fe0c	__imp__EnterCriticalSection@4	x1
+0143fe10	__imp__LeaveCriticalSection@4	x1

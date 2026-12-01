@@ -1,0 +1,25 @@
+## HEAD set: 00408900.obj 00409140.obj 00409090.obj 00410460.obj 009c05c0.obj
+duplicates 0
+UNRESOLVED 1 ??$__uninitialized_copy@PBVCDisplayModeDesc@@PAV1@@std@@YIPAVCDisplayModeDesc@@PBV1@0PAV1@ABU__false_type@0@@Z
+UNRESOLVED 1 ??0CDisplayModeVector@@QAE@ABU0@@Z
+UNRESOLVED 2 ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+UNRESOLVED 2 ?GetSupportedAntialiasingLevels@CDisplayManager@@QAEXAAUCLongVector@@@Z
+UNRESOLVED 1 ?g_MaxAntialiasing@@3JA
+UNRESOLVED 1 ?g_MaxResolutionWidth@@3JA
+UNRESOLVED 1 ?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A
+UNRESOLVED 1 ?insert_unique@?$_Rb_tree@W4ESurfaceMultisampleType@@W41@U?$_Identity@W4ESurfaceMultisampleType@@@std@@U?$less@W4ESurfaceMultisampleType@@@3@V?$allocator@W4ESurfaceMultisampleType@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4ESurfaceMultisampleType@@@std@@_N@2@ABW4ESurfaceMultisampleType@@@Z
+UNRESOLVED 1 ?reserve@?$vector@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAEXI@Z
+UNRESOLVED 4 _free
+UNRESOLVED 2 _malloc
+## new set: 00408900.obj 00409140.obj 00409090.obj 00410460.obj 009c05c0.obj
+duplicates 0
+UNRESOLVED 1 ??$__uninitialized_copy@PBVCDisplayModeDesc@@PAV1@@std@@YIPAVCDisplayModeDesc@@PBV1@0PAV1@ABU__false_type@0@@Z
+UNRESOLVED 2 ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+UNRESOLVED 1 ?g_MaxAntialiasing@@3JA
+UNRESOLVED 1 ?g_MaxResolutionWidth@@3JA
+UNRESOLVED 1 ?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A
+UNRESOLVED 1 ?insert_unique@?$_Rb_tree@W4ESurfaceMultisampleType@@W41@U?$_Identity@W4ESurfaceMultisampleType@@@std@@U?$less@W4ESurfaceMultisampleType@@@3@V?$allocator@W4ESurfaceMultisampleType@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4ESurfaceMultisampleType@@@std@@_N@2@ABW4ESurfaceMultisampleType@@@Z
+UNRESOLVED 1 ?reserve@?$vector@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@QAEXI@Z
+UNRESOLVED 4 _free
+UNRESOLVED 2 _malloc
+LK_DONE

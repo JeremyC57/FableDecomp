@@ -1,0 +1,8 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z
+< ?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z
+> ?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z
+> ?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z
+# vt/dtor defs HEAD: 3 new: 3
+# VTDEF_EQUAL

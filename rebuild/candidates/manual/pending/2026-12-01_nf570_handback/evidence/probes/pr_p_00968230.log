@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00968230   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00968230   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00968230   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00968230   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00968230   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00968230   RELOCATION_MATCH PASS   WalkToPoint
+
+WINS: 1
+  00968230 RELOCATION_MATCH CAIStateGroup_TavernKeeper::?WalkToPoint@CAIStateGroupTavernKeeperMethods@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z

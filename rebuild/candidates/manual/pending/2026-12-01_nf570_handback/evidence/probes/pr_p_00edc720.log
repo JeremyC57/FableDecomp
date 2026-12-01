@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00edc720   WARN SHARED_HEADER_AVAILABLE CV_TempleOfLightScript (engine/CV_TempleOfLightScript.h)
+00edc720   WARN RELOC_NAME: ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z -> 004abe90 labelled 'CScriptThing::CScriptThing'
+00edc720   WARN RELOC_NAME: ??1CScriptThingRuntime@@UAE@XZ -> 004aa840 labelled 'CScriptThing::~CScriptThing'
+00edc720   RELOCATION_MATCH PASS   Init
+
+WINS: 1
+  00edc720 RELOCATION_MATCH NScript::CV_TempleOfLightScript::CTOL_AcolyteGood::?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ

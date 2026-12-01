@@ -1,0 +1,6 @@
+8,9c8,9
+< 00910b20	??1CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@XZ	x1
+< 00910c30	??0CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z	x1
+---
+> 00910b20	??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ	x1
+> 00910c30	??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z	x1

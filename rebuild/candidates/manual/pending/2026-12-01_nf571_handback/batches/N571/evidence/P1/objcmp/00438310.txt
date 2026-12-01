@@ -1,0 +1,4 @@
+head leaf ?ToggleLiveGui@CPlayerGui@@QAEXXZ 180
+new  leaf ?ToggleLiveGui@CPlayerGui@@QAEXXZ 180
+RENAME ?Copy@CMemoryBuffer@@QAEXKPBX@Z -> ?AddData@CGameEvent@@QAEXJPBX@Z
+LEAF RAW_EQUAL 180/180 RELOC_OFFSETS_EQUAL

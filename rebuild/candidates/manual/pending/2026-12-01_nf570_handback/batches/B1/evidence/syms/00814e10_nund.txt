@@ -1,0 +1,3 @@
+?GetCombatRadius@CThingCreatureBase@@QBEMXZ
+?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z
+__fltused

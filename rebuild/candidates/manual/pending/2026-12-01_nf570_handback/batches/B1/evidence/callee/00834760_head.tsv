@@ -1,0 +1,13 @@
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+004c7a60	?PeekThingSearchTools@CThing@@IBEABVCThingSearchTools@@XZ	x1
+004c7aa0	?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ	x1
+004c7ae0	?GetRandomSeed@CThingCreatureBase@@QAEPAKXZ	x1
+006643c0	?UpdateAction@CThingCreatureBase@@QAEXXZ	x1
+00665860	?UpdateAnimation@CThingCreatureBase@@IAEXM@Z	x1
+006666a0	?WorldUpdate@CThingCreatureBase@@QAE_NXZ	x1
+006a4d00	?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	x2
+006a4d10	?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ	x1
+0076efa0	?UpdateWeaponTrails@CTCWeaponTrail@@QAEXXZ	x1
+008326a0	?UpdateMovement@CThingAICreature@@IAEXM@Z	x1
+00834530	?CombatStressTestDebug@?A0x1c847288@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z	x1
+013b86d5	?g_CombatStressTestEnabled@@3_NA	x1

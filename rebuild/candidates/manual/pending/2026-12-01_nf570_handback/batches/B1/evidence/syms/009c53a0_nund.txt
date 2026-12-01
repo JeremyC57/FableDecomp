@@ -1,0 +1,13 @@
+??0CActiveFile@@QAE@ABU0@@Z
+??1CCharString@@QAE@XZ
+??1CCompressorZlib@@UAE@XZ
+??3@YAXPAX@Z
+??_ECCompressorZlib@@UAEPAXI@Z
+??_GCCompressorZlib@@UAEPAXI@Z
+?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
+?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
+?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+?insert@CCharStringSet@@QAEPAUCInsertResult@1@PAU21@ABVCCharString@@@Z
+__imp__CloseHandle@4
+_free
+_malloc

@@ -1,0 +1,7 @@
+0044c71f CEngineSubPrimitiveBase::operator_new RELOCATION_MATCH
+FAIL 0044c71f self   split_fixable    ?operator_new@@YIPAXI@Z   [landed: ?Set@CGameDefinitionManager@@SIXPAV1@@Z]
+FAIL 00450142 +7     split_fixable    ?Allocate@CAllocator@@QAEPAXI@Z   [landed: ?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z]
+DEBT 013b879c +2     agree_unverified ?g_allocator@@3UCAllocator@@A
+FAIL RELOC_NAME: ?Allocate@CAllocator@@QAEPAXI@Z -> 00450142 labelled 'CCountedPointer<CGameDefinitionManager>::Reset'
+FAIL LOCAL_CLASS CAllocator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

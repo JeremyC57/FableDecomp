@@ -1,0 +1,3 @@
+w.cpp
+w.cpp(31) : error C3861: 'InitEventPackageLoading': identifier not found, even with argument-dependent lookup
+w.cpp(32) : error C3861: 'InitEventPackageSaving': identifier not found, even with argument-dependent lookup

@@ -1,6 +1,11 @@
 #pragma optimize("s", on)
-// Leaf: UpdateShadowScene
+// Leaf: ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z
 #pragma optimize("y", off)
+// NF571 (2026-12-01; one-binder closure): the case-3 callee 0x00993FD0 is CDataOutputStream::Write3DVector(const C3DVector&)
+//   (Ego_r.pdb / FableWin.pdb ?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z, the target's self, declared by the shared
+//   engine/CDataOutputStream.h), called on the stream pointer at +0x28 with the vector's address pushed (thiscall: ecx = stream, the
+//   reference on the stack; the free __fastcall LM_Handle3(void*, PBox) pushed the same pointer). Was ?LM_Handle3@@YIXPAXUPBox@@@Z.
+#include "engine/CDataOutputStream.h"
 struct Vec12 { int a, b, c; };
 
 class CEngineLightingManager { public:
@@ -11,9 +16,7 @@ class CEngineLightingManager { public:
     void* obj28;     // +0x28
 };
 
-struct PBox { Vec12* p; };
 extern void __stdcall Prof_Enter(const char* tag);
-extern void __fastcall LM_Handle3(void* self28, PBox p); // __fastcall(ecx=obj28, stack arg=param ptr)
 extern Vec12 __fastcall LM_Handle2(void* self24);          // __fastcall(ecx=obj24), returns Vec12 by value
 
 void __fastcall CEngineLightingManager_UpdateShadowScene(CEngineLightingManager* self, void* edx, Vec12* param)
@@ -23,10 +26,8 @@ void __fastcall CEngineLightingManager_UpdateShadowScene(CEngineLightingManager*
     case 2:
         *param = LM_Handle2(self->obj24);
         break;
-    case 3: {
-        PBox b; b.p = param;
-        LM_Handle3(self->obj28, b);
+    case 3:
+        ((CDataOutputStream*)self->obj28)->Write3DVector(*(const C3DVector*)param);
         break;
-    }
     }
 }

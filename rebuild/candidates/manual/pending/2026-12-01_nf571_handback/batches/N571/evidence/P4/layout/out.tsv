@@ -1,0 +1,2 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0044c030	CPlayerManager	sizeof	sizeof=4	CPlayerManager	sizeof	sizeof=44	DIFF

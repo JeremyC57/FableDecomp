@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0044c71f   WARN STANDIN_LEAF ?Set@CGameDefinitionManager@@SIXPAV1@@Z (catalog CEngineSubPrimitiveBase::operator_new; names another function)
+0044c71f   RELOCATION_MATCH PASS   operator_new
+
+WINS: 1
+  0044c71f RELOCATION_MATCH _global::?Set@CGameDefinitionManager@@SIXPAV1@@Z

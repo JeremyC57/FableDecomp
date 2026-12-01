@@ -259974,7 +259974,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00434a00'
-        Module = '_global'
+        Module = 'CDisplayEngine'
         Source = '00/43/CDisplayEngine_GetLetterBoxAlpha_00434a00.cpp'
         TestSource = '00/43/CDisplayEngine_GetLetterBoxAlpha_00434a00_test.cpp'
         PassPattern = '00434a00_TEST PASS'
@@ -275661,7 +275661,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ac910'
-        Module = '_global'
+        Module = 'CThingPlayerCreature'
         Source = '00/6a/global_Create_006ac910.cpp'
         TestSource = '00/6a/global_Create_006ac910_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'

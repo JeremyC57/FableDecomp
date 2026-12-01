@@ -1,0 +1,5 @@
+# leaf ?GetMaxResolution@CUserProfileManager@@QBEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CDisplayModeVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CDisplayModeVector@@QBEPAVCDisplayModeDesc@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CDisplayModeVector@@QBEPAVCDisplayModeDesc@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CDisplayModeVector@@QBEKXZ

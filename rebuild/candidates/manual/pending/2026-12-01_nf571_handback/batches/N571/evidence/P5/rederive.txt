@@ -1,0 +1,4 @@
+0044c71f	?Allocate@CAllocator@@QAEPAXI@Z	00450142	GONE
+0044c71f	?g_allocator@@3UCAllocator@@A	013b879c	GONE
+0044c71f	?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A	013b879c	NEW (untabled)
+0044c71f	?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z	00450142	NEW (untabled)

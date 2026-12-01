@@ -1,0 +1,8 @@
+# defined: lost / gained
+< ?WorldUpdate@CDisplayEngine_Methods@@QAEXXZ
+> ?WorldUpdate@CDisplayEngine@@QAEXXZ
+# undefined: lost / gained
+< ?SetAboutToRun@CDisplayEngine_Methods@@QAEXXZ
+> ?SetAboutToRun@CDisplayEngine@@QAEXXZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

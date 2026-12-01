@@ -1,0 +1,10 @@
+# defined: lost / gained
+< ?operator_new@@YIPAXI@Z
+> ?Set@CGameDefinitionManager@@SIXPAV1@@Z
+# undefined: lost / gained
+< ?Allocate@CAllocator@@QAEPAXI@Z
+< ?g_allocator@@3UCAllocator@@A
+> ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A
+> ?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

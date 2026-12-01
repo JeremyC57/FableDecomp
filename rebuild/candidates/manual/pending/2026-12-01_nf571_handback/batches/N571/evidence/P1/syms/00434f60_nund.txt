@@ -1,0 +1,7 @@
+??4CWideString@@QAEABV0@PBG@Z
+?GResetProgressTipText@@3VCWideString@@A
+?GResetProgressTipTitleText@@3VCWideString@@A
+?SetAboutToRun@CDisplayEngine@@QAEXXZ
+?StopProgress@NProgressDisplay@@YIX_N0@Z
+?g_primitiveDrawDistanceScale@@3MA
+__fltused

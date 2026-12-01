@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00408900   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00408900   RELOCATION_MATCH PASS   GetMaxResolution
+00409140   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00409140   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00409140   RELOCATION_MATCH PASS   ClampAntialiasing
+00409090   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00409090   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00409090   RELOCATION_MATCH PASS   GetMaxAntialiasing
+004554aa   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+004554aa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00408900 RELOCATION_MATCH CUserProfileManager::?GetMaxResolution@CUserProfileManager@@QBEKXZ
+  00409140 RELOCATION_MATCH CUserProfileManager::?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z
+  00409090 RELOCATION_MATCH CUserProfileManager::?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ
+  004554aa RELOCATION_MATCH CInventoryDef::?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z

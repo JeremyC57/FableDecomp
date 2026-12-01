@@ -1,0 +1,8 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0CSphere@@QAE@MABVC3DVector@@@Z
+?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z
+?GetPhysicsRadius@CThing@@QAEMXZ
+?GetRadius@CPhysicalPrimitiveSphere@@QBEMPAVCThing@@@Z
+@comp.id
+@feat.00
+__real@38d1b717

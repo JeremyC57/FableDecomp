@@ -1,0 +1,3 @@
+0044c030	?RealDtor@CPlayerManager@@QAEXXZ	0044a140	GONE
+0044c030	??1CPlayerManager@@UAE@XZ	0044a140	NEW (untabled)
+0044c030	??3@YAXPAX@Z	00bfe9bc	NEW (tabled under another witness)

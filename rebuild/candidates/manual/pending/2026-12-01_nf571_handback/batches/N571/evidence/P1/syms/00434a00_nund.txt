@@ -1,0 +1,2 @@
+?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+__fltused

@@ -1,0 +1,7 @@
+??1CBaseClassNonCopyable@@MAE@XZ
+??1CCharString@@QAE@XZ
+??3@YAXPAX@Z
+??_ECPlayerManager@@UAEPAXI@Z
+??_GCPlayerManager@@UAEPAXI@Z
+?DestroyPlayers@CPlayerManager@@AAEXXZ
+_free

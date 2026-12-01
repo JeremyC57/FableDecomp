@@ -1,0 +1,5 @@
+head leaf ?ProcessReads@CFileInstaller@@IAEXXZ 674
+new  leaf ?ProcessReads@CFileInstaller@@IAEXXZ 674
+RENAME ?ProcessRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z -> ?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
+RENAME ?StartRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z -> ?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
+LEAF RAW_EQUAL 674/674 RELOC_OFFSETS_EQUAL

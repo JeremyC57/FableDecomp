@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0098f0f0   WARN SHARED_HEADER_AVAILABLE CThreadedFileObjectDesc (engine/CThreadedFileObjectDesc.h)
+0098f0f0   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+0098f0f0   RELOCATION_MATCH PASS   AddObject
+
+WINS: 1
+  0098f0f0 RELOCATION_MATCH CThreadedFileManager::?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z

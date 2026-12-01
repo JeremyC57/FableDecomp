@@ -1,0 +1,27 @@
+007f6df0 CThingFilter_IsValidAttackTargetForCreature::operator() RELOCATION_MATCH
+OK   00485815 +81    agree_pdb        ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+OK   006a7550 +28    split_fixable    ??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z   [landed: ??RCThingFilter_EnemyCreature@@QBE_NPAVCThing@@@Z]
+DEBT 006a7570 +38    agree_unverified ??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NPAVCThing@@@Z
+FAIL 006a7580 +5f    split_fixable    ??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z,_Cons_val_pair_morph_d@4]
+OK   006a76a0 +45    split_fixable    ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z   [landed: ??RCThingFilter_IsNot@@QBE_NPBVCThing@@@Z]
+FAIL 006a7eb0 +52    split_fixable    ??RCThingFilter_IsNotList@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z]
+FAIL 007f6df0 self   split_unknown    ??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z   [landed: ??RCThingFilter_IsValidAttackTargetForCreature@?A0x9be6fef6@@QBE_NABUCThing@@@Z]
+FAIL 00864600 +17    standin          ?IsAICreatureAwareOfMoreGenerous_00864600@@YI_NPAVCThingAICreature@@PAVCThing@@_N@Z
+FAIL RELOC_NAME: ?IsAICreatureAwareOfMoreGenerous_00864600@@YI_NPAVCThingAICreature@@PAVCThing@@_N@Z -> 00864600 labelled 'CMainGameComponent::BeginInputLoading'
+FAIL RELOC_NAME: ??RCThingFilter_IsAICreatureWillingToAttack@@QBE_NPAVCThing@@@Z -> 006a7570 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+FAIL RELOC_NAME: ??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NPAVCThing@@@Z -> 006a7580 labelled '_global::CdeclCall_IsAbleToBeEngagedInCombat_006a7580'
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointeeBase: #include "engine/CDefPointeeBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureDef: #include "engine/CCreatureDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsAICreatureWillingToAttack: #include "engine/CThingFilter_IsAICreatureWillingToAttack.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsNot: #include "engine/CThingFilter_IsNot.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsThingAbleToBeEngagedInCombat: #include "engine/CThingFilter_IsThingAbleToBeEngagedInCombat.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_EnemyCreature: #include "engine/CThingFilter_EnemyCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingFilter_IsNotList: #include "engine/CThingFilter_IsNotList.h"
+FAIL LOCAL_CLASS CDefNonConst: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCountedDefPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingFilter_IsAICreatureAwareOfMoreGenerous: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingFilter_IsValidAttackTargetForCreature: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (21)

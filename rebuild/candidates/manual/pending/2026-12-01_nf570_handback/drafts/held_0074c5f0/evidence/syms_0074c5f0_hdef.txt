@@ -1,0 +1,12 @@
+??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
+??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@@Z
+??0?$CPersistTraits@J@@QAE@XZ
+??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+??_C@_00CNPNBAHC@?$AA@
+?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z
+?Transfer@CPersistContext@@QAEXPBDAAUCLongVector@@@Z
+?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+?TransferBinaryOut@?$CPersistTraits@J@@SAXPAVCDataOutputStream@@ABJ@Z
+?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@SAXPAVCDataOutputStream@@ABVCDefString@@@Z
+@comp.id
+@feat.00

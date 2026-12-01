@@ -1,0 +1,4 @@
+head leaf ?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z 765
+new  leaf ?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z 765
+RENAME ?TransferSignedChar@CPersistContext@@QAEXPBDAACABC@Z -> ??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z
+LEAF RAW_EQUAL 765/765 RELOC_OFFSETS_EQUAL

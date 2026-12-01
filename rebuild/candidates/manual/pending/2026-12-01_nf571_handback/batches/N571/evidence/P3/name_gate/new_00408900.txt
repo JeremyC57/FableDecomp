@@ -1,0 +1,7 @@
+00408900 CUserProfileManager::GetMaxResolution RELOCATION_MATCH
+OK   00408900 self   agree_pdb        ?GetMaxResolution@CUserProfileManager@@QBEKXZ
+OK   00410460 +11    split_fixable    ??0?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@ABV01@@Z   [landed: ??0CDisplayModeVector@@QAE@ABU0@@Z]
+OK   00bfea14 +48    agree_std        _free
+DEBT 01375084 +17    agree_unverified ?g_MaxResolutionWidth@@3JA
+FAIL SHARED_HEADER_AVAILABLE (row) CUserProfileManager: #include "engine/CUserProfileManager.h"
+NAME_GATE FAIL (1)

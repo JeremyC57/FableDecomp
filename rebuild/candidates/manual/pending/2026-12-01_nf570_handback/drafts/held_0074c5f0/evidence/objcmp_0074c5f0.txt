@@ -1,0 +1,5 @@
+head leaf ?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z 218
+new  leaf ?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z 218
+RENAME ?GFSerialiseVectorBinaryInLong@@YIXPAVCMemoryDataInputStream@@PAUCLongVector@@@Z -> ??$GFSerialiseVectorBinaryIn@J@@YIXAAVCMemoryDataInputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+RENAME ?GFSerialiseVectorBinaryOutLong@@YIXPAVCDataOutputStream@@PAUCLongVector@@@Z -> ??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z
+LEAF RAW_EQUAL 218/218 RELOC_OFFSETS_EQUAL

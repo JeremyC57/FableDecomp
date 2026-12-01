@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00814d10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00814d10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00814d10   WARN SHARED_HEADER_AVAILABLE CSphere (engine/CSphere.h)
+00814d10   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00814d10   RELOCATION_MATCH PASS   GetFirstIntersectionWithFiniteLine
+
+WINS: 1
+  00814d10 RELOCATION_MATCH CPhysicalPrimitiveSphere::?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z

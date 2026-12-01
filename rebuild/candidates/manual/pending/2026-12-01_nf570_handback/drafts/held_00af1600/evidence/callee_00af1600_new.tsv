@@ -1,0 +1,7 @@
+006fd040	??1CSymbolMap@@QAE@XZ	x2
+009d6490	??1CBankFileAsync@@UAE@XZ	x1
+009fc690	??1CResourceBank@@UAE@XZ	x1
+00af1d90	?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z	x1
+00bfea14	_free	x1
+0129f380	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	x1
+0129f38c	??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@	x1

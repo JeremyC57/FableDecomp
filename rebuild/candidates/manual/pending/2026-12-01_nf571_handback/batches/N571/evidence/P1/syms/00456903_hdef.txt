@@ -1,0 +1,4 @@
+??_C@_00CNPNBAHC@?$AA@
+?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z
+@comp.id
+@feat.00

@@ -1,0 +1,6 @@
+## HEAD set: 00434a00.obj 00434f60.obj 00416c8a.obj 00405350.obj 00438310.obj 00456903.obj 004550ac.obj 004348d0.obj 00434cd0.obj 009be750.obj 00405a60.obj 009f1760.obj 00993fd0.obj 00430370.obj
+duplicates 0
+## new set: 00434a00.obj 00434f60.obj 00416c8a.obj 00405350.obj 00438310.obj 00456903.obj 004550ac.obj 004348d0.obj 00434cd0.obj 009be750.obj 00405a60.obj 009f1760.obj 00993fd0.obj 00430370.obj plant_00434a00.obj
+duplicates 1
+  DUP plant_00434a00.obj ?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ in 00434a00.obj;
+LK_DONE

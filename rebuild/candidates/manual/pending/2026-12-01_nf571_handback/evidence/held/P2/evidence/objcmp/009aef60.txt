@@ -1,0 +1,5 @@
+head leaf ?CreateSymbolsFromPathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@_N@Z 625
+new  leaf ?CreateSymbolsFromPathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@_N@Z 625
+RENAME ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z -> ?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z
+RENAME ?ScanNextFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z -> ?ScanNextFile@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@AAV2@@Z
+LEAF RAW_EQUAL 625/625 RELOC_OFFSETS_EQUAL

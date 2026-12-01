@@ -1,0 +1,5 @@
+address	field	value	note
+00434a00	Module	CDisplayEngine	NF571 P1: the row is CDisplayEngine::GetLetterBoxStrength (FableWin.pdb ?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ, the spelling the landed caller 0x00644677 binds; one PDB set: no descriptive line)
+00434a00	name	CDisplayEngine::GetLetterBoxStrength	was _global::Forward_GetFadeInOutAlpha_member0x70_00434a00 (auto-re-candidates.tsv)
+0044c71f	Module	CGameDefinitionManager	NF571 P5: the row is CGameDefinitionManager::Set (FableWin.pdb + Ego_r.pdb ?Set@CGameDefinitionManager@@SIXPAV1@@Z, the spelling the landed caller 0x004175E5 binds)
+0044c71f	name	CGameDefinitionManager::Set	was CEngineSubPrimitiveBase::operator_new (auto-re-candidates.tsv)

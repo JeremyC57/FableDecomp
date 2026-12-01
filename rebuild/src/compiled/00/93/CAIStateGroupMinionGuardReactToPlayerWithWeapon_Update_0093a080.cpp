@@ -68,11 +68,16 @@ class CCreatureActionBase { public:
     virtual void v00();
     unsigned char _body[0xa4];
 };
-namespace N_00910c30 { struct CCreatureAction_DeclarePlayerACriminal : CCreatureActionBase {
+// Naming (NF570, 2026-12-01): the action class takes its PDB scope and members (engine/CCreatureAction_DeclarePlayerACriminal.h declares
+//   both; row-local model, was namespace N_00910c30): ??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z
+//   0x00910C30 (references; was ...@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z) and the virtual
+//   ??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ 0x00910B20 (was ...@N_00910c30@@QAE@XZ): the temporary's destructor is still
+//   called directly; the out-of-line constructor keeps the vftable out of this object.
+struct CCreatureAction_DeclarePlayerACriminal : CCreatureActionBase {
     CBaseIntelligentPointer PPlayer;            // +0xa8
-    CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase* creature, CThingPlayerCreature* player);   // 0x00910C30
-    ~CCreatureAction_DeclarePlayerACriminal();  // 0x00910B20
-}; } using N_00910c30::CCreatureAction_DeclarePlayerACriminal;
+    CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase& creature, CThingPlayerCreature& player);   // 0x00910C30
+    virtual ~CCreatureAction_DeclarePlayerACriminal();  // 0x00910B20
+};
 class CAIBrain { public:
     unsigned char _pad[0x18];
     CThingAICreature* Creature;                 // +0x18
@@ -155,7 +160,7 @@ void CAIStateGroup_MinionGuardReactToPlayerWithWeapon::Update()
                 }
                 if (justWarning)
                     return;
-                AIAction_PerformActionAndWait(CCreatureAction_DeclarePlayerACriminal(GetCreature(), PPlayer.GetPItem()), false);
+                AIAction_PerformActionAndWait(CCreatureAction_DeclarePlayerACriminal(*GetCreature(), *PPlayer.GetPItem()), false);
             } else {
                 long result;
                 do {

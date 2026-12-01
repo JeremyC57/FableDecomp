@@ -1,0 +1,1 @@
+004550ac ./00/45/CInventoryDef_CInventoryDef_004550ac.cpp DECL_CDefClassBase_ctor 6

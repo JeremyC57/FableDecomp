@@ -1,0 +1,6 @@
+2,3c2,3
+< 006bdea0	?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z	x1
+< 006bdf40	?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z	x1
+---
+> 006bdea0	?SetOverridingMusicSet@CMusicManager@@QAEXJ_N@Z	x1
+> 006bdf40	?SetCinematicOverridingMusicSet@CMusicManager@@QAEXJ@Z	x1

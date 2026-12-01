@@ -12,20 +12,20 @@
 // because its condition is a __forceinline helper with early returns (`IsAbove`); a plain `levels[index] > max`
 // condition is rotated into a strength-reduced do-while.
 #include "fable_compiler.h"
-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
-struct CLongVector {                               // STLport vector<long> (12 bytes in retail)
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    CLongVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CLongVector() { if (_M_start) free(_M_start); }
-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
-    long& operator[](unsigned long n) { return *(_M_start + n); }
-    FABLE_FORCEINLINE bool IsAbove(unsigned long n, long limit) { if (*(_M_start + n) > limit) return true; return false; }
-};
-class CDisplayManager { public:
-    void GetSupportedAntialiasingLevels(CLongVector& levels);   // 0x009C05C0
-};
+// NF571 probe (2026-12-01; one-binder closure): the supported-levels query is CDisplayManager::EnumerateAntiAliasingModes
+//   (Ego_r.pdb ?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z, the self of 0x009C05C0) from
+//   engine/CDisplayManager.h (FABLE_RETAIL_CDISPLAYMANAGER_ANTIALIASING, the opt-in of the landed 0x0058AF10), filling a
+//   CArray<ESurfaceMultisampleType> (engine/CArray.h over the STLport vector model; the enum from engine/ESurfaceMultisampleType.h).
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER_ANTIALIASING
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_C2DVECTOR
+#include "stlport/fable_containers.h"
+#include "engine/CDisplayManager.h"
+static FABLE_FORCEINLINE bool IsAbove(CArray<ESurfaceMultisampleType>& levels, unsigned long n, long limit) { if (levels[n] > limit) return true; return false; }
 #include "engine/CCountedPointer.h"
 class CSystemManager { public:
     unsigned char    _pad00[0x60];
@@ -40,9 +40,9 @@ public:
 void CUserProfileManager::ClampAntialiasing(unsigned long& levelRef, long max_level)
 {
     unsigned long* level = &levelRef;                       // NF35: the PDB parameter is a reference (AA); the body keeps its pointer spelling
-    CLongVector levels;
+    CArray<ESurfaceMultisampleType> levels;
     CSystemManager* system = GFGetSystemManager();
-    system->PDisplayManager->GetSupportedAntialiasingLevels(levels);
+    system->PDisplayManager->EnumerateAntiAliasingModes(levels);
     if (*level >= levels.size())
         *level = 0;
     if (max_level != -1)
@@ -50,7 +50,7 @@ void CUserProfileManager::ClampAntialiasing(unsigned long& levelRef, long max_le
         if (levels[*level] > max_level)
         {
             unsigned long index = *level;
-            while (levels.IsAbove(index, max_level))
+            while (IsAbove(levels, index, max_level))
                 --index;
             *level = index;
         }

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+006dd580   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+006dd580   WARN SHARED_HEADER_AVAILABLE CAttackHistoryCombo (engine/CAttackHistoryCombo.h)
+006dd580   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006dd580   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<CAttackHistoryCombo>
+
+WINS: 1
+  006dd580 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn

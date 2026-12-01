@@ -1,0 +1,5 @@
+?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z
+?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+__fltused

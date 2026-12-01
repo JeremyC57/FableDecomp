@@ -1,0 +1,8 @@
+N571 TABLE_CHANGES: {'replace': 10} misses 0
+N571 TABLE_CHANGES: multi-target before 21 after 21 new []
+N571 HAND_TABLE_CHANGES: {'rewitness': 2, 'add': 2} misses 0
+N571 HAND_TABLE_CHANGES: multi-target before 21 after 21 new []
+N571 Source redirected 12 of 12
+N571 SELF_SYMBOLS changed 3
+N571 CATALOG names changed 2
+total 64211 {'agree_unverified': 3612, 'agree_std': 5342, 'agree_pdb': 32698, 'split_fixable': 3757, 'split_unknown': 6198, 'rtti_identified': 1971, 'agree_descriptive': 2084, 'standin': 8392, 'rtti_conflict': 95, 'split_pdb_multi': 45, 'unmeasured': 17} tiers {'T3': 18691, 'T1': 1695, 'T2': 27} queue {'open': 1158, 'partial': 2986, 'closed': 6618, 'untracked': 2894, 'no_binding': 227}

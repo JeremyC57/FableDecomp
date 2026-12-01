@@ -1,0 +1,8 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ??RCThingFilter_EnemyCreature@@QBE_NPAVCThing@@@Z
+> ??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z
+< ??RCThingFilter_IsNot@@QBE_NPBVCThing@@@Z
+> ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

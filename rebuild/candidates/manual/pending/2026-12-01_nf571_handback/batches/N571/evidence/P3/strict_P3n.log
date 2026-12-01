@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00408900   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00408900   HEADER_POLICY    -      GetMaxResolution
+00409140   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00409140   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00409140   HEADER_POLICY    -      ClampAntialiasing
+00409090   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00409090   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00409090   HEADER_POLICY    -      GetMaxAntialiasing
+004554aa   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+004554aa   HEADER_POLICY    -      `scalar_deleting_destructor'
+
+WINS: 0

@@ -1,0 +1,7 @@
+??2@YAPAXI@Z
+??ACObjectMap@@QAEAAPAUCFileObject@@ABK@Z
+??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z
+__imp__EnterCriticalSection@4
+__imp__GlobalAlloc@8
+__imp__LeaveCriticalSection@4
+__imp__SetEvent@4

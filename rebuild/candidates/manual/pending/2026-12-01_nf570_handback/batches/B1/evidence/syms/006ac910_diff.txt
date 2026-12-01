@@ -1,0 +1,13 @@
+# defined: lost / gained
+< ??2@YAPAXIPAX@Z
+< ?Create@CThingPlayerCreature@NFactory006ac910@@SIPAU12@HABUC3DVector@2@HH@Z
+> ?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
+# undefined: lost / gained
+< ??0CThingPlayerCreature@NFactory006ac910@@QAE@XZ
+> ??0CThingPlayerCreature@@QAE@XZ
+< ?Allocate@NFactory006ac910@@YIPAXI_N@Z
+< ?ConstructFromParams@CThingPlayerCreature@NFactory006ac910@@QAE_NHABUC3DVector@2@HH@Z
+> ??2CThing@@KIPAXI_N@Z
+> ?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

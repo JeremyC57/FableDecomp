@@ -1,0 +1,4 @@
+head leaf ?GetMaxResolution@CUserProfileManager@@QBEKXZ 143
+new  leaf ?GetMaxResolution@CUserProfileManager@@QBEKXZ 143
+RENAME ??0CDisplayModeVector@@QAE@ABU0@@Z -> ??0?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@ABV01@@Z
+LEAF RAW_EQUAL 143/143 RELOC_OFFSETS_EQUAL

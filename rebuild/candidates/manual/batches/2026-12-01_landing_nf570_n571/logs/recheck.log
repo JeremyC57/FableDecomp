@@ -1,0 +1,46 @@
+addr       parity           behav  name
+00405350   WARN RELOC_NAME: _g_FableImeEnabled_013B7CD8 -> 013b7cd8 labelled 'NUISystem::CIME gIME'
+00405350   RELOCATION_MATCH PASS   LoadIMESettings
+00408900   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00408900   RELOCATION_MATCH PASS   GetMaxResolution
+00409090   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00409090   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00409090   RELOCATION_MATCH PASS   GetMaxAntialiasing
+00409140   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00409140   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00409140   RELOCATION_MATCH PASS   ClampAntialiasing
+00416c8a   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CGraphicDataBankInit (engine/CGraphicDataBankInit.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00416c8a   RELOCATION_MATCH PASS   InitGraphics
+00434a00   RELOCATION_MATCH PASS   Forward_GetFadeInOutAlpha_member0x70_00434a00
+00434f60   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+00434f60   RELOCATION_MATCH PASS   WorldUpdate
+00438310   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00438310   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00438310   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00438310   RELOCATION_MATCH PASS   ToggleLiveGui
+004550ac   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+004550ac   RELOCATION_MATCH PASS   CInventoryDef
+00456903   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00456903   WARN RELOC_NAME: ?Prof_Enter@@YGXPBD@Z -> 00404500 labelled 'CPersistContext::CheckCRC'
+00456903   WARN RELOC_NAME: ?LM_Handle2@@YI?AUVec12@@PAX@Z -> 009950f0 labelled 'CDataInputStream::Read3DVector'
+00456903   RELOCATION_MATCH PASS   PersistTransfer_00456903
+
+WINS: 10
+  00405350 RELOCATION_MATCH NUISystem::CIME::?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z
+  00408900 RELOCATION_MATCH CUserProfileManager::?GetMaxResolution@CUserProfileManager@@QBEKXZ
+  00409090 RELOCATION_MATCH CUserProfileManager::?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ
+  00409140 RELOCATION_MATCH CUserProfileManager::?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z
+  00416c8a RELOCATION_MATCH CMainGameComponent::?InitGraphics@CMainGameComponent@@IAE_NXZ
+  00434a00 RELOCATION_MATCH _global::?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ
+  00434f60 RELOCATION_MATCH CDisplayEngine::?WorldUpdate@CDisplayEngine@@QAEXXZ
+  00438310 RELOCATION_MATCH CPlayerGui::?ToggleLiveGui@CPlayerGui@@QAEXXZ
+  004550ac RELOCATION_MATCH CInventoryDef::??0CInventoryDef@@QAE@XZ
+  00456903 RELOCATION_MATCH _global::?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z

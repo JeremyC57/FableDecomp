@@ -1,0 +1,54 @@
+00663f50 CThingCreatureBase::OnDie RELOCATION_MATCH
+FAIL 0040f020 +35f   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+FAIL 004365b0 +198   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004bf9e0 +2ee   split_fixable    ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXK@Z   [landed: ?SetAsChanged@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z]
+OK   004bfb40 +2e4   agree_pdb        ?SetLightingChannel@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCEnginePrimitiveThemeChannelDesc@@_N1@Z
+OK   004c73d0 +80    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   004c7aa0 +318   split_fixable    ?GetWorld@CThing@@IAEAAVCWorld@@XZ   [landed: ?CThingCreatureBase_GetCombatBase@@YIPAXPAVCThingCreatureBase@@@Z,?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ,?PeekWorld@CThingAICreature@@QAEPAVCWorld@@XZ]
+OK   004c9f60 +1b6   agree_pdb        ?AddAndCopyTC@CThing@@QAEXABVCTCBase@@_N@Z
+OK   00663f50 self   agree_pdb        ?OnDie@CThingCreatureBase@@UAEXXZ
+DEBT 00669230 +301   agree_unverified ?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z
+OK   00669300 +3f6   split_fixable    ??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z   [landed: ??0CEventDied@@QAE@PAVCThing@@0@Z]
+OK   00669580 +27    split_fixable    ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z   [landed: ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z,?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffec]
+OK   00669d30 +55    agree_pdb        ?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z
+OK   00687540 +335   agree_pdb        ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z
+OK   006a4cf0 +12    split_fixable    ?OnDie@CThingPhysical@@MAEXXZ   [landed: _Forward]
+OK   006a4d00 +127   agree_pdb        ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+OK   006e0880 +8b    split_fixable    ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z   [landed: ?Create@CTCDParticleEmitter@NFoot008f7bd0@@SIPAUCThing@2@JABUC3DVector@2@_N@Z]
+OK   0073a6e0 +f7    split_fixable    ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ   [landed: ?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ,?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCreatureMode@@XZ,?GetCurrentMode@CTCModeOwner@@QAEPAUCM]
+OK   0077a890 +3b1   agree_pdb        ?Create@CTCDExperienceOrb@@SIXAAVCThing@@@Z
+OK   00811190 +387   split_fixable    ??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z   [landed: ??0CEventKilledCreature@@QAE@PAVCThing@@0@Z]
+OK   008113c0 +393   agree_pdb        ?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z
+OK   00835c80 +130   split_fixable    ?Create@CThingDeadCreature@@SIPAV1@JABVC3DVector@@JABVCCharString@@ABVCAnimFilterBase@@@Z   [landed: ?Create@CThingDeadCreature@@SIPAV1@JPBVC3DVector@@JPBVCCharString@@PAVCAnimFilterBase@@@Z]
+OK   0099eae0 +13b   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +3f    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099f600 +11e   agree_pdb        ??H@YI?AVCCharString@@ABV0@PBD@Z
+OK   00a01b50 +2f9   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00bfea1a +377   agree_pdb        ??2@YAPAXI@Z
+OK   01375550 +31e   split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+FAIL RELOC_NAME: ?OnDie@CThingPhysical@@MAEXXZ -> 006a4cf0 labelled 'CThingPhysical::Kill'
+FAIL SHARED_HEADER_AVAILABLE (row) CSpecialEffectsDef: #include "engine/CSpecialEffectsDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCPhysicsBase: #include "engine/CTCPhysicsBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCEntityEvents: #include "engine/CTCEntityEvents.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMessageEventManager: #include "engine/CMessageEventManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDParticleEmitter: #include "engine/CTCDParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureDef: #include "engine/CThingCreatureDef.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingPhysical: #include "engine/CThingPhysical.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingDeadCreature: #include "engine/CThingDeadCreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCDExperienceOrb: #include "engine/CTCDExperienceOrb.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefVirtual: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDefBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCGraphicAppearance: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCLightingChannel: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CModeBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEventKilledCreature: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEventDied: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (27)

@@ -1,0 +1,5 @@
+?AddUBYTE@CGSIOverrideMusicEvent@@QAEXE@Z
+?Get@CUserProfileManager@@SIAAV1@XZ
+?PSoundManager@@3PAVCASoundManager@@A
+?SetOverrideMusic@CGSIOverrideMusicEvent@@QAEXW4EMusicSetType@@_N@Z
+__fltused

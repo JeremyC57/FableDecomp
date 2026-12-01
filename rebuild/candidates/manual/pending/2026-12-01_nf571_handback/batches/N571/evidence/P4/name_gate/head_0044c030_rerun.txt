@@ -1,0 +1,7 @@
+0044c030 CPlayerManager::`scalar_deleting_destructor' RELOCATION_MATCH
+FAIL 0044a140 +4     split_fixable    ?RealDtor@CPlayerManager@@QAEXXZ   [landed: ??1CPlayerManager@@UAE@XZ]
+FAIL 0044c030 self   agree_unverified ?CPlayerManager_scalar_deleting_destructor@CPlayerManager@@QAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+FAIL RELOC_NAME: ?RealDtor@CPlayerManager@@QAEXXZ -> 0044a140 labelled 'CPlayerManager::~CPlayerManager'
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerManager: #include "engine/CPlayerManager.h"
+NAME_GATE FAIL (4)

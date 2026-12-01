@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00935160   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00935160   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+00935160   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00935160   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00935160   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00935160   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00935160   RELOCATION_MATCH PASS   Check
+
+WINS: 1
+  00935160 RELOCATION_MATCH _global::?Check@Condition@NCondition00935160@@QAE_NXZ

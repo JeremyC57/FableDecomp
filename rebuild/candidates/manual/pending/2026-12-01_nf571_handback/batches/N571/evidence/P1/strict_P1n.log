@@ -1,0 +1,28 @@
+addr       parity           behav  name
+00434a00   RELOCATION_MATCH PASS   Forward_GetFadeInOutAlpha_member0x70_00434a00
+00434f60   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+00434f60   HEADER_POLICY    -      WorldUpdate
+00416c8a   WARN SHARED_HEADER_AVAILABLE CPixelFormat (engine/CPixelFormat.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CGraphicDataBankInit (engine/CGraphicDataBankInit.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+00416c8a   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00416c8a   HEADER_POLICY    -      InitGraphics
+00405350   WARN RELOC_NAME: _g_FableImeEnabled_013B7CD8 -> 013b7cd8 labelled 'NUISystem::CIME gIME'
+00405350   RELOCATION_MATCH PASS   LoadIMESettings
+00438310   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00438310   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00438310   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00438310   HEADER_POLICY    -      ToggleLiveGui
+00456903   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00456903   HEADER_POLICY    -      PersistTransfer_00456903
+004550ac   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CEngineGraphic (engine/CEngineGraphic.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004550ac   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+004550ac   HEADER_POLICY    -      CInventoryDef
+
+WINS: 2
+  00434a00 RELOCATION_MATCH _global::?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ
+  00405350 RELOCATION_MATCH NUISystem::CIME::?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z

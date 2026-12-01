@@ -1,0 +1,10 @@
+# defined: lost / gained
+< ??0CSphere@@QAE@MABVC3DVector@@@Z
+> ??0CSphere@NBBBMaths@@QAE@MABVC3DVector@@@Z
+# undefined: lost / gained
+< ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z
+< ?GetFirstIntersectionWithFiniteLine@CSphere@@QBE_NABVC3DVector@@0PAV2@1@Z
+> ?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z
+> ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

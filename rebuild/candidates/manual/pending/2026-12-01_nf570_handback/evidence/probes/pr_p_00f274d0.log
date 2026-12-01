@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00f274d0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00f274d0   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00f274d0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00f274d0   WARN SHARED_HEADER_AVAILABLE CHeroSoulsCreatureDef (engine/CHeroSoulsCreatureDef.h)
+00f274d0   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableVectorGenericType (engine/CPersistContext_TransferableVectorGenericType.h)
+00f274d0   WARN SHARED_HEADER_AVAILABLE CPersistContext_TransferableVector (engine/CPersistContext_TransferableVector.h)
+00f274d0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00f274d0   RELOCATION_MATCH PASS   Transfer<CCreatureEntry>
+
+WINS: 1
+  00f274d0 RELOCATION_MATCH CPersistContext::Transfer

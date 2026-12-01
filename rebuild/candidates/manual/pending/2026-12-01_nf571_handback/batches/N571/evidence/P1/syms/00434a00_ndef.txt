@@ -1,0 +1,3 @@
+?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ
+@comp.id
+@feat.00

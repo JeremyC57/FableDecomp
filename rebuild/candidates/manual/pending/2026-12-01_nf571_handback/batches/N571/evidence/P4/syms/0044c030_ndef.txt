@@ -1,0 +1,9 @@
+??$_Destroy@VCCharString@@@@YAXPAVCCharString@@0@Z
+??1?$CMallocVector@PAVCPlayer@@@@QAE@XZ
+??1?$CMallocVector@VCCharString@@@@QAE@XZ
+??1CPlayerManager@@UAE@XZ
+??_7CPlayerManager@@6B@
+??_GCCharString@@QAEPAXI@Z
+??_GCPlayerManager@@UAEPAXI@Z
+@comp.id
+@feat.00

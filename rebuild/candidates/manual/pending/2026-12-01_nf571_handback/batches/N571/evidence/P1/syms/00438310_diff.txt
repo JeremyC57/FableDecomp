@@ -1,0 +1,8 @@
+# defined: lost / gained
+< ?AddLong@CGameEvent@@QAEXJ@Z
+> ?AddSLONG@CGameEvent@@QAEXJ@Z
+# undefined: lost / gained
+> ?AddData@CGameEvent@@QAEXJPBX@Z
+< ?Copy@CMemoryBuffer@@QAEXKPBX@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

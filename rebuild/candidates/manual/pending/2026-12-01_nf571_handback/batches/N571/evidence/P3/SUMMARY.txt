@@ -1,0 +1,4 @@
+00408900	leaf=[?GetMaxResolution@CUserProfileManager@@QBEKXZ] defined=[?GetMaxResolution@CUserProfileManager@@QBEKXZ ]	LEAF RAW_EQUAL 143/143 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00409140	leaf=[?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z] defined=[?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z ]	LEAF RAW_EQUAL 126/126 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00409090	leaf=[?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ] defined=[?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ ]	LEAF RAW_EQUAL 174/174 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+G569_DONE

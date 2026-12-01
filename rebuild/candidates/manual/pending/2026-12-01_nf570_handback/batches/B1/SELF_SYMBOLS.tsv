@@ -1,0 +1,16 @@
+address	symbol	status	leaf_given	current_line
+00834760	?WorldUpdate@CThingAICreature@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingAICreature@@UAE_NXZ	-
+00891220	?OverrideMusic@CGameScriptInterface@@UBEXW4EMusicSetType@@_N1@Z	RELOCATION_MATCH	?OverrideMusic@CGameScriptInterface@@UBEXW4EMusicSetType@@_N1@Z	-
+00af7ca0	?CDecal_Delete@@YIXPAUCDecal@@@Z	RELOCATION_MATCH	?CDecal_Delete@@YIXPAUCDecal@@@Z	-
+007f6df0	??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z	-
+00935160	?Check@Condition@NCondition00935160@@QAE_NXZ	RELOCATION_MATCH	?Check@Condition@NCondition00935160@@QAE_NXZ	-
+00968230	?WalkToPoint@CAIStateGroupTavernKeeperMethods@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z	RELOCATION_MATCH	?WalkToPoint@CAIStateGroupTavernKeeperMethods@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z	-
+0093a080	?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAEXXZ	-
+00814d10	?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z	RELOCATION_MATCH	?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z	-
+00663f50	?OnDie@CThingCreatureBase@@UAEXXZ	RELOCATION_MATCH	?OnDie@CThingCreatureBase@@UAEXXZ	-
+009c53a0	?ProcessReads@CFileInstaller@@IAEXXZ	RELOCATION_MATCH	?ProcessReads@CFileInstaller@@IAEXXZ	-
+006ac910	?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z	RELOCATION_MATCH	?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z	?Create@CThingPlayerCreature@NFactory006ac910@@SIPAU12@HABUC3DVector@2@HH@Z
+0098f0f0	?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z	RELOCATION_MATCH	?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z	-
+006e11f0	?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z	RELOCATION_MATCH	?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z	-
+00814e10	?IsPosInside@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@@Z	RELOCATION_MATCH	?IsPosInside@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@@Z	-
+00814f90	?GetBoundingSphere@CPhysicalPrimitiveSphere@@QBEXPAVCThing@@AAVC3DVector@@AAM@Z	RELOCATION_MATCH	?GetBoundingSphere@CPhysicalPrimitiveSphere@@QBEXPAVCThing@@AAVC3DVector@@AAM@Z	-

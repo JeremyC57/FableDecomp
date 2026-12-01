@@ -1,0 +1,7 @@
+00434a00 _global::Forward_GetFadeInOutAlpha_member0x70_00434a00 RELOCATION_MATCH
+FAIL 004348d0 +4     split_fixable    ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ   [landed: ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ]
+FAIL 00434a00 self   split_fixable    ?GetLetterBoxAlpha@CDisplayEngine_Methods@@QBEMXZ   [landed: ?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ]
+FAIL SHARED_HEADER_AVAILABLE (row) CLetterBoxModeInfo: #include "engine/CLetterBoxModeInfo.h"
+FAIL LOCAL_CLASS CFadeInFadeOutBase_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDisplayEngine_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

@@ -1,0 +1,6 @@
+head leaf ?Create@CThingPlayerCreature@NFactory006ac910@@SIPAU12@HABUC3DVector@2@HH@Z 273
+new  leaf ?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z 273
+RENAME ??0CThingPlayerCreature@NFactory006ac910@@QAE@XZ -> ??0CThingPlayerCreature@@QAE@XZ
+RENAME ?Allocate@NFactory006ac910@@YIPAXI_N@Z -> ??2CThing@@KIPAXI_N@Z
+RENAME ?ConstructFromParams@CThingPlayerCreature@NFactory006ac910@@QAE_NHABUC3DVector@2@HH@Z -> ?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
+LEAF RAW_EQUAL 273/273 RELOC_OFFSETS_EQUAL

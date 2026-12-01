@@ -1,0 +1,3 @@
+?operator_new@@YIPAXI@Z
+@comp.id
+@feat.00

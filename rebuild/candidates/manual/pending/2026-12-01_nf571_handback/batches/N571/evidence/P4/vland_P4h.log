@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0044c030   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 0044c030.obj; graded the largest function
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 0044c030.obj; graded the largest function
+0044c030   WARN RELOC_NAME: ?RealDtor@CPlayerManager@@QAEXXZ -> 0044a140 labelled 'CPlayerManager::~CPlayerManager'
+0044c030   WARN STANDIN_LEAF ?CPlayerManager_scalar_deleting_destructor@CPlayerManager@@QAEPAXI@Z (catalog CPlayerManager::`scalar_deleting_destructor'; names another function)
+0044c030   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  0044c030 RELOCATION_MATCH CPlayerManager::`scalar_deleting_destructor'

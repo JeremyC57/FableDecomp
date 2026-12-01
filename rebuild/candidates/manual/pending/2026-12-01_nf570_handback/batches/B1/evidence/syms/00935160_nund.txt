@@ -1,0 +1,9 @@
+?GetFrame@CWorld@@SIJXZ
+?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ
+?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ
+?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ
+?IsAwarenessOfThingDirect@CTCPerceiveThing@@QBE_NXZ
+?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ
+?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ
+__fltused

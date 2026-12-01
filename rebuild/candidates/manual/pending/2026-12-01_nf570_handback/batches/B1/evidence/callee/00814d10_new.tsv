@@ -1,0 +1,4 @@
+00661f90	?GetCombatRadius@CThingCreatureBase@@QBEMXZ	x1
+00814c70	?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z	x1
+00a58790	?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z	x1
+0129ba3c	__real@38d1b717	x1

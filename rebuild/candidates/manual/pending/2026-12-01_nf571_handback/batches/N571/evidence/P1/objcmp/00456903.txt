@@ -1,0 +1,4 @@
+head leaf ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z 69
+new  leaf ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z 69
+RENAME ?LM_Handle3@@YIXPAXUPBox@@@Z -> ?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z
+LEAF RAW_EQUAL 69/69 RELOC_OFFSETS_EQUAL

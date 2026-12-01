@@ -1,0 +1,12 @@
+00408900	??0CDisplayModeVector@@QAE@ABU0@@Z	00410460	GONE
+00408900	_free	00bfea14	REPRODUCES
+00408900	??0?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@ABV01@@Z	00410460	NEW (untabled)
+00408900	?g_MaxResolutionWidth@@3JA	01375084	NEW (tabled under another witness)
+00409140	?GetSupportedAntialiasingLevels@CDisplayManager@@QAEXAAUCLongVector@@@Z	009c05c0	GONE
+00409140	?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z	009c05c0	NEW (tabled under another witness)
+00409140	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	009a4ec0	NEW (tabled under another witness)
+00409140	_free	00bfea14	NEW (tabled under another witness)
+00409090	?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z	009c05c0	NEW (tabled under another witness)
+00409090	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	009a4ec0	NEW (tabled under another witness)
+00409090	?g_MaxAntialiasing@@3JA	01375080	NEW (tabled under another witness)
+00409090	_free	00bfea14	NEW (tabled under another witness)

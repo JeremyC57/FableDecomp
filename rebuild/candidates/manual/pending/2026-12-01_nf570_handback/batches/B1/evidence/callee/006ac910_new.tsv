@@ -1,0 +1,11 @@
+004c7380	??2CThing@@KIPAXI_N@Z	x1
+004c9ca0	?DoActivationSequence@CThing@@QAE_NXZ	x1
+0052ab20	??0CThingPlayerCreature@@QAE@XZ	x1
+006a06e0	??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z	x1
+006a9dd0	?ConstructFromParams@CThingPlayerCreature@@IAE_NJABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z	x1
+0099a300	??1CBaseClass@NFactory006ac910@@UAE@XZ	x1
+0099eae0	??1CCharString@@QAE@XZ	x2
+0099ebf0	??0CCharString@@QAE@PBDH@Z	x2
+009e9f40	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	x2
+0125d1ec	??_C@_0BP@MCLEIALK@CThingPlayerCreature?3?3Create?52?$AA@	x1
+0125d20c	??_C@_0BP@OJJJNDHJ@CThingPlayerCreature?3?3Create?51?$AA@	x1

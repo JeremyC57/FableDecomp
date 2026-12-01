@@ -1,0 +1,5 @@
+0044c030 CPlayerManager::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   0044a140 +4     split_fixable    ??1CPlayerManager@@UAE@XZ   [landed: ?RealDtor@CPlayerManager@@QAEXXZ]
+OK   0044c030 self   agree_pdb        ??_GCPlayerManager@@UAEPAXI@Z
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

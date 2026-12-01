@@ -1,0 +1,4 @@
+1c1
+< 004348d0	?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ	x1
+---
+> 004348d0	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ	x1

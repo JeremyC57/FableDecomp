@@ -1,0 +1,3 @@
+?CPlayerManager_scalar_deleting_destructor@CPlayerManager@@QAEPAXI@Z
+@comp.id
+@feat.00

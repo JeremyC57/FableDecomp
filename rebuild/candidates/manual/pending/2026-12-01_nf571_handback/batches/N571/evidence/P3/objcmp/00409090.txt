@@ -1,0 +1,4 @@
+head leaf ?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ 174
+new  leaf ?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ 174
+RENAME ?GetSupportedAntialiasingLevels@CDisplayManager@@QAEXAAUCLongVector@@@Z -> ?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z
+LEAF RAW_EQUAL 174/174 RELOC_OFFSETS_EQUAL

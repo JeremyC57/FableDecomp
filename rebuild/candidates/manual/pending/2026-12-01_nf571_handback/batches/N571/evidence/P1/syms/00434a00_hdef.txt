@@ -1,0 +1,3 @@
+?GetLetterBoxAlpha@CDisplayEngine_Methods@@QBEMXZ
+@comp.id
+@feat.00

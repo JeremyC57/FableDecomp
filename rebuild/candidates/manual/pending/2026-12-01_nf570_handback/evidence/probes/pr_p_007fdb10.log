@@ -1,0 +1,13 @@
+addr       parity           behav  name
+007fdb10   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNotList (engine/CThingFilter_IsNotList.h)
+007fdb10   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsWithinArea (engine/CThingFilter_IsWithinArea.h)
+007fdb10   RELOCATION_MATCH PASS   GetAllThingsInRoughArea<CFilter_Bind3<IsNotList,IsWithinArea,IsAffectedByObstructions>>
+
+WINS: 1
+  007fdb10 RELOCATION_MATCH CThingSearchTools::?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z

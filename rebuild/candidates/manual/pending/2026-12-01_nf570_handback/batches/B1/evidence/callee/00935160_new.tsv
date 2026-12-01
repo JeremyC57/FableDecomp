@@ -1,0 +1,10 @@
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+00449960	?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ	x1
+00487dd0	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	x1
+0049d870	?GetFrame@CWorld@@SIJXZ	x1
+004c73d0	?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ	x2
+00643b3b	?IsAwareOfThing@CTCPerceiveThing@@QBE_NXZ	x1
+00744430	?IsAwarenessOfThingDirect@CTCPerceiveThing@@QBE_NXZ	x1
+007446a0	?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ	x1
+008fcf80	?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ	x1

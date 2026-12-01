@@ -1,5 +1,5 @@
 // CThreadedFileManager::AddObject(const CThreadedFileObjectDesc& desc, CThreadedFile* file) -- under the lock, create a file object for the request with the next UID and a fresh OVERLAPPED block, register it in the UID map and in its device/priority pending queue, wake the loader thread and return the UID
-// Leaf: AddObject
+// Leaf: ?AddObject@CThreadedFileManager@@QAEKABVCThreadedFileObjectDesc@@PAVCThreadedFile@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098F0F0, length 239 bytes (`ret 8`; 240 with padding).
 // Callees: EnterCriticalSection / LeaveCriticalSection / GlobalAlloc / SetEvent (IAT 0x0143FE0C / 0x0143FE10 /
 // 0x0143FDD4 / 0x0143FDE0), operator new @ 0x00BFEA1A, map<unsigned long, CFileObject*>::operator[] @ 0x009913D0
@@ -34,43 +34,39 @@ class CThreadedFileObjectDesc { public:                   // 24 bytes
     long                   Priority;               // +0x14 EThreadedFilePriority
     CThreadedFileObjectDesc() : PDst(0), FilePos(0), Size(0), PCallback(0), QueueWhenFinished(true), Priority(3) { }
 };
-class CThreadedFileManager;
-struct CFileObject {                               // CThreadedFileManager::CFileObject (0x40 bytes)
-    CThreadedFileObjectDesc Desc;                  // +0x00
-    unsigned long           UID;                   // +0x18
-    long                    LoadingStatus;         // +0x1c EFileLoadingStatus
-    void*                   Overlapped;            // +0x20 _OVERLAPPED*
-    CThreadedFileManager*   PManager;              // +0x24
-    CThreadedFile*          PFile;                 // +0x28
-    double                  ReadStartTimeStamp;    // +0x30
-    double                  RequestTimeStamp;      // +0x38
-    CFileObject() : Overlapped(0) { }
-};
-struct CPendingObjectSortKey {
-    CFileObject* Object;
-    CPendingObjectSortKey(CFileObject* object) : Object(object) { }
-};
-struct CPendingMap {                               // map<CPendingObjectSortKey, CFileObject*>, 12 bytes
-    unsigned char m_allocator;
-    void*         m_head;
-    unsigned long m_size;
-    CFileObject*& operator[](const CPendingObjectSortKey& key);   // 0x00991350
-};
-struct CPendingObjectMap {                         // 16 bytes in retail
-    CPendingMap Objects;                           // +0x00
-    void*       NextObject;                        // +0x0c
-};
-struct CObjectMap {                                // Objects: map<unsigned long, CFileObject*> (12 bytes in retail)
-    void*         head;
-    unsigned long size;
-    unsigned long _compare;
-    CFileObject*& operator[](const unsigned long& key);   // 0x009913D0
-};
+// Naming (NF570, 2026-12-01): the two map index calls take their PDB spellings (T1 tracker; the target self rows' Leaf): the file
+//   object and the sort key are CThreadedFileManager's nested classes (engine/CThreadedFileManager.h, Ego_r names) and the two maps
+//   are STLport std::map (stlport/fable_map.h, whose default operator[] is a declaration: the call stays out of line):
+//   0x009913D0 ??A?$map@KPAVCFileObject@CThreadedFileManager@@...@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABK@Z (was
+//     ??ACObjectMap@@QAEAAPAUCFileObject@@ABK@Z)
+//   0x00991350 ??A?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@...@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABVCPendingObjectSortKey@3@@Z
+//     (was ??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z)
+#include "stlport/fable_map.h"
 class CThreadedFileManager { public:
+    class CFileObject { public:                    // 0x40 bytes
+        CThreadedFileObjectDesc Desc;              // +0x00
+        unsigned long           UID;               // +0x18
+        long                    LoadingStatus;     // +0x1c EFileLoadingStatus
+        void*                   Overlapped;        // +0x20 _OVERLAPPED*
+        CThreadedFileManager*   PManager;          // +0x24
+        CThreadedFile*          PFile;             // +0x28
+        double                  ReadStartTimeStamp;    // +0x30
+        double                  RequestTimeStamp;      // +0x38
+        CFileObject() : Overlapped(0) { }
+    };
+    class CPendingObjectSortKey { public:
+        CFileObject* Object;
+        CPendingObjectSortKey(CFileObject* object) : Object(object) { }
+        bool operator<(const CPendingObjectSortKey&) const;
+    };
+    class CPendingObjectMap { public:              // 16 bytes in retail
+        std::map<CPendingObjectSortKey, CFileObject*> Objects;     // +0x00
+        void*       NextObject;                    // +0x0c
+    };
     void*                 m_vtable;                // +0x000
     CPendingObjectMap     DeviceQueue[2][7];       // +0x004
     unsigned char         _padE4[0x13c - 0xe4];    // device levels, time slices, current object
-    CObjectMap            Objects;                 // +0x13c
+    std::map<unsigned long, CFileObject*> Objects; // +0x13c
     bool                  Initialised;             // +0x148
     bool                  ExitThread;              // +0x149
     bool                  ThreadFinished;          // +0x14a

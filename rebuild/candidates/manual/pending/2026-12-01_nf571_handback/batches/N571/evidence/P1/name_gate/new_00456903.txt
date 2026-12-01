@@ -1,0 +1,10 @@
+00456903 _global::PersistTransfer_00456903 RELOCATION_MATCH
+FAIL 00404500 +f     split_fixable    ?Prof_Enter@@YGXPBD@Z   [landed: ?CheckCRC@CPersistContext@@IAEXPBD@Z,?Marker@@YGXPBD@Z,?PrepShadow@@YGXH@Z,?ProfileEnter@@YGXH@Z,?SomeGlobalFunc@@YGXPBX@Z,_EnterShadowScope@4]
+FAIL 00456903 self   split_unknown    ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z   [landed: ??$Transfer@VC3DVector@@@CPersistContext@@QAEXAAVC3DVector@@@Z,?PutB@CPersistContext@@QAEXPAX@Z,?Transfer@CPersistContext@@QAEXAAVC3DVector@@@Z]
+OK   00993fd0 +24    split_fixable    ?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z   [landed: ?LM_Handle3@@YIXPAXUPBox@@@Z]
+FAIL 009950f0 +33    split_fixable    ?LM_Handle2@@YI?AUVec12@@PAX@Z   [landed: ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ]
+FAIL RELOC_NAME: ?Prof_Enter@@YGXPBD@Z -> 00404500 labelled 'CPersistContext::CheckCRC'
+FAIL RELOC_NAME: ?LM_Handle2@@YI?AUVec12@@PAX@Z -> 009950f0 labelled 'CDataInputStream::Read3DVector'
+FAIL SHARED_HEADER_AVAILABLE (row) CEngineLightingManager: #include "engine/CEngineLightingManager.h"
+FAIL LOCAL_CLASS Vec12: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

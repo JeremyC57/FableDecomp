@@ -1,0 +1,9 @@
+# defined: lost / gained
+> ?Maps@CThingSearchTools_Calls@@QBEAAU?$RetailVector@PAVCThingMap@NThingMap@@@@XZ
+# undefined: lost / gained
+< ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
+< ?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z
+> ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
+> ?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

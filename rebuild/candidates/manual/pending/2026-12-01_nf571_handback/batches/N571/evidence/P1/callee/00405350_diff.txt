@@ -1,0 +1,4 @@
+3c3
+< 00405a60	?TransferSignedChar@CPersistContext@@QAEXPBDAACABC@Z	x6
+---
+> 00405a60	??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z	x6

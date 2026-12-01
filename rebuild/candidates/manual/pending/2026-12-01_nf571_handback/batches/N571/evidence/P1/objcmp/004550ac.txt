@@ -1,0 +1,3 @@
+head leaf ??0CInventoryDef@@QAE@XZ 1016
+new  leaf ??0CInventoryDef@@QAE@XZ 1016
+LEAF RAW_EQUAL 1016/1016 RELOC_OFFSETS_EQUAL

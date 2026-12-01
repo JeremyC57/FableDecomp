@@ -1,0 +1,6 @@
+0041649c	?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z	x1
+00449700	?GetMainPlayerNumber@CPlayerManager@@QBEJXZ	x2
+009f1760	?AddData@CGameEvent@@QAEXJPBX@Z	x1
+00bfe9f9	@__security_check_cookie@4	x1
+0139c8a8	___security_cookie	x1
+013b86a0	?PMainGameComponent@CMainGameComponent@@1PAV1@A	x3

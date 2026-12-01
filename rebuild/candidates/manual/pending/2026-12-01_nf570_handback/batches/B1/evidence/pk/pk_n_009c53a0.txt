@@ -1,0 +1,17 @@
+# leaf ?ProcessReads@CFileInstaller@@IAEXXZ  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CFileInfoPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CFileInfoPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1CSentinelList@@QAE@XZ
+NEQ	NEQ	009c4440	a,b	strong	16	609	y	y	?IsFileCopyNecessary@CFileInstaller@@QAE_NABUCFileInfoPointer@@@Z
+NEQ	NEQ	0052ada0	c	pickany	9	33	n	y	??0CCompressorZlib@@QAE@XZ
+EQ	EQ	0052ae40	bf,c	pickany	30	30	n	n	??_GCCompressorZlib@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	79	-	n	n	??1CActiveFile@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$CList@UCFileInfoPointer@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@?$CList@UCFileInfoPointer@@@@QAEAAUCFileInfoPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?push_back@?$CList@UCFileInfoPointer@@@@QAEXABUCFileInfoPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?back@?$CList@UCActiveFile@@@@QAEAAUCActiveFile@@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?push_back@?$CList@UCActiveFile@@@@QAEXABUCActiveFile@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_GCFileInfoPointer@@QAEPAXI@Z
+NEQ	NEQ	009c4330	a,b,c	strong	44	173	y	y	??0CActiveFile@@QAE@ABUCFileInfoPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	?pop_front@?$CList@UCFileInfoPointer@@@@QAEXXZ

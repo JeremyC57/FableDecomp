@@ -1,0 +1,16 @@
+??1CBankFile@N_009d6490@@UAE@XZ	00a42ce0	U
+??1CBankFile@N_009d6490@@UAE@XZ	00af2160	U
+??1CBankSecondaryBase@@UAE@XZ	009c87c0	U
+??1CBankSecondaryBase@@UAE@XZ	009cb730	U
+??1CBankSecondaryBase@@UAE@XZ	00af2160	U
+??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z	0098eff0	D
+??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@	00af2160	D
+??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@	00af2160	D
+?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	0078954d	U
+?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	0078971d	U
+?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	008e60d0	U
+?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z	0078954d	U
+?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z	0078971d	U
+?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z	008e60d0	U
+?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z	00814e10	U
+?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z	00814f90	U

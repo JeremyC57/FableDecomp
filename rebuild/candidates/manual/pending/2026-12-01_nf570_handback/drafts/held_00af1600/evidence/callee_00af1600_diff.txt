@@ -1,0 +1,12 @@
+2,3c2,3
+< 009d6490	??1CBankFile@N_009d6490@@UAE@XZ	x1
+< 009fc690	??1CBankSecondaryBase@@UAE@XZ	x1
+---
+> 009d6490	??1CBankFileAsync@@UAE@XZ	x1
+> 009fc690	??1CResourceBank@@UAE@XZ	x1
+6,7c6,7
+< 0129f380	??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@	x1
+< 0129f38c	??_7CParticleDataBank@NParticleEngine@@6BCBankFile@N_009d6490@@@	x1
+---
+> 0129f380	??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	x1
+> 0129f38c	??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@	x1

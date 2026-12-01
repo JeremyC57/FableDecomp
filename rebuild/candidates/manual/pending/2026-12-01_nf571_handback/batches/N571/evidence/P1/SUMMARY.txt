@@ -1,0 +1,8 @@
+00434a00	leaf=[?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ] defined=[?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ ]	LEAF RAW_EQUAL 9/9 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00434f60	leaf=[?WorldUpdate@CDisplayEngine@@QAEXXZ] defined=[?WorldUpdate@CDisplayEngine@@QAEXXZ ]	LEAF RAW_EQUAL 104/104 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00416c8a	leaf=[?InitGraphics@CMainGameComponent@@IAE_NXZ] defined=[?InitGraphics@CMainGameComponent@@IAE_NXZ ]	LEAF RAW_EQUAL 494/494 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00405350	leaf=[?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z] defined=[?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z ]	LEAF RAW_EQUAL 765/765 RELOC_OFFSETS_EQUAL	DRECTVE_DIFF	neq_new=0 neq_head=0	callee_diff=2
+00438310	leaf=[?ToggleLiveGui@CPlayerGui@@QAEXXZ] defined=[?ToggleLiveGui@CPlayerGui@@QAEXXZ ]	LEAF RAW_DIFF 27/180 RELOC_OFFSETS_DIFF	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+00456903	leaf=[?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z] defined=[?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z ]	LEAF RAW_EQUAL 69/69 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+004550ac	leaf=[??0CInventoryDef@@QAE@XZ] defined=[??0CInventoryDef@@QAE@XZ ]	LEAF RAW_EQUAL 1016/1016 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=1 neq_head=1	callee_diff=0
+G569_DONE

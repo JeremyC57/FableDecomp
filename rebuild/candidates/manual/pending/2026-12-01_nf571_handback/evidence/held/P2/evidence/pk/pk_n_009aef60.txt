@@ -1,0 +1,22 @@
+# leaf ?CreateSymbolsFromPathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@_N@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	00401630	b	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetPathname@CDiskFileWin32@@QBE?AVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAVCWideString@@I@Z
+EQ_AMBIG	EQ	0040ec50	b,c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0043dd40	c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	EQ	0043f960	c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	004852d1	c	pickany	30	28	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	NEQ	005d8135	c	pickany	30	28	n	n	??_GCWideString@@QAEPAXI@Z
+EQ_AMBIG	EQ	00a606f0	c	pickany	30	30	n	n	??_GCWideString@@QAEPAXI@Z
+NEQ	NEQ	00412330	a,a2,b	pickany	225	280	y	y	?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
+NEQ	NEQ	00412130	b	pickany	51	49	n	n	??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+EQ	EQ	004128a0	b	pickany	59	59	n	n	?push_back@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXABVCWideString@@@Z

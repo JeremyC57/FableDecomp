@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@XZ
+??0CDefString@@QAE@XZ
+??0CEngineGraphic@@QAE@XZ
+??0CInventoryDef@@QAE@XZ
+??0CRetailVector@@QAE@XZ
+??_7CInventoryDef@@6B@
+??_GCInventoryDef@@UAEPAXI@Z
+@comp.id
+@feat.00

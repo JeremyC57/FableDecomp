@@ -125,18 +125,24 @@ class CFileInstaller { public:
     unsigned char             _pad[0x38];
     CList<CFileInfoPointer>   FilesToCopy;                  // +0x38
     CList<CFileInfoPointer>   FilesToFinish;                // +0x3c
-    CList<CActiveFile>        ActiveFiles;                  // +0x40
+    CList< ::CActiveFile>     ActiveFiles;                  // +0x40
     CCharStringSet            CompletedFiles;               // +0x44
-    CActiveFile*              PCurrentReadFile;             // +0x50
-    CActiveFile*              PCurrentWriteFile;
+    ::CActiveFile*            PCurrentReadFile;             // +0x50
+    ::CActiveFile*            PCurrentWriteFile;
     long                      NoActiveReads;                // +0x58
     long                      NoActiveWrites;               // +0x5c
     unsigned char             _pad60[0x20];
     bool                      Completed;                    // +0x80
     bool IsFileCopyNecessary(const CFileInfoPointer& info); // 0x009C4440
-    void StartRead(CActiveFile* file);                      // 0x009C3590
-    void ProcessRead(CActiveFile* file);                    // 0x009C3AE0
+    // Naming (NF570, 2026-12-01): callee-only rebind of two calls to their PDB spellings (T1 tracker; the target self rows' Leaf;
+    //   engine/CFileInstaller.h declares both, protected, on the nested CActiveFile): the nested class is forward-declared only
+    //   and the row's ::CActiveFile view is passed by reference (same address):
+    //   0x009C3590 ?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z (was ?StartRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z)
+    //   0x009C3AE0 ?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z (was ?ProcessRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z)
+    class CActiveFile;
     protected:
+    void StartReadingFile(CActiveFile& file);               // 0x009C3590
+    void ProcessActiveFileForRead(CActiveFile& file);       // 0x009C3AE0
     void ProcessReads();
     public:
 };
@@ -157,7 +163,7 @@ void CFileInstaller::ProcessReads()
 {
     if (NoActiveWrites + NoActiveReads >= 1)
         return;
-    CActiveFile* current = PCurrentReadFile;
+    ::CActiveFile* current = PCurrentReadFile;
     if (current && current->NoBytesRead >= current->InputSize) {
         if (current->SrcFileHandle != INVALID_HANDLE_VALUE) {
             CloseHandle(current->SrcFileHandle);
@@ -168,8 +174,8 @@ void CFileInstaller::ProcessReads()
     while (PCurrentReadFile == 0 && !FilesToCopy.empty()) {
         const CFileInfoPointer info = FilesToCopy.front();
         if (IsFileCopyNecessary(info)) {
-            ActiveFiles.push_back(CActiveFile(info));
-            StartRead(&ActiveFiles.back());
+            ActiveFiles.push_back(::CActiveFile(info));
+            StartReadingFile(reinterpret_cast<CFileInstaller::CActiveFile&>(ActiveFiles.back()));
             PCurrentReadFile = &ActiveFiles.back();
             FilesToFinish.push_back(info);
         } else {
@@ -181,5 +187,5 @@ void CFileInstaller::ProcessReads()
             Completed = true;
     }
     if (PCurrentReadFile)
-        ProcessRead(PCurrentReadFile);
+        ProcessActiveFileForRead(*reinterpret_cast<CFileInstaller::CActiveFile*>(PCurrentReadFile));
 }

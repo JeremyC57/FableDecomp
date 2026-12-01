@@ -1,0 +1,18 @@
+batch	tag	address	line	action	note
+N571	nf287	0x00434CD0	73	close	port: P1 0x00434F60 binds the PDB self ?SetAboutToRun@CDisplayEngine@@QAEXXZ (dry run: agree_pdb)
+N571	nf301	0x009E3830	469	pull_and_restore	relocation target of a P1 row, spelling unchanged by P1
+N571	nf303	0x0099EAE0	604	pull_and_restore	relocation target of a P1 row, spelling unchanged by P1
+N571	nf303	0x00450142	618	close	port (census): 0x0044C71F binds ?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z; dry run split_fixable -> agree_pdb
+N571	nf303	0x009950F0	654	pull_and_restore	relocation target of a P1 row, spelling unchanged by P1
+N571	nf303	0x00993FD0	656	close	port: P1 0x00456903 binds ?Write3DVector@CDataOutputStream@@ (dry run: agree_pdb)
+N571	nf303	0x009C05C0	665	close	port (census): 0x00409140 and 0x00409090 bind ?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z; dry run split_fixable -> agree_pdb
+N571	nf303	0x004348D0	692	pull_and_restore	target of 0x00434A00; the respell moves 0x00434A00 to the PDB spelling but 0x004364C0 still binds the stand-in (HAND rewitness), stays split_fixable
+N571	nf303	0x009F1760	699	pull_and_restore	target of 0x00438310; respelled to the PDB AddData, but 0x00773B20 / 0x00689DF0 still bind ?Copy@CMemoryBuffer (HAND rewitness), stays split_fixable
+N571	nf303	0x00430370	734	close	table: P1 re-derives 0x004550AC's stale line to ??0CParentDefClassBase@@QAE@XZ (dry run: agree_pdb; the identity is the PDB self already landed)
+N571	nf303	0x00404500	738	pull_and_restore	relocation target of a P1 row, spelling unchanged by P1
+N571	nf303	0x0044A140	747	close	port (census): the Option S thin row 0x0044C030 binds ??1CPlayerManager@@UAE@XZ; dry run split_fixable -> agree_pdb
+N571	nf303	0x00405A60	917	close	port: P1 0x00405350 binds ??$Transfer@E@CPersistContext@@ (dry run: agree_pdb)
+N571	nf303	0x00410460	949	close	port (census): 0x00408900 binds the Ego_r.pdb self ??0?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@ABV01@@Z; dry run split_fixable -> agree_pdb
+N571	nf308	0x009E9F40	1123	pull_and_restore	relocation target of a P1 row, spelling unchanged by P1
+N571	nf314	0x0099EBF0	1430	pull_and_restore	relocation target of a P1 row, spelling unchanged by P1
+N571	nf404	0x0099EAE0	3175	pull_and_restore	relocation target of a P1 row, spelling unchanged by P1

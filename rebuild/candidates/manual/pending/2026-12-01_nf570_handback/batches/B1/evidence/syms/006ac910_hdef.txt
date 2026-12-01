@@ -1,0 +1,9 @@
+??0C3DVector@NFactory006ac910@@QAE@MMM@Z
+??0CRightHandedSet@NFactory006ac910@@QAE@XZ
+??1CTCParamsPhysicsBase@NFactory006ac910@@UAE@XZ
+??2@YAPAXIPAX@Z
+??_C@_0BP@MCLEIALK@CThingPlayerCreature?3?3Create?52?$AA@
+??_C@_0BP@OJJJNDHJ@CThingPlayerCreature?3?3Create?51?$AA@
+?Create@CThingPlayerCreature@NFactory006ac910@@SIPAU12@HABUC3DVector@2@HH@Z
+@comp.id
+@feat.00

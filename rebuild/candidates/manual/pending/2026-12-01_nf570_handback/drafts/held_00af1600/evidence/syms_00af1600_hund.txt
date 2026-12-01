@@ -1,0 +1,8 @@
+??1CBankFile@N_009d6490@@UAE@XZ
+??1CBankSecondaryBase@@UAE@XZ
+??1CSymbolMap@@QAE@XZ
+??3@YAXPAX@Z
+??_ECParticleDataBank@NParticleEngine@@UAEPAXI@Z
+??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z
+?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z
+_free

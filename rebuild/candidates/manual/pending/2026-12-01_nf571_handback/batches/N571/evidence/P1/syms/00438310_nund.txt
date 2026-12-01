@@ -1,0 +1,6 @@
+?AddData@CGameEvent@@QAEXJPBX@Z
+?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z
+?GetMainPlayerNumber@CPlayerManager@@QBEJXZ
+?PMainGameComponent@CMainGameComponent@@1PAV1@A
+@__security_check_cookie@4
+___security_cookie

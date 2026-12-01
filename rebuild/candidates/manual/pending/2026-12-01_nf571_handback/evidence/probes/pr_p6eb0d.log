@@ -1,0 +1,6 @@
+addr       parity           behav  name
+009b6eb0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b6eb0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009b6eb0   DIFFER(153v135)  PASS   DeallocateUnusedMemory
+
+WINS: 0

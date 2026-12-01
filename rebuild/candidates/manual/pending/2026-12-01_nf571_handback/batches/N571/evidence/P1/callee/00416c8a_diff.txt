@@ -1,0 +1,4 @@
+10c10
+< 009be750	?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKPAVCPixelFormat@@@Z	x1
+---
+> 009be750	?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	x1

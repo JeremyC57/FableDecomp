@@ -1,0 +1,10 @@
+# defined: lost / gained
+> ?Group@CAIStateGroupTavernKeeperMethods@@QAEPAUCAIStateGroup_TavernKeeper@@XZ
+> ?Group@CAIStateGroupTavernKeeperMethods@@QBEPBUCAIStateGroup_TavernKeeper@@XZ
+# undefined: lost / gained
+< ?AIAction_LookAtPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@JM@Z
+< ?AIAction_MoveToPos@CAIStateGroupTavernKeeperMethods@@QAEJJVC3DVector@@PA_NJ_N2PAVCThing@@2M@Z
+> ?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z
+> ?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

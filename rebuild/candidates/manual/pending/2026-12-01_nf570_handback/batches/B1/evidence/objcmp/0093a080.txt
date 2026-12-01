@@ -1,0 +1,5 @@
+head leaf ?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAEXXZ 825
+new  leaf ?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@QAEXXZ 825
+RENAME ??0CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z -> ??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z
+RENAME ??1CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@XZ -> ??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ
+LEAF RAW_EQUAL 825/825 RELOC_OFFSETS_EQUAL

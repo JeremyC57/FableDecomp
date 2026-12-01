@@ -1,0 +1,8 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ??0CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z
+> ??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z
+< ??1CCreatureAction_DeclarePlayerACriminal@N_00910c30@@QAE@XZ
+> ??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ
+# vt/dtor defs HEAD: 2 new: 2
+# VTDEF_EQUAL

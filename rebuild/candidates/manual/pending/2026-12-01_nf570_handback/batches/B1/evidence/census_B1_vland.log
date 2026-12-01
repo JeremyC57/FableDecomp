@@ -1,0 +1,1131 @@
+addr       parity           behav  name
+004c73d0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+004c73d0   MATCH            PASS   GetPos
+005185f0   RELOCATION_MATCH PASS   allocator<const CThing*> > >
+00518900   RELOCATION_MATCH PASS   allocator<const CThing*> > >
+00522a20   RELOCATION_MATCH PASS   InitThingTypes
+00523790   RELOCATION_MATCH PASS   SetLevelPersistentScript
+005237f0   RELOCATION_MATCH PASS   SetGamePersistentScript
+00523910   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00523910   RELOCATION_MATCH PASS   SetGamePersistentSaveDataCompressed
+00527300   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00527300   RELOCATION_MATCH PASS   Alloc
+00529990   MATCH            PASS   IsAffectedByDamage
+00529a10   MATCH            PASS   IsAffectedByDamage
+00529a30   MATCH            PASS   IsEntitySerialisable
+00529c10   MATCH            PASS   IsEntitySerialisable
+00529c90   MATCH            PASS   IsEntitySerialisable
+0052ac10   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0052ac10   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0052ac10   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0052ac10   RELOCATION_MATCH PASS   Alloc
+0052c6a0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0052c6a0   RELOCATION_MATCH PASS   resize
+00530ec0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00530ec0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00530ec0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00530ec0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00530ec0   WARN RELOC_NAME: ??$GetDef@VCUIDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@@Z -> 0042aeda labelled 'CDefinitionManager::GetDef<NUISystem::CUIDef>'
+00530ec0   RELOCATION_MATCH PASS   LoadAndReturnDef
+0057a56c   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057a56c   MATCH            PASS   InformOfEvent
+00603000   WARN RELOC_NAME: ??$__copy@PAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@H@std@@YIPAVCUIMiniMapMarker@CTCInventoryMap@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z -> 00612f70 labelled 'std::__copy<CTCInventoryMap::CUIMiniMapMarker*,CTCInventoryMap::CUIMiniMapMarker*,int>'
+00603000   WARN RELOC_NAME: ??$GetAllLeafThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasInformation@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasInformation@@VCThingFilter_InMap@@@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z -> 00617a00 labelled 'CThingSearchTools::GetAllLeafThings<CThingAICreature, std::list<CThingAICreature *, std::allocator<CThingAICreature *>>, CFilter_Bind2<CThingFilter_HasInformation, CThingFilter_InMap>>'
+00603000   WARN RELOC_NAME: ??$GetAllLeafThings@VCThingMarker@@V?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingMarker@@V?$allocator@PBVCThingMarker@@@std@@@std@@@Z -> 00617780 labelled 'CThingSearchTools::GetAllLeafThings<CThingMarker, std::list<CThingMarker const *, std::allocator<CThingMarker const *>>, CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>>'
+00603000   WARN RELOC_NAME: ??$GetAllLeafThings@VCThingBuilding@@V?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@AAV?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z -> 00617a90 labelled 'CThingSearchTools::GetAllLeafThings<CThingBuilding, std::list<CThingBuilding const *, std::allocator<CThingBuilding const *>>, CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap>>'
+00603000   WARN RELOC_NAME: ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ -> 00437ce0 labelled 'CVertexBufferWin32::DoSizeof'
+00603000   RELOCATION_MATCH PASS   CreateMiniMapMarkers
+00618100   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00618100   RELOCATION_MATCH PASS   _M_insert_dispatch
+006186f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006186f0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+006186f0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+006186f0   WARN SHARED_HEADER_AVAILABLE CThingFilter_InMap (engine/CThingFilter_InMap.h)
+006186f0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+006186f0   RELOCATION_MATCH PASS   GetAllLeafThings
+00618790   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00618790   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00618790   WARN SHARED_HEADER_AVAILABLE CThingFilter_EnemyCreature (engine/CThingFilter_EnemyCreature.h)
+00618790   WARN SHARED_HEADER_AVAILABLE CThingFilter_InMap (engine/CThingFilter_InMap.h)
+00618790   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00618790   RELOCATION_MATCH PASS   GetAllLeafThings
+0063e590   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasNavigationInformation (engine/CThingFilter_HasNavigationInformation.h)
+0063e590   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+0063e590   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+0063e590   RELOCATION_MATCH PASS   GetNavigationLayerAt
+0063e6f0   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingGameObject@@V?$list@PBVCThingGameObject@@V?$allocator@PBVCThingGameObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@AAV?$list@PBVCThingGameObject@@V?$allocator@PBVCThingGameObject@@@std@@@std@@@Z -> 0063fae0 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingGameObject, std::list<CThingGameObject const *, std::allocator<CThingGameObject const *>>, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsNot>>'
+0063e6f0   RELOCATION_MATCH PASS   IsLineOfSight
+0063f150   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasNavigationInformation (engine/CThingFilter_HasNavigationInformation.h)
+0063f150   RELOCATION_MATCH PASS   operator()<CThingPhysical>
+0063f1e0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasNavigationInformation (engine/CThingFilter_HasNavigationInformation.h)
+0063f1e0   RELOCATION_MATCH PASS   operator()<CThingPhysical>
+0063f7c0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasNavigationInformation (engine/CThingFilter_HasNavigationInformation.h)
+0063f7c0   RELOCATION_MATCH PASS   ForEachInRoughArea<CThingPhysical,CFilter_Bind3<CThingFilter_IsNot,CThingFilter_HasNavigationInformation,CThingFilter_OverlappingBoundingBox>,CThingFindNavigationLayerAt>
+0063fae0   RELOCATION_MATCH PASS   allocator<CThingGameObject const *>>, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsNot>>
+00661640   WARN SHARED_HEADER_AVAILABLE CThingFilter_SolidToThing (engine/CThingFilter_SolidToThing.h)
+00661640   MATCH            PASS   operator()
+00662a00   RELOCATION_MATCH PASS   GetAnimFromName
+00662d80   RELOCATION_MATCH PASS   GetRandomAnimFromName
+00662ef0   RELOCATION_MATCH PASS   GetRandomAnimFromNameWithFilter
+00663340   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00663340   WARN SHARED_HEADER_AVAILABLE CHeroCombatDef (engine/CHeroCombatDef.h)
+00663340   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+00663340   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00663340   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00663340   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00663340   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00663340   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00663340   RELOCATION_MATCH PASS   GetPHeroCombatDef
+00666090   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00666090   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00666090   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00666090   RELOCATION_MATCH PASS   CThingCreatureBase
+00669300   RELOCATION_MATCH PASS   CEventDied
+00669350   MATCH            PASS   GetType
+00669360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00669850   RELOCATION_MATCH PASS   random_shuffle<CThing**,RandFunc>
+00686da0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00686da0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00686da0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00686da0   RELOCATION_MATCH PASS   GetPWorldSeed
+00688c90   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00688c90   WARN SHARED_HEADER_AVAILABLE CHeroCombatDef (engine/CHeroCombatDef.h)
+00688c90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00688c90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00688c90   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00688c90   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00688c90   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+00688c90   WARN SHARED_HEADER_AVAILABLE CInputProcessTargetLockCycleTargets (engine/CInputProcessTargetLockCycleTargets.h)
+00688c90   RELOCATION_MATCH PASS   AddToInterface
+006a7550   RELOCATION_MATCH PASS   operator()
+006a76a0   MATCH            PASS   operator()
+006a80e0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+006a80e0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsPerceivingThing (engine/CThingFilter_IsPerceivingThing.h)
+006a80e0   RELOCATION_MATCH PASS   operator()
+006c8c50   WARN SHARED_HEADER_AVAILABLE CTCEnemy (engine/CTCEnemy.h)
+006c8c50   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsAlliedWithFaction (engine/CThingFilter_IsAlliedWithFaction.h)
+006c8c50   RELOCATION_MATCH PASS   operator()
+006c8de0   WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsDeedTypeEnabled (engine/CThingFilter_IsDeedTypeEnabled.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsPerceivingThingAndIsThingPerceived (engine/CThingFilter_IsPerceivingThingAndIsThingPerceived.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsAlliedWithFaction (engine/CThingFilter_IsAlliedWithFaction.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsEnemyOfFaction (engine/CThingFilter_IsEnemyOfFaction.h)
+006c8de0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsEligibleWitness (engine/CThingFilter_IsEligibleWitness.h)
+006c8de0   RELOCATION_MATCH PASS   CThingFilter_IsEligibleWitness
+006c8e90   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsDeedTypeEnabled (engine/CThingFilter_IsDeedTypeEnabled.h)
+006c8e90   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsPerceivingThingAndIsThingPerceived (engine/CThingFilter_IsPerceivingThingAndIsThingPerceived.h)
+006c8e90   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsAlliedWithFaction (engine/CThingFilter_IsAlliedWithFaction.h)
+006c8e90   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsEnemyOfFaction (engine/CThingFilter_IsEnemyOfFaction.h)
+006c8e90   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsEligibleWitness (engine/CThingFilter_IsEligibleWitness.h)
+006c8e90   RELOCATION_MATCH PASS   operator()
+006cc800   RELOCATION_MATCH PASS   FrameUpdate
+006ce300   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+006ce730   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ce730   WARN SHARED_HEADER_AVAILABLE CNavigatorBase (engine/CNavigatorBase.h)
+006ce730   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+006ce730   RELOCATION_MATCH PASS   operator()
+006ce800   RELOCATION_MATCH PASS   ForEachInRoughArea<CThing,CThingFilter_IsNot,FrameUpdateThing>
+006d6ee0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006d6ee0   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d6ee0   WARN SHARED_HEADER_AVAILABLE CHeroCombatDef (engine/CHeroCombatDef.h)
+006d6ee0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+006d6ee0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006d6ee0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006d6ee0   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d6ee0   RELOCATION_MATCH PASS   OnCreate
+006e58a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e58a0   WARN SHARED_HEADER_AVAILABLE CScriptConversation (engine/CScriptConversation.h)
+006e58a0   RELOCATION_MATCH PASS   AddLineToConversation
+007038d0   WARN SHARED_HEADER_AVAILABLE CThingObjectDef (engine/CThingObjectDef.h)
+007038d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007038d0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+007038d0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+007038d0   WARN RELOC_NAME: ?SetSpin_006a4dc0@CThing@@QAEXPBVC3DVector@@@Z -> 006a4dc0 labelled '_global::Forward_ApplyAcceleration_via0x60_006a4dc0'
+007038d0   WARN RELOC_NAME: ?OnDie@CThingPhysical@@MAEXXZ -> 006a4cf0 labelled 'CThingPhysical::Kill'
+007038d0   RELOCATION_MATCH PASS   OnDie
+00725b70   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00725b70   WARN SHARED_HEADER_AVAILABLE CTCPhysicsControlled (engine/CTCPhysicsControlled.h)
+00725b70   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z -> 00725f10 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*, std::allocator<CThingCreatureBase*>>, CThingFilter_IsNot>'
+00725b70   WARN RELOC_CONFLICT: ??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z -> 00726610 here, 00727500 in landed 00726be0
+00725b70   RELOCATION_MATCH PASS   UpdateAdditionalImpulse
+00725f10   RELOCATION_MATCH PASS   allocator<CThingCreatureBase*>>, CThingFilter_IsNot>
+00726be0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00726be0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00726be0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+00726be0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00726be0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00726be0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsNavigator (engine/CTCPhysicsNavigator.h)
+00726be0   WARN RELOC_NAME: ?GetAllThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAU?$vector@PAVCThingCreatureBase@@@@@Z -> 00725f10 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*, std::allocator<CThingCreatureBase*>>, CThingFilter_IsNot>'
+00726be0   RELOCATION_MATCH PASS   UpdateAdditionalImpulse
+00733190   RELOCATION_MATCH PASS   IsInMelee
+00733e10   WARN SHARED_HEADER_AVAILABLE CHeroCombatDef (engine/CHeroCombatDef.h)
+00733e10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00733e10   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+00733e10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00733e10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00733e10   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+00733e10   RELOCATION_MATCH PASS   SetMeleeFlourishValid
+0073acc0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0073acc0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0073acc0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0073acc0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+0073acc0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0073acc0   RELOCATION_MATCH PASS   AddMode
+00745120   RELOCATION_MATCH PASS   UpdateLineOfSight
+00746560   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+00748d80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00748d80   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00748d80   RELOCATION_MATCH PASS   remove_copy_if
+00757c90   WARN SHARED_HEADER_AVAILABLE CWoundMorphs (engine/CWoundMorphs.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00757c90   WARN SHARED_HEADER_AVAILABLE CTCWound (engine/CTCWound.h)
+00757c90   RELOCATION_MATCH PASS   OnSerialise
+0075aaf0   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 0075bc40 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThing, std::vector<CThing *, std::allocator<CThing *>>, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_CanCollideWithThing>>'
+0075aaf0   RELOCATION_MATCH PASS   CheckForCollisions
+0075bc40   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0075bc40   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0075bc40   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+0075bc40   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+0075bc40   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanCollideWithThing (engine/CThingFilter_CanCollideWithThing.h)
+0075bc40   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0075bc40   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0075bc40   RELOCATION_MATCH PASS   allocator<CThing *>>, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_CanCollideWithThing>>
+00774b40   RELOCATION_MATCH PASS   GetFreeSaleItemPlaces
+00774c60   RELOCATION_MATCH PASS   StockDisplay
+00774d20   WARN RELOC_ALIAS: _puts -> 00bfeaf2 is the import thunk 'MSVCR71.DLL::puts'
+00774d20   WARN RELOC_ALIAS: _abort -> 00bfeaec is the import thunk 'MSVCR71.DLL::abort'
+00774d20   WARN RELOC_ALIAS: __CIpow -> 00bfeb40 is the import thunk 'MSVCR71.DLL::_CIpow'
+00774d20   WARN RELOC_ALIAS: _ceil -> 00bfeb9c is the import thunk 'MSVCR71.DLL::ceil'
+00774d20   WARN STANDIN_LEAF ?BuyItem@CTCShop@@QAEXJ@Z (catalog _global::CTCShop_SellHighlightedItem; names another function)
+00774d20   RELOCATION_MATCH PASS   CTCShop_SellHighlightedItem
+00777000   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00777000   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00777000   WARN SHARED_HEADER_AVAILABLE CThingFilter_In3DRange (engine/CThingFilter_In3DRange.h)
+00777000   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00777000   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00777000   RELOCATION_MATCH PASS   GetPFirstThing<CFilter_Bind2<CThingFilter_IsNot,CThingFilter_In3DRange>,CThing>
+0077a430   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+0077a430   RELOCATION_MATCH PASS   FrameUpdate
+0077adf0   RELOCATION_MATCH PASS   GetAllTCDsInRoughArea
+00783380   WARN SHARED_HEADER_AVAILABLE CThingAICreatureInit (engine/CThingAICreatureInit.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CVillagePeopleDef (engine/CVillagePeopleDef.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CTCBoastingCrowdControl (engine/CTCBoastingCrowdControl.h)
+00783380   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00783380   WARN RELOC_ALIAS: __CIfmod -> 00bfeb28 is the import thunk 'MSVCR71.DLL::_CIfmod'
+00783380   RELOCATION_MATCH PASS   SpawnCrowdMember
+0078954d   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CBaseObjectPointer (engine/CBaseObjectPointer.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingFilter_None (engine/CThingFilter_None.h)
+0078954d   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsThingAbleToBeEngagedInCombat (engine/CThingFilter_IsThingAbleToBeEngagedInCombat.h)
+  WARN leaf 'allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>' matches no symbol in 0078954d.obj; graded the largest function
+  WARN leaf 'allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>' matches no symbol in 0078954d.obj; graded the largest function
+0078954d   WARN RELOC_NAME: ?GetCell@CThingMap@NThingMap@@QAEAAUCThingMapCell@@EKK@Z -> 00436830 labelled 'CLandscapeBackgroundDynamicBuildTemplate::CTopologySizeGrid::Hora'
+0078954d   WARN RELOC_NAME: ??RCThingFilter_IsThingAbleToBeEngagedInCombat@@QBE_NABVCThing@@@Z -> 006a7580 labelled '_global::CdeclCall_IsAbleToBeEngagedInCombat_006a7580'
+0078954d   WARN STANDIN_LEAF ?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z (catalog GetAllThingsInRoughArea<CThingCreatureBase,std::vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>; names another function)
+0078954d   RELOCATION_MATCH PASS   allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>
+0078971d   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0078971d   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0078971d   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0078971d   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0078971d   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0078971d   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0078971d   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0078971d   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+0078971d   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNotList (engine/CThingFilter_IsNotList.h)
+0078971d   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+  WARN leaf 'CThingFilter_IsAffectedByTraps>_>' matches no symbol in 0078971d.obj; graded the largest function
+  WARN leaf 'CThingFilter_IsAffectedByTraps>_>' matches no symbol in 0078971d.obj; graded the largest function
+0078971d   WARN RELOC_NAME: ?GetCell@CThingMap@NThingMap@@QAEAAUCThingMapCell@@EKK@Z -> 00436830 labelled 'CLandscapeBackgroundDynamicBuildTemplate::CTopologySizeGrid::Hora'
+0078971d   RELOCATION_MATCH PASS   CThingFilter_IsAffectedByTraps>_>
+00789c20   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00789c20   WARN SHARED_HEADER_AVAILABLE CHeroCombatDef (engine/CHeroCombatDef.h)
+00789c20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00789c20   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00789c20   WARN SHARED_HEADER_AVAILABLE CTCHeroRangedAttacks (engine/CTCHeroRangedAttacks.h)
+00789c20   RELOCATION_MATCH PASS   OnCreate
+0078db20   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanBeHitByEpicSpell (engine/CThingFilter_CanBeHitByEpicSpell.h)
+0078db20   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+00792e50   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanBeHitByEpicSpell (engine/CThingFilter_CanBeHitByEpicSpell.h)
+00792e50   RELOCATION_MATCH PASS   allocator<CThingCreatureBase *>>, CFilter_Bind2<CThingFilter_OverlappingCircle, CThingFilter_CanBeHitByEpicSpell>>
+007930b0   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanBeHitByEpicSpell (engine/CThingFilter_CanBeHitByEpicSpell.h)
+007930b0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007a0d90   RELOCATION_MATCH PASS   GetTargets
+007a3ca0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007a5190   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanBeHitByEpicSpell (engine/CThingFilter_CanBeHitByEpicSpell.h)
+007a5190   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007a63d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanBeHitByEpicSpell (engine/CThingFilter_CanBeHitByEpicSpell.h)
+007a63d0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007a7d20   RELOCATION_MATCH PASS   CreateHitEffect
+007a9300   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanBeHitByEpicSpell (engine/CThingFilter_CanBeHitByEpicSpell.h)
+007a9300   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007a9580   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasInstantiationName (engine/CThingFilter_HasInstantiationName.h)
+007a9580   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007b1f10   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+007b1f10   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007b1f10   WARN SHARED_HEADER_AVAILABLE CFishingDef (engine/CFishingDef.h)
+007b1f10   RELOCATION_MATCH PASS   Transfer
+007bfe30   WARN SHARED_HEADER_AVAILABLE CThingFilter_ShotsToCheckForCollisionWith (engine/CThingFilter_ShotsToCheckForCollisionWith.h)
+007bfe30   RELOCATION_MATCH PASS   UpdateCollision
+007c04a0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CSoundInit (engine/CSoundInit.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CSoundMap (engine/CSoundMap.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CSoundDef (engine/CSoundDef.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007c04a0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007c04a0   WARN RELOC_NAME: ?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCThingVector@@@Z -> 00725f10 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*, std::allocator<CThingCreatureBase*>>, CThingFilter_IsNot>'
+007c04a0   WARN RELOC_NAME: ?GetAllThingsInRoughArea@CThingSearchTools@@QBE_NABVC2DBoxI@@ABUCThingFilter_All@@AAUCThingVector@@@Z -> 007197c0 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*>, CThingFilter_None>'
+007c04a0   WARN RELOC_NAME: ?PlaySound@CTCAI@@QAEXABEABVCSoundInit@@JJ@Z -> 0066ace0 labelled 'CTCSoundPlayer::PlayUnattachedSample'
+007c04a0   RELOCATION_MATCH PASS   UpdateCreatureAwarenessOfMe
+007c2800   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007c2800   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+007c2800   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007c2800   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+007c2800   WARN SHARED_HEADER_AVAILABLE CThingFilter_SolidToThing (engine/CThingFilter_SolidToThing.h)
+007c2800   WARN SHARED_HEADER_AVAILABLE CThingFilter_ShotsToCheckForCollisionWith (engine/CThingFilter_ShotsToCheckForCollisionWith.h)
+007c2800   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+007c2800   RELOCATION_MATCH PASS   operator()
+007c4430   RELOCATION_MATCH PASS   StartHealingEffect
+007ea270   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007ea270   WARN SHARED_HEADER_AVAILABLE CTCTargeted (engine/CTCTargeted.h)
+007ea270   MATCH            PASS   SetTargetingFlags
+007f2dc0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+007f2dc0   RELOCATION_MATCH PASS   FrameUpdate
+007f3ad0   RELOCATION_MATCH PASS   CLightningBranch
+007f4020   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@IAEXPAPAVCThingGameObject@@ABQAV3@ABU__true_type@2@I_N@Z -> 00788ffc labelled '_global::Vector_Assign'
+007f4020   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007f4500   WARN RELOC_NAME: ?_M_insert_overflow@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@IAEXPAPAVCThingGameObject@@ABQAV3@ABU__true_type@2@I_N@Z -> 00788ffc labelled '_global::Vector_Assign'
+007f4500   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007f6d70   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007f6d70   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007f6d70   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+007f6d70   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007f6d70   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsAICreatureWillingToAttack (engine/CThingFilter_IsAICreatureWillingToAttack.h)
+007f6d70   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+007f6d70   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsThingAbleToBeEngagedInCombat (engine/CThingFilter_IsThingAbleToBeEngagedInCombat.h)
+007f6d70   WARN SHARED_HEADER_AVAILABLE CThingFilter_EnemyCreature (engine/CThingFilter_EnemyCreature.h)
+007f6d70   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNotList (engine/CThingFilter_IsNotList.h)
+007f6d70   RELOCATION_MATCH PASS   CThingFilter_IsValidAttackTargetForCreature
+007f70d0   WARN RELOC_NAME: ??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z -> 006a73e0 labelled '_global::ReturnFalse_ret4_006a73e0'
+007f70d0   WARN RELOC_NAME: ??$?RVCThingAICreature@@@CThingCompare_Nearest@@QBEPAVCThingAICreature@@PAV1@0@Z -> 0065da97 labelled 'CThingCompare_Nearest::operator'
+007f70d0   RELOCATION_MATCH PASS   GetPBestThingInRoughArea
+007f7340   WARN RELOC_NAME: ??$?RVCThingAICreature@@@CThingCompare_Nearest@@QBEPAVCThingAICreature@@PAV1@0@Z -> 0065da97 labelled 'CThingCompare_Nearest::operator'
+007f7340   RELOCATION_MATCH PASS   GetPBestThingInRoughArea
+007f9960   WARN SHARED_HEADER_AVAILABLE CThingFilter_In3DRange (engine/CThingFilter_In3DRange.h)
+007f9960   RELOCATION_MATCH PASS   UpdateTargetList
+007f9c00   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007fe730   RELOCATION_MATCH PASS   GetPFirstThingInRoughArea
+007feaf0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CThingFilter_In2DRange (engine/CThingFilter_In2DRange.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007feaf0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007feaf0   RELOCATION_MATCH PASS   IsActionPointOccupied
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CThingFilter_In2DRange (engine/CThingFilter_In2DRange.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+007ff0c0   WARN SHARED_HEADER_AVAILABLE CTCNamedUserActionPoints (engine/CTCNamedUserActionPoints.h)
+007ff0c0   RELOCATION_MATCH PASS   IsActionPointIndexBlocked
+00803280   RELOCATION_MATCH PASS   UpdateTargetThreatening
+00803d60   RELOCATION_MATCH PASS   UpdateProjectileTargeting
+00804020   WARN RELOC_NAME: ??$__find_if@PAVCTargetPoint@NPlayerTargeting@@V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xdd42a89f@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xdd42a89f@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@0V?$CFilter_Bind3@VCThingFilter_IsInFOV@@VCTargetPointFilter_FurtherFromPosThan@?A0xdd42a89f@@V?$unary_negate@VCTargetPointFilter_IsLockedTarget@?A0xdd42a89f@@@std@@@@ABUrandom_access_iterator_tag@0@@Z -> 00807c30 labelled 'std_remove_if_ByPredicate'
+00804020   WARN RELOC_NAME: ?erase@?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAEPAVCTargetPoint@NPlayerTargeting@@PAV34@0@Z -> 00808520 labelled '_global::NPlayerTargeting_CTargetPoint_Vector_Assign'
+00804020   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00804020   WARN RELOC_NAME: ??$__uninitialized_copy@PBVCTargetPoint@NPlayerTargeting@@PAV12@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PBV12@0PAV12@ABU__false_type@0@@Z -> 00807980 labelled '_global::UninitCopy_CTargetPoint_00807980'
+00804020   RELOCATION_MATCH PASS   UpdateTargetList
+00805600   WARN RELOC_NAME: ?UpdateTargetedPositionRandomWalk@CTCTargetingPlayer@@IAEXXZ -> 00803540 labelled 'CViewBase_UpdateSeaLevelParticles'
+00805600   RELOCATION_MATCH PASS   FrameUpdate
+00809a70   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+00809d60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00809d60   WARN SHARED_HEADER_AVAILABLE CTCStockItem (engine/CTCStockItem.h)
+00809d60   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00809d60   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsInFOV (engine/CThingFilter_IsInFOV.h)
+00809d60   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00809d60   RELOCATION_MATCH PASS   remove_copy_if
+0080a550   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+0080cd40   RELOCATION_MATCH PASS   UpdateHitThings
+0080e670   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsWithinArea (engine/CThingFilter_IsWithinArea.h)
+0080e670   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+0080e8e0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsWithinArea (engine/CThingFilter_IsWithinArea.h)
+0080e8e0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+0080ecc0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+00811190   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00811190   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00811190   RELOCATION_MATCH PASS   CEventKilledCreature
+00811470   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CTCGhostSword (engine/CTCGhostSword.h)
+00811470   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+00811470   RELOCATION_MATCH PASS   OnAdd
+008115a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CTCGhostSword (engine/CTCGhostSword.h)
+008115a0   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+008115a0   RELOCATION_MATCH PASS   OnAdd
+00811eb0   MATCH            PASS   GetType
+00814c70   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+00814c70   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00814c70   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00814c70   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00814c70   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00814c70   RELOCATION_MATCH PASS   GetSphereBase
+00814d90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00814d90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00814d90   WARN SHARED_HEADER_AVAILABLE CSphere (engine/CSphere.h)
+00814d90   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00814d90   RELOCATION_MATCH PASS   GetFirstIntersectionWithTriangle
+00814e10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00814e10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00814e10   WARN SHARED_HEADER_AVAILABLE CSphere (engine/CSphere.h)
+00814e10   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00814e10   WARN RELOC_NAME: ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z -> 00814c70 labelled 'NHitLocations::CPhysicalPrimitiveSphere::GetSphereBase'
+00814e10   RELOCATION_MATCH PASS   IsPosInside
+00814f90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00814f90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00814f90   WARN SHARED_HEADER_AVAILABLE CSphere (engine/CSphere.h)
+00814f90   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00814f90   WARN RELOC_NAME: ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z -> 00814c70 labelled 'NHitLocations::CPhysicalPrimitiveSphere::GetSphereBase'
+00814f90   RELOCATION_MATCH PASS   GetBoundingSphere
+008158d0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+008158d0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008158d0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+008158d0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008158d0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008158d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008158d0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+008158d0   RELOCATION_MATCH PASS   GetCylinderBaseAndTop
+00815aa0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00815aa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00815aa0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00815aa0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00815aa0   RELOCATION_MATCH PASS   GetBoundingSphere
+00815ba0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00815ba0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00815ba0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00815ba0   WARN RELOC_NAME: ?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z -> 008158d0 labelled 'NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop'
+00815ba0   RELOCATION_MATCH PASS   GetFirstIntersectionWithFiniteLine
+00815c40   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00815c40   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00815c40   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00815c40   WARN RELOC_NAME: ?GetDummyObjectOriginTransformed@CPhysicalPrimitiveCylinder@@QBEXPAVCThing@@AAVC3DVector@@1@Z -> 008158d0 labelled 'NHitLocations::CPhysicalPrimitiveCylinder::GetCylinderBaseAndTop'
+00815c40   RELOCATION_MATCH PASS   GetFirstIntersectionWithTriangle
+0082d070   MATCH            PASS   DrawIsDisplayingInformation
+0082d0b0   MATCH            PASS   GetProperties
+0082d0c0   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0082d0c0   MATCH            PASS   IsEntitySerialisable
+0082d920   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0082d920   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0082d920   RELOCATION_MATCH PASS   Create
+008330d0   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008330d0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008330d0   RELOCATION_MATCH PASS   AutoSetupSexuality
+00835aa0   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+00835aa0   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00835aa0   MATCH            PASS   CreateFromDef
+00835ac0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00835ac0   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00835ac0   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+00835af0   RELOCATION_MATCH PASS   SetAnimationFilter
+00835b10   WARN SHARED_HEADER_AVAILABLE CThingBodyReorienter (engine/CThingBodyReorienter.h)
+00835b10   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00835b10   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00835b10   RELOCATION_MATCH PASS   ~CThingDeadCreature
+00835b90   RELOCATION_MATCH PASS   PeekDefinition
+00835bd0   WARN RELOC_NAME: ??$for_each@PBU?$pair@KVCAnimationEntry@@@std@@VCDeadCreatureAnimPreloader@@@std@@YI?AVCDeadCreatureAnimPreloader@@PBU?$pair@KVCAnimationEntry@@@0@0V1@@Z -> 008365f0 labelled 'std::for_each<std::pair<unsigned long, CAnimationEntry> const *, CDeadCreatureAnimPreloader>'
+00835bd0   RELOCATION_MATCH PASS   PreloadDeadAnimation
+00835c20   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00835c20   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00835c20   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00835c20   RELOCATION_MATCH PASS   CThingDeadCreature
+00835c80   RELOCATION_MATCH PASS   Create
+00835e30   RELOCATION_MATCH PASS   SetupDeadAnimation
+00835fd0   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CTCTargeted (engine/CTCTargeted.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CTCDiscovery (engine/CTCDiscovery.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CThingBodyReorienter (engine/CThingBodyReorienter.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00835fd0   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00835fd0   RELOCATION_MATCH PASS   OnCreate
+00836240   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00836240   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00836240   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00836240   RELOCATION_MATCH PASS   WorldUpdateBulletTime
+00836260   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CTCFadeOutAndIn (engine/CTCFadeOutAndIn.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CThingBodyReorienter (engine/CThingBodyReorienter.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00836260   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00836260   WARN RELOC_NAME: ?SetFlag_00863260@CThingBodyReorienter@@QAEX_N@Z -> 00863260 labelled '_global::SetMember_byte0x8_00863260'
+00836260   RELOCATION_MATCH PASS   WorldUpdate
+00836580   RELOCATION_MATCH PASS   Reset
+00836670   MATCH            PASS   IsEntitySerialisable
+00836680   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 00836680.obj; graded the largest function
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 00836680.obj; graded the largest function
+00836680   WARN RELOC_NAME: ?Destroy@CThingDeadCreature@@QAEXXZ -> 00835b10 labelled 'CThingDeadCreature::~CThingDeadCreature'
+00836680   WARN RELOC_NAME: ?FreeSelf@CThingDeadCreature@@QAEXXZ -> 004c73b0 labelled '_global::DeleteArray_004c73b0'
+00836680   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CThingDeadCreature@@QAEPAXI@Z (catalog CThingDeadCreature::`scalar_deleting_destructor'; names another function)
+00836680   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008369f0   WARN SHARED_HEADER_AVAILABLE CThingSoundEmitter (engine/CThingSoundEmitter.h)
+008369f0   RELOCATION_MATCH PASS   Create
+00838a00   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00838a00   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+00838a00   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00838a00   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00838a00   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00838a00   RELOCATION_MATCH PASS   ~CThingGameObject
+0083b3a0   MATCH            PASS   GetProperties
+0083b7f0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0083b7f0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0083b7f0   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+0083b7f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0083b7f0   WARN SHARED_HEADER_AVAILABLE CThingVillage (engine/CThingVillage.h)
+0083b7f0   WARN RELOC_NAME: ??1CTCParamsPhysicsBase@@UAE@XZ -> 0099a300 labelled 'CBaseClassNonCopyable::~CBaseClassNonCopyable'
+0083b7f0   RELOCATION_MATCH PASS   Create
+0083bbf0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0083bbf0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0083bbf0   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+0083bbf0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0083bbf0   WARN SHARED_HEADER_AVAILABLE CThingHolySite (engine/CThingHolySite.h)
+0083bbf0   WARN RELOC_NAME: ??1CTCParamsPhysicsBase@@UAE@XZ -> 0099a300 labelled 'CBaseClassNonCopyable::~CBaseClassNonCopyable'
+0083bbf0   RELOCATION_MATCH PASS   Create
+0083c5d0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0083c5d0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0083c5d0   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+0083c5d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0083c5d0   WARN SHARED_HEADER_AVAILABLE CThingSwitch (engine/CThingSwitch.h)
+0083c5d0   WARN RELOC_NAME: ??1CTCParamsPhysicsBase@@UAE@XZ -> 0099a300 labelled 'CBaseClassNonCopyable::~CBaseClassNonCopyable'
+0083c5d0   RELOCATION_MATCH PASS   Create
+0083d900   RELOCATION_MATCH PASS   PeekDefinition
+0083dbe0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0083dbe0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0083dbe0   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+0083dbe0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0083dbe0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0083dbe0   WARN SHARED_HEADER_AVAILABLE CThingPhysicalSwitch (engine/CThingPhysicalSwitch.h)
+0083dbe0   WARN RELOC_NAME: ??1CTCParamsPhysicsBase@@UAE@XZ -> 0099a300 labelled 'CBaseClassNonCopyable::~CBaseClassNonCopyable'
+0083dbe0   RELOCATION_MATCH PASS   Create
+00845270   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+00845270   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00845270   RELOCATION_MATCH PASS   PerformAction
+0084a720   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0084a720   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0084a720   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0084a720   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0084a720   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsPerceivingThing (engine/CThingFilter_IsPerceivingThing.h)
+0084a720   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+0084a720   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0084a720   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0084a720   RELOCATION_MATCH PASS   AlertAllNearby
+0084aee0   RELOCATION_MATCH PASS   CEventShownItem
+0084f850   RELOCATION_MATCH PASS   vector<const CThingCreatureBase*>,CFilter_Bind2<CThingFilter_IsCreatureThreatTo,CThingFilter_IsAwareOfThing> >
+00851490   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+008591e0   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingGameObject@@V?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x77f81150@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x77f81150@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@AAV?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z -> 0085b2a0 labelled 'CThingSearchTools::GetPBestThingInRoughArea<CFilter_Bind3<CThingFilter_IsAICreatureAwareOf,CThingFilter_IsUnc'
+008591e0   WARN RELOC_NAME: ??1?$_List_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ -> 006fe660 labelled '_global::StdList_Clear_006fe660'
+008591e0   RELOCATION_MATCH PASS   PerformPossibleDamageAction
+0085b160   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0085b160   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0085b160   WARN SHARED_HEADER_AVAILABLE CTCHitLocations (engine/CTCHitLocations.h)
+0085b160   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+0085b160   WARN SHARED_HEADER_AVAILABLE CThingFilter_CombatOverlappingSphere (engine/CThingFilter_CombatOverlappingSphere.h)
+0085b160   WARN SHARED_HEADER_AVAILABLE CFilter_Bind4 (engine/CFilter_Bind4.h)
+0085b160   RELOCATION_MATCH PASS   operator()
+0085b2a0   WARN SHARED_HEADER_AVAILABLE CThingFilter_CombatOverlappingSphere (engine/CThingFilter_CombatOverlappingSphere.h)
+0085b2a0   WARN STANDIN_LEAF ??$GetAllThingsInRoughArea@VCThingGameObject@@V?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x136da51e@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x136da51e@@VCThingFilter_CombatOverlappingSphere@@VCThingFilter_CombatCanCollideOrInteractWithThing@3@@@AAV?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z (catalog CThingSearchTools::GetPBestThingInRoughArea<CFilter_Bind3<CThingFilter_IsAICreatureAwareOf,CThingFilter_IsUnc; names another function)
+0085b2a0   RELOCATION_MATCH PASS   GetPBestThingInRoughArea<CFilter_Bind3<CThingFilter_IsAICreatureAwareOf,CThingFilter_IsUnc
+0085b5b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0085b5b0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0085b5b0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0085b5b0   WARN SHARED_HEADER_AVAILABLE CTCHitLocations (engine/CTCHitLocations.h)
+0085b5b0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+0085b5b0   WARN SHARED_HEADER_AVAILABLE CThingFilter_CombatOverlappingSphere (engine/CThingFilter_CombatOverlappingSphere.h)
+0085b5b0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind4 (engine/CFilter_Bind4.h)
+0085b5b0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0085b5b0   RELOCATION_MATCH PASS   GetAllThings
+008780d0   WARN STANDIN_LEAF ??$GetAllThingsInRoughArea@VCThingBuilding@@V?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@AAV?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z (catalog CThingSearchTools::GetPBestThingInRoughArea<CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature>,; names another function)
+008780d0   RELOCATION_MATCH PASS   GetPBestThingInRoughArea<CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature>,
+008786e0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+0087a7c0   WARN STANDIN_LEAF ??$GetAllThingsInRoughArea@$$CBVCThingCreatureBase@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z (catalog CThingSearchTools::GetPBestThingInRoughArea<CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature>,; names another function)
+0087a7c0   RELOCATION_MATCH PASS   GetPBestThingInRoughArea<CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature>,
+0087ebd0   RELOCATION_MATCH PASS   FinishAction
+0087ee70   RELOCATION_MATCH PASS   PerformAction
+0087f3a0   RELOCATION_MATCH PASS   PerformAction
+00894ec0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00894ec0   WARN SHARED_HEADER_AVAILABLE CThingFilter_None (engine/CThingFilter_None.h)
+00894ec0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+00894ec0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasDefName (engine/CThingFilter_HasDefName.h)
+00894ec0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+00894ec0   WARN RELOC_NAME: ??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasDefName@@@CThingSearchTools@@QBEXABVCThingFilter_HasDefName@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 008ac660 labelled 'CThingSearchTools::GetAllThings<CThingObject, std::list<CThing *, std::allocator<CThing *>>, CThingFilter_HasDefName>'
+00894ec0   WARN RELOC_NAME: ??$GetAllThings@VCThingObject@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 008ac700 labelled 'CThingSearchTools::GetAllThings<CThingObject, std::list<CThing *, std::allocator<CThing *>>, CThingFilter_HasTC>'
+00894ec0   RELOCATION_MATCH PASS   SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden
+008ab7b0   RELOCATION_MATCH PASS   CEventHeroHasBeenSpottedPickpocketing
+008ab840   RELOCATION_MATCH PASS   CEventHeroHasBeenSpottedPickingLock
+008ab8d0   RELOCATION_MATCH PASS   CEventHeroHasBeenSpottedStealing
+008ac5d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008ac5d0   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+008ac5d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_None (engine/CThingFilter_None.h)
+008ac5d0   RELOCATION_MATCH PASS   GetAllThings
+008bac40   RELOCATION_MATCH PASS   FinishAction
+008c8080   RELOCATION_MATCH PASS   IsToCauseRecoil
+008c80e0   RELOCATION_MATCH PASS   IsToCauseRecoil
+008c8130   RELOCATION_MATCH PASS   IsToCauseRecoil
+008d3dd0   RELOCATION_MATCH PASS   MsgGetThingsKilled
+008d9410   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008d9410   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008d9410   RELOCATION_MATCH PASS   FrameUpdate
+008dcb60   WARN RELOC_NAME: ??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVCThingFilter_IsNot@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z -> 008e3bb0 labelled 'CThingSearchTools::GetAllThings<CThingAICreature,std::vector<CThingAICreature *,std::allocator<CThingAICreature *> >,CThingFilter_IsNot>'
+008dcb60   RELOCATION_MATCH PASS   ExtinguishFlames
+008dcc80   WARN RELOC_NAME: ??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVCThingFilter_IsNot@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z -> 008e3bb0 labelled 'CThingSearchTools::GetAllThings<CThingAICreature,std::vector<CThingAICreature *,std::allocator<CThingAICreature *> >,CThingFilter_IsNot>'
+008dcc80   RELOCATION_MATCH PASS   Flash
+008dd7e0   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z -> 008e3c50 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase,std::vector<CThingCreatureBase*>,CFilter_Bind2<CThingFilter_IsNot,CThingFilter_In2DRange> >'
+008dd7e0   RELOCATION_MATCH PASS   UpdateDamage
+008e3bb0   RELOCATION_MATCH PASS   allocator<CThingAICreature *> >,CThingFilter_IsNot>
+008e3c50   RELOCATION_MATCH PASS   vector<CThingCreatureBase*>,CFilter_Bind2<CThingFilter_IsNot,CThingFilter_In2DRange> >
+008e4100   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+008e60d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+008e60d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008e60d0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+008e60d0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+008e60d0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+008e60d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_OverlappingSphere (engine/CThingFilter_OverlappingSphere.h)
+008e60d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+  WARN leaf 'allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>' matches no symbol in 008e60d0.obj; graded the largest function
+  WARN leaf 'allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>' matches no symbol in 008e60d0.obj; graded the largest function
+008e60d0   WARN STANDIN_LEAF ?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z (catalog GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>; names another function)
+008e60d0   RELOCATION_MATCH PASS   allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>
+008fe971   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008fe971   RELOCATION_MATCH PASS   CIntelligentPointer
+008fea41   WARN STANDIN_LEAF ??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z (catalog CIntelligentPointer<CThingDeadCreature>::`scalar_deleting_destructor'; names another function)
+008fea41   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff09a   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCorpse (engine/CAIStateGroup_MinionReactToCorpse.h)
+008ff09a   RELOCATION_MATCH PASS   CAIStateGroup_MinionReactToCorpse
+00905d10   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+00913f30   RELOCATION_MATCH PASS   IsRunnable
+00914130   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00914130   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00914130   RELOCATION_MATCH PASS   operator()<CThingDeadCreature>
+009142b0   WARN RELOC_NAME: ??$?RVCThingDeadCreature@@@CThingCompare_Nearest@@QBEPAVCThingDeadCreature@@PAV1@0@Z -> 00914130 labelled 'CThingCompare_Nearest::operator()<CThingDeadCreature>'
+009142b0   RELOCATION_MATCH PASS   GetPBestThing<CThingFilter_None,CThingCompare_Nearest,CThingDeadCreature>
+00914650   RELOCATION_MATCH PASS   IsRunnable
+009147e0   WARN RELOC_NAME: ??$?RVCThingCreatureBase@@@CThingCompare_Nearest@@QBEPAVCThingCreatureBase@@PAV1@0@Z -> 00782560 labelled 'CThingCompare_Nearest::operator()<CThingCreatureBase>'
+009147e0   RELOCATION_MATCH PASS   GetPBestThingInRoughArea
+00914aa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00914aa0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00914aa0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00914aa0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00914aa0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00914aa0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00914aa0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00914aa0   RELOCATION_MATCH PASS   GetPFirstThing<CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsChild >, CThingAICreature>
+00914b20   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00914b20   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00914b20   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00914b20   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00914b20   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00914b20   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00914b20   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00914b20   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00914b20   WARN RELOC_NAME: ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ -> 0049c770 labelled 'CThingSearchTools::PeekClassList'
+00914b20   WARN RELOC_NAME: ??$?RVCThingAICreature@@@CThingCompare_Nearest@@QBEPAVCThingAICreature@@PAV1@0@Z -> 0065da97 labelled 'CThingCompare_Nearest::operator'
+00914b20   RELOCATION_MATCH PASS   GetPBestThing<CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsChild >, CThingCompare_Nearest, CThingAICreature>
+00914c60   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00914c60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00914c60   WARN SHARED_HEADER_AVAILABLE CTCIdleScheduler (engine/CTCIdleScheduler.h)
+00914c60   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00914c60   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00914c60   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00914c60   RELOCATION_MATCH PASS   IsRunnable
+0091a750   RELOCATION_MATCH PASS   allocator<CThingCreatureBase *>>, CFilter_Bind2<CThingFilter_HasTC, CThingFilter_In2DRange>>
+0091adb0   WARN SHARED_HEADER_AVAILABLE CThingFilter_ObjectHasProperty (engine/CThingFilter_ObjectHasProperty.h)
+0091adb0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+0091ba40   RELOCATION_MATCH PASS   allocator<CTCPerceiveThing*> > >
+0091c220   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z -> 0091c9c0 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThing const, std::vector<CThing const *, std::allocator<CThing const *>>, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsNot>>'
+0091c220   RELOCATION_MATCH PASS   IsTargetInLineOfSight
+0091c9c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0091c9c0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0091c9c0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+0091c9c0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+0091c9c0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0091c9c0   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0091c9c0   RELOCATION_MATCH PASS   allocator<CThing const *>>, CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsNot>>
+00922010   RELOCATION_MATCH PASS   Update
+009223a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009223a0   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+009223a0   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+009223a0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+009223a0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+009223a0   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+009223a0   WARN RELOC_NAME: ??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z -> 004a8d80 labelled 'CThingCompare_Nearest::operator()<CThing>'
+009223a0   RELOCATION_MATCH PASS   GetPBestThing<CFilter_Bind3<CThingFilter_HasTC, CThingFilter_InRegion, CThingFilter_IsRegionEntranceActive >, CThingCompare_Nearest, CThing>
+0092e950   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0092e950   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0092e950   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0092e950   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0092e950   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0092e950   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+0092e950   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0092e950   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0092e950   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionFindPersonalSpace (engine/CAIStateGroup_MinionFindPersonalSpace.h)
+0092e950   WARN RELOC_NAME: ?GetThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCCreatureVector@@@Z -> 00725f10 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*, std::allocator<CThingCreatureBase*>>, CThingFilter_IsNot>'
+0092e950   RELOCATION_MATCH PASS   IsRunnable
+00934e50   RELOCATION_MATCH PASS   FindMostRecentMessage<CFilter_Bind3<CMessageEventFilter_IsOfType,CMessageEventFilter_ThingSearchFilter<CThingFilter_In2DRange>,CMessageEventFilter_ThingSearchFilter<CThingFilter_IsValidGossipee>_>_>
+00936750   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00936750   RELOCATION_MATCH PASS   CIntelligentPointer
+00936950   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00936950   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00936950   WARN SHARED_HEADER_AVAILABLE CThingDeadCreature (engine/CThingDeadCreature.h)
+00936950   WARN SHARED_HEADER_AVAILABLE CThingFilter_None (engine/CThingFilter_None.h)
+00936950   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00936950   WARN RELOC_NAME: ??$?RVCThingDeadCreature@@@CThingCompare_Nearest@@QBEPAVCThingDeadCreature@@PAV1@0@Z -> 00914130 labelled 'CThingCompare_Nearest::operator()<CThingDeadCreature>'
+00936950   RELOCATION_MATCH PASS   GetPBestLeafThing<CThingFilter_None, CThingCompare_Nearest, CThingDeadCreature>
+00936a60   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00936a60   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00936a60   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00936a60   WARN SHARED_HEADER_AVAILABLE CThingFilter_None (engine/CThingFilter_None.h)
+00936a60   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00936a60   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+00936a60   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionReactToCorpse (engine/CAIStateGroup_MinionReactToCorpse.h)
+00936a60   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00936a60   WARN SHARED_HEADER_AVAILABLE CTCEnemy (engine/CTCEnemy.h)
+00936a60   RELOCATION_MATCH PASS   IsRunnable
+00936c70   RELOCATION_MATCH PASS   Update
+00937080   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+00937420   WARN RELOC_NAME: ??RCThingFilter_IsUnconscious@@QBE_NABVCThing@@@Z -> 006a73e0 labelled '_global::ReturnFalse_ret4_006a73e0'
+00937420   WARN RELOC_NAME: ??RCThingFilter_IsAnAlly@@QBE_NABVCThing@@@Z -> 006a7a40 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+00937420   WARN RELOC_NAME: ??$?RVCThingCreatureBase@@@CThingCompare_Nearest@@QBEPAVCThingCreatureBase@@PAV1@0@Z -> 00782560 labelled 'CThingCompare_Nearest::operator()<CThingCreatureBase>'
+00937420   RELOCATION_MATCH PASS   GetPBestThingInRoughArea
+00941fc0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00941fc0   WARN RELOC_NAME: ??0CIsVeryCloseMotionlessCreature@@QAE@AAVCThingAICreature@@@Z -> 00942230 labelled 'CTCCameraPointDefinitionBase::GetActiveCameraPosition'
+00941fc0   RELOCATION_MATCH PASS   IsRunnable
+00942390   WARN RELOC_NAME: ??$?RVCThingCreatureBase@@@CThingCompare_Nearest@@QBEPAVCThingCreatureBase@@PAV1@0@Z -> 00782560 labelled 'CThingCompare_Nearest::operator()<CThingCreatureBase>'
+00942390   RELOCATION_MATCH PASS   GetPBestThingInRoughArea
+00943830   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00943830   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00943830   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00943830   WARN SHARED_HEADER_AVAILABLE CThingFilter_In2DRange (engine/CThingFilter_In2DRange.h)
+00943830   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00943830   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00943830   WARN SHARED_HEADER_AVAILABLE CFilter_Not (engine/CFilter_Not.h)
+00943830   RELOCATION_MATCH PASS   GetAllThings
+00959260   RELOCATION_MATCH PASS   _M_insert_overflow
+009595c0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+00959800   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@$$CBVCThingObject@@V?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PBVCThingObject@@V?$allocator@PBVCThingObject@@@std@@@std@@@Z -> 00959380 labelled 'CThingSearchTools::GetPBestThingInRoughArea<CThingFilter_HasTrackName,CThingCompare_Nearest,CThingTrackNode>'
+00959800   RELOCATION_MATCH PASS   IsRunnable
+0095db90   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+00969fb0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+0096f260   RELOCATION_MATCH PASS   GetPFirstThingInRoughArea
+00978fd0   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanBeUsedAsCover (engine/CThingFilter_CanBeUsedAsCover.h)
+00978fd0   RELOCATION_MATCH PASS   GetCoverThingList
+009793d0   WARN SHARED_HEADER_AVAILABLE CThingFilter_CanBeUsedAsCover (engine/CThingFilter_CanBeUsedAsCover.h)
+009793d0   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+00984f60   RELOCATION_MATCH PASS   FleeUpdate
+00985440   RELOCATION_MATCH PASS   HeroImitationPlayUpdate
+00986210   RELOCATION_MATCH PASS   CallingChildrenIsRunnable
+00986c30   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00986c30   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00986c30   RELOCATION_MATCH PASS   operator()<CThingAICreature const>
+00986d90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00986d90   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00986d90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00986d90   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00986d90   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00986d90   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsAlliedWithFaction (engine/CThingFilter_IsAlliedWithFaction.h)
+00986d90   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00986d90   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00986d90   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00986d90   WARN RELOC_NAME: ??$?R$$CBVCThingAICreature@@@CThingCompare_Nearest@@QBEPBVCThingAICreature@@PBV1@0@Z -> 00986c30 labelled 'CThingCompare_Nearest::operator()<CThingAICreature const>'
+00986d90   RELOCATION_MATCH PASS   GetPBestThing<CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsAlliedWithFaction >, CThingCompare_Nearest, const CThingAICreature>
+00986e30   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsNot (engine/CThingFilter_IsNot.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingFilter_IsCreatureType (engine/CThingFilter_IsCreatureType.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CThingFilter_In2DRange (engine/CThingFilter_In2DRange.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00986e30   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+00986e30   RELOCATION_MATCH PASS   GetPFirstThing<CFilter_Bind3<CThingFilter_IsNot, CThingFilter_IsCreatureType, CThingFilter_In2DRange >, const CThingAICreature>
+009871c0   WARN STANDIN_LEAF ??$GetPFirstThingInRoughArea@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@V3@@@$$CBVCThingAICreature@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_IsCreatureType@@VCThingFilter_In2DRange@@V3@@@PAPBVCThingAICreature@@@Z (catalog CThingSearchTools::GetPFirstThingInRoughArea<CFilter_Bind4<CThingFilter_IsNot,CThingFilter_IsCreatureType,CTh; names another function)
+009871c0   RELOCATION_MATCH PASS   GetPFirstThingInRoughArea<CFilter_Bind4<CThingFilter_IsNot,CThingFilter_IsCreatureType,CTh
+0098e770   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+0098e770   WARN RELOC_NAME: ?erase@CPendingMap@@QAEKABUCPendingObjectSortKey@@@Z -> 00990cd0 labelled '_global::CThreadedFileManager_RemovePendingObject'
+0098e770   RELOCATION_MATCH PASS   RemoveObjectFromPendingMap
+0098eb20   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+0098eb20   WARN RELOC_NAME: ?erase@CObjectMap@@QAEXUCObjectIterator@@@Z -> 00990430 labelled '_unattributed::Remove_00990430'
+0098eb20   RELOCATION_MATCH PASS   RemoveObject
+0098ebc0   WARN SHARED_HEADER_AVAILABLE CThreadedFileCallback (engine/CThreadedFileCallback.h)
+0098ebc0   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+0098ebc0   RELOCATION_MATCH PASS   OnFinishObject
+0098eff0   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+0098eff0   RELOCATION_MATCH PASS   SetObjectPriority
+0098f1e0   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+0098f1e0   RELOCATION_MATCH PASS   WaitForObjectToFinish
+009c87c0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009c87c0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009c87c0   WARN RELOC_NAME: ??$__destroy_aux@PAVCDataBankGroupEntry@NGameText@@@std@@YIXPAVCDataBankGroupEntry@NGameText@@0ABU__false_type@0@@Z -> 009cac00 labelled '_global::Destroy_009cac00'
+009c87c0   WARN RELOC_NAME: ??$__destroy_aux@PAVCDataBankTextEntry@NGameText@@@std@@YIXPAVCDataBankTextEntry@NGameText@@0ABU__false_type@0@@Z -> 009cabc0 labelled 'std::__destroy_aux<NGameText::CDataBankTextEntry *>'
+009c87c0   WARN RELOC_NAME: ??1CBankSecondaryBase@@UAE@XZ -> 009fc690 labelled 'CResourceBank::~CResourceBank'
+009c87c0   RELOCATION_MATCH PASS   ~CDataBank
+009cb730   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009cb730   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009cb730   WARN RELOC_NAME: ??_ECDataBank@NGameText@@UAEPAXI@Z -> 009cb840 labelled 'NGameText::CDataBank::`scalar_deleting_destructor''
+009cb730   RELOCATION_MATCH PASS   `vector deleting destructor'
+00a42ce0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBankEntry (engine/CLipSyncDataBankEntry.h)
+00a42ce0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a42ce0   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00a42ce0   RELOCATION_MATCH PASS   ~CLipSyncDataBank
+00aeaad0   MATCH            PASS   GetRandomSeed
+00af2160   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00af2160   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+00af2160   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00af2160   WARN RELOC_NAME: ??_ECParticleDataBank@NParticleEngine@@UAEPAXI@Z -> 00af21e0 labelled 'NParticleEngine::CParticleDataBank::`scalar_deleting_destructor''
+00af2160   RELOCATION_MATCH PASS   `vector deleting destructor'
+00b0cad0   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00b0cad0   RELOCATION_MATCH PASS   UpdateAddParticle
+00b0dc20   WARN RELOC_ALIAS: __CIpow -> 00bfeb40 is the import thunk 'MSVCR71.DLL::_CIpow'
+00b0dc20   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00b0dc20   RELOCATION_MATCH PASS   Update
+00b10b10   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00b10b10   RELOCATION_MATCH PASS   GenerateParticle
+00b16d50   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b16d50   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b16d50   RELOCATION_MATCH PASS   StartUpdate
+00c11ac0   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c11ac0   RELOCATION_MATCH PASS   FindFirstEntryState
+00c19680   MATCH            PASS   GetScope
+00c196a0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c196a0   WARN RELOC_NAME: ?FindByAltId@CScope_00c196a0@@QAEPAUCObject_00c196a0@@J@Z -> 00c10120 labelled 'CNamedSet::FindByHash'
+00c196a0   WARN RELOC_NAME: ?FindById@CScope_00c196a0@@QAEPAUCObject_00c196a0@@J@Z -> 00c10140 labelled 'CItemDispatcher::FindItem'
+00c196a0   RELOCATION_MATCH PASS   Find
+01212100   RELOCATION_MATCH PASS   Unwind@01212100
+
+WINS: 249
+  004c73d0 MATCH CThing::?GetPos@CThing@@QBEABVC3DVector@@XZ
+  005185f0 RELOCATION_MATCH CThingSearchTools::??$GetAllTCDsInRoughArea@VCTCDNavigationSeed@@VCThingFilter_IsInQuestOrNullQuest@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsInQuestOrNullQuest@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+  00518900 RELOCATION_MATCH CThingSearchTools::??$GetAllTCDsInRoughArea@VCTCDRegionExit@@VCThingFilter_IsInQuestOrNullQuest@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsInQuestOrNullQuest@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+  00522a20 RELOCATION_MATCH CThingManager::?InitThingTypes@CThingManager@@QAEXXZ
+  00523790 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SetLevelPersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z
+  005237f0 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z
+  00523910 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SetGamePersistentSaveDataCompressed@CEntityRuntimePersistence@NThingManager@@QAEXJPBXKK@Z
+  00527300 RELOCATION_MATCH CThingDeadCreature::?Alloc@CThingDeadCreature@@SIPAVCClass@@XZ
+  00529990 MATCH CThingBuilding::?IsAffectedByDamage@CThingBuilding@@UBE_NXZ
+  00529a10 MATCH CThingVillage::?IsAffectedByDamage@CThingVillage@@UBE_NXZ
+  00529a30 MATCH CThingVillage::?IsEntitySerialisable@CThingVillage@@UBE_NXZ
+  00529c10 MATCH CThingMarker::?IsEntitySerialisable@CThingMarker@@UBE_NXZ
+  00529c90 MATCH CThingPhysicalSwitch::?IsEntitySerialisable@CThingPhysicalSwitch@@UBE_NXZ
+  0052ac10 RELOCATION_MATCH CThingBuilding::?Alloc@CThingBuilding
+  0052c6a0 RELOCATION_MATCH std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>::?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXI@Z
+  00530ec0 RELOCATION_MATCH NUISystem::CComponent::?LoadAndReturnDef@CComponent@NUISystem@@UBE?AV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@XZ
+  0057a56c MATCH CTCHeroStats::InformOfEvent
+  00603000 RELOCATION_MATCH CTCInventoryMap::?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+  00618100 RELOCATION_MATCH std::list<CIntelligentPointer<CThing> >::??$_M_insert_dispatch@U_List_const_iterator
+  006186f0 RELOCATION_MATCH CThingSearchTools::GetAllLeafThings
+  00618790 RELOCATION_MATCH CThingSearchTools::GetAllLeafThings
+  0063e590 RELOCATION_MATCH CWorldMap::GetNavigationLayerAt@CWorldMap
+  0063e6f0 RELOCATION_MATCH CWorldMap::?IsLineOfSight@CWorldMap@@QBE_NABVCThing@@0_N@Z
+  0063f150 RELOCATION_MATCH CFilter_Bind2<CThingFilter_HasNavigationInformation,CThingFilter_OverlappingBoundingBox>::??$?RVCThingPhysical@@@?$CFilter_Bind2@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@QBE_NABVCThingPhysical@@@Z
+  0063f1e0 RELOCATION_MATCH CFilter_Bind3<CThingFilter_IsNot,CThingFilter_HasNavigationInformation,CThingFilter_OverlappingBoundingBox>::??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@QBE_NABVCThingPhysical@@@Z
+  0063f7c0 RELOCATION_MATCH CThingSearchTools::??$ForEachInRoughArea@VCThingPhysical@@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@VCThingFindNavigationLayerAt@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_HasNavigationInformation@@VCThingFilter_OverlappingBoundingBox@@@@ABVCThingFindNavigationLayerAt@@@Z
+  0063fae0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingGameObject@@V?$list@PBVCThingGameObject@@V?$allocator@PBVCThingGameObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@AAV?$list@PBVCThingGameObject@@V?$allocator@PBVCThingGameObject@@@std@@@std@@@Z
+  00661640 MATCH CThingFilter_SolidToThing::??RCThingFilter_SolidToThing@@QBE_NABVCThing@@@Z
+  00662a00 RELOCATION_MATCH CThingCreatureBase::?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z
+  00662d80 RELOCATION_MATCH CThingCreatureBase::?GetRandomAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@J@Z
+  00662ef0 RELOCATION_MATCH CThingCreatureBase::?GetRandomAnimFromNameWithFilter@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharString@@ABVCAnimFilterBase@@@Z
+  00663340 RELOCATION_MATCH CThingCreatureBase::?GetPHeroCombatDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCHeroCombatDef@@@@XZ
+  00666090 RELOCATION_MATCH CThingCreatureBase::??0CThingCreatureBase
+  00669300 RELOCATION_MATCH NEntityEvents::CEventDied::??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z
+  00669350 MATCH NEntityEvents::CEventDied::?GetType@CEventDied@NEntityEvents@@UBE?AW4EEventType@2@XZ
+  00669360 RELOCATION_MATCH NEntityEvents::CEventDied::??_GCEventDied@NEntityEvents@@UAEPAXI@Z
+  00669850 RELOCATION_MATCH std::??$random_shuffle@
+  00686da0 RELOCATION_MATCH CTCBase::?GetPWorldSeed@CTCBase@@IBEPAKXZ
+  00688c90 RELOCATION_MATCH CInputProcessTargetLockCycleTargets::AddToInterface
+  006a7550 RELOCATION_MATCH CThingFilter_EnemyCreature::??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z
+  006a76a0 MATCH CThingFilter_IsNot::??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
+  006a80e0 RELOCATION_MATCH CThingFilter_IsPerceivingThing::??RCThingFilter_IsPerceivingThing
+  006c8c50 RELOCATION_MATCH CThingFilter_IsAlliedWithFaction::??RCThingFilter_IsAlliedWithFaction
+  006c8de0 RELOCATION_MATCH CThingFilter_IsEligibleWitness::??0CThingFilter_IsEligibleWitness@@QAE@PBVCOpinionDeed@@AAVCThing@@_NPAVCThingAICreature@@PBVCFaction@@22@Z
+  006c8e90 RELOCATION_MATCH CThingFilter_IsEligibleWitness::??RCThingFilter_IsEligibleWitness@@QBE_NABVCThing@@@Z
+  006cc800 RELOCATION_MATCH CTCCreatureNavigation::?FrameUpdate@CTCCreatureNavigation@@UAEXXZ
+  006ce300 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
+  006ce730 RELOCATION_MATCH FrameUpdateThing::??RFrameUpdateThing@
+  006ce800 RELOCATION_MATCH CThingSearchTools::??$ForEachInRoughArea@
+  006d6ee0 RELOCATION_MATCH CTCHeroExperience::OnCreate
+  006e58a0 RELOCATION_MATCH CScriptConversation::?AddLineToConversation@CScriptConversation@@QAEXABVCThing@@PBV2@ABVCCharString@@_N@Z
+  007038d0 RELOCATION_MATCH CThingObject::?OnDie@CThingObject@@MAEXXZ
+  00725b70 RELOCATION_MATCH CTCPhysicsControlled::?UpdateAdditionalImpulse@CTCPhysicsControlled@@AAEXXZ
+  00725f10 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+  00726be0 RELOCATION_MATCH CTCPhysicsNavigator::?UpdateAdditionalImpulse@CTCPhysicsNavigator@@AAEXXZ
+  00733190 RELOCATION_MATCH CTCCombat::?IsInMelee@CTCCombat@@QBE_NXZ
+  00733e10 RELOCATION_MATCH CTCCombat::SetMeleeFlourishValid
+  0073acc0 RELOCATION_MATCH CTCCreatureModeManager::?AddMode@CTCCreatureModeManager@@QAE_NUCModePointer@@@Z
+  00745120 RELOCATION_MATCH CTCPerceiveThing::?UpdateLineOfSight@CTCPerceiveThing@@AAEXXZ
+  00746560 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_HasPhysicsMesh@@VCThingFilter_RadiusIntersectsInfiniteLine@@VCThingFilter_IsNot@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_HasPhysicsMesh@@VCThingFilter_RadiusIntersectsInfiniteLine@@VCThingFilter_IsNot@@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+  00748d80 RELOCATION_MATCH std::remove_copy_if
+  00757c90 RELOCATION_MATCH CTCWound::?OnSerialise@CTCWound
+  0075aaf0 RELOCATION_MATCH CTCPhysicsRigidBody::?CheckForCollisions@CTCPhysicsRigidBody@@AAE?AW4ECollideState@1@AAVCRigidBodyConfig@CRigidBody@@@Z
+  0075bc40 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_CanCollideWithThing@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00774b40 RELOCATION_MATCH CTCShop::?GetFreeSaleItemPlaces@CTCShop@@QAE?AV?$vector@UGoodsPlace@CTCShop@@V?$allocator@UGoodsPlace@CTCShop@@@std@@@std@@_N@Z
+  00774c60 RELOCATION_MATCH CTCShop::?StockDisplay@CTCShop@@QAEXXZ
+  00774d20 RELOCATION_MATCH CTCShop::?BuyItem@CTCShop@@QAEXJ@Z
+  00777000 RELOCATION_MATCH CThingSearchTools::GetPFirstThing
+  0077a430 RELOCATION_MATCH CTCDExperienceOrb::?FrameUpdate@CTCDExperienceOrb@@UAEXXZ
+  0077adf0 RELOCATION_MATCH CThingSearchTools::??$GetAllTCDsInRoughArea@VCTCDExperienceOrb@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00783380 RELOCATION_MATCH CTCBoastingCrowdControl::SpawnCrowdMember
+  0078954d RELOCATION_MATCH GetAllThingsInRoughArea<CThingCreatureBase,std::vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>,CFilter_Bind2<CThingFilter_None,CThingFilter_IsThingAbleToBeEngagedInCombat>_>
+  0078971d RELOCATION_MATCH GetAllThingsInRoughArea<CThingGameObject,std::vector<CThingGameObject*,std::allocator<CThingGameObject*>_>,CFilter_Bind4<CThingFilter_IsNotList,_anon_EDF0DD2A::CThingFilter_IsAbleToBeAttacked,std::unary_negate<CThingFilter_HasTC>,_anon_EDF0DD2A::CThingFilter_IsAffectedByTraps>_>
+  00789c20 RELOCATION_MATCH CTCHeroRangedAttacks::OnCreate
+  0078db20 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingGameObject@@V?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@AAV?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z
+  00792e50 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_OverlappingCircle@@VCThingFilter_CanBeHitByEpicSpell@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_OverlappingCircle@@VCThingFilter_CanBeHitByEpicSpell@@@@AAV?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+  007930b0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_OverlappingCircle@@VCThingFilter_CanBeHitByEpicSpell@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_OverlappingCircle@@VCThingFilter_CanBeHitByEpicSpell@@@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z
+  007a0d90 RELOCATION_MATCH CTCWillLightning::?GetTargets@CTCWillLightning@@AAE_NAAV?$list@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@JPAVCThing@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@3@MMM_N@Z
+  007a3ca0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@V1@VCThingFilter_IsTargetable@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@V1@VCThingFilter_IsTargetable@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  007a5190 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_In2DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z
+  007a63d0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingPhysical@@V?$list@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_In3DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_In3DRange@@VCThingFilter_CanBeHitByEpicSpell@@@@AAV?$list@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@@Z
+  007a7d20 RELOCATION_MATCH CTCBattleCharge::?CreateHitEffect@CTCBattleCharge@@AAEXXZ
+  007a9300 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingPhysical@@V?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_In3DRange@@VCThingFilter_IsNot@@VCThingFilter_CanBeHitByEpicSpell@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_In3DRange@@VCThingFilter_IsNot@@VCThingFilter_CanBeHitByEpicSpell@@@@AAV?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@@Z
+  007a9580 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingPhysical@@V?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_In3DRange@@VCThingFilter_IsNot@@VCThingFilter_HasInstantiationName@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_In3DRange@@VCThingFilter_IsNot@@VCThingFilter_HasInstantiationName@@@@AAV?$vector@PAVCThingPhysical@@V?$allocator@PAVCThingPhysical@@@std@@@std@@@Z
+  007b1f10 RELOCATION_MATCH CFishingDef::Transfer
+  007bfe30 RELOCATION_MATCH NThingShot::CTCShotDefinitionBase::?UpdateCollision@CTCShotDefinitionBase@NThingShot@@MAEXAA_N@Z
+  007c04a0 RELOCATION_MATCH CTCShotDefinitionBase::UpdateCreatureAwarenessOfMe
+  007c2800 RELOCATION_MATCH CFilter_Bind3::??$?RVCThing@@@?$CFilter_Bind3@VCThingFilter_IsNot@@
+  007c4430 RELOCATION_MATCH CTCHealLife::?StartHealingEffect@CTCHealLife@@QAEXXZ
+  007ea270 MATCH CTCTargeted::?SetTargetingFlags@CTCTargeted@@QAEXK@Z
+  007f2dc0 RELOCATION_MATCH CTCLightningNode::?FrameUpdate@CTCLightningNode@@UAEXXZ
+  007f3ad0 RELOCATION_MATCH CTCLightningNode::CLightningBranch::??0CLightningBranch@CTCLightningNode@@QAE@AAVCThing@@@Z
+  007f4020 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_In3DRange@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_EnemyCreature@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_In3DRange@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_EnemyCreature@@@@AAV?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@@Z
+  007f4500 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingObject@@V?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_In3DRange@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsElectrocutable@?A0x
+  007f6d70 RELOCATION_MATCH CThingFilter_IsValidAttackTargetForCreature::??0CThingFilter_IsValidAttackTargetForCreature
+  007f70d0 RELOCATION_MATCH CThingSearchTools::??$GetPBestThingInRoughArea@V?$CFilter_Bind4@VCThingFilter_IsAvailableForCreatureInteraction@@VCThingFilter_In2DRangeLimit@@VCThingFilter_CanSeeEachOther@@V?$unary_negate@VCThingFilter_IsUnconscious@@@std@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsAvailableForCreatureInteraction@@VCThingFilter_In2DRangeLimit@@VCThingFilter_CanSeeEachOther@@V?$unary_negate@VCThingFilter_IsUnconscious@@@std@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z
+  007f7340 RELOCATION_MATCH CThingSearchTools::??$GetPBestThingInRoughArea@V?$CFilter_Bind3@VCThingFilter_IsAvailableForCreatureInteraction@@VCThingFilter_IsAICreatureAwareOf@@V?$unary_negate@VCThingFilter_IsIncapacitated@@@std@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsAvailableForCreatureInteraction@@VCThingFilter_IsAICreatureAwareOf@@V?$unary_negate@VCThingFilter_IsIncapacitated@@@std@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z
+  007f9960 RELOCATION_MATCH CTCTargetingSpirit::?UpdateTargetList@CTCTargetingSpirit@@IAEXXZ
+  007f9c00 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsTargetable@@VCThingFilter_In3DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNotList@@VCThingFilter_IsTargetable@@VCThingFilter_In3DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  007fe730 RELOCATION_MATCH CThingSearchTools::??$GetPFirstThingInRoughArea@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_In2DRange@@@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_In2DRange@@@@PAPAVCThingCreatureBase@@@Z
+  007feaf0 RELOCATION_MATCH CTCSingleUserActionPoints::IsActionPointOccupied
+  007ff0c0 RELOCATION_MATCH CTCNamedUserActionPoints::IsActionPointIndexBlocked
+  00803280 RELOCATION_MATCH CTCTargetingPlayer::?UpdateTargetThreatening@CTCTargetingPlayer@@QAEXXZ
+  00803d60 RELOCATION_MATCH CTCTargetingPlayer::?UpdateProjectileTargeting@CTCTargetingPlayer@@IAEXXZ
+  00804020 RELOCATION_MATCH CTCTargetingPlayer::?UpdateTargetList@CTCTargetingPlayer@@IAEXXZ
+  00805600 RELOCATION_MATCH CTCTargetingPlayer::?FrameUpdate@CTCTargetingPlayer@@UAEXXZ
+  00809a70 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind5@VCThingFilter_IsNot@@VCThingFilter_IsTargetable@@VCThingFilter_IsInTargetingRangeAndFOV@?A0x
+  00809d60 RELOCATION_MATCH std::remove_copy_if
+  0080a550 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind5@VCThingFilter_IsInFOV@@VCThingFilter_IsNot@@V?$unary_negate@VCThingFilter_In2DRange@@@std@@V?$unary_negate@VCThingFilter_ShotFiredByThing@?A0x
+  0080cd40 RELOCATION_MATCH CTCDExplosion::?UpdateHitThings@CTCDExplosion@@AAEXABVC3DVector@@0@Z
+  0080e670 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@V?$unary_negate@VCThingFilter_IsEvadeExplosion@?A0x
+  0080e8e0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@VCThingFilter_IsNotList@@VCThingFilter_IsWithinArea@@@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  0080ecc0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind5@VCThingFilter_IsNot@@VCThingFilter_IsNotList@@VCThingFilter_In2DRange@@V?$unary_negate@VCThingFilter_In2DRange@@@std@@VCThingFilter_IsAffectedByExplosions@?A0x
+  00811190 RELOCATION_MATCH NEntityEvents::CEventKilledCreature::??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z
+  00811470 RELOCATION_MATCH NEntityEvents::CEventKnockedOut::OnAdd
+  008115a0 RELOCATION_MATCH NEntityEvents::CEventDied::OnAdd
+  00811eb0 MATCH NEntityEvents::CEventKilledCreature::?GetType@CEventKilledCreature@NEntityEvents@@UBE?AW4EEventType@2@XZ
+  00814c70 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveSphere::?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z
+  00814d90 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveSphere::?GetFirstIntersectionWithTriangle@CPhysicalPrimitiveSphere@
+  00814e10 RELOCATION_MATCH CPhysicalPrimitiveSphere::IsPosInside
+  00814f90 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveSphere::GetBoundingSphere
+  008158d0 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+  00815aa0 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::GetBoundingSphere
+  00815ba0 RELOCATION_MATCH CPhysicalPrimitiveCylinder::GetFirstIntersectionWithFiniteLine
+  00815c40 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::GetFirstIntersectionWithTriangle
+  0082d070 MATCH CThingBuilding::?DrawIsDisplayingInformation@CThingBuilding@@UBE_NXZ
+  0082d0b0 MATCH CThingBuilding::?GetProperties@CThingBuilding@@UBEKXZ
+  0082d0c0 MATCH CThingBuilding::?IsEntitySerialisable@CThingBuilding@@UBE_NXZ
+  0082d920 RELOCATION_MATCH CThingBuilding::?Create@CThingBuilding@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z
+  008330d0 RELOCATION_MATCH CThingAICreature::AutoSetupSexuality
+  00835aa0 MATCH CThingDeadCreature::CreateFromDef
+  00835ac0 RELOCATION_MATCH CThingDeadCreature::?DrawPreparePrimitivesForRendering@CThingDeadCreature@@MAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  00835af0 RELOCATION_MATCH CThingDeadCreature::?SetAnimationFilter@CThingDeadCreature@@QAEXABVCAnimFilterBase@@@Z
+  00835b10 RELOCATION_MATCH CThingDeadCreature::??1CThingDeadCreature@@UAE@XZ
+  00835b90 RELOCATION_MATCH CThingDeadCreature::?PeekDefinition@CThingDeadCreature@@IBEABVCThingCreatureDef@@XZ
+  00835bd0 RELOCATION_MATCH CThingDeadCreature::?PreloadDeadAnimation@CThingDeadCreature@@IAEXXZ
+  00835c20 RELOCATION_MATCH CThingDeadCreature::??0CThingDeadCreature
+  00835c80 RELOCATION_MATCH CThingDeadCreature::?Create@CThingDeadCreature@@SIPAV1@JABVC3DVector@@JABVCCharString@@ABVCAnimFilterBase@@@Z
+  00835e30 RELOCATION_MATCH CThingDeadCreature::?SetupDeadAnimation@CThingDeadCreature@@IAEXXZ
+  00835fd0 RELOCATION_MATCH CThingDeadCreature::?OnCreate@CThingDeadCreature@@MAE_NXZ
+  00836240 RELOCATION_MATCH CThingDeadCreature::?WorldUpdateBulletTime@CThingDeadCreature@@UAEXXZ
+  00836260 RELOCATION_MATCH CThingDeadCreature::?WorldUpdate@CThingDeadCreature@@UAE_NXZ
+  00836580 RELOCATION_MATCH CCountedPointer<CAnimFilterBase>::?Reset@?$CCountedPointer@VCAnimFilterBase@@@@QAEXPAVCAnimFilterBase@@@Z
+  00836670 MATCH CThingDeadCreature::?IsEntitySerialisable@CThingDeadCreature@@UBE_NXZ
+  00836680 RELOCATION_MATCH CThingDeadCreature::`scalar_deleting_destructor'
+  008369f0 RELOCATION_MATCH CThingSoundEmitter::?Create@CThingSoundEmitter@@SIPAV1@ABVC3DVector@@PBVCThing@@_N@Z
+  00838a00 RELOCATION_MATCH CThingGameObject::??1CThingGameObject@@UAE@XZ
+  0083b3a0 MATCH CThingVillage::?GetProperties@CThingVillage@@UBEKXZ
+  0083b7f0 RELOCATION_MATCH CThingVillage::?Create@CThingVillage@@SIPAV1@JABVC3DVector@@J@Z
+  0083bbf0 RELOCATION_MATCH CThingHolySite::?Create@CThingHolySite@@SIPAV1@JABVC3DVector@@J_N@Z
+  0083c5d0 RELOCATION_MATCH CThingSwitch::?Create@CThingSwitch@@SIPAV1@JABVC3DVector@@MVCCharString@@@Z
+  0083d900 RELOCATION_MATCH CThingPhysicalSwitch::?PeekDefinition@CThingPhysicalSwitch@@IBEABVCThingPhysicalSwitchDef@@XZ
+  0083dbe0 RELOCATION_MATCH CThingPhysicalSwitch::?Create@CThingPhysicalSwitch@@SIPAV1@JABVC3DVector@@JABVCCharString@@@Z
+  00845270 RELOCATION_MATCH CCreatureAction_ShowItemToThing::?PerformAction@CCreatureAction_ShowItemToThing@@UAEXXZ
+  0084a720 RELOCATION_MATCH CCreatureAction_AlertAllNearbyToThing::AlertAllNearby
+  0084aee0 RELOCATION_MATCH NEntityEvents::CEventShownItem::??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z
+  0084f850 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@$$CBVCThingCreatureBase@@V?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsCreatureThreatTo@@VCThingFilter_IsAwareOfThing@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsCreatureThreatTo@@VCThingFilter_IsAwareOfThing@@@@AAV?$vector@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@std@@@Z
+  00851490 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingMarker@@V?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasTC@@AAV?$vector@PAVCThingMarker@@V?$allocator@PAVCThingMarker@@@std@@@std@@@Z
+  008591e0 RELOCATION_MATCH CCombatActionBase::?PerformPossibleDamageAction@CCombatActionBase@@IAEXM@Z
+  0085b160 RELOCATION_MATCH CFilter_Bind4::??$?RVCThingGameObject@@@?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x
+  0085b2a0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingGameObject@@V?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x
+  0085b5b0 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThingGameObject@@V?$list@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@VCThingFilter_CombatIsStrikeToStrike@?A0x
+  008780d0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingBuilding@@V?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@AAV?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z
+  008786e0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@$$CBVCThingGameObject@@V?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@@Z
+  0087a7c0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@
+  0087ebd0 RELOCATION_MATCH CCombatAction_KickThingOnGround::?FinishAction@CCombatAction_KickThingOnGround@@UAEXXZ
+  0087ee70 RELOCATION_MATCH CCombatAction_StabThing::?PerformAction@CCombatAction_StabThing@@UAEXXZ
+  0087f3a0 RELOCATION_MATCH CCombatAction_KickThingOnGround::?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ
+  00894ec0 RELOCATION_MATCH CGameScriptInterface::?SetDeadCreaturesAndExperienceOrbsAndDropBagsAsHidden@CGameScriptInterface@@UBEX_N@Z
+  008ab7b0 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedPickpocketing::??0CEventHeroHasBeenSpottedPickpocketing@NEntityEvents@@QAE@PAVCThing@@0@Z
+  008ab840 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedPickingLock::??0CEventHeroHasBeenSpottedPickingLock@NEntityEvents@@QAE@PAVCThing@@0@Z
+  008ab8d0 RELOCATION_MATCH NEntityEvents::CEventHeroHasBeenSpottedStealing::??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z
+  008ac5d0 RELOCATION_MATCH CThingSearchTools::GetAllThings
+  008bac40 RELOCATION_MATCH CCreatureAction_FinishFireballSpell::?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
+  008c8080 RELOCATION_MATCH CCreatureAction_BanditKingAttack::?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ
+  008c80e0 RELOCATION_MATCH CCreatureAction_BanditKingStuck::?IsToCauseRecoil@CCreatureAction_BanditKingStuck@@UBE_NXZ
+  008c8130 RELOCATION_MATCH CCreatureAction_BanditKingUnstuck::?IsToCauseRecoil@CCreatureAction_BanditKingUnstuck@@UBE_NXZ
+  008d3dd0 RELOCATION_MATCH CGameScriptThing::?MsgGetThingsKilled@CGameScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z
+  008d9410 RELOCATION_MATCH NCreatureMode::CModeUnderground::?FrameUpdate@CModeUnderground@NCreatureMode@@UAEXXZ
+  008dcb60 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFlash::?ExtinguishFlames@CModeJackOfBladesFlash@NCreatureMode@@AAEXXZ
+  008dcc80 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFlash::?Flash@CModeJackOfBladesFlash@NCreatureMode@@AAEXXZ
+  008dd7e0 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+  008e3bb0 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVCThingFilter_IsNot@@AAV?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z
+  008e3c50 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+  008e4100 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_IsHoldingMeleeWeapon@?A0x
+  008e60d0 RELOCATION_MATCH GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>
+  008fe971 RELOCATION_MATCH CIntelligentPointer<CThingDeadCreature>::??0?$CIntelligentPointer@
+  008fea41 RELOCATION_MATCH CIntelligentPointer<CThingDeadCreature>::??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z
+  008ff09a RELOCATION_MATCH CAIStateGroup_MinionReactToCorpse::??0CAIStateGroup_MinionReactToCorpse@@QAE@XZ
+  00905d10 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_IsInFOV@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_IsNot@@V1@VCThingFilter_IsInFOV@@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+  00913f30 RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::?IsRunnable@CAIStateGroup_BirdFlyToFood@@UAE_NXZ
+  00914130 RELOCATION_MATCH CThingCompare_Nearest::??$?RVCThingDeadCreature@@@CThingCompare_Nearest@@QBEPAVCThingDeadCreature@@PAV1@0@Z
+  009142b0 RELOCATION_MATCH CThingSearchTools::??$GetPBestThing@VCThingFilter_None@@VCThingCompare_Nearest@@VCThingDeadCreature@@@CThingSearchTools@@QBE_NABVCThingFilter_None@@ABVCThingCompare_Nearest@@PAPAVCThingDeadCreature@@@Z
+  00914650 RELOCATION_MATCH CAIStateGroup_BirdStartled::?IsRunnable@CAIStateGroup_BirdStartled@@UAE_NXZ
+  009147e0 RELOCATION_MATCH CThingSearchTools::??$GetPBestThingInRoughArea@VCThingFilter_ScaresBirds@@VCThingCompare_Nearest@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_ScaresBirds@@ABVCThingCompare_Nearest@@PAPAVCThingCreatureBase@@@Z
+  00914aa0 RELOCATION_MATCH CThingSearchTools::GetPFirstThing
+  00914b20 RELOCATION_MATCH CThingSearchTools::??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z
+  00914c60 RELOCATION_MATCH CAIStateGroup_KidWanderNearKids::?IsRunnable@CAIStateGroup_KidWanderNearKids@@UAE_NXZ
+  0091a750 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+  0091adb0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z
+  0091ba40 RELOCATION_MATCH CThingSearchTools::??$GetAllTCsInRoughArea@VCTCPerceiveThing@@V?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@V?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsPerceivingThing@@VCThingFilter_IsNot@@@@AAV?$list@PAVCTCPerceiveThing@@V?$allocator@PAVCTCPerceiveThing@@@std@@@std@@@Z
+  0091c220 RELOCATION_MATCH CAIStateGroup_NymphAttack::?IsTargetInLineOfSight@CAIStateGroup_NymphAttack@@AAE_NPAVCThingCreatureBase@@@Z
+  0091c9c0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@V1@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+  00922010 RELOCATION_MATCH CAIStateGroup_MinionWalkToMarker::?Update@CAIStateGroup_MinionWalkToMarker@@MAEXXZ
+  009223a0 RELOCATION_MATCH CThingSearchTools::GetPBestThing
+  0092e950 RELOCATION_MATCH CAIStateGroup_MinionFindPersonalSpace::?IsRunnable@CAIStateGroup_MinionFindPersonalSpace@@UAE_NXZ
+  00934e50 RELOCATION_MATCH CMessageEventManager::??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_IsNot@@@@V?$CMessageEventFilter_ThingSearchFilter@VCThingFilter_In2DRange@@@@@@@Z
+  00936750 RELOCATION_MATCH CIntelligentPointer<CThingDeadCreature>::??0?$CIntelligentPointer@
+  00936950 RELOCATION_MATCH CThingSearchTools::GetPBestLeafThing
+  00936a60 RELOCATION_MATCH CAIStateGroup_MinionReactToCorpse::?IsRunnable@CAIStateGroup_MinionReactToCorpse@@UAE_NXZ
+  00936c70 RELOCATION_MATCH CAIStateGroup_MinionReactToCorpse::?Update@CAIStateGroup_MinionReactToCorpse@@UAEXXZ
+  00937080 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThingDeadCreature@@V?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$list@PAVCThingDeadCreature@@V?$allocator@PAVCThingDeadCreature@@@std@@@std@@@Z
+  00937420 RELOCATION_MATCH CThingSearchTools::??$GetPBestThingInRoughArea@V?$CFilter_Bind4@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@V?$unary_negate@VCThingFilter_HasBeenDiscovered@@@std@@@@VCThingCompare_Nearest@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsAICreatureAwareOf@@VCThingFilter_IsUnconscious@@VCThingFilter_IsAnAlly@@V?$unary_negate@VCThingFilter_HasBeenDiscovered@@@std@@@@ABVCThingCompare_Nearest@@PAPAVCThingCreatureBase@@@Z
+  00941fc0 RELOCATION_MATCH CAIStateGroup_KidReactToBlockage::?IsRunnable@CAIStateGroup_KidReactToBlockage@@UAE_NXZ
+  00942390 RELOCATION_MATCH CThingSearchTools::??$GetPBestThingInRoughArea@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCIsVeryCloseMotionlessCreature@@@@VCThingCompare_Nearest@@VCThingCreatureBase@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCIsVeryCloseMotionlessCreature@@@@ABVCThingCompare_Nearest@@PAPAVCThingCreatureBase@@@Z
+  00943830 RELOCATION_MATCH CThingSearchTools::GetAllThings
+  00959260 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@PBVCThingDeadCreature@@V?$allocator@PBVCThingDeadCreature@@@std@@@std@@IAEX
+  009595c0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@$$CBVCThingDeadCreature@@V?$vector@PBVCThingDeadCreature@@V?$allocator@PBVCThingDeadCreature@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PBVCThingDeadCreature@@V?$allocator@PBVCThingDeadCreature@@@std@@@std@@@Z
+  00959800 RELOCATION_MATCH CAIStateGroup_HoverWanderAroundThing::?IsRunnable@CAIStateGroup_HoverWanderAroundThing@@UAE_NXZ
+  0095db90 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsPreferredFirePoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsPreferredFirePoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00969fb0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsMySleepPoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsMySleepPoint@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  0096f260 RELOCATION_MATCH CThingSearchTools::??$GetPFirstThingInRoughArea@VCThingFilter_IsRelatedTo@@$$CBVCThingDeadCreature@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsRelatedTo@@PAPBVCThingDeadCreature@@@Z
+  00978fd0 RELOCATION_MATCH CAIStateGroup_CreatureAdvanceInCover::?GetCoverThingList@CAIStateGroup_CreatureAdvanceInCover@@UAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  009793d0 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_CanBeUsedAsCover@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_CanBeUsedAsCover@@V?$unary_negate@VCThingFilter_IsOccupiableOccupied@@@std@@VCThingFilter_IsNot@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00984f60 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?FleeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00985440 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?HeroImitationPlayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986210 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CallingChildrenIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986c30 RELOCATION_MATCH CThingCompare_Nearest::??$?R$$CBVCThingAICreature@@@CThingCompare_Nearest@@QBEPBVCThingAICreature@@PBV1@0@Z
+  00986d90 RELOCATION_MATCH CThingSearchTools::GetPBestThing
+  00986e30 RELOCATION_MATCH CThingSearchTools::GetPFirstThing
+  009871c0 RELOCATION_MATCH CThingSearchTools::??$GetPFirstThingInRoughArea@
+  0098e770 RELOCATION_MATCH CThreadedFileManager::RemoveObjectFromPendingMap
+  0098eb20 RELOCATION_MATCH CThreadedFileManager::RemoveObject
+  0098ebc0 RELOCATION_MATCH CThreadedFileManager::OnFinishObject
+  0098eff0 RELOCATION_MATCH CThreadedFileManager::SetObjectPriority
+  0098f1e0 RELOCATION_MATCH CThreadedFileManager::WaitForObjectToFinish
+  009c87c0 RELOCATION_MATCH NGameText::CDataBank::??1CDataBank@NGameText@@UAE@XZ
+  009cb730 RELOCATION_MATCH NGameText::CDataBank::??_ECDataBank@NGameText@@WBGE@AEPAXI@Z
+  00a42ce0 RELOCATION_MATCH CLipSyncDataBank::??1CLipSyncDataBank
+  00aeaad0 MATCH NParticleEngine::?GetRandomSeed@NParticleEngine@@YIAAKXZ
+  00af2160 RELOCATION_MATCH NParticleEngine::CParticleDataBank::??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z
+  00b0cad0 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?UpdateAddParticle@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@VC3DVector@@2M@Z
+  00b0dc20 RELOCATION_MATCH NParticleEngine::CPSCUpdateNormal::?Update@CPSCUpdateNormal@NParticleEngine@@UAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@AA_N@Z
+  00b10b10 RELOCATION_MATCH NParticleEngine::CPSCEmitterGeneric::?GenerateParticle@CPSCEmitterGeneric@NParticleEngine@@AAEXAAVCParticleSystem@2@ABV?$CParticleUpdateParameters@KK@2@M@Z
+  00b16d50 RELOCATION_MATCH NParticleEngine::CPSCOrbit::StartUpdate
+  00c11ac0 RELOCATION_MATCH CSoundEventManager::?FindFirstEntryState@CSoundEventManager@@UAEJPAXPBUSObjectKey_00c196a0@@@Z
+  00c19680 MATCH CObjectMap::?GetScope@CObjectMap@@QAEPAVCNamedSet@@PAUSScopeRecord@@@Z
+  00c196a0 RELOCATION_MATCH CObjectMap_00c196a0::?Find@CObjectMap_00c196a0@
+  01212100 RELOCATION_MATCH _global::Unwind@01212100

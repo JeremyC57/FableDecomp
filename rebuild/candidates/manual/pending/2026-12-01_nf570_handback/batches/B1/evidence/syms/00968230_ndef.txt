@@ -1,0 +1,14 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?Bar@CAIStateGroupTavernKeeperMethods@@QAEAAV?$CIntelligentPointer@VCThing@@@@XZ
+?Brain@CAIStateGroupTavernKeeperMethods@@QBEPAVCAIBrain@@XZ
+?GetCreature@CAIStateGroupTavernKeeperMethods@@QBEPAVCThing@@XZ
+?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Group@CAIStateGroupTavernKeeperMethods@@QAEPAUCAIStateGroup_TavernKeeper@@XZ
+?Group@CAIStateGroupTavernKeeperMethods@@QBEPBUCAIStateGroup_TavernKeeper@@XZ
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+?Pub@CAIStateGroupTavernKeeperMethods@@QAEAAV?$CIntelligentPointer@VCThing@@@@XZ
+?WalkToPoint@CAIStateGroupTavernKeeperMethods@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z
+@comp.id
+@feat.00

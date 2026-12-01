@@ -1,0 +1,100 @@
+00434a00	?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ	004348d0	GONE
+00434a00	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ	004348d0	NEW (tabled under another witness)
+00434f60	?SetAboutToRun@CDisplayEngine_Methods@@QAEXXZ	00434cd0	GONE
+00434f60	?g_primitiveDrawDistanceScale@@3MA	013b8774	REPRODUCES
+00434f60	??4CWideString@@QAEABV0@PBG@Z	0099b800	NEW (tabled under another witness)
+00434f60	??_C@_11LOCGONAA@?$AA?$AA@	0122d70c	NEW (untabled)
+00434f60	?GResetProgressTipText@@3VCWideString@@A	013b89d8	NEW (tabled under another witness)
+00434f60	?GResetProgressTipTitleText@@3VCWideString@@A	013b89dc	NEW (tabled under another witness)
+00434f60	?SetAboutToRun@CDisplayEngine@@QAEXXZ	00434cd0	NEW (tabled under another witness)
+00434f60	?StopProgress@NProgressDisplay@@YIX_N0@Z	009e9f20	NEW (tabled under another witness)
+00434f60	__real@3f800000	0122ded8	NEW (untabled)
+00416c8a	??0CGraphicDataBankInit@@QAE@XZ	00415b80	REPRODUCES
+00416c8a	??4?$CCountedPointer@VCGraphicDataBank@@@@QAEAAV0@ABV0@@Z	004194ba	REPRODUCES
+00416c8a	?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKPAVCPixelFormat@@@Z	009be750	GONE
+00416c8a	?IsSupportingCompressedTextures@CDisplayManager@@QAE_NXZ	009be800	REPRODUCES
+00416c8a	?SetGraphicBank@CTCGraphicAppearance@NGraphicAppearance@@SIXAAVCGraphicDataBank@@@Z	004bbfc0	REPRODUCES
+00416c8a	?g_AllowCompressedTextures@@3_NA	01375453	REPRODUCES
+00416c8a	?g_AllowDither@@3_NA	01375452	REPRODUCES
+00416c8a	?g_MaxGraphicHeight@@3KA	013b7d60	REPRODUCES
+00416c8a	?g_MaxGraphicWidth@@3KA	013b7d64	REPRODUCES
+00416c8a	?g_TextureBitDepth@@3KA	013b7d68	REPRODUCES
+00416c8a	?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ	00419108	REPRODUCES
+00416c8a	??0CCharString@@QAE@PBDJ@Z	0099ebf0	NEW (tabled under another witness)
+00416c8a	??1CCharString@@QAE@XZ	0099eae0	NEW (tabled under another witness)
+00416c8a	??_C@_0BK@EBOJDKOB@Setting?5Main?5Graphic?5Bank?$AA@	0122ee5c	NEW (untabled)
+00416c8a	??_C@_0BK@IADECLPJ@Opening?5Main?5Graphic?5Bank?$AA@	0122ee78	NEW (untabled)
+00416c8a	??_C@_0L@CNBELOLM@GBANK_MAIN?$AA@	0122db4c	NEW (untabled)
+00416c8a	??_C@_0O@FCGJEFKF@Init?5Graphics?$AA@	0122ee94	NEW (untabled)
+00416c8a	?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z	009e9f40	NEW (tabled under another witness)
+00416c8a	?GPDisplayManager@@3PAVCDisplayManager@@A	013b8390	NEW (tabled under another witness)
+00416c8a	?GetBestAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	009be6c0	NEW (tabled under another witness)
+00416c8a	?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	009be750	NEW (untabled)
+00416c8a	?GetBestCompressedAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	009be870	NEW (tabled under another witness)
+00416c8a	?GetBestCompressedBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	009be8b0	NEW (tabled under another witness)
+00416c8a	?GetBestCompressedOpaqueTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	009be830	NEW (tabled under another witness)
+00416c8a	?GetBestOpaqueTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@_N@Z	009be610	NEW (tabled under another witness)
+00416c8a	?GetBestSignedTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z	009be590	NEW (tabled under another witness)
+00416c8a	?Initialise@CPixelFormat@@QAEXW4_D3DFORMAT@@@Z	009e3830	NEW (tabled under another witness)
+00416c8a	?OpenGraphicBank@CGraphicBankManager@@QAE?AV?$CCountedPointer@VCGraphicDataBank@@@@ABVCCharString@@ABVCGraphicDataBankInit@@_N2@Z	009f83d0	NEW (tabled under another witness)
+00416c8a	?PGraphicBankManager@@3PAVCGraphicBankManager@@A	013b837c	NEW (tabled under another witness)
+00416c8a	__real@bf800000	0122dee0	NEW (untabled)
+00405350	?TransferIMEColour@@YIKAAVCPersistContext@@ABVCCharString@@K@Z	00405220	REPRODUCES
+00405350	?TransferSignedChar@CPersistContext@@QAEXPBDAACABC@Z	00405a60	GONE
+00405350	_g_FableImeCancelOnOkClick_013B7D28	013b7d28	REPRODUCES
+00405350	_g_FableImeCandidateColourBase_013B7CF8	013b7cf8	REPRODUCES
+00405350	_g_FableImeCandidateColourBorder_013B7CFC	013b7cfc	REPRODUCES
+00405350	_g_FableImeCandidateColourConverted_013B7D0C	013b7d0c	REPRODUCES
+00405350	_g_FableImeCandidateColourInputError_013B7D14	013b7d14	REPRODUCES
+00405350	_g_FableImeCandidateColourInput_013B7D04	013b7d04	REPRODUCES
+00405350	_g_FableImeCandidateColourTargetConverted_013B7D08	013b7d08	REPRODUCES
+00405350	_g_FableImeCandidateColourTargetNotConverted_013B7D10	013b7d10	REPRODUCES
+00405350	_g_FableImeCandidateColourText_013B7D00	013b7d00	REPRODUCES
+00405350	_g_FableImeCaretWidth_013B7D20	013b7d20	REPRODUCES
+00405350	_g_FableImeCaretYMargin_013B7D21	013b7d21	REPRODUCES
+00405350	_g_FableImeCompositionTranslucence_013B7D18	013b7d18	REPRODUCES
+00405350	_g_FableImeEnabled_013B7CD8	013b7cd8	REPRODUCES
+00405350	_g_FableImeSymbolColourOff_013B7CE8	013b7ce8	REPRODUCES
+00405350	_g_FableImeSymbolColourText_013B7CEC	013b7cec	REPRODUCES
+00405350	_g_FableImeSymbolColour_013B7CE4	013b7ce4	REPRODUCES
+00405350	_g_FableImeSymbolHeight_013B7CF0	013b7cf0	REPRODUCES
+00405350	_g_FableImeSymbolPlacement_013B7CF2	013b7cf2	REPRODUCES
+00405350	_g_FableImeSymbolTranslucence_013B7CF1	013b7cf1	REPRODUCES
+00405350	??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z	00405a60	NEW (tabled under another witness)
+00405350	??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	004045c0	NEW (tabled under another witness)
+00405350	??0CCharString@@QAE@PBDJ@Z	0099ebf0	NEW (tabled under another witness)
+00405350	??1CCharString@@QAE@XZ	0099eae0	NEW (tabled under another witness)
+00405350	??_C@_09MNJLHJMK@EnableIME?$AA@	0122dcf0	NEW (untabled)
+00405350	??_C@_0BA@ENKGFONK@SymbolColorText?$AA@	0122dda0	NEW (untabled)
+00405350	??_C@_0BA@EOFOBAEH@SymbolPlacement?$AA@	0122ddfc	NEW (untabled)
+00405350	??_C@_0BA@KOLCBML@CandColorBorder?$AA@	0122dd80	NEW (untabled)
+00405350	??_C@_0BA@ODGOHBLM@CancelOnOKClick?$AA@	0122dcfc	NEW (untabled)
+00405350	??_C@_0BB@CCGEDLJI@CompTranslucence?$AA@	0122dde8	NEW (untabled)
+00405350	??_C@_0BC@PINJDAE@CandColorInputErr?$AA@	0122dd0c	NEW (untabled)
+00405350	??_C@_0BD@HPPIEKIB@SymbolTranslucence?$AA@	0122de0c	NEW (untabled)
+00405350	??_C@_0BD@LJPKAFKG@CandColorConverted?$AA@	0122dd38	NEW (untabled)
+00405350	??_C@_0BE@ICPKKBLK@CandColorTargetConv?$AA@	0122dd4c	NEW (untabled)
+00405350	??_C@_0BH@CKFNDBDL@CandColorTargetNotConv?$AA@	0122dd20	NEW (untabled)
+00405350	??_C@_0L@HELPIDAD@CaretWidth?$AA@	0122dddc	NEW (untabled)
+00405350	??_C@_0M@OECNCIPC@SymbolColor?$AA@	0122ddc0	NEW (untabled)
+00405350	??_C@_0N@EKHCDIJI@CaretYMargin?$AA@	0122ddcc	NEW (untabled)
+00405350	??_C@_0N@KHHNPEEP@SymbolHeight?$AA@	0122de20	NEW (untabled)
+00405350	??_C@_0O@EEAEAICF@CandColorBase?$AA@	0122dd90	NEW (untabled)
+00405350	??_C@_0O@HLEKDBKB@CandColorText?$AA@	0122dd70	NEW (untabled)
+00405350	??_C@_0P@BCEIGGFN@SymbolColorOff?$AA@	0122ddb0	NEW (untabled)
+00405350	??_C@_0P@OGBHAHDB@CandColorInput?$AA@	0122dd60	NEW (untabled)
+00438310	?Copy@CMemoryBuffer@@QAEXKPBX@Z	009f1760	GONE
+00438310	?AddData@CGameEvent@@QAEXJPBX@Z	009f1760	NEW (tabled under another witness)
+00438310	?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z	0041649c	NEW (tabled under another witness)
+00438310	?GetMainPlayerNumber@CPlayerManager@@QBEJXZ	00449700	NEW (tabled under another witness)
+00438310	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0	NEW (tabled under another witness)
+00438310	@__security_check_cookie@4	00bfe9f9	NEW (tabled under another witness)
+00438310	___security_cookie	0139c8a8	NEW (tabled under another witness)
+00456903	?LM_Handle2@@YI?AUVec12@@PAX@Z	009950f0	REPRODUCES
+00456903	?LM_Handle3@@YIXPAXUPBox@@@Z	00993fd0	GONE
+00456903	?Prof_Enter@@YGXPBD@Z	00404500	REPRODUCES
+00456903	??_C@_00CNPNBAHC@?$AA@	0122d70e	NEW (untabled)
+00456903	?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z	00993fd0	NEW (tabled under another witness)
+004550ac	??0CDefClassBase@@QAE@XZ	00430370	GONE
+004550ac	??_7CInventoryDef@@6B@	01233404	REPRODUCES
+004550ac	??0CParentDefClassBase@@QAE@XZ	00430370	NEW (tabled under another witness)

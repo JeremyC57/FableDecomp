@@ -1,0 +1,6 @@
+4,5c4,5
+< 009c3590	?StartRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z	x1
+< 009c3ae0	?ProcessRead@CFileInstaller@@QAEXPAUCActiveFile@@@Z	x1
+---
+> 009c3590	?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z	x1
+> 009c3ae0	?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z	x1

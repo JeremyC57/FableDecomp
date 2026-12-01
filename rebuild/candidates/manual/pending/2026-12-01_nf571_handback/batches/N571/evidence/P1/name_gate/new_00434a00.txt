@@ -1,0 +1,4 @@
+00434a00 _global::Forward_GetFadeInOutAlpha_member0x70_00434a00 RELOCATION_MATCH
+OK   004348d0 +4     split_fixable    ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ   [landed: ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ]
+OK   00434a00 self   agree_pdb        ?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ
+NAME_GATE PASS

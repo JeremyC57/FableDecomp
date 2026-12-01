@@ -1,0 +1,12 @@
+9c9
+< 00669300	??0CEventDied@@QAE@PAVCThing@@0@Z	x1
+---
+> 00669300	??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z	x1
+18c18
+< 00811190	??0CEventKilledCreature@@QAE@PAVCThing@@0@Z	x1
+---
+> 00811190	??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z	x1
+20c20
+< 00835c80	?Create@CThingDeadCreature@@SIPAV1@JPBVC3DVector@@JPBVCCharString@@PAVCAnimFilterBase@@@Z	x1
+---
+> 00835c80	?Create@CThingDeadCreature@@SIPAV1@JABVC3DVector@@JABVCCharString@@ABVCAnimFilterBase@@@Z	x1

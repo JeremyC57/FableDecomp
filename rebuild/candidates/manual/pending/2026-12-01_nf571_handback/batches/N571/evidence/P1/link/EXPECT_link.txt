@@ -1,0 +1,1 @@
+Planted control (stated before the run, 2026-12-01T08:44:57Z, HEAD be45d099a0): a byte copy of the new 0x00434A00 object (plant_00434a00.obj) added to the new set; it defines one non-COMDAT external (?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ), so the plant set reads the new set's duplicates + 1. Expected unit result: new duplicates = HEAD duplicates (0 new).

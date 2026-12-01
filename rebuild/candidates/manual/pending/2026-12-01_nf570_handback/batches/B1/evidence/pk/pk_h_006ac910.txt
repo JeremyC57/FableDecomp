@@ -1,0 +1,5 @@
+# leaf ?Create@CThingPlayerCreature@NFactory006ac910@@SIPAU12@HABUC3DVector@2@HH@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@NFactory006ac910@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CRightHandedSet@NFactory006ac910@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCParamsPhysicsBase@NFactory006ac910@@UAE@XZ

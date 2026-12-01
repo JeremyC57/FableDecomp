@@ -1,0 +1,2 @@
+?Allocate@CAllocator@@QAEPAXI@Z
+?g_allocator@@3UCAllocator@@A

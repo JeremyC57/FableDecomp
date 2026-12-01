@@ -1,0 +1,14 @@
+??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z
+??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z
+?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
+?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z
+?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ
+?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+?MaxLayers@NThingMap@@3JA
+?NoLookups@CThingSearchTools@@2KA
+?NoThingsScanned@CThingSearchTools@@2KA
+?SearchID@CThingSearchTools@@2KA
+_free
+_malloc
+_memmove

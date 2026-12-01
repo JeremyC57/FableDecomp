@@ -1,0 +1,4 @@
+# defined: lost / gained
+# undefined: lost / gained
+# vt/dtor defs HEAD: 2 new: 2
+# VTDEF_EQUAL

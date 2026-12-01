@@ -1,0 +1,4 @@
+2c2
+< 009c05c0	?GetSupportedAntialiasingLevels@CDisplayManager@@QAEXAAUCLongVector@@@Z	x1
+---
+> 009c05c0	?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z	x1

@@ -1,0 +1,3 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0044c71f	CAllocator	sizeof	sizeof=1	CCountedPointer<CGameDefinitionManager>	sizeof	sizeof=8	DIFF
+0044c71f	CAllocator	sizeof	sizeof=1	CGameDefinitionManager	sizeof	sizeof=224	DIFF

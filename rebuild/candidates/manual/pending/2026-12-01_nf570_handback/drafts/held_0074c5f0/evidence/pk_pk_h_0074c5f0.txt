@@ -1,0 +1,9 @@
+# leaf ?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@J@@SAXPAVCDataOutputStream@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@SAXPAVCDataOutputStream@@ABVCDefString@@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?Transfer@CPersistContext@@QAEXPBDAAUCLongVector@@@Z
+NEQ	NEQ	007e3aa0	b	pickany	60	32	n	n	??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@@Z
+NEQ	NEQ	004110b0	b	pickany	65	32	n	n	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z

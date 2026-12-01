@@ -1,0 +1,23 @@
+# leaf ?GetAllThingsInRoughArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@ABUFilters@@AAUThingVector@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0FalseType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?CopyTrivial@@YAPAXPBX0PAX@Z
+NEQ	NEQ	006f2680	a,b	strong	187	216	y	y	?_M_insert_overflow@ThingVector@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABUFalseType@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxI@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C2DBoxI@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Width@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?Height@C2DBoxI@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??RCThingFilter_IsAffectedByObstructions@@QBE_NABVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	116	-	n	n	??RFilters@@QBE_NABVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Maps@CThingSearchTools_Calls@@QBEAAU?$RetailVector@PAVCThingMap@NThingMap@@@@XZ
+NEQ	NEQ	00436500	b	pickany	64	66	n	n	?GetMapwhoArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@JABV2@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$RetailVector@UCThingMapCell@@@@QBEAAUCThingMapCell@@I@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@?$RetailVector@PAVCThingMap@NThingMap@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$RetailVector@PAVCThingMap@NThingMap@@@@QBEAAPAVCThingMap@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Eiterator@?$RetailVector@PAVCThingMap@NThingMap@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$RetailVector@PAVCThingMap@NThingMap@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$RetailVector@PAVCThingMap@NThingMap@@@@QAE@PAPAVCThingMap@NThingMap@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$IsThingOfType@VCThingCreatureBase@@@@YA_NPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@ThingVector@@QAEXABQAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?begin@?$RetailVector@PAVCThingMap@NThingMap@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?end@?$RetailVector@PAVCThingMap@NThingMap@@@@QBE?AUiterator@1@XZ

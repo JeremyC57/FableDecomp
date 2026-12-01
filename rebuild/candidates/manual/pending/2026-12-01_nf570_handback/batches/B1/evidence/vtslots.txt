@@ -1,0 +1,8 @@
+00edc720 VFTABLE_SLOTS_EQUAL tables 4
+  [["??_7CBaseClass@@6B@", [[0, "??_ECBaseClass@@UAEPAXI@Z"]]], ["??_7CScriptThingArg@@6B@", [[0, "??_ECScriptThingArg@@UAEPAXI@Z"], [1, "?b00@CScriptThingArg@@UAEXXZ"]]], ["??_7CScriptThingRuntime@@6B@", [[0, "??_ECScriptThingRuntime@@UAEPAXI@Z"], [1, "?GetName@CScriptThingRuntime@@UBEABVCCharString@@XZ"], [2, "?GetDefName@CScriptThingRuntime@@UBE?AVCCharString@@XZ"], [3, "?GetDataString@CScriptThingRuntime@@UBE?AVCCharString@@XZ"], [4, "?SetDataString@CScriptThingRuntime@@UAEXABVCCharString@@@Z"], [5, "?GetFocalPos@CScriptThingRuntime@@UBE?AVC3DVector@@XZ"], [6, "?GetPos@CScriptThingRuntime@@U
+0093a080 VFTABLE_SLOTS_EQUAL tables 1
+  [["??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@", [[0, "?v00@?$CIntelligentPointer@$$CBVCThing@@@@UAEXXZ"], [1, "??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z"]]]]
+009c53a0 VFTABLE_SLOTS_EQUAL tables 1
+  [["??_7CCompressorZlib@@6B@", [[0, "??_ECCompressorZlib@@UAEPAXI@Z"]]]]
+006e11f0 VFTABLE_SLOTS_EQUAL tables 2
+  [["??_7?$CParticleUpdateParameters@II@X_006e11f0@@6B@", [[0, "??_E?$CParticleUpdateParameters@II@X_006e11f0@@UAEPAXI@Z"]]], ["??_7CTCParamsPhysicsBase@X_006e11f0@@6B@", [[0, "??_ECTCParamsPhysicsBase@X_006e11f0@@UAEPAXI@Z"]]]]

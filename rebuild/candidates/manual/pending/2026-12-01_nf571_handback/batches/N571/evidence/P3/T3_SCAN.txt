@@ -1,0 +1,2 @@
+665	nf303	009c05c0	target	0x009C05C0	port (census)
+949	nf303	00410460	target	0x00410460	port (census)

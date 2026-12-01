@@ -1,0 +1,15 @@
+00438310 CPlayerGui::ToggleLiveGui RELOCATION_MATCH
+OK   0041649c +a3    agree_pdb        ?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z
+OK   00438310 self   agree_pdb        ?ToggleLiveGui@CPlayerGui@@QAEXXZ
+OK   00449700 +73    agree_pdb        ?GetMainPlayerNumber@CPlayerManager@@QBEJXZ
+FAIL 009f1760 +65    split_fixable    ?Copy@CMemoryBuffer@@QAEXKPBX@Z   [landed: ?AddData@CGameEvent@@QAEXJPBX@Z]
+OK   00bfe9f9 +ac    agree_pdb        @__security_check_cookie@4
+DEBT 0139c8a8 +4     agree_unverified ___security_cookie
+OK   013b86a0 +6b    split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL RELOC_NAME: ?Copy@CMemoryBuffer@@QAEXKPBX@Z -> 009f1760 labelled 'CGameEvent::AddData'
+FAIL SHARED_HEADER_AVAILABLE (row) CGameEvent: #include "engine/CGameEvent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CManager: #include "engine/CManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPlayerGui: #include "engine/CPlayerGui.h"
+FAIL LOCAL_CLASS CMemoryBuffer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (7)

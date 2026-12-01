@@ -1,0 +1,9 @@
+??0CLongVector@@QAE@XZ
+??1CLongVector@@QAE@XZ
+??C?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ
+?begin@CLongVector@@QAEPAJXZ
+?end@CLongVector@@QAEPAJXZ
+?size@CLongVector@@QBEKXZ
+@comp.id
+@feat.00

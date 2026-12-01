@@ -21,23 +21,20 @@
 // != end; ++it) { if (*it > cap) break; ++index; }` from index -1, then `if (index != -1) return
 // index; return 0;`. The system manager is a named local, as in ClampAntialiasing (the chained call
 // gives `add eax,0x60 ; mov ecx,[eax]` instead of `mov ecx,[eax+0x60]`).
-extern "C" void __cdecl free(void* block);         // 0x00BFEA14
-
-struct CLongVector {                               // STLport vector<long> (12 bytes in retail)
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-    CLongVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CLongVector() { if (_M_start) free(_M_start); }
-    long* begin() { return _M_start; }
-    long* end() { return _M_finish; }
-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
-};
-
-class CDisplayManager { public:
-    void GetSupportedAntialiasingLevels(CLongVector& levels);   // 0x009C05C0
-};
-
+// NF571 (2026-12-01; unit with 0x00409140, R522-6 old-spelling census): the supported-levels query is CDisplayManager::EnumerateAntiAliasingModes
+//   (Ego_r.pdb ?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z, the self of 0x009C05C0) from
+//   engine/CDisplayManager.h (FABLE_RETAIL_CDISPLAYMANAGER_ANTIALIASING with the landed 0x0058AF10's opt-ins), filling a
+//   CArray<ESurfaceMultisampleType> (engine/CArray.h over the STLport vector model); was the row-local CLongVector and
+//   ?GetSupportedAntialiasingLevels@CDisplayManager@@QAEXAAUCLongVector@@@Z.
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER_ANTIALIASING
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_C2DVECTOR
+#include "stlport/fable_containers.h"
+#include "engine/CDisplayManager.h"
 #include "engine/CCountedPointer.h"
 
 class CSystemManager { public:
@@ -55,13 +52,13 @@ class CUserProfileManager { public:
 
 unsigned long CUserProfileManager::GetMaxAntialiasing() const
 {
-    CLongVector levels;
+    CArray<ESurfaceMultisampleType> levels;
     CSystemManager* system = GFGetSystemManager();
-    system->PDisplayManager->GetSupportedAntialiasingLevels(levels);
+    system->PDisplayManager->EnumerateAntiAliasingModes(levels);
     if (g_MaxAntialiasing != -1)
     {
         long index = -1;
-        for (long* it = levels.begin(); it != levels.end(); ++it)
+        for (CArray<ESurfaceMultisampleType>::iterator it = levels.begin(); it != levels.end(); ++it)
         {
             if (*it > g_MaxAntialiasing)
                 break;

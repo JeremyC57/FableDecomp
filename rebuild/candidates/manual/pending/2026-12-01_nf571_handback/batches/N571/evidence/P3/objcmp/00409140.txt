@@ -1,0 +1,4 @@
+head leaf ?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z 126
+new  leaf ?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z 126
+RENAME ?GetSupportedAntialiasingLevels@CDisplayManager@@QAEXAAUCLongVector@@@Z -> ?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z
+LEAF RAW_EQUAL 126/126 RELOC_OFFSETS_EQUAL

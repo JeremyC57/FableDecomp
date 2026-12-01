@@ -1,0 +1,17 @@
+# leaf ?Init@CTOL_AcolyteGood@CV_TempleOfLightScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointerWords@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CScriptThingRuntime@@QAE@ABUCScriptThingArg@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCScriptThingRuntime@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??4CTimer@@QAEAAV0@J@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CScriptThingArg@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	004371f0	bf,c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ_AMBIG	NEQ	0099a470	c	pickany	30	31	n	n	??_GCBaseClass@@UAEPAXI@Z
+EQ	EQ	00cdd4f0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVCPredicateBase@NScript@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NEQ	NEQ	00cdd4c0	b	pickany	76	35	n	n	??1CSpawnedFuncBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CScriptThingArg@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCScriptThingArg@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+NOADDR	NOADDR	-	-	strong	68	-	n	n	??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AcolyteParentScript@@AEXUCScriptThingRuntime@@@ZPAU2@1@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GCSpawnedFuncAmbush@@UAEPAXI@Z

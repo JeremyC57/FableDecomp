@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00408900   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00408900   WARN SHARED_HEADER_AVAILABLE CDisplayModeDesc (engine/CDisplayModeDesc.h)
+00408900   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00408900   HEADER_POLICY    -      GetMaxResolution
+00409140   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00409140   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00409140   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00409140   HEADER_POLICY    -      ClampAntialiasing
+00409090   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00409090   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+00409090   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00409090   HEADER_POLICY    -      GetMaxAntialiasing
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004554aa.obj; graded the largest function
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004554aa.obj; graded the largest function
+004554aa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  004554aa RELOCATION_MATCH CInventoryDef::`scalar_deleting_destructor'

@@ -1,0 +1,8 @@
+00434cd0	?SetAboutToRun@CDisplayEngine_Methods@@QAEXXZ	x1
+0099b800	??4CWideString@@QAEABV0@PBG@Z	x2
+009e9f20	?StopProgress@NProgressDisplay@@YIX_N0@Z	x1
+0122d70c	??_C@_11LOCGONAA@?$AA?$AA@	x2
+0122ded8	__real@3f800000	x1
+013b8774	?g_primitiveDrawDistanceScale@@3MA	x1
+013b89d8	?GResetProgressTipText@@3VCWideString@@A	x1
+013b89dc	?GResetProgressTipTitleText@@3VCWideString@@A	x1

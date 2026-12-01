@@ -1,0 +1,13 @@
+address	symbol	status	leaf_given	current_line
+00434a00	?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ	RELOCATION_MATCH	?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ	-
+00434f60	?WorldUpdate@CDisplayEngine@@QAEXXZ	RELOCATION_MATCH	?WorldUpdate@CDisplayEngine@@QAEXXZ	00434f60 | ?WorldUpdate@CDisplayEngine_Methods@@QAEXXZ | RELOCATION_MATCH | WorldUpdate
+00416c8a	?InitGraphics@CMainGameComponent@@IAE_NXZ	RELOCATION_MATCH	?InitGraphics@CMainGameComponent@@IAE_NXZ	-
+00405350	?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z	RELOCATION_MATCH	?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z	00405350 | ?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z | RELOCATION_MATCH | LoadIMESettings
+00438310	?ToggleLiveGui@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ToggleLiveGui@CPlayerGui@@QAEXXZ	00438310 | ?ToggleLiveGui@CPlayerGui@@QAEXXZ | RELOCATION_MATCH | ToggleLiveGui
+00456903	?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z	RELOCATION_MATCH	?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z	00456903 | ?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z | RELOCATION_MATCH | UpdateShadowScene
+004550ac	??0CInventoryDef@@QAE@XZ	RELOCATION_MATCH	??0CInventoryDef@@QAE@XZ	-
+00408900	?GetMaxResolution@CUserProfileManager@@QBEKXZ	RELOCATION_MATCH	?GetMaxResolution@CUserProfileManager@@QBEKXZ	00408900 | ?GetMaxResolution@CUserProfileManager@@QBEKXZ | RELOCATION_MATCH | GetMaxResolution
+00409140	?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z	RELOCATION_MATCH	?ClampAntialiasing@CUserProfileManager@@AAEXAAKJ@Z	-
+00409090	?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ	RELOCATION_MATCH	?GetMaxAntialiasing@CUserProfileManager@@QBEKXZ	-
+0044c030	??_GCPlayerManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPlayerManager@@UAEPAXI@Z	0044c030 | ?CPlayerManager_scalar_deleting_destructor@CPlayerManager@@QAEPAXI@Z | RELOCATION_MATCH | `scalar_deleting_destructor'
+0044c71f	?Set@CGameDefinitionManager@@SIXPAV1@@Z	RELOCATION_MATCH	?Set@CGameDefinitionManager@@SIXPAV1@@Z	0044c71f | ?operator_new@@YIPAXI@Z | RELOCATION_MATCH | operator_new

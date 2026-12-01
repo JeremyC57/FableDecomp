@@ -1,0 +1,12 @@
+??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+??0?$CCountedDefPointer@VCDefClassBase@@@@QAE@PAVCDefClassBase@@@Z
+??0?$CDefPointer@$$CBVCCreatureDef@@@@QAE@XZ
+??1?$CCountedDefPointer@VCDefClassBase@@@@QAE@XZ
+??C?$CCountedDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ
+??RCThingFilter_IsAICreatureAwareOfMoreGenerous@@QBE_NPAVCThing@@@Z
+??RCThingFilter_IsValidAttackTargetForCreature@@QBE_NPAVCThing@@@Z
+?AddRef@CDefPointeeBase@@QAEXXZ
+?GetBaseDef@CThing@@QBE?AU?$CCountedDefPointer@VCDefClassBase@@@@XZ
+?Release@CDefPointeeBase@@QAEXXZ
+@comp.id
+@feat.00

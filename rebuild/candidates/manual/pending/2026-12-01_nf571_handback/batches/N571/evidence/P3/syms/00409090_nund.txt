@@ -1,0 +1,4 @@
+?EnumerateAntiAliasingModes@CDisplayManager@@QAEXAAV?$CArray@W4ESurfaceMultisampleType@@@@@Z
+?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+?g_MaxAntialiasing@@3JA
+_free

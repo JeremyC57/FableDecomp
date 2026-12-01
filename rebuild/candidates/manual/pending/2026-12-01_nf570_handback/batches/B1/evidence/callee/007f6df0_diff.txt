@@ -1,0 +1,8 @@
+2c2
+< 006a7550	??RCThingFilter_EnemyCreature@@QBE_NPAVCThing@@@Z	x1
+---
+> 006a7550	??RCThingFilter_EnemyCreature@@QBE_NABVCThing@@@Z	x1
+5c5
+< 006a76a0	??RCThingFilter_IsNot@@QBE_NPBVCThing@@@Z	x1
+---
+> 006a76a0	??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z	x1

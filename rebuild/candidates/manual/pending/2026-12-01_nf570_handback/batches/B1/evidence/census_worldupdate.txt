@@ -1,0 +1,8 @@
+CENSUS_DONE WU
+26
+00838ba0 00000000 T ?EditWorldUpdate@CThingCreatureBase@@QAE_NXZ
+006ad9d0          U ?WorldUpdate@CThingCreatureBase@@UAE_NXZ
+006666a0 00000000 T ?WorldUpdate@CThingCreatureBase@@UAE_NXZ
+13
+
+[exited with code 0]

@@ -1,0 +1,2 @@
+0044c71f	HEAD NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')	NEW NAME_GATE PASS
+0044c71f	HEAD(rerun, HEAD self) NAME_GATE FAIL (4)	NEW NAME_GATE PASS

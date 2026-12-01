@@ -1,4 +1,5 @@
 // CDisplayEngine::WorldUpdate() -- count down the initial-fade readiness (stopping the progress display and clearing its two strings when it reaches zero), keep the about-to-run state while it is pending, and publish the engine's primitive draw-distance factor minus one
+// Leaf: ?WorldUpdate@CDisplayEngine@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00434F60, length 104 bytes.
 // Callees: NProgressDisplay::StopProgress(bool, bool) @ 0x009E9F20 (`__fastcall`, cl/dl), CWideString::operator=(const wchar_t*) @ 0x0099B800 (on the
 // global strings @ 0x013B89D8 / 0x013B89DC, with the empty literal @ 0x0122D70C), CDisplayEngine::SetAboutToRun() @ 0x00434CD0,
@@ -10,6 +11,16 @@
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013B89D8 GResetProgressTipText (global; initializer 0x0121A3E0), was g_progressTitle.
 //   0x013B89DC GResetProgressTipTitleText (global; initializer 0x0121A400), was g_progressText.
+// Header port (NF571, 2026-12-01; one-binder closure, NF524 port_onto_header / R522-7): the stand-in CDisplayEngine_Methods replaced by
+//   the shared engine/CDisplayEngine.h: the Ego_r.pdb / FableWin.pdb declaration ?WorldUpdate@CDisplayEngine@@QAEXXZ under
+//   FABLE_RETAIL_CDISPLAYENGINE_EVENTPACKAGES (the table binds it to this address, witness 0x0041726D) and ?SetAboutToRun@CDisplayEngine@@QAEXXZ
+//   (0x00434CD0, the target's self) under FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY (the opt-in of the landed 0x00435530, with
+//   FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT / FABLE_RETAIL_C2DBOXF as the sibling 0x004349D0). Was ?WorldUpdate@CDisplayEngine_Methods@@QAEXXZ
+//   calling ?SetAboutToRun@CDisplayEngine_Methods@@QAEXXZ.
+#define FABLE_RETAIL_CDISPLAYENGINE_EVENTPACKAGES
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT
+#define FABLE_RETAIL_CDISPLAYENGINE_DORENDER_BODY
 #include "engine/CDisplayEngine.h"
 
 class CIEngine { public:
@@ -31,12 +42,7 @@ extern CWideString GResetProgressTipText;                // 0x013B89D8
 extern CWideString GResetProgressTipTitleText;                 // 0x013B89DC
 extern float g_primitiveDrawDistanceScale;         // 0x013B8774
 
-struct CDisplayEngine_Methods : CDisplayEngine {
-    void SetAboutToRun();                          // 0x00434CD0
-    void WorldUpdate();
-};
-
-void CDisplayEngine_Methods::WorldUpdate()
+void CDisplayEngine::WorldUpdate()
 {
     if (InitialFadeReadynessCount > 0) {
         if (--InitialFadeReadynessCount == 0) {

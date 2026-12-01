@@ -1,0 +1,14 @@
+0074c5f0 CCreatureGeneratorDef::Transfer RELOCATION_MATCH
+OK   00404500 +14    split_fixable    ?CheckCRC@CPersistContext@@IAEXPBD@Z   [landed: ?Marker@@YGXPBD@Z,?PrepShadow@@YGXH@Z,?Prof_Enter@@YGXPBD@Z,?ProfileEnter@@YGXH@Z,?SomeGlobalFunc@@YGXPBX@Z,_EnterShadowScope@4]
+OK   0040fe60 +97    split_fixable    ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z   [landed: ?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCDataInputStream@@PAJ@Z,?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z,?TransferB]
+OK   0044fc00 +62    split_fixable    ?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z   [landed: ?Cons_val@InnerAlloc@@QAEXPAUPair@@PBU2@@Z,?Put@CShadowSceneB@@QAEXH@Z,?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z]
+OK   00466a75 +26    split_fixable    ??$GFSerialiseVectorBinaryOut@J@@YIXAAVCDataOutputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z   [landed: ?GFSerialiseVectorBinaryOutLong@@YIXPAVCDataOutputStream@@PAUCLongVector@@@Z]
+OK   00466aa7 +30    split_fixable    ??$GFSerialiseVectorBinaryIn@J@@YIXAAVCMemoryDataInputStream@@AAV?$vector@JV?$allocator@J@std@@@std@@@Z   [landed: ?GFSerialiseVectorBinaryInLong@@YIXPAVCMemoryDataInputStream@@PAUCLongVector@@@Z]
+OK   0074c5f0 self   agree_pdb        ?Transfer@CCreatureGeneratorDef@@UAEXAAVCPersistContext@@@Z
+OK   00993eb0 +55    split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+FAIL SHARED_HEADER_AVAILABLE (row) CDataOutputStream: #include "engine/CDataOutputStream.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefString: #include "engine/CDefString.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CPersistContext: #include "engine/CPersistContext.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureGeneratorDef: #include "engine/CCreatureGeneratorDef.h"
+FAIL LOCAL_CLASS CLongVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

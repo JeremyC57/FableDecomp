@@ -1,0 +1,10 @@
+addr       parity           behav  name
+006ac910   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CTCParamsPhysicsBase (engine/CTCParamsPhysicsBase.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006ac910   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006ac910   RELOCATION_MATCH PASS   Create
+
+WINS: 1
+  006ac910 RELOCATION_MATCH _global::?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z

@@ -1,0 +1,9 @@
+??0__false_type@@QAE@XZ
+??1?$CArray@VCParticleEmitterInfo@NParticleEngine@@@@QAE@XZ
+??1CParticleDataBank@NParticleEngine@@UAE@XZ
+??_7CParticleDataBank@NParticleEngine@@6BCBankFileAsync@@@
+??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@
+??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z
+??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z
+@comp.id
+@feat.00

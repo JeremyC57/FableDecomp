@@ -1,0 +1,11 @@
+00408900 CUserProfileManager::GetMaxResolution RELOCATION_MATCH
+OK   00408900 self   agree_pdb        ?GetMaxResolution@CUserProfileManager@@QBEKXZ
+FAIL 00410460 +11    split_fixable    ??0CDisplayModeVector@@QAE@ABU0@@Z   [landed: ??0?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@QAE@ABV01@@Z]
+OK   00bfea14 +48    agree_std        _free
+DEBT 01375084 +17    agree_unverified ?g_MaxResolutionWidth@@3JA
+FAIL RELOC_NAME: ??0CDisplayModeVector@@QAE@ABU0@@Z -> 00410460 labelled 'std::vector<CDisplayModeDesc, std::allocator<CDisplayModeDesc>>::vector'
+FAIL SHARED_HEADER_AVAILABLE (row) C2DExtentsI: #include "engine/C2DExtentsI.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayModeDesc: #include "engine/CDisplayModeDesc.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CUserProfileManager: #include "engine/CUserProfileManager.h"
+FAIL LOCAL_CLASS CDisplayModeVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,10 @@
+3,4c3,4
+< 004c9ca0	?DoActivationSequence@CThing@X_006e11f0@@QAE_NXZ	x1
+< 004ca1d0	?Create@X_006e11f0@@YIPAUCThing@1@HHH_N@Z	x1
+---
+> 004c9ca0	?DoActivationSequence@CThing@@QAE_NXZ	x1
+> 004ca1d0	?Create@CThing@@SIPAV1@JJJ_N@Z	x1
+7c7
+< 006e1080	?SetPEmitter@CTCDParticleEmitter@X_006e11f0@@QAEXPAUCParticleEmitter@@@Z	x1
+---
+> 006e1080	?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z	x1

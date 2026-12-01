@@ -1,0 +1,10 @@
+00405a60 ('split_fixable', 2) -> ('agree_pdb', 1) | ??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z (00405350,008006d0,self)
+00430370 ('split_fixable', 2) -> ('agree_pdb', 1) | ??0CParentDefClassBase@@QAE@XZ (004550ac,00455572,self)
+004348d0 ('split_fixable', 2) -> ('split_fixable', 2) | ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ (00652fa4,self) || ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ (004364c0)
+00434a00 ('split_fixable', 2) -> ('agree_pdb', 1) | ?GetLetterBoxStrength@CDisplayEngine@@QBEMXZ (00644677,self)
+00434cd0 ('split_fixable', 2) -> ('agree_pdb', 1) | ?SetAboutToRun@CDisplayEngine@@QAEXXZ (00434f60,00435530,self)
+00434f60 ('split_fixable', 2) -> ('agree_pdb', 1) | ?WorldUpdate@CDisplayEngine@@QAEXXZ (0041726d,self)
+00993fd0 ('split_fixable', 2) -> ('agree_pdb', 1) | ?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z (00456903,004859ad,self)
+009be750 ('split_fixable', 2) -> ('agree_pdb', 1) | ?GetBestBooleanAlphaTextureFormat@CDisplayManager@@QAE_NKAAVCPixelFormat@@@Z (00416c8a,self)
+009f1760 ('split_fixable', 2) -> ('split_fixable', 2) | ?AddData@CGameEvent@@QAEXJPBX@Z (0049f180,self) || ?Copy@CMemoryBuffer@@QAEXKPBX@Z (00773b20)
+SUMMARY {('split_fixable', 'agree_pdb'): 7, ('split_fixable', 'split_fixable'): 2}

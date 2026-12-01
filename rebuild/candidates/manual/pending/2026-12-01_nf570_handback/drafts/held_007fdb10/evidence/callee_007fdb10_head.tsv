@@ -1,0 +1,13 @@
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+0049c6f0	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z	x1
+0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	x1
+006a7eb0	??RCThingFilter_IsNotList@@QBE_NABVCThing@@@Z	x1
+006f2680	?_M_insert_overflow@ThingVector@@QAEXPAPAVCThingCreatureBase@@ABQAV2@ABUFalseType@@I_N@Z	x1
+0073a6e0	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ	x1
+007fd830	??RCThingFilter_IsWithinArea@@QBE_NABVCThing@@@Z	x1
+00bfeae6	_memmove	x1
+0137dadc	?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B	x1
+013b89a8	?NoLookups@CThingSearchTools@@2KA	x2
+013b89ac	?NoThingsScanned@CThingSearchTools@@2KA	x1
+013b89b0	?SearchID@CThingSearchTools@@2KA	x3
+013ba848	?MaxLayers@NThingMap@@3JA	x2

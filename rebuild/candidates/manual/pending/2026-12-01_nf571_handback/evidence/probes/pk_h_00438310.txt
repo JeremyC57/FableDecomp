@@ -1,0 +1,4 @@
+# leaf ?ToggleLiveGui@CPlayerGui@@QAEXXZ  source_a=yes  
+EQ	EQ	004159b0	b	pickany	27	27	n	n	??0CGameEvent@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?AddLong@CGameEvent@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ

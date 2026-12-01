@@ -1,0 +1,3 @@
+?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+?GetSupportedAntialiasingLevels@CDisplayManager@@QAEXAAUCLongVector@@@Z
+_free

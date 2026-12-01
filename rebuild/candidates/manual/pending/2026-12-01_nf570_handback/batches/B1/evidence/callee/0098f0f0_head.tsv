@@ -1,0 +1,7 @@
+00991350	??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z	x1
+009913d0	??ACObjectMap@@QAEAAPAUCFileObject@@ABK@Z	x1
+00bfea1a	??2@YAPAXI@Z	x1
+0143fdd4	__imp__GlobalAlloc@8	x1
+0143fde0	__imp__SetEvent@4	x1
+0143fe0c	__imp__EnterCriticalSection@4	x1
+0143fe10	__imp__LeaveCriticalSection@4	x1

@@ -1,0 +1,10 @@
+??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+??D?$CCountedPointer@VCGraphicDataBank@@@@QBEAAVCGraphicDataBank@@XZ
+??_C@_0BK@EBOJDKOB@Setting?5Main?5Graphic?5Bank?$AA@
+??_C@_0BK@IADECLPJ@Opening?5Main?5Graphic?5Bank?$AA@
+??_C@_0L@CNBELOLM@GBANK_MAIN?$AA@
+??_C@_0O@FCGJEFKF@Init?5Graphics?$AA@
+?InitGraphics@CMainGameComponent@@IAE_NXZ
+@comp.id
+@feat.00
+__real@bf800000

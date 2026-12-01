@@ -1,8 +1,8 @@
 // CPhysicalPrimitiveSphere::IsPosInside(CThing* thing, const C3DVector& pos) -- true when `pos` lies strictly inside the world sphere (dummy-object origin, radius or the thing's physics radius when unset)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00814E10, length 140 bytes (+ int3 padding).
-// Leaf: IsPosInside
+// Leaf: ?IsPosInside@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-// Callees: CPhysicalPrimitiveSphere::GetDummyObjectOrigin(CThing*) @ 0x00814C70, CThingCreatureBase::GetCombatRadius @ 0x00661F90.
+// Callees: NHitLocations::CPhysicalPrimitiveSphere::GetSphereBase(const CThing&) @ 0x00814C70, CThingCreatureBase::GetCombatRadius @ 0x00661F90.
 // Constant: 0.0001f @ 0x0129BA3C.
 // Layout: Ego_r.pdb CPhysicalPrimitiveSphere {vptr, CDefString BaseName +4, float Radius +8}; the thing as in 0x00814D10.
 // Shape: the radius stays on the x87 stack while the offset components are formed (x, y, z order) and squared z first;
@@ -37,12 +37,18 @@ struct CSphere {
     CSphere(float radius, const C3DVector& base) : Radius(radius), Base(base) { }
     bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal) const;   // 0x00A58790
 };
+// Naming (NF570, 2026-12-01): callee-only rebind (unit with 0x00814D10, T1 tracker; the target self row 0x00814EA0's Leaf):
+//   0x00814C70 ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z (was
+//     ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z): engine/NHitLocations_CPhysicalPrimitiveSphere.h
+//     declares it public; bodiless declaration here (the header pulls STLport and the shared CThing), called on the same `this`.
+namespace NHitLocations {
+class CPhysicalPrimitiveSphere { public: C3DVector GetSphereBase(const CThing& thing) const; };   // 0x00814C70
+}
 class CDefString { public: long TablePos; };
 struct CPhysicalPrimitiveSphere {
     virtual void v00();
     CDefString BaseName;                           // +0x04
     float      Radius;                             // +0x08
-    C3DVector GetDummyObjectOrigin(CThing* thing) const;   // 0x00814C70
     float GetRadius(CThing* thing) const
     {
         float radius = Radius;
@@ -57,7 +63,7 @@ struct CPhysicalPrimitiveSphere {
 
 bool CPhysicalPrimitiveSphere::IsPosInside(CThing* thing, const C3DVector& pos) const
 {
-    C3DVector centre = GetDummyObjectOrigin(thing);
+    C3DVector centre = reinterpret_cast<const NHitLocations::CPhysicalPrimitiveSphere*>(this)->GetSphereBase(*thing);
     float radius = GetRadius(thing);
     float dx = pos.X - centre.X;
     float dy = pos.Y - centre.Y;

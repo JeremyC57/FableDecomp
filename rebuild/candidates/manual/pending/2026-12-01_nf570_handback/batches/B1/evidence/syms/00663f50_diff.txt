@@ -1,0 +1,10 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ??0CEventDied@@QAE@PAVCThing@@0@Z
+< ??0CEventKilledCreature@@QAE@PAVCThing@@0@Z
+> ??0CEventDied@NEntityEvents@@QAE@PAVCThing@@0@Z
+> ??0CEventKilledCreature@NEntityEvents@@QAE@ABVCThing@@0@Z
+< ?Create@CThingDeadCreature@@SIPAV1@JPBVC3DVector@@JPBVCCharString@@PAVCAnimFilterBase@@@Z
+> ?Create@CThingDeadCreature@@SIPAV1@JABVC3DVector@@JABVCCharString@@ABVCAnimFilterBase@@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

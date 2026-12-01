@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009c53a0   WARN SHARED_HEADER_AVAILABLE CCompressorZlib (engine/CCompressorZlib.h)
+009c53a0   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+009c53a0   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+009c53a0   WARN SHARED_HEADER_AVAILABLE CFileInstaller (engine/CFileInstaller.h)
+009c53a0   RELOCATION_MATCH PASS   ProcessReads
+
+WINS: 1
+  009c53a0 RELOCATION_MATCH CFileInstaller::?ProcessReads@CFileInstaller@@IAEXXZ

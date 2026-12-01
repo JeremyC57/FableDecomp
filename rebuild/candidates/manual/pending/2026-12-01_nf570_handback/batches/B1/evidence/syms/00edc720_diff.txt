@@ -1,0 +1,10 @@
+# defined: lost / gained
+< ??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CQ_AcolyteParentScript@@AEXUCScriptThingRuntime@@@ZPAU2@1@Z
+> ??0CSpawnedFuncAmbush@@QAE@ABVCCharString@@KP8CV_TempleOfLightScript@NScript@@AEXVCScriptThing@@@ZPAUCQ_AcolyteParentScript@@UCScriptThingRuntime@@@Z
+# undefined: lost / gained
+< ?WatchForAcolyteDeath_00edc980@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z
+< ?WatchForAcolyteHit_00edcb80@CQ_AcolyteParentScript@@QAEXUCScriptThingRuntime@@@Z
+> ?WatchForAcolyteDeath@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+> ?WatchForAcolyteHit@CV_TempleOfLightScript@NScript@@QAEXVCScriptThing@@@Z
+# vt/dtor defs HEAD: 8 new: 8
+# VTDEF_EQUAL

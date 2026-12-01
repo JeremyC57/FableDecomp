@@ -1,0 +1,3 @@
+?CDecal_Delete@@YIXPAUCDecal@@@Z
+@comp.id
+@feat.00

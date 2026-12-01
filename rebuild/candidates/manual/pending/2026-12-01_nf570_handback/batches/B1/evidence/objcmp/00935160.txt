@@ -1,0 +1,5 @@
+head leaf ?Check@Condition@NCondition00935160@@QAE_NXZ 327
+new  leaf ?Check@Condition@NCondition00935160@@QAE_NXZ 327
+RENAME ?GetControlledCreature@CPlayer@NCondition00935160@@QAEPAUCThing@2@XZ -> ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ
+RENAME ?GetMainPlayer@CPlayerManager@NCondition00935160@@QAEPAUCPlayer@2@XZ -> ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ
+LEAF RAW_EQUAL 327/327 RELOC_OFFSETS_EQUAL

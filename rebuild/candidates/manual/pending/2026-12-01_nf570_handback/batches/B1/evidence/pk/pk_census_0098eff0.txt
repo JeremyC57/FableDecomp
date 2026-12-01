@@ -1,0 +1,9 @@
+# leaf ?SetObjectPriority@CThreadedFileManager@@QAEXKJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CObjectIterator@@QAE@PAUCObjectNode@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CObjectIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCObjectIterator@@QBEPAUCObjectNode@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CObjectMap@@QAE?AUCObjectIterator@@XZ
+EQ	EQ	009902d0	a,b	strong	71	71	y	y	?TreeFind@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPendingObjectSortKey@@QAE@PAUCFileObject@@@Z
+NEQ	NEQ	00991350	a,b	strong	19	124	y	y	??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z
+NEQ	NEQ	009902d0	b	pickany	22	71	n	n	?find@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z
