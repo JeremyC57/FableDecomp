@@ -1,0 +1,4 @@
+??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ
+??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ
+??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ
+??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ

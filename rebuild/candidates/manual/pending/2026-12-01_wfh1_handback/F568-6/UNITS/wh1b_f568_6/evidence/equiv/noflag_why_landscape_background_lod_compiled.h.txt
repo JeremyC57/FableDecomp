@@ -1,0 +1,2 @@
+00bdc180	src	INCLUDED	candidates/landscape_background_lod_compiled.h
+00bdc180	test	INCLUDED	candidates/landscape_background_lod_compiled.h fable_string.h

@@ -1,0 +1,17 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00bfc600	CPatchTesselationEdgeStrip	sizeof	sizeof=44	CPatchTesselationEdgeStrip	sizeof	sizeof=44	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	StartPos	4	CPatchTesselationEdgeStrip	StartPos	4	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	Size	6	CPatchTesselationEdgeStrip	Size	6	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	Verts	8	CPatchTesselationEdgeStrip	Verts	8	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	FanBaseVerts	16	CPatchTesselationEdgeStrip	FanBaseVerts	16	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	WaterVerts	24	CPatchTesselationEdgeStrip	WaterVerts	24	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	WaterFanBaseVerts	32	CPatchTesselationEdgeStrip	WaterFanBaseVerts	32	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	Tesselated	40	CPatchTesselationEdgeStrip	Tesselated	40	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	Vertical	41	CPatchTesselationEdgeStrip	Vertical	41	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	Verts.Data	8	CPatchTesselationEdgeStrip	Verts.Data	8	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	Verts.Count	12	CPatchTesselationEdgeStrip	Verts.Count	12	SAME_OFFSET
+00bfc600	CPatchTesselationEdgeStrip	WaterFanBaseVerts.Count	36	CPatchTesselationEdgeStrip	WaterFanBaseVerts.Count	36	SAME_OFFSET
+00bfc600	CMemoryDataInputStream	sizeof	sizeof=24	CDataInputStream	sizeof	sizeof=24	SAME_OFFSET
+00bfc600	CMemoryDataInputStream	m_position	4	CDataInputStream	StreamPos	4	SAME_OFFSET
+00bfc600	CMemoryDataInputStream	m_pData	12	CDataInputStream	CurrentSourcePtr	12	SAME_OFFSET
+00bfc600	CMemoryDataInputStream	m_remaining	20	CDataInputStream	SourceChunkBytesRemaining	20	SAME_OFFSET

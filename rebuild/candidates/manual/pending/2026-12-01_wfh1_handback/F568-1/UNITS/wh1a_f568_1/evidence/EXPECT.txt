@@ -1,0 +1,15 @@
+# WH1A F568-1 expectations, written before the tracker dry run (and before the definer link).
+Tracker dry run (unit alone, relabel applied first, sandbox from the current repo; compare v coordinator base g2/post_trk/trk/after.json):
+  00734320  agree_unverified -> agree_pdb   (self ?Dest_val_allocator@@YIXPAX@Z -> ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ, Ego_r + FableWin)
+  00739030  split_fixable    -> agree_pdb   (@sub_A_00739030@4 binder line replaced by the PDB spelling = its self)
+  00739140  split_fixable    -> agree_pdb   (@sub_B_00739140@4)
+  00739250  split_fixable    -> agree_pdb   (@sub_C_00739250@4)
+  00739360  split_fixable    -> agree_pdb   (@sub_D@4)
+  agree_pdb +5, 0 NEW_SPLIT, no other address moves.
+Definer link (RHP8-6 / R504-8): link set = the four template rows (00739030/00739140/00739250/00739360, HEAD objects, no overlay) + HEAD v new unit object.
+  unit run: duplicates HEAD -> new: 0 -> 0, added 0.
+  control: new set + a planted second copy of the new 00734320 object: added exactly 1, ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ.
+Added after the .drectve finding (new object gains four /alternatename:??$ResetBlockPercentageChance@V<T>@@@CTCCombat@@QAEXXZ=?ResetBlockPercentageChance@CTCCombat@@QAEXXZ lines), before the link run:
+  in the new-set link map each of the four instance symbols has exactly one strong definer (its template row's object: 00739030 / 00739140 /
+  00739250 / 00739360) and binds to that definition, not to the alternatename right-hand side; the four template objects' .drectve carry no
+  /alternatename line (their row-local class declares only the member template).

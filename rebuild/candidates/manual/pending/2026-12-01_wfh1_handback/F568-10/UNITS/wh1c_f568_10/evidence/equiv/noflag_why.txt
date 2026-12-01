@@ -1,0 +1,244 @@
+00b26360	src	NOT_INCLUDED	engine/Direct3D9Types.h engine/CEngine.h engine/CEngineInit.h engine/CDefaultEngineMemoryInit.h engine/CDefinitionManager.h engine/CSystemManager.h engine/CDisplayManager.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CEngineLayerRenderer.h engine/CEngineDef.h engine/CEnvironmentDef.h engine/CEngineVideoOptionsDef.h engine/CEnginePrimitiveTypeInfo.h engine/CEngineResourceManager.h engine/CEngineOcclusionManager.h engine/CEnginePrimitiveOcclusionManager.h engine/CEngineEnvironment.h engine/CEngineCamera.h engine/CEngineStateBlocks.h engine/CEngineBillboardGenerator.h engine/CEngineScreenEffectOutlineGlow.h engine/CEngineScreenEffectDisplacementRenderer.h engine/CEngineSubPrimitiveRenderer.h engine/CEnginePrimitiveRenderer.h engine/CEnginePrimitiveRenderer2D.h engine/CEngineLightingManager.h engine/CEnginePrimitiveAttachmentManager.h engine/CEngineSurfaceCompositionManager.h engine/CEngineSimulationManager.h engine/CEngineShadowRenderer.h engine/CEngineWorldMap.h engine/CEngineWaterRenderer.h engine/CEngineLandscapeRenderer.h engine/CEngineSkyRenderer.h engine/CEngineWeatherRenderer.h engine/CEngineLocalDetailGenerator.h engine/CEngineScreenEffectColourFilter.h engine/CEngineScreenEffectGlowRenderer.h engine/CEngineScreenEffectRadialBlurRenderer.h engine/GFGetTime.h
+00b26360	test	NOT_INCLUDED	
+00b40260	src	NOT_INCLUDED	engine/EWaterType.h engine/CEngineMap.h engine/CEngineWorldMap.h engine/CIDrawMap.h engine/CDefinitionManager.h engine/CEngineLandscapeRenderer.h
+00b40260	test	NOT_INCLUDED	
+00b40670	src	NOT_INCLUDED	fable_string.h engine/CDebugManager.h engine/EWaterType.h engine/CEngineMap.h engine/CEngineWorldMap.h engine/CIDrawMap.h engine/CDefinitionManager.h engine/CEngineLandscapeRenderer.h
+00b40670	test	NOT_INCLUDED	
+00b40bd0	src	NOT_INCLUDED	engine/CEngineMap.h engine/CEngineWorldMap.h engine/CIDrawMap.h engine/CDefinitionManager.h engine/CEngineLandscapeRenderer.h
+00b40bd0	test	NOT_INCLUDED	
+00b412a0	src	NOT_INCLUDED	engine/EWaterType.h engine/CEngineMap.h engine/CEngineWorldMap.h engine/CIDrawMap.h engine/CDefinitionManager.h engine/CEngineLandscapeRenderer.h
+00b412a0	test	NOT_INCLUDED	engine/EWaterType.h engine/CEngineMap.h engine/CEngineWorldMap.h engine/CIDrawMap.h engine/CDefinitionManager.h engine/CEngineLandscapeRenderer.h engine/C2DExtentsI.h engine/CEngineInit.h
+00b41fa0	src	NOT_INCLUDED	stlport/fable_containers.h stlport/fable_map.h fable_string.h engine/CArray.h engine/CPackedUIntArray.h engine/CCountedPointer.h engine/CMemoryDataInputStream.h engine/CBankFileEntryUpdateData.h engine/CBankFile.h engine/CBankFileAsync.h engine/CStaticMapBankFile.h engine/CEngineMap.h engine/CEngineWaterRenderer.h engine/CEngineWorldMap.h
+00b41fa0	test	NOT_INCLUDED	
+00b42750	src	NOT_INCLUDED	fable_string.h engine/CEngineResourceManager.h engine/CCountedPointer.h engine/CArray.h engine/CBankFile.h engine/CBankFileAsync.h engine/CStaticMapBankFile.h engine/CEngineMap.h engine/CEngineWaterRenderer.h engine/CEngineWorldMap.h
+00b42750	test	NOT_INCLUDED	
+00b671a0	src	NOT_INCLUDED	engine/CEngineLightingManager.h engine/CEngineLandscapeRenderer.h
+00b671a0	test	NOT_INCLUDED	
+00b67270	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h engine/CSurfaceLockedRect.h engine/C3DVector.h engine/GFFloatToLongFloor.h
+00b67270	test	NOT_INCLUDED	
+00b67510	src	NOT_INCLUDED	fable_compiler.h engine/CRenderManagerCore.h engine/CEngineLightingManager.h engine/CRenderManager.h engine/CEngineLandscapeRenderer.h
+00b67510	test	NOT_INCLUDED	
+00b676a0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h engine/CEngineWorldMap.h engine/CEngineMap.h
+00b676a0	test	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h engine/CEngineWorldMap.h engine/CEngineMap.h
+00b677d0	src	NOT_INCLUDED	fable_compiler.h engine/CRenderManager.h engine/CEngineLandscapeRenderer.h
+00b677d0	test	NOT_INCLUDED	
+00b67920	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h engine/CEngineWorldMap.h engine/CEngineMap.h
+00b67920	test	NOT_INCLUDED	
+00b67e30	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00b67e30	test	NOT_INCLUDED	
+00b68070	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h engine/CEngineCamera.h engine/CEngineResourceManager.h engine/GFFloatToLongFloor.h engine/GFGetTopBitInByte.h fable_assert.h
+00b68070	test	NOT_INCLUDED	rebuild_abi.h engine/GFFloatToLongFloor.h engine/GFGetTopBitInByte.h
+00b684f0	src	NOT_INCLUDED	engine/CEngineComponent.h engine/CEngineWorldMap.h engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMemoryManager.h engine/_quarantine/CEngineLandscapeMap.h engine/CEngineMap.h
+00b684f0	test	NOT_INCLUDED	
+00b69000	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMemoryManager.h engine/CEngineResourceManager.h engine/CShaderResource.h engine/Direct3D9Types.h engine/CDisplayManager.h engine/CEngineMemoryInit.h
+00b69000	test	NOT_INCLUDED	
+00b6b4a0	src	NOT_INCLUDED	stlport/fable_containers.h engine/CEngineLandscapeRenderer.h
+00b6b4a0	test	NOT_INCLUDED	
+00b6b5b0	src	NOT_INCLUDED	stlport/fable_containers.h engine/CEngineLandscapeRenderer.h
+00b6b5b0	test	NOT_INCLUDED	
+00b6b5e0	src	NOT_INCLUDED	stlport/fable_containers.h engine/CEngineLandscapeRenderer.h
+00b6b5e0	test	NOT_INCLUDED	
+00b6ca20	src	NOT_INCLUDED	fable_string.h engine/CEngineLandscapeRenderer.h
+00b6ca20	test	NOT_INCLUDED	
+00b6ccf0	src	NOT_INCLUDED	engine/CLandscapePatchTesselator.h
+00b6ccf0	test	NOT_INCLUDED	
+00b6d500	src	NOT_INCLUDED	engine/CEngineWaterRenderer.h
+00b6d500	test	NOT_INCLUDED	
+00b6d510	src	NOT_INCLUDED	engine/CEngineWaterRenderer.h engine/CPixelFormat.h engine/C2DExtentsI.h engine/CEngineResourceManager.h engine/CGPUScratchBufferTextureManager.h
+00b6d510	test	NOT_INCLUDED	engine/CEngineWaterRenderer.h engine/CEngineResourceManager.h engine/CPixelFormat.h
+00b6d6a0	src	NOT_INCLUDED	engine/CEngineWaterRenderer.h
+00b6d6a0	test	NOT_INCLUDED	
+00b6d6d0	src	NOT_INCLUDED	engine/CEngineWaterRenderer.h
+00b6d6d0	test	NOT_INCLUDED	
+00b6daf0	src	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h engine/CMemoryDataInputStream.h
+00b6daf0	test	NOT_INCLUDED	fable_compiler.h
+00b6db80	src	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h engine/CIndexBuffer.h engine/CVertexBufferWin32.h
+00b6db80	test	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h engine/CIndexBuffer.h engine/CVertexBufferWin32.h
+00b6dc40	src	NOT_INCLUDED	fable_string.h engine/CEngineWaterRenderer.h engine/CBankFileAsyncEntry.h engine/CBankFileAsyncData.h engine/CStaticMapBankFile.h engine/CMemoryDataInputStream.h
+00b6dc40	test	NOT_INCLUDED	
+00b6df50	src	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h
+00b6df50	test	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h
+00b6df90	src	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h
+00b6df90	test	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h
+00b6dfd0	src	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h
+00b6dfd0	test	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h
+00b6e890	src	NOT_INCLUDED	engine/EWaterArrayIndexAliases.h engine/CShaderRenderManager.h engine/CEngineWaterRenderer.h engine/CRenderManager.h
+00b6e890	test	NOT_INCLUDED	
+00b6edf0	src	NOT_INCLUDED	engine/CEngineWaterRenderer.h engine/CEngineResourceManager.h engine/CTriangleStripifier2.h engine/C3DTriangle2.h engine/C3DVector.h engine/CTVertexColTex1.h
+00b6edf0	test	NOT_INCLUDED	
+00b6fa40	src	NOT_INCLUDED	fable_assert.h engine/CRenderManager.h engine/CRenderStateCaptureBlock.h engine/CShaderRenderManager.h engine/CEngineWaterRenderer.h engine/CEngineLightingManager.h engine/CEngineLandscapeRenderer.h engine/CEngineWorldMap.h engine/CIDrawWorld.h engine/CIDrawEnvironment.h fable_string.h engine/CEngineResourceManager.h engine/CEnvironmentDef.h engine/CGraphicInfo.h engine/CGraphicFrame.h engine/CEngineWaterBackgroundSubPatch.h engine/CEngineOcclusionManager.h engine/CMatrix3x4.h
+00b6fa40	test	NOT_INCLUDED	fable_assert.h
+00b70230	src	NOT_INCLUDED	fable_assert.h engine/CRenderManager.h engine/CRenderStateCaptureBlock.h engine/CShaderRenderManager.h engine/CEngineWaterRenderer.h engine/CEngineLightingManager.h engine/CEngineLandscapeRenderer.h engine/CEngineWorldMap.h engine/CIDrawWorld.h engine/CIDrawEnvironment.h fable_string.h engine/CEngineResourceManager.h engine/CEnvironmentDef.h engine/CGraphicInfo.h engine/CGraphicFrame.h engine/CEngineCamera.h engine/CEngineWaterBackgroundSubPatch.h engine/CEngineOcclusionManager.h engine/CMatrix3x4.h
+00b70230	test	NOT_INCLUDED	fable_assert.h
+00b70a90	src	NOT_INCLUDED	fable_compiler.h fable_assert.h engine/CEngineWaterRenderer.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CEngineResourceManager.h engine/CGraphicInfo.h engine/CEngineWorldMap.h engine/CEngineCamera.h engine/CIDrawWorld.h engine/CIDrawEnvironment.h engine/C2DVector.h engine/C2DExtentsI.h engine/Direct3D9Types.h engine/CDisplayManager.h
+00b70a90	test	NOT_INCLUDED	
+00b71880	src	NOT_INCLUDED	engine/CEngineWaterRenderer.h engine/CEngineResourceManager.h
+00b71880	test	NOT_INCLUDED	
+00b72180	src	NOT_INCLUDED	fable_compiler.h fable_string.h engine/Direct3D9Types.h engine/CEngineWaterRenderer.h engine/CEngineResourceManager.h engine/CGPUScratchBufferTextureManager.h engine/CGraphicInfo.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CRenderStateCaptureBlock.h engine/CScopedShadersEnable.h engine/CTexture.h engine/CSurface.h engine/CRenderTarget.h engine/CDisplayManager.h engine/CEngineCamera.h engine/CEnvironmentDef.h engine/C2DBoxF.h
+00b72180	test	NOT_INCLUDED	
+00b73760	src	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h engine/CEngineResourceManager.h engine/CShaderResource.h engine/Direct3D9Types.h engine/CDisplayManager.h engine/CEngineInit.h
+00b73760	test	NOT_INCLUDED	
+00b751f0	src	NOT_INCLUDED	fable_compiler.h engine/CEngineWaterRenderer.h engine/CWaterPatchMesh.h engine/CEngineResourceManager.h engine/CGraphicInfo.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CRenderStateCaptureBlock.h engine/CEnvironmentDef.h engine/C4DVector.h engine/C3DBoundingBox.h engine/CEngineShadowRenderer.h engine/CEngineLightingManager.h engine/CEnginePrimitiveThemeChannelDesc.h engine/GFLimit.h
+00b751f0	test	NOT_INCLUDED	
+00b761d0	src	NOT_INCLUDED	engine/CRenderManager.h engine/CRenderStateCaptureBlock.h engine/CShaderRenderManager.h engine/CEngineWaterRenderer.h fable_string.h engine/CEngineResourceManager.h engine/CEnvironmentDef.h engine/CGraphicInfo.h engine/CGraphicFrame.h engine/CWaterPatchMesh.h
+00b761d0	test	NOT_INCLUDED	
+00b77370	src	NOT_INCLUDED	fable_assert.h fable_compiler.h engine/CEngineWaterRenderer.h engine/CWaterPatchMesh.h engine/CEngineResourceManager.h engine/CGraphicInfo.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CRenderStateCaptureBlock.h engine/CEnvironmentDef.h engine/C4DVector.h engine/GFLimit.h
+00b77370	test	NOT_INCLUDED	
+00b783f0	src	NOT_INCLUDED	fable_compiler.h fable_assert.h engine/CRenderManager.h engine/CShaderRenderManager.h engine/CRenderStateCaptureBlock.h engine/CScopedShadersEnable.h engine/CTexture.h engine/CEngineComponentRenderParams.h engine/CEngineSkyRenderer.h engine/CEngineWaterRenderer.h
+00b783f0	test	NOT_INCLUDED	
+00b7c510	src	NOT_INCLUDED	fable_assert.h engine/CRenderManager.h engine/CRenderStateCaptureBlock.h engine/CShaderRenderManager.h engine/CEngineWaterRenderer.h engine/CEngineLightingManager.h engine/CEngineLandscapeRenderer.h engine/CEngineWorldMap.h engine/CIDrawWorld.h engine/CIDrawEnvironment.h fable_string.h engine/CEngineResourceManager.h engine/CEnvironmentDef.h engine/CGraphicInfo.h engine/CGraphicFrame.h engine/CEngineCamera.h
+00b7c510	test	NOT_INCLUDED	
+00b7ed70	src	NOT_INCLUDED	engine/CEngineWaterRenderer.h
+00b7ed70	test	NOT_INCLUDED	
+00b7eec0	src	NOT_INCLUDED	../src/compiled/00/b7/CEngineWaterRenderer_RenderForeground_00b761d0.cpp
+00b7eec0	test	NOT_INCLUDED	
+00b7f3b0	src	NOT_INCLUDED	../src/compiled/00/b7/CEngineWaterRenderer_RenderIceForeground_00b751f0.cpp
+00b7f3b0	test	NOT_INCLUDED	
+00b7fa20	src	NOT_INCLUDED	fable_assert.h engine/CRenderManager.h engine/CRenderStateCaptureBlock.h engine/CShaderRenderManager.h engine/CEngineWaterRenderer.h engine/CEngineLightingManager.h engine/CEngineLandscapeRenderer.h engine/CEngineWorldMap.h engine/CIDrawWorld.h engine/CIDrawEnvironment.h fable_string.h engine/CEngineResourceManager.h engine/CEnvironmentDef.h engine/CGraphicInfo.h engine/CGraphicFrame.h engine/CEngineCamera.h
+00b7fa20	test	NOT_INCLUDED	
+00bdc020	src	NOT_INCLUDED	engine/CLandscapeBackgroundTreeNode.h
+00bdc020	test	NOT_INCLUDED	
+00bdd8e0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bdd8e0	test	NOT_INCLUDED	
+00bddcb0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bddcb0	test	NOT_INCLUDED	
+00bde0c0	src	NOT_INCLUDED	engine/CMovableResource.h engine/CEngineLandscapeRenderer.h
+00bde0c0	test	NOT_INCLUDED	
+00bdf9b0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bdf9b0	test	NOT_INCLUDED	
+00bdf9e0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bdf9e0	test	NOT_INCLUDED	
+00bdfa10	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CMovableResource.h engine/CLocalDetailCacheMap.h
+00bdfa10	test	NOT_INCLUDED	
+00be5bb0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00be5bb0	test	NOT_INCLUDED	
+00be5ca0	src	NOT_INCLUDED	engine/CLandscapeBackgroundPatch.h
+00be5ca0	test	NOT_INCLUDED	
+00be5d20	src	NOT_INCLUDED	engine/CLandscapeBackgroundPatch.h
+00be5d20	test	NOT_INCLUDED	
+00be5d40	src	NOT_INCLUDED	engine/CLandscapeBackgroundPatch.h
+00be5d40	test	NOT_INCLUDED	
+00be5d60	src	NOT_INCLUDED	engine/CLandscapeBackgroundPatch.h
+00be5d60	test	NOT_INCLUDED	
+00be6090	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CLandscapeBackgroundPatch.h engine/CMovableResource.h engine/CLandscapeBackgroundSubNodeBase.h engine/CEngineWaterBackgroundSubPatch.h
+00be6090	test	NOT_INCLUDED	
+00be63f0	src	NOT_INCLUDED	engine/CLandscapeBackgroundPatch.h
+00be63f0	test	NOT_INCLUDED	
+00be65a0	src	NOT_INCLUDED	engine/CLandscapeBackgroundPatch.h
+00be65a0	test	NOT_INCLUDED	
+00be8dc0	src	NOT_INCLUDED	engine/CLandscapeBackgroundPatch.h
+00be8dc0	test	NOT_INCLUDED	engine/CLandscapeBackgroundPatch.h
+00be8e60	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMemoryManager.h engine/CMovableResource.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundPatch.h engine/_quarantine/CLandscapeLayerMesh.h engine/CBaseClass.h engine/C3DVector.h
+00be8e60	test	NOT_INCLUDED	
+00bea110	src	NOT_INCLUDED	fable_string.h engine/CEngineWaterSettings.h engine/CEngineComponentRenderParams.h engine/CEngineWorldMap.h engine/CIDrawWorld.h engine/CIDrawEnvironment.h engine/CEngineResourceManager.h engine/CGraphicDataBank.h engine/CDisplayManager.h engine/CEngineLandscapeRenderer.h engine/CEnvironmentDef.h engine/GFSin.h engine/GFCos.h engine/GFFloatToLongNear.h
+00bea110	test	NOT_INCLUDED	
+00bea7e0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bea7e0	test	NOT_INCLUDED	
+00beaa00	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CWaterPatchMesh.h
+00beaa00	test	NOT_INCLUDED	
+00beaaa0	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CWaterPatchMesh.h
+00beaaa0	test	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CWaterPatchMesh.h
+00beab40	src	NOT_INCLUDED	engine/CWaterPatchMesh.h engine/CEngineLandscapeRenderer.h engine/CEngineMap.h engine/CDefinitionManager.h
+00beab40	test	NOT_INCLUDED	
+00beae50	src	NOT_INCLUDED	engine/EWaterType.h engine/CWaterPatchMesh.h engine/CTVertexWaterForeground.h engine/CMemoryDataInputStream.h engine/CArray.h engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMemoryManager.h engine/CVertexBufferWin32.h engine/CEngineResourceManager.h engine/CRangeCompressor.h
+00beae50	test	NOT_INCLUDED	
+00beb490	src	NOT_INCLUDED	../src/compiled/00/be/CWaterPatchMesh_CWaterPatchMesh_00beaaa0.cpp
+00beb490	test	NOT_INCLUDED	
+00beb4d0	src	NOT_INCLUDED	../src/compiled/00/be/CWaterPatchMesh_CWaterPatchMesh_00beaaa0.cpp
+00beb4d0	test	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CWaterPatchMesh.h
+00bf36a0	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bf36a0	test	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bf36c0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf36c0	test	NOT_INCLUDED	
+00bf36e0	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bf36e0	test	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bf3790	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf3790	test	NOT_INCLUDED	
+00bf38f0	src	NOT_INCLUDED	engine/CMovableResource.h engine/CEngineLandscapeRenderer.h
+00bf38f0	test	NOT_INCLUDED	
+00bf5d30	src	NOT_INCLUDED	fable_compiler.h engine/CEngineLandscapeRenderer.h
+00bf5d30	test	NOT_INCLUDED	
+00bf6260	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf6260	test	NOT_INCLUDED	
+00bf62e0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf62e0	test	NOT_INCLUDED	
+00bf6530	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf6530	test	NOT_INCLUDED	
+00bf65b0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf65b0	test	NOT_INCLUDED	
+00bf6640	src	NOT_INCLUDED	engine/CLandscapeBackgroundTreeNode.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundSubNodeSplitBranch.h engine/CLandscapeBackgroundPatch.h engine/CMovableResource.h engine/_quarantine/CEngineLandscapeMap.h engine/CEngineOcclusionManager.h engine/C3DVector.h
+00bf6640	test	NOT_INCLUDED	
+00bf67f0	src	NOT_INCLUDED	engine/CLandscapeBackgroundPatch.h engine/CMovableResource.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundTreeNode.h engine/_quarantine/CEngineLandscapeMap.h
+00bf67f0	test	NOT_INCLUDED	
+00bf6b70	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf6b70	test	NOT_INCLUDED	
+00bf6d10	src	NOT_INCLUDED	engine/CLandscapeBackgroundSubNodeSplitBranch.h engine/CLandscapeBackgroundTreeNode.h
+00bf6d10	test	NOT_INCLUDED	
+00bf6d50	src	NOT_INCLUDED	engine/CLandscapeBackgroundTreeNode.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundSubNodeSplitBranch.h engine/CLandscapeBackgroundPatch.h engine/CMovableResource.h engine/_quarantine/CEngineLandscapeMap.h engine/CEngineOcclusionManager.h engine/C3DVector.h
+00bf6d50	test	NOT_INCLUDED	
+00bf7100	src	NOT_INCLUDED	engine/CLandscapeBackgroundTreeNode.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundSubNodeSplitBranch.h engine/CLandscapeBackgroundPatch.h engine/CMovableResource.h engine/_quarantine/CEngineLandscapeMap.h engine/CMatrix3x4.h engine/CEngineOcclusionManager.h engine/C3DVector.h
+00bf7100	test	NOT_INCLUDED	
+00bf73a0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf73a0	test	NOT_INCLUDED	
+00bf8c10	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf8c10	test	NOT_INCLUDED	
+00bf8ce0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf8ce0	test	NOT_INCLUDED	
+00bf8d10	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf8d10	test	NOT_INCLUDED	
+00bf9900	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf9900	test	NOT_INCLUDED	
+00bf9920	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bf9920	test	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bf9980	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf9980	test	NOT_INCLUDED	
+00bf9a00	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf9a00	test	NOT_INCLUDED	
+00bf9b40	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf9b40	test	NOT_INCLUDED	
+00bf9b90	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bf9b90	test	NOT_INCLUDED	
+00bfa2a0	src	NOT_INCLUDED	engine/CLocalDetailPrimitiveRepeatedMesh.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CDataInputStream.h fable_assert.h
+00bfa2a0	test	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/RepeatedStaticMeshSubsection.h engine/C4DVector.h engine/CLocalDetailPrimitiveRepeatedMesh.h engine/CDataInputStream.h fable_assert.h
+00bfaae0	src	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveRenderer.h engine/CMovableResource.h engine/CIVCountedPointeeBase.h engine/CEnginePersistentPrimitiveBase.h engine/CBaseClass.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfaae0	test	NOT_INCLUDED	fable_compiler.h
+00bfb590	src	NOT_INCLUDED	fable_compiler.h engine/CEnginePrimitiveRenderer.h engine/CMovableResource.h engine/CIVCountedPointeeBase.h engine/CEnginePersistentPrimitiveBase.h engine/CBaseClass.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfb590	test	NOT_INCLUDED	
+00bfbc50	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bfbc50	test	NOT_INCLUDED	
+00bfbd80	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMemoryManager.h engine/CMovableResource.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundPatch.h engine/_quarantine/CLandscapeLayerMesh.h engine/CBaseClass.h engine/C3DVector.h
+00bfbd80	test	NOT_INCLUDED	
+00bfbe40	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfbe40	test	NOT_INCLUDED	
+00bfbf40	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfbf40	test	NOT_INCLUDED	
+00bfc040	src	NOT_INCLUDED	engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfc040	test	NOT_INCLUDED	
+00bfc140	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bfc140	test	NOT_INCLUDED	
+00bfc410	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bfc410	test	NOT_INCLUDED	
+00bfc510	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bfc510	test	NOT_INCLUDED	
+00bfd160	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bfd160	test	NOT_INCLUDED	
+00bfd290	src	NOT_INCLUDED	engine/CEngineWaterBackgroundSubPatch.h engine/CEngineWaterRenderer.h
+00bfd290	test	NOT_INCLUDED	
+00bfd3b0	src	NOT_INCLUDED	engine/CEngineWaterBackgroundSubPatch.h engine/CEngineLandscapeRenderer.h
+00bfd3b0	test	NOT_INCLUDED	
+00bfd480	src	NOT_INCLUDED	engine/CEngineWaterBackgroundSubPatch.h engine/CMovableResource.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfd480	test	NOT_INCLUDED	engine/CEngineWaterBackgroundSubPatch.h engine/CMovableResource.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfd7c0	src	NOT_INCLUDED	engine/CDataInputStream.h engine/CEngineWaterBackgroundSubPatch.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CEngineResourceManager.h engine/CVertexBufferWin32.h engine/CIndexBuffer.h engine/EPrimitiveType.h engine/EIndexBufferFormat.h engine/CRangeCompressor.h
+00bfd7c0	test	NOT_INCLUDED	engine/CDataInputStream.h engine/CEngineWaterBackgroundSubPatch.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CEngineResourceManager.h engine/CVertexBufferWin32.h engine/CIndexBuffer.h engine/EPrimitiveType.h engine/EIndexBufferFormat.h engine/CRangeCompressor.h
+00bfdc90	src	NOT_INCLUDED	../src/compiled/00/bf/CEngineWaterBackgroundSubPatch_CEngineWaterBackgroundSubPatch_00bfd480.cpp
+00bfdc90	test	NOT_INCLUDED	
+00bfdcc0	src	NOT_INCLUDED	engine/CEngineLandscapeRenderer.h
+00bfdcc0	test	NOT_INCLUDED	
+00bfdd40	src	NOT_INCLUDED	engine/CMovableResource.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h
+00bfdd40	test	NOT_INCLUDED	
+00bfdd70	src	NOT_INCLUDED	engine/CMovableResource.h engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMeshBuilder.h
+00bfdd70	test	NOT_INCLUDED	
+00bfde20	src	NOT_INCLUDED	engine/CMovableResource.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMeshBuilder.h
+00bfde20	test	NOT_INCLUDED	engine/CMovableResource.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMeshBuilder.h
+00bfe900	src	NOT_INCLUDED	../src/compiled/00/bf/CLandscapeLayerMesh_CLandscapeLayerMesh_00bfde20.cpp
+00bfe900	test	NOT_INCLUDED	engine/CMovableResource.h engine/CEngineLandscapeMemoryManager.h engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMeshBuilder.h

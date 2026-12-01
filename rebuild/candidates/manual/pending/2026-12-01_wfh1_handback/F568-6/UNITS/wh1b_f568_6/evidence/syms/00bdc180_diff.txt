@@ -1,0 +1,18 @@
+1c1
+< ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAXJ@Z U
+---
+> ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z U
+7c7
+< ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z U
+---
+> ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z U
+9,10c9,10
+< ?BankFileList_RemoveFinished@CEngineStaticMapFileBlockManager@@QAEXXZ U
+< ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXKKKK@Z U
+---
+> ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z U
+> ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ U
+13c13
+< ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCMemoryDataInputStream@@@Z U
+---
+> ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z U

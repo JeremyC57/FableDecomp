@@ -1,0 +1,12 @@
+graded True ?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z
+leaf_raw_equal True leaf_masked_equal True 327 327
+UND ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z - new
+UND ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAXJ@Z head -
+UND ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z - new
+UND ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z head -
+UND ?BankFileList_RemoveFinished@CEngineStaticMapFileBlockManager@@QAEXXZ head -
+UND ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z - new
+UND ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXKKKK@Z head -
+UND ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ - new
+UND ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z - new
+UND ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCMemoryDataInputStream@@@Z head -

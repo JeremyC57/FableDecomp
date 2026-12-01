@@ -1,0 +1,2 @@
+00734320	leaf=?ResetBlockPercentageChance@CTCCombat@@QAEXXZ defined=1	leaf_raw_equal True leaf_masked_equal True 30 30	DRECTVE_DIFF	neq_new=0 neq_head=0
+G38_DONE

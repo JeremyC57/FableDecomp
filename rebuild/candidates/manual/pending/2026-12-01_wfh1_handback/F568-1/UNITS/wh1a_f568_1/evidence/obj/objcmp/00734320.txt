@@ -1,0 +1,12 @@
+graded False ?Dest_val_allocator@@YIXPAX@Z -> ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 30 30
+DEF ?Dest_val_allocator@@YIXPAX@Z strong/code -> -
+DEF ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ - -> strong/code
+UND ??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ - new
+UND ??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ - new
+UND ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ - new
+UND ??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ - new
+UND @sub_A_00739030@4 head -
+UND @sub_B_00739140@4 head -
+UND @sub_C_00739250@4 head -
+UND @sub_D@4 head -

@@ -1,0 +1,12 @@
+== unit_0: unresolved 36
+?ClearList@CEngineSubPrimitiveRenderer@@QAEXJ@Z
+?GetListSize@CEngineSubPrimitiveRenderer@@QAEKJ@Z
+?GetRenderInfo@CEngineOcclusionRenderer@@QAE?AUSSceneRenderInfo@@XZ
+?RenderList@CEngineSubPrimitiveRenderer@@QAEXAAUCSubList@@H@Z
+?RenderList@CEngineSubPrimitiveRenderer@@QAEXJ_N@Z
+?RenderListTwoPass@CEngineSubPrimitiveRenderer@@QAEXAAUCSubList@@HH@Z
+?RenderOcclusion@CEngineScene@@QAEXJAAY0BDA@$$CBE@Z
+== unit_1: unresolved 32
+?ClearType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@@Z
+?RenderList@CEngineSubPrimitiveRenderer@@QAEXAAUCSubList@@H@Z
+?RenderListTwoPass@CEngineSubPrimitiveRenderer@@QAEXAAUCSubList@@HH@Z

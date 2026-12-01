@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+rewitness	?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A	013cb508	00bad2e0	F568-4 (R522-6): 0x00B33010 no longer emits it (now ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A, tabled under 00bc9800); still emitted by landed 0x00BAD2E0 and 0x00BCB800 (census objects); 0x00BAD2E0 grade_src RELOCATION_MATCH reproduces the pair
+rewitness	?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A	01436e74	00bbddd0	F568-4 (R522-6): 0x00B33010 no longer emits it (now ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A, tabled under 00bca6b0); still emitted by 9 other landed objects (census); 0x00BBDDD0 grade_src RELOCATION_MATCH reproduces the pair

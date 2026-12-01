@@ -1,0 +1,11 @@
+unit_0 unresolved: 25
+unit_1 unresolved: 21
+control_0 unresolved: 21
+control_1 unresolved: 22
+# unit_0 (HEAD set) unresolved LoadVerts / Load references:
+symbol "public: bool __thiscall CPatchTesselationEdgeStrip::LoadVerts<struct CPatchTesselationEdgeStrip::CFanBaseVertex>(class CEdgeStipVertexArray<struct CPatchTesselationEdgeStrip::CFanBaseVertex> *,class CMemoryDataInputStream *,struct CMovableResourceHandler *)"
+symbol "public: bool __thiscall CPatchTesselationEdgeStrip::LoadVerts<struct CPatchTesselationEdgeStrip::CVertex>(class CEdgeStipVertexArray<struct CPatchTesselationEdgeStrip::CVertex> *,class CMemoryDataInputStream *,struct CMovableResourceHandler *)"
+symbol "public: bool __thiscall CPatchTesselationEdgeStrip::LoadVerts<struct CPatchTesselationEdgeStrip::CWaterFanBaseVertex>(class CEdgeStipVertexArray<struct CPatchTesselationEdgeStrip::CWaterFanBaseVertex> *,class CMemoryDataInputStream *,struct CMovableResourceHandler *)"
+symbol "public: bool __thiscall CPatchTesselationEdgeStrip::LoadVerts<struct CPatchTesselationEdgeStrip::CWaterVertex>(class CEdgeStipVertexArray<struct CPatchTesselationEdgeStrip::CWaterVertex> *,class CMemoryDataInputStream *,struct CMovableResourceHandler *)"
+# unit_1 (new set) unresolved LoadVerts / Load references:
+(none above = all resolved)

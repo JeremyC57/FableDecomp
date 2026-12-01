@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf311	0x00BE06B0	1233	00bdc180	binder 0x00BDC180's ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z (unsigned long size) is now the Ego_r + FableWin ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z through engine/CEngineStaticMapFileBlockManager.h's ADDREQUEST opt-in (reached by the candidates header's new LOD_ENGINE_CLASSES opt-in); table line deleted (the pair is tabled under 00bf6530); 0x00BE06B0 n_spellings 3 -> 2 (tracker dry run; the 0x00BDE390 RequestFileBlock spelling is left)

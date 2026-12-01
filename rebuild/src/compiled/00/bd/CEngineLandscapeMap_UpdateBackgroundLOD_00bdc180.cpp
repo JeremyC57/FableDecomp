@@ -14,6 +14,14 @@
 // Callee respelled (NF177, PRIORITY q12088): 0x00BE0480 was ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QAE_NJ@Z; now the Ego_r.pdb
 //   0x00A41DE0 / FableWin.pdb 0x02DF7220 const ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QBE_NJ@Z (the self row's spelling).
 #define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ISBLOCKLOADED_CONST
+// wfh1 (F568-6, 2026-12-01): the block manager and the tree node are the engine headers' classes through the candidates header's
+//   FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES opt-in. Callees respelled to the Ego_r.pdb + FableWin.pdb spellings (the
+//   targets' landed selves where they have one): 0x00BE04F0 ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (was the
+//   made-up BankFileList_RemoveFinished), 0x00BF6E20 ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z (parent was
+//   void*), 0x00BE06B0 ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z (size was unsigned long), 0x00BF6F80
+//   ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z (was KKKK) and 0x00BF7400
+//   ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z (was the CMemoryDataInputStream reference).
+#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
 #include "candidates/landscape_background_lod_compiled.h"
 
 LS_LOADING_STATUS CEngineLandscapeMap::UpdateBackgroundLOD(
@@ -67,7 +75,7 @@ LS_LOADING_STATUS CEngineLandscapeMap::UpdateBackgroundLOD(
             distanceToCamera, forceUpdate, StaticMapFileBlockManager);
 
     if (StaticMapFileBlockManager != 0)
-        StaticMapFileBlockManager->BankFileList_RemoveFinished();
+        StaticMapFileBlockManager->DeleteUnusedBlocks();
     LandscapeUpdateActive = false;
     return status;
 }

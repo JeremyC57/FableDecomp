@@ -1,0 +1,16 @@
+# definer-link scope: landed self_symbols lines naming a symbol the unit gains (grep -F, oracles/self_symbols.tsv)
+?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z: 0
+?Read@CDataInputStream@@QAEXPAXJ@Z: 0
+?ReadUWORD@CDataInputStream@@QAEGXZ: 0
+?ReadEBOOL@CDataInputStream@@QAE_NXZ: 0
+??$ReadType@G@CDataInputStream@@QAEGXZ: 0
+??$ReadType@E@CDataInputStream@@QAEEXZ: 0
+# '// Leaf:' lines of landed rows naming a gained symbol (grep -rF rebuild/src)
+?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream: 0
+Leaf: ?Read@CDataInputStream@@: 0
+Leaf: ?ReadUWORD@CDataInputStream: 0
+Leaf: ?ReadEBOOL@CDataInputStream: 0
+Leaf: ??$ReadType@: 0
+# row-file includers: grep -rl '_00bfc600.cpp' rebuild/src rebuild/tests
+none
+# new-spelling census: Load / LoadVerts declared by reference (CDataInputStream& / CMovableResource*) only in engine/CPatchTesselationEdgeStrip.h under FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_LOAD (overlay) and the LoadVerts rows' own row-local classes; macro defined by: 0 landed files (only the unit row defines it). No header inline body binds Load / LoadVerts (RHP14-5): 0 call sites in the repo header

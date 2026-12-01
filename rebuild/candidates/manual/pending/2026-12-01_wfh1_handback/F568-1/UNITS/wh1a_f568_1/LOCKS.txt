@@ -1,0 +1,5 @@
+# WH1A locks (owner WH1A)
+# 2026-12-01T09:12:30Z F568-1 lock, marker checked absent
+LOCK 00734320 [OK 00734320]   # F568-1
+# 2026-12-01T09:23:04Z wh1a_f568_1 lock released at hand-back (unit held, RWH1A-1)
+RELEASE 00734320 [RELEASED 00734320]

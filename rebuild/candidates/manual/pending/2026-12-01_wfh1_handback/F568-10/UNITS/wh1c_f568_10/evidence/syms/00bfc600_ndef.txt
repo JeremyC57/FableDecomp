@@ -1,0 +1,8 @@
+??$ReadType@E@CDataInputStream@@QAEEXZ
+??$ReadType@G@CDataInputStream@@QAEGXZ
+?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadEBOOL@CDataInputStream@@QAE_NXZ
+?ReadUWORD@CDataInputStream@@QAEGXZ
+@comp.id
+@feat.00

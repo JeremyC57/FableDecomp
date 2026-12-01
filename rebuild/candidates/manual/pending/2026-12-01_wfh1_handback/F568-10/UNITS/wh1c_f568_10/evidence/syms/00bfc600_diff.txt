@@ -1,0 +1,22 @@
+# defined: lost < / gained >
+< ?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+< ?Load@CPatchTesselationEdgeStrip@@QAE_NPAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+< ?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+< ?ReadBool@CMemoryDataInputStream@@QAE_NXZ
+< ?ReadUShort@CMemoryDataInputStream@@QAEGXZ
+> ??$ReadType@E@CDataInputStream@@QAEEXZ
+> ??$ReadType@G@CDataInputStream@@QAEGXZ
+> ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z
+> ?Read@CDataInputStream@@QAEXPAXJ@Z
+> ?ReadEBOOL@CDataInputStream@@QAE_NXZ
+> ?ReadUWORD@CDataInputStream@@QAEGXZ
+# undefined: lost < / gained >
+< ??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+< ??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+< ??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+< ??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+> ??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z
+> ??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z
+> ??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z
+> ??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z
+# ??_7/??_G/??_E/??_R defs HEAD: 0 new: 0

@@ -1,0 +1,16 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00b33010	CRenderManagerCoreView	sizeof	sizeof=14888	CRenderStateManager	sizeof	sizeof=14908	DIFF
+00b33010	CRenderManagerCoreView	m_captured	8	CRenderStateManager	StateStack	8	SAME_OFFSET
+00b33010	CRenderManagerCoreView	m_capturedCount	10248	CRenderStateManager	StateStackSize	10248	SAME_OFFSET
+00b33010	CRenderManagerCoreView	m_captureMask	10260	CRenderStateManager	CurrentBookmarkMask	10260	SAME_OFFSET
+00b33010	CRenderManagerCoreView	m_captureBlockMarker	14884	CRenderStateManager	BookmarkDummyState	14884	SAME_OFFSET
+00b33010	SCapturedRenderState	sizeof	sizeof=8	CRenderStateManager::CStateStackElement	sizeof	sizeof=8	SAME_OFFSET
+00b33010	SCapturedRenderState	m_pState	0	CRenderStateManager::CStateStackElement	State	0	SAME_OFFSET
+00b33010	CEngineOcclusionRenderer	sizeof	sizeof=824	CEngineShadowRenderer	sizeof	sizeof=832	DIFF
+00b33010	CEngineOcclusionRenderer	Enabled	8	CEngineShadowRenderer	RenderEnabled	8	SAME_OFFSET
+00b33010	CEngineOcclusionRenderer	Target	820	CEngineShadowRenderer	RenderingTechnique	820	SAME_OFFSET
+00b33010	SSceneRenderInfo	sizeof	sizeof=576	CShadowRendererSceneData	sizeof	sizeof=576	SAME_OFFSET
+00b33010	SSceneRenderInfo	Settings	272	CShadowRendererSceneData	CasterClipVolume	272	SAME_OFFSET
+00b33010	CEngineSubPrimitiveRenderer	sizeof	sizeof=1	CEngineSubPrimitiveRenderer	sizeof	sizeof=400	DIFF
+00b33010	CEngineScene	sizeof	sizeof=1	CEngineScene	sizeof	sizeof=92	DIFF
+

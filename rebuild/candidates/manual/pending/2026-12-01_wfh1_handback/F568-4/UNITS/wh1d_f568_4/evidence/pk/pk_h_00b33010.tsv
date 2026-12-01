@@ -1,0 +1,5 @@
+# leaf ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?OpenCaptureBlock@CRenderManagerCoreView@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekRenderEnabled@CEngineComponent@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@QAEPAPAVCEngineScene@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCEngineScene@@V?$allocator@PAVCEngineScene@@@std@@@std@@QAEPAPAVCEngineScene@@XZ

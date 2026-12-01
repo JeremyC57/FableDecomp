@@ -1207,7 +1207,6 @@ nf311	0x005BA48A	port	binder 0x005baf28 / 0x00720cb0: 0x005BAF28 declares `struc
 nf311	0x009BF5E0	port	binder 0x00b88ed0: returns CTexture* for the PDB CTexture& (return type: port)
 nf311	0x00BEC680	port	binder 0x00b98de0 / 0x00bec8b0: every stand-in line binds through FREE (MADEUP = a class / scope / type token in neither PDB name set; WRONGCLASS = another class; FREE = free function or C stub; HASH = anonymous-namespace hash, TU-path dependent; SIG = parameter / return types differ): port
 nf311	0x00B9C660	port	binder 0x00bacd50 / 0x00bc67d0: 0x00BACD50 emits the CEngineInternalPrimitiveOcclusionGroup vftable (MakeOne helper); a virtual base dtor would add a base vtable slot and a base ??_G to what the TU emits: a vtable change, stopped (brief). 0x00BC67D0: free stand-in
-nf311	0x00BE06B0	port	binder 0x00bdc180: still binds ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z (unsigned long second parameter for the PDB long): signature, port
 nf311	0x006B83E0	port	binder 0x006a23e0 / 0x008a99f0: every stand-in line binds through MADEUP (MADEUP = a class / scope / type token in neither PDB name set; WRONGCLASS = another class; FREE = free function or C stub; HASH = anonymous-namespace hash, TU-path dependent; SIG = parameter / return types differ): port
 nf311	0x00996B30	port	binder 0x005239c0 / 0x00a99840 / 0x00a9ba70: 0x005239C0 is in T3_PORT_QUEUE; the others are X_<addr> Methods stand-in classes
 nf311	0x00AEB190	port	binder 0x00aeb2d0: every stand-in line binds through MADEUP (MADEUP = a class / scope / type token in neither PDB name set; WRONGCLASS = another class; FREE = free function or C stub; HASH = anonymous-namespace hash, TU-path dependent; SIG = parameter / return types differ): port
@@ -1365,10 +1364,6 @@ nf312	0x00412C70	port	self 0x00412C70 has no Leaf and instantiates on stand-in C
 nf312	0x0040FCA0	port	self 0x0040FCA0 has no Leaf and instantiates on stand-in CRetailVector (T3 self port); binder 0x0043318D local `namespace std` vector<T>; 0x00412DB0 binds the PDB spelling
 nf312	0x0052B270	port	self 0x0052B270 has no Leaf, defined on stand-ins CThingSearchToolsMethods / CResultVector (T3 self port); binder 0x0051F980 defines a local `namespace std` vector<T> (QAE, no allocator); 0x00834530 binds the PDB spelling
 nf312	0x008786E0	port	binder 0x00877D20 binds the stand-in CThingConstPtrVector (struct model of the STLport vector)
-nf312	0x00BFC880	port	binder 0x00BFC600 models the call on stand-in types (CMemoryDataInputStream* for CDataInputStream&, stand-in CMovableResourceHandler for CMovableResource, pointers for references) and its own Load self has the same stand-in parameters (PDB ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z): a port of the row
-nf312	0x00BFCA20	port	as entry 33 (binder 0x00BFC600, stand-in parameter types)
-nf312	0x00BFCBC0	port	as entry 33 (binder 0x00BFC600, stand-in parameter types)
-nf312	0x00BFCD60	port	as entry 33 (binder 0x00BFC600, stand-in parameter types)
 nf312	0x009EA060	port	binder 0x0049E7C0 returns the stand-in struct ProgressPointer for CCountedPointer<CAProgressDisplay> (source opened)
 nf312	0x006E2B70	port (census)	self 0x006E2B70 has no Leaf; binder 0x006E3440 defines a local `namespace std` vector<T> (no allocator); 0x006E31E0 binds the PDB spelling [NF299 Q4: census form; this binder's source was opened (all 14 census-form entries opened, evidence/port_census.tsv)]
 nf312	0x0059B4FE	port (census)	binder 0x005959AB defines a local `namespace std` deque<T> (no allocator) [NF299 Q4: census form; this binder's source was opened (all 14 census-form entries opened, evidence/port_census.tsv)]

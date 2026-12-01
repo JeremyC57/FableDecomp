@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+nf308	1130	0x00739360	00734320	column 3 names the binder 0x00734320 (column 2 = its callee 0x00739360)	close	answered by this unit (see T3_CLOSED.tsv); --release-t3 cannot release it (column 2 is not the row), so the coordinator removes the line at landing. grep of T3_PORT_QUEUE.tsv for 0x00734320 / 0x00739030 / 0x00739140 / 0x00739250 / 0x00739360 (any column, case-blind) finds only this line

@@ -1,0 +1,6 @@
+# kept row-local class blocks, orig v rows (text compare)
+class CCamera: IDENTICAL (116 chars)
+class CEngineComponentRenderParams: IDENTICAL (227 chars)
+struct CEngineRendererBase: IDENTICAL (390 chars)
+class CEnginePrimitiveRenderer :: IDENTICAL (669 chars)
+#include "engine/CArray.h" present in both: True

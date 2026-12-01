@@ -1,0 +1,5 @@
+# leaf ?Load@CPatchTesselationEdgeStrip@@QAE_NPAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	95	-	n	n	?ReadUShort@CMemoryDataInputStream@@QAEGXZ
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	?ReadBool@CMemoryDataInputStream@@QAE_NXZ

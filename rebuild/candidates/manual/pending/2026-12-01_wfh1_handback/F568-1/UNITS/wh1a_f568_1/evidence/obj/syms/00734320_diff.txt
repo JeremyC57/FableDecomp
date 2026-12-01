@@ -1,0 +1,13 @@
+# defined: lost < / gained >
+< ?Dest_val_allocator@@YIXPAX@Z
+> ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+# undefined: lost < / gained >
+< @sub_A_00739030@4
+< @sub_B_00739140@4
+< @sub_C_00739250@4
+< @sub_D@4
+> ??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ
+> ??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ
+> ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ
+> ??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ
+# ??_7/??_G/??_E/??_R defs HEAD: 0 new: 0

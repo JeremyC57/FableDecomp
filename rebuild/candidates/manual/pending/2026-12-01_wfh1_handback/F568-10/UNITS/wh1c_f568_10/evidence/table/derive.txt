@@ -1,0 +1,17 @@
+# table lines witnessed by 00bfc600 at HEAD, re-derived from the new object
+NOT_REPRODUCED	??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z	00bfca20	00bfc600
+NOT_REPRODUCED	??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z	00bfc880	00bfc600
+NOT_REPRODUCED	??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z	00bfcd60	00bfc600
+NOT_REPRODUCED	??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z	00bfcbc0	00bfc600
+# new pairs v table
+missing	??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z	00bfca20	
+missing	??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z	00bfc880	
+missing	??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z	00bfcd60	
+missing	??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z	00bfcbc0	
+other_witness	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z	00993ca0	00993ca0
+# control: HEAD pairs v table
+same_witness	??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z	00bfca20	00bfc600
+same_witness	??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z	00bfc880	00bfc600
+same_witness	??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z	00bfcd60	00bfc600
+same_witness	??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z	00bfcbc0	00bfc600
+other_witness	?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z	00993ca0	00993ca0

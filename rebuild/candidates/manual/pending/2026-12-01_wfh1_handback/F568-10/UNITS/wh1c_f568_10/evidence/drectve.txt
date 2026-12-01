@@ -1,0 +1,29 @@
+# .drectve of 0x00BFC600, HEAD v new (vland ns objects), directive tokens as text
+# map applied to HEAD: @@QAE_NPAV?$CEdgeStip -> @@AAE_NAAV?$CEdgeStip ; @@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z -> @@@@AAVCDataInputStream@@PAVCMovableResource@@@Z
+# byte-equal: False  equal under the map: True  token counts: 6 6
+## HEAD
+/alternatename:??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z=?LoadVerts@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+/alternatename:??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z=?LoadVerts@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+/alternatename:??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z=?LoadVerts@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+/alternatename:??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z=?LoadVerts@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+/DEFAULTLIB:"LIBC"
+/DEFAULTLIB:"OLDNAMES"
+## new
+/alternatename:??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z=?LoadVerts@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z
+/alternatename:??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z=?LoadVerts@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z
+/alternatename:??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z=?LoadVerts@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z
+/alternatename:??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z=?LoadVerts@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z
+/DEFAULTLIB:"LIBC"
+/DEFAULTLIB:"OLDNAMES"
+## NF531-1 checks on the new right-hand sides
+RHS ?LoadVerts@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z | in reloc_bindings: False | in self_symbols: False
+RHS ?LoadVerts@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z | in reloc_bindings: False | in self_symbols: False
+RHS ?LoadVerts@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z | in reloc_bindings: False | in self_symbols: False
+RHS ?LoadVerts@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z | in reloc_bindings: False | in self_symbols: False
+grep -rlF "?LoadVerts@" rebuild/src rebuild/tests rebuild/include: none
+LoadVerts row object 00bfc880 (HEAD source) defines a ?LoadVerts@ (non-template) symbol: False; its .drectve alternatename lines: 0
+LoadVerts row object 00bfca20 (HEAD source) defines a ?LoadVerts@ (non-template) symbol: False; its .drectve alternatename lines: 0
+LoadVerts row object 00bfcbc0 (HEAD source) defines a ?LoadVerts@ (non-template) symbol: False; its .drectve alternatename lines: 0
+LoadVerts row object 00bfcd60 (HEAD source) defines a ?LoadVerts@ (non-template) symbol: False; its .drectve alternatename lines: 0
+T3 drectve lines naming LoadVerts / 0x00BFC*: 0
+# grep -rn alternatename rebuild/include tools/decomp_pipeline/verify_and_land.py fable_compiler: 0 files (the lines are compiler-emitted)

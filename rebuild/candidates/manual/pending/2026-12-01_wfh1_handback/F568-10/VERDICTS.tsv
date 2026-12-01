@@ -1,0 +1,2 @@
+address	verdict	unit	note
+0x00BFC600	ready	wh1c_f568_10	F568-10 port onto engine/CPatchTesselationEdgeStrip.h (new opt-in) + engine/CDataInputStream.h; all gates in UNITS/wh1c_f568_10/README.md

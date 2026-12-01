@@ -1,0 +1,4 @@
+address	verdict	unit	note
+0x00BDC180	ready	wh1b_f568_6	F568-6 part 1: engine manager + tree-node classes through the candidates opt-in LOD_ENGINE_CLASSES (+ engine opt-ins DELETEUNUSEDBLOCKS, TREE_NODE_UPDATEBACKGROUNDLOD); closes 0x00BE04F0 / 0x00BF6E20, narrows 0x00BE06B0; all gates in UNITS/wh1b_f568_6/README.md
+0x00BF62E0	held	-	target of F568-6: the row cannot call ??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z without a CMovableResource base on its CEngineLandscapeMap model (a kept row-local view gaining a base is more than a rename: RHP35-2; the quarantine header is flattened). RULINGS_NEEDED RF568-6-2
+0x00BDC000	held	-	target of F568-6: its catalog name is wrong (it is CEngineLandscapeMap::ReleaseLoadingPatchTreeBase, both PDBs); RULINGS_NEEDED RF568-6-1

@@ -1,0 +1,21 @@
+# grep -n -i -E '<addr>' rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv, every unit row + relocation target (HEAD and new pairs): 00bdc180 00be06b0 00be0480 00bf62e0 00bf6e20 00be04c0 00994930 00bf7400 00bdc000 00993b10 00bf6f80 00bf8810 00be04f0
+# queue lines at HEAD: 3397
+## 00bdc180
+1233:nf311	0x00BE06B0	port	binder 0x00bdc180: still binds ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z (unsigned long second parameter for the PDB long): signature, port
+2079:rename1	0x00BDC180	self respell	rename1 measured  ->  (no object (head ('RELOCATION_MATCH', 'PASS'), new ('SRC_FAIL', 'LINK_F)
+## 00be06b0
+1233:nf311	0x00BE06B0	port	binder 0x00bdc180: still binds ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z (unsigned long second parameter for the PDB long): signature, port
+## 00be0480
+## 00bf62e0
+## 00bf6e20
+## 00be04c0
+## 00994930
+## 00bf7400
+## 00bdc000
+## 00993b10
+3262:nf422	0x00A4FE60	table	reloc_bindings binds ??1CDataInputStream@@UAE@XZ to 0x00993B10 (= ??1CDataStream@@UAE@XZ) with this witness, but the witness leaf already calls ??1CDataStream directly (.text offset 1368) and 
+## 00bf6f80
+512:nf300	0x00BE5BB0	port	binder opened (CLandscapeBackgroundTreeNode is a real PDB class; sigdiff's STANDIN flag was wrong): 0x00BF6F80 line 44 declares operator new(unsigned int, CLandscapeBackgroundTreeNode*) and line
+## 00bf8810
+## 00be04f0
+2943:nf374	0x00BE04F0	standin_alias port	NF374 T1 binder respell skipped (skipped-held): binder 0x00BDED90: stand-in class/namespace in the binder (NF299 Q4); binder 0x00BDE160: stand-in class/namespace in the binder (NF

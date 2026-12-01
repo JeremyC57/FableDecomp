@@ -1,0 +1,25 @@
+# text census of the dropped spellings over rebuild/src/compiled + rebuild/tests (grep -rlw), 2026-12-01 HEAD
+## Dest_val_allocator
+rebuild/src/compiled/00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp
+rebuild/tests/00/73/Destvalstd_allocatorCMacroCMacro_00734320_test.cpp
+## sub_A_00739030
+rebuild/src/compiled/00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp
+rebuild/tests/00/73/Destvalstd_allocatorCMacroCMacro_00734320_test.cpp
+## sub_B_00739140
+rebuild/src/compiled/00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp
+rebuild/tests/00/73/Destvalstd_allocatorCMacroCMacro_00734320_test.cpp
+## sub_C_00739250
+rebuild/src/compiled/00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp
+rebuild/tests/00/73/Destvalstd_allocatorCMacroCMacro_00734320_test.cpp
+## sub_D
+rebuild/src/compiled/00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp
+rebuild/tests/00/73/Destvalstd_allocatorCMacroCMacro_00734320_test.cpp
+## non-template ResetBlockPercentageChance() callers/definers (grep 'ResetBlockPercentageChance()' and 'ResetBlockPercentageChance(void)')
+rebuild/src/compiled/00/73/CTCCombat_ResetBlockPercentageChance_00739030.cpp
+rebuild/src/compiled/00/73/CTCCombat_ResetBlockPercentageChanceCCombatAbilityBlockPro_00739360.cpp
+rebuild/src/compiled/00/73/CTCCombat_ResetBlockPercentageChance_00739140.cpp
+rebuild/src/compiled/00/73/CTCCombat_ResetBlockPercentageChance_00739250.cpp
+rebuild/tests/00/73/CTCCombat_ResetBlockPercentageChance_00739250_test.cpp
+rebuild/tests/00/73/CTCCombat_ResetBlockPercentageChanceCCombatAbilityBlockPro_00739360_test.cpp
+rebuild/tests/00/73/CTCCombat_ResetBlockPercentageChance_00739140_test.cpp
+rebuild/tests/00/73/CTCCombat_ResetBlockPercentageChance_00739030_test.cpp

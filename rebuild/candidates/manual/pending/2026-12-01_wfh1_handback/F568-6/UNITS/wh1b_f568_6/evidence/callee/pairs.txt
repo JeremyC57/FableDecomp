@@ -1,0 +1,25 @@
+# HEAD grade RELOCATION_MATCH (327 bytes), new grade RELOCATION_MATCH (327 bytes)
+# differential: pairs lost (<) / gained (>), (symbol, target); offsets: HEAD [58, 73, 89, 107, 138, 148, 161, 168, 177, 208, 226, 257, 295, 309] / new [58, 73, 89, 107, 138, 148, 161, 168, 177, 208, 226, 257, 295, 309]
+< ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAXJ@Z 00bf6e20
+< ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z 00be06b0
+< ?BankFileList_RemoveFinished@CEngineStaticMapFileBlockManager@@QAEXXZ 00be04f0
+< ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXKKKK@Z 00bf6f80
+< ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCMemoryDataInputStream@@@Z 00bf7400
+> ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z 00bf6e20
+> ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z 00be06b0
+> ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z 00bf6f80
+> ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ 00be04f0
+> ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z 00bf7400
+# absolute: every new pair v its target self (tracker base rec)
+SELF_EQ 00bf6e20 ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z self=??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z status=split_fixable
+SELF_EQ 00994930 ??0CMemoryDataInputStream@@QAE@PBXK@Z self=??0CMemoryDataInputStream@@QAE@PBXK@Z status=agree_pdb
+SELF_EQ 00993b10 ??1CDataStream@@UAE@XZ self=??1CDataStream@@UAE@XZ status=split_pdb_multi
+SELF_EQ 00be06b0 ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z self=?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z status=split_fixable
+SELF_NE 00bf62e0 ?AllocateLandscapeBackgroundTreeNode@@YIPAXKPAVCEngineLandscapeMap@@@Z self=??2CLandscapeBackgroundTreeNode@@SIPAXIPAVCMovableResource@@@Z status=split_fixable
+SELF_NE 00bf6f80 ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z self=?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXGGGG@Z status=split_unknown
+SELF_EQ 00be04f0 ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ self=?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ status=split_fixable
+SELF_EQ 00be04c0 ?GetBlockData@CEngineStaticMapFileBlockManager@@QBEPBEJ@Z self=?GetBlockData@CEngineStaticMapFileBlockManager@@QBEPBEJ@Z status=agree_pdb
+SELF_EQ 00be0480 ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QBE_NJ@Z self=?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QBE_NJ@Z status=agree_pdb
+SELF_NE 00bf7400 ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z self= status=split_unknown
+SELF_NE 00bdc000 ?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ self=?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ status=split_fixable
+SELF_NE 00bf8810 ?UpdateStaticLOD@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@@Z self= status=agree_pdb

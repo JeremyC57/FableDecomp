@@ -1,0 +1,5 @@
+## set 0: 5 objects, duplicates 0 
+## set 1: 6 objects, duplicates 1 
+  DUP ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z plant_00bfc600.obj 00bfc600.obj;
+## added by set 1: 1
+  NEWDUP ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z plant_00bfc600.obj 00bfc600.obj;

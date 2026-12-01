@@ -1,0 +1,22 @@
+# EXPECT (WH1D F568-4, written before the compile-gate job and the tracker dry run)
+## Definer link (RHP8-6 / R504-8)
+Objects: the five callee target rows' HEAD sources (0x00B842B0 GetCount, 0x00B38890 PeekSceneData, 0x00B94060 RenderSceneShadowBuffer,
+0x00B849F0 RenderType, 0x00B847B0 ClearType's landed stand-in ConsAlloc::ConsVal) + HEAD 0x00B33010 object (set 0) / new object (set 1).
+- set 0 duplicates = set 1 duplicates (no strong symbol is added or moved: the self is unchanged; the gained ??0/??1
+  CRenderStateScopedCaptureBlock, StartCaptureBlock and PeekRenderingTechnique copies are pick-any COMDATs); added 0.
+- control = set 1 + a planted second copy of the new 0x00B33010 object: added exactly 1, the strong self
+  ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z.
+- set 1 resolves GetCount / PeekSceneData / RenderSceneShadowBuffer / RenderType from the callee rows (set 0 leaves the four stand-ins
+  unresolved); ClearType stays unresolved in set 1 as ClearList does in set 0 (0x00B847B0's landed self is the T3 ConsVal stand-in).
+## Tracker dry run (base = own sandbox at HEAD 53ae959c97, compared with g2/post_trk)
+Moves expected (catalog: no relabel):
+- 0x00B842B0 split_fixable -> agree_pdb (n_spellings 2 -> 1)
+- 0x00B38890 split_fixable -> agree_pdb (2 -> 1)
+- 0x00B94060 split_fixable -> agree_pdb (2 -> 1)
+- 0x01436E60 split_fixable -> agree_pdb (2 -> 1: GPShadowRenderer only)
+- 0x00B849F0 stays split_fixable, n_spellings 3 -> 2 (RenderList stand-in gone; 0x00BE1E70's RenderType(long, bool) left)
+- 0x00B847B0 stays split_unknown T3, 2 spellings (ClearList -> ClearType: a narrowing stand-in -> PDB, R513-2 / R516-2)
+- 0x013CB508 stays split, spelling count unchanged (CRenderManagerCoreView spelling rewitnessed to 0x00BAD2E0; StateManager already tabled)
+- 0x01436E74 stays split_fixable, 2 spellings (g_pEngineSubPrimitiveRenderer rewitnessed to 0x00BBDDD0; GPSubPrimitiveRenderer already tabled)
+- 0x00B33010 stays agree_pdb (self unchanged); 0x00B32AD0 stays split_fixable (PreRenderLayer(long) kept)
+- agree_pdb 32,685 -> 32,689; 0 NEW_SPLIT.

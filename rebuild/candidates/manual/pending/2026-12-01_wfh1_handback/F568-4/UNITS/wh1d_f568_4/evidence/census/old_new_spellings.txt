@@ -1,0 +1,36 @@
+# Old-spelling census (R522-6 / R522-8 / NF514), type-scoped (R504-5). Text: grep over rebuild/src/compiled, rebuild/tests, rebuild/include, kept to files that also name CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer. Objects: the two datum spellings, from HEAD sources compiled with ccl.py and read with llvm-nm (work/census_obj).
+## /RenderList *\( *long/ (grep -E) in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## /ClearList/ (grep -E) in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## /GetListSize/ (grep -E) in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## /RenderOcclusion/ (grep -E) in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## /GetRenderInfo/ (grep -E) in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140.cpp
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+  rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_RenderPrimitive_00b9a4a0.cpp
+  rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_RenderSubPrimitive_00b9ac30.cpp
+  rebuild/src/compiled/00/b9/CEnginePrimitiveManager2DStaticMeshes_Render2DPrimitive_00b9e950.cpp
+  rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_RenderPrimitive_00bd71b0.cpp
+  rebuild/src/compiled/00/bd/CEnginePrimitiveManager2DAnimatedMeshes_Render2DPrimitive_00bd1f70.cpp
+  rebuild/tests/00/ba/CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140_test.cpp
+  rebuild/tests/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_RenderPrimitive_00bd71b0_test.cpp
+## /CEngineOcclusionRenderer/ (grep -E) in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## /g_pOcclusionRenderer/ (grep -E) in a CEngineSubPrimitiveRenderer / CEngineScene / CEngineOcclusionRenderer context:
+  rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+## GetRenderInfo in other rows (no CEngineOcclusionRenderer class): those are other classes' GetRenderInfo members (CEnginePrimitiveManager*), not this spelling; the stand-in class name appears only in 0x00B33010 (above).
+## Objects emitting ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A (UND): 00bad2e0 00bcb800, and the HEAD 00b33010 object. HAND rewitness -> 00bad2e0.
+## Objects emitting ?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A (UND): 00bbddd0 00bba340 00bb6ab0 00bbbf70 00be0cd0 00babf70 00b9a4a0 00bcc700 (8 landed objects besides HEAD 00b33010). HAND rewitness -> 00bbddd0.
+## The HEAD test rebuild/tests/00/b3/CEnginePrimitiveRenderer_Render_00b33010_test.cpp is self-contained. Its own SubRenderer / Scene structs have RenderList / ClearList / GetListSize / RenderOcclusion members, and it includes neither the row nor an engine header. These are test-local definitions with no reference to a retail spelling; the test is kept unchanged.
+## New spellings: who else declares or defines them (file counts)
+### ClearType: 0 files: 
+### RenderSceneShadowBuffer: 3 files: CEngineScene_RenderSceneShadowBuffer_00b94060.cpp CEngineScene_RenderSceneOcclusion_00b94180.cpp CEngineScene_RenderPrimitiveListToShadowBuffer_00b917e0.cpp 
+### GPShadowRenderer: 35 files: CEngineClothRenderer_FrameStart_00bb1ef0.cpp CEngineClothRenderer_Render2DClothPrimitive_00bb30a0.cpp CEngineClothRenderer_RenderClothPrimitive_00bb3e80.cpp CEnginePrimitiveManagerStaticMeshesBase_SetupRenderModeShadersAndConstants_00ba2350.cpp CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140.cpp CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitiveToShadowBuffer_00ba6240.cpp CEnginePrimitiveManagerStaticMeshesBase_RenderMeshPrimitive_00ba5260.cpp CEnginePrimitiveManagerStaticMeshesBase_SetupStaticBlocks_00ba50a0.cpp CEnginePrimitiveRenderer_LoadNewScene_00b328c0.cpp CEnginePrimitiveRenderer_Render_00b33010.cpp CEnginePrimitiveRenderer_FrameStart_00b32660.cpp CEngine_Initialise_00b26360.cpp 
+### GPSubPrimitiveRenderer: 20 files: CEnginePrimitiveManager2DSprites_RenderSpritePrim_00bb0970.cpp CEngineInternalPrimitive2DViewport_Render_00be1e70.cpp CEnginePrimitive2DViewportManager_Render2DPrimitive_00be1ba0.cpp CEnginePrimitiveOcclusionGroupManager_RenderPrimitive_00bacc50.cpp CEnginePrimitiveManager2DSprites_RenderClockPrim_00bafa00.cpp CEnginePrimitiveManagerSprites_RenderSprite_00bade40.cpp CEnginePrimitiveManagerStaticMeshesBase_RenderPrimitive_00ba1140.cpp CEnginePrimitiveRenderer_CEnginePrimitiveRenderer_00b33b50.cpp CEngine_Initialise_00b26360.cpp CEnginePrimitiveManager2DStaticMeshes_Render2DPrimitive_00b9e950.cpp CEnginePrimitiveManagerAnimatedMeshesBase_RenderPrimitive_00bd71b0.cpp CEnginePrimitiveManager2DAnimatedMeshes_Render2DPrimitive_00bd1f70.cpp 
+### GetCount / StateManager: common words; spelled-out symbol in self_symbols: 0 / reloc_bindings: 1
+## self_symbols / landed // Leaf: lines naming a gained pick-any copy (StartCaptureBlock, ??0/??1CRenderStateScopedCaptureBlock, PeekRenderingTechnique): self_symbols 0, Leaf lines 0
+## Files including the row's own source (_00b33010.cpp) in rebuild/src, rebuild/tests, rebuild/include: 0
+## The three new opt-in macro names in rebuild/ and tools/ (outside candidates/manual): 0 files

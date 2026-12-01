@@ -1,0 +1,62 @@
+# grep -rn 'LoadVerts' src tests include (all mentions; old spelling = pointer / CMemoryDataInputStream / CMovableResourceHandler params, public)
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:1:// CPatchTesselationEdgeStrip::Load(CMemoryDataInputStream* stream, CMovableResourceHandler* handler) -- read StartPos and Size (words) and the Vertical flag from the stream, then load the four 
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:4:// LoadVerts<CVertex> 0x00BFC880, LoadVerts<CFanBaseVertex> 0x00BFCA20, LoadVerts<CWaterVertex> 0x00BFCBC0,
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:5:// LoadVerts<CWaterFanBaseVertex> 0x00BFCD60 (the four instantiations in member order, as the landed Save 0x00BFC770).
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:75:    template <class T> bool LoadVerts(CEdgeStipVertexArray<T>* verts, CMemoryDataInputStream* stream, CMovableResourceHandler* handler);   // 0x00BFC880..0x00BFCD60
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:84:    if (!LoadVerts(&Verts, stream, handler))
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:86:    if (!LoadVerts(&FanBaseVerts, stream, handler))
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:88:    if (!LoadVerts(&WaterVerts, stream, handler))
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:90:    if (!LoadVerts(&WaterFanBaseVerts, stream, handler))
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterVertex_00bfcbc0.cpp:1:// CPatchTesselationEdgeStrip::LoadVerts<CWaterVertex>(CEdgeStipVertexArray<CWaterVertex>& verts, CDataInputStream& stream, CMovableResource* resource) -- read the vertex count 
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterVertex_00bfcbc0.cpp:2:// Leaf: ??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@AAVCDataI
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterVertex_00bfcbc0.cpp:4:// Identity (proven): it resizes through CEdgeStipVertexArray<CWaterVertex>::Resize 0x00BFC040 (bound) and decompresses with a stride of 0x3c; the landed CPatchTesselationEdgeSt
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterVertex_00bfcbc0.cpp:76:    template <class T> bool LoadVerts(CEdgeStipVertexArray<T>& verts, CDataInputStream& stream, CMovableResource* resource);
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterVertex_00bfcbc0.cpp:80:bool CPatchTesselationEdgeStrip::LoadVerts(CEdgeStipVertexArray<T>& verts, CDataInputStream& stream, CMovableResource* resource)
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterVertex_00bfcbc0.cpp:96:template bool CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CWaterVertex>(
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCFanBaseVertex_00bfca20.cpp:1:// CPatchTesselationEdgeStrip::LoadVerts<CFanBaseVertex>(CEdgeStipVertexArray<CFanBaseVertex>& verts, CDataInputStream& stream, CMovableResource* resource) -- read the vertex 
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCFanBaseVertex_00bfca20.cpp:2:// Leaf: ??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAV
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCFanBaseVertex_00bfca20.cpp:4:// Identity (proven): it resizes through CEdgeStipVertexArray<CFanBaseVertex>::Resize 0x00BFBF40 (bound) and decompresses with a stride of 0x10; the landed CPatchTesselationEd
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCFanBaseVertex_00bfca20.cpp:76:    template <class T> bool LoadVerts(CEdgeStipVertexArray<T>& verts, CDataInputStream& stream, CMovableResource* resource);
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCFanBaseVertex_00bfca20.cpp:80:bool CPatchTesselationEdgeStrip::LoadVerts(CEdgeStipVertexArray<T>& verts, CDataInputStream& stream, CMovableResource* resource)
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCFanBaseVertex_00bfca20.cpp:96:template bool CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CFanBaseVertex>(
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterFanBaseVertex_00bfcd60.cpp:1:// CPatchTesselationEdgeStrip::LoadVerts<CWaterFanBaseVertex>(CEdgeStipVertexArray<CWaterFanBaseVertex>& verts, CDataInputStream& stream, CMovableResource* resource) -- r
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterFanBaseVertex_00bfcd60.cpp:2:// Leaf: ??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationE
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterFanBaseVertex_00bfcd60.cpp:4:// Identity (proven): it resizes through CEdgeStipVertexArray<CWaterFanBaseVertex>::Resize 0x00BFC140 (bound) and decompresses with a stride of 0x38; the landed CPatchTes
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterFanBaseVertex_00bfcd60.cpp:76:    template <class T> bool LoadVerts(CEdgeStipVertexArray<T>& verts, CDataInputStream& stream, CMovableResource* resource);
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterFanBaseVertex_00bfcd60.cpp:80:bool CPatchTesselationEdgeStrip::LoadVerts(CEdgeStipVertexArray<T>& verts, CDataInputStream& stream, CMovableResource* resource)
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterFanBaseVertex_00bfcd60.cpp:96:template bool CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CWaterFanBaseVertex>(
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCVertex_00bfc880.cpp:1:// CPatchTesselationEdgeStrip::LoadVerts<CVertex>(CEdgeStipVertexArray<CVertex>& verts, CDataInputStream& stream, CMovableResource* resource) -- read the vertex count and resize the 
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCVertex_00bfc880.cpp:2:// Leaf: ??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAV
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCVertex_00bfc880.cpp:4:// Identity (proven): it resizes through CEdgeStipVertexArray<CVertex>::Resize 0x00BFBE40 (bound) and decompresses with a stride of 0x14; the landed CPatchTesselationEdgeStrip::Load 
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCVertex_00bfc880.cpp:76:    template <class T> bool LoadVerts(CEdgeStipVertexArray<T>& verts, CDataInputStream& stream, CMovableResource* resource);
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCVertex_00bfc880.cpp:80:bool CPatchTesselationEdgeStrip::LoadVerts(CEdgeStipVertexArray<T>& verts, CDataInputStream& stream, CMovableResource* resource)
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCVertex_00bfc880.cpp:96:template bool CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CVertex>(
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:2:// CRT memcpy name under g++; build with `g++ -w -fpermissive`); the stream's slow path and the four LoadVerts
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:23:// CPatchTesselationEdgeStrip::Load(CMemoryDataInputStream* stream, CMovableResourceHandler* handler) -- read StartPos and Size (words) and the Vertical flag from the stream, then load the four v
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:26:// LoadVerts<CVertex> 0x00BFC880, LoadVerts<CFanBaseVertex> 0x00BFCA20, LoadVerts<CWaterVertex> 0x00BFCBC0,
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:27:// LoadVerts<CWaterFanBaseVertex> 0x00BFCD60 (the four instantiations in member order, as the landed Save 0x00BFC770).
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:94:    template <class T> bool LoadVerts(CEdgeStipVertexArray<T>* verts, CMemoryDataInputStream* stream, CMovableResourceHandler* handler);   // 0x00BFC880..0x00BFCD60
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:103:    if (!LoadVerts(&Verts, stream, handler))
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:105:    if (!LoadVerts(&FanBaseVerts, stream, handler))
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:107:    if (!LoadVerts(&WaterVerts, stream, handler))
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:109:    if (!LoadVerts(&WaterFanBaseVerts, stream, handler))
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:130:bool CPatchTesselationEdgeStrip::LoadVerts(CEdgeStipVertexArray<T>* verts, CMemoryDataInputStream* stream, CMovableResourceHandler* handler)
+
+# grep -rln 'CMovableResourceHandler' src tests include
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterVertex_00bfcbc0.cpp
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCFanBaseVertex_00bfca20.cpp
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCWaterFanBaseVertex_00bfcd60.cpp
+src/compiled/00/bf/CPatchTesselationEdgeStrip_LoadVertsCVertex_00bfc880.cpp
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp
+
+# old Load self spelling text: grep -rn 'Load(CMemoryDataInputStream\* stream, CMovableResourceHandler' src tests
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:1:// CPatchTesselationEdgeStrip::Load(CMemoryDataInputStream* stream, CMovableResourceHandler* handler) -- read StartPos and Size (words) and the Vertical flag from the stream, then load the four vertex arrays through the LoadVerts<T> member template; false as soon as one fails
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:76:    bool Load(CMemoryDataInputStream* stream, CMovableResourceHandler* handler);
+src/compiled/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600.cpp:79:bool CPatchTesselationEdgeStrip::Load(CMemoryDataInputStream* stream, CMovableResourceHandler* handler)
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:23:// CPatchTesselationEdgeStrip::Load(CMemoryDataInputStream* stream, CMovableResourceHandler* handler) -- read StartPos and Size (words) and the Vertical flag from the stream, then load the four vertex arrays through the LoadVerts<T> member template; false as soon as one fails
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:95:    bool Load(CMemoryDataInputStream* stream, CMovableResourceHandler* handler);
+tests/00/bf/CPatchTesselationEdgeStrip_Load_00bfc600_test.cpp:98:bool CPatchTesselationEdgeStrip::Load(CMemoryDataInputStream* stream, CMovableResourceHandler* handler)
+# oracles mentions of the old spellings
+oracles/reloc_bindings.tsv:4
+oracles/self_symbols.tsv:1

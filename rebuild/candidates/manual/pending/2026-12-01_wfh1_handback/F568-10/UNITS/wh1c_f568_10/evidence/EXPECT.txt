@@ -1,0 +1,8 @@
+# WH1C F568-10 tracker dry-run expectation (written before the run; base = own sandbox base at the current HEAD, no relabel needed:
+# the catalog line is already CPatchTesselationEdgeStrip::Load, module CPatchTesselationEdgeStrip)
+00bfc600	agree_unverified	agree_pdb	self ?Load@..@@QAE_NPAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z -> Ego_r + FableWin ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z
+00bfc880	split_fixable	agree_pdb	binder spelling (00bfc600) replaced by the target's PDB self: n_spellings 2 -> 1
+00bfca20	split_fixable	agree_pdb	same
+00bfcbc0	split_fixable	agree_pdb	same
+00bfcd60	split_fixable	agree_pdb	same
+# agree_pdb +5, no other address moves, 0 NEW_SPLIT

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00bfc600   WARN RELOC_NAME: ??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z -> 00bfc880 labelled 'CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CVertex>'
+00bfc600   WARN RELOC_NAME: ??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z -> 00bfca20 labelled 'CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CFanBaseVertex>'
+00bfc600   WARN RELOC_NAME: ??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z -> 00bfcbc0 labelled 'CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CWaterVertex>'
+00bfc600   WARN RELOC_NAME: ??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataInputStream@@PAVCMovableResource@@@Z -> 00bfcd60 labelled 'CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CWaterFanBaseVertex>'
+00bfc600   RELOCATION_MATCH PASS   Load
+
+WINS: 1
+  00bfc600 RELOCATION_MATCH CPatchTesselationEdgeStrip::?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z

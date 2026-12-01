@@ -1,0 +1,3 @@
+?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+@comp.id
+@feat.00

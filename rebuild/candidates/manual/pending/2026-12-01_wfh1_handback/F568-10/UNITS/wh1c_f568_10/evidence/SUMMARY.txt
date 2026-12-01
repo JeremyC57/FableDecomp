@@ -1,0 +1,2 @@
+00bfc600	leaf=?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z defined=1	leaf_raw_equal True leaf_masked_equal True 362 362	DRECTVE_DIFF	neq_new=0 neq_head=0
+G38_DONE

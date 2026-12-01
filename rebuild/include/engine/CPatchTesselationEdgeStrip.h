@@ -8,6 +8,10 @@
 // for EdgeStrips[0..3] (stride 0x2C). Member functions are not modelled yet.
 #include "engine/CBaseClassNonCopyable.h"
 #include "engine/CEdgeStipVertexArray.h"
+#ifdef FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_LOAD
+class CDataInputStream;
+class CMovableResource;
+#endif
 
 class CPatchTesselationEdgeStrip : public CBaseClassNonCopyable {
 public:
@@ -47,6 +51,16 @@ public:
     long PeekSize() const { return Size; }
     long PeekEndPos() const { return StartPos + Size; }
     long PeekWaterVertexCount() const { return WaterVerts.Size(); }
+#endif
+#ifdef FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_LOAD
+    // Retail opt-in (F568-10, row 0x00BFC600): Ego_r.pdb / FableWin.pdb ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z
+    // (Ego_r 0x00A4AEB0, FableWin 0x02E03980) and the private member template ??$LoadVerts@U<T>@CPatchTesselationEdgeStrip@@@..@@AAE_NAAV?$CEdgeStipVertexArray@U<T>@..@@@@
+    // AAVCDataInputStream@@PAVCMovableResource@@@Z over the four vertex structs (0x00BFC880 / 0x00BFCA20 / 0x00BFCBC0 / 0x00BFCD60). Declarations only.
+public:
+    bool Load(CDataInputStream& stream, CMovableResource* resource);   // 0x00BFC600 (Ego_r 0x00A4AEB0)
+private:
+    template<class T> bool LoadVerts(CEdgeStipVertexArray<T>& verts, CDataInputStream& stream, CMovableResource* resource);   // 0x00BFC880 / 0x00BFCA20 / 0x00BFCBC0 / 0x00BFCD60
+public:
 #endif
 };
 #ifdef FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_ACCESSORS

@@ -1,0 +1,9 @@
+# 00734320: 0 sites
+00739030	call	00734323	in 00734320 _global::Dtor_ResetBlockPercentageChance_CCoBase_00734320
+# 00739030: 1 sites
+00739140	call	0073432a	in 00734320 _global::Dtor_ResetBlockPercentageChance_CCoBase_00734320
+# 00739140: 1 sites
+00739250	call	00734331	in 00734320 _global::Dtor_ResetBlockPercentageChance_CCoBase_00734320
+# 00739250: 1 sites
+00739360	jmp	00734339	in 00734320 _global::Dtor_ResetBlockPercentageChance_CCoBase_00734320
+# 00739360: 1 sites

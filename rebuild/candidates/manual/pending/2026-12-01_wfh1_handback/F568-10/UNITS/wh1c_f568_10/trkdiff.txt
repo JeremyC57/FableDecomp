@@ -1,0 +1,15 @@
+# base = own sandbox base at the current HEAD (work/trk_base); unit = same + wh1c_f568_10 (rows, TABLE_CHANGES, SELF_SYMBOLS)
+# addresses only in one side: []
+MOVE 00bfc600 agree_unverified -> agree_pdb
+MOVE 00bfc880 split_fixable -> agree_pdb
+MOVE 00bfca20 split_fixable -> agree_pdb
+MOVE 00bfcbc0 split_fixable -> agree_pdb
+MOVE 00bfcd60 split_fixable -> agree_pdb
+NEW_SPLIT 0 []
+00bfc600 base agree_unverified 1 | unit agree_pdb 1 ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z | g2 agree_unverified
+00bfc880 base split_fixable 2 | unit agree_pdb 1 ??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NAAV?$C | g2 split_fixable
+00bfca20 base split_fixable 2 | unit agree_pdb 1 ??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_ | g2 split_fixable
+00bfcbc0 base split_fixable 2 | unit agree_pdb 1 ??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAE_NA | g2 split_fixable
+00bfcd60 base split_fixable 2 | unit agree_pdb 1 ??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@ | g2 split_fixable
+# own base v coordinator base g2 (post_trk): status differences 0
+base 32685 unit 32690

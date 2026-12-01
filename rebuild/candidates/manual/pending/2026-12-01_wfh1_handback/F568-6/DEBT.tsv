@@ -1,0 +1,3 @@
+address	kind	note
+00bdc180	row_local_class	the candidates header keeps HEAD's unchanged CEngineMap / CEngineLandscapeMap / CLandscapeGPUUpdateQueue / LS_LOADING_STATUS views (RHP33-2: unchanged views are debt). CEngineLandscapeMap has engine/_quarantine/CEngineLandscapeMap.h (NF563-3); moving onto it is the RF568-6-1 / -2 follow-on (it needs UpdateBackgroundLOD and the PDB ReleaseLoadingPatchTreeBase declared there and a CMovableResource base opt-in). CEngineMap has engine/CEngineMap.h
+00bdc180	pk_neq_head	??1CDataInputStream@@UAE@XZ NEQ at 0x00993B10 (leafref n, reach n) in HEAD's object and the new one alike: the T3 nf422 table-line question, unchanged by this unit

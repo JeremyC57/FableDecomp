@@ -1,0 +1,18 @@
+--- rebuild/include/engine/CTCCombat.h	2026-12-01 08:58:14.588350236 +0000
++++ rebuild/include/engine/CTCCombat.h	2026-12-01 09:16:31.727935826 +0000
+@@ -99,6 +99,15 @@
+  void UpdateFlourishParticles();                                         // 0x00736760
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCCOMBAT_RESETBLOCKPERCENTAGECHANCE
++ // Nested opt-in (wfh1 WH1A, F568-1, row 0x00734320): Ego_r.pdb 0x0074B8B0 / FableWin.pdb 0x02503EC0 ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
++ // (public; out of line in retail at 0x00734320: four thiscalls on `this`) and the member template it calls, both PDB name sets
++ // ??$ResetBlockPercentageChance@V<T>@@@CTCCombat@@QAEXXZ for T = CCombatAbilityBlock{Unarmed,LightWeapon,HeavyWeapon,ProjectileWeapon}AttackDef
++ // (out of line at 0x00739030 / 0x00739140 / 0x00739250 / 0x00739360). Declarations only: no layout change.
++public:
++ void ResetBlockPercentageChance();                                      // 0x00734320
++ template<class T> void ResetBlockPercentageChance();                    // 0x00739030 / 0x00739140 / 0x00739250 / 0x00739360
++#endif
+ #ifdef FABLE_RETAIL_CTCCOMBAT_ABILITYLIST
+  // Nested opt-in (agentNF10, rows 0x00736640 AddMeleeFlourishAbility / 0x007366C0 RemoveMeleeFlourishAbility): Ego_r.pdb / FableWin.pdb
+  // ?RemoveMeleeFlourishAbility@CTCCombat@@QAEXJ@Z (retail 0x007366C0) and the private ?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ

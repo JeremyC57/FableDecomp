@@ -2166,3 +2166,22 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     stand-in spellings, NF530-7). Their table / T3 / expected lines were pulled with them. Fixed in the hand-back: 0x00EDC720's RESULTS old
     self, nf404's T3 address, the 42 MB tracker dumps left out. Derived adds not applied: slot lines whose targets' selves differ, `__purecall`
     slots, and ??_7CSpawnedFuncAmbush (not a PDB name).
+- **wfh1 header-port workflow (2026-12-01; coordinator via the advisor): F568-10 and F568-6 landed; F568-1 and F568-4 held.** Each item ran
+  porter -> adversarial verifier (the verifier grades includers the porter did not sample).
+  - **RWH1A-1 (F568-1, 0x00734320): hold.** NF531-1's second condition exists for this case: the four gained `/alternatename` lines' right-hand
+    side is the row's own new self, a real function. "Every instance has a definer today" is not a gate (a later respell or a B row can remove
+    one). Route: a `_BODY` opt-in that defines the template in the header (as HP37 did for operator==); it passes only if the four gained copies
+    read EQ at 0x00739030 / 0x00739140 / 0x00739250 / 0x00739360 under `--addrs` and `.drectve` gains no line.
+  - **RF568-6-1 / -2: defaults (hold).** 0x00BDC000 is mislabelled: its body is CEngineLandscapeMap::ReleaseLoadingPatchTreeBase (Ego_r
+    0x009B47A0 / FableWin 0x02CC8540) while at HEAD it shares the self ?ReleaseFileBlockLoad@CLandscapeBackgroundLoadTask@@QAEXXZ with 0x00BF6410
+    (one name on two addresses): its own HEADER_QUEUE item. F568-6's premise (a CLandscapeBackgroundLoadTask base) was wrong; the queue text is
+    corrected. 0x00BF62E0 needs CEngineLandscapeMap's CMovableResource base in the quarantine header (with the ReleaseLoadingPatchTreeBase item).
+  - **RWH1D-2 (F568-4): hold.** T3 nf297 (line 412) declined exactly this construct, a cast on the stand-in `Layer` member type: that is
+    RN568-4's case (the row owns the view). F568-4 goes to the next header round with the CEngineComponentRenderParams.h port as step one.
+    RWH1D-1 (scoped capture block port, 0x013CB508 respell), RWH1D-3 (pointer-only sizeof DIFFs under NF531-2, asserted sizes) and RWH1D-4
+    (0x00B847B0 narrowing, R513-2) are accepted for when the unit returns.
+  - **Correction to the NF570 / NF571 note:** RN571-4's "retail-proven in struct_layouts_egor" was stricter than NF531-2 ("asserted or
+    retail-proven"). 0x0044C71F's pull stands on its NF530-7 datum adds and the stale descriptive line, not on the layout line; it can return to
+    a naming pool.
+  - F568-10's four respelled `/alternatename` lines: their non-template right-hand side `?LoadVerts@CPatchTesselationEdgeStrip@@...` is in no
+    PDB set (coordinator grep), so NF531-1 holds.

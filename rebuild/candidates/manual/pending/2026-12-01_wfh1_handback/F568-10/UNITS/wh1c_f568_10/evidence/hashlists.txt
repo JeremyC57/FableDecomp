@@ -1,0 +1,3 @@
+/home/user/FableDecomp/rebuild/oracles/datum_witnesses.tsv:0
+/home/user/FableDecomp/rebuild/oracles/einit_anchors.tsv:0
+/home/user/FableDecomp/rebuild/oracles/einit_thunks.tsv:0

@@ -22144,7 +22144,7 @@ address	symbol	status	leaf_given
 00bdc060	?RenderBackground@CEngineLandscapeBackground@@QAEXXZ	RELOCATION_MATCH	RenderBackground
 00bdc130	?RelocateData@CEngineLandscapeMap@@QAEXJPAX0J@Z	MATCH	RelocateData
 00bdc150	?IsBackgroundAtFullDetailInArea@CEngineLandscapeMap@@QBE_NJJJJ@Z	RELOCATION_MATCH	?IsBackgroundAtFullDetailInArea@CEngineLandscapeMap@@QBE_NJJJJ@Z
-00bdc180	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	RELOCATION_MATCH	UpdateBackgroundLOD
+00bdc180	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z	RELOCATION_MATCH	?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z
 00bdc2d0	?RenderForeground@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	RenderForeground
 00bdc3c0	?OnMapVisibilityChanged@CEngineLandscapeMap@@QAEX_N@Z	RELOCATION_MATCH	OnMapVisibilityChanged
 00bdc450	?Clear@CEngineLandscapeMap@@QAEXXZ	RELOCATION_MATCH	Clear
@@ -22412,7 +22412,7 @@ address	symbol	status	leaf_given
 00bfc4c0	?ResizeVertexCount@CPatchTesselationEdgeStrip@@QAEXJJJJPAVCMovableResource@@@Z	RELOCATION_MATCH	ResizeVertexCount
 00bfc510	?SetMovableResourceHandler@CPatchTesselationEdgeStrip@@QAEXPAVCMovableResource@@@Z	RELOCATION_MATCH	SetMovableResourceHandler
 00bfc590	?RelocateData@CPatchTesselationEdgeStrip@@QAE_NPAX0@Z	MATCH	RelocateData
-00bfc600	?Load@CPatchTesselationEdgeStrip@@QAE_NPAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z	RELOCATION_MATCH	Load
+00bfc600	?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z	RELOCATION_MATCH	?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z
 00bfc770	?Save@CPatchTesselationEdgeStrip@@QAEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	Save
 00bfc860	?CPatchTesselationEdgeStrip_scalar_deleting_destructor@@YIPAXPAVCPatchTesselationEdgeStrip@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bfd0b0	??$SaveVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@AAEXAAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@AAVCDataOutputStream@@@Z	RELOCATION_MATCH	SaveVerts

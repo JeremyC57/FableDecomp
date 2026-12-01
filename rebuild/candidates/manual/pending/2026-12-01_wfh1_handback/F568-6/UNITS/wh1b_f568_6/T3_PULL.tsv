@@ -1,0 +1,6 @@
+tag	address	line	action	note
+nf311	0x00BE06B0	1233	close	target:00be06b0, binder 00bdc180 named in column 4 [wh1b_f568_6]: the unit answers it (0x00BDC180 now binds ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z, the PDB long form = 0x00BE06B0's landed self); see T3_CLOSED.tsv
+rename1	0x00BDC180	2079	pull_and_restore	row:00bdc180 (column 2) [wh1b_f568_6]: the unit does not change the self (already the Ego_r + FableWin spelling); the line stays open after the unit
+nf374	0x00BE04F0	2943	pull_and_restore	target:00be04f0 [wh1b_f568_6]: the line is about binders 0x00BDED90 / 0x00BDE160 (stand-in class), which the unit does not touch; it stays open
+nf300	0x00BE5BB0	512	pull_and_restore	target 00bf6f80 named in column 4 only (column 2 is 0x00BE5BB0, not a unit row or target) [wh1b_f568_6]: not answered; listed for completeness, no hold expected
+nf422	0x00A4FE60	3262	pull_and_restore	target 00993b10 named in column 4 only (column 2 is 0x00A4FE60) [wh1b_f568_6]: the unit's ??1CDataStream pair to 0x00993B10 is unchanged; not answered

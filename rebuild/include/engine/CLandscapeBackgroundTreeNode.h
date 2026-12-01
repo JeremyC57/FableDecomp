@@ -26,6 +26,11 @@ struct CLandscapeGPUUpdateTask;
 #ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_GETEDGESTRIP
 class CLandscapeBackgroundSubNodeSplitBranch;
 #endif
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
+class CDataInputStream;
+class CEngineStaticMapFileBlockManager;
+enum LS_LOADING_STATUS;                                                  // MS forward enum
+#endif
 class CLandscapeBackgroundTreeNode : public CEngineLandscapeFreeableResource {
 public:
 #ifdef FABLE_RETAIL_BACKGROUND_VERTEX_HELPERS_PASS28
@@ -56,6 +61,25 @@ private:
     virtual void RelocateData(long, void*, void*, long);
     virtual bool FreeableResourceFreeBlock();
 public:
+#endif
+#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
+    // wfh1 opt-in (F568-6, row 0x00BDC180 CEngineLandscapeMap::UpdateBackgroundLOD): the members the row calls, in the Ego_r.pdb and
+    // FableWin.pdb spellings: ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z (Ego_r 0x00A3E4F0 / FableWin
+    // 0x02DE0170; retail 0x00BF6E20, the landed self), ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z (0x00A3E650 /
+    // 0x02DE1590), ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z (0x00A3EDD0 / 0x02DE0670) and
+    // ?UpdateStaticLOD@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@@Z (0x00A40E40 /
+    // 0x02DE4630). Declarations only; LS_LOADING_STATUS is defined by the includer.
+    CLandscapeBackgroundTreeNode(CEngineLandscapeMap* map, CLandscapeBackgroundTreeNode* parent, long creationFlags);   // 0x00BF6E20
+    void BuildDefaultSection(long mapX, long mapY, long width, long height);                                            // 0x00BF6F80
+    void LoadHeader(CDataInputStream& stream);                                                                         // 0x00BF7400
+    LS_LOADING_STATUS UpdateStaticLOD(double distanceToCamera, bool forceUpdate, CEngineStaticMapFileBlockManager* manager);
+#ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_GETEDGESTRIP
+private:
+    // The two pure base virtuals this class overrides (as under the GETEDGESTRIP opt-in above), so the class is not abstract.
+    virtual void RelocateData(long, void*, void*, long);
+    virtual bool FreeableResourceFreeBlock();
+public:
+#endif
 #endif
 private:
     void CalculateCameraUpdateThreshold(long current_lod);

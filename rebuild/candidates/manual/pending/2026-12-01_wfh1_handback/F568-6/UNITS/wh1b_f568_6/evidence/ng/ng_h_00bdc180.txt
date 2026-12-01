@@ -1,0 +1,17 @@
+00bdc180 CEngineLandscapeMap::UpdateBackgroundLOD RELOCATION_MATCH
+OK   00993b10 +b1    split_pdb_multi  ??1CDataStream@@UAE@XZ   [landed: ??1CDataInputStream@@UAE@XZ]
+OK   00994930 +94    agree_pdb        ??0CMemoryDataInputStream@@QAE@PBXK@Z
+DEBT 00bdc000 +a8    agree_unverified ?ReleaseFileBlockLoad@CEngineLandscapeMap@@QAEXXZ
+OK   00bdc180 self   split_fixable    ?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z   [landed: ?UpdateBackgroundLOD@CEngineLandscapeMapCallView@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z]
+OK   00be0480 +49    agree_pdb        ?IsBlockLoaded@CEngineStaticMapFileBlockManager@@QBE_NJ@Z
+OK   00be04c0 +8a    agree_pdb        ?GetBlockData@CEngineStaticMapFileBlockManager@@QBEPBEJ@Z
+FAIL 00be04f0 +135   split_fixable    ?BankFileList_RemoveFinished@CEngineStaticMapFileBlockManager@@QAEXXZ   [landed: ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ]
+FAIL 00be06b0 +3a    split_fixable    ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z   [landed: ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z,?RequestFileBlock@CEngineStaticMapFileBlockManager@@QAEXJJJ@Z]
+DEBT 00bf62e0 +59    agree_unverified ?AllocateLandscapeBackgroundTreeNode@@YIPAXKPAVCEngineLandscapeMap@@@Z
+FAIL 00bf6e20 +6b    split_fixable    ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAXJ@Z   [landed: ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z]
+DEBT 00bf6f80 +101   agree_unverified ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXKKKK@Z
+DEBT 00bf7400 +a1    split_unknown    ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCMemoryDataInputStream@@@Z   [landed: ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXPAVCDataInputStream@@@Z]
+OK   00bf8810 +127   agree_pdb        ?UpdateStaticLOD@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@@Z
+FAIL RELOC_NAME: ?AllocateLandscapeBackgroundTreeNode@@YIPAXKPAVCEngineLandscapeMap@@@Z -> 00bf62e0 labelled 'std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>'
+FAIL RELOC_NAME: ?BankFileList_RemoveFinished@CEngineStaticMapFileBlockManager@@QAEXXZ -> 00be04f0 labelled 'CEngineStaticMapFileBlockManager::DeleteUnusedBlocks'
+NAME_GATE FAIL (5)

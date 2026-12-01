@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf308	0x00739360	1130	00734320	binder 0x00734320 extern "C" @sub_D@4 stub: 0x00734320 now calls ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ through the header member template; the @sub_D@4 line is replaced (TABLE_CHANGES); closes only when the unit lands

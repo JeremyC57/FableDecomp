@@ -1,0 +1,7 @@
+?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+?Load@CPatchTesselationEdgeStrip@@QAE_NPAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z
+?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+?ReadBool@CMemoryDataInputStream@@QAE_NXZ
+?ReadUShort@CMemoryDataInputStream@@QAEGXZ
+@comp.id
+@feat.00

@@ -1295,3 +1295,8 @@ The screened one-binder pools yielded 14 / 20 and 11 / 20 ported (against NF569'
 verification workflow (six lenses + critic) found two blocks and several fixes; three rows were pulled (0x00AF7CA0, 0x0044C030, 0x0044C71F)
 and the rest landed: agree_pdb 32,685 -> 32,723. Header-port workflow wfh1 (porter + adversarial verifier per item, two lanes) returned
 F568-10, F568-6 and F568-4 verified landable and F568-1 held on RWH1A-1.
+
+### wfh1 landed; wfn1 running (2026-12-01)
+wfh1 (header ports, porter + verifier per item): F568-10 and F568-6 landed, agree_pdb 32,723 -> 32,730. F568-1 held (RWH1A-1: gained
+`/alternatename` lines aliasing to the row's own self), F568-4 held (RWH1D-2: the cast on the stand-in Layer member, declined by T3 nf297).
+0x00BDC000 found mislabelled (it shares a self with 0x00BF6410): its own queue item. The naming workflow wfn1 runs four screened pools of 15.

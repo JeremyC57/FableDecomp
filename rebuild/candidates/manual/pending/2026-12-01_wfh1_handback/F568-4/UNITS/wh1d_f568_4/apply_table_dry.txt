@@ -1,0 +1,8 @@
+## TABLE_CHANGES.tsv
+{'replace': 4, 'delete': 2} misses 0
+multi-target before 21 after 21 new []
+rc=0
+## HAND_TABLE_CHANGES.tsv
+{'rewitness': 2} misses 0
+multi-target before 21 after 21 new []
+rc=0

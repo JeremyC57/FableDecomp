@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00734320	CTCCombat::ResetBlockPercentageChance	CTCCombat	was _global::Dtor_ResetBlockPercentageChance_CCoBase_00734320 (source file Destvalstd_allocatorCMacroCMacro_00734320.cpp); the self is now the Ego_r + FableWin public member (relabel.tsv)

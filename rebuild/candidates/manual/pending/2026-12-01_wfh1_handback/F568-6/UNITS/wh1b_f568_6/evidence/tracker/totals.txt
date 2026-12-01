@@ -1,0 +1,4 @@
+total 64211 {'agree_unverified': 3612, 'agree_std': 5342, 'agree_pdb': 32685, 'split_fixable': 3768, 'split_unknown': 6198, 'rtti_identified': 1972, 'agree_descriptive': 2085, 'standin': 8392, 'rtti_conflict': 95, 'split_pdb_multi': 45, 'unmeasured': 17} tiers {'T3': 18695, 'T1': 1703, 'T2': 27} queue {'open': 1156, 'partial': 2995, 'closed': 6611, 'untracked': 2894, 'no_binding': 227}
+rc=0
+total 64211 {'agree_unverified': 3612, 'agree_std': 5342, 'agree_pdb': 32687, 'split_fixable': 3768, 'split_unknown': 6196, 'rtti_identified': 1972, 'agree_descriptive': 2085, 'standin': 8392, 'rtti_conflict': 95, 'split_pdb_multi': 45, 'unmeasured': 17} tiers {'T3': 18694, 'T1': 1702, 'T2': 27} queue {'open': 1156, 'partial': 2995, 'closed': 6611, 'untracked': 2894, 'no_binding': 227}
+rc=0

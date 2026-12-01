@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00bfc600   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00bfc600   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00bfc600   WARN SHARED_HEADER_AVAILABLE CEdgeStipVertexArray (engine/CEdgeStipVertexArray.h)
+00bfc600   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00bfc600   WARN RELOC_NAME: ??$LoadVerts@UCVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z -> 00bfc880 labelled 'CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CVertex>'
+00bfc600   WARN RELOC_NAME: ??$LoadVerts@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z -> 00bfca20 labelled 'CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CFanBaseVertex>'
+00bfc600   WARN RELOC_NAME: ??$LoadVerts@UCWaterVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z -> 00bfcbc0 labelled 'CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CWaterVertex>'
+00bfc600   WARN RELOC_NAME: ??$LoadVerts@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@CPatchTesselationEdgeStrip@@QAE_NPAV?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@PAVCMemoryDataInputStream@@PAUCMovableResourceHandler@@@Z -> 00bfcd60 labelled 'CPatchTesselationEdgeStrip::LoadVerts<CPatchTesselationEdgeStrip::CWaterFanBaseVertex>'
+00bfc600   RELOCATION_MATCH PASS   Load
+
+WINS: 1
+  00bfc600 RELOCATION_MATCH CPatchTesselationEdgeStrip::Load
+rc=0

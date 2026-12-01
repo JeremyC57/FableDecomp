@@ -1,0 +1,41 @@
+# Old-spelling census (NF514 / R522-6 / R522-8). Spellings 0x00BDC180 drops, with every landed binder of each in the tracker base (own sandbox base = g2 base at HEAD 53ae959c97, spellings field) and in the unit dry run:
+base 00be04f0 OLD ['?BankFileList_RemoveFinished@CEngineStaticMapFileBlockManager@@QAEXXZ (00bdc180)'] | NEW ['?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (00bdc3c0,self)']
+unit 00be04f0 OLD none | NEW ['?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (00bdc3c0,self)']
+base 00bf6e20 OLD ['??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAXJ@Z (00bdc180)'] | NEW ['??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z (00bf8c80,self)']
+unit 00bf6e20 OLD none | NEW ['??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z (00bf8c80,self)']
+base 00be06b0 OLD ['?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z (00bdc180)'] | NEW ['?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z (00bf6530,self)']
+unit 00be06b0 OLD none | NEW ['?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z (00bf6530,self)']
+base 00bf6f80 OLD ['?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXKKKK@Z (00bdc180)'] | NEW none
+unit 00bf6f80 OLD none | NEW ['?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z (00bdc180)']
+base 00bf7400 OLD ['?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCMemoryDataInputStream@@@Z (00bdc180)'] | NEW none
+unit 00bf7400 OLD none | NEW ['?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z (00bdc180)']
+
+# text census (rebuild/src, rebuild/tests, rebuild/include):
+## BankFileList_RemoveFinished
+rebuild/src/compiled/00/be/CEngineStaticMapFileBlockManager_DeleteUnusedBlocks_00be04f0.cpp:8://   "BankFileList_RemoveFinished" is descriptive.
+rebuild/src/compiled/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180.cpp:70:        StaticMapFileBlockManager->BankFileList_RemoveFinished();
+rebuild/src/compiled/00/bd/CEngineLandscapeMap_Clear_00bdc450.cpp:59:    void RemoveFinished();                         // 0x00BE04F0 (manifest "BankFileList_RemoveFinished")
+rebuild/src/compiled/00/bd/CEngineLandscapeMap_OnMapVisibilityChanged_00bdc3c0.cpp:5:// block manager's finished-request sweep @ 0x00BE04F0 (thiscall on +0x20; manifest "BankFileList_RemoveFinished").
+rebuild/src/compiled/00/bd/CEngineLandscapeMap_OnMapVisibilityChanged_00bdc3c0.cpp:58:    void DeleteUnusedBlocks();                         // 0x00BE04F0 (manifest "BankFileList_RemoveFinished")
+rebuild/tests/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180_test.cpp:29:void CEngineStaticMapFileBlockManager::BankFileList_RemoveFinished() { ++g_finished; }
+rebuild/include/candidates/landscape_background_lod_compiled.h:44:    void BankFileList_RemoveFinished();
+## CLandscapeBackgroundTreeNode\(CEngineLandscapeMap\*[^,]*, *void\*
+rebuild/tests/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180_test.cpp:49:CLandscapeBackgroundTreeNode::CLandscapeBackgroundTreeNode(CEngineLandscapeMap*, void*, long) { ++g_constructed; }
+rebuild/include/candidates/landscape_background_lod_compiled.h:88:    CLandscapeBackgroundTreeNode(CEngineLandscapeMap* map, void* parent, long mapIndex);
+## AddRequest\(long[^,]*, *unsigned long
+rebuild/tests/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180_test.cpp:26:void CEngineStaticMapFileBlockManager::AddRequest(long, unsigned long, bool) { ++g_addRequests; }
+rebuild/include/candidates/landscape_background_lod_compiled.h:28:    void AddRequest(long blockId, unsigned long blockSize, bool immediate);
+## BuildDefaultSection\(unsigned long
+rebuild/tests/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180_test.cpp:50:void CLandscapeBackgroundTreeNode::BuildDefaultSection(unsigned long, unsigned long, unsigned long width, unsigned long
+rebuild/include/candidates/landscape_background_lod_compiled.h:89:    void BuildDefaultSection(unsigned long x, unsigned long y, unsigned long width, unsigned long height);
+## CLandscapeBackgroundTreeNode::LoadHeader\(CMemoryDataInputStream|void LoadHeader\(CMemoryDataInputStream& stream\)
+rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_LoadStaticContents_00bde390.cpp:74:    void LoadHeader(CMemoryDataInputStream& stream);    // 0x00BDE190
+rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_LoadStaticContents_00bde390.cpp:98:    void LoadHeader(CMemoryDataInputStream& stream);    // 0x00BDE290
+rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_LoadHeader_00bde290.cpp:76:        void LoadHeader(CMemoryDataInputStream& stream);
+rebuild/tests/00/bd/CEngineLandscapeMap_UpdateBackgroundLOD_00bdc180_test.cpp:52:void CLandscapeBackgroundTreeNode::LoadHeader(CMemoryDataInputStream&) { ++g_headers; }
+rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_LoadHeader_00bde290_test.cpp:32:    void LoadHeader(CMemoryDataInputStream& stream);
+rebuild/include/candidates/landscape_patch_compiled.h:44:    void LoadHeader(CMemoryDataInputStream& stream);
+rebuild/include/candidates/landscape_background_lod_compiled.h:90:    void LoadHeader(CMemoryDataInputStream& stream);
+rebuild/include/candidates/00bf3a90.hpp:24:    void LoadHeader(CMemoryDataInputStream& stream);
+
+# reading: the old spellings are emitted only by the HEAD 0x00BDC180 source and its test (through the candidates header, whose only includer is 0x00BDC180 + test, hclosure). 0x00BE04F0 / 0x00BDC3C0 / 0x00BDC450 mention BankFileList_RemoveFinished only in comments (0x00BDC450's local RemoveFinished is another spelling, RemoveFinished, not this one). The LoadHeader(CMemoryDataInputStream) hits in other files are other classes' LoadHeader (CEngineLandscapePatch, CObjectCacheGroupCollection, CLocalDetailCacheMap...): scoped by type (R504-5), not this spelling.

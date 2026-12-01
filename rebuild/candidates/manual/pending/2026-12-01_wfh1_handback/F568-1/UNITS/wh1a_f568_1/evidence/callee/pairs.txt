@@ -1,0 +1,8 @@
+# callee pairs (relocations of the graded function, new object; retail call sites from callsites.py)
+00000004: ??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ
+0000000b: ??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ
+00000012: ??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ
+0000001a: ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ
+# retail: +0x03 call -> 0x00739030, +0x0A call -> 0x00739140, +0x11 call -> 0x00739250, +0x19 jmp -> 0x00739360 (evidence/census/retail_callsites.txt)
+# differential (HEAD -> new): @sub_A_00739030@4 / @sub_B_00739140@4 / @sub_C_00739250@4 / @sub_D@4 -> the four ??$ResetBlockPercentageChance@V<T>@@@CTCCombat@@QAEXXZ (same offsets, same targets)
+# absolute: each new symbol = its target's self_leaf in the tracker base g2/post_trk/trk/after.json (00739030/00739140/00739250/00739360 agree in Ego_r + FableWin); vland reloc_identity: 0 WARN, no RELOC_IDENTITY, both modes

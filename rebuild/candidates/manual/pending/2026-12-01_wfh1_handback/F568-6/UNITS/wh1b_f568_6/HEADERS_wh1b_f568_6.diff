@@ -1,0 +1,132 @@
+--- a/rebuild/include/engine/CEngineStaticMapFileBlockManager.h
++++ b/rebuild/include/engine/CEngineStaticMapFileBlockManager.h
+@@ -35,6 +35,11 @@
+     // counted pointer by value: `sub esp,8 ; mov ecx,esp ; push ; call <copy ctor>` at 0x00B426B5). Declaration only.
+     void SetBankFileEntry(CCountedPointer<CBankFileAsyncEntry> entry);   // 0x00BE03A0
+ #endif
++#ifdef FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_DELETEUNUSEDBLOCKS
++    // wfh1 opt-in (F568-6, row 0x00BDC180 CEngineLandscapeMap::UpdateBackgroundLOD): Ego_r.pdb 0x00A41ED0 / FableWin.pdb 0x02DF6340
++    // ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (out of line at 0x00BE04F0, the landed self). Declaration only.
++    void DeleteUnusedBlocks();                                           // 0x00BE04F0
++#endif
+ private:
+     struct CFileBlock {
+         long RefCount;
+--- a/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
++++ b/rebuild/include/engine/CLandscapeBackgroundTreeNode.h
+@@ -26,6 +26,11 @@
+ #ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_GETEDGESTRIP
+ class CLandscapeBackgroundSubNodeSplitBranch;
+ #endif
++#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
++class CDataInputStream;
++class CEngineStaticMapFileBlockManager;
++enum LS_LOADING_STATUS;                                                  // MS forward enum
++#endif
+ class CLandscapeBackgroundTreeNode : public CEngineLandscapeFreeableResource {
+ public:
+ #ifdef FABLE_RETAIL_BACKGROUND_VERTEX_HELPERS_PASS28
+@@ -57,6 +62,25 @@
+     virtual bool FreeableResourceFreeBlock();
+ public:
+ #endif
++#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
++    // wfh1 opt-in (F568-6, row 0x00BDC180 CEngineLandscapeMap::UpdateBackgroundLOD): the members the row calls, in the Ego_r.pdb and
++    // FableWin.pdb spellings: ??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z (Ego_r 0x00A3E4F0 / FableWin
++    // 0x02DE0170; retail 0x00BF6E20, the landed self), ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z (0x00A3E650 /
++    // 0x02DE1590), ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z (0x00A3EDD0 / 0x02DE0670) and
++    // ?UpdateStaticLOD@CLandscapeBackgroundTreeNode@@QAE?AW4LS_LOADING_STATUS@@N_NPAVCEngineStaticMapFileBlockManager@@@Z (0x00A40E40 /
++    // 0x02DE4630). Declarations only; LS_LOADING_STATUS is defined by the includer.
++    CLandscapeBackgroundTreeNode(CEngineLandscapeMap* map, CLandscapeBackgroundTreeNode* parent, long creationFlags);   // 0x00BF6E20
++    void BuildDefaultSection(long mapX, long mapY, long width, long height);                                            // 0x00BF6F80
++    void LoadHeader(CDataInputStream& stream);                                                                         // 0x00BF7400
++    LS_LOADING_STATUS UpdateStaticLOD(double distanceToCamera, bool forceUpdate, CEngineStaticMapFileBlockManager* manager);
++#ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_GETEDGESTRIP
++private:
++    // The two pure base virtuals this class overrides (as under the GETEDGESTRIP opt-in above), so the class is not abstract.
++    virtual void RelocateData(long, void*, void*, long);
++    virtual bool FreeableResourceFreeBlock();
++public:
++#endif
++#endif
+ private:
+     void CalculateCameraUpdateThreshold(long current_lod);
+     CLODLoadInfo& GetLodBandInfo(long band) { return LODLoadInfo[band]; }
+--- a/rebuild/include/candidates/landscape_background_lod_compiled.h
++++ b/rebuild/include/candidates/landscape_background_lod_compiled.h
+@@ -22,6 +22,25 @@
+     unsigned short BackgroundHeight;
+ };
+ 
++#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
++// wfh1 opt-in (F568-6, row 0x00BDC180): the block manager is engine/CEngineStaticMapFileBlockManager.h's class (Ego_r.pdb / FableWin.pdb
++// AddRequest QAEXJJ_N 0x00BE06B0, IsBlockLoaded QBE_NJ 0x00BE0480, GetBlockData QBEPBEJ 0x00BE04C0, DeleteUnusedBlocks QAEXXZ 0x00BE04F0)
++// and the tree node is engine/CLandscapeBackgroundTreeNode.h's retail class (PASS22, sizeof 0xE8) with its UPDATEBACKGROUNDLOD opt-in,
++// instead of the local models below.
++#ifndef FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ADDREQUEST
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ADDREQUEST
++#endif
++#ifndef FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ISBLOCKLOADED
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_ISBLOCKLOADED
++#endif
++#ifndef FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_GETBLOCKDATA_CONST
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_GETBLOCKDATA_CONST
++#endif
++#ifndef FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_DELETEUNUSEDBLOCKS
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_DELETEUNUSEDBLOCKS
++#endif
++#include "engine/CEngineStaticMapFileBlockManager.h"
++#else // FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
+ class CEngineStaticMapFileBlockManager
+ {
+ public:
+@@ -43,6 +62,7 @@
+ #endif
+     void BankFileList_RemoveFinished();
+ };
++#endif // FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
+ 
+ #ifdef FABLE_RETAIL_CMEMORYDATAINPUTSTREAM_LOD_SHARED
+ // NF188 opt-in (2026-11-20, q4251, row 0x00BDC180): the stream is the shared engine/CMemoryDataInputStream.h class (its
+@@ -81,6 +101,33 @@
+ class CEngineLandscapeMap;
+ void* __fastcall AllocateLandscapeBackgroundTreeNode(unsigned long bytes, CEngineLandscapeMap* map);
+ 
++#ifdef FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
++#ifndef FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR
++#endif
++#ifndef FABLE_RETAIL_C3DBOUNDINGBOX
++#define FABLE_RETAIL_C3DBOUNDINGBOX
++#endif
++#ifndef FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#endif
++#ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
++#endif
++#ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
++#endif
++#ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
++#endif
++#ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
++#endif
++#ifndef FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
++#define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
++#endif
++#include "engine/CLandscapeBackgroundTreeNode.h"
++#else // FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
+ class CLandscapeBackgroundTreeNode
+ {
+ public:
+@@ -93,6 +140,7 @@
+         bool forceUpdate,
+         CEngineStaticMapFileBlockManager* manager);
+ };
++#endif // FABLE_RETAIL_LANDSCAPE_BACKGROUND_LOD_ENGINE_CLASSES
+ 
+ class CEngineLandscapeMap
+ {

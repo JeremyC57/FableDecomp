@@ -35,6 +35,11 @@ public:
     // counted pointer by value: `sub esp,8 ; mov ecx,esp ; push ; call <copy ctor>` at 0x00B426B5). Declaration only.
     void SetBankFileEntry(CCountedPointer<CBankFileAsyncEntry> entry);   // 0x00BE03A0
 #endif
+#ifdef FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_DELETEUNUSEDBLOCKS
+    // wfh1 opt-in (F568-6, row 0x00BDC180 CEngineLandscapeMap::UpdateBackgroundLOD): Ego_r.pdb 0x00A41ED0 / FableWin.pdb 0x02DF6340
+    // ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (out of line at 0x00BE04F0, the landed self). Declaration only.
+    void DeleteUnusedBlocks();                                           // 0x00BE04F0
+#endif
 private:
     struct CFileBlock {
         long RefCount;

@@ -1,0 +1,7 @@
+engine/CEngineShadowRenderer.h                     pinned 0
+engine/CEngineSubPrimitiveRenderer.h               pinned 0
+engine/CEngineScene.h                              pinned 0
+total pinned 0
+CEngineShadowRenderer unchanged by pin_asserts
+CEngineSubPrimitiveRenderer unchanged by pin_asserts
+CEngineScene unchanged by pin_asserts

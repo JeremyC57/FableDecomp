@@ -1,0 +1,9 @@
+# WH1B F568-6 tracker dry-run expectation (written before the run; base = own sandbox base at the current HEAD; no relabel: the catalog
+# line of 0x00BDC180 is unchanged and no catalog line moves in this unit)
+00be04f0	split_fixable	agree_pdb	binder spelling ?BankFileList_RemoveFinished (00bdc180) replaced by the target's PDB self DeleteUnusedBlocks: n_spellings 2 -> 1
+00bf6e20	split_fixable	agree_pdb	binder spelling ??0..PAXJ@Z (00bdc180) replaced by the target's PDB self ??0..PAV0@J@Z: n_spellings 2 -> 1
+00be06b0	split_fixable	split_fixable	stays split: n_spellings 3 -> 2 (JK_N from 00bdc180 gone; ?RequestFileBlock@..JJJ@Z from 00bde390 is left)
+00bf6f80	split_unknown	split_unknown	stays split, n 2: KKKK (00bdc180) -> JJJJ (00bdc180, the PDB spelling) v the landed self GGGG
+00bf7400	split_unknown	split_*	stays split, n 2: AAVCMemoryDataInputStream (00bdc180) -> AAVCDataInputStream (00bdc180, PDB; the row defines it) v PAVCDataInputStream (00bf7b90); the status word may move (the binder now agrees with the PDB)
+00bdc180	split_fixable	split_fixable	unchanged (its split is 0x00B684F0's CEngineLandscapeMapCallView spelling)
+# agree_pdb +2, no other address moves status except possibly 00bf7400 within split_*, 0 NEW_SPLIT

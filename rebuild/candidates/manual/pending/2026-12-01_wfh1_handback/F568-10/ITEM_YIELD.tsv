@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F568-10	00bfc600 00bfc880 00bfca20 00bfcbc0 00bfcd60	00bfc600 (unit wh1c_f568_10; closes the 4 LoadVerts splits as relocation targets, their sources unchanged)	-	landable; tracker agree_pdb +5, 0 NEW_SPLIT

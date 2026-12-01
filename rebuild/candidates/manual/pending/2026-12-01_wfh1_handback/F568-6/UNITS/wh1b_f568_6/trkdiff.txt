@@ -1,0 +1,6 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	00be04f0	split_fixable	agree_pdb	2	1	-	?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (00bdc3c0,self)
+SPLIT_NARROWED	00be06b0	split_fixable	split_fixable	3	2	-	?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z (00bf6530,self) || ?RequestFileBlock@CEngineStaticMapFileBlockManager@@QAEXJJJ@Z (00bde390)
+SPLIT_CLOSED	00bf6e20	split_fixable	agree_pdb	2	1	-	??0CLandscapeBackgroundTreeNode@@QAE@PAVCEngineLandscapeMap@@PAV0@J@Z (00bf8c80,self)
+CHANGED	00bf6f80	split_unknown	split_fixable	2	2	-	?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXGGGG@Z (self) || ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z (00bdc180)
+CHANGED	00bf7400	split_unknown	split_fixable	2	2	-	?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXAAVCDataInputStream@@@Z (00bdc180) || ?LoadHeader@CLandscapeBackgroundTreeNode@@QAEXPAVCDataInputStream@@@Z (00bf7b90)

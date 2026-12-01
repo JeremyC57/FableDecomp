@@ -1,0 +1,5 @@
+## set 0: 11 objects, duplicates 0 
+## set 1: 12 objects, duplicates 1 
+  DUP ?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z plant_00bdc180.obj 00bdc180.obj;
+## added by set 1: 1
+  NEWDUP ?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z plant_00bdc180.obj 00bdc180.obj;

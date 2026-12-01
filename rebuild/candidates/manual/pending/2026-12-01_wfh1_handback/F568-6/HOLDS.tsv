@@ -1,0 +1,3 @@
+address	note
+0x00BF62E0	F568-6 target, held (RF568-6-2); the row keeps HEAD's AllocateLandscapeBackgroundTreeNode line
+0x00BDC000	F568-6 target, held (RF568-6-1); the row keeps HEAD's ReleaseFileBlockLoad() line

@@ -1,0 +1,10 @@
+unit_0 unresolved externals: 44
+unit_1 unresolved externals: 40
+# unit_0 (HEAD set) only:
+symbol "public: __thiscall CLandscapeBackgroundTreeNode::CLandscapeBackgroundTreeNode(class CEngineLandscapeMap *,void *,long)"
+symbol "public: void __thiscall CEngineStaticMapFileBlockManager::AddRequest(long,unsigned long,bool)"
+symbol "public: void __thiscall CEngineStaticMapFileBlockManager::BankFileList_RemoveFinished(void)"
+symbol "public: void __thiscall CLandscapeBackgroundTreeNode::BuildDefaultSection(unsigned long,unsigned long,unsigned long,unsigned long)"
+symbol "public: void __thiscall CLandscapeBackgroundTreeNode::LoadHeader(class CMemoryDataInputStream &)"
+# unit_1 (new set) only:
+symbol "public: void __thiscall CLandscapeBackgroundTreeNode::BuildDefaultSection(long,long,long,long)"

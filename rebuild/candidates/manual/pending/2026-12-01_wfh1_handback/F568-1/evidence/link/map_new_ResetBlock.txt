@@ -1,0 +1,5 @@
+ 0001:00000240       ??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ 10001240 f i 00739030.obj
+ 0001:000003b0       ??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ 100013b0 f i 00739140.obj
+ 0001:00000520       ??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ 10001520 f i 00739250.obj
+ 0001:00000960       ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ 10001960 f i 00739360.obj
+ 0001:00000a70       ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ 10001a70 f   00734320.obj

@@ -1,0 +1,3 @@
+datum_witnesses (rebuild/oracles/datum_witnesses.tsv): 0
+einit_anchors (rebuild/oracles/einit_anchors.tsv): 0
+einit_thunks (rebuild/oracles/einit_thunks.tsv): 0

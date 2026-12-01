@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+replace	@sub_A_00739030@4 -> ??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ	00739030	00734320	WH1A F568-1: 0x00734320 now calls the Ego_r + FableWin member-template instance (0x00739030 landed self) through engine/CTCCombat.h FABLE_RETAIL_CTCCOMBAT_RESETBLOCKPERCENTAGECHANCE; derived from the new object (call at +0x4); census: no other landed source emits the stand-in
+replace	@sub_B_00739140@4 -> ??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739140	00734320	WH1A F568-1: = 0x00739140 landed self (call at +0xB); census clean
+replace	@sub_C_00739250@4 -> ??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739250	00734320	WH1A F568-1: = 0x00739250 landed self (call at +0x12); census clean
+replace	@sub_D@4 -> ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739360	00734320	WH1A F568-1: = 0x00739360 landed self (tail jmp at +0x1A); census: @sub_D@4 is emitted only by 0x00734320 (the table @sub_A/B/C@4 lines of witness 00456dc0 are other symbols)

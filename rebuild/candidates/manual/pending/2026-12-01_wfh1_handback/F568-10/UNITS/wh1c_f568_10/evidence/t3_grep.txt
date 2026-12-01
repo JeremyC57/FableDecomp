@@ -1,0 +1,5 @@
+# grep -n -i 'bfc600\|bfc880\|bfca20\|bfcbc0\|bfcd60' T3_PORT_QUEUE.tsv (all columns) at HEAD
+1394:nf312	0x00BFC880	port	binder 0x00BFC600 models the call on stand-in types (CMemoryDataInputStream* for CDataInputStream&, stand-in CMovableResourceHandler for CMovableResource, pointers for references) and its own Load self has the same stand-in parameters (PDB ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z): a port of the row
+1395:nf312	0x00BFCA20	port	as entry 33 (binder 0x00BFC600, stand-in parameter types)
+1396:nf312	0x00BFCBC0	port	as entry 33 (binder 0x00BFC600, stand-in parameter types)
+1397:nf312	0x00BFCD60	port	as entry 33 (binder 0x00BFC600, stand-in parameter types)

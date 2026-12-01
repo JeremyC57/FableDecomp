@@ -1,0 +1,18 @@
+00bdc020	src	INCLUDED	engine/CLandscapeBackgroundTreeNode.h
+00bdc020	test	NOT_INCLUDED	
+00be6880	src	INCLUDED	stlport/fable_containers.h engine/EVertexType.h engine/EIndexBufferFormat.h engine/EPrimitiveType.h engine/CEngineMap.h engine/_quarantine/CEngineLandscapeMap.h engine/CEngineDef.h engine/CEngineResourceManager.h engine/CEngineLandscapeRenderer.h engine/CEngineLandscapeMemoryManager.h engine/CLandscapeBackgroundTreeNode.h engine/CLandscapePatchTesselator.h engine/CVertexBufferWin32.h engine/GFFloatToLongNear.h engine/C3DPackedNormal.h
+00be6880	test	NOT_INCLUDED	engine/C3DPackedNormal.h engine/CGenericVertex.h engine/GFFloatToLongNear.h
+00bf6640	src	INCLUDED	engine/CLandscapeBackgroundTreeNode.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundSubNodeSplitBranch.h engine/CLandscapeBackgroundPatch.h engine/CMovableResource.h engine/_quarantine/CEngineLandscapeMap.h engine/CEngineOcclusionManager.h engine/C3DVector.h
+00bf6640	test	NOT_INCLUDED	
+00bf67f0	src	INCLUDED	engine/CLandscapeBackgroundPatch.h engine/CMovableResource.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundTreeNode.h engine/_quarantine/CEngineLandscapeMap.h
+00bf67f0	test	NOT_INCLUDED	
+00bf6930	src	INCLUDED	engine/CLandscapeBackgroundTreeNode.h
+00bf6930	test	NOT_INCLUDED	
+00bf6d10	src	INCLUDED	engine/CLandscapeBackgroundSubNodeSplitBranch.h engine/CLandscapeBackgroundTreeNode.h
+00bf6d10	test	NOT_INCLUDED	
+00bf6d50	src	INCLUDED	engine/CLandscapeBackgroundTreeNode.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundSubNodeSplitBranch.h engine/CLandscapeBackgroundPatch.h engine/CMovableResource.h engine/_quarantine/CEngineLandscapeMap.h engine/CEngineOcclusionManager.h engine/C3DVector.h
+00bf6d50	test	NOT_INCLUDED	
+00bf7100	src	INCLUDED	engine/CLandscapeBackgroundTreeNode.h engine/CLandscapeBackgroundSubNodeBase.h engine/CLandscapeBackgroundSubNodeSplitBranch.h engine/CLandscapeBackgroundPatch.h engine/CMovableResource.h engine/_quarantine/CEngineLandscapeMap.h engine/CMatrix3x4.h engine/CEngineOcclusionManager.h engine/C3DVector.h
+00bf7100	test	NOT_INCLUDED	
+00bf7bc0	src	INCLUDED	engine/C3DBoundingBoxSSE.h engine/CLandscapeBackgroundTreeNode.h engine/CEngineCamera.h engine/CEngineLandscapeRenderer.h
+00bf7bc0	test	NOT_INCLUDED	fable_compiler.h engine/C3DBoundingBoxSSE.h

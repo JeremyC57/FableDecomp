@@ -1,0 +1,7 @@
+address	debt	note
+0x00B33010	kept row-local views	CEnginePrimitiveRenderer / CEngineRendererBase / CCamera / CEngineComponentRenderParams stay HEAD's text (strict HEADER_POLICY both sides; SHARED_HEADER warns 6 -> 3)
+0x00B33010	kept stand-in spelling	?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z -> 0x00B32AD0 unchanged (pair and table line unchanged; RN568-1 narrow reading)
+0x00B847B0	target self is a T3 stand-in	the binder now calls the PDB ClearType; the landed self ConsAlloc::ConsVal is a wrong identity (body = ClearType: lea [type*3+3], tail jump to DeleteList 0x00B84400); split_fixable after the unit
+0x013CB508	old datum spelling still emitted	?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A kept, rewitnessed to 0x00BAD2E0 (also 0x00BCB800)
+0x01436E74	old datum spelling still emitted	?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A kept, rewitnessed to 0x00BBDDD0 (8 other emitters)
+0x00B33010	HEAD test kept	self-contained behavioural copy (no include of the row or a header); PASS

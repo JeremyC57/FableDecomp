@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F568-1 (CTCCombat.h RESETBLOCKPERCENTAGECHANCE)	5 (0x00734320 + closes 0x00739030 / 0x00739140 / 0x00739250 / 0x00739360)	0	1 (0x00734320, UNITS/wh1a_f568_1)	held on RWH1A-1: the new object gains four /alternatename lines whose right-hand side is its own PDB self (NF531-1 condition 2 not met); all other run gates pass; tracker dry run / objeq sample / name_gate / land_check pre not run

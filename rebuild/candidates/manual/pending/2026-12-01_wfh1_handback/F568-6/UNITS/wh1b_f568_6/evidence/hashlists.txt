@@ -1,0 +1,4 @@
+# grep -i -c 00bdc180 rebuild/oracles/{datum_witnesses,einit_anchors,einit_thunks}.tsv
+datum_witnesses.tsv 0
+einit_anchors.tsv 0
+einit_thunks.tsv 0

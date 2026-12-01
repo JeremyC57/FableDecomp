@@ -1,0 +1,5 @@
+nf311	0x00BE06B0	port	binder 0x00bdc180: still binds ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJK_N@Z (unsigned long second parameter for the PDB long): signature, port
+nf312	0x00BFC880	port	binder 0x00BFC600 models the call on stand-in types (CMemoryDataInputStream* for CDataInputStream&, stand-in CMovableResourceHandler for CMovableResource, pointers for references) and its own Load self has the same stand-in parameters (PDB ?Load@CPatchTesselationEdgeStrip@@QAE_NAAVCDataInputStream@@PAVCMovableResource@@@Z): a port of the row
+nf312	0x00BFCA20	port	as entry 33 (binder 0x00BFC600, stand-in parameter types)
+nf312	0x00BFCBC0	port	as entry 33 (binder 0x00BFC600, stand-in parameter types)
+nf312	0x00BFCD60	port	as entry 33 (binder 0x00BFC600, stand-in parameter types)

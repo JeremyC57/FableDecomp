@@ -1,0 +1,20 @@
+# .drectve HEAD v new for 0x00734320 (text of the /alternatename and /DEFAULTLIB directives; strings of the .drectve section)
+## head
+/DEFAULTLIB:"LIBC"
+/DEFAULTLIB:"OLDNAMES"       
+## new
+/alternatename:??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ=?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+/alternatename:??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ=?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+/alternatename:??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ=?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+/alternatename:??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ=?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+/DEFAULTLIB:"LIBC"
+/DEFAULTLIB:"OLDNAMES"      
+## the four HEAD template objects (link_ext, HEAD sources, no overlay)
+# 00739030
+/alternatename:??$QuerySubDefBoundary@VCCombatAbilityBlockUnarmedAttackDef@@@@YAPBVCCombatAbilityBlockUnarmedAttackDef@@PBVCDefClassBase@@@Z=?QuerySubDefBoundary@@YAPBVCCombatAbilityBlockUnarmedAttackDef@@PBVCDefClassBase@@@Z
+# 00739140
+/alternatename:??$QuerySubDefBoundary@VCCombatAbilityBlockLightWeaponAttackDef@@@@YAPBVCCombatAbilityBlockLightWeaponAttackDef@@PBVCDefClassBase@@@Z=?QuerySubDefBoundary@@YAPBVCCombatAbilityBlockLightWeaponAttackDef@@PBVCDefClassBase@@@Z
+# 00739250
+/alternatename:??$QuerySubDefBoundary@VCCombatAbilityBlockHeavyWeaponAttackDef@@@@YAPBVCCombatAbilityBlockHeavyWeaponAttackDef@@PBVCDefClassBase@@@Z=?QuerySubDefBoundary@@YAPBVCCombatAbilityBlockHeavyWeaponAttackDef@@PBVCDefClassBase@@@Z
+# 00739360
+(no /alternatename)

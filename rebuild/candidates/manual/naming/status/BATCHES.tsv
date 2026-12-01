@@ -231,7 +231,6 @@ T1	signature	(none)	7	7		00497890 005578a0 00778610 009e21d0 00cbed00 00cbed82 0
 T1	signature	CEnvironmentSpellEffectInterface	5	2	engine/CEnvironmentSpellEffectInterface.h	00884e90 00884f60 00884fe0 008854a0 00885680
 T1	signature	CThingCreatureBase	4	5	engine/CThingCreatureBase.h	00662550 00662b10 006644f0 006668a0
 T1	signature	CWorldMap	4	3	engine/CWorldMap.h	00500eb0 00501990 00501d30 01244ab4
-T1	signature	LoadVerts	4	1		00bfc880 00bfca20 00bfcbc0 00bfcd60
 T1	signature	CChangingStateComponent	3	2		01245db4 01245dbc 01245de4
 T1	signature	CClickable	3	1		0124bd00 0124bd08 0124bd2c
 T1	signature	CDraggable	3	2		0124ba68 0124ba70 0124ba94
@@ -315,7 +314,7 @@ T1	signature	CInputManager	1	1	engine/CInputManager.h	009f5d70
 T1	signature	CInputProcessManager	1	1	engine/CInputProcessManager.h	00a0d810
 T1	signature	CInputProcessUseRangedWeapon	1	1	engine/CInputProcessUseRangedWeapon.h	0068ef50
 T1	signature	CLandscapeBackgroundPatch	1	1	engine/CLandscapeBackgroundPatch.h	00be5bb0
-T1	signature	CLandscapeBackgroundTreeNode	1	1	engine/CLandscapeBackgroundTreeNode.h	00bf6e20
+T1	signature	CLandscapeBackgroundTreeNode	1	1	engine/CLandscapeBackgroundTreeNode.h	00bf7400
 T1	signature	CLocalDetailPrimitiveMeshZSpriteBatch	1	1	engine/CLocalDetailPrimitiveMeshZSpriteBatch.h	00bf9fa0
 T1	signature	CMemoryFile	1	1	engine/CMemoryFile.h	009e97b0
 T1	signature	CMorphingSprite	1	1	engine/CMorphingSprite.h	0124a474
@@ -426,7 +425,6 @@ T1	other	CDefString	3	6	engine/CDefString.h	0044fc00 004b7980 005fa740
 T1	other	CDisplayManager	3	5	engine/CDisplayManager.h	004df84e 009bef80 009bf5e0
 T1	other	CEngineComponent	3	5	engine/CEngineComponent.h	00b59710 00b59750 012a2544
 T1	other	CEngineInternalPrimitiveBase	3	10	engine/CEngineInternalPrimitiveBase.h	00b8fd40 00b8ff00 0143b8e0
-T1	other	CEngineStaticMapFileBlockManager	3	5	engine/CEngineStaticMapFileBlockManager.h	00be0400 00be04f0 00be06b0
 T1	other	CKeyRedefiner	3	2		0124ad90 0124ad98 0124adbc
 T1	other	CObjectCacheGroupCollection	3	2		00bde190 00bdeb50 012a7ddc
 T1	other	CPlayerManager	3	5	engine/CPlayerManager.h	004498c0 00449910 0044a140
@@ -467,6 +465,7 @@ T1	other	CDrawAbilityButtonsPC	2	2		00657ba0 00657c80
 T1	other	CDynamicObjectHeap	2	2	engine/CDynamicObjectHeap.h	00af8780 00b48c70
 T1	other	CEngineLandscapeMap	2	1		00bdc020 00bdc180
 T1	other	CEngineScene	2	3	engine/CEngineScene.h	00b93290 00b94060
+T1	other	CEngineStaticMapFileBlockManager	2	4	engine/CEngineStaticMapFileBlockManager.h	00be0400 00be06b0
 T1	other	CEngineSubPrimitiveRenderer	2	2	engine/CEngineSubPrimitiveRenderer.h	00b842b0 00b849f0
 T1	other	CEntityScriptBase	2	3	engine/CEntityScriptBase.h	00f35b10 00f35b40
 T1	other	CFrameData	2	3		009ff220 0129c89c
@@ -1125,6 +1124,7 @@ T3	signature	CDrawQuestInfo	2	2		0064f7fc 0064f9a7
 T3	signature	CEnginePrimitive2DSprite	2	3	engine/CEnginePrimitive2DSprite.h	0041bf60 0043fa20
 T3	signature	CEnginePrimitiveManagerRepeatedStaticMeshes	2	2	engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h	00b99710 00b99d90
 T3	signature	CHitParameters	2	2	engine/CHitParameters.h	00789238 0087ff60
+T3	signature	CLandscapeBackgroundTreeNode	2	3	engine/CLandscapeBackgroundTreeNode.h	00bf6f80 00bf73a0
 T3	signature	CMiniMapDisplay	2	2	engine/CMiniMapDisplay.h	00829d90 0082ba00
 T3	signature	CNavigatorManager	2	2	engine/CNavigatorManager.h	00a14ee0 00a15470
 T3	signature	COpinionReactionManager	2	2	engine/COpinionReactionManager.h	006feae0 007004b0
@@ -1284,7 +1284,6 @@ T3	signature	CInputEventPackage	1	1	engine/CInputEventPackage.h	009f52a0
 T3	signature	CInputManager	1	3	engine/CInputManager.h	009f4c60
 T3	signature	CInputProcessManager	1	1	engine/CInputProcessManager.h	00a0d4f0
 T3	signature	CJoystick	1	1	engine/CJoystick.h	009e4420
-T3	signature	CLandscapeBackgroundTreeNode	1	2	engine/CLandscapeBackgroundTreeNode.h	00bf73a0
 T3	signature	CLevelLoader	1	1	engine/CLevelLoader.h	006c26b0
 T3	signature	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSize.h	00a64e70
 T3	signature	CMeshBankStateBlock	1	1	engine/CMeshBankStateBlock.h	00a2d710
@@ -4175,7 +4174,6 @@ T3	-	CEngineSubPrimitiveRenderer	3	5	engine/CEngineSubPrimitiveRenderer.h	00b842
 T3	-	CFader	3	7		00c25e80 00c25f40 00c25ff0
 T3	-	CGameEvent	3	6	engine/CGameEvent.h	00494168 0059b310 00656d0b
 T3	-	CItemAction	3	5		00c1ee60 00c1f380 00c1f3c0
-T3	-	CLandscapeBackgroundTreeNode	3	7	engine/CLandscapeBackgroundTreeNode.h	00bf6f80 00bf7400 00c55130
 T3	-	CPooledResource	3	8		00c26580 00c265a0 00c265b0
 T3	-	CPreAllocVectorMap	3	5	engine/CPreAllocVectorMap.h	00a31700 00a31790 00a317e0
 T3	-	CRedefinerList	3	2		0124a968 0124a970 0124a994
@@ -4879,6 +4877,7 @@ T3	-	CKeyedBuffer_00bebe90	1	3		00bebe90
 T3	-	CKeyedDefStringTable	1	2		0048d7c0
 T3	-	CKeyedRecordOwner0088b910	1	3		0088b910
 T3	-	CLandscapeBackgroundPatch	1	2	engine/CLandscapeBackgroundPatch.h	00656e6f
+T3	-	CLandscapeBackgroundTreeNode	1	3	engine/CLandscapeBackgroundTreeNode.h	00c55130
 T3	-	CLandscapeBackgroundTreeNodePair_00bf7b90	1	2		00bf7b90
 T3	-	CLandscapeBackgroundTreeNode_00c555e0	1	3		00c555e0
 T3	-	CLandscapeFreeAreaList_00c282e0	1	2		00c282e0
