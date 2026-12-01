@@ -1,0 +1,3 @@
+address	debt	note
+0x00B33010	HEAD test kept	self-contained behavioural copy (no include of the row or a header); behaviour PASS in both non-strict vland runs and the new strict run
+0x00B33010	layout sizeof pair (pointer-only, NF531-2)	row-local CEnginePrimitiveRenderer sizeof 0x344 v engine 0x350: reached only through this (the +0x268 component); no object, array, new, copy or sizeof in the row; header asserts 0x350 and retail news 0x350 bytes (CEngine::Initialise 0x00B26360); every member SAME_OFFSET; leaf raw-equal 892/892. The Ego_r record is 856 (0x358: its two CArray members are 16 bytes against retail STLport 12), so the size is asserted / retail-proven, not PDB-equal (RULINGS_NEEDED RWH3A-1, confirmation only)

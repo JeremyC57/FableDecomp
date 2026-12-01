@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf302	0x004CDB70	515	00717d40	0x00717D40 now binds ??0CSubtitledMessage@@QAE@XZ (Ego_r.pdb + FableWin.pdb; = the landed self) through engine/CSubtitledMessage.h FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR (F570-1); the NTCScriptedControl stand-in line is deleted; 0x004CDB70 n_spellings 2 -> 1, agree_pdb (tracker dry run); the resize 0x0071A5C0 parameter respell rides in the same unit, its vector-instance port stays open on the tracker (split_unknown)

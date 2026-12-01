@@ -1,0 +1,19 @@
+# old-spelling census (WH3B F570-1)
+## table / self_symbols (grep -F):
+/home/user/FableDecomp/rebuild/oracles/reloc_bindings.tsv:6381:??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ	004cdb70	00717d40
+/home/user/FableDecomp/rebuild/oracles/reloc_bindings.tsv:6382:??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ	004d1db0	00717d40
+/home/user/FableDecomp/rebuild/oracles/reloc_bindings.tsv:6386:?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABUCSubtitledMessage@2@@Z	0071a5c0	00717d40
+## objects: HEAD sources of the 15 other landed rows that name both CSubtitledMessage and NTCScriptedControl, compiled (census_cc.py, catalog flags), llvm-nm for old and new spellings:
+00716b30 00715a70 0071a430 00712340 00717950 00716de0 00717bc0 00713010 00717c50 00717aa0 00712e40 007167e0 00714f60 007132c0 004d1db0 
+0071a430          U ??1CSubtitledMessage@@QAE@XZ
+0071a430 00000000 T ??_GCSubtitledMessage@@QAEPAXI@Z
+00717bc0          U ??1CSubtitledMessage@@QAE@XZ
+00717bc0 00000000 T ??_GCSubtitledMessage@@QAEPAXI@Z
+00717c50          U ??1CSubtitledMessage@@QAE@XZ
+00717c50 00000000 T ??_GCSubtitledMessage@@QAEPAXI@Z
+00717aa0          U ??1CSubtitledMessage@@QAE@XZ
+00717aa0 00000000 T ??_GCSubtitledMessage@@QAEPAXI@Z
+004d1db0 00000000 T ??1CSubtitledMessage@@QAE@XZ
+=> no landed object other than 0x00717D40 emits any of the four old spellings (??0 / ??1 / ??_G CSubtitledMessage@NTCScriptedControl, resize ...ABUCSubtitledMessage@2@@Z): the two deletes and the replace drop nothing still emitted.
+=> the gained pick-any ??_GCSubtitledMessage@@QAEPAXI@Z is already emitted by four landed objects (0071a430, 00717bc0, 00717c50, 00717aa0); no // Leaf: line names it (grep rebuild/src/compiled: 0).
+## new spellings: ??0 / ??1CSubtitledMessage@@QAE@XZ are the selfs of 0x004CDB70 / 0x004D1DB0 (Ego_r.pdb 0x004EBB70 / 0x004F0770, FableWin.pdb 0x01B6E2D0 / 0x01B71730); the header declares them only (no inline body can bind them: RHP14-5).

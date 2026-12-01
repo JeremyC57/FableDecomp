@@ -1,0 +1,22 @@
+== 00783f00 SYMS_EQUAL SECTIONS_EQUAL 
+== 00869020 SYMS_DIFF 10 < ?GetArmourResponseAugmentationDamageMultiplier@?A0xa4acbd28@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z < ?GetArmourResponseDamageAttributeDamageMultiplier@?A0xa4acbd28@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z < ?GetArmourThresholdValueFromArmourWeights@?A0xa4acbd28@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z < ?GetArmourWeightsFromThing@?A0xa4acbd28@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z > ?GetArmourResponseAugmentationDamageMultiplier@?A0xcd686aab@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z > ?GetArmourResponseDamageAttributeDamageMultiplier@?A0xcd686aab@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z > ?GetArmourThresholdValueFromArmourWeights@?A0xcd686aab@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z > ?GetArmourWeightsFromThing@?A0xcd686aab@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z < ?GetToughnessDamageReductionFactorForThing@?A0xa4acbd28@@YIMABVCThing@@@Z > ?GetToughnessDamageReductionFactorForThing@?A0xcd686aab@@YIMABVCThing@@@Z SECTIONS_DIFF 10 
+== 009aaf70 SYMS_EQUAL SECTIONS_EQUAL 
+== 00734340 SYMS_EQUAL SECTIONS_EQUAL 
+== 0044c72b SYMS_EQUAL SECTIONS_EQUAL 
+== 00736ae0 SYMS_EQUAL SECTIONS_EQUAL 
+== 00454dc5 SYMS_EQUAL SECTIONS_EQUAL 
+== 00461ac8 SYMS_EQUAL SECTIONS_EQUAL 
+== 007355f0 SYMS_EQUAL SECTIONS_EQUAL 
+== 004d3533 SYMS_DIFF 2 < ?ReferenceStatGetClassTypeName@?A0x19b62a62@@YAP6I?AVCCharString@@XZXZ > ?ReferenceStatGetClassTypeName@?A0x7072fde1@@YAP6I?AVCCharString@@XZXZ SECTIONS_EQUAL 
+== 0068ef50 SYMS_EQUAL SECTIONS_EQUAL 
+== 00733b70 SYMS_EQUAL SECTIONS_EQUAL 
+== 006eb700 SYMS_EQUAL SECTIONS_EQUAL 
+== 005aceda SYMS_EQUAL SECTIONS_EQUAL 
+== 008c2550 SYMS_EQUAL SECTIONS_EQUAL 
+== 00739030 SYMS_EQUAL SECTIONS_EQUAL 
+== 004c7ab0 SYMS_EQUAL SECTIONS_EQUAL 
+== 005f1526 SYMS_EQUAL SECTIONS_EQUAL 
+== 00733090 SYMS_EQUAL SECTIONS_EQUAL 
+== 008aca90 SYMS_EQUAL SECTIONS_EQUAL 
+== 0093b9f0 SYMS_EQUAL SECTIONS_EQUAL 
+== 00d0d910 SYMS_DIFF 6 < ?GetGate2Guard1Allocator@?A0x4632fce7@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_BanditCampBossBattleScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ > ?GetGate2Guard1Allocator@?A0x2ff62b64@@YAP6I?AV?$CCountedPointer@VCEntityScriptBase@@@@AAVCQ_BanditCampBossBattleScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@ZXZ < ?GetNecklaceCheck@?A0x4632fce7@@YAP8CV_ParanoidWhispersScript@NScript@@AEXXZXZ > ?GetNecklaceCheck@?A0x2ff62b64@@YAP8CV_ParanoidWhispersScript@NScript@@AEXXZXZ < ?GetPhaseOne@?A0x4632fce7@@YAP8CQ_SecretPassageScript@NScript@@AEXXZXZ > ?GetPhaseOne@?A0x2ff62b64@@YAP8CQ_SecretPassageScript@NScript@@AEXXZXZ SECTIONS_EQUAL 

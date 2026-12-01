@@ -1,0 +1,8 @@
+# own sandbox base v unit (per-address record compare, every field)
+changed_addresses 0
+NEW_SPLIT 0
+ADDR 00814d10 agree_unverified n 1 tier  pdb_sets None
+ADDR 00814c70 agree_pdb n 1 tier  pdb_sets egor,fablewin
+ADDR 00661f90 agree_pdb n 1 tier  pdb_sets egor,fablewin
+ADDR 00a58790 agree_pdb n 1 tier  pdb_sets egor,fablewin
+# own base v lwh2/post_trk (read only): addresses that differ 29 ; this unit's four in that set: []

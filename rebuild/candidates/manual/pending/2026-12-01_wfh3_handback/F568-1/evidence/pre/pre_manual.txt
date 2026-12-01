@@ -1,0 +1,15 @@
+== screen (land_check stage 1, by hand)
+screened text files 27
+== stale (orig/ v the working tree at HEAD 3cbf82b96b; land_check uses git show HEAD, not run here: no git)
+orig/00734320.cpp == repo
+orig/00734320_test.cpp == repo
+== stale payload: head/payload.json equals a fresh recheck.py payload: True
+== results: header lines at [0] ; per-row line counts {'00734320': 1} ; rows.txt ['00734320'] ; tests/ present True ; rows/ test file False
+== holds: T3 lines with 0x00734320 in columns 2 / 3: 0
+== holds: open claims naming 0x00734320: 1
+   claim line (coordinator closes it before pre): wfh1 header-port workflow: F568-1 (CTCCombat.h, 0x00734320 + 4), F568-6 (CEngineStaticMapF | done
+   claim line (coordinator closes it before pre): wfh2 header-port workflow: F571-2 (CDriveManager.h, 0x00407040), F571-5 (CInventoryDef.h,  | done
+   claim line (coordinator closes it before pre): wfh3 header-port workflow: F-WH1D-1 (CEnginePrimitiveRenderer.h, 0x00B33010 / 0x00B32AD0), | claimed
+== holds: live lock 00734320 owner WH3D until released at hand-back (LOCKS.txt)
+== post-wfn1 recheck: head/payload.json equals a fresh payload: True
+== post-wfn1: six header sha1s unchanged (sha1sum -c: 0 FAILED); orig/ cmp-equal to the repo; apply_table --dry: replace 4, 0 misses, multi-target 21 -> 21; T3 nf308 line now 1063

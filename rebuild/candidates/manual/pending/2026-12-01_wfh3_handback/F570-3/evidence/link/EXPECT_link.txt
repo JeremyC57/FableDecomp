@@ -1,0 +1,11 @@
+Definer link (RHP8-6 / R504-8), stated before the run (WH3E F570-3):
+set 0 (HEAD) = HEAD objects of 0x00815070 (already defines the pick-any ??0CSphere@NBBBMaths@@QAE@ABVC3DVector@@M@Z the unit gains),
+  0x00A58790 (defines ?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@...), 0x00814C70 (defines ?GetSphereBase@...NHitLocations...),
+  0x00661F90 (defines ?GetCombatRadius@CThingCreatureBase@@QBEMXZ) + HEAD 0x00814D10.
+set 1 (unit) = the same four + new 0x00814D10.
+- duplicates: set 1 adds 0 over set 0 (the new object's only strong external is its unchanged self; the gained ctor is pick-any and
+  0x00815070's copy of the same name is pick-any too).
+- unresolved (unique LNK2001/LNK2019 symbols): set 1 = set 0 (the row's undefined symbols are unchanged HEAD v new; its three code
+  callees are defined in the set; __fltused and whatever the four siblings reference stay unresolved, the same on both sides).
+control = set 1 + a planted second copy of new 0x00814D10: adds exactly 1 duplicate over set 1, the self
+  ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z.

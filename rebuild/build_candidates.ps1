@@ -62101,7 +62101,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00734320'
-        Module = '_global'
+        Module = 'CTCCombat'
         Source = '00/73/Destvalstd_allocatorCMacroCMacro_00734320.cpp'
         TestSource = '00/73/Destvalstd_allocatorCMacroCMacro_00734320_test.cpp'
         PassPattern = 'DESTVAL_OK'

@@ -1,0 +1,13 @@
+# gcc cpp of rows/00b33010.cpp (overlay first, repo include, coordinator stubinc + empty stubs), before the probe: the model the row compiles against
+class CEnginePrimitiveRenderer occurrences: 1 | SharedData: 1
+head of class: class CEnginePrimitiveRenderer : public CEnginePrimitiveRendererSharedData, public CEngineComponent {
+'CArray<CEngineScene*> SceneList' in class: True
+'void PreRenderLayer(EEngineRenderLayer layer)' in class: True
+'virtual void Render(const CEngineComponentRenderParams& params)' in class: True
+'void RenderNonsortedPrimitives()' in class: True
+'void PostRenderLayer()' in class: True
+'PreRenderLayer(long' in class: False
+'EEngineOcclusionLayer CurrentOcclusionLayer;' in SharedData: True
+'bool OcclusionEnable;' in SharedData: True
+'bool OcclusionHierarchyEnable;' in SharedData: True
+CEngineRendererBase anywhere: False

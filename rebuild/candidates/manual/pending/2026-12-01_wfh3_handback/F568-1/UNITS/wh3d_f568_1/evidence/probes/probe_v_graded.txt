@@ -1,0 +1,2 @@
+graded True ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+leaf_raw_equal True leaf_masked_equal True 30 30

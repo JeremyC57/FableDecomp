@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf308	0x00739360	1063	wh3d_f568_1 (0x00734320)	binder 0x00734320: extern "C" @sub_D@4 stub for the member template: port. Ported: the row calls ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ (= 0x00739360 landed self) via the CTCCombat.h opt-in; close on landing

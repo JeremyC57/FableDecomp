@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F570-1	1 (0x00717D40)	1	0	add-only opt-in FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR; moves 0x004CDB70 and 0x004D1DB0 to agree_pdb

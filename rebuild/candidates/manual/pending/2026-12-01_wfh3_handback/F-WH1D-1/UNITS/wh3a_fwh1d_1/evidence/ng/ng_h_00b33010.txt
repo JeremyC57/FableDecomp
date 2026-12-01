@@ -1,0 +1,31 @@
+00b33010 CEnginePrimitiveRenderer::Render RELOCATION_MATCH
+OK   00a05840 +36b   split_fixable    ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ   [landed: ?RestoreCaptureBlock@CRenderManagerCoreView@@QAEXXZ,?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z]
+OK   00b32230 +360   agree_pdb        ?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ
+OK   00b32610 +95    agree_pdb        ?RenderNonsortedPrimitives@CEnginePrimitiveRenderer@@QAEXXZ
+FAIL 00b32ad0 +5b    split_fixable    ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z   [landed: ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z]
+OK   00b33010 self   agree_pdb        ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+OK   00b38890 +df    agree_pdb        ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ
+OK   00b842b0 +12f   agree_pdb        ?GetCount@CEngineSubPrimitiveRenderer@@QBEKW4ESubPrimitiveType@@@Z
+OK   00b847b0 +168   agree_pdb        ?ClearType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@@Z
+OK   00b849f0 +122   split_fixable    ?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z   [landed: ?RenderType@CEngineSubPrimitiveRenderer@@QAEXJ_N@Z]
+OK   00b869a0 +277   agree_pdb        ?FinishDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ
+OK   00b86bb0 +328   agree_pdb        ?FinishDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ
+OK   00b871b0 +30e   agree_pdb        ?BeginDisplacementStencilRendering@CEngineScreenEffectDisplacementRenderer@@QAEXXZ
+OK   00b87680 +259   agree_pdb        ?BeginDisplacementRendering@CEngineScreenEffectDisplacementRenderer@@QAE_NXZ
+OK   00b89140 +15c   agree_pdb        ?FinishOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ
+OK   00b89a20 +142   agree_pdb        ?BeginOutlineRendering@CEngineScreenEffectOutlineGlow@@QAEXXZ
+OK   00b93f40 +2e3   agree_pdb        ?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z
+OK   00b94060 +f0    agree_pdb        ?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z
+OK   00b942a0 +2d1   agree_pdb        ?RenderSceneAndCheckVisibility@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@W4EEngineOcclusionLayer@@_N@Z
+OK   013cb508 +1f    split_fixable    ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A   [landed: ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A,?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A,?g_pRenderStateManager@@3PAVCRenderStateManager]
+OK   01436e38 +254   agree_pdb        ?GPScreenEffectDisplacementRenderer@NEngineInternal@@3PAVCEngineScreenEffectDisplacementRenderer@@A
+OK   01436e3c +10c   agree_pdb        ?GPScreenEffectOutlineGlow@NEngineInternal@@3PAVCEngineScreenEffectOutlineGlow@@A
+OK   01436e60 +a0    agree_pdb        ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A
+OK   01436e74 +117   split_fixable    ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A   [landed: ?g_pEngineSubPrimitiveRenderer@@3PAVCEngineSubPrimitiveRenderer@@A]
+OK   01436ea0 +2c6   agree_pdb        ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A
+FAIL RELOC_NAME: ?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A -> 01436e60 labelled 'g_pEngineShadowRenderer'
+FAIL RELOC_NAME: ?ClearType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@@Z -> 00b847b0 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+FAIL RELOC_NAME: ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A -> 01436ea0 labelled 'g_pEngineCamera'
+FAIL SHARED_HEADER_AVAILABLE (row) CEnginePrimitiveRenderer: #include "engine/CEnginePrimitiveRenderer.h"
+FAIL LOCAL_CLASS CEngineRendererBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

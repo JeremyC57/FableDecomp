@@ -1,0 +1,2 @@
+address	owner	state	note
+00814d10	WH3E	released	taken 2026-12-01 with LANDING_IN_PROGRESS absent; released at hand-back

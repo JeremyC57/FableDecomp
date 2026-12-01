@@ -1,0 +1,12 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+0041735a	CMainGameComponent	f1c	28	CMainGameComponent	PPlayerManager	28	SAME_OFFSET
+0041735a	CMainGameComponent	f24	36	CMainGameComponent	PWorld	36	SAME_OFFSET
+0041735a	WorldCtx	sizeof	sizeof=20	CWorldInit	sizeof	sizeof=20	SAME_OFFSET
+0041735a	WorldCtx	comp	0	CWorldInit	Component	0	SAME_OFFSET
+0041735a	WorldCtx	z4	4	CWorldInit	ScavengeWorld	4	SAME_OFFSET
+0041735a	WorldCtx	f1c	8	CWorldInit	PlayerManager	8	SAME_OFFSET
+0041735a	WorldCtx	defmgr	12	CWorldInit	DefinitionManager	12	SAME_OFFSET
+0041735a	WorldCtx	z10	16	CWorldInit	DisplayEngine	16	SAME_OFFSET
+0041735a	CountedPtr	sizeof	sizeof=4	boost::scoped_ptr<CWorld>	sizeof	sizeof=4	SAME_OFFSET
+0041735a	CountedPtr	ptr	0	boost::scoped_ptr<CWorld>	ptr	0	SAME_OFFSET
+0041735a	CCharString2	sizeof	sizeof=4	CCharString	sizeof	sizeof=4	SAME_OFFSET

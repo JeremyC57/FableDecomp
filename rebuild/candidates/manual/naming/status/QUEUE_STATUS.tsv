@@ -933,7 +933,7 @@ line	tag	address	correct_symbol	status	other_spellings
 939	567	0099e900	??9CCharString@@QBE_NABV0@@Z	closed	
 940	567	0099bff0	??H@YI?AVCWideString@@PBGABV0@@Z	partial	??H@YI?AVCWideString
 941	567	004d1fe0	??0CSubtitledMessage@@QAE@ABV0@@Z	partial	??0CSubtitledMessage
-942	567	004d1db0	??1CSubtitledMessage@@QAE@XZ	partial	??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ
+942	567	004d1db0	??1CSubtitledMessage@@QAE@XZ	closed	
 943	567	004d2760	?_M_insert_overflow@?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@IAEXPAVCSubtitledMessage@@ABV3@ABU__false_type@2@I_N@Z	partial	?M_insert_overflow@CSubtitledMessageArray@@QAEXPAVCSubtitledMessage@@ABV2@ABU__false_type@@K_N@Z
 944	567	004cea60	?GetMessageFromTextIndex@CSubtitledMessage@@SI?AV1@KPBD@Z	closed	
 945	567	009cc410	?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z	closed	
@@ -2773,7 +2773,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3166	cg10	00703210	?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z	closed	
 3167	cg10	00705170	?GetPCarriedByThing@CTCCarryable@@QBEPBVCThing@@XZ	closed	
 3168	cg10	00705d40	?SetAsCarriedBy@CTCCarryable@@AAEXPAVCTCCarrying@@@Z	closed	
-3169	cg10	00739360	??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	partial	@sub_D@4
+3169	cg10	00739360	??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	closed	
 3170	cg10	0073aba0	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	closed	
 3171	cg10	0076ada0	?_M_insert_overflow@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@IAEXPAU?$pair@KVC3DVector@@@2@ABU32@ABU__false_type@2@I_N@Z	partial	??$_M_insert_overflow@UTag@NFoot008f7bd0@@@?$vector@USVectorParam@NFoot008f7bd0@@@NFoot008f7bd0@@QAEXPAUSVectorParam@1@ABU21@ABUTag@1@HH@Z || ?_M_insert_overflow@?$CRetailVector@V?$pair@KVC3DVector@@@std@@@@QAEXPAV?$pair@KVC3DVector@@@std@@ABV23@ABU__false_type@@I_N@Z
 3172	cg10	007ea270	?SetTargetingFlags@CTCTargeted@@QAEXK@Z	closed	

@@ -1,8 +1,9 @@
 // CEnginePrimitiveRenderer::Render(const CEngineComponentRenderParams& params) -- render one layer when the camera allows it: inside a render-state capture block, prepare the layer, then per layer either render every scene, flush the matching sub-primitive lists (with the outline-glow / shadow components around them where enabled) or draw the occlusion pass; finally flush list 0 (and list 1 on request) and finish the layer
 // Leaf: ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-// Layout: local model -- the method overrides the CEngineComponent base at +0x268 (this arrives adjusted, the body works on
-//   this-0x268); full-object fields: light-index mode +0x78, flags +0xbd/+0xbe, the scene vector at +0x338 (retail STLport 12 bytes).
+// Layout: engine/CEnginePrimitiveRenderer.h -- the method overrides the CEngineComponent base at +0x268 (this arrives adjusted, the body
+//   works on this-0x268); CEnginePrimitiveRendererSharedData CurrentOcclusionLayer +0x78, OcclusionEnable +0xbd / OcclusionHierarchyEnable
+//   +0xbe, SceneList +0x338 (retail STLport 12 bytes).
 #include "fable_compiler.h"
 // F568-4 (wfh1 WH1D, 2026-12-01): the row-local render-state capture view, the CEngineOcclusionRenderer stand-in, the CEngineSubPrimitiveRenderer
 //   model and the CEngineScene model move onto their engine headers:
@@ -17,8 +18,7 @@
 //     0x01436E74 is NEngineInternal::GPSubPrimitiveRenderer (Ego_d.pdb; the landed 0x00BCA6B0 binds it so).
 //   - engine/CEngineScene.h (the new _RENDERSCENE): RenderScene 0x00B93F40, RenderSceneShadowBuffer 0x00B94060 (was the stand-in
 //     RenderOcclusion(long, const unsigned char (&)[0x130])), RenderSceneAndCheckVisibility 0x00B942A0.
-//   Not changed: the row-local CEnginePrimitiveRenderer (HEAD's text) and its PreRenderLayer(long) spelling for 0x00B32AD0 (the PDB
-//   W4EEngineRenderLayer form needs the self moved onto engine/CEnginePrimitiveRenderer.h: a header-lane follow-up).
+//   The row-local CEnginePrimitiveRenderer kept here moved onto its engine header with F-WH1D-1 (below).
 #define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_SCOPED_FORCEINLINE
 #include "engine/CRenderStateCaptureBlock.h"
 #define FABLE_RETAIL_CENGINESHADOWRENDERER
@@ -61,24 +61,20 @@ namespace NEngineInternal { extern CEngineCamera* GPCamera; }   // 0x01436EA0
 #define FABLE_RETAIL_CENGINECOMPONENTRENDERPARAMS_RENDERLAYER
 #include "engine/CEngineComponentRenderParams.h"
 
-struct CEngineRendererBase {                       // 0x268 bytes
-    virtual void b00();
-    unsigned char _pad004[0x78 - 4];
-    long          LightIndexMode;                  // +0x78
-    unsigned char _pad07c[0xbd - 0x7c];
-    bool          ShadowsActive;                   // +0xbd
-    bool          SelfShadowing;                   // +0xbe
-    unsigned char _pad0bf[0x268 - 0xbf];
-};
-class CEnginePrimitiveRenderer : public CEngineRendererBase, public CEngineComponent { public:   // CEngineComponent: shared header (12 bytes at +0x268)
-    unsigned char         _pad274[0x338 - 0x274];
-    CArray<CEngineScene*> Scenes;                  // +0x338
-    virtual void Render(const CEngineComponentRenderParams& params);
-    void PreRenderLayer(long layer);               // 0x00B32AD0
-    // NF386 (2026-11-24): ?RenderNonsortedPrimitives@CEnginePrimitiveRenderer@@QAEXXZ (Ego_r.pdb + FableWin.pdb; landed self 0x00B32610).
-    void RenderNonsortedPrimitives();              // 0x00B32610
-    void PostRenderLayer();                        // 0x00B32230
-};
+// F-WH1D-1 (wfh3 WH3A, 2026-12-01; R520-2 / RWH2F-1): the row-local CEnginePrimitiveRenderer and its CEngineRendererBase view move onto
+//   engine/CEnginePrimitiveRenderer.h (RTTI : CEnginePrimitiveRendererSharedData +0, CEngineComponent +0x268; sizeof 0x350):
+//   - _MEMBERS: SceneList +0x338 (Ego_r.pdb; was Scenes);
+//   - _PRERENDERLAYER (NF68): ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z (Ego_r.pdb / FableWin.pdb; 0x00B32AD0's
+//     self), so params.RenderLayer goes in with no cast (was PreRenderLayer(long));
+//   - the new add-only _RENDER: the Render override, RenderNonsortedPrimitives (0x00B32610) and PostRenderLayer (0x00B32230);
+//   - CEnginePrimitiveRendererSharedData _RENDERSETTINGS: CurrentOcclusionLayer +0x78 (EEngineOcclusionLayer: no cast left), OcclusionEnable
+//     +0xBD, OcclusionHierarchyEnable +0xBE (Ego_r.pdb names; were LightIndexMode / ShadowsActive / SelfShadowing).
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_PRERENDERLAYER
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_RENDER
+#include "engine/CEnginePrimitiveRenderer.h"
 
 void CEnginePrimitiveRenderer::Render(const CEngineComponentRenderParams& params)
 {
@@ -93,7 +89,7 @@ void CEnginePrimitiveRenderer::Render(const CEngineComponentRenderParams& params
     case 2:
         if (NEngineInternal::GPShadowRenderer->PeekRenderEnabled() &&
             NEngineInternal::GPShadowRenderer->PeekRenderingTechnique() != CEngineShadowRenderer::SHADOW_RENDERING_TECHNIQUE_NONE) {
-            for (CEngineScene** it = Scenes.begin(); it != Scenes.end(); ++it) {
+            for (CEngineScene** it = SceneList.begin(); it != SceneList.end(); ++it) {
                 CEngineScene* scene = *it;
                 scene->RenderSceneShadowBuffer(params.RenderLayer, NEngineInternal::GPShadowRenderer->PeekSceneData().CasterClipVolume);
             }
@@ -154,10 +150,10 @@ void CEnginePrimitiveRenderer::Render(const CEngineComponentRenderParams& params
         }
         break;
     default:
-        for (CEngineScene** it = Scenes.begin(); it != Scenes.end(); ++it) {
+        for (CEngineScene** it = SceneList.begin(); it != SceneList.end(); ++it) {
             CEngineScene* scene = *it;
-            if ((params.RenderLayerFlags & 1) && ShadowsActive)
-                scene->RenderSceneAndCheckVisibility(params.RenderLayer, *NEngineInternal::GPCamera, (EEngineOcclusionLayer)LightIndexMode, !SelfShadowing);
+            if ((params.RenderLayerFlags & 1) && OcclusionEnable)
+                scene->RenderSceneAndCheckVisibility(params.RenderLayer, *NEngineInternal::GPCamera, CurrentOcclusionLayer, !OcclusionHierarchyEnable);
             else
                 scene->RenderScene(params.RenderLayer, *NEngineInternal::GPCamera);
         }

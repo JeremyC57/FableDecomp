@@ -1,0 +1,5 @@
+# datum_witnesses / einit_anchors / einit_thunks, grep -i 00717d40:
+datum_witnesses: 0
+einit_anchors: 0
+einit_thunks: 0
+0 lines: no row_sha1 replacement (no HASHLIST_CHANGES.tsv)

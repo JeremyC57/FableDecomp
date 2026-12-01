@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CSphere.h
++++ b/rebuild/include/engine/CSphere.h
+@@ -28,4 +28,10 @@
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(19, sizeof(NBBBMaths::CSphere) == 0x10);
++#ifdef FABLE_RETAIL_CSPHERE_INLINE_CTOR
++// Retail opt-in (F570-3, row 0x00814D10): the constructor's inline body. FableWin.pdb ??0CSphere@NBBBMaths@@QAE@ABVC3DVector@@M@Z
++// gives the parameter order (base, radius); the members initialise in declaration order (Radius +0x00, then Base +0x04, Ego_r.pdb).
++// Retail builds the temporary inline in 0x00814D10 (radius stored, then the centre copied); no out-of-line copy is known.
++inline NBBBMaths::CSphere::CSphere(const C3DVector& base, float radius) : Radius(radius), Base(base) { }
++#endif
+ #endif

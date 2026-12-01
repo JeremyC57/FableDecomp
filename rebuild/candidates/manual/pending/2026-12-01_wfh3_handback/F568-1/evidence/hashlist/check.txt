@@ -1,0 +1,5 @@
+row_sha1 HEAD 374402dd1aa8b50ba4578d22de00e042526c4719 (raw sha1 374402dd1aa8b50ba4578d22de00e042526c4719)
+row_sha1 new  edc79ed7aec36d4a146385940d08b8aa574f8b64
+datum_witnesses addr 00734320: 0  HEAD sha1: 0  new sha1: 0
+einit_anchors addr 00734320: 0  HEAD sha1: 0  new sha1: 0
+einit_thunks addr 00734320: 0  HEAD sha1: 0  new sha1: 0

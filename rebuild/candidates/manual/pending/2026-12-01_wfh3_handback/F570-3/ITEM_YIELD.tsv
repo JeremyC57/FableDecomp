@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F570-3	1 (0x00814D10)	1 (0x00814D10)	0	add-only opt-in FABLE_RETAIL_CSPHERE_INLINE_CTOR in engine/CSphere.h; first probe passed (vland RELOCATION_MATCH, leaf raw-equal)

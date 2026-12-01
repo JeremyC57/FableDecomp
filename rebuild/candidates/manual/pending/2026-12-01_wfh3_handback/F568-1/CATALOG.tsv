@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00734320	CTCCombat::ResetBlockPercentageChance	CTCCombat	via relabel.tsv when the unit lands; was _global::Dtor_ResetBlockPercentageChance_CCoBase_00734320

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ac1160   DIFFER(325v263)  PASS   GetMap
+
+WINS: 0
+rc=0

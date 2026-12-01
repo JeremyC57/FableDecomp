@@ -19298,7 +19298,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007340b0	OnKnockDown	CTCCombat	unknown	undefined	0		0	yes	accepted									
 00734190	RemoveThingToAlwaysBlock	CTCCombat	unknown	undefined	0		0	yes	accepted									
 00734210	SetBlockPercentageChance	CTCCombat	__thiscall	void	3	CTCCombat *,float,EWeaponClass	1	yes	accepted									
-00734320	Dtor_ResetBlockPercentageChance_CCoBase_00734320	_global	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\Destvalstd_allocatorCMacroCMacro_00734320.cpp
+00734320	ResetBlockPercentageChance	CTCCombat	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\Destvalstd_allocatorCMacroCMacro_00734320.cpp
 00734340	GetBlockAbilityIterator	CTCCombat	unknown	undefined	0		0	yes	accepted									
 00734570	SetNextComboChainPos	CTCCombat	__thiscall	void	2	CTCCombat *,CCombatActionBase *	1	yes	accepted									
 007345d0	GetAppropriateCombatAnimationFromList	CTCCombat	unknown	undefined	0		0	yes	accepted									

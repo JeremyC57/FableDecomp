@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00814d10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00814d10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00814d10   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00814d10   HEADER_POLICY    -      GetFirstIntersectionWithFiniteLine
+
+WINS: 0
+rc=0

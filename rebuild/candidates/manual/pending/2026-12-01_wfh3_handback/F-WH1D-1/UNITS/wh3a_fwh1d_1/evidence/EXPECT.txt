@@ -1,0 +1,15 @@
+# EXPECT (WH3A F-WH1D-1), written before the compile gates and the tracker run.
+callee pairs (witness501s grade_src, HEAD orig/ v new rows/ + overlay): both RELOCATION_MATCH 892, same offsets; differential exactly
+  < ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z 00b32ad0
+  > ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z 00b32ad0
+  and nothing else (the probe objects differ by that one UND symbol only).
+absolute: the gained pair is SELF_EQ (0x00B32AD0's self is the W4 form).
+table: of the 15 reloc_bindings lines witnessed by 00b33010, 14 re-derive unchanged; 1 does not (the J line) -> one TABLE_CHANGES `replace`
+  (same target 00b32ad0, same witness 00b33010). No HAND line expected (the J spelling has no other emitter: source census).
+definer link (VC7.1 link /FORCE, HEAD sources of 0x00B32AD0, 0x00B32610, 0x00B32230 + HEAD v new 0x00B33010):
+  unit set: duplicates HEAD set = new set (0 added).
+  control: the new set + a planted second copy of the new 0x00B33010 object: exactly 1 added duplicate,
+  ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z.
+includer objeq sample (HEAD tree v overlay, 21 rows, sibling opt-in definers first): all SYMS_EQUAL SECTIONS_EQUAL.
+tracker (sandbox base at HEAD v base + unit): one move, 0x00B32AD0 split_fixable -> agree_pdb (n_spellings 2 -> 1); 0 NEW_SPLIT; no other
+  status change.

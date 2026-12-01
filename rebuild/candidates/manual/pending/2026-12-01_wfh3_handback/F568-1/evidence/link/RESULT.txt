@@ -1,0 +1,9 @@
+Definer link RESULT (WH3D, F568-1; expectations in EXPECT.txt, written first):
+- A (HEAD): 4 duplicates by symbol, the four ??$GetSubDef<T> (NoDuplicates GetSubDef row v the instance row's Any copy). As expected.
+- B (new): the same 4 symbols (now named against the unit's object, the first Any copy in link order); added by symbol over A: 0. As expected.
+- 0 LNK lines name a ??$ResetBlockPercentageChance instance in A or B; B's .map holds each instance once (taken from the unit's object,
+  first in order; both copies Any and pk-EQ / RELOCATION_MATCH). Answer to RWH2C-1's question: the instance rows' own definitions do NOT
+  collide (Any v Any, silent merge), so the four instance rows do not join the unit.
+- Control C = B + planted copy: added by set 1 = exactly 1, ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ (NoDuplicates v NoDuplicates).
+  As stated before the run.
+- Note: in B the merged _M_increment is the unit's 44-byte copy (EQ at 0x004292C0); in A it is the instance rows' 54-byte copy (NEQ, pre-existing).

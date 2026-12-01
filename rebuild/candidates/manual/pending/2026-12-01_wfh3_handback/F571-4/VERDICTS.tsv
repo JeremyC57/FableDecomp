@@ -1,0 +1,2 @@
+address	verdict	unit	note
+0x0041735A	held	wh3f_f571_4	F571-4 ported and every gate passes (leaf raw-equal 190/190; vland RELOCATION_MATCH PASS both modes, strict HEAD HEADER_POLICY -> PASS; 0 NEW_SPLIT, 004a67d0 -> agree_pdb). Held only on RWH3F-2: land_check pre screen flags the spaced-hex NF415 comment in HEAD's own source, which orig/ and head/payload.json must copy. The new row drops it.

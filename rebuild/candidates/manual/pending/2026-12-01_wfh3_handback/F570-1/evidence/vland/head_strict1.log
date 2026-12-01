@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00717d40   WARN SHARED_HEADER_AVAILABLE CSubtitledMessage (engine/CSubtitledMessage.h)
+00717d40   HEADER_POLICY    -      CActionTalkToThing
+
+WINS: 0
+rc=0

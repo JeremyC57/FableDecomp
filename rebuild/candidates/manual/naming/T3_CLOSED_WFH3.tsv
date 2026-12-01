@@ -1,0 +1,3 @@
+nf297	0x00B32AD0	T3: binder 0x00B33010's local params model types Layer as long (it already casts it to EEngineRenderLayer at two other calls); the PDB parameter is the enum: a cast on a stand-in member type	NF297 entry 42 (skipped-port)
+nf302	0x004CDB70	port	binder 0x00717d40: 0x00717D40 models CSubtitledMessage inside its own NTCScriptedControl stand-in namespace; moving it to the global PDB class also renames the stand-in CSubtitledMessageArray::resize (0x0071A5C0) parameter and the vector stand-in it belongs to: vector-instance port
+nf308	0x00739360	port	binder 0x00734320: extern "C" @sub_D@4 stub for the member template: port

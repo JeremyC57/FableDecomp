@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+004193e8	boost::scoped_ptr<CWorld>::reset	boost::scoped_ptr<CWorld>	relabel.tsv (was CCountedPointer<CEditTransactionBase>::DeleteData, a 0.70 BSim label with the wrong calling convention); FableWin.pdb ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z, one PDB set

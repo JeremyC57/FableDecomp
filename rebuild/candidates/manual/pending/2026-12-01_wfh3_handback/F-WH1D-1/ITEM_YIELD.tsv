@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F-WH1D-1	00b33010 00b32ad0	00b33010 (00b32ad0 closes through the binder; its row is unchanged)	-	ready: one probe, all gates met

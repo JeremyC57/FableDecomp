@@ -1,0 +1,4 @@
+EQUAL rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+EQUAL rebuild/tests/00/b3/CEnginePrimitiveRenderer_Render_00b33010_test.cpp
+EQUAL rebuild/include/engine/CEnginePrimitiveRenderer.h
+# re-check at hand-back (marker absent): all four EQUAL again (CEnginePrimitiveRenderer_Render_00b33010.cpp, its test, CEnginePrimitiveRenderer.h, CEnginePrimitiveRendererSharedData.h); rv/p1/new payload source_cpp == rows/00b33010.cpp; apply_table --dry replace 1, misses 0, 21 -> 21

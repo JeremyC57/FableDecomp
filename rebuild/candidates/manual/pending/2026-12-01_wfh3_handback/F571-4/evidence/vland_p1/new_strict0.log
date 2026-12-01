@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0041735a   WARN RELOC_NAME: ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z -> 004193e8 labelled 'CCountedPointer<CEditTransactionBase>::DeleteData'
+0041735a   RELOCATION_MATCH PASS   InitWorld
+
+WINS: 1
+  0041735a RELOCATION_MATCH CMainGameComponent::?InitWorld@CMainGameComponent@@IAEXXZ
+rc=0

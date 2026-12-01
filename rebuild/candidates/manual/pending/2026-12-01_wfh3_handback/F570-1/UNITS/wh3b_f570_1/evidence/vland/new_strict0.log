@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00717d40   WARN RELOC_NAME: ??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z -> 0099ec30 labelled 'CCharString::CCharString'
+00717d40   WARN RELOC_NAME: ?g_pPlayerGui@NTCScriptedControl@@3PAVCPlayerGui_DonorPDB@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+00717d40   RELOCATION_MATCH PASS   CActionTalkToThing
+
+WINS: 1
+  00717d40 RELOCATION_MATCH NTCScriptedControl::CActionTalkToThing::??0CActionTalkToThing@
+rc=0

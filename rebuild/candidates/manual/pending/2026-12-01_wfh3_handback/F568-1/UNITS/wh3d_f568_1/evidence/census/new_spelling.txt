@@ -1,0 +1,27 @@
+== new-spelling census (R508-2 / RHP14-5), WH3D
+-- inline bodies (rebuild/include + overlay) calling the NON-template ResetBlockPercentageChance():
+/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh3/F568-1/HEADERS/rebuild/include/engine/CTCCombat.h:103: // Nested opt-in (wfh1 WH1A, F568-1, row 0x00734320): Ego_r.pdb 0x0074B
+/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh3/F568-1/HEADERS/rebuild/include/engine/CTCCombat.h:105: // ??$ResetBlockPercentageChance@V<T>@@@CTCCombat@@QAEXXZ for T = CComb
+/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh3/F568-1/HEADERS/rebuild/include/engine/CTCCombat.h:108: void ResetBlockPercentageChance();                                     
+/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh3/F568-1/HEADERS/rebuild/include/engine/CTCCombat.h:109: template<class T> void ResetBlockPercentageChance();                   
+/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh3/F568-1/HEADERS/rebuild/include/engine/CTCCombat.h:241:// FABLE_RETAIL_CTCCOMBAT_RESETBLOCKPERCENTAGECHANCE, so the TU that def
+/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh3/F568-1/HEADERS/rebuild/include/engine/CTCCombat.h:249:template<class T> void CTCCombat::ResetBlockPercentageChance()
+-- landed sources / tests naming ResetBlockPercentageChance (any form):
+rebuild/src/compiled/00/73/CTCCombat_ResetBlockPercentageChance_00739030.cpp
+rebuild/src/compiled/00/73/CTCCombat_ResetBlockPercentageChanceCCombatAbilityBlockPro_00739360.cpp
+rebuild/src/compiled/00/73/multimapECombatAbilityDataTypepairCCountedPointerCCombatAbilityDataCCombatAbilit_lowerbound_00738d10.cpp
+rebuild/src/compiled/00/73/CTCCombat_ResetBlockPercentageChance_00739140.cpp
+rebuild/src/compiled/00/73/CTCCombat_ResetBlockPercentageChance_00739250.cpp
+rebuild/tests/00/73/CTCCombat_ResetBlockPercentageChance_00739250_test.cpp
+rebuild/tests/00/73/CTCCombat_ResetBlockPercentageChanceCCombatAbilityBlockPro_00739360_test.cpp
+rebuild/tests/00/73/CTCCombat_ResetBlockPercentageChance_00739140_test.cpp
+rebuild/tests/00/73/CTCCombat_ResetBlockPercentageChance_00739030_test.cpp
+-- landed sources defining or calling the non-template member (ResetBlockPercentageChance() without <T>, outside the template rows' own class models):
+-- table / self_symbols lines with the new self spelling:
+rebuild/oracles/reloc_bindings.tsv:0
+rebuild/oracles/self_symbols.tsv:0
+-- conclusion: no repo header has an inline body that calls (or could bind) the non-template CTCCombat::ResetBlockPercentageChance(); the
+   overlay only declares it (line 108) and defines the member TEMPLATE (line 249). The four instance rows' row-local CTCCombat models
+   declare and define only the template member (`template<class T>void CTCCombat::ResetBlockPercentageChance()`); 0x00738D10 names it in a
+   comment. No landed object other than this unit's emits ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ; the table and self_symbols hold 0
+   lines of it. Census per RHP14-5 / RHP15-2 (no header inline body can bind the member): the unit's own object is the sole definer.

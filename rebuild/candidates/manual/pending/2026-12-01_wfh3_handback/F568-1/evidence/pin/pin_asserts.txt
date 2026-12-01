@@ -1,0 +1,7 @@
+engine/CTCCombat.h                                 pinned 0
+stlport/fable_map.h                                pinned 0
+engine/CCombatAbilityBlockUnarmedAttackDef.h       pinned 0
+engine/CCombatAbilityBlockLightWeaponAttackDef.h   pinned 0
+engine/CCombatAbilityBlockHeavyWeaponAttackDef.h   pinned 0
+engine/CCombatAbilityBlockProjectileWeaponAttackDef.h pinned 0
+total pinned 0

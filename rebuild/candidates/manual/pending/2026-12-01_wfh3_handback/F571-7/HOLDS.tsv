@@ -1,0 +1,2 @@
+address	line
+0x00AC1160	held (F571-7, WH3C): the matching TU shape defines the two const finders under their PDB names (2 new duplicate definers); ruling RWH3C-1. No CCountedPointer opt-in can close it (diagnosis in NOTES.md).

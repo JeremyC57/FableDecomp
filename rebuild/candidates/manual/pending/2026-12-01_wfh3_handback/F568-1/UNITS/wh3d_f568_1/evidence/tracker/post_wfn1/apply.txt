@@ -1,0 +1,6 @@
+RELABEL catalog 1 ps1 1
+wh3d_f568_1 TABLE_CHANGES: {'replace': 4} misses 0
+wh3d_f568_1 TABLE_CHANGES: multi-target before 21 after 21 new []
+wh3d_f568_1 HAND_TABLE_CHANGES: {} misses 0
+wh3d_f568_1 HAND_TABLE_CHANGES: multi-target before 21 after 21 new []
+SELF_SYMBOLS applied 0 of 1

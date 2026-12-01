@@ -1,0 +1,5 @@
+engine/CSphere.h                                   pinned 0
+total pinned 0
+overlay unchanged by pin_asserts (cmp-equal)
+header asserts: 30:FABLE_STATIC_ASSERT_AT(19, sizeof(NBBBMaths::CSphere) == 0x10);
+base line of the assert: 30:FABLE_STATIC_ASSERT_AT(19, sizeof(NBBBMaths::CSphere) == 0x10);

@@ -1,0 +1,9 @@
+Tracker expectation (written before the dry run, WH3F 2026-12-01). Base = own sandbox base at HEAD; unit run = base + relabel.tsv
+(catalog lines first) + TABLE_CHANGES (2 delete, 2 replace) + the row source + SELF_SYMBOLS (unchanged self).
+- 004a67d0 CWorld::CWorld: split_fixable n 2 -> agree_pdb n 1 (the ?Construct@WorldObj@@... stand-in goes; the self ??0CWorld@@QAE@ABVCWorldInit@@@Z stays).
+- 0099ebf0 CCharString::CCharString: stays split_fixable, n drops by 1 (??0CCharString2@@QAE@HH@Z goes; other stand-ins stay).
+- 0099eae0 CCharString::~CCharString: stays split_fixable, n drops by 1 (??1CCharString2@@QAE@XZ goes).
+- 004193e8: split_unknown n 2 -> n 2 (spellings ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z (0041735a) || ?SetData@T@@QAEXPAUObj@@@Z (self));
+  expected status split_unknown -> split_fixable: a PDB spelling (FableWin.pdb, one set) now binds the address, so the tracker can name the fix
+  (the self respell of row 0x004193E8, not this item). Not a new split: the same spelling count, stand-in -> PDB (R513-2 / R516-2).
+- 0041735a: agree_pdb, unchanged. No other address moves; 0 NEW_SPLIT.

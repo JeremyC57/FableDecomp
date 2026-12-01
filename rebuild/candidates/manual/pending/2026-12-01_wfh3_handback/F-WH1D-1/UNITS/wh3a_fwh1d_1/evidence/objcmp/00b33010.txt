@@ -1,0 +1,4 @@
+graded True ?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+leaf_raw_equal True leaf_masked_equal True 892 892
+UND ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z head -
+UND ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z - new

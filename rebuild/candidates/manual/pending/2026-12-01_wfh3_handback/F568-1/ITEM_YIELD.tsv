@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F568-1	1 (0x00734320)	1	0	unit wh3d_f568_1: RWH2C-1 probe (PASS27 size-owner define) reads _M_increment EQ at 0x004292C0; every gate run; the four instance rows do not join (Any v Any, silent merge)

@@ -1312,3 +1312,11 @@ wfn1 (four screened pools of 15, porter + verifier per pool): 27 rows landed, ag
 (two NEQ copies at table addresses, one made-up owner growing, one unprobed base rename, three row-local respells that a header serves);
 the coordinator pulled two more under RP-9 (NUISystem local-model respells). RN-W1A-1 extends RHP23-2 to implicitly-declared std copy
 ctors only. The first land_all run stopped at `pre` on a payload that lacked a late co-binder; nothing had landed.
+
+### wfh3 landed (2026-12-01)
+wfh3 (six header items, porter + verifier per item): four units landed, agree_pdb 32,762 -> 32,770. F568-1 closed after three rounds: the
+PASS27 size-owner define makes the gained `_M_increment` read EQ at 0x004292C0. RWH3A-1 confirmed CEnginePrimitiveRenderer at 0x350 (retail
+`new(0x350)` over the PDB's 0x358). F571-7 and F571-4 stay held. The first land_all run stopped at the screen: the held F571-4 unit folder
+still carried HEAD's 0x0041735A text with a spaced-hex comment; nothing had landed. Two slot-table adds the witness stage derived for
+0x00717D40 (other_spelling against targets 0x007132C0 / 0x0071A550) were not applied: a slot line lands only when the target's self has
+that spelling.

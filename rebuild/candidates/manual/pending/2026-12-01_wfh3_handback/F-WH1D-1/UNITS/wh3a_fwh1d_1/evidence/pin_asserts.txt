@@ -1,0 +1,3 @@
+engine/CEnginePrimitiveRenderer.h                  pinned 0
+total pinned 0
+overlay unchanged by pin_asserts

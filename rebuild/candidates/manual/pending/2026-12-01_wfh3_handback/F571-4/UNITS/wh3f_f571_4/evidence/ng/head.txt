@@ -1,0 +1,27 @@
+0041735a CMainGameComponent::InitWorld RELOCATION_MATCH
+DEBT 00416056 +69    agree_unverified ?InitEventPackageLoading@CMainGameComponent@@IAE_NPBG@Z
+DEBT 004160cc +81    agree_unverified ?InitEventPackageSaving@CMainGameComponent@@IAE_NPBG@Z
+OK   0041735a self   agree_pdb        ?InitWorld@CMainGameComponent@@IAEXXZ
+DEBT 004193e8 +4c    agree_unverified ?DeleteData@CountedPtr@@QAEXPAUWorldObj@@@Z
+OK   0044c6b0 +20    split_fixable    ?Get@CGameDefinitionManager@@SIAAV1@XZ   [landed: ?AcquireBuilder@@YGPAUBuilder@@PAUInitGuard@@PAPAVCPlayerGuiDef@@@Z,?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ]
+DEBT 004a67d0 +3d    agree_unverified ?Construct@WorldObj@@QAEPAU1@PAUWorldCtx@@@Z
+DEBT 0099af00 +61    agree_unverified ??BCWideString@@QBEPBGXZ
+FAIL 0099eae0 +ae    split_fixable    ??1CCharString2@@QAE@XZ   [landed: ??1CCharString@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager008]
+FAIL 0099ebf0 +90    split_fixable    ??0CCharString2@@QAE@HH@Z   [landed: ??0CCharString@@QAE@PBDH@Z,??0CCharString@@QAE@PBDJ@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PB]
+OK   009e9f40 +a6    split_fixable    ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z   [landed: ?DisplayProgress@@YIXABVCCharString@@M_N1@Z,?DisplayProgress@@YIXABVCCharString@@_NM1@Z,?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z]
+OK   00bfea1a +2d    agree_pdb        ??2@YAPAXI@Z
+DEBT 013b85f7 +6f    agree_unverified ?g_flag2@@3EA
+DEBT 013b85f8 +52    agree_unverified ?g_flag1@@3EA
+OK   013b8660 +58    agree_pdb        ?GEventPackageFileName@@3VCWideString@@A
+FAIL RELOC_NAME: ?Construct@WorldObj@@QAEPAU1@PAUWorldCtx@@@Z -> 004a67d0 labelled 'CWorld::CWorld'
+FAIL RELOC_NAME: ??0CCharString2@@QAE@HH@Z -> 0099ebf0 labelled 'CCharString::CCharString'
+FAIL RELOC_NAME: ??1CCharString2@@QAE@XZ -> 0099eae0 labelled 'CCharString::~CCharString'
+FAIL SHARED_HEADER_AVAILABLE (row) CGameDefinitionManager: #include "engine/CGameDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CGameDefinitionManager: #include "engine/CGameDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL LOCAL_CLASS WorldObj: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS WorldCtx: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharString2: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CountedPtr: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (13)

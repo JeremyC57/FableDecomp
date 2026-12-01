@@ -1,0 +1,16 @@
+# every reloc_bindings line witnessed by 00717d40, re-derived from the new object (leaf pairs; slot symbols of ??_7CActionTalkToThing@NTCScriptedControl@@6B@)
+REPRODUCED_LEAF	??0CActionTalkBase@NTCScriptedControl@@QAE@PAUCThing@1@_N11@Z	00717950	00717d40
+REPRODUCED_LEAF	??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z	0099ec30	00717d40
+NOT_REPRODUCED	??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ	004cdb70	00717d40
+NOT_REPRODUCED	??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ	004d1db0	00717d40
+REPRODUCED_LEAF	??4CSubtitledMessageArray@NTCScriptedControl@@QAEAAU01@ABU01@@Z	0071a160	00717d40
+REPRODUCED_LEAF	??_7CActionTalkToThing@NTCScriptedControl@@6B@	012659c8	00717d40
+REPRODUCED_LEAF	?GetMessagesFromTextName@NTCScriptedControl@@YIXPAUCSubtitledMessageArray@1@PBD1J@Z	004cebb0	00717d40
+NOT_REPRODUCED	?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABUCSubtitledMessage@2@@Z	0071a5c0	00717d40
+REPRODUCED_LEAF	?g_pPlayerGui@NTCScriptedControl@@3PAVCPlayerGui_DonorPDB@@A	013b8790	00717d40
+REPRODUCED_SLOT	?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ	0071a4e0	00717d40
+REPRODUCED_SLOT	?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ	00714d30	00717d40
+REPRODUCED_SLOT	?OnCleanup@CActionTalkBase@NTCScriptedControl@@UAEXXZ	00714e00	00717d40
+REPRODUCED_SLOT	?Update@CActionTalkToThing@NTCScriptedControl@@UAEXXZ	007173d0	00717d40
+REPRODUCED_SLOT	?OnActivate@CActionTalkToThing@NTCScriptedControl@@UAEXXZ	00717920	00717d40
+lines 14 reproduced 11 not_reproduced 3 -> TABLE_CHANGES (2 delete, 1 replace)

@@ -1,0 +1,13 @@
+graded True ?InitWorld@CMainGameComponent@@IAEXXZ
+leaf_raw_equal True leaf_masked_equal True 190 190
+DEF ??0CWorldInit@@QAE@XZ - -> pickany/code
+DEF ??C?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ - -> pickany/code
+DEF ?get@?$scoped_ptr@VCPlayerManager@@@boost@@QBEPAVCPlayerManager@@XZ - -> pickany/code
+UND ??0CCharString2@@QAE@HH@Z head -
+UND ??0CCharString@@QAE@PBDJ@Z - new
+UND ??0CWorld@@QAE@ABVCWorldInit@@@Z - new
+UND ??1CCharString2@@QAE@XZ head -
+UND ??1CCharString@@QAE@XZ - new
+UND ?Construct@WorldObj@@QAEPAU1@PAUWorldCtx@@@Z head -
+UND ?DeleteData@CountedPtr@@QAEXPAUWorldObj@@@Z head -
+UND ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z - new

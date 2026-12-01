@@ -1,0 +1,27 @@
+== 00717d40
+515:nf302	0x004CDB70	port	binder 0x00717d40: 0x00717D40 models CSubtitledMessage inside its own NTCScriptedControl stand-in namespace; moving it to the global PDB class also renames the stand-in CSubt
+516:nf302	0x004D1DB0	port	binder 0x00717d40 / 0x004d26f0: 0x00717D40 as entry 7 (vector-instance port); 0x004D26F0 calls a free extern "C" CSpeechFrame_dtor stub on a wrong element type (CSpeechFrame)
+1385:nf314	0x00717950	port	0x00717AA0: re-scoping the local base into NTCScriptedControl (protected, CThing&) renames the TU's pick-any implicit base dtor to ??1CActionTalkBase@NTCScriptedControl@@QAE
+== 004cdb70
+515:nf302	0x004CDB70	port	binder 0x00717d40: 0x00717D40 models CSubtitledMessage inside its own NTCScriptedControl stand-in namespace; moving it to the global PDB class also renames the stand-in CSubt
+== 004d1db0
+516:nf302	0x004D1DB0	port	binder 0x00717d40 / 0x004d26f0: 0x00717D40 as entry 7 (vector-instance port); 0x004D26F0 calls a free extern "C" CSpeechFrame_dtor stub on a wrong element type (CSpeechFrame)
+== 0071a5c0
+515:nf302	0x004CDB70	port	binder 0x00717d40: 0x00717D40 models CSubtitledMessage inside its own NTCScriptedControl stand-in namespace; moving it to the global PDB class also renames the stand-in CSubt
+== 0071a160
+== 004cebb0
+== 00717950
+1385:nf314	0x00717950	port	0x00717AA0: re-scoping the local base into NTCScriptedControl (protected, CThing&) renames the TU's pick-any implicit base dtor to ??1CActionTalkBase@NTCScriptedControl@@QAE
+== 0099ec30
+296:nf294	0x0099ec30	entry 44: CCharString copy ctor: about 60 stand-in spellings (namespaced N<addr> / FableCons_ / FableCopy_ CCharString models, Str / WStr / Pair / CRetailString classes); tri4 LIV
+== 013b8790
+== 012659c8
+== 00bfea14
+== 0071a4e0
+== 00714d30
+== 00714e00
+== 007173d0
+== 00717920
+== 007132c0
+1209:nf311	0x0099B720	port	binder 0x0040f5b0 / 0x00412070 / 0x0047b5c0 / 0x00485125 / 0x00493617 / 0x00566180 / 0x005661c0 / 0x005f80a1 / 0x006be700 / 0x00713290 / 0x007132c0 / 0x00826400: every stand
+== 0071a530

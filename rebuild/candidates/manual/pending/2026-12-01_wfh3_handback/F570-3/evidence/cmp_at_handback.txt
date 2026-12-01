@@ -1,0 +1,4 @@
+header base cmp-equal to repo
+orig source cmp-equal to repo
+orig test cmp-equal to repo
+unit diff current against repo header

@@ -1,0 +1,18 @@
+# Ego_d length calibration for CWorldInit::CWorldInit (WH3F, 2026-12-01). VC7.1 RTM /Od /Oy- (ccl.py) lengths of the shapes in calib.cpp
+# (last instruction offset + its length, llvm-objdump) v the Ego_d lengths of the same functions in FableLib\debug\main_game_component.obj
+# (ghidra_out/egod_carved_functions.tsv, column 3).
+# shape (calib.cpp)                         VC7.1 /Od   Ego_d    Ego_d function
+V3()  {} (empty default ctor)               14          14       C3DVector::C3DVector
+W5()  all five pointer fields zeroed        63          63       CWorldInit::CWorldInit
+W4()  four fields (not offset 0)            54          -
+W3()  three fields (+4, +0xC, +0x10)        44          -
+SP<T>(T* p=0) : px(p)                       24          22       boost::scoped_ptr<CWorld>::scoped_ptr<CWorld>
+~SP() { del(px); }                          25          19       boost::scoped_ptr<CWorld>::~scoped_ptr<CWorld>
+SP::get() { return px; }                    16          14       boost::scoped_ptr<CWorld>::get
+SP::operator*()                             16          16       boost::scoped_ptr<CWorld>::operator* (user_profile_manager.obj)
+CP() : Data(0), Info(0)                     33          25       CCountedPointer<CFontBank>::CCountedPointer<CFontBank>
+# Reading: Ego_d is a later compiler (VS2010-era STL names in its objects: std::forward, _Container_proxy), so lengths are not VC7.1's in
+# general. The plain non-template shapes agree exactly (14 = 14; 63 = 63 for the 5-field body); the template shapes (boost / CCountedPointer,
+# whose Ego_d versions differ) miss, and every miss has Ego_d SHORTER than VC7.1, which cannot lift a 3-field (44) or 4-field (54) body to 63.
+# Retail-indifferent: the one retail CWorldInit (0x0041735A) gives the same bytes for the 3- and 5-field bodies. Five fields is the best
+# evidence, not a proof (RULINGS_NEEDED RWH3F-1, non-blocking).

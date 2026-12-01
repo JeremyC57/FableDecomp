@@ -1,0 +1,9 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00814d10	NBBBMaths::CSphere	sizeof	sizeof=16	NBBBMaths::CSphere	sizeof	sizeof=16	SAME_OFFSET
+00814d10	NBBBMaths::CSphere	Radius	0	NBBBMaths::CSphere	Radius	0	SAME_OFFSET
+00814d10	NBBBMaths::CSphere	Base	4	NBBBMaths::CSphere	Base	4	SAME_OFFSET
+00814d10	CPhysicalPrimitiveSphere	sizeof	sizeof=12	CPhysicalPrimitiveSphere	sizeof	sizeof=12	SAME_OFFSET
+00814d10	CPhysicalPrimitiveSphere	BaseName	4	CPhysicalPrimitiveSphere	BaseName	4	SAME_OFFSET
+00814d10	CPhysicalPrimitiveSphere	Radius	8	CPhysicalPrimitiveSphere	Radius	8	SAME_OFFSET
+00814d10	CThing	m_pDef	96	CThing	m_pDef	96	SAME_OFFSET
+00814d10	CThing	m_flags	108	CThing	m_flags	108	SAME_OFFSET

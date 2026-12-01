@@ -1,0 +1,13 @@
+## set 0: 9 objects, duplicates 4 
+  DUP ??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockHeavyWeaponAttackDef@@@@@Z 007382b0.obj 00734320.obj;
+  DUP ??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockLightWeaponAttackDef@@@@@Z 007381f0.obj 00734320.obj;
+  DUP ??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockProjectileWeaponAttackDef@@@@@Z 00738370.obj 00734320.obj;
+  DUP ??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockUnarmedAttackDef@@@@@Z 007380d0.obj 00734320.obj;
+## set 1: 10 objects, duplicates 5 
+  DUP ??$GetSubDef@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockHeavyWeaponAttackDef@@@@@Z 007382b0.obj 00734320.obj;
+  DUP ??$GetSubDef@VCCombatAbilityBlockLightWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockLightWeaponAttackDef@@@@@Z 007381f0.obj 00734320.obj;
+  DUP ??$GetSubDef@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockProjectileWeaponAttackDef@@@@@Z 00738370.obj 00734320.obj;
+  DUP ??$GetSubDef@VCCombatAbilityBlockUnarmedAttackDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCombatAbilityBlockUnarmedAttackDef@@@@@Z 007380d0.obj 00734320.obj;
+  DUP ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ plant_00734320.obj 00734320.obj;
+## added by set 1: 1
+  NEWDUP ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ plant_00734320.obj 00734320.obj;

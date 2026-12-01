@@ -1,0 +1,7 @@
+00a58b50	src	DIFF		rebuild/src/compiled/00/a5/NBBBMathsCSphere_GetFirstIntersectionWithTriangle_00a58b50.cpp
+00a58790	src	DIFF		rebuild/src/compiled/00/a5/NBBBMathsCSphere_GetFirstIntersectionWithFiniteLine_00a58790.cpp
+00a58790	test	DIFF		rebuild/tests/00/a5/NBBBMathsCSphere_GetFirstIntersectionWithFiniteLine_00a58790_test.cpp
+00a182c0	src	DIFF		rebuild/src/compiled/00/a1/CPhysicsMesh_GetSphereIntersectionFromToUsingFullCollision_00a182c0.cpp
+00a17af0	src	DIFF		rebuild/src/compiled/00/a1/CPhysicsMesh_GetSphereIntersectionFromToUsingSegmentation_00a17af0.cpp
+00a18b50	src	DIFF		rebuild/src/compiled/00/a1/CPhysicsMesh_HasCollidedWithTriangleAt_00a18b50.cpp
+00a18b50	test	DIFF		rebuild/tests/00/a1/CPhysicsMesh_HasCollidedWithTriangleAt_00a18b50_test.cpp

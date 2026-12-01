@@ -1,0 +1,7 @@
+Tracker dry run expectation (WH3B F570-1), written before the run; base = own sandbox base at the current HEAD:
+- 004cdb70: split_fixable -> agree_pdb, n_spellings 2 -> 1 (??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ goes; the PDB self stays).
+- 004d1db0: split_fixable -> agree_pdb, n_spellings 2 -> 1 (??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ goes).
+- 0071a5c0: status unchanged (split_unknown, T3), n_spellings 2 -> 2; the 00717d40 spelling changes ABU...@2@ -> ABV...@@ (a narrowing
+  of a stand-in parameter type, no new split).
+- 00717d40: unchanged (split_unknown, self unchanged).
+- every other address: unchanged. 0 NEW_SPLIT. agree_pdb +2, split_fixable -2.

@@ -1,0 +1,2 @@
+address	owner	state	note
+0041735a	WH3F	released	taken 2026-12-01 with LANDING_IN_PROGRESS absent; released at hand-back (orig/ and header bases cmp-equal to the repo at release)

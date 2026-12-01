@@ -1,0 +1,5 @@
+## set 0: 8 objects, duplicates 0 
+## set 1: 9 objects, duplicates 1 
+  DUP ?InitWorld@CMainGameComponent@@IAEXXZ plant_0041735a.obj 0041735a.obj;
+## added by set 1: 1
+  NEWDUP ?InitWorld@CMainGameComponent@@IAEXXZ plant_0041735a.obj 0041735a.obj;

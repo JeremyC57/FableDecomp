@@ -1,0 +1,2 @@
+lock	owner	taken	released	note
+00734320	WH3D	2026-12-01 11:47:41 UTC (LANDING_IN_PROGRESS absent)	2026-12-01 12:21:07 UTC	unit wh3d_f568_1 ready; orig/ cmp-equal to the repo at release

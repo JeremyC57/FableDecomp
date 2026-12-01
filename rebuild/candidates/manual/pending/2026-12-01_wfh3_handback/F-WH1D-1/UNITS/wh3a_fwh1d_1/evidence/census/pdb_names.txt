@@ -1,0 +1,22 @@
+# PDB name sets (file per hit): ghidra_out/egor_pdb_names.tsv, fablewin_pdb_names.tsv, egod_carved_names.tsv
+ghidra_out/egor_pdb_names.tsv:009d3980	?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+ghidra_out/fablewin_pdb_names.tsv:02da80d0	?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z
+?Render@CEnginePrimitiveRenderer@@UAEXABVCEngineComponentRenderParams@@@Z: egod_carved hits 0
+ghidra_out/egor_pdb_names.tsv:009d2a60	?RenderNonsortedPrimitives@CEnginePrimitiveRenderer@@QAEXXZ
+ghidra_out/fablewin_pdb_names.tsv:02da8050	?RenderNonsortedPrimitives@CEnginePrimitiveRenderer@@QAEXXZ
+?RenderNonsortedPrimitives@CEnginePrimitiveRenderer@@QAEXXZ: egod_carved hits 0
+ghidra_out/egor_pdb_names.tsv:009d31a0	?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ
+ghidra_out/fablewin_pdb_names.tsv:02da94a0	?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ
+?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ: egod_carved hits 0
+ghidra_out/egor_pdb_names.tsv:009d35f0	?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z
+ghidra_out/fablewin_pdb_names.tsv:02da92d0	?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z
+?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z: egod_carved hits 0
+# members (struct_layouts_egor.tsv)
+@STRUCT	CEnginePrimitiveRendererSharedData	616	99
+@STRUCT	CEnginePrimitiveRenderer	856	185
+CEnginePrimitiveRendererSharedData	616	120	EEngineOcclusionLayer	CurrentOcclusionLayer
+CEnginePrimitiveRendererSharedData	616	189	bool	OcclusionEnable
+CEnginePrimitiveRendererSharedData	616	190	bool	OcclusionHierarchyEnable
+CEnginePrimitiveRenderer	856	628	CArray<CCountedPointer<CEnginePrimitiveManager>_>	PrimitiveManagers
+CEnginePrimitiveRenderer	856	644	CCountedPointer<CEnginePrimitiveManagerStaticMeshes>	StaticMeshManager
+CEnginePrimitiveRenderer	856	828	CArray<CEngineScene_*>	SceneList

@@ -1,0 +1,3 @@
+address	debt	note
+00814d10	name_gate SHARED_HEADER_AVAILABLE CThing / CThingCreatureBase / CDefString; LOCAL_CLASS CThingDef_Physics / CPhysicalPrimitiveSphere (x2); self agree_unverified	pre-existing, identical HEAD v new (not worse); strict HEADER_POLICY stays for those three classes (row-local CThing is smaller than the PDB one, see the row header)
+00814d10	test is a standalone model (no engine header)	unchanged; passes on both sides (vland behav PASS)

@@ -1,0 +1,2 @@
+id	address	header	class	where	change	symbol	evidence
+F571-7a	0x00AC1160	engine/C3DMeshFileMaterialChunk.h	C3DMeshFileMaterialChunk	after line 54 (FindNextMap, inside _METHODS)	GETMAP opt-in as queued (HEADERS/ here, add-only, unused macro); CORRECTION to the queue text: the CCountedPointer header is not the blocker (no opt-in needed); the blocker is the same-TU finder bodies, see RWH3C-1	?GetMap@C3DMeshFileMaterialChunk@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z	evidence/drafts/p2_same_tu_finders.cpp; evidence/diag/vland_p2_new.log

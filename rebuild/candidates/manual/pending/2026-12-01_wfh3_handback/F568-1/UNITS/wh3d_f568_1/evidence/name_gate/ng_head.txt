@@ -1,0 +1,7 @@
+00734320 _global::Dtor_ResetBlockPercentageChance_CCoBase_00734320 RELOCATION_MATCH
+FAIL 00734320 self   agree_unverified ?Dest_val_allocator@@YIXPAX@Z
+FAIL 00739030 +4     split_fixable    @sub_A_00739030@4   [landed: ??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ]
+FAIL 00739140 +b     split_fixable    @sub_B_00739140@4   [landed: ??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ]
+FAIL 00739250 +12    split_fixable    @sub_C_00739250@4   [landed: ??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ]
+FAIL 00739360 +1a    split_fixable    @sub_D@4   [landed: ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ]
+NAME_GATE FAIL (5)

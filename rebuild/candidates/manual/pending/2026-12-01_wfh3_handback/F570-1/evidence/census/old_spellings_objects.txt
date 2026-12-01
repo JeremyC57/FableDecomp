@@ -1,0 +1,9 @@
+0071a430          U ??1CSubtitledMessage@@QAE@XZ
+0071a430 00000000 T ??_GCSubtitledMessage@@QAEPAXI@Z
+00717bc0          U ??1CSubtitledMessage@@QAE@XZ
+00717bc0 00000000 T ??_GCSubtitledMessage@@QAEPAXI@Z
+00717c50          U ??1CSubtitledMessage@@QAE@XZ
+00717c50 00000000 T ??_GCSubtitledMessage@@QAEPAXI@Z
+00717aa0          U ??1CSubtitledMessage@@QAE@XZ
+00717aa0 00000000 T ??_GCSubtitledMessage@@QAEPAXI@Z
+004d1db0 00000000 T ??1CSubtitledMessage@@QAE@XZ

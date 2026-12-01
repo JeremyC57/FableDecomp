@@ -1,0 +1,2 @@
+# macro-name census: FABLE_RETAIL_CENGINEPRIMITIVERENDERER_RENDER (word match) in rebuild/ and tools/ outside rebuild/candidates/manual (HEAD tree)
+hits: 0

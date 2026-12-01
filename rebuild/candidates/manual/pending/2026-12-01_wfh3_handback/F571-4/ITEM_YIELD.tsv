@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F571-4	1 (0x0041735A)	1 (unit built, all gates)	1 (RWH3F-2 screen ruling)	two add-only opt-ins (CWorldInit.h INLINE_CTOR, CMainGameComponent.h EVENTPACKAGE_INIT_DECLS) + the block-scoped CCharString local; lands once RWH3F-2 is ruled

@@ -1,0 +1,5 @@
+## set 0: 5 objects, duplicates 0 
+## set 1: 6 objects, duplicates 1 
+  DUP ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z plant_00814d10.obj 00814d10.obj;
+## added by set 1: 1
+  NEWDUP ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z plant_00814d10.obj 00814d10.obj;

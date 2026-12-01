@@ -44,7 +44,6 @@ T1	standin_alias	CTCInventoryAbilities	3	3	engine/CTCInventoryAbilities.h	005edd
 T1	standin_alias	CTCInventoryExperience	3	3	engine/CTCInventoryExperience.h	0056ff3d 0056ffc5 00576c0b
 T1	standin_alias	CThing	3	4	engine/CThing.h	004c78a0 004c7e50 004c9c40
 T1	standin_alias	GFSerialiseVectorBinaryIn	3	3		00463f9c 0046caf4 004e89f7
-T1	standin_alias	ResetBlockPercentageChance	3	1		00739030 00739140 00739250
 T1	standin_alias	C3DMeshFileMaterialChunk	2	1	engine/C3DMeshFileMaterialChunk.h	00ac0e50 00ac0ee0
 T1	standin_alias	CBankFileAsync	2	4	engine/CBankFileAsync.h	009d5f80 009d6490
 T1	standin_alias	CCharString	2	4		0099efe0 0099f2e0
@@ -297,7 +296,6 @@ T1	signature	CDrawQuestInfo	1	1		0064a3ed
 T1	signature	CDriveManager	1	1	engine/CDriveManager.h	009e4da0
 T1	signature	CEngineInternalPrimitiveOcclusionBase	1	1	engine/CEngineInternalPrimitiveOcclusionBase.h	00b9c660
 T1	signature	CEnginePrimitiveManager	1	2	engine/CEnginePrimitiveManager.h	00bacdb0
-T1	signature	CEnginePrimitiveRenderer	1	1	engine/CEnginePrimitiveRenderer.h	00b32ad0
 T1	signature	CEngineSceneGrid	1	1		00b939e0
 T1	signature	CEngineSceneMap	1	1	engine/CEngineSceneMap.h	00b93b30
 T1	signature	CEngineScenePrimitiveStatsEnumerator	1	1		00baca20
@@ -425,7 +423,6 @@ T1	other	CPlayerManager	3	4	engine/CPlayerManager.h	004498c0 00449910 0044a140
 T1	other	CScriptGameResourceObjectScriptedThingBase	3	4	engine/CScriptGameResourceObjectScriptedThingBase.h	007e72a0 007e74d0 008abd10
 T1	other	CScrollingViewport	3	2		012468a4 012468ac 012468d4
 T1	other	CSpawnedFunc1	3	6	engine/CSpawnedFunc1.h	012ca5e0 012e0088 012f7ebc
-T1	other	CSubtitledMessage	3	2	engine/CSubtitledMessage.h	004cdb70 004cebb0 004d1db0
 T1	other	CTCCombat	3	2	engine/CTCCombat.h	00734190 00734210 007352d0
 T1	other	CTCDExplosion	3	3	engine/CTCDExplosion.h	0080c460 0080c500 0080cbf0
 T1	other	CTCHeroExperience	3	3	engine/CTCHeroExperience.h	006d6570 006d6620 006d8770
@@ -730,6 +727,7 @@ T1	other	CSphere	1	1	engine/CSphere.h	00a58b50
 T1	other	CStackEntry	1	1		01277ff0
 T1	other	CStringParser	1	1	engine/CStringParser.h	009ba790
 T1	other	CSubComponentBase	1	1		012758f4
+T1	other	CSubtitledMessage	1	2	engine/CSubtitledMessage.h	004cebb0
 T1	other	CSymbolMap	1	1	engine/CSymbolMap.h	009e5170
 T1	other	CSystemRegistry	1	2	engine/CSystemRegistry.h	013bca28
 T1	other	CTCAvoidRegionExit	1	1	engine/CTCAvoidRegionExit.h	007e9250
@@ -816,7 +814,6 @@ T1	other	NParticleEngine	1	1		00aebea0
 T1	other	NProgressDisplay	1	3	engine/NProgressDisplay.h	009e9f40
 T1	other	NThingMap	1	1		013ba848
 T1	other	ReadVar	1	1		00516e10
-T1	other	ResetBlockPercentageChance	1	1		00739360
 T1	other	TransferMap	1	1		005d8978
 T1	other	UpdateScan	1	1		008fc430
 T1	other	basic_string	1	1		00841790

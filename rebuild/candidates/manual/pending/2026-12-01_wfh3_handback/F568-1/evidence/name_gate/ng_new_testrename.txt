@@ -1,0 +1,7 @@
+00734320 _global::Dtor_ResetBlockPercentageChance_CCoBase_00734320 RELOCATION_MATCH
+OK   00734320 self   agree_pdb        ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+OK   00739030 +4     split_fixable    ??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ   [landed: @sub_A_00739030@4]
+OK   00739140 +b     split_fixable    ??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ   [landed: @sub_B_00739140@4]
+OK   00739250 +12    split_fixable    ??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ   [landed: @sub_C_00739250@4]
+OK   00739360 +1a    split_fixable    ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ   [landed: @sub_D@4]
+NAME_GATE PASS

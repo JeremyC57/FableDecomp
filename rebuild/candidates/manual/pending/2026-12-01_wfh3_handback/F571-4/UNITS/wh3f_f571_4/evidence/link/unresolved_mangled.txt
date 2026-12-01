@@ -1,0 +1,15 @@
+# recount by mangled name (the first tally above read the first word of each message)
+unit_0 unresolved_unique_mangled 26
+unit_1 unresolved_unique_mangled 23
+control_0 unresolved_unique_mangled 23
+control_1 unresolved_unique_mangled 23
+# unit_0 (HEAD) v unit_1 (new):
+2d1
+< ??0CCharString2@@QAE@HH@Z
+6d4
+< ??1CCharString2@@QAE@XZ
+13,14d10
+< ?Construct@WorldObj@@QAEPAU1@PAUWorldCtx@@@Z
+< ?DeleteData@CountedPtr@@QAEXPAUWorldObj@@@Z
+23a20
+> ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z

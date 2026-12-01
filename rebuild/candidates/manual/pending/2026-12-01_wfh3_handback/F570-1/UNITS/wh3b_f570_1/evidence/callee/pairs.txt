@@ -1,0 +1,22 @@
+# absolute check of the new object (witness501s grade_src, reloc_identity.check incl. data refs); self = tracker self_leaf at the pre-unit base
+# off	target	symbol	self_check	table(witness 00717d40)
+32	00717950	??0CActionTalkBase@NTCScriptedControl@@QAE@PAUCThing@1@_N11@Z	SELF_NE(self=??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z)	in_table
+51	012659c8	??_7CActionTalkToThing@NTCScriptedControl@@6B@	SELF_NE(self=none)	in_table
+69	0099ec30	??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z	SELF_NE(self=??0CCharString@@QAE@ABV0@@Z)	in_table
+85	0099ec30	??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z	SELF_NE(self=??0CCharString@@QAE@ABV0@@Z)	in_table
+101	0099ec30	??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z	SELF_NE(self=??0CCharString@@QAE@ABV0@@Z)	in_table
+132	004cebb0	?GetMessagesFromTextName@NTCScriptedControl@@YIXPAUCSubtitledMessageArray@1@PBD1J@Z	SELF_NE(self=?GetMessagesFromTextName@CSubtitledMessage@@SIXAAV?$CArray@VCSubtitledMessage@@@@PBD1W4ETextGroupSelectionMethod@@@Z)	in_table
+151	004cdb70	??0CSubtitledMessage@@QAE@XZ	SELF_EQ	other_witness
+163	0071a5c0	?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABVCSubtitledMessage@@@Z	SELF_NE(self=?resize@?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEXIABVCSubtitledMessage@@@Z)	missing
+172	004d1db0	??1CSubtitledMessage@@QAE@XZ	SELF_EQ	other_witness
+185	0071a160	??4CSubtitledMessageArray@NTCScriptedControl@@QAEAAU01@ABU01@@Z	SELF_NE(self=??4CElement44Vector@@QAEAAU0@ABU0@@Z)	in_table
+190	013b8790	?g_pPlayerGui@NTCScriptedControl@@3PAVCPlayerGui_DonorPDB@@A	SELF_NE(self=none)	in_table
+227	004d1db0	??1CSubtitledMessage@@QAE@XZ	SELF_EQ	other_witness
+248	00bfea14	_free	SELF_EQ	other_witness
+slot	??_7CActionTalkToThing@NTCScriptedControl@@6B@	0	??_ECActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z
+slot	??_7CActionTalkToThing@NTCScriptedControl@@6B@	1	?Update@CActionTalkToThing@NTCScriptedControl@@UAEXXZ
+slot	??_7CActionTalkToThing@NTCScriptedControl@@6B@	2	?OnActivate@CActionTalkToThing@NTCScriptedControl@@UAEXXZ
+slot	??_7CActionTalkToThing@NTCScriptedControl@@6B@	3	?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ
+slot	??_7CActionTalkToThing@NTCScriptedControl@@6B@	4	?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ
+slot	??_7CActionTalkToThing@NTCScriptedControl@@6B@	5	?OnCleanup@CActionTalkBase@NTCScriptedControl@@UAEXXZ
+slot	??_7CActionTalkToThing@NTCScriptedControl@@6B@	6	?DisplayText@CActionTalkToThing@NTCScriptedControl@@UAEXXZ

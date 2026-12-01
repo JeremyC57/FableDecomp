@@ -1,0 +1,14 @@
+# witness501s grade_src (reloc_identity.check, data references included; __real@ constants are skipped by SKIP_PREFIXES) HEAD v new, 0x00814D10
+status RELOCATION_MATCH RELOCATION_MATCH
+built_len 127 127
+built_sha1 EQ
+vftables HEAD [] new [] (no ??_7 defined on either side)
+offsets HEAD [18, 58, 115]
+offsets new [18, 58, 115]
+SAME 18 00814c70 ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z 
+SAME 58 00661f90 ?GetCombatRadius@CThingCreatureBase@@QBEMXZ 
+SAME 115 00a58790 ?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z 
+# absolute: new pair symbol v the target row's self (its landed // Leaf: line) and the table
+18 00814c70 ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z SELF_EQ table_witnesses=00814ea0
+58 00661f90 ?GetCombatRadius@CThingCreatureBase@@QBEMXZ SELF_EQ table_witnesses=00815aa0
+115 00a58790 ?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z SELF_EQ table_witnesses=00815070

@@ -1,0 +1,9 @@
+Tracker dry run, expectations written BEFORE the run (WH3D, F568-1). Base = my own sandbox run at the same repo tree with no unit applied;
+after = the same sandbox with relabel.tsv (catalog lines first), the unit's row source, TABLE_CHANGES (4 replace), HAND (empty) and SELF_SYMBOLS.
+Expected moves (address from -> to):
+  00734320 agree_unverified -> agree_pdb   (self ?Dest_val_allocator@@YIXPAX@Z -> ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ, Ego_r + FableWin)
+  00739030 split_fixable -> agree_pdb      (@sub_A_00739030@4 leaves; the remaining spelling is the self, both PDB sets)
+  00739140 split_fixable -> agree_pdb      (@sub_B_00739140@4 leaves)
+  00739250 split_fixable -> agree_pdb      (@sub_C_00739250@4 leaves)
+  00739360 split_fixable -> agree_pdb      (@sub_D@4 leaves)
+No other address moves; 0 new splits.

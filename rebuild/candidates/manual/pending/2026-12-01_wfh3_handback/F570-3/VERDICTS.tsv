@@ -1,0 +1,2 @@
+item	verdict	unit	note
+F570-3	ready	UNITS/wh3e_f570_3	0x00814D10 includes engine/CSphere.h under the new opt-in; all gates in the unit README

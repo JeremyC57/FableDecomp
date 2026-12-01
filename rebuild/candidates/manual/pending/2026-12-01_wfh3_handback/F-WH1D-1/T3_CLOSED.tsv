@@ -1,0 +1,2 @@
+tag	column2	line_at_HEAD	answered_by	note
+nf297	0x00B32AD0	412	00b33010	answered: binder 0x00B33010 now emits ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z (0x00B32AD0's self) through engine/CEnginePrimitiveRenderer.h with no cast (F-WH1D-1; RWH2F-1 ruling: R520-2 header port)

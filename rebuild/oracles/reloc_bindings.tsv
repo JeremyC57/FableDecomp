@@ -2346,7 +2346,7 @@ __CIfmod	00bfeb28	006f99b0
 ?HasQueuedActions@CThingCreatureBase@@QBE_NXZ	00661f20	007332a0
 ?GetCombatAbilityData@CTCCombat@@AAE_NAAUCCombatAbilityIterator@@W4ECombatAbilityInterfaceType@@@Z	00733620	00733750
 ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	0073aba0	007338a0
-@sub_D@4	00739360	00734320
+??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739360	00734320
 ?Destroy_00736df0@@YIXPAX@Z	00736df0	007374f0
 ??0CRetailSet_EWeaponClass@@QAE@ABU0@@Z	00738dc0	00739760
 ??_7CCombatAbilityBlockingData_Retail@@6B@	01232dec	00739760
@@ -6378,12 +6378,10 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ??_7CActionOverheadTalkToThing@NTCScriptedControl@@6B@	012659fc	00717bc0
 ??0CActionTalkBase@NTCScriptedControl@@QAE@PAUCThing@1@_N11@Z	00717950	00717d40
 ??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z	0099ec30	00717d40
-??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ	004cdb70	00717d40
-??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ	004d1db0	00717d40
 ??4CSubtitledMessageArray@NTCScriptedControl@@QAEAAU01@ABU01@@Z	0071a160	00717d40
 ??_7CActionTalkToThing@NTCScriptedControl@@6B@	012659c8	00717d40
 ?GetMessagesFromTextName@NTCScriptedControl@@YIXPAUCSubtitledMessageArray@1@PBD1J@Z	004cebb0	00717d40
-?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABUCSubtitledMessage@2@@Z	0071a5c0	00717d40
+?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABVCSubtitledMessage@@@Z	0071a5c0	00717d40
 ??1CList_004406a0@@QAE@XZ	004406a0	0076d900
 ?clear@list_T_008502f0@std@@QAEXXZ	00850280	008502f0
 ??_7CBufferedFileDataOutputStream@@6B@	0129a710	009944a0
@@ -33490,7 +33488,7 @@ _kRadiansPerHz	012bed78	00c6c000
 ?GetCount@CEngineSubPrimitiveRenderer@@QBEKW4ESubPrimitiveType@@@Z	00b842b0	00b33010
 ?PeekSceneData@CEngineShadowRenderer@@QAE?BVCShadowRendererSceneData@@XZ	00b38890	00b33010
 ?PostRenderLayer@CEnginePrimitiveRenderer@@QAEXXZ	00b32230	00b33010
-?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z	00b32ad0	00b33010
+?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z	00b32ad0	00b33010
 ?RenderSceneShadowBuffer@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCShadowClipVolume@@@Z	00b94060	00b33010
 ?RenderNonsortedPrimitives@CEnginePrimitiveRenderer@@QAEXXZ	00b32610	00b33010
 ?RenderScene@CEngineScene@@QAEXW4EEngineRenderLayer@@ABVCEngineCamera@@@Z	00b93f40	00b33010
@@ -38531,9 +38529,9 @@ _Unlink_0042a34e	0042a34e	00519560
 ??FSIterator@N_006effe0@@QAEAAU01@XZ	006effe0	006f2a40
 ?find@CRetailRbMap_UID_CombatantInfo@@QBEPAUnode@1@AB_K@Z	006f0250	006e93c0
 ??FSIterator@N_006f51f0@@QAEAAU01@XZ	006f51f0	006f5400
-@sub_A_00739030@4	00739030	00734320
-@sub_B_00739140@4	00739140	00734320
-@sub_C_00739250@4	00739250	00734320
+??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ	00739030	00734320
+??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739140	00734320
+??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739250	00734320
 ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z	0075b8d0	00b21dd0
 ??0CKeyCamera@@QAE@ABU0@@Z	0075f1f0	0075faa0
 ??0CElement12_0076a030@@QAE@ABU0@@Z	0076a030	0076c710

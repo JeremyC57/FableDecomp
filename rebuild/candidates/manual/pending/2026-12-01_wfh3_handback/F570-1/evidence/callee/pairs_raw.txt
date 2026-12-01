@@ -1,0 +1,21 @@
+status RELOCATION_MATCH RELOCATION_MATCH EQ
+built_len 267 267 EQ
+built_sha1 EQ (HEAD = new)
+keys ['built_len', 'built_sha1', 'leaf', 'pairs', 'section', 'src', 'status', 'vftables']
+offsets HEAD [32, 51, 69, 85, 101, 132, 151, 163, 172, 185, 190, 227, 248]
+offsets new [32, 51, 69, 85, 101, 132, 151, 163, 172, 185, 190, 227, 248]
+SAME 32 00717950 ??0CActionTalkBase@NTCScriptedControl@@QAE@PAUCThing@1@_N11@Z  
+SAME 51 012659c8 ??_7CActionTalkToThing@NTCScriptedControl@@6B@  
+SAME 69 0099ec30 ??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z  
+SAME 85 0099ec30 ??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z  
+SAME 101 0099ec30 ??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z  
+SAME 132 004cebb0 ?GetMessagesFromTextName@NTCScriptedControl@@YIXPAUCSubtitledMessageArray@1@PBD1J@Z  
+DIFF 151 004cdb70 ??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ -> ??0CSubtitledMessage@@QAE@XZ
+DIFF 163 0071a5c0 ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABUCSubtitledMessage@2@@Z -> ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABVCSubtitledMessage@@@Z
+DIFF 172 004d1db0 ??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ -> ??1CSubtitledMessage@@QAE@XZ
+SAME 185 0071a160 ??4CSubtitledMessageArray@NTCScriptedControl@@QAEAAU01@ABU01@@Z  
+SAME 190 013b8790 ?g_pPlayerGui@NTCScriptedControl@@3PAVCPlayerGui_DonorPDB@@A  
+DIFF 227 004d1db0 ??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ -> ??1CSubtitledMessage@@QAE@XZ
+SAME 248 00bfea14 _free  
+vftables EQ
+[["??_7CActionTalkToThing@NTCScriptedControl@@6B@", [[0, "??_ECActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z"], [1, "?Update@CActionTalkToThing@NTCScriptedControl@@UAEXXZ"], [2, "?OnActivate@CActionTalkToThing@NTCScriptedControl@@UAEXXZ"], [3, "?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ"], [4, "?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ"], [5, "?OnCleanup@CActionTalkBase@NTCScriptedControl@@UAEXXZ"], [6, "?DisplayText@CActionTalkToThing@NTCScriptedControl@@UAEXXZ"]]]]

@@ -1,4 +1,18 @@
 
+- **wfh3 header-port workflow (2026-12-01; coordinator via the advisor): six items, porter -> adversarial verifier per item.** Four
+  units land (UA F-WH1D-1 0x00B33010, UD F568-1 0x00734320, UB F570-1 0x00717D40, UE F570-3 0x00814D10; 8 moves). F571-7 and F571-4 are
+  held. Landing: `batches/2026-12-01_landing_wfh3_ua/README.md`.
+  - **RWH3A-1: confirmed.** engine/CEnginePrimitiveRenderer.h grows from the truncated 0x344 view to the asserted 0x350 (848). Retail's
+    CEngine::Initialise allocates `new(0x350)`, which outranks the PDB record's 0x358 (856, two 16-byte Ego_r CArrays). laymove gives 9/9
+    numeric lines with every member SAME_OFFSET, and the leaf is raw-equal, so NF531-2 holds. The 8-byte PDB disagreement is a DEBT line and
+    a HEADER_QUEUE line (F-WH3A-1).
+  - **F570-1's unchanged stand-in self lands (precedent F571-5).** 0x00717D40's `??0CActionTalkToThing@NTCScriptedControl@@...` is in no
+    PDB set and is not new: the class is proven (Ego_d vftable and RTTI), the constructor's spelling is not. The tracker keeps it
+    split_unknown (two spellings, the other from 0x00904860), so no descriptive_names line is written while the split is open. DEBT line.
+  - **F568-1 relies on fable_map.h's PASS27 block ("Fidelity: scaffolding, not retail").** It is not the first user (many landed rows define
+    PASS27), so it is debt, not a new dependency: DEBT line and HEADER_QUEUE F-WH3D-1.
+  - **RWH3C-1 (F571-7): hold.** The Option S owner unit is not ready. **RWH3F-2 (F571-4): hold.** land_check flags the spaced-hex NF415
+    comment in HEAD's 0x0041735A and the item is unverified. Its orig/ and head/ are left out of the hand-back copy.
 - **wfn1 naming workflow (2026-12-01; coordinator via the advisor): four screened pools of 15, porter -> adversarial verifier per pool.**
   27 rows land in W1-W4 (25 moves). 13 rows the verifiers blocked are pulled (HOLDS). Landing: `batches/2026-12-01_landing_wfn1_w1/README.md`.
   - **RN-W1A-1: RHP23-2 extends to the implicitly-declared copy constructor of a std class template, on RHP23-2's own conditions.** The

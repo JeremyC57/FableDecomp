@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z -> ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z	00b32ad0	00b33010	F-WH1D-1 (WH3A, HEAD 3cbf82b96b): the binder now calls the PDB public PreRenderLayer(EEngineRenderLayer) on engine/CEnginePrimitiveRenderer.h (_PRERENDERLAYER, NF68; Ego_r.pdb 0x009D35F0 / FableWin.pdb 0x02DA92D0) = the target's landed self; same target and witness; no other landed object emits PreRenderLayer(long) (evidence/census)

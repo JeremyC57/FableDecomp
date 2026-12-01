@@ -1,0 +1,8 @@
+004cdb70 split_fixable -> agree_pdb n 2 -> 1 tier T1 ->  
+   - ??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ
+004d1db0 split_fixable -> agree_pdb n 2 -> 1 tier T1 ->  
+   - ??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ
+0071a5c0 split_unknown -> split_unknown n 2 -> 2 tier T3 -> T3 
+   - ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABUCSubtitledMessage@2@@Z
+   + ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABVCSubtitledMessage@@@Z
+changed 3 NEW_SPLIT 0

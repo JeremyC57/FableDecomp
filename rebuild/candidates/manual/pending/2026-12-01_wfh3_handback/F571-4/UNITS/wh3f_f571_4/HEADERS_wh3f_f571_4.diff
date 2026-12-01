@@ -1,0 +1,42 @@
+--- a/rebuild/include/engine/CWorldInit.h
++++ b/rebuild/include/engine/CWorldInit.h
+@@ -5,12 +5,21 @@
+ class CGameDefinitionManager; class CDisplayEngine;
+ // Both original PDBs complete CWorldInit: five pointers, public fields, size20.
+ class CWorldInit { public:
++#ifdef FABLE_RETAIL_CWORLDINIT_INLINE_CTOR
++ // F571-4 header-lane opt-in (WH3F, row 0x0041735A CMainGameComponent::InitWorld): the default ctor is inline in retail (Ego_r.pdb has no
++ // ??0CWorldInit@@QAE@XZ; FableWin.pdb's debug build has it out of line at 0x018A95A0; 0x0041735A stores into the local with no call).
++ // Field set: all five zeroed, in declaration order. Retail cannot tell (its one CWorldInit local overwrites Component / PlayerManager, so
++ // their zero stores fold away; a 3-field body gives the same bytes); Ego_d's CWorldInit::CWorldInit is 63 bytes, the VC7.1 /Od length of
++ // this 5-field body (3 fields: 44, 4 fields: 54).
++ CWorldInit() : Component(0), ScavengeWorld(0), PlayerManager(0), DefinitionManager(0), DisplayEngine(0) {}
++#else
+  CWorldInit();
++#endif
+  CMainGameComponent* Component;
+  const CWorld* ScavengeWorld;
+  CPlayerManager* PlayerManager;
+  const CGameDefinitionManager* DefinitionManager;
+  CDisplayEngine* DisplayEngine;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CWorldInit)==20);
++FABLE_STATIC_ASSERT_AT(15, sizeof(CWorldInit)==20);
+ #endif
+--- a/rebuild/include/engine/CMainGameComponent.h
++++ b/rebuild/include/engine/CMainGameComponent.h
+@@ -109,6 +109,14 @@
+     void InitParticleEngine();
+     static void FABLE_FASTCALL AppReinitFunc(void*);
+ #endif
++#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_EVENTPACKAGE_INIT_DECLS
++protected:
++    // NF571 header-lane opt-in (F571-4, row 0x0041735A InitWorld): Ego_r.pdb / FableWin.pdb protected
++    // ?InitEventPackageLoading@CMainGameComponent@@IAE_NPB_W@Z / ?InitEventPackageSaving@..@IAE_NPB_W@Z (retail builds without a native
++    // wchar_t: ..PBG@Z), out of line at 0x00416056 / 0x004160CC (landed rows). Declarations only.
++    bool InitEventPackageLoading(const wchar_t* fileName);                      // 0x00416056
++    bool InitEventPackageSaving(const wchar_t* fileName);                       // 0x004160CC
++#endif
+ #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INITSOUND
+ protected:
+     // Retail opt-in (Codex 2026-11-10): both PDB InitSound names and native00417a58/caller00418886.

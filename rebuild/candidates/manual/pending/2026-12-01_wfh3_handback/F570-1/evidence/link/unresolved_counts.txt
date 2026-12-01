@@ -1,0 +1,13 @@
+unit_0 unresolved_unique 108
+unit_1 unresolved_unique 106
+control_0 unresolved_unique 106
+control_1 unresolved_unique 106
+--- unit_0 v unit_1 (mangled names)
+6d5
+< ??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ
+11d9
+< ??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ
+106c104
+< ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABUCSubtitledMessage@2@@Z
+---
+> ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABVCSubtitledMessage@@@Z

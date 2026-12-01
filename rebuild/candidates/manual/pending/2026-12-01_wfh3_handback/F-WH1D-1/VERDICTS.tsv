@@ -1,0 +1,2 @@
+unit	item	rows	verdict	note
+wh3a_fwh1d_1	F-WH1D-1	00b33010	ready	self port onto engine/CEnginePrimitiveRenderer.h (new add-only _RENDER); closes 0x00B32AD0 (split_fixable -> agree_pdb) and T3 nf297 412; one probe

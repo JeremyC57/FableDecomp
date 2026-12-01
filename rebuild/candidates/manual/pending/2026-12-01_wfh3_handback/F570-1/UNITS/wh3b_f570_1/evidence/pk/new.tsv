@@ -1,0 +1,7 @@
+# leaf ??0CActionTalkToThing@NTCScriptedControl@@QAE@AAUCThing@1@PBD1ABUCCharStringValue@1@22_N3@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CSubtitledMessageArray@NTCScriptedControl@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCSubtitledMessage@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCharStringValue@NTCScriptedControl@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1CSubtitledMessageArray@NTCScriptedControl@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??1CActionTalkToThing@NTCScriptedControl@@UAE@XZ

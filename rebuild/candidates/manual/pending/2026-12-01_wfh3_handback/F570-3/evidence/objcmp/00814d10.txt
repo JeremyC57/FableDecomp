@@ -1,0 +1,4 @@
+graded True ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@QBE_NPAVCThing@@ABVC3DVector@@1PAV3@2J@Z
+leaf_raw_equal True leaf_masked_equal True 127 127
+DEF ??0CSphere@NBBBMaths@@QAE@ABVC3DVector@@M@Z - -> pickany/code
+DEF ??0CSphere@NBBBMaths@@QAE@MABVC3DVector@@@Z pickany/code -> -

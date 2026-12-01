@@ -1,0 +1,19 @@
+00717d40 NTCScriptedControl::CActionTalkToThing::CActionTalkToThing RELOCATION_MATCH
+OK   004cdb70 +97    split_fixable    ??0CSubtitledMessage@@QAE@XZ   [landed: ??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ]
+FAIL 004cebb0 +84    split_fixable    ?GetMessagesFromTextName@NTCScriptedControl@@YIXPAUCSubtitledMessageArray@1@PBD1J@Z   [landed: ?GetMessagesFromTextName@@YIXPAUCSubtitledMessageArray@@PBD1J@Z,?GetMessagesFromTextName@CSubtitledMessage@@SIXAAV?$CArray@VCSubtitledMessage@@@@PBD1W4ETextGrou]
+OK   004d1db0 +ac    split_fixable    ??1CSubtitledMessage@@QAE@XZ   [landed: ??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ]
+FAIL 00717950 +20    split_fixable    ??0CActionTalkBase@NTCScriptedControl@@QAE@PAUCThing@1@_N11@Z   [landed: ??0CActionTalkBase@@QAE@PAVCThing@@_N11@Z,??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z]
+FAIL 00717d40 self   split_unknown    ??0CActionTalkToThing@NTCScriptedControl@@QAE@AAUCThing@1@PBD1ABUCCharStringValue@1@22_N3@Z   [landed: ??0CActionTalkToThing@NTCScriptedControl@@QAE@PAUCThing_Retail@@PBD1ABVCCharString@@22_N3@Z]
+DEBT 0071a160 +b9    split_unknown    ??4CSubtitledMessageArray@NTCScriptedControl@@QAEAAU01@ABU01@@Z   [landed: ??4CSubtitledMessageArray@@QAEAAU0@ABU0@@Z]
+FAIL 0071a5c0 +a3    split_unknown    ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABVCSubtitledMessage@@@Z   [landed: ?resize@?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEXIABVCSubtitledMessage@@@Z,?resize@CSubtitledMessageArray@NTCScriptedContro]
+FAIL 0099ec30 +45    split_fixable    ??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z   [landed: ??0CCharString@@QAE@ABV0@@Z,??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@Q]
+OK   00bfea14 +f8    agree_std        _free
+OK   012659c8 +33    split_fixable    ??_7CActionTalkToThing@NTCScriptedControl@@6B@   [landed: ??_7CActionTalkToThing@@6B@]
+FAIL 013b8790 +be    split_fixable    ?g_pPlayerGui@NTCScriptedControl@@3PAVCPlayerGui_DonorPDB@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A,?g_GlobalCountedPointer@]
+FAIL RELOC_NAME: ??0CCharStringValue@NTCScriptedControl@@QAE@ABU01@@Z -> 0099ec30 labelled 'CCharString::CCharString'
+FAIL RELOC_NAME: ?g_pPlayerGui@NTCScriptedControl@@3PAVCPlayerGui_DonorPDB@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+FAIL LOCAL_CLASS CSubtitledMessageArray: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCharStringValue: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CActionTalkBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CActionTalkToThing: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

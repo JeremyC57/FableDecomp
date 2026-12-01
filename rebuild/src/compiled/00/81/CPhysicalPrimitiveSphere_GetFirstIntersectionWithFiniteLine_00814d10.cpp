@@ -12,6 +12,8 @@
 // radius reads the def radius first and replaces it by the creature's combat radius under the flag (an inline
 // GetPhysicsRadius); the CSphere temporary takes the radius then the centre; the sixth argument is unused; `ret 18h`.
 #include "engine/C3DVector.h"
+#define FABLE_RETAIL_CSPHERE_INLINE_CTOR
+#include "engine/CSphere.h"
 struct CThingDef_Physics {                         // the thing's definition (only the collision radius is read)
     unsigned char _pad[0x34];
     float         CollisionRadius;                 // +0x34
@@ -37,19 +39,13 @@ inline float CThing::GetPhysicsRadius()
 // Naming (NF570, 2026-12-01): callee-only rebind of the two callees to their PDB spellings (T1 tracker; the target self rows' Leaf):
 //   0x00A58790 ?GetFirstIntersectionWithFiniteLine@CSphere@NBBBMaths@@QBE_NABVC3DVector@@0AAV3@1@Z (was
 //     ?GetFirstIntersectionWithFiniteLine@CSphere@@QBE_NABVC3DVector@@0PAV2@1@Z): the row-local sphere takes engine/CSphere.h's
-//     namespace and reference parameters (NF544-1; the header's constructor is out of line, retail builds the temporary inline,
-//     so the local inline constructor stays); the out pointers are passed as references (never null-tested or reseated here).
+//     namespace and reference parameters (NF544-1); the out pointers are passed as references (never null-tested or reseated here).
 //   0x00814C70 ?GetSphereBase@CPhysicalPrimitiveSphere@NHitLocations@@QBE?AVC3DVector@@ABVCThing@@@Z (was
 //     ?GetDummyObjectOrigin@CPhysicalPrimitiveSphere@@QBE?AVC3DVector@@PAVCThing@@@Z): engine/NHitLocations_CPhysicalPrimitiveSphere.h
 //     declares it public; bodiless declaration here (the header pulls STLport and the shared CThing), called on the same `this`.
-namespace NBBBMaths {
-class CSphere { public:
-    float     Radius;                              // +0x00
-    C3DVector Base;                                // +0x04
-    CSphere(float radius, const C3DVector& base) : Radius(radius), Base(base) { }
-    bool GetFirstIntersectionWithFiniteLine(const C3DVector& start, const C3DVector& end, C3DVector& point, C3DVector& normal) const;   // 0x00A58790
-};
-}
+// Header port (F570-3, WH3E, 2026-12-01): the row-local NBBBMaths::CSphere view gives way to engine/CSphere.h. Its opt-in
+//   FABLE_RETAIL_CSPHERE_INLINE_CTOR supplies the inline constructor body in FableWin.pdb's parameter order
+//   (??0CSphere@NBBBMaths@@QAE@ABVC3DVector@@M@Z: base, radius); the members still initialise Radius (+0x00) then Base (+0x04).
 namespace NHitLocations {
 class CPhysicalPrimitiveSphere { public: C3DVector GetSphereBase(const CThing& thing) const; };   // 0x00814C70
 }
@@ -73,6 +69,6 @@ struct CPhysicalPrimitiveSphere {
 bool CPhysicalPrimitiveSphere::GetFirstIntersectionWithFiniteLine(CThing* thing, const C3DVector& start, const C3DVector& end, C3DVector* point, C3DVector* normal, long unused) const
 {
     C3DVector centre = reinterpret_cast<const NHitLocations::CPhysicalPrimitiveSphere*>(this)->GetSphereBase(*thing);
-    NBBBMaths::CSphere sphere(GetRadius(thing), centre);
+    NBBBMaths::CSphere sphere(centre, GetRadius(thing));
     return sphere.GetFirstIntersectionWithFiniteLine(start, end, *point, *normal);
 }

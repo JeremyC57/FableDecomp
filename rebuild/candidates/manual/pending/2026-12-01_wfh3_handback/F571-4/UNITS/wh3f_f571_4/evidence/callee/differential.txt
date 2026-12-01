@@ -1,0 +1,35 @@
+built_len 190 190 retail 190
+built_sha1 EQ (HEAD = new)
+hard HEAD []
+hard new []
+offsets HEAD [32, 45, 61, 76, 82, 88, 97, 105, 111, 121, 129, 144, 166, 174]
+offsets new [32, 45, 61, 76, 82, 88, 97, 105, 111, 121, 129, 144, 166, 174]
+SAME 0x20 0044c6b0 ?Get@CGameDefinitionManager@@SIAAV1@XZ
+SAME 0x2d 00bfea1a ??2@YAPAXI@Z
+DIFF 0x3d 004a67d0 ?Construct@WorldObj@@QAEPAU1@PAUWorldCtx@@@Z -> ??0CWorld@@QAE@ABVCWorldInit@@@Z 
+DIFF 0x4c 004193e8 ?DeleteData@CountedPtr@@QAEXPAUWorldObj@@@Z -> ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z 
+SAME 0x52 013b85f8 ?g_flag1@@3EA
+SAME 0x58 013b8660 ?GEventPackageFileName@@3VCWideString@@A
+SAME 0x61 0099af00 ??BCWideString@@QBEPBGXZ
+SAME 0x69 00416056 ?InitEventPackageLoading@CMainGameComponent@@IAE_NPBG@Z
+SAME 0x6f 013b85f7 ?g_flag2@@3EA
+SAME 0x79 0099af00 ??BCWideString@@QBEPBGXZ
+SAME 0x81 004160cc ?InitEventPackageSaving@CMainGameComponent@@IAE_NPBG@Z
+DIFF 0x90 0099ebf0 ??0CCharString2@@QAE@HH@Z -> ??0CCharString@@QAE@PBDJ@Z 
+SAME 0xa6 009e9f40 ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z
+DIFF 0xae 0099eae0 ??1CCharString2@@QAE@XZ -> ??1CCharString@@QAE@XZ 
+# absolute (new): symbol, target, target self, verdict
+SELF_EQ 0044c6b0 ?Get@CGameDefinitionManager@@SIAAV1@XZ self=?Get@CGameDefinitionManager@@SIAAV1@XZ split_fixable
+SELF_EQ 00bfea1a ??2@YAPAXI@Z self=??2@YAPAXI@Z agree_pdb
+SELF_EQ 004a67d0 ??0CWorld@@QAE@ABVCWorldInit@@@Z self=??0CWorld@@QAE@ABVCWorldInit@@@Z split_fixable
+SELF_NE 004193e8 ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z self=?SetData@T@@QAEXPAUObj@@@Z split_unknown
+SELF_NE 013b85f8 ?g_flag1@@3EA self=- agree_unverified
+SELF_NE 013b8660 ?GEventPackageFileName@@3VCWideString@@A self=- agree_pdb
+SELF_EQ 0099af00 ??BCWideString@@QBEPBGXZ self=??BCWideString@@QBEPBGXZ agree_descriptive
+SELF_EQ 00416056 ?InitEventPackageLoading@CMainGameComponent@@IAE_NPBG@Z self=?InitEventPackageLoading@CMainGameComponent@@IAE_NPBG@Z agree_descriptive
+SELF_NE 013b85f7 ?g_flag2@@3EA self=- agree_unverified
+SELF_EQ 0099af00 ??BCWideString@@QBEPBGXZ self=??BCWideString@@QBEPBGXZ agree_descriptive
+SELF_EQ 004160cc ?InitEventPackageSaving@CMainGameComponent@@IAE_NPBG@Z self=?InitEventPackageSaving@CMainGameComponent@@IAE_NPBG@Z agree_descriptive
+SELF_EQ 0099ebf0 ??0CCharString@@QAE@PBDJ@Z self=??0CCharString@@QAE@PBDJ@Z split_fixable
+SELF_EQ 009e9f40 ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z self=?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z split_fixable
+SELF_EQ 0099eae0 ??1CCharString@@QAE@XZ self=??1CCharString@@QAE@XZ split_fixable

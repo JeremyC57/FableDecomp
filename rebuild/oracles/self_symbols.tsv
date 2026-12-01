@@ -28807,3 +28807,4 @@ address	symbol	status	leaf_given
 004c7ca0	?GetJoystickDeviceNumber@CThing@@QBEJXZ	RELOCATION_MATCH	?GetJoystickDeviceNumber@CThing@@QBEJXZ
 00687c80	?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z	RELOCATION_MATCH	?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z
 0068e4d0	?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ	RELOCATION_MATCH	?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ
+00734320	?ResetBlockPercentageChance@CTCCombat@@QAEXXZ	RELOCATION_MATCH	?ResetBlockPercentageChance@CTCCombat@@QAEXXZ

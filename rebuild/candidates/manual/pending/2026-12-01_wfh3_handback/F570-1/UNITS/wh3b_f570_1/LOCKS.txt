@@ -1,0 +1,2 @@
+address	owner	state	note
+00717d40	WH3B	released	taken 2026-12-01 with LANDING_IN_PROGRESS absent (after the wfn1 landing); released at hand-back

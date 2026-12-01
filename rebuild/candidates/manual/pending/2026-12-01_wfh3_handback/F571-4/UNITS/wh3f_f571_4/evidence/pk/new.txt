@@ -1,0 +1,4 @@
+# leaf ?InitWorld@CMainGameComponent@@IAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0CWorldInit@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?get@?$scoped_ptr@VCPlayerManager@@@boost@@QBEPAVCPlayerManager@@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ

@@ -1,0 +1,22 @@
+# own sandbox base (HEAD) v unit run (relabel + TABLE_CHANGES + row + SELF_SYMBOLS); every address whose status / n / spellings / catalog changed
+004193e8	split_unknown n2 -> split_fixable n2	ok	catalog CCountedPointer<CEditTransactionBase>::DeleteData -> boost::scoped_ptr<CWorld>::reset	pdb_spelling - -> ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z
+   new spellings: ?SetData@T@@QAEXPAUObj@@@Z (self) || ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z (0041735a)
+004a67d0	split_fixable n2 -> agree_pdb n1	ok	catalog CWorld::CWorld -> CWorld::CWorld	pdb_spelling ??0CWorld@@QAE@ABVCWorldInit@@@Z -> ??0CWorld@@QAE@ABVCWorldInit@@@Z
+   new spellings: ??0CWorld@@QAE@ABVCWorldInit@@@Z (0041735a,self)
+0099eae0	split_fixable n55 -> split_fixable n54	ok	catalog CCharString::~CCharString -> CCharString::~CCharString	pdb_spelling ??1CCharString@@QAE@XZ -> ??1CCharString@@QAE@XZ
+   new spellings: ??1CCharString@@QAE@XZ (00433530,00443cf0,008fd2ca,self) || ??1CCharString@N006d41f0@@QAE@XZ (006d41f0) || ??1CCharString@NErase005dcf70@@QAE@XZ (005dcf70) || ??1CCharString@NFactory007f1b70@@QAE@XZ (007f1b70) || ??1CCharString@NManager00820e20@@QAE@XZ (00820e20) || ??1CCharString@NUISystem@@QAE@XZ (00546140) || ??1CCharString@X_006e11f0@@QAE@XZ (006e11f0) || ??1CCharString@X_009eb590@@QAE@XZ (009eb590) || ??1CCharString@std@@QAE@XZ (004d0f80) || ??1CInstanceCountedBase@@UAE@XZ (005e0de0) || ??1CSectionName@@QAE@XZ (004ff490) || ??1CSubObj@@QAE@XZ (00455c1d) || ??1InitGuard@@QAE@XZ (00438570) || ??1ScopedGuard@@QAE@XZ (00699090) || ??1StrA@@QAE@XZ (0056c820) || ??1StrRefB@@QAE@XZ (004b8110) 
+0099ebf0	split_fixable n11 -> split_fixable n10	ok	catalog CCharString::CCharString -> CCharString::CCharString	pdb_spelling ??0CCharString@@QAE@PBDJ@Z -> ??0CCharString@@QAE@PBDJ@Z
+   new spellings: ??0CCharString@@QAE@PBDH@Z (006ac910) || ??0CCharString@@QAE@PBDJ@Z (00636e90,self) || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z (007f1b70) || ??0CCharString@X_006e11f0@@QAE@PBDH@Z (006e11f0) || ??0CRetailString@@QAE@PBDJ@Z (00692c80) || ??0CSectionName@@QAE@PBDH@Z (004ff490) || ??0InitGuard@@QAE@PAHH@Z (00438570) || ??0ScopedGuard@@QAE@PBDH@Z (00699090) || ?ctor@CCharString@@QAEXPBDH@Z (008b4820) || ?ctor@Str@@QAEXPBDH@Z (008902e0)
+NEW_SPLIT 0
+count agree_descriptive 2085 -> 2085 
+count agree_pdb 32762 -> 32763 *
+count agree_std 5343 -> 5343 
+count agree_unverified 3610 -> 3610 
+count rtti_conflict 95 -> 95 
+count rtti_identified 1972 -> 1972 
+count split_fixable 3696 -> 3696 
+count split_pdb_multi 45 -> 45 
+count split_unknown 6194 -> 6193 *
+count standin 8392 -> 8392 
+count unmeasured 17 -> 17 
+# own base v lwh2/post_trk: 29 addresses differ; unit addresses among them: []

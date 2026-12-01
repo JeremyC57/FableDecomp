@@ -1,0 +1,13 @@
+Definer link expectation (written before the run, WH3F 2026-12-01).
+Set: HEAD objects (census_cc, catalog flags) of the rows whose selfs the new row names or whose symbols it calls:
+  004a67d0 (??0CWorld@@QAE@ABVCWorldInit@@@Z), 0099ebf0 (??0CCharString@@QAE@PBDJ@Z), 0099eae0 (??1CCharString@@QAE@XZ),
+  00416056 / 004160cc (InitEventPackageLoading / Saving), 0044c6b0 (CGameDefinitionManager::Get), 004193e8 (self ?SetData@T@@..., stand-in),
+  plus 0041735a: set 0 = HEAD object, set 1 = new object (overlay).
+No landed row's // Leaf: names a symbol the unit gains (grep of rebuild/src for ??0CWorldInit@@QAE@XZ, ??C?$scoped_ptr@VCWorld@@...,
+  ?get@?$scoped_ptr@VCPlayerManager@@...: 0 lines).
+unit: duplicates HEAD 0 -> new 0, added 0 (the three gained copies are pick-any COMDATs).
+control (set 1 + a planted second copy of the new object): added exactly 1 duplicate, ?InitWorld@CMainGameComponent@@IAEXXZ (the strong self);
+  the literal and __real are pick-any.
+Unresolved (unique mangled names): new = HEAD - 3: the four stand-ins ?Construct@WorldObj@@..., ?DeleteData@CountedPtr@@...,
+  ??0CCharString2@@QAE@HH@Z, ??1CCharString2@@QAE@XZ go (CWorld ctor / CCharString ctor+dtor now resolve to their rows), and
+  ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z comes in (0x004193E8's landed self is the stand-in ?SetData@T@@QAEXPAUObj@@@Z).

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00734320   RELOCATION_MATCH PASS   Dtor_ResetBlockPercentageChance_CCoBase_00734320
+
+WINS: 1
+  00734320 RELOCATION_MATCH _global::?ResetBlockPercentageChance@CTCCombat@@QAEXXZ
+rc=0

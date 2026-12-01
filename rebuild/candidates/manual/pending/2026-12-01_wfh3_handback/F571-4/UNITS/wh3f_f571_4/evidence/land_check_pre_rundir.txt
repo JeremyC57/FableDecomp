@@ -1,0 +1,4 @@
+FAIL screen: 2 finding(s)
+      spaced hex dump head/payload.json
+      spaced hex dump orig/0041735a.cpp
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfh3/F571-4/work/lc_pre/UNEXPECTED.txt

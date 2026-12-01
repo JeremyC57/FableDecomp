@@ -1,0 +1,2 @@
+address	verdict	unit	probe	reason
+0x00AC1160	held	-	p2 RELOCATION_MATCH (header CCountedPointer + GETMAP + same-TU proper-named finder bodies)	landing p2 adds 2 duplicate strong definers (?FindFirstMap@C3DMeshFileMaterialChunk@@QBE... / ?FindNextMap@C3DMeshFileMaterialChunk@@QBE..., COMDAT selection NoDuplicates) of the landed 0x00AC0E50 / 0x00AC0EE0 leaves: definer-link gate fails; needs ruling RWH3C-1

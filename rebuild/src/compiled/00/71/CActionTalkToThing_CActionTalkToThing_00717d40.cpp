@@ -1,7 +1,7 @@
 // CActionTalkToThing::CActionTalkToThing(CThing&, const char*, const char*, const CCharStringValue&, const CCharStringValue&, const CCharStringValue&, bool, bool) -- initialize a question-talk action, retain its three button strings, and load its subtitle messages
 // Leaf: ??0CActionTalkToThing@
 // Retail: Fable.exe 0x00717d40, length 267; `ret 20h`.
-// Callees: CActionTalkBase::CActionTalkBase @ 0x00717950; CCharString copy construction @ 0x0099ec30; GetMessagesFromTextName @ 0x004cebb0; CArray<CSubtitledMessage>::operator= @ 0x0071a160; CSubtitledMessage copy construction @ 0x004cdb70; CSubtitledMessage destruction @ 0x004d1db0; global CPlayerGui @ 0x013b8790.
+// Callees: CActionTalkBase::CActionTalkBase @ 0x00717950; CCharString copy construction @ 0x0099ec30; GetMessagesFromTextName @ 0x004cebb0; CArray<CSubtitledMessage>::operator= @ 0x0071a160; CSubtitledMessage::CSubtitledMessage() @ 0x004cdb70; CSubtitledMessage::~CSubtitledMessage() @ 0x004d1db0 (Ego_r.pdb / FableWin.pdb ??0 / ??1CSubtitledMessage@@QAE@XZ); global CPlayerGui @ 0x013b8790.
 // Native vtable slots are base [dtor, Update, OnActivate, OnAdd, pure GetActionName() const, OnCleanup] and derived [dtor, Update, OnActivate, OnAdd, GetActionName() const, OnCleanup, DisplayText]. Retail CSubtitledMessage is 0x44 bytes: the three donor 0x14-byte vector maps are 0x10-byte native maps. The base message array is at +0x30; button strings are at +0x94/+0x98/+0x9c.
 #include "fable_string.h"
 #define CPlayerGui CPlayerGui_DonorPDB
@@ -10,9 +10,16 @@
 #include "engine/CSubtitleRenderer.h"
 
 extern "C" void __cdecl free(void* p);   // 0x00BFEA14 is the MSVCR71 free import thunk (the CRT free, not a namespace function)
+// The message class is the PDB global CSubtitledMessage of engine/CSubtitledMessage.h (F570-1: its default constructor and
+// destructor through FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR), not a row-local NTCScriptedControl class.
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR
+#include "engine/CSubtitledMessage.h"
 namespace NTCScriptedControl {
 struct CThing;
-struct CSubtitledMessage { unsigned char nativeFields[0x44]; CSubtitledMessage(); CSubtitledMessage(const CSubtitledMessage&); ~CSubtitledMessage(); };
+using ::CSubtitledMessage;
 struct CSubtitledMessageArray {
     CSubtitledMessage* first; CSubtitledMessage* last; CSubtitledMessage* end;
     CSubtitledMessageArray() : first(0), last(0), end(0) {}

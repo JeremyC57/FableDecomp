@@ -1,0 +1,4 @@
+engine/CSubtitledMessage.h                         pinned 0
+total pinned 0
+overlay unchanged by pin_asserts (cmp-equal)
+header has no FABLE_STATIC_ASSERT and no __LINE__ (grep)

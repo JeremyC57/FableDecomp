@@ -1,0 +1,6 @@
+?ResetBlockPercentageChance@CTCCombat@@QAEXXZ egor=1 fablewin=1 egod=0
+??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ egor=1 fablewin=1 egod=0
+?StatGetTypeName@CCombatAbilityBlockUnarmedAttackDef@@SI?AVCCharString@@XZ egor=0 fablewin=1 egod=0
+?StatGetTypeName@CCombatAbilityBlockLightWeaponAttackDef@@SI?AVCCharString@@XZ egor=0 fablewin=1 egod=0
+?StatGetTypeName@CCombatAbilityBlockHeavyWeaponAttackDef@@SI?AVCCharString@@XZ egor=0 fablewin=1 egod=0
+?StatGetTypeName@CCombatAbilityBlockProjectileWeaponAttackDef@@SI?AVCCharString@@XZ egor=0 fablewin=1 egod=0

@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+replace	@sub_A_00739030@4 -> ??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ	00739030	00734320	WH3D F568-1 (re-derived from the vland-graded new object, reloc_identity.check, call at +0x4): = the 0x00739030 landed self (tracker rec self_leaf); old-spelling census: @sub_A_00739030@4 is emitted only by 0x00734320's HEAD source (and its test), so the line is replaced, not kept
+replace	@sub_B_00739140@4 -> ??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739140	00734320	WH3D F568-1: call at +0xB = the 0x00739140 landed self; census: only 0x00734320 emits @sub_B_00739140@4
+replace	@sub_C_00739250@4 -> ??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739250	00734320	WH3D F568-1: call at +0x12 = the 0x00739250 landed self; census: only 0x00734320 emits @sub_C_00739250@4
+replace	@sub_D@4 -> ??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739360	00734320	WH3D F568-1: tail jmp at +0x1A = the 0x00739360 landed self; census: only 0x00734320 emits @sub_D@4

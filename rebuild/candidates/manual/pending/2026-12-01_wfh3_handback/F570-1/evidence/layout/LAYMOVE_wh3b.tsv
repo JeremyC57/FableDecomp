@@ -1,0 +1,9 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00717d40	NTCScriptedControl::CSubtitledMessage	sizeof	sizeof=68	CSubtitledMessage	sizeof	sizeof=68	SAME_OFFSET
+00717d40	NTCScriptedControl::CSubtitledMessageArray	sizeof	sizeof=12	NTCScriptedControl::CSubtitledMessageArray	sizeof	sizeof=12	SAME_OFFSET
+00717d40	NTCScriptedControl::CActionTalkBase	sizeof	sizeof=144	NTCScriptedControl::CActionTalkBase	sizeof	sizeof=144	SAME_OFFSET
+00717d40	NTCScriptedControl::CActionTalkBase	Messages	48	NTCScriptedControl::CActionTalkBase	Messages	48	SAME_OFFSET
+00717d40	NTCScriptedControl::CActionTalkToThing	sizeof	sizeof=160	NTCScriptedControl::CActionTalkToThing	sizeof	sizeof=160	SAME_OFFSET
+00717d40	NTCScriptedControl::CActionTalkToThing	AddedDuringCutscene	144	NTCScriptedControl::CActionTalkToThing	AddedDuringCutscene	144	SAME_OFFSET
+00717d40	NTCScriptedControl::CActionTalkToThing	QuestionButton1	148	NTCScriptedControl::CActionTalkToThing	QuestionButton1	148	SAME_OFFSET
+00717d40	NTCScriptedControl::CActionTalkToThing	QuestionButton3	156	NTCScriptedControl::CActionTalkToThing	QuestionButton3	156	SAME_OFFSET

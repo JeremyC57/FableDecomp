@@ -1,11 +1,29 @@
+// Behaviour test for CTCCombat::ResetBlockPercentageChance (0x00734320): the four member-template instances, Unarmed / LightWeapon /
+// HeavyWeapon / ProjectileWeapon, in that order, each on the same `this`. Self-contained model (the row object is not linked); the model's
+// classes carry test-only names (no engine header declares them), so the test redefines no shared-header class (name_gate, WH3D).
 #include <cstdio>
-static int g_order[8]; static int g_n=0; static void* g_self;
-struct Obj { int tag; };
-void __fastcall sub_A_00739030(void* self){ g_order[g_n++]=1; g_self=self; }
-void __fastcall sub_B_00739140(void* self){ g_order[g_n++]=2; }
-void __fastcall sub_C_00739250(void* self){ g_order[g_n++]=3; }
-void __fastcall sub_D(void* self){ g_order[g_n++]=4; }
-void __fastcall Dest_val_allocator(void* self){ sub_A_00739030(self); sub_B_00739140(self); sub_C_00739250(self); sub_D(self); }
-int main(){ Obj o; o.tag=99; Dest_val_allocator(&o);
-  int ok=(g_n==4)&&g_order[0]==1&&g_order[1]==2&&g_order[2]==3&&g_order[3]==4&&(g_self==&o);
-  printf(ok?"DESTVAL_OK\n":"DESTVAL_FAIL\n"); return 0; }
+static int g_order[8]; static int g_n = 0; static const void* g_this[8];
+struct UnarmedBlockTag { enum { ID = 1 }; };
+struct LightWeaponBlockTag { enum { ID = 2 }; };
+struct HeavyWeaponBlockTag { enum { ID = 3 }; };
+struct ProjectileWeaponBlockTag { enum { ID = 4 }; };
+class CombatModel { public:
+    int tag;
+    template<class T> void ResetBlockPercentageChance() { g_this[g_n] = this; g_order[g_n++] = T::ID; }
+    void ResetBlockPercentageChance()
+    {
+        ResetBlockPercentageChance<UnarmedBlockTag>();
+        ResetBlockPercentageChance<LightWeaponBlockTag>();
+        ResetBlockPercentageChance<HeavyWeaponBlockTag>();
+        ResetBlockPercentageChance<ProjectileWeaponBlockTag>();
+    }
+};
+int main()
+{
+    CombatModel c; c.tag = 99;
+    c.ResetBlockPercentageChance();
+    int ok = (g_n == 4) && g_order[0] == 1 && g_order[1] == 2 && g_order[2] == 3 && g_order[3] == 4;
+    for (int i = 0; i < 4; ++i) if (g_this[i] != &c) ok = 0;
+    std::printf(ok ? "DESTVAL_OK\n" : "DESTVAL_FAIL\n");
+    return ok ? 0 : 1;
+}

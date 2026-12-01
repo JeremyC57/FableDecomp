@@ -1,0 +1,6 @@
+objeq sample (22 rows, HEAD payload graded by repo vland.py --recheck-landed with no overlay v the overlay; work/oq_*):
+- 19 rows SYMS_EQUAL SECTIONS_EQUAL. 3 rows (0x00869020, 0x004D3533, 0x00D0D910) differ ONLY in anonymous-namespace hashes (?A0x<hash>):
+  with ?A0x[0-9a-f]+ normalised, symbols 0 diff and sections (bytes + relocations) 0 diff for all three.
+- Control (one extra HEAD compile of 0x00869020 with ccl.py in another directory): HEAD vland wd ?A0xa4acbd28, HEAD ccl ?A0xd1b0bf2c,
+  overlay vland wd ?A0xcd686aab: VC7.1 derives the hash per compile (path / time), so two HEAD compiles already differ. Not header-induced.
+- vland grades: all 22 PASS (MATCH / RELOCATION_MATCH) both sides, identical grade lines; WARN lines identical HEAD v new.

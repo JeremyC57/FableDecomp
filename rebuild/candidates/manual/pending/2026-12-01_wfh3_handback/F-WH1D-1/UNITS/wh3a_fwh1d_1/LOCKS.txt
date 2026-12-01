@@ -1,0 +1,2 @@
+address	owner	state
+00b33010	WH3A	taken at HEAD 3cbf82b96b with the marker absent; released at hand-back

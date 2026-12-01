@@ -1,0 +1,10 @@
+graded True ??0CActionTalkToThing@NTCScriptedControl@@QAE@AAUCThing@1@PBD1ABUCCharStringValue@1@22_N3@Z
+leaf_raw_equal True leaf_masked_equal True 267 267
+DEF ??_GCSubtitledMessage@@QAEPAXI@Z - -> pickany/code
+DEF ??_GCSubtitledMessage@NTCScriptedControl@@QAEPAXI@Z pickany/code -> -
+UND ??0CSubtitledMessage@@QAE@XZ - new
+UND ??0CSubtitledMessage@NTCScriptedControl@@QAE@XZ head -
+UND ??1CSubtitledMessage@@QAE@XZ - new
+UND ??1CSubtitledMessage@NTCScriptedControl@@QAE@XZ head -
+UND ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABUCSubtitledMessage@2@@Z head -
+UND ?resize@CSubtitledMessageArray@NTCScriptedControl@@QAEXKABVCSubtitledMessage@@@Z - new

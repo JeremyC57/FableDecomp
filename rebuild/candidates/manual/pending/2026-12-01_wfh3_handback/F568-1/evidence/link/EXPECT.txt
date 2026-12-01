@@ -1,0 +1,20 @@
+Definer link (RHP8-6), expectations written BEFORE the run (WH3D, F568-1). Inputs measured first (comdat_selection.txt, llvm-readobj):
+- Definer set (grep of every landed `// Leaf:` line against the 77 symbols the new object gains): the four instance rows 0x00739030 /
+  0x00739140 / 0x00739250 / 0x00739360 (Leafs = the four ??$ResetBlockPercentageChance instances) and the four GetSubDef rows 0x007380D0 /
+  0x007381F0 / 0x007382B0 / 0x00738370 (Leafs = the four ??$GetSubDef<T>). The owners of the other EQ copies (0x004292C0 / 0x00738D10 /
+  0x0041C830) have made-up selves (self_symbols: ?CMemoryAllocatorVariableSize_GetNoAllocatedAreas@@YAKPAUNode@@@Z, ?lower_bound@CCombatAbilityMap@@...,
+  ?NotEqual@CP@@QBE_NPBU1@@Z), not the gained std spellings: no definer. No landed row binds 0x00734320 (reloc_bindings column 2: 0 lines).
+- COMDAT selection, measured: the four instance symbols are Any in each instance row's HEAD object AND Any in the new object. GetSubDef<T>
+  is NoDuplicates in its own row (explicit specialization), Any in the instance rows and Any in the new object. The new self
+  ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ is the new object's only non-Any external definition (NoDuplicates); the other 77 are Any.
+Sets: A = HEAD 00734320 object + the eight HEAD definer objects; B = new 00734320 object (vland ns) + the same eight; control C = B + a
+planted second copy of the new object.
+Decision rule (the ruling's question): any LNK2005 / LNK4006 line naming a ??$ResetBlockPercentageChance instance in B means the instance rows'
+own definitions collide with the unit's copies and the four instance rows join the unit on the same _BODY; zero such lines (and one
+definition of each instance in B's .map) means Any v Any merges silently and the instance rows stay out of the unit.
+Expected:
+- A: LNK4006 (by symbol) on the four ??$GetSubDef<T> (each instance row's Any copy v its row's NoDuplicates specialization); nothing else.
+- B: the same four GetSubDef symbols only (the unit's Any copy adds lines on symbols A already duplicates): added BY SYMBOL over A = 0;
+  0 lines naming an instance symbol -> instance rows do NOT join.
+- C over B: exactly +1 by symbol, ?ResetBlockPercentageChance@CTCCombat@@QAEXXZ (NoDuplicates v NoDuplicates); every other symbol of the
+  plant is Any and merges silently.

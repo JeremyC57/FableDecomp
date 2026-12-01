@@ -1,0 +1,5 @@
+Positive control for noflag_why6.py (the reader that called all 2,748 unflagged rows NOT_INCLUDED): 94 plant-FLAGGED rows (CTCCombat.h
+closure 80, AttackDef closure 4 (each AttackDef header's 4 rows are the same), 11 stratified flagged fable_map.h rows), source and test.
+- All 94 rows: the source opens at least one edited header (INCLUDED); the 83 NOT_INCLUDED lines are all tests (self-contained tests).
+- Every CTCCombat.h closure row's source opens engine/CTCCombat.h (80 / 80); the 4 AttackDef rows open all four AttackDef headers and fable_map.h.
+So the reader does report INCLUDED where the planted run flagged, and the per-header "80 / 80" and "4 / 4" are per-header facts.

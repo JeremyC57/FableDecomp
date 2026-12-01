@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00ac1160   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00ac1160   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMapChunk (engine/C3DMeshFileMapChunk.h)
+00ac1160   WARN STANDIN_LEAF ?GetMap@CMaterialChunkMethods@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z (catalog C3DMeshFileMaterialChunk::GetMap; names another function)
+00ac1160   RELOCATION_MATCH PASS   GetMap
+
+WINS: 1
+  00ac1160 RELOCATION_MATCH C3DMeshFileMaterialChunk::GetMap
+rc=0

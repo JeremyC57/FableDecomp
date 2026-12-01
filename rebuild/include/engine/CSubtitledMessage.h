@@ -67,6 +67,14 @@ private:
 public:
     ~CSubtitledMessage();
 #endif
+#ifdef FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR
+    // Default constructor and destructor for callers outside the PASS30 set (F570-1, 0x00717D40's temporary).
+public:
+    CSubtitledMessage();                                    // 004CDB70 (Ego_r.pdb / FableWin.pdb ??0CSubtitledMessage@@QAE@XZ).
+#ifndef FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+    ~CSubtitledMessage();                                   // 004D1DB0 (??1CSubtitledMessage@@QAE@XZ; PASS30 declares it above).
+#endif
+#endif
 };
 
 

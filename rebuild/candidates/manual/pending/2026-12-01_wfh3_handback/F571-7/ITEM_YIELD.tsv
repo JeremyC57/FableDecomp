@@ -1,0 +1,2 @@
+item	rows_unblocked	ported	held	reason
+F571-7	0x00AC1160	0	1	GETMAP declaration is correct but insufficient; the 325v263 gap is caused by the absence of same-TU FindFirstMap/FindNextMap bodies, not by CCountedPointer; the shape that matches (p2 RELOCATION_MATCH) adds 2 strong NoDuplicates definers of landed 0x00AC0E50/0x00AC0EE0 symbols: ruling RWH3C-1

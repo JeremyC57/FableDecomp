@@ -1,0 +1,29 @@
+# old / new spelling census (text, HEAD tree): every file under rebuild/src, rebuild/tests, rebuild/include naming PreRenderLayer
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp:20://   Not changed: the row-local CEnginePrimitiveRenderer (HEAD's text) and its PreRenderLayer(long) spelling for 0x00B32AD0 (the PDB
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp:77:    void PreRenderLayer(long layer);               // 0x00B32AD0
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp:88:    PreRenderLayer(params.RenderLayer);
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0.cpp:1:// CEnginePrimitiveRenderer::PreRenderLayer(EEngineRenderLayer layer) -- before a render layer: remember the shader enables, then (except for the shadow-buffer layer) force verte
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0.cpp:2:// Leaf: ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0.cpp:4:// Identity: Ego_r.pdb 0x009D35F0 / FableWin.pdb 0x02DA92D0 ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z.
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0.cpp:10://   (PreRenderLayer / InitialiseGlobalLights declarations, the inline shader getters, EnableFog's declaration).
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0.cpp:37:void CEnginePrimitiveRenderer::PreRenderLayer(EEngineRenderLayer layer)
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_InitialiseGlobalLights_00b32300.cpp:26://   PreRenderLayer 0x00B32AD0 binds it). The CEnginePrimitiveRenderer_Methods stand-in and the local CEngineLightingManager model are gone:
+rebuild/tests/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0_test.cpp:1:// Behaviour test for CEnginePrimitiveRenderer::PreRenderLayer @ 0x00B32AD0
+rebuild/tests/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0_test.cpp:106:    void PreRenderLayer(long layer)
+rebuild/tests/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0_test.cpp:139:    r.PreRenderLayer(2);
+rebuild/tests/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0_test.cpp:141:    r.PreRenderLayer(0x1000);
+rebuild/tests/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0_test.cpp:146:    r.PreRenderLayer(0x40);
+rebuild/tests/00/b3/CEnginePrimitiveRenderer_PreRenderLayer_00b32ad0_test.cpp:148:    r.PreRenderLayer(0x80);
+rebuild/include/engine/CShaderRenderManager.h:496:    // NF68 opt-in (row 0x00B32AD0 CEnginePrimitiveRenderer::PreRenderLayer): FableWin.pdb ?GetVertexShadersEnabled@CShaderRenderManager@@QBE_NXZ
+rebuild/include/engine/CEnginePrimitiveRenderer.h:164:    // NF68 opt-in (row 0x00B32AD0): Ego_r.pdb 0x009D35F0 / FableWin.pdb 0x02DA92D0 ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z
+rebuild/include/engine/CEnginePrimitiveRenderer.h:166:    void PreRenderLayer(EEngineRenderLayer layer);                       // 0x00B32AD0
+# reloc_bindings / self_symbols lines naming PreRenderLayer
+rebuild/oracles/reloc_bindings.tsv:33502:?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z	00b32ad0	00b33010
+# landed files declaring CEngineRendererBase / LightIndexMode / ShadowsActive+SelfShadowing (the dropped row-local names)
+rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_Render_00b33010.cpp
+# names of the moved class's members in the HEAD row only: Scenes / LightIndexMode / ShadowsActive / SelfShadowing are row-local data members (no symbol)
+# llvm-nm of the 21 HEAD-tree sample objects (work/inc_h) + HEAD / new 0x00B33010 (vland objects): emitters of the old and new PreRenderLayer spellings
+inc_h/00b32ad0.obj: 00000000 T ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z;
+HEAD 00b33010.obj (vl_p1_head_ns): U ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z
+NEW 00b33010.obj (vl_p1_new_ns): U ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXW4EEngineRenderLayer@@@Z
+# result: the old spelling ?PreRenderLayer@CEnginePrimitiveRenderer@@QAEXJ@Z is declared by one landed file (0x00B33010, the row-local model this unit removes) and emitted only by HEAD 0x00B33010; after the unit no landed object emits it, so its table line is replaced (same target / witness), not rewitnessed. The new spelling is already 0x00B32AD0's defined self (T) and is declared in engine/CEnginePrimitiveRenderer.h (_PRERENDERLAYER, NF68) since before this unit (R508-2: no header inline body binds it).

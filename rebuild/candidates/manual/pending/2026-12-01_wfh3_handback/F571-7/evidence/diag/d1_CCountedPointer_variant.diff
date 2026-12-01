@@ -1,0 +1,24 @@
+194c194,214
+< #ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY
+---
+> #if defined(FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_LOCAL_RELEASE) && !defined(FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY)
+>     CCountedPointer& operator=(const CCountedPointer& other)
+>     {
+>         CCPPointerInfo* info = other.Info;
+>         T* data = other.Data;
+>         if (Info != info) {
+>             if (Info) {
+>                 --Info->RefCount;
+>                 if (!Info->RefCount) {
+>                     Info->DeleteFunc(Info->Data);
+>                     delete Info;
+>                 }
+>             }
+>             Data = data;
+>             Info = info;
+>             if (info)
+>                 ++info->RefCount;
+>         }
+>         return *this;
+>     }
+> #elif defined(FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY)

@@ -1,0 +1,9 @@
+witness	symbol	target	result
+00734320	@sub_D@4	00739360	GONE (TABLE_CHANGES replace)
+00734320	@sub_A_00739030@4	00739030	GONE (TABLE_CHANGES replace)
+00734320	@sub_B_00739140@4	00739140	GONE (TABLE_CHANGES replace)
+00734320	@sub_C_00739250@4	00739250	GONE (TABLE_CHANGES replace)
+00734320	??$ResetBlockPercentageChance@VCCombatAbilityBlockHeavyWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739250	NEW (untabled: the replace line's new symbol)
+00734320	??$ResetBlockPercentageChance@VCCombatAbilityBlockLightWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739140	NEW (untabled: the replace line's new symbol)
+00734320	??$ResetBlockPercentageChance@VCCombatAbilityBlockProjectileWeaponAttackDef@@@CTCCombat@@QAEXXZ	00739360	NEW (untabled: the replace line's new symbol)
+00734320	??$ResetBlockPercentageChance@VCCombatAbilityBlockUnarmedAttackDef@@@CTCCombat@@QAEXXZ	00739030	NEW (untabled: the replace line's new symbol)

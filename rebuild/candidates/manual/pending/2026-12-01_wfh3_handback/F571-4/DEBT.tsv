@@ -1,0 +1,4 @@
+address	debt	note
+0041735a	callee 0x004193E8 SELF_NE: the row binds ?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXPAVCWorld@@@Z, the landed self is the stand-in ?SetData@T@@QAEXPAUObj@@@Z	NAME_FIXES.tsv follow-up (respell row 0x004193E8); the tracker keeps 004193e8 split at 2 spellings until then
+0041735a	data g_flag1 / g_flag2 (0x013B85F8 / 0x013B85F7) keep HEAD's stand-in names	unchanged HEAD v new (pairs SAME); their PDB names are not found in this item's search
+0041735a	test SHARED_HEADER_AVAILABLE 2 -> 4: the rewritten standalone test models CMainGameComponent, CGameDefinitionManager (as HEAD's did) plus CWorld and CWorldInit, to define the callee doubles under the row's PDB spellings	name_gate counts it (FAIL(13) -> FAIL(5) overall); the strict vland grade passes; including the engine headers in the test would need every CWorld virtual defined (its vftable)

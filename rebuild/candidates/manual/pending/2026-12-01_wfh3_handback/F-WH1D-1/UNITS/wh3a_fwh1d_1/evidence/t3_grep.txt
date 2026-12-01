@@ -1,0 +1,7 @@
+# grep of T3_PORT_QUEUE.tsv (HEAD 3cbf82b96b) for 0x00B33010 and every relocation target of its HEAD and new objects (grade_src pairs, 23 targets): 0x-form, case-blind, any column
+0x00b33010: 412:nf297	0x00B32AD0	T3: binder 0x00B33010's local params model types Layer as long (it already casts it to EEngineRenderLayer at two other calls); the PDB parameter is the enum: a cast on a stand-in member type	NF297 entry 42 (skipped-port)
+0x00a05840: 476:nf301	0x00A05840	port	binder 0x00b870a0 / 0x00bad2e0: free RestoreCaptureBlockAtGlobal(CRenderStateManagerCaptureView*) stand-in, and the view class CRenderManagerCoreView: ports
+0x00b32ad0: 412:nf297	0x00B32AD0	T3: binder 0x00B33010's local params model types Layer as long (it already casts it to EEngineRenderLayer at two other calls); the PDB parameter is the enum: a cast on a stand-in member type	NF297 entry 42 (skipped-port)
+0x00b849f0: 498:nf300	0x00B84990	port	binder opened: 0x00B849F0 line 28 declares SortList(CSubList&, bool) public on the stand-in CSubList (PDB private, CArray<CEngineSubPrimitiveRenderer::CSortElement>&); line 36 passes a CSubList& element: stand-in parameter type, T3
+# bare-hex form (word match), any column
+bare 00b32230: 3044:nf378	0x00B32100	port	self respell to ?ResetWorldTransform@CEnginePrimitiveRenderer@@AAEXXZ needs a port: PDB ?ResetWorldTransform@CEnginePrimitiveRenderer@@AAEXXZ (private); the binder 00b32230's derived stand-in self calls it and a derived member cannot reach a private PDB member: unit needs a port (prepare

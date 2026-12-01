@@ -1,0 +1,10 @@
+Definer link (RHP8-6 / R504-8), stated before the run (WH3B F570-1):
+set 0 (HEAD) = HEAD objects of 0x004CDB70 (defines ??0CSubtitledMessage@@QAE@XZ), 0x004D1DB0 (defines ??1CSubtitledMessage@@QAE@XZ),
+  0x0071A430 and 0x00717AA0 (both define the pick-any ??_GCSubtitledMessage@@QAEPAXI@Z the unit gains) + HEAD 0x00717D40.
+set 1 (unit) = the same four + new 0x00717D40.
+- duplicates: set 1 adds 0 over set 0 (the new object's only strong external is its unchanged self; ??_G / ??_7 are pick-any).
+- unresolved (unique LNK2001/LNK2019 symbols): set 1 = set 0 - 2 (the NTCScriptedControl ??0 / ??1 CSubtitledMessage go; the global
+  ones the new object references are defined by 0x004CDB70 / 0x004D1DB0; the respelled resize stays unresolved: 0x0071A5C0's object
+  defines the std::vector spelling, not the stand-in).
+control = set 1 + a planted second copy of new 0x00717D40: adds exactly 1 duplicate over set 1, the self
+  ??0CActionTalkToThing@NTCScriptedControl@@QAE@AAUCThing@1@PBD1ABUCCharStringValue@1@22_N3@Z.

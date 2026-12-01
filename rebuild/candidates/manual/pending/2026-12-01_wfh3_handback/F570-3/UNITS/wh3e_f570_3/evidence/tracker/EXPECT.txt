@@ -1,0 +1,7 @@
+Tracker dry run expectation (WH3E F570-3), written before the run; base = own sandbox base at the current HEAD:
+- 00814d10: unchanged (agree_unverified; self ?GetFirstIntersectionWithFiniteLine@CPhysicalPrimitiveSphere@@... unchanged, no table line
+  witnessed by it before or after; its three leaf pairs are byte- and symbol-identical HEAD v new).
+- 00814c70, 00661f90, 00a58790 (the row's callees): unchanged (agree_pdb), their pairs unchanged.
+- The only symbol the unit changes is the NOADDR pick-any copy ??0CSphere@NBBBMaths@@QAE@MABVC3DVector@@@Z -> ...@ABVC3DVector@@M@Z,
+  which no table / self_symbols line names: no address moves.
+- every other address: unchanged. 0 NEW_SPLIT. EXPECTED_MOVES.tsv: header only (no moves).

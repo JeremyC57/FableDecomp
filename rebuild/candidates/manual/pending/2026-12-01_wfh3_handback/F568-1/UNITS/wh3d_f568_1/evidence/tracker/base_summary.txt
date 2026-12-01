@@ -1,0 +1,2 @@
+total 64211 {'agree_unverified': 3610, 'agree_std': 5342, 'agree_pdb': 32738, 'split_fixable': 3720, 'split_unknown': 6195, 'rtti_identified': 1972, 'agree_descriptive': 2085, 'standin': 8392, 'rtti_conflict': 95, 'split_pdb_multi': 45, 'unmeasured': 17} tiers {'T3': 18691, 'T1': 1656, 'T2': 27} queue {'open': 1158, 'partial': 2954, 'closed': 6650, 'untracked': 2894, 'no_binding': 227}
+my sandbox base v the coordinator's HEAD base (lwh2/post_trk/trk/after.json): 0 changed addresses

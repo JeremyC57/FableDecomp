@@ -636,6 +636,13 @@ public:
         return n;
     }
 #else
+#if defined(FABLE_RETAIL_STLP_TREE_LOWER_BOUND_NOINLINE) && defined(_MSC_VER)
+    // Per-TU opt-in (wfh2 WH2C, F568-1, row 0x00734320 with engine/CTCCombat.h FABLE_RETAIL_CTCCOMBAT_RESETBLOCKPERCENTAGECHANCE_BODY): the same
+    // STLport body, visible but kept out of line, as the four retail ResetBlockPercentageChance<T> instances call the CombatAbilities tree's
+    // lower_bound 0x00738D10 (thiscall, hidden iterator result, `ret 8`) while they expand upper_bound in place. Inline-budget device, as
+    // FABLE_RETAIL_STLP_TREE_MINSERT_NOINLINE / FABLE_RETAIL_STLP_TREE_CREATE_NODE_NOINLINE above.
+    __declspec(noinline)
+#endif
     iterator lower_bound(const K& key) {
         _Link_type y=this->_M_header._M_data;
         _Link_type x=_M_root();

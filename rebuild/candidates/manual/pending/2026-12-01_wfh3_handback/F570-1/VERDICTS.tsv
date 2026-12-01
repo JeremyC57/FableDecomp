@@ -1,0 +1,2 @@
+address	verdict	unit	note
+0x00717D40	ready	wh3b_f570_1	F570-1 ported: global CSubtitledMessage via FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR; 004cdb70 / 004d1db0 -> agree_pdb; all gates in UNITS/wh3b_f570_1/README.md

@@ -1,0 +1,2 @@
+checking file rebuild/include/engine/CEnginePrimitiveRenderer.h
+rc=0

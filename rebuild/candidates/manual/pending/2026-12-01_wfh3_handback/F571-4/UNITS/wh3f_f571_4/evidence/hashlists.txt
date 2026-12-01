@@ -1,0 +1,3 @@
+datum_witnesses: 0
+einit_anchors: 0
+einit_thunks: 0

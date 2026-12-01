@@ -1,0 +1,9 @@
+chunk_00 rc=0
+chunk_01 rc=0
+chunk_02 rc=0
+chunk_03 rc=0
+chunk_04 rc=0
+chunk_05 rc=0
+chunk_06 rc=0
+rows checked: 6910; differing lines: 0
+absolute-path planted pass: 4,162 rows flag, the same set as the corrected first pass

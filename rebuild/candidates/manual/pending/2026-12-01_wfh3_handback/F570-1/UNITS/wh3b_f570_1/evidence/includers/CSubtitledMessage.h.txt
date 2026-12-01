@@ -1,0 +1,6 @@
+# includers of engine/CSubtitledMessage.h (hclosure over the overlay mirror, all branches): 4 landed rows; 0x00717D40 reaches it only with this unit
+004cdc40
+004ce550
+004cebb0
+004d2880
+# opt-in definers: PASS29 (outer) 004cdc40 004ce550 004cebb0 004d2880; SUBTITLED_MESSAGE_PASS29 004ce550 004cebb0 004d2880 (+ 006e5a00, which does not reach this header: not in the closure); SUBTITLE_GETMESSAGES_PASS30 004cebb0 004d2880; CMAINGAMECOMPONENT_INIT_PASS30 none; CSUBTITLEDMESSAGE_CTOR_DTOR (new) 00717d40 only
