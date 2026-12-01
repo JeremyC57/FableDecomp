@@ -2074,3 +2074,11 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
   - **RHP37-2 accepted (later the same day).** HP37's r2 tool resolves members through base subobjects and falls back to forcing mode when
     `-complete` crashes; the coordinator's own rerun: 26 / 26 on the calibration set, hp37_u3 22 / 22. Committed as
     `lane_tools/layout/laymove.py` (748dcd5d96), the single layout tool; any change re-passes the calibration set.
+  - **RHP37-3: the hp37_u5 landing stands; the strict flips are debt.** The new engine/CShaderBankStateBlock.h makes the strict check flag
+    six landed rows that keep a row-local CShaderBankStateBlock model (0x00A61F20, 0x00A61F40, 0x00A62020, 0x00A620D0, 0x00B24690: already
+    HEADER_POLICY on other warns; 0x00B50C60: RELOCATION_MATCH -> HEADER_POLICY). No bytes or tracker statuses change; the r449d mapping is the
+    precedent. Coordinator census (row-local `class|struct CShaderBankStateBlock` over rebuild/src and tests): exactly those six outside u5.
+    0x00B50C60 is identity-suspect (its catalog name CShaderBankStateBlock::Set is also 0x00A61F40's agree_pdb name; label_trust: 0 trusted;
+    its model writes at +0x12F8 on a 0xC-byte class): HOLDS "identity first, never port_onto_header". New rule for header units: a unit that
+    adds a NEW header runs the same-named-local-class census, grades those rows strict HEAD v new and states the flips before landing; a
+    flip is debt with a queue line, not a hold.

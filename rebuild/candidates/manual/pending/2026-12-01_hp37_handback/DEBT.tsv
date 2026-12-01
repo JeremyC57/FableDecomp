@@ -1,0 +1,7 @@
+address	kind	count_head	count_new	note
+00a61f20	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
+00a61f40	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
+00a62020	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
+00a620d0	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
+00b24690	strict SHARED_HEADER_AVAILABLE (RHP37-3)	-	+1	row-local CShaderBankStateBlock model; engine/CShaderBankStateBlock.h now exists (hp37_u5); already HEADER_POLICY on other warns; port onto the header (HEADER_QUEUE)
+00b50c60	strict SHARED_HEADER_AVAILABLE (RHP37-3)	0	1	RELOCATION_MATCH -> HEADER_POLICY; identity suspect (HOLDS): re-attribute first

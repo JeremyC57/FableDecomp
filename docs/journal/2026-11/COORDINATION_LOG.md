@@ -1529,3 +1529,7 @@ removed (agree_pdb 31,909 -> 31,932). A one-PDB self needs no descriptive line f
 2026-11-30 A->B: verify_and_land.shared_header_redefinitions now also maps a local class X to engine/NPlayerGui_X.h (no engine/X.h or
 libpk/X.h). Strict (LANDVERIFY_STRICT_HEADERS=1): 68 landed rows flip PASS -> HEADER_POLICY, 216 gain a line (research R449D_LIVE.tsv).
 Recompute HEAD-side strict results cached before this commit.
+
+2026-12-01 A->B: HP37's unit hp37_u5 (4c160a44af) added a new engine/CShaderBankStateBlock.h. Under strict (LANDVERIFY_STRICT_HEADERS=1) six landed rows
+with a row-local CShaderBankStateBlock gain a SHARED_HEADER_AVAILABLE warn: 0x00A61F20, 0x00A61F40, 0x00A62020, 0x00A620D0, 0x00B24690 (already
+HEADER_POLICY) and 0x00B50C60 (RELOCATION_MATCH -> HEADER_POLICY). Recompute any cached HEAD-side strict results for them. RHP37-3 in BRIEF_NF_BATCH.

@@ -270,3 +270,4 @@ bin: 5 rows	NF565 header_lane	0x00961790 (F565-2), 0x008C8F70 (F565-3), 0x008CD8
 008f5060 008f5220 008c67a0	NF566 held (F566-9)	NF563-2 slot neighbours not agree_pdb (0x00859A20 split by five stand-in witnesses; 0x008562F0 a stand-in self)	after those neighbours close	NF563-2
 008c0fb0	NF566 held (F566-1)	HEAD's object has leaf-referenced NEQ copies (strong GetEffectFromString 0x00669D30, pick-any GetSubDef<CSpecialEffectsDef> 0x00669580) any port keeps; the port is also a class move of the TU	with F567-3's GetEffectFromString form	R502-2
 008c55b0	NF566 held (F566-4)	R499-2 on the ScorpionChargeStrike ctor (callee bound only under a stand-in)	respell the ctor in the same unit	R499-2
+00b50c60	RHP37-3 identity	catalog CShaderBankStateBlock::Set duplicates 0x00A61F40 agree_pdb name; label_trust 0 trusted; model writes +0x8 / +0x12F8 on a 0xC-byte class: propagated label	identity first (re-attribute the class), never port_onto_header	RHP37-3

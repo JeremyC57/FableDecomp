@@ -14,3 +14,9 @@ Hand-back: `pending/2026-12-01_hp37_handback/UNITS/hp37_u5`. agree_pdb 32,652 ->
   both, row and test objects SYMS_EQUAL / SECTIONS_EQUAL.
 - land_all: pre, lander 3 landed / 0 held, multi-target 21 -> 21, tracker exactly the 4 expected moves, pk clean, witness clean.
 - HP37 departure (stated): its EXPECT.txt was written after its tracker run; the landing's own EXPECTED_MOVES were stated before land_all.
+
+## Correction (RHP37-3, after landing)
+HP37 reported after the landing that the new engine/CShaderBankStateBlock.h adds a strict SHARED_HEADER_AVAILABLE warn to six landed rows
+outside the unit that keep a row-local CShaderBankStateBlock model (they do not include the header, so the includer and equiv proofs could
+not see it); 0x00B50C60 moves strict RELOCATION_MATCH -> HEADER_POLICY. Bytes and tracker unchanged. Booked as debt (hand-back DEBT.tsv),
+HEADER_QUEUE item for the four class / CShaderDataBank rows and 0x00B24690, HOLDS for 0x00B50C60's identity.

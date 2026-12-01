@@ -32,6 +32,8 @@ a case needs it. The coordinator keeps this page current.
   - A reach-only NEQ is debt if HEAD's object has it too, and a hold if it is new (RHP25-2).
 - Layout (R484-1): `lane_tools/layout/laymove.py` (laymove548 is lost; RHP37-2). A line counts only with numeric offsets; NO_FIELD /
   NO_RECORD means the gate is not met. Equal sizeof pairs + raw-equal leaves meet NF531-2's sizeof condition (RHP37-1).
+- A unit that adds a NEW header: census every landed row with a same-named row-local class (rows that never include the header too),
+  grade them strict HEAD v new, and state the flips before landing; a flip is debt with a HEADER_QUEUE line, not a hold (RHP37-3).
 - Definer link: 0 new duplicates. State the planted control's expected count before the run (RHP8-6, R504-8).
 - Callee pairs differential and absolute. Read vftable slots with the witness501 slot reader (`witness501s.py`), never raw
   `llvm-objdump -r` (HP26).
