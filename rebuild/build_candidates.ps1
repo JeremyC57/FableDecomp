@@ -75740,7 +75740,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055b880'
-        Module = 'CChangingStateComponent'
+        Module = 'CHoverable'
         Source = '00/55/CChangingStateComponent_Initialise_0055b880.cpp'
         TestSource = '00/55/CChangingStateComponent_Initialise_0055b880_test.cpp'
         PassPattern = 'PASS_0055b880'
@@ -234575,7 +234575,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00661aa0'
-        Module = 'CThing'
+        Module = 'CThingCreatureBase'
         Source = '00/66/CThing_ComputeDistanceToMorphDummy_00661aa0.cpp'
         TestSource = '00/66/CThing_ComputeDistanceToMorphDummy_00661aa0_test.cpp'
         PassPattern = '00661aa0_TEST PASS'
@@ -293923,14 +293923,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00724a50'
-        Module = '_global'
+        Module = 'std'
         Source = '00/72/global_removecopyif_00724a50.cpp'
         TestSource = '00/72/global_removecopyif_00724a50_test.cpp'
         PassPattern = '00724a50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00724a90'
-        Module = '_global'
+        Module = 'std'
         Source = '00/72/global_findif_00724a90.cpp'
         TestSource = '00/72/global_findif_00724a90_test.cpp'
         PassPattern = '00724a90_TEST PASS'

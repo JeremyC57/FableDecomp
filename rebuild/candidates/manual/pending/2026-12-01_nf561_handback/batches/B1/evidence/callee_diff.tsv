@@ -1,0 +1,7 @@
+address	change	symbol	target
+00957bb0	gained	?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	008fcec0
+00957bb0	lost	?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	008fcec0
+00960760	gained	?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z	006feae0
+00960760	gained	?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z	006c5630
+00960760	lost	?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z	006c5630
+00960760	lost	?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z	006feae0

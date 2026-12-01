@@ -1,0 +1,19 @@
+# Old-spelling census (spellings this hand-back's TABLE_CHANGES drop). Census: 32 HEAD objects compiled from the landed sources (evidence/cenlist_all.txt: every landed witness of the targets 006feae0 006c5630 008fcf90 00958770 00958c00 00724a90 00724a50 and the batch rows' callers / siblings), llvm-nm.
+?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z | none
+?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z | none
+?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCPlayerManager@@XZ | none
+?GetSomeoneElseGettingHelpMessage@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCMessageEvent@@J@Z | none
+?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ | none
+?__find_if@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@@@Z | none
+?remove_copy_if@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z | none
+# New batch objects (work/<b>/obj_n, all three batches):
+?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z | none
+?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z | none
+?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCPlayerManager@@XZ | none
+?GetSomeoneElseGettingHelpMessage@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCMessageEvent@@J@Z | none
+?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ | none
+?__find_if@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@@@Z | none
+?remove_copy_if@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z | none
+# Landed sources (grep rebuild/src) for the stand-in class names: ReleaseDeedSpeech / CTCDeedEffects -> only 0x00960760 (this row); CAIStateGroupMinionReactToCrimeMethods -> only 0x00958CB0 (this row); the free __find_if / remove_copy_if stand-ins -> only 0x00724240 / 0x00724A90 / 0x00724A50 (this unit).
+# NF559 / NF560 old spellings (r29/nf559_spellings.tsv + nf560_spellings.tsv old column, 20 symbols): census objects (cen_all, 32) and the new objects of B1-B3
+census objects: 0 hits; new objects: 0 hits

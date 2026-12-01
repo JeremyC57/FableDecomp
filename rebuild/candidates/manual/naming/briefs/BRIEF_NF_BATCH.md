@@ -1889,3 +1889,26 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     DEBT. F560-1 ranks first in HEADER_QUEUE (it unblocks 7 rows).
   - **Supply:** 17 hdr_new_slot multi-N rows remain after NF562's pool. When naming-only supply falls below two pools, the header round
     (F560-1 first) is next, per the owner's order.
+- **NF561 (2026-12-01; coordinator via the advisor), rulings on coordinator checks:**
+  - **Identity:** 0x0055B880 (`jmp 0x0052C730`) is referenced by one retail vftable only: slot 43 of CHoverable's CComponentRoot
+    vftable (0x0124BFB4; the only non-code dword between it and 0x0124C060 is its own locator), so it is no fold and
+    `CHoverable::Initialise` stands. 0x00661AA0 = Ego_r 0x0053C850 `CThingCreatureBase::GetCurrentMeshHeight` (same shape, same
+    "EYE_SET_L" string, member +0x64 v +0x74). B3's `/alternatename` meets NF531-1 (declared in stlport position_algorithms.h; the RHS
+    in no table, self or source; no drectve-unit T3 line); `CIsCreatureIsIntersecting` is in Ego_r and FableWin (Dinkumware
+    `_Find_if` / `_Remove_if` instances), so the std:: selves need no descriptive line. 0x009365E0's "differs from HEAD" is HEAD's
+    grade having compared the GetInterface helper (86 v 75 bytes); the new leaf is instruction-identical to retail.
+  - **NF561-1 (RN561-1): 0x00979260 / 0x0097AAE0 stay held.** A TU-hashed `?A0x...` spelling in a caller is not a PDB spelling, and a
+    made-up named namespace would respell two landed selves. An anonymous-namespace comparator means caller and sort instance were one
+    retail TU: the route is one unit that emits both (NF563's probes).
+  - **NF561-2 (RN561-2): 0x00960760 pulled at landing.** engine/COpinionDeedEffectsDef.h, COpinionReactionManager.h and
+    CTCHeroOpinionDeedLog.h exist and declare what the row calls (LogDeedReactionPlayingSpeech, PeekPDeedEffectsDef), so the row's
+    row-local models under those PDB names are the shared-header rule's case, not NF557-3's (HEAD's stand-in names dodged it). The row
+    goes back for the includes; its two table deletes and T3 743 / 819 go with it.
+  - **NF561-3: 0x00958CB0 pulled at landing (R499-2, consistent with F560-6 / F560-7).** Its unit keeps the stand-in call to 0x006610C7,
+    which has a real name to move to (the FindMostRecentDeed template); the template respell needs NF531-1's header path, a header-lane
+    prerequisite, as F560-6 / F560-7's did. Its three deletes, the R495-2 add for 0x006610C7 and T3 lines 9 / 1467 go with it; the add
+    itself is a valid R495-2 / R518-2 repair and returns with F561-8 (NF563). NF560-1 restated: R499-2 / NF557-1 cover spellings a unit
+    introduces or changes AND stand-ins that have a real name to move to; only a spelling with neither (no PDB name anywhere) is debt.
+  - **NF561-4 (F561-9): a missing slot pair whose spelling is in no PDB set gets no table line** (it would open a non-PDB split); a pair
+    with a PDB spelling gets its R495-2 add (NF560's E1). 0x0091EB60's `?IsRunnable@CIsRunnableModuleCarryingProjectileWeapon@...` ->
+    0x00982890 (self `IsSatisfied`, agree_pdb) is the former, identical in HEAD's object: DEBT.

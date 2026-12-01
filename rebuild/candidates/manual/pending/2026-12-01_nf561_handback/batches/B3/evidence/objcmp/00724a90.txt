@@ -1,0 +1,4 @@
+graded False ?__find_if@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@@@Z -> ??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z
+leaf_raw_equal True leaf_masked_equal True 198 198
+DEF ??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z - -> pickany/code
+DEF ?__find_if@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@@@Z strong/code -> -

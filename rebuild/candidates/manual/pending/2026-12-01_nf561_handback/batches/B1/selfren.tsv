@@ -1,0 +1,10 @@
+00917330	?InitCreaturePosition@CAIStateGroup_IdleAtHome@@QAEJXZ	?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ
+00922fa0	?InitStateGroup@CAIStateGroup_ServeFood@@QAEXHH@Z	?InitStateGroup@CAIStateGroup_ServeFood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+00957bb0	?Initialise@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	?Initialise@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+009365e0	?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXAAVCAIBrain@@AAVCThing@@@Z	?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+0096f730	?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z	?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+0096f6f0	?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z	?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+00918ac0	?InitCreaturePosition@CAIStateGroup_Gaze@@QAE_NXZ	?InitCreaturePosition@CAIStateGroup_Gaze@@MAE_NXZ
+00956460	?Update@CAIStateGroup_MazeTutorialBattleUseShield@@QAEXXZ	?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ
+0091eb60	?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@QAE_NXZ	?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ
+00960760	?OnReplace@CAIStateGroup_DeedReactionRoot@@QAEXXZ	?OnReplace@CAIStateGroup_DeedReactionRoot@@UAEXXZ

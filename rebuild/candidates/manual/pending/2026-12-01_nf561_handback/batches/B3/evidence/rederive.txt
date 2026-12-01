@@ -1,0 +1,8 @@
+00724240 GONE ?__find_if@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@@@Z 00724a90
+00724240 GONE ?remove_copy_if@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z 00724a50
+00724240 NEWPAIR ??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z 00724a90
+00724240 NEWPAIR ??$remove_copy_if@PAPAVCThing@@PAPAV1@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z 00724a50
+00724240 pairs 3
+00724a90 pairs 1
+00724a50 REPRODUCES ??RCIsCreatureIsIntersecting@@QBE_NPAVCThing@@@Z 007249c0
+00724a50 pairs 1

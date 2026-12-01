@@ -1170,3 +1170,14 @@ land_all stage passed first time. NF562 was launched before the landing so two n
 spellings file used "-" for rows with no old self, which made the cross-grep match every file; it now says "(none)" (GOTCHAS).
 NF560 departures (its NOTES): one tracker chain started with a shell `&`; the owner locked before its NOTES line; first planted link
 controls on a wrong path (re-run); one grep wrote into its own search tree (a 16 GB file, cleared with clean.py).
+
+**NF561 landed** (2026-12-01, NF561-1..4): 14 of 22 rows landed; agree_pdb 32,566 -> 32,578, agree_std 5,338 -> 5,340. The coordinator
+checked before landing: 0x0055B880 has one retail vftable reference (CHoverable's, slot 43; no fold); 0x00661AA0 = Ego_r 0x0053C850 (same
+"EYE_SET_L" string); B3's `/alternatename` meets NF531-1; CIsCreatureIsIntersecting is a PDB name; 0x009365E0's HEAD difference is HEAD's
+grade picking a helper as leaf. Two rows were pulled before the run with their table changes, T3 closes and moves: 0x00960760 (its
+row-local models carry PDB class names whose engine headers exist and declare the called members; NF561-2) and 0x00958CB0 (it keeps a
+stand-in with a real name to move to, as F560-6 / F560-7 did; NF561-3). NF560-1's record had dropped that R499-2 clause; NF561-3
+restates it. Every land_all stage passed first time. Coordinator slip: relabel.tsv was not copied into the landing folder (NF559 / NF560
+had none), so the four relabels were applied after the run and the tracker stage re-run (same 14 moves); GOTCHAS line. After the relabel
+0x0084D8B0's last RELOC_NAME warn is gone (NF559-2's premise). NF563 (the last naming-only pool) was launched before the landing; the header
+round HP33 (F560-1 first) takes the next free slot.

@@ -1,0 +1,11 @@
+00917330 rc=0 00917330   HEADER_POLICY    -      InitCreaturePosition
+00922fa0 rc=0 00922fa0   HEADER_POLICY    -      InitStateGroup
+00957bb0 rc=0 00957bb0   HEADER_POLICY    -      Initialise
+009365e0 rc=0 009365e0   HEADER_POLICY    -      InitStateGroup
+0096f730 rc=0 0096f730   HEADER_POLICY    -      InitStateGroup
+0096f6f0 rc=0 0096f6f0   HEADER_POLICY    -      InitStateGroup
+00918ac0 rc=0 00918ac0   HEADER_POLICY    -      InitCreaturePosition
+00956460 rc=0 00956460   HEADER_POLICY    -      Update
+0091eb60 rc=0 0091eb60   HEADER_POLICY    -      IsRunnable
+00960760 rc=0 00960760   HEADER_POLICY    -      OnReplace
+ALLDONE

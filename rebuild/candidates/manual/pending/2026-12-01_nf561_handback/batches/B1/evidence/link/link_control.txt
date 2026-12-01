@@ -1,0 +1,5 @@
+## set 0: 42 objects, duplicates 0 
+## set 1: 43 objects, duplicates 1 
+  DUP ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ planted_copy.obj 00917330.obj;
+## added by set 1: 1
+  NEWDUP ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ planted_copy.obj 00917330.obj;

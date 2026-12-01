@@ -14174,8 +14174,8 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ConstructFromParams@CTCPhysicsBase@@UAEXPAVCTCParamsBase@@@Z	006af700	00723570
 ?SetThingStandingOn@CTCPhysicsBase@@QAEXPAV1@@Z	006af6d0	00723630
 ??0CTCPhysicsBase@@QAE@AAVCThing@@@Z	006b0730	00723fd0
-?__find_if@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@@@Z	00724a90	00724240
-?remove_copy_if@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z	00724a50	00724240
+??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z	00724a90	00724240
+??$remove_copy_if@PAPAVCThing@@PAPAV1@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z	00724a50	00724240
 ?OnSerialise@CTCPhysicsBase@@UAEXAAVCPersistContext@@_N@Z	006b08f0	00724290
 ?ResetPosition@CTCPhysicsBase_Calls@@QAEXABVC3DVector@@@Z	006b01d0	00726700
 ?_M_insert_overflow@?$vector@VCMeshInfo@NGraphicAppearance@@@@QAEXPAVCMeshInfo@NGraphicAppearance@@ABV23@ABU__true_type@@K_N@Z	007091a0	00727c20

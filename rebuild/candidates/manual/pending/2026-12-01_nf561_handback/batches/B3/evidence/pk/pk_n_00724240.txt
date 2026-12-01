@@ -1,0 +1,18 @@
+# leaf ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__true_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0forward_iterator_tag@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetParentThing@CTCBase@@QBEABVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CIsCreatureIsIntersecting@@QAE@ABVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ??$__copy_ptrs@PAPAVCThing@@PAPAV1@@std@@YAPAPAVCThing@@PAPAV1@00ABU__true_type@0@@Z
+EQ        EQ                 00724a50 a        pickany     63 leaf=y reach=y ??$remove_copy_if@PAPAVCThing@@PAPAV1@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     26 leaf=n reach=n ??$find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YAPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z
+NOADDR    NOADDR                    - -        pickany     46 leaf=n reach=n ??$remove_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YAPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z
+NOADDR    NOADDR                    - -        pickany     58 leaf=n reach=n ?erase@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@PAPAV3@0@Z

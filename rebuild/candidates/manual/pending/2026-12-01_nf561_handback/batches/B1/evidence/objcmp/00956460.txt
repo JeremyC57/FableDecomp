@@ -1,0 +1,11 @@
+graded False ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@QAEXXZ -> ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 127 127
+DEF ??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z - -> pickany/code
+DEF ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z - -> pickany/code
+DEF ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ pickany/code -> -
+DEF ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z pickany/code -> -
+DEF ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@QAEXXZ strong/code -> -
+DEF ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ - -> strong/code

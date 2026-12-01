@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ

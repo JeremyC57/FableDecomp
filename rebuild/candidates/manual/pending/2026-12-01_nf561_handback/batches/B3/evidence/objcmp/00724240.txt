@@ -1,0 +1,34 @@
+graded False ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard_Methods@@QBEXAAUCThingPtrVector@@@Z -> ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+leaf_raw_equal True leaf_masked_equal True 75 75
+DEF ??$_Destroy@PAPAVCThing@@@std@@YAXPAPAVCThing@@0@Z - -> pickany/code
+DEF ??$__copy_ptrs@PAPAVCThing@@PAPAV1@@std@@YAPAPAVCThing@@PAPAV1@00ABU__true_type@0@@Z - -> pickany/code
+DEF ??$__destroy@PAPAVCThing@@PAV1@@std@@YAXPAPAVCThing@@00@Z - -> pickany/code
+DEF ??$__destroy_aux@PAPAVCThing@@@std@@YAXPAPAVCThing@@0ABU__true_type@0@@Z - -> pickany/code
+DEF ??$find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YAPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@@Z - -> pickany/code
+DEF ??$remove_copy_if@PAPAVCThing@@PAPAV1@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z - -> pickany/code
+DEF ??$remove_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YAPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@@Z - -> pickany/code
+DEF ??0CIsCreatureIsIntersecting@@QAE@ABVCThing@@@Z - -> pickany/code
+DEF ??0CIsCreatureIsIntersecting@@QAE@PAVCThing@@@Z pickany/code -> -
+DEF ??0__true_type@std@@QAE@XZ - -> pickany/code
+DEF ??0bidirectional_iterator_tag@std@@QAE@XZ - -> pickany/code
+DEF ??0forward_iterator_tag@std@@QAE@XZ - -> pickany/code
+DEF ??0random_access_iterator_tag@@QAE@XZ pickany/code -> -
+DEF ??0random_access_iterator_tag@std@@QAE@XZ - -> pickany/code
+DEF ?GetOwner@CTCPhysicsStandard_Methods@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?GetParentThing@CTCBase@@QBEABVCThing@@XZ - -> pickany/code
+DEF ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z - -> strong/code
+DEF ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard_Methods@@QBEXAAUCThingPtrVector@@@Z strong/code -> -
+DEF ?__copy_trivial@@YAPAXPBX0PAX@Z pickany/code -> -
+DEF ?__copy_trivial@std@@YAPAXPBX0PAX@Z - -> pickany/code
+DEF ?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ - -> pickany/code
+DEF ?begin@CThingPtrVector@@QAEPAPAVCThing@@XZ pickany/code -> -
+DEF ?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ - -> pickany/code
+DEF ?end@CThingPtrVector@@QAEPAPAVCThing@@XZ pickany/code -> -
+DEF ?erase@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@PAPAV3@0@Z - -> pickany/code
+DEF ?erase@CThingPtrVector@@QAEPAPAVCThing@@PAPAV2@0@Z pickany/code -> -
+DEF ?find_if@@YAPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@@Z pickany/code -> -
+DEF ?remove_if@@YAPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@@Z pickany/code -> -
+UND ??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z - new
+UND ??RCIsCreatureIsIntersecting@@QBE_NPAVCThing@@@Z - new
+UND ?__find_if@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@@@Z head -
+UND ?remove_copy_if@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z head -

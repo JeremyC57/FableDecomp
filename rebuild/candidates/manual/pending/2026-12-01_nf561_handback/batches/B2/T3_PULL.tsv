@@ -1,0 +1,4 @@
+line	source	target	row	action	note
+9	nf285	0x00958770	00958cb0	pull	answered: 0x00958CB0 (B2) no longer binds the Methods stand-in ?GetSomeoneElseGettingHelpMessage@CAIStateGroupMinionReactToCrimeMethods@@...; it calls the private PDB member through engine/CAIStateGroup_MinionReactToCrime.h; the table line is deleted (B2 TABLE_CHANGES) and 0x00958770 moves split_fixable -> agree_pdb
+1467	nf315	0x008FCF90	00958cb0	keep	narrowed: 0x00958CB0 (B2) drops its Methods stand-in ?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@... (deleted) and calls ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ; the other binders stand
+3127	nf384	0x00547360	0055b880	keep	no change to the 0x0052C730 binders: 0x0055B880 (B2) now calls 0x0052C730 as ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ (tabled) instead of _ForwardTarget_0052c730 (no table line witnessed by 0x0055B880)

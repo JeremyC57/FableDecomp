@@ -1,0 +1,3 @@
+00958cb0	FEWER	head 10	new 9	added []	removed_kinds ['RELOC_NAME']
+0055b880	WORSE	head 2	new 1	added ['STANDIN_LEAF ?Initialise@CHoverable@NUISystem@@UAEXXZ (catalog NUISystem::CChangingStateCompo']	removed_kinds ['RELOC_NAME', 'STANDIN_LEAF']
+00661aa0	WORSE	head 2	new 1	added ['STANDIN_LEAF ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ (catalog CThing::ComputeDistanc']	removed_kinds ['SHARED_HEADER_AVAILABLE']

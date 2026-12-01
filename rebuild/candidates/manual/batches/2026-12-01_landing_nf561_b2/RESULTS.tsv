@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0055b880	ACCEPT	_Forward	?Initialise@CHoverable@NUISystem@@UAEXXZ	NF561 B2 (F559-8): self _Forward respelled to NUISystem::CHoverable::Initialise UAEXXZ (FableWin, one PDB; tabled from 0x0055AC90), body CChangingStateComponent::Initialise() base call; catalog relabel
+00661aa0	ACCEPT	?ComputeDistanceToMorphDummy@CThing@@QAEMXZ	?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	NF561 B2 (F559-7): self ?ComputeDistanceToMorphDummy@CThing@@QAEMXZ respelled to ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ (Ego_r + FableWin; tabled from 0x0084D8B0) onto CThingCreatureBase.h (MESHSIZE + borrowed PHYSICAL_SHIELD_EFFECT_PASS26, F561-7); catalog relabel

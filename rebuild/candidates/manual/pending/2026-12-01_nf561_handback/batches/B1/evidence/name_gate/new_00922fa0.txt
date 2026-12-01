@@ -1,0 +1,3 @@
+00922fa0 CAIStateGroup_ServeFood::InitStateGroup MATCH
+OK   00922fa0 self   agree_pdb        ?InitStateGroup@CAIStateGroup_ServeFood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+NAME_GATE PASS

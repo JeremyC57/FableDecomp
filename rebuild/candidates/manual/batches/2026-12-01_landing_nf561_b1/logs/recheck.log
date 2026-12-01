@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00917330   RELOCATION_MATCH PASS   InitCreaturePosition
+00918ac0   RELOCATION_MATCH PASS   InitCreaturePosition
+0091eb60   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0091eb60   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0091eb60   WARN RELOC_NAME: ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z -> 00668b60 labelled 'CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer'
+0091eb60   RELOCATION_MATCH PASS   IsRunnable
+00922fa0   MATCH            PASS   InitStateGroup
+009365e0   RELOCATION_MATCH PASS   InitStateGroup
+00956460   RELOCATION_MATCH PASS   Update
+00957bb0   RELOCATION_MATCH PASS   Initialise
+0096f6f0   RELOCATION_MATCH PASS   InitStateGroup
+0096f730   RELOCATION_MATCH PASS   InitStateGroup
+
+WINS: 9
+  00917330 RELOCATION_MATCH CAIStateGroup_IdleAtHome::?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ
+  00918ac0 RELOCATION_MATCH CAIStateGroup_Gaze::?InitCreaturePosition@CAIStateGroup_Gaze@@MAE_NXZ
+  0091eb60 RELOCATION_MATCH CAIStateGroup_CreatureRangedCombat2::?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ
+  00922fa0 MATCH CAIStateGroup_ServeFood::?InitStateGroup@CAIStateGroup_ServeFood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+  009365e0 RELOCATION_MATCH CAIStateGroup_MinionWatchFires::?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+  00956460 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleUseShield::?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ
+  00957bb0 RELOCATION_MATCH CAIStateGroup_MinionBehaviourCrowdBase::?Initialise@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  0096f6f0 RELOCATION_MATCH CAIStateGroup_SummonerLightningAttack::?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+  0096f730 RELOCATION_MATCH CAIStateGroup_SummonerCharge::?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXABVCWorld@@AAVCThingAICreature@@@Z

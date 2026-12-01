@@ -1,89 +1,59 @@
 // CAIStateGroup_MazeTutorialBattleUseShield::Update() -- while the target lives and the group runs, raise the will shield (3s, 5s) and stamp FrameOfLastShield; then terminate
-// Leaf: ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@QAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00956460, length 127 bytes.
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x2, PTargetThing +0x14), CAIStateGroupBase::IsStopping
-// @ 0x008FD010, CCombatAction_WillShieldInto::CCombatAction_WillShieldInto(CThingCreatureBase*, float, float) @ 0x00956760
-// (vtable 0x0129461C; manifest "CCombatAction_WillEnflameInto" is a sibling label), CAIStateGroupBase::
-// AIAction_PerformActionAndWait(CCreatureActionBase*, bool) @ 0x0097DB70, CCombatActionBase::~CCombatActionBase
-// @ 0x0062E900, the world accessor @ 0x008FCFC0, CWorld::GetCurrentFrame @ 0x0049D870 (static), CAIStateGroupBase::
-// Terminate @ 0x008FCF40.
-//
-// Shape: `if (IS_THING_ALIVE(PTargetThing) && !IsStopping()) { PerformActionAndWait(&WillShieldInto(creature,
-// 3.0f, 5.0f), false); FrameOfLastShield = GetWorld().GetCurrentFrame(); } Terminate();` -- `false` pushed
-// before the out-of-line action constructor's arguments (the floats as immediates), the action's implicit
-// destructor is the base one, the creature comes through an inline GetCreature() (a direct PBrain->PCreature
-// argument loads it into ecx instead of eax), the static frame getter still calls the world accessor. Frame 0x11c = the action.
-// PDB: FrameOfLastShield +0x20. The engine header is flattened data-only: local model.
-class CThingCreatureBase;
-
-#include "engine/CThing.h"
-
-class CBaseObject;
-class CBaseObjectPointer;
+// Leaf: ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00956460, length 127 bytes, `ret`.
+// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x2, the inline IS_THING_ALIVE on PTargetThing +0x14), CAIStateGroupBase::IsStopping
+//   @ 0x008FD010, CCombatAction_WillShieldInto::CCombatAction_WillShieldInto(CThingCreatureBase&, float, float) @ 0x00956760,
+//   CAIStateGroupBase::AIAction_PerformActionAndWait(const CCreatureActionBase&, bool) @ 0x0097DB70, CCombatActionBase::~CCombatActionBase
+//   @ 0x0062E900, CAIStateGroupBase::GetWorld @ 0x008FCFC0, CWorld::GetFrame @ 0x0049D870 (static), CAIStateGroupBase::Terminate @ 0x008FCF40.
+// NF561 (2026-11-30, NF554-1 slot-named row, slot 12 of vftable 0x0128C350): onto engine/CAIStateGroup_MazeTutorialBattleUseShield.h
+//   (FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLEUSESHIELD_VIRTUAL_MODEL declares the public virtual Update, slot 12) over the MazeBase model
+//   (FABLE_RETAIL_MAZE_TUTORIAL_PASS29: PTargetThing a CIntelligentPointer<CThing>), engine/CCombatAction_WillShieldInto.h and ThingAlive.h;
+//   Ego_r.pdb / FableWin.pdb ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ. Second check (NF542-2): the Ego_r twin 0x0097B130 calls GetPItem x2, IsStopping, the WillShield construction, AIAction_PerformActionAndWait, ~CCombatActionBase, GetWorld, GetFrame, Terminate; FableWin 0x02BFDE80 the WillShieldInto ctor, AIAction_PerformActionAndWait, GetWorld, GetFrame, Terminate; slot 1 (ret 0x14) of vftable 0x0128C350 is agree_pdb.
+//   Was the row-local public non-virtual ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@QAEXXZ.
+// Shape: `false` pushed before the out-of-line action constructor's arguments (the floats as immediates); the action's implicit destructor is
+//   the base one; the static frame getter still calls the world accessor.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-
-inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
-{
-    if (p.Get() != 0) {
-        if (!p.Get()->IsDead())
-            return true;
-    }
-    return false;
-}
-
-class CCreatureActionBase { public:
-    virtual void v00();
-    unsigned char _body[0xa4];                  // +0x04..+0xa7
-};
-
-class CCombatActionBase : public CCreatureActionBase { public:
-    unsigned char _combat[0x6c];                // +0xa8..+0x113
-    virtual ~CCombatActionBase();                       // 0x0062E900
-};
-
-class CCombatAction_WillShieldInto : public CCombatActionBase { public:
-    float m_first;                              // +0x114
-    float m_second;                             // +0x118
-    CCombatAction_WillShieldInto(CThingCreatureBase& creature, float first, float second);   // 0x00956760 (Ego_r + FableWin AAV)
-};
-
-class CWorld { public:
-    static long __fastcall GetFrame();              // 0x0049D870
-};
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingCreatureBase* PCreature;              // +0x18
-};
-
-enum EAIActionReturn { };
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad[0x0c];                   // +0x08..+0x13
-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
-protected:
-    CWorld& GetWorld() const;                        // 0x008FCFC0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ (Ego_r/FableWin, protected; agentNF16: was GetPWorld)
-public:
-protected:
-    bool IsStopping() const;                          // 0x008FD010 (Ego_r.pdb protected const)
-    EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
-    void Terminate();                           // 0x008FCF40
-};
-
-struct CAIStateGroup_MazeTutorialBattleUseShield : CAIStateGroupBase {
-    CIntelligentPointer<CThing> PTargetThing;       // +0x14 CIntelligentPointer<CThingCreatureBase>
-    long _base1c;                               // +0x1c
-    long FrameOfLastShield;                     // +0x20
-    void Update();
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_MAZE_TUTORIAL_PASS29
+#define FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLEUSESHIELD_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCOMBATACTION_WILLSHIELDINTO
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CWorld.h"
+#include "engine/ThingAlive.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CCombatAction_WillShieldInto.h"
+#include "engine/CAIStateGroup_MazeTutorialBattleUseShield.h"
 
 void CAIStateGroup_MazeTutorialBattleUseShield::Update()
 {
     if (IS_THING_ALIVE(PTargetThing) && !IsStopping()) {
-        AIAction_PerformActionAndWait(CCombatAction_WillShieldInto(*GetCreature(), 3.0f, 5.0f), false);
+        AIAction_PerformActionAndWait(CCombatAction_WillShieldInto(GetCreature(), 3.0f, 5.0f), false);
         FrameOfLastShield = GetWorld().GetFrame();
     }
     Terminate();

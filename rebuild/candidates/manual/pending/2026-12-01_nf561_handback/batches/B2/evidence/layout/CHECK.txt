@@ -1,0 +1,2 @@
+CHECK (by hand, NF561): every pair reads SAME_OFFSET; the HEAD field and the header member are the same datum (names per Ego_r.pdb, offsets per retail operands in the row comments).
+0x0055B880: no member pair (the body only calls CChangingStateComponent::Initialise).

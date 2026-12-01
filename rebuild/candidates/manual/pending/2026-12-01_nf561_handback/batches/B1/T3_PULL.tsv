@@ -1,0 +1,5 @@
+line	source	target	row	action	note
+743	nf303	0x006FEAE0	00960760	pull	answered: the one STANDIN line (?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z, witness 0x00960760) is deleted (B1 TABLE_CHANGES); 0x00960760 now calls the PDB ?LogDeedReactionPlayingSpeech@COpinionReactionManager@@QAEXW4EOpinionDeedType@@_N@Z. 0x006FEAE0 stays split_fixable on its own self spelling (J v W4EOpinionDeedType): the self port remains
+819	nf303	0x006C5630	00960760	keep	narrowed: the STANDIN line (?GetDeedEffectsDef@CTCDeedEffects@@..., witness 0x00960760) is deleted (B1 TABLE_CHANGES); the SAME_TYPEDIFF line (?GetDeedEffectsDef@CTCHeroOpinionDeedLog@@QAE...J@Z, witness 0x0095FED0) remains
+575	nf303	0x008CBFF0	0096f730 0096f6f0	keep	no change: the two binders are B1 rows; both new objects keep the HEAD .drectve (EQUAL) and the same GetSubDef call spelling (callee_diff: no change)
+1046	nf305	0x00666EF0	00917330	keep	no change from this hand-back: 0x00917330 binds ?AutoPlaceNearBuilding@CThingCreatureBase@@QAE_NPBVCThingBuilding@@M@Z in HEAD and new (callee_diff: no change); the line names 0x0090FC50 too

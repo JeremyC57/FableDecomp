@@ -1,0 +1,8 @@
+         0 | class std::_Vector_base<class CThing *, class std::allocator<class CThing *> >
+         0 |   class CThing ** _M_start
+         4 |   class CThing ** _M_finish
+         8 |   class std::_STLP_alloc_proxy<class CThing **, class CThing *, class std::allocator<class CThing *> > _M_end_of_storage
+         8 |     class std::allocator<class CThing *> (base) (empty)
+         8 |     class CThing ** _M_data
+           | [sizeof=12, align=4,
+           |  nvsize=12, nvalign=4]

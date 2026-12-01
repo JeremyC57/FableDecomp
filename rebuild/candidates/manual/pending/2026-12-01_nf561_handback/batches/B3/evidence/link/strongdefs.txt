@@ -1,0 +1,1 @@
+planted_copy.obj 1 ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

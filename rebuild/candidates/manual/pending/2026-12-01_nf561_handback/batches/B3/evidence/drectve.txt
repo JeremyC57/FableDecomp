@@ -1,0 +1,3 @@
+00724240 drectve DIFF
+00724a90 drectve EQUAL
+00724a50 drectve EQUAL

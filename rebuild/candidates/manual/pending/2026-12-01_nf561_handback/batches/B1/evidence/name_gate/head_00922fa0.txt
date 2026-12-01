@@ -1,0 +1,4 @@
+00922fa0 CAIStateGroup_ServeFood::InitStateGroup MATCH
+FAIL 00922fa0 self   agree_unverified ?InitStateGroup@CAIStateGroup_ServeFood@@QAEXHH@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_ServeFood: #include "engine/CAIStateGroup_ServeFood.h"
+NAME_GATE FAIL (2)

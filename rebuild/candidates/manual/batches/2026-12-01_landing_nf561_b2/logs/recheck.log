@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0055b880   WARN STANDIN_LEAF ?Initialise@CHoverable@NUISystem@@UAEXXZ (catalog NUISystem::CChangingStateComponent::Initialise; names another function)
+0055b880   RELOCATION_MATCH PASS   Initialise
+00661aa0   WARN STANDIN_LEAF ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ (catalog CThing::ComputeDistanceToMorphDummy; names another function)
+00661aa0   RELOCATION_MATCH PASS   ComputeDistanceToMorphDummy
+
+WINS: 2
+  0055b880 RELOCATION_MATCH CChangingStateComponent::?Initialise@CHoverable@NUISystem@@UAEXXZ
+  00661aa0 RELOCATION_MATCH CThing::?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ

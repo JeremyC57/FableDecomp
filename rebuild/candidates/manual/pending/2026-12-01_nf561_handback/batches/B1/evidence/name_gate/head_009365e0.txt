@@ -1,0 +1,11 @@
+009365e0 CAIStateGroup_MinionWatchFires::InitStateGroup RELOCATION_MATCH
+FAIL 0040f020 +24    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00801920 +42    split_fixable    ?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z   [landed: ?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@J@Z]
+FAIL 009365e0 self   agree_unverified ?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXAAVCAIBrain@@AAVCThing@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCIdleScheduler: #include "engine/CTCIdleScheduler.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_MinionWatchFires: #include "engine/CAIStateGroup_MinionWatchFires.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

@@ -1,0 +1,10 @@
+graded False ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@QAEJXZ -> ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 69 69
+DEF ?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ - -> pickany/code
+DEF ?GetPHome@CThingAICreature@@QAEPAVCThingBuilding@@XZ pickany/code -> -
+DEF ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ pickany/code -> -
+DEF ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ - -> strong/code
+DEF ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@QAEJXZ strong/code -> -

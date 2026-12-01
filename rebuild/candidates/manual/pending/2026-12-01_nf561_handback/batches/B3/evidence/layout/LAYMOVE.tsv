@@ -1,0 +1,6 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00724a90	CIsCreatureIsIntersecting	Owner	0	CIsCreatureIsIntersecting	Owner	0	SAME_OFFSET
+00724a50	CIsCreatureIsIntersecting	Owner	0	CIsCreatureIsIntersecting	Owner	0	SAME_OFFSET
+00724240	CTCPhysicsStandard_Methods	owner	4	CTCPhysicsStandard	ParentThing	4	SAME_OFFSET
+00724240	CThingPtrVector	_M_start	0	std::_Vector_base<CThing *, std::allocator<CThing *> >	_M_start	(by hand)	SAME_OFFSET_BY_HAND
+00724240	CThingPtrVector	_M_finish	4	std::_Vector_base<CThing *, std::allocator<CThing *> >	_M_finish	(by hand)	SAME_OFFSET_BY_HAND

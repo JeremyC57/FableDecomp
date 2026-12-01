@@ -1,0 +1,16 @@
+00917330 pairs 2
+00922fa0 pairs 0
+00957bb0 pairs 1
+009365e0 pairs 2
+0096f730 pairs 1
+0096f6f0 pairs 1
+00918ac0 REPRODUCES ?GetPos@CThing@@QBEABVC3DVector@@XZ 004c73d0
+00918ac0 pairs 5
+00956460 pairs 8
+0091eb60 REPRODUCES ??_7CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@6B@ 0128ffd4
+0091eb60 REPRODUCES ?IsAbleToFire@CAIStateGroup_CreatureRangedCombat2@@ABE_NXZ 0091ea70
+0091eb60 pairs 9
+00960760 REPRODUCES ?InitiateDivorce@CTCWife@@QAEXXZ 006cef20
+00960760 GONE ?ReleaseDeedSpeech@CSpeechManager@@QAEXJJ@Z 006feae0
+00960760 GONE ?GetDeedEffectsDef@CTCDeedEffects@@QBE?AV?$CDefPointer@UCDeedEffectsDef@@@@J@Z 006c5630
+00960760 pairs 12

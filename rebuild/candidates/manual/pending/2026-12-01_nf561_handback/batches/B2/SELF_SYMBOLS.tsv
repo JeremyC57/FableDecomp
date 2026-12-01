@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	current_line
+00958cb0	?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ	00958cb0 | ?IsRunnable@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ | RELOCATION_MATCH | IsRunnable
+0055b880	?Initialise@CHoverable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CHoverable@NUISystem@@UAEXXZ	0055b880 | _Forward | RELOCATION_MATCH | Initialise
+00661aa0	?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	00661aa0 | ?ComputeDistanceToMorphDummy@CThing@@QAEMXZ | RELOCATION_MATCH | ComputeDistanceToMorphDummy

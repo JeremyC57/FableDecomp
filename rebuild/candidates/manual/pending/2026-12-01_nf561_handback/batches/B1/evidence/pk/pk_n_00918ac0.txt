@@ -1,0 +1,4 @@
+# leaf ?InitCreaturePosition@CAIStateGroup_Gaze@@MAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+EQ        EQ                 004cdae0 b,o      pickany     47 leaf=n reach=n ?GFRandom@@YIKKPAK@Z

@@ -1,0 +1,16 @@
+graded False ?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z -> ?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+leaf_raw_equal True leaf_masked_equal True 55 55
+DEF ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z - -> pickany/code
+DEF ??0?$CDefPointer@VCDefClassBase@@@@QAE@PAVCDefPointeeBase@@@Z pickany/code -> -
+DEF ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ - -> pickany/code
+DEF ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ pickany/code -> -
+DEF ??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ - -> pickany/code
+DEF ??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ pickany/code -> -
+DEF ?AddRef@CIVCountedPointeeBase@@QBEXXZ - -> pickany/code
+DEF ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ - -> pickany/code
+DEF ?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z strong/code -> -
+DEF ?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXABVCWorld@@AAVCThingAICreature@@@Z - -> strong/code
+DEF ?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ - -> pickany/code

@@ -1,0 +1,5 @@
+# leaf ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ

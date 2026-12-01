@@ -1,0 +1,5 @@
+## set 0: 35 objects, duplicates 0 
+## set 1: 36 objects, duplicates 1 
+  DUP ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z planted_copy.obj 00724240.obj;
+## added by set 1: 1
+  NEWDUP ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z planted_copy.obj 00724240.obj;

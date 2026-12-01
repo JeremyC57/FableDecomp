@@ -1,0 +1,10 @@
+00917330 drectve EQUAL
+00922fa0 drectve EQUAL
+00957bb0 drectve EQUAL
+009365e0 drectve EQUAL
+0096f730 drectve EQUAL
+0096f6f0 drectve EQUAL
+00918ac0 drectve EQUAL
+00956460 drectve EQUAL
+0091eb60 drectve EQUAL
+00960760 drectve EQUAL

@@ -1,0 +1,4 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00958cb0	CAIStateGroup_MinionReactToCrime	OpinionDeedHandle	20	CAIStateGroup_MinionReactToCrime	OpinionDeedHandle	20	SAME_OFFSET
+00958cb0	CAIStateGroup_MinionReactToCrime	AllowDuplicateReactToCrime	25	CAIStateGroup_MinionReactToCrime	AllowDuplicateReactToCrime	25	SAME_OFFSET
+00661aa0	CThing	PTCGraphicAppearance	100	CThingCreatureBase	PTCGraphicAppearance	100	SAME_OFFSET

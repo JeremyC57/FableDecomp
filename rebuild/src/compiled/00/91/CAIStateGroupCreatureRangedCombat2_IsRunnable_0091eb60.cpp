@@ -10,6 +10,16 @@
 // right to left) and the member stores precede the vtable store (novtable base ctor). The module is a temporary (a named local
 // gets its own slot and a direct call); the intelligent pointer is a named local in its own block (a temporary reuses the
 // out-of-line ctor's eax) and shares the module's slot. Layout: PTargetThing +0x14 (Ego_r.pdb CAIStateGroup_CreatureRangedCombat2).
+// Leaf: ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ
+// NF561 (2026-11-30, NF554-1 slot-named row, slot 11 of the CAIStateGroup_CreatureRangedCombat2 vftable): onto
+//   engine/CAIStateGroup_CreatureRangedCombat2.h (FABLE_RETAIL_CREATURE_RANGED_COMBAT2_PASS27 declares the protected virtual IsRunnable, the
+//   private IsAbleToFire const and PTargetThing a CIntelligentPointer<CThingCreatureBase> +0x14) over CAIStateGroupBase.h (GetWorld from
+//   FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD); Ego_r.pdb / FableWin.pdb ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ.
+//   The row-local CThing / module / attack-target / pointer models stay (shape-critical, NF557-3). Second check (NF542-2): the Ego_r twin 0x00942440 calls GetWorld, the module virtual, LowerBound, the attack-target virtual, IsBestTargetForAttack, the pointer ctor / SetPItem / GetPItem / SetPItem / dtor, IsAbleToFire (`ret`), FableWin 0x02C17B50 the same order with debug wrappers; slot 13 (ret 8) of vftable 0x0128C814 is agree_pdb. Was the row-local public non-virtual ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@QAE_NXZ.
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CREATURE_RANGED_COMBAT2_PASS27
 #include "fable_compiler.h"
 class CThing;
 
@@ -84,6 +94,7 @@ class CAIBrain
 };
 
 class CWorld;
+#include "engine/CAIStateGroup_CreatureRangedCombat2.h"
 
 namespace NCreatureAI
 {
@@ -123,23 +134,6 @@ struct CIntelligentPointerConstThing : CBaseIntelligentPointer    // CIntelligen
     CIntelligentPointerConstThing(const CThing* item);    // 0x00668B60 (out of line here)
 };
 
-class CAIStateGroupBase { public:
-    virtual void v00();
-    CAIBrain* PBrain;                               // +0x04
-    unsigned char _pad08[0x0c];                     // +0x08
-protected:
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-};
-
-struct CAIStateGroup_CreatureRangedCombat2 : CAIStateGroupBase
-{
-    CBaseIntelligentPointer PTargetThing;           // +0x14 CIntelligentPointer<CThingCreatureBase>
-private:
-    bool IsAbleToFire() const;                      // 0x0091EA70 (Ego_r.pdb: private const)
-public:
-    bool IsRunnable();
-};
-
 bool CAIStateGroup_CreatureRangedCombat2::IsRunnable()
 {
     if (NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon(&GetWorld(), PBrain->Creature).IsRunnable()
@@ -150,7 +144,7 @@ bool CAIStateGroup_CreatureRangedCombat2::IsRunnable()
         {
             {
                 CIntelligentPointerConstThing item(target);
-                PTargetThing.SetPItem((CBaseObject*)(((CThing*)item.GetPItem())));
+                ((CBaseIntelligentPointer&)PTargetThing).SetPItem((CBaseObject*)(((CThing*)item.GetPItem())));
             }
             if (IsAbleToFire())
                 return true;

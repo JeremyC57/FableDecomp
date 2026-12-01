@@ -646,3 +646,5 @@
 - (nf559 landing, 2026-11-30) A coordinator heredoc that writes Markdown with backticks must use a quoted delimiter (`<<'EOF'`, or a script file): an unquoted one runs every backticked word as a command (NF561's first brief draft; all failed harmlessly, the brief was rebuilt from a script).
 - (nf560 landing, 2026-12-01) A spellings list (old -> new) must not use "-" for "no old spelling": `grep -F -f` then matches nearly every file. Use "(none)".
 - (nf560 landing, 2026-12-01) `land_check.py post --stages witness` run by hand reads `<work>/trk/after.json`: link the landing's `post_trk/trk/after.json` there (`ln -sfn`) before a re-run with `--rewitness-extra`.
+- (nf561 landing, 2026-12-01) A hand-back TSV without a header line (e.g. selfren.tsv) loses its first data line to any filter that skips line 0; check each file's first line before a header-skipping edit.
+- (nf561 landing, 2026-12-01) land_all applies catalog relabels only from `<L>/relabel.tsv`: copy the agent's top-level relabel.tsv into the landing folder with the batches (NF561's four were applied after the run, then the tracker stage re-run).

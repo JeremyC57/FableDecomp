@@ -1,0 +1,5 @@
+graded False ?ComputeDistanceToMorphDummy@CThing@@QAEMXZ -> ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ
+leaf_raw_equal True leaf_masked_equal True 145 145
+DEF ?ComputeDistanceToMorphDummy@CThing@@QAEMXZ strong/code -> -
+DEF ?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ - -> strong/code
+DEF ?GetTCGraphicAppearance@CThing@@QBEPBVCTCGraphicAppearance@NGraphicAppearance@@XZ - -> pickany/code

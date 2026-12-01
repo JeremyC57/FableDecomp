@@ -1,0 +1,19 @@
+graded False ??$GetInterface@VCTCIdleScheduler@@@CThing@@QAE_NPAPAVCTCIdleScheduler@@J@Z -> ?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+leaf_raw_equal False leaf_masked_equal False 86 75
+DEF ??$GetInterface@VCTCIdleScheduler@@@CThing@@QAE_NPAPAVCTCIdleScheduler@@J@Z pickany/code -> -
+DEF ??$GetTC@VCTCIdleScheduler@@@CThing@@QAE_NPAPAVCTCIdleScheduler@@@Z - -> pickany/code
+DEF ??$GetTC@VCTCIdleScheduler@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCIdleScheduler@@@Z - -> pickany/code
+DEF ??_C@_06CBNGNPJL@bitset?$AA@ - -> pickany/data
+DEF ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z - -> pickany/code
+DEF ?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXAAVCAIBrain@@AAVCThing@@@Z strong/code -> -
+DEF ?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXABVCWorld@@AAVCThingAICreature@@@Z - -> strong/code
+DEF ?StatGetInterfaceType@CTCIdleScheduler@@SI?AW4ETCInterfaceType@@XZ - -> pickany/code
+DEF ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z - -> pickany/code
+DEF ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z - -> pickany/code
+DEF ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z - -> pickany/code
+DEF ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+DEF ?__stl_throw_out_of_range@std@@YAXPBD@Z - -> pickany/code
+DEF ?test@?$bitset@$0BBC@@std@@QBE_NI@Z - -> pickany/code
+UND _abort - new
+UND _puts - new

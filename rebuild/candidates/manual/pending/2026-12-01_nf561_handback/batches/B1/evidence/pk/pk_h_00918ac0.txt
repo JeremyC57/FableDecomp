@@ -1,0 +1,2 @@
+# leaf ?InitCreaturePosition@CAIStateGroup_Gaze@@QAE_NXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     47 leaf=n reach=n ?WorldRandomRange@@YAKAAKK@Z

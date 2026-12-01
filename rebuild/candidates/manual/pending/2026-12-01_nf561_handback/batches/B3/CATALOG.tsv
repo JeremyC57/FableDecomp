@@ -1,0 +1,3 @@
+batch	address	old_label	new_label	note
+B3	00724a90	_global::__find_if	std::__find_if	auto-re-candidates.tsv name relabel (RHP7-7): the self is now the std:: template instance (std-scoped, NF530-7), the landed 0x00695E30 form; with the Module relabel in CATALOG_FIELDS.tsv
+B3	00724a50	_global::remove_copy_if	std::remove_copy_if	auto-re-candidates.tsv name relabel (RHP7-7): the self is now the std:: template instance (std-scoped, NF530-7), the landed 0x00696240 form; with the Module relabel in CATALOG_FIELDS.tsv

@@ -1,0 +1,10 @@
+00724240 CTCPhysicsStandard::RemoveIntersectingCreaturesFromList RELOCATION_MATCH
+FAIL 00724240 self   split_fixable    ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard_Methods@@QBEXAAUCThingPtrVector@@@Z   [landed: ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z]
+DEBT 00724a50 +28    agree_unverified ?remove_copy_if@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z
+DEBT 00724a90 +18    split_unknown    ?__find_if@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@@@Z   [landed: __find_if]
+OK   00bfeae6 +39    agree_std        _memmove
+FAIL LOCAL_CLASS CIsCreatureIsIntersecting: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS random_access_iterator_tag: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingPtrVector: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTCPhysicsStandard_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

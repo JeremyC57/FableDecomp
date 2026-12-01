@@ -1,0 +1,5 @@
+00917330 CAIStateGroup_IdleAtHome::InitCreaturePosition RELOCATION_MATCH
+OK   00666ef0 +32    agree_pdb        ?AutoPlaceNearBuilding@CThingCreatureBase@@QAE_NPBVCThingBuilding@@M@Z
+OK   00917330 self   agree_pdb        ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ
+OK   00a01b50 +10    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+NAME_GATE PASS

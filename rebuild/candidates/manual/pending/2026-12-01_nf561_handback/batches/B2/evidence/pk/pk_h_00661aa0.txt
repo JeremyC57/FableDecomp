@@ -1,0 +1,5 @@
+# leaf ?ComputeDistanceToMorphDummy@CThing@@QAEMXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n _sqrtf
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?sqrt@@YAMM@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C3DVector@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0CRightHandedSet@@QAE@XZ

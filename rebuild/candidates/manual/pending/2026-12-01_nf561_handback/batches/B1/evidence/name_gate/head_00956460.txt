@@ -1,0 +1,18 @@
+00956460 CAIStateGroup_MazeTutorialBattleUseShield::Update RELOCATION_MATCH
+OK   0049d870 +68    agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   0062e900 +5c    agree_pdb        ??1CCombatActionBase@@UAE@XZ
+OK   008fcf40 +72    split_fixable    ?Terminate@CAIStateGroupBase@@QAEXXZ   [landed: ?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ,?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ,?Terminate@CJumpAtFleeingMethods@@QAEXXZ,?f4@@Y]
+OK   008fcfc0 +63    agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+OK   008fd010 +2b    split_fixable    ?IsStopping@CAIStateGroupBase@@IBE_NXZ   [landed: ?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ,?IsStopping@DragonMethods@@QAE_NXZ]
+FAIL 00956460 self   agree_unverified ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@QAEXXZ
+OK   00956760 +4b    agree_pdb        ??0CCombatAction_WillShieldInto@@QAE@AAVCThingCreatureBase@@MM@Z
+OK   0097db70 +53    agree_pdb        ?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z
+OK   00a01b50 +10    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatActionBase: #include "engine/CCombatActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCombatAction_WillShieldInto: #include "engine/CCombatAction_WillShieldInto.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_MazeTutorialBattleUseShield: #include "engine/CAIStateGroup_MazeTutorialBattleUseShield.h"
+NAME_GATE FAIL (8)

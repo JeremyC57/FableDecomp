@@ -1,0 +1,13 @@
+00918ac0 CAIStateGroup_Gaze::InitCreaturePosition RELOCATION_MATCH
+OK   00497890 +28    split_fixable    ?GFROR13@@YIJK@Z   [landed: ?GFROR13@@YIKK@Z]
+OK   004c73d0 +6b    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00665df0 +73    split_fixable    ?AutoPlaceNear@CThingCreatureBase@@QAE_NABVC3DVector@@M@Z   [landed: ?AutoPlaceNear@CCreaturePlacementMethods@@QAE_NABVC3DVector@@M@Z]
+OK   008fcfd0 +11    agree_pdb        ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ
+OK   00918880 +59    agree_pdb        ?FindFreeGazePos@CAIStateGroup_Gaze@@IAEPAVCThingGameObject@@XZ
+FAIL 00918ac0 self   agree_unverified ?InitCreaturePosition@CAIStateGroup_Gaze@@QAE_NXZ
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingAICreature: #include "engine/CThingAICreature.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_Gaze: #include "engine/CAIStateGroup_Gaze.h"
+NAME_GATE FAIL (6)

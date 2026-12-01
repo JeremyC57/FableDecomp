@@ -1,0 +1,3 @@
+# leaf ?InitCreaturePosition@CAIStateGroup_IdleAtHome@@QAEJXZ  source_a=yes  
+NEQ       NEQ                00a01b50 b,o      pickany      5 leaf=n reach=n ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ?GetPHome@CThingAICreature@@QAEPAVCThingBuilding@@XZ

@@ -1,0 +1,11 @@
+0096f6f0 CAIStateGroup_SummonerLightningAttack::InitStateGroup RELOCATION_MATCH
+OK   008cbff0 +1f    split_fixable    ??$GetSubDef@VCSummonerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonerDef@@@@@Z   [landed: ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSummonerDef@@@@@Z]
+FAIL 0096f6f0 self   agree_unverified ?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointeeBase: #include "engine/CDefPointeeBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDefClassBase: #include "engine/CDefClassBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_SummonerLightningAttack: #include "engine/CAIStateGroup_SummonerLightningAttack.h"
+FAIL LOCAL_CLASS CThingAICreatureModel: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIBrainModel: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

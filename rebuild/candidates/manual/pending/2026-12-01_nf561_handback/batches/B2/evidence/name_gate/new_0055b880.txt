@@ -1,0 +1,4 @@
+0055b880 NUISystem::CChangingStateComponent::Initialise RELOCATION_MATCH
+OK   0052c730 +1     split_fixable    ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ   [landed: ?Initialise@CChangingStateComponent@@QAEXXZ,?Initialise@CChangingStateComponentInitialiseCalls@NUISystem@@QAEXXZ]
+OK   0055b880 self   agree_pdb        ?Initialise@CHoverable@NUISystem@@UAEXXZ
+NAME_GATE PASS

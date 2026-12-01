@@ -1,0 +1,6 @@
+graded False _Forward -> ?Initialise@CHoverable@NUISystem@@UAEXXZ
+leaf_raw_equal True leaf_masked_equal True 5 5
+DEF ?Initialise@CHoverable@NUISystem@@UAEXXZ - -> strong/code
+DEF _Forward strong/code -> -
+UND ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ - new
+UND _ForwardTarget_0052c730 head -

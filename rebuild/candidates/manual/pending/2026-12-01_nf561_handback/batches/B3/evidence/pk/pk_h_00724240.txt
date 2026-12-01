@@ -1,0 +1,10 @@
+# leaf ?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard_Methods@@QBEXAAUCThingPtrVector@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0CIsCreatureIsIntersecting@@QAE@PAVCThing@@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0random_access_iterator_tag@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     26 leaf=n reach=n ?find_if@@YAPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@@Z
+NOADDR    NOADDR                    - -        pickany     46 leaf=n reach=n ?remove_if@@YAPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@@Z
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?__copy_trivial@@YAPAXPBX0PAX@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?begin@CThingPtrVector@@QAEPAPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?end@CThingPtrVector@@QAEPAPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany     58 leaf=n reach=n ?erase@CThingPtrVector@@QAEPAPAVCThing@@PAPAV2@0@Z
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetOwner@CTCPhysicsStandard_Methods@@QBEPAVCThing@@XZ

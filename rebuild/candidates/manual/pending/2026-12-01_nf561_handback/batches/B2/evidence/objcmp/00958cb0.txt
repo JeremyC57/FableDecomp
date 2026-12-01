@@ -1,0 +1,12 @@
+graded False ?IsRunnable@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ -> ?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 367 367
+DEF ?Brain@CAIStateGroupMinionReactToCrimeMethods@@QBEPAVCAIBrain@@XZ pickany/code -> -
+DEF ?GetCreature@CAIStateGroupMinionReactToCrimeMethods@@QBEPAVCThing@@XZ pickany/code -> -
+DEF ?IsRunnable@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ strong/code -> -
+DEF ?IsRunnable@CAIStateGroup_MinionReactToCrime@@UAE_NXZ - -> strong/code
+UND ?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCPlayerManager@@XZ head -
+UND ?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ - new
+UND ?GetSomeoneElseGettingHelpMessage@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCMessageEvent@@J@Z head -
+UND ?GetSomeoneElseGettingHelpMessage@CAIStateGroup_MinionReactToCrime@@AAEPBVCMessageEvent@@J@Z - new
+UND ?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ head -
+UND ?IsGuardOnLevel@CAIStateGroup_MinionReactToCrime@@ABE_NXZ - new

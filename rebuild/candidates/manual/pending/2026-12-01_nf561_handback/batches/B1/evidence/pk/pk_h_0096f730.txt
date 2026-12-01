@@ -1,0 +1,4 @@
+# leaf ?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0?$CDefPointer@VCDefClassBase@@@@QAE@PAVCDefPointeeBase@@@Z
+NOADDR    NOADDR                    - -        pickany     34 leaf=n reach=n ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefClassBase@@XZ

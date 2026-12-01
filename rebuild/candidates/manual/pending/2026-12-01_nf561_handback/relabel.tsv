@@ -1,0 +1,4 @@
+0055b880	CHoverable	NUISystem::CHoverable::Initialise
+00661aa0	CThingCreatureBase	CThingCreatureBase::GetCurrentMeshHeight
+00724a90	std	std::__find_if
+00724a50	std	std::remove_copy_if

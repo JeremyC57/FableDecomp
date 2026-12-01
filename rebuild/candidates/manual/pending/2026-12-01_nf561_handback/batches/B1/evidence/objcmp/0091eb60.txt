@@ -1,0 +1,4 @@
+graded False ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@QAE_NXZ -> ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 198 198
+DEF ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ - -> strong/code
+DEF ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@QAE_NXZ strong/code -> -

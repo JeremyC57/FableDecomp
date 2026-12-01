@@ -1,0 +1,6 @@
+address	symbol	target	verdict
+00724240	??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z	00724a90	NOT_BOUND
+00724240	??$remove_copy_if@PAPAVCThing@@PAPAV1@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z	00724a50	NOT_BOUND
+00724240	_memmove	00bfeae6	TABLE
+00724a90	??RCIsCreatureIsIntersecting@@QBE_NPAVCThing@@@Z	007249c0	TABLE
+00724a50	??RCIsCreatureIsIntersecting@@QBE_NPAVCThing@@@Z	007249c0	TABLE

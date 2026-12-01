@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00724240   RELOCATION_MATCH PASS   RemoveIntersectingCreaturesFromList
+00724a50   RELOCATION_MATCH PASS   remove_copy_if
+00724a90   RELOCATION_MATCH PASS   __find_if
+
+WINS: 3
+  00724240 RELOCATION_MATCH CTCPhysicsStandard::?RemoveIntersectingCreaturesFromList@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00724a50 RELOCATION_MATCH _global::??$remove_copy_if@PAPAVCThing@@PAPAV1@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z
+  00724a90 RELOCATION_MATCH _global::??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z

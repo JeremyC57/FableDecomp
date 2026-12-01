@@ -1,0 +1,6 @@
+00957bb0 CAIStateGroup_MinionBehaviourCrowdBase::Initialise RELOCATION_MATCH
+FAIL 008fcec0 +28    split_fixable    ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z   [landed: ?Initialise@CAIStateGroupBase@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z,?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J]
+FAIL 00957bb0 self   agree_unverified ?Initialise@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_MinionBehaviourCrowdBase: #include "engine/CAIStateGroup_MinionBehaviourCrowdBase.h"
+NAME_GATE FAIL (4)

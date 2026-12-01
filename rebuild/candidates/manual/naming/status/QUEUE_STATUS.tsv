@@ -9640,7 +9640,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11926	land1120nf155	00692990	?PeekThingSearchTools@CCreatureActionBase@@IBEABVCThingSearchTools@@XZ	closed	
 11927	land1120nf155	006633a0	?ClearCurrentAction@CThingCreatureBase@@QAEXXZ	closed	
 11928	land1120nf155	00662650	?FinishCurrentAction@CThingCreatureBase@@QAEXXZ	closed	
-11929	land1120nf155	00917330	?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ	no_binding	
+11929	land1120nf155	00917330	?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ	closed	
 11930	land1120nf155	009429c0	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	no_binding	
 11931	land1120nf155	00966a90	?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ	no_binding	
 11932	land1120nf155	009681a0	?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ	closed	
@@ -9949,7 +9949,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12411	land1122p26	005d82f3	??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	open	??0?$_Vector_base@ || ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
 12412	land1122p26	005f45b5	?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@ABVCCharString@@4@Z	closed	
 12413	land1122p26	00650c1d	?DrawAt@CQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	closed	
-12414	land1122p26	00661aa0	?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	partial	ComputeDistanceToMorphDummy
+12414	land1122p26	00661aa0	?GetCurrentMeshHeight@CThingCreatureBase@@QBEMXZ	closed	
 12415	land1122p26	006626a0	?SetHiddenOnMiniMap@CThingCreatureBase@@QAEX_N@Z	closed	
 12416	land1122p26	00687c80	?IsEventQuickAccessItemButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@AAJ@Z	partial	?Run@T@@QAEXXZ
 12417	land1122p26	00687d10	?GetButtonPressureForEvent@CInputProcessGameBase@@QBEMABVCInputEvent@@@Z	closed	

@@ -1,0 +1,7 @@
+00958cb0 GONE ?GetPPlayerManager@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCPlayerManager@@XZ 008fcf90
+00958cb0 GONE ?GetSomeoneElseGettingHelpMessage@CAIStateGroupMinionReactToCrimeMethods@@QAEPAVCMessageEvent@@J@Z 00958770
+00958cb0 GONE ?IsGuardOnLevel@CAIStateGroupMinionReactToCrimeMethods@@QAE_NXZ 00958c00
+00958cb0 NEWPAIR ?FindMostRecentDeed@CTCCreatureOpinionOfHero@@QAEPAVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z 006610c7
+00958cb0 pairs 12
+0055b880 pairs 1
+00661aa0 pairs 4

@@ -1,0 +1,10 @@
+# leaf ?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXABVCWorld@@AAVCThingAICreature@@@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany      4 leaf=n reach=n ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ
+NOADDR    NOADDR                    - -        pickany     27 leaf=n reach=n ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ

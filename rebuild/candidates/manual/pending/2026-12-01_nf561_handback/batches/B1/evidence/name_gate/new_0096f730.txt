@@ -1,0 +1,4 @@
+0096f730 CAIStateGroup_SummonerCharge::InitStateGroup RELOCATION_MATCH
+OK   008cbff0 +1f    split_fixable    ??$GetSubDef@VCSummonerDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonerDef@@@@@Z   [landed: ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSummonerDef@@@@@Z]
+OK   0096f730 self   agree_pdb        ?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+NAME_GATE PASS

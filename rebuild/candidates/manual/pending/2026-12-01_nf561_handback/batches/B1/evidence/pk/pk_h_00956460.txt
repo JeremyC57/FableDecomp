@@ -1,0 +1,6 @@
+# leaf ?Update@CAIStateGroup_MazeTutorialBattleUseShield@@QAEXXZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany     12 leaf=n reach=n ?IsDead@CThing@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??1CCombatAction_WillShieldInto@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR    NOADDR                    - -        pickany     40 leaf=n reach=n ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z

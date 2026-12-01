@@ -1,0 +1,4 @@
+graded False ?InitStateGroup@CAIStateGroup_ServeFood@@QAEXHH@Z -> ?InitStateGroup@CAIStateGroup_ServeFood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+leaf_raw_equal True leaf_masked_equal True 19 19
+DEF ?InitStateGroup@CAIStateGroup_ServeFood@@MAEXABVCWorld@@AAVCThingAICreature@@@Z - -> strong/code
+DEF ?InitStateGroup@CAIStateGroup_ServeFood@@QAEXHH@Z strong/code -> -

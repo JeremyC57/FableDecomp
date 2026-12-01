@@ -1,0 +1,8 @@
+graded False ?InitCreaturePosition@CAIStateGroup_Gaze@@QAE_NXZ -> ?InitCreaturePosition@CAIStateGroup_Gaze@@MAE_NXZ
+leaf_raw_equal True leaf_masked_equal True 129 129
+DEF ?GFRandom@@YIKKPAK@Z - -> pickany/code
+DEF ?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ - -> pickany/code
+DEF ?InitCreaturePosition@CAIStateGroup_Gaze@@MAE_NXZ - -> strong/code
+DEF ?InitCreaturePosition@CAIStateGroup_Gaze@@QAE_NXZ strong/code -> -
+DEF ?WorldRandomRange@@YAKAAKK@Z pickany/code -> -

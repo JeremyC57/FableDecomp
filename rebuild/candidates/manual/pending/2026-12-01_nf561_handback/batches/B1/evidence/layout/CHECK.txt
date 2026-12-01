@@ -1,0 +1,2 @@
+CHECK (by hand, NF561): every pair reads SAME_OFFSET; the HEAD field and the header member are the same datum (names per Ego_r.pdb, offsets per retail operands in the row comments).
+0x009365E0: no member pair (it reads only the creature's interface map, through the engine CThing's expanded GetTC).

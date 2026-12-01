@@ -1,0 +1,5 @@
+batch	address	field	catalog_now	catalog_new	note
+B2	0055b880	Module	CChangingStateComponent	CHoverable	RHP6-7 relabel to the real class (as the caller 0x0055AC90's Module CClickable); source file keeps its name
+B2	00661aa0	Module	CThing	CThingCreatureBase	RHP6-7 relabel to the real class (as 0x00662000 CThingCreatureBase::GetCreatureType); source file keeps its name
+B3	00724a90	Module	_global	std	RHP6-7 relabel (as the landed std::__find_if 0x00695E30, Module std); source file keeps its name
+B3	00724a50	Module	_global	std	RHP6-7 relabel (as the landed std::remove_copy_if 0x00696240, Module std); source file keeps its name

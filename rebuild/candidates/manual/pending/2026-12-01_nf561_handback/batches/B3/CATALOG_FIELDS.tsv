@@ -1,0 +1,3 @@
+batch	address	field	catalog_now	catalog_new	note
+B3	00724a90	Module	_global	std	RHP6-7 relabel (as the landed std::__find_if 0x00695E30, Module std); source file keeps its name
+B3	00724a50	Module	_global	std	RHP6-7 relabel (as the landed std::remove_copy_if 0x00696240, Module std); source file keeps its name
