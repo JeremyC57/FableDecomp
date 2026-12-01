@@ -1,0 +1,12 @@
+00b66190 CEngineSkyRenderer::RenderSky RELOCATION_MATCH
+OK   00b63010 +fc    split_fixable    ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ   [landed: ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ]
+OK   00b63c00 +7b    split_fixable    ?RenderSun@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z   [landed: ?RenderSun@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z]
+OK   00b640e0 +84    split_fixable    ?RenderMoon@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z   [landed: ?RenderMoon@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z]
+OK   00b64fa0 +10e   split_fixable    ?RenderClouds@CEngineSkyRenderer@@AAEXM@Z   [landed: ?RenderClouds@CEngineSkyRenderer_Methods@@QAEXM@Z]
+OK   00b65a20 +f5    split_fixable    ?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z   [landed: ?RenderOuterSky@CEngineSkyRenderer_Methods@@QAEXM@Z]
+OK   00b66190 self   split_fixable    ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z   [landed: ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z]
+OK   01436e18 +1     split_fixable    ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A   [landed: ?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A,?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A,?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A]
+FAIL SHARED_HEADER_AVAILABLE (test) CRenderStateManager: #include "engine/CRenderStateManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineSkyRenderer: #include "engine/CEngineSkyRenderer.h"
+NAME_GATE FAIL (3)

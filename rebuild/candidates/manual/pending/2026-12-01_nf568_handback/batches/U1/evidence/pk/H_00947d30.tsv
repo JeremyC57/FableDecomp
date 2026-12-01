@@ -1,0 +1,4 @@
+# leaf ?Laugh@CAIStateGroup_GoToPub@@IAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ

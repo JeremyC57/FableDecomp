@@ -1,0 +1,31 @@
+00969ae0 CAIStateGroup_SleepOnFloor::OnReplace RELOCATION_MATCH
+FAIL 0040f020 +15e   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00662210 +107   agree_pdb        ?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z
+OK   00668d90 +12b   agree_pdb        ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+OK   00693ef0 +1bd   split_fixable    ??1CCreatureActionBase@@UAE@XZ   [landed: ??1CCreatureAction_PlayAnimationBase@@QAE@XZ]
+OK   0073aba0 +17e   agree_pdb        ?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+OK   00835620 +f7    agree_pdb        ??0CBrainOutput@@QAE@XZ
+FAIL 008424f0 +e5    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z,??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharSt]
+OK   0087c390 +66    agree_pdb        ?SetOccupier@CTCSinglePersonOccupiable@@QAEXPAVCThingCreatureBase@@@Z
+OK   0087c3e0 +58    agree_pdb        ?GetOccupier@CTCSinglePersonOccupiable@@QBEPAVCThingCreatureBase@@XZ
+OK   0088b8f0 +138   agree_pdb        ?SetOutput@CAIBrain@@QAEXABVCBrainOutput@@@Z
+OK   00969ae0 self   agree_pdb        ?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ
+OK   0099eae0 +ee    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +ba    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00a01b10 +73    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +12    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +85    split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   00a01c10 +187   split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   00bfe9bc +1a9   agree_pdb        ??3@YAXPAX@Z
+OK   01238c6c +80    split_fixable    ??_7?$CIntelligentPointer@VCThing@@@@6B@   [landed: ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@,??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@,??_7?$CIntelligentPointer@VCTh]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCCreatureModeManager: #include "engine/CTCCreatureModeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_PlayAnimation: #include "engine/CCreatureAction_PlayAnimation.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL LOCAL_CLASS CBrainOutput: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThingCreature: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIStateGroup_SleepOnFloor: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (12)

@@ -1281,3 +1281,10 @@ HP36's unit u1 lands next (RHP36-1: as debt).
 HP37 landed six units (u2..u6): agree_pdb 32,647 -> 32,664 with NF569's four, agree_std 5,340 -> 5,342. u6 (F564-4) adds
 CIntelligentPointer.h `FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW_ITEM_FIRST` / `_BODY` and moves 0x00932990 onto engine CThing /
 CIntelligentPointer / fable_string; 0x00933250 takes the FableWin template spelling (RHP37-4, scoped). Includer sample 18 rows, all equal.
+
+### NF568 landed; HP38, NF570, NF571 launched (2026-12-01)
+NF568's U1 (F567-4: the PlayAnimation ctor at 0x008424F0 moves to its PDB reference spelling with all 25 binders), C3 (sky unit) and C2
+(0x00659EA9 onto engine CTCVillage.h) landed: agree_pdb 32,664 -> 32,676. C4 held (RN568-4: a this-cast inside a row-owned view is in-row
+work). Rulings RN568-1..4 via the advisor. Launched HP38 (F569-1..4, HP37's not-done list, RHP37-3 shader users, HEADER_QUEUE) and two naming
+agents on screened one-binder closure pools (NF570, NF571: 20 binders each; the screen keeps binders whose targets' PDB members the engine
+header already declares).

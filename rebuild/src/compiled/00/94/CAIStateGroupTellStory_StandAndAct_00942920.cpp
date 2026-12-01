@@ -1,4 +1,5 @@
 // CAIStateGroup_TellStory::StandAndAct(long) -- play the next story-telling gesture from a cyclic table and wait for it
+// Leaf: ?StandAndAct@CAIStateGroup_TellStory@@QAEXJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00942920, length 147 bytes (+ int3 padding).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CCreatureAction_PlayAnimation::
 // CCreatureAction_PlayAnimation(CThingCreatureBase*, const CCharString&, const CSoundPair&, bool, bool, bool,
@@ -11,6 +12,9 @@
 // CCharString, then the landed 0x00947CA0 animation action with the WAIT call (`false` pushed first; here as
 // immediates because ecx holds PBrain), frame 0xc0 = string 4 + sound pair 8 + action 0xb4. The 4-byte
 // parameter is unused (`ret 4`). No engine header exists for this class.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 class CThingCreatureBase;
 
 class CCharString { public:
@@ -33,7 +37,7 @@ class CCreatureActionBase { public:
 
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];                      // +0xa8..+0xb3
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 
@@ -63,6 +67,6 @@ void CAIStateGroup_TellStory::StandAndAct(long unused)
     if (g_storyGestures[++g_storyGestureIndex] == 0)
         g_storyGestureIndex = 0;
     CCharString animation(g_storyGestures[g_storyGestureIndex], -1);
-    AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), animation, CSoundPair(),
+    AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), animation, CSoundPair(),
         false, true, false, 0, 0), false);
 }

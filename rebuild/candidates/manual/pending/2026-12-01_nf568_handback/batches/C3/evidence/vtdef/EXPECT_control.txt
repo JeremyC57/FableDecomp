@@ -1,0 +1,1 @@
+Planted control (stated before the run): the HEAD 0x008424F0 object (U1; defines ??_7CCreatureAction_PlayAnimation@@6B@) stands in as 0x00B63010's new object. Expected TOTAL_CHANGES = 1.

@@ -1,0 +1,11 @@
+# leaf ?Eat@CAIStateGroupEatAtTableMethods@@QAE_NPAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpFoodAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupEatAtTableMethods@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?Random@CAIStateGroupEatAtTableMethods@@QAEKK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PutDownTankard@N_0096c820@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??0CCreatureAction_PickUpFoodAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??_GCCreatureAction_PickUpFoodAtTable@@UAEPAXI@Z

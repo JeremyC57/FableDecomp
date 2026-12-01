@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00b63010   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CShaderConstantRange (engine/CShaderConstantRange.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CVertexShaderConstantLayout (engine/CVertexShaderConstantLayout.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+00b63010   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+00b63010   RELOCATION_MATCH PASS   RenderBaseBand
+00b66190   RELOCATION_MATCH PASS   RenderSky
+
+WINS: 2
+  00b63010 RELOCATION_MATCH CEngineSkyRenderer::?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ
+  00b66190 RELOCATION_MATCH CEngineSkyRenderer::?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z

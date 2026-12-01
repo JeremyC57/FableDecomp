@@ -1,0 +1,6 @@
+##### 008424f0 ALL_EQ sections=3 renames=??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z -> ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z
+
+##### 00942920 ALL_EQ sections=5 renames=??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z -> ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z
+
+##### 0096f570 ALL_EQ sections=25 renames=??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z -> ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z
+

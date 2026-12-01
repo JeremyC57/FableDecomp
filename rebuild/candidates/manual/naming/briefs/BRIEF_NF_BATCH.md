@@ -2102,3 +2102,22 @@ Option S units (advisor ruling 2026-11-24, pilot nf376: 0x00B80AD0 / 0x00B80F90 
     descriptive guess: a later unit reads the three bodies first.
   - **Yield note:** the top of the one-binder closure bin is mostly header work (15 of 21 probed rows). The next closure pool is screened
     by script first (does the target class's engine header declare the PDB member?), calibrated on NF569's verdicts.
+- **NF568 (2026-12-01; coordinator via the advisor): U1 (26 rows, F567-4 PlayAnimation ctor unit), C3 (sky unit, 2 rows), C2 (0x00659EA9) land; C4 held.**
+  - **RN568-1: narrow reading, debt.** R499-2 binds the spellings a unit introduces or changes. Conditions met: U1's callee differential
+    is exactly the PlayAnimation pairs (49 gained / lost lines, 0 others), and none of the 8 kept stand-in pairs gains a table line
+    (multi-target 21). The 8 pairs are DEBT lines (`pending/2026-12-01_nf568_handback/DEBT.tsv`).
+  - **RN568-2: accept the cast as debt.** The header route is blocked (CThingAICreature's derivation from CThingCreatureBase is not visible
+    to the binders); the 308 landed uses are not the reason (RN567-1). HEADER_QUEUE line "RN568-2 CAIStateGroupBase::GetCreature". The two
+    U1 table deletes (PAV / PAVCThing ctor spellings) were re-censused at HEAD: no source changed since NF568's census (6a897337fb) mentions
+    PlayAnimation, and the only pointer-form PlayAnimation ctor declarations outside U1 are the three other overloads (0x0056A980,
+    0x00842570, 0x008425E0). A->B log entry written.
+  - **RN568-3: land C2.** A respelled `/alternatename` line is a weaker change than the gained line NF531-1 already allows. Checked at
+    HEAD: the template is declared in engine/CTCVillage.h; no table, self_symbols or PDB-set line (Ego_r, FableWin, Ego_d) holds the
+    non-template right-hand spelling `?RemoveThingFromTaskList@CTCVillage@@...`; no `drectve unit` T3 line names the six targets; the one
+    landed target (0x00660980) already has the template spelling as its self, the other five have no landed row. nf312's six lines close.
+  - **RN568-4: rejected; C4 held.** Unlike RN568-2 the class has a header; the only obstacle is the data symbol. Census: the global
+    `?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A` has one emitter (0x004175E5) and one table line witnessed by it, so the retype is
+    in-row work: HOLDS line, C4 is the gated draft. Rule: a `this`-cast inside a kept row-local view is accepted as debt only when the view's
+    type is shared by other landed rows or blocked by a header gap; when the row alone owns it, retype in the row.
+  - **Follow-ups:** F568-1..6 and F568-10 in HEADER_QUEUE; F568-7..9 and 0x004175E5 in HOLDS; F568-11 (0x0061AB30 / 0x0061AC60, binders of
+    0x00414C90) and F568-12 (0x00B662F0, the PBV RenderSky binder) are naming items for a later pool.

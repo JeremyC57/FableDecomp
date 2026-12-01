@@ -1,0 +1,4 @@
+004175e5	?Initialise@CConsole@@QAEXJJPAX@Z	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z
+004175e5	?Release@CCountedPointer41915a@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ
+004175e5	?Get@CConsole@@SAPAV1@XZ	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ
+004175e5	?UninitialiseParticles@@YAXXZ	?Uninitialise@NParticleEngine@@YIXXZ

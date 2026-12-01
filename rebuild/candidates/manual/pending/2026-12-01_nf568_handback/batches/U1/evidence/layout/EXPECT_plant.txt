@@ -1,0 +1,1 @@
+Planted control (stated before the run): new side = rows/00914460.cpp with CAIBrain::_pad 0x18 -> 0x1c. Expected: exactly 1 MOVED line (00914460 CAIBrain PCreature 24 -> 28), the other 17 lines of 00914460 SAME_OFFSET.

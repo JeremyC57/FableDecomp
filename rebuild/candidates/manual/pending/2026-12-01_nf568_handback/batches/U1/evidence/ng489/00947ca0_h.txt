@@ -1,0 +1,23 @@
+00947ca0 CAIStateGroup_GoToPub::SitIdle RELOCATION_MATCH
+OK   00693ef0 +77    split_fixable    ??1CCreatureActionBase@@UAE@XZ   [landed: ??1CCreatureAction_PlayAnimationBase@@QAE@XZ]
+FAIL 008424f0 +60    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z,??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharSt]
+OK   00947ca0 self   agree_pdb        ?SitIdle@CAIStateGroup_GoToPub@@IAE_NXZ
+OK   0097d8b0 +68    agree_pdb        ?AIAction_PerformAction@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z
+OK   0097e200 +17    split_fixable    ?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ   [landed: ?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ,?AIAction_DoNothing@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEJXZ,?AIAction_DoNothing@CAIStateGroup_UsesSeat@@Q]
+OK   0099eae0 +80    split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +38    split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_PlayAnimation: #include "engine/CCreatureAction_PlayAnimation.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_GoToPub: #include "engine/CAIStateGroup_GoToPub.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureAction_PlayAnimation: #include "engine/CCreatureAction_PlayAnimation.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIStateGroup_GoToPub: #include "engine/CAIStateGroup_GoToPub.h"
+FAIL LOCAL_CLASS CCharString: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (15)

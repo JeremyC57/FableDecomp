@@ -1,0 +1,11 @@
+address	kind	detail	ruling
+008424f0	stand-in callee kept	00693b30 ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z (PDB: ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z)	RN568-1
+008424f0	stand-in callee kept	006924b0 ?GetAnimationEntry@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z (PDB: ?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z)	RN568-1
+00917bb0	stand-in callee kept	008fd1b0 ?DestroyItem@CAIStateGroupBase@@QAEXABVCCharString@@@Z (PDB: ?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z)	RN568-1
+0093d030	stand-in callee kept	009130d0 ?ExecuteFlyingPath@CAIStateGroup_FlyingThingBase@@QAEJPBVC3DVector@@@Z (PDB: ?AIAction_RandomFlyToPos@CAIStateGroup_FlyingThingBase@@IAE?AW4EAIActionReturn@@ABVC3DVector@@@Z)	RN568-1
+00948d40	stand-in callee kept	00693ef0 ??1CCreatureAction_PlayAnimation@@QAE@XZ (PDB: ??1CCreatureActionBase@@UAE@XZ)	RN568-1
+00948ef0	stand-in callee kept	00693ef0 ??1CCreatureAction_PlayAnimation@@QAE@XZ (PDB: ??1CCreatureActionBase@@UAE@XZ)	RN568-1
+0094ce60	stand-in callee kept	009812c0 ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z (PDB: ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z)	RN568-1
+0096c9a0	stand-in callee kept	0096c820 ??0CCreatureAction_PutDownTankard@N_0096c820@@QAE@PAVCThingCreatureBase@@@Z (PDB: ??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z)	RN568-1
+009175e0	cast	*reinterpret_cast<CThingCreatureBase*>(GetCreature()) to the AAV PlayAnimation ctor (HEADER_QUEUE RN568-2)	RN568-2
+0096f570	cast	*reinterpret_cast<CThingCreatureBase*>(GetCreature()) to the AAV PlayAnimation ctor (HEADER_QUEUE RN568-2)	RN568-2

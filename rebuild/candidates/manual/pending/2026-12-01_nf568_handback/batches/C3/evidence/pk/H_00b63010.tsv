@@ -1,0 +1,11 @@
+# leaf ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Size@?$CArray@VC4DVector@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetData@?$CArray@VC4DVector@@@@QBEPBVC4DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+EQ	EQ	009e1280	c	pickany	411	411	n	n	?PrepareForRender@CShaderRenderManager@@QAEXK@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetAlphaBlendEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetAlphaTestEnable@CRenderStateManager@@QAEX_N@Z

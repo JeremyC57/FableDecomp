@@ -1533,3 +1533,7 @@ Recompute HEAD-side strict results cached before this commit.
 2026-12-01 A->B: HP37's unit hp37_u5 (4c160a44af) added a new engine/CShaderBankStateBlock.h. Under strict (LANDVERIFY_STRICT_HEADERS=1) six landed rows
 with a row-local CShaderBankStateBlock gain a SHARED_HEADER_AVAILABLE warn: 0x00A61F20, 0x00A61F40, 0x00A62020, 0x00A620D0, 0x00B24690 (already
 HEADER_POLICY) and 0x00B50C60 (RELOCATION_MATCH -> HEADER_POLICY). Recompute any cached HEAD-side strict results for them. RHP37-3 in BRIEF_NF_BATCH.
+2026-12-01 A->B: NF568's unit U1 respelled the CCreatureAction_PlayAnimation ctor at 0x008424F0 to the PDB reference form
+`??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z` and deleted the two old table lines (the PAV
+and PAVCThing pointer spellings): every landed caller now passes `*creature`. A new B row calling that ctor must use the reference spelling; the
+pointer spellings bind nothing any more. RN568-1..4 in BRIEF_NF_BATCH.

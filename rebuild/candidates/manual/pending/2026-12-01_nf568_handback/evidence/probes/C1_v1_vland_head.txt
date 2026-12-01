@@ -1,0 +1,7 @@
+00659ea9   RELOCATION_MATCH PASS   RemoveThingFromAllTasks
+00b66190   RELOCATION_MATCH PASS   RenderSky
+00b63010   RELOCATION_MATCH PASS   RenderBaseBand
+WINS: 3
+  00659ea9 RELOCATION_MATCH CTCVillage::RemoveThingFromAllTasks
+  00b66190 RELOCATION_MATCH CEngineSkyRenderer::RenderSky
+  00b63010 RELOCATION_MATCH CEngineSkyRenderer::RenderBaseBand

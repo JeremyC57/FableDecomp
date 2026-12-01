@@ -1,0 +1,7 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+004175e5	CCountedPointer41915a	Data	0	CCountedPointer41915a	Data	0	SAME_OFFSET
+004175e5	CCountedPointer41915a	Info	4	CCountedPointer41915a	Info	4	SAME_OFFSET
+004175e5	CMainGameComponent	PDebugFont	90436	CMainGameComponent	PDebugFont	90436	SAME_OFFSET
+004175e5	CCountedPointer41915a	Data	0	CCountedPointer<CPlayerGui>	Data	0	SAME_OFFSET
+004175e5	CCountedPointer41915a	Info	4	CCountedPointer<CPlayerGui>	Info	4	SAME_OFFSET
+

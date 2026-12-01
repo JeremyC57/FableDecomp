@@ -1,0 +1,9 @@
+# leaf ?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?IS_THING_ALIVE@@YA_NABVCBaseIntelligentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBehaviourBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z
+EQ	EQ	0048a4f0	bf	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z

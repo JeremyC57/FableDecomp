@@ -14,6 +14,9 @@
 // Shape: the dice-game pointer is named after the creature (CThing* player; CTCDiceGame* game = DiceGame) for both
 //   CurrentPlayer assignments, so it is loaded into ebp before the CIntelligentPointer<CThing> temporary is built; without
 //   the named pointers VC reloads DiceGame after the temporary and swaps the zero/result registers.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/CThing.h"
 long __fastcall GFROR13(unsigned long value);    // 0x00497890
@@ -44,7 +47,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _members[0xb4 - 0xa8];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* owner, const CCharString& animationName, const CSoundPair& sound,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CCharString& animationName, const CSoundPair& sound,
                                   bool stayOnLastFrame, bool b, bool c, long d, long e);   // 0x008424F0
 };
 class CAIBrain { public:
@@ -86,7 +89,7 @@ protected:
 
 EAIActionReturn CAIStateGroup_BanditPlayDice::Act()
 {
-    EAIActionReturn result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(),
+    EAIActionReturn result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(),
         "ST_DICEGAME_WATCHING_INTO", CSoundPair(), false, true, false, 0, 0), false);
     if (result != AI_ACTION_FINISHED)
         return result;
@@ -98,28 +101,28 @@ EAIActionReturn CAIStateGroup_BanditPlayDice::Act()
             CThing* player = GetCreature();
             CTCDiceGame* game = DiceGame;
             game->CurrentPlayer = CIntelligentPointer<CThing>(player);
-            AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), "ST_DICEGAME_PICKING_DICE",
+            AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), "ST_DICEGAME_PICKING_DICE",
                 CSoundPair(), false, true, false, 0, 0), false);
-            result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(),
+            result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(),
                 "ST_DICEGAME_PLAYING_THROW", CSoundPair(), false, true, false, 0, 0), false);
             switch (rand() % 5) {
             case 0:
-                result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(),
+                result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(),
                     "ST_DICEGAME_PLAYING_WIN", CSoundPair(), false, true, false, 0, 0), false);
                 break;
             case 1:
-                result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(),
+                result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(),
                     "ST_DICEGAME_PLAYING_LOSE", CSoundPair(), false, true, false, 0, 0), false);
                 break;
             }
             CTCDiceGame* table = DiceGame;
             table->CurrentPlayer = CIntelligentPointer<CThing>(0);
         } else
-            result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), "ST_DICEGAME_PLAYING",
+            result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), "ST_DICEGAME_PLAYING",
                 CSoundPair(), false, true, false, 0, 0), false);
         if (result != AI_ACTION_FINISHED)
             return result;
     }
-    return AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), "ST_DICEGAME_WATCHING_OUTOF",
+    return AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), "ST_DICEGAME_WATCHING_OUTOF",
         CSoundPair(), false, true, false, 0, 0), false);
 }

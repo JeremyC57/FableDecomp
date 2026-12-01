@@ -1,0 +1,10 @@
+C3 definer link (RHP8-6), stated before the run (NF568, 2026-12-01, HEAD 4595ddac5e):
+- The unit gains two definitions, ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z (0x00B66190) and
+  ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ (0x00B63010), and drops the two CEngineSkyRenderer_Methods selves. No landed row has either
+  gained spelling as its self_symbols line or `// Leaf:` (grep: 0 / 0).
+- Run A: HEAD set = the 2 HEAD unit objects + HEAD objects of 0x00B665E0 (binds the PDB RenderSky), 0x00B662F0 (binds the PBV
+  stand-in), 0x00B63C00 / 0x00B640E0 / 0x00B64FA0 / 0x00B65A20 (RenderSun / Moon / Clouds / OuterSky, PDB selves); new set = the 2 new
+  objects + the same six. Expected: duplicates 0 on both. HEAD: the PDB RenderSky unresolved (0x00B665E0's call), the four _Methods
+  callee spellings unresolved; new: the PDB RenderSky and RenderBaseBand DEFINED in the unit objects, the four PDB callees resolve to their
+  rows, the old _Methods selves gone; the PBV stand-in (0x00B662F0) unresolved on both sides (not this unit's spelling, nf321).
+- Run B (planted control): new v new + a second copy of the new 00b66190.obj. Expected +1 if ?RenderSky is strong (checked first).

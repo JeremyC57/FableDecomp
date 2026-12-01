@@ -1,0 +1,27 @@
+address	head_fail	new_fail	gone	added	verdict
+008424f0	9	8	FAIL X self   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+0090fdb0	27	26	FAIL X +2b5   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00914460	22	21	FAIL X +140   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00917bb0	18	17	FAIL X +a3    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+0091bd10	18	17	FAIL X +1df   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+0091e750	29	28	FAIL X +165   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+009285d0	14	13	FAIL X +178   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00928e20	22	21	FAIL X +af    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+0093d030	19	18	FAIL X +aa    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+009426d0	17	16	FAIL X +115   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00942920	12	11	FAIL X +6b    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+009454c0	11	10	FAIL X +40    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00947ca0	15	14	FAIL X +60    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00947d30	15	14	FAIL X +40    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00948d40	20	19	FAIL X +103   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00948ef0	23	22	FAIL X +124   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+0094a840	15	14	FAIL X +18e   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+0094ce60	18	17	FAIL X +d7    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00957a20	12	11	FAIL X +12b   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00958000	9	8	FAIL X +8a    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00969ae0	12	11	FAIL X +e5    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+00969cb0	11	10	FAIL X +8e    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+0096c9a0	15	14	FAIL X +fb    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+0096f050	8	7	FAIL X +fe    split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureActio		NO_WORSE
+009175e0	17	16	FAIL X +291   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureAction_PlayAnimat		NO_WORSE
+0096f570	11	10	FAIL X +159   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureAction_PlayAnimat		NO_WORSE

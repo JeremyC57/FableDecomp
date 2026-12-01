@@ -1,0 +1,12 @@
+008424f0 CCreatureAction_PlayAnimation::CCreatureAction_PlayAnimation RELOCATION_MATCH
+FAIL 006924b0 +1e    split_fixable    ?GetAnimationEntry@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z   [landed: ?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z,?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThi]
+FAIL 00693b30 +31    split_fixable    ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z   [landed: ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z]
+FAIL 008424f0 self   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z,??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharSt]
+OK   01273a0c +5e    agree_pdb        ??_7CCreatureAction_PlayAnimation@@6B@
+FAIL RELOC_NAME: ?GetAnimationEntry@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z -> 006924b0 labelled 'CCreatureActionBase::GetRandomAnimFromName'
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_PlayAnimation: #include "engine/CCreatureAction_PlayAnimation.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCombatActionBase: #include "engine/CCombatActionBase.h"
+NAME_GATE FAIL (9)

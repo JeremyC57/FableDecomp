@@ -1,4 +1,5 @@
 // CAIStateGroup_MinionMotherConsoleChild::Update() -- for each child-hurt-go-to-mother event (type 0x18) in the mother's entity events: look at the living child and, once it is within 3 units (or dead or gone), play the ST_BLOW_KISS_LOOP animation; stop when the look fails, the child is still too far away or the animation fails; then terminate
+// Leaf: ?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 //   loop instead of `break` (VC7.1 tail-merges it into the shared Terminate). With the break, the function has one exit path
 //   through the loop and VC7.1 shrink-wraps the esi/edi pushes after the presence test and swaps this/child (ebp/edi); the
@@ -22,6 +23,9 @@
 //   is now its generic definition, implicitly instantiated as a COMDAT for <CEventChildHurtGoToMother, CIsEventOfType>), so the call binds the FableWin.pdb instantiation
 //   ??$GetEvent@VCEventChildHurtGoToMother@NEntityEvents@@VCIsEventOfType@2@@CTCEntityEvents@@QBE_NPAPAVCEventChildHurtGoToMother@NEntityEvents@@ABVCIsEventOfType@2@@Z
 //   (retail 0x00915760; engine/CTCEntityEvents.h declares the template the same way).
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 #include "fable_compiler.h"
 #include "engine/EAIAction.h"
 class C3DVector { public:
@@ -114,7 +118,7 @@ class CCreatureActionBase { public:
     unsigned char _pad04[0xb0];
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 
@@ -154,7 +158,7 @@ void CAIStateGroup_MinionMotherConsoleChild::Update()
                     (child->GetPos() - GetCreature()->PeekPos()).GetLengthSquared() > 9.0f)
                     break;
             }
-            result = AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), "ST_BLOW_KISS_LOOP",
+            result = AIAction_PerformAction(CCreatureAction_PlayAnimation(*GetCreature(), "ST_BLOW_KISS_LOOP",
                 CSoundPair(0, 0), false, true, false, 0, 0));
         }
     }

@@ -1,0 +1,48 @@
+0090fdb0 CAIStateGroup_MinionSitAtSchool::Update RELOCATION_MATCH
+FAIL 0040f020 +2b    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00497890 +19c   split_fixable    ?GFROR13@@YIJK@Z   [landed: ?GFROR13@@YIKK@Z]
+OK   0049d870 +1b2   agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   004c73d0 +107   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00658acb +5a    agree_pdb        ?GetSchoolTimes@CTCVillage@@QBE_NAAM0@Z
+OK   00693ef0 +2c6   split_fixable    ??1CCreatureActionBase@@UAE@XZ   [landed: ??1CCreatureAction_PlayAnimationBase@@QAE@XZ]
+OK   007ee540 +26c   agree_pdb        ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+OK   008424f0 +2b5   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z,??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharSt]
+OK   008fcf40 +333   split_fixable    ?Terminate@CAIStateGroupBase@@QAEXXZ   [landed: ?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ,?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ,?Terminate@CJumpAtFleeingMethods@@QAEXXZ,?f4@@Y]
+OK   008fcfa0 +1d3   split_fixable    ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ   [landed: @Act_940bd0_A@0,@GetS_946630@0]
+OK   008fcfd0 +17d   agree_pdb        ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ
+OK   0090fdb0 self   agree_pdb        ?Update@CAIStateGroup_MinionSitAtSchool@@MAEXXZ
+OK   00938380 +168   agree_pdb        ?SitInSeat@CAIStateGroup_UsesSeat@@IAE_NXZ
+DEBT 009385f0 +159   agree_unverified ?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z
+OK   00938a10 +32c   agree_pdb        ?GetUpFromSeat@CAIStateGroup_UsesSeat@@IAE_NXZ
+OK   0097db70 +2bd   agree_pdb        ?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z
+OK   0097e200 +1bd   split_fixable    ?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ   [landed: ?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ,?AIAction_DoNothing@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEJXZ,?AIAction_DoNothing@CAIStateGroup_UsesSeat@@Q]
+OK   0099eae0 +2cf   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +28a   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00a01b50 +e4    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   01375550 +176   split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+FAIL SHARED_HEADER_AVAILABLE (row) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillage: #include "engine/CTCVillage.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillageMember: #include "engine/CTCVillageMember.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_PlayAnimation: #include "engine/CCreatureAction_PlayAnimation.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroup_UsesSeat: #include "engine/CAIStateGroup_UsesSeat.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThingCreatureBase: #include "engine/CThingCreatureBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCVillageMember: #include "engine/CTCVillageMember.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCreatureAction_PlayAnimation: #include "engine/CCreatureAction_PlayAnimation.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CAIStateGroup_UsesSeat: #include "engine/CAIStateGroup_UsesSeat.h"
+FAIL LOCAL_CLASS CTimeOfDay: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CAIStateGroup_MinionSitAtSchool: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (26)

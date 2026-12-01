@@ -22,6 +22,9 @@
 //   ?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z (Ego_r.pdb 0x00848940 + FableWin.pdb
 //   0x02892570: protected, const CCreatureActionBase&, EAIActionReturn; engine/fable_ai_action_enums.h); was the derived stand-in
 //   ?AIAction_PerformActionAndWait@CAIStateGroupBehaviourBaseMethods@@QAEJPAVCCreatureActionBase@@_N@Z.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 #include "engine/CAIStateGroupBehaviourBase.h"
 
 class CTCBase;
@@ -50,7 +53,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 
@@ -97,7 +100,7 @@ bool CAIStateGroupBehaviourBaseMethods::UpdateEmote()
         RandomWaitTime = (float)Random(100) * 0.03f + 2.0f;
         if (GFFloatRandom(1.0f, GetPWorldSeed()) < 0.25f) {
             CCharString animation("ST_EMOTE");
-            AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), animation,
+            AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), animation,
                 CSoundPair(), false, true, false, 0, 0), false);
         }
     }

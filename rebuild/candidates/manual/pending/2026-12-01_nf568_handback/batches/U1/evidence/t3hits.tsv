@@ -1,0 +1,30 @@
+nf285	0x0096C820	47	target:0096c820	standin_alias port
+nf290	0x00980BD0	265	target:009812c0	T3: binders 0x009812C0 / 0x009352C0 pass the stand-ins UCIntelligentPointerCreature / UCIntelligentPointerThing / UCInte
+nf290	0x009812C0	266	row:0094ce60,target:009812c0	T3: the self 0x009812C0 and binders 0x00929820 / 0x0094CE60 / 0x009857D0 / 0x009859A0 use the UCIntelligentPointer* stan
+nf290	0x006AC390	277	target:004365b0	entry 7 unit with 0x00805890: const self respells the strong same-TU stand-in CInterfaceMap::LowerBound 0x004365B0
+nf293	0x00693B30	331	target:00693b30	FAMILY UNIT (all-or-nothing, one family per hand-back): CCreatureActionBase family (~30 binders)
+nf293	0x008424F0	332	row:008424f0	FAMILY UNIT (all-or-nothing, one family per hand-back): PlayAnimation family (~28 binders)
+nf295	0x008fd010	343	target:008fd010	entry 1 (ENTRIES line 2): follow-up (NF294 entry 5): DECISION. 0x0093C4E0's Adapter derives the flat engine/CAIStateGrou
+nf296	0x0097e270	392	target:0097ec00	entry 22: unit 3. Local CAIStateGroupBase (the binder is its member AIAction_MoveToPosProximity): SetNavigationIgnoreThi
+nf296	0x0097e2d0	393	target:0097ec00	entry 23: unit 3. As entry 22: SetNavigationSpeedScale -> protected SetProximityForDirectApproach (Ego_r + FableWin IAE)
+nf303	0x008FCFA0	586	target:008fcfa0	port (census)
+nf303	0x009130D0	587	target:009130d0	port (census)
+nf303	0x00A01B10	603	target:00a01b10	port (census)
+nf303	0x00A01B50	604	target:00a01b50	port (census)
+nf303	0x0099EAE0	611	target:0099eae0	port (census)
+nf303	0x00692620	643	target:00692620	port (census)
+nf303	0x00693EF0	645	target:00693ef0	port (census)
+nf303	0x004C73D0	836	target:004c73d0	port (census)
+nf303	0x004978A0	1015	target:004978a0	port (census)
+nf311	0x0097D6F0	1234	target:0097d6f0	port
+nf311	0x0097E380	1235	target:0097e380	port
+nf309	0x0097EC00	1318	target:0097ec00	port
+nf314	0x0099EBF0	1446	target:0099ebf0	port (census)
+nf315	0x008FCF90	1461	target:008fcf90	port
+nf340	0x0040F020	2835	target:0040f020	pick-any debt (copy)
+nf372	0x00949320	2906	target:00949320	standin_alias port
+nf372	0x009426D0	2908	row:009426d0	standin_alias port
+nf374	0x008FCF40	2939	target:008fcf40	standin_alias port
+nf374	0x0097E200	2940	target:0097e200	standin_alias port
+nf374	0x00A01B90	2948	target:00a01b90	standin_alias port
+nf404	0x0099B510 0x0099EAE0	3195	target:0099eae0	sweep

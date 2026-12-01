@@ -1,0 +1,21 @@
+## HEAD set (7 objects): 00659ea9/work hobj_C2t/scratchpad hobj_C2t/scratchpad hobj_C2t/scratchpad hobj_C2t/scratchpad hobj_C2t/scratchpad hobj_C2t/scratchpad
+duplicates 0
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskCarryCrate@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z in 00660a6c.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskHorn@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z in 00660894.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskPatrol@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z in 0066090a.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskPickCrops@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z in 00660980.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z in 006609f6.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskTorch@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z in 00660787.obj
+DEFINED ?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z in 00659ea9.obj
+## new set (8 objects): 00659ea9/work hobj_C2t/scratchpad hobj_C2t/scratchpad hobj_C2t/scratchpad hobj_C2t/scratchpad hobj_C2t/scratchpad hobj_C2t/scratchpad plant/scratchpad
+duplicates 1
+  DUP 00659ea9_plant.obj : warning LNK4006: "private: void __thiscall CTCVillage::RemoveThingFromAllTasks(class CThing const &)" (?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z) already defined in 00659ea9.obj; second definition ignored
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskCarryCrate@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z in 00660a6c.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskHorn@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z in 00660894.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskPatrol@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z in 0066090a.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskPickCrops@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z in 00660980.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z in 006609f6.obj
+DEFINED ??$RemoveThingFromTaskList@VCVillageTaskTorch@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z in 00660787.obj
+DEFINED ?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z in 00659ea9.obj
+## diff HEAD -> new
+LK_DONE

@@ -1,0 +1,10 @@
+C2 definer link (RHP8-6), stated before the run (NF568, 2026-12-01, HEAD 6a897337fb):
+- The unit defines no symbol HEAD's object does not (DEF sets equal: gate489), so no landed row's Leaf is a gained symbol.
+- Run A: HEAD set = the HEAD 00659ea9 object + the six target rows' HEAD objects (0x00660787 0x00660894 0x0066090A 0x00660980
+  0x006609F6 0x00660A6C, compiled from repo sources); new set = the new 00659ea9 object + the same six. Expected: duplicates 0 on both;
+  HEAD: the six CTaskList stand-in spellings UNRESOLVED (no landed definer), the six PDB spellings DEFINED in the target objects;
+  new: 0 UNRESOLVED matching RemoveThingFromTaskList (all six NOW_RESOLVED in the target objects).
+- Run B (planted control): new set v new set + a second copy of the 0x00660787 HEAD object. Expected: duplicates +1 exactly, if the
+  target's PDB symbol is a strong definition (llvm-nm T, checked before the run); if it is a COMDAT (pick-any), expected +0 and the
+  plant is vacuous, so a strong plant is used instead: a second copy of the new 00659ea9 object (strong ?RemoveThingFromAllTasks): +1.
+- Checked before run B: the targets' PDB definitions are COMDAT Selection Any (explicit instantiations; a copy would be vacuous), so the plant is the strong one: a second copy of the new 00659ea9.obj (?RemoveThingFromAllTasks: COMDAT NoDuplicates). Expected +1.

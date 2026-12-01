@@ -16,6 +16,9 @@
 // Layout: Ego_r.pdb CAIStateGroup_GoToPub PBar +0x1c, PBarman +0x2c, BarIndex +0x9c; CTCTavernBar (0xb9) Barman +0x18
 // (retail STLport vector 12 bytes); CWorld +0x60 message event manager.
 // Name fix (agentNF5 2026-11-10): CMessageEventManager::AddMessage 0x00687540 is ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z (Ego_r.pdb / FableWin.pdb): EMessageEventType, a const C3DVector reference, CMessageEvent* result.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 enum EMessageEventType;                            // MS forward enum (CMessageEventManager::AddMessage 0x00687540 takes it)
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
@@ -63,7 +66,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 class CMessageEvent;
@@ -155,7 +158,7 @@ bool CAIStateGroup_GoToPub::PayMoney()
             return false;
         }
     }
-    AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), "PAY_AT_BAR", CSoundPair(), false, true,
+    AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), "PAY_AT_BAR", CSoundPair(), false, true,
                                                                  false, 0, 0), false);
     {
         CThingCreatureBase* creature = GetCreature();

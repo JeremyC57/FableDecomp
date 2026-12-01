@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?Get@CConsole@@SAPAV1@XZ	00414c90	004175e5 -> 0061ab30	NF568 C4 (R522-6): 0x004175E5 no longer emits this stand-in (it binds the PDB ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ), but the landed 0x0061AB30 and 0x0061AC60 still emit it at a site resolving to 0x00414C90 (reloc_identity on their HEAD objects, evidence/oldspelling); pk_all --leaf on both: the old spelling is UND (no copy), their one NEQ copy (GetTestQuestsToDisplay 0x0061A8A0) is their own HEAD debt

@@ -17,6 +17,9 @@
 //          `return !failed;` puts it after the `sete al` exit).
 // Layout: engine/CAIStateGroup_WorkAtSchool.h layout (no members used) over the landed CAIStateGroupBase model;
 //          CCreatureAction_PlayAnimation is 0xb4 bytes (base 0xa8 + 0xc), as in the landed Wander/ChickenWander rows.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 class CThingCreatureBase;
 class CCharString { public: void* PStringData; };
 
@@ -32,7 +35,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation, const CSoundPair& sound,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation, const CSoundPair& sound,
         bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 
@@ -76,15 +79,15 @@ bool CAIStateGroup_WorkAtSchool::PlayLoop(float duration, const CCharString& int
     long rate = CMainGameComponent::GetConstantFPS();
     long frame = CWorld::GetFrame();
     long endFrame = (long)((float)rate * duration + (float)frame);
-    if (AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), into, CSoundPair(),
+    if (AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), into, CSoundPair(),
         false, true, false, 0, 0), false) != 2)
         return false;
     while (CWorld::GetFrame() < endFrame) {
-        if (AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), loop, CSoundPair(),
+        if (AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), loop, CSoundPair(),
             false, true, false, 0, 0), false) != 2)
             return false;
     }
-    if (AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), outOf, CSoundPair(),
+    if (AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), outOf, CSoundPair(),
         false, true, false, 0, 0), false) != 2)
         return false;
     return true;

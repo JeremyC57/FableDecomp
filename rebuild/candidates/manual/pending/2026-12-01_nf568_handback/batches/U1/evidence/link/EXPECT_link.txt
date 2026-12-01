@@ -1,0 +1,7 @@
+U1 definer link (RHP8-6), stated before the run (NF568, 2026-12-01):
+- Run A: HEAD set = the 26 U1 HEAD objects (work/wd_U1h) + the 29 AAV census objects (HEAD sources, work/cen); new set = the 26 U1 new
+  objects + the same 29 census objects. Expected: duplicates new <= HEAD (0 added), the AAV ctor DEFINED once (in 008424f0.obj) and
+  resolved for all 54 binders; PAV / PAVCThing spellings: no longer referenced in the new set; NEW_UNRESOLVED 0.
+- Run B (planted control): new set v new set + a second copy of the new 008424f0.obj (the plant defines the strong AAV ctor again;
+  its ??_7CCreatureAction_PlayAnimation@@6B@ is a select-any COMDAT). Expected: duplicates +1 exactly (the AAV ctor). The plant is not
+  vacuous: the AAV symbol is strong in the plant (llvm-nm T).

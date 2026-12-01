@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00659ea9	ACCEPT	?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z	?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z	NF568 C2 (one-binder closure): the row-local CTCVillage / CTaskList<T> model is replaced by engine/CTCVillage.h's retail branch (opt-ins HORN_TASKS + CTCVILLAGE_UPDATE_TORCH_PASS27 + STLP_LIST and their base opt-ins), so the six RemoveThingFromTaskList<T> calls bind their targets' PDB selves (0x00660787 / 0x00660894 / 0x0066090A / 0x00660980 / 0x006609F6 / 0x00660A6C); self unchanged

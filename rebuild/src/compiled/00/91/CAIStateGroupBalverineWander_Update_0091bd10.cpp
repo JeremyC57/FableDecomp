@@ -1,4 +1,5 @@
 // CAIStateGroup_BalverineWander::Update() -- wander near the start position (straight back to it once 10 or more away), then play an animation (HOWL with its sound 20% of the time, else ST_IDLE), repeating while idling keeps running; terminate when a move fails
+// Leaf: ?Update@CAIStateGroup_BalverineWander@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0091BD10, 638 bytes (aligned frame). ?Update@CAIStateGroup_BalverineWander@@UAEXXZ (Ego_r.pdb).
 // Callees: CThing::GetPos 0x004C73D0, CTCCreatureNavigation::GetNearbyWanderPosition 0x006CB6E0 (interface 7, inline
 //   lower_bound), AIAction_MoveToPosProximity 0x0097E890, GetPWorldSeed 0x008FCFD0, GFROR13 0x00497890,
@@ -10,6 +11,9 @@
 //   memberwise operator- (X, Y, Z order) into a named vector and a named squared distance; the far test is written
 //   `!(d < 100)` first so both `dest = startPos` copies survive; GetCreature() is written twice in the HOWL action so the
 //   implicit CCharString temporaries are built before the creature load.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 #include "fable_compiler.h"
 class CTCBase;
 class C3DVector { public:
@@ -99,7 +103,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _members[0xb4 - 0xa8];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* owner, const CCharString& animationName, const CSoundPair& sound,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CCharString& animationName, const CSoundPair& sound,
                                   bool stayOnLastFrame, bool b, bool c, long d, long e);   // 0x008424F0
 };
 class CAIBrain { public:
@@ -157,10 +161,10 @@ void CAIStateGroup_BalverineWander::Update()
             return;
         }
         if (Random(100) < 20) {
-            AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), "HOWL",
+            AIAction_PerformAction(CCreatureAction_PlayAnimation(*GetCreature(), "HOWL",
                                    GetCreature()->GetSoundPair("HOWL"), false, true, false, 0, 0));
         } else
-            AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), "ST_IDLE", CSoundPair(), false,
+            AIAction_PerformAction(CCreatureAction_PlayAnimation(*GetCreature(), "ST_IDLE", CSoundPair(), false,
                                    true, false, 0, 0));
     } while (AIAction_DoNothing() == AI_ACTION_IN_PROGRESS);
 }

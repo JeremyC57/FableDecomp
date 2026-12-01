@@ -1,0 +1,8 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00659ea9	CTCVillage	TorchTasks	76	CTCVillage	TorchTasks	76	SAME_OFFSET
+00659ea9	CTCVillage	HornTasks	80	CTCVillage	HornTasks	80	SAME_OFFSET
+00659ea9	CTCVillage	PatrolTasks	84	CTCVillage	PatrolTasks	84	SAME_OFFSET
+00659ea9	CTCVillage	CropTasks	88	CTCVillage	CropTasks	88	SAME_OFFSET
+00659ea9	CTCVillage	SecuritySweepTasks	92	CTCVillage	SecuritySweepTasks	92	SAME_OFFSET
+00659ea9	CTCVillage	CrateTasks	96	CTCVillage	CrateTasks	96	SAME_OFFSET
+00659ea9	CTaskList<CVillageTaskTorch>	_M_node	0	std::list<CCountedPointer<CVillageTaskTorch> >	_M_node	0	SAME_OFFSET

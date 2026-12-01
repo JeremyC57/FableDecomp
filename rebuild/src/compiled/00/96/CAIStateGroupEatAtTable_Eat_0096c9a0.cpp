@@ -1,4 +1,5 @@
 // CAIStateGroup_EatAtTable::Eat(CThing*) -- pick the food up from the table, eat in a loop for a random 0..6 seconds, then put the tankard down; false as soon as an action does not succeed
+// Leaf: ?Eat@CAIStateGroupEatAtTableMethods@@QAE_NPAVCThing@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -19,6 +20,9 @@
 //   0x0097DB70 (both PDBs; the action temporaries passed by const reference). The row's own stand-in leaf is unchanged (its PDB class
 //   CAIStateGroup_EatAtTable has only a quarantine header; the landed caller 0x0096CD70 already binds the PDB ?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z).
 // Layout: engine/CAIStateGroupBase.h (PBrain +4). The pick-up action's CIntelligentPointer member sits at +0xA8.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
@@ -54,7 +58,7 @@ struct CCreatureAction_PickUpFoodAtTable : CCreatureAction_PickUpThingAtTable { 
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 namespace N_0096c820 { struct CCreatureAction_PutDownTankard : CCreatureAction_PlayAnimation {
@@ -95,7 +99,7 @@ bool CAIStateGroupEatAtTableMethods::Eat(CThing* food)
     long fps = CMainGameComponent::GetConstantFPS();
     long endFrame = CWorld::GetFrame() + Random(7) * fps;
     do {
-        if (AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), "ST_SAT_EATING_LOOP",
+        if (AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), "ST_SAT_EATING_LOOP",
                 CSoundPair(), false, true, false, 0, 0), false) != 2)
             return false;
     } while (endFrame > CWorld::GetFrame());

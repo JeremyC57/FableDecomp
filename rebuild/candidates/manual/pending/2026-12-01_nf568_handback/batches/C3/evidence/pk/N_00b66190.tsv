@@ -1,0 +1,6 @@
+# leaf ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	?SelectVertexBuffer@CRenderManagerCore@@QAEXKPAVCVertexBufferWin32@@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?SelectIndexBuffer@CRenderManagerCore@@QAEXPAVCIndexBuffer@@K@Z
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetZBufferWriteEnable@CRenderStateManager@@QAEX_N@Z

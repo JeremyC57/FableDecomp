@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	008424f0	00942920	NF568 U1 (F567-4): the self 0x008424F0 is now the AAV spelling and every landed binder of this PAV stand-in (23, all in this unit) rebinds AAV; rederive GONE; old-spelling object census (54 landed callers of 0x008424F0 by retail call site, 29 AAV objects compiled at HEAD + the 25 new unit objects): no landed object emits it
+delete	??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	008424f0	0096f570	NF568 U1 (F567-4): the two CThing* binders 0x009175E0 / 0x0096F570 (this unit) now bind AAV; rederive GONE; no landed object emits it (same census)

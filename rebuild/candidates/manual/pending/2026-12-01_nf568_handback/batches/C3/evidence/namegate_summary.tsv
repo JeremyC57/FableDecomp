@@ -1,0 +1,3 @@
+address	head_fail	new_fail	gone	added	verdict
+00b66190	10	3	FAIL X +fc    standin          ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ | FAIL X +7b    split_fixable    ?RenderSun@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z   [landed: ?RenderSun@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z] | FAIL X +84    split_fixable    ?RenderMoon@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z   [landed: ?RenderMoon@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z		NO_WORSE
+00b63010	19	17	FAIL X self   standin          ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ | FAIL LOCAL_CLASS CEngineSkyRenderer_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)		NO_WORSE

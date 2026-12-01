@@ -1,7 +1,7 @@
 // CAIStateGroup_SleepOnFloor::Update() -- walk to the sleep point, play ST_SLEEP_ON_FLOOR_INTO, push a
 // NCreatureMode::CModeSleepBed(ST_SLEEP_ON_FLOOR_IDLE, "") onto the creature's mode manager, mark Asleep and idle
 // until the state group is stopped; always Terminate()
-// Leaf: Update
+// Leaf: ?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00969CB0, length 436 bytes.
@@ -26,6 +26,9 @@
 // Naming (NF157, 2026-11-20; PRIORITY q11875): in place in the row's local NCreatureMode::CModeSleepBed: the constructor takes the creature by
 //   reference, so 0x0084B7C0 binds Ego_r.pdb 0x00526B40 / FableWin.pdb 0x01DD9540 ??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z
 //   (was PAVCThing; the self row respells its leaf in the same hand-back).
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
 #include "fable_compiler.h"
@@ -71,7 +74,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 class CBrainOutput { public:                               // 0x48 bytes
@@ -115,7 +118,7 @@ void CAIStateGroup_SleepOnFloor::Update()
 {
     bool reached;
     if (AIAction_MoveToThingProximity(ACTION_REPEAT_UNTIL_FINISHED, PSleepPoint, 1.0f, reached, AI_MOVEMENT_WALKING, true, false, true, true, 0.0f) == 2) {
-        if (AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), "ST_SLEEP_ON_FLOOR_INTO", CSoundPair(),
+        if (AIAction_PerformAction(CCreatureAction_PlayAnimation(*GetCreature(), "ST_SLEEP_ON_FLOOR_INTO", CSoundPair(),
                 false, true, false, 0, 0)) == 2) {
             CTCCreatureModeManager* modes;
             PBrain->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);

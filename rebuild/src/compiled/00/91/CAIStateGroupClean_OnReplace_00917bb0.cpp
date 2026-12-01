@@ -1,6 +1,6 @@
 // CAIStateGroup_Clean::OnReplace() -- stop kneeling / stop the cleaning action (posting the ST_WASH_FLOOR_OUTOF get-up animation when the creature is free), reset the clean timer to 100 seconds, pick a new idle and destroy the right-hand item
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00917BB0, length 432 bytes. Vtable slot (OnReplace).
-// Leaf: OnReplace@CAIStateGroup_Clean
+// Leaf: ?OnReplace@CAIStateGroup_Clean@@UAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -19,6 +19,9 @@
 //          local read before GFGetCurrentFrame.
 // Layout: PDB CAIStateGroup_Clean: Cleaning +0x14, KneelingIntoCleaning +0x15, FrameToClean +0x18, CleanActionID +0x1c;
 //          no engine header for this class, modelled locally.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 #include "fable_compiler.h"
 class CTCBase;
 class CThing;
@@ -102,7 +105,7 @@ class CCreatureActionBase { public:
  public: long GetActionID() const; };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 class CTCIdleScheduler { public:                       // interface 0xd3
@@ -142,7 +145,7 @@ void CAIStateGroup_Clean::OnReplace()
             PBrain->PCreature->FinishCurrentAction();
         Cleaning = false;
         CBrainOutput output;
-        CCreatureAction_PlayAnimation action(PBrain->PCreature, "ST_WASH_FLOOR_OUTOF", CSoundPair(), false, true, false, 0, 0);
+        CCreatureAction_PlayAnimation action(*PBrain->PCreature, "ST_WASH_FLOOR_OUTOF", CSoundPair(), false, true, false, 0, 0);
         if (GetCreature()->IsFreeToPerformAction(action)) {
             output.Flags |= 8;
             CCreatureActionBase* performed = &action;

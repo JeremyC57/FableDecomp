@@ -9,6 +9,10 @@
 //   CCreatureAction_PlayAnimation 0x008424F0, ~CCreatureActionBase 0x00693EF0, the action id getter 0x00692620,
 //   AIAction_PerformActionAndWait 0x0097DB70, AIAction_DoNothing 0x0097E200, Terminate 0x008FCF40.
 // Constants: 4.0f @ 0x0128FD88, 1.4f @ 0x0128FD90, 0.0001f @ 0x0129BA3C.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the CThing* stand-in); the
+//   creature goes by reference as the PDB declares (R489-3). The argument is the brain's creature (Ego_r CAIBrain +0x18 `CThingAICreature* Creature`; FableWin
+//   ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ), a CThingCreatureBase: the row-local CThing* view is cast (R499-4 debt).
 #include "fable_compiler.h"
 class C3DVector {
 public:
@@ -45,9 +49,10 @@ class CCreatureActionBase { public:
 public:
     long GetActionID() const;   // 0x00692620
 };
+class CThingCreatureBase;
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThing* owner, const CCharString& animationName, const CSoundPair& sound,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CCharString& animationName, const CSoundPair& sound,
                                   bool useAnimationMovement, bool usePhysics, bool cameraUpdate, long c, long d);   // 0x008424F0
 };
 class CAIBrain { public:
@@ -138,7 +143,7 @@ void CAIStateGroup_Clean::Update()
             break;
         CleaningActionID = -1;
         StartingToClean = true;
-        result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), "ST_WASH_FLOOR_INTO",
+        result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*reinterpret_cast<CThingCreatureBase*>(GetCreature()), "ST_WASH_FLOOR_INTO",
             CSoundPair(), false, true, false, 0, 0), false);
         if (result != 2)
             break;
@@ -146,7 +151,7 @@ void CAIStateGroup_Clean::Update()
         Cleaning = true;
         long loops = (Random() & 1) + 1;
         for (long j = 0; j < loops; ++j) {
-            CCreatureAction_PlayAnimation wash(GetCreature(), "ST_WASH_FLOOR_LOOP", CSoundPair(), false, true, false, 0, 0);
+            CCreatureAction_PlayAnimation wash(*reinterpret_cast<CThingCreatureBase*>(GetCreature()), "ST_WASH_FLOOR_LOOP", CSoundPair(), false, true, false, 0, 0);
             CleaningActionID = wash.GetActionID();
             if (AIAction_PerformActionAndWait(wash, false) != 2) {
                 Terminate();
@@ -154,7 +159,7 @@ void CAIStateGroup_Clean::Update()
             }
         }
         Cleaning = false;
-        result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), "ST_WASH_FLOOR_OUTOF",
+        result = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*reinterpret_cast<CThingCreatureBase*>(GetCreature()), "ST_WASH_FLOOR_OUTOF",
             CSoundPair(), false, true, false, 0, 0), false);
         if (result != 2)
             break;

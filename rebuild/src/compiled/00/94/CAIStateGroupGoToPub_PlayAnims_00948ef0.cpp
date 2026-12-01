@@ -16,6 +16,9 @@
 // 0x00948D40): IsBeingPlayed +0x20 in retail (Ego_r.pdb +0x28 with a 16-byte vector).
 // Layout (supersedes any local-model note above): engine/CTCTavernGame.h now has the retail STLport 4.6 offsets, so the data
 //   members come from the shared header; the class below keeps only the declarations this body needs.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 #define CTCTavernGame CTCTavernGameDonor
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CTCTavernGame.h"
@@ -46,7 +49,7 @@ class CCreatureActionBase { public:                    // retail sizeof 0xa8
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0xb4 - 0xa8];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* owner, const CCharString& animationName, const CSoundPair& sound,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CCharString& animationName, const CSoundPair& sound,
                                   bool useAnimationMovement, bool usePhysics, bool cameraUpdate, long c, long d);   // 0x008424F0
     ~CCreatureAction_PlayAnimation();           // 0x00693EF0 (the base dtor)
 };
@@ -85,7 +88,7 @@ bool CAIStateGroup_GoToPub::PlayAnims(const CCharString& intoAnim, const CCharSt
 {
     CTCTavernGame* game = 0;
     PTable.Get()->GetTC(TCI_TAVERN_GAME, &game);
-    bool failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(PBrain->GetPCreature(), intoAnim, CSoundPair(),
+    bool failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*PBrain->GetPCreature(), intoAnim, CSoundPair(),
                                                                               false, true, false, 0, 0), false) != 2;
     if (failed)
         return false;
@@ -94,14 +97,14 @@ bool CAIStateGroup_GoToPub::PlayAnims(const CCharString& intoAnim, const CCharSt
     while ((float)CWorld::GetFrame() > endFrame) {
         if (game && game->IsBeingPlayed)
             return true;
-        failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(PBrain->GetPCreature(), loopAnim, CSoundPair(),
+        failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*PBrain->GetPCreature(), loopAnim, CSoundPair(),
                                                                              false, true, false, 0, 0), false) != 2;
         if (failed)
             return false;
     }
     if (game && game->IsBeingPlayed)
         return true;
-    failed = AIAction_PerformAction(CCreatureAction_PlayAnimation(PBrain->GetPCreature(), outAnim, CSoundPair(),
+    failed = AIAction_PerformAction(CCreatureAction_PlayAnimation(*PBrain->GetPCreature(), outAnim, CSoundPair(),
                                                                   false, true, false, 0, 0)) != 2;
     if (failed)
         return false;

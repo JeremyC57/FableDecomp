@@ -11,8 +11,11 @@
 // declared outside the block (tested after both dtors). The flight-position failure is its own `Terminate(); return;`
 // (VC cross-jumps it into the common Terminate call with `mov ecx,esi` hoisted above the `je`).
 // Layout: Ego_r.pdb CAIStateGroup_ButterflyWander StartPos +0x24.
-// Leaf: Update@CAIStateGroup_ButterflyWander
+// Leaf: ?Update@CAIStateGroup_ButterflyWander@@QAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 class CThingCreatureBase;
 
 #include "engine/C3DVector.h"
@@ -37,7 +40,7 @@ class CCreatureActionBase { public:
 
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];                     // +0xa8..+0xb3
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 
@@ -90,7 +93,7 @@ void CAIStateGroup_ButterflyWander::Update()
             bool failed;
             {
                 CCharString animation("ST_IDLE");
-                failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), animation, CSoundPair(),
+                failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), animation, CSoundPair(),
                     false, true, false, 0, 0), false) != 2;
             }
             if (failed)

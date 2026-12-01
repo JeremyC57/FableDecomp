@@ -1,0 +1,25 @@
+00957a20 CAIStateGroupBehaviourBase::UpdateEmote RELOCATION_MATCH
+FAIL 0040f020 +5f    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+DEBT 00415fd3 +20    split_unknown    ?DivideByGameSpeed@CDisplayEngine@@SGMM@Z   [landed: ?DivideByGameSpeed@@YGMM@Z]
+OK   00497890 +a3    split_fixable    ?GFROR13@@YIJK@Z   [landed: ?GFROR13@@YIKK@Z]
+OK   004978a0 +e2    split_fixable    ?GFFloatRandom@@YIMMPAK@Z   [landed: ?FloatRandom@@YIMMPAUCQuakeRandom@@@Z]
+OK   0049d870 +f     agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   00693ef0 +13c   split_fixable    ??1CCreatureActionBase@@UAE@XZ   [landed: ??1CCreatureAction_PlayAnimationBase@@QAE@XZ]
+OK   006e2840 +7b    agree_pdb        ?GetCurrentSpeechDuration@CTCTalk@@QBEMXZ
+OK   008424f0 +12b   split_fixable    ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z   [landed: ??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z,??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharSt]
+OK   008fcfc0 +a     agree_pdb        ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ
+OK   008fcfd0 +8c    agree_pdb        ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ
+FAIL 00957a20 self   split_fixable    ?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ   [landed: ?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ]
+OK   0097db70 +133   agree_pdb        ?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z
+OK   0099eae0 +145   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +100   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCTalk: #include "engine/CTCTalk.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSoundPair: #include "engine/CSoundPair.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureActionBase: #include "engine/CCreatureActionBase.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CCreatureAction_PlayAnimation: #include "engine/CCreatureAction_PlayAnimation.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIBrain: #include "engine/CAIBrain.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CAIStateGroupBase: #include "engine/CAIStateGroupBase.h"
+FAIL LOCAL_CLASS CAIStateGroupBehaviourBaseMethods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

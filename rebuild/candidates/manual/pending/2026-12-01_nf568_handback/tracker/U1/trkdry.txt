@@ -1,0 +1,12 @@
+SB_OK /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/agentNF568/work/trkb
+SB_OK /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/agentNF568/work/trkn_U1
+overlaid 26
+U1 TABLE_CHANGES: {'delete': 2} misses 0
+U1 TABLE_CHANGES: multi-target before 21 after 21 new []
+U1 HAND_TABLE_CHANGES: {} misses 0
+U1 HAND_TABLE_CHANGES: multi-target before 21 after 21 new []
+U1 SELF_SYMBOLS applied 1
+status changes: {('split_fixable', 'agree_pdb'): 1}
+   008424f0 split_fixable 3 -> agree_pdb 1
+TRK_DONE
+rc=0

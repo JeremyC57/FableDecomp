@@ -1,0 +1,27 @@
+row	target	bound	target_status	spelling (not in a PDB set)	target PDB spelling
+008424f0	00693b30	TABLE	split_fixable	??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z
+008424f0	006924b0	NOT_BOUND	split_fixable	?GetAnimationEntry@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z
+0090fdb0	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+0090fdb0	009385f0	SELF	agree_unverified	?MoveToSeat@CAIStateGroup_UsesSeat@@QAE_NJ@Z	-
+00914460	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+00917bb0	008fd1b0	TABLE	split_fixable	?DestroyItem@CAIStateGroupBase@@QAEXABVCCharString@@@Z	?DestroyItem@CAIStateGroupBase@@IAEXABVCCharString@@@Z
+00917bb0	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+0091e750	004365b0	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+0093d030	009130d0	TABLE	split_fixable	?ExecuteFlyingPath@CAIStateGroup_FlyingThingBase@@QAEJPBVC3DVector@@@Z	?AIAction_RandomFlyToPos@CAIStateGroup_FlyingThingBase@@IAE?AW4EAIActionReturn@@ABVC3DVector@@@Z
+00942920	013bb718	TABLE	agree_descriptive	?g_storyGestureIndex@@3JA	-
+00942920	0138ccf0	TABLE	agree_descriptive	?g_storyGestures@@3PAPBDA	-
+00948d40	00693ef0	NOT_BOUND	split_fixable	??1CCreatureAction_PlayAnimation@@QAE@XZ	??1CCreatureActionBase@@UAE@XZ
+00948d40	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+00948ef0	00693ef0	NOT_BOUND	split_fixable	??1CCreatureAction_PlayAnimation@@QAE@XZ	??1CCreatureActionBase@@UAE@XZ
+00948ef0	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+0094a840	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+0094ce60	009812c0	TABLE	split_fixable	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z
+0094ce60	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+00957a20	00415fd3	TABLE	split_unknown	?DivideByGameSpeed@CDisplayEngine@@SGMM@Z	-
+00957a20	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+00969ae0	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+00969cb0	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-
+0096c9a0	008440c0	TABLE	split_unknown	??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@W4EPickUpMode@@@Z	-
+0096c9a0	0096c820	TABLE	split_fixable	??0CCreatureAction_PutDownTankard@N_0096c820@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z
+0096f570	00415fd3	SELF	split_unknown	?DivideByGameSpeed@@YGMM@Z	-
+0096f570	0040f020	TABLE	split_unknown	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	-

@@ -1,0 +1,1 @@
+Planted control (stated before the run): the HEAD 0x008424F0 object (defines ??_7CCreatureAction_PlayAnimation@@6B@) stands in as 0x004175E5's new object; HEAD 0x004175E5 defines N vtable symbols (VTDEF.tsv head_n), none of them PlayAnimation's. Expected TOTAL_CHANGES = head_n + 1.

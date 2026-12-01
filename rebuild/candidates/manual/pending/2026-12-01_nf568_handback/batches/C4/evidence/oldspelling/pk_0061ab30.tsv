@@ -1,0 +1,8 @@
+# leaf ?ActivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CTestQuestVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CTestQuestVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??ACTestQuestVector@@QAEAAVCTestQuest@@K@Z
+NEQ	NEQ	0061a8a0	a,b,c	strong	84	290	y	y	?GetTestQuestsToDisplay@CTCInventoryQuests@@QAEXPAUCTestQuestVector@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

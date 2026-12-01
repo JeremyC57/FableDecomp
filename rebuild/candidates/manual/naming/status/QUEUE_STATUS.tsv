@@ -1477,7 +1477,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1572	sec4	008fcfc0	?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ	closed	
 1573	sec4	00661ed0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	partial	?GetCombatManager@@YAPAVCCombatManager@@XZ || ?GetCombatManager@CThing@@QAEPAVCCombatManager@@XZ || ?dv_h2_00661ed0@@YIXPAX@Z
 1574	sec4	006961f0	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	open	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
-1575	sec4	008424f0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	partial	??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z || ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z
+1575	sec4	008424f0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	closed	
 1576	sec4	008d5110	??0CCreatureAction_FireMissileWeapon@@QAE@AAVCThingCreatureBase@@PBVCThing@@@Z	partial	??0CCreatureAction_FireMissileWeapon@@QAE@PAVCThing@@0@Z
 1580	sec3	0084d080	?GetCamTools@CBase@NCameraModes@@IBEABVCTools@2@XZ	partial	?Refresh_0084d080@CTrack@NCameraModes@@QAEXXZ
 1581	sec3	007f8dc0	?PlayAnimation@CTCAnimatingObject@@AAEXABVCAnimInit@@J@Z	partial	PlayAnimation
@@ -7294,7 +7294,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9376	land1113fy	0065f17b	?size@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEIXZ	closed	
 9377	land1113fy	0051e580	?ThingTypeToTypeFlags@CThingManager@@QBEKJ@Z	closed	
 9378	land1113fy	004c7f40	?InitFromThingInfo@CThing@@AAE_NABVCSerialiseInfo@1@@Z	closed	
-9379	land1113fy	00b66190	?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z	partial	?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z || RenderSky
+9379	land1113fy	00b66190	?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z	partial	?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z
 9380	land1113fy	00b2fc50	?RefreshD3DTransforms@CEngineCamera@@QAEXXZ	partial	RefreshD3DTransforms
 9381	land1113fy	009d8cf0	?ClearRenderTarget@CRenderManager2D@@QAEXABVCRGBColour@@K@Z	closed	
 9382	land1113fy	00a10e20	?DetachZBuffer@CRenderTarget@@QAEXXZ	closed	
@@ -9464,7 +9464,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11703	land1120nf129	00d3abe0	?GetEndSpeech@CFH_Prisoner@CQ_FireHeartScript@NScript@@ABEXAAVCCharString@@@Z	closed	
 11705	land1120nf131	00be04c0	?GetBlockData@CEngineStaticMapFileBlockManager@@QBEPBEJ@Z	closed	
 11706	land1120nf131	0092a0c0	?GetDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ	open	?GetDummy@CAIStateGroup_ApprenticeHero@@QAE_NXZ || ?GetDummy@CAIStateGroup_SkillPractice@@QAE_NXZ
-11707	land1120nf131	0096c9a0	?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z	closed	
+11707	land1120nf131	0096c9a0	?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z	partial	?Eat@CAIStateGroupEatAtTableMethods@@QAE_NPAVCThing@@@Z
 11709	land1120nf127	00988020	?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z	closed	
 11710	landB1120b6	00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z	partial	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z || ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z
 11711	landB1120b6	00aeb790	?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z	closed	

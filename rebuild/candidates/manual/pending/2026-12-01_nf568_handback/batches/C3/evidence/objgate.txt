@@ -1,0 +1,4 @@
+##### 00b66190 ALL_EQ sections=7 renames=?RenderSun@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z -> ?RenderSun@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z | ?RenderMoon@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z -> ?RenderMoon@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z | ?RenderClouds@CEngineSkyRenderer_Methods@@QAEXM@Z -> ?RenderClouds@CEngineSkyRenderer@@AAEXM@Z | ?RenderOuterSky@CEngineSkyRenderer_Methods@@QAEXM@Z -> ?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z | ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ -> ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ | ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@_N@Z -> ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z
+
+##### 00b63010 ALL_EQ sections=12 renames=?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ -> ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ
+

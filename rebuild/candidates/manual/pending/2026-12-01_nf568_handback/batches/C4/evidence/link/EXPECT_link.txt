@@ -1,0 +1,6 @@
+C4 definer link (RHP8-6), stated before the run (NF568, 2026-12-01, HEAD 4595ddac5e):
+- The unit defines nothing HEAD's object does not (objgate ALL_EQ, DEF sets equal), so no landed row's Leaf is a gained symbol.
+- Run A: HEAD set = HEAD 004175e5.obj + HEAD objects of the four targets 0x00414C90 / 0x009ED190 / 0x0041915A / 0x00AEBEA0; new set =
+  new 004175e5.obj + the same four. Expected: duplicates 0 on both; HEAD leaves the four stand-in spellings unresolved; new resolves
+  the four PDB spellings to the target objects (0 unresolved among them).
+- Run B: new v new + a second copy of the new 004175e5.obj (?Shutdown@CMainGameComponent@@QAEXXZ strong, checked first): +1.

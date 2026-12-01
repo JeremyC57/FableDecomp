@@ -1,0 +1,19 @@
+## HEAD set (5 objects): 004175e5/work hobj_C4t/scratchpad hobj_C4t/scratchpad hobj_C4t/scratchpad hobj_C4t/scratchpad
+duplicates 0
+DEFINED ?Clear@CCountedPointer41915a@@QAEXXZ in 004175e5.obj
+DEFINED ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ in 00414c90.obj
+DEFINED ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z in 009ed190.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ in 0041915a.obj
+DEFINED ?Shutdown@CMainGameComponent@@QAEXXZ in 004175e5.obj
+DEFINED ?Uninitialise@NParticleEngine@@YIXXZ in 00aebea0.obj
+## new set (6 objects): 004175e5/work hobj_C4t/scratchpad hobj_C4t/scratchpad hobj_C4t/scratchpad hobj_C4t/scratchpad plant/scratchpad
+duplicates 1
+  DUP 004175e5_plant.obj : warning LNK4006: "public: void __thiscall CMainGameComponent::Shutdown(void)" (?Shutdown@CMainGameComponent@@QAEXXZ) already defined in 004175e5.obj; second definition ignored
+DEFINED ?Clear@CCountedPointer41915a@@QAEXXZ in 004175e5.obj
+DEFINED ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ in 00414c90.obj
+DEFINED ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z in 009ed190.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ in 0041915a.obj
+DEFINED ?Shutdown@CMainGameComponent@@QAEXXZ in 004175e5.obj
+DEFINED ?Uninitialise@NParticleEngine@@YIXXZ in 00aebea0.obj
+## diff HEAD -> new
+LK_DONE

@@ -30,6 +30,9 @@
 //          @ 0x0049D870, __ftol2 @ 0x00BFEA70.
 // Layout: PDB CAIStateGroup_BanditPlayDice: DiceGamePosition +0x14 (CTCExclusiveUse*, User +0xc), DiceGame +0x18 (CTCDiceGame*,
 //          NumberOfPlayers +0xc, CurrentPlayer +0x10), FrameToInitiate +0x1c, FrameToJoin +0x20, WasCarryingWeapon +0x24.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 class CTCBase;
 class CThing;
 #define FABLE_RETAIL_CCHARSTRING
@@ -86,7 +89,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 class CTCExclusiveUse { public:
@@ -126,7 +129,7 @@ void CAIStateGroup_BanditPlayDice::OnReplace()
         if (DiceGame->GetCurrentPlayer() == GetBrainCreature(PBrain))
             DiceGame->SetCurrentPlayer(0);
         DiceGame = 0;
-        CCreatureAction_PlayAnimation action(GetBrainCreature(PBrain), "ST_DICEGAME_WATCHING_OUTOF", CSoundPair(), false, true, false, 0, 0);
+        CCreatureAction_PlayAnimation action(*GetBrainCreature(PBrain), "ST_DICEGAME_WATCHING_OUTOF", CSoundPair(), false, true, false, 0, 0);
         CBrainOutput output;
         if (GetBrainCreature(PBrain)->IsFreeToPerformAction(action)) {
             output.Flags |= 8;

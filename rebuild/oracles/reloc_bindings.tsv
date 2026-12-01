@@ -13849,12 +13849,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??ACRetailHandleMap@NPlayerGui@@QAEPAVCEnginePrimitiveHandle@@J@Z	00485d30	00657d60
 ?FindBestCrateTaskForThing@CTCVillage_Retail@@QAEPAUCVillageTaskCarryCrateCalls@@PAVCThing@@PAPAUCVillageTaskListNode@@@Z	0065f884	00658ea0
 ?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z	007ee270	006592e2
-??$RemoveThingFromTaskList@VCVillageTaskCarryCrate@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskCarryCrate@@@@@Z	00660a6c	00659ea9
-??$RemoveThingFromTaskList@VCVillageTaskHorn@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskHorn@@@@@Z	00660894	00659ea9
-??$RemoveThingFromTaskList@VCVillageTaskPatrol@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskPatrol@@@@@Z	0066090a	00659ea9
-??$RemoveThingFromTaskList@VCVillageTaskPickCrops@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskPickCrops@@@@@Z	00660980	00659ea9
-??$RemoveThingFromTaskList@VCVillageTaskSecuritySweep@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskSecuritySweep@@@@@Z	006609f6	00659ea9
-??$RemoveThingFromTaskList@VCVillageTaskTorch@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskTorch@@@@@Z	00660787	00659ea9
 ??$RemoveThingFromTask@VCVillageTaskCarryCrate@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z	00660d49	00659efc
 ??$RemoveThingFromTask@VCVillageTaskHorn@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z	00660b5d	00659efc
 ??$RemoveThingFromTask@VCVillageTaskPatrol@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z	00660bd8	00659efc
@@ -14760,7 +14754,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$GetPBestThing@VCIsHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsHopscotchBoard@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00941450	00941210
 ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	0090dee0	009415b0
 ?PlayLoop@CAIStateGroup_WorkAtSchool_Methods@@QAE_NJABVCCharString@@00@Z	009426d0	00942820
-??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	008424f0	00942920
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	00942a00
 ?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThingAICreature@@ABVCWorld@@_N@Z	0065a8ee	00942a00
 ?DestroyItem@CAIStateGroup_WorkSawingWood_Methods@@QAEXABVCCharString@@@Z	008fd1b0	00944690
@@ -25238,7 +25231,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ??$GetSubDef@UCWhisperRetreatDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCWhisperRetreatDef@@@@@Z	00956590	0096a7a0
 ?FindValidCombatPositions@CAIStateGroup_WhisperPotionCombat@@QAE_NPAVC3DVector@@@Z	0096a3c0	0096aad0
 ?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ	00666d10	0096aad0
-??0CCreatureAction_PlayAnimation@@QAE@PAVCThing@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	008424f0	0096f570
 ?DivideByGameSpeed@@YGMM@Z	00415fd3	0096f570
 ?CanBeTargeted@CTCLightningTarget@@QAE_NPAUSMatch@1@ABQAVCThing@@@Z	00970190	0096f770
 ?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAMPAPAVCThing@@J_N@Z	00877c40	0096f770
@@ -31056,11 +31048,6 @@ _wcscpy	00bfed76	00999850
 ?UpdatePixelShader@CShaderRenderManager@@AAEXXZ	00988a20	00b54100
 ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ	00989bf0	00b54100
 ?DrawCurrentBuffersAsPointList@CRenderManagerCore@@QAEXJJ@Z	00a0ae70	00b54210
-?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ	00b63010	00b66190
-?RenderClouds@CEngineSkyRenderer_Methods@@QAEXM@Z	00b64fa0	00b66190
-?RenderMoon@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z	00b640e0	00b66190
-?RenderOuterSky@CEngineSkyRenderer_Methods@@QAEXM@Z	00b65a20	00b66190
-?RenderSun@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z	00b63c00	00b66190
 ??0CEngineCameraDesc@@QAE@ABU0@@Z	00b4af50	00b662f0
 ?AddFlareTest@CEngineOcclusionManager@@QAEXKABVC3DVector@@MJ@Z	00b8d040	00b662f0
 ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z	00b66190	00b662f0

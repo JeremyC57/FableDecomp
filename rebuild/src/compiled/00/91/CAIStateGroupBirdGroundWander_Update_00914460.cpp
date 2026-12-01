@@ -1,4 +1,5 @@
 // CAIStateGroup_BirdGroundWander::Update() -- hop to one to seven nearby wander positions, idling after each, then terminate
+// Leaf: ?Update@CAIStateGroup_BirdGroundWander@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00914460, length 395 bytes.
@@ -16,6 +17,9 @@
 // Layout: CAIStateGroupBase per engine/CAIStateGroupBase.h (PBrain +4); creature bitset +0x20, interface map +0x44.
 //          No engine header exists for CAIStateGroup_BirdGroundWander (the PDB header lists it without members).
 // Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_MoveToPos 0x0097EC00 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, bool&, EMovementType, bool, bool, const CThing*, bool, float) (Ego_r.pdb / FableWin.pdb).
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 enum EMovementType;                           // MS forward enum
 enum EAIActionRepeat;                         // MS forward enum
 #include "fable_compiler.h"
@@ -95,7 +99,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 
@@ -161,7 +165,7 @@ void CAIStateGroup_BirdGroundWander::Update()
         bool failed;
         {
             CCharString animation("ST_IDLE");
-            failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), animation,
+            failed = AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*GetCreature(), animation,
                 CSoundPair(), false, true, false, 0, 0), false) != 2;
         }
         if (failed)

@@ -1,0 +1,29 @@
+## HEAD set (8 objects): 00b63010/work 00b66190/work hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad
+duplicates 0
+UNRESOLVED 1 ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z
+UNRESOLVED 1 ?RenderSunFlare@CEngineSkyRenderer_Methods@@QAEXXZ
+DEFINED ?GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z in 00b665e0.obj
+DEFINED ?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z in 00b662f0.obj
+DEFINED ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ in 00b63010.obj
+DEFINED ?RenderClouds@CEngineSkyRenderer@@AAEXM@Z in 00b64fa0.obj
+DEFINED ?RenderMoon@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z in 00b640e0.obj
+DEFINED ?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z in 00b65a20.obj
+DEFINED ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z in 00b66190.obj
+DEFINED ?RenderSprite@CEngineSkyRenderer@@AAEXPBVCTexture@@ABVC3DVector@@11VCRGBColour@@@Z in 00b63c00.obj
+DEFINED ?RenderSun@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z in 00b63c00.obj
+## new set (9 objects): 00b63010/work 00b66190/work hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad plant/scratchpad
+duplicates 1
+  DUP 00b66190_plant.obj : warning LNK4006: "private: void __thiscall CEngineSkyRenderer::RenderSky(float,class C3DVector const &,bool)" (?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z) already defined in 00b66190.obj; second definition ignored
+UNRESOLVED 1 ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z
+UNRESOLVED 1 ?RenderSunFlare@CEngineSkyRenderer_Methods@@QAEXXZ
+DEFINED ?GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z in 00b665e0.obj
+DEFINED ?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z in 00b662f0.obj
+DEFINED ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ in 00b63010.obj
+DEFINED ?RenderClouds@CEngineSkyRenderer@@AAEXM@Z in 00b64fa0.obj
+DEFINED ?RenderMoon@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z in 00b640e0.obj
+DEFINED ?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z in 00b65a20.obj
+DEFINED ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z in 00b66190.obj
+DEFINED ?RenderSprite@CEngineSkyRenderer@@AAEXPBVCTexture@@ABVC3DVector@@11VCRGBColour@@@Z in 00b63c00.obj
+DEFINED ?RenderSun@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z in 00b63c00.obj
+## diff HEAD -> new
+LK_DONE

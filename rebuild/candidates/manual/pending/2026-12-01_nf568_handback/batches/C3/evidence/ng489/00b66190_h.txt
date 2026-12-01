@@ -1,0 +1,13 @@
+00b66190 CEngineSkyRenderer::RenderSky RELOCATION_MATCH
+FAIL 00b63010 +fc    standin          ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ
+FAIL 00b63c00 +7b    split_fixable    ?RenderSun@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z   [landed: ?RenderSun@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z]
+FAIL 00b640e0 +84    split_fixable    ?RenderMoon@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z   [landed: ?RenderMoon@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z]
+FAIL 00b64fa0 +10e   split_fixable    ?RenderClouds@CEngineSkyRenderer_Methods@@QAEXM@Z   [landed: ?RenderClouds@CEngineSkyRenderer@@AAEXM@Z]
+FAIL 00b65a20 +f5    split_fixable    ?RenderOuterSky@CEngineSkyRenderer_Methods@@QAEXM@Z   [landed: ?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z]
+FAIL 00b66190 self   split_fixable    ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@_N@Z   [landed: ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z,?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z]
+OK   01436e18 +1     split_fixable    ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A   [landed: ?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A,?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A,?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A]
+FAIL SHARED_HEADER_AVAILABLE (test) CRenderStateManager: #include "engine/CRenderStateManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEngineSkyRenderer: #include "engine/CEngineSkyRenderer.h"
+FAIL LOCAL_CLASS CEngineSkyRenderer_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

@@ -1,0 +1,14 @@
+# leaf ?OnReplace@CAIStateGroup_Clean@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ
+NEQ	NEQ	00668610	a2,b	pickany	12	11	n	y	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z
+NEQ	NEQ	0085a5a0	a2	pickany	12	11	n	y	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCIdleScheduler@@@CThing@@QAE_NPAPAVCTCIdleScheduler@@J@Z
+EQ	EQ	006d60c0	b,c	pickany	57	57	n	n	??1CBrainOutput@@QAE@XZ
+EQ	EQ	00668d90	a,b	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+EQ	ADDR_CONFLICT(EQ)	00905fd0	b	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z

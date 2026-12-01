@@ -1,0 +1,7 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00b66190	CEngineSkyRenderer_Methods	VertexBuffer	88	CEngineSkyRenderer	VertexBuffer	88	SAME_OFFSET
+00b66190	CEngineSkyRenderer_Methods	IndexBuffer	140	CEngineSkyRenderer	IndexBuffer	140	SAME_OFFSET
+00b66190	CEngineSkyRenderer_Methods	EnableClouds	396	CEngineSkyRenderer	EnableClouds	396	SAME_OFFSET
+00b63010	CEngineSkyRenderer_Methods	BaseBandVertexShader	280	CEngineSkyRenderer	BaseBandVertexShader	280	SAME_OFFSET
+00b63010	CEngineSkyRenderer_Methods	BaseBandPixelShader	312	CEngineSkyRenderer	BaseBandPixelShader	312	SAME_OFFSET
+

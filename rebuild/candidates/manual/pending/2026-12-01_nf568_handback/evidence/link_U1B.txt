@@ -1,0 +1,13 @@
+## HEAD set (55 objects): cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad 008424f0/work 0090fdb0/work 00914460/work 00917bb0/work 0091bd10/work 0091e750/work 009285d0/work 00928e20/work 0093d030/work 009426d0/work 00942920/work 009454c0/work 00947ca0/work 00947d30/work 00948d40/work 00948ef0/work 0094a840/work 0094ce60/work 00957a20/work 00958000/work 00969ae0/work 00969cb0/work 0096c9a0/work 0096f050/work 009175e0/work 0096f570/work
+duplicates 0
+UNRESOLVED 1 ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z
+UNRESOLVED 2 ??1CCreatureAction_PlayAnimation@@QAE@XZ
+DEFINED ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z in 008424f0.obj
+## new set (56 objects): cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad cen/scratchpad 008424f0/work 0090fdb0/work 00914460/work 00917bb0/work 0091bd10/work 0091e750/work 009285d0/work 00928e20/work 0093d030/work 009426d0/work 00942920/work 009454c0/work 00947ca0/work 00947d30/work 00948d40/work 00948ef0/work 0094a840/work 0094ce60/work 00957a20/work 00958000/work 00969ae0/work 00969cb0/work 0096c9a0/work 0096f050/work 009175e0/work 0096f570/work plant/scratchpad
+duplicates 1
+  DUP CThingCreatureBase &,class CCharString const &,class CSoundPair const &,bool,bool,bool,long,long)" (??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z) already defined in 008424f0.obj; second definition ignored
+UNRESOLVED 1 ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@MABVCSoundPair@@_N33JJ@Z
+UNRESOLVED 2 ??1CCreatureAction_PlayAnimation@@QAE@XZ
+DEFINED ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z in 008424f0.obj
+## diff HEAD -> new
+LK_DONE

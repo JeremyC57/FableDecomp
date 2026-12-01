@@ -1,0 +1,128 @@
+// CAIStateGroup_MinionBehaviourSad::Update() -- while the sad-making thing is alive: walk up to it (1.5 units), turn
+// Leaf: ?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+// to look at it, then (once) drop to the knees with the DROP_TO_KNEES animation and keep the emote going; a failed
+// approach or look terminates the group.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0096F050, length 301 bytes (+ int3 padding).
+// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (IS_THING_ALIVE + the by-value copies), ctor @ 0x00A01B10,
+// SetPItem @ 0x00A01B90 (CIntelligentPointer<const CThing> vtable 0x01237F1C built in the argument slot),
+// CAIStateGroupBase::AIAction_MoveToThingProximity @ 0x0097E380, AIAction_LookAtThing @ 0x0097D6F0, Terminate
+// @ 0x008FCF40, CCharString(const char*, long) @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0, CCreatureAction_PlayAnimation
+// @ 0x008424F0, AIAction_PerformAction @ 0x0097D8B0, ~CCreatureActionBase @ 0x00693EF0,
+// CAIStateGroupBehaviourBase::UpdateEmote @ 0x00957A20.
+// Shape: the landed GoToPub::SitIdle animation shape (named CCharString, CSoundPair() temporary zeroed between the
+// pushes, the action a temporary inside the PerformAction call); the `reached` flag a byte local whose address goes
+// to MoveToThingProximity. Layout local (no engine header): the target pointer +0x34, the knelt flag +0x3d.
+// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+class CTCBase;
+class CWorld;
+
+// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound (this TU's copy) -- the inlined
+// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
+#define FABLE_RETAIL_CCHARSTRING
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+class CBaseObject;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_INLINE
+#include "engine/CIntelligentPointer.h"
+
+struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
+    virtual void v00();
+    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+};
+
+// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+{
+    if (((CThing*)p.GetPItem()) != 0) {
+        if (!((CThing*)p.GetPItem())->IsDead())
+            return true;
+    }
+    return false;
+}
+
+class CAIBrain { public:
+    unsigned char _pad[0x18];
+    CThing* PCreature;                          // +0x18
+};
+
+long __fastcall GFGetCurrentFrame();            // 0x0049D870
+unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+
+// NF51 (round 7): the AI state-group base comes from the shared engine/CAIStateGroupBase.h (was a local CAIStateGroupBase model; the
+// row's CAIStateGroupBehaviourBase view now derives it and loses its AI action stand-ins): the callee 0x0097D8B0 is the protected
+// ?AIAction_PerformAction@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z (Ego_r.pdb 0x00848680; header
+// _PERFORMACTION_NOWAIT), the action by const reference; AIAction_MoveToThingProximity 0x0097E380 / AIAction_LookAtThing 0x0097D6F0
+// (_AIACTIONS, Ego_r.pdb) take the shared CIntelligentPointer<const CThing> built inline from the CIntelligentPointer<CThing> member
+// (_CONVERT_INLINE: base ctor 0x00A01B10, vptr 0x01237F1C, GetPItem, SetPItem; was a local CIntelligentPointerConstThing), with the Ego_r
+// enums of engine/fable_ai_action_enums.h; UpdateEmote 0x00957A20 is protected (Ego_r.pdb ?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ).
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION_NOWAIT
+#include "engine/fable_ai_action_enums.h"
+#include "engine/CAIStateGroupBase.h"
+
+// vtable padding helpers: V4/V16 declare 4/16 placeholder virtual slots
+#define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+#define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+class CThingCreatureBase;
+class CSoundPair { public:
+    long m_first;
+    long m_second;
+    CSoundPair() : m_first(0), m_second(0) { }
+};
+class CCreatureActionBase { public:
+    virtual void v00();
+    unsigned char _body[0xa4];                      // +0x04..+0xa7
+    virtual ~CCreatureActionBase();                         // 0x00693EF0
+};
+class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
+    unsigned char _anim[0x0c];                      // +0xa8..+0xb3
+    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+        const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
+};
+
+struct CAIStateGroupBehaviourBase : CAIStateGroupBase {
+    CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)PBrain->PCreature; }
+protected:
+    bool UpdateEmote();                             // 0x00957A20
+};
+
+struct CAIStateGroup_MinionBehaviourSad : CAIStateGroupBehaviourBase {
+    unsigned char _pad14[0x34 - 0x14];
+    CIntelligentPointer<CThing> PSadThing;          // +0x34
+    unsigned char _pad3c;
+    bool Knelt;                                     // +0x3d
+    virtual void Update();
+};
+
+void CAIStateGroup_MinionBehaviourSad::Update()
+{
+    if (IS_THING_ALIVE(PSadThing)) {
+        bool reached;
+        if (AIAction_MoveToThingProximity(ACTION_REPEAT_UNTIL_FINISHED, PSadThing, 1.5f, reached, AI_MOVEMENT_WALKING, true, false, true, true, 0.0f) != 2) {
+            Terminate();
+            return;
+        }
+        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PSadThing, 0x11, 0.0027777f) != 2) {
+            Terminate();
+            return;
+        }
+        if (!Knelt) {
+            Knelt = true;
+            CCharString animation("DROP_TO_KNEES", -1);
+            AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), animation, CSoundPair(),
+                false, true, false, 0, 0));
+        }
+        UpdateEmote();
+    }
+}

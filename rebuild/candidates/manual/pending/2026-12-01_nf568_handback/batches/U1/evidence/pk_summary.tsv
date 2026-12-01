@@ -1,0 +1,26 @@
+008424f0	copies H=0 N=0	NEQ N=0 (HEAD 0)	gained=0	OK	
+0090fdb0	copies H=23 N=23	NEQ N=0 (HEAD 0)	gained=0	OK	
+00914460	copies H=13 N=13	NEQ N=0 (HEAD 0)	gained=0	OK	
+00917bb0	copies H=13 N=13	NEQ N=2 (HEAD 1)	gained=0	OK	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z@00668610 leafref=n reach=y | ?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z@0085a5a0 leafref=n reach=y
+0091bd10	copies H=10 N=10	NEQ N=0 (HEAD 0)	gained=0	OK	
+0091e750	copies H=16 N=16	NEQ N=1 (HEAD 1)	gained=0	LEAFREF_NEQ	??$GetEvent@VCEventChildHurtGoToMother@NEntityEvents@@VCIsEventOfType@@00915760 leafref=y reach=y
+009285d0	copies H=10 N=10	NEQ N=0 (HEAD 0)	gained=0	OK	
+00928e20	copies H=14 N=14	NEQ N=0 (HEAD 0)	gained=0	OK	
+0093d030	copies H=4 N=4	NEQ N=0 (HEAD 0)	gained=0	OK	
+009426d0	copies H=4 N=4	NEQ N=0 (HEAD 0)	gained=0	OK	
+00942920	copies H=3 N=3	NEQ N=0 (HEAD 0)	gained=0	OK	
+009454c0	copies H=3 N=3	NEQ N=0 (HEAD 0)	gained=0	OK	
+00947ca0	copies H=3 N=3	NEQ N=0 (HEAD 0)	gained=0	OK	
+00947d30	copies H=3 N=3	NEQ N=0 (HEAD 0)	gained=0	OK	
+00948d40	copies H=16 N=16	NEQ N=0 (HEAD 0)	gained=0	OK	
+00948ef0	copies H=17 N=17	NEQ N=0 (HEAD 0)	gained=0	OK	
+0094a840	copies H=24 N=24	NEQ N=1 (HEAD 1)	gained=0	OK	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z@004d6931 leafref=n reach=n
+0094ce60	copies H=26 N=26	NEQ N=0 (HEAD 0)	gained=0	OK	
+00957a20	copies H=18 N=18	NEQ N=0 (HEAD 0)	gained=0	OK	
+00958000	copies H=15 N=15	NEQ N=0 (HEAD 0)	gained=0	OK	
+00969ae0	copies H=31 N=31	NEQ N=2 (HEAD 1)	gained=0	OK	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z@00668610 leafref=n reach=y | ?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z@0085a5a0 leafref=n reach=y
+00969cb0	copies H=23 N=23	NEQ N=0 (HEAD 0)	gained=0	OK	
+0096c9a0	copies H=10 N=10	NEQ N=0 (HEAD 0)	gained=0	OK	
+0096f050	copies H=8 N=8	NEQ N=0 (HEAD 0)	gained=0	OK	
+009175e0	copies H=10 N=10	NEQ N=0 (HEAD 0)	gained=0	OK	
+0096f570	copies H=17 N=17	NEQ N=0 (HEAD 0)	gained=0	OK	

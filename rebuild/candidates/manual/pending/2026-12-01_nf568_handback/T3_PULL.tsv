@@ -1,0 +1,46 @@
+tag	address	line	action	note
+nf285	0x0096C820	47	pull_and_restore	target:0096c820 [U1]: the line stays open after U1 (U1 does not answer it)
+nf290	0x00980BD0	265	pull_and_restore	target:009812c0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf290	0x009812C0	266	pull_and_restore	row:0094ce60,target:009812c0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf290	0x006AC390	277	pull_and_restore	target:004365b0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf293	0x00693B30	331	pull_and_restore	target:00693b30 [U1]: the line stays open after U1 (U1 does not answer it)
+nf293	0x008424F0	332	close	U1 answers it: self 0x008424F0 -> AAV with all 25 PAV / PAVCThing binders in one unit (F567-4)
+nf295	0x008fd010	343	pull_and_restore	target:008fd010 [U1]: the line stays open after U1 (U1 does not answer it)
+nf296	0x0097e270	391	pull_and_restore	target:0097ec00 [U1]: the line stays open after U1 (U1 does not answer it)
+nf296	0x0097e2d0	392	pull_and_restore	target:0097ec00 [U1]: the line stays open after U1 (U1 does not answer it)
+nf303	0x008FCFA0	583	pull_and_restore	target:008fcfa0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf303	0x009130D0	584	pull_and_restore	target:009130d0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf303	0x00A01B10	600	pull_and_restore	target:00a01b10 [U1]: the line stays open after U1 (U1 does not answer it)
+nf303	0x00A01B50	601	pull_and_restore	target:00a01b50 [U1]: the line stays open after U1 (U1 does not answer it)
+nf303	0x0099EAE0	608	pull_and_restore	target:0099eae0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf303	0x00692620	640	pull_and_restore	target:00692620 [U1]: the line stays open after U1 (U1 does not answer it)
+nf303	0x00693EF0	642	pull_and_restore	target:00693ef0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf303	0x004C73D0	833	pull_and_restore	target:004c73d0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf303	0x004978A0	1010	pull_and_restore	target:004978a0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf311	0x0097D6F0	1229	pull_and_restore	target:0097d6f0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf311	0x0097E380	1230	pull_and_restore	target:0097e380 [U1]: the line stays open after U1 (U1 does not answer it)
+nf309	0x0097EC00	1313	pull_and_restore	target:0097ec00 [U1]: the line stays open after U1 (U1 does not answer it)
+nf314	0x0099EBF0	1441	pull_and_restore	target:0099ebf0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf315	0x008FCF90	1456	pull_and_restore	target:008fcf90 [U1]: the line stays open after U1 (U1 does not answer it)
+nf340	0x0040F020	2830	pull_and_restore	target:0040f020 [U1]: the line stays open after U1 (U1 does not answer it)
+nf372	0x00949320	2901	pull_and_restore	target:00949320 [U1]: the line stays open after U1 (U1 does not answer it)
+nf372	0x009426D0	2903	pull_and_restore	row:009426d0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf374	0x008FCF40	2934	pull_and_restore	target:008fcf40 [U1]: the line stays open after U1 (U1 does not answer it)
+nf374	0x0097E200	2935	pull_and_restore	target:0097e200 [U1]: the line stays open after U1 (U1 does not answer it)
+nf374	0x00A01B90	2943	pull_and_restore	target:00a01b90 [U1]: the line stays open after U1 (U1 does not answer it)
+nf404	0x0099B510 0x0099EAE0	3190	pull_and_restore	target:0099eae0 [U1]: the line stays open after U1 (U1 does not answer it)
+nf312	0x00660787	1405	close_if_RN568-3_yes	target:00660787 [C2]: C2 (0x00659EA9) moves this binder onto the target PDB self, which is what the line asks (subject to RN568-3; if held, pull_and_restore)
+nf312	0x00660894	1406	close_if_RN568-3_yes	target:00660894 [C2]: C2 (0x00659EA9) moves this binder onto the target PDB self, which is what the line asks (subject to RN568-3; if held, pull_and_restore)
+nf312	0x0066090A	1407	close_if_RN568-3_yes	target:0066090a [C2]: C2 (0x00659EA9) moves this binder onto the target PDB self, which is what the line asks (subject to RN568-3; if held, pull_and_restore)
+nf312	0x00660980	1408	close_if_RN568-3_yes	target:00660980 [C2]: C2 (0x00659EA9) moves this binder onto the target PDB self, which is what the line asks (subject to RN568-3; if held, pull_and_restore)
+nf312	0x006609F6	1409	close_if_RN568-3_yes	target:006609f6 [C2]: C2 (0x00659EA9) moves this binder onto the target PDB self, which is what the line asks (subject to RN568-3; if held, pull_and_restore)
+nf312	0x00660A6C	1410	close_if_RN568-3_yes	target:00660a6c [C2]: C2 (0x00659EA9) moves this binder onto the target PDB self, which is what the line asks (subject to RN568-3; if held, pull_and_restore)
+nf287	0x00b64fa0	85	close	target:00b64fa0 [C3]: 0x00B66190 now calls ?RenderClouds@CEngineSkyRenderer@@AAEXM@Z (the PDB self); tracker dry run 00b64fa0 split_fixable -> agree_pdb
+nf287	0x00b65a20	86	close	target:00b65a20 [C3]: 0x00B66190 now calls ?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z (the PDB self); tracker dry run 00b65a20 split_fixable -> agree_pdb
+nf287	0x00b66190	87	pull_and_restore	row:00b66190 [C3]: the line is about 0x00B662F0's PBV RenderSky stand-in, which C3 does not touch (0x00B66190 moves 3 -> 2 spellings, still split)
+nf301	0x00A05840	487	pull_and_restore	target:00a05840 [C3]: a callee of 0x00B63010, unchanged by C3
+nf321	0x00B662F0	2150	pull_and_restore	mentions 0x00B66190 [C3]: 0x00B662F0's unit (RenderSunFlare / RenderSky stand-ins) is untouched by C3
+nf293	0x009ED190	338	close	row:004175e5,target:009ed190 [C4]: 0x004175E5 now calls ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z; tracker 009ed190 split_fixable -> agree_pdb
+nf303	0x0041915A	620	close	target:0041915a [C4]: its only stand-in line (0x004175E5's ?Release@CCountedPointer41915a@@QAEXXZ) is deleted; tracker 0041915a split_fixable -> agree_pdb
+nf303	0x00AEBEA0	919	close	target:00aebea0 [C4]: its only stand-in line (0x004175E5's ?UninitialiseParticles@@YAXXZ) is deleted; tracker 00aebea0 split_fixable -> agree_pdb
+nf308	0x00414C90	1082	close	target:00414c90 [C4]: the line asks for binder 0x004175E5's move, done (it binds ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ); the stand-in line is rewitnessed to 0x0061AB30 because 0x0061AB30 / 0x0061AC60 still emit it (F568-11), so 0x00414C90 stays split_fixable

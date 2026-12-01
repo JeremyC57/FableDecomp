@@ -15,6 +15,9 @@
 // is the base destructor; frame 0xc0 = string 4 + sound pair 8 + action 0xb4). The `== 2` result rides in bl
 // across both destructors. The creature comes through an inline GetCreature() accessor: a direct
 // `PBrain->PCreature` argument swaps the eax/ecx/edx roles (brain in edx, zero in eax). No engine header for CAIStateGroup_GoToPub: local model (PDB names).
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 class CThingCreatureBase;
 
 class CCharString { public:
@@ -37,7 +40,7 @@ class CCreatureActionBase { public:
 
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];                      // +0xa8..+0xb3
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 
@@ -73,6 +76,6 @@ bool CAIStateGroup_GoToPub::SitIdle()
     if (HandsOffMode)
         return AIAction_DoNothing() == 4;
     CCharString animation("SIT_AT_TABLE_LOOP", -1);
-    return AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), animation, CSoundPair(),
+    return AIAction_PerformAction(CCreatureAction_PlayAnimation(*GetCreature(), animation, CSoundPair(),
         false, true, false, 0, 0)) == 2;
 }

@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+00659ea9	10	2	FAIL X +e     split_fixable    ??$RemoveThingFromTaskList@VCVillageTaskTorch@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskTorch@@@@@Z   [landed: ??$ | FAIL X +1a    split_fixable    ??$RemoveThingFromTaskList@VCVillageTaskHorn@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskHorn@@@@@Z   [landed: ??$Re | FAIL X +26    split_fixable    ??$RemoveThingFromTaskList@VCVillageTaskPat		NO_WORSE

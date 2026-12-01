@@ -1,0 +1,2 @@
+address	head_fail	new_fail	gone	added	verdict
+004175e5	24	19	FAIL X +cc    split_fixable    ?Get@CConsole@@SAPAV1@XZ   [landed: ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ] | FAIL X +6a    split_fixable    ?Release@CCountedPointer41915a@@QAEXXZ   [landed: ?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ] | FAIL X +d3    split_fixable    ?Initialise@CConsole@@QAEXJJPAX@Z   [landed: ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z] | FAI		NO_WORSE

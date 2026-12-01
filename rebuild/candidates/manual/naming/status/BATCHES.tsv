@@ -37,7 +37,6 @@ T1	standin_alias	CThing	6	6	engine/CThing.h	004c78a0 004c7a10 004c7e50 004c9c40 
 T1	standin_alias	GetBestTaskForThing	6	6		0065f856 0065f884 00660034 00660062 00660090 006600be
 T1	standin_alias	remove_if	6	6		006603a0 006603dd 0066041a 00660457 00660494 0082c6e0
 T1	standin_alias	CBankFile	5	4	engine/CBankFile.h	009cbfe0 009ce370 009cfbc0 009d1160 012b87f4
-T1	standin_alias	CEngineSkyRenderer	5	2	engine/CEngineSkyRenderer.h	00b63c00 00b640e0 00b64550 00b64fa0 00b65a20
 T1	standin_alias	CTCInventoryExperience	5	3	engine/CTCInventoryExperience.h	0056ff3d 0056ffc5 005721fa 005746f7 005747a3
 T1	standin_alias	CRenderStateManager	4	3	engine/CRenderStateManager.h	00a04630 00a059e0 01396dc8 01396f9c
 T1	standin_alias	FindMostRecentMessage	4	5		008abf20 0090dee0 0090edc0 00939cb0
@@ -60,6 +59,7 @@ T1	standin_alias	CCreatureAction_DeclarePlayerACriminal	2	1	engine/CCreatureActi
 T1	standin_alias	CCreatureAction_StrafeForward	2	2	engine/CCreatureAction_StrafeForward.h	008bfce0 008bfd00
 T1	standin_alias	CDynamicObjectHeap	2	1	engine/CDynamicObjectHeap.h	00b48d40 012a20f0
 T1	standin_alias	CEngineInternalPrimitiveAnimatedMesh	2	2	engine/CEngineInternalPrimitiveAnimatedMesh.h	00bd2920 00bd9250
+T1	standin_alias	CEngineSkyRenderer	2	1	engine/CEngineSkyRenderer.h	00b64550 00b66190
 T1	standin_alias	CItem	2	2	engine/CItem.h	005bd82e 005c08e6
 T1	standin_alias	CMap	2	1	engine/CMap.h	01272524 0127252c
 T1	standin_alias	CMapInfo	2	2	engine/CMapInfo.h	005110b0 00513bf0
@@ -234,7 +234,6 @@ T1	standin_alias	scoped_ptr	1	1		00850530
 T1	signature	CPersistTraits	13	13	engine/CPersistTraits.h	0040f8a0 0045e011 0045ed25 00464030 0046aaf0 00475b93 0057f9e9 005c0a98 005c19a3 005fa610 0067aa40 006dc6a0 009e7f90
 T1	signature	vector	12	12		0046aca8 004e9f20 00581284 006c9d50 006d4a20 006dd4a0 00721240 007b5210 00916ce0 00f33d90 00f34bf0 00f353f0
 T1	signature	(none)	7	7		00497890 005578a0 00778610 009e21d0 00cbed00 00cbed82 0143e90c
-T1	signature	RemoveThingFromTaskList	6	1		00660787 00660894 0066090a 00660980 006609f6 00660a6c
 T1	signature	CEnvironmentSpellEffectInterface	5	2	engine/CEnvironmentSpellEffectInterface.h	00884e90 00884f60 00884fe0 008854a0 00885680
 T1	signature	CThingCreatureBase	4	5	engine/CThingCreatureBase.h	00662550 00662b10 006644f0 006668a0
 T1	signature	CWorldMap	4	3	engine/CWorldMap.h	00500eb0 00501990 00501d30 01244ab4
@@ -1012,7 +1011,6 @@ T3	standin_alias	CEnginePrimitiveManagerRepeatedStaticMeshes	1	1	engine/CEngineP
 T3	standin_alias	CEnginePrimitiveOcclusionManager	1	1	engine/CEnginePrimitiveOcclusionManager.h	00b2fac0
 T3	standin_alias	CEnginePrimitiveTypeInfo	1	1	engine/CEnginePrimitiveTypeInfo.h	00b8fad0
 T3	standin_alias	CEngineScreenEffectGlowRenderer	1	1	engine/CEngineScreenEffectGlowRenderer.h	00b61690
-T3	standin_alias	CEngineSkyRenderer	1	2	engine/CEngineSkyRenderer.h	00b66190
 T3	standin_alias	CEngineTreeFilerBase	1	3		00bf2880
 T3	standin_alias	CEngineWaterBackgroundSubPatch	1	1	engine/CEngineWaterBackgroundSubPatch.h	00bfd290
 T3	standin_alias	CEnvironmentSpellEffectInterpolator	1	1	engine/CEnvironmentSpellEffectInterpolator.h	006b84b0
@@ -1120,7 +1118,6 @@ T3	signature	CAnimateThing	4	4	engine/CAnimateThing.h	0070d0a0 0070d390 0070e650
 T3	signature	CTCHeroStats	4	6	engine/CTCHeroStats.h	0057a6b8 0057ae53 0057bb8d 0057bc6e
 T3	signature	CThingManager	4	5	engine/CThingManager.h	0051ebd0 00521ae0 00522600 00525cd0
 T3	signature	CAIStateGroupBase	3	6	engine/CAIStateGroupBase.h	0097dcb0 009804a0 009812c0
-T3	signature	CCreatureAction_PlayAnimation	3	6	engine/CCreatureAction_PlayAnimation.h	008424f0 00842570 008425e0
 T3	signature	CGameCameraManager	3	5	engine/CGameCameraManager.h	00697ac0 00698840 0069ac90
 T3	signature	CPlayerGui	3	3	engine/CPlayerGui.h	004387f0 00438cb0 00438ff0
 T3	signature	CTCInventoryExperience	3	3	engine/CTCInventoryExperience.h	0056e5de 0056e674 0056ef6f
@@ -1134,6 +1131,7 @@ T3	signature	CCombatManager	2	3	engine/CCombatManager.h	006e8c30 006ed9e0
 T3	signature	CCreatureAction_CastAssassinRush	2	2	engine/CCreatureAction_CastAssassinRush.h	008ce040 008ce100
 T3	signature	CCreatureAction_CastWillEnflameSpell	2	3	engine/CCreatureAction_CastWillEnflameSpell.h	008bb450 008bb500
 T3	signature	CCreatureAction_FinishFireballSpell	2	2	engine/CCreatureAction_FinishFireballSpell.h	008bce10 008bce50
+T3	signature	CCreatureAction_PlayAnimation	2	3	engine/CCreatureAction_PlayAnimation.h	00842570 008425e0
 T3	signature	CCreatureAction_SheatheItemToInventory	2	3	engine/CCreatureAction_SheatheItemToInventory.h	0069ef80 0069ffd0
 T3	signature	CDefinitionManager	2	3	engine/CDefinitionManager.h	009b02e0 009b0470
 T3	signature	CDrawQuestInfo	2	2		0064f7fc 0064f9a7
@@ -2719,7 +2717,6 @@ T3	standin	CEnginePrimitiveManagerTrailsBase_00bcd7c0	1	1		00bcd7c0
 T3	standin	CEnginePrimitiveRenderer2D_00c10e50	1	1		012114ac
 T3	standin	CEnginePrimitiveRenderer_Methods	1	2		00b32100
 T3	standin	CEngineScreenEffectDisplacementRenderer	1	1	engine/CEngineScreenEffectDisplacementRenderer.h	00b86a30
-T3	standin	CEngineSkyRenderer_Methods	1	2		00b63010
 T3	standin	CEngineWaterBackgroundSubPatch_Methods	1	1		00bfd670
 T3	standin	CEntryArray_012b7d50	1	1		00c46360
 T3	standin	CEntryLayers_0086bde0	1	1		0086bde0

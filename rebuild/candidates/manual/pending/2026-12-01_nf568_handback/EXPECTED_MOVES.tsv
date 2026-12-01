@@ -1,0 +1,17 @@
+address	from	to	run
+008424f0	split_fixable	agree_pdb	U1
+00660787	split_fixable	agree_pdb	C2
+00660894	split_fixable	agree_pdb	C2
+0066090a	split_fixable	agree_pdb	C2
+00660980	split_fixable	agree_pdb	C2
+006609f6	split_fixable	agree_pdb	C2
+00660a6c	split_fixable	agree_pdb	C2
+00b63010	standin	agree_pdb	C3
+00b63c00	split_fixable	agree_pdb	C3
+00b640e0	split_fixable	agree_pdb	C3
+00b64fa0	split_fixable	agree_pdb	C3
+00b65a20	split_fixable	agree_pdb	C3
+009ed190	split_fixable	agree_pdb	C4
+0041915a	split_fixable	agree_pdb	C4
+00aebea0	split_fixable	agree_pdb	C4
+00b66190	split_fixable (3 spellings)	split_fixable (2 spellings)	C3

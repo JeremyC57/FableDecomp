@@ -14,6 +14,10 @@
 //          a block with a named CCharString and the action temporary in the PerformActionAndWait call.
 // Layout: no engine header for this class; modelled locally on the PDB CAIStateGroupBase (PBrain +0x04) with the
 //          podium emote state at +0x3c/+0x40/+0x44 (descriptive: speech duration, pause, time of the last emote check).
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the CThing* stand-in); the
+//   creature goes by reference as the PDB declares (R489-3). The argument is the brain's creature (Ego_r CAIBrain +0x18 `CThingAICreature* Creature`; FableWin
+//   ?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ), a CThingCreatureBase: the row-local CThing* view is cast (R499-4 debt).
 class CTCBase;
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -40,9 +44,10 @@ class CCreatureActionBase { public:
     unsigned char _body[0xa4];                  // +0x04..+0xa7
     virtual ~CCreatureActionBase();                     // 0x00693EF0
 };
+class CThingCreatureBase;
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];                  // +0xa8..+0xb3
-    CCreatureAction_PlayAnimation(CThing* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 class CAIBrain { public:
@@ -96,7 +101,7 @@ void CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::UpdateLeaf()
         Pause = (float)Random(100) * 0.03f + 2.0f;
         if ((float)Random(100) * 0.01f < 0.1f) {
             CCharString name("ST_EMOTE");
-            AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(GetCreature(), name, CSoundPair(),
+            AIAction_PerformActionAndWait(CCreatureAction_PlayAnimation(*reinterpret_cast<CThingCreatureBase*>(GetCreature()), name, CSoundPair(),
                 false, true, false, 0, 0), false);
         }
     }

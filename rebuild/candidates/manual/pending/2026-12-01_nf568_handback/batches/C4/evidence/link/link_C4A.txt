@@ -1,0 +1,26 @@
+## HEAD set (5 objects): 004175e5/work hobj_C4t/scratchpad hobj_C4t/scratchpad hobj_C4t/scratchpad hobj_C4t/scratchpad
+duplicates 0
+UNRESOLVED 1 ?Get@CConsole@@SAPAV1@XZ
+UNRESOLVED 1 ?Initialise@CConsole@@QAEXJJPAX@Z
+UNRESOLVED 1 ?Release@CCountedPointer41915a@@QAEXXZ
+UNRESOLVED 1 ?UninitialiseParticles@@YAXXZ
+DEFINED ?Clear@CCountedPointer41915a@@QAEXXZ in 004175e5.obj
+DEFINED ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ in 00414c90.obj
+DEFINED ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z in 009ed190.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ in 0041915a.obj
+DEFINED ?Shutdown@CMainGameComponent@@QAEXXZ in 004175e5.obj
+DEFINED ?Uninitialise@NParticleEngine@@YIXXZ in 00aebea0.obj
+## new set (5 objects): 004175e5/work hobj_C4t/scratchpad hobj_C4t/scratchpad hobj_C4t/scratchpad hobj_C4t/scratchpad
+duplicates 0
+DEFINED ?Clear@CCountedPointer41915a@@QAEXXZ in 004175e5.obj
+DEFINED ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ in 00414c90.obj
+DEFINED ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z in 009ed190.obj
+DEFINED ?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ in 0041915a.obj
+DEFINED ?Shutdown@CMainGameComponent@@QAEXXZ in 004175e5.obj
+DEFINED ?Uninitialise@NParticleEngine@@YIXXZ in 00aebea0.obj
+## diff HEAD -> new
+GONE_UNRESOLVED ?Get@CConsole@@SAPAV1@XZ 
+GONE_UNRESOLVED ?Initialise@CConsole@@QAEXJJPAX@Z 
+GONE_UNRESOLVED ?Release@CCountedPointer41915a@@QAEXXZ 
+GONE_UNRESOLVED ?UninitialiseParticles@@YAXXZ 
+LK_DONE

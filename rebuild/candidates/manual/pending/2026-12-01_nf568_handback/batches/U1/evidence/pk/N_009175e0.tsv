@@ -1,0 +1,11 @@
+# leaf ?Update@CAIStateGroup_Clean@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??YC3DVector@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroup_Clean@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Random@CAIStateGroup_Clean@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?IsAlive@@YA_NPBVCThingBuilding@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ

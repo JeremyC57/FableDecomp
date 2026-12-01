@@ -1,0 +1,5 @@
+binder	target	old	new
+004175e5	009ed190	?Initialise@CConsole@@QAEXJJPAX@Z	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z
+004175e5	0041915a	?Release@CCountedPointer41915a@@QAEXXZ	?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ
+004175e5	00414c90	?Get@CConsole@@SAPAV1@XZ	?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ
+004175e5	00aebea0	?UninitialiseParticles@@YAXXZ	?Uninitialise@NParticleEngine@@YIXXZ

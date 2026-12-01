@@ -1,0 +1,42 @@
+004175e5 CMainGameComponent::Shutdown RELOCATION_MATCH
+OK   00403750 +dd    agree_pdb        ?ReleaseData@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXXZ
+OK   004057a0 +133   agree_pdb        ?ReleaseData@?$CCountedPointer@VCFontBank@@@@QAEXXZ
+OK   00414c90 +cc    split_fixable    ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ   [landed: ?Get@CConsole@@SAPAV1@XZ]
+OK   004160a6 +af    agree_pdb        ?UninitEventPackageLoading@CMainGameComponent@@IAEXXZ
+OK   00416122 +b6    agree_pdb        ?UninitEventPackageSaving@CMainGameComponent@@IAEXXZ
+FAIL 004175e5 self   agree_unverified ?Shutdown@CMainGameComponent@@QAEXXZ
+DEBT 00418f47 +45    agree_unverified ?get@?$scoped_ptr@VCNetworkSession@@@@QBEPAVCNetworkSession@@XZ
+OK   004190b6 +129   agree_pdb        ?ReleaseData@?$CCountedPointer@VCLUA@@@@QAEXXZ
+OK   00419108 +151   agree_pdb        ?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ
+OK   0041915a +6a    split_fixable    ?ReleaseData@?$CCountedPointer@VCPlayerGui@@@@QAEXXZ   [landed: ?Release@CCountedPointer41915a@@QAEXXZ]
+OK   0044c71f +15e   agree_pdb        ?Set@CGameDefinitionManager@@SIXPAV1@@Z
+OK   0049ba20 +90    agree_pdb        ?Uninitialise@CFrameRateSmoother@@QAEXXZ
+OK   004ae990 +a8    agree_pdb        ?Uninitialise@CNetworkClient@@QAEXXZ
+DEBT 00991750 +30    agree_unverified ?UnloadAllBanks@CASoundManager@@QAEXXZ
+DEBT 009918f0 +5d    agree_unverified ?CloseAllBanks@CASoundManager@@QAEXXZ
+OK   0099a330 +9d    agree_pdb        ?IsValid@CInitBaseClass@@QBE_NXZ
+OK   009bf5a0 +85    agree_pdb        ?RemoveDeviceResetCallback@CDisplayManager@@QAEXPAVCDeviceResetCallback@@@Z
+OK   009ed190 +d3    split_fixable    ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z   [landed: ?Initialise@CConsole@@QAEXJJPAX@Z]
+OK   00aebea0 +bb    split_fixable    ?Uninitialise@NParticleEngine@@YIXXZ   [landed: ?UninitialiseParticles@@YAXXZ]
+OK   013b8390 +70    agree_pdb        ?GPDisplayManager@@3PAVCDisplayManager@@A
+DEBT 013b8394 +1f    agree_unverified ?PSoundManager@@3PAVCASoundManager@@A
+OK   013b86a0 +80    split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+FAIL 013b8790 +62    split_fixable    ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A   [landed: ?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A,?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A,?g_HeroPerceptionManager]
+FAIL RELOC_NAME: ?PSoundManager@@3PAVCASoundManager@@A -> 013b8394 labelled 'g_pSoundManager (CASoundManager*; the CSoundManagerLH object stored by CSystemManager::Initialise into +0x7c)'
+FAIL RELOC_NAME: ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A -> 013b8790 labelled 'CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass'
+FAIL RELOC_NAME: ?Set@CGameDefinitionManager@@SIXPAV1@@Z -> 0044c71f labelled 'CEngineSubPrimitiveBase::operator_new'
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayManager: #include "engine/CDisplayManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFrameRateSmoother: #include "engine/CFrameRateSmoother.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameDefinitionManager: #include "engine/CGameDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CCountedPointer: #include "engine/CCountedPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CInitBaseClass: #include "engine/CInitBaseClass.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CConsole: #include "engine/CConsole.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CGameDefinitionManager: #include "engine/CGameDefinitionManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL LOCAL_CLASS CPolymorphic: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS scoped_ptr: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS Name: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CNetworkSession: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CLSocketServer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (19)

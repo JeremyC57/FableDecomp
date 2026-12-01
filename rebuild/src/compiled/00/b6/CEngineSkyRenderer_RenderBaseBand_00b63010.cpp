@@ -1,7 +1,7 @@
 // CEngineSkyRenderer::RenderBaseBand() -- draw the sky's base band inside a render-state capture block: apply the base-band vertex/pixel shaders, upload the current environment's base-band colour to user vertex constant 0, clear the tracked states +0x28b8/+0x28cc, flush the shader state (PrepareForRender(0) inlined) and draw the band's 0x24 indexed triangles
 // NF151 (2026-11-20, q4541): the row-local CShaderRenderManager declaration respelled in place to ?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z (0x00988140; Ego_r.pdb 0x00AE47A0 + FableWin.pdb 0x030325A0: const CPixelShader&).
 // NF127 (2026-11-20): the row-local CShaderRenderManager declarations respelled in place to ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z (0x00988020; Ego_r.pdb 0x00AE4680 + FableWin.pdb 0x03031510: const CVertexShader&, bool).
-// Leaf: RenderBaseBand
+// Leaf: ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B63010, length 592 bytes (body 0x245 + int3 padding), plain `ret`.
 // Callees: CShaderRenderManager::ApplyVertexShader(CVertexShader*, bool) @ 0x00988020, ApplyPixelShader(CPixelShader*)
 //   @ 0x00988140, SetUserVertexShaderConstant(ulong, const C4DVector*) @ 0x00989B50 and the inlined PrepareForRender
@@ -14,6 +14,10 @@
 //   engine state 0x01436E8C whose +0x198 provider yields the current environment (slot 1, landed 0x00B80790) and its
 //   settings (slot 1); the settings' sky block (+0x54) holds the base-band colour at +0x50.
 // Layout: engine/CEngineSkyRenderer.h (BaseBandVertexShader +0x118, BaseBandPixelShader +0x138).
+// Naming (NF568, with 0x00B66190): self respelled from the CEngineSkyRenderer_Methods stand-in onto the header's retail class (FABLE_RETAIL_CENGINESKYRENDERER;
+//   the shaders read as the class's CVertexShader / CPixelShader members, no casts), private
+//   CEngineSkyRenderer::RenderBaseBand (Ego_r 0x00A157B0 / FableWin 0x02D42360 ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ, opt-ins
+//   _MOON_PASS30 + _ENVMAP); 0x00B66190, its only binder, moves in the same unit.
 #include "fable_compiler.h"
 // NF45 (round 7): the render core is NEngineInternal::GPRenderManager 0x01436E18 (Ego_r.pdb / FableWin.pdb
 //   ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A, engine/CRenderManager.h; CRenderManagerCore / CRenderStateManager at
@@ -27,6 +31,9 @@
 #include "engine/CRenderManager.h"
 #include "engine/CRenderStateCaptureBlock.h"
 namespace NEngineInternal { extern CRenderManager* GPRenderManager; }   // 0x01436E18
+#define FABLE_RETAIL_CENGINESKYRENDERER
+#define FABLE_RETAIL_CENGINESKYRENDERER_MOON_PASS30
+#define FABLE_RETAIL_CENGINESKYRENDERER_ENVMAP
 #include "engine/CEngineSkyRenderer.h"
 
 class C4DVector { public: float X, Y, Z, W; };
@@ -157,16 +164,13 @@ struct SEngineState_01436e8c {
 };
 extern SEngineState_01436e8c* g_pEngineState_01436e8c;  // 0x01436E8C
 
-struct CEngineSkyRenderer_Methods : CEngineSkyRenderer {
-    void RenderBaseBand();
-};
 
-void CEngineSkyRenderer_Methods::RenderBaseBand()
+void CEngineSkyRenderer::RenderBaseBand()
 {
     CRenderStateScopedCaptureBlock capture_block;
     SEnvironmentSettings* settings = g_pEngineState_01436e8c->m_pEnvironmentProvider->GetCurrentEnvironment()->GetSettings();
-    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(*(CVertexShader*)BaseBandVertexShader, false);
-    NEngineInternal::GPShaderRenderManager->ApplyPixelShader(*(CPixelShader*)BaseBandPixelShader);
+    NEngineInternal::GPShaderRenderManager->ApplyVertexShader(BaseBandVertexShader, false);
+    NEngineInternal::GPShaderRenderManager->ApplyPixelShader(BaseBandPixelShader);
     SSkySettings* sky = settings->m_pSky;
     C4DVector colour = sky->BaseBandColour;
     NEngineInternal::GPShaderRenderManager->SetUserVertexShaderConstant(0, &colour);

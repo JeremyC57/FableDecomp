@@ -1,0 +1,36 @@
+00b63010 CEngineSkyRenderer::RenderBaseBand RELOCATION_MATCH
+OK   00988020 +5c    agree_pdb        ?ApplyVertexShader@CShaderRenderManager@@QAEXABVCVertexShader@@_N@Z
+OK   00988140 +6e    agree_pdb        ?ApplyPixelShader@CShaderRenderManager@@QAEXABVCPixelShader@@@Z
+OK   00988290 +20a   agree_pdb        ?ResetWorldTransform@CShaderRenderManager@@QAEXXZ
+OK   00988a20 +1c4   agree_pdb        ?UpdatePixelShader@CShaderRenderManager@@AAEXXZ
+OK   00988a50 +216   agree_pdb        ?UpdateCombinedProjectionTransform@CShaderRenderManager@@AAEXXZ
+OK   00989760 +1dc   agree_pdb        ?UpdateAmbient@CShaderRenderManager@@AAEXXZ
+OK   009897c0 +1eb   agree_pdb        ?UpdateFogColour@CShaderRenderManager@@AAEXXZ
+FAIL 00989b50 +a0    split_fixable    ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKPBVC4DVector@@@Z   [landed: ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXJPBVC4DVector@@@Z,?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z]
+OK   00989bf0 +1d0   agree_pdb        ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ
+OK   0098a760 +1f9   agree_pdb        ?UpdateLightGlobals@CShaderRenderManager@@AAEXXZ
+OK   0098b930 +1b8   agree_pdb        ?SetVSConstants@CShaderRenderManager@@AAEXJPBXK@Z
+OK   00a05840 +23a   split_fixable    ?RestoreCaptureBlock@CRenderStateManager@@QAEXXZ   [landed: ?RestoreCaptureBlock@CRenderManagerCoreView@@QAEXXZ,?RestoreCaptureBlockAtGlobal@@YIXPAUCRenderStateManagerCaptureView@@@Z]
+OK   00a0ad40 +22f   agree_pdb        ?DrawCurrentBuffersIndexed@CRenderManagerCore@@QAEXKKKK@Z
+FAIL 00b63010 self   standin          ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ
+OK   013cb508 +235   split_fixable    ?StateManager@CRenderStateCaptureBlock@@0PAVCRenderStateManager@@A   [landed: ?g_pRenderStateManager@@3PAUCRenderManagerCoreView@@A,?g_pRenderStateManager@@3PAUCRenderStateManager_Methods@@A,?g_pRenderStateManager@@3PAVCRenderStateManager]
+OK   01436e14 +171   agree_pdb        ?GPShaderRenderManager@NEngineInternal@@3PAVCShaderRenderManager@@A
+OK   01436e18 +10b   split_fixable    ?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A   [landed: ?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A,?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A,?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A]
+FAIL 01436e8c +33    split_fixable    ?g_pEngineState_01436e8c@@3PAUSEngineState_01436e8c@@A   [landed: ?GPEngineWorldMap@NEngineInternal@@3PAVCEngineWorldMap@@A,?g_pEngineEnvironment@@3PAUCEngineEnvironmentManagerView@@A]
+FAIL SHARED_HEADER_AVAILABLE (row) C4DVector: #include "engine/C4DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CArray: #include "engine/CArray.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CShaderConstantRange: #include "engine/CShaderConstantRange.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CVertexShaderConstantLayout: #include "engine/CVertexShaderConstantLayout.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CShaderRenderManager: #include "engine/CShaderRenderManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CEnvironment: #include "engine/CEnvironment.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTexture: #include "engine/CTexture.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CVertexShader: #include "engine/CVertexShader.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPixelShader: #include "engine/CPixelShader.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRenderStateCaptureBlock: #include "engine/CRenderStateCaptureBlock.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C4DVector: #include "engine/C4DVector.h"
+FAIL LOCAL_CLASS SSkySettings: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SEnvironmentSettings: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEnvironmentProvider: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SEngineState_01436e8c: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEngineSkyRenderer_Methods: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (19)

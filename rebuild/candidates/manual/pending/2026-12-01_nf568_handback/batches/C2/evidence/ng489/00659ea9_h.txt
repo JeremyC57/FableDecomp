@@ -1,0 +1,13 @@
+00659ea9 CTCVillage::RemoveThingFromAllTasks RELOCATION_MATCH
+OK   00659ea9 self   agree_pdb        ?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z
+FAIL 00660787 +e     split_fixable    ??$RemoveThingFromTaskList@VCVillageTaskTorch@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskTorch@@@@@Z   [landed: ??$RemoveThingFromTaskList@VCVillageTaskTorch@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VC]
+FAIL 00660894 +1a    split_fixable    ??$RemoveThingFromTaskList@VCVillageTaskHorn@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskHorn@@@@@Z   [landed: ??$RemoveThingFromTaskList@VCVillageTaskHorn@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVi]
+FAIL 0066090a +26    split_fixable    ??$RemoveThingFromTaskList@VCVillageTaskPatrol@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskPatrol@@@@@Z   [landed: ??$RemoveThingFromTaskList@VCVillageTaskPatrol@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@]
+FAIL 00660980 +32    split_fixable    ??$RemoveThingFromTaskList@VCVillageTaskPickCrops@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskPickCrops@@@@@Z   [landed: ??$RemoveThingFromTaskList@VCVillageTaskPickCrops@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPo]
+FAIL 006609f6 +3e    split_fixable    ??$RemoveThingFromTaskList@VCVillageTaskSecuritySweep@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskSecuritySweep@@@@@Z   [landed: ??$RemoveThingFromTaskList@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CC]
+FAIL 00660a6c +4a    split_fixable    ??$RemoveThingFromTaskList@VCVillageTaskCarryCrate@@@CTCVillage@@QAEXABVCThing@@AAU?$CTaskList@VCVillageTaskCarryCrate@@@@@Z   [landed: ??$RemoveThingFromTaskList@VCVillageTaskCarryCrate@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCounted]
+FAIL SHARED_HEADER_AVAILABLE (row) CTCVillage: #include "engine/CTCVillage.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThing: #include "engine/CThing.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CTCVillage: #include "engine/CTCVillage.h"
+FAIL LOCAL_CLASS CTaskList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

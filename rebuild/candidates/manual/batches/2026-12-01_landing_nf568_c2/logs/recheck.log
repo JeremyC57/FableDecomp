@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00659ea9   RELOCATION_MATCH PASS   RemoveThingFromAllTasks
+
+WINS: 1
+  00659ea9 RELOCATION_MATCH CTCVillage::?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z

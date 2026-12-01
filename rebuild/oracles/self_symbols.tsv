@@ -7103,7 +7103,7 @@ address	symbol	status	leaf_given
 006594bb	?UpdateCrowds@CTCVillage@@AAEXXZ	RELOCATION_MATCH	?UpdateCrowds@CTCVillage@@AAEXXZ
 00659c32	?StartSecuritySweep@CTCVillage@@QAEX_N@Z	RELOCATION_MATCH	StartSecuritySweep
 00659c7e	?AddCrateTasksFromAndTo@CTCVillage@@QAEXABUCLongVector@@0@Z	RELOCATION_MATCH	?AddCrateTasksFromAndTo@CTCVillage
-00659ea9	?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z	RELOCATION_MATCH	RemoveThingFromAllTasks
+00659ea9	?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z	RELOCATION_MATCH	?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z
 0065a1fd	?IsHeroMurderer@CTCVillage@@QAE_NXZ	RELOCATION_MATCH	IsHeroMurderer
 0065a5bb	?GetRegionLeavingDurationForCurrentCrimes@CTCVillage@@QAEJXZ	NOT_GRADED	GetRegionLeavingDurationForCurrentCrimes
 0065a686	?PlayerCanApologiseForCurrentCrimes@CTCVillage@@QAE_NJ@Z	RELOCATION_MATCH	PlayerCanApologiseForCurrentCrimes
@@ -12542,7 +12542,7 @@ address	symbol	status	leaf_given
 00842370	??0CCreatureAction_AlertAllNearbyToThing@@QAE@PAVCThingCreatureBase@@JJ@Z	RELOCATION_MATCH	??0CCreatureAction_AlertAllNearbyToThing@
 00842460	??0CCreatureAction_ActivateZTarget@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_ActivateZTarget@
 008424d0	?PerformAction@CCreatureAction_LookThroughWindow@@UAEXXZ	RELOCATION_MATCH	PerformAction
-008424f0	??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@
+008424f0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z
 00842570	??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@
 008425e0	??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@
 00842710	?PerformAction@CCreatureAction_PlayAnimation@@UAEXXZ	MATCH	?PerformAction@CCreatureAction_PlayAnimation@@UAEXXZ
@@ -16305,7 +16305,7 @@ address	symbol	status	leaf_given
 00913cc0	??1?$deque@VCUnprovenElement_00913cc0@@V?$allocator@VCUnprovenElement_00913cc0@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$deque@VCUnprovenElement_00913cc0@@
 00913d60	?_M_push_back_aux_v@?$deque@VCBezierCurve@@@std@@QAEXABVCBezierCurve@@@Z	RELOCATION_MATCH	?_M_push_back_aux_v@
 00913e70	?push_back@?$deque@VCBezierCurve@@V?$allocator@VCBezierCurve@@@std@@@std@@QAEXABVCBezierCurve@@@Z	RELOCATION_MATCH	?push_back@?$deque@
-00914460	?Update@CAIStateGroup_BirdGroundWander@@UAEXXZ	RELOCATION_MATCH	Update
+00914460	?Update@CAIStateGroup_BirdGroundWander@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_BirdGroundWander@@UAEXXZ
 00914aa0	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@VCThingAICreature@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@PAPAVCThingAICreature@@@Z	RELOCATION_MATCH	GetPFirstThing
 00914b20	??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z	RELOCATION_MATCH	??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z
 00914c10	?OnReplace@CAIStateGroup_KidWanderNearKids@@UAEXXZ	RELOCATION_MATCH	OnReplace
@@ -16334,7 +16334,7 @@ address	symbol	status	leaf_given
 00917ad0	?M@S@@QAEPAXXZ	RELOCATION_MATCH	GetBuilding
 00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	InitStateGroup
 00917b50	?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ
-00917bb0	?OnReplace@CAIStateGroup_Clean@@UAEXXZ	RELOCATION_MATCH	OnReplace@CAIStateGroup_Clean
+00917bb0	?OnReplace@CAIStateGroup_Clean@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_Clean@@UAEXXZ
 00917db0	?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ	RELOCATION_MATCH	GetBuilding
 00918110	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsFreeBench@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsFreeBench@@@Z	RELOCATION_MATCH	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsFreeBench@@@std@@
 00918170	??0?$CIntelligentPointer@VCThingGameObject@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
@@ -16375,7 +16375,7 @@ address	symbol	status	leaf_given
 0091b910	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 0091b990	?LinkedList_InitializeTiny@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	LinkedList_InitializeTiny
 0091bcf0	?Update@CAIStateGroup_StandStill@@UAEXXZ	RELOCATION_MATCH	Update
-0091bd10	?Update@CAIStateGroup_BalverineWander@@UAEXXZ	RELOCATION_MATCH	Update
+0091bd10	?Update@CAIStateGroup_BalverineWander@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_BalverineWander@@UAEXXZ
 0091c080	?Cleanup@CAIStateGroupWithBuilding_0091c080@@QAEXXZ	RELOCATION_MATCH	ClearReadyToAttackFlags
 0091cc90	?Initialise@CAIStateGroup_MinionReactToNoise_Methods@@QAEXXZ	RELOCATION_MATCH	Initialise
 0091ccb0	?OnReplace@CAIStateGroup_MinionReactToNoise@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_MinionReactToNoise@@UAEXXZ
@@ -16391,7 +16391,7 @@ address	symbol	status	leaf_given
 0091e4b0	?Update@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEXXZ	RELOCATION_MATCH	Update
 0091e660	??$GetAllThings@VCThing@@U?$CResultVector@PAVCThing@@@@UCThingFilter_HasEitherTC@@@CThingSearchToolsMethods@@QAEXABUCThingFilter_HasEitherTC@@AAU?$CResultVector@PAVCThing@@@@@Z	RELOCATION_MATCH	GetAllThings
 0091e700	?IsRunnable@CAIStateGroup_MinionMotherConsoleChild@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
-0091e750	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ	RELOCATION_MATCH	Update
+0091e750	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ
 0091e970	?InitStateGroup@CAIStateGroup_CreatureRangedCombat2_Methods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	MATCH	InitStateGroup
 0091e990	?Cleanup@CAIStateGroup_CreatureRangedCombat2@@MAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_CreatureRangedCombat2@@MAEXXZ
 0091ea10	?IsRunnable@CAIStateGroup_TestTestTest@@UAE_NXZ	MATCH	IsRunnable
@@ -16666,7 +16666,7 @@ address	symbol	status	leaf_given
 0093c6d0	?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	RELOCATION_MATCH	?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z
 0093c7b0	?MoveTowardsEnemy@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	RELOCATION_MATCH	?MoveTowardsEnemy@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z
 0093cb20	?Update@CAIStateGroup_NonVillageGuardPatrol@@UAEXXZ	RELOCATION_MATCH	Update
-0093d030	?Update@CAIStateGroup_ButterflyWander@@QAEXXZ	RELOCATION_MATCH	Update@CAIStateGroup_ButterflyWander
+0093d030	?Update@CAIStateGroup_ButterflyWander@@QAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_ButterflyWander@@QAEXXZ
 0093d140	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ	RELOCATION_MATCH	UpdateCurrentAction
 0093d170	?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ	MATCH	?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ
 0093d720	?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ	RELOCATION_MATCH	OnReadyToAttack
@@ -16719,7 +16719,7 @@ address	symbol	status	leaf_given
 009426d0	?PlayLoop@CAIStateGroup_WorkAtSchool@@IAE_NMABVCCharString@@00@Z	RELOCATION_MATCH	?PlayLoop@CAIStateGroup_WorkAtSchool@@IAE_NMABVCCharString@@00@Z
 00942820	?CrouchAndTalk@CAIStateGroup_WorkAtSchool_Methods@@QAE_NJ@Z	RELOCATION_MATCH	CrouchAndTalk
 009428a0	?Teach@CAIStateGroup_WorkAtSchool_Methods@@QAE_NJ@Z	RELOCATION_MATCH	Teach
-00942920	?StandAndAct@CAIStateGroup_TellStory@@QAEXJ@Z	RELOCATION_MATCH	StandAndAct
+00942920	?StandAndAct@CAIStateGroup_TellStory@@QAEXJ@Z	RELOCATION_MATCH	?StandAndAct@CAIStateGroup_TellStory@@QAEXJ@Z
 009429c0	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@QAEJXZ	RELOCATION_MATCH	InitCreaturePosition
 00942a00	?IsRunnable@CAIStateGroup_WorkAtSchool@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_WorkAtSchool@@MAE_NXZ
 00942c10	?OnReplace@CAIStateGroup_WorkAtSchool@@MAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_WorkAtSchool@@MAEXXZ
@@ -16906,7 +16906,7 @@ address	symbol	status	leaf_given
 00957b80	?IsRunnable@CAIStateGroup_HandyMan_Methods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
 00957bb0	?Initialise@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
 00957be0	?Cleanup@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXXZ	MATCH	Cleanup
-00958000	?Update@CAIStateGroup_MinionReactToBurglary@@QAEXXZ	RELOCATION_MATCH	Update
+00958000	?Update@CAIStateGroup_MinionReactToBurglary@@QAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionReactToBurglary@@QAEXXZ
 009580d0	?Initialise@CAIStateGroup_MinionReactToTrespassing@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	Initialise
 00958720	?IsRunnable@CAIStateGroup_MinionReactToTrespassing_Methods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
 00958760	?InitStateGroup@CAIStateGroup_MinionReactToCrime@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	MATCH	?InitStateGroup@CAIStateGroup_MinionReactToCrime@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
@@ -17026,7 +17026,7 @@ address	symbol	status	leaf_given
 00969470	?Update@CAIStateGroup_TavernKeeper@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_TavernKeeper@@MAEXXZ
 00969730	?SetItem_CItemOwner_00969730@CItemOwner_00969730@@QAEXV?$CIntelligentPointer@VCBaseObjectPointer@@@@@Z	RELOCATION_MATCH	SetItem_CItemOwner_00969730
 00969760	?WaitForMessageEvent@CAIStateGroupBase@@QAEJJABUCFilter_Bind2@@PAPBVCMessageEvent@@@Z	RELOCATION_MATCH	WaitForMessageEvent
-00969cb0	?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ	RELOCATION_MATCH	Update
+00969cb0	?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ
 0096a250	?Initialise@C@@QAEXXZ	RELOCATION_MATCH	Initialise
 0096a7a0	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@QAE_NXZ	RELOCATION_MATCH	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat
 0096aad0	?IsRunnableLeaf@CAIStateGroup_WhisperPotionCombat@@MAE_NXZ	RELOCATION_MATCH	IsRunnableLeaf
@@ -17051,7 +17051,7 @@ address	symbol	status	leaf_given
 0096c760	?CCreatureAction_ThunderLightningStorm_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ThunderLightningStorm@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0096c780	?Clone@CCreatureAction_ThunderLightningStorm@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 0096c880	?WalkTo@CAIStateGroup_EatAtTable@@IAE_NVC3DVector@@VCRightHandedSet@@@Z	RELOCATION_MATCH	?WalkTo@CAIStateGroup_EatAtTable@@IAE_NVC3DVector@@VCRightHandedSet@@@Z
-0096c9a0	?Eat@CAIStateGroupEatAtTableMethods@@QAE_NPAVCThing@@@Z	RELOCATION_MATCH	Eat
+0096c9a0	?Eat@CAIStateGroupEatAtTableMethods@@QAE_NPAVCThing@@@Z	RELOCATION_MATCH	?Eat@CAIStateGroupEatAtTableMethods@@QAE_NPAVCThing@@@Z
 0096cb20	?M@S@@QAEPAXXZ	RELOCATION_MATCH	GetBuilding
 0096cfc0	?OnReplace@CAIStateGroup_EatAtTable@@MAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_EatAtTable@@MAEXXZ
 0096d190	?IsStillValid@CAIStateGroup_EatAtTable@@MBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_EatAtTable@@MBE_NXZ
@@ -21483,9 +21483,9 @@ address	symbol	status	leaf_given
 00b61a10	?PeekSceneFilterFlags@CEngineScreenEffectGlowRenderer@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEngineScreenEffectGlowRenderer@@UBEKXZ
 00b61a20	??_GCEngineScreenEffectGlowRenderer@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b61db0	?FrameStart@CEngineSkyRenderer@@UAEXABVCEngineComponentParams@@@Z	MATCH	?FrameStart@CEngineSkyRenderer@@UAEXABVCEngineComponentParams@@@Z
-00b63010	?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ	RELOCATION_MATCH	RenderBaseBand
+00b63010	?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ	RELOCATION_MATCH	?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ
 00b63260	?RenderSprite@CEngineSkyRenderer@@AAEXPBVCTexture@@ABVC3DVector@@11VCRGBColour@@@Z	RELOCATION_MATCH	RenderSprite
-00b66190	?RenderSky@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@_N@Z	RELOCATION_MATCH	RenderSky
+00b66190	?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z	RELOCATION_MATCH	?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z
 00b662f0	?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z	RELOCATION_MATCH	Render
 00b66dc0	?GetConsoleEnableFunctionName@CEngineSkyRenderer@@UAE?AVCCharString@@XZ	RELOCATION_MATCH	GetConsoleEnableFunctionName
 00b66de0	?PeekSceneFilterFlags@CEngineSkyRenderer@@UBEKXZ	MATCH	?PeekSceneFilterFlags@CEngineSkyRenderer@@UBEKXZ
@@ -28788,3 +28788,10 @@ address	symbol	status	leaf_given
 004a6ab0	??1CWorld@@UAE@XZ	RELOCATION_MATCH	??1CWorld@@UAE@XZ
 004ae8a0	??_ECWorld@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECWorld@@W3AEPAXI@Z
 006bbc30	??0CGameTimeManager@@QAE@AAVCMainGameComponent@@AAVCWorld@@@Z	RELOCATION_MATCH	??0CGameTimeManager@@QAE@AAVCMainGameComponent@@AAVCWorld@@@Z
+009285d0	?Act@CAIStateGroup_BanditPlayDice@@MAE?AW4EAIActionReturn@@XZ	RELOCATION_MATCH	?Act@CAIStateGroup_BanditPlayDice@@MAE?AW4EAIActionReturn@@XZ
+00948d40	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z	RELOCATION_MATCH	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z
+00948ef0	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00M@Z	RELOCATION_MATCH	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00M@Z
+00957a20	?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ	RELOCATION_MATCH	?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ
+00969ae0	?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ
+0096f050	?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
+0096f570	?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAEXXZ	RELOCATION_MATCH	?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAEXXZ

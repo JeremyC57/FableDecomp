@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+00b66190	?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z	RELOCATION_MATCH	?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z	00b66190 | ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@_N@Z | RELOCATION_MATCH | RenderSky
+00b63010	?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ	RELOCATION_MATCH	?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ	00b63010 | ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ | RELOCATION_MATCH | RenderBaseBand

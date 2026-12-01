@@ -15,6 +15,9 @@
 // pushes, the action a temporary inside the PerformAction call); the `reached` flag a byte local whose address goes
 // to MoveToThingProximity. Layout local (no engine header): the target pointer +0x34, the knelt flag +0x3d.
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 class CTCBase;
 class CWorld;
 
@@ -87,7 +90,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];                      // +0xa8..+0xb3
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 
@@ -120,7 +123,7 @@ void CAIStateGroup_MinionBehaviourSad::Update()
         if (!Knelt) {
             Knelt = true;
             CCharString animation("DROP_TO_KNEES", -1);
-            AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), animation, CSoundPair(),
+            AIAction_PerformAction(CCreatureAction_PlayAnimation(*GetCreature(), animation, CSoundPair(),
                 false, true, false, 0, 0));
         }
         UpdateEmote();

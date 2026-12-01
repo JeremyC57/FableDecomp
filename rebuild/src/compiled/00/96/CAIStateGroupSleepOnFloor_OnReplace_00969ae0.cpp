@@ -20,6 +20,9 @@
 //          is devirtualised); the brain-output test goes through an inline creature getter (register rotation).
 // NF79 (round 7, q10956): the interface-172 sleep point is CTCSinglePersonOccupiable (shared header; was the stand-in CTCOccupiable
 //          with GetOccupant / SetOccupant(CThing*)); the creature local is read through the row's GetCreature() as the occupier's type.
+// Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
+//   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
+//   creature goes by reference as the PDB declares (R489-3).
 class CTCBase;
 class CThingCreatureBase;
 #define FABLE_RETAIL_CCHARSTRING
@@ -55,7 +58,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingCreatureBase* creature, const CCharString& animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x008424F0
 };
 #include "engine/CCountedPointer.h"
@@ -101,7 +104,7 @@ void CAIStateGroup_SleepOnFloor::OnReplace()
         point->SetOccupier(0);
     PSleepPoint = CIntelligentPointer<CThing>(0);
     if (Asleep) {
-        CCreatureAction_PlayAnimation action(GetCreature(), "ST_SLEEP_ON_FLOOR_OUTOF", CSoundPair(), false, true, false, 0, 0);
+        CCreatureAction_PlayAnimation action(*GetCreature(), "ST_SLEEP_ON_FLOOR_OUTOF", CSoundPair(), false, true, false, 0, 0);
         CCreatureActionBase* pAction = &action;
         CBrainOutput output;
         if (GetCreature()->IsFreeToPerformAction(*pAction)) {

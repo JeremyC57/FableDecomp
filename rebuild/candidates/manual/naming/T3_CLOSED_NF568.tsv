@@ -1,0 +1,9 @@
+nf287	0x00b64fa0	entry 55: binder(s) opened (tri3): stand-in class token ?RenderClouds@CEngineSkyRenderer_Methods@@QAEXM@Z [00b66190 defines CEngineSkyRenderer_Methods]. A respell needs the real class / parameter types (a new or renamed local model, or a port onto the shared header): T3	NF287 skipped-port
+nf287	0x00b65a20	entry 56: binder(s) opened (tri3): stand-in class token ?RenderOuterSky@CEngineSkyRenderer_Methods@@QAEXM@Z [00b66190 defines CEngineSkyRenderer_Methods]. A respell needs the real class / parameter types (a new or renamed local model, or a port onto the shared header): T3	NF287 skipped-port
+nf293	0x008424F0	FAMILY UNIT (all-or-nothing, one family per hand-back): PlayAnimation family (~28 binders)	NF293 entry 35
+nf312	0x00660787	port	binder 0x00659EA9 binds the stand-in CTaskList<T> (U?$CTaskList, QAE) for the STLport list<CCountedPointer<T> >
+nf312	0x00660894	port	as entry 46 (binder 0x00659EA9, stand-in CTaskList)
+nf312	0x0066090A	port	as entry 46 (binder 0x00659EA9, stand-in CTaskList)
+nf312	0x00660980	port	as entry 46 (binder 0x00659EA9, stand-in CTaskList)
+nf312	0x006609F6	port	as entry 46 (binder 0x00659EA9, stand-in CTaskList)
+nf312	0x00660A6C	port	as entry 46 (binder 0x00659EA9, stand-in CTaskList)

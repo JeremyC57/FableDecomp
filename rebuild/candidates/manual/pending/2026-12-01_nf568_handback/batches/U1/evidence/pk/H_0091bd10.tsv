@@ -1,0 +1,11 @@
+# leaf ?Update@CAIStateGroup_BalverineWander@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??GC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetLengthSquared@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?TestTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroup_BalverineWander@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?Random@CAIStateGroup_BalverineWander@@QBEKK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	109	-	n	n	??$GetInterfaceR@VCTCCreatureNavigation@@@CThing@@QAEXPAPAVCTCCreatureNavigation@@JAA_N@Z

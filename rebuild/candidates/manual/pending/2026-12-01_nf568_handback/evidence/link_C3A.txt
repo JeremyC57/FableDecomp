@@ -1,0 +1,40 @@
+## HEAD set (8 objects): 00b63010/work 00b66190/work hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad
+duplicates 0
+UNRESOLVED 1 ?RenderClouds@CEngineSkyRenderer_Methods@@QAEXM@Z
+UNRESOLVED 1 ?RenderMoon@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z
+UNRESOLVED 1 ?RenderOuterSky@CEngineSkyRenderer_Methods@@QAEXM@Z
+UNRESOLVED 1 ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z
+UNRESOLVED 1 ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z
+UNRESOLVED 1 ?RenderSun@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z
+UNRESOLVED 1 ?RenderSunFlare@CEngineSkyRenderer_Methods@@QAEXXZ
+DEFINED ?GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z in 00b665e0.obj
+DEFINED ?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z in 00b662f0.obj
+DEFINED ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ in 00b63010.obj
+DEFINED ?RenderClouds@CEngineSkyRenderer@@AAEXM@Z in 00b64fa0.obj
+DEFINED ?RenderMoon@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z in 00b640e0.obj
+DEFINED ?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z in 00b65a20.obj
+DEFINED ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@_N@Z in 00b66190.obj
+DEFINED ?RenderSprite@CEngineSkyRenderer@@AAEXPBVCTexture@@ABVC3DVector@@11VCRGBColour@@@Z in 00b63c00.obj
+DEFINED ?RenderSun@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z in 00b63c00.obj
+## new set (8 objects): 00b63010/work 00b66190/work hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad hobj_C3t/scratchpad
+duplicates 0
+UNRESOLVED 1 ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMPBVC3DVector@@_N@Z
+UNRESOLVED 1 ?RenderSunFlare@CEngineSkyRenderer_Methods@@QAEXXZ
+DEFINED ?GetEnvironmentMap@CEngineSkyRenderer@@QAEXPAVCTexture@@ABVCEngineComponentRenderParams@@@Z in 00b665e0.obj
+DEFINED ?Render@CEngineSkyRenderer_Methods@@QAEXABVCEngineComponentRenderParams@@@Z in 00b662f0.obj
+DEFINED ?RenderBaseBand@CEngineSkyRenderer@@AAEXXZ in 00b63010.obj
+DEFINED ?RenderClouds@CEngineSkyRenderer@@AAEXM@Z in 00b64fa0.obj
+DEFINED ?RenderMoon@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z in 00b640e0.obj
+DEFINED ?RenderOuterSky@CEngineSkyRenderer@@AAEXM@Z in 00b65a20.obj
+DEFINED ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z in 00b66190.obj
+DEFINED ?RenderSprite@CEngineSkyRenderer@@AAEXPBVCTexture@@ABVC3DVector@@11VCRGBColour@@@Z in 00b63c00.obj
+DEFINED ?RenderSun@CEngineSkyRenderer@@AAEXMABVC3DVector@@@Z in 00b63c00.obj
+## diff HEAD -> new
+RESOLVED_TO_GONE ?RenderBaseBand@CEngineSkyRenderer_Methods@@QAEXXZ
+RESOLVED_TO_GONE ?RenderSky@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@_N@Z
+GONE_UNRESOLVED ?RenderClouds@CEngineSkyRenderer_Methods@@QAEXM@Z 
+GONE_UNRESOLVED ?RenderMoon@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z 
+GONE_UNRESOLVED ?RenderOuterSky@CEngineSkyRenderer_Methods@@QAEXM@Z 
+NOW_RESOLVED ?RenderSky@CEngineSkyRenderer@@AAEXMABVC3DVector@@_N@Z 00b66190.obj
+GONE_UNRESOLVED ?RenderSun@CEngineSkyRenderer_Methods@@QAEXMABVC3DVector@@@Z 
+LK_DONE
