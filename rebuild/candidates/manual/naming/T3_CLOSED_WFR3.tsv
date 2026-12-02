@@ -75,3 +75,5 @@ nf296	0x00a043a0	entry 270: unit 2. Local CInputEvent: GetAnaloguePosition -> Ge
 nf374	0x00581284	port	NF374 T1 binder respell skipped (skipped-port): binder 0x00581404: STL vector stand-in lacks the allocator argument
 nf303	0x0046313E	port (census)	binder -: entry 363: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x0071AAB0	port (census)	binder -: entry 427: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
+nf302	0x0057C2E6	port	binder 0x0089a0e0 / 0x0089a070: SetMorality declared on stand-in classes CGSIPicklockMoralityStats / CGSITheftMoralityStats for CTCHeroStats::SetMorality: class port
+nf307	0x00801920	port	binder 0x00917AF0 declares RegisterIdleStateGroup(CAIStateGroupBase*, long) and passes the literal 2; EIdleStateGroup has no shared header with enumerators (engine/CTCIdleScheduler.h only forward-declares it), so the literal needs a cast or a new enum model (beyond NF300 Q1). Not compiled

@@ -57,9 +57,12 @@ CThingPlayerCreature* CPlayer::GetPControlledCreature() const
     return (CThingPlayerCreature*)g_thing;
 }
 
-extern "C" void __fastcall Sub_ResetExperiencePickUpMultiplier(void* iface)
+// wfr3 C22: the row calls the PDB member ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ (retail 0x006D8770) on the
+// interface-0x68 component; mocked here as a declaration-only class (this = the component pointer the row found).
+class CTCHeroExperience { public: void ResetExperiencePickUpMultiplier(); };
+void CTCHeroExperience::ResetExperiencePickUpMultiplier()
 {
-    g_reset_iface = iface;
+    g_reset_iface = this;
     ++g_reset_calls;
 }
 

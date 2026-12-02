@@ -302,7 +302,6 @@ T1	signature	CSymbolMap	1	1	engine/CSymbolMap.h	009e55a0
 T1	signature	CTCAISummon	1	1	engine/CTCAISummon.h	007fdeb0
 T1	signature	CTCFireheartMinigame	1	1		007e79c0
 T1	signature	CTCHero	1	1	engine/CTCHero.h	006c9fa0
-T1	signature	CTCIdleScheduler	1	1	engine/CTCIdleScheduler.h	00801920
 T1	signature	CTCInventoryBase	1	1		005bf482
 T1	signature	CTCInventoryExperience	1	1	engine/CTCInventoryExperience.h	0124f11c
 T1	signature	CTCRandomAppearanceMorph	1	1	engine/CTCRandomAppearanceMorph.h	0126653c
@@ -399,7 +398,6 @@ T1	other	CTCBase	3	8	engine/CTCBase.h	00686800 00686830 00686870
 T1	other	CTCCarrying	3	4	engine/CTCCarrying.h	006a1440 006a1620 006a2220
 T1	other	CTCCombat	3	2	engine/CTCCombat.h	00734190 00734210 007352d0
 T1	other	CTCDExplosion	3	3	engine/CTCDExplosion.h	0080c460 0080c500 0080cbf0
-T1	other	CTCHeroExperience	3	3	engine/CTCHeroExperience.h	006d6570 006d6620 006d8770
 T1	other	CTCInventory	3	2	engine/CTCInventory.h	005829cd 00584157 0058502d
 T1	other	CTavernTableDef	3	3	engine/CTavernTableDef.h	00485125 004853bd 005f9bb2
 T1	other	GFSerialiseMapBinaryIn	3	2		0045c95a 0045df5e 004ecdac
@@ -460,6 +458,7 @@ T1	other	CTCCreatureModeManager	2	9	engine/CTCCreatureModeManager.h	0073a6e0 007
 T1	other	CTCDPhysicalObstruction	2	1	engine/CTCDPhysicalObstruction.h	007fd3d0 007fd4b0
 T1	other	CTCEnemy	2	2	engine/CTCEnemy.h	0076d2f0 0076d4f0
 T1	other	CTCEntityEvents	2	6	engine/CTCEntityEvents.h	00811340 00811380
+T1	other	CTCHeroExperience	2	2	engine/CTCHeroExperience.h	006d6570 006d6620
 T1	other	CTCParamsPhysicsBase	2	3	engine/CTCParamsPhysicsBase.h	006a06e0 0125c818
 T1	other	CTCSoundPlayer	2	2	engine/CTCSoundPlayer.h	0066ace0 0066add0
 T1	other	CTCTavernGame	2	2	engine/CTCTavernGame.h	005ea000 005eda50
@@ -698,7 +697,6 @@ T1	other	CTCGraphicAppearanceAnimatedMesh	1	1		0077b250
 T1	other	CTCHeroAttachableAppearanceModifiers	1	1	engine/CTCHeroAttachableAppearanceModifiers.h	00706290
 T1	other	CTCHeroOpinionDeedLog	1	1	engine/CTCHeroOpinionDeedLog.h	006c5630
 T1	other	CTCHeroReceiveItems	1	1	engine/CTCHeroReceiveItems.h	007cab30
-T1	other	CTCHeroStats	1	2	engine/CTCHeroStats.h	0057c2e6
 T1	other	CTCInventoryAbilities	1	1	engine/CTCInventoryAbilities.h	00c222b0
 T1	other	CTCInventoryExperience	1	2	engine/CTCInventoryExperience.h	00572636
 T1	other	CTCParticleAttachmentTracker	1	1		0071a940

@@ -1,0 +1,8 @@
+5c5
+< 005d8e50	?OnUseFailed@CTCInterface1A@@QAEXXZ	x1
+---
+> 005d8e50	?ReturnToInventory@CTCInventoryItem@@QAEXXZ	x1
+10c10
+< 007ed780	??0CCreatureAction_ShowItem@@QAE@PAVCThingCreatureBase@@PAVCThing@@1@Z	x1
+---
+> 007ed780	??0CCreatureAction_ShowItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z	x1

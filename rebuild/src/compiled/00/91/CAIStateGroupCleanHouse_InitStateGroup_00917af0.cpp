@@ -1,4 +1,5 @@
 // CAIStateGroup_CleanHouse::InitStateGroup(CAIBrain&, CThingAICreature&) -- reset, then register with the idle scheduler
+// Leaf: ?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00917AF0, length 87 bytes (+ int3 padding).
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (on the creature's
@@ -12,16 +13,14 @@
 // named local (the `mov [esp+14h],0D3h` slot; comparing against the constant parameter keeps the
 // immediate compare) -- end or a larger key -> the end entry. The out pointer is what leaves the
 // component in eax before the pushes. Same shape as the landed GetInterface rows.
+// wfr3 C22 (u8): the row-local CTCIdleScheduler (RegisterIdleStateGroup(CAIStateGroupBase*, long)) is engine/CTCIdleScheduler.h, whose
+//   ?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z (Ego_r / FableWin; retail 0x00801920, the
+//   target's own landed self) takes the MS forward enum EIdleStateGroup (no engine header defines its enumerators: the value 2 is cast);
+//   engine/ETCInterfaceType.h (included by the header) replaces the row-local empty enum.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CTCBASE
 class CAIBrain;
-class CAIStateGroupBase;
-
-class CTCIdleScheduler { public:
-    void RegisterIdleStateGroup(CAIStateGroupBase* group, long idleType);   // 0x00801920
-};
-
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#include "engine/CTCIdleScheduler.h"
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
@@ -66,5 +65,5 @@ void CAIStateGroup_CleanHouse::InitStateGroup(CAIBrain& brain, CThingAICreature&
     m_finishedCleaning = false;
     CTCIdleScheduler* scheduler;
     if (creature.GetInterface(0xd3, &scheduler))
-        scheduler->RegisterIdleStateGroup(this, 2);
+        scheduler->RegisterIdleStateGroup(this, (EIdleStateGroup)2);
 }

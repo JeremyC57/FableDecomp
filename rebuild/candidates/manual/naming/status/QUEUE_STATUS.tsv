@@ -9511,7 +9511,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11757	landB1120b7	006bb810	?SetTimeOfDay@CGameTimeManager@@QAEXM@Z	closed	
 11758	landB1120b7	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
 11759	landB1120b7	006a5260	?SetMaxHealth@CThingPhysical@@QAEXM_N@Z	closed	
-11760	landB1120b7	0057c2e6	?SetMorality@CTCHeroStats@@QAEXJ@Z	partial	?SetMorality@CGSIPicklockMoralityStats@@QAEXJ@Z || ?SetMorality@CGSITheftMoralityStats@@QAEXJ@Z || SetMorality
+11760	landB1120b7	0057c2e6	?SetMorality@CTCHeroStats@@QAEXJ@Z	partial	SetMorality
 11761	landB1120b7	006e0be0	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	partial	?AttachToThing@CTCDParticleEmitter@NFoot008f7bd0@@QAEXPAUCThingCreatureBase@2@HABUCCharString@2@HH@Z
 11762	landB1120b7	006e0880	?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z	partial	?Create@CTCDParticleEmitter@NFoot008f7bd0@@SIPAUCThing@2@JABUC3DVector@2@_N@Z
 11763	landB1120b7	006869d0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	closed	

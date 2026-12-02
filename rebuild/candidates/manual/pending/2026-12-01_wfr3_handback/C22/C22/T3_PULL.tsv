@@ -1,0 +1,4 @@
+tag	address	line	action	note
+nf302	0x0057C2E6	489	close	answered: binders 0x0089A070 / 0x0089A0E0 drop the CGSITheftMoralityStats / CGSIPicklockMoralityStats stand-ins and call ?SetMorality@CTCHeroStats@@QAEXJ@Z through engine/CTCHeroStats.h (FABLE_RETAIL_CTCHEROSTATS_MORALITY, Morality +0x28); both stand-in table lines deleted; rename-only objects (evidence/proof_C22.txt)
+nf307	0x00801920	961	close	answered: 0x00917AF0 (and the second long-form emitter 0x00946E10) use engine/CTCIdleScheduler.h and pass the literal cast to the forward-declared EIdleStateGroup, the landed form of 0x00914BC0 / 0x00938F20 / 0x00939130 / 0x009395A0 / 0x009365E0 / 0x00918480; the long-form table line deleted; rename-only objects
+nf303	0x0044C6B0	628	keep	relocation target of batch rows 0x0089A070 / 0x0089A0E0 (CGameDefinitionManager::Get, spelling unchanged); the census entry is about other binders, untouched by this batch

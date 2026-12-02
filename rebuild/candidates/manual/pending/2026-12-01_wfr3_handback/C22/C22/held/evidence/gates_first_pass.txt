@@ -1,0 +1,4 @@
+007ed870	leaf=[?OnActionUse@CTCCarriedActionUseShow@@UAEXAAVCThing@@@Z] defined=[?OnActionUse@CTCCarriedActionUseShow@@UAEXAAVCThing@@@Z ]	LEAF RAW_EQUAL 372/372 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=1 neq_head=1	callee_diff=4
+0095fed0	leaf=[?IsStillValid@CAIStateGroup_DeedReactionRoot@@UBE_NXZ] defined=[?IsStillValid@CAIStateGroup_DeedReactionRoot@@UBE_NXZ ]	LEAF RAW_EQUAL 403/403 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+007ed870	HEAD NAME_GATE FAIL (23)	NEW NAME_GATE FAIL (19)
+0095fed0	HEAD NAME_GATE FAIL (17)	NEW NAME_GATE FAIL (11)

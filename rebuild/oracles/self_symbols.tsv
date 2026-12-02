@@ -16332,7 +16332,7 @@ address	symbol	status	leaf_given
 009175e0	?Update@CAIStateGroup_Clean@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_Clean@@MAEXXZ
 00917a10	?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ
 00917ad0	?M@S@@QAEPAXXZ	RELOCATION_MATCH	GetBuilding
-00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	InitStateGroup
+00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z
 00917b50	?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ
 00917bb0	?OnReplace@CAIStateGroup_Clean@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_Clean@@UAEXXZ
 00917db0	?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ	RELOCATION_MATCH	GetBuilding
@@ -16763,7 +16763,7 @@ address	symbol	status	leaf_given
 00946c60	??RCIsCandleNeedingChanging@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z	RELOCATION_MATCH	??RCIsCandleNeedingChanging
 00946d40	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsCandleNeedingChanging@@@Z	RELOCATION_MATCH	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsCandleNeedingChanging@@@std@@
 00946dd0	?Cleanup@CAIStateGroup_WanderAroundShops@@UAEXXZ	RELOCATION_MATCH	Cleanup
-00946e10	?InitStateGroup@CAIStateGroup_WanderAroundShops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	InitStateGroup
+00946e10	?InitStateGroup@CAIStateGroup_WanderAroundShops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	?InitStateGroup@CAIStateGroup_WanderAroundShops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 00946e70	?OnReplace@CAIStateGroup_WanderAroundShops@@UAEXXZ	RELOCATION_MATCH	OnReplace
 009473e0	?InitCreaturePosition@CAIStateGroup_WanderAroundShops@@UAE_NXZ	RELOCATION_MATCH	?InitCreaturePosition@CAIStateGroup_WanderAroundShops
 00947780	??$GetAllLeafThings@VCThingBuilding@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllLeafThings@VCThingBuilding@@

@@ -1,0 +1,27 @@
+addr       parity           behav  name
+00899d50   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00899d50   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00899d50   RELOCATION_MATCH PASS   ResetPlayerCreatureCombatMultiplier
+0089a070   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089a070   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089a070   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0089a070   RELOCATION_MATCH PASS   ChangeHeroMoralityDueToTheft
+0089a0e0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0089a0e0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0089a0e0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0089a0e0   RELOCATION_MATCH PASS   ChangeHeroMoralityDueToPicklock
+00917af0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00917af0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00917af0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CleanHouse (engine/CAIStateGroup_CleanHouse.h)
+00917af0   RELOCATION_MATCH PASS   InitStateGroup
+00946e10   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00946e10   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00946e10   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WanderAroundShops (engine/CAIStateGroup_WanderAroundShops.h)
+00946e10   RELOCATION_MATCH PASS   InitStateGroup
+
+WINS: 5
+  00899d50 RELOCATION_MATCH CGameScriptInterface::?ResetPlayerCreatureCombatMultiplier@CGameScriptInterface@@UBEXXZ
+  0089a070 RELOCATION_MATCH CGameScriptInterface::?ChangeHeroMoralityDueToTheft@CGameScriptInterface@@UBEXXZ
+  0089a0e0 RELOCATION_MATCH CGameScriptInterface::?ChangeHeroMoralityDueToPicklock@CGameScriptInterface@@UBEXXZ
+  00917af0 RELOCATION_MATCH CAIStateGroup_CleanHouse::?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z
+  00946e10 RELOCATION_MATCH CAIStateGroup_WanderAroundShops::?InitStateGroup@CAIStateGroup_WanderAroundShops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z

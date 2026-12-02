@@ -2,7 +2,9 @@
 
 enum ETCInterfaceType { ETC_DUMMY = 0 };
 
-class CGSITheftMoralityStats
+// wfr3 C22: the row's interface-4 component is CTCHeroStats (?SetMorality@CTCHeroStats@@QAEXJ@Z, retail 0x0057C2E6); this test-local
+// mock (morality +0x28) was the CGSITheftMoralityStats stand-in.
+class CTCHeroStats
 {
 public:
     void SetMorality(long morality);
@@ -58,7 +60,7 @@ static void* g_resolve_a_input = 0;
 static CDefinitionManagerOverlay g_definition_manager = {};
 static CTheftMoralityDefinition g_definition = {};
 static unsigned long g_definition_calls = 0;
-static CGSITheftMoralityStats* g_set_stats = 0;
+static CTCHeroStats* g_set_stats = 0;
 static long g_set_value = 0;
 static unsigned long g_set_calls = 0;
 static CKeyPairEntry* g_lower_bound_result = 0;
@@ -97,7 +99,7 @@ CKeyPairEntry* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
     return g_lower_bound_result;
 }
 
-void CGSITheftMoralityStats::SetMorality(long morality)
+void CTCHeroStats::SetMorality(long morality)
 {
     g_set_stats = this;
     g_set_value = morality;
@@ -135,8 +137,8 @@ int main()
 {
     CGameScriptInterfaceLayout gsi = {};
     CThingOverlay hero = {};
-    CGSITheftMoralityStats foundStats = {};
-    CGSITheftMoralityStats endStats = {};
+    CTCHeroStats foundStats = {};
+    CTCHeroStats endStats = {};
     CKeyPairEntry foundEntry = {};
     CKeyPairEntry greaterEntry = {};
     CKeyPairEntry endEntry = {};

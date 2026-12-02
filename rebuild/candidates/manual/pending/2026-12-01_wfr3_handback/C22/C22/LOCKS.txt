@@ -1,0 +1,15 @@
+# W3C22 locks (naming_batch/lock.sh, owner W3C22), in order taken; all released at the end (007ed870 and 0095fed0: drafted and probed, then held, not in the batch)
+OK 00899d50	u2 binder
+OK 0089a070	u7 binder
+OK 0089a0e0	u7 binder
+OK 00917af0	u8 binder
+OK 007ed870	u16 binder
+OK 0095fed0	u5 binder
+OK 00946e10	u8 second emitter (old-spelling census: calls RegisterIdleStateGroup(this, 10) in the long form)
+RELEASED 00899d50
+RELEASED 0089a070
+RELEASED 0089a0e0
+RELEASED 00917af0
+RELEASED 007ed870
+RELEASED 0095fed0
+RELEASED 00946e10

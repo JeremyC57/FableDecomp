@@ -1,0 +1,27 @@
+C22 verify (wfr3), 2026-12-02
+
+Re-grade (vland --recheck-landed, HEAD v new, non-strict + strict), all 5 rows (vland_{h,n}.log, strict_{h,n}.log):
+  non-strict HEAD 5/5 RELOCATION_MATCH PASS; new 5/5 RELOCATION_MATCH PASS.
+  strict HEADER_POLICY 5/5 both sides; SHARED_HEADER_AVAILABLE warnings: new drops CTCIdleScheduler on 00917af0/00946e10, otherwise identical. Not worse.
+Names: ?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ, ?SetMorality@CTCHeroStats@@QAEXJ@Z,
+  ?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z: each in Ego_r and FableWin character for
+  character, one name per PDB address; targets 006d8770 / 0057c2e6 / 00801920 not in fold_list.tsv; each target row's own Leaf/self is that spelling.
+Source form: orig/ == repo HEAD for all 5 rows; diffs are the callee port only (row-local stand-in callee class / free stand-in / empty
+  ETCInterfaceType enum -> engine headers); other row-local models unchanged (C22-D2). No __asm/naked/_emit/volatile in rows or tests.
+Census: Sub_ResetExperiencePickUpMultiplier, CGSITheftMoralityStats, CGSIPicklockMoralityStats only in their batch rows; long-form
+  RegisterIdleStateGroup is called only by 00917af0 / 00946e10 (batch); 00919440 / 00919510 declare it in row-local CTCIdleScheduler and never call it. 4 deletes OK.
+Definer link: defined-symbol sets unchanged (evidence/syms); no new strong symbol.
+T3: relocation targets 0040f020 00449970 0044c6b0 00487dc0 0057c2e6 006d8770 00801920 + rows: hits nf302 (489), nf307 (now line 960;
+  T3_PULL says 961, the queue moved one line at 07:36; prep.py finds it by content: col2 0x00801920 unique), nf303 0x0044C6B0 (628, keep). All in T3_PULL.
+Claims / holds: no open claim or HOLDS file names a batch row; NAME_FIXES_QUEUE 11760 (landB1120b7, account-B NAME_FIXES for 0x0057C2E6) is the request this batch answers.
+Notes: 00946e10 keeps a row-local CAIStateGroup_WanderAroundShops although engine/CAIStateGroup_WanderAroundShops.h (FABLE_RETAIL_CAISTATEGROUP_WANDERAROUNDSHOPS)
+  declares the self with the same spelling; likewise CAIStateGroup_CleanHouse / CThingAICreature / CAIStateGroupBase / CThingPlayerCreature / CPlayer /
+  CGameDefinitionManager. Unchanged and not the unit's callee class: C06 criterion, debt C22-D2, queue the port.
+Census extended to rebuild/include: no hit for any of the four old spellings.
+Holds: none of 178 hold files (C01 holdfiles list), no other wfr3 pool, wfh5 or C23 file names a batch row (00946e10 was census-added, never pool-screened; clean).
+Fix: C22/FOLLOWUPS.tsv (F1-F4 only) lacks (a) the D2 ports (00946e10 self class onto engine/CAIStateGroup_WanderAroundShops.h under
+  FABLE_RETAIL_CAISTATEGROUP_WANDERAROUNDSHOPS, which already declares the identical self; the kept CThingAICreature / CAIStateGroupBase /
+  CThingPlayerCreature / CPlayer / CGameDefinitionManager views) and (b) 00919440 / 00919510, whose row-local CTCIdleScheduler still declares the
+  long-form RegisterIdleStateGroup after its table line is deleted (emits nothing; respell to engine/CTCIdleScheduler.h).
+Reproduced here: the vland/strict pairs, orig==HEAD, names, census, T3, holds/claims. Read only from the porter's evidence: object rename-only
+  proof, defined-symbol sets, pk_all NEQ 0, tracker dry run (the lander re-runs pk and tracker).

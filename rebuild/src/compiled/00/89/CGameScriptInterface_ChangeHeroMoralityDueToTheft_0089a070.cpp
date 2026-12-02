@@ -1,16 +1,11 @@
 // Leaf: ?ChangeHeroMoralityDueToTheft@CGameScriptInterface@@UBEXXZ
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
-enum ETCInterfaceType { ETC_DUMMY = 0 };
-
-class CGSITheftMoralityStats
-{
-public:
-    void SetMorality(long morality);
-
-    unsigned char m_Pad00[0x28];
-    long          m_Morality; // 0x28
-};
+// wfr3 C22 (u7): the row-local stand-in CGSITheftMoralityStats (SetMorality, morality +0x28) is the interface-4 component
+//   CTCHeroStats (TCI_HERO_STATS = 4): engine/CTCHeroStats.h retail branch, FABLE_RETAIL_CTCHEROSTATS_MORALITY (Morality +0x28 and
+//   ?SetMorality@CTCHeroStats@@QAEXJ@Z, Ego_r; retail 0x0057C2E6, the target's own landed self); engine/ETCInterfaceType.h replaces the
+//   row-local empty enum.
+#include "engine/ETCInterfaceType.h"
 
 // agentNF16: the stand-in key-pair and map structs (CKeyPair, a non-template CVectorMap) are the explicit specialisation CVectorMap<ETCInterfaceType, CTCBase*> (the
 //   landed 0x0074EE90 idiom) and its std::pair value_type; 0x0040F020 is its LowerBound (NF14 / established spelling).
@@ -56,6 +51,11 @@ class CGameDefinitionManager : public CDefinitionManagerOverlay { public: static
 //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
+// wfr3 C22: the component opt-ins come after the shared includes above, so their preprocessed text is unchanged.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_MORALITY
+#include "engine/CTCHeroStats.h"
  /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
 
 const ETCInterfaceType kTargetType = (ETCInterfaceType)4;
@@ -75,10 +75,10 @@ void CGameScriptInterface::ChangeHeroMoralityDueToTheft() const
         if (pEntry == pEnd || (int)pEntry->first > 4)
             pEntry = pEnd;
 
-        CGSITheftMoralityStats* pStats = (CGSITheftMoralityStats*)pEntry->second;
+        CTCHeroStats* pStats = static_cast<CTCHeroStats*>(pEntry->second);
         CDefinitionManagerOverlay* pManager = &CGameDefinitionManager::Get();
         long change = pManager->m_Definition->m_Change;
-        pStats->SetMorality(pStats->m_Morality + change);
+        pStats->SetMorality(pStats->Morality + change);
     }
 }
 // Flatten route (flatten_pilot v6, NF335): CGameScriptInterface_ChangeHeroMoralityDueToTheft -> CGameScriptInterface::ChangeHeroMoralityDueToTheft, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.

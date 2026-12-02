@@ -14615,7 +14615,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	009167f0
 ?PeekPMaterial@CThingBuilding@@QAE?AV?$CDefPointer@VCMaterialDef@@@@XZ	0082d2d0	009167f0
 ?PeekPSimDefinition@CThingBuilding@@QAE?AV?$CDefPointer@VCSimBuildingDef@@@@XZ	0082d2d0	00917a10
-?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@J@Z	00801920	00917af0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00918ac0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00918b50
 ?IsTargetInLineOfSight@CAIStateGroup_NymphAttack@@QAE_NPAVCThing@@@Z	0091c220	0091c640
@@ -25216,9 +25215,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?ConfiscateAllItems@InventoryMethods@@QAEXXZ	005bfa8e	008986d0
 ?SetMoneyAsConfiscated@HeroStatsMethods@@QAEX_N@Z	0057c999	008986d0
 ?ConfiscateAllItemsOfType@InventoryMethods@@QAEXJ@Z	005bfac6	00898840
-@Sub_ResetExperiencePickUpMultiplier@4	006d8770	00899d50
-?SetMorality@CGSITheftMoralityStats@@QAEXJ@Z	0057c2e6	0089a070
-?SetMorality@CGSIPicklockMoralityStats@@QAEXJ@Z	0057c2e6	0089a0e0
 ?Add@Mapped@@QAEXPAVCThing@@@Z	007352d0	0089dff0
 ?Remove@Mapped@@QAEXPAVCThing@@@Z	00734190	0089dff0
 ?d@AstmTarget@@QAEXPAXM_NHH@Z	00639ba0	0089e4c0
