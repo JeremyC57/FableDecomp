@@ -1,0 +1,5 @@
+0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	x1
+0073aba0	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	x1
+008c33e0	??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z	x1
+00bfea70	__ftol2	x1
+01375550	?ConstantFPS@CMainGameComponent@@1JA	x2

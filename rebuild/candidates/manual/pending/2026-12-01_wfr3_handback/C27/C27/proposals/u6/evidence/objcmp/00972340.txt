@@ -1,0 +1,4 @@
+head leaf ?HasHitsCausedRush@CAIStateGroup_JackOfBladesStage1@@IAE_NXZ 142
+new  leaf ?HasHitsCausedRush@CAIStateGroup_JackOfBladesStage1@@IAE_NXZ 142
+RENAME ?GetSubDef@CDefClassBase@@QAE_NPAPAVCAICreatureWillPowerIndicatorDef@@@Z -> ??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z
+LEAF RAW_EQUAL 142/142 RELOC_OFFSETS_EQUAL

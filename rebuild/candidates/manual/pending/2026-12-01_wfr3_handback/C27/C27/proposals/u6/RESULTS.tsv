@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008d99b0	HOLD_C27-R1	?FrameUpdate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	?FrameUpdate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	u6 (target 0x008C33E0): GetSubDef<CJackOfBladesBattleDef> through the header body; self unchanged (Leaf line now the full mangled self, was the bare "FrameUpdate"); held only on the definer-link duplicate (C27-R1)
+00972340	HOLD_C27-R1	?HasHitsCausedRush@CAIStateGroup_JackOfBladesStage1@@IAE_NXZ	?HasHitsCausedRush@CAIStateGroup_JackOfBladesStage1@@IAE_NXZ	u6 (target 0x008C33E0): as 008d99b0

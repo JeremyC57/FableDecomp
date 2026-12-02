@@ -1,0 +1,13 @@
+C27 definer link, expected counts written BEFORE the run (2026-12-02):
+- C27 (the two rows only): HEAD 0 duplicates, new 0. The new objects share only pick-any COMDATs (GetSubDef<CJackOfBladesBattleDef>,
+  CDefPointer members, LowerBound); HEAD's two stand-in GetSubDef bodies have different names. New-side unresolved (watch): StatGetTypeName
+  none (inline under TYPENAME_PASS26), GetPDefFromGlobalIndex 2 (defined outside), GetSubDef none.
+- C27def (+ the target 0x008C33E0's HEAD object, whose self is a STRONG explicit specialization): HEAD 0. New: the strong self against the
+  rows' pick-any copies of the same name -- lld / link.exe treat regular-vs-COMDAT as a duplicate, so I expect 2 duplicate lines (one per row
+  object) unless /FORCE's LNK4006 report differs; this is the case NF531-3 / NF530-6 governs and decides the verdict.
+- C27def2 (+ the landed 0x00973DC0, already a pick-any copy of the same name at HEAD): HEAD 1 (pre-existing: 0x00973DC0 v the target),
+  new 3 if C27def shows 2.
+- C27plant (0x008D99B0 twice; strong self ?FrameUpdate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ): HEAD >= 1 (the self plus the HEAD
+  strong stand-in body ?GetSubDef@CDefClassBase@@QAE_NPAPAUCJackOfBladesDeathDef@@@Z: 2), new 1 (the self only).
+
+Note added after the run (2026-12-02): link.exe /FORCE reports one LNK2005 line per symbol, not one per object: C27def read 1 (predicted 2), C27def2 read HEAD 1 / new 1 (predicted 1 / 3). The prediction above is left as written.

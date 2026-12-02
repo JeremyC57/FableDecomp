@@ -2800,8 +2800,6 @@ nf374	0x00A83FD0	standin_alias port	NF374 T1 binder respell skipped (skipped-por
 nf374	0x0098D710	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00B3EB90: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x004FEDE0	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x004FF390: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x004CC340	standin_alias port	NF374 T1 binder respell skipped (skipped-held): binder 0x0096FCD0: stand-in class/namespace in the binder (NF299 Q4)
-nf374	0x004859AD	port	NF374 T1 binder respell skipped (skipped-port): binder 0x00485B44: batches/b1_hold (compiled, port): port per NF303 Q2: the PDB spelling is a member-template Transfer; declaring it emits a new /alternatename line in .drectve
-nf374	0x00800B90	port	NF374 T1 binder respell skipped (skipped-port): binder 0x00800D30: batches/b1_hold (compiled, port): port per NF303 Q2: the PDB spelling is a member-template Transfer; declaring it emits a new /alternatename line in .drectve
 nf374	0x00527C10	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0052B9D0: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x0085D680	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0085E570: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x0086D9D0	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0086E5C0: stand-in class/namespace in the binder (NF299 Q4)

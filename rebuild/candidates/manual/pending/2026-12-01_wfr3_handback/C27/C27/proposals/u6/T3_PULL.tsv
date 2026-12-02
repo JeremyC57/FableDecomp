@@ -1,0 +1,3 @@
+tag	address	line	action	note
+nf303	0x008C33E0	807	close	only if C27-R1 lands u6: both stand-in lines (SAME_TYPEDIFF 2) are gone, the binders call the PDB self
+nf374	0x0073E790	2824	none	relocation target 0x0073ABA0 (RemoveMode) in column 4 of another unit; this proposal does not touch that call

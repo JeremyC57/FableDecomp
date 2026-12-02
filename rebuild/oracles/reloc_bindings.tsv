@@ -13217,7 +13217,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??_7?$CPersistContext_TransferableComponent@VC3DVector@@@@6B@	01236750	004859ad
 ?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXPAVCDataInputStream@@AAVC3DVector@@@Z	0047cf3f	004859ad
 ?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z	00993fd0	004859ad
-?Transfer@CPersistContext@@QAEXPBDAAVC3DVector@@ABV2@@Z	004859ad	00485b44
 ?GetDef@CGameDefinitionManager@@QAE_NJPAV?$CDefPointer@VCPlayerDef@@@@@Z	0044ba90	0048a210
 ??$?R$$CBVCThingVillage@@@CThingCompare_Nearest@@QBEPBVCThingVillage@@PBV1@0@Z	0048b220	0048cbd0
 ?CTCMapwho_helper@@YIXPAVCTCMapwho@@@Z	0048d7c0	0048d890
@@ -14287,7 +14286,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?LoadRoute@CTCPreCalculatedNavigationRoute@@AAEXAAVCPersistContext@@J@Z	008008b0	00800a60
 ?SaveRoute@CTCPreCalculatedNavigationRoute@@ABEXAAVCPersistContext@@@Z	008006d0	00800a60
 ?_M_allocate_and_copy@?$vector@U?$pair@VC2DVector@@E@std@@@std@@QAEPAU?$pair@VC2DVector@@E@2@KPBU32@0@Z	00800380	00800ca0
-?Transfer@CPersistContext@@QAEXPBDAAVC2DVector@@ABV2@@Z	00800b90	00800d30
 ??$__uninitialized_copy@PAU?$pair@VC2DVector@@E@std@@PAU12@@std@@YIPAU?$pair@VC2DVector@@E@0@PAU10@00ABU__false_type@0@@Z	008002f0	00800da0
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCTargetingDef@@@@@Z	007ea960	008039a0
 ?GetTargetingRangeForTargetType@@YIMKPBVCTargetingDef@@PAVCThing@@1@Z	008028d0	008039a0

@@ -1,0 +1,16 @@
+C28 verify (2 rows: 00485b44, 00800d30)
+- regrade (verify/regrade.sh, own rsroot): non-strict HEAD RELOCATION_MATCH/PASS x2, new RELOCATION_MATCH/PASS x2;
+  strict HEAD HEADER_POLICY x2 (SHARED_HEADER_AVAILABLE CPersistContext / C2DVector), new RELOCATION_MATCH/PASS x2.
+- new objects (verify/keep): every defined .text COMDAT is Any; no strong symbol gained. .drectve gains one /alternatename
+  (3-arg template = old non-template ABV2 spelling) per row; coordinator ruling C28-R1 = yes; RHS in table only on the two lines
+  the batch deletes (13220, 14290); no source declares a non-template 3-arg C3DVector/C2DVector Transfer except the two orig rows.
+- names: both selves and both callees in Ego_r + FableWin exactly.
+- gained pick-any symbols (GetDefaultVal<C2D/C3DVector>, CPersistTraits ctor/dtor, vector copy ctors): no self_symbols owner,
+  no out-of-line definition in rebuild/src (only inline specialisations).
+- T3: only 2803 / 2804 name rows/targets; both in T3_PULL. No HOLDS/claims/HEADER_QUEUE/docs hit.
+- orig/ equals repo HEAD rows byte for byte.
+- follow-up checks: no HOLDS*.tsv anywhere names the 4 addresses; nf374 b1_hold reason was only the /alternatename line (answered
+  by NF531-1 + C28-R1). No strong two-arg Transfer<C2D/C3DVector> definer in rebuild/src or rebuild/include (00b22670 is inline);
+  old ABV2 tokens / non-template 3-arg declarations: 0 hits in rebuild/include. apply_records.py supports DESCRIPTIVE REMOVE.
+  Claims: none for CPersistContext/vector Transfer. Sandboxes cleaned with clean.py.
+VERDICT: may_land 00485b44 00800d30; notes only.

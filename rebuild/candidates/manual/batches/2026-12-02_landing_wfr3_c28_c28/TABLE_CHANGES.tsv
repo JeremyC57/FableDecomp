@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Transfer@CPersistContext@@QAEXPBDAAVC3DVector@@ABV2@@Z	004859ad	00485b44	row 00485b44 now calls 0x004859AD by its PDB self ??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z (tabled under witness 0075c670, NF517: no add); census evidence/oldspelling_census.txt: no other landed emitter
+delete	?Transfer@CPersistContext@@QAEXPBDAAVC2DVector@@ABV2@@Z	00800b90	00800d30	row 00800d30 now calls 0x00800B90 by its PDB self ??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@ABV1@@Z (tabled under witness 008006d0, NF517: no add); census evidence/oldspelling_census.txt: no other landed emitter

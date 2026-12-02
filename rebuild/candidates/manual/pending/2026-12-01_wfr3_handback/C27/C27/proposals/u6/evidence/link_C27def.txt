@@ -1,0 +1,8 @@
+## HEAD set: H_008d99b0.obj H_00972340.obj 008c33e0.obj
+duplicates 0
+UNRESOLVED 1 ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+## new set: 008d99b0.obj 00972340.obj 008c33e0.obj
+duplicates 1
+  DUP 008c33e0.obj ??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z in 008d99b0.obj;
+UNRESOLVED 3 ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+LK_DONE

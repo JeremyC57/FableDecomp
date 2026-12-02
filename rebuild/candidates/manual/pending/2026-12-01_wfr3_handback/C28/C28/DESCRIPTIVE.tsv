@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00800d30	?Transfer@CPersistContext@@QAEXPBDAAVC2DVector@@@Z	REMOVE	wfr3 C28 u4: remove the descriptive_names.tsv line when batch C28 lands; the row self is now ??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@@Z, a proven name (Ego_r.pdb + FableWin.pdb), the two-argument twin of 0x00485B44 Transfer<C3DVector>

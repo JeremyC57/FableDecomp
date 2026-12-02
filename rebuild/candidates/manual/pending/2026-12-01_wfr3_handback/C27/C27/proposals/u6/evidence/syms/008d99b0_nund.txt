@@ -1,0 +1,7 @@
+??0CCharString@@QAE@PBDJ@Z
+??1CCharString@@QAE@XZ
+?ConstantFPS@CMainGameComponent@@1JA
+?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+__fltused
+__ftol2

@@ -1,0 +1,1 @@
+C27: no unit is handed to land (0 ported). The gated u6 rows are in ../../proposals/u6/ pending RULINGS_NEEDED C27-R1.

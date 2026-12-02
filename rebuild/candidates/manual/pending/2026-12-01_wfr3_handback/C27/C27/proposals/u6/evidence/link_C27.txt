@@ -1,0 +1,6 @@
+## HEAD set: H_008d99b0.obj H_00972340.obj
+duplicates 0
+## new set: 008d99b0.obj 00972340.obj
+duplicates 0
+UNRESOLVED 2 ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+LK_DONE

@@ -1,0 +1,23 @@
+# defined: lost / gained
+> ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+> ??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z
+> ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+> ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+> ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+> ??_C@_0BH@IGNEIONI@CJackOfBladesBattleDef?$AA@
+> ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+> ?Assign@?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@AAEXPAVCDefPointeeBase@@@Z
+< ?GetSubDef@CDefClassBase@@QAE_NPAPAUCJackOfBladesDeathDef@@@Z
+> ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+> ?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+> ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+> ?Release@?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@QAEXXZ
+> ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+> ?StatGetTypeName@CJackOfBladesBattleDef@@SI?AVCCharString@@XZ
+# undefined: lost / gained
+> ??0CCharString@@QAE@PBDJ@Z
+> ??1CCharString@@QAE@XZ
+< ?FindDef_CDefClassBase_GetSubDef_0@@YAPAXXZ
+> ?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

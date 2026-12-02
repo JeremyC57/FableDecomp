@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00485b44   RELOCATION_MATCH PASS   Transfer
+00800d30   RELOCATION_MATCH PASS   Transfer
+
+WINS: 2
+  00485b44 RELOCATION_MATCH CPersistContext::??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@@Z
+  00800d30 RELOCATION_MATCH CPersistContext::??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@@Z

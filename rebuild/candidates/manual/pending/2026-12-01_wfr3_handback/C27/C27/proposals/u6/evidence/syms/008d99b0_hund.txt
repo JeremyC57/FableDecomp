@@ -1,0 +1,5 @@
+?ConstantFPS@CMainGameComponent@@1JA
+?FindDef_CDefClassBase_GetSubDef_0@@YAPAXXZ
+?RemoveMode@CTCCreatureModeManager@@QAEXK@Z
+__fltused
+__ftol2

@@ -1,0 +1,3 @@
+# Coordinator rulings (2026-12-02): C27
+
+- **C27-R1: no.** A binder whose only byte-keeping route is the visible header body (engine/CDefClassBase_GetSubDef.h, NOINLINE) emits a pick-any copy of the target's self while the target's landed row defines that self as a strong `template <>` explicit specialization: the definer link gains a duplicate (HEAD 0 -> new 1). Same as C17-R1. The fix is on the target side: re-land the target row so its self is the header body's own instantiation (an explicit instantiation of engine/CDefClassBase_GetSubDef.h, not a strong specialization), which also clears 0x00973DC0's existing duplicate. Then these binders land on the header body.

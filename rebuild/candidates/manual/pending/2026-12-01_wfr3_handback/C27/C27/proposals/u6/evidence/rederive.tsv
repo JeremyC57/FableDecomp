@@ -1,0 +1,9 @@
+008d99b0	?GetSubDef@CDefClassBase@@QAE_NPAPAUCJackOfBladesDeathDef@@@Z	008c33e0	GONE
+008d99b0	??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z	008c33e0	NEW (tabled under another witness)
+008d99b0	?ConstantFPS@CMainGameComponent@@1JA	01375550	NEW (tabled under another witness)
+008d99b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	NEW (tabled under another witness)
+008d99b0	?RemoveMode@CTCCreatureModeManager@@QAEXK@Z	0073aba0	NEW (tabled under another witness)
+008d99b0	__ftol2	00bfea70	NEW (tabled under another witness)
+00972340	?GetSubDef@CDefClassBase@@QAE_NPAPAVCAICreatureWillPowerIndicatorDef@@@Z	008c33e0	GONE
+00972340	??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z	008c33e0	NEW (tabled under another witness)
+00972340	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	NEW (tabled under another witness)

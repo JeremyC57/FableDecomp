@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?GetSubDef@CDefClassBase@@QAE_NPAPAUCJackOfBladesDeathDef@@@Z	008c33e0	008d99b0	u6: GONE from the new object; source census: the made-up CJackOfBladesDeathDef is declared only in this row and its self-contained test; the new pair is tabled under 0x00973DC0 (NF517: no add)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAPAVCAICreatureWillPowerIndicatorDef@@@Z	008c33e0	00972340	u6: GONE; source census: the stand-in GetSubDef(CAICreatureWillPowerIndicatorDef**) is declared only in this row and its test (0x0097EF60 / 0x0097F3A0 name it in comments only, both moved to the header body under NF170)

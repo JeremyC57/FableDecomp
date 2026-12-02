@@ -1,45 +1,33 @@
-// CPersistContext::Transfer(const char* name, C2DVector& value) -- transfer a 2D vector with a default of (0, 0)
-// Leaf: Transfer
+// CPersistContext::Transfer<C2DVector>(const char* name, C2DVector& value) -- the two-argument member template: transfer a 2D vector
+// with a default of (0, 0)
+// Leaf: ??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00800D30, length 44 bytes.
 // Callees: CPersistContext::Transfer<C2DVector>(const char*, C2DVector&, const C2DVector&) @ 0x00800B90 (CheckCRC, the
 // mode switch, CDataOutputStream::Write2DVector @ 0x00993F90; its label "Transfer<signed char>" is propagated).
+// Identity: Ego_r.pdb + FableWin.pdb ??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@@Z (the two-argument instance;
+//   the twin of 0x00485B44 Transfer<C3DVector>); the callee is the three-argument member template
+//   ??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@ABV1@@Z (Ego_r + FableWin; the landed 0x008006D0 binds it).
+// wfr3 C28 (2026-12-02): moved off the row-local CPersistContext / C2DVector models onto engine/CPersistContext.h and
+//   engine/C2DVector.h (the landed 0x004107E0 / 0x007E3AA0 recipe: the header's inline two-argument member template
+//   FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS with the CPersistTraits<T> GetDefaultVal body, explicitly instantiated as the pick-any
+//   COMDAT the landed 0x008008B0 also carries, with its FableWin-proven CPersistTraits<C2DVector> zero default
+//   FABLE_RETAIL_CPERSISTTRAITS_VECTOR_DEFAULT_PASS26; the three-argument call is declaration-only); the self was the descriptive non-template ?Transfer@CPersistContext@@QAEXPBDAAVC2DVector@@@Z.
 // Shape: an 8-byte frame temporary C2DVector(0.0f, 0.0f) whose two float members are stored as IMMEDIATES after the
 // pushes (float zeroes do not claim a register); `this` stays in ecx; `add esp,8 ; ret 8`.
-// Layout: CPersistContext from the PDB (Ego_r.pdb, 0x2c bytes); no engine header exists, so a local model is used.
-class C2DVector { public:
-    float X;
-    float Y;
-    C2DVector(float x, float y) : X(x), Y(y) { }
-};
-class CDefinitionManager;
-class CSymbolMap;
-class CStringParser;
-class CCharString;
-class CMemoryDataInputStream;
-class CDataOutputStream;
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_VECTOR_DEFAULT_PASS26
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
+#define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ2DVECTOR
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#include "engine/C2DVector.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CPersistContext.h"
 
-// CPersistContext (0x2c bytes, PDB layout Ego_r.pdb; no engine header, HAND_OWNED in engine/INDEX.tsv)
-class CPersistContext { public:
-    CDefinitionManager*     PDefinitionManager;           // +0x00
-    CSymbolMap*             PSymbolMap;                   // +0x04
-    CStringParser*          PParser;                      // +0x08
-    void (__cdecl*          ErrorCallback)(CCharString*); // +0x0c
-    CCharString*            PStringToClean;               // +0x10
-    bool                    UseDefaults;                  // +0x14
-    bool                    UseCRCCheck;                  // +0x15
-    bool                    SingleTransfer;               // +0x16
-    bool                    Finished;                     // +0x17
-    long                    Mode;                         // +0x18 EMode: 0 text load, 1 text save, 2 binary load, 3 binary save
-    bool                    Binary;                       // +0x1c
-    CCharString*            PStringToSaveTo;              // +0x20
-    CMemoryDataInputStream* PLoadStream;                  // +0x24
-    CDataOutputStream*      PSaveStream;                  // +0x28
-
-    void Transfer(const char* name, C2DVector& value, const C2DVector& defaultValue);   // 0x00800B90
-    void Transfer(const char* name, C2DVector& value);
-};
-
-void CPersistContext::Transfer(const char* name, C2DVector& value)
-{
-    Transfer(name, value, C2DVector(0.0f, 0.0f));
-}
+template void CPersistContext::Transfer<C2DVector>(const char* name, C2DVector& value);

@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+008d99b0	?FrameUpdate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ	self_symbols.tsv line 15204 (leaf_given FrameUpdate; symbol unchanged)
+00972340	?HasHitsCausedRush@CAIStateGroup_JackOfBladesStage1@@IAE_NXZ	RELOCATION_MATCH	?HasHitsCausedRush@CAIStateGroup_JackOfBladesStage1@@IAE_NXZ	self_symbols.tsv line 17126 (unchanged)

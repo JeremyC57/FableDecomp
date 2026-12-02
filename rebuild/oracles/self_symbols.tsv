@@ -1970,7 +1970,7 @@ address	symbol	status	leaf_given
 00485ac5	?ListNode_Initialize_Circular@ListNodeOwner_00485ac5@@QAEPAU1@KK@Z	RELOCATION_MATCH	ListNode_Initialize_Circular
 00485aef	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	RELOCATION_MATCH	OnKill
 00485b18	?SelectEntryFromData@CGuiControlListBox@@QAEKKK@Z	RELOCATION_MATCH	SelectEntryFromData
-00485b44	?Transfer@CPersistContext@@QAEXPBDAAVC3DVector@@@Z	RELOCATION_MATCH	Transfer
+00485b44	??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@@Z	RELOCATION_MATCH	??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@@Z
 00485b6c	?_M_insert_overflow@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEABEABU__true_type@2@I_N@Z	RELOCATION_MATCH	_M_insert_overflow
 00485c90	??0CStringParser@@QAE@XZ	RELOCATION_MATCH	??0CStringParser@
 00485d30	??0?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@VCEnginePrimitiveHandle@@
@@ -11891,7 +11891,7 @@ address	symbol	status	leaf_given
 00800c60	?erase@vector_SElement9@@QAEPAUSElement9@@PAU2@0@Z	RELOCATION_MATCH	erase
 00800c90	?FUN_00800c90@CStorage_00800c90@@QAEXXZ	RELOCATION_MATCH	FUN_00800c90
 00800ca0	?reserve@?$vector@U?$pair@VC2DVector@@E@std@@@std@@QAEXK@Z	RELOCATION_MATCH	?reserve@
-00800d30	?Transfer@CPersistContext@@QAEXPBDAAVC2DVector@@@Z	RELOCATION_MATCH	Transfer
+00800d30	??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@@Z	RELOCATION_MATCH	??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@@Z
 00800da0	?_M_insert_overflow@?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@IAEXPAU?$pair@VC2DVector@@E@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 008014f0	?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z	MATCH	find
 00801570	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill

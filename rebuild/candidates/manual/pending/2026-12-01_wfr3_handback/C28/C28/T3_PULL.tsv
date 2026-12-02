@@ -1,0 +1,3 @@
+tag	address	line	action	note
+nf374	0x004859AD	2803	close	the skipped-port binder 0x00485B44 (column 4) is ported in batch C28: it calls 0x004859AD by its PDB self ??$Transfer@VC3DVector@@@CPersistContext@@QAEXPBDAAVC3DVector@@ABV1@@Z; the gained compiler /alternatename line meets NF531-1 (declaration in engine/CPersistContext.h, the right-hand side unbound after the batch delete, no drectve-unit T3 line)
+nf374	0x00800B90	2804	close	the skipped-port binder 0x00800D30 (column 4) is ported in batch C28: it calls 0x00800B90 by its PDB self ??$Transfer@VC2DVector@@@CPersistContext@@QAEXPBDAAVC2DVector@@ABV1@@Z; NF531-1 as for line 2803

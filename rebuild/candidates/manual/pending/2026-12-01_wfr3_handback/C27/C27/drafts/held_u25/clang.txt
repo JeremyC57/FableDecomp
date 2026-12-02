@@ -1,0 +1,4 @@
+/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C27/drafts/held_u25/008c89d0.cpp:59:19: error: incompatible pointer types assigning to 'CDefPointeeBase *' from 'CWeaponDef *'
+rebuild/include/engine/CDefPointer.h:129:29: error: static_cast from 'CDefPointeeBase *' to 'const CWeaponDef *', which are not related by inheritance, is not allowed
+2 errors generated.
+CC_DONE

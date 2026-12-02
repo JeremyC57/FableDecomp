@@ -404,7 +404,6 @@ T1	other	GetDef	3	4		00528760 00593666 0079bd80
 T1	other	GetPBestThingInRoughArea	3	3		00937420 00937690 0093cdb0
 T1	other	LSocket	3	3	engine/LSocket.h	008f86f0 008f8a80 008fa120
 T1	other	Process	3	1		00883530 00883640 00883750
-T1	other	Transfer	3	3		004859ad 00580371 00800b90
 T1	other	C3DMeshFileRootChunk	2	1	engine/C3DMeshFileRootChunk.h	00a9b030 00a9b0c0
 T1	other	C3DVector	2	2	engine/C3DVector.h	00a13c60 00c25860
 T1	other	CAIStateGroup_ThrowLogsOnFire	2	2	engine/CAIStateGroup_ThrowLogsOnFire.h	00917050 009170b0
@@ -759,6 +758,7 @@ T1	other	NParticleEngine	1	1		00aebea0
 T1	other	NProgressDisplay	1	3	engine/NProgressDisplay.h	009e9f40
 T1	other	NThingMap	1	1		013ba848
 T1	other	ReadVar	1	1		00516e10
+T1	other	Transfer	1	1		00580371
 T1	other	TransferMap	1	1		005d8978
 T1	other	UpdateScan	1	1		008fc430
 T1	other	basic_string	1	1		00841790
@@ -1308,11 +1308,11 @@ T3	other	list	10	26		004046b0 0042b636 0042b677 004ba4e0 004db5bb 00655a2e 00656
 T3	other	CParticleEmitter	9	12	engine/CParticleEmitter.h	00aecf90 00aed020 00aed050 00aed1b0 00aed220 00aedca0 00aedcd0 00af0610 00af0650
 T3	other	CShaderRenderManager	9	9	engine/CShaderRenderManager.h	00988110 00988190 00988320 00988350 00988a20 00989bf0 0098a760 0098b230 0098b280
 T3	other	CTCInventoryBase	9	24		005bc4c0 005bc6ed 005bcae3 005bcf4c 005bcf51 005bd597 005bdb4d 005bdd39 005be119
-T3	other	Transfer	9	9		00411010 004110b0 00485b44 005806c4 00e257c0 00e75840 00e759f0 00eb65a0 00eb6750
 T3	other	iter_swap	9	9		00448450 004da6fc 006b8e70 008250e0 00827fd0 009e6480 00a7fe70 00ae9970 00bed690
 T3	other	CArray	8	11	engine/CArray.h	00410f30 004d18e0 006fd0b0 009e7c70 00a73ae0 00ad5ce0 00ae83d0 00af7210
 T3	other	CPersistTraits	8	14	engine/CPersistTraits.h	0040fe60 00452335 004aa270 004b85d0 004cbd50 004ea2bb 005d8185 00755f40
 T3	other	GetDef	8	18		0043ff30 005c0c99 006a3060 0078b230 007a35d0 007c3a60 007cd760 0083cfa0
+T3	other	Transfer	8	8		00411010 004110b0 005806c4 00e257c0 00e75840 00e759f0 00eb65a0 00eb6750
 T3	other	CHitLocation	7	8		00815230 00815240 00815270 00815280 00815290 008152a0 008152b0
 T3	other	CTCInventory	7	7	engine/CTCInventory.h	0041ca31 0041ca52 00581995 0058199b 005819a1 00581bfe 0058a724
 T3	other	LSocket	7	10	engine/LSocket.h	008f8210 008f82e0 008f8440 008f8870 008f8c70 008f8ea0 008f9780

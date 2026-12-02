@@ -1,0 +1,4 @@
+head leaf ?FrameUpdate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ 326
+new  leaf ?FrameUpdate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ 326
+RENAME ?GetSubDef@CDefClassBase@@QAE_NPAPAUCJackOfBladesDeathDef@@@Z -> ??$GetSubDef@VCJackOfBladesBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCJackOfBladesBattleDef@@@@@Z
+LEAF RAW_EQUAL 326/326 RELOC_OFFSETS_EQUAL

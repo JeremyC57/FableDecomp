@@ -1,0 +1,3 @@
+??0CCharString@@QAE@PBDJ@Z
+??1CCharString@@QAE@XZ
+?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z
