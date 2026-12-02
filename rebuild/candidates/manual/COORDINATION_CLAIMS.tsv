@@ -1368,3 +1368,4 @@ date	account	item	kind	status	note
 2026-12-02	B	0x0064A9C8	author	done	8,192 production-linked dialogue cases. Exact original owner and native link verified.
 2026-12-02	B	0x008E2E00	author	claimed	Check the nested CIcicleData constructor reached by the selected 008DE7A0 and its vector appender against both PDBs and the physical owners.
 2026-12-02	B	0x008E2FC0	author	claimed	Check the nested CIcicleData constructor reached by the selected 008DE7A0 and its vector appender against both PDBs and the physical owners.
+2026-12-02	B	0x00A57A40	author	claimed	Verify the C2DLineF::IsWithinDist signature reached by the selected navigation width row.
