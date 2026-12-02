@@ -1,0 +1,9 @@
+--- a/rebuild/include/engine/CSpawnedFunc1.h
++++ b/rebuild/include/engine/CSpawnedFunc1.h
+@@ -28 +28 @@
+-    virtual void SuspendableProcess() { (PClass->*Func)(Par1); StopRunning = true; }   // slot 4 (retail: the call, then StopRunning)
++    virtual void SuspendableProcess();
+--- a/rebuild/include/engine/CQ_MinionClifftopChaseScript.h
++++ b/rebuild/include/engine/CQ_MinionClifftopChaseScript.h
+@@ -26,0 +27 @@
++    CQ_MinionClifftopChaseScript(CScriptDataBase*, CGameScriptInterfaceBase&);

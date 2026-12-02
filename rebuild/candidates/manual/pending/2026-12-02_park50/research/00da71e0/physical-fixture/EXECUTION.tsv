@@ -1,0 +1,7 @@
+check	scenarios	result
+updated source before physical callback VC7.1	2250	PASS
+updated source after physical callback VC7.1	2250	PASS
+archived source with physical callback VC7.1	2250	PASS
+i386 GNU under QEMU	2250	PASS
+GuardChatter absent with restored peer functions	0	LNK1120, only GuardChatter unresolved
+spawned callback absent with restored copy constructor	0	LNK1120, only SuspendableProcess unresolved
