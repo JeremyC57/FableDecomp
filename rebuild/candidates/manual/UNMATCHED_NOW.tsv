@@ -321,7 +321,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c0b7b0	AnimationCurve_UpdateWithDelta	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	208			
 00c0bf9b	CCharString_CopyRange_FromOffset	parked (in the pool)	not graded / unknown	UNMATCHED: parked	not a function start (Codex pass 22 EXTENT_WRONG; BOUNDS_FIX.tsv)	original	69			
 00c12e50	Combat_ExecuteSequenceAction	parked (in the pool)	differs	UNMATCHED: parked	2026-12-02 park50: DIFFER, 13 masked positions, 741 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | Codex pass 23 (whole parent in the 0x012117A5 draft): 741/741, 13 bytes differ (one offset-store order)	original	752			
-00c1c460	ParticleMorphs_UpdateEditor	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 445 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: naming placeholder (Unproven class); RELOCATION_MATCH (Codex pass 23, whole parent in the 0x01212472 draft); naming-blocked parked) | RELOCATION_MATCH (Codex pass 23, whole parent in the 0x01212472 draft); naming-blocked	original	448			
 00c20580	CSoundPlayParameterOverride::ApplyTo	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	352			
 00c20720	CSoundEvent::CheckState	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	48			
 00c213c0	Thiscall_CreatureOpinionUpdate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	416			
@@ -415,7 +414,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00f3fbe0	CFrameData::ReleaseTexture	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	24			
 012117a5	Unwind@012117a5	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has13 nonrelocated byte differences: one offset-store order	original	8			
 012117ad	Unwind@012117ad	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has13 nonrelocated byte differences: one offset-store order	original	21			
-01212472	Unwind@01212472	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 21 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: naming placeholder (Unproven class); RELOCATION_MATCH (Codex pass 23); naming-blocked (Unproven placeholder class names) parked) | RELOCATION_MATCH (Codex pass 23); naming-blocked (Unproven placeholder class names)	original	21			
 012139db	Unwind@012139db	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation	original	8			
 012139e3	Unwind@012139e3	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation	original	8			
 012139eb	Unwind@012139eb	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation	original	11			

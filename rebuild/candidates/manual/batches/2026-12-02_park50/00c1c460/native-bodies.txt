@@ -1,0 +1,64 @@
+BODY 00c20390 16 bytes 0 resolved operands, 0 hard and 0 label warnings. ??0CSoundPosition@@QAE@XZ
+BODY 00c20a20 218 bytes 8 resolved operands, 0 hard and 3 label warnings. ?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@PAUCPhysicalPlayer@@@Z
+    RELOC_NAME: ?CheckState@CSoundEvent@@QAEXJ@Z -> 00c20720 labelled 'EmptyStub'
+    RELOC_NAME: ?GetDistance@CSoundParams@@QAEMXZ -> 00c345f0 labelled '_global::GetMember_float0x28_00c345f0'
+    RELOC_NAME: ?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z -> 00c26410 labelled 'CStreamBuffer::AddUsers'
+BODY 00c21a50 325 bytes 16 resolved operands, 0 hard and 4 label warnings. ?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+    RELOC_NAME: ?CheckState@CSoundEvent@@QAEXJ@Z -> 00c20720 labelled 'EmptyStub'
+    RELOC_NAME: ?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z -> 00c213c0 labelled 'Thiscall_CreatureOpinionUpdate'
+    RELOC_NAME: ?GetDistance@CSoundParams@@QAEMXZ -> 00c345f0 labelled '_global::GetMember_float0x28_00c345f0'
+    RELOC_NAME: ?IsPlayingVirtual@CSoundEvent@@QAEJXZ -> 00c207a0 labelled 'CUnprovenStateObject_00C20720::IsState5_00C207A0'
+BODY 00c1c460 445 bytes 18 resolved operands, 0 hard and 0 label warnings. ?UpdateSourcePositions@CAudioResources@@QAEXXZ
+NAME_GATE PASS
+EH 01212472 21 bytes, 3 relocations at block offset zero.
+BODY 00c10a90 105 bytes 7 resolved operands, 0 hard and 0 label warnings. ?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z
+NAME_GATE PASS
+BODY 00c10d40 107 bytes 7 resolved operands, 0 hard and 0 label warnings. ?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z
+NAME_GATE PASS
+BODY 00c34600 33 bytes 0 resolved operands, 0 hard and 0 label warnings. ?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ
+NAME_GATE PASS
+BODY 00c21040 684 bytes 39 resolved operands, 0 hard and 1 label warnings. ?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z
+    RELOC_NAME: ?CheckState@CSoundEvent@@QAEXJ@Z -> 00c20720 labelled 'EmptyStub'
+BODY 00c21330 42 bytes 2 resolved operands, 0 hard and 0 label warnings. ?GetRecordFlag@CSoundEvent@@QBE_NJ@Z
+BODY 00c1c330 192 bytes 0 resolved operands, 0 hard and 0 label warnings. ?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z
+NAME_GATE PASS
+BODY 00c1c3f0 110 bytes 0 resolved operands, 0 hard and 0 label warnings. ?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
+NAME_GATE PASS
+BODY 00c1bf00 174 bytes 5 resolved operands, 0 hard and 0 label warnings. ?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z
+NAME_GATE PASS
+BODY 00c1c620 124 bytes 8 resolved operands, 0 hard and 0 label warnings. ?SetHeadphones@CAudioResources@@QAEX_N@Z
+NAME_GATE PASS
+BODY 00c1c6a0 89 bytes 7 resolved operands, 0 hard and 0 label warnings. ?Update@CAudioResources@@QAEXXZ
+NAME_GATE PASS
+BODY 00c1c700 157 bytes 9 resolved operands, 0 hard and 6 label warnings. ??0CAudioResources@@QAE@PAX0@Z
+    RELOC_NAME: ?QueryDevice@@YGXPAJ0@Z -> 00c33590 labelled '_global::AudioSystem_GetDeviceInfo'
+    RELOC_NAME: ?SetStreamFlags@@YGXJ@Z -> 00c33600 labelled 'CUnprovenForwarder_00c33600'
+    RELOC_NAME: ?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z -> 00c33400 labelled '_unattributed::GetDefaults_0139c988'
+    RELOC_NAME: ?SetCallback@@YGXPAX@Z -> 00c33670 labelled '_global::Static_Enable2DSceneRendering_on_0143bb58_00c33670'
+    RELOC_NAME: ?CreateVoice@@YGPAXXZ -> 00c33810 labelled '_global::Static_CreateCharacterMorphAction_on_0143bb58_00c33810'
+    RELOC_NAME: ?Init@CAudioResources@@QAEXXZ -> 00c1c220 labelled '_unattributed::CallWith_00c1c220'
+BODY 00c11d00 507 bytes 15 resolved operands, 0 hard and 0 label warnings. ??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z
+BODY 00c271f0 846 bytes 33 resolved operands, 0 hard and 8 label warnings. ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+    RELOC_NAME: _CODA_SetSourceEnvelope@8 -> 00c35b30 labelled 'CEngineSubPrimitiveBase::operator_new'
+    RELOC_NAME: ?HasLoop@CAudioFormat@@QAEJXZ -> 00c2d8e0 labelled 'CTCTavernGame::IsBetting'
+    RELOC_NAME: ?GetLoopStart@CAudioFormat@@QBEKXZ -> 00c2d900 labelled '_global::GetMember_dword0x4_00c2d900'
+    RELOC_NAME: ?GetData@CStreamBuffer@@QAEJPAUCSoundEventManager@@@Z -> 00c26240 labelled 'CAnimFilterOfGroup::operator()'
+    RELOC_NAME: ?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z -> 00c21e90 labelled 'NScript::CIsThingAlive::operator()'
+    RELOC_NAME: _CODA_SetSourceRangeCallback@12 -> 00c33f20 labelled '_global::SetRangeOnAcceptingObject'
+    RELOC_NAME: _CODA_SetSourcePropertyFCUnlessAccepted@8 -> 00c35f20 labelled '_global::Enable2DSceneRenderingOnRejectingObject'
+    RELOC_NAME: _CODA_SetSourcePitch@8 -> 00c35b10 labelled '_global::New_c35b10'
+BODY 00c12880 179 bytes 12 resolved operands, 0 hard and 1 label warnings. ?Update@CSoundEventManager@@QAEXXZ
+    RELOC_NAME: ?Rebuild@CSoundEventManager@@QAEXXZ -> 00c12040 labelled 'CV_BordelloScript::HeroWorksInBrothel'
+
+Physical legacy unwind slices:
+EH 01212472 21 offset 0 mismatch 0 operand_count 3 $L2212
+EH 0121162e 11 offset 0 mismatch 0 operand_count 1 $L524
+EH 01211639 14 offset 11 mismatch 0 operand_count 1 $L524
+EH 01211647 11 offset 25 mismatch 0 operand_count 1 $L524
+EH 01211652 11 offset 36 mismatch 0 operand_count 1 $L524
+EH 0121165d 11 offset 47 mismatch 0 operand_count 1 $L524
+EH 01211668 11 offset 58 mismatch 0 operand_count 1 $L524
+EH 01212487 8 offset 0 mismatch 0 operand_count 1 $L671
+EH 01212499 8 offset 0 mismatch 0 operand_count 1 $L355
+EH 01211440 8 offset 0 mismatch 0 operand_count 1 $L1743
+EH 01211488 8 offset 0 mismatch 0 operand_count 1 $L1745

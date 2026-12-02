@@ -1,16 +1,25 @@
-// Behaviour test for 00c34600: CQuadHolder::GetValue -- returns a copy of the held 16-byte value
+#include <cassert>
 #include <cstdio>
-struct SQuad { float m_x, m_y, m_z, m_w; };
-struct CQuadHolder {
-    SQuad m_value;
-    SQuad GetValue() const { return m_value; }
-};
-int main()
-{
-    CQuadHolder h; h.m_value.m_x = 1.0f; h.m_value.m_y = 2.0f; h.m_value.m_z = 3.0f; h.m_value.m_w = 4.0f;
-    SQuad q = h.GetValue();
-    h.m_value.m_x = 9.0f;
-    if (q.m_x != 1.0f || q.m_y != 2.0f || q.m_z != 3.0f || q.m_w != 4.0f) { std::printf("00c34600_TEST FAIL\n"); return 1; }
-    std::printf("00c34600_TEST PASS\n");
-    return 0;
+#include <cstring>
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#include "libpk/CSoundPosition.h"
+CSoundPosition::CSoundPosition() : Relative(false) {}
+int main() {
+    const unsigned long patterns[]={0,0x80000000ul,0x3f800000ul,0xbf800000ul,0x7f800000ul,0x7fc12345ul,1};
+    unsigned count=0;
+    for (int x=0;x<7;++x) for(int y=0;y<7;++y) for(int z=0;z<7;++z) for(int flag=0;flag<2;++flag) {
+        CQuadHolder holder;
+        std::memcpy(&holder.Value.Position.X,&patterns[x],sizeof(float));
+        std::memcpy(&holder.Value.Position.Y,&patterns[y],sizeof(float));
+        std::memcpy(&holder.Value.Position.Z,&patterns[z],sizeof(float));
+        holder.Value.Relative=flag!=0;
+        CSoundPosition copy=holder.GetValue();
+        assert(!std::memcmp(&copy.Position,&holder.Value.Position,sizeof(C3DVector)));
+        assert(copy.Relative==holder.Value.Relative);
+        copy.Relative=!copy.Relative;
+        assert(holder.Value.Relative==(flag!=0));
+        ++count;
+    }
+    assert(count==686);
+    std::puts("00c34600_TEST PASS 686");return 0;
 }

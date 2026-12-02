@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00c1c460   RELOCATION_MATCH PASS   UpdateSourcePositions
+01212472   RELOCATION_MATCH PASS   Unwind01212472
+
+WINS: 2
+  00c1c460 RELOCATION_MATCH CAudioResources::?UpdateSourcePositions@CAudioResources@@QAEXXZ
+  01212472 RELOCATION_MATCH _global::?UpdateSourcePositions@CAudioResources@@QAEXXZ
+
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  CAudioResources_UpdateSourcePositions_00c1c460
+  global_Unwind01212472_01212472

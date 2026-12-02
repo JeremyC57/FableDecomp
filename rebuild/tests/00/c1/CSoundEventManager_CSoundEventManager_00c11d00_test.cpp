@@ -20,11 +20,7 @@ struct CFader {
     CFader(float timeStep) : Step(timeStep) { }
 };
 struct CHelper { void* Owner; CHelper(void* owner) : Owner(owner) { } };
-struct CAudioResources {
-    void* Owner;
-    void* Stream;
-    CAudioResources(void* owner, void* stream) : Owner(owner), Stream(stream) { }
-};
+#include "../tests/00/c1/CAudioResourcesConstructorFixture.h"
 struct SThreadParams { unsigned long m_stackSize; long m_priority; };
 struct CTimerHost {
     float Rate;
@@ -97,7 +93,7 @@ int main()
     for (int i = 0; i < 21; ++i)
         ok = ok && m.State[i] == 0;
     ok = ok && m.HelperA && m.HelperA->Owner == &m && m.HelperB && m.HelperB->Owner == &m && m.HelperA != m.HelperB;
-    ok = ok && m.Resources && m.Resources->Owner == &m && m.Resources->Stream == &entry;
+    ok = ok && m.Resources && m.Resources->PManager == &m && m.Resources->m_pStream == &entry;
     ok = ok && m.Timer && m.Timer->Rate == 50.0f && m.Timer->Arg == 0 && m.Timer->Target == m.Resources;
     ok = ok && m.Timer->Params.m_stackSize == 0x3000 && m.Timer->Params.m_priority == 0xf;
     delete m.Timer;

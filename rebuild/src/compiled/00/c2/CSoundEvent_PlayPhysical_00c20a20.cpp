@@ -9,8 +9,8 @@
 //   embedded virtual player, +0xA0 the physical player, +0xA4 a channel. Chunk 431 and the landed 0x00C208E0 /
 //   0x00C21620 / 0x00C21330 use placeholder names for the same class (CPanelItem, CStateMachineObject, ...).
 // Callers: 0x00C2176E, 0x00C21843, 0x00C219B8. Counterpart: StopPhysical 0x00C20B50 (6 -> 1).
-// Callees: CheckState @ 0x00C20720 (1), SEventRecord::SEventRecord @ 0x00C20390 (landed as CNavigationLayer), the
-//   block's GetRecord @ 0x00C34600 / GetDistance @ 0x00C345F0 / GetGain @ 0x00C34440 / GetPitch @ 0x00C34410,
+// Callees: CheckState @ 0x00C20720 (1), CSoundPosition::CSoundPosition @ 0x00C20390, the
+//   holder's GetValue @ 0x00C34600 / GetDistance @ 0x00C345F0 / GetGain @ 0x00C34440 / GetPitch @ 0x00C34410,
 //   CSoundChannel::Start @ 0x00C26410, the physical player's Play @ 0x00C271F0.
 // Shape: the request is a frame struct with an inline constructor (mode 0 before the record's out-of-line
 //   constructor, the two trailing words after); the record comes back through a 16-byte hidden-result temporary and
@@ -23,17 +23,12 @@ struct SEventLevel {                        // the 8-byte level record at +4
     long m_muted;                           // +4
 };
 
-struct SEventRecord {                       // 16 bytes: three words and a flag byte
-    void* m_a;
-    void* m_b;
-    void* m_c;
-    unsigned char m_flag;
-    SEventRecord();                         // 0x00C20390 (zeroes all four)
-};
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#include "libpk/CSoundPosition.h"
 
 struct SPlayDesc {                          // 0x28-byte physical play request built on the frame
     long m_mode;                            // +0x00
-    SEventRecord m_record;                  // +0x04
+    CSoundPosition m_record;                  // +0x04
     float m_unused14[2];                    // +0x14
     float m_distance;                       // +0x1C
     float m_minDistance;                    // +0x20
@@ -85,14 +80,14 @@ struct CSampleRef {                         // +0x18
 };
 
 struct CSoundParams {                       // +0x38
-    unsigned char _pad00[0x10];
+    CQuadHolder PositionHolder;
     long m_mode;                            // +0x10 (event +0x48)
     unsigned char _pad14[0x40 - 0x14];
     float GetPitch(CSoundEventManager* manager);   // 0x00C34410
     float GetGain(CSoundEventManager* manager);    // 0x00C34440
     bool Matches(long a, long b);           // 0x00C34530
     float GetDistance();                    // 0x00C345F0
-    SEventRecord GetRecord() const;         // 0x00C34600 (hidden result)
+             // 0x00C34600 (hidden result)
 };
 
 struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (no RTTI)
@@ -133,7 +128,7 @@ void CSoundEvent::PlayPhysical(CSoundEventManager* manager, CSoundChannel* chann
     SPlayDesc desc;
     desc.m_mode = m_params.m_mode;
     if (desc.m_mode)
-        desc.m_record = m_params.GetRecord();
+        desc.m_record = m_params.PositionHolder.GetValue();
     else
         desc.m_distance = m_params.GetDistance();
     m_pChannel->Start(manager, m_priority * 2);

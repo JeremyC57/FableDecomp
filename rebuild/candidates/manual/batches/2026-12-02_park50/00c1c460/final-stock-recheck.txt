@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c1c460   RELOCATION_MATCH PASS   UpdateSourcePositions
+01212472   RELOCATION_MATCH PASS   Unwind01212472
+00c10a90   RELOCATION_MATCH PASS   EnableHRTFHemisphereMirroring
+00c10d40   RELOCATION_MATCH PASS   SetOutputConfig
+00c34600   MATCH            PASS   GetValue
+
+WINS: 5
+  00c1c460 RELOCATION_MATCH CAudioResources::?UpdateSourcePositions@CAudioResources@@QAEXXZ
+  01212472 RELOCATION_MATCH _global::?UpdateSourcePositions@CAudioResources@@QAEXXZ
+  00c10a90 RELOCATION_MATCH CSoundEventManager::?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z
+  00c10d40 RELOCATION_MATCH CSoundEventManager::?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z
+  00c34600 MATCH CQuadHolder::?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ

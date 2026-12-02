@@ -48,14 +48,14 @@ template<class T>void PKCTRList<T>::Reserve(long){abort();}
 template<class T>long PKCTRList<T>::GetCount(){abort();return 0;}
 void CSoundEventManager::AddToWorld(void*) { abort(); }
 void CSoundEventManager::SetMember888(long) { abort(); }
-void CSoundEventManager::SetWorldMode(bool) { abort(); }
+void CSoundEventManager::EnableHRTFHemisphereMirroring(bool) { abort(); }
 void CSoundEventManager::SetMember7cc(long) { abort(); }
 void* CSoundEventManager::GetWorldSelection() { abort(); }
 void* CSoundEventManager::FindInWorld(void*) { abort(); }
 void CSoundEventManager::SetMember884(unsigned char) { abort(); }
 void CSoundEventManager::SetWorldGain(float) { abort(); }
 float CSoundEventManager::GetWorldGain() { abort(); }
-long CSoundEventManager::SetWorldEnabled(void*) { abort(); }
+int CSoundEventManager::SetOutputConfig(LHA::CEngine::EOutputConfigs) { abort(); }
 int CSoundEventManager::IsWorldRunning() { abort(); }
 long CSoundEventManager::SetWorldState(void*) { abort(); }
 void CSoundEventManager::SetListenerFrame(const CSoundPosition*,const CSoundPosition*,const CSoundPosition*) { abort(); }

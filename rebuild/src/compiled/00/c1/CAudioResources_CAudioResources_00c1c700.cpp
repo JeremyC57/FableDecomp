@@ -1,5 +1,5 @@
+// Leaf: ??0CAudioResources@@QAE@PAX0@Z
 // CAudioResources::CAudioResources(void* owner, void* stream) -- the audio-resource holder's constructor: clears the three resource slots, flags device types 1/2/4 as hardware, takes the stream resource, runs the library's start-up calls and creates the voice resource
-// Leaf: ??0CAudioResources
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C1C700, 157 bytes (`ret 8`). Descriptive name (no PDB covers this library): the
 //   manifest's "CParticleMorphs_InitializeEntry" is propagated. Vtable 0x012B3290 (one slot, no RTTI); its destructor is
 //   the landed 0x00C1C230 (CTripleResource_00c1c230: releases +0x10, +0xC and +8 through 0x00C33990 / 0x00C33820 /
@@ -17,36 +17,27 @@ struct CDefaultSettings {
 void __stdcall QueryDevice(long* type, long* detail);        // 0x00C33590
 void __stdcall SetStreamFlags(long flags);                   // 0x00C33600
 void __stdcall GetDefaultSettings(CDefaultSettings* out);    // 0x00C33400
-void __stdcall SetMode(long mode, long arg);                 // 0x00C335C0
+#define FABLE_RETAIL_CODA_OUTPUT_CONFIG
+#include "engine/CodaPositionApi.h"                 // 0x00C335C0
 void __stdcall SetCallback(void* callback);                  // 0x00C33670
 void* __stdcall CreateVoice();                               // 0x00C33810
 
-struct CAudioResources {                    // vtable 0x012B3290
-    virtual void v00();
-    void* m_pOwner;                         // +0x04
-    void* m_pStream;                        // +0x08
-    void* m_pVoice;                         // +0x0C
-    void* m_pBuffer;                        // +0x10
-    long m_14;                              // +0x14
-    bool m_enabled;                         // +0x18
-    bool m_hardware;                        // +0x19
-    void Init();                            // 0x00C1C220
-    CAudioResources(void* owner, void* stream);
-};
+#include "libpk/CAudioResources.h"
+
 
 CAudioResources::CAudioResources(void* owner, void* stream)
-    : m_pOwner(owner), m_pStream(0), m_pVoice(0), m_pBuffer(0), m_enabled(true), m_hardware(false)
+    : PManager(static_cast<CSoundEventManager*>(owner)), m_pStream(0), m_pVoice(0), m_pBuffer(0), Headphones(true), SourcePositionsEnabled(false)
 {
     long type, detail;
     QueryDevice(&type, &detail);
     if (type == 1 || type == 2 || type == 4)
-        m_hardware = true;
+        SourcePositionsEnabled = true;
     m_pStream = stream;
     SetStreamFlags(0);
     CDefaultSettings settings;
     GetDefaultSettings(&settings);
     GetDefaultSettings(&settings);
-    SetMode(1, 0);
+    CODA_SetOutputConfig(C_OUTPUT_HEADPHONES, 0);
     SetCallback(0);
     m_pVoice = CreateVoice();
     Init();

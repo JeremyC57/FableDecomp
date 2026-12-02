@@ -1429,7 +1429,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1482	597	00c257e0	??H@YI?AVC3DVector@@ABV0@0@Z	partial	??H@YI || ?Add_00c257e0@@YI?AVC3DVector@@ABV1@0@Z
 1483	597	00c25970	?GetMagnitude@C3DVector@@QBEMXZ	partial	GetMagnitude
 1484	597	00c1ba70	?GetMaximum@CUnprovenPackedParameterRange@@QBEMXZ	partial	?GetDamage@CDamageRecord_00c199a0@@QAEMXZ || ?GetLoopEnd@CSoundPlayParameters@@QBEMXZ
-1485	597	00c20390	??0SEventRecord@@QAE@XZ	partial	??0CNavigationLayer@@QAE@XZ || ??0COcclusionBase_00c20390@@QAE@XZ || ??0CPosition_00c2bb10@@QAE@XZ || ??0CSoundPosition@@QAE@XZ
+1485	597	00c20390	??0SEventRecord@@QAE@XZ	open	??0CNavigationLayer@@QAE@XZ || ??0COcclusionBase_00c20390@@QAE@XZ || ??0CPosition_00c2bb10@@QAE@XZ || ??0CSoundPosition@@QAE@XZ
 1486	597	00c203a0	??0CMessageListOwner_00c203a0@@QAE@XZ	closed	
 1487	597	00c13140	?Play_00c13140@CSoundSystem_00c37840@@QAEJJJPBUCSoundPlayParams_00c37840@@@Z	open	?Play@CSoundEventManager@@QAEJJJPBUCPKVoiceParams@@@Z
 1491	598	00c62150	?GetHandleTable@CAmbientChannel@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z	partial	?GetHandleTable_00c62150@@YGPAUCHandleTable_00c62180@@J@Z
@@ -5180,7 +5180,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7103	land1011v	00b91710	?InvalidateAll@CEngineSceneGridCell@@AAEXXZ	closed	
 7104	land1011v	00bacdd0	?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	partial	?RegisterPrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXPAUCEngineInternalPrimitiveNative@@_N@Z
 7105	land1011v	00c11520	?SetEventPosition@CSoundEventManager@@UAEXJABUCSoundPositionVector@@@Z	open	?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z
-7106	land1011v	00c20390	??0CSoundPosition@@QAE@XZ	partial	??0CNavigationLayer@@QAE@XZ || ??0COcclusionBase_00c20390@@QAE@XZ || ??0CPosition_00c2bb10@@QAE@XZ || ??0SEventRecord@@QAE@XZ
+7106	land1011v	00c20390	??0CSoundPosition@@QAE@XZ	partial	??0CNavigationLayer@@QAE@XZ || ??0COcclusionBase_00c20390@@QAE@XZ || ??0CPosition_00c2bb10@@QAE@XZ
 7107	land1011v	00c21e20	?FindInChildThenSelf@CSoundEventSet@@QAEPAVCSoundEvent@@J@Z	partial	?Find@CObservable@@QAEPAUCObserver@@PAX@Z || ?Find@CObservable_00c11330@@QAEPAUCObserver_00c11330@@PAX@Z || ?Find@CObservable_00c114b0@@QAEPAUCObserver_00c114b0@@PAX@Z || ?Find@CObservable_00c11650@@QAEPAUCObserver_00c11650@@PAX@Z || ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z || FindInChildThenSelf
 7110	land1011v	00c3d090	?SetError@CCodaContext@@QAEXH@Z	partial	?SetError@CAudioSystem@@QAEXJ@Z
 7112	land1011v	00c59b00	?TimeToFrames@CSalBaseVoice@@KAHM@Z	partial	?SecondsToMixBlocks@@YAJM@Z
@@ -9239,8 +9239,8 @@ line	tag	address	correct_symbol	status	other_spellings
 11462	land1119nf95	005c2086	??0CCategory@NInventory@@QAE@ABV01@@Z	open	??0CCategory@@QAE@ABU0@@Z || ??0CElement44_005c2086@@QAE@ABU0@@Z
 11463	land1119nf95	0072d360	?SetPItemRemoved@CCreatureActionBase@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z	closed	
 11464	land1119nf95	00a82be0	??$__adjust_heap@PAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@HU12@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@std@@YIXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@HHU10@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@Z	closed	
-11465	land1119nf95	00c1c3f0	?TransformHelperPoint@@YA?AVC3DVector@@ABUC3DMatrix@@ABV1@@Z	closed	
-11466	land1119nf95	00c1c330	?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABUC3DMatrix@@ABV1@0@Z	closed	
+11465	land1119nf95	00c1c3f0	?TransformHelperPoint@@YA?AVC3DVector@@ABUC3DMatrix@@ABV1@@Z	open	?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
+11466	land1119nf95	00c1c330	?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABUC3DMatrix@@ABV1@0@Z	open	?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z
 11467	land1119nf95	009f4980	?Lock@CScratchBuffer@@QAE_NPAPAX@Z	closed	
 11468	land1119Bhand4db10	00c74850	?Set_ShelfLfHf@CFloatFilterParams@@QAEXMMMMI@Z	closed	
 11469	land1119Bhand4db10	00c783f0	?Translate@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z	closed	

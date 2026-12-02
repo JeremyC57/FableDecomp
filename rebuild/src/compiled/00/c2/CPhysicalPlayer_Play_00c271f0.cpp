@@ -1,6 +1,7 @@
+// Leaf: ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
+#include <string.h>
 // CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundEvent* event, SEventLevel* level, float pitch, float gain) -- under the audio module lock, start a sound event on this physical (CODA) player: create a 3D or 2D CODA source, fade envelope, sample description from the buffer's format (loop window, block-aligned start offset), the CODA sample, then position / range, pitch, sample, play cursor, play (looping) and volume
 // Grade: RELOCATION_MATCH 846v846 (VC7.1 RTM, /EHsc /MD; shared engine/C3DVector.h + opt-in FABLE_RETAIL_C3DVECTOR_SWAPYZ). Closer: the event position read through a named const reference (FITTED; the direct member and an inline const-ref accessor both rotate the tail's scratch registers and push ebp at entry).
-// Leaf: ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z
 // Flags: /EHsc /MD
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C271F0, 846 bytes (`ret 18h`, EH-framed). Descriptive names (no PDB or RTTI covers the libpk
 //   audio library): the reloc binding of the landed caller CSoundEvent::PlayPhysical 0x00C20A20. The player is the class the landed
@@ -11,6 +12,7 @@
 #define FABLE_RETAIL_C3DVECTOR_SWAPYZ                // C3DVector::SwapYZ() const decl (0x00C1C070)
 #include "libpk/PKCProtectionInstance.h"
 #include "engine/C3DVector.h"
+#include "engine/CodaPositionApi.h"
 
 extern PKCCriticalSection g_soundLock;             // 0x0143BAFC the audio library's module lock
 
@@ -39,7 +41,6 @@ CODASource* __stdcall AudioSystem_SetModeFlags(unsigned long flags);            
 CODASource* __stdcall AudioSystem_SetOutputFlags(unsigned long flags);               // 0x00C35EC0 (2D source)
 void __stdcall CODA_SetSourceEnvelope(CODASource* source, const SCodaEnvelope* envelope);   // 0x00C35B30
 CODASample* __stdcall CODA_BufferCreate(const SCodaSampleDesc* desc);                // 0x00C36080 (landed self row _CODA_BufferCreate@4)
-void __stdcall CODA_SetSourcePosition(CODASource* source, const C3DVector* position);   // 0x00C33FD0
 void __stdcall CODA_SetSourceRangeCallback(CODASource* source, CODARangeCallback callback, long user);   // 0x00C33F20
 void __stdcall CODA_SetSourcePropertyFCUnlessAccepted(CODASource* source, float value);  // 0x00C35F20
 void __stdcall CODA_SetSourceVolume(CODASource* source, float volume);              // 0x00C35AF0
@@ -75,12 +76,13 @@ struct CSoundEvent {
 };
 struct CPhysicalPlayer;
 struct CPlayerList { void Add(CPhysicalPlayer* player); };   // 0x00C21E90
-struct CSoundTicker { void Update(); };         // 0x00C1C460
+#include "libpk/CAudioResources.h"
+         // 0x00C1C460
 struct CSoundEventManager {
     unsigned char _pad000[0x2c];
     CPlayerList m_players;                      // +0x2C
     unsigned char _pad030[0x7bc - 0x30];
-    CSoundTicker* m_pTicker;                    // +0x7BC
+    CAudioResources* Resources;                    // +0x7BC
     float m_masterVolume;                       // +0x7C0
     unsigned char _pad7c4[0x7d0 - 0x7c4];
     float m_fadeInTime;                         // +0x7D0
@@ -186,7 +188,9 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
                 C3DVector position;
                 const C3DVector& eventPosition = desc->m_position;
                 position = eventPosition.SwapYZ();
-                CODA_SetSourcePosition(m_pSource, &position);
+                CVECTOR location;
+                memcpy(&location,&position,sizeof(location));
+                CODA_3DSourceSetPosition(m_pSource,&location);
                 CODA_SetSourceRangeCallback(m_pSource, FullRange, 0);
             }
         } else {
@@ -197,7 +201,7 @@ void CPhysicalPlayer::Play(CSoundEventManager* manager, SPlayDesc* desc, CSoundE
         CODA_SetSourcePitch(m_pSource, pitch);
         AudioObject_SetSource(m_pSource, m_pSample);
         CODA_SourceSetPlayCursor(m_pSource, offset);
-        manager->m_pTicker->Update();
+        manager->Resources->UpdateSourcePositions();
         CODA_SourcePlay(m_pSource, IsLooping());
         if (!m_b3D)
             gain *= manager->m_masterVolume;

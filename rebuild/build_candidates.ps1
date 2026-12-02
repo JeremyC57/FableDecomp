@@ -29,6 +29,22 @@ $newestDependencyWrite = if ($dependencyFiles.Count -gt 0) {
 
 $catalog = @(
     [pscustomobject]@{
+        Address = '01212472'
+        Module = '_global'
+        Source = '01/21/global_Unwind01212472_01212472.cpp'
+        TestSource = '01/21/global_Unwind01212472_01212472_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /d2inlT1'
+        PassPattern = '01212472_TEST PASS'
+    },
+    [pscustomobject]@{
+        Address = '00c1c460'
+        Module = 'CAudioResources'
+        Source = '00/c1/CAudioResources_UpdateSourcePositions_00c1c460.cpp'
+        TestSource = '00/c1/CAudioResources_UpdateSourcePositions_00c1c460_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /d2inlT1'
+        PassPattern = '00c1c460_TEST PASS'
+    },
+    [pscustomobject]@{
         Address = '00896df0'
         Module = 'CGameScriptInterface'
         Source = '00/89/CGameScriptInterface_KickOffCreditsScreen_00896df0.cpp'
@@ -183487,9 +183503,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c20390'
-        Module = 'SEventRecord'
-        Source = '00/c2/SEventRecord_SEventRecord_00c20390.cpp'
-        TestSource = '00/c2/SEventRecord_SEventRecord_00c20390_test.cpp'
+        Module = 'CSoundPosition'
+        Source = '00/c2/CSoundPosition_CSoundPosition_00c20390.cpp'
+        TestSource = '00/c2/CSoundPosition_CSoundPosition_00c20390_test.cpp'
         PassPattern = '00c20390_TEST PASS'
     }
     [pscustomobject]@{
@@ -186252,9 +186268,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1c6a0'
-        Module = '_unattributed'
-        Source = '00/c1/unattributed_Update00c1c6a0_00c1c6a0.cpp'
-        TestSource = '00/c1/unattributed_Update00c1c6a0_00c1c6a0_test.cpp'
+        Module = 'CAudioResources'
+        Source = '00/c1/CAudioResources_Update_00c1c6a0.cpp'
+        TestSource = '00/c1/CAudioResources_Update_00c1c6a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c1c6a0_TEST PASS'
     }
@@ -187196,9 +187212,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10a90'
-        Module = '_unattributed'
-        Source = '00/c1/unattributed_SetMode00c10a90_00c10a90.cpp'
-        TestSource = '00/c1/unattributed_SetMode00c10a90_00c10a90_test.cpp'
+        Module = 'CSoundEventManager'
+        Source = '00/c1/CSoundEventManager_EnableHRTFHemisphereMirroring_00c10a90.cpp'
+        TestSource = '00/c1/CSoundEventManager_EnableHRTFHemisphereMirroring_00c10a90_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c10a90_TEST PASS'
     }
@@ -187340,9 +187356,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c10d40'
-        Module = '_unattributed'
-        Source = '00/c1/unattributed_SetEnabled00c10d40_00c10d40.cpp'
-        TestSource = '00/c1/unattributed_SetEnabled00c10d40_00c10d40_test.cpp'
+        Module = 'CSoundEventManager'
+        Source = '00/c1/CSoundEventManager_SetOutputConfig_00c10d40.cpp'
+        TestSource = '00/c1/CSoundEventManager_SetOutputConfig_00c10d40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c10d40_TEST PASS'
     }
@@ -234958,9 +234974,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c1c620'
-        Module = 'CWorld'
-        Source = '00/c1/CWorld_SetAsPaused_00c1c620.cpp'
-        TestSource = '00/c1/CWorld_SetAsPaused_00c1c620_test.cpp'
+        Module = 'CAudioResources'
+        Source = '00/c1/CAudioResources_SetHeadphones_00c1c620.cpp'
+        TestSource = '00/c1/CAudioResources_SetHeadphones_00c1c620_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00c1c620_TEST PASS'
     }
@@ -368288,8 +368304,9 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c1c3f0'
         Module = '_global'
-        Source = '00/c1/global_TransformHelperPoint00c1c3f0_00c1c3f0.cpp'
-        TestSource = '00/c1/global_TransformHelperPoint00c1c3f0_00c1c3f0_test.cpp'
+        Source = '00/c1/global_TransformHelperPoint_00c1c3f0.cpp'
+        TestSource = '00/c1/global_TransformHelperPoint_00c1c3f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT1'
         PassPattern = '00c1c3f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -400221,8 +400238,9 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c1c330'
         Module = '_global'
-        Source = '00/c1/global_AIMatrixPointHelper00c1c330_00c1c330.cpp'
-        TestSource = '00/c1/global_AIMatrixPointHelper00c1c330_00c1c330_test.cpp'
+        Source = '00/c1/global_TransformPointThroughMirroredFrame_00c1c330.cpp'
+        TestSource = '00/c1/global_TransformPointThroughMirroredFrame_00c1c330_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT1'
         PassPattern = '00c1c330_TEST PASS'
     }
     [pscustomobject]@{
@@ -405583,6 +405601,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c1/global_BuildViewMatrix_00c1bf00.cpp'
         TestSource = '00/c1/global_BuildViewMatrix_00c1bf00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT1'
         PassPattern = '00c1bf00_TEST PASS'
     }
     [pscustomobject]@{

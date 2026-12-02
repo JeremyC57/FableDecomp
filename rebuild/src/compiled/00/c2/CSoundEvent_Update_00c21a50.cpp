@@ -1,12 +1,12 @@
 // CSoundEvent::Update(CSoundEventManager* manager, unsigned long changes) -- per-frame event update: after the any-state check poll the tracked parameter sources, merge the manager's change bits into the event's; with changes pending push gain (bit 2), pitch (bit 1) and the 3D record or distance (bit 4) to the player that carries the event, then on a gain/3D change move between virtual and physical playback (positive gain while virtual: restart; no gain while waiting or physical: go virtual); the change bits are cleared
 // Leaf: ?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C21A50, 325 bytes, thiscall `ret 8`; 0x10-byte frame (the SEventRecord local at
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C21A50, 325 bytes, thiscall `ret 8`; 0x10-byte frame (the CSoundPosition local at
 //   [esp+10h]; the distance float homed in the dead `manager` slot).
 // Class: CSoundEvent, the 0xB4-byte libpk sound event (vtable 0x012B3674, state word +0xAC, change bits +0xA8, parameter
 //   block +0x38, embedded virtual player +0x78 with vtable 0x012B37DC): every callee here is a CSoundEvent method already
 //   landed under that class (GetActivePlayer 0x00C20750, HasPositiveGain 0x00C20CB0, IsWaitingOrPlayingPhysical 0x00C207C0,
 //   ReturnToIdle 0x00C21560, PlayVirtual 0x00C20B00) or a CSoundParams method on +0x38 (GetPitch 0x00C34410, GetGain
-//   0x00C34440, GetDistance 0x00C345F0, GetRecord 0x00C34600). Its only caller is the manager's event loop 0x00C128C0
+//   0x00C34440, GetDistance 0x00C345F0, GetValue 0x00C34600). Its only caller is the manager's event loop 0x00C128C0
 //   (`push manager->+0x7C8 ; push manager ; mov ecx,event`). Names descriptive (libpk has no PDB/RTTI); the manifest label
 //   "Display_UpdateWithFlags" is propagated.
 // Callees not landed: UpdateTrackedParameters 0x00C213C0 (polls the manager's +0x7CC source for the +0x60/+0x68/+0x70 values
@@ -18,13 +18,8 @@
 //   only the Update leaf is this row.
 struct CSoundEventManager;
 
-struct SEventRecord {                       // 16 bytes: three words and a flag byte
-    void* m_a;
-    void* m_b;
-    void* m_c;
-    unsigned char m_flag;
-    SEventRecord();                         // 0x00C20390 (zeroes all four)
-};
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#include "libpk/CSoundPosition.h"
 
 struct CSoundPlayer {                       // polymorphic player: the embedded virtual one (+0x78) or the physical one (+0xA0)
     virtual void SetPitch(float pitch);                                 // slot 0 (+0x00)
@@ -34,17 +29,17 @@ struct CSoundPlayer {                       // polymorphic player: the embedded 
     virtual void Update();                  // slot 4 (+0x10)
     virtual void Finish();                  // slot 5 (+0x14; the virtual player's 0x00C35450 sets +0x10 = 3, clears +8)
     virtual void SetDistance(float distance);       // slot 6 (+0x18)
-    virtual void SetRecord(SEventRecord* record);   // slot 7 (+0x1C)
+    virtual void SetRecord(CSoundPosition* record);   // slot 7 (+0x1C)
 };
 
 struct CSoundParams {                       // +0x38
-    unsigned char _pad00[0x10];
+    CQuadHolder PositionHolder;
     long m_mode;                            // +0x10 (event +0x48)
     unsigned char _pad14[0x40 - 0x14];
     float GetPitch(CSoundEventManager* manager);   // 0x00C34410
     float GetGain(CSoundEventManager* manager);    // 0x00C34440
     float GetDistance();                    // 0x00C345F0
-    SEventRecord GetRecord() const;         // 0x00C34600 (hidden result)
+             // 0x00C34600 (hidden result)
 };
 
 struct CSoundEvent {                        // 0xB4 bytes, vtable 0x012B3674 (12 slots, no RTTI)
@@ -114,7 +109,7 @@ void CSoundEvent::Update(CSoundEventManager* manager, unsigned long changes)
         if (m_dirty & 4) {
             if (m_params.m_mode) {
                 player->SetGain(manager, m_params.GetGain(manager));
-                SEventRecord record = m_params.GetRecord();
+                CSoundPosition record = m_params.PositionHolder.GetValue();
                 player->SetRecord(&record);
             } else {
                 float distance = m_params.GetDistance();

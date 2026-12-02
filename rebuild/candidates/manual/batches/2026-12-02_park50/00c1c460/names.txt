@@ -1,0 +1,55 @@
+DEBT 00000000 +11    agree_unverified __except_list
+DEBT 00c0ffc0 +25    agree_unverified ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z
+DEBT 00c0ffe0 +53    agree_unverified ??1PKCProtectionInstance@@QAE@XZ
+DESC 00c10a90 self   agree_unverified ?EnableHRTFHemisphereMirroring@CSoundEventManager@@UAEX_N@Z
+DESC 00c1c460 +42    agree_unverified ?UpdateSourcePositions@CAudioResources@@QAEXXZ
+DEBT 0143bb14 +1c    split_unknown    ?g_settingsLock@@3VPKCCriticalSection@@A   [landed: ?g_AtmosProfileSection_0143bb14@@3PAEA,?g_AudioProfileSection_0143bb14@@3PAEA,?g_SteeringTimer@@3PADA,?g_lock_0143bb14@@3UCGlobalLockTarget@@A,?g_lock_0143bb14@]
+NAME_GATE PASS
+DEBT 00000000 +11    agree_unverified __except_list
+DEBT 00c0ffc0 +25    agree_unverified ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z
+DEBT 00c0ffe0 +53    agree_unverified ??1PKCProtectionInstance@@QAE@XZ
+DESC 00c10d40 self   agree_unverified ?SetOutputConfig@CSoundEventManager@@UAEHW4EOutputConfigs@CEngine@LHA@@@Z
+DESC 00c1c620 +42    agree_unverified ?SetHeadphones@CAudioResources@@QAEX_N@Z
+DEBT 0143bb14 +1c    split_unknown    ?g_settingsLock@@3VPKCCriticalSection@@A   [landed: ?g_AtmosProfileSection_0143bb14@@3PAEA,?g_AudioProfileSection_0143bb14@@3PAEA,?g_SteeringTimer@@3PADA,?g_lock_0143bb14@@3UCGlobalLockTarget@@A,?g_lock_0143bb14@]
+NAME_GATE PASS
+DESC 00c1bf00 self   agree_unverified ?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z
+DESC 00c1d1c0 +a3    agree_unverified ?InvertMatrix3x4@@YIXPAVCMatrix3x4@@ABV1@@Z
+DESC 00c256a0 +79    agree_unverified ?DotProduct@C3DVector@@QBEMABV1@@Z
+OK   00c25860 +11    split_fixable    ?Cross@C3DVector@@QBE?BV1@ABV1@@Z   [landed: ?CrossProduct@C3DVector@@QBE?AV1@ABV1@@Z]
+NAME_GATE PASS
+DESC 00c1c330 self   agree_unverified ?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z
+NAME_GATE PASS
+DESC 00c1c3f0 self   agree_unverified ?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
+NAME_GATE PASS
+DEBT 00000000 +11    agree_unverified __except_list
+DEBT 00c0ffc0 +8c    agree_unverified ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z
+DEBT 00c0ffe0 +19b   agree_unverified ??1PKCProtectionInstance@@QAE@XZ
+DEBT 00c13700 +b8    split_unknown    ?Get@?$PKCFrallocStatic@UCPlaybackSlot@@@@QAEPAUCPlaybackSlot@@K@Z   [landed: ?Get@CCheckedArray@@QAEPAUCEntry@@K@Z,?Get@CPlaybackPool_00c127c0@@QAEPAUCPlaybackSlot_00c127c0@@K@Z]
+DESC 00c1bf00 +7e    agree_unverified ?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z
+DESC 00c1bfb0 +45    agree_unverified ?SwapYZ@@YI?AVC3DVector@@ABV1@@Z
+DESC 00c1bff0 +153   agree_unverified ?Copy@C3DVector@@QBE?AU_CVECTOR@@XZ
+DESC 00c1c330 +131   agree_unverified ?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z
+DESC 00c1c3f0 +114   agree_unverified ?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
+DESC 00c1c460 self   agree_unverified ?UpdateSourcePositions@CAudioResources@@QAEXXZ
+DESC 00c33690 +1a3   agree_unverified _CODA_Commit@0
+DESC 00c33fd0 +175   agree_unverified _CODA_3DSourceSetPosition@8
+DESC 00c34600 +e8    agree_unverified ?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ
+DESC 0143bafc +83    agree_unverified ?g_soundLock@@3VPKCCriticalSection@@A
+NAME_GATE PASS
+DEBT 00000000 +15    agree_unverified __except_list
+DEBT 00c0ffc0 +31    agree_unverified ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z
+DEBT 00c0ffe0 +66    agree_unverified ??1PKCProtectionInstance@@QAE@XZ
+DESC 00c1c460 +55    agree_unverified ?UpdateSourcePositions@CAudioResources@@QAEXXZ
+DESC 00c1c620 self   agree_unverified ?SetHeadphones@CAudioResources@@QAEX_N@Z
+DESC 00c335c0 +4e    agree_unverified _CODA_SetOutputConfig@8
+DESC 0143bafc +25    agree_unverified ?g_soundLock@@3VPKCCriticalSection@@A
+NAME_GATE PASS
+DEBT 00000000 +11    agree_unverified __except_list
+DEBT 00c0ffc0 +25    agree_unverified ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z
+DEBT 00c0ffe0 +45    agree_unverified ??1PKCProtectionInstance@@QAE@XZ
+DESC 00c1c460 +34    agree_unverified ?UpdateSourcePositions@CAudioResources@@QAEXXZ
+DESC 00c1c6a0 self   agree_unverified ?Update@CAudioResources@@QAEXXZ
+DESC 0143bafc +1c    agree_unverified ?g_soundLock@@3VPKCCriticalSection@@A
+NAME_GATE PASS
+DESC 00c34600 self   agree_unverified ?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ
+NAME_GATE PASS

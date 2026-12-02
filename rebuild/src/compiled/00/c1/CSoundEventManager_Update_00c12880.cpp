@@ -1,5 +1,5 @@
-// CSoundEventManager::Update() -- EH-framed per-tick update under a scoped lock over the global @ 0x0143BB14: every active event of the pool at +0x5c (count at +0x60, accessor @ 0x00C13620, CSoundEvent::IsActive @ 0x00C20840) is applied with `this` and the flags at +0x7c8 (@ 0x00C21A50); then the flags are cleared, the pending events assigned (AssignPendingItems @ 0x00C10CD0), the step @ 0x00C12040 run and the owned part at +0x7bc finished (@ 0x00C1C6A0)
 // Leaf: ?Update@CSoundEventManager@@QAEXXZ
+// CSoundEventManager::Update() -- EH-framed per-tick update under a scoped lock over the global @ 0x0143BB14: every active event of the pool at +0x5c (count at +0x60, accessor @ 0x00C13620, CSoundEvent::IsActive @ 0x00C20840) is applied with `this` and the flags at +0x7c8 (@ 0x00C21A50); then the flags are cleared, the pending events assigned (AssignPendingItems @ 0x00C10CD0), the step @ 0x00C12040 run and the owned part at +0x7bc finished (@ 0x00C1C6A0)
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Vendor naming wave V1 (one address, one name): 0x00C21A50 ?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z (was ?Apply@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z)
 // Naming (naming wave 21, DECISIONS_W20_RESOLVED): CAudioOwner -> CSoundSystem, the one class name for vtable 0x012B1E24 (the libpk sound system CreateSoundSystem_00c096e0 0x00C096E0 returns and the landed CSoundManagerLH ctor 0x00A3EF00 drives; descriptive, libpk has no PDB).
@@ -31,13 +31,14 @@ struct CSoundEventPool {             // +0x5c
     unsigned long GetCount() const { return m_count; }
 };
 
-struct COwner_00c12880 { void Finish(); };   // 0x00C1C6A0
+#include "libpk/CAudioResources.h"
+   // 0x00C1C6A0
 
 struct CSoundEventManager {
     unsigned char _pad[0x5c];
     CSoundEventPool m_events;               // +0x5c
     unsigned char _pad2[0x758];
-    COwner_00c12880* m_pOwner;             // +0x7bc
+    CAudioResources* Resources;             // +0x7bc
     unsigned char _pad3[8];
     unsigned long m_flags;                 // +0x7c8
     void AssignPendingItems();             // 0x00C10CD0
@@ -56,5 +57,5 @@ void CSoundEventManager::Update()
     m_flags = 0;
     AssignPendingItems();
     Rebuild();
-    m_pOwner->Finish();
+    Resources->Update();
 }

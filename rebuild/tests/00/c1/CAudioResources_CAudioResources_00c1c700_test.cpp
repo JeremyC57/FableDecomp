@@ -1,64 +1,56 @@
-// Behaviour test for 00c1c700: CAudioResources::CAudioResources(owner, stream) -- record the owner, flag hardware for device types 1/2/4, store the stream, configure the library and create the voice, then Init
+#include <cassert>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#define FABLE_RETAIL_CODA_OUTPUT_CONFIG
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#include "libpk/SoundPosition.h"
 
-static long g_type; static int g_step = 0; static int g_seq[8]; static long g_flags = -1, g_mode = -1, g_modeArg = -1;
-static void* g_callback = (void*)1; static int g_voice;
-struct CDefaultSettings { unsigned int Words[0x28]; };
+#include "../tests/00/c1/PositionalAudioManagerFixture.inc"
 
-static void QueryDevice(long* type, long* detail) { *type = g_type; *detail = 7; g_seq[g_step++] = 1; }
-static void SetStreamFlags(long flags) { g_flags = flags; g_seq[g_step++] = 2; }
-static void GetDefaultSettings(CDefaultSettings* out) { out->Words[0] = 0; g_seq[g_step++] = 3; }
-static void SetMode(long mode, long arg) { g_mode = mode; g_modeArg = arg; g_seq[g_step++] = 4; }
-static void SetCallback(void* callback) { g_callback = callback; g_seq[g_step++] = 5; }
-static void* CreateVoice() { g_seq[g_step++] = 6; return &g_voice; }
+PKCCriticalSection g_soundLock, g_settingsLock;
+PKCCriticalSection::PKCCriticalSection() {}
+PKCCriticalSection::~PKCCriticalSection() {}
+static unsigned entered, left, depth, updates, outputs;
+static PKCCriticalSection* wantedLock;
+static CAudioResources* expectedResource;
+static COUTPUTCONFIG outputMode;
+static bool requested;
 
-struct CAudioResources {
-    virtual void v00() { }
-    void* m_pOwner;
-    void* m_pStream;
-    void* m_pVoice;
-    void* m_pBuffer;
-    long m_14;
-    bool m_enabled;
-    bool m_hardware;
-    int m_initCalls;
-    void* m_streamAtInit;
-    void Init() { ++m_initCalls; m_streamAtInit = m_pStream; g_seq[g_step++] = 7; }
-    CAudioResources(void* owner, void* stream)
-        : m_pOwner(owner), m_pStream(0), m_pVoice(0), m_pBuffer(0), m_enabled(true), m_hardware(false), m_initCalls(0)
-    {
-        long type, detail;
-        QueryDevice(&type, &detail);
-        if (type == 1 || type == 2 || type == 4)
-            m_hardware = true;
-        m_pStream = stream;
-        SetStreamFlags(0);
-        CDefaultSettings settings;
-        GetDefaultSettings(&settings);
-        GetDefaultSettings(&settings);
-        SetMode(1, 0);
-        SetCallback(0);
-        m_pVoice = CreateVoice();
-        Init();
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) : m_pSection(section), m_tick(0) {
+    assert(section==wantedLock && depth==0);
+    ++entered; ++depth;
+}
+PKCProtectionInstance::~PKCProtectionInstance() {
+    assert(m_pSection==wantedLock && depth==1);
+    ++left; --depth;
+}
+extern "C" int FABLE_STDCALL CODA_SetOutputConfig(COUTPUTCONFIG config, int separation) {
+    assert(separation==0);
+    outputMode=config; ++outputs;
+    return 1;
+}
+void CAudioResources::Tick() { std::abort(); }
+struct CDefaultSettings { unsigned long Words[0x28]; };
+static unsigned expectedCall, device;
+static int voice;
+void FABLE_STDCALL QueryDevice(long* type,long* detail) { assert(expectedCall++==0); *type=device; *detail=777; }
+void FABLE_STDCALL SetStreamFlags(long flags) { assert(expectedCall++==1 && flags==0); }
+void FABLE_STDCALL GetDefaultSettings(CDefaultSettings* out) {
+    assert(expectedCall==2 || expectedCall==3); ++expectedCall; std::memset(out,0xa5,sizeof(*out));
+}
+void FABLE_STDCALL SetCallback(void* value) { assert(expectedCall++==4 && !value && outputs==1); }
+void* FABLE_STDCALL CreateVoice() { assert(expectedCall++==5); return &voice; }
+void CAudioResources::Init() { assert(expectedCall++==6); }
+int main() {
+    CSoundEventManager manager;
+    for (device=0;device<256;++device) for (int stream=0;stream<2;++stream) {
+        expectedCall=outputs=0;
+        void* selected=stream?static_cast<void*>(&manager):0;
+        CAudioResources value(&manager,selected);
+        assert(value.PManager==&manager && value.m_pStream==selected && !value.m_pBuffer);
+        assert(value.m_pVoice==&voice && value.Headphones && (value.SourcePositionsEnabled==(device==1 || device==2 || device==4)));
+        assert(expectedCall==7 && outputs==1 && outputMode==C_OUTPUT_HEADPHONES);
     }
-};
-
-int main()
-{
-    int owner, stream;
-    long types[6] = { 0, 1, 2, 3, 4, 5 };
-    bool hw[6] = { false, true, true, false, true, false };
-    for (int i = 0; i < 6; ++i) {
-        g_type = types[i]; g_step = 0;
-        CAudioResources r(&owner, &stream);
-        if (r.m_hardware != hw[i] || !r.m_enabled || r.m_pOwner != &owner || r.m_pStream != &stream || r.m_pBuffer != 0) {
-            std::printf("00c1c700_TEST FAIL\n"); return 1;
-        }
-        if (r.m_pVoice != &g_voice || r.m_initCalls != 1 || r.m_streamAtInit != &stream) { std::printf("00c1c700_TEST FAIL\n"); return 1; }
-    }
-    int expect[8] = { 1, 2, 3, 3, 4, 5, 6, 7 };
-    for (int i = 0; i < 8; ++i) if (g_seq[i] != expect[i]) { std::printf("00c1c700_TEST FAIL\n"); return 1; }
-    if (g_flags != 0 || g_mode != 1 || g_modeArg != 0 || g_callback != 0) { std::printf("00c1c700_TEST FAIL\n"); return 1; }
-    std::printf("00c1c700_TEST PASS\n");
-    return 0;
+    std::puts("00c1c700_TEST PASS 512");return 0;
 }

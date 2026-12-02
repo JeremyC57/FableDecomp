@@ -21,23 +21,27 @@ class CSoundSample;
 #include "engine/C3DVector.h"
 #endif
 #include "libpk/CStreamSoundBank.h"
+#include "engine/LHA_CEngine.h"
 #include "libpk/CPKVoiceParams.h"
+#ifdef FABLE_RETAIL_POSITIONAL_AUDIO_RESOURCES
+struct CAudioResources;
+#endif
 struct Input;
 struct CSoundPosition;
 class CSoundEvent;
 // First15native virtual entries012B2748..012B2780; later unused entries omitted.
-// Existing names absent from game PDBs; names/prototypes follow independent native bodies/callers.
+// Slots +08 and +24 match the LHA::CEngine interface in both original PDBs.
 struct CSoundEventManager {
  virtual void AddToWorld(void*);
  virtual void SetMember888(long);
- virtual void SetWorldMode(bool);
+ virtual void EnableHRTFHemisphereMirroring(bool);
  virtual void SetMember7cc(long);
  virtual void* GetWorldSelection();
  virtual void* FindInWorld(void*);
  virtual void SetMember884(unsigned char);
  virtual void SetWorldGain(float);
  virtual float GetWorldGain();
- virtual long SetWorldEnabled(void*);
+ virtual int SetOutputConfig(LHA::CEngine::EOutputConfigs);
  virtual int IsWorldRunning();
  virtual long SetWorldState(void*);
  virtual void SetListenerFrame(const CSoundPosition*,const CSoundPosition*,const CSoundPosition*);
@@ -68,7 +72,14 @@ struct CSoundEventManager {
  unsigned char Unrecovered04[0x28];
 #endif
  CSoundEventSet m_events;
-#if defined(FABLE_RETAIL_STREAMED_TYPED_MANAGER_PASS23)
+#if defined(FABLE_RETAIL_POSITIONAL_AUDIO_RESOURCES)
+ unsigned char Unrecovered7b0[8];
+ long StreamOwner;
+ CAudioResources* Resources;                            // +7BC, constructed in 00C11D00
+ unsigned char Unrecovered7c0[0xC5];
+ bool HemisphereMirroringEnabled;
+ unsigned char Unrecovered886[6];
+#elif defined(FABLE_RETAIL_STREAMED_TYPED_MANAGER_PASS23)
  // Combined independently proven streamed/listener fields; existing profiles unchanged.
  unsigned char Unrecovered7b0[8];
  long StreamOwner;

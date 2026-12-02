@@ -5084,11 +5084,9 @@ __imp__memmove	01440144	00c0d970
 ?FableVtbl_CChunkedFileChunk_c10a10@@3PAPAXA	012b2644	00c10a10
 @FableBaseDtor_c10a10@4	00c10940	00c10a10
 ??0CNavigationLayer@@QAE@XZ	00c20390	00c10a30
-?Update@CTarget_00c10a90@@QAEXXZ	00c1c460	00c10a90
 ?Add@CTarget_00c10b30@@QAEXPAX@Z	00c1bed0	00c10b30
 ?Get@CTarget_00c10ba0@@QAEPAXXZ	00c1c030	00c10ba0
 ?Find@CTarget_00c10c10@@QAEPAXPAX@Z	00c1bec0	00c10c10
-?SetHidden@CTarget_00c10d40@@QAEX_N@Z	00c1c620	00c10d40
 ?Helper_00c1bd80@@YGXPAX@Z	00c1bd80	00c10dd0
 ?Equals@C3DVector_00c10e50@@QBI_NABU1@@Z	00c256f0	00c10e50
 ?Update@COwner_00c10e50@@QAEXABUC3DVector_00c10e50@@00@Z	00c1c280	00c10e50
@@ -5124,7 +5122,6 @@ __imp__memmove	01440144	00c0d970
 ?Get@CEntityArray_00c12270@@QAEPAUCEntity_00c12270@@K@Z	00c13620	00c12270
 ?OnCreated@CEntity_00c12270@@QAEXPAUCTCHero_00c12270@@@Z	00c21700	00c12270
 ?IsWaiting@CSoundEvent@@QAEJXZ	00c20ef0	00c125e0
-?Finish@COwner_00c12880@@QAEXXZ	00c1c6a0	00c12880
 ?Rebuild@CSoundEventManager@@QAEXXZ	00c12040	00c12880
 ?Bind@CQuery_00c12d50@@QAEXPAX@Z	00c27c10	00c12d50
 ?Resolve@CCombatGeometry_00c12d50@@QAEPAUCHit_00c12d50@@PAX0PAUCQuery_00c12d50@@J@Z	00c12cd0	00c12d50
@@ -5260,9 +5257,6 @@ _Flush_00c336a0	00c336a0	00c1c110
 ?Method@CClass_00c1c220@@QAEXJ@Z	00c1c210	00c1c220
 ??_7CTripleResource_00c1c230@@6B@	012b3290	00c1c230
 ?ReleaseC_00c334f0@@YGXPAX@Z	00c334f0	00c1c230
-?LibNotifyWorldState@@YG_NJJ@Z	00c335c0	00c1c620
-?Refresh@CWorld@@QAEXXZ	00c1c460	00c1c620
-?Step@CTCInventoryMagic_00c1c6a0@@QAEXXZ	00c1c460	00c1c6a0
 ?Atan2@@YGMMM@Z	00c1cab0	00c1cc10
 ?RotateA@CMatrix3x4@@QAEXM@Z	00c1c990	00c1cc10
 ?RotateB@CMatrix3x4@@QAEXM@Z	00c1c900	00c1cc10
@@ -10223,7 +10217,6 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?Init@CAudioResources@@QAEXXZ	00c1c220	00c1c700
 ?QueryDevice@@YGXPAJ0@Z	00c33590	00c1c700
 ?SetCallback@@YGXPAX@Z	00c33670	00c1c700
-?SetMode@@YGXJJ@Z	00c335c0	00c1c700
 ?SetStreamFlags@@YGXJ@Z	00c33600	00c1c700
 ?FramesRemaining@CScriptModuleTimer@@QAEKXZ	00c1d7d0	00c1d820
 ??0?$PKCOneShotQueue@USFileReply@@@@QAE@XZ	00c1dd50	00c1df50
@@ -10241,10 +10234,8 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z	00c351b0	00c20880
 ?Start@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	00c26410	00c20950
 ?Stop@CSoundChannel@@QAEXPAUCSoundEventManager@@J@Z	00c26480	00c209c0
-??0SEventRecord@@QAE@XZ	00c20390	00c20a20
 ?GetDistance@CSoundParams@@QAEMXZ	00c345f0	00c20a20
 ?GetGain@CSoundParams@@QAEMPAUCSoundEventManager@@@Z	00c34440	00c20a20
-?GetRecord@CSoundParams@@QBE?AUSEventRecord@@XZ	00c34600	00c20a20
 ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	00c271f0	00c20a20
 ?Detach@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@@Z	00c27a60	00c20b50
 ?GetActivePlayer@CSoundEvent@@QAEPAUCSoundPlayer@@XZ	00c20750	00c20be0
@@ -21909,7 +21900,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?GetAlignedDuration@CSequenceClient00c1e9f0@@QAEJXZ	00c1e9f0	00c1e280
 ?GetSequencePhase@CSequenceClient00c1e9f0@@QAEJXZ	00c1e9c0	00c1e280
 ??1CVtable_012b4fbc@@QAE@XZ	00c349c0	00c1f550
-?GetValue@CQuadHolder@@QBE?AUSQuad@@XZ	00c34600	00c21040
 ??0CVtable_012b3858@@QAE@PAX@Z	00c22240	00c22260
 ??1CSoundEvent@@QAE@XZ	00c207f0	00c23ba0
 ??0PKCCriticalSection@@QAE@XZ	00c1c810	00c26c10
@@ -30517,7 +30507,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ?GetLoopEnd@CAudioFormat@@QBEKXZ	00c2d910	00c271f0
 ?GetLoopStart@CAudioFormat@@QBEKXZ	00c2d900	00c271f0
 ?HasLoop@CAudioFormat@@QAEJXZ	00c2d8e0	00c271f0
-?Update@CSoundTicker@@QAEXXZ	00c1c460	00c271f0
 ?UpdateManagerTime@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@@Z	00c271e0	00c271f0
 _AudioObject_SetSource@8	00c35990	00c271f0
 _AudioSystem_SetModeFlags@4	00c33dc0	00c271f0
@@ -40871,3 +40860,15 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z	00c3da00	00c335c0
 ?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z	00c3ea90	00c3da00
 ?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z	00c3d710	00c3da00
+?SwapYZ@@YI?AVC3DVector@@ABV1@@Z	00c1bfb0	00c1c460
+?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z	00c1bf00	00c1c460
+?GetValue@CQuadHolder@@QBE?AUCSoundPosition@@XZ	00c34600	00c1c460
+?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z	00c1c3f0	00c1c460
+?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z	00c1c330	00c1c460
+?Copy@C3DVector@@QBE?AU_CVECTOR@@XZ	00c1bff0	00c1c460
+_CODA_Commit@0	00c33690	00c1c460
+?Cross@C3DVector@@QBE?BV1@ABV1@@Z	00c25860	00c1bf00
+_CODA_SetOutputConfig@8	00c335c0	00c1c620
+?UpdateSourcePositions@CAudioResources@@QAEXXZ	00c1c460	00c1c620
+?SetHeadphones@CAudioResources@@QAEX_N@Z	00c1c620	00c10d40
+?Update@CAudioResources@@QAEXXZ	00c1c6a0	00c12880

@@ -46,10 +46,7 @@ struct CVtable_012b401c { unsigned char _body[0x40]; CVtable_012b401c(void* owne
 struct CAudioDevice {
     float GetDefaultRateRatio();                            // 0x00C1C0B0 (landed; `this` unused)
 };
-struct CAudioResources {                                    // vtable 0x012B3290 (landed 0x00C1C700)
-    unsigned char _body[0x1c];
-    CAudioResources(void* owner, void* stream);             // 0x00C1C700
-};
+#include "libpk/CAudioResources.h"
 struct SThreadParams_00c355e0 {                             // landed CTimerHost spelling: stack size and priority
     unsigned long m_stackSize;
     long m_priority;

@@ -1,6 +1,6 @@
 // CSoundEvent::Describe(CSoundEventManager* manager) -- the trace description of one sound event: "EventId(<id>), Priority=<p>, State='<state>', offset(..), loops(..), " + behaviour emitter + 2D/3D position + base / user gain, returned by value
 // Leaf: ?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z
-// Vendor naming wave V1 (one address, one name): 0x00C34600 ?GetValue@CQuadHolder@@QBE?AUSQuad@@XZ (was ?GetRecord@CSoundParams@@QBE?AUSEventRecord@@XZ)
+// The holder returns the shared event position. The describe routine prints its coordinates and head-relative flag.
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C21040, 684 bytes (body to the `ret 8` at 0x00C212D3; the 5-entry state jump table at
 //   0x00C212D8 follows it), EH-framed, hidden CString result.
@@ -18,7 +18,7 @@
 // Layout: +0x0C event id, +0x14 priority, +0x24 behaviour emitter id, +0x38 the parameter block (its 2D pan +0x28 = event +0x60,
 //   base gain +0x2C, user gain +0x30: the landed setters 0x00C34580 / 0x00C34500 write those words), +0xAC state, +0xB0 in-behaviour
 //   flag. The level record (gain float, loop count long) and the 16-byte position record (x, y, z, head-relative flag) are the
-//   landed SEventLevel / SQuad.
+//   landed SEventLevel / CSoundPosition.
 // Shape: each output line is one chained `<<` expression (VC evaluates the double arguments of the whole chain first, which
 //   is why retail stores two or three doubles before the first call); the first chain builds a CString temporary that copy-
 //   constructs the local; `return s;` copies into the hidden result (no NRVO in VC7.1).
@@ -32,21 +32,10 @@ struct SEventLevel {                         // the 8-byte level record (GetLeve
     long m_loops;                            // +4
 };
 
-struct SQuad {                        // 16 bytes: the 3D position and the head-relative flag
-    float m_x;
-    float m_y;
-    float m_z;
-    bool m_headRelative;
-};
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_EVENT_MIX_FIELDS
+#include "libpk/CSoundPosition.h"
 
-struct CQuadHolder {                        // +0x38 (0x40 bytes)
-    unsigned char _pad00[0x28];
-    float m_pan;                             // +0x28 (event +0x60)
-    float m_baseGain;                        // +0x2C (event +0x64)
-    float m_userGain;                        // +0x30 (event +0x68)
-    unsigned char _pad34[0x40 - 0x34];
-    SQuad GetValue() const;          // 0x00C34600 (hidden result)
-};
 
 struct CSoundEvent {                         // 0xB4 bytes, vtable 0x012B3674 (no RTTI)
     void* __vftable;                         // +0x00
@@ -98,11 +87,11 @@ CString CSoundEvent::Describe(CSoundEventManager* manager)
     else
         s << "Not in behaviour, ";
     if (GetMode()) {
-        SQuad record = m_params.GetValue();
+        CSoundPosition record = m_params.GetValue();
         s << ", 3D(";
-        if (record.m_headRelative)
+        if (record.Relative)
             s << "HEADRELATIVE:";
-        s << record.m_x << "," << record.m_y << "," << record.m_z << ")";
+        s << record.Position.X << "," << record.Position.Y << "," << record.Position.Z << ")";
     } else {
         s << "2D(" << m_params.m_pan << ")";
     }

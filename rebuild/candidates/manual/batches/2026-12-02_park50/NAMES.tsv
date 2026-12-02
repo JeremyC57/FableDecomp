@@ -56,3 +56,5 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 004c22c0	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z	fablewin	Ego_d,FableWin
 00524ec0	?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 00b17410	?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00c10a90	LHA::CEngine::EnableHRTFHemisphereMirroring(bool)	Ego_r 62CC0,FableWin 70BEC (interface slot +08)	Ego_r,FableWin
+00c10d40	LHA::CEngine::SetOutputConfig(LHA::CEngine::EOutputConfigs)	Ego_r 62CC0/62C8B,FableWin 70BEC/70BB7 (interface slot +24)	Ego_r,FableWin

@@ -1470,3 +1470,36 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C11D00	author	claimed	Park50 audio caller and shared header verification.
 2026-12-02	B	0x00C265B0	author	claimed	Actual CPooledResource::Release receives CSoundEventManager from selected PlayStreamed and the stream worker.
 2026-12-02	B	0x00C267E0	author	claimed	Stream worker is the other native Release binder and supplies the manager, embedded voice and request id to StartEvent.
+2026-12-02	B	0x00C1C460	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C1C330	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C1C3F0	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C1BF00	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x01212472	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C1C620	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C1C6A0	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C10A90	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C10D40	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C1C700	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C12880	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C271F0	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C11D00	author	done	Positional audio shared-owner and physical caller checks in the Park50 batch.
+2026-12-02	B	0x00C27C10	author	claimed	Park50 physical streamed-event public API and options argument caller verification.
+2026-12-02	B	0x00AABF60	author	claimed	Park50 physical streamed-event public API and options argument caller verification.
+2026-12-02	B	0x00C20390	author	done	Shared physical audio position type and callers.
+2026-12-02	B	0x00C34600	author	done	Shared physical audio position type and callers.
+2026-12-02	B	0x00C21040	author	done	Shared physical audio position type and callers.
+2026-12-02	B	0x00C21330	author	done	Shared physical audio position type and callers.
+2026-12-02	B	0x00C20A20	author	done	Shared physical audio position type and callers.
+2026-12-02	B	0x00C21A50	author	done	Shared physical audio position type and callers.
+2026-12-02	B	0x00C0A860	author	claimed	Park50 streamed-event public options methods and caller verification.
+2026-12-02	B	0x00C0A880	author	claimed	Park50 streamed-event public options methods and caller verification.
+2026-12-02	B	0x00C0A8A0	author	claimed	Park50 streamed-event public options methods and caller verification.
+2026-12-02	B	0x00C0A8C0	author	claimed	Park50 streamed-event public options methods and caller verification.
+2026-12-02	B	0x00AABD50	author	claimed	Park50 streamed-event public options methods and caller verification.
+2026-12-02	B	0x00C40830	author	claimed	GameCODA SDK property setter owner evidence for 00C51F50.
+2026-12-02	B	0x00C415A0	author	claimed	GameCODA SDK property setter owner evidence for 00C51F50.
+2026-12-02	B	0x00C415C0	author	claimed	GameCODA SDK property setter owner evidence for 00C51F50.
+2026-12-02	B	0x00C41E40	author	claimed	GameCODA SDK property setter owner evidence for 00C51F50.
+2026-12-02	B	0x00C44860	author	claimed	GameCODA SDK property setter owner evidence for 00C51F50.
+2026-12-02	B	0x00C44880	author	claimed	GameCODA SDK property setter owner evidence for 00C51F50.
+2026-12-02	B	0x00C52980	author	claimed	GameCODA SDK property setter owner evidence for 00C51F50.

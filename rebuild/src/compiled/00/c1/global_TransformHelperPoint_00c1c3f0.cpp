@@ -1,0 +1,14 @@
+// Leaf: ?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_CODA_COPY_BODY_PASS23
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_CODA_COPY_PASS23
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_OUTOFLINE
+#include "libpk/SoundPosition.h"
+
+#define FABLE_SOUND_TRANSFORM_POINT
+#include "libpk/SoundPositionTransforms.h"
+
+void FABLE_FASTCALL CallTransformHelperPoint(C3DVector* out, const CMatrix3x4& matrix, const C3DVector& point)
+{
+    *out = TransformHelperPoint(matrix, point);
+}

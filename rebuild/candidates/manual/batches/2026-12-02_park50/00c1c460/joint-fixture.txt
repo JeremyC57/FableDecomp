@@ -1,0 +1,11 @@
+omit  "public: void __thiscall CAudioResources::UpdateSourcePositions(void)" (?UpdateSourcePositions@CAudioResources@@QAEXXZ)
+source.obj : error LNK2001: unresolved external symbol "public: void __thiscall CAudioResources::UpdateSourcePositions(void)" (?UpdateSourcePositions@CAudioResources@@QAEXXZ)
+omit.exe : fatal error LNK1120: 1 unresolved externals
+a LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+b LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+a-run AUDIO_RESOURCES_CALLERS PASS 72
+01212472_TEST PASS 168 exceptions
+00c1c460_TEST PASS
+b-run AUDIO_RESOURCES_CALLERS PASS 72
+01212472_TEST PASS 168 exceptions
+00c1c460_TEST PASS
