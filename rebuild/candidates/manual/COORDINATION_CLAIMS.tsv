@@ -1287,3 +1287,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C3D460	author	done	Re-ported GameCODA SDK owner, verified retail bytes and separately linked native test.
 2026-12-02	B	0x006CCF70	author	done	Verified all 134 bytes and 440 production-linked comparison cases, including both signs of the tolerance boundary.
 2026-12-02	B	0x006CBAC0	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x004473A0	author	claimed	Restore the PDB-proven const-reference interface used by CMainGameComponent::Init.
+2026-12-02	B	0x009E9F90	author	claimed	Re-port the existing row-local setter to its original NProgressDisplay owner.
+2026-12-02	B	0x00417001	author	claimed	Correct the unique render-frame global binder to the PDB name and type.
