@@ -1,0 +1,4 @@
+         U ?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+00000000 T ?Initialise@CAIStateGroup_WhisperRetreat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+00600c05 a @comp.id
+00000001 a @feat.00

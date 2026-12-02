@@ -202,7 +202,7 @@ T1	standin_alias	NParticleEngine	1	1		013d2e2c
 T1	standin_alias	ReadVar	1	1		00516180
 T1	signature	CPersistTraits	12	12	engine/CPersistTraits.h	0040f8a0 0045e011 0045ed25 00464030 0046aaf0 00475b93 0057f9e9 005c0a98 005c19a3 0067aa40 006dc6a0 009e7f90
 T1	signature	vector	9	9		0046aca8 004e9f20 00581284 006c9d50 006d4a20 006dd4a0 00721240 007b5210 00916ce0
-T1	signature	(none)	7	7		00497890 005578a0 00778610 009e21d0 00cbed00 00cbed82 0143e90c
+T1	signature	(none)	6	6		00497890 005578a0 00778610 00cbed00 00cbed82 0143e90c
 T1	signature	CEnvironmentSpellEffectInterface	5	2	engine/CEnvironmentSpellEffectInterface.h	00884e90 00884f60 00884fe0 008854a0 00885680
 T1	signature	CThingCreatureBase	4	5	engine/CThingCreatureBase.h	00662550 006644f0 00664d40 006668a0
 T1	signature	CWorldMap	4	3	engine/CWorldMap.h	00500eb0 00501990 00501d30 01244ab4
@@ -499,7 +499,6 @@ T1	other	C3DMeshFileXTextureIndexChunk	1	1	engine/C3DMeshFileXTextureIndexChunk.
 T1	other	C3DMeshObject	1	1	engine/C3DMeshObject.h	00a358f0
 T1	other	C3DMeshPartitionElement	1	1	engine/C3DMeshPartitionElement.h	00ac27a0
 T1	other	CAIBrain	1	1	engine/CAIBrain.h	0088bcb0
-T1	other	CAIStateGroup_EnemyCreatureBase	1	1	engine/CAIStateGroup_EnemyCreatureBase.h	0091d820
 T1	other	CAIStateGroup_FlyingThingBase	1	2	engine/CAIStateGroup_FlyingThingBase.h	009130d0
 T1	other	CAIStateGroup_GoToPub	1	1	engine/CAIStateGroup_GoToPub.h	009498b0
 T1	other	CAIStateGroup_HoverMovementBase	1	7	engine/CAIStateGroup_HoverMovementBase.h	0128a1dc
@@ -6854,7 +6853,6 @@ T3	emit ?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z	(none)	1	1		00b
 T3	emit ?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ	(none)	1	1		00bf8cc0
 T3	emit ?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z	(none)	1	1		00bf8cd0
 T3	emit ??_ECPatchTesselationEdgeStrip@@UAEPAXI@Z	(none)	1	1		00bfc860
-T3	emit ?Initialise@CAIStateGroup_WhisperRetreat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@	C	1	1		0096a250
 T3	emit ?NotifyBankSize@CGraphicDataBank@@MAEXKABV?$CArray@VCBankFileDataTypeCount@@@@@Z	C	1	1		009ff8b0
 T3	emit ?Set@CStreamingFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	C	1	1		00a5ee40
 T3	emit ?Set@CFontBankStateBlock@@MAEXPBVCBankStateBlock@@@Z	C	1	1		00a632f0

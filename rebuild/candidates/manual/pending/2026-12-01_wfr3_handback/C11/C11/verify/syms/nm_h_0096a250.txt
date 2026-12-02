@@ -1,0 +1,4 @@
+00000000 T ?Initialise@C@@QAEXXZ
+         U ?base_init@@YIXPAUC@@@Z
+00600c05 a @comp.id
+00000001 a @feat.00

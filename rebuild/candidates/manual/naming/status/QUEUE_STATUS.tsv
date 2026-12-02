@@ -1505,7 +1505,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1616	sec1b	00412210	??1?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ	partial	??1?$deque@W4ETutorialCategory@@
 1617	sec1b	0040e130	?_M_destroy_nodes@?$_Deque_base@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@IAEXPAPAW4ETutorialCategory@@0@Z	partial	?Inner@CBankFileAsyncData@@QAEXPAXI@Z
 1618	sec1b	00410d80	??$__destroy_aux@U?$_Deque_iterator@W4ETutorialCategory@@U?$_Nonconst_traits@W4ETutorialCategory@@@std@@@std@@@std@@YIXU?$_Deque_iterator@W4ETutorialCategory@@U?$_Nonconst_traits@W4ETutorialCategory@@@std@@@0@0ABU__false_type@0@@Z	closed	
-1619	sec1b	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	partial	?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z
+1619	sec1b	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	closed	
 1620	sec1b	009e1e10	?GFAXToVX@@YIMM@Z	open	?GFVXToAX@@YIMM@Z
 1621	sec1b	009e1e40	?GFAYToVY@@YIMM@Z	open	?GFVYToAY@@YIMM@Z
 1622	sec1b	00643d5d	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	closed	
@@ -1516,7 +1516,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1627	sec1b	00410620	??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z	closed	
 1628	sec1b	005bcafe	?Draw2DText@CTCInventoryBase@NInventory@@SIXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@M_N@Z	closed	
 1629	sec1b	0048da62	?GetStringWidth@CFontBank@@QBEMABVCWideString@@@Z	closed	
-1630	sec1b	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	partial	?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z
+1630	sec1b	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	closed	
 1631	sec1b	005d99d0	?GetInventoryCategory@CTCInventoryItem@@SIJJ@Z	open	?GetInventoryType@CTCInventoryItem@@SI?AW4ETCInterfaceType@@J@Z
 1646	sec4b	008bd880	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@@Z	closed	
 1647	sec4b	00692990	?PeekThingSearchTools@CCreatureActionBase@@IBEABVCThingSearchTools@@XZ	closed	
@@ -2183,7 +2183,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2547	c649	006e97a0	?IsCreaturePerformingNonInterruptableSequence@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z	closed	
 2548	c649	009a4ec0	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	closed	
 2549	c649	009bedc0	?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	closed	
-2550	c649	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	partial	?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z
+2550	c649	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	closed	
 2551	c649	013961e8	?VIRTUAL_SCREEN_WIDTH@@3NA	partial	?g_DeprecatedScreenWidth_013961e8@@3NA || ?g_ProgressScreenWidth@@3NA || ?g_VirtualScreenWidth@@3NA || ?g_VirtualWidth@@3NA || ?g_virtualScreenWidth@@3NA
 2552	c649	013961f0	?VIRTUAL_SCREEN_HEIGHT@@3NA	partial	?g_DeprecatedScreenHeight_013961f0@@3NA || ?g_ProgressScreenHeight@@3NA || ?g_VirtualHeight@@3NA || ?g_virtualScreenHeight@@3NA
 2553	c649	00989b50	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC4DVector@@@Z	open	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXJPBVC4DVector@@@Z || ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVCRGBFloatColour@@@Z || ?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKPBVC4DVector@@@Z
@@ -5166,7 +5166,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7089	land1011v	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 7090	land1011v	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	partial	??4SymbolString@@QAEAAU0@ABU0@@Z
 7091	land1011v	009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	partial	?CountObjects@ObjContainer@@QAEHH@Z || ?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z || ?GetDefGlobalIndexFromName@CDefinitionManager_Retail@@QBEJABVCCharString@@@Z || GetDefGlobalIndexFromName
-7092	land1011v	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	partial	?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z
+7092	land1011v	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	closed	
 7093	land1011v	009f1f00	?OnFailedAllocation@CMemoryAllocator@@QAEXXZ	closed	
 7094	land1011v	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
 7095	land1011v	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	partial	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z || ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3220@
@@ -10666,7 +10666,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13506	nf323	00860290	?Clone@CCreatureAction_GetUpFromSitting@@UBEPAVCCreatureActionBase@@XZ	no_binding	
 13507	nf323	01276c2c	??_7CCreatureAction_GetUpFromSitting@@6B@	partial	??_7CCreatureAction_StandUp@@6B@
 13508	nF325	00a0d4f0	?AddInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z	closed	
-13509	nF325	0091d820	?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	partial	?base_init@@YIXPAUC@@@Z
+13509	nF325	0091d820	?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
 13510	nF325	0091dd30	?IsRunnable@CAIStateGroup_EnemyCreatureBase@@UAE_NXZ	closed	
 13511	nF325	00b8fda0	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKABVCEnginePrimitive@@K@Z	no_binding	
 13512	nF325	00b8fdb0	?SetChildPrimitive@CEngineInternalPrimitiveBase@@UAEXKAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K@Z	no_binding	
@@ -10925,7 +10925,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13815	nf458	01231c4c	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@	partial	??_7CIntelligentPointer@@6B@ || ??_7CIntelligentPointerHero@@6B@ || ??_7CIntelligentPointerPlayer@@6B@ || ??_7CIntelligentPointerPlayerCreature@@6B@
 13816	nf458	013b8790	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	partial	?GlobalPlayerGui@@3PAUPlayerGuiAlphaView@@A || ?g_GlobalCountedPointer@@3UCCountedPointer41915a@@A || ?g_HeroPerceptionManager@@3PAUHeroPerceptionManager@@A || ?g_MovieTransitionState@@3PAUMovieTransitionState@@A || ?g_cutscene@@3PAUInner@@A || ?g_gameObj@@3PAUGameObj@@A || ?g_hud@@3PAUCHud@@A || ?g_pGameUI@@3PAUCGameUI@@A || ?g_pGameUI@@3PAUCPlayerGui@@A || ?g_pGameUI_013b8790@@3PAUCGameUI@@A || 
 13819	nf464	00baca20	??0CEngineScenePrimitiveStatsEnumerator@@QAE@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	partial	??0CEngineScenePrimitiveStatsEnumerator@@QAE@PAUCPrimitiveStatMap@@ABVC2DBoxF@@JK@Z
-13820	nf476	0091d820	?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	partial	?base_init@@YIXPAUC@@@Z
+13820	nf476	0091d820	?Initialise@CAIStateGroup_EnemyCreatureBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
 13821	nf476	009705d0	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
 13822	nf476	009612e0	?Initialise@CAIStateGroup_BanditKingLunge@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
 13823	nf477	0048cea0	??_GCInputProcessZTarget@@UAEPAXI@Z	no_binding	

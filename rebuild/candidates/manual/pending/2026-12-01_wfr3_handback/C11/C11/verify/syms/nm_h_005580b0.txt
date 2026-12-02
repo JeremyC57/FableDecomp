@@ -1,0 +1,8 @@
+00000000 T ??0CActionInputControl@@QAE@ABV0@@Z
+         U ?AreAllowedToCoexist@@YI_NJJ@Z
+00000000 T ?ClearDuplicateDefinitions@CKeyRedefiner@NUISystem@@QAEXABVCActionInputControl@@@Z
+         U ?Redefine@CKeyRedefiner@NUISystem@@QAEXPAVCActionInputControl@@_N@Z
+         U ?UpdateKeyText@CKeyRedefiner@NUISystem@@AAEXXZ
+00000000 T ?front@CActionList@NUISystem@@QBEJXZ
+00600c05 a @comp.id
+00000001 a @feat.00

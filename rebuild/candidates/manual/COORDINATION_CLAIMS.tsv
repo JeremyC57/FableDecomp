@@ -975,3 +975,4 @@ date	account	item	kind	status	note
 2026-12-02	A	wfm4-SPELL new row 0x005458A0	author	done	landed (batches/2026-12-02_landing_wfm4_spell)
 2026-12-01	A	wfm4-AUDIO unit AUDIO co-rows 0x00C0B060 0x01210EA7 (CAudioParamBlock::GetGainValue onto libpk/CAudioParamBlock.h for new rows 0x00C0AF90 0x01210E95)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-02	A	wfm4-AUDIO new rows 0x00C0AF90 0x01210E95	author	done	landed (batches/2026-12-02_landing_wfm4_audio)
+2026-12-01	A	wfr3-C11 closure pool C11 rows 0x0043A2A0 0x0096A250 (0x005580B0 held, C11-R2)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)

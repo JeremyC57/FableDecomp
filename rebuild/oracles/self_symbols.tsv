@@ -17027,7 +17027,7 @@ address	symbol	status	leaf_given
 00969730	?SetItem_CItemOwner_00969730@CItemOwner_00969730@@QAEXV?$CIntelligentPointer@VCBaseObjectPointer@@@@@Z	RELOCATION_MATCH	SetItem_CItemOwner_00969730
 00969760	?WaitForMessageEvent@CAIStateGroupBase@@QAEJJABUCFilter_Bind2@@PAPBVCMessageEvent@@@Z	RELOCATION_MATCH	WaitForMessageEvent
 00969cb0	?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_SleepOnFloor@@UAEXXZ
-0096a250	?Initialise@C@@QAEXXZ	RELOCATION_MATCH	Initialise
+0096a250	?Initialise@CAIStateGroup_WhisperRetreat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_WhisperRetreat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
 0096a7a0	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@QAE_NXZ	RELOCATION_MATCH	?IsRunnableLeaf@CAIStateGroup_WhisperRetreat
 0096aad0	?IsRunnableLeaf@CAIStateGroup_WhisperPotionCombat@@MAE_NXZ	RELOCATION_MATCH	?IsRunnableLeaf@CAIStateGroup_WhisperPotionCombat@@MAE_NXZ
 0096af60	?DisappearJump@CAIStateGroup_WhisperPotionCombat@@IAEXXZ	RELOCATION_MATCH	?DisappearJump@CAIStateGroup_WhisperPotionCombat@@IAEXXZ
@@ -28871,3 +28871,4 @@ address	symbol	status	leaf_given
 00c0b060	?GetGainValue@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainValue@CAudioParamBlock@@UAEMK@Z
 00c0af90	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainTarget@CAudioParamBlock@@UAEMK@Z
 01210e95	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainTarget@CAudioParamBlock@@UAEMK@Z
+0043a2a0	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z	RELOCATION_MATCH	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z

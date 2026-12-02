@@ -4,7 +4,7 @@
 // Name: FableWin.pdb `?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z`; it sits
 // in the CPlayerGui TU (Update 0x0043A080 before, InitialActivate 0x0043A380 after); single caller 0x00892837. The catalog's
 // "ShowOnScreenMessage_FormatDisplay" is a label.
-// Callees: GFACoordToVCoord(const C2DVector*, C2DVector*) @ 0x009E21D0 (__fastcall), GFRoundVXToNearestPixel(double) @ 0x009E1D00
+// Callees: GFACoordToVCoord(const C2DVector&, C2DVector&) @ 0x009E21D0 (__fastcall), GFRoundVXToNearestPixel(double) @ 0x009E1D00
 // and GFRoundVYToNearestPixel(double) @ 0x009E1D50 (landed, __fastcall float), CWorld::GetFrame() @ 0x0049D870 (FableWin
 // `?GetFrame@CWorld@@SIJXZ`: returns the static at 0x013B89BC; the catalog / landed name "GFGetPreMainMemoryUsed" is propagated),
 // CWideString::CWideString(const CWideString&) @ 0x0099B720, CCharString::CCharString(const CCharString&) @ 0x0099EC30,
@@ -48,7 +48,12 @@ public:
     void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
     CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
 };
-void __fastcall GFACoordToVCoord(const C2DVector* acoord, C2DVector* vcoord);   // 0x009E21D0
+// wfr3 C11: GFACoordToVCoord comes from its engine header declaration (FableWin.pdb ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z,
+// references; the row-local pointer form was a stand-in spelling), the landed 0x0048FAB6's opt-ins.
+#define FABLE_RETAIL_SUBTITLE_TEXT_DRAW_PASS29
+#define FABLE_RETAIL_DRAW_BUTTON_TEXT_PASS29
+#include "rebuild_abi.h"
+#include "engine/SubtitleDrawGlobals.h"                // GFACoordToVCoord(const C2DVector&, C2DVector&) 0x009E21D0
 float __fastcall GFRoundVXToNearestPixel(double x);     // 0x009E1D00
 float __fastcall GFRoundVYToNearestPixel(double y);     // 0x009E1D50
 class CWorld {
@@ -112,7 +117,7 @@ public:
 void CPlayerGui::AddScriptScreenText(const CWideString& text, const C2DVector& pos, const CRGBColour& colour, const CCharString& fontName)
 {
     C2DVector vpos;
-    GFACoordToVCoord(&pos, &vpos);
+    GFACoordToVCoord(pos, vpos);
     vpos.X = GFRoundVXToNearestPixel(vpos.X);
     vpos.Y = GFRoundVYToNearestPixel(vpos.Y);
     ScriptScreenText.push_back(NPlayerGui::CScriptScreenText(text, vpos, colour, fontName, CWorld::GetFrame()));

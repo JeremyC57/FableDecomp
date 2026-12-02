@@ -3778,7 +3778,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?GetJug@CTCTavernBar@@QAE?AUCIntelligentPointerObject@@J@Z	007b9f60	00967180
 ?IsSeatValid@CTCTavernTable@@QAE_NJ@Z	007b8570	00967250
 ??_7CCreatureAction_PickUpJug@@6B@	012963a4	009680d0
-?base_init@@YIXPAUC@@@Z	0091d820	0096a250
 ??_7CCreatureAction_WhisperJumpIntoSky@@6B@	012969e4	0096c010
 ??_7CCreatureAction_WhisperSommersaultForward@@6B@	01296754	0096c100
 ??_7CCreatureAction_WhisperSommersaultBackward@@6B@	0129689c	0096c140
@@ -8952,7 +8951,6 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ??_7CEngineManager@@6B@	01231584	00436fb0
 ?Reset@?$CCountedPointer@VCEngineManager@@@@QAEXPAVCEngineManager@@@Z	004366b0	00436fb0
 ??0CScriptScreenText@NPlayerGui@@QAE@ABV01@@Z	0043f490	0043a2a0
-?GFACoordToVCoord@@YIXPBVC2DVector@@PAV1@@Z	009e21d0	0043a2a0
 ?equal_range@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@std@@U12@@2@ABVCCharString@@@Z	00475cdd	00475bf6
 ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$less@VCCharString@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@2@0@Z	00475c5e	00475bf6
 ??0?$_Vector_base@PAXV?$allocator@PAX@std@@@std@@QAE@IABV?$allocator@PAX@1@@Z	00450e3a	00477428

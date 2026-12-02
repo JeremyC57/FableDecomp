@@ -1,0 +1,8 @@
+# W3C11 locks (naming_batch/lock.sh, $S/w22/nflocks)
+005580b0	claimed 2026-12-02 ~04:05Z (u3)
+0096a250	claimed 2026-12-02 ~04:05Z (u23)
+0043a2a0	claimed 2026-12-02 ~04:14Z (u5)
+# release: see the lines appended below at the end of the run
+005580b0	released 2026-12-02T04:26:39Z (RELEASED 005580b0)
+0096a250	released 2026-12-02T04:26:39Z (RELEASED 0096a250)
+0043a2a0	released 2026-12-02T04:26:39Z (RELEASED 0043a2a0)

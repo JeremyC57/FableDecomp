@@ -1,0 +1,8 @@
+tag	address	line	action	note
+nf289	0x0043a2a0	110	pull_and_restore	names batch row 0x0043A2A0 in column 2 as a TARGET: its split (?ShowOnScreenMessage@CGameUI_Retail@@... from binder 0x00892810) is not touched by this batch (u5 changes only 0x0043A2A0's own call to GFACoordToVCoord); pull while the row lands, restore unchanged
+nf312	0x005578A0	1297	pull_and_restore	names batch row 0x005580B0 (column 4) and target 0x005578A0: u3 closes the split with the enum declaration and a cast at the call; the line's remaining item (the stand-in CActionList / long GameAction models, NF307 D1) stays open as DEBT C11-D1, so restore it unchanged
+nf386	0x009E21D0	2964	close	answered by this batch: u5 moves the last pointer-form binder 0x0043A2A0 onto the header reference form and deletes the pointer-form line; the other four binders the line names (0x0064560D, 0x0064499C, 0x005BCE49, 0x0048F230) already declare the reference form at HEAD (source census, evidence/oldspelling_census.tsv); the dry run moves 0x009E21D0 split_fixable -> agree_pdb (evidence/trkdiff_C11.txt). If 0x0043A2A0 is held, restore the line instead
+nf294	0x0099ec30	272	pull_and_restore	relocation target 0x0099EC30 (CCharString copy ctor) of 0x0043A2A0, emitted unchanged HEAD v new; not touched
+nf303	0x0099B510	789	pull_and_restore	relocation target 0x0099B510 (~CWideString) of 0x0043A2A0, emitted unchanged; not touched
+nf308	0x00407CD0	1012	pull_and_restore	names relocation target 0x00557D20 (CKeyRedefiner::Redefine) of 0x005580B0 as a binder of 0x00407CD0; the call is unchanged HEAD v new; not touched
+nf311	0x0099B720	1148	pull_and_restore	relocation target 0x0099B720 (CWideString copy ctor) of 0x0043A2A0, emitted unchanged; not touched
