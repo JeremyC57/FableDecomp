@@ -1,0 +1,5 @@
+004de7dc CCreatureModeDef::CCreatureModeDef RELOCATION_MATCH
+OK   0044c0c0 +4     split_fixable    ??0CSubDefClassBase@@QAE@XZ   [landed: ??0CBase_0044c0c0@@QAE@XZ]
+OK   004de7dc self   agree_pdb        ??0CCreatureModeDef@@QAE@XZ
+OK   01241704 +c     agree_pdb        ??_7CCreatureModeDef@@6B@
+NAME_GATE PASS

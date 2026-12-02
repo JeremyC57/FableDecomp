@@ -1,0 +1,11 @@
+address	verdict	unit	note
+004dd8ff	ported	wh5a_defg	ACCEPT; owner; status unchanged (agree_pdb)
+004dfe78	ported	wh5a_defg	ACCEPT; Option S thin row; rtti_identified -> agree_pdb
+004de7dc	ported	wh5a_defg	ACCEPT; owner; status unchanged (agree_pdb)
+004e0b61	ported	wh5a_defg	ACCEPT; Option S thin row; rtti_identified -> agree_pdb
+004e0b9c	ported	wh5a_defg	ACCEPT; owner; status unchanged (agree_pdb)
+004e2b10	ported	wh5a_defg	ACCEPT; Option S thin row; rtti_identified -> agree_pdb
+004e2895	ported	wh5a_defg	ACCEPT; owner; status unchanged (agree_pdb)
+004e3def	ported	wh5a_defg	ACCEPT; Option S thin row; rtti_identified -> agree_pdb
+004def86	ported	wh5a_defg	ACCEPT; owner; status unchanged (agree_pdb)
+004e13c3	ported	wh5a_defg	ACCEPT; Option S thin row; rtti_identified -> agree_pdb

@@ -1,0 +1,5 @@
+004e2b10 CParticleAttacherDef::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   004e2b10 self   agree_pdb        ??_GCParticleAttacherDef@@UAEPAXI@Z
+OK   004e2b2c +4     split_fixable    ??1CParticleAttacherDef@@UAE@XZ   [landed: ?CParticleAttacherDef_Destruct@@YIXPAX@Z]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

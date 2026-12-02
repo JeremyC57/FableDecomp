@@ -1,0 +1,5 @@
+004e13c3 CKrakenDef::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   004e13c3 self   agree_pdb        ??_GCKrakenDef@@UAEPAXI@Z
+OK   004e13df +4     split_fixable    ??1CKrakenDef@@UAE@XZ   [landed: ?CKrakenDef_Destruct@@YIXPAX@Z]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

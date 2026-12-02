@@ -14,8 +14,19 @@ class CCarryingDef : public CSubDefClassBase {
 public:
     std::vector<long> AvailableCarrySlots;                              // +0x28
     CDefString OverriddenDummyObject;                                   // +0x34
+#ifdef FABLE_RETAIL_CCARRYINGDEF_VIRTUAL_DECLS
+    // Opt-in (wfh5 F-WH4-DEFS-5; unit 0x004DD8FF the implicit constructor + 0x004DFE78 the scalar deleting destructor): declarations only, no
+    // layout change. The overrides retail's vftable 0x01241194 holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:
+    // Transfer 0x004E77C8, Copy 0x004E1DDC, GetSizeofClass 0x004DD920), in the
+    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
+    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
-FABLE_STATIC_ASSERT(offsetof(CCarryingDef, AvailableCarrySlots) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CCarryingDef, OverriddenDummyObject) == 0x34);
-FABLE_STATIC_ASSERT(sizeof(CCarryingDef) == 0x38);
+FABLE_STATIC_ASSERT_AT(18, offsetof(CCarryingDef, AvailableCarrySlots) == 0x28);
+FABLE_STATIC_ASSERT_AT(19, offsetof(CCarryingDef, OverriddenDummyObject) == 0x34);
+FABLE_STATIC_ASSERT_AT(20, sizeof(CCarryingDef) == 0x38);
 #endif // FABLE_ENGINE_CCARRYINGDEF_RETAIL_H

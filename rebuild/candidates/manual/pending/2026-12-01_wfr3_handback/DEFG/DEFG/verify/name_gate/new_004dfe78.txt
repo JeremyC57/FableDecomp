@@ -1,0 +1,5 @@
+004dfe78 CCarryingDef::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   004dfe78 self   agree_pdb        ??_GCCarryingDef@@UAEPAXI@Z
+OK   004dfe94 +4     split_fixable    ??1CCarryingDef@@UAE@XZ   [landed: ?CCarryingDef_Destruct@@YIXPAX@Z]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

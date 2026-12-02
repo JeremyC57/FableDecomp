@@ -1,0 +1,5 @@
+004e3def CSkeletalMorphDef::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   004e3def self   agree_pdb        ??_GCSkeletalMorphDef@@UAEPAXI@Z
+OK   004e3e0b +4     split_fixable    ??1CSkeletalMorphDef@@UAE@XZ   [landed: ?CSkeletalMorphDef_Destruct@@YIXPAX@Z]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

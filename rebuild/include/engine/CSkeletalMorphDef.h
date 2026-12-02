@@ -13,7 +13,18 @@
 class CSkeletalMorphDef : public CSubDefClassBase {
 public:
     CArray<CDefString> SkeletalMorphs;                                  // +0x28
+#ifdef FABLE_RETAIL_CSKELETALMORPHDEF_VIRTUAL_DECLS
+    // Opt-in (wfh5 F-WH4-DEFS-5; unit 0x004E2895 the implicit constructor + 0x004E3DEF the scalar deleting destructor): declarations only, no
+    // layout change. The overrides retail's vftable 0x012429EC holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:
+    // Transfer 0x004E7E36, Copy 0x004E28B6, GetSizeofClass 0x004E28B2), in the
+    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
+    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
-FABLE_STATIC_ASSERT(offsetof(CSkeletalMorphDef, SkeletalMorphs) == 0x28);
-FABLE_STATIC_ASSERT(sizeof(CSkeletalMorphDef) == 0x34);
+FABLE_STATIC_ASSERT_AT(17, offsetof(CSkeletalMorphDef, SkeletalMorphs) == 0x28);
+FABLE_STATIC_ASSERT_AT(18, sizeof(CSkeletalMorphDef) == 0x34);
 #endif // FABLE_ENGINE_CSKELETALMORPHDEF_RETAIL_H

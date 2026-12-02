@@ -1,0 +1,5 @@
+004dd8ff CCarryingDef::CCarryingDef RELOCATION_MATCH
+OK   0044c0c0 +4     split_fixable    ??0CSubDefClassBase@@QAE@XZ   [landed: ??0CBase_0044c0c0@@QAE@XZ]
+OK   004dd8ff self   agree_pdb        ??0CCarryingDef@@QAE@XZ
+OK   01241194 +a     agree_pdb        ??_7CCarryingDef@@6B@
+NAME_GATE PASS

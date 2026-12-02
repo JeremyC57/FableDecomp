@@ -1,0 +1,5 @@
+004e0b61 CCreatureModeDef::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   004e0b61 self   agree_pdb        ??_GCCreatureModeDef@@UAEPAXI@Z
+OK   004e0b7d +4     split_fixable    ??1CCreatureModeDef@@UAE@XZ   [landed: ?CCreatureModeDef_Destruct@@YIXPAX@Z]
+OK   00bfe9bc +11    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

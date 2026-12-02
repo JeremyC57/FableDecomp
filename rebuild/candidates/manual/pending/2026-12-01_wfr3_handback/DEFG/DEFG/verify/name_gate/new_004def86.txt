@@ -1,0 +1,5 @@
+004def86 CKrakenDef::CKrakenDef RELOCATION_MATCH
+OK   0044c0c0 +4     split_fixable    ??0CSubDefClassBase@@QAE@XZ   [landed: ??0CBase_0044c0c0@@QAE@XZ]
+OK   004def86 self   agree_pdb        ??0CKrakenDef@@QAE@XZ
+OK   01241b2c +c     agree_pdb        ??_7CKrakenDef@@6B@
+NAME_GATE PASS

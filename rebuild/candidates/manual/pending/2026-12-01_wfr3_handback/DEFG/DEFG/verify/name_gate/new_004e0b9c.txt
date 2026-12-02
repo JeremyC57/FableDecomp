@@ -1,0 +1,5 @@
+004e0b9c CParticleAttacherDef::CParticleAttacherDef RELOCATION_MATCH
+OK   0044c0c0 +4     split_fixable    ??0CSubDefClassBase@@QAE@XZ   [landed: ??0CBase_0044c0c0@@QAE@XZ]
+OK   004e0b9c self   agree_pdb        ??0CParticleAttacherDef@@QAE@XZ
+OK   01242364 +c     agree_pdb        ??_7CParticleAttacherDef@@6B@
+NAME_GATE PASS

@@ -1175,7 +1175,7 @@ address	set	witnessed_by_other_row	symbol
 004dcdfd	fablewin	y	??1CTCDRumble@@UAE@XZ
 004dce75	fablewin	n	?HasFrameUpdate@CTCSoundAtmosphere@@UBE_NXZ
 004dcf4e	fablewin	y	??1CTCHasName@@UAE@XZ
-004dd920	fablewin	n	?GetSizeofClass@CCarryingDef@@UAEKXZ
+004dd920	fablewin	y	?GetSizeofClass@CCarryingDef@@UAEKXZ
 004dda83	fablewin	n	?GetPBestThingForMeleeAttack@CTCTargetingBase@@UBEPAVCThing@@XZ
 004dda86	fablewin	n	?GetPBestThingForProjectileTargetingLock@CTCTargetingBase@@UBEPAVCThing@@XZ
 004dda8c	fablewin	n	?GetPTargetLockedThing@CTCTargetingBase@@UBEPAVCThing@@XZ
@@ -1199,7 +1199,7 @@ address	set	witnessed_by_other_row	symbol
 004de76a	fablewin	n	?GetLeafType@CTCCreatureItemLevitationHero@@UBE?AW4ELevitationLeaves@CTCCreatureItemLevitationBase@@XZ
 004de76d	fablewin	n	?GetMaxNumItems@CTCCreatureItemLevitationHero@@MBEJXZ
 004de771	fablewin	n	?DropItems@CTCCreatureItemLevitationHero@@MAEXXZ
-004de7f9	fablewin	n	?GetSizeofClass@CCreatureModeDef@@UAEKXZ
+004de7f9	fablewin	y	?GetSizeofClass@CCreatureModeDef@@UAEKXZ
 004de87e	fablewin	n	?HasFrameUpdate@CTCAnimatingObject@@UBE_NXZ
 004de8f1	fablewin	n	?GetSizeofClass@CBossDef@@UAEKXZ
 004debc0	fablewin	y	?GetSizeofClass@CTurncoatDef@@UAEKXZ
@@ -1208,7 +1208,7 @@ address	set	witnessed_by_other_row	symbol
 004dec19	fablewin	n	?HasFrameUpdate@CTCTargetingSpirit@@UBE_NXZ
 004ded96	fablewin	n	?GetInterfaceType@CTCParticleAttachmentTracker@@UBE?AW4ETCInterfaceType@@XZ
 004dee1b	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EWallMountEffects@@@@QAEXAAVCMemoryDataInputStream@@AAW4EWallMountEffects@@@Z
-004defa3	fablewin	n	?GetSizeofClass@CKrakenDef@@UAEKXZ
+004defa3	fablewin	y	?GetSizeofClass@CKrakenDef@@UAEKXZ
 004df04d	fablewin	n	?HasFrameUpdate@CTCKraken@@UBE_NXZ
 004df1c9	fablewin	n	?HasFrameUpdate@CTCDPhysicalObstruction@@UBE_NXZ
 004df319	fablewin	n	?HasFrameUpdate@CTCAISummon@@UBE_NXZ
@@ -1223,6 +1223,7 @@ address	set	witnessed_by_other_row	symbol
 004df9cc	fablewin	y	??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ
 004df9ef	fablewin	y	??1?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@XZ
 004dfc0b	fablewin	n	??_G?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAEPAXI@Z
+004dfe94	fablewin	y	??1CCarryingDef@@UAE@XZ
 004dffa5	fablewin	n	?Copy@CVillageMemberDef@@UAEXPBVCDefClassBase@@@Z
 004e00e9	fablewin	n	?GetSizeofClass@CQuestCardDef@@UAEKXZ
 004e01c0	fablewin	n	?Copy@CWifeDef@@UAEXPBVCDefClassBase@@@Z
@@ -1235,7 +1236,7 @@ address	set	witnessed_by_other_row	symbol
 004e0ae8	fablewin	y	??1CTCGatherPointBase@@UAE@XZ
 004e0afb	fablewin	y	??0CTCGatherPointBuilding@@QAE@AAVCThing@@@Z
 004e0b23	fablewin	y	??0CTCGatherPointRadialArea@@QAE@AAVCThing@@@Z
-004e0bb9	fablewin	n	?GetSizeofClass@CParticleAttacherDef@@UAEKXZ
+004e0bb9	fablewin	y	?GetSizeofClass@CParticleAttacherDef@@UAEKXZ
 004e0c8e	fablewin	n	?GetInterfaceType@CTCHaste@@UBE?AW4ETCInterfaceType@@XZ
 004e0ca4	fablewin	n	?HasFrameUpdate@CTCHaste@@UBE_NXZ
 004e0ca7	fablewin	n	?Copy@CExpressionSubDef@@UAEXPBVCDefClassBase@@@Z
@@ -1261,7 +1262,8 @@ address	set	witnessed_by_other_row	symbol
 004e25f1	fablewin	y	??1CObjectAugmentationParticleSet@@QAE@XZ
 004e26b6	fablewin	n	?GetSizeofClass@CWeaponDef@@UAEKXZ
 004e2865	fablewin	n	?GetSizeofClass@CFlammableDef@@UAEKXZ
-004e28b2	fablewin	n	?GetSizeofClass@CSkeletalMorphDef@@UAEKXZ
+004e28b2	fablewin	y	?GetSizeofClass@CSkeletalMorphDef@@UAEKXZ
+004e2b2c	fablewin	y	??1CParticleAttacherDef@@UAE@XZ
 004e3165	fablewin	n	?HasFrameUpdate@CTCDExplosion@@UBE_NXZ
 004e339c	fablewin	n	?HasFrameUpdate@CTCNymph@@UBE_NXZ
 004e3474	fablewin	n	?HasFrameUpdate@CTCDExplosiveTrail@@UBE_NXZ

@@ -1,0 +1,23 @@
+# leaf ??0CParticleAttacherDef@@QAE@XZ  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0__false_type@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??1CDefPointeeBase@@UAE@XZ
+EQ        EQ                 0042d9a0 c,o      pickany     36 leaf=n reach=n ??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??1CDefClassBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??1CSubDefClassBase@@UAE@XZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??1?$_STLP_alloc_proxy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     20 leaf=n reach=n ?deallocate@?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAEXPAVCParticleAttachmentInfo@NParticleAttachment@@I@Z
+NOADDR    NOADDR                    - -        pickany      5 leaf=n reach=n ??0?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAE@ABV01@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@VCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$_Vector_base@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     11 leaf=n reach=n ??0?$_STLP_alloc_proxy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@ABV?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@1@PAVCParticleAttachmentInfo@NParticleAttachment@@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy_aux@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0ABU__false_type@0@@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$_Vector_base@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@ABV?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@1@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$__destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@00@Z
+NOADDR    NOADDR                    - -        pickany     15 leaf=n reach=n ??0?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@ABV?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@1@@Z
+NOADDR    NOADDR                    - -        pickany      1 leaf=n reach=n ??$_Destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0@Z
+NOADDR    NOADDR                    - -        pickany     14 leaf=n reach=n ??1?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAE@XZ
+NOADDR    NOADDR                    - -        strong      36 leaf=n reach=n ?EmitCParticleAttacherDef@?A0xdb45c7eb@@YAXXZ
+EQ        EQ                 004e2b10 o        pickany     28 leaf=n reach=n ??_GCParticleAttacherDef@@UAEPAXI@Z
+EQ        EQ                 004e2b2c a2,c,o   pickany     31 leaf=n reach=n ??1CParticleAttacherDef@@UAE@XZ

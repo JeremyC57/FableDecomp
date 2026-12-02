@@ -1,0 +1,5 @@
+engine/CCarryingDef.h                              pinned 3
+engine/CCreatureModeDef.h                          pinned 3
+engine/CParticleAttacherDef.h                      pinned 2
+engine/CSkeletalMorphDef.h                         pinned 2
+total pinned 10

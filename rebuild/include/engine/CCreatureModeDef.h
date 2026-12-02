@@ -15,8 +15,19 @@ public:
     long InitialCreatureMode;                                           // +0x2c
     long DefaultWeaponCreatureMode;                                     // +0x30
     std::vector<long> AvailableIdleModes;                               // +0x34
+#ifdef FABLE_RETAIL_CCREATUREMODEDEF_VIRTUAL_DECLS
+    // Opt-in (wfh5 F-WH4-DEFS-5; unit 0x004DE7DC the implicit constructor + 0x004E0B61 the scalar deleting destructor): declarations only, no
+    // layout change. The overrides retail's vftable 0x01241704 holds in slots 18 / 19 / 20 (rebuild/manifest/rtti-vtables-full.tsv:
+    // Transfer 0x004E7EA7, Copy 0x004E2963, GetSizeofClass 0x004DE7F9), in the
+    // spellings of the pure virtuals of engine/CDefClassBase.h: each overrides a base virtual, no new slot. Without them the class is
+    // abstract and VC7.1 cannot emit its vftable or its deleting destructor.
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
-FABLE_STATIC_ASSERT(offsetof(CCreatureModeDef, DefaultCreatureMode) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CCreatureModeDef, AvailableIdleModes) == 0x34);
-FABLE_STATIC_ASSERT(sizeof(CCreatureModeDef) == 0x40);
+FABLE_STATIC_ASSERT_AT(19, offsetof(CCreatureModeDef, DefaultCreatureMode) == 0x28);
+FABLE_STATIC_ASSERT_AT(20, offsetof(CCreatureModeDef, AvailableIdleModes) == 0x34);
+FABLE_STATIC_ASSERT_AT(21, sizeof(CCreatureModeDef) == 0x40);
 #endif // FABLE_ENGINE_CCREATUREMODEDEF_RETAIL_H

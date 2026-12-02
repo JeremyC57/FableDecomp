@@ -1,0 +1,5 @@
+004e2895 CSkeletalMorphDef::CSkeletalMorphDef RELOCATION_MATCH
+OK   0044c0c0 +4     split_fixable    ??0CSubDefClassBase@@QAE@XZ   [landed: ??0CBase_0044c0c0@@QAE@XZ]
+OK   004e2895 self   agree_pdb        ??0CSkeletalMorphDef@@QAE@XZ
+OK   012429ec +c     agree_pdb        ??_7CSkeletalMorphDef@@6B@
+NAME_GATE PASS

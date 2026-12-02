@@ -1,0 +1,32 @@
+addr       parity           behav  name
+004dd8ff   RELOCATION_MATCH PASS   CCarryingDef
+004de7dc   RELOCATION_MATCH PASS   CCreatureModeDef
+004def86   RELOCATION_MATCH PASS   CKrakenDef
+004e0b9c   RELOCATION_MATCH PASS   CParticleAttacherDef
+004e2895   RELOCATION_MATCH PASS   CSkeletalMorphDef
+
+WINS: 5
+  004dd8ff RELOCATION_MATCH CCarryingDef::??0CCarryingDef@@QAE@XZ
+  004de7dc RELOCATION_MATCH CCreatureModeDef::??0CCreatureModeDef@@QAE@XZ
+  004def86 RELOCATION_MATCH CKrakenDef::??0CKrakenDef@@QAE@XZ
+  004e0b9c RELOCATION_MATCH CParticleAttacherDef::??0CParticleAttacherDef@@QAE@XZ
+  004e2895 RELOCATION_MATCH CSkeletalMorphDef::??0CSkeletalMorphDef@@QAE@XZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+004dfe78   WARN STANDIN_LEAF ??_GCCarryingDef@@UAEPAXI@Z (catalog CCarryingDef::`scalar_deleting_destructor'; names another function)
+004dfe78   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e0b61   WARN STANDIN_LEAF ??_GCCreatureModeDef@@UAEPAXI@Z (catalog CCreatureModeDef::`scalar_deleting_destructor'; names another function)
+004e0b61   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e13c3   WARN STANDIN_LEAF ??_GCKrakenDef@@UAEPAXI@Z (catalog CKrakenDef::`scalar_deleting_destructor'; names another function)
+004e13c3   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e2b10   WARN STANDIN_LEAF ??_GCParticleAttacherDef@@UAEPAXI@Z (catalog CParticleAttacherDef::`scalar_deleting_destructor'; names another function)
+004e2b10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e3def   WARN STANDIN_LEAF ??_GCSkeletalMorphDef@@UAEPAXI@Z (catalog CSkeletalMorphDef::`scalar_deleting_destructor'; names another function)
+004e3def   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  004dfe78 RELOCATION_MATCH CCarryingDef::??_GCCarryingDef@@UAEPAXI@Z
+  004e0b61 RELOCATION_MATCH CCreatureModeDef::??_GCCreatureModeDef@@UAEPAXI@Z
+  004e13c3 RELOCATION_MATCH CKrakenDef::??_GCKrakenDef@@UAEPAXI@Z
+  004e2b10 RELOCATION_MATCH CParticleAttacherDef::??_GCParticleAttacherDef@@UAEPAXI@Z
+  004e3def RELOCATION_MATCH CSkeletalMorphDef::??_GCSkeletalMorphDef@@UAEPAXI@Z
