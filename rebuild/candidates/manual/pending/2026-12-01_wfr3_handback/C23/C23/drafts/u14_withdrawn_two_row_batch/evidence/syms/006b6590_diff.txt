@@ -1,0 +1,10 @@
+# defined: lost / gained
+< ??$__uninitialized_fill_n@PAUCThemeChannel@@IU1@@std@@YAPAUCThemeChannel@@PAU1@IABU1@ABU__false_type@@@Z
+< ??$uninitialized_fill_n@PAUCThemeChannel@@IU1@@std@@YIPAUCThemeChannel@@PAU1@IABU1@@Z
+> ??$__uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@ABU__false_type@@@Z
+> ??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z
+# undefined: lost / gained
+< ??0CThemeChannel@@QAE@ABU0@@Z
+> ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

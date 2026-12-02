@@ -1,0 +1,12 @@
+00a3b730 HEAD row_sha1 9de109ff349340a45f458ed9dbbbfd887f21f7f8 new 88fe6c7bc71a66f4fea267dfb3b3507a7c5dba36 (orig/ cmp-equal to the repo source: True)
+  rebuild/oracles/datum_witnesses.tsv: sha=0 addr=0
+  rebuild/oracles/einit_anchors.tsv: sha=0 addr=0
+  rebuild/oracles/einit_thunks.tsv: sha=0 addr=0
+  #include ../src/compiled lines in the new row: 0
+  landed files naming the batch source file: []
+006b6590 HEAD row_sha1 0093ec9e4f5b1e9ea3328a8a71adcbe0508bcea8 new 85856d6e2e693729427582ce14c8a9512a4ec3c5 (orig/ cmp-equal to the repo source: True)
+  rebuild/oracles/datum_witnesses.tsv: sha=0 addr=0
+  rebuild/oracles/einit_anchors.tsv: sha=0 addr=0
+  rebuild/oracles/einit_thunks.tsv: sha=0 addr=0
+  #include ../src/compiled lines in the new row: 0
+  landed files naming the batch source file: []

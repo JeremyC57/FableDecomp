@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	current_line
+00a3b730	?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z	00a3b730 | ?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z | RELOCATION_MATCH | DoRenderSample
+006b6590	??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z	RELOCATION_MATCH	??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z	006b6590 | ??$uninitialized_fill_n@PAUCThemeChannel@@IU1@@std@@YIPAUCThemeChannel@@PAU1@IABU1@@Z | RELOCATION_MATCH | ??$uninitialized_fill_n@

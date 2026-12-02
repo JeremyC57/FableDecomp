@@ -1,0 +1,6 @@
+# scanned addresses: 006b6010(target) 006b6590(row) 009f9de0(target) 009fa450(target) 00a3b730(row) 0143fde0(target) 0143fe0c(target) 0143fe10(target)
+917	nf305	006b6010	target	nf305	0x006B6010	port	binder 0x006b6590: re-scoping CThemeChannel into CIDrawEnvironmentParams renames the row's own uninitialized_fill_n<CThemeChannel*> instance (self leaf): T3
+917	nf305	006b6590	row	nf305	0x006B6010	port	binder 0x006b6590: re-scoping CThemeChannel into CIDrawEnvironmentParams renames the row's own uninitialized_fill_n<CThemeChannel*> instance (self leaf): T3
+1028	nf310	009fa450	target	nf310	0x009FA450	port	binder 0x00A3B730 returns a stand-in CLockedRect (PDB CSurfaceLockedRect) and passes long (PDB unsigned long): port (its Unlock half is entry 33, done)
+1028	nf310	00a3b730	row	nf310	0x009FA450	port	binder 0x00A3B730 returns a stand-in CLockedRect (PDB CSurfaceLockedRect) and passes long (PDB unsigned long): port (its Unlock half is entry 33, done)
+1045	nf310	00a3b730	row	nf310	0x009FB750	pick-any scaffolding	0x009FB750 strongly defines ?Unlock@CTexture@@QAEXK@Z beside the real self; 0x00A3B730 (NF310) and four other binders bind it (NF307 D5): nf86 / nf88 scaffolding

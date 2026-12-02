@@ -1,0 +1,6 @@
+EXPECTED_MOVES.tsv written 2026-12-02T07:47:56Z, before any tracker run of this batch:
+address	from	to
+0x009FA450	split_fixable	agree_pdb
+0x006B6010	split_fixable	agree_pdb
+0x006B6590	split_unknown	agree_std
+Reasoning: 0x009FA450 / 0x006B6010 lose their only non-PDB spelling (witnesses 0x00A3B730 / 0x006B6590, both deleted); 0x006B6590's own self moves to the nested spelling 0x006B6B30 already binds, so it keeps one spelling (std instance, like 0x006B6500 agree_std). Everything else unchanged; 0 new splits.

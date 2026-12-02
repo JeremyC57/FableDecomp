@@ -1,0 +1,4 @@
+2c2
+< 009fa450	?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z	x1
+---
+> 009fa450	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	x1

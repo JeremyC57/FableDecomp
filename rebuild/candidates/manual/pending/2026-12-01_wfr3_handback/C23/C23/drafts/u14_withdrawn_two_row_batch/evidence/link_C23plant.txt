@@ -1,0 +1,11 @@
+## HEAD set: H_00a3b730.obj H_006b6590.obj H_00a3b730_copy.obj
+duplicates 1
+  DUP H_00a3b730_copy.obj ?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z in H_00a3b730.obj;
+UNRESOLVED 1 ??0CThemeChannel@@QAE@ABU0@@Z
+UNRESOLVED 2 ?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z
+## new set: 00a3b730.obj 006b6590.obj 00a3b730_copy.obj
+duplicates 1
+  DUP 00a3b730_copy.obj ?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z in 00a3b730.obj;
+UNRESOLVED 1 ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z
+UNRESOLVED 2 ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z
+LK_DONE

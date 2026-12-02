@@ -7584,7 +7584,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?GetKindObject@CTC31@@QBEPAUCKindObject@@XZ	0073a6e0	007b5ca0
 ?InterruptControl@CTCScriptedControl@@QAEXXZ	00713850	008326a0
 ?IsReadyToRunStateGroupWithHigherScriptPriorityThan@CAIBrain@@QAE_NJJ@Z	0088bac0	008326a0
-?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z	009fa450	00a3b730
 ?UpdateAttachedParticles@CTCParticleAttachmentTracker@@QAEXM@Z	0071a9c0	00703590
 ?g_ShowWeaponTrails@@3_NA	0137548e	00703590
 ?GetHandAnimationUpdateAmount@CTCClock@@IBEMXZ	00732730	00732950

@@ -1,0 +1,5 @@
+?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z
+?Unlock@CTexture@@QAEXK@Z
+__imp__EnterCriticalSection@4
+__imp__LeaveCriticalSection@4
+__imp__SetEvent@4

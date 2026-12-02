@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z	009fa450	00a3b730	unit u13: 0x00A3B730 calls the target through engine/CTexture.h (FABLE_RETAIL_CTEXTURE_LOCK) as the PDB self ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z (tabled under 0x00A68910); census evidence/census/oldspelling_census.txt: no other landed emitter (CLockedRect appears in no other landed source or header)

@@ -1,0 +1,4 @@
+head leaf ??$uninitialized_fill_n@PAUCThemeChannel@@IU1@@std@@YIPAUCThemeChannel@@PAU1@IABU1@@Z 45
+new  leaf ??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z 45
+RENAME ??0CThemeChannel@@QAE@ABU0@@Z -> ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z
+LEAF RAW_EQUAL 45/45 RELOC_OFFSETS_EQUAL

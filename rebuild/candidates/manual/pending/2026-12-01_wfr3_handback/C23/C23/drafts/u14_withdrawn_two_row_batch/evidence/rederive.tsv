@@ -1,0 +1,8 @@
+00a3b730	?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z	009fa450	GONE
+00a3b730	?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z	009fa450	NEW (tabled under another witness)
+00a3b730	?Unlock@CTexture@@QAEXK@Z	009f9de0	NEW (tabled under another witness)
+00a3b730	__imp__EnterCriticalSection@4	0143fe0c	NEW (tabled under another witness)
+00a3b730	__imp__LeaveCriticalSection@4	0143fe10	NEW (tabled under another witness)
+00a3b730	__imp__SetEvent@4	0143fde0	NEW (tabled under another witness)
+006b6590	??0CThemeChannel@@QAE@ABU0@@Z	006b6010	GONE
+006b6590	??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z	006b6010	NEW (tabled under another witness)

@@ -1,0 +1,4 @@
+head leaf ?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z 481
+new  leaf ?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z 481
+RENAME ?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z -> ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z
+LEAF RAW_EQUAL 481/481 RELOC_OFFSETS_EQUAL

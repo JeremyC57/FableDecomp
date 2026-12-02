@@ -1023,7 +1023,6 @@ nf310	0x00658716	port	binders take a stand-in CLongVector (PDB std::vector<long>
 nf310	0x00659EFC	port	binders pass a stand-in CIntelligentPointerTask (PDB CIntelligentPointer<CVillageTaskBase>) by value: port
 nf310	0x0076E4D0	port	binders 0x0076E5F0 / 0x0076EA60 use stand-in CPointPairVector / CWeaponTrailList types: port
 nf310	0x007A0D90	port	binder 0x007A16F0 (an NF308 / NF309 witness) uses stand-in CRetailList / CLightningBeam / CThingPtrList types: port and off limits
-nf310	0x009FA450	port	binder 0x00A3B730 returns a stand-in CLockedRect (PDB CSurfaceLockedRect) and passes long (PDB unsigned long): port (its Unlock half is entry 33, done)
 nf310	0x0081B0A0	port	binder 0x0071DBD0 passes a stand-in CTextureMorphEntryVector*: port
 nf310	0x004C8310	port	probe (not kept): 0x00836A50 binds ??1CThing@@UAE@XZ to the implicit ~CThing it emits ITSELF as a COMDAT (engine/CThing.h's default branch declares no destructor); the existing FABLE_RETAIL_CTHING_DTOR opt-in gives the PDB MAE call but drops 23 COMDATs (the implicit dtor and its member destructors): RELOCATION_MATCH, objsec NOT_EQ, so not in place. 0x004CD3E0 binds a stand-in ?CThing_dtor@@YIXPAVCThing@@@Z, 0x00838740 a stand-in ?Destroy@CThingNoise@@QAEXXZ, 0x006A5D50 a local public virtual ~CThing: port
 nf310	0x00863750	port	binder 0x00663490 constructs CThingBodyReorienter(this) from a local CThingCreatureBase model with no CThing base; the PDB ctor takes CThing&: giving the model a base is a layout change (NF302 Q1), a cast is debt: port

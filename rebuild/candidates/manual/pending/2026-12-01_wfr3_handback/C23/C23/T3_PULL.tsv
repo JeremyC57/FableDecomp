@@ -1,0 +1,3 @@
+tag	address	line	action	note
+nf310	0x009FA450	1026	close	binder 0x00A3B730 now uses engine/CTexture.h (FABLE_RETAIL_CTEXTURE_LOCK) and engine/CSurfaceLockedRect.h: the call is ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z (unsigned long arguments, CSurfaceLockedRect result); the stand-in line (witness 0x00A3B730) is deleted; the dry run moves 0x009FA450 split_fixable -> agree_pdb
+nf310	0x009FB750	1043	keep	names batch row 0x00A3B730 in column 4 only (it binds ?Unlock@CTexture@@QAEXK@Z, which 0x009FB750 also defines as pick-any scaffolding); the Unlock spelling and binding of 0x00A3B730 are unchanged by this batch (the header declares the same Unlock(unsigned long))

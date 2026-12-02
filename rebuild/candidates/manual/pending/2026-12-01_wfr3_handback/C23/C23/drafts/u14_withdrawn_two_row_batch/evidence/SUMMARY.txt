@@ -1,0 +1,3 @@
+00a3b730	leaf=[?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z] defined=[?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z ]	LEAF RAW_EQUAL 481/481 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+006b6590	leaf=[??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z] defined=[??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z ]	LEAF RAW_EQUAL 45/45 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+G569_DONE

@@ -1,0 +1,4 @@
+1c1
+< 006b6010	??0CThemeChannel@@QAE@ABU0@@Z	x1
+---
+> 006b6010	??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z	x1

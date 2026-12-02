@@ -1,0 +1,5 @@
+009f9de0	?Unlock@CTexture@@QAEXK@Z	x1
+009fa450	?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z	x1
+0143fde0	__imp__SetEvent@4	x1
+0143fe0c	__imp__EnterCriticalSection@4	x1
+0143fe10	__imp__LeaveCriticalSection@4	x1

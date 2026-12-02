@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a3b730   WARN SHARED_HEADER_AVAILABLE CVideoSys (engine/CVideoSys.h)
+00a3b730   WARN SHARED_HEADER_AVAILABLE CTextureRenderer (engine/CTextureRenderer.h)
+00a3b730   RELOCATION_MATCH PASS   DoRenderSample
+
+WINS: 1
+  00a3b730 RELOCATION_MATCH CTextureRenderer::?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z

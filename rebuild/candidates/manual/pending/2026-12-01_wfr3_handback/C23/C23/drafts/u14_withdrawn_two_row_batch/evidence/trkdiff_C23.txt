@@ -1,0 +1,6 @@
+006b6010 split_fixable 2 -> agree_pdb 1 | ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z (006b6990,self)
+006b6590 split_unknown 2 -> agree_std 1 | ??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z (006b6b30,self)
+009fa450 split_fixable 2 -> agree_pdb 1 | ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z (00a68910,self)
+SUMMARY {('split_fixable', 'agree_pdb'): 2, ('split_unknown', 'agree_std'): 1}
+COUNTS base {'agree_unverified': 3596, 'agree_std': 5364, 'agree_pdb': 32997, 'split_fixable': 3554, 'split_unknown': 6146, 'rtti_identified': 1936, 'agree_descriptive': 2102, 'standin': 8373, 'rtti_conflict': 94, 'split_pdb_multi': 45, 'unmeasured': 17}
+COUNTS new  {'agree_unverified': 3596, 'agree_std': 5365, 'agree_pdb': 32999, 'split_fixable': 3552, 'split_unknown': 6145, 'rtti_identified': 1936, 'agree_descriptive': 2102, 'standin': 8373, 'rtti_conflict': 94, 'split_pdb_multi': 45, 'unmeasured': 17}

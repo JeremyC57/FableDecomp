@@ -1,0 +1,6 @@
+??$__uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@ABU__false_type@@@Z
+??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z
+??0__false_type@@QAE@XZ
+??2@YAPAXIPAX@Z
+@comp.id
+@feat.00

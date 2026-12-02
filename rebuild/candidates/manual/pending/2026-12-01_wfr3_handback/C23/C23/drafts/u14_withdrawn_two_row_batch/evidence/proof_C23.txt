@@ -1,0 +1,20 @@
+## 00a3b730 raw
+  SYMS_DIFF 2
+  < ?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z
+  > ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z
+  SECTIONS_DIFF 2
+## 006b6590 raw
+  SYMS_DIFF 6
+  < ??$__uninitialized_fill_n@PAUCThemeChannel@@IU1@@std@@YAPAUCThemeChannel@@PAU1@IABU1@ABU__false_type@@@Z
+  < ??$uninitialized_fill_n@PAUCThemeChannel@@IU1@@std@@YIPAUCThemeChannel@@PAU1@IABU1@@Z
+  < ??0CThemeChannel@@QAE@ABU0@@Z
+  > ??$__uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YAPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@ABU__false_type@@@Z
+  > ??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z
+  > ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z
+  SECTIONS_DIFF 4
+## 00a3b730 with the map {?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z -> ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z} (undefined symbol only) applied to HEAD
+  SYMS_EQUAL
+  SECTIONS_EQUAL
+## 006b6590 with the map {undefined ??0CThemeChannel@@QAE@ABU0@@Z -> ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z; DEFINED self and the pick-any __uninitialized_fill_n renamed to the nested spelling} applied to HEAD: the map touches defined symbols, so this row is NOT rename-only under R521-1 (full gates run)
+  SYMS_EQUAL
+  SECTIONS_EQUAL

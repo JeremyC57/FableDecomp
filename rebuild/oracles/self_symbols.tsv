@@ -19168,7 +19168,7 @@ address	symbol	status	leaf_given
 00a3b380	?Close@CVideoSys@@QAEXXZ	RELOCATION_MATCH	Close
 00a3b590	?CheckMediaType@CTextureRenderer@@UAEJPBVCMediaType@@@Z	RELOCATION_MATCH	?CheckMediaType@CTextureRenderer
 00a3b5f0	?SetMediaType@CTextureRenderer@@QAEJPBUCMediaType@@@Z	RELOCATION_MATCH	?SetMediaType@CTextureRenderer
-00a3b730	?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	DoRenderSample
+00a3b730	?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z	RELOCATION_MATCH	?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z
 00a3b920	?SetVolume@CVideoSys@@QAEXM@Z	RELOCATION_MATCH	SetVolume
 00a3bc70	??0CVideoSys@@QAE@XZ	RELOCATION_MATCH	??0CVideoSys@
 00a3bcd0	?Get@T@@QAEHXZ	MATCH	FUN_00a3bcd0

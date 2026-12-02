@@ -1,0 +1,43 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C23/batches/C23): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL screen: 79 finding(s)
+      size 12770350 work/trk_new_compact.json
+      size 12770500 work/trk_base_compact.json
+      oracle.tsv work/p_C23h/oracle.tsv
+      hex run work/p_C23h/oracle.tsv
+      binary work/hobj/006b6010.obj
+      binary work/hobj/009fa450.obj
+      binary work/lnk/H_006b6590.obj
+      binary work/lnk/00a3b730.obj
+      binary work/lnk/006b6590.obj
+      binary work/lnk/H_00a3b730_copy.obj
+      binary work/lnk/H_00a3b730.obj
+      binary work/lnk/00a3b730_copy.obj
+      oracle.tsv work/p_C23n/oracle.tsv
+      hex run work/p_C23n/oracle.tsv
+      oracle.tsv work/prp_u13/oracle.tsv
+      hex run work/prp_u13/oracle.tsv
+      binary work/wd_C23h/00/6b/006b6590/006b6590.obj
+      binary work/wd_C23h/00/6b/006b6590/006b6590.t.obj
+      binary work/wd_C23h/00/6b/006b6590/006b6590.exe
+      binary work/wd_C23h/00/a3/00a3b730/00a3b730.obj
+      binary work/wd_C23h/00/a3/00a3b730/00a3b730.t.obj
+      binary work/wd_C23h/00/a3/00a3b730/00a3b730.exe
+      binary work/pr_u13/00/a3/00a3b730/00a3b730.obj
+      binary work/pr_u13/00/a3/00a3b730/00a3b730.t.obj
+      binary work/pr_u13/00/a3/00a3b730/00a3b730.exe
+      size 18159379 work/rsroot/rebuild/build_candidates.ps1
+      size 4922108 work/rsroot/rebuild/ARTIFACT_INDEX.tsv
+      hex run work/rsroot/rebuild/upscale_retail_videos.ps1
+      not text work/rsroot/rebuild/integration.zip
+      size 22856794 work/rsroot/rebuild/oracles/auto-re-candidates.tsv
+      hex run work/rsroot/rebuild/oracles/auto-re-candidates.tsv
+      spaced hex dump work/rsroot/rebuild/oracles/cmemalloc.expected.tsv
+      spaced hex dump work/rsroot/rebuild/oracles/cfrontendmanager_action.expected.tsv
+      spaced hex dump work/rsroot/rebuild/oracles/cmouse_dx.expected.tsv
+      size 4019892 work/rsroot/rebuild/oracles/reloc_bindings.tsv
+      hex run work/rsroot/rebuild/oracles/manual-re-candidates.tsv
+      size 570701 work/rsroot/rebuild/oracles/descriptive_names.tsv
+      size 431974 work/rsroot/rebuild/oracles/data_vas.tsv
+      spaced hex dump work/rsroot/rebuild/oracles/cfrontendmanager_action.decomp.txt
+      size 3570346 work/rsroot/rebuild/oracles/self_symbols.tsv
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C23/work/lc/UNEXPECTED.txt

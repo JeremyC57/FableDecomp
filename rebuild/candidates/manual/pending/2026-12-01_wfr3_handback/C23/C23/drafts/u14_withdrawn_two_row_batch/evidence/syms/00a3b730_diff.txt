@@ -1,0 +1,6 @@
+# defined: lost / gained
+# undefined: lost / gained
+< ?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z
+> ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

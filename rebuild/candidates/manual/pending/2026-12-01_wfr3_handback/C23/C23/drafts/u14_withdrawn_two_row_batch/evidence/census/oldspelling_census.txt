@@ -1,0 +1,52 @@
+# old-spelling census (wfr3 C23, base stamp 116a07349bc6079f073b95496fd22992); every landed source, header and test under rebuild/src, rebuild/include, rebuild/tests
+## pair 1: ?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z -> 009fa450 (witness 00a3b730)
+mangled token, grep -F 'CLockedRect@@' over src include tests:
+  (end)
+source spelling 'CLockedRect' over src include:
+  src/compiled/00/a3/CTextureRenderer_DoRenderSample_00a3b730.cpp
+  (end: only the batch row itself)
+source spelling 'CLockedRect' over tests:
+  tests/00/a3/CTextureRenderer_DoRenderSample_00a3b730_test.cpp
+  (end: the row's own self-contained HEAD test defines a local CTexture::Lock stub; it does not link the row and binds nothing in retail)
+## pair 2: ??0CThemeChannel@@QAE@ABU0@@Z -> 006b6010 (witness 006b6590)
+mangled token, grep -F over src include tests:
+  (end)
+every landed source naming CThemeChannel: columns = #CIDrawEnvironmentParams mentions, #copy-ctor declarations 'CThemeChannel(const CThemeChannel', #global struct/class CThemeChannel definitions
+  0 0 0 src/compiled/00/b2/CEngine_PeekGlobalDiffuseColour_00b25d20.cpp
+  0 0 0 src/compiled/00/b2/CEngine_PeekGlobalAmbientColour_00b25d50.cpp
+  0 0 1 src/compiled/00/b7/CEngineWaterRenderer_SetupBackgroundShaderConstantsAndFog_00b7f0f0.cpp
+  0 0 1 src/compiled/00/70/CEnginePrimitiveMorphedAnimatingMesh_CEnginePrimitiveMorphedAnimatingMesh_00709b10.cpp
+  2 0 0 src/compiled/00/b5/CEngineScreenEffectGlowRenderer_ComputeGlowColor_00b5f8c0.cpp
+  2 0 0 src/compiled/00/b6/CEngineSkyRenderer_LoadNewScene_00b63800.cpp
+  0 0 0 src/compiled/00/88/NEnvironmentInternalCBlendedEnvironmentTheme_CBlendedEnvironmentTheme_008864a0.cpp
+  4 0 0 src/compiled/00/6b/stdvector_Mfillinsert_006b6b30.cpp
+  5 0 0 src/compiled/00/6b/STLvector_resize_006b6d90.cpp
+  1 0 0 src/compiled/00/6b/CEnvironment_RenderUpdate_006b42f0.cpp
+  6 0 1 src/compiled/00/6b/std_copyCIDrawEnvironmentParamsCThemeChannelconstCIDrawEnvironmentParamsCThemeChannelint_006b65c0.cpp
+  0 0 1 src/compiled/00/6b/std_fill_006b6560.cpp
+  4 0 0 src/compiled/00/6b/stdvector_Minsertoverflow_006b6990.cpp
+  0 0 0 src/compiled/00/6b/std_destroyaux_006b67a0.cpp
+  6 1 1 src/compiled/00/6b/std_uninitializedcopyCIDrawEnvironmentParamsCThemeChannelCIDrawEnvironmentParamsCThemeChannel_006b6500.cpp
+  0 0 1 src/compiled/00/6b/CThemeChannel_operator_006b6180.cpp
+  6 0 1 src/compiled/00/6b/std_copybackwardCIDrawEnvironmentParamsCThemeChannelCIDrawEnvironmentParamsCThemeChannelint_006b6250.cpp
+  5 1 0 src/compiled/00/6b/CIDrawEnvironmentParamsCThemeChannel_CThemeChannel_006b6010.cpp
+  2 0 0 src/compiled/00/6b/CEnvironment_CEnvironment_006b7380.cpp
+  0 0 1 src/compiled/00/6b/CThemeChannel_CThemeChannel_006b5fb0.cpp
+  0 2 1 src/compiled/00/6b/std_uninitializedfilln_006b6590.cpp
+  0 0 1 src/compiled/00/6b/std_destroyaux_006b6610.cpp
+  0 0 0 src/compiled/00/b4/std_copybackward_00b491d0.cpp
+  0 0 0 src/compiled/00/b4/std_uninitializedfillnCEngineLightingManagerCThemeChannelunsignedintCEngineLightingManagerCThemeChannel_00b497b0.cpp
+  0 0 0 src/compiled/00/b4/stdvector_Mfillinsert_00b4a2c0.cpp
+  0 0 0 src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b482a0.cpp
+  0 0 0 src/compiled/00/b4/stdvector_Minsertoverflow_00b4a0e0.cpp
+  0 0 0 src/compiled/00/b4/CEngineLightingManager_CEngineLightingManager_00b47b50.cpp
+  0 0 1 src/compiled/00/b4/CEngineLightingManager_SetGlobalLightingParameters_00b47280.cpp
+  0 0 0 src/compiled/00/b4/std_fillCEngineLightingManagerCThemeChannelCEngineLightingManagerCThemeChannel_00b48ef0.cpp
+  0 0 0 src/compiled/00/b4/stdvectorCEngineLightingManagerCThemeChannel_resize_00b4a4c0.cpp
+  0 0 1 src/compiled/00/b4/CEngineLightingManager_SetupDefaultFogStates_00b47630.cpp
+  0 0 0 src/compiled/00/b4/std_uninitializedcopy_00b49760.cpp
+  0 0 0 src/compiled/00/b4/std_copyCEngineLightingManagerCThemeChannelCEngineLightingManagerCThemeChannelint_00b490f0.cpp
+  0 0 0 include/engine/CEngineLightingManager.h
+  8 0 0 include/engine/CIDrawEnvironment.h
+reading: the only global-scope CThemeChannel with a copy constructor is the batch row 006b6590 (2 = its declaration and the instantiation); 006b6500 / 006b6010 declare the nested one; the other global CThemeChannel models (00b7f0f0, 00b47280, 00b47630: the 0x70-byte CEngineLightingManager record; 006b6560 fill / 006b6180 operator= / 006b5fb0 default ctor / 006b6610 destroy_aux) declare no copy constructor and never call one out of line, so no landed object emits the pair; tests: 006b6590's own self-contained test defines a local copy constructor (no retail binding)
+RESULT: both pairs have no landed emitter besides the batch rows -> TABLE delete (R522-6 full census)

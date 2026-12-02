@@ -1,0 +1,12 @@
+00a3b730 CTextureRenderer::DoRenderSample RELOCATION_MATCH
+OK   009f9de0 +19f   agree_pdb        ?Unlock@CTexture@@QAEXK@Z
+OK   009fa450 +38    split_fixable    ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z   [landed: ?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z]
+FAIL 00a3b730 self   agree_unverified ?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z
+OK   0143fde0 +1c1   agree_std        __imp__SetEvent@4
+OK   0143fe0c +15    agree_std        __imp__EnterCriticalSection@4
+OK   0143fe10 +1d1   agree_std        __imp__LeaveCriticalSection@4
+FAIL SHARED_HEADER_AVAILABLE (row) CVideoSys: #include "engine/CVideoSys.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CTextureRenderer: #include "engine/CTextureRenderer.h"
+FAIL LOCAL_CLASS CRITICAL_SECTION_18: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS IMediaSample: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

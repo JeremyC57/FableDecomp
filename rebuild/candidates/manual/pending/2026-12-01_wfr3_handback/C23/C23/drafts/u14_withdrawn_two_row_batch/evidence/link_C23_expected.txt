@@ -1,0 +1,7 @@
+Expected counts, written 07:47 UTC before link23.sh ran:
+- C23 (HEAD objects of 0x00A3B730 / 0x006B6590 v the new ones): duplicates 0 / 0. HEAD unresolved (watched): ?Lock@CTexture@@QAE?AUCLockedRect@@JK@Z,
+  ??0CThemeChannel@@QAE@ABU0@@Z; new unresolved: ?Lock@CTexture@@QAE?AVCSurfaceLockedRect@@KK@Z, ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z.
+- C23def (+ HEAD objects of the definers 0x009FA450 and 0x006B6010): duplicates 0 / 0; new: nothing watched unresolved (both PDB references resolve
+  against the definers); HEAD: the two stand-ins stay unresolved.
+- C23plant (the 0x00A3B730 object planted twice on each side): duplicates 1 / 1 (?DoRenderSample@CTextureRenderer@@UAEJPAUIMediaSample@@@Z, a strong
+  NoDuplicates leaf); the unresolved lists as C23, with the 0x00A3B730 symbol counted twice.

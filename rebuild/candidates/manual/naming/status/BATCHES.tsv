@@ -314,7 +314,6 @@ T1	signature	CTCTavernGame	1	1	engine/CTCTavernGame.h	005eb4b0
 T1	signature	CTCWeaponTrail	1	1	engine/CTCWeaponTrail.h	0076e4d0
 T1	signature	CTCWillLightning	1	1	engine/CTCWillLightning.h	007a0d90
 T1	signature	CTCWound	1	1	engine/CTCWound.h	00757b30
-T1	signature	CTexture	1	1	engine/CTexture.h	009fa450
 T1	signature	CTextureMorphs	1	1		0081b0a0
 T1	signature	CThingCompare_BestForTargeting2	1	2	engine/CThingCompare_BestForTargeting2.h	008098b0
 T1	signature	CThingGameObject	1	1	engine/CThingGameObject.h	00838a00

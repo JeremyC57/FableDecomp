@@ -1,0 +1,7 @@
+006b6590 std::uninitialized_fill_n RELOCATION_MATCH
+OK   006b6010 +18    split_fixable    ??0CThemeChannel@CIDrawEnvironmentParams@@QAE@ABU01@@Z   [landed: ??0CThemeChannel@@QAE@ABU0@@Z]
+OK   006b6590 self   agree_std        ??$uninitialized_fill_n@PAUCThemeChannel@CIDrawEnvironmentParams@@IU12@@std@@YIPAUCThemeChannel@CIDrawEnvironmentParams@@PAU12@IABU12@@Z
+FAIL LOCAL_CLASS CIDrawEnvironmentParams: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThemeChannel: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS __false_type: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)
