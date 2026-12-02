@@ -1,0 +1,49 @@
+family	profile	address	compiled_bytes	masked_differences
+initial	ordinary	00f277f0	493	0
+initial	ordinary	00f27a10	371	276
+initial	out_of_class	00f277f0	493	0
+initial	out_of_class	00f27a10	371	276
+initial	default_headers	00f277f0	475	400
+initial	default_headers	00f27a10	319	238
+initial	speed_headers	00f277f0	475	400
+initial	speed_headers	00f27a10	319	238
+initial	size_headers	00f277f0	378	442
+initial	size_headers	00f27a10	264	283
+initial	explicit_dtor	00f277f0	540	211
+initial	explicit_dtor	00f27a10	371	276
+definition order	before_copy	00f277f0	488	16
+definition order	before_copy	00f27a10	371	276
+definition order	after_fill	00f277f0	488	16
+definition order	after_fill	00f27a10	371	276
+definition order	noinline_copy	00f277f0	445	386
+definition order	noinline_copy	00f27a10	279	239
+definition order	after_without	00f277f0	493	0
+definition order	after_without	00f27a10	371	276
+definition order	implicit_copy	00f277f0	445	386
+definition order	implicit_copy	00f27a10	279	239
+definition order	release_copy	00f277f0	493	0
+definition order	release_copy	00f27a10	371	276
+clear scope	clear_depth1	00f277f0	493	0
+clear scope	clear_depth1	00f27a10	397	206
+clear scope	clear_depth2	00f277f0	493	0
+clear scope	clear_depth2	00f27a10	397	206
+clear scope	clear_depth3	00f277f0	493	0
+clear scope	clear_depth3	00f27a10	397	206
+clear scope	clear_depth4	00f277f0	493	0
+clear scope	clear_depth4	00f27a10	397	206
+clear scope	clear_depth8	00f277f0	493	0
+clear scope	clear_depth8	00f27a10	397	206
+clear scope	clear_only	00f277f0	493	0
+clear scope	clear_only	00f27a10	397	206
+clear scope	clear_extctor	00f277f0	445	386
+clear scope	clear_extctor	00f27a10	325	0
+extern template	extern_member	00f277f0	557	227
+extern template	extern_member	00f27a10	absent	
+extern template	extern_class	00f277f0	493	0
+extern template	extern_class	00f27a10	371	276
+extern template	extern_first	00f277f0	557	227
+extern template	extern_first	00f27a10	absent	
+extern template	separate_explicit	00f277f0	557	227
+extern template	separate_explicit	00f27a10	absent	
+extern template	clear_extern_member	00f277f0	557	227
+extern template	clear_extern_member	00f27a10	absent	

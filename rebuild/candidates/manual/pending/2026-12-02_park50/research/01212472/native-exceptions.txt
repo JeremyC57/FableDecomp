@@ -1,0 +1,9 @@
+compile 0 test.cpp
+
+missing 96 test.obj : error LNK2019: unresolved external symbol "public: void __thiscall CSoundWorld::UpdateSourcePositions(void)" (?UpdateSourcePositions@CSoundWorld@@QAEXXZ) referenced in function "void __cdecl Run(bool,bool,unsigned long,int,int,int,int)" (?Run@@YAX_N0KHHHH@Z)
+Z:\workspace\fable-lane\park50\round2\sound\position-exceptions\sound.exe : fatal error LNK1120: 1 unresolved externals
+
+production 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+run 0 01212472_TEST PASS 168 exceptions
+00c1c460_TEST PASS

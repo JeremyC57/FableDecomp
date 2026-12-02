@@ -1,0 +1,12 @@
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -1332,6 +1332,9 @@
+     // 0x009F6850, landed ?_M_clear@...@IAEXXZ). Declaration only.
+     void _M_clear();
+ #else
++#ifdef FABLE_RETAIL_HERO_SOULS_VECTOR_CLEAR_BODY
++    FABLE_FORCEINLINE
++#endif
+     void _M_clear() {
+         _Destroy(this->_M_start,this->_M_finish);
+         this->_M_end_of_storage.deallocate(this->_M_start,this->_M_end_of_storage._M_data-this->_M_start);

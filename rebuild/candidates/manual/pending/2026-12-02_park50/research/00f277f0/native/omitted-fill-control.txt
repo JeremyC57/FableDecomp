@@ -1,0 +1,5 @@
+compile 0 copy.cpp
+
+constructor 57 True
+missing fill 96 test.obj : error LNK2019: unresolved external symbol "protected: void __thiscall std::vector<class CHeroSoulsCreatureDef,class std::allocator<class CHeroSoulsCreatureDef> >::_M_fill_insert(class CHeroSoulsCreatureDef *,unsigned int,class CHeroSoulsCreatureDef const &)" (?_M_fill_insert@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXPAVCHeroSoulsCreatureDef@@IABV3@@Z) referenced in function "public: void __thiscall Rows::Fill(unsigned int,unsigned int,class CHeroSoulsCreatureDef const &)" (?Fill@Rows@@QAEXIIABVCHeroSoulsCreatureDef@@@Z)
+Z:\workspace\fable-lane\park50\round2\00f277f0\fixture\missing.exe : fatal error LNK1120: 1 unresolved externals

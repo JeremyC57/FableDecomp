@@ -1,0 +1,9 @@
+compile 0 test.cpp
+
+missing 96 test.obj : error LNK2019: unresolved external symbol "public: __thiscall CHeroSoulsCreatureDef::CHeroSoulsCreatureDef(class CHeroSoulsCreatureDef const &)" (??0CHeroSoulsCreatureDef@@QAE@ABV0@@Z) referenced in function "class CHeroSoulsCreatureDef * __fastcall std::uninitialized_fill_n<class CHeroSoulsCreatureDef *,unsigned int,class CHeroSoulsCreatureDef>(class CHeroSoulsCreatureDef *,unsigned int,class CHeroSoulsCreatureDef const &)" (??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z)
+test.obj : error LNK2019: unresolved external symbol "protected: void __thiscall std::vector<class CHeroSoulsCreatureDef,class std::allocator<class CHeroSoulsCreatureDef> >::_M_fill_insert(class CHeroSoulsCreatureDef *,unsigned int,class CHeroSoulsCreatureDef const &)" (?_M_fill_insert@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXPAVCHeroSoulsCreatureDef@@IABV3@@Z) referenced in function "public: void __thiscall Rows::Fill(unsigned int,unsigned int,class CHeroSoulsCreatureDef const &)" (?Fill@Rows@@QAEXIIABVCHeroSoulsCreatureDef@@@Z)
+Z:\workspace\fable-lane\park50\round2\00f277f0\fixture\hero.exe : fatal error LNK1120: 2 unresolved externals
+
+production 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+run 0 00f277f0_TEST PASS 8550
