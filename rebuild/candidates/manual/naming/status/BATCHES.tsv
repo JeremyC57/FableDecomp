@@ -437,7 +437,7 @@ T1	other	CMainGameComponent	2	4	engine/CMainGameComponent.h	01375550 013b86a0
 T1	other	CManager	2	2	engine/CManager.h	006f90d0 006f96c0
 T1	other	CMemoryAllocatorBase	2	5	engine/CMemoryAllocatorBase.h	013d28d4 013d28d8
 T1	other	CModeStandBase	2	8	engine/CModeStandBase.h	00861d00 008621a0
-T1	other	CParentDefClassBase	2	5	engine/CParentDefClassBase.h	00431ed0 0046ee98
+T1	other	CParentDefClassBase	2	4	engine/CParentDefClassBase.h	00431ed0 0046ee98
 T1	other	CParticleEmitterList	2	2	engine/CParticleEmitterList.h	00aeb060 00aeb190
 T1	other	CParticleUpdateParameters	2	5	engine/CParticleUpdateParameters.h	006e2500 0125ffdc
 T1	other	CPredicate_And	2	1	engine/CPredicate_And.h	00ef7b50 012f6818
@@ -674,7 +674,6 @@ T1	other	CScriptGameResourceObjectBase	1	1	engine/CScriptGameResourceObjectBase.
 T1	other	CScriptGameResourceObjectMovieBase	1	4	engine/CScriptGameResourceObjectMovieBase.h	006e7b80
 T1	other	CShaderBase	1	2	engine/CShaderBase.h	0129a030
 T1	other	CShaderResource	1	2	engine/CShaderResource.h	00a5d5f0
-T1	other	CSimVoice	1	1		0046313e
 T1	other	CSkeletalMorphResourceManager	1	1	engine/CSkeletalMorphResourceManager.h	00b93df0
 T1	other	CSoundThemeDef	1	1	engine/CSoundThemeDef.h	0045c54e
 T1	other	CSpecialAbilitiesBerserkDef	1	1	engine/CSpecialAbilitiesBerserkDef.h	004573fd

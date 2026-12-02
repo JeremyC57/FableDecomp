@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0046311f   RELOCATION_MATCH PASS   Copy
+
+WINS: 1
+  0046311f RELOCATION_MATCH CSimVoicesDef::?Copy@CSimVoicesDef@@UAEXPBVCDefClassBase@@@Z

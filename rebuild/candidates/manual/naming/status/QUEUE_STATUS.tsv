@@ -1091,7 +1091,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1099	mig2	0067c980	?Copy@CBlurredAttitudesDef@@QAEXPBVCDefClassBase@@@Z	no_binding	
 1100	mig2	00430370	??0CDefClassBase@@QAE@XZ	open	??0CParentDefClassBase@@QAE@XZ
 1101	mig2	00430300	??1CParentDefClassBase@@QAE@XZ	open	??1CParentDefClassBase@@UAE@XZ
-1102	mig2	00431ed0	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z;	open	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z || ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z || ?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z || ?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z || @BaseCopy@12
+1102	mig2	00431ed0	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z;	open	??4CBase_00431ed0@@QAEAAU0@ABU0@@Z || ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z || ?BaseCopy@BaseDef@@QAEXPBVCDefClassBase@@@Z || @BaseCopy@12
 1103	mig2	0046ee98	??0CParentDefClassBase@N004ebdf1@@QAE@ABU01@@Z	partial	??0CParentDefClassBase || ??0CParentDefClassBase@@QAE@ABV0@@Z
 1107	582	00d7c470	?PlayCutscene@CQ_HeroSoulsThunderScript@NScript@@QAEXVCCharString@@@Z	closed	
 1108	582	00d872d0	?PlayCutscene@CQ_HeroSoulsGuildmasterScript@NScript@@QAEXVCCharString@@@Z	closed	
@@ -4314,7 +4314,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4905	land0411m	0041d1b4	?GetMeshBank@CManager@NUISystem@@QAE?AV?$CCountedPointer@VCMeshDataBank@@@@XZ	closed	
 4906	land0411m	00a24270	?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z	closed	
 4907	land0411m	00550a00	??1CEnginePrimitive2DAnimatingMesh@@QAE@XZ	closed	
-4908	land0411n	0046313e	??4CSimVoice@@QAEAAV0@ABV0@@Z	partial	?Copy@SubVoices@@QAEXPBU1@@Z
+4908	land0411n	0046313e	??4CSimVoice@@QAEAAV0@ABV0@@Z	closed	
 4909	land0411n	00a442e0	?GFGetShortestDistanceSquaredBetweenPointAndLine@@YIMABVC3DVector@@00AAM@Z	closed	
 4910	land0411n	0066bd00	?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z	closed	
 4911	land0411n	004371a0	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	closed	

@@ -441,7 +441,6 @@ _FreeThing@4	00451b82	00453630
 @BaseCopy@12	00431ed0	00462888
 ??4CBoolVector@@QAEAAU0@ABU0@@Z	00462e78	00462e2d
 ?fable_init_462f50@@YIXPAX00PAD@Z	00462f1f	00462f50
-?Copy@SubVoices@@QAEXPBU1@@Z	0046313e	0046311f
 ?TransferMap@CPersistContext@@QAEXPBDAAUCAtmosGroupMap@@ABJ@Z	00463334	0046329e
 ??0CCharString@@QAE@ABV0@@Z	0099ec30	0046381b
 ??0CStringParserCommentList@@QAE@ABU0@@Z	00463871	0046381b
@@ -13126,7 +13125,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4CEngineThemeDef@@QAEAAV0@ABV0@@Z	004629fb	004629f6
 ?_M_allocate_and_copy@CBrainBehaviourVector@@QAEPAVCBrainBehaviour@@IPBV2@0@Z	00462c5f	00462b4e
 ??4CPlayerInventoryDef@@QAEAAV0@ABV0@@Z	00462e2d	00462e28
-?Copy_00431ed0@CDefClassBase@@QAEXPBV1@@Z	00431ed0	0046311f
 ?clear@?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAEXXZ	0043027a	00463732
 ?insert@?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAE?AU_Rb_tree_iterator@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	004636cf	00463732
 ?Allocate@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXK@Z	00463b30	00463ae0
@@ -40810,3 +40808,4 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?FindTextureTangent@COptimisedPrimitive@QuadricOptimiserInternals@@AAE?AVC3DVector@@ABV3@00MMM@Z	00ac7300	00ac7e10
 ?TransferBinaryIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCMemoryDataInputStream@@AAVCHeroMarriageInfo@@@Z	0057f9e9	00581404
 ?resize@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXI@Z	00581284	00581404
+??4CSimVoice@@QAEAAV0@ABV0@@Z	0046313e	0046311f
