@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with all five unit members.
+00680910   RELOCATION_MATCH PASS   EntryExists
+9,405 production-linked CSimVoice speech-entry lookups

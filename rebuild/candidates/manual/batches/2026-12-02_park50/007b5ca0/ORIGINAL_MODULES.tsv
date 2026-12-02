@@ -1,0 +1,20 @@
+pdb	module	procedure	bytes
+Ego_r	tc_water_wader.obj	CTCWaterWader::CTCWaterWader	81
+Ego_r	tc_water_wader.obj	CTCWaterWader::~CTCWaterWader	246
+Ego_r	tc_water_wader.obj	CTCWaterWader::IsInWater	488
+Ego_r	tc_water_wader.obj	CTCWaterWader::FrameUpdate	1179
+Ego_r	tc_water_wader.obj	CTCWaterWader::GetInterfaceType	6
+Ego_r	tc_water_wader.obj	CTCWaterWader::GetClassTypeName	25
+Ego_r	tc_water_wader.obj	CTCWaterWader::HasFrameUpdate	3
+Ego_r	tc_water_wader.obj	CTCWaterWader::`scalar deleting destructor'	30
+Ego_r	tc_water_wader.obj	CThingSearchTools::GetAllThingsInRoughArea<CThing,std::vector<CThing *,std::allocator<CThing *> >,CFilter_Bind2<CThingFilter_HasDefGlobalIndex,CThingFilter_In2DRange> >	755
+FableWin	tc_water_wader.obj	CTCWaterWader::CTCWaterWader	119
+FableWin	tc_water_wader.obj	CTCWaterWader::GetInterfaceType	16
+FableWin	tc_water_wader.obj	CTCWaterWader::StatGetInterfaceType	10
+FableWin	tc_water_wader.obj	CTCWaterWader::GetClassTypeName	42
+FableWin	tc_water_wader.obj	CTCWaterWader::HasFrameUpdate	13
+FableWin	tc_water_wader.obj	CTCWaterWader::`scalar deleting destructor'	44
+FableWin	tc_water_wader.obj	CTCWaterWader::~CTCWaterWader	263
+FableWin	tc_water_wader.obj	CTCWaterWader::FrameUpdate	2738
+FableWin	tc_water_wader.obj	CTCWaterWader::IsInWater	738
+FableWin	tc_water_wader.obj	CThingSearchTools::GetAllThingsInRoughArea<CThing,std::vector<CThing *,std::allocator<CThing *> >,CFilter_Bind2<CThingFilter_HasDefGlobalIndex,CThingFilter_In2DRange> >	1381

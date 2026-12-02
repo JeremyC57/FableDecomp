@@ -1,0 +1,7 @@
+# WaterWader and speech-map owners
+
+FrameUpdate now uses its original private water query and typed area search. Both helpers belong to tc_water_wader.obj in the original release and debug PDBs. The checked native output matches all 1,099 bytes of FrameUpdate and all 419 and 602 bytes of its helpers. The definer receipts identify the selected vector growth implementation in both object orders before and after the port.
+
+The component maps at 0040F020 and 004365B0 retain the existing TC-specific R-NF435-1 spelling. The separate 006804C0 owner belongs to the const speech map in sim_voice.obj. Its shared native LowerBound and CSimVoice::EntryExists both retain the original machine code. Once the obsolete binding is removed, both stock raw name checks pass and the tracker accepts the existing native STLport spelling. The 009B2130 registry precedent independently records the same template-return representation. The three donor publics return their library's const iterator and the native STLport implementation returns a const pointer to the pair. The former HasVoice descriptive spelling and CVoiceMap binder have been removed.
+
+The 007B6300 primary's pre-existing 00436AC0 spelling is identical before and after. Its other legacy aliases are recorded by unrelated callers. Replacing the 187-byte secondary with the correct 216-byte implementation removes the existing conflicting definition. The queue and link receipts give the observed results.

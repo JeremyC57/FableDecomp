@@ -1,0 +1,3 @@
+retail_vtable	slot	retail_function	class	member	native_evidence
+01238c6c	0	004a9710	CIntelligentPointer<CThing>	scalar deleting destructor	30 bytes and all relocation records identical to the individually verified landed 0080c6d0 copy
+0126d95c	9	007b5e50	CTCWaterWader	FrameUpdate	retail virtual slot points to selected primary

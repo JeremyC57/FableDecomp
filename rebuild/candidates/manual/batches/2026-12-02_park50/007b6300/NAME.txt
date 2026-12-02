@@ -1,0 +1,13 @@
+FAIL 00436ac0 +1a3   split_unknown    ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z   [landed: ??$_M_insert_overflow@UTag@NFoot008f7bd0@@@CThingVector@NFoot008f7bd0@@QAEXPAPAUCThing@1@ABQAU21@ABUTag@1@HH@Z,?InsertGrow@?$CRetailPtrVector@PAVCThing@@@@QAEXP]
+OK   0049c6f0 +1b    split_fixable    ?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z   [landed: ?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z]
+OK   0049c700 +6b    split_fixable    ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z   [landed: ?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z]
+OK   006a70b0 +164   agree_pdb        ??RCThingFilter_HasDefGlobalIndex@@QBE_NABVCThing@@@Z
+OK   006a76b0 +175   agree_pdb        ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z
+OK   007b6300 self   agree_pdb        ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+OK   00bfeae6 +244   agree_std        _memmove
+OK   0137dad8 +88    agree_pdb        ?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B
+OK   013b89a8 +21    agree_pdb        ?NoLookups@CThingSearchTools@@2KA
+OK   013b89ac +35    agree_pdb        ?NoThingsScanned@CThingSearchTools@@2KA
+OK   013b89b0 +145   agree_pdb        ?SearchID@CThingSearchTools@@2KA
+OK   013ba848 +1ef   split_fixable    ?MaxLayers@NThingMap@@3JA   [landed: ?g_NoMapwhoLevels@NThingMap@@3JA]
+NAME_GATE FAIL (1)

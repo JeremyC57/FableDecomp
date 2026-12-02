@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with all five unit members.
+006804c0   MATCH            PASS   LowerBound
+5,643 production-linked const voice-map lower-bound lookups

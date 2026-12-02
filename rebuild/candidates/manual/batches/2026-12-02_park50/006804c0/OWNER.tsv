@@ -1,0 +1,4 @@
+object	size	distinct_masked_positions	code_identical_to_new_owner	relocations_identical_to_new_owner	selection
+voice	60	0	True	True	2
+006804c0	60	0	True	True	2
+00680840	60	0	True	True	2

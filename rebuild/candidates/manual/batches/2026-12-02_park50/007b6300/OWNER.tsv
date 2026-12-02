@@ -1,0 +1,5 @@
+input	primary_bytes	primary_identical_including_relocations	primary_selection	overflow_bytes	overflow_matches_physical_00436ac0_including_relocations	overflow_selection
+old_target	602	True	2	187	False	1
+frameupdate	602	True	2	216	True	2
+minimal	602	True	2	216	True	2
+full	602	True	2	216	True	2

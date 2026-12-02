@@ -1,0 +1,5 @@
+input	native_bytes	different_masked_positions	lowerbound_symbol
+existing	53	0	?LowerBound@CVoiceMap@@QAEPAUSVoiceEntry@@ABW4EReactionSpeechType@@@Z
+plain	53	0	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z
+named	53	0	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z
+external	53	0	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z

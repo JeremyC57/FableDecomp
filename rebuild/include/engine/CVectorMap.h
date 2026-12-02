@@ -349,7 +349,7 @@ typename CVectorMap<K,V,CompareType>::const_iterator CVectorMap<K,V,CompareType>
     return first;
 }
 #if defined(FABLE_RETAIL_UPDATE_CURFEW_PASS29) && defined(_MSC_VER)
-// Restore the non-const LowerBound owners at 0040f020 and 006804c0 to their default
+// Restore the non-const component-map LowerBound at 0040f020 to its default
 // /O2 /Oy flags around its original search, then reset with optimize("", on)
 // before any caller's function-level optimization.
 #include "engine/ETCInterfaceType.h"
@@ -437,7 +437,7 @@ void CVectorMap<K,V,CompareType>::GetKeyList(std::vector<K>& key_list) const
 #if defined(FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER) && defined(_MSC_VER)
 // Per-type opt-in (wfm4 STAM, row 0x00652FA4 NPlayerGui::CDrawQuickAccessIcons::Draw): the non-const twin of
 // FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27. Fidelity: scaffolding, not retail. Retail keeps the /O2 body of
-// CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound (60 bytes, 0x0040F020 and its byte-identical 0x006804C0; their landed rows are /O2
+// CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound (60 bytes, 0x0040F020; its landed row uses /O2
 // with no pragma): `cmp [esi+eax*8],edi` then `lea esi,[esi+eax*8+8]`. A size TU's end-of-TU instance CSEs the address into edx (61
 // bytes). An explicit specialization is an ordinary definition and takes the optimize mode at its own point, so it is compiled under
 // optimize("ty", on); `optimize("", on)` then returns to the command line, so the includer must give its size mode on the command line

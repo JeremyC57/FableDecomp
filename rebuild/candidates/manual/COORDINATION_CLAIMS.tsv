@@ -1326,3 +1326,8 @@ date	account	item	kind	status	note
 2026-12-02	B	0x008FCA40	author	done	Camera scan unit. Complete physical owner, relocation, production-linked fixture and grouped link verified.
 2026-12-02	B	0x00A21640	author	claimed	Verify the canonical STLport tree owner and binder for navigation row 00A1CC30.
 2026-12-02	B	0x00A1A7E0	author	claimed	Verify the physical intersection method shared with navigation row 00A1CC30.
+2026-12-02	B	0x006804C0	author	done	5,643 production-linked const voice-map lower-bound lookups. Exact original owner and native link verified.
+2026-12-02	B	0x00680910	author	done	9,405 production-linked CSimVoice speech-entry lookups. Exact original owner and native link verified.
+2026-12-02	B	0x007B5CA0	author	done	12,800 production-linked private water-query cases. Exact original owner and native link verified.
+2026-12-02	B	0x007B6300	author	done	768 production-linked typed waterfall marker searches. Exact original owner and native link verified.
+2026-12-02	B	0x007B5E50	author	done	6,144 production-linked CTCWaterWader frames in 512 sequences. Exact original owner and native link verified.

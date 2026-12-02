@@ -7632,11 +7632,11 @@ address	symbol	status	leaf_given
 00680400	??$__unguarded_linear_insert@PAU?$pair@W4EReactionSpeechType@@J@std@@U12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@U10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	MATCH	??$__unguarded_linear_insert@
 00680440	?Get@T@@QAE_NXZ	MATCH	sub_00680440
 00680450	?Get@T@@QAE_NXZ	MATCH	sub_00680450
-006804c0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	MATCH	LowerBound
+006804c0	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z	MATCH	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z
 00680700	??$__unguarded_insertion_sort_aux@PAV?$pair@W4EReactionSpeechType@@J@std@@V12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAV?$pair@W4EReactionSpeechType@@J@0@00V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	MATCH	??$__unguarded_insertion_sort_aux@PAV?$pair@W4EReactionSpeechType@@J@std@@
 00680750	?_Adjust_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	RELOCATION_MATCH	_Adjust_heap
 006808c0	?TransferBinaryOut@CSimVoice@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	TransferBinaryOut
-00680910	?HasVoice@CSimVoice@@QAE_NW4EReactionSpeechType@@@Z	RELOCATION_MATCH	HasVoice
+00680910	?EntryExists@CSimVoice@@QBE_NW4EReactionSpeechType@@@Z	RELOCATION_MATCH	?EntryExists@CSimVoice@@QBE_NW4EReactionSpeechType@@@Z
 00680950	?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z
 00680a40	?Add@CSimVoice@@QAEXJAAU?$vector@J@@@Z	RELOCATION_MATCH	?Add@CSimVoice
 00680b40	??$__unguarded_partition@PAU?$pair@W4EReactionSpeechType@@J@std@@U12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIPAU?$pair@W4EReactionSpeechType@@J@0@PAU10@0U10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z	MATCH	??$__unguarded_partition@
@@ -28914,3 +28914,5 @@ address	symbol	status	leaf_given
 009e9f90	?SetToDisplayText@NProgressDisplay@@YIX_N@Z	RELOCATION_MATCH	?SetToDisplayText@NProgressDisplay@@YIX_N@Z
 004184bd	?Init@CMainGameComponent@@UAEXXZ	RELOCATION_MATCH	?Init@CMainGameComponent@@UAEXXZ
 008fc050	??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z	RELOCATION_MATCH	??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z
+007b6300	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+007b5e50	?FrameUpdate@CTCWaterWader@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCWaterWader@@UAEXXZ

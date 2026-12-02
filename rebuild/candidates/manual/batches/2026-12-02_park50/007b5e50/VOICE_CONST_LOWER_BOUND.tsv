@@ -1,0 +1,4 @@
+pdb	public_cv	name
+Ego_d	public const thiscall	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBE?AV?$_Vector_const_iterator@V?$_Vector_val@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@@std@@ABW4EReactionSpeechType@@@Z
+Ego_r	public const thiscall	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBE?AV?$_Vector_const_iterator@V?$_Vector_val@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@@std@@ABW4EReactionSpeechType@@@Z
+FableWin	public const thiscall	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBE?AV?$_Vector_const_iterator@V?$_Vector_val@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@@std@@ABW4EReactionSpeechType@@@Z

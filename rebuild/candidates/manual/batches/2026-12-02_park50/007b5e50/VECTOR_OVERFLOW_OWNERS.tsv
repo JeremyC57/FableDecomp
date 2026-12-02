@@ -1,0 +1,4 @@
+object	symbol	selection	bytes	identical_to_00436ac0_instructions	identical_to_00436ac0_relocations
+00436ac0 current physical owner	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	2	216	True	True
+007b6300 current legacy search owner	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	1	187	False	False
+007b5e50 candidate	?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z	2	216	True	True

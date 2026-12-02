@@ -1,0 +1,7 @@
+pdb	type	field_list	base	member	method
+Ego_r	0x174dc	0x174db	public CInitBaseClass at +0	public Voices at +8	public EntryExists
+Ego_r	0x3c5c4	0x3c5c3	public CInitBaseClass at +0	public Voices at +8	public EntryExists
+FableWin	0x17dec	0x17deb	public CInitBaseClass at +0	public Voices at +8	public EntryExists
+FableWin	0x41364	0x41363	public CInitBaseClass at +0	public Voices at +8	public EntryExists
+Ego_d	0x17dec	0x17deb	public CInitBaseClass at +0	public Voices at +8	public EntryExists
+Ego_d	0x41364	0x41363	public CInitBaseClass at +0	public Voices at +8	public EntryExists

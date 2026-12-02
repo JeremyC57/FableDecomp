@@ -1,0 +1,4 @@
+offset	old_name	shared_name
+150	?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ	?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ
+238	?GetKindObject@CTC31@@QBEPAUCKindObject@@XZ	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ
+286	__real@3d4ccccd	?g_OnGroundTolerance@@3MB

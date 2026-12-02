@@ -1,0 +1,11 @@
+FAIL 004365b0 +d8    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   004bd200 +96    split_fixable    ?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ   [landed: ?WasRenderedLastFrame@CTCGraphicAppearance@@QBE_NXZ]
+OK   004c73d0 +106   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   0063a300 +13c   split_fixable    ?GetGroundSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z   [landed: ?GetHeight@CTerrainResult@@QAEMXZ]
+OK   0063a420 +115   agree_pdb        ?GetWaterSizeZAt@CWorldMap@@QBEMABVC3DVector@@@Z
+OK   00686a70 +24    agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+OK   00686d20 +10e   agree_pdb        ?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ
+OK   0073a6e0 +ee    split_fixable    ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ   [landed: ?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ,?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCreatureMode@@XZ,?GetCurrentMode@CTCModeOwner@@QAEPAUCM]
+OK   007b5ca0 self   agree_pdb        ?IsInWater@CTCWaterWader@@ABEXAA_N0AAM@Z
+DESC 0125a15c +11e   agree_unverified ?g_OnGroundTolerance@@3MB
+NAME_GATE FAIL (1)

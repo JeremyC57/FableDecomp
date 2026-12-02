@@ -1,0 +1,13 @@
+addr       parity           behav  name
+006804c0   MATCH            PASS   LowerBound
+00680910   RELOCATION_MATCH PASS   EntryExists
+007b5ca0   RELOCATION_MATCH PASS   IsInWater
+007b6300   RELOCATION_MATCH PASS   GetAllThingsInRoughArea
+007b5e50   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 5
+  006804c0 MATCH CVectorMap<EReactionSpeechType,long,CKeyPairCompareLess<EReactionSpeechType,long> >::?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z
+  00680910 RELOCATION_MATCH CSimVoice::?EntryExists@CSimVoice@@QBE_NW4EReactionSpeechType@@@Z
+  007b5ca0 RELOCATION_MATCH CTCWaterWader::?IsInWater@CTCWaterWader@@ABEXAA_N0AAM@Z
+  007b6300 RELOCATION_MATCH CThingSearchTools::??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  007b5e50 RELOCATION_MATCH CTCWaterWader::?FrameUpdate@CTCWaterWader@@UAEXXZ

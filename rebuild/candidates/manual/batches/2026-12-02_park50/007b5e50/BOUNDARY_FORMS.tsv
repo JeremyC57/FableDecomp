@@ -1,0 +1,5 @@
+visible_query_definitions	primary_bytes	distinct_masked_positions
+IsInWater and typed area query	1099	0
+IsInWater only	1099	54
+typed area query only	1102	690
+neither	1102	689

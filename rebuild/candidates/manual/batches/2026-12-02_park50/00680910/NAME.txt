@@ -1,0 +1,3 @@
+OK   006804c0 +f     agree_std        ?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z
+OK   00680910 self   agree_pdb        ?EntryExists@CSimVoice@@QBE_NW4EReactionSpeechType@@@Z
+NAME_GATE PASS

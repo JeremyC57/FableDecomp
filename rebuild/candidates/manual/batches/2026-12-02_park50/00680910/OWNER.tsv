@@ -1,0 +1,2 @@
+size	same_unrelocated_bytes	unchanged_relocation_offsets_and_types	old_binding	correct_binding
+53	True	True	?LowerBound@CVoiceMap@@QAEPAUSVoiceEntry@@ABW4EReactionSpeechType@@@Z	?LowerBound@?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QBEPBU?$pair@W4EReactionSpeechType@@J@std@@ABW4EReactionSpeechType@@@Z

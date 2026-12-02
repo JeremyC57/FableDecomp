@@ -187635,8 +187635,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00680910'
         Module = 'CSimVoice'
-        Source = '00/68/CSimVoice_HasVoice_00680910.cpp'
-        TestSource = '00/68/CSimVoice_HasVoice_00680910_test.cpp'
+        Source = '00/68/CSimVoice_EntryExists_00680910.cpp'
+        TestSource = '00/68/CSimVoice_EntryExists_00680910_test.cpp'
         PassPattern = '00680910_TEST PASS'
     }
     [pscustomobject]@{
@@ -278441,9 +278441,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006804c0'
-        Module = 'CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >'
-        Source = '00/68/CVectorMapETCInterfaceTypeCTCBaseCKeyPairCompareLessETCInterfaceTypeCTCBase_LowerBound_006804c0.cpp'
-        TestSource = '00/68/CVectorMapETCInterfaceTypeCTCBaseCKeyPairCompareLessETCInterfaceTypeCTCBase_LowerBound_006804c0_test.cpp'
+        Module = 'CVectorMap<EReactionSpeechType,long,CKeyPairCompareLess<EReactionSpeechType,long> >'
+        Source = '00/68/CVectorMapEReactionSpeechTypelongCKeyPairCompareLessEReactionSpeechTypelong_LowerBound_006804c0.cpp'
+        TestSource = '00/68/CVectorMapEReactionSpeechTypelongCKeyPairCompareLessEReactionSpeechTypelong_LowerBound_006804c0_test.cpp'
         PassPattern = '006804c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -406123,6 +406123,13 @@ $catalog = @(
         TestSource = '00/8f/NCameraModesCPhysicsForceModelBase_UpdateScanListCPhysicsMeshObject_008fc050_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT144'
         PassPattern = '008fc050_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007b5e50'
+        Module = 'CTCWaterWader'
+        Source = '00/7b/CTCWaterWader_FrameUpdate_007b5e50.cpp'
+        TestSource = '00/7b/CTCWaterWader_FrameUpdate_007b5e50_test.cpp'
+        PassPattern = '007b5e50_TEST PASS'
     }
 )
 

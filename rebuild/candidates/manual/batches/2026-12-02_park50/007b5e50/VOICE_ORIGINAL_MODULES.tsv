@@ -1,0 +1,5 @@
+pdb	module	procedure	bytes
+Ego_r	sim_voice.obj	CSimVoice::GetRandomSampleIndexVariation	143
+Ego_r	sim_voice.obj	CVectorMap<enum EReactionSpeechType,long,CKeyPairCompareLess<enum EReactionSpeechType,long> >::LowerBound	76
+FableWin	sim_voice.obj	CSimVoice::GetRandomSampleIndexVariation	277
+FableWin	sim_voice.obj	CVectorMap<enum EReactionSpeechType,long,CKeyPairCompareLess<enum EReactionSpeechType,long> >::LowerBound	519

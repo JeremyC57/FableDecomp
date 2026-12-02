@@ -1912,7 +1912,6 @@ _RbIncrement	004292c0	0065ce56
 ??_7CPhysicalPrimitiveBase@@6B@	0125b97c	0067f570
 ?Reset@?$CCountedPointer@UCPhysicalPrimitiveBase@@@@QAEXPAUCPhysicalPrimitiveBase@@@Z	0067fc10	0067f810
 ?g_PrimitivePrototypes@@3UCPrototypeVector@@A	013ba888	0067f810
-?LowerBound@CVoiceMap@@QAEPAUSVoiceEntry@@ABW4EReactionSpeechType@@@Z	006804c0	00680910
 ?resize@?$CArray@UCVoiceEntry@@@@QAEXK@Z	00681340	00680950
 ?LinearInsert_00680cb0@@YIXPAUSElement8@@0U1@USCompare@@@Z	00680cb0	00680dc0
 ?InsertionSort_00680dc0@@YIXPAUSElement8@@0USCompare@@@Z	00680dc0	006813a0
@@ -7573,7 +7572,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ??0CTorchTaskList@@QAE@ABUCEmptyAllocator@@@Z	0065f243	0065b400
 ??0CTrackNodeList@@QAE@ABUCEmptyAllocator@@@Z	0065f211	0065b400
 ?InitialiseSecuritySweeps@CTCVillage@@AAEXXZ	00659085	0065b400
-?GetKindObject@CTC31@@QBEPAUCKindObject@@XZ	0073a6e0	007b5ca0
 ?InterruptControl@CTCScriptedControl@@QAEXXZ	00713850	008326a0
 ?IsReadyToRunStateGroupWithHigherScriptPriorityThan@CAIBrain@@QAE_NJJ@Z	0088bac0	008326a0
 ?UpdateAttachedParticles@CTCParticleAttachmentTracker@@QAEXM@Z	0071a9c0	00703590
@@ -40850,3 +40848,5 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ?SetToDisplayText@NProgressDisplay@@YIX_N@Z	009e9f90	004184bd
 ?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z	004193c4	004184bd
 ??$remove_if@V?$unary_negate@VCGetThingsWithCollisionMesh@NCameraModes@@@std@@@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXV?$unary_negate@VCGetThingsWithCollisionMesh@NCameraModes@@@1@@Z	008fbdd0	008faf70
+?IsInWater@CTCWaterWader@@ABEXAA_N0AAM@Z	007b5ca0	007b5e50
+??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	007b6300	007b5e50

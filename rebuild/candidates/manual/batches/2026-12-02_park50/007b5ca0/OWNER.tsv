@@ -1,0 +1,5 @@
+input	selection	bytes	same_unrelocated_bytes_as_frameupdate	same_relocations_as_frameupdate
+old_owner	1	419	True	False
+get-minimal	2	419	True	False
+get	2	419	True	True
+function-minimal	2	419	True	True

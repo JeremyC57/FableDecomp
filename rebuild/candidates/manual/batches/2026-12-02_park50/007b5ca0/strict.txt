@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with all five unit members.
+007b5ca0   RELOCATION_MATCH PASS   IsInWater
+12,800 production-linked private water-query cases

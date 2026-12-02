@@ -1,0 +1,4 @@
+## set 0: 39 objects, duplicates 1
+  DUP ?_M_insert_overflow@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@IAEXPAPAVCThing@@ABQAV3@ABU__true_type@2@I_N@Z 007b6300.obj 00436ac0.obj;
+## set 1: 40 objects, duplicates 0
+## added by set 1: 0
