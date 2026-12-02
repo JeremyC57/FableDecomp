@@ -1468,3 +1468,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C621B0	author	claimed	Park50 PlayStreamed nested constructor caller correction. Confirm original relocations and production tests.
 2026-12-02	B	0x00C62530	author	claimed	Park50 PlayStreamed nested constructor caller correction. Confirm original relocations and production tests.
 2026-12-02	B	0x00C11D00	author	claimed	Park50 audio caller and shared header verification.
+2026-12-02	B	0x00C265B0	author	claimed	Actual CPooledResource::Release receives CSoundEventManager from selected PlayStreamed and the stream worker.
+2026-12-02	B	0x00C267E0	author	claimed	Stream worker is the other native Release binder and supplies the manager, embedded voice and request id to StartEvent.
