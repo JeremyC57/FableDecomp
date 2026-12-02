@@ -40803,3 +40803,6 @@ __imp___strrev	014401b8	00c0c950
 ??1CReplaceableMeshDef@@UAE@XZ	004e3e89	004e3e6d
 ??_ECReplaceableMeshDef@@UAEPAXI@Z	004e3e6d	004e3e4c
 ?InternalCompress@CCompressorZlib@@QAEKPBXKPAXK@Z	00a3aa40	00a3ac40
+??$find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@@Z	0076d810	0076cce0
+?GTargetingFugitiveMakeThingsEnemies@NGlobalConsole@@3_NA	0137574f	0076cce0
+?IsEnemyOfFaction@CFaction@@QBE_NABV1@@Z	006b94c0	0076cce0

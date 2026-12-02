@@ -1,0 +1,9 @@
+symbol	mine	owner_row	owner_selection	verdict
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	comdat:Any	0041c780	Any	ok
+?_M_incr@_List_iterator_base@std@@QAEXXZ	comdat:Any	0041c7a0	Any	ok
+??9_List_iterator_base@std@@QBE_NABU01@@Z	comdat:Any	0041c7c0	Any	ok
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	comdat:Any	004365b0	Any	ok
+??$__find@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@PBVCThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0ABQBVCThing@@ABUinput_iterator_tag@0@@Z	comdat:Any	0076d760	Any	ok
+?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ	comdat:Any	00419650	NoDuplicates	DUPLICATE
+??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	comdat:Any	00485815	NoDuplicates	DUPLICATE
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	comdat:Any	00410de0	Any	ok

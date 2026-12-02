@@ -1,0 +1,17 @@
+0076cce0 CTCEnemy::IsEnemyOf RELOCATION_MATCH
+FAIL 004365b0 +218   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00485815 +18c   agree_pdb        ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z
+OK   004c70f0 +22e   agree_pdb        ?IsActive@CTCScriptedControl@@QBE_NXZ
+OK   004c7e90 +170   agree_pdb        ?IsUnderScriptSupervision@CThing@@QBE_NXZ
+OK   004fb150 +112   agree_pdb        ?GetLoadedRegion@CWorldMap@@QBEJXZ
+OK   004fc180 +121   split_fixable    ?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z   [landed: ?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z]
+OK   006827a0 +1ef   agree_pdb        ?IsHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QBE_NXZ
+OK   00686d20 +10b   agree_pdb        ?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ
+OK   006b94c0 +2be   agree_pdb        ?IsEnemyOfFaction@CFaction@@QBE_NABV1@@Z
+OK   0076cce0 self   agree_pdb        ?IsEnemyOf@CTCEnemy@@ABE_NABVCThing@@@Z
+OK   0076d810 +2e    agree_std        ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@@Z
+OK   007ee540 +f6    agree_pdb        ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+OK   00864b30 +2df   agree_pdb        ?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z
+OK   00a01b50 +241   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   0137574f +149   agree_pdb        ?GTargetingFugitiveMakeThingsEnemies@NGlobalConsole@@3_NA
+NAME_GATE FAIL (1)

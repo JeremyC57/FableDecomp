@@ -405885,6 +405885,14 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /d2inlT64'
         PassPattern = '00d89710_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0076cce0'
+        Module = 'CTCEnemy'
+        Source = '00/76/CTCEnemy_IsEnemyOf_0076cce0.cpp'
+        TestSource = '00/76/CTCEnemy_IsEnemyOf_0076cce0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0076cce0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

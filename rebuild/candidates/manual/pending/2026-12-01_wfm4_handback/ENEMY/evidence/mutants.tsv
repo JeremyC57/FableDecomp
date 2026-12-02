@@ -1,0 +1,17 @@
+ai_type	KILLED	cl rc=0 run rc=1 
+ally_list	KILLED	cl rc=0 run rc=1 
+attacker	KILLED	cl rc=0 run rc=1 
+console	KILLED	cl rc=0 run rc=1 
+control	KILLED	cl rc=0 run rc=1 
+enemy_found	KILLED	cl rc=0 run rc=1 
+faction_true	KILLED	cl rc=0 run rc=1 
+flags_8	KILLED	cl rc=0 run rc=1 
+group_4	KILLED	cl rc=0 run rc=1 
+hero_type	KILLED	cl rc=0 run rc=1 
+null_def	KILLED	cl rc=0 run rc=5 
+opinion_or	KILLED	cl rc=0 run rc=1 
+override_not	KILLED	cl rc=0 run rc=1 
+self_true	KILLED	cl rc=0 run rc=1 
+supervision	KILLED	cl rc=0 run rc=1 
+their_null	KILLED	cl rc=0 run rc=1 
+use_crimes	KILLED	cl rc=0 run rc=1 

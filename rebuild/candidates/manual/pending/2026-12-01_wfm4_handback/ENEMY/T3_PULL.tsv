@@ -1,0 +1,7 @@
+tag	address	line	action	note
+nf290	0x006AC390	254	pull_and_restore	target 0x004365B0 of 0x0076CCE0: the line names a relocation target only and stays open (this unit does not answer it)
+nf321	0x00904EE0	2028	pull_and_restore	target 0x004365B0 of 0x0076CCE0: the line names a relocation target only and stays open (this unit does not answer it)
+nf321	0x00965520	2033	pull_and_restore	target 0x004365B0 of 0x0076CCE0: the line names a relocation target only and stays open (this unit does not answer it)
+nf435	family	3236	pull_and_restore	target 0x004365B0 of 0x0076CCE0: the line names a relocation target only and stays open (this unit does not answer it)
+nf303	0x004FC180	808	pull_and_restore	target 0x004FC180 of 0x0076CCE0: the line names a relocation target only and stays open (this unit does not answer it)
+nf303	0x00A01B50	571	pull_and_restore	target 0x00A01B50 of 0x0076CCE0: the line names a relocation target only and stays open (this unit does not answer it)

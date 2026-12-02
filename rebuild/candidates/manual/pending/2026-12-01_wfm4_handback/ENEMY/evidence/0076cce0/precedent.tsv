@@ -1,0 +1,3 @@
+symbol	mine	owner_row	owner_selection	owner_vs_mine	head_pickany_emitters_in_sample
+?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ	comdat:Any	00419650	NoDuplicates	owner_body_identical	004a3740:identical,00839420:identical
+??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	comdat:Any	00485815	NoDuplicates	owner_body_identical	00839420:identical

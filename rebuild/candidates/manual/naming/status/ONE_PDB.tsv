@@ -9402,6 +9402,7 @@ address	set	witnessed_by_other_row	symbol
 01375741	egod	y	?GEnableRegionLockingSaveSystem@NGlobalConsole@@3_NA
 01375748	egod	y	?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA
 0137574a	egod	y	?AllowCreatureActionRepulsion@NGlobalConsole@@3_NA
+0137574f	egod	y	?GTargetingFugitiveMakeThingsEnemies@NGlobalConsole@@3_NA
 01375753	egod	y	?GTargetingTargetPreferenceIn3D@NGlobalConsole@@3_NA
 01375756	egod	y	?EnableUpdateAI@NGlobalConsole@@3_NA
 01375cd4	egod	y	?DefaultBackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA

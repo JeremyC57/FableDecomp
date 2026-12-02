@@ -1,0 +1,34 @@
+base (lwr6/post_trk after.json) v sandbox (current HEAD after wfr3-C0203 + ENEMY unit + new row 0x0076CCE0): records differing 24
+  004850f9 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  0048524c split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | catalog,fix,n_spellings,names,pdb_sets,self_leaf,spellings,status,tier
+  0065d5a0 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  0065fe69 split_unknown -> split_unknown | n_spellings 2 -> 2 | landed y -> y | catalog,klass,names,self_leaf,spellings
+  006b94c0 agree_pdb -> agree_pdb | n_spellings 1 -> 1 | landed y -> y | spellings
+  007180b0 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00718a00 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,self_leaf,spellings,status,tier
+  0076cce0 agree_pdb -> agree_pdb | n_spellings 1 -> 1 | landed n -> y | catalog,landed,self_leaf,source,spellings
+  0076d810 agree_std -> agree_std | n_spellings 1 -> 1 | landed y -> y | names,self_leaf,spellings
+  008c3810 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  0096c820 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  0096c9a0 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,self_leaf,spellings,status,tier
+  009d1160 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00a2b4e0 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00a2bc70 split_unknown -> agree_std | n_spellings 2 -> 1 | landed y -> y | catalog,klass,n_spellings,names,self_leaf,spellings,status,tier
+  00a3aa40 split_fixable -> split_fixable | n_spellings 2 -> 2 | landed y -> y | spellings
+  00a3ac40 rtti_identified -> agree_pdb | n_spellings 1 -> 1 | landed y -> y | fix,klass,names,pdb_sets,pdb_spelling,self_leaf,spellings,status,tier
+  00b230e0 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00b23170 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,self_leaf,spellings,status,tier
+  00b308e0 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00b8fe60 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00f25c60 split_fixable -> agree_pdb | n_spellings 2 -> 1 | landed y -> y | fix,n_spellings,names,pdb_sets,spellings,status,tier
+  00f283d0 split_unknown -> agree_std | n_spellings 2 -> 1 | landed y -> y | catalog,klass,n_spellings,names,self_leaf,spellings,status,tier
+  0137574f None -> agree_pdb | n_spellings 0 -> 1 | landed None -> n | catalog,fix,klass,landed,n_spellings,names,pdb_sets,pdb_spelling,rtti,self_leaf,source,spellings,status,target,tier
+status totals changed: {'agree_pdb': '32863 -> 32880', 'agree_std': '5353 -> 5355', 'rtti_identified': '1948 -> 1947', 'split_fixable': '3654 -> 3639', 'split_unknown': '6165 -> 6163'}
+NEW_SPLIT 0
+after 0076cce0 agree_pdb 1 y
+after 0076d810 agree_std 1 y
+after 004365b0 split_unknown 9 y
+after 004fc180 split_fixable 2 y
+after 00a01b50 split_fixable 44 y
+after 006b94c0 agree_pdb 1 y
+after 0137574f agree_pdb 1 n

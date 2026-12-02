@@ -1,0 +1,11 @@
+symbol	section	kind	self	landed_definer_rows
+??0forward_iterator_tag@std@@QAE@XZ	.text	comdat:Any		
+??0bidirectional_iterator_tag@std@@QAE@XZ	.text	comdat:Any		
+?_M_incr@_List_iterator_base@std@@QAEXXZ	.text	comdat:Any		0041c7a0
+??9_List_iterator_base@std@@QBE_NABU01@@Z	.text	comdat:Any		0041c7c0
+??$?8$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@PBVCBaseObject@@@Z	.text	comdat:Any		
+??D?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QBEABV?$CIntelligentPointer@$$CBVCThing@@@@XZ	.text	comdat:Any		
+??E?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEAAU01@XZ	.text	comdat:Any		
+??RCIsIntelligentPointerToThing@@QBE_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	.text	comdat:Any		
+??$__find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@ABUinput_iterator_tag@0@@Z	.text	comdat:Any		
+??$find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@@Z	.text	comdat:Any	SELF	

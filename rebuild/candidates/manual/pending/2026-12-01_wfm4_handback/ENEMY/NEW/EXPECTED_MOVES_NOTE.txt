@@ -1,0 +1,5 @@
+EXPECTED_MOVES.tsv holds status moves only (land_check stage_tracker compares status, whitespace-split columns).
+- UNITS/ENEMY alone: no status move. 0x0076D810 stays agree_std; only its self_leaf / spellings change, 1 -> 1. Its file is header-only.
+- The new row 0x0076CCE0: 0x0137574F None -> agree_pdb (the data global's table line creates the record). This move was NOT in my
+  pre-stated list (evidence/trk_expected.txt); it was observed in the sandbox. 0x0076CCE0 itself stays agree_pdb (landed n -> y is not a
+  status move).

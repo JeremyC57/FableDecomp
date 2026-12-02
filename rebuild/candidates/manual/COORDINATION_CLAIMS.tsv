@@ -948,3 +948,5 @@ date	account	item	kind	status	note
 2026-12-01	A	wfm4 closest-12 unmatched rows (units ENEMY SCRIPTS SFX COVER OPIN EAX NAVQT SPELL STAM AUDIO TFM; rows and co-rows in pending/2026-12-01_wfm4_handback/BRIEF.md)	author	claimed	owner order 2026-12-01: work these until they match, PDB names and engine headers, hand-authored; each unit lands on its own
 2026-12-01	A	wfr3-C0203 batch C02 (pool C02 binder rows, 0x0092A0C0 pulled)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C0203 batch C03 (pool C03 binder rows)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfm4-ENEMY unit ENEMY co-row 0x0076D810 (find_if const-iterator respell for new row 0x0076CCE0)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-02	A	wfm4-ENEMY new row 0x0076CCE0	author	done	landed (batches/2026-12-02_landing_wfm4_enemy)

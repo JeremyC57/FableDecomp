@@ -10486,7 +10486,7 @@ address	symbol	status	leaf_given
 0076d640	??9CDefString@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	??9CDefString
 0076d6f0	?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	RELOCATION_MATCH	FindThingInList
 0076d7b0	?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	RELOCATION_MATCH	?remove@?$list@V?$CIntelligentPointer@VCThing@@@@
-0076d810	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@UCIsHeldThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0UCIsHeldThing@@@Z	RELOCATION_MATCH	find_if
+0076d810	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@@Z	RELOCATION_MATCH	??$find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@@Z
 0076d850	?FindThingInList@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	RELOCATION_MATCH	FindThingInList
 0076d880	?GetClassTypeName@CTCEnemy@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCEnemy@@UBE?AVCCharString@@XZ
 0076d900	?CTCEnemy_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -28842,3 +28842,4 @@ address	symbol	status	leaf_given
 004525b3	??0CVillagePeopleDef@@QAE@XZ	RELOCATION_MATCH	??0CVillagePeopleDef@@QAE@XZ
 004de1df	??0CCreatureGeneratorDef@@QAE@XZ	RELOCATION_MATCH	??0CCreatureGeneratorDef@@QAE@XZ
 008c2490	?FinishAction@CCreatureAction_JackFall@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_JackFall@@UAEXXZ
+0076cce0	?IsEnemyOf@CTCEnemy@@ABE_NABVCThing@@@Z	RELOCATION_MATCH	?IsEnemyOf@CTCEnemy@@ABE_NABVCThing@@@Z

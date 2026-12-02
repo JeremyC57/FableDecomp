@@ -1,0 +1,10 @@
+== HEAD owner leaf v new owner leaf
+selection Any Any
+len 51 51 bytes(reloc-masked) equal True relocs equal True
+  A (26, '?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ', 20)
+  B (26, '?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ', 20)
+== new owner leaf v the pick-any copy in 0x0076CCE0's object
+selection Any Any
+len 51 51 bytes(reloc-masked) equal True relocs equal True
+  A (26, '?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ', 20)
+  B (26, '?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ', 20)

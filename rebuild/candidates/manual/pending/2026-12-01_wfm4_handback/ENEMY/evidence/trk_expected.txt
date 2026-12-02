@@ -1,0 +1,6 @@
+Written before the tracker dry run. Expected against the base after.json (lwr6/post_trk), for this unit's addresses:
+- 0x0076CCE0: status agree_pdb stays; landed n -> y; self_leaf and source fill in; n_spellings 1.
+- 0x0076D810: status agree_std stays; self_leaf / spellings change from the CIsHeldThing stand-in to the new spelling; n_spellings 1 -> 1.
+- Relocation targets 0x004365B0 (split_unknown, 9 spellings), 0x004FC180, 0x00A01B50 and the agree_pdb callees: no status move, no
+  spelling-count change. 0x006B94C0 / 0x0137574F / 0x0076D810 get table lines whose spelling is the self (no new spelling).
+- 0 NEW splits caused by the unit. Moves at addresses outside the unit's rows and relocation targets come from landings after the base.

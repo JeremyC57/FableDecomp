@@ -1,0 +1,15 @@
+symbol	target	table_status_at_final_HEAD
+??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	00485815	present
+??$find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@@Z	0076d810	NEW (recorded by verify_and_land at landing)
+?GTargetingFugitiveMakeThingsEnemies@NGlobalConsole@@3_NA	0137574f	NEW (recorded by verify_and_land at landing)
+?GetLoadedRegion@CWorldMap@@QBEJXZ	004fb150	present
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	00a01b50	present
+?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	007ee540	present
+?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	004fc180	present
+?IsActive@CTCScriptedControl@@QBE_NXZ	004c70f0	present
+?IsEnemyOfFaction@CFaction@@QBE_NABV1@@Z	006b94c0	NEW (recorded by verify_and_land at landing)
+?IsHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QBE_NXZ	006827a0	present
+?IsOverridingFactionEnemyOnTarget@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@@Z	00864b30	present
+?IsUnderScriptSupervision@CThing@@QBE_NXZ	004c7e90	present
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	004365b0	present
+?PeekWorldMap@CTCBase@@IBEABVCWorldMap@@XZ	00686d20	present

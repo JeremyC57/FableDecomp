@@ -1,0 +1,11 @@
+Definer link (RHP8-6), expected counts written BEFORE the run (R504-8). /DLL /NOENTRY /FORCE /NODEFAULTLIB, LNK2005 + LNK4006 lines counted.
+Definers: every landed row whose self (self_symbols.tsv / `// Leaf:`) is a symbol the new 0x0076CCE0 object defines (8: 0041c780 0041c7a0
+0041c7c0 004365b0 0076d760 00419650 00485815 00410de0), the two HEAD rows that already emit the two pick-any copies beside NoDuplicates
+owners (004a3740, 00839420; prec.py), and the unit co-row 0x0076D810 (HEAD object in the HEAD set, ported object in the new set).
+run HEAD: the 11 HEAD objects. Expected 3 duplicates, all pre-existing R-WFM2-DUP pairs: ?GetPRegionDef@CRegion (owner 00419650 NoDuplicates)
+          against the pick-any copies of 004a3740 and 00839420 (2), ??$GetSubDef@VCCreatureDef (owner 00485815 NoDuplicates) against 00839420 (1).
+run new:  the same set with 0x0076D810's ported object and the new 0x0076CCE0 object. Expected 5: the 3 above plus the same two pairs once
+          more from 0x0076CCE0's identical pick-any copies (R-WFM2-DUP debt, pair already at HEAD). Expected 0 on find_if (owner and row
+          both pick-any) and 0 on ?IsEnemyOf@CTCEnemy (no other definer).
+run plant: the new set plus a second copy of the new 0x0076CCE0 object. Expected 8: the 5 above + ?IsEnemyOf@CTCEnemy@@ABE_NABVCThing@@@Z (1,
+          the planted strong NoDuplicates self) + the plant's two pick-any copies against the NoDuplicates owners (2).

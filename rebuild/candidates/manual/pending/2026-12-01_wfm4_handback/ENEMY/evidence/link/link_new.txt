@@ -1,0 +1,7 @@
+## set new: 0041c780.obj 0041c7a0.obj 0041c7c0.obj 004365b0.obj 0076d760.obj 00419650.obj 00485815.obj 00410de0.obj 004a3740.obj 00839420.obj 0076d810.obj 0076cce0.obj
+duplicates 5
+  DUP 004a3740.obj ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ in 00419650.obj;
+  DUP 00839420.obj ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z in 00485815.obj;
+  DUP 00839420.obj ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ in 00419650.obj;
+  DUP 0076cce0.obj ?GetPRegionDef@CRegion@@QBE?AV?$CDefPointer@$$CBVCRegionDef@@@@XZ in 00419650.obj;
+  DUP 0076cce0.obj ??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z in 00485815.obj;
