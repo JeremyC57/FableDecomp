@@ -1269,3 +1269,10 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00AA4210	author	claimed	Re-port the sole legacy caller of the optimized-mesh constructor to its PDB namespace and reference argument.
 2026-12-02	B	0x0121A389	author	claimed	Re-port the PClass initializer that registers the verified destructor at 01228BA2.
 2026-12-02	B	0x00AA4210	author	done	Verified PDB-based constructor and Initialise in the 211-byte caller, with the 129-case linked fixture and full unit link.
+2026-12-02	B	0x00C1C330	author	claimed	Re-port the listener-space helper or an existing SDK audio owner/caller for the sound-world position update.
+2026-12-02	B	0x00C33690	author	claimed	Re-port the listener-space helper or an existing SDK audio owner/caller for the sound-world position update.
+2026-12-02	B	0x00C3D460	author	claimed	Re-port the listener-space helper or an existing SDK audio owner/caller for the sound-world position update.
+2026-12-02	B	0x00C33FD0	author	claimed	Re-port the listener-space helper or an existing SDK audio owner/caller for the sound-world position update.
+2026-12-02	B	0x00C41320	author	claimed	Re-port the listener-space helper or an existing SDK audio owner/caller for the sound-world position update.
+2026-12-02	B	0x00C27550	author	claimed	Re-port the listener-space helper or an existing SDK audio owner/caller for the sound-world position update.
+2026-12-02	B	0x00C41C40	author	claimed	Re-port the listener-space helper or an existing SDK audio owner/caller for the sound-world position update.
