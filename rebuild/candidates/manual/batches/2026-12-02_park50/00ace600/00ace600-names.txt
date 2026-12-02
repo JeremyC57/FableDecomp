@@ -1,0 +1,23 @@
+OK   0099a2f0 +16    split_fixable    ??0CBaseClassNonCopyable@@IAE@XZ   [landed: ??0CBaseClass@N_0099a2f0@@QAE@XZ,??0CBaseObject@N_0099a2f0@@QAE@XZ]
+OK   0099eae0 +3aa   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ec30 +314   split_fixable    ??0CCharString@@QAE@ABV0@@Z   [landed: ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z,??0CCharString@F]
+OK   00a9aec0 +70    agree_pdb        ?FindFirstSubMesh@C3DMeshFileRootChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@XZ
+OK   00a9af50 +59d   agree_pdb        ?FindNextSubMesh@C3DMeshFileRootChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileSubMeshChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileSubMeshChunk@@@@@Z
+OK   00aba530 +2f1   agree_pdb        ?FindFirstBone@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileBoneChunk@@@@XZ
+OK   00aba5c0 +3dc   agree_pdb        ?FindNextBone@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileBoneChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileBoneChunk@@@@@Z
+OK   00aba810 +a0    agree_pdb        ?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@XZ
+OK   00aba8a0 +226   agree_pdb        ?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@@Z
+OK   00acdb80 +c9    agree_pdb        ??0COptimisedPrimitive@QuadricOptimiserInternals@@QAE@AAVC3DMeshFilePrimitiveChunk@@@Z
+OK   00ace600 self   split_fixable    ??0COptimisedMesh@QuadricOptimiserInternals@@QAE@AAVC3DMeshFile@@@Z   [landed: ??0COptimisedMesh@@QAE@PAVC3DMeshFile@@@Z]
+OK   00ad1b20 +54c   agree_std        ??$__uninitialized_copy@PBVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PBV12@0PAV12@ABU__false_type@0@@Z
+OK   00ad1e80 +36    agree_pdb        ?GetRoot@C3DMeshFile@@QAE?AV?$CCountedPointer@VC3DMeshFileRootChunk@@@@XZ
+OK   00ad37e0 +1db   agree_std        ??$__destroy_aux@PAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@YIXPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@0ABU__false_type@0@@Z
+OK   00ad5f80 +39a   agree_std        ?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+OK   00ad83d0 +571   agree_std        ?_M_insert_overflow@?$vector@VCOptimisedSubMesh@QuadricOptimiserInternals@@V?$allocator@VCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+OK   00ad8810 +f1    agree_pdb        ?DeleteData@?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@SIXPAX@Z
+OK   00bfe9bc +253   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea0e +16b   agree_std        _malloc
+OK   00bfea14 +1eb   agree_std        _free
+OK   00bfea1a +b6    agree_pdb        ??2@YAPAXI@Z
+OK   0129f05c +22    agree_pdb        ??_7COptimisedMesh@QuadricOptimiserInternals@@6B@
+NAME_GATE PASS

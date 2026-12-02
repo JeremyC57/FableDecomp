@@ -4508,7 +4508,7 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 @FableMemberDtor_00a9c980@4	0099eae0	00a9c980
 @FableMemberDtor_00a9c9a0@4	0099eae0	00a9c9a0
 ??_7C3DQuadricBasedMeshOptimiser@@6B@	0129e13c	00aa41c0
-?BeginOptimisation@C3DOptimisedMeshBase@@QAEXABUCQuadricOptimisationParams@@@Z	00acd500	00aa4210
+?Initialise@COptimisedMesh@QuadricOptimiserInternals@@QAEXABVCOptimisationParameters@2@@Z	00acd500	00aa4210
 ?DeleteData@?$CCountedPointer@VCOptimisedMesh@QuadricOptimiserInternals@@@@SIXPAX@Z	00aa4310	00aa4460
 ?WriteULONG@CDataOutputStream@@QAEXK@Z	00993ea0	00aa4500
 ??_7C3DMeshFileXTextureIndexChunkRetail@@6B@	0129e1f8	00aa4b00
@@ -14925,7 +14925,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0C3DMeshFile@@AAE@ABV?$CCountedPointer@VC3DMeshFileRootChunk@@@@@Z	00a9ae60	00a9b640
 ?DeleteData@?$CCountedPointer@VC3DMeshFile@@@@SIXPAX@Z	00a9cb50	00a9b640
 ?DeleteData@?$CCountedPointer@VC3DMeshFileRootChunk@@@@SIXPAX@Z	00a9cb20	00a9b640
-??0COptimisedMesh@@QAE@PAVC3DMeshFile@@@Z	00ace600	00aa4210
+??0COptimisedMesh@QuadricOptimiserInternals@@QAE@AAVC3DMeshFile@@@Z	00ace600	00aa4210
 ?Reset@?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAEXPAVC3DOptimisedMeshBase@@@Z	00aa4460	00aa4210
 ?WriteToFile@@YIXABVCVertexCompressionParams@@AAVCDataOutputStream@@@Z	00aa4d20	00aa58c0
 ?ReadFromFile@@YIXAAVCVertexCompressionParams@@AAVCDataInputStream@@@Z	00aa5460	00aa66b0
@@ -37969,8 +37969,8 @@ _output_nav_data	013d277d	00a16050
 ?DeleteData@?$CCountedPointer@VCBoneInfo@C3DAnimationBuilder@@@@SIXPAX@Z	00ab3640	00ab1f30
 ?BuildOutput@C3DMeshPartitionBuilderElement@@AAEXPAVC3DMeshPartitionElement@@PAV?$CArray@VC3DTriangle2@@@@@Z	00ac2a80	00ac2a80
 ?BuildSubElement@C3DMeshPartitionElement@@QAEPAV1@J@Z	00ac2160	00ac2a80
-?UninitializedCopy@@YIPAUElement_00ad5f80@@PBU1@0PAU1@ABUTag_00ad5f80@@@Z	00ad16c0	00ad5f80
-?UninitializedFill@@YIPAUElement_00ad5f80@@PAU1@IABU1@ABUTag_00ad5f80@@@Z	00ad1700	00ad5f80
+??$__uninitialized_copy@PAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z	00ad16c0	00ad5f80
+??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z	00ad1700	00ad5f80
 ??$__uninitialized_copy@PAVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z	00ad75f0	00ad83d0
 ??$__uninitialized_fill_n@PAVCOptimisedSubMesh@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z	00ad76e0	00ad83d0
 ??0?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@QAE@ABV01@@Z	00ad26d0	00ad83d0
@@ -40805,3 +40805,10 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z	00bebca0	00ba4c10
 ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@V?$CFilter_Bind5@VCThingFilter_IsNot@@VCThingFilter_IsNotList@@VCThingFilter_In2DRange@@V?$unary_negate@VCThingFilter_In2DRange@@@std@@VCThingFilter_IsAffectedByExplosions@?A0x0142f9b8@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind5@VCThingFilter_IsNot@@VCThingFilter_IsNotList@@VCThingFilter_In2DRange@@V?$unary_negate@VCThingFilter_In2DRange@@@std@@VCThingFilter_IsAffectedByExplosions@?A0x0142f9b8@@@@AAV?$list@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z	0080ecc0	0080c6d0
 ??$transform@PAV?$CIntelligentPointer@VCThing@@@@V?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@std@@VCGetThingFromIntelligentPointer@?A0x0142f9b8@@@std@@YI?AV?$back_insert_iterator@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@0@PAV?$CIntelligentPointer@VCThing@@@@0V10@VCGetThingFromIntelligentPointer@?A0x0142f9b8@@@Z	0080ec50	0080c6d0
+??0COptimisedPrimitive@QuadricOptimiserInternals@@QAE@AAVC3DMeshFilePrimitiveChunk@@@Z	00acdb80	00ace600
+??_7COptimisedMesh@QuadricOptimiserInternals@@6B@	0129f05c	00ace600
+?DeleteData@?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@SIXPAX@Z	00ad8810	00ace600
+?FindFirstBone@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileBoneChunk@@@@XZ	00aba530	00ace600
+?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@XZ	00aba810	00ace600
+?FindNextBone@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileBoneChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileBoneChunk@@@@@Z	00aba5c0	00ace600
+?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@@Z	00aba8a0	00ace600

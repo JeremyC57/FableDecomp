@@ -8561,6 +8561,7 @@ address	set	witnessed_by_other_row	symbol
 0129efc8	egod	y	??_7C3DMeshFileEngineMaterialChunk@@6B@
 0129f008	egod	y	??_7C3DMeshFileClothChunk@@6B@
 0129f048	egod	y	??_7C3DOptimisedMeshBase@@6B@
+0129f05c	egod	y	??_7COptimisedMesh@QuadricOptimiserInternals@@6B@
 0129f0c4	egod	y	??_7CParticleSimulation@@6B@
 0129f0d8	egod	y	??_7CParticleProgram@@6B@
 0129f348	egod	y	??_7CParticleEmitter@NParticleEngine@@6B@

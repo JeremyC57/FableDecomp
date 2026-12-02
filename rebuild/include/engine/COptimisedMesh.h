@@ -3,9 +3,15 @@
 #include "engine/C3DOptimisedMeshBase.h"
 #include "engine/COptimisedSubMesh.h"
 namespace QuadricOptimiserInternals {
+#ifdef FABLE_RETAIL_QUADRIC_BEGIN_OPTIMISATION
+class COptimisationParameters;
+#endif
 class COptimisedMesh : public C3DOptimisedMeshBase {
 public:
     COptimisedMesh(C3DMeshFile&);
+#ifdef FABLE_RETAIL_QUADRIC_BEGIN_OPTIMISATION
+    void Initialise(const COptimisationParameters&);
+#endif
     virtual void RemoveBones(const std::set<CCharString>&);
     virtual void CopyTo(C3DMeshFile&);
 private:

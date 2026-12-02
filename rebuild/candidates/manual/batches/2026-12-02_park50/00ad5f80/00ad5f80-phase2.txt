@@ -1,0 +1,26 @@
+source /workspace/fable-lane/park50/round2/alpha/src/00ad5f80.cpp leaf ?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z flags ['/Gr'] length 256 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ??$__uninitialized_copy@PAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z -> 00ad16c0 labelled 'std::__uninitialized_copy<QuadricOptimiserInternals::COptimisedBone *, QuadricOptimiserInternals::COptimisedBone *>'
+strict_relocations BLOCKED
+link.exe 96 00ad5f80.t.obj : error LNK2019: unresolved external symbol "protected: void __thiscall std::vector<class QuadricOptimiserInternals::COptimisedBone,class std::allocator<class QuadricOptimiserInternals::COptimisedBone> >::_M_insert_overflow(class QuadricOptimiserInternals::COptimisedBone *,class QuadricOptimiserInternals::COptimisedBone const &,struct std::__false_type const &,unsigned int,bool)" (?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z) referenced in function "public: void __thiscall BoneVectorFixture::grow(unsigned int,class QuadricOptimiserInternals::COptimisedBone const &,unsigned int)" (?grow@BoneVectorFixture@@QAEXIABVCOptimisedBone@QuadricOptimiserInternals@@I@Z)
+Z:\workspace\fable-lane\park50\round2\alpha\work\00ad5f80\00ad5f80.exe : fatal error LNK1120: 1 unresolved externals
+behavior PASS
+copy	EQ	EQ	00405c10	pickany	5	n	n	??2@YAPAXIPAX@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0__false_type@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	9	n	n	?size@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+copy	NOADDR	NOADDR	-	pickany	23	n	n	?_M_set@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@00@Z
+copy	NOADDR	NOADDR	-	pickany	28	n	n	?allocate@?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@QAEPAVCOptimisedBone@QuadricOptimiserInternals@@IPBX@Z
+copy	NOADDR	NOADDR	-	pickany	18	n	n	?deallocate@?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@QAEXPAVCOptimisedBone@QuadricOptimiserInternals@@I@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	??$max@I@std@@YIABIABI0@Z
+copy	NOADDR	NOADDR	-	pickany	39	n	n	??0COptimisedBone@QuadricOptimiserInternals@@QAE@ABV01@@Z
+copy	NOADDR	NOADDR	-	pickany	5	n	n	??1COptimisedBone@QuadricOptimiserInternals@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	37	n	n	??$_Construct@VCOptimisedBone@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV12@@Z
+copy	EQ	EQ	00ad1700	pickany	60	y	y	??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+copy	NOADDR	NOADDR	-	pickany	30	n	n	??_GCOptimisedBone@QuadricOptimiserInternals@@QAEPAXI@Z
+copy	EQ	EQ	00ad16c0	pickany	64	y	y	??$__uninitialized_copy@PAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+copy	NOADDR	NOADDR	-	pickany	5	n	n	??$_Destroy@VCOptimisedBone@QuadricOptimiserInternals@@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@@Z
+copy	NOADDR	NOADDR	-	pickany	35	n	n	??$__destroy_aux@PAVCOptimisedBone@QuadricOptimiserInternals@@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@0ABU__false_type@0@@Z
+copy	NOADDR	NOADDR	-	pickany	35	n	n	??$__destroy@PAVCOptimisedBone@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@00@Z
+copy	NOADDR	NOADDR	-	pickany	33	n	n	??$_Destroy@PAVCOptimisedBone@QuadricOptimiserInternals@@@std@@YIXPAVCOptimisedBone@QuadricOptimiserInternals@@0@Z
+copy	NOADDR	NOADDR	-	pickany	49	n	n	?_M_clear@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXXZ

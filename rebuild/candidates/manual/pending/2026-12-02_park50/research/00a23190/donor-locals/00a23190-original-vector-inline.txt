@@ -1,0 +1,36 @@
+source /workspace/fable-lane/park50/round2/alpha/src/00a23190.cpp leaf ?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z flags [] length 1508 overlay /workspace/fable-lane/park50/round2/alpha/overlay
+purity genuine header_findings [] bare_forceinline []
+primary DIFFER(1508v1508)
+copy	NOADDR	NOADDR	-	pickany	7	n	n	_sqrtf
+copy	NOADDR	NOADDR	-	pickany	7	n	n	?sqrt@@YAMM@Z
+copy	NOADDR	NOADDR	-	pickany	82	n	n	?GFFastOneOverSqrt@@YIMM@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0C3DVector@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0C3DVector@@QAE@MMM@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0C3DVector@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	35	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	35	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	35	n	n	??DC3DVector@@QBE?BV0@M@Z
+copy	NOADDR	NOADDR	-	pickany	57	n	n	??TC3DVector@@QBE?BV0@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	31	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+copy	NOADDR	NOADDR	-	pickany	27	n	n	?Dot@C3DVector@@QBE?BMABV1@@Z
+copy	NOADDR	NOADDR	-	pickany	33	n	n	??ZC3DVector@@QAEABV0@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	144	n	n	?Normalise@C3DVector@@QAEAAV1@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?GetUp@CRightHandedSet@@QBEABVC3DVector@@XZ
+copy	EQ	EQ	0049ce00	pickany	55	n	n	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0CRightHandedSet@@QAE@XZ
+copy	EQ	EQ	004bbe10	pickany	50	n	n	?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z
+copy	NEQ	NEQ	00a22e10	pickany	357	y	y	?MakePerpendicular@CRightHandedSet@@QAEXXZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0CMatrix3x4@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	86	n	n	?Set@CMatrix3x4@@QAEXABVC3DVector@@000@Z
+copy	NOADDR	NOADDR	-	pickany	127	n	n	?Set@CMatrix3x4@@QAEXABVCRightHandedSet@@ABVC3DVector@@@Z
+copy	NOADDR	NOADDR	-	pickany	11	n	n	?GFSqr@@YIMM@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0CQuaternion@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	35	n	n	?Dot@CQuaternion@@QBEMABV1@@Z
+copy	NOADDR	NOADDR	-	pickany	263	n	n	?ToRightHandedSet@CQuaternion@@QBEXAAVCRightHandedSet@@@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	?GFFloatToLongNear@@YIJM@Z
+copy	NOADDR	NOADDR	-	pickany	88	n	n	?GFFastArcCos@@YIMM@Z
+copy	NOADDR	NOADDR	-	pickany	86	n	n	?GFFastSin@@YIMM@Z
+copy	NOADDR	NOADDR	-	pickany	514	n	n	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z
+copy	EQ	EQ	0049cf80	pickany	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	85	n	n	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z

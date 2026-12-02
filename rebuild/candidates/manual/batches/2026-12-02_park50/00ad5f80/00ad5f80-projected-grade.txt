@@ -1,0 +1,6 @@
+exact source 00ad5f80.cpp bc9432954a370ae3524bdc11f784349b4c291ea850094b8cd64814239d5a21e2
+strict leaf ?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z bytes 256 masked equality PASS
+relocations 7 hard 0 warnings 0 literal mismatches 0
+EQ 00405c10 5 ??2@YAPAXIPAX@Z
+EQ 00ad1700 60 ??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+EQ 00ad16c0 64 ??$__uninitialized_copy@PAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z

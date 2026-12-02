@@ -1,0 +1,3 @@
+primary RELOCATION_MATCH
+strict_relocations PASS
+Fixture-only native link was unresolved on the production member. Production-object link and fixture passed.

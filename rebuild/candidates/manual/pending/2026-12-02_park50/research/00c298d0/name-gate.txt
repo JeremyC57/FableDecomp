@@ -1,0 +1,13 @@
+00c298d0 std::vector<CHandleBasedMemoryPool_012b4098::CHandleInfo>::_Insert_n RELOCATION_MATCH
+DEBT 00000000 +14    agree_unverified __except_list
+OK   00bfe9bc +135   agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +ca    agree_pdb        ??2@YAPAXI@Z
+OK   00bfeb84 +171   agree_std        __CxxThrowException@8
+FAIL 00c28dc0 +67    standin          ?_Xlen@?$vector@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@@std@@@std@@IBEXXZ
+FAIL 00c28fa0 +207   split_unknown    ??$fill@PAVCHandleInfo@CHandleBasedMemoryPool_012b4098@@V12@@std@@YIXPAVCHandleInfo@CHandleBasedMemoryPool_012b4098@@0ABV12@@Z   [landed: ?fill_ENavigatorType@@YIXPAH00@Z]
+FAIL 00c29250 +1f6   standin          ??$copy_backward@PAVCHandleInfo@CHandleBasedMemoryPool_012b4098@@PAV12@@std@@YIPAVCHandleInfo@CHandleBasedMemoryPool_012b4098@@PAV12@00@Z
+FAIL 00c29340 +116   standin          ??$_Uninit_copy@PAVCHandleInfo@CHandleBasedMemoryPool_012b4098@@PAV12@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@@std@@@std@@YIPAVCHandleInfo@CHandleBasedMemoryPool_012b4098@@PAV12@00AAV?$allocator@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
+FAIL 00c294b0 +ff    split_unknown    ??$_Uninit_fill_n@PAVCHandleInfo@CHandleBasedMemoryPool_012b4098@@IV12@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@@std@@@std@@YIXPAVCHandleInfo@CHandleBasedMemoryPool_012b4098@@IABV12@AAV?$allocator@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z   [landed: ?_Uninitialized_fill_n@@YIXPAKIABKAAUallocator_ulong@@U_Scalar_ptr_iterator_tag@@@Z]
+FAIL 00c29840 +1be   standin          ?_Ufill@?$vector@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@@std@@@std@@IAEPAVCHandleInfo@CHandleBasedMemoryPool_012b4098@@PAV34@IABV34@@Z
+FAIL 00c298d0 self   standin          ?_Insert_n@?$vector@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@V?$allocator@VCHandleInfo@CHandleBasedMemoryPool_012b4098@@@std@@@std@@IAEXViterator@12@IABVCHandleInfo@CHandleBasedMemoryPool_012b4098@@@Z
+NAME_GATE FAIL (7)

@@ -1,0 +1,6 @@
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z -> 00c68510 labelled 'CEAXBuffer::SetSourceProperty_00c68510'
+reloc RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+strict_relocations BLOCKED
+copy	NOADDR	NOADDR	-	pickany	6	n	n	?Reference@?$SourceReference@$1?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z@?A0xdb503811@@SAP8CCodaEAX@@AEHIPAXIPAUEAXSOURCE_tag@@@ZXZ
+Fixture-only native link was unresolved on the production member. Production-object link and fixture passed.

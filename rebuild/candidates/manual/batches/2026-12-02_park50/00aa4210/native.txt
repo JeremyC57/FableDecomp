@@ -1,0 +1,10 @@
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+copy	NOADDR	NOADDR	-	pickany	16	n	n	??0?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??C?$CCountedPointer@VC3DOptimisedMeshBase@@@@QBEPAVC3DOptimisedMeshBase@@XZ
+copy	NOADDR	NOADDR	-	pickany	53	n	n	?ReleaseData@?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAEXXZ
+copy	EQ	EQ	00aa4310	pickany	11	n	y	?DeleteData@?$CCountedPointer@VC3DOptimisedMeshBase@@@@SIXPAX@Z
+copy	NOADDR	NOADDR	-	pickany	53	n	n	??1?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAE@XZ
+copy	EQ	EQ	00aa4460	pickany	103	y	y	?Reset@?$CCountedPointer@VC3DOptimisedMeshBase@@@@QAEXPAVC3DOptimisedMeshBase@@@Z

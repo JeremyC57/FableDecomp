@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/C3DVector.h
++++ b/rebuild/include/engine/C3DVector.h
+@@ -254,6 +254,10 @@
+ #if defined(FABLE_RETAIL_C3DVECTOR_INTERPOLATE) && !defined(FABLE_RETAIL_CPARTICLE_SPRITE)
+     // ?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z (FableWin donor 0x01D09580): the same body without the CParticle opt-in set;
+     // RenderSpriteTrail 0x00BCA950 expands it (tangent .Y/.Z read through one strength-reduced address in both the subtract and the add, 0x00BCB215).
++#ifdef FABLE_RETAIL_CRIGHTHANDEDSET_PASS22_INTERPOLATE
++    // The native CRightHandedSet::Interpolate expands both calls to this 85-byte member.
++    FABLE_FORCEINLINE
++#endif
+     const C3DVector Interpolate(const C3DVector& vector,float interp)const{return *this+(vector-*this)*interp;}
+ #endif
+ #ifdef FABLE_RETAIL_C3DVECTOR_CLEAR

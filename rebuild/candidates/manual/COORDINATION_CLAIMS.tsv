@@ -1264,3 +1264,8 @@ date	account	item	kind	status	note
 2026-12-02	B	0x0044C6B0	author	claimed	Re-port PClass getter, allocation query and termination callers in the main-game initialization unit (F571-8).
 2026-12-02	B	0x0044C6B6	author	claimed	Re-port PClass getter, allocation query and termination callers in the main-game initialization unit (F571-8).
 2026-12-02	B	0x01228BA2	author	claimed	Re-port PClass getter, allocation query and termination callers in the main-game initialization unit (F571-8).
+2026-12-02	B	0x00ACE600	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x00AD5F80	author	done	Re-ported the 256-byte original optimized-bone vector growth owner for the COptimisedMesh constructor and verified its 180-case production-linked fixture.
+2026-12-02	B	0x00AA4210	author	claimed	Re-port the sole legacy caller of the optimized-mesh constructor to its PDB namespace and reference argument.
+2026-12-02	B	0x0121A389	author	claimed	Re-port the PClass initializer that registers the verified destructor at 01228BA2.
+2026-12-02	B	0x00AA4210	author	done	Verified PDB-based constructor and Initialise in the 211-byte caller, with the 129-case linked fixture and full unit link.

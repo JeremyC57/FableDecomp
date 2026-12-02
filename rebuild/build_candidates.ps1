@@ -274430,9 +274430,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad5f80'
-        Module = 'STL::Vector16_string16'
-        Source = '00/ad/STLVector16string16_InsertGrow00ad5f80_00ad5f80.cpp'
-        TestSource = '00/ad/STLVector16string16_InsertGrow00ad5f80_00ad5f80_test.cpp'
+        Module = 'std::vector<QuadricOptimiserInternals::COptimisedBone, std::allocator<QuadricOptimiserInternals::COptimisedBone> >'
+        Source = '00/ad/stdvectorQuadricOptimiserInternalsCOptimisedBonestdallocatorQuadricOptimiserInte_Minsertoverflow_00ad5f80.cpp'
+        TestSource = '00/ad/stdvectorQuadricOptimiserInternalsCOptimisedBonestdallocatorQuadricOptimiserInte_Minsertoverflow_00ad5f80_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ad5f80_TEST PASS'
     }
@@ -406045,6 +406045,14 @@ $catalog = @(
         TestSource = '00/80/CTCDExplosion_UpdateDynamicHitThings_0080c6d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0080c6d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ace600'
+        Module = 'QuadricOptimiserInternals::COptimisedMesh'
+        Source = '00/ac/QuadricOptimiserInternalsCOptimisedMesh_COptimisedMesh_00ace600.cpp'
+        TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedMesh_COptimisedMesh_00ace600_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00ace600_TEST PASS'
     }
 )
 

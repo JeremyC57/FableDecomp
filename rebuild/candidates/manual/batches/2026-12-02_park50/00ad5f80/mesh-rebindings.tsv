@@ -1,0 +1,3 @@
+target	retired_sole_binder	new_owner_binding
+00ad16c0	?UninitializedCopy@@YIPAUElement_00ad5f80@@PBU1@0PAU1@ABUTag_00ad5f80@@@Z	??$__uninitialized_copy@PAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+00ad1700	?UninitializedFill@@YIPAUElement_00ad5f80@@PAU1@IABU1@ABUTag_00ad5f80@@@Z	??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z

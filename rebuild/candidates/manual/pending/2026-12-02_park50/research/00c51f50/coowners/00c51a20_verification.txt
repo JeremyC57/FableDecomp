@@ -1,0 +1,4 @@
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?EAXSet@CCodaEAX@@AAEHPBU_GUID@@IPAUEAXSOURCE_tag@@PAXI@Z -> 00c4f600 labelled 'SetEAXProperty'
+strict_relocations BLOCKED
+Fixture-only native link was unresolved on the production member. Production-object link and fixture passed.

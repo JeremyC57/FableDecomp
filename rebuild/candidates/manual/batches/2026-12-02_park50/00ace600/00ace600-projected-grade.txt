@@ -1,0 +1,23 @@
+exact source 00ace600.cpp ce82fe7b4eaa6d5e17ab95091fe7d924658239be359a04637443a23ecd8a2810
+strict leaf ??0COptimisedMesh@QuadricOptimiserInternals@@QAE@AAVC3DMeshFile@@@Z bytes 1820 masked equality PASS
+relocations 44 hard 0 warnings 0 literal mismatches 0
+EQ 00405c10 5 ??2@YAPAXIPAX@Z
+EQ 00ac6ae0 36 ??_GC3DOptimisedMeshBase@@UAEPAXI@Z
+EQ 00ad8810 23 ?DeleteData@?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@SIXPAX@Z
+EQ 00ad1650 50 ??$__uninitialized_copy@PAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PAV1@00ABU__false_type@0@@Z
+EQ 00ad1690 46 ??$__uninitialized_fill_n@PAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@IV1@@std@@YIPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PAV1@IABV1@ABU__false_type@0@@Z
+EQ 00ad16c0 64 ??$__uninitialized_copy@PAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+EQ 00ad1700 60 ??$__uninitialized_fill_n@PAVCOptimisedBone@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+EQ 00ad1ae0 50 ??$__uninitialized_copy@PBV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+EQ 00ad1b20 64 ??$__uninitialized_copy@PBVCOptimisedBone@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedBone@QuadricOptimiserInternals@@PBV12@0PAV12@ABU__false_type@0@@Z
+EQ 00ad26d0 87 ??0?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@QAE@ABV01@@Z
+EQ 00ad2730 87 ??0?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@QAE@ABV01@@Z
+EQ 00ad37e0 76 ??$__destroy_aux@PAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@YIXPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@0ABU__false_type@0@@Z
+EQ 00ad5f80 256 ?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+EQ 00ad68d0 218 ?_M_insert_overflow@?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@ABV3@ABU__false_type@2@I_N@Z
+EQ 00ad75d0 31 ??$_Construct@VCOptimisedSubMesh@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@ABV12@@Z
+EQ 00ad75f0 235 ??$__uninitialized_copy@PAVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+EQ 00ad76e0 235 ??$__uninitialized_fill_n@PAVCOptimisedSubMesh@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z
+EQ 00ad7dc0 107 ??$__destroy_aux@PAVCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@YIXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@0ABU__false_type@0@@Z
+EQ 00ad83d0 243 ?_M_insert_overflow@?$vector@VCOptimisedSubMesh@QuadricOptimiserInternals@@V?$allocator@VCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z
+EQ 00ad8720 78 ?push_back@?$CArray@VCOptimisedSubMesh@QuadricOptimiserInternals@@@@QAEXABVCOptimisedSubMesh@QuadricOptimiserInternals@@@Z

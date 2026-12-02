@@ -1,0 +1,2 @@
+address	previous	proposal
+00ad5f80	STL::Vector16_string16::InsertGrow_00ad5f80	std::vector<QuadricOptimiserInternals::COptimisedBone, std::allocator<QuadricOptimiserInternals::COptimisedBone> >::_M_insert_overflow
