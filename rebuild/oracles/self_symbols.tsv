@@ -4383,7 +4383,7 @@ address	symbol	status	leaf_given
 0051a3d0	?ScalarDeletingDestructor@CObject@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0051a430	?_M_insert_overflow@?$vector@VCLevelFiles@CObject@CLevelLoader@@V?$allocator@VCLevelFiles@CObject@CLevelLoader@@@std@@@std@@IAEXPAVCLevelFiles@CObject@CLevelLoader@@ABV345@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 0051a560	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
-0051a900	??0CRegion@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CRegion@
+0051a900	??0CRegion@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CRegion@@QAE@ABV0@@Z
 0051aac0	?insert_unique@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@2@@Z	RELOCATION_MATCH	?insert_unique@?$_Rb_tree@
 0051ac70	?DestroyRange_Tree_0051ac70@@YIXPAUCRetailTree_erase004a9cb0@@0UCRetailAllocator@@@Z	RELOCATION_MATCH	DestroyRange_Tree_0051ac70
 0051acf0	??$__partial_sort@PAPAVCThingBuilding@@PAV1@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@000VCIsHouseLargerThan@@@Z	RELOCATION_MATCH	??$__partial_sort@PAPAVCThingBuilding@@
@@ -28857,3 +28857,5 @@ address	symbol	status	leaf_given
 00c4cf80	??_GCCodaObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCodaObject@@UAEPAXI@Z
 004538eb	??0COpinionSet@@QAE@XZ	RELOCATION_MATCH	??0COpinionSet@@QAE@XZ
 00700ae0	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	RELOCATION_MATCH	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z
+0056f4ba	?RevertExperiencePoints@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z	RELOCATION_MATCH	?RevertExperiencePoints@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z
+0056f597	?SaveAfter@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z	RELOCATION_MATCH	?SaveAfter@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z

@@ -3418,7 +3418,6 @@ __imp__GetTickCount@0	0143fdfc	008f9e60
 ??_7CSpecialAbilitiesBulletTimeDef@@6B@	01234264	00457537
 ??$Transfer@W4EActionRegisteredType@@@CPersistContext@@QAEXAAW4EActionRegisteredType@@@Z	004586eb	004585fe
 ??$Transfer@W4EHitLocationCodelet@@@CPersistContext@@QAEXAAW4EHitLocationCodelet@@@Z	0045878f	004585fe
-??0?$CRetailVector@J@@QAE@ABU0@@Z	00514160	0051a900
 ?RemoveFromInterface@CAInputProcess@@QAEXXZ	00a0d2d0	00633420
 ?g_OverheadValueExpiryFrames@@3MA	013bae68	007b7a70
 ??_7CTCWillResponse@@6B@	01270534	007e3c70
@@ -13534,7 +13533,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AddNavigationMap@CNavigatorManager@@QAEXJABVCNavigationAreaInit@@@Z	00a156d0	0050af10
 ?GetMapNavigationAreaInit@CWorldMap@@IBEXJPBVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z	0050a650	0050af10
 ?copy@CCharString@@QAEXPBV1@@Z	0099ec30	00518b60
-??0?$CRetailMap@VCCharString@@VC2DVector@@@@QAE@ABU0@@Z	00518e80	0051a900
+??0?$map@VCCharString@@VC2DVector@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@4@@std@@QAE@ABV01@@Z	00518e80	0051a900
 ?DeallocateMemory@?$CArray@VCMapInfo@@@@QAEXXZ	0051a350	0051b560
 ?_M_range_insert@?$CArray@VCMapInfo@@@@QAEXPAVCMapInfo@@00ABUforward_iterator_tag@@@Z	00519cd0	0051b560
 ?reserve@?$CArray@VCMapInfo@@@@QAEXK@Z	00519800	0051b560
@@ -34244,8 +34243,7 @@ __imp__setsockopt@20	01440534	008f8cc0
 ??A?$map@PAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@5@@std@@QAEAAUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@ABQAX@Z	004c5b90	004c0240
 ?SetPMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXV?$CIVCountedPointer@VCEngineMeshEffect@@@@_N11W4EAppearanceMeshEffectPriority@@PAX@Z	004c0240	004c0240
 ?ForceTrainableStatExperienceTo@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	006d6830	0056f4ba
-?pop_back@CLongList@@QAEXXZ	005791b5	0056f4ba
-?push_back@CLongList@@QAEXABJ@Z	0042b687	0056f597
+?pop_back@?$list@JV?$allocator@J@std@@@std@@QAEXXZ	005791b5	0056f4ba
 ?PrepareScreen@CTCInventoryExperience@@QAEXXZ	005bc6ed	0056fad7
 ?clear@CTutorialSoundHandleMap@@QAEXXZ	005795c3	0056fad7
 ?UpdateExternalExperienceSpendStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@J@Z	00572672	005746f7

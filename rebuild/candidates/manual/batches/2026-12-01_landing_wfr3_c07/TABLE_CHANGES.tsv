@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?push_back@CLongList@@QAEXABJ@Z	0042b687	0056f597	unit 0056f597 (u10): the binder now calls ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z, already tabled at 0042b687 under 005a30a1 (NF517 duplicate, no add); the stand-in token has no other landed emitter (evidence/oldspelling_census.tsv)
+replace	?pop_back@CLongList@@QAEXXZ -> ?pop_back@?$list@JV?$allocator@J@std@@@std@@QAEXXZ	005791b5	0056f4ba	unit 0056f4ba (u15): the binder now calls the target's PDB self; the stand-in token has no other landed emitter
+delete	??0?$CRetailVector@J@@QAE@ABU0@@Z	00514160	0051a900	unit 0051a900 (u24): the binder now calls ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z, already tabled at 00514160 under 00f38770 (NF517 duplicate, no add); the stand-in token has no other landed emitter
+replace	??0?$CRetailMap@VCCharString@@VC2DVector@@@@QAE@ABU0@@Z -> ??0?$map@VCCharString@@VC2DVector@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@4@@std@@QAE@ABV01@@Z	00518e80	0051a900	unit 0051a900 (u24): the binder now calls the target's PDB self; the stand-in token has no other landed emitter

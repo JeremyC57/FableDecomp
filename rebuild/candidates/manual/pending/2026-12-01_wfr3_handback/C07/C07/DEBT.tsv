@@ -1,0 +1,6 @@
+id	address	kind	note
+D1	0x0056F597	R-WFB1-TEST	the HEAD test (rebuild/tests, unchanged, PASS on the new object in vland) is a self-contained mock that still models the old CLongList / SLongListNode / CLongListIterator stand-ins; a later test refresh can model std::list<long> through engine/CTCInventoryExperience.h
+D2	0x0056F4BA	R-WFB1-TEST	same as D1 (HEAD mock keeps CLongList stand-ins; PASS on the new object)
+D3	0x0051A900	R-WFB1-TEST	the HEAD test (unchanged, PASS) keeps its own CRegion / CCharString / CDefPointeeBase mock classes rather than engine/CRegion.h
+D4	0x0056F597	pragma-position	the row's `#pragma optimize("s", on)` moved from before the includes to after them (F519-3). HEAD's position compiled the header-inline list helpers (_List_iterator_base ctor 0x0041C780 etc.) as size-optimised frame-pointer copies; after the includes they read EQ (evidence/pk/pk_n_0056f597.txt). Same move on 0x0056F4BA, where the before-includes form gave NEQ copies at 0x0041C780 / 0x0041C7B0 (evidence_probes/pk_u15.txt) and the after-includes form gives EQ
+D5	0x0051A900	gained-noaddr	the new object gains about 20 header-inline STLport copies (map / vector / pair destructors, _Rb_tree::clear / _M_erase, CDefPointer ctor and Release) with leafref n, reach n and no retail address (NOADDR); allowed under R524-1, listed for the record (evidence/pk/pk_n_0051a900.txt)

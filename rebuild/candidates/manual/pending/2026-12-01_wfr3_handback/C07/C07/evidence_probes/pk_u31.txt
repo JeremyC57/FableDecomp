@@ -1,0 +1,18 @@
+# leaf ??0CCombatAbilityBlockingData@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CCombatAbilityData@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CCombatAbilityData@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetCombatAbilityDataType@CCombatAbilityData@@UBE?AW4ECombatAbilityDataType@@XZ
+NEQ_AMBIG	NEQ	0044fc80	c	pickany	31	29	n	n	??_GCCombatAbilityData@@UAEPAXI@Z
+NEQ_AMBIG	NEQ	0044fc9d	c	pickany	31	29	n	n	??_GCCombatAbilityData@@UAEPAXI@Z
+NEQ_AMBIG	NEQ	0044fcba	c	pickany	31	29	n	n	??_GCCombatAbilityData@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@std@@QAEXPAU?$_Rb_tree_node@W4EWeaponClass@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@W4EWeaponClass@@@std@@YAXPAW4EWeaponClass@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@W4EWeaponClass@@@std@@U12@V?$allocator@U?$_Rb_tree_node@W4EWeaponClass@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?_M_erase@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@AAEXPAU?$_Rb_tree_node@W4EWeaponClass@@@2@@Z
+NEQ	NEQ	004512da	b	pickany	51	41	n	n	?clear@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@XZ
+NEQ	NEQ	00451b07	b	pickany	66	23	n	n	??1?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+NEQ	NEQ	00451b07	b	pickany	66	23	n	n	??1?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetCombatAbilityDataType@CCombatAbilityBlockingData@@UBE?AW4ECombatAbilityDataType@@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_GCCombatAbilityBlockingData@@UAEPAXI@Z

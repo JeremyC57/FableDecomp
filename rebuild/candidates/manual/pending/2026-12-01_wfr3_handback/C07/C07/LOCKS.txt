@@ -1,0 +1,7 @@
+# W3C07 locks, all RELEASED at the end (lock.sh W3C07 <addr> release, 2026-12-02)
+0056f597	released
+0056f4ba	released
+00bbce10	released
+0051a900	released
+00739760	released
+0046381b	released

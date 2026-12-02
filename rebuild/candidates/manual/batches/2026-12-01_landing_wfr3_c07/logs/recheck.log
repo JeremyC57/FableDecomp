@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0051a900   RELOCATION_MATCH PASS   CRegion
+0056f4ba   RELOCATION_MATCH PASS   RevertExperiencePoints
+0056f597   RELOCATION_MATCH PASS   SaveAfter
+
+WINS: 3
+  0051a900 RELOCATION_MATCH CRegion::??0CRegion@@QAE@ABV0@@Z
+  0056f4ba RELOCATION_MATCH SExpSpendUndo::?RevertExperiencePoints@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z
+  0056f597 RELOCATION_MATCH SExpSpendUndo::?SaveAfter@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z

@@ -1,0 +1,19 @@
+# leaf ?ClearChildPrimitive@CEngineInternalPrimitiveParticleGroup@@UAEXK@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0_List_iterator_base@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@@QAEAAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@I@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V?$allocator@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCEnginePrimitiveHandle@@@std@@@std@@QAEXPAU?$_List_node@VCEnginePrimitiveHandle@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@JU?$_Nonconst_traits@J@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@J@std@@@std@@QAEPAU?$_List_node@J@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCEnginePrimitiveHandle@@@std@@YAXPAVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?erase@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@2@U32@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+NEQ	NEQ	0042ab33	b	pickany	53	37	n	n	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+NEQ	NEQ	0042b687	b	pickany	45	26	n	n	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z

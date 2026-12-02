@@ -1,0 +1,6 @@
+batch	tag	address	line	action	note
+C07	nf311	0x0042B687	1093	close	binder 0x0056F597 now calls ?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z (engine/CTCInventoryExperience.h SExpSpendUndo, FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE); stand-in line deleted; 0x0042B687 -> agree_pdb
+C07	nf311	0x005791B5	1094	close	binder 0x0056F4BA now calls ?pop_back@?$list@JV?$allocator@J@std@@@std@@QAEXXZ (FABLE_RETAIL_STLP_LIST_ASSIGN_POPBACK_DECL); stand-in line replaced; 0x005791B5 -> agree_pdb
+C07	nf374	0x00518E80	2887	close	binder 0x0051A900 now on engine/CRegion.h with the map copy declared only (FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE): binds ??0?$map@VCCharString@@VC2DVector@@..@std@@QAE@ABV01@@Z; stand-in line replaced; 0x00518E80 -> agree_pdb
+C07	nf303	0x00514160	896	pull_and_restore	0x00514160 (vector<long> copy) is a relocation target of 0x0051A900; this batch drops one of its stand-ins (??0?$CRetailVector@J@@, a narrowing 6 -> 5) but the line's other stand-in binders remain
+C07	nf294	0x0099ec30	272	pull_and_restore	0x0099EC30 (CCharString copy ctor) is a relocation target of 0x0051A900, HEAD and new alike (spelling ??0CCharString@@QAE@ABV0@@Z unchanged, now via fable_string.h); the line concerns the other ~60 stand-in spellings

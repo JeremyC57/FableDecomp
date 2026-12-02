@@ -5049,7 +5049,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6966	land1011p	005c3180	?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ	closed	
 6967	land1011p	006869d0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	closed	
 6968	land1011q	0042a141	?clear@?$_List_base@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXXZ	closed	
-6969	land1011q	0042b687	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	partial	?push_back@CLongList@@QAEXABJ@Z
+6969	land1011q	0042b687	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	closed	
 6970	land1011q	0084ace0	?remove@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	partial	?remove@?$list@J || ?remove@CIdList@@QAEXABJ@Z
 6971	land1011q	00706b50	?GetAppearanceModifierListWithCoversBodyAreaFlags@CTCHeroAttachableAppearanceModifiers@@QBE?AV?$list@JV?$allocator@J@std@@@std@@JW4EHeroAttachableAppearanceModifierType@@@Z	partial	?GetAppearanceModifierListWithCoversBodyAreaFlags@CTCHeroAttachableAppearanceModifiers@@
 6972	land1011q	00706800	?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z	partial	GetAppearanceModifierList
@@ -9025,7 +9025,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11213	land1117fu	004dd21c	??1?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAE@XZ	closed	
 11214	land1117fu	004e81c1	??1?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAE@XZ	closed	
 11215	land1117fu	004f9207	??4?$_Rb_tree@JU?$pair@$$CBJVCDefString@@@std@@U?$_Select1st@U?$pair@$$CBJVCDefString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	closed	
-11217	land1117fu	0042b687	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	partial	?push_back@CLongList@@QAEXABJ@Z
+11217	land1117fu	0042b687	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	closed	
 11218	land1117fu	0059c747	?RemoveItemFromInventory@CTCInventoryTrade@@UAEXJJ@Z	closed	
 11219	land1117fu	005bd33c	?PlayInventoryMovementSound@CTCInventoryBase@NInventory@@ABEXXZ	closed	
 11220	land1117fu	005bdcdc	?HighlightPreviousItem@CTCInventoryBase@NInventory@@QAEXXZ	closed	
@@ -9424,7 +9424,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11661	land1120nf124	0073ac50	?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ	partial	?BaseFrameUpdate@CModeBerserk@@QAEXXZ || ?BaseFrameUpdate@ModeDrained@@QAEXXZ || ?FrameUpdate@CModeBase@@QAEXXZ || ?FrameUpdate@CModeBase@@UAEXXZ || ?FrameUpdate@CModeBase@NCreatureMode@@QAEXXZ
 11662	land1120nf124	0073a6f0	?GetNoFramesBeforePlayingCombinationIdleAnims@CModeBase@CTCCreatureModeManager@@IAEJW4EMode@NCreatureMode@@@Z	closed	
 11663	land1120nf125	006a2220	?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	partial	?GetAllCarriedThings@CTCCarrying@NRemap006a23e0@@QAEXAAUObjects@2@@Z
-11665	land1120nf125	0042b687	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	partial	?push_back@CLongList@@QAEXABJ@Z
+11665	land1120nf125	0042b687	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	closed	
 11666	land1120nf125	0077e580	?reserve@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXI@Z	partial	?reserve@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXK@Z
 11667	land1120nf126	00669580	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z	partial	??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z || ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSpecialEffectsDef@@@@@Z
 11668	land1120nf123	00693c70	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z	closed	

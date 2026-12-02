@@ -1371,6 +1371,7 @@ address	set	witnessed_by_other_row	symbol
 00517810	fablewin	n	??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
 005178a0	fablewin	y	?push_back@?$vector@KV?$allocator@K@std@@@std@@QAEXABK@Z
 00517a10	fablewin	y	?push_back@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXABQAVCThingAICreature@@@Z
+00518e80	fablewin	y	??0?$map@VCCharString@@VC2DVector@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@4@@std@@QAE@ABV01@@Z
 00519510	fablewin	y	?ConvertToThisVersion@?$CReplaceSerialise@VCFileFormatLevel@@VCOldFileFormatLevel3@@@@SIXPAX@Z
 005195b0	fablewin	y	??1CObject@CLevelLoader@@QAE@XZ
 005199e0	fablewin	n	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z

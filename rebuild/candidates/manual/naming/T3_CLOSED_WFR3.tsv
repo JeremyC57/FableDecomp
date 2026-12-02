@@ -33,3 +33,6 @@ nf291	0x008eff40	entry 37: binder(s) opened: local CElement60_008eff40 copy-ctor
 nf308	0x0085F010	port	binder 0x0095c1f0: global stand-in taking CThing* for the NCreatureMode function taking const CThing&: scope + parameter port
 nf374	0x00850530	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00850670: stand-in class/namespace in the binder (NF299 Q4)
 nf423	0x0088EA20	port	CThing_Retail family (0x0088E410 0x0088F530 0x00890BA0 0x0088E220 0x00890C10 0x008D03A0 ...): including engine/CThing.h DIFFERs the leaf; per-row port onto CThing / CThingCreatureBase headers (NF253 recipe)
+nf311	0x0042B687	port	binder 0x0056f597: every stand-in line binds through MADEUP (MADEUP = a class / scope / type token in neither PDB name set; WRONGCLASS = another class; FREE = free function or C stub; HASH = anonymous-namespace hash, TU-path dependent; SIG = parameter / return types differ): port
+nf311	0x005791B5	port	binder 0x0056f4ba: every stand-in line binds through MADEUP (MADEUP = a class / scope / type token in neither PDB name set; WRONGCLASS = another class; FREE = free function or C stub; HASH = anonymous-namespace hash, TU-path dependent; SIG = parameter / return types differ): port
+nf374	0x00518E80	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0051A900: stand-in class/namespace in the binder (NF299 Q4)
