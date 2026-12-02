@@ -1,0 +1,5 @@
+source_form	observed_result
+size-and-prefix-late	00c12e50 DIFFER(753v741) 379 masked-byte differences
+snapshot-after-initialization	00c12e50 DIFFER(741v741) 79 masked-byte differences
+snapshot-assigned-request	00c12e50 DIFFER(741v741) 34 masked-byte differences
+snapshot-manager-then-advance	00c12e50 DIFFER(738v741) 233 masked-byte differences

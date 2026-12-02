@@ -1,0 +1,7 @@
+## set 0: 13 objects, duplicates 2
+  DUP ?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC3DMeshMaterial@@PBVCGraphicDataBank@@@Z 00ba9cb0.obj 00ba5260.obj;
+  DUP ?GetMagnitude@C3DVector@@QBEMXZ 00c25970.obj 00ba5260.obj;
+## set 1: 14 objects, duplicates 2
+  DUP ?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC3DMeshMaterial@@PBVCGraphicDataBank@@@Z 00ba9cb0.obj 00ba5260.obj;
+  DUP ?GetMagnitude@C3DVector@@QBEMXZ 00c25970.obj 00ba5260.obj;
+## added by set 1: 0

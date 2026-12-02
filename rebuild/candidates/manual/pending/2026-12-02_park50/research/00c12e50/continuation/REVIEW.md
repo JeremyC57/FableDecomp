@@ -1,0 +1,5 @@
+# PlayStreamed
+
+Four additional VC7.1 source probes follow the ID and streaming byte count through the already reconstructed request. The first places the ID in the request, then snapshots that field before the rest of initialization. The compiler reloads it and changes the ID increment. The next snapshots the ID after initialization, forcing a different lifetime. Taking the manager value and advancing it in a separate statement changes the code extent. Delaying the addition of the block prefix until after Activate also changes the extent. The measurements appear in EXPERIMENTS.tsv. None improves the existing 741-byte production method with thirteen differing masked positions.
+
+The original Ego_r, FableWin and Ego_d databases were searched for the exact byte strings `PlayStreamed`, `CSoundEventManager`, `CPooledResource`, `CStreamSoundBank`, `PKCProtectionInstance`, `SoundEventGroup`, `libpk` and `GameCODA`. None was present. The accessible game-install, third-party and reference trees contained no named libpk source package. The selected production and fixture sources remain the previously verified portable version.

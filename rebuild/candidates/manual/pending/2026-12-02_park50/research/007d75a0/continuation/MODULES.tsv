@@ -1,0 +1,6 @@
+pdb	linker_module	function	donor_address	donor_bytes
+Ego_r	release/tc_register.obj	CCardDef scalar deleting destructor	00468e77	28
+Ego_r	release/tc_tavern_game_card_pairs.obj	CTCTavernGameCardPairs::GetRandomCard	007d4ac0	486
+FableWin	debug/tc_register.obj	CCardDef ordinary default constructor	01c2ec6c	29
+FableWin	debug/tc_register.obj	CCardDef scalar deleting destructor	01c2ecf9	39
+FableWin	debug/tc_tavern_game_card_pairs.obj	CTCTavernGameCardPairs::GetRandomCard	0274b3f0	566

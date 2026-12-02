@@ -1,0 +1,10 @@
+OK   0049d870 +d     agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   008fc050 self   split_fixable    ??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z   [landed: ?UpdateScan@CPhysicsForceModelBase@NCameraModes@@QAEXAAVCPhysicsCollisionPointsObject@2@AAUCMeshList@@ABVC3DVector@@JM@Z]
+OK   00a12450 +336   agree_pdb        ?GetPointIntersectionFromTo@CPhysicsMeshObject@@QBE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z
+OK   00bfea0e +36b   agree_std        _malloc
+OK   00bfea14 +129   agree_std        _free
+OK   00bfea70 +96    agree_pdb        __ftol2
+DEBT 0124f2b8 +169   split_unknown    ?TWO_PI@@3NB   [landed: _TWO_PI]
+OK   0129ba3c +3b2   agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+DEBT 013893ac +132   split_unknown    ?UnitSet@@3QBVC3DVector@@B   [landed: ?g_EvasionSampleOffsets@@3QBVC3DVector@@B,?g_ForceModelPotentialSampleOffsets@@3PAVC3DVector@@A]
+NAME_GATE PASS
