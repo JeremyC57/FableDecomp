@@ -59,7 +59,7 @@ address	set	witnessed_by_other_row	symbol
 00419108	fablewin	y	?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ
 00419134	fablewin	y	?ShareData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXPAVCGraphicDataBank@@PAVCCPPointerInfo@@@Z
 004191c1	fablewin	y	??1?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ
-004193c4	fablewin	n	?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z
+004193c4	fablewin	y	?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z
 00419428	fablewin	n	?Reset@?$CCountedPointer@VCLUA@@@@QAEXPAVCLUA@@@Z
 00419463	fablewin	y	??4?$CCountedPointer@VCFontBank@@@@QAEAAV0@ABV0@@Z
 004194b5	fablewin	y	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
@@ -9467,9 +9467,11 @@ address	set	witnessed_by_other_row	symbol
 0139ac60	egod	y	?OcclusionGroupDelay@CEngineSceneGrid@@0KA
 0139ac64	egod	y	?OcclusionMinGroupSize@CEngineSceneGrid@@0KA
 0139c338	egod	y	?MappingDirNormals@CEngineLandscapeMeshBuilder@@0PAVC3DVector@@A
+013b7c90	egod	y	?GDeleteCheckPointSaveOnInitWorld@@3_NA
 013b7d54	egod	y	?m_strProfileName@CUserProfileManager@@0VCWideString@@A
 013b7d58	egod	y	?GOldGameComponentToDelete@@3PAVCGameComponent@@A
 013b7d5c	egod	y	?RelaunchSaveGameName@@3VCWideString@@A
+013b7d6c	egod	y	?GRenderFrame@@3KA
 013b8390	egod	y	?GPDisplayManager@@3PAVCDisplayManager@@A
 013b83b8	egod	y	?GDummyInt1@@3JA
 013b83bc	egod	y	?GDummyInt2@@3JA
@@ -9488,6 +9490,7 @@ address	set	witnessed_by_other_row	symbol
 013b8624	egod	y	?GResolutionRefreshRate@@3JA
 013b8630	egod	y	?GForceRenderFramesPerSec@@3JA
 013b8634	egod	y	?GStartVTuneDisabled@@3_NA
+013b8648	egod	y	?GOnlyBuildStaticMaps@@3_NA
 013b8649	egod	y	?GEnableMinimumStaticMapRebuild@@3_NA
 013b864a	egod	y	?GBuildRetailStaticMaps@@3_NA
 013b8650	egod	y	?GOverridePlayerStartPos@@3VC3DVector@@A

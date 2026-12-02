@@ -28,7 +28,7 @@
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);   // IAT 0x0143FE1C
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_COUNTERS_PASS26
 #include "engine/CThingSearchTools.h"
-extern unsigned long GRenderFrame; // Original Ego_d GDATA and public; paired native GetFrame store013b7d70.
+extern unsigned long GWorldFrame; // Both donor PDBs identify the world-frame store at retail 0x013B7D70.
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 
@@ -39,7 +39,7 @@ extern unsigned long GRenderFrame; // Original Ego_d GDATA and public; paired na
 #include <cmath>
 static int failures=0,time_calls=0,sleeps=0,inputs=0,signals=0,packages=0;static double clock_value=1,step=.001;static unsigned long sleep_values[10];static bool active=true;
 #define CHECK(x) do{if(!(x)){++failures;std::printf("FAIL %d %s\n",__LINE__,#x);}}while(0)
-unsigned long CThingSearchTools::NoLookups=99,CThingSearchTools::NoThingsScanned=0,CThingSearchTools::SearchID=0;unsigned long GRenderFrame=77;
+unsigned long CThingSearchTools::NoLookups=99,CThingSearchTools::NoThingsScanned=0,CThingSearchTools::SearchID=0;unsigned long GWorldFrame=77;
 static double FABLE_FASTCALL FixtureTime(){++time_calls;double v=clock_value;clock_value+=step;return v;}
 static void FixtureSleep(unsigned long ms){CHECK(sleeps<10);sleep_values[sleeps++]=ms;}
 struct FixtureSystem{bool IsApplicationActive(){return active;}};static FixtureSystem tick_system;static FixtureSystem* FABLE_FASTCALL FixtureSystemGetter(){return&tick_system;}
@@ -78,7 +78,7 @@ void CMainGameComponent::UpdateForcedTickSpeed()
             NoRenderFramesSinceLastGameUpdate = 0;
             WorldUpdateTurn = true;
         }
-        GRenderFrame = CWorld::GetFrame();
+        GWorldFrame = CWorld::GetFrame();
         double delta_world_tick_time = GFGetTime() - start_world_tick_time;
         if (CWorld::GetFrame()) {
             CThing::SetCurrentThingManager(PWorld->GetThingManager());
@@ -135,7 +135,7 @@ void CMainGameComponent::UpdateForcedTickSpeed()
 #undef GFGetSystemManager
 #undef GFGetTime
 #undef Sleep
-int main(){for(int mode=0;mode<7;++mode){FixtureWorld world;FixtureRenderer render;FixtureMain main(world,render);active=mode!=0;FixtureWorld::frame=mode==2||mode==6?0:1;main.Client.present=mode==3;render.expected_update=mode==3;step=mode==4?1:.001;clock_value=1;time_calls=sleeps=inputs=signals=packages=0;CThingSearchTools::NoLookups=99;GRenderFrame=77;if(mode==5)main.ForceUpdateTickSpeedDesiredFramerate=10;if(mode==6)main.ForceUpdateTickSpeedMultipler=1000;main.UpdateForcedTickSpeed();
- if(!active){CHECK(time_calls==0&&sleeps==0&&main.Client.queries==0&&CThingSearchTools::NoLookups==99&&GRenderFrame==77);continue;}
- CHECK(main.Client.queries==1&&CThingSearchTools::NoLookups==0&&GRenderFrame==(unsigned long)FixtureWorld::frame);CHECK(inputs==(mode==3?1:0)&&signals==inputs&&packages==inputs&&world.updates==inputs);int n=FixtureWorld::frame?(mode==5?1:2):0;CHECK(world.renders==n&&render.renders==n&&main.RoughFPSCounter.frames==n&&sleeps==n+1&&time_calls==2+2*n);CHECK(main.NoRenderFramesSinceLastGameUpdate==(unsigned long)((mode==3?0:7)+n));CHECK(main.WorldUpdateTurn==(mode==3));for(int i=0;i<n;++i){CHECK(world.infos[i].WFServerCurrentTime==45&&world.infos[i].Current.GTPredictedTimeSinceLastRenderFrame==.25f);CHECK(world.infos[i].Current.WFInterpolate==(i? .5f:0));CHECK(world.infos[i].PausedCurrent.WFInterpolate==world.infos[i].Current.WFInterpolate);CHECK(world.infos[i].Last.WFInterpolate==(i?0:.8f));}for(int i=0;i<sleeps;++i)CHECK(sleep_values[i]<=1000);if(mode==6)CHECK(sleep_values[0]==1000);if(mode==5)CHECK(main.ForceUpdateNoFailedUpdates==1);if(mode==4){CHECK(main.ForceUpdateNoFailedUpdates==0);for(int i=0;i<sleeps;++i)CHECK(sleep_values[i]==0);}if(n)CHECK(main.LastRenderFrameStartTime==123&&std::fabs(main.LastFrameRenderDuration-step)<.000001);}
+int main(){for(int mode=0;mode<7;++mode){FixtureWorld world;FixtureRenderer render;FixtureMain main(world,render);active=mode!=0;FixtureWorld::frame=mode==2||mode==6?0:1;main.Client.present=mode==3;render.expected_update=mode==3;step=mode==4?1:.001;clock_value=1;time_calls=sleeps=inputs=signals=packages=0;CThingSearchTools::NoLookups=99;GWorldFrame=77;if(mode==5)main.ForceUpdateTickSpeedDesiredFramerate=10;if(mode==6)main.ForceUpdateTickSpeedMultipler=1000;main.UpdateForcedTickSpeed();
+ if(!active){CHECK(time_calls==0&&sleeps==0&&main.Client.queries==0&&CThingSearchTools::NoLookups==99&&GWorldFrame==77);continue;}
+ CHECK(main.Client.queries==1&&CThingSearchTools::NoLookups==0&&GWorldFrame==(unsigned long)FixtureWorld::frame);CHECK(inputs==(mode==3?1:0)&&signals==inputs&&packages==inputs&&world.updates==inputs);int n=FixtureWorld::frame?(mode==5?1:2):0;CHECK(world.renders==n&&render.renders==n&&main.RoughFPSCounter.frames==n&&sleeps==n+1&&time_calls==2+2*n);CHECK(main.NoRenderFramesSinceLastGameUpdate==(unsigned long)((mode==3?0:7)+n));CHECK(main.WorldUpdateTurn==(mode==3));for(int i=0;i<n;++i){CHECK(world.infos[i].WFServerCurrentTime==45&&world.infos[i].Current.GTPredictedTimeSinceLastRenderFrame==.25f);CHECK(world.infos[i].Current.WFInterpolate==(i? .5f:0));CHECK(world.infos[i].PausedCurrent.WFInterpolate==world.infos[i].Current.WFInterpolate);CHECK(world.infos[i].Last.WFInterpolate==(i?0:.8f));}for(int i=0;i<sleeps;++i)CHECK(sleep_values[i]<=1000);if(mode==6)CHECK(sleep_values[0]==1000);if(mode==5)CHECK(main.ForceUpdateNoFailedUpdates==1);if(mode==4){CHECK(main.ForceUpdateNoFailedUpdates==0);for(int i=0;i<sleeps;++i)CHECK(sleep_values[i]==0);}if(n)CHECK(main.LastRenderFrameStartTime==123&&std::fabs(main.LastFrameRenderDuration-step)<.000001);}
  std::puts(failures?"00417747_TEST FAIL":"00417747_TEST PASS");return failures?1:0;}

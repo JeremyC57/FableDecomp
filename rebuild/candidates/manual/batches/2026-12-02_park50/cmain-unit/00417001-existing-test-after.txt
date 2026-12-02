@@ -1,0 +1,39 @@
+OK   00415a60 +d     agree_pdb        ??0CInterpolationInfo@@QAE@XZ
+OK   00416231 +210   agree_pdb        ?GetCurrentGameTime@CMainGameComponent@@IBENXZ
+OK   00416258 +1c7   agree_pdb        ?GetPredictedTimeSinceLastRenderFrame@CMainGameComponent@@IBENXZ
+OK   004164e0 +6d    agree_pdb        ?ForceRender@CMainGameComponent@@IAEXJ@Z
+OK   004166e2 +196   agree_pdb        ?GetGameTimeOfNextPresentCompletion@CMainGameComponent@@IBENXZ
+OK   00417001 self   agree_pdb        ?Render@CMainGameComponent@@MAEXXZ
+OK   0041919c +1bb   agree_pdb        ??$GFLimitReturn@N@@YIABNABN00@Z
+OK   00419680 +115   agree_pdb        ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ
+OK   00435f70 +237   agree_pdb        ?Render@CDisplayEngine@@QAEXPBVCInterpolationInfo@@_N1@Z
+OK   0049d870 +42    agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   0049e080 +1de   agree_pdb        ?RenderUpdate@CWorld@@QAEXPBVCInterpolationInfo@@@Z
+OK   004aea70 +1eb   agree_pdb        ?IsFreeToRender@CNetworkClient@@QBE_NXZ
+OK   004c6010 +12b   agree_pdb        ?ConvertInterpolateToBulletTimeInterpolate@CBulletTimeManager@@QBEMM@Z
+FAIL 004c74f0 +1c    split_fixable    ?SetCurrentThingManager@@YIXPAVCThingManager@@@Z   [landed: ?SetCurrentThingManager@@YIXPAX@Z,?SetCurrentThingManager@CThing@@SIXAAVCThingManager@@@Z]
+OK   009a4ec0 +21    agree_pdb        ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+OK   009a57b0 +28    agree_pdb        ?IsApplicationActive@CSystemManager@@QAE_NXZ
+OK   01375550 +19c   split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+OK   013b7d6c +265   agree_pdb        ?GRenderFrame@@3KA
+OK   013b8630 +50    agree_pdb        ?GForceRenderFramesPerSec@@3JA
+FAIL 013b8688 +1fb   standin          ?g_b13B8688@@3_NA
+FAIL SHARED_HEADER_AVAILABLE (row) CInterpolationInfo: #include "engine/CInterpolationInfo.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CSystemManager: #include "engine/CSystemManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CBulletTimeManager: #include "engine/CBulletTimeManager.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CWorld: #include "engine/CWorld.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDisplayEngine: #include "engine/CDisplayEngine.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameEventPackageSet: #include "engine/CGameEventPackageSet.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CNetworkClient: #include "engine/CNetworkClient.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CDiskFileWin32: #include "engine/CDiskFileWin32.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CFrameRateSmoother: #include "engine/CFrameRateSmoother.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CRoughFrameCounter: #include "engine/CRoughFrameCounter.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponentInit: #include "engine/CMainGameComponentInit.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameComponent: #include "engine/CGameComponent.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CMainGameComponent: #include "engine/CMainGameComponent.h"
+FAIL LOCAL_CLASS scoped_ptr: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CInterpolationInfoSet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEventPackageFileHeader: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentListEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CComponentList: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (20)

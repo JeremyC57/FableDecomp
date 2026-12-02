@@ -1,0 +1,7 @@
+RTM 13.10.3077. /O2 /Oy /W3 /O1 /Oy-. Native branch source and data-only comparison.
+baseline.obj 596 596 MATCH
+strict result 0 hard 1 warnings 27 physical operands
+RELOC_CONFLICT: ?GRenderFrame@@3KA -> 013b7d70 here, 013b7d6c in landed 00417001
+current.obj 596 596 MATCH
+strict result 0 hard 0 warnings 27 physical operands
+manifest.obj 602 596 DIFFER

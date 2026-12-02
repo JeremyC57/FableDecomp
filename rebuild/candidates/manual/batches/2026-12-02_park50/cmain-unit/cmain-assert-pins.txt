@@ -1,0 +1,5 @@
+engine/CCamera.h                                   pinned 0
+engine/CDiskFileWin32.h                            pinned 0
+engine/CProcessedInput.h                           pinned 0
+engine/CSavedInputEvent.h                          pinned 1
+total pinned 1

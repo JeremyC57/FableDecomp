@@ -1,0 +1,9 @@
+native test linked against verified production object
+cl.exe 0 004473a0.test.cpp
+
+link.exe 96 004473a0.t.obj : error LNK2019: unresolved external symbol "public: __thiscall CGamePlayerInterface::CGamePlayerInterface(class CMainGameComponent const &,class CPlayerManager const &)" (??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z) referenced in function _main
+Z:\workspace\fable-lane\park50\round2\alpha\work\004473a0\004473a0.exe : fatal error LNK1120: 1 unresolved externals
+
+link.exe 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+behavior PASS

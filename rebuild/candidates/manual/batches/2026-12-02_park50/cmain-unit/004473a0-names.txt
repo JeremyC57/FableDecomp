@@ -1,0 +1,12 @@
+OK   00415fbc +129   agree_pdb        ?PeekDefinitionManager@CMainGameComponent@@QBEABVCGameDefinitionManager@@XZ
+OK   00446ef0 +13a   agree_pdb        ?SetControlScheme@CGamePlayerInterface@@QAEXJ@Z
+OK   004473a0 self   agree_pdb        ??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z
+OK   0099a2f0 +2d    split_fixable    ??0CBaseClassNonCopyable@@IAE@XZ   [landed: ??0CBaseClass@N_0099a2f0@@QAE@XZ,??0CBaseObject@N_0099a2f0@@QAE@XZ]
+OK   0099aed0 +3b    split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+OK   00a04410 +4b    agree_pdb        ??0CInputEvent@@QAE@XZ
+OK   00a0d300 +fe    agree_pdb        ?Clear@CProcessedInput@@QAEXXZ
+OK   00a0d4a0 +6     agree_pdb        ??0CInputProcessManager@@QAE@XZ
+OK   0122d06c +36    split_fixable    ??_7CDiskFileWin32@@6B@   [landed: ?CDiskFileWin32_vftable@@3PBXB]
+OK   01231bdc +22    agree_pdb        ??_7CGamePlayerInterface@@6B@
+OK   013b8648 +11c   agree_pdb        ?GOnlyBuildStaticMaps@@3_NA
+NAME_GATE PASS

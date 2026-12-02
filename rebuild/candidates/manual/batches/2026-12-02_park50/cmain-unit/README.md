@@ -1,0 +1,25 @@
+# Game initialization and the two frame counters
+
+CMainGameComponent::Init matches all 1,285 bytes with 109 verified relocation operands. Its production-linked test exercises 32 combinations of definition-manager allocation, checkpoint loading, static-map mode, startup scripts and display refresh rate. The definition-manager storage and Boost reset are supplied by the previously landed PClass unit.
+
+| Retail address | Production function | Extent | Native test coverage |
+| --- | --- | ---: | --- |
+| 004184BD | CMainGameComponent::Init | 1,285 | 32 initialization scenarios |
+| 004473A0 | CGamePlayerInterface::CGamePlayerInterface | 326 | 64 constructions using the shared class layout |
+| 009E9F90 | NProgressDisplay::SetToDisplayText | 18 | 75 null, active and alternate display selections |
+| 00417001 | CMainGameComponent::Render | 620 | 256 production-linked combinations including forced rendering, paused and bullet time, client gating and unsigned frame values |
+| 00417747 | CMainGameComponent::UpdateForcedTickSpeed | 596 | The existing seven scenarios and a supplemental 64 production-linked calls checking the world-frame destination |
+
+All five final objects used VC7.1 RTM 13.10.3077. The first four use the branch defaults. The forced-tick row retains its original `/O1 /Oy-` overrides. The underlying file and helper declarations retain the original floating-point control behavior.
+
+Both donor executables assign GRenderFrame in Render and GWorldFrame in UpdateForcedTickSpeed. Retail Init writes the latter at 013B7D70 and the former at 013B7D6C. The corrected COFF sections for Render and UpdateForcedTickSpeed are identical to their respective old sections at 620 and 596 bytes. Each has exactly one relocation spelling change. The earlier pass-26 report had excluded the wrong UpdateForcedTickSpeed binding from the global registry, so the source-wide search was necessary to locate it. Two initial forced-tick builds, one each under RTM and QFE, produced 602 bytes with an extra floating-point multiply. A second apples-to-apples control on RTM produced 602 bytes on both the unchanged HEAD and corrected source in standalone manifest-style compilation. Those two 602-byte sections are also byte-identical and differ only in the relocation name. The paired RTM compile of the two sources reproduced 596 bytes on both, where the old spelling fails strict registry validation and the corrected spelling passes all 27 operands. This documents a pre-existing standalone reproducibility issue on this Wine guest.
+
+The player-interface constructor takes the original const references to CMainGameComponent and CPlayerManager. It clears CProcessedInput and consults the real control scheme when static-map mode permits. The shared saved event constructs its CInputEvent and CCamera members, and the processed input constructs four CGameEvents. Both PDBs give the same vtable slot identities in the separate debug executables. The retail object agrees on all 34 slots across CAFile, CDiskFileWin32 and CGamePlayerInterface. Every vtable-reached body emitted by this object agrees in bytes and relocation target, including the 51-byte disk-file and 30-byte player-interface deleting destructors.
+
+The native linker compared 89 baseline physical objects to 90 with the proposed sources. Nine pre-existing duplicate-definition diagnostics became eleven, all on previously observed symbols. Landed 009A8840 and 009D0380 already emit the exact 18-byte CAFile constructor alongside strong owner 00415C10. The destructor's strong owner 00401630 already appears alongside the pick-any copies in 009D0380 and 009EC890. These are the established R-WFM2-DUP pairs. The 004192B0 catalog row includes 00415C10 and contributes one physical object to the link. A second copy of the player-interface constructor triggers the planted duplicate control.
+
+The full naming report closes 013B7D6C and 013B8648. At 013CAA38, NProgressDisplay::PProgressDisplay replaces the prior stand-in, improves the classification to split_fixable and preserves the existing six spellings. The old Render implementation still has 20 historical name and local-model findings. Its comparison against the existing fixture shows that the only changed diagnostic is the improvement at 013B7D6C.
+
+The two supplemental C++ tests exercise the compiled production objects. For Render, `prepare_render_test.py` takes the production source, `00417001_linked_test.cpp.in` and an output test path. It reuses the declarations of the pre-existing row. For UpdateForcedTickSpeed, compile `00417747_linked_test.cpp` against the shared headers. Each test-only native link reports the missing production function and its production-linked executable passes.
+
+The supplemental GNU C++03 syntax check used the 32-bit Microsoft layout options and original enum definitions. Render, the player-interface constructor, and the progress setter passed together with their fixtures. The standalone shared-header configuration for the two main-component update/initialization sources still has GNU ABI and enum declaration diagnostics. The shared-header portability-token check passed all five.

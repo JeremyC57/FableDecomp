@@ -1,0 +1,11 @@
+address	file	32-bit_GCC_C++03	first_diagnostic
+00417001	src/compiled	PASS	-
+00417001	tests	PASS	-
+00417747	src/compiled	BLOCKED	error: size ‘-1’ of array ‘fable_static_assert_100’ is negative
+00417747	tests	BLOCKED	error: size ‘-1’ of array ‘fable_static_assert_100’ is negative
+004184bd	src/compiled	BLOCKED	error: invalid conversion from ‘void (*)(void*)’ to ‘void (__attribute__((fastcall)) *)(void*)’ [-fpermissive]
+004184bd	tests	BLOCKED	error: invalid conversion from ‘void (*)(void*)’ to ‘void (__attribute__((fastcall)) *)(void*)’ [-fpermissive]
+004473a0	src/compiled	PASS	-
+004473a0	tests	PASS	-
+009e9f90	src/compiled	PASS	-
+009e9f90	tests	PASS	-

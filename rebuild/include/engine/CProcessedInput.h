@@ -36,7 +36,12 @@ public:
  const CGameEvent & GetGameEvent(unsigned long p0) const;
  unsigned long GetNoGameEvents() const;
  EProcessedEventType GetType() const;
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
+// The original constructor default-constructs the four CGameEvent members.
+ CProcessedInput() {}
+#else
  CProcessedInput();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(32, sizeof(CProcessedInput)==176);
 #endif

@@ -1,0 +1,47 @@
+OK   00414c90 +3f    split_fixable    ?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ   [landed: ?Get@CConsole@@SAPAV1@XZ]
+OK   00416005 +11d   agree_pdb        ?InitDefinitions@CMainGameComponent@@IAE_N_N@Z
+OK   00416392 +452   agree_pdb        ?PeekWorldChecksum@CMainGameComponent@@QBEKXZ
+OK   004166a8 +378   agree_pdb        ?CreatePlayers@CMainGameComponent@@IAEXXZ
+OK   004167da +4de   agree_pdb        ?AppReinitFunc@CMainGameComponent@@KIXPAX@Z
+OK   00416832 +29    agree_pdb        ?InitialiseText@CMainGameComponent@@IAEXXZ
+OK   004168dc +14b   agree_pdb        ?InitialiseFonts@CMainGameComponent@@IAEXXZ
+OK   00416c8a +144   agree_pdb        ?InitGraphics@CMainGameComponent@@IAE_NXZ
+OK   0041732a +228   agree_pdb        ?InitPlayerManager@CMainGameComponent@@IAEXXZ
+OK   0041735a +2c8   agree_pdb        ?InitWorld@CMainGameComponent@@IAEXXZ
+OK   00417418 +326   agree_pdb        ?InitDisplayEngine@CMainGameComponent@@IAEXXZ
+OK   004174f1 +424   agree_pdb        ?InitParticleEngine@CMainGameComponent@@IAEXXZ
+OK   00417a58 +3ca   agree_pdb        ?InitSound@CMainGameComponent@@IAEXXZ
+OK   004184bd self   agree_pdb        ?Init@CMainGameComponent@@UAEXXZ
+OK   004193c4 +27a   agree_pdb        ?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z
+OK   004473a0 +26d   agree_pdb        ??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z
+OK   0044c6b6 +71    agree_pdb        ?IsAllocated@CGameDefinitionManager@@SI_NXZ
+OK   0044c6c2 +8b    agree_pdb        ??0CGameDefinitionManager@@QAE@XZ
+OK   0044c71f +96    agree_pdb        ?Set@CGameDefinitionManager@@SIXPAV1@@Z
+OK   0049ba70 +445   agree_pdb        ?Init@CFrameRateSmoother@@QAE_NJJ@Z
+OK   0049e740 +28a   agree_pdb        ?DeleteCheckPointSave@CWorld@@SIXXZ
+OK   004ae9d0 +461   split_fixable    ?Update@CNetworkClient@@QAEXJKK@Z   [landed: ?CNetworkClient_Update@@YIXPAUCNetworkClient@@PAXHHH@Z]
+OK   004cd670 +1d6   agree_pdb        ?Init@CConversationAttitude@@SIXXZ
+OK   004cdb10 +17b   agree_pdb        ?Initialise@CSubtitledMessage@@SIXXZ
+OK   004ee23f +c9    agree_pdb        ?RegisterTCs@CTCBase@@SIXXZ
+OK   00999230 +477   agree_pdb        ?PathExists@CAFile@@SI_NABVCWideString@@@Z
+OK   0099b510 +482   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+DEBT 0099b6b0 +46f   agree_unverified ??0CWideString@@QAE@PBG@Z
+OK   0099eae0 +114   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +12b   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009a4ec0 +4d2   agree_pdb        ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+OK   009d8240 +135   agree_pdb        ?StartProfile@NProfileTimer@@YIXABVCCharString@@J@Z
+OK   009e1bc0 +4ef   agree_pdb        ?GFGetTime@@YINXZ
+OK   009e9ef0 +1b    agree_pdb        ?StartProgress@NProgressDisplay@@YIX_N00000@Z
+OK   009e9f40 +10c   split_fixable    ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z   [landed: ?DisplayProgress@@YIXABVCCharString@@M_N1@Z,?DisplayProgress@@YIXABVCCharString@@_NM1@Z,?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z]
+OK   009e9f90 +22    agree_pdb        ?SetToDisplayText@NProgressDisplay@@YIX_N@Z
+OK   009ec890 +4a0   agree_pdb        ?RunScript@CConsole@@QAEXABVCWideString@@@Z
+OK   009ed190 +46    split_fixable    ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z   [landed: ?Initialise@CConsole@@QAEXJJPAX@Z]
+OK   00bfea1a +25d   agree_pdb        ??2@YAPAXI@Z
+OK   0129ba3c +69    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+OK   013b7c90 +280   agree_pdb        ?GDeleteCheckPointSaveOnInitWorld@@3_NA
+OK   013b7d6c +57    agree_pdb        ?GRenderFrame@@3KA
+OK   013b7d70 +51    split_fixable    ?GWorldFrame@@3KA   [landed: ?g_RenderFrame_013b7d70@@3KA]
+OK   013b8390 +4b    agree_pdb        ?GPDisplayManager@@3PAVCDisplayManager@@A
+OK   013b8648 +3d0   agree_pdb        ?GOnlyBuildStaticMaps@@3_NA
+OK   013b86a0 +16    split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+NAME_GATE PASS

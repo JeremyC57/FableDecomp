@@ -1,0 +1,16 @@
+Ego_r CDiskFileWin32 vtable 0x10208a4
+slot 0 0x403680 ??_GCDiskFileWin32@@UAEPAXI@Z, ??_ECDiskFileWin32@@UAEPAXI@Z, CDiskFileWin32::`scalar deleting destructor'
+slot 7 0xb04580 ?GetPosition@CDiskFileWin32@@UBEJXZ, CDiskFileWin32::GetPosition
+Ego_r CGamePlayerInterface vtable 0x1028ab8
+slot 0 0x444ec0 ??_GCGamePlayerInterface@@UAEPAXI@Z, ??_ECGamePlayerInterface@@UAEPAXI@Z, CGamePlayerInterface::`scalar deleting destructor'
+callee 0x444060 ??1CGamePlayerInterface@@UAE@XZ, CGamePlayerInterface::~CGamePlayerInterface
+callee 0xc96014 ??3@YAXPAX@Z
+slot 1 0x443910 ?GetGameEvent@CGamePlayerInterface@@UBE_NAAVCGameEvent@@@Z, CGamePlayerInterface::GetGameEvent
+FableWin CDiskFileWin32 vtable 0x401a364
+slot 0 0x1871480 ??_GCDiskFileWin32@@UAEPAXI@Z, ??_ECDiskFileWin32@@UAEPAXI@Z, CDiskFileWin32::`scalar deleting destructor'
+slot 7 0x2fedfd0 ?GetPosition@CDiskFileWin32@@UBEJXZ, CDiskFileWin32::GetPosition
+FableWin CGamePlayerInterface vtable 0x4068e18
+slot 0 0x1a976a0 ??_GCGamePlayerInterface@@UAEPAXI@Z, ??_ECGamePlayerInterface@@UAEPAXI@Z, CGamePlayerInterface::`scalar deleting destructor'
+callee 0x1a977f0 ??1CGamePlayerInterface@@UAE@XZ, CGamePlayerInterface::~CGamePlayerInterface
+callee 0x3583328 ??3@YAXPAX@Z
+slot 1 0x1a98db0 ?GetGameEvent@CGamePlayerInterface@@UBE_NAAVCGameEvent@@@Z, CGamePlayerInterface::GetGameEvent

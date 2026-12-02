@@ -25,3 +25,9 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 006cbac0	?GetNextNavPosOnRoute@CTCCreatureNavigation@@QAE?AVCCreatureNavOutput@1@ABVCNavigationInput@@_N1111@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 00973900	?SummonPillarsOld@CAIStateGroup_JackOfBladesBase@@IAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
 0064822a	?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+004184bd	?Init@CMainGameComponent@@UAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
+004473a0	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+009e9f90	?SetToDisplayText@NProgressDisplay@@YIX_N@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+013b7d6c	?GRenderFrame@@3KA	egod	Ego_d,Ego_r,FableWin
+013b7d70	?GWorldFrame@@3KA	egod	Ego_d,Ego_r,FableWin
+013caa38	?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	egod	Ego_d,Ego_r,FableWin

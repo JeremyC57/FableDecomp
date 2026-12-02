@@ -1,5 +1,5 @@
 address	source	test
-004184bd	rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/004184bd/004184bd.cpp	rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/004184bd/004184bd_test.cpp
+004184bd	rebuild/src/compiled/00/41/CMainGameComponent_Init_004184bd.cpp	rebuild/tests/00/41/CMainGameComponent_Init_004184bd_test.cpp
 008dfb00	rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/008dfb00/008dfb00.cpp	rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/008dfb00/008dfb00_test.cpp
 008fc050	rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/008fc050/008fc050.cpp	tests/008fc050_test.cpp
 00973900	rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/00973900/00973900.cpp	rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/00973900/00973900_test.cpp

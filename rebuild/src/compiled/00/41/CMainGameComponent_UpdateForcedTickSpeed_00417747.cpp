@@ -30,7 +30,7 @@
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);   // IAT 0x0143FE1C
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_COUNTERS_PASS26
 #include "engine/CThingSearchTools.h"
-extern unsigned long GRenderFrame; // Original Ego_d GDATA and public; paired native GetFrame store013b7d70.
+extern unsigned long GWorldFrame; // Both donor PDBs identify the world-frame store at retail 0x013B7D70.
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 
@@ -56,7 +56,7 @@ void CMainGameComponent::UpdateForcedTickSpeed()
             NoRenderFramesSinceLastGameUpdate = 0;
             WorldUpdateTurn = true;
         }
-        GRenderFrame = CWorld::GetFrame();
+        GWorldFrame = CWorld::GetFrame();
         double delta_world_tick_time = GFGetTime() - start_world_tick_time;
         if (CWorld::GetFrame()) {
             CThing::SetCurrentThingManager(PWorld->GetThingManager());

@@ -30,7 +30,9 @@ public:
     virtual void Write(const void*,long,CASuspendableProcess*);
     virtual void SetPosition(long);
     virtual void MovePosition(long);
-#if defined(FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29) || defined(FABLE_RETAIL_TGA_DISK_POSITION_PASS29)
+// The player-interface constructor emits this vtable. Its slot 7 is the
+// out-of-line Win32 getter at 0x0099ABD0 (Ego_r and FableWin PDBs).
+#if defined(FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29) || defined(FABLE_RETAIL_TGA_DISK_POSITION_PASS29) || defined(FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR)
     virtual long GetPosition() const;
 #else
     virtual long GetPosition() const { return Position; }

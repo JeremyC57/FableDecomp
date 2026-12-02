@@ -10,6 +10,11 @@
 #include "engine/CRightHandedSet.h"
 class CCamera {
 public:
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
+// The saved input object initializes only these two CCamera flags. Both
+// members appear in the original PDB layout and the retail constructor stores.
+    CCamera() : HeightLocked(false), ViewVecZLocked(false) {}
+#endif
 #ifdef FABLE_RETAIL_CCAMERA_TARGET_CTOR
     CCamera(const C3DVector& world_position,const C3DVector& target_position,float fov,bool is_2d);
 #endif

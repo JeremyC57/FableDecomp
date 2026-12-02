@@ -1,0 +1,76 @@
+// The build for this supplemental fixture prepends the existing production
+// declarations verbatim. Its Render implementation is in the separately
+// compiled production object, as checked by the unresolved-symbol control.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+static void expect(bool v){ if(!v) std::abort(); }
+static bool active,ready,bullet;
+static unsigned updates,renders,forceCalls,systemCalls,freeCalls;
+static long frame,forced;
+static double gameTime;
+static CThingManager* selected;
+long GForceRenderFramesPerSec;
+bool g_b13B8688;
+unsigned long GRenderFrame;
+long CMainGameComponent::ConstantFPS=10;
+CInterpolationInfo::CInterpolationInfo(){std::memset(this,0,sizeof(*this));}
+void CWorld::v00(){std::abort();}
+void CWorld::v01(){std::abort();}
+void CWorld::v02(){std::abort();}
+CThingManager* CWorld::GetThingManager(){return selected;}
+void __fastcall SetCurrentThingManager(CThingManager* p){expect(p==selected);}
+static CSystemManager sys;
+CSystemManager* __fastcall GFGetSystemManager(){++systemCalls;return &sys;}
+bool CSystemManager::IsApplicationActive(){return active;}
+long __fastcall CWorld::GetFrame(){return frame;}
+void CWorld::RenderUpdate(const CInterpolationInfo* info){++updates;expect(info->WFServerCurrentTime==4);}
+void CMainGameComponent::ForceRender(long value){++forceCalls;forced=value;}
+double CMainGameComponent::GetGameTimeOfNextPresentCompletion() const{return 0.45;}
+double CMainGameComponent::GetPredictedTimeSinceLastRenderFrame() const{return 0.75;}
+double CMainGameComponent::GetCurrentGameTime() const{return gameTime++;}
+template<> const double& __fastcall GFLimitReturn(const double& v,const double& lo,const double& hi){return v<lo?lo:v>hi?hi:v;}
+bool CBulletTimeManager::IsBulletTimeActive() const{return bullet;}
+float CBulletTimeManager::ConvertInterpolateToBulletTimeInterpolate(float v) const{return v/2;}
+bool CNetworkClient::IsFreeToRender() const{++freeCalls;return ready;}
+void CDisplayEngine::Render(const CInterpolationInfo* info,bool turn,bool draw){expect(info&&turn&&draw);++renders;}
+class RenderProbe:public CMainGameComponent {
+public:
+    void run(){CMainGameComponent::Render();}
+};
+int main(){
+    union { double align; unsigned char bytes[sizeof(RenderProbe)]; } storage;
+    CWorld world; CBulletTimeManager manager; CDisplayEngine display;
+    world.PBulletTimeManager=&manager;
+    for(unsigned i=0;i<256;++i){
+        // The inherited row models a preconstructed engine component. The
+        // production function uses only the explicitly initialised fields.
+        std::memset(storage.bytes,0,sizeof(storage.bytes));
+        RenderProbe& game=*reinterpret_cast<RenderProbe*>(storage.bytes);
+        active=(i&1)!=0;game.AllowRender=(i&2)!=0;frame=(i&4)?3:1;ready=(i&8)!=0;
+        g_b13B8688=(i&16)!=0;world.Paused=(i&32)!=0;bullet=(i&64)!=0;
+        GForceRenderFramesPerSec=(i&128)?3:0;game.CurrentServerFrame=4;
+        game.WorldUpdateTurn=true;game.PWorld.ptr=&world;game.PDisplayEngine.ptr=&display;
+        display.f68=(i&1)?static_cast<long>(0x80000100u+i):static_cast<long>(i*1321);
+        selected=reinterpret_cast<CThingManager*>(&world);
+        gameTime=7.0;GRenderFrame=~static_cast<unsigned long>(display.f68);
+        updates=renders=forceCalls=systemCalls=freeCalls=0;forced=0;
+        bool allowed=active&&game.AllowRender&&frame>1;
+        bool force=allowed&&GForceRenderFramesPerSec>0;
+        bool update=allowed&&!force,render=update&&(ready||g_b13B8688);
+        game.run();
+        expect(systemCalls==1&&updates==update&&forceCalls==force&&renders==render);
+        expect(GRenderFrame==static_cast<unsigned long>(display.f68));
+        expect(game.Rendered==(force||render)&&game.NoRenderFramesSinceLastGameUpdate==render);
+        if(force)expect(forced==10&&GForceRenderFramesPerSec==10);
+        if(update){
+            const CInterpolationInfo& x=game.LastInterpolationInfo;
+            expect(x.WFServerCurrentTime==4&&x.PausedCurrent.WFInterpolate>0.499f&&x.PausedCurrent.WFInterpolate<0.501f);
+            if(!world.Paused)expect(x.BulletTimeCurrent.WFInterpolate==(bullet?x.Current.WFInterpolate/2:x.Current.WFInterpolate));
+            expect(freeCalls==(g_b13B8688?1u:2u));
+            expect(game.DebugNoFramesUnableToRender==(!render&&!ready));
+        }
+        if(render)expect(game.LastFrameRenderDuration==2.0);
+    }
+    std::puts("00417001_TEST PASS");return 0;
+}

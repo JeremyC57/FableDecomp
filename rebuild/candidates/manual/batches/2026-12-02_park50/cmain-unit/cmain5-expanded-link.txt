@@ -1,0 +1,23 @@
+## set 0: 89 objects, duplicates 9
+  DUP ??0CAFile@@QAE@XZ 009a8840.obj 00415c10.obj;
+  DUP ??0CAFile@@QAE@XZ 009d0380.obj 00415c10.obj;
+  DUP ??0CDiskFileWin32@@QAE@XZ 004473a0.obj 00415c30.obj;
+  DUP ??0CDiskFileWin32@@QAE@XZ 009a8840.obj 00415c30.obj;
+  DUP ??0CDiskFileWin32@@QAE@XZ 009d0380.obj 00415c30.obj;
+  DUP ??0CDiskFileWin32@@QAE@XZ 009ec890.obj 00415c30.obj;
+  DUP ??0CSavedInputEvent@@QAE@XZ 00447bb0.obj 004473a0.obj;
+  DUP ??1CDiskFileWin32@@UAE@XZ 009d0380.obj 00401630.obj;
+  DUP ??1CDiskFileWin32@@UAE@XZ 009ec890.obj 00401630.obj;
+## set 1: 90 objects, duplicates 11
+  DUP ??0CAFile@@QAE@XZ 004473a0.obj 00415c10.obj;
+  DUP ??0CAFile@@QAE@XZ 009a8840.obj 00415c10.obj;
+  DUP ??0CAFile@@QAE@XZ 009d0380.obj 00415c10.obj;
+  DUP ??0CDiskFileWin32@@QAE@XZ 004473a0.obj 00415c30.obj;
+  DUP ??0CDiskFileWin32@@QAE@XZ 009a8840.obj 00415c30.obj;
+  DUP ??0CDiskFileWin32@@QAE@XZ 009d0380.obj 00415c30.obj;
+  DUP ??0CDiskFileWin32@@QAE@XZ 009ec890.obj 00415c30.obj;
+  DUP ??0CSavedInputEvent@@QAE@XZ 00447bb0.obj 004473a0.obj;
+  DUP ??1CDiskFileWin32@@UAE@XZ 004473a0.obj 00401630.obj;
+  DUP ??1CDiskFileWin32@@UAE@XZ 009d0380.obj 00401630.obj;
+  DUP ??1CDiskFileWin32@@UAE@XZ 009ec890.obj 00401630.obj;
+## added by set 1: 0

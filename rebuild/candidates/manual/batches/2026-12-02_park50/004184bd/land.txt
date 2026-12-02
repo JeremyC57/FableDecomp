@@ -1,0 +1,8 @@
+addr       parity           behav  name
+004184bd   RELOCATION_MATCH PASS   Init
+
+WINS: 1
+  004184bd RELOCATION_MATCH CMainGameComponent::?Init@CMainGameComponent@@UAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CMainGameComponent_Init_004184bd

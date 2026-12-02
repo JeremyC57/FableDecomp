@@ -1,0 +1,9 @@
+native test linked against verified production object
+cl.exe 0 009e9f90.test.cpp
+
+link.exe 96 009e9f90.t.obj : error LNK2019: unresolved external symbol "void __fastcall NProgressDisplay::SetToDisplayText(bool)" (?SetToDisplayText@NProgressDisplay@@YIX_N@Z) referenced in function _main
+Z:\workspace\fable-lane\park50\round2\alpha\work\009e9f90\009e9f90.exe : fatal error LNK1120: 1 unresolved externals
+
+link.exe 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+behavior PASS

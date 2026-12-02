@@ -11,8 +11,13 @@ public:
  C2DVector MousePos;
  CCamera Camera;
  CSavedInputEvent(const CSavedInputEvent & p0);
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
+// The original default constructor initializes its CInputEvent and CCamera members.
+ CSavedInputEvent() {}
+#else
  CSavedInputEvent();
+#endif
  ~CSavedInputEvent();
 };
-FABLE_STATIC_ASSERT(sizeof(CSavedInputEvent)==120);
+FABLE_STATIC_ASSERT_AT(17, sizeof(CSavedInputEvent)==120);
 #endif

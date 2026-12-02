@@ -1,0 +1,13 @@
+native test linked against verified production object
+cl.exe 0 00417001.test.cpp
+Z:\workspace\fable-lane\park50\round2\alpha\work\00417001\00417001.test.cpp(229) : warning C4805: '==' : unsafe mix of type 'unsigned int' and type 'bool' in operation
+Z:\workspace\fable-lane\park50\round2\alpha\work\00417001\00417001.test.cpp(229) : warning C4805: '==' : unsafe mix of type 'unsigned int' and type 'bool' in operation
+Z:\workspace\fable-lane\park50\round2\alpha\work\00417001\00417001.test.cpp(229) : warning C4805: '==' : unsafe mix of type 'unsigned int' and type 'bool' in operation
+Z:\workspace\fable-lane\park50\round2\alpha\work\00417001\00417001.test.cpp(231) : warning C4805: '==' : unsafe mix of type 'unsigned long' and type 'bool' in operation
+
+link.exe 96 00417001.t.obj : error LNK2019: unresolved external symbol "protected: virtual void __thiscall CMainGameComponent::Render(void)" (?Render@CMainGameComponent@@MAEXXZ) referenced in function "public: void __thiscall RenderProbe::run(void)" (?run@RenderProbe@@QAEXXZ)
+Z:\workspace\fable-lane\park50\round2\alpha\work\00417001\00417001.exe : fatal error LNK1120: 1 unresolved externals
+
+link.exe 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+behavior PASS

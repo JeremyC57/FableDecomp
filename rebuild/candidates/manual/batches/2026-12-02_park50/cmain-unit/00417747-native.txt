@@ -1,0 +1,6 @@
+primary RELOCATION_MATCH
+strict_relocations PASS (27 operands)
+literals PASS
+behavior supplemental production-linked PASS, 64 cases
+addressed_companion_NEQ 0
+behavior branch fixture PASS

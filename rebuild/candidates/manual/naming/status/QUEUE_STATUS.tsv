@@ -10759,7 +10759,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13616	nf366	00f39ca0	?Reset@?$CCountedPointer@VCRenderTarget@@@@QAEXPAVCRenderTarget@@@Z	closed	
 13617	nf366	00cd3f40	?Set@CScriptDefinitionManager@@SIXPAV1@@Z	closed	
 13618	acctB_b25	0137544a	?GFullScreen@@3_NA	open	?g_bFrontEndFlag_137544A@@3_NA
-13619	acctB_b25	013b8648	?GOnlyBuildStaticMaps@@3_NA	partial	?g_bCompileFrontendDefinitions@@3_NA
+13619	acctB_b25	013b8648	?GOnlyBuildStaticMaps@@3_NA	closed	
 13620	acctB_b25	013bc864	?m_harddiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA	open	?HardDiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA
 13621	nf370	0099ea60	?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z	closed	
 13622	nf370	00736590	?UpdateUsableMeleeCombatAbilities@CTCCombat@@AAEXXZ	closed	

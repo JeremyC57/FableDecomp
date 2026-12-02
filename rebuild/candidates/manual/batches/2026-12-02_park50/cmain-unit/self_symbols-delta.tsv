@@ -1,0 +1,7 @@
+change	address	symbol	status	leaf_given
+remove	004473a0	??0CGamePlayerInterface@@QAE@PAVCMainGameComponent@@PAVCPlayerManager@@@Z	RELOCATION_MATCH	??0CGamePlayerInterface
+remove	009e9f90	?Set@C@@QAEXXZ	RELOCATION_MATCH	SetToDisplayText
+add	00417747	?UpdateForcedTickSpeed@CMainGameComponent@@QAEXXZ	RELOCATION_MATCH	?UpdateForcedTickSpeed@CMainGameComponent@@QAEXXZ
+add	004473a0	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z	RELOCATION_MATCH	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z
+add	009e9f90	?SetToDisplayText@NProgressDisplay@@YIX_N@Z	RELOCATION_MATCH	?SetToDisplayText@NProgressDisplay@@YIX_N@Z
+add	004184bd	?Init@CMainGameComponent@@UAEXXZ	RELOCATION_MATCH	?Init@CMainGameComponent@@UAEXXZ

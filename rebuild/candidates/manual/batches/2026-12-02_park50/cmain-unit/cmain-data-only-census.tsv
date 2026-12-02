@@ -1,0 +1,3 @@
+address	old_coff_bytes	new_coff_bytes	identical_raw_text	changed_operand_offset	old_coff_symbol	new_coff_symbol	physical_target
+00417747	596	596	yes	0xb9	?GRenderFrame@@3KA	?GWorldFrame@@3KA	013b7d70
+00417001	620	620	yes	0x265	?g_l13B7D6C@@3JA	?GRenderFrame@@3KA	013b7d6c

@@ -1,0 +1,4 @@
+unchanged HEAD 602 596 DIFFER
+corrected branch 602 596 DIFFER
+both standalone COFF text sections identically sized and byte-identical: True
+changed relocation spellings: [(191, '?GRenderFrame@@3KA', '?GWorldFrame@@3KA')]

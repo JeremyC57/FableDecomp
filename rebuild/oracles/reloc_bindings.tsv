@@ -4077,7 +4077,6 @@ __imp__RemoveDirectoryW@4	0143fd54	009e4b70
 __imp__FileTimeToSystemTime@8	0143fd50	009e9cb0
 __imp__SystemTimeToFileTime@8	0143fd4c	009e9d40
 ?g_prog@@3PAUProg@@A	013caa38	009e9f20
-?g_mgr_9e9f90@@3PAUM@@A	013caa38	009e9f90
 ?g_9e9fb0@@3PAUGI2@@A	013caa38	009e9fb0
 ?g_FableProgressDisplayObject_013CAA38@@3PAUCProgressDisplay@@A	013caa38	009e9fd0
 ?g_FableProgressDisplayReference_013CAA3C@@3PAUFableReferenceCount@@A	013caa3c	009e9fd0
@@ -35419,7 +35418,6 @@ _z_inflateInit_	00c02310	00a3a840
 ?GetGameTimeOfNextPresentCompletion@CMainGameComponent@@IBENXZ	004166e2	00417001
 ?IsBulletTimeActive@CBulletTimeManager@@QBE_NXZ	00419680	00417001
 ?IsFreeToRender@CNetworkClient@@QBE_NXZ	004aea70	00417001
-?g_l13B7D6C@@3JA	013b7d6c	00417001
 ?RecurseRefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	0059e6bd	0059e6bd
 ?GetButtonPressureForEvent@CInputProcessGameBase@@QBEMABVCInputEvent@@@Z	00687d10	00689050
 ?SetAsTargetNextThing@CTCTargetingPlayer@@QAEXXZ	00802590	00689050
@@ -38462,7 +38460,6 @@ _vorbis_ftoi@8	00c89be0	00c8bb20
 ??_7CCreatureAction_SummonerFlameSlice@@6B@	012b8fcc	00c5d790
 ??_7PKRASlaveObject@@6B@	012b93d4	00c62e20
 ??_7CReverbFilterTap@@6B@	012b958c	00c698d0
-?g_bCompileFrontendDefinitions@@3_NA	013b8648	004473a0
 ?Game_013b86a0@@3PAUGame@@A	013b86a0	00542140
 ?g_pGameUI@@3PAUCPlayerGui@@A	013b8790	0048f1f4
 ?s_CachedThingDef@CTCInventoryItem@@2U?$CThingDefPointer@$$CBVCThingDef@@@@A	013b8c14	005d97f0
@@ -40831,3 +40828,24 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 `dynamic atexit destructor for 'CGameDefinitionManager::PClass''	01228ba2	0121a389
 ?GetExperienceMultiplierFallbackIndex@CTCHeroExperience@@QBEJXZ	006d7e10	0064822a
 ?GetExperiencePickupMultiplierCurrentLevelFractionComplete@CTCHeroExperience@@QBEMXZ	006d63f0	0064822a
+?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	013caa38	009e9f90
+?GRenderFrame@@3KA	013b7d6c	00417001
+??0CGameDefinitionManager@@QAE@XZ	0044c6c2	004184bd
+??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z	004473a0	004184bd
+?AppReinitFunc@CMainGameComponent@@KIXPAX@Z	004167da	004184bd
+?CreatePlayers@CMainGameComponent@@IAEXXZ	004166a8	004184bd
+?GDeleteCheckPointSaveOnInitWorld@@3_NA	013b7c90	004184bd
+?Init@CConversationAttitude@@SIXXZ	004cd670	004184bd
+?Init@CFrameRateSmoother@@QAE_NJJ@Z	0049ba70	004184bd
+?InitDefinitions@CMainGameComponent@@IAE_N_N@Z	00416005	004184bd
+?InitDisplayEngine@CMainGameComponent@@IAEXXZ	00417418	004184bd
+?InitParticleEngine@CMainGameComponent@@IAEXXZ	004174f1	004184bd
+?InitPlayerManager@CMainGameComponent@@IAEXXZ	0041732a	004184bd
+?InitSound@CMainGameComponent@@IAEXXZ	00417a58	004184bd
+?InitWorld@CMainGameComponent@@IAEXXZ	0041735a	004184bd
+?Initialise@CSubtitledMessage@@SIXXZ	004cdb10	004184bd
+?InitialiseText@CMainGameComponent@@IAEXXZ	00416832	004184bd
+?IsAllocated@CGameDefinitionManager@@SI_NXZ	0044c6b6	004184bd
+?RegisterTCs@CTCBase@@SIXXZ	004ee23f	004184bd
+?SetToDisplayText@NProgressDisplay@@YIX_N@Z	009e9f90	004184bd
+?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z	004193c4	004184bd

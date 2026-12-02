@@ -41498,10 +41498,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009e9f90'
-        Module = '_global'
-        Source = '00/9e/global_SetToDisplayText_009e9f90.cpp'
-        TestSource = '00/9e/global_SetToDisplayText_009e9f90_test.cpp'
-        PassPattern = 'RB_9e9f90_OK'
+        Module = 'NProgressDisplay'
+        Source = '00/9e/NProgressDisplay_SetToDisplayText_009e9f90.cpp'
+        TestSource = '00/9e/NProgressDisplay_SetToDisplayText_009e9f90_test.cpp'
+        PassPattern = '009e9f90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c10140'
@@ -406108,6 +406108,13 @@ $catalog = @(
         TestSource = '00/64/NPlayerGuiCDrawCombatMultiplier_Draw_0064822a_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
         PassPattern = '0064822a_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004184bd'
+        Module = 'CMainGameComponent'
+        Source = '00/41/CMainGameComponent_Init_004184bd.cpp'
+        TestSource = '00/41/CMainGameComponent_Init_004184bd_test.cpp'
+        PassPattern = '004184bd_TEST PASS'
     }
 )
 

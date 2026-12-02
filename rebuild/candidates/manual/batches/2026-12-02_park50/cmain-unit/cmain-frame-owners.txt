@@ -1,0 +1,15 @@
+retail CMainGameComponent::UpdateForcedTickSpeed operand +0xb8 target 0x13b7d70
+retail CMainGameComponent::Render operand +0x264 target 0x13b7d6c
+retail CMainGameComponent::Update operand +0x227 target 0x13b7d70
+retail CMainGameComponent::Init operand +0x4f target 0x13b7d70
+retail CMainGameComponent::Init operand +0x55 target 0x13b7d6c
+Ego_r CMainGameComponent::Render operand +0x265 ?GRenderFrame@@3KA GRenderFrame
+Ego_r CMainGameComponent::UpdateForcedTickSpeed operand +0xc5 ?GWorldFrame@@3KA GWorldFrame
+Ego_r CMainGameComponent::Update operand +0x265 ?GWorldFrame@@3KA GWorldFrame
+Ego_r CMainGameComponent::Init operand +0x9f ?GWorldFrame@@3KA GWorldFrame
+Ego_r CMainGameComponent::Init operand +0xa5 ?GRenderFrame@@3KA GRenderFrame
+FableWin CMainGameComponent::Init operand +0x1fd ?GWorldFrame@@3KA GWorldFrame
+FableWin CMainGameComponent::Init operand +0x204 ?GRenderFrame@@3KA GRenderFrame
+FableWin CMainGameComponent::UpdateForcedTickSpeed operand +0x148 ?GWorldFrame@@3KA GWorldFrame
+FableWin CMainGameComponent::Update operand +0x369 ?GWorldFrame@@3KA GWorldFrame
+FableWin CMainGameComponent::Render operand +0x426 ?GRenderFrame@@3KA GRenderFrame

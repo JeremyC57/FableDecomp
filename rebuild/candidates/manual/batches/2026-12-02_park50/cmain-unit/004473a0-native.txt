@@ -1,0 +1,10 @@
+primary RELOCATION_MATCH
+strict_relocations PASS
+behavior PASS
+copy	EQ	EQ	004159a0	pickany	11	n	n	??0CGameEvent@@QAE@XZ
+copy	EQ	EQ	004038c0	pickany	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+copy	EQ	EQ	00401630	pickany	30	n	n	??1CDiskFileWin32@@UAE@XZ
+copy	EQ	EQ	00401670	pickany	4	n	n	?GetLength@CDiskFileWin32@@UBEJXZ
+copy	EQ	EQ	004192b0	pickany	30	n	n	??_GCAFile@@UAEPAXI@Z
+copy	EQ	EQ	00447bb0	pickany	23	n	n	??0CSavedInputEvent@@QAE@XZ
+copy	EQ	EQ	00415c30	pickany	30	n	n	??0CDiskFileWin32@@QAE@XZ

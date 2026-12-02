@@ -1,0 +1,12 @@
+64 native cases, separately compiled historical row with corrected world-frame spelling; exact 596-byte RTM 3077 object.
+cl.exe 0 00417747.test.cpp
+
+
+link.exe 96 00417747.t.obj : error LNK2019: unresolved external symbol "public: void __thiscall CMainGameComponent::UpdateForcedTickSpeed(void)" (?UpdateForcedTickSpeed@CMainGameComponent@@QAEXXZ) referenced in function _main
+Z:\workspace\fable-lane\park50\round2\alpha\work\00417747\00417747.exe : fatal error LNK1120: 1 unresolved externals
+
+
+link.exe 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+
+linked runtime PASS

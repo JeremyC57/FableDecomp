@@ -1,0 +1,2 @@
+primary RELOCATION_MATCH
+strict_relocations PASS

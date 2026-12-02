@@ -744,7 +744,6 @@ address	symbol	status	leaf_given
 00446720	?GetActionName@@YI_NABVCActionInputControl@@AAVCWideString@@_N@Z	RELOCATION_MATCH	?GetActionName@@
 00446be0	??1CGamePlayerInterface@@QAE@XZ	RELOCATION_MATCH	??1CGamePlayerInterface
 00447390	?Catch_0040d959@@YIXPAVCGamePlayerInterface@@@Z	RELOCATION_MATCH	Catch@0040d959
-004473a0	??0CGamePlayerInterface@@QAE@PAVCMainGameComponent@@PAVCPlayerManager@@@Z	RELOCATION_MATCH	??0CGamePlayerInterface
 00447660	?DeleteData@?$CCountedPointer@$$CBVCInputTypeBase@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@$$CBVCInputTypeBase@@@@SIXPAX@Z
 004477c0	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
 004479f0	?GetType@CInputTypeKeyboardKeyEvent@@UBE?AW4EInputType@NControlSystem@@XZ	MATCH	?GetType@CInputTypeKeyboardKeyEvent@@UBE?AW4EInputType@NControlSystem@@XZ
@@ -18256,7 +18255,6 @@ address	symbol	status	leaf_given
 009e9cb0	?Initialise@CDateAndTime@@QAEXABU_FILETIME@@@Z	RELOCATION_MATCH	Initialise
 009e9d40	?ToFileTime@CDateAndTime@@QBE?AU_FILETIME@@XZ	RELOCATION_MATCH	ToFileTime
 009e9db0	??0CDateAndTime@@QAE@ABU_FILETIME@@@Z	RELOCATION_MATCH	??0CDateAndTime@
-009e9f90	?Set@C@@QAEXXZ	RELOCATION_MATCH	SetToDisplayText
 009e9fb0	?fn_009e9fb0@@YIDXZ	RELOCATION_MATCH	IsActive
 009e9fd0	?SetProgressDisplay@@YIXPAUCCountedProgressDisplay@@@Z	RELOCATION_MATCH	SetProgressDisplay
 009ea080	??0CVersion@@QAE@EEKK@Z	MATCH	??0CVersion@@QAE@EEKK@Z
@@ -28911,3 +28909,7 @@ address	symbol	status	leaf_given
 0121a389	_$E1	RELOCATION_MATCH	_$E1
 01228ba2	_$E2	RELOCATION_MATCH	_$E2
 0064822a	?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+00417747	?UpdateForcedTickSpeed@CMainGameComponent@@QAEXXZ	RELOCATION_MATCH	?UpdateForcedTickSpeed@CMainGameComponent@@QAEXXZ
+004473a0	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z	RELOCATION_MATCH	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z
+009e9f90	?SetToDisplayText@NProgressDisplay@@YIX_N@Z	RELOCATION_MATCH	?SetToDisplayText@NProgressDisplay@@YIX_N@Z
+004184bd	?Init@CMainGameComponent@@UAEXXZ	RELOCATION_MATCH	?Init@CMainGameComponent@@UAEXXZ

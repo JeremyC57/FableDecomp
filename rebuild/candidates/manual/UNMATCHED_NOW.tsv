@@ -60,7 +60,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00409b70	CUserProfileManager::SetDefaultValuesForNewProfile	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1089v1105)	original	1120			
 0040a7f0	CUserProfileManager::ApplyVideoValues	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1925v1941)	original	1952			
 004112a0	CPersistTraits<CSimVoice>::TransferIn	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	720			
-004184bd	CMainGameComponent::?Init@CMainGameComponent@@UAEXXZ	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 1285 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: link / owner hold, needs review / ruling; reserved (CODEX30): Codex hold EXACT_PRIMARY_TEST_PASS__COMPANION_LINK_REVIEW) | DIFFER(24v1285)	original	1285			not a residue: the body was never fully reconstructed (first-pass stub / out of budget); needs a fresh reconstruction, n
 004199c0	HeroAbility_StringToID	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	976			
 00437d10	CPlayerGui::FormatStringForArea	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	736			
 00446ef0	CGamePlayerInterface::SetControlScheme	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1184			

@@ -1,0 +1,1 @@
+check_portable_spellings: 0 bare __forceinline

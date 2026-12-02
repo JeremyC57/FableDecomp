@@ -72,7 +72,7 @@ class CWorld { public:
 template <class T> const T& __fastcall GFLimitReturn(const T& value, const T& lower, const T& upper);   // 0x0041919C
 extern long GForceRenderFramesPerSec;                   // 0x013B8630
 extern bool g_b13B8688;                            // 0x013B8688
-extern long g_l13B7D6C;                            // 0x013B7D6C
+extern unsigned long GRenderFrame;                            // 0x013B7D6C
 class CDisplayEngine { public:
     unsigned char _pad00[0x68];
     long          f68;                             // +0x68
@@ -220,5 +220,5 @@ void CMainGameComponent::Render()
             }
         }
     }
-    g_l13B7D6C = PDisplayEngine->f68;
+    GRenderFrame = PDisplayEngine->f68;
 }
