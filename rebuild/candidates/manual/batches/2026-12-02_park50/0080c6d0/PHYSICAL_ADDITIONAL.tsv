@@ -1,0 +1,4 @@
+address	owner	bytes	masked_byte_differences
+00436500	CThingSearchTools::GetMapwhoArea	66	0
+004aa030	std::_Construct	39	0
+004a9710	CIntelligentPointer<CThing> scalar deleting destructor	30	0

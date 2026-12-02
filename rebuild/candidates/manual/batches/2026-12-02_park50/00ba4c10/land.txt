@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00ba4c10   RELOCATION_MATCH PASS   PreloadPrimitive
+
+WINS: 1
+  00ba4c10 RELOCATION_MATCH CEnginePrimitiveManagerStaticMeshesBase::?PreloadPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CEnginePrimitiveManagerStaticMeshesBase_PreloadPrimitive_00ba4c10

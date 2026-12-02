@@ -1,0 +1,5 @@
+# Vector growth target at 004AC940
+
+The catalog name comes from a medium-confidence automatic label. The current primary owner, `rebuild/src/compiled/00/4a/stdvectorCIntelligentPointerCThing_Minsertoverflow_004ac940.cpp`, reproduces the 265-byte function. The element copy writes the vtable for `CIntelligentPointer<CThing>` at 01238C6C. The `push_back` caller uses the same helper. The exact owner self symbol and the two landed callers 004AD520 and 006562E7 all use the same full decorated template spelling. No additional existing caller binds this address in `reloc_bindings.tsv`. The canonical human-readable name also appears in `ghidra_out/labels_familypass5_2026-10-27.tsv` at 004AC940.
+
+`CATALOG_NAME.tsv` specifies a name-column edit. An isolated copy of `auto-re-candidates.tsv` was checked to differ only in this field. Combined with the independently reviewed DELTA_NOTIONAL_ZERO label, the unmodified `reloc_identity.check` reported zero hard errors and zero warnings for the 842-byte production primary.

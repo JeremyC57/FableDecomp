@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0080c6d0   RELOCATION_MATCH PASS   UpdateDynamicHitThings
+
+WINS: 1
+  0080c6d0 RELOCATION_MATCH CTCDExplosion::?UpdateDynamicHitThings@CTCDExplosion@@AAEXMM@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CTCDExplosion_UpdateDynamicHitThings_0080c6d0

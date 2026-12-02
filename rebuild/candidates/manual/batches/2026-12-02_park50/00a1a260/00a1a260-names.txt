@@ -1,0 +1,9 @@
+OK   00437160 +1f6   agree_pdb        ?GFGetSign@@YIJM@Z
+OK   00a14540 +ff    agree_pdb        ?Normalise@C2DVector@@QAEAAV1@XZ
+OK   00a14f70 +22c   agree_pdb        ?GetNodeAt@CNavigatorManager@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@E@Z
+OK   00a1a170 +3d7   agree_pdb        ?IsEqual@CNavigatorAStar@@ABE_NPBVCANavQuadTreeNode@@0@Z
+OK   00a1a260 self   agree_pdb        ?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z
+OK   00a75b30 +40d   agree_pdb        ?GetSize@CANavQuadTreeNode@@QBEMXZ
+OK   00a76320 +184   agree_pdb        ?GetSmallestNodeSize@CNavQuadTree@@SIMXZ
+OK   0129ba3c +110   agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+NAME_GATE PASS

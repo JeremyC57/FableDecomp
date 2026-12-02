@@ -1252,3 +1252,12 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C68510	author	claimed	Port EAX co-owner to shared SDK types for 00C51F50 and verify native callers.
 2026-12-02	B	0x00AD5F80	author	claimed	Port the vector insertion growth owner to the authentic shared type for 00ACE600.
 2026-12-02	B	0x00CBF29F	author	done	Camera preloader landed with its production-linked fixture and PDB identity.
+2026-12-02	B	0x00A1A260	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x0044C71F	author	claimed	Re-port the existing implementation owner using shared original types for the main-game initialization unit.
+2026-12-02	B	0x004193C4	author	claimed	Re-port the existing implementation owner using shared original types for the main-game initialization unit.
+2026-12-02	B	0x00C4F600	author	claimed	Re-port the existing implementation owner using shared original types for the GameCODA EAX property unit.
+2026-12-02	B	0x00C4E3C0	author	claimed	Re-port the existing implementation owner using shared original types for the GameCODA EAX property unit.
+2026-12-02	B	0x00C4EA30	author	claimed	Re-port the existing implementation owner using shared original types for the GameCODA EAX property unit.
+2026-12-02	B	0x00C597E0	author	claimed	Re-port the existing implementation owner using shared original types for the GameCODA EAX property unit.
+2026-12-02	B	0x00BA4C10	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x0080C6D0	author	done	Park50 verified on 3077 with a production-linked fixture.

@@ -406023,6 +406023,29 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /O1 /Oy /Gr'
         PassPattern = '00cbf29f_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a1a260'
+        Module = 'CNavigatorAStar'
+        Source = '00/a1/CNavigatorAStar_IsRouteClear_00a1a260.cpp'
+        TestSource = '00/a1/CNavigatorAStar_IsRouteClear_00a1a260_test.cpp'
+        PassPattern = '00a1a260_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ba4c10'
+        Module = 'CEnginePrimitiveManagerStaticMeshesBase'
+        Source = '00/ba/CEnginePrimitiveManagerStaticMeshesBase_PreloadPrimitive_00ba4c10.cpp'
+        TestSource = '00/ba/CEnginePrimitiveManagerStaticMeshesBase_PreloadPrimitive_00ba4c10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT400'
+        PassPattern = '00ba4c10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0080c6d0'
+        Module = 'CTCDExplosion'
+        Source = '00/80/CTCDExplosion_UpdateDynamicHitThings_0080c6d0.cpp'
+        TestSource = '00/80/CTCDExplosion_UpdateDynamicHitThings_0080c6d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0080c6d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

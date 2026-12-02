@@ -14,3 +14,6 @@ CRGBALong	CRGBALong	egor,fablewin	Ego_d,Ego_r,FableWin
 CSurfaceLockedRect	CSurfaceLockedRect	egor,fablewin	Ego_d,Ego_r,FableWin
 CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 00cbf29f	?CutsceneCameraPreloader@@YI_NAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NPAJ@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00a1a260	?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00ba4c10	?PreloadPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+0080c6d0	?UpdateDynamicHitThings@CTCDExplosion@@AAEXMM@Z	egor,fablewin	Ego_d,Ego_r,FableWin

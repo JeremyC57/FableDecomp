@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a1a260   RELOCATION_MATCH PASS   IsRouteClear
+
+WINS: 1
+  00a1a260 RELOCATION_MATCH CNavigatorAStar::?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CNavigatorAStar_IsRouteClear_00a1a260

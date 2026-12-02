@@ -1,0 +1,7 @@
+verification	result
+primary, exact leaf, strict relocations and strict shared headers	RELOCATION_MATCH, 842 bytes, 0 masked differences, behavior PASS, WINS 1
+unmodified relocation identity on 560143af25 after central metadata edits	0 hard, 0 warnings
+mapped companion bodies	21 EQ, 0 NEQ, 127 NOADDR in pk_all
+active virtual-table slot	30-byte scalar deleting destructor and relocation targets EQ
+full source leaf scan beyond pk_all table	3 additional exact source-owned candidates at 00436500, 004aa030 and 004a9710
+physical native owner collision check	39-object baseline, 40-object candidate, zero duplicates both

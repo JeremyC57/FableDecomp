@@ -2654,7 +2654,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3039	c675	008fcfd0	?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ	closed	
 3040	c675	0049c780	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z	partial	?PeekTypeList@CThingSearchTools@@QBEPAUCThingList@@J@Z || ?PeekTypeList@CThingSearchToolsMethods@@QAEPAUCThingList@@J@Z
 3041	c675	006a80a0	??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z	partial	??RCThingFilter_HasTC
-3044	c675	00bebca0	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z	no_binding	
+3044	c675	00bebca0	?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z	closed	
 3045	c675	0049cf80	??0CRightHandedSet@@QAE@ABV0@@Z	closed	
 3046	c675	004cf810	?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	partial	?Erase@?$CRbTree@K@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@K@2@@Z || ?Erase@CRetailTree_erase004cf810@@QAEXPAUnode@1@@Z || ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@V?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z || ?_M_erase@CStringSet@@QAEXPAU_Rb_tree_node_base@@@Z
 3052	c676	00add380	??0CLHFile@@QAE@PAVCLHFileManager@@PBD@Z	closed	

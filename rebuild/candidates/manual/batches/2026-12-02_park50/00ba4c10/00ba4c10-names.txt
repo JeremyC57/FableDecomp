@@ -1,0 +1,10 @@
+OK   00a25e70 +152   split_fixable    ?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z   [landed: ?GetMesh@C3DMeshInfo@@QBE_NAAUCMeshPointer@@KK@Z,?GetMesh@C3DMeshInfoCallView@@QBE_NAAU?$CCountedPointerRetail@$$CBVC3DMesh2@@@@KK@Z]
+OK   00ba4c10 self   agree_pdb        ?PreloadPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z
+OK   00bebca0 +3ea   agree_pdb        ?PreloadReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@KAA_NPBVCGraphicDataBank@@@Z
+OK   00bec000 +3b2   agree_pdb        ?PreloadDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z
+OK   00bec470 +3cf   agree_pdb        ?PreloadBumpTexture@CEnginePrimitiveManagerMeshBase@@SIXPBVC3DMeshMaterial@@PAVCEngineInternalPrimitiveMorphInfo@@KAA_NPBVCGraphicDataBank@@@Z
+OK   00bfe9bc +447   agree_pdb        ??3@YAXPAX@Z
+OK   0129ba3c +2dc   agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+OK   01436e78 +32e   agree_pdb        ?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A
+OK   0143b990 +398   agree_pdb        ?GTopBitInByteTable@@3PAEA
+NAME_GATE PASS

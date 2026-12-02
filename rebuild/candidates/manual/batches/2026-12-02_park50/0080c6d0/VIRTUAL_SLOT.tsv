@@ -1,0 +1,2 @@
+retail_vtable	slot	retail_function	class	member	bytes	physical_masked_body	physical_relocation_targets
+01238c6c	0	004a9710	CIntelligentPointer<CThing>	scalar deleting destructor	30	EQ	EQ

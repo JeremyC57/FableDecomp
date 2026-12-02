@@ -1,0 +1,9 @@
+coverage	result
+source definition in fixture	absent
+fixture-only link	LNK2019 for CTCDExplosion::UpdateDynamicHitThings
+fixture plus production object	PASS
+source configurations	9 range bands x 256 masks x 5 inclusion lists = 11520
+receiver	constructed FixtureExplosion derived from CTCDExplosion; real STLport container lifetimes and destructor chain
+collaborators	deterministic ABI fixtures for things, map cells, physics and mode vtables
+checks	ordered damage delivery and direction, damage amount and type, range bounds, existing and appended hit list, normalization count
+link warning	LNK4078 differing .rdata section attributes

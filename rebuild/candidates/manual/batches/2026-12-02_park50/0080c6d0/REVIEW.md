@@ -1,0 +1,7 @@
+# CTCDExplosion::UpdateDynamicHitThings
+
+VC7.1 emits the 842-byte member with zero masked differences. Two binding labels required correction. The production identity check now passes on branch B at 560143af25. The raw row-level strict verifier used the byte-for-byte equivalent two-label private projection. It reported one win and a passing native behavior test. The definer link includes 39 existing owners and siblings. Adding the production object creates no duplicate diagnostic.
+
+The separately compiled fixture constructs a derived `CTCDExplosion` instance, including its real STLport containers, on every one of 11,520 cases. Its object references the selected private member as an undefined external. The fixture alone fails on that one unresolved symbol. The production object resolves it. The fixture controls map, entity and mode collaborators with ABI-layout data and test vtables. It exercises the production member’s hit selection, ordering, previous-hit retention, append behavior, direction normalization and emitted damage amount. It links with the inherited LNK4078 section-attribute warning.
+
+Two function-template names contain translation-unit-scoped predicate names. At 0080EC50 and 0080ECC0, full source symbols and each native relocation match their landed owners after normalizing only the compiler-generated namespace hash. The candidate and owners have identical raw bodies and selection 2. The pre-update name gate reports two hash-only splits. The coordinator is verifying the shared name checker’s normalization on current B.
