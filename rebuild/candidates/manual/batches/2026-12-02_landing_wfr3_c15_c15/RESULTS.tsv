@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004a2d70	ACCEPT	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z	u25 (target 0x009E4BC0): the row-local CDriveManager (long DeleteFile) -> engine/CDriveManager.h under FABLE_RETAIL_CDRIVEMANAGER, call DeleteFileW (PDB ?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z; HEADER_QUEUE F-WH2A-1); self unchanged; vland RELOCATION_MATCH / PASS HEAD and new; rename-only object (proof ALL_EQ under the one undefined rename)

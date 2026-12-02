@@ -61,3 +61,4 @@ nf292	0x0070D920	owner self row defines ?op_del@@YGXPAX@Z (in neither PDB set); 
 nf294	0x009b7b10	entry 18: stand-in struct CCRCVectorMap for CArray<std::pair<unsigned long,unsigned long> > (engine/CArray.h has DEALLOCATEUNUSEDMEMORY): container port	NF294 skipped-port
 nf303	0x00726160	port (census)	binder -: entry 57: every stand-in table line binds through a made-up scope, a free function or another real class (WRONGCLASS 1; tools/census303.py, evidence/census.tsv).
 nf294	0x0052c920	entry 42: global local `struct CChangingStateComponent` (PDB NUISystem::CChangingStateComponent, protected virtual MAE): namespace + virtual port	NF294 skipped-port
+nf303	0x009E4BC0	port (census)	binder -: entry 189: every stand-in table line binds through a made-up scope, a free function or another real class (SAME_TYPEDIFF 1; tools/census303.py, evidence/census.tsv).

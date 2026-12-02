@@ -1,0 +1,9 @@
+addr       parity           behav  name
+004a2d70   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+004a2d70   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+004a2d70   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004a2d70   WARN RELOC_NAME: ?compare@?$__char_traits_base@GG@std@@SAHPBG0I@Z -> 00403c60 labelled 'MemCmp_Unsigned16'
+004a2d70   RELOCATION_MATCH PASS   LoadHeroStateInternal
+
+WINS: 1
+  004a2d70 RELOCATION_MATCH CWorld::?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z

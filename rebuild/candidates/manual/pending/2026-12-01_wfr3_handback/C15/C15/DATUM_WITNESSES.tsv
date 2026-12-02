@@ -1,0 +1,2 @@
+row	datum_target	symbol	row_sha1	note
+004a2d70	013caa28	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@0V?$CCountedPointer@VCDriveManager@@@@A	74bda56d45c3c02020cba253251f3a46b285d54f	REPLACES the datum_witnesses.tsv line of 004a2d70 (HEAD row_sha1 dd0cadb16bca6b8ac744bc6425c6a7e9f3efefc1, NF510 P5): the C15 respell edits the row text; the new object still binds this symbol at 0x013CAA28 (evidence/callee/004a2d70_new.tsv), so the line carries the new source hash, not a second line

@@ -656,7 +656,7 @@ line	tag	address	correct_symbol	status	other_spellings
 661	538	00999a30	?IsPathFile@CAFile@@SI_NABVCWideString@@@Z	closed	
 662	538	00999760	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PA_W@Z	open	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z
 663	538	0041a1a0	?GetDebugSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	closed	
-664	538	009e4bc0	?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	partial	?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z
+664	538	009e4bc0	?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	closed	
 665	538	0049d4e0	?IsHeroStateFileValid@CWorld@@IBE_NABVCWideString@@@Z	closed	
 666	538	004a21f0	?LoadGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z	closed	
 667	538	004a2d70	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z	closed	

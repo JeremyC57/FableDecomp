@@ -558,7 +558,6 @@ T1	other	CDefStringTable	1	1	engine/CDefStringTable.h	009d49b0
 T1	other	CDefinitionManager	1	3	engine/CDefinitionManager.h	009ad410
 T1	other	CDialogueLayerDef	1	1		004663e7
 T1	other	CDrawQuestInfo	1	2		00644efd
-T1	other	CDriveManager	1	1	engine/CDriveManager.h	009e4bc0
 T1	other	CEngine	1	2	engine/CEngine.h	00b24500
 T1	other	CEngineClothSimulationMeshBase	1	1	engine/CEngineClothSimulationMeshBase.h	00b80940
 T1	other	CEngineDynamic3DResourceManager	1	2		012a69dc

@@ -32476,7 +32476,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ??0CCreatureAction_CastPhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@JM@Z	008bb6f0	008e0060
 ?AddThingToAvoid@CTCShotDefinitionBase@NThingShot@@QAEXABVCThing@@@Z	007c0fb0	008f3630
 ?DeleteDirectory@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z	009e4b70	00407040
-?DeleteFile@CDriveManager@@QAEJABVCWideString@@@Z	009e4bc0	004a2d70
 ?Transfer@CPersistContext@@QAEXAAUCArrowTrailMap@@@Z	004e9321	004e8ce9
 ?Transfer@CPersistContext@@QAEXAAUCWeaponTrailMap@@@Z	004e90da	004e8ce9
 ?Transfer@CPersistContext@@QAEXAAW4EDamageAttribute@@@Z	00459042	004e8ce9
