@@ -51,6 +51,9 @@ you work, because the coordinator lands the wfr3 naming round beside you. Re-gra
   (a visibility-only body kept for the same-TU optimiser, EXTRA_RULES R3) lands as the owner with the pair booked as R3 debt, when an
   Option S unit has been probed and fails. GATES.md shows the census (the sibling is the only other definer), whether the copy equals
   the retail body, and the failed probes. DEBT and FOLLOWUPS lines name the sibling. (0x00700AE0 v 0x00701750.)
+- **R-WM4EAX-1 (mid-round).** A co-row port that is a strict improvement on HEAD (leaf raw-equal, strict not worse, name_gate FAILs
+  only pre-existing and fewer, a split closed) lands although it keeps a landed `_<addr>` callee spelling, when that respell is already
+  queued; DEBT names the queue line. Per-stage EXPECTED_MOVES (UNITS alone, then NEW on top) are required. (EAX, 0x00C52840.)
 - Pick-any duplicates (R-WFM2-DUP) and splits a new row would open against a landed binder (R-M2P2-1) are cleared by porting the
   owner or binder in the SAME unit. Nothing is left queued.
 
