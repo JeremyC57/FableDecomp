@@ -96,6 +96,13 @@ CCharString FABLE_FASTCALL operator+(const CCharString &a, const CCharString &b)
     return CCharString("ParentClass.FadeCreatureUp");
 }
 #include "game-interfaces.inc"
+class FixtureGame : public ScriptGameFixture {
+public:
+    virtual void NewScriptFrame() const { ++state.frames; record('F'); }
+    virtual CScriptThing& GetHero() { record('H'); return *hero; }
+    virtual void EntitySetFacingAngleTowardsThing(const CScriptThing& who,const CScriptThing& towards,bool turn) const { check(&who==actorMe && &towards==hero && turn); record('A'); }
+    virtual void EntitySetInFaction(const CScriptThing& who,const CCharString& faction) const { check(&who==actorMe && strcmp(textOf(faction),"FACTION_MONSTERS")==0); record('G'); }
+};
 #include "unreached.inc"
 CBaseClass::CBaseClass() {}
 CBaseClass::~CBaseClass() {}

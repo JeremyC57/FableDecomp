@@ -1,0 +1,6 @@
+--- a/rebuild/include/engine/CQ_UndeadRisingScript.h
++++ b/rebuild/include/engine/CQ_UndeadRisingScript.h
+@@ -35,0 +36 @@
++    CQ_UndeadRisingScript(CScriptDataBase*, CGameScriptInterfaceBase&);
+@@ -68,0 +70 @@
++    virtual ~CUndeadRisingFirefly();

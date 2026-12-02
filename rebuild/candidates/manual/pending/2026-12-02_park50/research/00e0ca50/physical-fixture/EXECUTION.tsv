@@ -1,0 +1,8 @@
+case	scenarios	result
+VC7.1 exact Main first	6300	PASS
+VC7.1 exact Main last	6300	PASS
+VC7.1 74-byte assignment with shared candidate	6300	PASS
+VC7.1 exact Main first, named assignment owner last	6300	PASS; MAP selects 51-byte Firefly COMDAT
+VC7.1 named assignment owner first, exact Main last	6300	PASS; MAP selects 74-byte physical owner COMDAT
+i386 GNU under QEMU	6300	PASS
+omitted Firefly Main, shared peers restored	0	LNK1120; exactly one unresolved symbol, CUndeadRisingFirefly::Main

@@ -1,0 +1,159 @@
+family	profile	main_bytes	main_positional_difference	assignment_bytes	assignment_positional_difference	ordinary_dtor_bytes	ordinary_dtor_difference	scalar_dtor_bytes	scalar_dtor_difference
+compiler controls and global inline thresholds	baseline	1223	0	51	59	66	0	87	0
+compiler controls and global inline thresholds	release_force	1151	810	71	29	66	0	87	0
+compiler controls and global inline thresholds	no_size	1151	810	74	0	66	0	87	0
+compiler controls and global inline thresholds	canonical	1090	889	74	0	66	0	87	0
+compiler controls and global inline thresholds	opt_gs	1223	0	51	59	66	0	87	0
+compiler controls and global inline thresholds	opt_st	1151	810	74	0	66	0	87	0
+compiler controls and global inline thresholds	opt_g	1151	810	74	0	66	0	87	0
+compiler controls and global inline thresholds	opt_t	1151	810	74	0	66	0	87	0
+compiler controls and global inline thresholds	opt_ys	1223	0	51	59	66	0	87	0
+compiler controls and global inline thresholds	opt_ygt	1151	810	74	0	66	0	87	0
+compiler controls and global inline thresholds	opt_gsiy	1223	0	51	59	66	0	87	0
+compiler controls and global inline thresholds	opt_stig	1151	810	74	0	66	0	87	0
+compiler controls and global inline thresholds	short__shared_release	1151	810	71	29	66	0	87	0
+compiler controls and global inline thresholds	speed__shared_release	1151	810	74	0	66	0	87	0
+compiler controls and global inline thresholds	short___force_shared_release	1287	821	71	29	66	0	87	0
+compiler controls and global inline thresholds	speed___force_shared_release	1287	821	74	0	66	0	87	0
+compiler controls and global inline thresholds	short___declspecno_shared_release	1090	889	71	29	66	0	87	0
+compiler controls and global inline thresholds	speed___declspecno_shared_release	1090	889	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT20	906	904	53	58	25	51	30	74
+compiler controls and global inline thresholds	speedd2inlT35	1044	871	53	58	25	51	46	68
+compiler controls and global inline thresholds	speedd2inlT45	1089	573	53	58	25	51	46	68
+compiler controls and global inline thresholds	speedd2inlT55	1035	550	53	58	66	0	30	74
+compiler controls and global inline thresholds	speedd2inlT65	1151	810	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT75	1151	810	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT85	1221	769	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT95	1296	876	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT110	1434	1017	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT130	1434	1017	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT155	1421	994	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT180	1421	994	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT220	1649	1328	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT260	1649	1328	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT300	1649	1328	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT400	1646	1330	74	0	66	0	87	0
+compiler controls and global inline thresholds	speedd2inlT600	1646	1330	74	0	66	0	87	0
+inline boundary and function depth	threshold76	1151	810	74	0	66	0	87	0
+inline boundary and function depth	threshold77	1167	689	74	0	66	0	87	0
+inline boundary and function depth	threshold78	1167	689	74	0	66	0	87	0
+inline boundary and function depth	threshold79	1167	689	74	0	66	0	87	0
+inline boundary and function depth	threshold80	1167	689	74	0	66	0	87	0
+inline boundary and function depth	threshold81	1214	485	74	0	66	0	87	0
+inline boundary and function depth	threshold82	1214	485	74	0	66	0	87	0
+inline boundary and function depth	threshold83	1214	485	74	0	66	0	87	0
+inline boundary and function depth	threshold84	1221	769	74	0	66	0	87	0
+inline boundary and function depth	threshold85	1221	769	74	0	66	0	87	0
+inline boundary and function depth	threshold86	1221	769	74	0	66	0	87	0
+inline boundary and function depth	threshold87	1221	769	74	0	66	0	87	0
+inline boundary and function depth	threshold88	1221	769	74	0	66	0	87	0
+inline boundary and function depth	threshold89	1296	876	74	0	66	0	87	0
+inline boundary and function depth	threshold90	1296	876	74	0	66	0	87	0
+inline boundary and function depth	threshold91	1296	876	74	0	66	0	87	0
+inline boundary and function depth	threshold92	1296	876	74	0	66	0	87	0
+inline boundary and function depth	threshold93	1296	876	74	0	66	0	87	0
+inline boundary and function depth	threshold94	1296	876	74	0	66	0	87	0
+inline boundary and function depth	main_depth1	1117	857	74	0	25	51	46	68
+inline boundary and function depth	assignment_depth1	1090	893	74	0	66	0	87	0
+inline boundary and function depth	main_depth2	1049	584	74	0	66	0	46	68
+inline boundary and function depth	assignment_depth2	1151	810	74	0	66	0	87	0
+inline boundary and function depth	main_depth3	1151	810	74	0	66	0	87	0
+inline boundary and function depth	assignment_depth3	1151	810	74	0	66	0	87	0
+inline boundary and function depth	main_depth4	1151	810	74	0	66	0	87	0
+inline boundary and function depth	assignment_depth4	1151	810	74	0	66	0	87	0
+inline boundary and function depth	main_depth5	1151	810	74	0	66	0	87	0
+inline boundary and function depth	assignment_depth5	1151	810	74	0	66	0	87	0
+inline boundary and function depth	main_depth6	1151	810	74	0	66	0	87	0
+inline boundary and function depth	assignment_depth6	1151	810	74	0	66	0	87	0
+inline boundary and function depth	main_depth7	1151	810	74	0	66	0	87	0
+inline boundary and function depth	assignment_depth7	1151	810	74	0	66	0	87	0
+inline boundary and function depth	main_depth8	1151	810	74	0	66	0	87	0
+inline boundary and function depth	assignment_depth8	1151	810	74	0	66	0	87	0
+inline boundary and function depth	main_depth9	1151	810	74	0	66	0	87	0
+inline boundary and function depth	assignment_depth9	1151	810	74	0	66	0	87	0
+inline boundary and function depth	main_depth10	1151	810	74	0	66	0	87	0
+inline boundary and function depth	assignment_depth10	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_forward_inherit_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_forward_inherit_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_forward_direct_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_forward_direct_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_early_inherit_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_early_inherit_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_early_direct_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_early_direct_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_combined_inherit_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_combined_inherit_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_combined_direct_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_combined_direct_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_combined_outer_inherit_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_combined_outer_inherit_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_combined_outer_direct_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_combined_outer_direct_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_input_test_inherit_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_input_test_inherit_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_input_test_direct_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_input_test_direct_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_release_after_inherit_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_release_after_inherit_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_release_after_direct_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_release_after_direct_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_release_before_inherit_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_release_before_inherit_plain	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_release_before_direct_force	1151	810	74	0	66	0	87	0
+counted-pointer source forms	shape_release_before_direct_plain	1151	810	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_None	1151	810	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_76	1151	810	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_80	1167	689	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_83	1214	485	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_88	1221	769	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_89	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_90	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_release_None	1151	810	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_release_76	1151	810	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_release_80	1167	689	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_release_83	1214	485	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_release_88	1221	769	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_release_89	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_release_90	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_base_copy_None	1151	810	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_base_copy_76	1151	810	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_base_copy_80	1167	689	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_base_copy_83	1214	485	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_base_copy_88	1221	769	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_base_copy_89	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	implicit_base_copy_90	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_CTimersize	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_CTimernoinline	1289	931	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_CTimerdepth1	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_CTimerdepth2	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_CTimerdepth3	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_desCTimersize	1294	878	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_desCTimernoinline	1244	808	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_desCTimerdepth1	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_desCTimerdepth2	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_desCTimerdepth3	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetTimesize	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetTimenoinline	1265	849	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetTimedepth1	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetTimedepth2	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetTimedepth3	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_desCScriptThingsize	1562	1128	74	0	25	51	87	0
+class forms, timer and destructor visibility	t90_desCScriptThingnoinline	1050	825	74	0	66	0	30	74
+class forms, timer and destructor visibility	t90_desCScriptThingdepth1	1137	789	74	0	66	0	46	68
+class forms, timer and destructor visibility	t90_desCScriptThingdepth2	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_desCScriptThingdepth3	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_CScriptThingsize	1296	876	74	0	66	0	28	75
+class forms, timer and destructor visibility	t90_CScriptThingnoinline	1256	911	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_CScriptThingdepth1	1272	851	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_CScriptThingdepth2	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_CScriptThingdepth3	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetPossize	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetPosnoinline	1278	846	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetPosdepth1	1328	812	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetPosdepth2	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_GetPosdepth3	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_IsAlivesize	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_IsAlivenoinline	1330	904	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_IsAlivedepth1	1328	887	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_IsAlivedepth2	1296	876	74	0	66	0	87	0
+class forms, timer and destructor visibility	t90_IsAlivedepth3	1296	876	74	0	66	0	87	0

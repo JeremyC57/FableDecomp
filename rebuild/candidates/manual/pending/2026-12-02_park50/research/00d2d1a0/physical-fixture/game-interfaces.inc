@@ -1,5 +1,5 @@
 // The game script interface has pure virtual members. Every unused call aborts.
-class FixtureGame : public CGameScriptInterfaceBase {
+class ScriptGameFixture : public CGameScriptInterfaceBase {
 public:
     virtual void Error(const CCharString&, const CCharString&, const CCharString&, unsigned long) const { abort(); }
     virtual void TraceMessage(const CCharString&) const { abort(); }
@@ -7,7 +7,7 @@ public:
     virtual void SetDebugCameraType(long) const { abort(); }
     virtual void DeactivateBoastUi() const { abort(); }
     virtual bool IsXbox() const { abort(); }
-    virtual void NewScriptFrame() const { ++state.frames; record('F'); }
+    virtual void NewScriptFrame() const { abort(); }
     virtual bool StartScriptingEntity(const CScriptThing&, CScriptGameResourceObjectScriptedThingBase& handle, EScriptAIPriority priority) { abort(); }
     virtual bool IsEntityUnderScriptedControl(const CScriptThing&) const { abort(); }
     virtual bool IsActiveThreadTerminating() const { abort(); }
@@ -70,7 +70,7 @@ public:
     virtual bool IsPlayerHoldingFireRangedWeaponButton() const { abort(); }
     virtual bool IsPlayerHoldingFirstPersonTargetingButton() const { abort(); }
     virtual bool IsHeroInProjectileWeaponMode() const { abort(); }
-    virtual CScriptThing& GetHero() { record('H'); return *hero; }
+    virtual CScriptThing& GetHero() { abort(); }
     virtual CScriptThing GetHeroTargetedThing() const { abort(); }
     virtual CScriptThing GetThingWithScriptName(const CCharString&, const CCharString&) const { abort(); }
     virtual CScriptThing GetThingWithScriptName(const CCharString&) const { abort(); }
@@ -475,7 +475,7 @@ public:
     virtual void EntityTeleportToThing(const CScriptThing&, const CScriptThing&, bool) const { abort(); }
     virtual void EntityTeleportToPosition(const CScriptThing&, const C3DVector&, float, bool, bool) const { abort(); }
     virtual void EntitySetFacingAngle(const CScriptThing&, float, bool) const { abort(); }
-    virtual void EntitySetFacingAngleTowardsThing(const CScriptThing& who,const CScriptThing& towards,bool turn) const { check(&who==actorMe && &towards==hero && turn); record('A'); }
+    virtual void EntitySetFacingAngleTowardsThing(const CScriptThing& who,const CScriptThing& towards,bool turn) const { abort(); }
     virtual void EntitySetPerceptionVariables(const CScriptThing&, float, float, float) const { abort(); }
     virtual void SetThingPersistent(const CScriptThing&, bool) const { abort(); }
     virtual void EntitySetThingAsWantingMoney(const CScriptThing&, long) const { abort(); }
@@ -601,7 +601,7 @@ public:
     virtual void EntityUnsetThingAsEnemyOfThing(const CScriptThing&, const CScriptThing&) const { abort(); }
     virtual void EntitySetThingAsAllyOfThing(const CScriptThing&, const CScriptThing&) const { abort(); }
     virtual void EntityUnsetThingAsAllyOfThing(const CScriptThing&, const CScriptThing&) const { abort(); }
-    virtual void EntitySetInFaction(const CScriptThing& who,const CCharString& faction) const { check(&who==actorMe && strcmp(textOf(faction),"FACTION_MONSTERS")==0); record('G'); }
+    virtual void EntitySetInFaction(const CScriptThing& who,const CCharString& faction) const { abort(); }
     virtual void SetFactionAsAlliedToFaction(const CCharString&, const CCharString&) const { abort(); }
     virtual void SetFactionAsNeutralToFaction(const CCharString&, const CCharString&) const { abort(); }
     virtual void SetFactionAsEnemyToFaction(const CCharString&, const CCharString&) const { abort(); }

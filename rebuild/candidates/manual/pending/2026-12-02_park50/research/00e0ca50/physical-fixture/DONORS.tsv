@@ -1,0 +1,4 @@
+program	object	main_extent	named_original_locals	counted_script_assignment_calls
+FableWin	Debug/register_scripts.obj	1769	grave, creature, _Fail_Val, SpawnTimer	3
+Ego_r	Release/register_scripts.obj	1464	grave, creature, SpawnTimer	1
+TLC	Firefly Main at 00E0CA50	1223	PDB names applied to the matched source	1

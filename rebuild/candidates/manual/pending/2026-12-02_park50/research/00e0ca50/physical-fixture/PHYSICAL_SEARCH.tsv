@@ -1,0 +1,4 @@
+object_form	assignment_bytes	matching_retail_code_addresses	identity_result
+size-built assignment in exact Main	51	none	no physical match anywhere in retail .text
+forced counted release	71	none	no physical match anywhere in retail .text
+speed-built assignment	74	008ab980, 00bed490	008ab980 is the named owner; each body has the expected operator delete relocation

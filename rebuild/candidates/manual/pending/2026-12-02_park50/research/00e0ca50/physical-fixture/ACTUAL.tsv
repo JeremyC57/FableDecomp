@@ -1,0 +1,10 @@
+source	address	retail_extent	object_extent	masked_positional_difference	strict_binding_count	result	symbol
+archived exact Main	00e0ca50	1223	1223	0	51	PASS	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ
+archived exact Main	008ab980	74	51	59		DIFFER	??4CScriptThing@@QAEAAV0@ABV0@@Z
+archived exact Main	004aa840	66	66	0	3	PASS	??1CScriptThing@@UAE@XZ
+archived exact Main	004ab170	87	87	0	4	PASS	??_GCScriptThing@@UAEPAXI@Z
+shared counted assignment	00e0ca50	1223	1151	810		DIFFER	?Main@CUndeadRisingFirefly@CQ_UndeadRisingScript@NScript@@EAEXXZ
+shared counted assignment	008ab980	74	74	0	1	PASS	??4CScriptThing@@QAEAAV0@ABV0@@Z
+shared counted assignment	004aa840	66	66	0	3	PASS	??1CScriptThing@@UAE@XZ
+shared counted assignment	004ab170	87	87	0	4	PASS	??_GCScriptThing@@UAEPAXI@Z
+landed assignment owner	008ab980	74	74	0	1	PASS	??4CScriptThing@@QAEAAV0@ABV0@@Z
