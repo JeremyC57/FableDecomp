@@ -1261,3 +1261,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C597E0	author	claimed	Re-port the existing implementation owner using shared original types for the GameCODA EAX property unit.
 2026-12-02	B	0x00BA4C10	author	done	Park50 verified on 3077 with a production-linked fixture.
 2026-12-02	B	0x0080C6D0	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x0044C6B0	author	claimed	Re-port PClass getter, allocation query and termination callers in the main-game initialization unit (F571-8).
+2026-12-02	B	0x0044C6B6	author	claimed	Re-port PClass getter, allocation query and termination callers in the main-game initialization unit (F571-8).
+2026-12-02	B	0x01228BA2	author	claimed	Re-port PClass getter, allocation query and termination callers in the main-game initialization unit (F571-8).
