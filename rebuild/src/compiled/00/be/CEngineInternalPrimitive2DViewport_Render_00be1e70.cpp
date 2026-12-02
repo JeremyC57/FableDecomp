@@ -1,5 +1,5 @@
 // CEngineInternalPrimitive2DViewport::Render() -- render the viewport's child primitives through a 2D camera: switch the engine camera to an orthographic-style copy of its description (the viewport FOVs, near 0.1 / far 1, Z buffer 0..0.1, origin position, Y-flipped rotation); when the viewport box is non-empty open a render-state capture block, disable fog, set the display viewport, hand every child to its type's primitive manager on one sub-primitive chain, render the 2D sub-primitives, then restore the display viewport and the captured render states; finally restore the camera description
-// Leaf: Render
+// Leaf: ?Render@CEngineInternalPrimitive2DViewport@@QAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE1E70, length 674 bytes (`ret`).
 // Callees: CEngineCameraDesc copy ctor 0x00B4AF50, CEngineCamera::SetCameraDesc 0x00B30B50 (camera @ 0x01436EA0), CDisplayManager
@@ -90,9 +90,12 @@ public:
 #include "engine/CEnginePrimitiveTypeInfo.h"
 namespace NEngineInternal { extern CEnginePrimitiveTypeInfo* GPPrimitiveTypeInfo; }   // 0x01436E84
 
-class CEngineSubPrimitiveRenderer { public:
-    void RenderType(long type, bool flag);         // 0x00B849F0
-};
+// wfr3 C16 (u20): the renderer is engine/CEngineSubPrimitiveRenderer.h (FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_ADD + _RENDERTYPE_PASS23:
+//   Ego_r / FableWin ?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z, the self of 0x00B849F0; ESubPrimitiveType from
+//   engine/CEngineRenderEnums.h). Was the row-local class with RenderType(long, bool) (?RenderType@CEngineSubPrimitiveRenderer@@QAEXJ_N@Z).
+#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_ADD
+#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_RENDERTYPE_PASS23
+#include "engine/CEngineSubPrimitiveRenderer.h"
 namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74 ?GPSubPrimitiveRenderer@NEngineInternal@@3PAVCEngineSubPrimitiveRenderer@@A
 
 class CEngineInternalPrimitiveBase {
@@ -168,7 +171,7 @@ void CEngineInternalPrimitive2DViewport::Render()
                     manager->RenderPrimitive(handle.m_pPrimitive, chain, 3);
             }
         }
-        NEngineInternal::GPSubPrimitiveRenderer->RenderType(3, true);
+        NEngineInternal::GPSubPrimitiveRenderer->RenderType(SUBPRIM_TYPE_2D_VIEWPORT, true);
         NEngineInternal::GPDisplayManager->SetViewport(oldViewport);
     }
     NEngineInternal::GPCamera->SetCameraState(savedDesc, false, true);

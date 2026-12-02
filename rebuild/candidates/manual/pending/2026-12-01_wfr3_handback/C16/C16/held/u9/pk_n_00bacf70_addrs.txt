@@ -1,0 +1,2 @@
+# leaf ??0CEnginePrimitiveManagerSprites@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z  source_a=yes  
+EQ	EQ	00bb18b0	o	pickany	30	30	n	n	??_GCEnginePrimitiveManagerSprites@@UAEPAXI@Z

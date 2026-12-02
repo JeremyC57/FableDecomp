@@ -2213,7 +2213,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2585	c653	006b1410	?GetFacingVector@CTCPhysicsBase@@UBE?AVC3DVector@@XZ	closed	
 2586	c653	0075cd30	?GetStartPos@CTCCameraPointScripted@@QBE?AVC3DVector@@PBV2@PBVCRightHandedSet@@@Z	partial	GetStartPos
 2587	c653	0075ccb0	?GetLookDirection@CTCCameraPointScripted@@QBE?AVC3DVector@@PBVCRightHandedSet@@@Z	closed	
-2588	c652	009c4120	?PostFileReadCompletion@CFileInstaller@@IAEXPAVCActiveRead@1@@Z	partial	?ProcessReadCompletionData@CFileInstaller@@QAEXPAX@Z
+2588	c652	009c4120	?PostFileReadCompletion@CFileInstaller@@IAEXPAVCActiveRead@1@@Z	closed	
 2589	c652	0099b2c0	?ToCharString@CWideString@@QBE?AVCCharString@@XZ	closed	
 2590	c652	006c6990	?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	closed	
 2591	c652	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	partial	?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ || ?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ
@@ -2815,7 +2815,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3208	cg10	009ba5b0	?ReadAsUHUGE@CStringParser@@QAE_KXZ	closed	
 3209	cg10	009bedc0	?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	closed	
 3210	cg10	009c3590	?StartReadingFile@CFileInstaller@@IAEXAAVCActiveFile@1@@Z	closed	
-3211	cg10	009c4120	?PostFileReadCompletion@CFileInstaller@@IAEXPAVCActiveRead@1@@Z	partial	?ProcessReadCompletionData@CFileInstaller@@QAEXPAX@Z
+3211	cg10	009c4120	?PostFileReadCompletion@CFileInstaller@@IAEXPAVCActiveRead@1@@Z	closed	
 3212	cg10	009c7b70	?ConstructString@NGameText@@YI_NAAVCWideString@@J@Z	closed	
 3213	cg10	009c8990	?GetAllTextEntriesForNarrator@CDataBank@NGameText@@QBEXABVCCharString@@AAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@K@Z	partial	?GetAllTextEntriesForNarrator@CTextDataBank@@QAEXABVCCharString@@AAUCStringSet@@J@Z
 3214	cg10	009e9ab0	??0CDateAndTime@@QAE@XZ	partial	??0CMember_009e9ab0Member@@QAE@XZ || ??0CTransform2D@@QAE@XZ
@@ -2897,7 +2897,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3293	c678	00579435	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@@Z	partial	?Erase@CBankSymbolTree@@QAEXPAUNode@1@@Z || ?Erase@CNameToHandleMap@@QAEXPAUCSectionMapNode@@@Z || ?Erase@CRetailTree_009d2d00@@QAEXPAUnode@1@@Z || ?Erase@CRetailTree_erase00579435@@QAEXPAUnode@1@@Z || ?Erase@CSymbolTree@@QAEXPAUNode@1@@Z
 3294	c678	00a62ac0	??1CPackedUIntArray@@QAE@XZ	closed	
 3295	c678	00994700	??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z	partial	??0CFileDataInputStream
-3296	c678	00994780	??1CFileDataInputStream@@UAE@XZ	partial	??1CFileDataInputStream@ || ??1CFileDataInputStream@@QAE@XZ
+3296	c678	00994780	??1CFileDataInputStream@@UAE@XZ	partial	??1CFileDataInputStream@
 3297	c678	00993bc0	?SetPosition@CDataInputStream@@UAEXK@Z	closed	
 3298	c678	009a7f80	?FindContainedBank@CBankFileManager@@QAE_NABVCCharString@@AAVCContainedBank@NBankFileManager@@AAV?$CCountedPointer@VCRetailBank@NBankFileManager@@@@@Z	closed	
 3299	c678	009a7ca0	?GetDevBankFilePath@CBankFileManager@@QBE?AVCWideString@@ABVCCharString@@@Z	closed	
@@ -4641,7 +4641,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6171	land0511b	009a9d10	??0?$CCountedPointer@VCRetailBank@NBankFileManager@@@@QAE@PAVCRetailBank@NBankFileManager@@@Z	closed	
 6172	land0511b	009a9c80	?Reset@?$CCountedPointer@VCThreadedFile@@@@QAEXPAVCThreadedFile@@@Z	closed	
 6173	land0511b	00994700	??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z	partial	??0CFileDataInputStream
-6174	land0511b	00994780	??1CFileDataInputStream@@UAE@XZ	partial	??1CFileDataInputStream@ || ??1CFileDataInputStream@@QAE@XZ
+6174	land0511b	00994780	??1CFileDataInputStream@@UAE@XZ	partial	??1CFileDataInputStream@
 6175	land0511b	00994930	??0CMemoryDataInputStream@@QAE@PBXK@Z	closed	
 6176	land0511b	00999230	?PathExists@CAFile@@SI_NABVCWideString@@@Z	closed	
 6177	land0511b	00997620	?SplitPath@CAFile@@SIXABVCWideString@@PAV2@111@Z	closed	

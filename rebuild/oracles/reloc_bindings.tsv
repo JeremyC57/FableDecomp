@@ -3975,7 +3975,6 @@ __imp__GetWindowRect@8	01440308	009bed10
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	009c20c0
 ?Erase@CRetailTree_erase009c1dc0@@QAEXPAUnode@1@@Z	009c1dc0	009c2630
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	009c2f50
-?ProcessReadCompletionData@CFileInstaller@@QAEXPAX@Z	009c4120	009c42f0
 ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z	00a62920	009c5110
 ??1CCriticalSectionLock@@QAE@XZ	00a629a0	009c5110
 ?DeallocateMemory@CBufferChunkArray@@QAEXXZ	009c76d0	009c5110
@@ -4881,7 +4880,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEngineInternalPrimitiveSprite@@6B@	012a5444	00bacf90
 ??_7CEngineInternalPrimitive2DClockSprite@@6B@	012a5534	00bacfd0
 ??_7CEngineInternalPrimitive2DSprite@@6B@	012a54bc	00bacfd0
-_SpriteHelper@4	00bade40	00baf9e0
 @SubPrim_dtor@4	0099a300	00bb1760
 @SubPrim_opdelete@4	00beb550	00bb1760
 ?freeMem@CEngineSubPrimitiveGameMesh@@QAEXXZ	00beb550	00bb17b0
@@ -8720,7 +8718,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z	0065f056	0065f5d2
 ??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@ABV0@@Z	0065d89b	0065f96d
 ??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z	0065f116	0065f96d
-??RCCollectEventNames@@QAEXABVCEvent@NAnimationEvents@@@Z	006fcc80	006fce00
 ?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@@std@@_N@2@ABVCCharString@@@Z	004ac380	004b9f10
 ?__unguarded_linear_insert@std@@YIXPAU?$pair@JJ@1@U21@USKeyEntryALess@@@Z	005f7cd0	005f85ab
 ?__unguarded_linear_insert@std@@YIXPAU?$pair@JJ@1@U21@USKeyEntryBLess@@@Z	005f7d15	005f85f1
@@ -30933,7 +30930,6 @@ _wcscpy	00bfed76	00999850
 ?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@QAEXPAXABVCMatrix3x4@@@Z	00b903d0	00b90700
 ??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	00bbbdb0	00bbbf70
 ??_7CEngineSubPrimitiveParticleGroup@@6B@	012a5bb0	00bbbf70
-?RenderType@CEngineSubPrimitiveRenderer@@QAEXJ_N@Z	00b849f0	00be1e70
 ?RenderOcclusionBox@CEngineOcclusionManager@@QAEKABVCMatrix3x4@@@Z	00b8d420	00bf7100
 ?ChangeScene@CGraphicDataBank@@QAEXXZ	009fd0c0	00b239c0
 ?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	00b2d9f0	00b239c0
@@ -35515,7 +35511,6 @@ __beginthread	00bfed3a	0098f3a0
 ??_7CCompressorZlib@@6B@	01245974	00996990
 ??_7CMemoryDataOutputStream@@6B@	0129a788	00996af0
 ?ReadWithChunking@CDataInputStream@@QAEXAAVCDataOutputStream@@K@Z	009964e0	00996be0
-??1CFileDataInputStream@@QAE@XZ	00994780	009b08c0
 ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	009b05f0	009b08c0
 ?LoadBinaryDefinitions@CDefinitionManager@@QAE_NAAVCDataInputStream@@@Z	009afb90	009b08c0
 ?RemoveUnusedMemory@CDefinitionManager@@IAEXXZ	009ae5f0	009b08c0
@@ -40814,3 +40809,5 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?erase@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@@Z	00990430	0098eb20
 ?find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@ABK@Z	009902d0	0098eb20
 ?SetObjectPriority@CThreadedFileManager@@QAEXKW4EThreadedFilePriority@@@Z	0098eff0	0098f1e0
+??RCFillEvents@NAnimationEvents@@QAEXABVCEvent@1@@Z	006fcc80	006fce00
+?RenderSprite@CEnginePrimitiveManagerSprites@@IAEXAAVCEngineInternalPrimitiveSprite@@@Z	00bade40	00baf9e0

@@ -9114,7 +9114,7 @@ address	symbol	status	leaf_given
 006fcb30	?__insertion_sort@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0UCKeyPairCompareLess@@@Z	RELOCATION_MATCH	__insertion_sort
 006fcb90	?_Sort_heap@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0UCKeyPairCompareLess@@@Z	RELOCATION_MATCH	_Sort_heap
 006fcd90	?push_back@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@@@QAEXABU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	RELOCATION_MATCH	?push_back@
-006fce00	??$for_each@PAVCEvent@NAnimationEvents@@VCCollectEventNames@@@std@@YI?AVCCollectEventNames@@PAVCEvent@NAnimationEvents@@0V1@@Z	RELOCATION_MATCH	for_each
+006fce00	??$for_each@PBVCEvent@NAnimationEvents@@VCFillEvents@2@@std@@YI?AVCFillEvents@NAnimationEvents@@PBVCEvent@2@0V12@@Z	RELOCATION_MATCH	??$for_each@PBVCEvent@NAnimationEvents@@VCFillEvents@2@@std@@YI?AVCFillEvents@NAnimationEvents@@PBVCEvent@2@0V12@@Z
 006fce50	?FinalInsertionSort_SElement12_006fce50@@YIXPAUSElement12@@0USCompare@@@Z	RELOCATION_MATCH	FinalInsertionSort_SElement12_006fce50
 006fcea0	?__partial_sort@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@000UCKeyPairCompareLess@@@Z	RELOCATION_MATCH	__partial_sort
 006fcf40	?Add@CVectorMap_AnimEvents@@QAEXABKABUCSmallVector_CEvent32@@@Z	RELOCATION_MATCH	Add
@@ -22209,7 +22209,7 @@ address	symbol	status	leaf_given
 00be1d80	?UpdateRenderLayerMask@CEngineInternalPrimitive2DViewport@@QAEXXZ	MATCH	UpdateRenderLayerMask
 00be1db0	?PostRender@CEngineInternalPrimitive2DViewport@@UAEXXZ	MATCH	PostRender
 00be1df0	?GetChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEPAVCEngineInternalPrimitiveBase@@K@Z	MATCH	GetChildPrimitive
-00be1e70	?Render@CEngineInternalPrimitive2DViewport@@QAEXXZ	RELOCATION_MATCH	Render
+00be1e70	?Render@CEngineInternalPrimitive2DViewport@@QAEXXZ	RELOCATION_MATCH	?Render@CEngineInternalPrimitive2DViewport@@QAEXXZ
 00be21f0	??0CEngineInternalPrimitive2DViewport@@QAE@XZ	RELOCATION_MATCH	??0CEngineInternalPrimitive2DViewport@
 00be22c0	?ClearAllChildPrimitives@CEngineInternalPrimitive2DViewport@@UAEXXZ	RELOCATION_MATCH	ClearAllChildPrimitives
 00be2310	?AddChildPrimitive@CEngineInternalPrimitive2DViewport@@QAEKABVCEnginePrimitive@@K@Z	RELOCATION_MATCH	AddChildPrimitive
@@ -28879,3 +28879,4 @@ address	symbol	status	leaf_given
 0064ccb3	?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 009906b0	?equal_range@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@2@@std@@U12@@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z	RELOCATION_MATCH	?equal_range@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@2@@std@@U12@@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z
 0098e7d0	?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z	RELOCATION_MATCH	?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z
+00baf9e0	?RenderPrimitive@CEnginePrimitiveManagerSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	RELOCATION_MATCH	?RenderPrimitive@CEnginePrimitiveManagerSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z

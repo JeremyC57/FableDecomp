@@ -25,15 +25,16 @@
 #define CDefinitionManager CDefinitionManagerLayout
 #include "engine/CDefinitionManager.h"
 #undef CDefinitionManager
+// wfr3 C16 (u29): CFileDataInputStream is engine/CFileDataInputStream.h (FABLE_RETAIL_CFILEDATAINPUTSTREAM on the retail
+//   FABLE_RETAIL_CDATAINPUTSTREAM base): Ego_r / FableWin ??1CFileDataInputStream@@UAE@XZ (0x00994780, that row's self; the local
+//   stream's destructor is called directly) and ??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z (0x00994700). Was a row-local
+//   CFileDataInputStream with a non-virtual destructor (??1CFileDataInputStream@@QAE@XZ).
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CFILEDATAINPUTSTREAM
 #include "engine/CDataInputStream.h"
 #include "engine/CDataOutputStream.h"
 #include "engine/GFGetTime.h"                          // 0x009E1BC0 ?GFGetTime@@YINXZ (Ego_r.pdb / FableWin.pdb; NF133 q4294)
-struct CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-    protected: CBaseClassNonCopyable(); public:                             // 0x0099A2F0
-};
+#include "engine/CBaseClassNonCopyable.h"                 // (pulled in by the retail CDataInputStream; was a row-local model)
 class CWideString { public:
     void* PStringData;
     CWideString();                                       // 0x0099AED0
@@ -61,11 +62,7 @@ class CDiskFileWin32 : public CBaseClassNonCopyable { public:
     virtual void Close();                                // 0x0099A920
     virtual void Write(const void* data, long size, CASuspendableProcess* process);              // 0x0099AA90
 };
-class CFileDataInputStream : public CDataInputStream { public:         // 0x24 bytes: the 0x18-byte CDataInputStream + file, buffer
-    unsigned char _body[0xc];
-    CFileDataInputStream(CAFile& file, unsigned long bufferSize);   // 0x00994700
-    ~CFileDataInputStream();                             // 0x00994780
-};
+#include "engine/CFileDataInputStream.h"
 class CMemoryDataOutputStream : public CDataOutputStream {
 public:
     unsigned long GetLength() const;   // 0x00994B40 (Ego_r.pdb ?GetLength@CMemoryDataOutputStream@@QBEKXZ)

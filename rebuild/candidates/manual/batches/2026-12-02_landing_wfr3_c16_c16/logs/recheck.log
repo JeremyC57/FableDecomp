@@ -1,0 +1,29 @@
+addr       parity           behav  name
+006fce00   RELOCATION_MATCH PASS   for_each
+009b08c0   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009b08c0   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+009b08c0   WARN SHARED_HEADER_AVAILABLE CMemoryDataOutputStream (engine/CMemoryDataOutputStream.h)
+009b08c0   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009b08c0   RELOCATION_MATCH PASS   Compile
+009c42f0   RELOCATION_MATCH PASS   ProcessFileReadCompletion
+00baf9e0   RELOCATION_MATCH PASS   RenderPrimitive
+00be1e70   WARN SHARED_HEADER_AVAILABLE C2DBoxF (engine/C2DBoxF.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE CEngineCameraDesc (engine/CEngineCameraDesc.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveChain (engine/CEngineSubPrimitiveChain.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00be1e70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitive2DViewport (engine/CEngineInternalPrimitive2DViewport.h)
+00be1e70   WARN RELOC_NAME: ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A -> 01436ea0 labelled 'g_pEngineCamera'
+00be1e70   RELOCATION_MATCH PASS   Render
+
+WINS: 5
+  006fce00 RELOCATION_MATCH std::??$for_each@PBVCEvent@NAnimationEvents@@VCFillEvents@2@@std@@YI?AVCFillEvents@NAnimationEvents@@PBVCEvent@2@0V12@@Z
+  009b08c0 RELOCATION_MATCH CDefinitionManager::?Compile@CDefinitionManager@@QAEXXZ
+  009c42f0 RELOCATION_MATCH CFileInstaller::?ProcessFileReadCompletion@CFileInstaller@@IAEXXZ
+  00baf9e0 RELOCATION_MATCH CEnginePrimitiveManagerSprites::?RenderPrimitive@CEnginePrimitiveManagerSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00be1e70 RELOCATION_MATCH CEngineInternalPrimitive2DViewport::?Render@CEngineInternalPrimitive2DViewport@@QAEXXZ

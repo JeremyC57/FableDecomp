@@ -1,0 +1,19 @@
+tag	address	line	action	note
+nf324	0x00BAF9E0	2404	close	names batch row 0x00BAF9E0 in column 2: the skipped port is done: the row is ?RenderPrimitive@CEnginePrimitiveManagerSprites@@UAE?AW4ERendered@@... on engine/CEnginePrimitiveManagerSprites.h (_CLASS + _RENDERSPRITE), vland RELOCATION_MATCH; the lander holds the row until this line is closed
+nf300	0x00994780	470	close	names batch row 0x009B08C0 in column 3: the measured DIFFER (506v506) of a bare virtual ~CFileDataInputStream() is answered by the full retail model: batch row 0x009B08C0 on engine/CFileDataInputStream.h over FABLE_RETAIL_CDATAINPUTSTREAM grades RELOCATION_MATCH (leaf RAW_EQUAL 506/506) and 0x00994780 moves split_fixable -> agree_pdb in the dry run
+nf297	0x0084AEE0	383	close	names batch row 0x00845270 in column 3: CONDITIONAL on RULINGS_NEEDED C16-R1 (the row still reaches PCreature through its row-local CBaseIntelligentPointer conversion, the reason NF297 entry 60 skipped the port); if C16-R1 is denied, keep this line and drop row 0x00845270
+nf295	0x00BADE40	318	close	the extern "C" __stdcall SpriteHelper stand-in is gone: batch row 0x00BAF9E0 calls the protected thiscall ?RenderSprite@CEnginePrimitiveManagerSprites@@IAEXAAVCEngineInternalPrimitiveSprite@@@Z; _SpriteHelper@4 -> 0x00BADE40 deleted (TABLE_CHANGES); 0x00BADE40 split_fixable -> agree_pdb
+nf303	0x009C4120	630	close	entry 234 done: the only stand-in table line ?ProcessReadCompletionData@CFileInstaller@@QAEXPAX@Z (witness 0x009C42F0) is deleted by batch row 0x009C42F0; 0x009C4120 split_fixable -> agree_pdb
+nf303	0x006FCC80	631	close	entry 235 done: the only stand-in table line ??RCCollectEventNames@@QAEXABVCEvent@NAnimationEvents@@@Z (witness 0x006FCE00) is deleted by batch row 0x006FCE00; 0x006FCC80 split_fixable -> agree_pdb
+nf300	0x00B84990	462	keep	names 0x00B849F0 (a relocation target of batch row 0x00BE1E70, RenderType): the SortList / CSubList port it tracks is pool unit u19 (header_lane C16-F8), untouched
+nf287	0x00a62920	59	keep	the lock ctor (a relocation target of 0x009C42F0, which now binds the tabled ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z); the line tracks binder 0x009D5B60's _Retail stand-in, untouched
+nf287	0x00a629a0	62	keep	as line 59 for the dtor ??1CCriticalSectionLock@@QAE@XZ
+nf285	0x0099A2F0	21	keep	relocation target of 0x009B08C0 (??0CBaseClassNonCopyable@@IAE@XZ, same spelling HEAD and new); tracks another binder's stand-in
+nf283	0x0099AA90	46	keep	relocation target of 0x009B08C0 (CDiskFileWin32::Write, unchanged spelling); another binder
+nf289	0x00996af0	102	keep	relocation target of 0x009B08C0 (CMemoryDataOutputStream ctor, unchanged); other binders' Methods stand-ins
+nf297	0x0099A6A0	367	keep	relocation target of 0x009B08C0 (CDiskFileWin32::Open, unchanged); the line's binder is 0x009CC9F0
+nf301	0x00A05840	440	keep	relocation target of 0x00BE1E70 (RestoreCaptureBlock, unchanged); other binders
+nf303	0x0099A920	608	keep	relocation target of 0x009B08C0 (CDiskFileWin32::Close, unchanged); another binder's stand-in
+nf311	0x00996B30	1115	keep	relocation target of 0x009B08C0 (~CMemoryDataOutputStream, unchanged); other binders
+nf413	integration	3034	keep	names 0x0122D70E (a string literal 0x009B08C0 references, unchanged); integration cleanup, unrelated
+nf438	family	3152	keep	names 0x009BEF80 (SetViewport, a relocation target of 0x00BE1E70, unchanged spelling) inside a T1 family list

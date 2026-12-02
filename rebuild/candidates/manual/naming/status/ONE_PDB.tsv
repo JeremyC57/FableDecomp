@@ -2125,6 +2125,8 @@ address	set	witnessed_by_other_row	symbol
 006fb8d0	fablewin	n	??$_Destroy@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@@Z
 006fc520	fablewin	n	?push_back@?$vector@U?$pair@VCCharString@@M@std@@V?$allocator@U?$pair@VCCharString@@M@std@@@2@@std@@QAEXABU?$pair@VCCharString@@M@2@@Z
 006fc8e0	fablewin	y	??$for_each@PBVCEvent@NAnimationEvents@@VCFillEventNames@2@@std@@YI?AVCFillEventNames@NAnimationEvents@@PBVCEvent@2@0V12@@Z
+006fcc80	fablewin	y	??RCFillEvents@NAnimationEvents@@QAEXABVCEvent@1@@Z
+006fce00	fablewin	y	??$for_each@PBVCEvent@NAnimationEvents@@VCFillEvents@2@@std@@YI?AVCFillEvents@NAnimationEvents@@PBVCEvent@2@0V12@@Z
 006fd330	fablewin	n	??_GCManager@NAnimationEvents@@QAEPAXI@Z
 006fe5b0	fablewin	n	??$?RVCThingGameObject@@@?$CFilter_Bind2@VCThingFilter_MinAllowedRadius@@VCThingFilter_OverlappingSphere@@@@QBE_NABVCThingGameObject@@@Z
 00701ab0	fablewin	n	??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@XZ
