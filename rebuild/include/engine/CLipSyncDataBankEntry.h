@@ -1,6 +1,6 @@
 #ifndef FABLE_ENGINE_CLIPSYNCDATABANKENTRY_H
 #define FABLE_ENGINE_CLIPSYNCDATABANKENTRY_H
-#ifdef FABLE_RETAIL_DISPLAYNEXTMESSAGE_PASS30
+#if defined(FABLE_RETAIL_DISPLAYNEXTMESSAGE_PASS30) || defined(FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES)
 #include "engine/CIVCountedPointer.h"
 // Ego_r TPI: Data is offset zero, Duration offset four. Native reads the float at +4.
 class CLipSyncDataBankEntry {

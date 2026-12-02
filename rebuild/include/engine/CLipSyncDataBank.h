@@ -26,11 +26,15 @@ class CLipSyncSampleData;
 // (CArray<CLipSyncDataBankEntry>), ResourceBank (CCountedPointer<CResourceBank>), SkipUpdate, PhonemeBank at the retail offsets of the
 // generated layout below (Ego_r.pdb's SpeechAnalyser has no retail slot: the default layout ends at 0x180 with PhonemeBank at +0x17c).
 // Needs the retail engine/CBankFileAsync.h class (FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS or FABLE_RETAIL_CBANKFILEASYNC_DATA) and
-// FABLE_RETAIL_DEF_CLASS_BASE. Entries stays opaque here (its element type has no shared header).
+// FABLE_RETAIL_DEF_CLASS_BASE. The Entries opt-in uses the shared retail entry class.
 #include "engine/CBankFileAsync.h"
 #include "engine/CCountedPointer.h"
 class CLipSyncDataBankEntry;
 class CLipSyncSampleData;
+#ifdef FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
+#include "engine/CArray.h"
+#include "engine/CLipSyncDataBankEntry.h"
+#endif
 class CLipSyncDataBank : public CBankFileAsync {
 public:
 #ifdef FABLE_RETAIL_CLIPSYNCDATABANK_LIPSYNCDATA
@@ -43,7 +47,11 @@ public:
     // no layout or vtable-slot change (an override of an existing virtual).
     virtual void Update();                                                             // 0x00A427A0
 #endif
+#ifdef FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
+    CArray<CLipSyncDataBankEntry>   Entries;                 // +0x164, Ego_r and FableWin
+#else
     unsigned char                   Entries[0xc];            // +0x164 CArray<CLipSyncDataBankEntry>
+#endif
     CCountedPointer<CResourceBank>  ResourceBank;            // +0x170
     bool                            SkipUpdate;              // +0x178
     CPhonemeDataBank*               PhonemeBank;             // +0x17c
@@ -68,8 +76,7 @@ class CLipSyncDataBank {
 public:
 #ifdef FABLE_RETAIL_CLIPSYNCDATABANK_LIPSYNCDATA
     // Opt-in (chunk 1024, row 0x006E2ED0 CTCTalk::GetCurrentLipSyncFrameData): Ego_r.pdb
-    // ?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z (retail 0x00A42830, landed under the descriptive name
-    // GetPEntry: the 8-byte entry record of the index when the bank entry exists, else null) and
+    // ?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z (retail 0x00A42830, the 8-byte entry record when the bank entry exists, else null) and
     // ?GetLipSyncData@CLipSyncDataBank@@QBE?AV?$CCountedPointer@VCLipSyncSampleData@@@@K@Z (retail 0x00A42FC0, result through the
     // hidden pointer). Declarations only: no layout change.
     const CLipSyncDataBankEntry* PeekLipSyncInfo(unsigned long index) const;          // 0x00A42830

@@ -182,6 +182,10 @@ def label_agrees(sym, label):
     if not nl or not nll: return None
     if sym.startswith("??$") and "<" in L and re.search(r":\s+:", L):
         return False
+    if sym.startswith("??$?8"):
+        from msvc_demangle import function_template_name
+        qualified = function_template_name(sym)
+        return bool(qualified and _qualified_tokens(qualified) == _qualified_tokens(L))
     if nl == nll or nl in nll or nll in nl:
         return True
     # A qualifier inside a template argument can be the last "::" in a label.

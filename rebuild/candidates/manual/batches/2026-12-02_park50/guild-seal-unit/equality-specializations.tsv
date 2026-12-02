@@ -1,0 +1,4 @@
+target	decorated	catalog	llvm_qualified_name	before	after	exact_tokens
+0040f0a0	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z	std::operator==<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >	std::operator==<unsigned short, std::char_traits<unsigned short>, std::allocator<unsigned short>>	False	True	True
+00404280	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@PBG@Z	std::operator==<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >	std::operator==<unsigned short, std::char_traits<unsigned short>, std::allocator<unsigned short>>	False	True	True
+0065d655	??$?8VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@0@Z	operator==<CThingBuilding>	operator==<CThingBuilding>	False	True	True

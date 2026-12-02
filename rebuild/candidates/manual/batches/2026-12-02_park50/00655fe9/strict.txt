@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with all five unit members.
+00655fe9   RELOCATION_MATCH PASS   pop_front
+1,024 production-linked deque pop cases

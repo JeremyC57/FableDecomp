@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00643d7c   RELOCATION_MATCH PASS   GetPlayer
+00655fe9   RELOCATION_MATCH PASS   pop_front
+00a42830   RELOCATION_MATCH PASS   PeekLipSyncInfo
+0064ae66   RELOCATION_MATCH PASS   ClearMessages
+0064a9c8   RELOCATION_MATCH PASS   DisplayNextMessage
+
+WINS: 5
+  00643d7c RELOCATION_MATCH NPlayerGui::CDrawBase::?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ
+  00655fe9 RELOCATION_MATCH std::deque<std::pair<CCharString,long>,std::allocator<std::pair<CCharString,long> > >::?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ
+  00a42830 RELOCATION_MATCH CLipSyncDataBank::?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z
+  0064ae66 RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::?ClearMessages@CDrawGuildSeal@NPlayerGui@@QAEXXZ
+  0064a9c8 RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ

@@ -1,0 +1,6 @@
+# leaf ?ClearMessages@CDrawGuildSeal@NPlayerGui@@QAEXXZ  source_a=yes
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$queue@U?$pair@VCCharString@@J@std@@V?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@2@@std@@QBE_NXZ
+EQ	EQ	00655fe9	a,b,c	pickany	33	33	y	y	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?pop@?$queue@U?$pair@VCCharString@@J@std@@V?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@2@@std@@QAEXXZ

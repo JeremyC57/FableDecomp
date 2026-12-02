@@ -47,6 +47,15 @@ class NestedTemplateLabelTests(unittest.TestCase):
             self.assertFalse(reloc_identity.label_agrees(symbol, changed))
         self.assertFalse(reloc_identity.label_agrees(symbol.replace('@@QBEX', '@@QZEX'), label))
 
+    def test_equality_operator_template(self):
+        symbol = '??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@PBG@Z'
+        label = 'std::operator==<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'
+        self.assertTrue(reloc_identity.label_agrees(symbol, label))
+        for old, new in [('std::operator', 'other::operator'), ('==', '!='), ('short', 'int'),
+                         ('char_traits', 'other_traits'), ('allocator', 'other_allocator')]:
+            self.assertFalse(reloc_identity.label_agrees(symbol, label.replace(old, new, 1)))
+        self.assertFalse(reloc_identity.label_agrees(symbol.replace('@1@@', '@9@@'), label))
+
     def test_standin_owner_is_still_a_failure(self):
         symbol = '?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z'
         self.assertFalse(reloc_identity.label_agrees(symbol, 'STL::Vector16_string16::InsertGrow_00ad5f80'))

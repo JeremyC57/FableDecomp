@@ -1,0 +1,3 @@
+OK   009cc190 +a     split_fixable    ?EntryExists@CBankFile@@QBE_NK@Z   [landed: ?EntryExists@CBankFile_Retail@@QBE_NK@Z,?EntryExists@CDataBank@NGameText@@QAE_NK@Z,?EntryExists@CLipSyncDataBank@@QAE_NJ@Z]
+OK   00a42830 self   split_fixable    ?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z   [landed: ?GetPEntry@CLipSyncDataBank@@QBEPBUCLipSyncEntry@@K@Z]
+NAME_GATE PASS

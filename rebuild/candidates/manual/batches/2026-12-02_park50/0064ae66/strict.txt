@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with all five unit members.
+0064ae66   RELOCATION_MATCH PASS   ClearMessages
+1,024 production-linked queue clear cases

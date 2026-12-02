@@ -109,7 +109,17 @@ def function_template_name(symbol: str) -> str:
         return ""
     try:
         p = _P(symbol[1:], strict=True)
-        name = _qname(p, [])
+        if p.peek(4) == '?$?8':
+            # An intrinsic operator name takes no trailing @ and occupies no name-backreference slot.
+            p.take(4)
+            args = _args(p, [])
+            if not args:
+                return ""
+            leaf = "operator==<" + ",".join(args) + ">"
+            scope = _qname(p, [leaf])
+            name = (scope + "::" if scope else "") + leaf
+        else:
+            name = _qname(p, [])
         # Accept free functions and x86 nonstatic, nonvirtual thiscall members.
         # A/I/Q select private/protected/public, followed by A/B for mutable/const this.
         member = p.peek(3)

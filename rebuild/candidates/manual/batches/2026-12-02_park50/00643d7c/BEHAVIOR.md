@@ -1,0 +1,1 @@
+The separate fixture constructs real draw-base receivers and selects four different player managers. For each receiver, 32 sequences of eight returned players confirm reference identity, exact forwarding receiver and one call per lookup. The test object leaves the mutable GetPlayer unresolved until the production object is supplied.

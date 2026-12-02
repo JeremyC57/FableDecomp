@@ -115,7 +115,10 @@ public:
 #ifdef FABLE_RETAIL_STLP_DEQUE_PASS22_POP
  bool empty()const{return this->_M_finish._M_cur==this->_M_start._M_cur;}
 #ifdef FABLE_RETAIL_GUILDSEAL_DEQUE_POP_PASS30
+protected:
+ // STLport 4.6.2 stl/_deque.h, internal push/pop helpers.
  void _M_pop_front_aux();
+public:
  void pop_front() {
   if (this->_M_start._M_cur != this->_M_start._M_last - 1) {
    this->_M_start._M_cur->value_type::~value_type();

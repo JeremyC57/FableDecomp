@@ -1361,3 +1361,8 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A4FE60	naming	done	Retired the superseded derived-stream destructor binder. Two original caller targets and retail RTTI agree; evidence in park50/research/00524ec0.
 2026-12-02	B	0x007394C0	author	claimed	Verify the existing weapon-combat owner reached by selected 007348C0.
 2026-12-02	B	0x00738BB0	author	claimed	Verify the existing weapon-combat owner reached by selected 007348C0.
+2026-12-02	B	0x00643D7C	author	done	1,024 production-linked player selections. Exact original owner and native link verified.
+2026-12-02	B	0x00655FE9	author	done	1,024 production-linked deque pop cases. Exact original owner and native link verified.
+2026-12-02	B	0x00A42830	author	done	725 production-linked bank lookups. Exact original owner and native link verified.
+2026-12-02	B	0x0064AE66	author	done	1,024 production-linked queue clear cases. Exact original owner and native link verified.
+2026-12-02	B	0x0064A9C8	author	done	8,192 production-linked dialogue cases. Exact original owner and native link verified.

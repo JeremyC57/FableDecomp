@@ -1,0 +1,17 @@
+address	kind	decorated	bytes	same_unrelocated_bytes	same_relocation_triples
+00643d7c	primary	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	8	yes	yes
+00655fe9	primary	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	33	yes	yes
+00a42830	primary	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	39	yes	yes
+0064ae66	primary	?ClearMessages@CDrawGuildSeal@NPlayerGui@@QAEXXZ	26	yes	yes
+0064ae66	mapped companion	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	33	yes	yes
+0064a9c8	primary	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ	1182	yes	yes
+0064a9c8	mapped companion	?Compare@?$CBasicString@D@@KIJPBD0@Z	40	yes	yes
+0064a9c8	mapped companion	??8?$CBasicString@D@@QBE_NPBD@Z	88	yes	yes
+0064a9c8	mapped companion	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	8	yes	yes
+0064a9c8	mapped companion	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	22	yes	yes
+0064a9c8	mapped companion	??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z	21	yes	yes
+0064a9c8	mapped companion	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	yes	yes
+0064a9c8	mapped companion	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	33	yes	yes
+0064a9c8	mapped companion	?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z	20	yes	yes
+0064a9c8	mapped companion	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	yes	yes
+0064a9c8	mapped companion	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	yes	yes

@@ -1,0 +1,13 @@
+link_order	qualified_function	selected_object	bytes	same_unrelocated_bytes_and_relocations_as_correct_owner
+ascending	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ	0064a9c8.obj	1182	True
+ascending	?ClearMessages@CDrawGuildSeal@NPlayerGui@@QAEXXZ	0064ae66.obj	26	True
+ascending	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	00643d7c.obj	8	True
+ascending	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	0064ae66.obj	33	True
+ascending	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	00a42830.obj	39	True
+ascending	?_M_pop_front_aux@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXXZ	00655ca7.obj	53	True
+reverse	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ	0064a9c8.obj	1182	True
+reverse	?ClearMessages@CDrawGuildSeal@NPlayerGui@@QAEXXZ	0064ae66.obj	26	True
+reverse	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	0064a9c8.obj	8	True
+reverse	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	0064a9c8.obj	33	True
+reverse	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	00a42830.obj	39	True
+reverse	?_M_pop_front_aux@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXXZ	00655ca7.obj	53	True

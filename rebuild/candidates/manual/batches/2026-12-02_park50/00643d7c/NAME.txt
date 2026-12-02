@@ -1,0 +1,3 @@
+OK   00449970 +4     agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00643d7c self   agree_pdb        ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ
+NAME_GATE PASS

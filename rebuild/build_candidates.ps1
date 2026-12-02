@@ -47116,10 +47116,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0064ae66'
-        Module = 'CQuestInfoElement'
-        Source = '00/64/CQuestInfoElement_Clear_0064ae66.cpp'
-        TestSource = '00/64/CQuestInfoElement_Clear_0064ae66_test.cpp'
-        PassPattern = 'CQuestInfoElement_Clear_PASS'
+        Module = 'NPlayerGui::CDrawGuildSeal'
+        Source = '00/64/NPlayerGuiCDrawGuildSeal_ClearMessages_0064ae66.cpp'
+        TestSource = '00/64/NPlayerGuiCDrawGuildSeal_ClearMessages_0064ae66_test.cpp'
+        PassPattern = '0064ae66_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '006622a0'
@@ -65399,10 +65400,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00655fe9'
-        Module = 'CEnginePrimitiveRenderer2D'
-        Source = '00/65/CEnginePrimitiveRenderer2D_AddPrimitive_00655fe9.cpp'
-        TestSource = '00/65/CEnginePrimitiveRenderer2D_AddPrimitive_00655fe9_test.cpp'
-        PassPattern = 'BEHAVIOR_OK'
+        Module = 'std::deque<std::pair<CCharString,long>,std::allocator<std::pair<CCharString,long> > >'
+        Source = '00/65/stddequestdpairCCharStringlongstdallocatorstdpairCCharStringlong_popfront_00655fe9.cpp'
+        TestSource = '00/65/stddequestdpairCCharStringlongstdallocatorstdpairCCharStringlong_popfront_00655fe9_test.cpp'
+        PassPattern = '00655fe9_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
     }
     [pscustomobject]@{
         Address = '00c26520'
@@ -75779,7 +75781,7 @@ $catalog = @(
         Module = 'NPlayerGui::CDrawBase'
         Source = '00/64/NPlayerGuiCDrawBase_GetPlayer_00643d7c.cpp'
         TestSource = '00/64/NPlayerGuiCDrawBase_GetPlayer_00643d7c_test.cpp'
-        PassPattern = 'PASS_00643d7c'
+        PassPattern = '00643d7c_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00643d84'
@@ -203494,8 +203496,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00a42830'
         Module = 'CLipSyncDataBank'
-        Source = '00/a4/CLipSyncDataBank_GetPEntry_00a42830.cpp'
-        TestSource = '00/a4/CLipSyncDataBank_GetPEntry_00a42830_test.cpp'
+        Source = '00/a4/CLipSyncDataBank_PeekLipSyncInfo_00a42830.cpp'
+        TestSource = '00/a4/CLipSyncDataBank_PeekLipSyncInfo_00a42830_test.cpp'
         PassPattern = '00a42830_TEST PASS'
     }
     [pscustomobject]@{
@@ -406137,6 +406139,13 @@ $catalog = @(
         Source = '00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp'
         TestSource = '00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30_test.cpp'
         PassPattern = '00a1cc30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0064a9c8'
+        Module = 'NPlayerGui::CDrawGuildSeal'
+        Source = '00/64/NPlayerGuiCDrawGuildSeal_DisplayNextMessage_0064a9c8.cpp'
+        TestSource = '00/64/NPlayerGuiCDrawGuildSeal_DisplayNextMessage_0064a9c8_test.cpp'
+        PassPattern = '0064a9c8_TEST PASS'
     }
 )
 

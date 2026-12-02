@@ -4299,7 +4299,6 @@ __imp__CoInitialize@4	01440644	00a3bc70
 ?IntrosortLoop_00a41ea0@@YIXPAUSElement12@@00JUSCompare@@@Z	00a41ea0	00a42060
 ?SetGuiValue@@YIXPAUGuiTarget@@HE@Z	00a42060	00a420e0
 ?Update@CBankFile@@UAEXXZ	009cec60	00a427a0
-?EntryExists@CLipSyncDataBank@@QBE_NK@Z	009cc190	00a42830
 ??0CResourceBank@@QAE@XZ	009fc5f0	00a42b80
 ??_7CLipSyncDataBank@@6B@	0129d3d4	00a42b80
 ?SetIsStaticMap@CBankFile@@QAEX_N@Z	009d5230	00a42b80
@@ -37863,9 +37862,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ?MostRecentThingDef@CTCInventoryItem@@0V?$CDefPointer@$$CBVCThingBaseDef@@@@A	013b8c14	005d9b90
 ??0CEnginePrimitive2DClockSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKABVCRGBColour@@KK3W4EEnginePrimitiveBlendMode@@MM11KW4EEngineInterpolationSet@@@Z	0065595c	0064619f
 ?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	00645ce9	0064619f
-?PopEntry@SubList@@QAEXXZ	00655fe9	0064ae66
-?PrimSlotAssign@@YIXPAD@Z	0099eae0	00655fe9
-?PrimGrow@@YIXPAVCEnginePrimitiveRenderer2D@@@Z	00655ca7	00655fe9
 ?AddManualCameraEvent@CInputProcessMain@@CIXEAAVCProcessedInput@@@Z	00687e10	00687ed0
 ?AddUnbindCameraEvent@CInputProcessMain@@CIXEAAVCProcessedInput@@@Z	00687e70	00687ed0
 ?SetPriority@CProcessedInput@@QAEXW4EGameEventPriority@@@Z	00a0d330	00687ed0
@@ -40847,3 +40843,5 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ?NumberOfPeopleCalculatingRoute@?A0x31673351@@3JA	013d27b0	00a1cc30
 ?NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates@?A0x31673351@@3JA	013d27b4	00a1cc30
 ?CallsLeftBeforeDisplayingCounters@?A0x31673351@@3JA	0139713c	00a1d290
+?_M_pop_front_aux@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXXZ	00655ca7	00655fe9
+?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	00655fe9	0064ae66

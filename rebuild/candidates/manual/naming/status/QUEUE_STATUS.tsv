@@ -10500,7 +10500,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13337	land1123nf290	009cc530	?CreateSymbolMap@CBankFile@@QBEXAAVCSymbolMap@@_N@Z	closed	
 13338	land1123nf290	00a36df0	?GetEventTime@C3DAnimationStats@@QBEMABVCCharString@@@Z	no_binding	
 13339	land1123nf290	0093e760	?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z	closed	
-13340	land1123nf294	009cc190	?EntryExists@CBankFile@@QBE_NK@Z	partial	?EntryExists@CDataBank@NGameText@@QAE_NK@Z || ?EntryExists@CLipSyncDataBank@@QAE_NJ@Z || ?EntryExists@CLipSyncDataBank@@QBE_NK@Z
+13340	land1123nf294	009cc190	?EntryExists@CBankFile@@QBE_NK@Z	partial	?EntryExists@CDataBank@NGameText@@QAE_NK@Z || ?EntryExists@CLipSyncDataBank@@QAE_NJ@Z
 13341	land1123nf294	009ccb20	?WritePadding@CBankFile@@AAEXK@Z	partial	?WriteZeros@CBankFile_Retail@@QAEXK@Z || WritePadding
 13342	land1123nf292	0070d920	?Init@CAnimateThing@@QAEXABVCAnimInit@@@Z	closed	
 13343	land1123nf292	006925e0	?GetPercentageComplete@CCreatureActionBase@@QBEMXZ	partial	?GetAnimationFraction@CCombatActionBase@@QAEMXZ || ?GetProgress@CCombatActionBase@@QAEMXZ || ?GetProgressRatio@CCombatActionBase@@QAEMXZ

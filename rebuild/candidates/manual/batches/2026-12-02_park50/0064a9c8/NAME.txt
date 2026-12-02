@@ -1,0 +1,42 @@
+OK   00404280 +410   agree_std        ??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@PBG@Z
+OK   00404310 +297   agree_pdb        ?GetCRC@CCharString@@QBEKXZ
+FAIL 0040f020 +14e   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00410de0 +139   agree_pdb        ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+OK   004115a0 +3bd   split_fixable    ??8?$CBasicString@D@@QBE_NPBD@Z   [landed: ??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z,?Equal@CBasicString@N006d41f0@@QBE_NPBD@Z]
+OK   0041c930 +34a   agree_pdb        ??0CSoundInit@@QAE@XZ
+FAIL 0042b467 +61    split_unknown    ??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@ABVCCharString@@@Z   [landed: ?find@CStringMap@@QAEPAUSStringNode@@ABVCCharString@@@Z,?find@CSubDefMap@@QAEPAUSSubDefMapNode@@J@Z]
+OK   00438570 +3f    split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   0043dbd0 +125   agree_pdb        ??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z
+OK   00449970 +111   agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +118   agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   0049d870 +100   agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   005bdf08 +195   agree_pdb        ?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z
+OK   00643f7c +23f   agree_pdb        ?SetEnabled@CDrawGuildSeal@NPlayerGui@@QAEX_N@Z
+OK   0064a9c8 self   agree_pdb        ?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ
+OK   00655fe9 +495   agree_pdb        ?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ
+OK   0066b300 +358   agree_pdb        ?PlayAttachedSample@CTCSoundPlayer@@QAEKAAVCASoundBank@@ABVCSoundPair@@ABVCSoundInit@@_N33@Z
+OK   0066bd00 +f3    agree_pdb        ?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z
+OK   006c9fa0 +228   split_fixable    ?GiveTutorialForCategory@CTCHero@@QAE_NW4ETutorialCategory@@_N@Z   [landed: ?GiveTutorialForCategory@CTCHero@@QAE_NJ_N@Z]
+DESC 009916f0 +322   agree_unverified ?GetPLipSyncBank@CASoundManager@@QBEPBVCLipSyncDataBank@@ABVCASoundBank@@@Z
+DESC 009917e0 +2e4   agree_unverified ?GetPSoundBank@CASoundManager@@QBEPAVCASoundBank@@ABVCCharString@@@Z
+OK   0099b2c0 +448   agree_pdb        ?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+OK   0099b510 +432   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099b7d0 +42a   agree_pdb        ??4CWideString@@QAEABV0@ABV0@@Z
+OK   0099e480 +421   agree_pdb        ?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+OK   0099eae0 +189   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +16d   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099f690 +300   agree_pdb        ??H@YI?AVCCharString@@PBDABV0@@Z
+OK   009ad410 +17f   split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+OK   009c7d00 +2b3   agree_pdb        ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z
+OK   009c9070 +2ca   agree_pdb        ?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z
+OK   009c95e0 +399   agree_pdb        ?GetTextBySymbol@CDataBank@NGameText@@QBE?BVCWideString@@ABVCCharString@@@Z
+OK   009cc410 +2a0   agree_pdb        ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z
+OK   00a01920 +308   agree_pdb        ?GetSoundIndexFromSymbol@CASoundBank@@QBEJABVCCharString@@@Z
+OK   00a42830 +32e   split_fixable    ?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z   [landed: ?GetPEntry@CLipSyncDataBank@@QBEPBUCLipSyncEntry@@K@Z]
+OK   00bfe94c +3ab   agree_std        _wcscmp
+OK   00bfea70 +486   agree_pdb        __ftol2
+DEBT 0129d25c +35e   split_unknown    ?INVALID_SAMPLE_ID@@3KB   [landed: ?g_InvalidSoundHandle@@3KA,?g_InvalidSoundHandle@@3KB]
+OK   01375550 +2f    split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+DESC 013b8394 +2db   agree_unverified ?PSoundManager@@3PAVCASoundManager@@A
+OK   013b86a0 +244   split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+NAME_GATE FAIL (2)

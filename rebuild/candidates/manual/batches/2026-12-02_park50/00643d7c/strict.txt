@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with all five unit members.
+00643d7c   RELOCATION_MATCH PASS   GetPlayer
+1,024 production-linked player selections

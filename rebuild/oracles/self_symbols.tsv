@@ -6895,7 +6895,7 @@ address	symbol	status	leaf_given
 0064a4e9	??0CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@QAE@ABVCTimer@@JM@Z	RELOCATION_MATCH	??0CQuestInfoElementTimer
 0064a515	??1CQuestInfoElementMiniGameBar@NPlayerGui@@UAE@XZ	RELOCATION_MATCH	??1CQuestInfoElementMiniGameBar
 0064a568	?Update@CQuestInfoElementMiniGameBar@@QAE_NXZ	RELOCATION_MATCH	Update
-0064ae66	?Clear@CQuestInfoElement@@QAEXXZ	RELOCATION_MATCH	Clear
+0064ae66	?ClearMessages@CDrawGuildSeal@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?ClearMessages@CDrawGuildSeal@NPlayerGui@@QAEXXZ
 0064b5c1	?GetActivationTimeForButton@CDrawQuickAccessIcons@NPlayerGui@@AAEMJ@Z	RELOCATION_MATCH	GetActivationTimeForButton
 0064b668	?ClearSoundEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	ClearSoundEffects
 0064b6da	?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	RELOCATION_MATCH	AddText
@@ -19263,7 +19263,7 @@ address	symbol	status	leaf_given
 00a42790	?CLipSyncDataBank_GetDataFormatVersion@@YIHXZ	MATCH	GetDataFormatVersion
 00a427c0	?IsDiskFile@CLipSyncDataBank@@MAE_NKK@Z	MATCH	?IsDiskFile@CLipSyncDataBank@@MAE_NKK@Z
 00a427e0	?GetEnumerationType@CLipSyncDataBank@@MBE?AVCCharString@@K@Z	RELOCATION_MATCH	GetEnumerationType@CLipSyncDataBank
-00a42830	?GetPEntry@CLipSyncDataBank@@QAEPAVCLipSyncDataBankEntry@@K@Z	RELOCATION_MATCH	GetPEntry
+00a42830	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z	RELOCATION_MATCH	?PeekLipSyncInfo@CLipSyncDataBank@@QBEPBVCLipSyncDataBankEntry@@K@Z
 00a42940	?CLipSyncDataBank_PrepareDataForInclusion@@YIXPAVCLipSyncDataBank@@HPAVCWorldMap@@JPAVCDataOutputStream@@HPAUCBankStateBlockRef@@HH@Z	RELOCATION_MATCH	PrepareDataForInclusion
 00a42a80	?UnloadResource@CLipSyncDataBankEntry_CData@@QAE_NXZ	MATCH	UnloadResource
 00a42ac0	?BeginLoadingEntry@CLipSyncDataBank@@QAEXK@Z	RELOCATION_MATCH	BeginLoadingEntry
@@ -28921,3 +28921,6 @@ address	symbol	status	leaf_given
 00a1ceb0	?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z	RELOCATION_MATCH	?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z
 00a1d290	?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z	RELOCATION_MATCH	?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z
 00a1a7e0	?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z	RELOCATION_MATCH	?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z
+00643d7c	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	RELOCATION_MATCH	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ
+00655fe9	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	RELOCATION_MATCH	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ
+0064a9c8	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ

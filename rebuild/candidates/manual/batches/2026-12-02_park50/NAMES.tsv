@@ -45,3 +45,4 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 013d27b8	?NumberOfAStarStates@CAStarState@CNavigatorAStar@@2JA	egod	Ego_d,Ego_r,FableWin
 013d27bc	?NumberOfOpenStates@CAStarState@CNavigatorAStar@@2JA	egod	Ego_d,Ego_r,FableWin
 013d27c0	?NumberOfClosedStates@CAStarState@CNavigatorAStar@@2JA	egod	Ego_d,Ego_r,FableWin
+0064a9c8	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin

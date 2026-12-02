@@ -1,0 +1,11 @@
+## set 0: 48 objects, duplicates 4
+  DUP ??0CCharString@@QAE@PBDJ@Z 0099f690.obj 0099ebf0.obj;
+  DUP ??1CCharString@@QAE@XZ 0099f690.obj 0099eae0.obj;
+  DUP ?GetPLipSyncBank@CTCTalk@@ABEPBVCLipSyncDataBank@@XZ 006e2ed0.obj 006e2940.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c9070.obj 009c7d00.obj;
+## set 1: 49 objects, duplicates 4
+  DUP ??0CCharString@@QAE@PBDJ@Z 0099f690.obj 0099ebf0.obj;
+  DUP ??1CCharString@@QAE@XZ 0099f690.obj 0099eae0.obj;
+  DUP ?GetPLipSyncBank@CTCTalk@@ABEPBVCLipSyncDataBank@@XZ 006e2ed0.obj 006e2940.obj;
+  DUP ?GetTextInfo@CDataBank@NGameText@@QBEPBVCDataBankTextEntry@2@K@Z 009c9070.obj 009c7d00.obj;
+## added by set 1: 0

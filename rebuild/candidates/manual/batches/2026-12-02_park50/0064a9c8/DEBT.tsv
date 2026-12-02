@@ -1,0 +1,4 @@
+target	raw_classification	original_binders	prior_spellings	resulting_spellings	source
+0040f020	split_unknown	00898bb0,007e5230	3	3	GetTC established component-map spelling, R-NF435-1
+0042b467	split_unknown	009d4f90,00666850	3	3	D1 original member template, identical to the self and the 004FE550 binder
+0129d25c	split_unknown data	0078ebf0,0066b370	3	3	Existing const INVALID_SAMPLE_ID binding from 006D1E30

@@ -48,8 +48,12 @@ protected:
 class CDrawBase {
 public:
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_GETPLAYER_CALLED
+    CPlayer& GetPlayer();
+#else
     // Both original PDBs: PlayerManager is a reference, and GetPlayer calls its non-const overload.
     CPlayer& GetPlayer() { return PlayerManager.GetMainPlayer(); }
+#endif
 #elif defined(FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_GETPLAYER)
     // Retail opt-in (Codex pass22): both PDB overloads and native00643D7C tail-call00449970.
     CPlayer& GetPlayer() { return PlayerManager->GetMainPlayer(); }
