@@ -91379,10 +91379,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00654cb9'
-        Module = 'CVillageTaskCarryCrate'
-        Source = '00/65/CVillageTaskCarryCrate_IsCreatureAssignedToTask_00654cb9.cpp'
-        TestSource = '00/65/CVillageTaskCarryCrate_IsCreatureAssignedToTask_00654cb9_test.cpp'
-        PassPattern = 'PASS_00654cb9'
+        Module = '_global'
+        Source = '00/65/global_operatorCThingPhysicalconst_00654cb9.cpp'
+        TestSource = '00/65/global_operatorCThingPhysicalconst_00654cb9_test.cpp'
+        PassPattern = '00654cb9_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0084a950'
@@ -406183,6 +406183,14 @@ $catalog = @(
         Source = '00/8d/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_FrameUpdate_008de7a0.cpp'
         TestSource = '00/8d/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_FrameUpdate_008de7a0_test.cpp'
         PassPattern = '008de7a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0064fdb4'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS200'
+        Module = 'NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar'
+        Source = '00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_DrawAt_0064fdb4.cpp'
+        TestSource = '00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_DrawAt_0064fdb4_test.cpp'
+        PassPattern = '0064fdb4_TEST PASS'
     }
 )
 

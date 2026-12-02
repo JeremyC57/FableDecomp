@@ -59,6 +59,10 @@ public:
     // Ego_r donor Value32..PThing61, native0064fdb4 Value1c..PThing39.
     class CQuestInfoElementBar : public CQuestInfoElement {
     public:
+#ifdef FABLE_RETAIL_CDRAWQUESTINFO_CTOR_PASS23
+        // Original value-bar constructor in both player_gui_draw_modules.obj donors.
+        CQuestInfoElementBar(float,float,const CRGBColour&,const CRGBColour&,long,long,float);
+#endif
         virtual float DrawAt(const C2DVector&,const CEnginePrimitivePrepareInfo&);
         virtual bool Update();
         virtual EElementType GetType() const;

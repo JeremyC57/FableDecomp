@@ -1,0 +1,9 @@
+kind	address	result
+new OPEN	all	0
+widened OPEN	all	0
+T3_PORT_QUEUE.tsv	all	unchanged
+NAME_FIXES_QUEUE.tsv	all	unchanged
+existing link warning	0041A7E0	39-byte pick-any is identical in bytes, relocation set and selection to existing 0064822A and 0064D404. Strong owner is also byte-identical.
+existing split	004365B0	Existing nine spellings. R-NF435-1 covers the already bound original const TC lookup.
+production operator	00654CB9	Original raw-first spelling replaces the previously shared untyped alias.
+shared-alias classification	0084A950	The tracker drops its former shared-name OPEN at this address after the correction. 005CBDFA, 0084A950 and 0094B330 still emit the same extern-C alias. The quest-bar evidence identifies only 00654CB9.

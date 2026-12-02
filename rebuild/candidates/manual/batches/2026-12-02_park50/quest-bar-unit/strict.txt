@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00654cb9   RELOCATION_MATCH PASS   operator==<CThingPhysical const>
+0064fdb4   RELOCATION_MATCH PASS   DrawAt
+
+WINS: 2
+  00654cb9 RELOCATION_MATCH _global::??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z
+  0064fdb4 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z

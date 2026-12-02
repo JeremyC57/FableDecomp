@@ -1,0 +1,12 @@
+compile_form	primary_bytes	primary_differing_or_nonoverlapping_bytes	HasTC	LowerBound	Floor	Clear	hero_alive
+native-size	2593	0	8/54	60/0	54/51	57/0	21/0
+native-budget	2580	77	8/54	60/0	54/51	57/0	21/0
+typed-bits	2593	0	8/54	60/0	54/51	57/0	21/0
+normal-speed	2717	2385	8/54	60/0	58/0	57/0	21/0
+same-module	2580	77	8/54	60/0	54/51	57/0	21/0
+direct-query	2593	0	not emitted	60/0	54/51	57/0	21/0
+floor-owner	2593	0	not emitted	60/0	58/0	57/0	21/0
+caller-module	2593	0	not emitted	60/0	58/0	57/0	21/0
+module-default	2717	2385	not emitted	60/0	58/0	57/0	21/0
+module-reset	2717	2385	not emitted	60/0	58/0	57/0	21/0
+draw-size	2593	0	not emitted	60/0	58/0	57/0	21/0

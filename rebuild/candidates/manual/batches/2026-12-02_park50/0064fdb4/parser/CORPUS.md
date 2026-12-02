@@ -1,0 +1,1 @@
+Compared 4,859 recorded function-template and address pairs, including the proposed quest-bar operator. All 173 newly decoded complete names agreed with LLVM. The published table contains the 21 changed catalog-agreement decisions.

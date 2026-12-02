@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with both unit members.
+0064fdb4   RELOCATION_MATCH PASS   DrawAt
+318 production-linked quest-bar cases

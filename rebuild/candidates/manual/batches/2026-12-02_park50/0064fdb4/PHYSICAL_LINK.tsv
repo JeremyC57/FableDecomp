@@ -1,0 +1,17 @@
+link_order	qualified_function	selected_object	bytes	same_unrelocated_bytes_and_relocations_as_correct_owner
+ascending	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	0064fdb4.obj	2593	True
+ascending	??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z	00654cb9.obj	21	True
+ascending	?GFFloatToLongFloor@@YIJM@Z	0048d940.obj	58	True
+ascending	??0CRGBColour@@QAE@XZ	0064fdb4.obj	3	True
+ascending	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	0041a7e0.obj	39	True
+ascending	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z	0043dbf0.obj	21	True
+ascending	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020.obj	60	True
+ascending	?Clear@CEnginePrimitiveHandle@@QAEXXZ	0041be70.obj	57	True
+reverse	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	0064fdb4.obj	2593	True
+reverse	??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z	00654cb9.obj	21	True
+reverse	?GFFloatToLongFloor@@YIJM@Z	0064fdb4.obj	58	True
+reverse	??0CRGBColour@@QAE@XZ	0064fdb4.obj	3	True
+reverse	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	0064fdb4.obj	39	True
+reverse	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z	0064fdb4.obj	21	True
+reverse	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0064fdb4.obj	60	True
+reverse	?Clear@CEnginePrimitiveHandle@@QAEXXZ	0064fdb4.obj	57	True

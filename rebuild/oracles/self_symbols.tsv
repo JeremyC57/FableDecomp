@@ -6954,7 +6954,7 @@ address	symbol	status	leaf_given
 0065470c	??0?$pair@VC3DVector@@VCCharString@@@std@@QAE@ABVC3DVector@@ABVCCharString@@@Z	RELOCATION_MATCH	??0?$pair
 00654893	??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 006548a5	??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAEPAXI@Z
-00654cb9	@Is_94b330@8	RELOCATION_MATCH	IsCreatureAssignedToTask
+00654cb9	??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z	RELOCATION_MATCH	??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z
 00654d0c	??$fill_n@PAKIK@std@@YIPAKPAKIABK@Z	MATCH	fill_n
 00654d58	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 00654daf	??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
@@ -28932,3 +28932,4 @@ address	symbol	status	leaf_given
 00a1d6e0	?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z	RELOCATION_MATCH	?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z
 008e38d0	?_M_clear@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXXZ
 008de7a0	?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ
+0064fdb4	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z

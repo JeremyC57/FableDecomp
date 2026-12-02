@@ -1,0 +1,9 @@
+address	kind	decorated	bytes	same_unrelocated_bytes	same_relocation_triples
+0064fdb4	primary	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	2593	yes	yes
+0064fdb4	mapped companion	?GFFloatToLongFloor@@YIJM@Z	58	yes	yes
+0064fdb4	mapped companion	??0CRGBColour@@QAE@XZ	3	yes	yes
+0064fdb4	mapped companion	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	39	yes	yes
+0064fdb4	mapped companion	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z	21	yes	yes
+0064fdb4	mapped companion	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	yes	yes
+0064fdb4	mapped companion	?Clear@CEnginePrimitiveHandle@@QAEXXZ	57	yes	yes
+00654cb9	primary	??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z	21	yes	yes

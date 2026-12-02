@@ -47,6 +47,18 @@ class NestedTemplateLabelTests(unittest.TestCase):
             self.assertFalse(reloc_identity.label_agrees(symbol, changed))
         self.assertFalse(reloc_identity.label_agrees(symbol.replace('@@QBEX', '@@QZEX'), label))
 
+    def test_const_class_argument_in_free_operator(self):
+        from msvc_demangle import function_template_name
+        symbol = '??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z'
+        label = 'operator==<CThingPhysical const>'
+        self.assertEqual(function_template_name(symbol), label)
+        self.assertTrue(reloc_identity.label_agrees(symbol, label))
+        for wrong in ('operator==<CThingPhysical>', 'operator!=<CThingPhysical const>',
+                      'std::operator==<CThingPhysical const>', 'operator==<CThing const>'):
+            self.assertFalse(reloc_identity.label_agrees(symbol, wrong))
+        for other in ('$$CCV', '$$CDV', '$$CBPAV', '$$CBABV'):
+            self.assertEqual(function_template_name(symbol.replace('$$CBV', other, 1)), '')
+
     def test_equality_operator_template(self):
         symbol = '??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@PBG@Z'
         label = 'std::operator==<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'

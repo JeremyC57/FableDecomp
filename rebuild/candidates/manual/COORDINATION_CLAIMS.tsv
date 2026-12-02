@@ -1421,3 +1421,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00F279E0	author	claimed	Shared typed uninitialized_fill_n used by the Hero Souls creature definition insertion.
 2026-12-02	B	0x00F27A10	author	claimed	Shared Hero Souls creature definition vector overflow, reached from the selected fill insertion.
 2026-12-02	B	0x00F270B0	author	claimed	Hero Souls creature definition scalar deleting destructor, vtable slot 0 at 012FB500, calls 00F270D0.
+2026-12-02	B	0x00654CB9	author	done	1,089 production-linked identity comparisons. Exact original owner and native link verified.
+2026-12-02	B	0x0064FDB4	author	done	318 production-linked quest-bar cases. Exact original owner and native link verified.

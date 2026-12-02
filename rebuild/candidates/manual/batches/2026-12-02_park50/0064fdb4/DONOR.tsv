@@ -1,0 +1,10 @@
+record	image	module	address	decorated_or_link
+DrawAt	Ego_r	release/player_gui_draw_modules.obj	00692731	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+DrawAt	FableWin	debug/player_gui_draw_modules.obj	020ED840	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+ordinary constructor	Ego_r	release/player_gui_draw_modules.obj	00698F70	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@MMABVCRGBColour@@0JJM@Z
+ordinary constructor	FableWin	debug/player_gui_draw_modules.obj	020E9EAA	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@MMABVCRGBColour@@0JJM@Z
+raw-first operator	FableWin	debug/player_gui_draw_modules.obj	0210D8BA	??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z
+smart-pointer-first operator	FableWin	debug/player_gui_draw_modules.obj	0210D896	??$?8$$CBVCThingPhysical@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@PBVCBaseObject@@@Z
+DrawAt comparison call	FableWin	debug/player_gui_draw_modules.obj	020EDDA4	017BBBFF to 0210D8BA
+DrawAt comparison call	retail	quest bar	00650066	00654CB9
+GetPItem relocation	retail	raw-first operator	00654CBF	00A01B50

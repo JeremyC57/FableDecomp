@@ -1,0 +1,10 @@
+## set 0: 25 objects, duplicates 4
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 0041a7e0.obj 0064d404.obj;
+  DUP @Is_94b330@8 005cbdfa.obj 0094b330.obj;
+  DUP @Is_94b330@8 0084a950.obj 0094b330.obj;
+  DUP @Is_94b330@8 old00654cb9.obj 0094b330.obj;
+## set 1: 26 objects, duplicates 3
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 0041a7e0.obj 0064fdb4.obj;
+  DUP @Is_94b330@8 005cbdfa.obj 0094b330.obj;
+  DUP @Is_94b330@8 0084a950.obj 0094b330.obj;
+## added by set 1: 0

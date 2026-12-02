@@ -66,10 +66,10 @@ def _type(p, names):
         if p.strict and cv not in ('A', 'B'): raise ValueError('unsupported reference qualifier')
         t = _type(p, names); return t + (' const' if cv == 'B' else '') + ' &'
     if p.strict and p.peek(4) == '$$CB':
-        # Top-level const on a primitive template argument (e.g. pair<const float, T>).
-        # Compound extended types have additional binding rules.
+        # A primitive or named class/struct can be const at its top level.
+        # Pointer and reference forms carry separate qualifier bindings.
         p.take(4)
-        if p.peek() not in PRIM and p.peek(2) not in PRIM:
+        if p.peek() not in ('V', 'U') and p.peek() not in PRIM and p.peek(2) not in PRIM:
             raise ValueError('unsupported extended const compound')
         return _type(p, names) + ' const'
     if p.strict and p.peek(2) == '$$': raise ValueError('unsupported extended type qualifier')
