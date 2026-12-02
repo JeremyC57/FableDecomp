@@ -1,0 +1,9 @@
+004c7880 sections 1 1 different 0 orb_copy absent
+007c57c0 sections 104 104 different 0 orb_copy 28/True
+007fc210 sections 89 89 different 0 orb_copy 28/True
+0079acc0 sections 123 123 different 0 orb_copy 28/True
+0079b6f0 sections 51 51 different 0 orb_copy absent
+0078ddb0 sections 1 1 different 0 orb_copy absent
+0078fd60 sections 358 358 different 0 orb_copy 28/True
+00795300 sections 361 361 different 0 orb_copy 28/True
+008de7a0 sections 77 77 different 0 orb_copy absent

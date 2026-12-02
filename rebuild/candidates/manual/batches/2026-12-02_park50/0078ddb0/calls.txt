@@ -1,0 +1,22 @@
+Ego_r 0x797d9d 0x794d90 CTCDivineWrath::FrameUpdate release\tc_divine_wrath.obj
+Ego_r 0x79c73d 0x794d90 CTCUnholyPower::FrameUpdate release\tc_unholy_power.obj
+FableWin 0x267ebd3 0x17fff1c CTCDivineWrath::FrameUpdate debug\tc_divine_wrath.obj
+FableWin 0x267ec21 0x17fff1c CTCDivineWrath::FrameUpdate debug\tc_divine_wrath.obj
+FableWin 0x267fdc7 0x17fff1c CTCDivineWrath::FrameUpdate debug\tc_divine_wrath.obj
+FableWin 0x267fe9f 0x17fff1c CTCDivineWrath::FrameUpdate debug\tc_divine_wrath.obj
+FableWin 0x2680c03 0x17fff1c CTCDivineWrath::FrameUpdate debug\tc_divine_wrath.obj
+FableWin 0x2680cc7 0x17fff1c CTCDivineWrath::FrameUpdate debug\tc_divine_wrath.obj
+FableWin 0x268f5a3 0x17fff1c CTCUnholyPower::FrameUpdate debug\tc_unholy_power.obj
+FableWin 0x268f5f1 0x17fff1c CTCUnholyPower::FrameUpdate debug\tc_unholy_power.obj
+FableWin 0x2690797 0x17fff1c CTCUnholyPower::FrameUpdate debug\tc_unholy_power.obj
+FableWin 0x269086f 0x17fff1c CTCUnholyPower::FrameUpdate debug\tc_unholy_power.obj
+FableWin 0x26915d3 0x17fff1c CTCUnholyPower::FrameUpdate debug\tc_unholy_power.obj
+FableWin 0x2691697 0x17fff1c CTCUnholyPower::FrameUpdate debug\tc_unholy_power.obj
+FableWin 0x26a2feb 0x17fff1c CTCSummonSpell::CreateMinion debug\tc_summon_spell.obj
+FableWin 0x27181ff 0x17fff1c CTCGhostSword::AddSword debug\tc_ghost_sword.obj
+FableWin 0x277510d 0x17fff1c CTCKraken::CreateTentacles debug\tc_kraken.obj
+FableWin 0x2776c23 0x17fff1c CTCKraken::OnInitialActivate debug\tc_kraken.obj
+retail 0x791b8d 0x78ddb0
+retail 0x791c0d 0x78ddb0
+retail 0x79712d 0x78ddb0
+retail 0x7971ad 0x78ddb0

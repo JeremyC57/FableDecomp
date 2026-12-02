@@ -1,0 +1,2 @@
+OK   0078ddb0 self   agree_pdb        ?SetLeaveExperienceOrbsOverride@CThingCreatureBase@@QAEX_N@Z
+NAME_GATE PASS

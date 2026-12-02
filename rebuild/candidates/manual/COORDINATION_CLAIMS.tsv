@@ -1428,3 +1428,4 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A23190	author	done	RTM 3077 stock verification and original-object interpolation fixture. See right-handed-set-unit.
 2026-12-02	B	0x00A22E10	author	done	RTM 3077 stock verification and original-object interpolation fixture. See right-handed-set-unit.
 2026-12-02	B	0x004C22C0	author	done	RTM 3077 stock verification and original-object interpolation fixture. See right-handed-set-unit.
+2026-12-02	B	0x0078DDB0	author	done	Two PDBs, four retail edges, all 28 bytes and native/GNU behavior. Correct selection of both distinct setters in both link orders.

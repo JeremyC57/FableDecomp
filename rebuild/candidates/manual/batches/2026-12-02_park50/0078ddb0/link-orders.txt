@@ -1,0 +1,33 @@
+batch 0
+landed-forward_0 duplicates 5 orb_collisions 1
+0078ddb0.obj : warning LNK4006: "public: void __thiscall CThing::SetAsGameStatePersisted(bool)" (?SetAsGameStatePersisted@CThing@@QAEX_N@Z) already defined in 004c7880.obj; second definition ignored
+0x4c7880 004c7880.obj retail True
+0x78ddb0 007c57c0.obj retail True
+landed-forward_1 duplicates 4 orb_collisions 0
+
+0x4c7880 004c7880.obj retail True
+0x78ddb0 007c57c0.obj retail True
+landed-reverse_0 duplicates 5 orb_collisions 1
+004c7880.obj : warning LNK4006: "public: void __thiscall CThing::SetAsGameStatePersisted(bool)" (?SetAsGameStatePersisted@CThing@@QAEX_N@Z) already defined in 0078ddb0.obj; second definition ignored
+0x4c7880 0078ddb0.obj retail False
+0x78ddb0 0079acc0.obj retail True
+landed-reverse_1 duplicates 4 orb_collisions 0
+
+0x78ddb0 0078ddb0.obj retail True
+0x4c7880 004c7880.obj retail True
+spell-forward_0 duplicates 5 orb_collisions 1
+0078ddb0.obj : warning LNK4006: "public: void __thiscall CThing::SetAsGameStatePersisted(bool)" (?SetAsGameStatePersisted@CThing@@QAEX_N@Z) already defined in 004c7880.obj; second definition ignored
+0x4c7880 004c7880.obj retail True
+0x78ddb0 007c57c0.obj retail True
+spell-forward_1 duplicates 4 orb_collisions 0
+
+0x4c7880 004c7880.obj retail True
+0x78ddb0 007c57c0.obj retail True
+spell-reverse_0 duplicates 5 orb_collisions 1
+004c7880.obj : warning LNK4006: "public: void __thiscall CThing::SetAsGameStatePersisted(bool)" (?SetAsGameStatePersisted@CThing@@QAEX_N@Z) already defined in 0078ddb0.obj; second definition ignored
+0x78ddb0 00795300.obj retail True
+0x4c7880 0078ddb0.obj retail False
+spell-reverse_1 duplicates 4 orb_collisions 0
+
+0x78ddb0 00795300.obj retail True
+0x4c7880 004c7880.obj retail True

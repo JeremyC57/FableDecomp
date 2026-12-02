@@ -218107,9 +218107,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0078ddb0'
-        Module = 'CThing'
-        Source = '00/78/CThing_SetAsGameStatePersisted_0078ddb0.cpp'
-        TestSource = '00/78/CThing_SetAsGameStatePersisted_0078ddb0_test.cpp'
+        Module = 'CThingCreatureBase'
+        Source = '00/78/CThingCreatureBase_SetLeaveExperienceOrbsOverride_0078ddb0.cpp'
+        TestSource = '00/78/CThingCreatureBase_SetLeaveExperienceOrbsOverride_0078ddb0_test.cpp'
         PassPattern = '0078ddb0_TEST PASS'
     }
     [pscustomobject]@{

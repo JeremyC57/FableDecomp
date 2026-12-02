@@ -1,0 +1,7 @@
+# CThingCreatureBase::SetLeaveExperienceOrbsOverride
+
+Ego_r places this setter at 00794D90 in tc_divine_wrath.obj, and FableWin places it at 026823C0 in the same module. Both name the Boolean member. Both retail spell updates call 0078DDB0 twice, at offsets +1E2D and +1EAD. It sets bit 5 in the creature flag byte at +15C. The original CThing::SetAsGameStatePersisted lives at 004C7880 and changes bit 5 at +92. The two symbols also occupy distinct addresses in both PDBs.
+
+The registry, candidate source and linked fixture now use the shared CThingCreatureBase member. The native compiler emits one 28-byte pick-any code section with zero relocations. The fixture constructs the actual class and checks every byte in the object across all 256 starting flag-byte values and both Boolean arguments. The production object passes all 512 cases under Wine and on 32-bit GCC. A native fixture-only link leaves precisely the real setter unresolved. For GNU i386 the first data members of CThingGameObject and CThingCreatureBase need eight-byte alignment to reproduce the native base-tail layout.
+
+Before this correction the reverse-order link selected the creature instructions for the persistence symbol. The corrected link selects the retail body for both methods in all four builds. Three established callers and both spell candidates already emit identical inline copies. The header comparison reproduces all previously emitted instructions and relocations across nine compilation units. The naming gate agrees with the PDB.

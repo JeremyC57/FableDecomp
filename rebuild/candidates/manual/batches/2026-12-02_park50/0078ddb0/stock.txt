@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0078ddb0   MATCH            PASS   CThingCreatureBase::SetLeaveExperienceOrbsOverride
+
+WINS: 1
+  0078ddb0 MATCH CThingCreatureBase::?SetLeaveExperienceOrbsOverride@CThingCreatureBase@@QAEX_N@Z

@@ -180,8 +180,6 @@ symbol	target
 ?PushLookAround@CGameCameraManager@@QAEXXZ	00699a50
 ?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	00a0d530
 ?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	00a0d5f0
-?SetAsGameStatePersisted@CThing@@QAEX_N@Z	004c7880
-?SetAsGameStatePersisted@CThing@@QAEX_N@Z	0078ddb0
 ?SetAsSubString@CCharString@@QAEXPBDJ@Z	0099ef40
 ?SetAsSubString@CCharString@@QAEXPBDJ@Z	009a0880
 ?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ	00405f40

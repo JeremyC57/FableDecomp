@@ -1,0 +1,8 @@
+VC7.1 RTM, Wine
+0001:00001790       ?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z 00402790 f   voice.obj
+0001:00001cd0       ?ProcessLP@CSalSwFilter@@QAEXPAFI@Z 00402cd0 f   00c6bae0.obj
+0001:00001dc0       ?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z 00402dc0 f   00c6b9d0.obj
+0001:00001ed0       ?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z 00402ed0 f   00c6b8c0.obj
+0001:00001fb0       ?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z 00402fb0 f   00c6b7c0.obj
+Fixture and four filters alone: LNK2019, only CSalSwBaseVoice::Update is unresolved.
+Five production objects and fixture: 00c5b7c0_DSP_JOINT PASS 6144

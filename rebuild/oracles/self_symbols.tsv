@@ -10851,7 +10851,7 @@ address	symbol	status	leaf_given
 0078da50	?GetDef_0078da50@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CSpecialAbilitiesBerserkDef>
 0078dad0	?GetClassTypeName@CTCBerserk@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCBerserk@@UBE?AVCCharString@@XZ
 0078db00	?CTCBerserk_scalar_deleting_destructor@@YIPAXPAVCTCBerserk@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0078ddb0	?SetAsGameStatePersisted@CThing@@QAEX_N@Z	MATCH	SetAsGameStatePersisted
+0078ddb0	?SetLeaveExperienceOrbsOverride@CThingCreatureBase@@QAEX_N@Z	MATCH	SetLeaveExperienceOrbsOverride
 0078e3a0	??0PerEffectInfo@CTCDivineWrath@@QAE@XZ	RELOCATION_MATCH	PerEffectInfo
 0078e3f0	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Increment
 0078e4a0	??0SIcicleRecord_0078e4a0@@QAE@ABU0@@Z	RELOCATION_MATCH	??0SIcicleRecord_0078e4a0@

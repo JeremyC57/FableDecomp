@@ -51,6 +51,10 @@ public:
 #endif
 
 protected:
+// GNU i386 reuses non-POD base tail padding. Retail starts this member on the next eight-byte boundary.
+#if defined(FABLE_PORTABLE) && defined(__GNUC__) && defined(__i386__)
+    __attribute__((aligned(8)))
+#endif
     CIntelligentPointer<CThing> PThingStandingOn;
 private:
     unsigned char AddToComboMultiplierOnHit:1,AddToComboMultiplierOnHitOverrideSet:1,

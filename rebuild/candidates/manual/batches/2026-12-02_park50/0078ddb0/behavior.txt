@@ -1,0 +1,15 @@
+VC7.1 RTM, Wine
+owner 0 owner.cpp
+
+test 0 test.cpp
+
+bytes 28 equal True relocations []
+missing 96 test.obj : error LNK2019: unresolved external symbol "public: void __thiscall CThingCreatureBase::SetLeaveExperienceOrbsOverride(bool)" (?SetLeaveExperienceOrbsOverride@CThingCreatureBase@@QAEX_N@Z) referenced in function _main
+Z:[fixture]\missing.exe : fatal error LNK1120: 1 unresolved externals
+
+linked 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+run 0 0078ddb0_TEST PASS 512
+GNU i386, static executable
+0078ddb0_TEST PASS 512
+0

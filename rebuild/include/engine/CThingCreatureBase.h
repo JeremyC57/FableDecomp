@@ -264,6 +264,10 @@ public:
     friend class CAutoPlaceFixture;
 #endif
 private:
+// GNU i386 reuses non-POD base tail padding. Retail starts this member on the next eight-byte boundary.
+#if defined(FABLE_PORTABLE) && defined(__GNUC__) && defined(__i386__)
+    __attribute__((aligned(8)))
+#endif
     unsigned long LastMessageEventICreatedID;
     unsigned char CombatCollisionDebugGraphics[12];
 protected:
@@ -306,6 +310,10 @@ public:
 #ifdef FABLE_RETAIL_BODY_REORIENT_SLOPE_PASS29
 public:
     void SetHadFacingAngleYZSetByBodyOrientation(bool value) { HadFacingAngleYZSetByBodyOrientation=value; }
+#endif
+#if defined(FABLE_RETAIL_CREATURE_EXPERIENCE_ORB_SETTER_DECL) && !defined(FABLE_RETAIL_CTHINGCREATUREBASE_FLAGSETTERS) && !defined(FABLE_RETAIL_CTHINGCREATUREBASE_LEAVEORBS)
+    // Both spell update methods call the out-of-line setter at 0x0078DDB0.
+    void SetLeaveExperienceOrbsOverride(bool);
 #endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_FLAGSETTERS
     // Retail opt-in (chunk 794, row 0x0079ACC0 CTCSummonSpell::CreateMinion): FableWin.pdb's inline setters
