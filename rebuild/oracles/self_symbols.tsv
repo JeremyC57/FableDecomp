@@ -5801,7 +5801,7 @@ address	symbol	status	leaf_given
 005bc4df	?SetCanItemBeUsed@CTCInventoryBase_Retail@@QAEXJ@Z	RELOCATION_MATCH	SetCanItemBeUsed
 005bc501	?CTCInventoryBase_GetCanItemBeQuickAssigned@@YI_NPBUCTCInventoryBase@@@Z	MATCH	GetCanItemBeQuickAssigned
 005bc505	?SetCanItemBeQuickAssigned@CTCInventoryBase_Retail@@QAEXJ@Z	RELOCATION_MATCH	SetCanItemBeQuickAssigned
-005bc5c6	?GetRightStickPosition@CTCInventoryBase@NInventory@@QAEXAAVC2DVector@@@Z	RELOCATION_MATCH	GetRightStickPosition
+005bc5c6	?GetRightStickPosition@CTCInventoryBase@NInventory@@QAEXAAVC2DVector@@@Z	RELOCATION_MATCH	?GetRightStickPosition@CTCInventoryBase@NInventory@@QAEXAAVC2DVector@@@Z
 005bc6b3	?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z	RELOCATION_MATCH	?GetItemDescription@CTCInventoryBase_Retail@@QAEXPAVCWideString@@J_N@Z
 005bc6d6	?RenderBackground@CUIBackgroundOwner_005bc6d6@@QAEXM@Z	RELOCATION_MATCH	RenderBackground
 005bc6ed	@Dest_val_pair_music@8	RELOCATION_MATCH	@Dest_val_pair_music@8
@@ -7741,7 +7741,7 @@ address	symbol	status	leaf_given
 006892a0	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@PBVCThingPlayerCreature@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 006893b0	?Init@CInputProcessInventoryBase@@UAEXXZ	MATCH	?Init@CInputProcessInventoryBase@@UAEXXZ
 006893d0	?ChangeSelection@CInputProcessInventoryBase@@AAE_NW4ECurrentMovement@1@@Z	RELOCATION_MATCH	?ChangeSelection@CInputProcessInventoryBase@@AAE_NW4ECurrentMovement@1@@Z
-006894c0	?ProcessInput@CInputProcessInventoryBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	ProcessInput
+006894c0	?ProcessInput@CInputProcessInventoryBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessInput@CInputProcessInventoryBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 006896a0	?GetPInventory@CInputProcessInventory@@MBEPAVCTCInventoryBase@NInventory@@XZ	MATCH	GetPInventory
 006896b0	?GetPInventory@CInputProcessInventoryClothing@@MBEPAVCTCInventoryBase@NInventory@@XZ	MATCH	GetPInventory
 00689810	?GetPInventory@CInputProcessInventoryWeapons@@MBEPAVCTCInventoryBase@NInventory@@XZ	MATCH	GetPInventory

@@ -1,0 +1,3 @@
+probe: batches/C17/rows/005bc5c6.cpp with the local C2DVector dropped, engine/C2DVector.h included, out.x/out.y -> out.X/out.Y (probe/005bc5c6.cpp)
+vland --recheck-landed: RELOCATION_MATCH PASS (vland_probe.log); SHARED_HEADER_AVAILABLE C2DVector gone
+object v hand-back new object: disassembly+relocations equal, .text md5 equal, nm symbol set equal

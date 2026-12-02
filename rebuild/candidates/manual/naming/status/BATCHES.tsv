@@ -598,7 +598,6 @@ T1	other	CIDrawWorldMap	1	1	engine/CIDrawWorldMap.h	01244284
 T1	other	CIME	1	1		004051c0
 T1	other	CIPhysicsFacesSegmentBase	1	1	engine/CIPhysicsFacesSegmentBase.h	00a868c0
 T1	other	CIndexedArray	1	1	engine/CIndexedArray.h	0098db20
-T1	other	CInputEvent	1	2	engine/CInputEvent.h	00a043a0
 T1	other	CInputManager	1	1	engine/CInputManager.h	009f4cf0
 T1	other	CInsertNameInSet	1	1		004ad3d0
 T1	other	CItem	1	2	engine/CItem.h	005c0c24

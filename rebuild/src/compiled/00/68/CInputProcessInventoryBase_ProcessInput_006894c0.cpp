@@ -1,9 +1,9 @@
 // CInputProcessInventoryBase::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- for an analogue event, move the inventory screen's selection up/down (ChangeSelection 1/2) or page it left/right from the stick position past +-0.6 / +-0.9, else clear the current movement; on a button press or release, route game actions 0x25..0x28 to the screen's previous/next item and tab handlers and mark the input handled
-// Leaf: ProcessInput
+// Leaf: ?ProcessInput@CInputProcessInventoryBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 // NF64 (round 7, q10652): the local IsEventButtonPressed / Released redeclarations on the derived class are gone; the calls bind the Ego_r.pdb +
 //   FableWin.pdb protected const CInputProcessGameBase members the header declares (FABLE_RETAIL_INPUTPROCESS_ZTARGET / _MOVEMENT).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006894C0, length 474 bytes (`ret 8`).
-// Callees: CInputEvent::GetType @ 0x00A03B40, CInputEvent::GetAnaloguePosition @ 0x00A043A0 (C2DVector by hidden pointer, as the
+// Callees: CInputEvent::GetType @ 0x00A03B40, CInputEvent::GetJoystickPosition @ 0x00A043A0 (C2DVector by hidden pointer, as the
 //   landed CTCAssassinRush::UpdateDirectionOverride 0x007A9960), CInputProcessInventoryBase::ChangeSelection @ 0x006893D0,
 //   CInputProcessGameBase::IsEventButtonPressed @ 0x00687A90 / IsEventButtonHeld @ 0x00687B30 / IsEventGameAction
 //   @ 0x00687CF0 (manifest "_Cons_val" label is propagated), CProcessedInput::SetAsPerformedEvent @ 0x00A0D390.
@@ -11,13 +11,13 @@
 //   locally because the slot-9 screen accessor (pure in the base vtable 0x012376CC, overridden per screen at 0x006896A0..) and
 //   the screen's slots 38..41 / 62..65 need real virtuals. Stick thresholds: 0x0125BEC8 = 0.6f, 0x0125BED4 = -0.6f,
 //   0x0125BED0 = -0.9f, 0x0125BECC = 0.9f.
-enum EInputEventType { };   // Ego_r.pdb enum (values unused here)
-class CInputEvent {
-public:
-    struct C2DVector { float X, Y; C2DVector() {} };
-    EInputEventType GetType() const;                          // 0x00A03B40
-    C2DVector GetAnaloguePosition() const;         // 0x00A043A0
-};
+// wfr3 C17 (2026-12-02, u11): the local CInputEvent model (with its nested C2DVector stand-in) replaced by the shared
+//   engine/CInputEvent.h (Ego_r.pdb CInputEvent; GetType 0x00A03B40) with FABLE_RETAIL_CINPUTEVENT_ACCESSORS and engine/C2DVector.h:
+//   the 0x00A043A0 call binds the Ego_r.pdb / FableWin.pdb ?GetJoystickPosition@CInputEvent@@QBE?AVC2DVector@@XZ (was the invented
+//   ?GetAnaloguePosition@CInputEvent@@QBE?AUC2DVector@1@XZ), as the landed NF160 rows 0x00690480 / 0x00689C40 / 0x0068CAC0 do.
+#include "engine/C2DVector.h"
+#define FABLE_RETAIL_CINPUTEVENT_ACCESSORS
+#include "engine/CInputEvent.h"
 class CProcessedInput {
 public:
     void SetAsPerformedEvent();                             // 0x00A0D390 (Ego_r 0x00B74CA0 + FableWin 0x0318F830 ?SetAsPerformedEvent@CProcessedInput@@QAEXXZ; NF33, was SetAsPerformedEvent)
@@ -119,7 +119,7 @@ void CInputProcessInventoryBase::ProcessInput(const CInputEvent& event, CProcess
 {
     CInventoryScreen* screen = GetScreen();
     if (event.GetType() == 0x11) {
-        CInputEvent::C2DVector stick = event.GetAnaloguePosition();
+        C2DVector stick = event.GetJoystickPosition();
         if (stick.Y > 0.6f) {
             if (ChangeSelection(MOVEMENT_UP))
                 screen->OnStickUp();

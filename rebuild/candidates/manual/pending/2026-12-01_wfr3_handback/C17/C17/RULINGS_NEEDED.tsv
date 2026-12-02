@@ -1,0 +1,2 @@
+id	unit	question
+C17-R1	u24	May a binder gain an inline-destructor COMDAT Any copy (??1CLandscapeBackgroundLoadTask@@QAE@XZ, reads EQ to 0x00BF63E0) beside the landed NoDuplicates owner row 0x00BF63E0 when no class header exists to carry an out-of-line opt-in? Retail ??_G 0x00BF8C10 inlines the dtor (an out-of-line declaration makes ??_G call it: NEQ), and HEAD rows 0x00BF8C10 / 0x00BF7F70 already link-duplicate 0x00BF63E0 the same way. If yes, u24 (0x00BF8030 + 0x00BF84C0, drafts in work/u24_parked) lands as probed; if no, which form should 0x00BF63E0 take?

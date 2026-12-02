@@ -4830,7 +4830,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6541	land0711e	00a0d390	?SetHandled@CProcessedInput@@QAEXXZ;	open	?SetAsPerformedEvent@CProcessedInput@@QAEXXZ
 6543	land0711e	005fb140	?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	partial	?PanMap@CTCInventoryMap@@QAEXVC2DVector@@@Z
 6544	land0711e	00687cf0	?IsEventGameAction@CInputProcessYesNoQuestion	open	?IsEventGameAction@CInputProcessGameBase@@QBE_NW4EGameAction@@ABVCInputEvent@@@Z
-6545	land0711e	00a043a0	?GetJoystickPosition@InputEvent@NativeInput;	open	?GetAnaloguePosition@CInputEvent@@QBE?AUC2DVector@1@XZ || ?GetAnalogueVector@CInputEvent@@QBE?AVC2DVector@@XZ || ?GetJoystickPosition@CInputEvent@@QBE?AVC2DVector@@XZ
+6545	land0711e	00a043a0	?GetJoystickPosition@InputEvent@NativeInput;	open	?GetJoystickPosition@CInputEvent@@QBE?AVC2DVector@@XZ
 6546	land0711e	00a043d0	?GetMovement@CInputEventCalls@@QAE?AVC3DVector@@XZ	open	?GetMouseMovement@CInputEvent@@QBE?AVC3DVector@@XZ
 6547	land0711e	00a03b90	?MarkAsUsed@CInputEvent@@QBEXXZ	open	?GetJoystickButton@CInputEvent@@QBEJXZ
 6548	land0711e	004376b0	?SetCrimeAsDisplaying@CPlayerGui@@QAEXXZ	open	?SetMoneyAsDisplaying@CPlayerGui@@QAEXXZ

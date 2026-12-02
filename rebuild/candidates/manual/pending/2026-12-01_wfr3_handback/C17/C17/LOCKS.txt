@@ -1,0 +1,9 @@
+# W3C17 locks (claimed / released)
+2026-12-02T05:53:56Z claim 005bc5c6
+2026-12-02T05:53:56Z claim 006894c0
+2026-12-02T05:57:49Z claim 00bf8030 (u24 probe)
+2026-12-02T05:58:55Z claim 00bf84c0 (u24 co-emitter)
+2026-12-02T06:06:38Z release 00bf8030 (u24 held)
+2026-12-02T06:06:38Z release 00bf84c0 (u24 held)
+2026-12-02T06:09:14Z release 005bc5c6 (hand-back complete)
+2026-12-02T06:09:14Z release 006894c0 (hand-back complete)

@@ -1,0 +1,12 @@
+addr       parity           behav  name
+005bc5c6   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+005bc5c6   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+005bc5c6   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005bc5c6   RELOCATION_MATCH PASS   GetRightStickPosition
+006894c0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+006894c0   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryBase (engine/CInputProcessInventoryBase.h)
+006894c0   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 2
+  005bc5c6 RELOCATION_MATCH CTCInventoryBase::?GetRightStickPosition@CTCInventoryBase@NInventory@@QAEXAAVC2DVector@@@Z
+  006894c0 RELOCATION_MATCH CInputProcessInventoryBase::?ProcessInput@CInputProcessInventoryBase@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z

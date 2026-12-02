@@ -25640,7 +25640,6 @@ _g_LookAtTurnSpeed	0138cba8	0092ace0
 ?ReadAsFloat@CStringParser@@QAEMXZ	009ba650	00521ae0
 ?_M_erase@CCharStringSet@@QAEXPAUSSetNode@@@Z	004aba70	00521ae0
 ?Update@CScrollableList@NUISystem@@UAEXM@Z	00555220	00557080
-?GetAnalogueVector@CInputEvent@@QBE?AVC2DVector@@XZ	00a043a0	005bc5c6
 ?IsJoystickEventInQueue@CInputManager@@QAE_NJJPAVCInputEvent@@J@Z	009f4c60	005bc5c6
 ?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z	008385b0	00662110
 ?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ	004c7990	00662110
@@ -32087,7 +32086,6 @@ __imp__recvfrom@24	01440518	008f9320
 __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z	00a0d340	006882f0
 ?ChangeSelection@CInputProcessInventoryBase@@AAE_NW4ECurrentMovement@1@@Z	006893d0	006894c0
-?GetAnaloguePosition@CInputEvent@@QBE?AUC2DVector@1@XZ	00a043a0	006894c0
 ?GetWheelDelta@CInputEvent@@QBEMXZ	00a03bb0	0068ae30
 ?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	005fb140	0068ae30
 ?ScrollMenu@CManager@NUISystem@@QAEXJ@Z	0041da2d	0068ae30
