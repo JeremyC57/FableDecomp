@@ -1,0 +1,2 @@
+0054e640   RELOCATION_MATCH PASS   Initialise
+  0054e640 RELOCATION_MATCH NUISystem::CViewport::?Initialise@CViewport@NUISystem@@UAEXXZ

@@ -1,0 +1,2 @@
+005546f0   RELOCATION_MATCH PASS   ProcessChangeState
+  005546f0 RELOCATION_MATCH NUISystem::CMorphingSprite::?ProcessChangeState@CMorphingSprite@NUISystem@@MAEXXZ

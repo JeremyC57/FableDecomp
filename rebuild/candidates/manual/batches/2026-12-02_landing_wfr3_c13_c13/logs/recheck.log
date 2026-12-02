@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0054e640   RELOCATION_MATCH PASS   Initialise
+005546f0   RELOCATION_MATCH PASS   ProcessChangeState
+
+WINS: 2
+  0054e640 RELOCATION_MATCH NUISystem::CViewport::?Initialise@CViewport@NUISystem@@UAEXXZ
+  005546f0 RELOCATION_MATCH NUISystem::CMorphingSprite::?ProcessChangeState@CMorphingSprite@NUISystem@@MAEXXZ

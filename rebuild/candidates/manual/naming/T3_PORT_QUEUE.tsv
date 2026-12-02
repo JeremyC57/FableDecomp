@@ -265,7 +265,6 @@ nf294	0x004b73a0	entry 37: global `struct CBoast` (+ list model) and CSecond_<ad
 nf294	0x00a0c380	entry 39: free Helper_0x00a0c380(SomeObj*), CTransform and SCameraRecord_<addr> stand-in classes for CCamera: ports	NF294 skipped-port
 nf294	0x00c10940	entry 40: free fastcall FableBaseDtor_c10a10 for the virtual ??1CCardPositionsDef@@UAE@XZ: port (and identity: the binder is a CChunkedFileChunk ctor)	NF294 skipped-port
 nf294	0x00654f80	entry 41: global `struct CChangeText`; nesting it in NPlayerGui::CStatBar also renames the stand-in CChangeTextList::push_front(const CChangeText&) (0x006567EC): port	NF294 skipped-port
-nf294	0x0052c920	entry 42: global local `struct CChangingStateComponent` (PDB NUISystem::CChangingStateComponent, protected virtual MAE): namespace + virtual port	NF294 skipped-port
 nf294	0x0099e4b0	entry 43: CCharString default ctor: four stand-ins (SubB::Release, C3DAnimationBlendState::HelperReset, SubInit::Init, N006d41f0::CCharString), each a different local model; tri4 LIVE: ports	NF294 skipped-port
 nf294	0x0099ec30	entry 44: CCharString copy ctor: about 60 stand-in spellings (namespaced N<addr> / FableCons_ / FableCopy_ CCharString models, Str / WStr / Pair / CRetailString classes); tri4 LIVE for every one: family port	NF294 skipped-port
 nf294	0x0099ed10	entry 45: CCharStringLowerView::ToLower reinterpret view and the X_009eb590 namespaced CCharString model: ports	unchanged (NF373 b3 only moved its in-class MakeOwnCopyOfData copy to IAE)

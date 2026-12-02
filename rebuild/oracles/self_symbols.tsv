@@ -4865,7 +4865,7 @@ address	symbol	status	leaf_given
 0054e580	?CFrontEndScreen_scalar_deleting_destructor@@YIPAXPAUCFrontEndScreen@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0054e5a0	?GetSize@CViewport@NUISystem@@UBE?AVC2DVector@@XZ	MATCH	?GetSize@CViewport@NUISystem@@UBE?AVC2DVector@@XZ
 0054e5d0	?GetDataFromDef@CViewport@NUISystem@@QAEXXZ	MATCH	GetDataFromDef
-0054e640	?Initialise@CViewportInitialiseView@NUISystem@@QAEXXZ	RELOCATION_MATCH	Initialise@CViewportInitialiseView
+0054e640	?Initialise@CViewport@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CViewport@NUISystem@@UAEXXZ
 0054e980	?RemoveChild@CScrollingViewport@NUISystem@@QAEXPAVCComponent@2@@Z	RELOCATION_MATCH	RemoveChild
 0054ea00	??0CViewport@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CViewport@
 0054ec90	_CText_Initialise	RELOCATION_MATCH	Initialise
@@ -4919,7 +4919,7 @@ address	symbol	status	leaf_given
 00554140	?Hook@T@@QAEXH@Z	MATCH	UpdateMorph
 00554150	?Update@CMorphingSprite@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
 005545d0	??0CMorphingSprite@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CMorphingSprite
-005546f0	?ProcessChangeState@CMorphingSprite@NUISystem@@MAEXXZ	RELOCATION_MATCH	ProcessChangeState
+005546f0	?ProcessChangeState@CMorphingSprite@NUISystem@@MAEXXZ	RELOCATION_MATCH	?ProcessChangeState@CMorphingSprite@NUISystem@@MAEXXZ
 00554fa0	?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	CircularLinkedList_InitializeSmall
 00554fc0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 00555040	?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	CircularLinkedList_InitializeSmall

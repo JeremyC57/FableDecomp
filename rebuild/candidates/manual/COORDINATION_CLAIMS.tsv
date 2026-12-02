@@ -977,3 +977,4 @@ date	account	item	kind	status	note
 2026-12-02	A	wfm4-AUDIO new rows 0x00C0AF90 0x01210E95	author	done	landed (batches/2026-12-02_landing_wfm4_audio)
 2026-12-01	A	wfr3-C11 closure pool C11 rows 0x0043A2A0 0x0096A250 (0x005580B0 held, C11-R2)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C12 closure pool C12 rows 0x0070D920 0x00726660 0x009CFB70 0x00713010 (0x00889950 held)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfr3-C13 closure pool C13 rows 0x005546F0 0x0054E640	naming	done	wfr3 landing 2026-12-01 (verifier cleared)

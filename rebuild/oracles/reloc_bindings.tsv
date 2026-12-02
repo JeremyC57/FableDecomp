@@ -75,7 +75,6 @@ __ftol2	00bfea70	00405f40
 ?Release_0099a410@Part@@QAEXXZ	0099a410	00419352
 ??_7CFrameRateSmoother@@6B@	0122f168	00419747
 ??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	0041a4c0
-?Initialise@CChangingStateComponentInitialiseCalls@NUISystem@@QAEXXZ	0052c730	0054e640
 ?Uninitialise@CGraphicFrameData@@QAEXXZ	009fcba0	0041c0e0
 ??_7CActionParam@@6B@	0122f83c	0041c88f
 ??0CChangingStateComponent@NUISystem@@QAE@J@Z	0052cc50	0041cadc
@@ -32093,7 +32092,6 @@ __imp__recvfrom@24	01440518	008f9320
 ?clear@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAEXXZ	004512da	00461bf0
 ??0?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJJ@std@@@1@@Z	004dd287	004df86c
 ??1CContainer_004dd42f@@QAE@XZ	004dd42f	004e27e0
-?ProcessChangeState@CChangingStateComponent@@QAEXXZ	0052c920	005546f0
 ?GetPDef@CTCInventoryItem@@SI?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@J@Z	005d97d0	00581ddb
 ?GetItemToSelectUponRemoval@CTCInventoryItem@@SIJJ@Z	005d99b0	005b4340
 ?IsItemSelected@CTCInventoryBase@NInventory@@IBE_NJ@Z	005bca87	005b4340

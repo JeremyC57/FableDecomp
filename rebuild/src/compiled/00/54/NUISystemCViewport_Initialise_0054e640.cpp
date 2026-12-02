@@ -1,71 +1,49 @@
-// NUISystem::CViewport::Initialise() -- initialise component and fetch default graphic-frame dimensions into inherited size
-// Leaf: Initialise@CViewportInitialiseView
-// Retail0054E640,176 bytes through ret0054E6EF. Propagated CSprite owner is wrong:
-// actual RTTI01249A5C slot43 identifies CViewport. PDB CViewport Handle18c/FakeChildren194
-// (vector16)/GraphicIndex1a4 become retail15c/164(vector12)/170. Inherited Size donor+dc->cc.
-// No CViewport header exists. Shared FrontEndManager and quarantined GraphicDataBank retained;
-// method/data views model inherited retail fields absent from flattened shared headers.
-// Base0052C730, singleton0041E5F2, graphic-bank virtual width21/height22 frame0.
-// Info DeleteFunc uses ECX data (fastcall), then operator delete frees the info record.
-#include <new>
-#include "engine/CFrontEndManager.h"
-#include "engine/_quarantine/CGraphicDataBank.h"
-struct CGraphicDataBankCalls {
-    virtual ~CGraphicDataBankCalls() {}
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual unsigned long GetGraphicFrameWidth(unsigned long,unsigned long) const;
-    virtual unsigned long GetGraphicFrameHeight(unsigned long,unsigned long) const;
-};
-struct CSpriteGraphicsInfo {
-    unsigned long RefCount;
-    void (__fastcall* DeleteFunc)(void*);
-    void* Data;
-};
-struct CSpriteGraphicsPointer {
-    CGraphicDataBankCalls* Data;CSpriteGraphicsInfo* Info;
-    CSpriteGraphicsPointer():Data(0),Info(0) {}
-    CSpriteGraphicsPointer(const CSpriteGraphicsPointer& p):Data(p.Data),Info(p.Info) {if(Info) ++Info->RefCount;}
-    ~CSpriteGraphicsPointer() {if(Info && --Info->RefCount==0) {Info->DeleteFunc(Info->Data);::operator delete(Info);}}
-    CGraphicDataBankCalls* operator->() const {return Data;}
-};
-namespace NUISystem { class CManager { public:
-    unsigned char Base[0x10];
-    CSpriteGraphicsPointer PGraphicsBank;
-    static CManager* __fastcall GetInstance(); //0041E5F2
-    CSpriteGraphicsPointer GetGraphicsBank() const {return PGraphicsBank;}
-}; }
+// NUISystem::CViewport::Initialise() -- initialise the changing-state component, then size the viewport to the frame of its graphic in the UI manager's graphics bank
+// Leaf: ?Initialise@CViewport@NUISystem@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0054E640, 176 bytes through `ret` 0x0054E6EF. RTTI vtable 0x01249A5C slot 43 is CViewport's.
+// Callees: NUISystem::CChangingStateComponent::Initialise @ 0x0052C730 (called qualified), CManager::GetInstance @ 0x0041E5F2 (twice), the graphics
+//   bank's virtual GetGraphicFrameWidth / GetGraphicFrameHeight (frame 0) through the inline CManager::GetGraphicsBank() counted-pointer copy,
+//   whose temporary is released inline (DeleteFunc on the data, then operator delete of the info record).
+// Header port (wfr3 C13, 2026-12-02): the row-local CChangingStateComponentInitialiseCalls / CViewportInitialiseView views, the local NUISystem::CManager
+//   and the CSpriteGraphicsPointer / CGraphicDataBankCalls stand-ins are replaced by engine/NUISystem_CViewport.h (GraphicIndex +0x170;
+//   CComponent::Size +0xcc), engine/NUISystem_CManager.h (GetGraphicsBank, PGraphicsBank +0x10) and engine/CGraphicDataBank.h (_GRAPHICSIZE + _FRAMESIZE opt-ins: GetGraphicFrameWidth / Height at slots 21 / 22). The self respells
+//   to the PDB ?Initialise@CViewport@NUISystem@@UAEXXZ (Ego_r / FableWin) and the base call to ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ.
+// Counted-pointer COMDATs (the landed TU-mate recipe of 0x00554740 CMorphingSprite::Draw): the GetGraphicsBank temporary's release expands
+//   in the leaf; the pick-any copies VC7.1 still emits take their size-TU owners' bodies (~CCountedPointer<CGraphicDataBank> 0x004194B5,
+//   ReleaseData 0x00419108) through FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA, _CGRAPHICDATABANK_RELEASEDATA_SIZE_BODY and the /Os destructor
+//   specialisation below.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RELEASEDATA_SIZE_BODY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CMANAGER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
+#define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
+#include "fable_compiler.h"
+#include "engine/CCountedPointer.h"
+class CGraphicDataBank;
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CCountedPointer<CGraphicDataBank>::~CCountedPointer(){ReleaseData();}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#include "engine/NUISystem_CViewport.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/CGraphicDataBank.h"
 namespace NUISystem {
-struct CChangingStateComponentInitialiseCalls {
-    void* VTable;
-    unsigned char BeforeSize[0xcc-4];
-    float SizeX,SizeY;
-    unsigned char BeforeGraphicIndex[0x170-0xd4];
-    unsigned long GraphicIndex;
-    void Initialise(); //0052C730
-};
-struct CViewportInitialiseView : CChangingStateComponentInitialiseCalls {void Initialise();};
-void CViewportInitialiseView::Initialise() {
-    CChangingStateComponentInitialiseCalls::Initialise();
-    SizeX=(float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameWidth(GraphicIndex,0);
-    SizeY=(float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameHeight(GraphicIndex,0);
+void CViewport::Initialise()
+{
+    CChangingStateComponent::Initialise();
+    Size.X = (float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameWidth(GraphicIndex, 0);
+    Size.Y = (float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameHeight(GraphicIndex, 0);
 }
 }

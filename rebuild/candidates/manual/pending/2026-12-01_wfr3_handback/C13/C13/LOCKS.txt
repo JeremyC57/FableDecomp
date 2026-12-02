@@ -1,0 +1,8 @@
+2026-12-02T04:42:43Z claim OK 005546f0
+2026-12-02T04:42:43Z claim OK 00aa4ca0
+2026-12-02T04:42:43Z claim OK 00a98af0
+2026-12-02T04:46:44Z claim OK 0054e640
+2026-12-02T04:47:19Z release RELEASED 00aa4ca0 (probe matched, but the unit cannot close: other emitters / header lane, not edited)
+2026-12-02T04:47:19Z release RELEASED 00a98af0 (probe matched, but the unit cannot close: other emitters / header lane, not edited)
+2026-12-02T04:58:25Z release RELEASED 005546f0 (handed in batches/C13)
+2026-12-02T04:58:25Z release RELEASED 0054e640 (handed in batches/C13)

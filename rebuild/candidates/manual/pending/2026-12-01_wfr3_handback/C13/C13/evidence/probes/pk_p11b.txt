@@ -1,0 +1,6 @@
+# leaf ?Initialise@CViewport@NUISystem@@UAEXXZ  source_a=yes  
+EQ	EQ	00419108	a2,b	pickany	44	44	n	n	?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ
+EQ	EQ	004194b5	b	pickany	5	5	n	n	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+EQ	EQ	0041ba30	b	pickany	25	25	n	n	??0?$CCountedPointer@VCGraphicDataBank@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCGraphicDataBank@@@@QBEPAVCGraphicDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetGraphicsBank@CManager@NUISystem@@QAE?AV?$CCountedPointer@VCGraphicDataBank@@@@XZ

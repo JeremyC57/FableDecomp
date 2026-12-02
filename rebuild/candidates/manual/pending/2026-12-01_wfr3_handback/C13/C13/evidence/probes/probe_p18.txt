@@ -1,0 +1,2 @@
+00a98af0   RELOCATION_MATCH PASS   ReadFromFile
+  00a98af0 RELOCATION_MATCH C3DAnimFileRootChunk::?ReadFromFile@C3DAnimFileRootChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z

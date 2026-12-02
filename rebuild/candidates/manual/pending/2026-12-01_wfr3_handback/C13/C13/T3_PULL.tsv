@@ -1,0 +1,3 @@
+tag	address	line	action	note
+nf294	0x0052c920	270	close	entry 42 done: the global local struct CChangingStateComponent of 0x005546F0 is gone (the row is on engine/NUISystem_CMorphingSprite.h and calls the protected virtual base ?ProcessChangeState@CChangingStateComponent@NUISystem@@MAEXXZ qualified; u9); 0x0052C920 split_fixable -> agree_pdb in the dry run
+nf384	0x00547360	2950	keep	names target 0x0052C730 (reason column) beside binders 0x00547360 / 0x00547160 / 0x0041A8D0 / 0x00546690, none of them a batch row; batch row 0x0054E640 (another binder of 0x0052C730) drops the CChangingStateComponentInitialiseCalls stand-in, so 0x0052C730 narrows 3 -> 2 (still split_fixable); 0x00547360 waits for FOLLOWUPS C13-F4; no change to this line

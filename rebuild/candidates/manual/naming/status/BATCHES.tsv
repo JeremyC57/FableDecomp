@@ -354,7 +354,6 @@ T1	other	CPersistTraits	6	6	engine/CPersistTraits.h	0040fef0 00614080 00614290 0
 T1	other	CUserProfileManager	6	6	engine/CUserProfileManager.h	00406cc0 004071c0 00407370 00407cd0 0040a740 0040d2a0
 T1	other	GetAllThingsInRoughArea	6	7		0063fd40 007197c0 00725f10 008e3eb0 0091a750 00978250
 T1	other	CBasicString	5	8		00411570 004115a0 009a0080 009a01c0 009a0460
-T1	other	CChangingStateComponent	5	10		0052c730 0052c920 0052cab0 0052ccf0 0052cf40
 T1	other	CModeBase	5	14		00739e20 0073a760 0073a7d0 0073ac50 012673cc
 T1	other	CQuestManager	5	6	engine/CQuestManager.h	004af670 004b0160 004b1d30 004b2ca0 004b4260
 T1	other	CScriptThing	5	29	engine/CScriptThing.h	004aa840 004abe90 007046d0 01238c8c 0143e8e0
@@ -365,6 +364,7 @@ T1	other	CThingCreatureBase	5	8	engine/CThingCreatureBase.h	00661d20 00662a00 00
 T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
 T1	other	remove_if	5	5		004b91a0 004b9250 00711800 007118c0 0073e790
 T1	other	CBaseIntelligentPointer	4	52		00a01b10 00a01b50 00a01b90 00a01c10
+T1	other	CChangingStateComponent	4	8		0052c730 0052cab0 0052ccf0 0052cf40
 T1	other	CCombatActionBase	4	10	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
 T1	other	CPlayerGui	4	6	engine/CPlayerGui.h	004374d0 00438010 00438440 00438570
 T1	other	CResource	4	6	engine/CResource.h	009fbec0 009fbf20 009fbf70 009fc550
@@ -1796,7 +1796,6 @@ T3	other	CV_BeardyBaldyScript	1	1	engine/CV_BeardyBaldyScript.h	00e50650
 T3	other	CV_HeroDuelScript	1	1		00e9a270
 T3	other	CVertexBufferBase	1	2	engine/CVertexBufferBase.h	00ac20d0
 T3	other	CVideoSys	1	1	engine/CVideoSys.h	00a3b1a0
-T3	other	CViewport	1	1		0054e640
 T3	other	CVillageMemberDef	1	1	engine/CVillageMemberDef.h	004da7ad
 T3	other	CVillagePeopleDef	1	1	engine/CVillagePeopleDef.h	00453ae0
 T3	other	CWaterPatchMesh	1	1	engine/CWaterPatchMesh.h	00beaa30

@@ -99,7 +99,7 @@ line	tag	address	correct_symbol	status	other_spellings
 98	522	005d87b6	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@2@U32@ABU?$pair@$$CBKJ@2@@Z	closed	
 99	522	0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z	closed	
 100	522	0042d5b1	??A?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEAAVCUIState@NUISystem@@ABK@Z	closed	
-101	522	0052c730	?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ	partial	?Initialise@CChangingStateComponent@@QAEXXZ || ?Initialise@CChangingStateComponentInitialiseCalls@NUISystem@@QAEXXZ
+101	522	0052c730	?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ	partial	?Initialise@CChangingStateComponent@@QAEXXZ
 102	522	00414ea0	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ	partial	??1?$vector@UCCharString@NFoot008f7bd0@@@NFoot008f7bd0@@QAE@XZ || ??1CCharStringVector@@QAE@XZ || ?AutoTinyScalarDestructor_00414ea0@@YIXPAX@Z || ?CMember_dtor_00414ea0@@YIXPAUCMember@@@Z || ?CSub_dtor@@YIXPAUCSub@@@Z || ?DestructMember_00414ea0@@YIXPAX@Z || @CGlobalDef_dtor_100@4 || @FableH1_5c281c@4 || @Sub_dtor_00414ea0@4 || @sub_A@4
 103	522	00440c40	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	partial	??1?$vector@VCConversation@@U?$allocator@VCConversation@@@std@@@std@@QAE@XZ || ??1CPrimitiveHandleVector@@QAE@XZ || ??1CRetailHandleVector@@QAE@XZ || ??1CRetailHandleVector@NPlayerGui@@QAE@XZ || ??1InnerMember@@QAE@XZ || ?DestructFirstMember_00440c40@@YIXPAX@Z || ?SubObj_dtor@@YIXPAUSubObj@@@Z || @FableBaseDtor_006568bb@4
 104	522	005bade1	??$GetSubDef@VCInventoryItemDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCInventoryItemDef@@@@@Z	closed	
@@ -7050,7 +7050,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9090	land1011ep	00669d30	?GetEffectFromString@CSpecialEffectsDef@@QBE_NABVCCharString@@AAJ@Z	closed	
 9091	land1011ep	00ae9450	??0?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z	partial	??0CEmitterPointer@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
 9092	land1011ep	00a0d2b0	?AddToInterface@CAInputProcess@@UAE_NAAVCInputProcessManager@@@Z	closed	
-9095	land1011ep	0052c730	?Initialise@CComponent@NUISystem@@UAEXXZ	open	?Initialise@CChangingStateComponent@@QAEXXZ || ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ || ?Initialise@CChangingStateComponentInitialiseCalls@NUISystem@@QAEXXZ
+9095	land1011ep	0052c730	?Initialise@CComponent@NUISystem@@UAEXXZ	open	?Initialise@CChangingStateComponent@@QAEXXZ || ?Initialise@CChangingStateComponent@NUISystem@@UAEXXZ
 9097	land1011ep	00438230	?ClearEffects@...@NPlayerGui@@	open	?ClearGui@CPlayerGui@@QAEXXZ
 9098	land1011eq	00adf5b0	?SaveStateToInterpolateFrom@CParticleProgram@@QAEXAAVCParticleSimulation@@@Z	closed	
 9099	land1011eq	00b840a0	?resize@?$vector@V?$CCountedPointer@VCParticleSimulation@@@@V?$allocator@V?$CCountedPointer@VCParticleSimulation@@@@@std@@@std@@QAEXI@Z	closed	
