@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Lookup@CSymbolMap@@QBE_NABVCCharString@@PAJ@Z	009e5170	009ad410	unit u7: 0x009AD410 calls the target through engine/CSymbolMap.h FindSymbol (the PDB self, tabled under 0x009E2590); census evidence/census/oldspelling_census.txt: no other landed emitter (0x006F9AC0 / 0x006F9B50 declare Lookup(name, long*) but never call it)
+delete	?SetState@CTCStealthState@@QAEXJJJMJ@Z	0071aab0	0093c420	unit u19: 0x0093C420 calls the target through engine/CTCEmoteIcon.h SetEmoteIcon (the PDB self, tabled under 0x006D4FD0); census: no other landed emitter (the stand-in is only in this row and its self-contained test)

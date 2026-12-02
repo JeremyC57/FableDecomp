@@ -1,0 +1,15 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00f37390	CSurfaceNative	PD3DSurface	4	CSurface	PD3DSurface	4	SAME_OFFSET
+00f37390	CSurfaceNative	AllocationSource	8	CSurface	AllocationSource	8	SAME_OFFSET
+00f37390	CSurfaceNative	sizeof	sizeof=16	CSurface	sizeof	sizeof=16	SAME_OFFSET
+00b27ee0	CSurfaceNative	PD3DSurface	4	CSurface	PD3DSurface	4	SAME_OFFSET
+00b27ee0	CSurfaceNative	AllocationSource	8	CSurface	AllocationSource	8	SAME_OFFSET
+00b27ee0	CSurfaceNative	sizeof	sizeof=16	CSurface	sizeof	sizeof=16	SAME_OFFSET
+00f37390	CGPUScratchBufferTextureManager::CResourceEntry	Surface	8	CGPUScratchBufferTextureManager::CResourceEntry	Surface	8	SAME_OFFSET
+00f37390	CGPUScratchBufferTextureManager::CResourceEntry	sizeof	sizeof=44	CGPUScratchBufferTextureManager::CResourceEntry	sizeof	sizeof=44	SAME_OFFSET
+00b27ee0	CEngine	ScratchZBuffersD24S8	332	CEngine	ScratchZBuffersD24S8	332	SAME_OFFSET
+00b27ee0	CEngine	sizeof	sizeof=344	CEngine	sizeof	sizeof=344	SAME_OFFSET
+00b27ee0	CRetailArray<CSurfaceNative *>	first	0	std::vector<CSurface *>	_M_start	0	SAME_OFFSET
+00b27ee0	CRetailArray<CSurfaceNative *>	last	4	std::vector<CSurface *>	_M_finish	4	SAME_OFFSET
+00b27ee0	CRetailArray<CSurfaceNative *>	end_of_storage	8	std::vector<CSurface *>	_M_end_of_storage._M_data	8	SAME_OFFSET
+00b27ee0	CRetailArray<CSurfaceNative *>	sizeof	sizeof=12	std::vector<CSurface *>	sizeof	sizeof=12	SAME_OFFSET

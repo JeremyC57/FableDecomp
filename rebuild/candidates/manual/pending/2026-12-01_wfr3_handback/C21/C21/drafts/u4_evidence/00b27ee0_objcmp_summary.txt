@@ -1,0 +1,1 @@
+00b27ee0	leaf=[?GetScratchZBufferD24S8@CEngine@@QAEAAVCSurface@@J@Z] defined=[?GetScratchZBufferD24S8@CEngine@@QAEAAVCSurface@@J@Z ]	LEAF RAW_EQUAL 305/305 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=6

@@ -1,9 +1,9 @@
 // CDefinitionManager::GetDefGlobalIndexFromName(const CCharString& name) const -- the global def index of a def name: through the name-CRC map when it is populated, otherwise by asking the definition symbol map; 0 for an empty name or an unknown one
-// Leaf: GetDefGlobalIndexFromName
+// Leaf: ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AD410, length 141 bytes.
 // Callees: Calc @ 0x004014A0 (`__fastcall(seed, chars, length)`, CRC-32 over the table at 0x0129A168),
 // CVectorMap<unsigned long, long>::LowerBound(const unsigned long&) @ 0x009B21F0 (manifest names the CDefString
-// instantiation; identical bodies), CSymbolMap lookup (name, long* out) @ 0x009E5170 (manifest "SymbolMap_Lookup").
+// instantiation; identical bodies), CSymbolMap::FindSymbol(const CCharString&, long&) const @ 0x009E5170 (manifest "SymbolMap_Lookup").
 // Layout (Ego_r.pdb with retail 12-byte vectors): PDefinitionSymbolMap (CCountedPointer<CSymbolMap>: Object +0x60,
 // Info +0x64), NameCRCToIndexMap (CVectorMap<unsigned long, long>: first +0x68, last +0x6c) -- modelled locally.
 // Shape: the empty-name test is the two-step accessor (null block, then zero length) with duplicated `return 0` tails;
@@ -79,9 +79,11 @@ __declspec(noinline) SNameIndex* CNameCRCToIndexMap::LowerBound(const unsigned l
     return first;
 }
 #pragma auto_inline(on)
-class CSymbolMap { public:
-    bool Lookup(const CCharString& name, long* value) const;  // 0x009E5170
-};
+// wfr3 C21 (2026-12-02): the row-local CSymbolMap `Lookup(name, long*)` stand-in replaced by engine/CSymbolMap.h's HP18 declaration
+//   of Ego_r.pdb / FableWin.pdb ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z (0x009E5170; declaration only, beside the row-local
+//   CCharString model).
+#define FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS
+#include "engine/CSymbolMap.h"
 
 struct CSymbolMapPointer {                          // CCountedPointer<CSymbolMap>
     CSymbolMap* Object;                             // +0x00
@@ -108,7 +110,7 @@ long CDefinitionManager::GetDefGlobalIndexFromName(const CCharString& name) cons
             return it->second;
     }
     else {
-        if (PDefinitionSymbolMap->Lookup(name, &index))
+        if (PDefinitionSymbolMap->FindSymbol(name, index))
             return index;
     }
     return 0;

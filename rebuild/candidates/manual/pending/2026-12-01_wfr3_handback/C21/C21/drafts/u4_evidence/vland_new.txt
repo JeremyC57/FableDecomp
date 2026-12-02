@@ -1,0 +1,4 @@
+00f37390   RELOCATION_MATCH PASS   AllocateDepthBufferSurface
+00b27ee0   RELOCATION_MATCH PASS   GetScratchZBufferD24S8
+  00f37390 RELOCATION_MATCH CGPUScratchBufferTextureManager::?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@@Z
+  00b27ee0 RELOCATION_MATCH CEngine::?GetScratchZBufferD24S8@CEngine@@QAEAAVCSurface@@J@Z

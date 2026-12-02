@@ -684,7 +684,6 @@ T1	other	CStackEntry	1	1		01277ff0
 T1	other	CStringParser	1	1	engine/CStringParser.h	009ba790
 T1	other	CSubComponentBase	1	1		012758f4
 T1	other	CSubtitledMessage	1	2	engine/CSubtitledMessage.h	004cebb0
-T1	other	CSymbolMap	1	1	engine/CSymbolMap.h	009e5170
 T1	other	CSystemRegistry	1	2	engine/CSystemRegistry.h	013bca28
 T1	other	CTCAvoidRegionExit	1	1	engine/CTCAvoidRegionExit.h	007e9250
 T1	other	CTCBattleCharge	1	1	engine/CTCBattleCharge.h	007a73f0
@@ -694,7 +693,6 @@ T1	other	CTCCameraPointShapeActivationBase	1	6		0123aedc
 T1	other	CTCContainerRewardHero	1	1	engine/CTCContainerRewardHero.h	0074e6b0
 T1	other	CTCCreatureGenerator	1	2	engine/CTCCreatureGenerator.h	013bad54
 T1	other	CTCCreatureGroup	1	2	engine/CTCCreatureGroup.h	004e5c71
-T1	other	CTCEmoteIcon	1	1	engine/CTCEmoteIcon.h	0071aab0
 T1	other	CTCGatherPointBase	1	1	engine/CTCGatherPointBase.h	007ffdb0
 T1	other	CTCGraphicAppearanceAnimatedMesh	1	1		0077b250
 T1	other	CTCHeroAttachableAppearanceModifiers	1	1	engine/CTCHeroAttachableAppearanceModifiers.h	00706290

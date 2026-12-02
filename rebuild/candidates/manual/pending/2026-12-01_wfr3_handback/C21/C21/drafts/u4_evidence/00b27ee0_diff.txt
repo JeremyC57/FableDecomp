@@ -1,0 +1,24 @@
+# defined: lost / gained
+< ??0CSurfaceNative@@QAE@XZ
+< ??A?$CRetailArray@PAUCSurfaceNative@@@@QAEAAPAUCSurfaceNative@@I@Z
+> ??0CSurface@@QAE@XZ
+> ??A?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QAEAAPAVCSurface@@I@Z
+> ??_7CSurface@@6B@
+> ??_GCSurface@@UAEPAXI@Z
+< ?size@?$CRetailArray@PAUCSurfaceNative@@@@QBEIXZ
+> ?begin@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QAEPAPAVCSurface@@XZ
+> ?size@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QBEIXZ
+# undefined: lost / gained
+> ??3@YAXPAX@Z
+> ??_ECSurface@@UAEPAXI@Z
+> ??_GCSurface@@UAEPAXI@Z
+< ?InitialiseAsDepthBuffer@CSurfaceNative@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N@Z
+< ?g_CSurfaceVtable@@3PAPAXA
+< ?resize@?$CRetailArray@PAUCSurfaceNative@@@@QAEXIABQAUCSurfaceNative@@@Z
+> ?InitialiseAsDepthBuffer@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@_N@Z
+> ?Uninitialise@CSurface@@QAEXXZ
+> ?resize@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QAEXIABQAVCSurface@@@Z
+# vt/dtor defs HEAD: 0 new: 2
+0a1,2
+> ??_7CSurface@@6B@
+> ??_GCSurface@@UAEPAXI@Z

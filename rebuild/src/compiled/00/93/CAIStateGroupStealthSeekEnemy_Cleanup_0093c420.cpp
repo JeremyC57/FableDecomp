@@ -7,7 +7,7 @@
 // and if the enemy is still alive with interface 0x36, tell that component the creature stopped seeking it.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0093C420, length 180 bytes (+ int3 padding).
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (two inlined lookups: type 0x45, bit 5 of the dword at +0x28; type 0x36,
-// bit 22 of +0x24), the 0x45 component's setter @ 0x0071AAB0 (8, 0, 0, 1.0f, 0xFF), CBaseIntelligentPointer::GetPItem
+// bit 22 of +0x24), the 0x45 component's CTCEmoteIcon::SetEmoteIcon @ 0x0071AAB0 (EMOTE_PRIORITY_NONE, 0, 0.0f, 1.0f, 0xFF), CBaseIntelligentPointer::GetPItem
 // @ 0x00A01B50 (IS_THING_ALIVE, then the thing), the 0x36 component's CTCStealth::SetAsInDanger @ 0x00747B80.
 // Shape: both lookups are the out-parameter GetInterface whose entry pick is one end/hit ternary (the 0x45 component
 // lands in eax, `mov ecx,eax` after the pushes; the 0x36 component loads straight into ecx between the two brain
@@ -67,11 +67,14 @@ inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
     return false;
 }
 
-struct CTCStealthState {                        // the interface-0x45 component
-    void SetState(long mode, long a, long b, float weight, long alpha);   // 0x0071AAB0
-};
 #define FABLE_RETAIL_NSTEALTH_EDANGERSTATUS
 #include "engine/CTCStealth.h"                   // the interface-0x36 component: CTCStealth::SetAsInDanger 0x00747B80
+// wfr3 C21 (2026-12-02): the interface-0x45 component is CTCEmoteIcon (TCI_EMOTEICON), included after engine/CTCStealth.h
+//   so its contract defaults do not reach that header; the row-local CTCStealthState::SetState
+//   stand-in replaced by engine/CTCEmoteIcon.h's Ego_r.pdb / FableWin.pdb
+//   ?SetEmoteIcon@CTCEmoteIcon@@QAEXW4EEmotePriority@1@JMME@Z (0x0071AAB0): priority 8 = EMOTE_PRIORITY_NONE, icon 0, 0.0f, 1.0f, 0xFF.
+#define FABLE_RETAIL_EXPRESSION_INIT_PASS29
+#include "engine/CTCEmoteIcon.h"
 
 struct CAIStateGroup_StealthSeekEnemy : CAIStateGroupBase {
     CIntelligentPointer<CThing> PEnemy;            // +0x14
@@ -82,9 +85,9 @@ struct CAIStateGroup_StealthSeekEnemy : CAIStateGroupBase {
 
 void CAIStateGroup_StealthSeekEnemy::Cleanup()
 {
-    CTCStealthState* stealth;
-    if (PBrain->PCreature->GetTC(TCI_EMOTEICON, &stealth))
-        stealth->SetState(8, 0, 0, 1.0f, 0xff);
+    CTCEmoteIcon* emote;
+    if (PBrain->PCreature->GetTC(TCI_EMOTEICON, &emote))
+        emote->SetEmoteIcon(CTCEmoteIcon::EMOTE_PRIORITY_NONE, 0, 0.0f, 1.0f, 0xff);
     if (IS_THING_ALIVE(PEnemy)) {
         CThing* enemy = PEnemy.Get();
         CTCStealth* stealth;

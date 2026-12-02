@@ -1,0 +1,15 @@
+# W3C21 locks (naming_batch/lock.sh, owner W3C21), in order taken; all released at the end
+OK 009ad410	u7 binder (ported)
+OK 0093c420	u19 binder (ported)
+OK 00a44740	u5 binder (draft copy only, then held: never edited)
+OK 00f37390	u4 binder (drafted and gated, withdrawn to header_lane)
+OK 00b27ee0	u4 binder (drafted and gated, withdrawn to header_lane)
+RELEASED 009ad410
+RELEASED 0093c420
+RELEASED 00a44740
+RELEASED 00f37390
+RELEASED 00b27ee0
+OK 009ad410	retaken for the two-row rebuild of batches/C21
+OK 0093c420	retaken for the two-row rebuild of batches/C21
+RELEASED 009ad410
+RELEASED 0093c420

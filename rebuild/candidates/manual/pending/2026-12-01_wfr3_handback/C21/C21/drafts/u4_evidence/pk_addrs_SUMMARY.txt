@@ -1,0 +1,3 @@
+pk_all --addrs (??_GCSurface@@UAEPAXI@Z at 0x0041C9C0, retail CSurface vftable 0x0122F84C slot 0 per rebuild/manifest/rtti-vtables-full.tsv) on the final u4 objects:
+00f37390 EQ EQ 0041c9c0 o pickany 36 36 n n ??_GCSurface@@UAEPAXI@Z ; NEQ lines: 0
+00b27ee0 EQ EQ 0041c9c0 o pickany 36 36 n n ??_GCSurface@@UAEPAXI@Z ; NEQ lines: 0

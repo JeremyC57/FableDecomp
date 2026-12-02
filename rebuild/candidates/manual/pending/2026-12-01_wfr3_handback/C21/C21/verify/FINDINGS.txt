@@ -1,0 +1,17 @@
+C21 verifier (2026-12-02). Rows 009ad410, 0093c420. Verdict: both may land; no block, no fix.
+- orig/ cmp-equal to repo HEAD sources; diffs are the callee-class port only (009ad410: row-local CSymbolMap{Lookup(name,long*)} -> engine/CSymbolMap.h HP18 FindSymbol;
+  0093c420: row-local CTCStealthState{SetState} -> engine/CTCEmoteIcon.h SetEmoteIcon(EMOTE_PRIORITY_NONE,...)). Other row-local models (CDefinitionManager, CCharString,
+  CSymbolMapPointer, CAIBrain, CAIStateGroupBase, CAIStateGroup_StealthSeekEnemy) text-unchanged from HEAD (precedent C01/C03: kept-unchanged + strict not worse).
+- Names: ?FindSymbol@CSymbolMap@@QBE_NABVCCharString@@AAJ@Z and ?SetEmoteIcon@CTCEmoteIcon@@QAEXW4EEmotePriority@1@JMME@Z are in egor + fablewin PDB sets verbatim and equal the
+  target rows' own Leaf lines (0x009E5170, 0x0071AAB0). Neither target in fold_list.tsv. TCI_EMOTEICON = 69 = 0x45. DESCRIPTIVE empty is correct.
+- vland --recheck-landed own payloads (pair.sh): non-strict HEAD/new RELOCATION_MATCH PASS x2; strict HEADER_POLICY x2 both sides (new drops the CSymbolMap SHARED_HEADER and both RELOC_NAME warnings).
+- purity genuine x2 (purity1.py). No __asm/naked/_emit/volatile; noinline count unchanged.
+- Census: ?Lookup@CSymbolMap@@...PAJ@Z only declared (never called) in 006f9ac0/006f9b50; CTCStealthState only in 0093c420 + its self-contained test. reloc_bindings has one witness each.
+- Definer: new strong symbols none; gained ??$GetTC@VCTCEmoteIcon@@... is pick-any NOADDR leafref n reach n.
+- T3: rows + relocation targets (004014a0 009b21f0 009e5170 0040f020 0071aab0 00747b80 00a01b50 0129a168 0129aaf4) and spellings: lines 714, 1021 only, both in T3_PULL.
+- Claims/HOLDS/UNMATCHED: no open claim, hold or B row names a batch row or target.
+- Shape: RESULTS 2 ACCEPT (old=new), UNITS 3 cols, EXPECTED_MOVES 2 real moves matching trkdiff, tests/ empty (D1 R-WFB1-TEST debt). No retail bytes / oracle / record dumps.
+- Own definer check (objs.sh, my compiles, HEAD v new objects; llvm-nm/llvm-readobj): 009ad410 defined externals identical, undefined Lookup->FindSymbol only;
+  0093c420 defined GetTC<CTCStealthState> -> GetTC<CTCEmoteIcon> (.text COMDAT Selection Any), undefined SetState->SetEmoteIcon only. No new strong symbol.
+- Census also over rebuild/include: no Lookup(const CCharString&, long*) declaration on CSymbolMap (only a comment in CSymbolMap.h). 178 hold files (C01 list): none names a batch row or target. Locks: owner files read `released`.
+- Note: 009ad410's kept row-local CSymbolMapPointer::Object (text `CSymbolMap*`, unchanged) now points at the engine CSymbolMap; unlike u4 no owner member text was retyped.

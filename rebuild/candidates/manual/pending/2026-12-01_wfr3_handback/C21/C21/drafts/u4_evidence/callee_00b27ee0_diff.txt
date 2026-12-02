@@ -1,0 +1,10 @@
+2,3c2,3
+< 009f32a0	?InitialiseAsDepthBuffer@CSurfaceNative@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N@Z	x1
+< 00b2aab0	?resize@?$CRetailArray@PAUCSurfaceNative@@@@QAEXIABQAUCSurfaceNative@@@Z	x1
+---
+> 009f32a0	?InitialiseAsDepthBuffer@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@_N@Z	x1
+> 00b2aab0	?resize@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QAEXIABQAVCSurface@@@Z	x1
+5c5
+< 0122f84c	?g_CSurfaceVtable@@3PAPAXA	x1
+---
+> 0122f84c	??_7CSurface@@6B@	x1

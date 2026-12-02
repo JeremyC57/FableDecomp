@@ -1,0 +1,3 @@
+00f36d30	EQ	EQ	0041c9c0	o	pickany	36	36	n	n	??_GCSurface@@UAEPAXI@Z
+00b72180	EQ	EQ	0041c9c0	o	pickany	36	36	n	n	??_GCSurface@@UAEPAXI@Z
+009faf70	EQ	EQ	0041c9c0	o	pickany	36	36	n	n	??_GCSurface@@UAEPAXI@Z

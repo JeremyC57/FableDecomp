@@ -33586,7 +33586,6 @@ _D3DXCreateTextureFromFileExW@56	00bfefd4	009fa340
 ??$random_shuffle@PAPAVCCard@@@std@@YIXPAPAVCCard@@0@Z	007d7860	008f10b0
 ?HideMesh@CTCTavernGame@@SIXPAVCThing@@@Z	005e9b10	008f10b0
 ??$_M_range_insert@PAPAVCCard@@@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEXPAPAVCCard@@00ABUforward_iterator_tag@1@@Z	008f28a0	008f2280
-?SetState@CTCStealthState@@QAEXJJJMJ@Z	0071aab0	0093c420
 ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@ABE_NABVCTCPerceiveThing@@@Z	0093c4e0	0093c830
 ?MoveTowardsEnemy@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	0093c7b0	0093c830
 ?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	0093c6d0	0093c830
@@ -38427,7 +38426,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ?_M_insert@?$_Rb_tree@VCWideString@@V1@U?$_Identity@VCWideString@@@std@@U?$less@VCWideString@@@3@@std@@AAE?AU?$_Rb_tree_iterator@VCWideString@@@2@PAU_Rb_tree_node_base@2@0ABVCWideString@@0@Z	009aa900	009aaeb0
 ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@2@0@Z	009aaf70	009ab020
 ??0CElement60_009de890@@QAE@ABU0@@Z	009de890	009e1870
-?Lookup@CSymbolMap@@QBE_NABVCCharString@@PAJ@Z	009e5170	009ad410
 ??0?$fpair_00a03bb0@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@QAE@XZ	00a03bb0	00445920
 ??FSIterator@N_00a20fe0@@QAEAAU01@XZ	00a20fe0	00a221b0
 ??$__copy@PBVCLipSyncPhoneme@@PAV1@H@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	00a484b0	00a4a520

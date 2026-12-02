@@ -17686,7 +17686,7 @@ address	symbol	status	leaf_given
 009acce0	?GetDefClassTypeNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z	MATCH	?GetDefClassTypeNameFromGlobalIndex@CDefinitionManager@@QBE?AVCDefString@@J@Z
 009ad2e0	?FindFactionBySymbolName@CFactionDatabase@@QAEPAUCCountedPointer_CFaction@@ABVCCharString@@@Z	RELOCATION_MATCH	FindFactionBySymbolName
 009ad350	?FindMapValueAt78@CUnattributed_009ad350@@QAEPAXK@Z	RELOCATION_MATCH	FindMapValueAt78
-009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	GetDefGlobalIndexFromName
+009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
 009ad4a0	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
 009ad510	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z
 009ad580	?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@ABVCCharString@@@Z	RELOCATION_MATCH	?GetPDefClassInfo@CDefinitionManager@@

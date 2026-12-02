@@ -1,0 +1,17 @@
+# defined: lost / gained
+< ??0CSurfaceNative@@QAE@XZ
+> ??0CSurface@@QAE@XZ
+> ??_7CSurface@@6B@
+> ??_GCSurface@@UAEPAXI@Z
+# undefined: lost / gained
+> ??3@YAXPAX@Z
+> ??_ECSurface@@UAEPAXI@Z
+> ??_GCSurface@@UAEPAXI@Z
+< ?CreateDepthBufferSurface@CSurfaceNative@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N@Z
+< ?g_CSurfaceVtable@@3PAPAXA
+> ?InitialiseAsDepthBuffer@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@_N@Z
+> ?Uninitialise@CSurface@@QAEXXZ
+# vt/dtor defs HEAD: 0 new: 2
+0a1,2
+> ??_7CSurface@@6B@
+> ??_GCSurface@@UAEPAXI@Z

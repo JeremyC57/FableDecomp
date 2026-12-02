@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0093c420   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093c420   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093c420   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_StealthSeekEnemy (engine/CAIStateGroup_StealthSeekEnemy.h)
+0093c420   RELOCATION_MATCH PASS   Cleanup
+009ad410   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009ad410   RELOCATION_MATCH PASS   GetDefGlobalIndexFromName
+
+WINS: 2
+  0093c420 RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::?Cleanup@CAIStateGroup_StealthSeekEnemy@@EAEXXZ
+  009ad410 RELOCATION_MATCH CDefinitionManager::?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
