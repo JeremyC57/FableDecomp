@@ -1,0 +1,7 @@
+round 2 (2026-12-02 ~03:44Z), compiled like verify_and_land.behaviour_of (/Od /W3), FABLE_HDR_OVERLAY=UNITS/SPELL/HEADERS/rebuild/include:
+NEW/tests/005458a0_test.cpp: RUN rc 0 005458a0_TEST PASS (22 cases)
+mutation 1 (insert point spell_index instead of spell_index + 1): RUN rc 1 (FAIL: insert point)
+mutation 2 (dropped BaseSpells[count] = pempty): RUN rc 1 (FAIL: empty slot is added back at the matched index)
+mutation 3 (dropped the base re-add AddChildDynamically(BaseSpells[NewSpell.second], ...)): RUN rc 1 (FAIL: the matched index)
+HEAD headers (no overlay): LNK2019 ??0CDeletion@NUISystem@@QAE@ABV01@@Z and ??0CDeletion@NUISystem@@QAE@XZ, LNK1120 (the row needs the unit)
+vland ns / st (the catalog PassPattern 005458a0_TEST PASS): behav PASS in both (evidence/vland_final.txt)

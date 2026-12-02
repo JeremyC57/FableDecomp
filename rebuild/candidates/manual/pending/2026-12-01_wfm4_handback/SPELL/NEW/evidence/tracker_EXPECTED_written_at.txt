@@ -1,0 +1,2 @@
+2026-12-02T03:47:12Z round 2 (row text and unit headers changed; self, callees and relocation pairs unchanged)
+EXPECTED_MOVES: none. NEW stage: 0x005458A0 None -> agree_pdb 1 y (its own new record); every relocation target keeps status and spelling count; 0 new splits. UNITS stage (header-only): no record changes at all.

@@ -1,0 +1,14 @@
+43a44,56
+> #if defined(FABLE_RETAIL_CDELETION_SIZE_BODIES) && defined(FABLE_RETAIL_CDELETION) && !defined(FABLE_RETAIL_CDELETION_INLINE) && !defined(FABLE_RETAIL_CDELETION_BODIES)
+> // Opt-in (wfm4 SPELL probe; row 0x005458A0). Fidelity: scaffolding, not retail. The two declared constructors with their bodies,
+> // compiled size-optimised so the pick-any copies equal owners 0x0042BED4 / 0x0042CD84 (size TU bodies) while callers may expand them.
+> // optimize("", on) restores the command line (VC7.1 has no push / pop for optimize).
+> #ifdef _MSC_VER
+> #pragma optimize("s", on)
+> #endif
+> inline NUISystem::CDeletion::CDeletion() { }
+> inline NUISystem::CDeletion::CDeletion(const CDeletion& other) : Method(other.Method), AssociatedParents(other.AssociatedParents) { }
+> #ifdef _MSC_VER
+> #pragma optimize("", on)
+> #endif
+> #endif

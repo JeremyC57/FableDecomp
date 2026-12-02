@@ -1,0 +1,4 @@
+== sandbox HEAD v sandbox HEAD + NEW 0x005458A0 (round 2, at current HEAD; the UNITS stage is header-only and moves no tracker input)
+CHANGED 005458a0	None -> agree_pdb	1	y   (NEW's own record, absent from the base: land_check counts it as a move; NEW/EXPECTED_MOVES.tsv lists it, as stated in tracker_EXPECTED_written_at.txt before the run)
+other moves: 0 ; new splits: 0
+agree_pdb 32,941 -> 32,942

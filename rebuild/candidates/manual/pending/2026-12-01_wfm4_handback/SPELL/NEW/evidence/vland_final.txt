@@ -1,0 +1,9 @@
+graded 2026-12-02T03:56:47Z, no landing in progress (marker absent before and after), FABLE_HDR_OVERLAY=UNITS/SPELL/HEADERS/rebuild/include (final unit headers), row sha1 1e2b2d3d97
+005458a0	ns	rc=0	005458a0 RELOCATION_MATCH PASS AssignSpell	1e2b2d3d97	
+005458a0	st	rc=0	005458a0 RELOCATION_MATCH PASS AssignSpell	1e2b2d3d97	
+--- strict log tail
+addr       parity           behav  name
+005458a0   RELOCATION_MATCH PASS   AssignSpell
+
+WINS: 1
+  005458a0 RELOCATION_MATCH NUISystem::CSpellContainer::?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z

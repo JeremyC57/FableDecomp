@@ -1,0 +1,7 @@
+Written before the runs (wfm4 SPELL round 2, 2026-12-02T03:46Z). NEW = the strict object of 005458a0 (vland wd_st, row with
+FABLE_RETAIL_CDELETION_SIZE_BODIES + FABLE_RETAIL_STLP_LIST_BASE_DTOR_NUISYSTEM_CCOMPONENT_SPEED_BODY, graded on UNITS/SPELL/HEADERS).
+ext = the same 23 landed rows as round 1 (round1/EXPECT.txt), rebuilt now on HEAD + the unit headers (work/head/wdx, all 23 PASS).
+run A: set0 = ext; set1 = ext + NEW. expected: added by set 1 = 0 (as round 1: NEW's pick-any copies of the three NoDuplicates owners'
+       symbols are pairs set 0 already carries; NEW's leaf has no other definer).
+control C (planted): set0 = {NEW}; set1 = {NEW, ext 0042bed4.obj}. expected: added by set 1 = 1 (??0CDeletion@NUISystem@@QAE@XZ).
+Rerun (2026-12-02T03:57:23Z, written before it): the ~_List_base opt-in moved below fable_containers.h's last abort(); ext rebuilt on the final unit headers (work/head/wdx2) and NEW is the final strict object. Expected: A added 0; C added 1 (??0CDeletion@NUISystem@@QAE@XZ).

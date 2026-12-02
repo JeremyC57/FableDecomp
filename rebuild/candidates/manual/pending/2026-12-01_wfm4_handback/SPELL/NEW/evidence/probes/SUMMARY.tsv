@@ -1,0 +1,28 @@
+g6	leaf_v_c0: len 621 masked_bytes DIFF(1 bytes) relocs DIFF	~_List_base copy bytes: 23
+g7	leaf_v_c0: len 621 masked_bytes DIFF(298 bytes) relocs DIFF	~_List_base copy bytes: 21
+g8	leaf_v_c0: len 621 masked_bytes DIFF(303 bytes) relocs DIFF	~_List_base copy bytes: 23
+g13	leaf_v_c0: len 621 masked_bytes DIFF(1 bytes) relocs DIFF	~_List_base copy bytes: 23
+g14	leaf_v_c0: len 621 masked_bytes EQUAL relocs EQUAL	~_List_base copy bytes: 62
+g15	leaf_v_c0: len 621 masked_bytes DIFF(232 bytes) relocs DIFF	~_List_base copy bytes: 23
+g16	leaf_v_c0: len 621 masked_bytes DIFF(302 bytes) relocs DIFF	~_List_base copy bytes: 23
+g17	leaf_v_c0: len 621 masked_bytes DIFF(1 bytes) relocs DIFF	~_List_base copy bytes: 23
+g18	leaf_v_c0: len 621 masked_bytes DIFF(1 bytes) relocs DIFF	~_List_base copy bytes: 23
+g20	leaf_v_c0: len 621 masked_bytes DIFF(302 bytes) relocs DIFF	~_List_base copy bytes: 23
+g21	leaf_v_c0: len 621 masked_bytes DIFF(302 bytes) relocs DIFF	~_List_base copy bytes: 23
+g16_t60	leaf_v_c0: len 621 masked_bytes DIFF(302 bytes) relocs DIFF	~_List_base copy bytes: 23
+g16_t40	leaf_v_c0: Traceback (most recent call last):	~_List_base copy bytes: 23
+g22	leaf_v_c0: Traceback (most recent call last):	~_List_base copy bytes: none
+g23	leaf_v_c0: len 621 masked_bytes EQUAL relocs EQUAL	~_List_base copy bytes: 62
+g24	leaf_v_c0: len 621 masked_bytes DIFF(303 bytes) relocs DIFF	~_List_base copy bytes: 62
+g24 (clean recompile, no landing)	leaf_v_c0: DIFF (first DIFF reloc at +0x231 B: _M_insert_dispatch)	~_List_base copy bytes: 62
+g24 /d2inlT60	leaf_v_c0: len 621 masked_bytes DIFF(307 bytes) relocs DIFF	(preference 2 flag, pragma-free text)
+g24 /d2inlT45	leaf_v_c0: len 621 masked_bytes DIFF(307 bytes) relocs DIFF	(preference 2 flag, pragma-free text)
+g25 (CDeletion ctors in a size-mode header opt-in, overlay; row-text definitions dropped)	leaf_v_c0: EQUAL; symcmp v c0: 49 of 49 RAW_EQUAL	~_List_base copy bytes: 62
+g16_t40 / g22	leaf length 577 / 618 (fncmp traceback = unequal length)	
+round 2 (2026-12-02, no landing in progress; h1 / h2 / h3 / k3 re-run on the FINAL UNITS/SPELL/HEADERS with identical results; pk = pk_all on the probe object, symcmp = whole object v c0)
+h1 (g25 without the ~_List_base specialization)	leaf_v_c0: len 621 masked_bytes DIFF(1 bytes) relocs DIFF (+0x1AF ??1CDeletion)	pk 20 EQ 1 NEQ 27 NOADDR; symcmp 3 DIFF 46 RAW_EQUAL
+h2 (g25 without the row-end optimize("s", on))	leaf_v_c0: EQUAL	pk 7 EQ 13 NEQ 28 NOADDR (0x00429C15, 0x0042ABCA, 0x0042B4C3 leaf-referenced); symcmp 17 DIFF 1 BYTES_EQ_RELOC_DIFF 31 RAW_EQUAL
+h3 (g25 without both)	leaf_v_c0: EQUAL	pk 7 EQ 13 NEQ 28 NOADDR; symcmp as h2
+k1 (h1 + FABLE_RETAIL_STLP_LIST_BASE_DTOR_NUISYSTEM_CCOMPONENT_SPEED_BODY in fable_containers.h)	leaf_v_c0: EQUAL	pk 19 EQ 1 NEQ 28 NOADDR; symcmp 49 RAW_EQUAL; ~_List_base copy 62 B
+k2 (= the final NEW/rows/005458a0.cpp, first header placement)	leaf_v_c0: EQUAL	pk 19 EQ 1 NEQ 28 NOADDR; symcmp 49 RAW_EQUAL
+k3 (= the final NEW/rows/005458a0.cpp on the final unit headers: ~_List_base block below fable_containers.h's last abort())	leaf_v_c0: EQUAL	pk 19 EQ 1 NEQ 28 NOADDR; symcmp 49 RAW_EQUAL

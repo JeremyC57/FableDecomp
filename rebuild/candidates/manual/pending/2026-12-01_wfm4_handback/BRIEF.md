@@ -128,3 +128,8 @@ Drafts: `rebuild/candidates/manual/pending/2026-12-01_wfm2_handback/P1|P2/rows|t
   - the header's emitted copies still read EQ.
 
   The debt is recorded with a follow-up to move it into a header opt-in. A size or `optimize` pragma around an include stays a blocker (OPIN).
+
+- **R-WM4SPELL-1 / -2 (SPELL, 2026-12-02).**
+  - The 2026-11-24 "NEQ copy identical to one already landed" decision governs NEW rows. RN-W2B-1 / R502-2 hold respells of landed rows only.
+  - A row never defines a header class's members in its own text. Size-mode member bodies go in an add-only header opt-in, and a per-type template specialization goes in a fable_containers.h opt-in.
+  - An inline_depth region with an `// Inline-budget:` line is accepted.

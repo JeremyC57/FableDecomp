@@ -2305,6 +2305,25 @@ template<> inline bool bitset<274>::test(size_t n) const
     return _Unchecked_test(n);
 }
 #endif
+#ifdef FABLE_RETAIL_STLP_LIST_BASE_DTOR_NUISYSTEM_CCOMPONENT_SPEED_BODY
+// Per-type opt-in (wfm4 SPELL, R-WM4SPELL-2; row 0x005458A0 NUISystem::CSpellContainer::AssignSpell), the per-type form of NF349
+// (engine/CDefinitionManager.h GETDEF_<T>_SIZE_BODY) the other way round. Fidelity: scaffolding, not retail. A row that ends in
+// `#pragma optimize("s", on)` (so its end-of-TU template instances get their size-TU owners' bodies) also turns this destructor, an
+// end-of-TU instance, into the size body; VC7.1 then folds it whole into the implicit ~CDeletion, and AssignSpell calls ~CDeletion at
+// 0x00545A4E where retail calls ~_List_base 0x0042ABCA (and expands it at 0x00545AD9..0x00545AFC): retail's own TU compiled the /O2
+// body. VC7.1 takes a template instance's optimize mode at the end of the TU, but an explicit specialization is an ordinary definition
+// and takes the mode at its own point, here the command line's /O2. The body is the default ~_List_base above with
+// _Tp = NUISystem::CComponent*, token for token (STLport 4.6 _list.h). Define the macro before the first include of this header, with no
+// optimize pragma above that include (nf189). It sits below the header's last abort() (__stl_throw_out_of_range), beside bitset's
+// per-type specializations, so no `__LINE__` an includer routes through abort() moves (tests `#define abort() fixtureAbort(__LINE__)`).
+#if defined(FABLE_RETAIL_STLP_LIST_BASE_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE) || defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29) || defined(FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE) || defined(FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29) || defined(FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST)
+#error FABLE_RETAIL_STLP_LIST_BASE_DTOR_NUISYSTEM_CCOMPONENT_SPEED_BODY specializes the default inline ~_List_base only
+#endif
+}
+namespace NUISystem { class CComponent; }
+namespace std {
+template<> inline _List_base<NUISystem::CComponent*,allocator<NUISystem::CComponent*> >::~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }
+#endif
 // _function_base.h / _algo.h
 template<class _Arg,class _Result> struct unary_function {
     typedef _Arg argument_type;

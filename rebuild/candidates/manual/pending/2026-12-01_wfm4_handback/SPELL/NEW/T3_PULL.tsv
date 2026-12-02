@@ -1,0 +1,4 @@
+tag	line	address	unit_row	relation	action	note
+nf303	576	0x00429C15	005458a0	relocation target (column 2)	pull_and_restore	not answered: the row binds the landed self ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z (name_gate OK, split_fixable from another binder's stand-in ??0Pointer@RetailUI@@); the line is about other binders (line numbers re-grepped 2026-12-02 round 2: 576 / 2617 / 2618; no line names 0x005458A0, 0x0042ABCA or 0x00545B10)
+nf340	2617	0x00429C53	005458a0	names 0x00429C15 in its text (relocation target)	pull_and_restore	not answered: about the NEQ ~CCountedPointer copy of rows 00626110 / 00626750; this row's ~CCountedPointer copy reads EQ (pk_all 0x00429C53, 5 = 5)
+nf340	2618	0x00429C15	005458a0	relocation target (column 2)	pull_and_restore	not answered: about the NEQ ctor copy of rows 00626110 / 00626750; this row's copy reads EQ (pk_all 0x00429C15, 62 = 62, leafref y)

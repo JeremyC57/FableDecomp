@@ -405943,6 +405943,13 @@ $catalog = @(
         TestSource = '00/a7/CNavQuadTreeNode_Initialise_00a79b30_test.cpp'
         PassPattern = '00a79b30_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '005458a0'
+        Module = 'NUISystem::CSpellContainer'
+        Source = '00/54/NUISystemCSpellContainer_AssignSpell_005458a0.cpp'
+        TestSource = '00/54/NUISystemCSpellContainer_AssignSpell_005458a0_test.cpp'
+        PassPattern = '005458a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

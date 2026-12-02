@@ -1,0 +1,2 @@
+2026-12-02T03:28:47Z
+EXPECTED_MOVES: none (the new row's own record 0x005458A0 stays agree_pdb, landed n -> y; every relocation target keeps its status and spelling count; 0 new splits)

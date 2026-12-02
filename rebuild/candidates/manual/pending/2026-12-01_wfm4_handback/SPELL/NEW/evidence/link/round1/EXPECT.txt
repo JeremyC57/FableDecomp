@@ -1,0 +1,14 @@
+Written before the runs (wfm4 SPELL, 2026-12-02). NEW = the strict object of 005458a0 (vland wd_st).
+ext = HEAD objects of the 19 landed rows that define (Leaf / self_symbols) an external symbol NEW defines (definers.py: 0041c780 0041c7a0
+0041c7c0 00428b10 004291de 0042920a 00429c15 00429c53 00429c58 0042a008 0042a18f 0042ab8a 0042abaf 0042abca 0042b4c3 0042b945 0042bed4
+0042bf06 0042cd84), plus same-TU sibling 00545b10 and the three landed rows whose text defines the CDeletion constructors inline / visible
+(00627be0, 00628000 row text; 005a887d FABLE_RETAIL_CDELETION_BODIES).
+Owner selections (symcmp on the HEAD objects): NoDuplicates for 00428b10 DeleteData, 0042bed4 CDeletion(), 0042cd84 CDeletion(const&);
+every other owner is Any.
+run A: set0 = ext; set1 = ext + NEW.
+       expected: added by set 1 = 0. NEW's pick-any copies of the three NoDuplicates owners' symbols are pairs HEAD already carries
+       (set 0 lists them: a landed pick-any emitter beside each owner), every other NEW definition is pick-any beside pick-any owners,
+       and NEW's own leaf (NoDuplicates) has no other definer.
+control C (planted): set0 = {NEW}; set1 = {NEW, HEAD 0042bed4.obj}.
+       expected: added by set 1 = 1 (??0CDeletion@NUISystem@@QAE@XZ: NEW pick-any v owner NoDuplicates), proving the link reports a
+       pick-any v NoDuplicates pair.

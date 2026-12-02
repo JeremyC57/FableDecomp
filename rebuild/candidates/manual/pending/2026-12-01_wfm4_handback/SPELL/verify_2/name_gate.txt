@@ -1,0 +1,12 @@
+005458a0 NUISystem::CSpellContainer::AssignSpell RELOCATION_MATCH
+OK   0041d21b +8a    agree_pdb        ?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z
+OK   0041e5f2 +83    agree_pdb        ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+OK   00429c15 +94    split_fixable    ??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@PAVCComponent@NUISystem@@@Z   [landed: ??0Pointer@RetailUI@@QAE@PAUComponent@1@@Z]
+OK   0042abca +1af   agree_std        ??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+OK   0042b4c3 +204   agree_std        ??$_M_insert_dispatch@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1ABU__false_type@1@@Z
+OK   0042cd84 +16c   agree_pdb        ??0CDeletion@NUISystem@@QAE@ABV01@@Z
+OK   005458a0 self   agree_pdb        ?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z
+OK   00bfe9bc +c5    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea0e +146   agree_std        _malloc
+OK   00bfea14 +246   agree_std        _free
+NAME_GATE PASS

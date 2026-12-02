@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005458a0   RELOCATION_MATCH PASS   AssignSpell
+
+WINS: 1
+  005458a0 RELOCATION_MATCH NUISystem::CSpellContainer::?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z

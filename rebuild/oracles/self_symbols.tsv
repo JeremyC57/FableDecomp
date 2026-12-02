@@ -28867,3 +28867,4 @@ address	symbol	status	leaf_given
 00a85360	??$_Construct@VCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@ABV12@@Z	RELOCATION_MATCH	??$_Construct@VCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@ABV12@@Z
 004e1105	??0CTavernGameShoveHaPennyDef@@QAE@XZ	RELOCATION_MATCH	??0CTavernGameShoveHaPennyDef@@QAE@XZ
 004dd8ff	??0CCarryingDef@@QAE@XZ	RELOCATION_MATCH	??0CCarryingDef@@QAE@XZ
+005458a0	?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z	RELOCATION_MATCH	?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z

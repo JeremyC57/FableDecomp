@@ -1,0 +1,10 @@
+Written before the runs (2026-12-02T03:48Z). Rows: equiv_rows.txt = the whole text closure of engine/NUISystem_CDeletion.h (633 rows,
+hclosure.py) + every 40th row of the rest of the stlport/fable_containers.h closure (529 of 21,134), 1,162 rows, source and test each.
+new (inc_old = repo headers v inc_new = UNITS/SPELL/HEADERS): expected 0 DIFF (no landed file defines either new macro: census 0 / 0).
+plant (inc_old v inc_plant = the unit headers + one unguarded typedef in each header): expected DIFF on (nearly) every row; hclosure is a
+text superset (conditions ignored), so a row whose include of these headers sits in an untaken #if branch reads equal; those are listed.
+Full run added 2026-12-02T03:49Z, before it: closure_all.txt = closure_fc + closure_cdel (21767 rows), inc_old v inc_new, expected 0 DIFF.
+Round 2b (2026-12-02T03:55Z), before the reruns: the ~_List_base block moved below fable_containers.h's last abort() (line 2238), after
+bitset's per-type specializations, because the first full run found 2 test DIFFs (0x0064E978, 0x0064AE80 tests: they
+'#define abort() fixtureAbort(__LINE__)', and __stl_throw_out_of_range's abort() moved by 18 lines). Expected now: full closure 0 DIFF;
+plant sample as before (906 DIFF on the same rows).

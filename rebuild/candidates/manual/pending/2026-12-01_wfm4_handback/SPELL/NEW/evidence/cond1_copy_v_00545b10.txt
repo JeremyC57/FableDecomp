@@ -1,0 +1,4 @@
+# condition 1 on the FINAL object (round 2, 2026-12-02T03:57:12Z): symcmp of the copy, HEAD 0x00545B10 (vland --recheck-landed, RELOCATION_MATCH, repo headers at the repo path) v NEW strict object (unit headers)
+RAW_EQUAL Any 62 2 ??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+# the same copy, 0x00545B10 built on the unit headers (work/det/B) v NEW: RAW_EQUAL Any 62 2 ??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+# 0x00545B10 whole object, repo-header copies (work/det/A) v unit headers (work/det/B):  42 RAW_EQUAL 

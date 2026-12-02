@@ -1,0 +1,42 @@
+## set 0: 23 objects, duplicates 18 
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 0042abaf.obj 0042bf06.obj;
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 00545b10.obj 0042bf06.obj;
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 005a887d.obj 0042bf06.obj;
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 00627be0.obj 0042bf06.obj;
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 00628000.obj 0042bf06.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@ABV01@@Z 00545b10.obj 0042cd84.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@ABV01@@Z 005a887d.obj 0042cd84.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@ABV01@@Z 00627be0.obj 0042cd84.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@ABV01@@Z 00628000.obj 0042cd84.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@XZ 00545b10.obj 0042bed4.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@XZ 005a887d.obj 0042bed4.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@XZ 00627be0.obj 0042bed4.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@XZ 00628000.obj 0042bed4.obj;
+  DUP ?Activate@CTCQuickAccessMenu@@QAEXXZ 00628000.obj 00627be0.obj;
+  DUP ?ConstructExpressionCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@@Z 00628000.obj 00627be0.obj;
+  DUP ?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z 00628000.obj 00627be0.obj;
+  DUP ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z 00428b10.obj 00429c15.obj;
+  DUP ?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z 00628000.obj 00627be0.obj;
+## set 1: 24 objects, duplicates 21 
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 0042abaf.obj 0042bf06.obj;
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 005458a0.obj 0042bf06.obj;
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 00545b10.obj 0042bf06.obj;
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 005a887d.obj 0042bf06.obj;
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 00627be0.obj 0042bf06.obj;
+  DUP ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z 00628000.obj 0042bf06.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@ABV01@@Z 005458a0.obj 0042cd84.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@ABV01@@Z 00545b10.obj 0042cd84.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@ABV01@@Z 005a887d.obj 0042cd84.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@ABV01@@Z 00627be0.obj 0042cd84.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@ABV01@@Z 00628000.obj 0042cd84.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@XZ 005458a0.obj 0042bed4.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@XZ 00545b10.obj 0042bed4.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@XZ 005a887d.obj 0042bed4.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@XZ 00627be0.obj 0042bed4.obj;
+  DUP ??0CDeletion@NUISystem@@QAE@XZ 00628000.obj 0042bed4.obj;
+  DUP ?Activate@CTCQuickAccessMenu@@QAEXXZ 00628000.obj 00627be0.obj;
+  DUP ?ConstructExpressionCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@@Z 00628000.obj 00627be0.obj;
+  DUP ?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z 00628000.obj 00627be0.obj;
+  DUP ?DeleteData@?$CCountedPointer@VCComponent@NUISystem@@@@SIXPAX@Z 00428b10.obj 00429c15.obj;
+  DUP ?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z 00628000.obj 00627be0.obj;
+## added by set 1: 0

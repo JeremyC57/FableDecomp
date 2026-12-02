@@ -1,0 +1,25 @@
+rows 23 missing []
+ext3 rc=0 
+0041c780 MATCH PASS std::_List_iterator_base::_List_iterator_base
+0041c7a0 MATCH PASS std::_List_iterator_base::_M_incr
+0041c7c0 MATCH PASS std::_List_iterator_base::operator!=
+00428b10 MATCH PASS CCountedPointer<NUISystem::CComponent>::DeleteData
+004291de RELOCATION_MATCH PASS CCountedPointer<NUISystem::CComponent>::ReleaseData
+0042920a RELOCATION_MATCH PASS CCountedPointer<NUISystem::CComponent>::ShareData
+00429c15 RELOCATION_MATCH PASS CCountedPointer<NUISystem::CComponent>::CCountedPointer
+00429c53 RELOCATION_MATCH PASS CCountedPointer<NUISystem::CComponent>::~CCountedPointer
+00429c58 RELOCATION_MATCH PASS CCountedPointer<NUISystem::CComponent>::operator=
+0042a008 RELOCATION_MATCH PASS std::list<NUISystem::CComponent *, std::allocator<NUISystem
+0042a18f RELOCATION_MATCH PASS std::_List_base<NUISystem::CComponent*>::clear
+0042ab8a RELOCATION_MATCH PASS std::list<NUISystem::CComponent *, std::allocator<NUISystem
+0042abaf RELOCATION_MATCH PASS std::_List_base<NUISystem::CComponent*>::_List_base
+0042abca RELOCATION_MATCH PASS std::_List_base<NUISystem::CComponent*>::~_List_base
+0042b4c3 RELOCATION_MATCH PASS std::list<NUISystem::CComponent*>::_M_insert_dispatch<const
+0042b945 RELOCATION_MATCH PASS std::list<NUISystem::CComponent*>::insert
+0042bed4 RELOCATION_MATCH PASS NUISystem::CDeletion::CDeletion
+0042bf06 RELOCATION_MATCH PASS std::list<NUISystem::CComponent *, std::allocator<NUISystem
+0042cd84 RELOCATION_MATCH PASS NUISystem::CDeletion::CDeletion
+00545b10 RELOCATION_MATCH PASS NUISystem::CSpellContainer::UnAssignSpell
+00627be0 RELOCATION_MATCH PASS CTCQuickAccessMenu::GetExpressionsListUI
+00628000 RELOCATION_MATCH PASS CTCQuickAccessMenu::Activate
+005a887d RELOCATION_MATCH PASS CTCInventoryTrade::RefreshBuyPossibilityPC

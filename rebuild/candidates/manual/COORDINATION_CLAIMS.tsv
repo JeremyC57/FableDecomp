@@ -972,3 +972,4 @@ date	account	item	kind	status	note
 2026-12-01	A	wfr3-C10 closure pool C10 rows 0x00AD75D0 0x00A85360 0x00A85E40 0x00A85010	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-TAVERN unit wh5a_tavern (F-WN3A-2: engine/CTavernGameShoveHaPennyDef.h VIRTUAL_DECLS opt-in; rows 0x004E108C 0x004E1105 0x004E2D89)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-DEFG unit wh5a_defg (F-WH4-DEFS-5: four def-header VIRTUAL_DECLS opt-ins; rows 0x004DD8FF 0x004DFE78 0x004DE7DC 0x004E0B61 0x004E0B9C 0x004E2B10 0x004E2895 0x004E3DEF 0x004DEF86 0x004E13C3)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-02	A	wfm4-SPELL new row 0x005458A0	author	done	landed (batches/2026-12-02_landing_wfm4_spell)

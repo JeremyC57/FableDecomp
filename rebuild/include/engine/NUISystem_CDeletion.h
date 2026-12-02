@@ -41,4 +41,25 @@ public: std::list<NUISystem::CComponent *,std::allocator<NUISystem::CComponent *
 };
 }
 FABLE_STATIC_ASSERT(sizeof(NUISystem::CDeletion)==8);
+#ifdef FABLE_RETAIL_CDELETION_SIZE_BODIES
+// Opt-in (wfm4 SPELL, R-WM4SPELL-2; row 0x005458A0 NUISystem::CSpellContainer::AssignSpell). Fidelity: scaffolding, not retail: it is
+// for link determinism and makes no claim about retail's text. Needs FABLE_RETAIL_CDELETION (the two declared constructors above);
+// not with _INLINE or _BODIES. The two constructors (FableWin.pdb ??0CDeletion@NUISystem@@QAE@XZ / ??0CDeletion@NUISystem@@QAE@ABV01@@Z)
+// get their bodies here, `inline`, so a /O2 caller may expand them (AssignSpell expands the copy constructor at 0x00545A53..0x00545AA3),
+// compiled under optimize("s", on) so the pick-any copies the TU emits equal the size-TU owners 0x0042BED4 (22 bytes) / 0x0042CD84
+// (29 bytes). They are ordinary definitions and take the mode at this point. optimize("", on) restores the command-line settings
+// (VC7.1 has no push / pop for optimize), so a row that uses this opt-in must not carry a row-head optimize pragma before its include
+// of this header (nf189).
+#if !defined(FABLE_RETAIL_CDELETION) || defined(FABLE_RETAIL_CDELETION_INLINE) || defined(FABLE_RETAIL_CDELETION_BODIES)
+#error FABLE_RETAIL_CDELETION_SIZE_BODIES needs FABLE_RETAIL_CDELETION and neither FABLE_RETAIL_CDELETION_INLINE nor FABLE_RETAIL_CDELETION_BODIES
+#endif
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+inline NUISystem::CDeletion::CDeletion() { }
+inline NUISystem::CDeletion::CDeletion(const CDeletion& other) : Method(other.Method), AssociatedParents(other.AssociatedParents) { }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 #endif

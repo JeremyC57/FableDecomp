@@ -1,0 +1,3 @@
+0064e978	test	DIFF		rebuild/tests/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978_test.cpp
+0064ae80	test	DIFF		rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+# first placement (right after the _List_base class), 03:49:10-03:53:35Z; the cause: fixtureAbort(2238) -> fixtureAbort(2256) in both tests' preprocessed text

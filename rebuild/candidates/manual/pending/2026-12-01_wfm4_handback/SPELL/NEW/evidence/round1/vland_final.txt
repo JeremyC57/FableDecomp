@@ -1,0 +1,7 @@
+005458a0	ns	rc=0	005458a0 RELOCATION_MATCH PASS AssignSpell	67a7376d9f	
+005458a0	st	rc=0	005458a0 RELOCATION_MATCH PASS AssignSpell	67a7376d9f	
+graded 2026-12-02T03:36:21Z, no landing in progress; repo oracles / build_candidates last written 03:24:49 local (wfr3-C09 landing)
+005458a0   RELOCATION_MATCH PASS   AssignSpell
+
+WINS: 1
+  005458a0 RELOCATION_MATCH NUISystem::CSpellContainer::?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z

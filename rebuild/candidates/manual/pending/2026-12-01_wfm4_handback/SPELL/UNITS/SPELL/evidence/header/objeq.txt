@@ -1,0 +1,12 @@
+# objeq sample (round 2, 2026-12-02T03:56:35Z): vland --recheck-landed of each HEAD source twice, FABLE_HDR_OVERLAY = work/det/A (exact copies of the two repo headers) v work/det/B (the two UNITS/SPELL headers); A and B paths have equal length (an overlay at a path of another length moves VC7.1's $L label numbers in switch rows, e.g. 0x00627BE0, even with the unchanged repo header: work/det copy.obj v h1.obj). symcmp per external symbol (bytes, relocations, selection).
+00545b10:  42 RAW_EQUAL 
+00627be0:  213 RAW_EQUAL 
+00628000:  213 RAW_EQUAL 
+005a887d:  63 RAW_EQUAL 
+00626e40:  116 RAW_EQUAL 
+004da939:  4 RAW_EQUAL 
+007fa450:  27 RAW_EQUAL 
+00a77480:  3 RAW_EQUAL 
+00edf9d0:  12 RAW_EQUAL 
+0042e98f:  11 RAW_EQUAL 
+0056f4ba:  9 RAW_EQUAL 
