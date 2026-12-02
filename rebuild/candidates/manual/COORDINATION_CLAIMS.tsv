@@ -1142,3 +1142,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x009F3230	author	claimed	park50 owner port. CSurface owner port for the SaveAsTGA row.
 2026-12-02	B	0x00D05910	author	claimed	park50 pair: test the shared registration owner together with its 1,400-byte Assassin Main.
 2026-12-02	B	0x00D05FE0	author	claimed	park50 pair: test the shared registration owner together with its 1,400-byte Assassin Main.
+2026-12-02	B	0x00D059B0	author	claimed	park50. Replace the extra strong Alloc in the existing parent getter.
+2026-12-02	B	0x00D06080	author	claimed	park50. Replace the extra strong Alloc in the existing parent getter.
+2026-12-02	B	0x007D7A00	author	claimed	park50. Port the card constructor for the GetRandomCard matching unit.
