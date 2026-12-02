@@ -1,0 +1,5 @@
+# leaf ??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+EQ	EQ	0050d240	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCMap@@@@QAEXXZ
+EQ	EQ	0050ea20	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCMap@@@@QAEXPAVCMap@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCMap@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00513bf0	a,b,c	pickany	202	202	y	y	??4CMapInfo@@QAEAAV0@ABV0@@Z

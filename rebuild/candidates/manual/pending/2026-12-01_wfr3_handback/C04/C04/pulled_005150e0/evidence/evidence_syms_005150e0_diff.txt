@@ -1,0 +1,13 @@
+# defined: lost / gained
+< ?Copy_CElement72_00513bf0_005150e0@@YIPAUCElement72_00513bf0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z
+> ??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+> ??4?$CCountedPointer@VCMap@@@@QAEAAV0@ABV0@@Z
+> ??4CMapInfo@@QAEAAV0@ABV0@@Z
+> ?ReleaseData@?$CCountedPointer@VCMap@@@@QAEXXZ
+> ?ShareData@?$CCountedPointer@VCMap@@@@QAEXPAVCMap@@PAVCCPPointerInfo@@@Z
+# undefined: lost / gained
+< ??4CElement72_00513bf0@@QAEAAU0@ABU0@@Z
+> ??3@YAXPAX@Z
+> ??4CCharString@@QAEABV0@ABV0@@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

@@ -1,0 +1,14 @@
+addr       parity           behav  name
+004364c0   WARN STANDIN_LEAF ?GetScreenFadeOutAlpha@CDisplayEngine_Methods@@QBEEXZ (catalog std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>; names another function)
+004364c0   RELOCATION_MATCH PASS   CRegisteredMusicEntry>_>
+00513830   RELOCATION_MATCH PASS   UninitCopy_CElement72_005110b0_00513830
+00895db0   RELOCATION_MATCH PASS   OpenDoor
+00895de0   RELOCATION_MATCH PASS   CloseDoor
+008eac30   RELOCATION_MATCH PASS   AnimUpdate
+
+WINS: 5
+  004364c0 RELOCATION_MATCH CDisplayEngine::?GetScreenFadeOutAlpha@CDisplayEngine_Methods@@QBEEXZ
+  00513830 RELOCATION_MATCH _global::??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+  00895db0 RELOCATION_MATCH CGameScriptInterface::?OpenDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+  00895de0 RELOCATION_MATCH CGameScriptInterface::?CloseDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+  008eac30 RELOCATION_MATCH NCreatureMode::CModeHoverBase::?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z

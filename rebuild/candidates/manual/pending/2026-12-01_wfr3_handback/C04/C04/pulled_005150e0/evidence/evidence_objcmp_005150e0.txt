@@ -1,0 +1,4 @@
+head leaf ?Copy_CElement72_00513bf0_005150e0@@YIPAUCElement72_00513bf0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z 67
+new  leaf ??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z 67
+RENAME ??4CElement72_00513bf0@@QAEAAU0@ABU0@@Z -> ??4CMapInfo@@QAEAAV0@ABV0@@Z
+LEAF RAW_EQUAL 67/67 RELOC_OFFSETS_EQUAL

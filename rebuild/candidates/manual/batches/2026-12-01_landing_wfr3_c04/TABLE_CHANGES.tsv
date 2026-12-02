@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ	004348d0	004364c0	unit 004364c0 (u1): the binder now calls the target PDB self ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ, already tabled under witness 00652fa4 (NF517 duplicate, no add); no other landed emitter of the old token (evidence/oldspelling_census.tsv)
+delete	??0CElement72_005110b0@@QAE@ABU0@@Z	005110b0	00513830	unit 00513830 (u18): new pair ??0CMapInfo@@QAE@ABV0@@Z -> 005110b0 already tabled under 00515ad0 (NF517); no other emitter
+replace	?Method@CClass_008eac30@@QAEXXZ -> ?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ	008ea9f0	008eac30	unit 008eac30 (u23): the binder now calls the target PDB self (Ego_r); no other emitter of the old token
+replace	??RCOpenDoor_Retail@@QAEXPAUCThing_Retail@@@Z -> ??RCOpenDoor@@QBEXPAVCThing@@@Z	008ad530	00895db0	unit 00895db0 (u25): both emitters of the old token (0x00895DB0 and the co-row 0x00895DE0) are in this run and now call the target PDB self (Ego_r)

@@ -1,0 +1,4 @@
+005150e0 _global::Copy_CElement72_00513bf0_005150e0 RELOCATION_MATCH
+OK   00513bf0 +26    split_fixable    ??4CMapInfo@@QAEAAV0@ABV0@@Z   [landed: ??4CElement72_00513bf0@@QAEAAU0@ABU0@@Z]
+FAIL 005150e0 self   split_unknown    ??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z   [landed: ??$__copy@PBVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z]
+NAME_GATE FAIL (1)

@@ -1,0 +1,6 @@
+# verifier link, written before the run (2026-12-02)
+# sets: HEAD = HEAD objects of 008658b0 009f6fe0 00a2d6c0 + landed definers 00864f80 009f69b0 00a2cf50 0076fd40 0076fc60 0041c780 0041c7a0 0041c7c0 (the porter's definer set omitted these)
+#       new  = new objects of 008658b0 009f6fe0 00a2d6c0 + the same 8 definers
+# run V04: HEAD 0. new: 3 expected if a COMDAT select ANY copy colliding with a select NODUPLICATES landed definition is reported, as the porter's u19 link showed
+#          (??0CFlash 00864f80 sel 1 v new 008658b0 sel 2; ??0CInputEventPackage 009f69b0 sel 1 v 009f6fe0 sel 2; ??4CLODStateBlock 00a2cf50 sel 1 v 00a2d6c0 sel 2)
+# run V04ctl: planted control = the HEAD 00864f80 object a second time in both sets: expected HEAD >=1 / new >=1

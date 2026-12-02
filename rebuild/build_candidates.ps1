@@ -155988,7 +155988,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00513830'
-        Module = '_global'
+        Module = 'std'
         Source = '00/51/global_UninitCopyCElement72005110b000513830_00513830.cpp'
         TestSource = '00/51/global_UninitCopyCElement72005110b000513830_00513830_test.cpp'
         PassPattern = '00513830_TEST PASS'

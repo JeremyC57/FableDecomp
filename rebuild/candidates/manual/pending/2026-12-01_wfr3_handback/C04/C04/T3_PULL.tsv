@@ -1,0 +1,14 @@
+batch	tag	address	line	action	note
+C04	nf287	0x00864f80	79	close	entry 63 resolved: 0x008658B0 ported onto the header push_back<NCreatureHitNotification::CFlash>; stand-in line deleted; 0x00864F80 -> agree_pdb in the dry run
+C04	nf287	0x009f69b0	86	close	entry 70 resolved: 0x009F6FE0 ported onto the header push_back<CInputEventPackage>; stand-in line deleted; 0x009F69B0 -> agree_pdb in the dry run
+C04	nf287	0x0065e133	87	close	entry 72 resolved: 0x00967650 now calls CIntelligentPointer<CThingObject>'s out-of-line (T*) ctor / operator= (engine/CIntelligentPointer.h); stand-in lines deleted; 0x0065E133 -> agree_pdb, 0x007B82C0 narrows 3 -> 2
+C04	nf289	0x00a2cf50	97	close	entry 1 resolved: 0x00A2D6C0 ported onto engine/CMeshBankStateBlock.h; 0x00A2CF50 -> agree_pdb in the dry run
+C04	nf289	0x005110b0	101	close	entry 5 resolved: 0x00513830 is the header __uninitialized_copy<CMapInfo*>; stand-in line deleted; 0x005110B0 -> agree_pdb
+C04	nf303	0x004348D0	658	close	0x004364C0 now calls ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ (engine/CFadeInFadeOutBase.h DECLS); stand-in line deleted; 0x004348D0 -> agree_pdb
+C04	nf372	0x008AD530	2804	close	entry 144 resolved: 0x00895DB0 and the co-row 0x00895DE0 call ??RCOpenDoor@@QBEXPAVCThing@@@Z; stand-in line replaced; 0x008AD530 -> agree_pdb
+C04	nf303	0x00A01B10	570	pull_and_restore	0x00A01B10 (??0CBaseIntelligentPointer@@QAE@XZ) is a relocation target of 0x00967650, HEAD and new alike (spelling unchanged); the line concerns the CBaseIntelligentPointer census, not this batch
+C04	nf303	0x00A01B50	571	pull_and_restore	0x00A01B50 (GetPItem) is a relocation target of 0x00967650, HEAD and new alike (spelling unchanged)
+C04	nf340	0x0040F020	2721	pull_and_restore	0x0040F020 (CVectorMap<ETCInterfaceType>::LowerBound) is a relocation target of 0x00967650, HEAD and new alike (spelling unchanged; its pick-any copy reads EQ at 0x0040F020)
+C04	nf372	0x00C35170	2796	pull_and_restore	names 0x00A01B10 (a relocation target of 0x00967650, unchanged) incidentally; the line's subject 0x00C35170 is not touched
+C04	nf374	0x00A01B90	2833	pull_and_restore	0x00A01B90 (SetPItem) is a relocation target of 0x00967650, HEAD and new alike (spelling unchanged)
+C04	nf435	family	3236	pull_and_restore	names 0x0040F020 (a relocation target of 0x00967650, unchanged); the LowerBound family respell is not this batch's

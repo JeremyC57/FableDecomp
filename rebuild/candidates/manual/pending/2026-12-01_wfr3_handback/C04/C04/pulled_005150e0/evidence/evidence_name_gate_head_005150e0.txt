@@ -1,0 +1,6 @@
+005150e0 _global::Copy_CElement72_00513bf0_005150e0 RELOCATION_MATCH
+FAIL 00513bf0 +26    split_fixable    ??4CElement72_00513bf0@@QAEAAU0@ABU0@@Z   [landed: ??4CMapInfo@@QAEAAV0@ABV0@@Z]
+FAIL 005150e0 self   split_unknown    ?Copy_CElement72_00513bf0_005150e0@@YIPAUCElement72_00513bf0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z   [landed: ??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z,??$__copy@PBVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PBV1@0PAV1@ABUr]
+FAIL LOCAL_CLASS CElement72_00513bf0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SRandomAccessIteratorTag: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (4)

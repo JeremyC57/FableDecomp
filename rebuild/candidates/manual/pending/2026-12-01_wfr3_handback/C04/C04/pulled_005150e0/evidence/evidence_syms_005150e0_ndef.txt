@@ -1,0 +1,7 @@
+??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??4?$CCountedPointer@VCMap@@@@QAEAAV0@ABV0@@Z
+??4CMapInfo@@QAEAAV0@ABV0@@Z
+?ReleaseData@?$CCountedPointer@VCMap@@@@QAEXXZ
+?ShareData@?$CCountedPointer@VCMap@@@@QAEXPAVCMap@@PAVCCPPointerInfo@@@Z
+@comp.id
+@feat.00

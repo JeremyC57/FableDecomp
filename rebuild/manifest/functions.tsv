@@ -8549,7 +8549,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005136b0	vector	std::vector<unsigned char, std::allocator<unsigned char>>	unknown	undefined	0		0	yes	accepted									
 00513700	set	std::set	unknown	undefined	0		0	yes	accepted									
 005137f0	_Rb_tree_base	std::_Rb_tree_base<node0x1c_005137f0>	unknown	undefined	0		0	yes	accepted									
-00513830	UninitCopy_CElement72_005110b0_00513830	_global	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00513830	__uninitialized_copy	std	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00513880	_M_insert	std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>	unknown	undefined	0		0	yes	accepted									
 00513940	_M_insert	std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long>>	unknown	undefined	0		0	yes	accepted									
 00513a00	__uninitialized_fill_n	std	__fastcall	void	2	CAnimatedBlock *,ulong	1	yes	accepted									

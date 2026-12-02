@@ -1,0 +1,6 @@
+## HEAD set: 00513bf0.obj 00515090.obj
+duplicates 1
+  DUP 00515090.obj ??4CMapInfo@@QAEAAV0@ABV0@@Z in 00513bf0.obj;
+## new set: 00513bf0.obj 00514db0.obj
+duplicates 0
+LK_DONE

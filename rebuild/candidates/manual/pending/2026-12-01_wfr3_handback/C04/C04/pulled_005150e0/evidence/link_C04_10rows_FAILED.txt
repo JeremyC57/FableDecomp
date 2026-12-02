@@ -1,0 +1,36 @@
+## HEAD set: 004364c0.obj 00513830.obj 005150e0.obj 008658b0.obj 00895db0.obj 00895de0.obj 008eac30.obj 00967650.obj 009f6fe0.obj 00a2d6c0.obj 00410de0.obj 004a96f0.obj 004a9760.obj 0050d240.obj 0050ea20.obj 00513bf0.obj 006804c0.obj 00770050.obj
+duplicates 0
+UNRESOLVED 1 ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingObject@@@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@@Z
+UNRESOLVED 1 ??$_M_insert_dispatch@U?$_List_iterator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@U?$_Const_traits@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXU?$_List_iterator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@U?$_Nonconst_traits@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@1@U?$_List_iterator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@U?$_Const_traits@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@1@1ABU__false_type@1@@Z
+UNRESOLVED 1 ??0CElement48_009f69b0@@QAE@ABU0@@Z
+UNRESOLVED 1 ??0CElement72_005110b0@@QAE@ABU0@@Z
+UNRESOLVED 1 ??0CElement8_00864f80@@QAE@ABU0@@Z
+UNRESOLVED 1 ??0CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAE@PAVCThing@@@Z
+UNRESOLVED 1 ??4CElement72_00513bf0@@QAEAAU0@ABU0@@Z
+UNRESOLVED 1 ??4CIntelligentPointerConstThing@N_007b82c0@N_0065e133@@QAEAAU012@ABU012@@Z
+UNRESOLVED 1 ??4CResourceRef_00a2d6c0@@QAEAAU0@ABU0@@Z
+UNRESOLVED 1 ??4CTextRecord_00a2d6c0@@QAEAAU0@ABU0@@Z
+UNRESOLVED 2 ??RCOpenDoor_Retail@@QAEXPAUCThing_Retail@@@Z
+UNRESOLVED 1 ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ
+UNRESOLVED 1 ?InsertGrow@CRetailVector_CElement48_009f69b0@@QAEXPAUCElement48_009f69b0@@ABU2@ABUSScalarTag@@K_N@Z
+UNRESOLVED 1 ?InsertGrow@CRetailVector_CElement8_00864f80@@QAEXPAUCElement8_00864f80@@ABU2@ABUSScalarTag@@K_N@Z
+UNRESOLVED 1 ?Method@CClass_008eac30@@QAEXXZ
+UNRESOLVED 1 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ
+UNRESOLVED 1 ?v00@CIntelligentPointerThing@@UAEXXZ
+## new set: 004364c0.obj 00513830.obj 005150e0.obj 008658b0.obj 00895db0.obj 00895de0.obj 008eac30.obj 00967650.obj 009f6fe0.obj 00a2d6c0.obj 00410de0.obj 004a96f0.obj 004a9760.obj 0050d240.obj 0050ea20.obj 00513bf0.obj 006804c0.obj 00770050.obj
+duplicates 1
+  DUP 00513bf0.obj ??4CMapInfo@@QAEAAV0@ABV0@@Z in 005150e0.obj;
+UNRESOLVED 1 ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingObject@@@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@@Z
+UNRESOLVED 1 ??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z
+UNRESOLVED 1 ??0CMapInfo@@QAE@ABV0@@Z
+UNRESOLVED 1 ??4?$CIntelligentPointer@VCThingObject@@@@QAEAAV0@ABV0@@Z
+UNRESOLVED 1 ??4?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEAAV01@ABV01@@Z
+UNRESOLVED 1 ??4?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAEAAV01@ABV01@@Z
+UNRESOLVED 2 ??RCOpenDoor@@QBEXPAVCThing@@@Z
+UNRESOLVED 1 ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+UNRESOLVED 1 ?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ
+UNRESOLVED 1 ?_M_insert_overflow@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@IAEXPAVCFlash@NCreatureHitNotification@@ABV34@ABU__false_type@2@I_N@Z
+UNRESOLVED 1 ?_M_insert_overflow@?$vector@VCInputEventPackage@@V?$allocator@VCInputEventPackage@@@std@@@std@@IAEXPAVCInputEventPackage@@ABV3@ABU__false_type@2@I_N@Z
+UNRESOLVED 1 ?clear@?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXXZ
+UNRESOLVED 1 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ
+LK_DONE

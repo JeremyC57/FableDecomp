@@ -4928,7 +4928,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6692	land0811j	00497b60	?CalculateNextTextTag@CProgressDisplay@@QAEXXZ	open	?CalculateNextTextTag@CProgressDisplay@@AAEXXZ
 6693	land0811j	009f2f90	?GetRect@CSurface_Methods@@QAEPAURect@@PAU2@@Z,	open	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
 6695	land0811k	0048da30	?IsOpen@CFadeInFadeOutBase@@QAE_NXZ	open	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ || ?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ
-6696	land0811k	004348d0	?GetAlpha@CFadeInFadeOutBaseCalls@@QAEMXZ	open	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ || ?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ
+6696	land0811k	004348d0	?GetAlpha@CFadeInFadeOutBaseCalls@@QAEMXZ	open	?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
 6697	land0811k	00643ca1	?GFAnchorToTopRight@@YI?AVC2DVector@@ABV1@@Z	open	?GFAnchorToTopRight@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
 6698	land0811l	0122aef0	?CreateCRC@CFontBankStateBlock@@QAEKXZ-style	no_binding	
 6715	land0811t	00c42850	?Open@CWADFile_00c347b0@@QAE_NPAX0@Z	partial	?Open@CPKRiffReader_00c427d0@@UAE_NPBXK@Z

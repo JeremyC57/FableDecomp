@@ -1096,7 +1096,6 @@ __stricmp	00bfeba8	004fb880
 @base_510d40@4	00510d40	00512890
 ?Copy@CRetailTree_005114f0@@QAEPAUnode@1@PAU21@0@Z	005114f0	00512ce0
 ?Erase@CRetailTree_005114f0@@QAEXPAUnode@1@@Z	004a9cb0	00512ce0
-??0CElement72_005110b0@@QAE@ABU0@@Z	005110b0	00513830
 ?Erase@CRetailTree_erase00510da0@@QAEXPAUnode@1@@Z	00510da0	00514620
 ?FreeTree_CTreeOwner_005149b0@CTreeOwner_005149b0@@QAEXPAUSNode@@@Z	005149b0	005149b0
 ??4CElement72_00513bf0@@QAEAAU0@ABU0@@Z	00513bf0	005150e0
@@ -3123,7 +3122,7 @@ _SpiritHelper	00694d10	008545f0
 ?g_tutorialsEnabled@@3_NA	01375740	0040bb30
 ?Activate@CTCTrap_Retail@@QAEXXZ	00787c07	00895130
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	008953a0
-??RCOpenDoor_Retail@@QAEXPAUCThing_Retail@@@Z	008ad530	00895db0
+??RCOpenDoor@@QBEXPAVCThing@@@Z	008ad530	00895db0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00896d20
 ?Activate@CTCCreditsUI@@QAEXVCCharString@@@Z	007e4b60	00896df0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00896df0
@@ -3371,7 +3370,7 @@ _SpiritHelper	00694d10	008545f0
 ?OnDeactivate@CModeStandBase@@UAEXXZ	00861d00	008e7850
 ?HasEvent@CTCEntityEvents@NCreatureMode@@QAE_NAAUCIsEventOfType@NEntityEvents@2@@Z	008e89d0	008e79a0
 ??_7CCreatureAction_BriarRoseInvulnerableTeleport@@6B@	01287a4c	008e8de0
-?Method@CClass_008eac30@@QAEXXZ	008ea9f0	008eac30
+?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ	008ea9f0	008eac30
 ??_7CModeHoverBase@NCreatureMode@@6B@	01287d14	008eac40
 ?GetProgressRatio@CCombatActionBase@@QAEMXZ	006925e0	008ec3f0
 ?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ	008b7640	008ec3f0
@@ -7409,7 +7408,6 @@ _D3DXLoadSurfaceFromSurface@32	00bfefc2	009f37e0
 ??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@@std@@@Z	0043318d	004330f0
 ??$GFSerialiseVectorBinaryIn@VCActionInputControl@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCActionInputControl@@@std@@@Z	00412c70	0043318d
 ??$GFSerialiseVectorBinaryOut@VCActionInputControl@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCActionInputControl@@@std@@@Z	0040fca0	0043318d
-?GetFadeInOutAlpha@CFadeInFadeOutBase_Methods@@QBEMXZ	004348d0	004364c0
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	00435070
 ?RenderHeroDrunkenness@CTCHeroStats@@QAEXPAVCIEngine@@@Z	0057b43f	00435070
 ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ	00436fb0	004354a0

@@ -514,7 +514,7 @@ address	symbol	status	leaf_given
 00436140	?Self@T@@QAEPAU1@XZ	MATCH	sub_00436140
 00436170	?Hook@T@@QAEXXZ	MATCH	sub_00436170
 004361b0	?Get@T@@QAEHXZ	MATCH	sub_004361b0
-004364c0	?GetScreenFadeOutAlpha@CDisplayEngine_Methods@@QBEEXZ	RELOCATION_MATCH	GetScreenFadeOutAlpha@CDisplayEngine_Methods
+004364c0	?GetScreenFadeOutAlpha@CDisplayEngine_Methods@@QBEEXZ	RELOCATION_MATCH	?GetScreenFadeOutAlpha@CDisplayEngine_Methods@@QBEEXZ
 00436830	?CTopologySizeGrid_Hora@@YIPAMPAUCTopologySizeGrid@@HEHH@Z	MATCH	Hora
 004368e0	?StdList_Construct_004368e0@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_Construct_004368e0
 00436900	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
@@ -4298,7 +4298,7 @@ address	symbol	status	leaf_given
 005136b0	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@
 00513700	??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$set@
 005137f0	??0_Rb_tree_base_node0x1c_005137f0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x1c_005137f0@std@@
-00513830	?UninitCopy_CElement72_005110b0_00513830@@YIPAUCElement72_005110b0@@PAU1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CElement72_005110b0_00513830
+00513830	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
 00513a00	?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	MATCH	__uninitialized_fill_n
 00513b00	??$__uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YIPAVCRGBColour@@PAV1@IABV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@
 00513b60	??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@std@@@std@@@?$list@JV?$allocator@J@std@@@std@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@1@U?$_List_iterator@JU?$_Const_traits@J@std@@@1@1ABU__false_type@1@@Z	RELOCATION_MATCH	??$_M_insert_dispatch@
@@ -13696,8 +13696,8 @@ address	symbol	status	leaf_given
 00895c90	?HeroPlayFireheartMinigame@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	HeroPlayFireheartMinigame
 00895cf0	?HeroQuitFireheartMinigame@CGameScriptInterface@@UBEXXZ	RELOCATION_MATCH	HeroQuitFireheartMinigame
 00895d50	?HasHeroForceQuitFireheartMinigame@CGameScriptInterface@@UBE_NXZ	RELOCATION_MATCH	HasHeroForceQuitFireheartMinigame
-00895db0	?OpenDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	RELOCATION_MATCH	OpenDoor
-00895de0	?CloseDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	RELOCATION_MATCH	CloseDoor
+00895db0	?OpenDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	RELOCATION_MATCH	?OpenDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
+00895de0	?CloseDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	RELOCATION_MATCH	?CloseDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
 00895e10	?JamDoor@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	RELOCATION_MATCH	JamDoor
 00895e70	?SetDoorTriggerType@CGameScriptInterface@@UBEXABVCScriptThing@@W4EDoorTriggerType@@@Z	RELOCATION_MATCH	SetDoorTriggerType
 00895ed0	?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z	RELOCATION_MATCH	?SetHouseOwnedByPlayer@CGameScriptInterface@@UBEXABVCScriptThing@@_N1@Z
@@ -15361,7 +15361,7 @@ address	symbol	status	leaf_given
 008e9950	?UpdateWeaponState@CModeStrafe@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	UpdateWeaponState
 008ea220	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ
 008ea9f0	?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	UpdateHoverAnim
-008eac30	?vfunc_2@CClass_008eac30@@QAEXJ@Z	RELOCATION_MATCH	AnimUpdate
+008eac30	?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 008eac40	??0CModeHoverBase@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeHoverBase
 008eba50	?Construct_PairCharStringContainedBank_008eba50@@YIXPAUCCharStringBankPair@@ABU1@@Z	RELOCATION_MATCH	Construct_PairCharStringContainedBank_008eba50
 008eba90	??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@00ABU__false_type@0@@Z	RELOCATION_MATCH	__uninitialized_copy
