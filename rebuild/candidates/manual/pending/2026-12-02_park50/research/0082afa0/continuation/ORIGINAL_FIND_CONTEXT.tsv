@@ -1,0 +1,17 @@
+pdb	object	containing_procedure	record	original_type	procedure_bytes
+Ego_r	tc_wife.obj	CTCWife::CheckAppearanceChanges	procedure		1903
+Ego_r	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	procedure		1478
+Ego_r	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	core_quest_next_regions	std::set<long,std::less<long>,std::allocator<long> >	
+Ego_r	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	optional_quest_next_regions	std::set<long,std::less<long>,std::allocator<long> >	
+Ego_r	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	connected_region_id	primitive 0x12	
+Ego_r	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	connected_region_id	primitive 0x12	
+Ego_r	engine_surface_composition_manager.obj	CEngineSurfaceCompositionManager::UpdateDiskCache	procedure		808
+Ego_r	engine_surface_composition_manager.obj	CEngineSurfaceCompositionManager::UpdateDiskCache	limit_to_textures	pointer(qualified(std::set<long,std::less<long>,std::allocator<long> >))	
+FableWin	tc_wife.obj	CTCWife::CheckAppearanceChanges	procedure		3140
+FableWin	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	procedure		3560
+FableWin	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	core_quest_next_regions	std::set<long,std::less<long>,std::allocator<long> >	
+FableWin	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	optional_quest_next_regions	std::set<long,std::less<long>,std::allocator<long> >	
+FableWin	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	connected_region_id	primitive 0x12	
+FableWin	mini_map_display.obj	CMiniMapDisplay::InitialiseRegionExitMarkers	connected_region_id	primitive 0x12	
+FableWin	engine_surface_composition_manager.obj	CEngineSurfaceCompositionManager::UpdateDiskCache	procedure		1288
+FableWin	engine_surface_composition_manager.obj	CEngineSurfaceCompositionManager::UpdateDiskCache	limit_to_textures	pointer(qualified(std::set<long,std::less<long>,std::allocator<long> >))	

@@ -1,0 +1,5 @@
+caller	method	reached_target	direct_call_offsets
+0082afa0	CMiniMapDisplay::InitialiseRegionExitMarkers	00616580	0x237,0x25b,0x3d8
+00b2d9f0	CEngineSurfaceCompositionManager::UpdateDiskCache	00b2eb20	0x17e
+006d1250	CTCWife::CheckAppearanceChanges	00616580	0xfd,0x217,0x4e4
+0075d8b0	CTCCameraPointScriptedSpline::IsCombatSplineValidForAnimAndThing	00616580	0x1f
