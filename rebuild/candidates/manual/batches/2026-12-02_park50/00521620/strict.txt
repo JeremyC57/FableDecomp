@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with both unit members.
+00521620   RELOCATION_MATCH PASS   SaveToGameStateBinary
+2,325 production-linked binary save cases

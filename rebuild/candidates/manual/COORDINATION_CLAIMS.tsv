@@ -1429,3 +1429,21 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A22E10	author	done	RTM 3077 stock verification and original-object interpolation fixture. See right-handed-set-unit.
 2026-12-02	B	0x004C22C0	author	done	RTM 3077 stock verification and original-object interpolation fixture. See right-handed-set-unit.
 2026-12-02	B	0x0078DDB0	author	done	Two PDBs, four retail edges, all 28 bytes and native/GNU behavior. Correct selection of both distinct setters in both link orders.
+2026-12-02	B	0x00521620	author	done	2,325 production-linked binary save cases. Exact original owner and native link verified.
+2026-12-02	B	0x00524EC0	author	done	1,200 production-linked binary load cases. Exact original owner and native link verified.
+2026-12-02	B	0x00C12CD0	author	claimed	Verify the established driver StartEvent overload reached by the selected PlayStreamed row.
+2026-12-02	B	0x00C26500	author	claimed	Verify the first stream block reached by the selected PlayStreamed row.
+2026-12-02	B	0x00C26520	author	claimed	Verify the number of stream blocks reached by the selected PlayStreamed row.
+2026-12-02	B	0x00C26550	author	claimed	Verify the sound request destructor reached by the selected PlayStreamed row.
+2026-12-02	B	0x00C26560	author	claimed	Verify sound request activation reached by the selected PlayStreamed row.
+2026-12-02	B	0x00C266E0	author	claimed	Verify sound request construction reached by the selected PlayStreamed row.
+2026-12-02	B	0x00C1C620	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00C1C6A0	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00C10A90	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00C10D40	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00C12880	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00C271F0	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00C1C700	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00C335C0	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00C3DA00	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00C1C3F0	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.

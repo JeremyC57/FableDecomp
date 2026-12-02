@@ -54,3 +54,4 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 00a23190	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 00a22e10	?MakePerpendicular@CRightHandedSet@@QAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
 004c22c0	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z	fablewin	Ego_d,FableWin
+00524ec0	?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin

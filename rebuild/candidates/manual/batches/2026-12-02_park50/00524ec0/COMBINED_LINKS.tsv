@@ -1,0 +1,7 @@
+comparison	before_public_texts	after_public_texts	previous_winners_different_bytes_or_relocations	previous_public_text_names_removed	new_duplicate_names	removed_duplicate_names
+ascending-two-to-three	349	351	0	0	-	-
+ascending-separate-to-three	345	351	0	5	-	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+descending-two-to-three	349	351	0	0	-	-
+descending-separate-to-three	345	351	2	5	-	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z
+module-first-two-to-three	349	351	0	0	-	-
+module-first-separate-to-three	345	351	2	5	-	?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z

@@ -40874,3 +40874,4 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ??$__uninitialized_copy@PAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@@std@@YIPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@00ABU__false_type@0@@Z	008e33d0	008e3aa0
 ?_M_clear@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXXZ	008e38d0	008e3aa0
 ??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z	00654cb9	0064fdb4
+?SetGamePersistentSaveDataCompressed@CEntityRuntimePersistence@NThingManager@@QAEXJPBXKK@Z	00523910	00524ec0

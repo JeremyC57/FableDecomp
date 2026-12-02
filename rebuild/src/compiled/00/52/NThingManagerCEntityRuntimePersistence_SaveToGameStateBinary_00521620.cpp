@@ -58,7 +58,8 @@ __uninitialized_copy(NThingManager::CEntityRuntimePersistence::CPersistedDeadEnt
 // 0x0040FE60 / 0x0040F8A0 / 0x0044B890: the scalar traits readers.
 template<> void CPersistTraits<long>::TransferBinaryIn(CMemoryDataInputStream& stream,long& val) { val=stream.ReadSLONG(); }
 template<> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream,unsigned long& val) { val=stream.ReadULONG(); }
-void CPersistTraits<unsigned __int64>::TransferBinaryIn(CMemoryDataInputStream& stream,unsigned __int64& val) { val=stream.ReadType<unsigned __int64>(); }
+#define FABLE_RETAIL_ENTITY_SAVE_BINARY_U64_READER
+#include "engine/fable_runtime_persistence_binary.h"
 #pragma auto_inline(on)
 template<> inline void CPersistContext::Transfer<long>(long& val) {
     CheckCRC("");

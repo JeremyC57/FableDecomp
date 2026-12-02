@@ -1,0 +1,8 @@
+experiment	load_bytes	relocation_result	signed_transfer_bytes	unsigned_transfer_bytes	observation
+archived size-mode with readers visible	1006	exact	60	60	both differ from 65-byte physical owners
+opaque signed and unsigned readers	1118	primary differs	65	65	physical transfer bodies match, primary loses same-unit reader clobber information
+separate CCharString specialization with explicit extern integral transfer instantiation	738	primary differs	no copy	no copy	all seven inline expansions lost
+explicit extern integral trait constructors	1093	primary differs	-	-	constructor suppression removes inline clobber knowledge
+separate per-address sibling modes, all scalar traits value-initialized	1006	all 48 triples exact	65	65	all three scalar wrappers (65,65,78) identical to the two landed thing_manager witnesses
+three-member shared original unit, stock /Gr	1006	all 157 triples exact across three primaries	65	65	shared owner diagnostic; reversing primary definitions retains exact grades
+mutated three-member unit	1006	one nonrelocation byte differs	65	65	passing false to AddPersistedDeadEntity changes the load primary only

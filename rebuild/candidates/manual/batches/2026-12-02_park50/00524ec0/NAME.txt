@@ -1,0 +1,23 @@
+OK   00404500 +136   split_fixable    ?CheckCRC@CPersistContext@@IAEXPBD@Z   [landed: ?Marker@@YGXPBD@Z,?PrepShadow@@YGXH@Z,?Prof_Enter@@YGXPBD@Z,?ProfileEnter@@YGXH@Z,?SomeGlobalFunc@@YGXPBX@Z,_EnterShadowScope@4]
+OK   0040f8a0 +164   split_fixable    ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z   [landed: ?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z]
+OK   0040fe60 +61    split_fixable    ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z   [landed: ?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCDataInputStream@@PAJ@Z,?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z,?TransferB]
+DESC 00431143 +28d   agree_unverified ??$Transfer@VCCharString@@@CPersistContext@@QAEXAAVCCharString@@@Z
+OK   0044b890 +343   split_fixable    ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z   [landed: ?TransferBinaryIn@?$CPersistTraits@_K@@QBEXAAUCMemoryDataInputStreamReader@@PA_K@Z,?TransferBinaryIn@?$CPersistTraits@_K@@QBEXPAUCMemoryDataInputStreamReader@@P]
+OK   004fb920 +191   agree_pdb        ?GetMapNumberFromMapUID@CWorldMap@@QBEJK@Z
+OK   005236f0 +f     agree_pdb        ?Clear@CEntityRuntimePersistence@NThingManager@@QAEXXZ
+OK   005237f0 +29a   agree_pdb        ?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z
+OK   00523910 +276   agree_pdb        ?SetGamePersistentSaveDataCompressed@CEntityRuntimePersistence@NThingManager@@QAEXJPBXKK@Z
+OK   00524ec0 self   agree_pdb        ?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
+OK   0052a130 +3d6   agree_std        ?insert_unique@?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@2@@Z
+OK   00993b10 +2ac   agree_pdb        ??1CDataStream@@UAE@XZ
+OK   00993b20 +c7    split_fixable    ??0CDataInputStream@@QAE@XZ   [landed: ??0CBase_00993b20@@QAE@XZ]
+OK   00993c10 +107   split_fixable    ?SetPositionAssumeWithinSourceChunk@CDataInputStream@@IAEXK@Z   [landed: ?SetPositionAssumeWithinSourceChunk@CDataInputStream_Methods@@QAEXK@Z,?SetPositionAssumeWithinSourceChunk@CMemoryDataInputStream@@QAEXK@Z]
+OK   00993eb0 +14f   split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+OK   00993ec0 +32f   agree_pdb        ?WriteUHUGE@CDataOutputStream@@QAEX_K@Z
+OK   00994570 +112   split_fixable    ?OpenMemorySource@CMemoryDataInputStream@@QAEXPBXK@Z   [landed: ?OpenMemorySource@CMemoryDataInputStream_Methods@@QAEXPBXK@Z]
+OK   0099e4b0 +27f   split_fixable    ??0CCharString@@QAE@XZ   [landed: ??0CCharString@N006d41f0@@QAE@XZ,?HelperReset@C3DAnimationBlendState@@QAEXXZ,?Init@SubInit@@QAEXXZ,?Release@SubB@@QAE_JXZ]
+OK   0099eae0 +2a3   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   009bae30 +122   agree_pdb        ??0CPersistContext@@QAE@AAVCMemoryDataInputStream@@_N@Z
+OK   0123675c +d2    agree_pdb        ??_7CMemoryDataInputStream@@6B@
+OK   013b86a0 +14    split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+NAME_GATE PASS

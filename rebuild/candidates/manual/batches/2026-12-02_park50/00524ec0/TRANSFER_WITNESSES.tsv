@@ -1,0 +1,13 @@
+address	specialization	emitter	comdat_selection	code_bytes	relocation_count	full_code_relocations_selection_match_loader_copy	leaf_reference	reachable
+00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	00524ec0	2	65	4	True	no	no
+00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	00520670	2	65	4	True	-	-
+00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	00521620	2	65	4	True	-	-
+00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	00675e20	1	68	4	False	-	-
+00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	00431102	1	65	4	False	-	-
+00431020	??$Transfer@K@CPersistContext@@QAEXAAK@Z	00524ec0	2	65	4	True	no	no
+00431020	??$Transfer@K@CPersistContext@@QAEXAAK@Z	00520670	2	65	4	True	-	-
+00431020	??$Transfer@K@CPersistContext@@QAEXAAK@Z	00521620	2	65	4	True	-	-
+00431020	??$Transfer@K@CPersistContext@@QAEXAAK@Z	00675e20	1	68	4	False	-	-
+00431020	??$Transfer@K@CPersistContext@@QAEXAAK@Z	00431020	1	65	4	False	-	-
+unbound	??$Transfer@_K@CPersistContext@@QAEXAA_K@Z	00524ec0	2	78	4	True	no	no
+unbound	??$Transfer@_K@CPersistContext@@QAEXAA_K@Z	00521620	2	78	4	True	-	-

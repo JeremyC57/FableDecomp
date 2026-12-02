@@ -1,0 +1,9 @@
+donor	callee_module	target	name	decorated	caller_operands
+FableWin	debug\user_profile_manager.obj	018951e0	CPersistContext::Transfer<long>	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z	01d4275a,01d42799
+FableWin	debug\user_profile_manager.obj	01895cb0	CPersistContext::Transfer<unsigned long>	??$Transfer@K@CPersistContext@@QAEXPBDAAK@Z	01d427fc,01d42845,01d4285d,01d42ac0,01d42b1f
+FableWin	debug\user_profile_manager.obj	01895d30	CPersistContext::Transfer<CCharString>	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	01d4297a
+FableWin	debug\player_manager.obj	01a60610	CPersistContext::Transfer<unsigned __int64>	??$Transfer@_K@CPersistContext@@QAEXPBDAA_K@Z	01d42b0b
+Ego_r	release\user_profile_manager.obj	0040d020	CPersistContext::Transfer<long>	??$Transfer@J@CPersistContext@@QAEXPBDAAJABJ@Z	0052f80a,0052f836
+Ego_r	release\user_profile_manager.obj	0040cf50	CPersistContext::Transfer<unsigned long>	??$Transfer@K@CPersistContext@@QAEXPBDAAKABK@Z	0052f8d2,0052f924,0052f947,0052fafa,0052fb4f
+Ego_r	release\user_profile_manager.obj	0040d3c0	CPersistContext::Transfer<CCharString>	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@ABV1@@Z	0052fa4c
+Ego_r	release\player_manager.obj	004462b0	CPersistContext::Transfer<unsigned __int64>	??$Transfer@_K@CPersistContext@@QAEXPBDAA_KAB_K@Z	0052fb39

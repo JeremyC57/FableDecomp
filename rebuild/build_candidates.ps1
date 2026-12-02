@@ -406199,6 +406199,13 @@ $catalog = @(
         TestSource = '00/a2/CRightHandedSet_Interpolate_00a23190_test.cpp'
         PassPattern = '00a23190_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00524ec0'
+        Module = 'NThingManager::CEntityRuntimePersistence'
+        Source = '00/52/NThingManagerCEntityRuntimePersistence_LoadFromGameStateBinary_00524ec0.cpp'
+        TestSource = '00/52/NThingManagerCEntityRuntimePersistence_LoadFromGameStateBinary_00524ec0_test.cpp'
+        PassPattern = '00524ec0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

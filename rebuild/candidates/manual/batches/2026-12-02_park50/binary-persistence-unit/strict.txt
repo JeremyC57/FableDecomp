@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00521620   RELOCATION_MATCH PASS   SaveToGameStateBinary
+00524ec0   RELOCATION_MATCH PASS   LoadFromGameStateBinary
+
+WINS: 2
+  00521620 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
+  00524ec0 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z

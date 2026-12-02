@@ -16,24 +16,25 @@ template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDa
     long tval = is.ReadSLONG();
     val = tval;
 }
-inline void CPersistTraits<unsigned __int64>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned __int64& value)
+#endif
+
+#if defined(FABLE_RETAIL_ENTITY_LOAD_BINARY_PASS30) || defined(FABLE_RETAIL_ENTITY_SAVE_BINARY_U64_READER)
+inline void CPersistTraits<unsigned __int64>::TransferBinaryIn(
+    CMemoryDataInputStream& stream, unsigned __int64& value)
 {
-    unsigned __int64 read;
-    stream.Read(&read, sizeof(read));
-    value = read;
+    value = stream.ReadType<unsigned __int64>();
 }
+#endif
+
+#ifdef FABLE_RETAIL_ENTITY_LOAD_BINARY_PASS30
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #endif
 
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#pragma optimize("y", off)
-#endif
 template<> inline void CPersistContext::Transfer<long>(long& value)
 {
     CheckCRC("");
-    CPersistTraits<long> traits;
+    CPersistTraits<long> traits = CPersistTraits<long>();
     switch (Mode) {
     case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
@@ -43,7 +44,7 @@ template<> inline void CPersistContext::Transfer<long>(long& value)
 template<> inline void CPersistContext::Transfer<unsigned long>(unsigned long& value)
 {
     CheckCRC("");
-    CPersistTraits<unsigned long> traits;
+    CPersistTraits<unsigned long> traits = CPersistTraits<unsigned long>();
     switch (Mode) {
     case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
@@ -53,16 +54,13 @@ template<> inline void CPersistContext::Transfer<unsigned long>(unsigned long& v
 template<> inline void CPersistContext::Transfer<unsigned __int64>(unsigned __int64& value)
 {
     CheckCRC("");
-    CPersistTraits<unsigned __int64> traits;
+    CPersistTraits<unsigned __int64> traits = CPersistTraits<unsigned __int64>();
     switch (Mode) {
     case MODE_LOAD_BINARY: traits.TransferBinaryIn(*PLoadStream, value); break;
     case MODE_SAVE_BINARY: traits.TransferBinaryOut(*PSaveStream, value); break;
     }
 }
 
-#ifdef _MSC_VER
-#pragma optimize("", on)
-#endif
 
 #endif
 #endif

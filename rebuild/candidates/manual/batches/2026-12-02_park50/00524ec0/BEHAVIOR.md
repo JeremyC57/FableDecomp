@@ -1,0 +1,9 @@
+# Binary entity persistence fixture
+
+The VC7.1 /Od test object contains one undefined LoadFromGameStateBinary reference and supplies no definition. Its stand-alone link fails only on that reference. Linking the separately compiled 1,006-byte production object passes all 1,200 cases. A new compilation from the original shared-header configuration has the same full primary bytes and relocation triples as the exercised object.
+
+The fixture constructs actual CPersistContext and CMemoryDataInputStream instances and the original CEntityRuntimePersistence type. Each case passes a bounded outer byte buffer containing nested script blocks and 64-bit dead-entity records. The production object performs the integral transfer logic, constructs and reads nested streams, selects the map ID, passes compressed data and script information to typed observers, and conditionally constructs the map insertion pair. The observers check the selected map index, complete payload, uncompressed length, script token, UID and CRC. The fixture also checks the outer cursor reaches the end, that only positive-length blocks create child contexts, and that each script pair is submitted in order.
+
+The 1,200 cases cross five script-count/block arrangements, six original level IDs, eight payload sizes and five dead-entity counts. Inputs include zero and negative script counts or block lengths, known and unrecognized map UIDs, empty and nonempty compressed data, null UIDs, duplicate UIDs and IDs with nonzero high words.
+
+The final native VC7.1 /Od fixture object has exactly one undefined reference to the production entry point. Its standalone link fails only on that entry point. Linking the separately compiled production object executes all 1,200 cases. The 32-bit GNU port compiled the production file and fixture independently and also passed all 1,200 cases using the i386 runtime.

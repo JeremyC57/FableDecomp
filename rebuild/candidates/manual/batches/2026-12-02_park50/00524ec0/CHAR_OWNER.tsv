@@ -1,0 +1,6 @@
+address	caller_or_module	comparison	result
+00431143	CHeroMarriageDef::Transfer	landed relocation and retail callee address	004529AE binds the one-reference specialization
+00431143	thing_manager.obj FableWin	01D4297A to 01895D30	Transfer<CCharString> with the donor label argument
+00431143	thing_manager.obj Ego_r	0052FA4C to 0040D3C0	Transfer<CCharString> with the donor label and default arguments
+00431143	native SaveToGameStateBinary and LoadFromGameStateBinary	retail arguments and stack cleanup	the string address is the only argument, physical owner pops four bytes
+00431143	actual VC7.1 strong and inline template objects	complete bytes and COFF relocation triples	91/91 bytes and 7/7 relocations identical; weak template has selection 2, physical owner has selection 1

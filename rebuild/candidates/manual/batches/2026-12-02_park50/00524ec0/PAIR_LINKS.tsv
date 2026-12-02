@@ -1,0 +1,4 @@
+comparison	before_public_texts	after_public_texts	previous_winners_different_bytes_or_relocations	previous_public_text_names_removed	new_duplicate_names	removed_duplicate_names
+separate-ascending-pair	345	347	0	0	-	-
+separate-descending-pair	345	347	0	0	-	-
+separate-candidate-first-pair	345	347	2	0	-	-

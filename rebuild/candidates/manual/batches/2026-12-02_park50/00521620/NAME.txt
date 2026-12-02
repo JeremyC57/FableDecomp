@@ -1,0 +1,19 @@
+OK   00404500 +149   split_fixable    ?CheckCRC@CPersistContext@@IAEXPBD@Z   [landed: ?Marker@@YGXPBD@Z,?PrepShadow@@YGXH@Z,?Prof_Enter@@YGXPBD@Z,?ProfileEnter@@YGXH@Z,?SomeGlobalFunc@@YGXPBX@Z,_EnterShadowScope@4]
+OK   0040f8a0 +125   split_fixable    ?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z   [landed: ?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z]
+OK   0040fe60 +1b3   split_fixable    ?TransferBinaryIn@?$CPersistTraits@J@@QAEXAAVCMemoryDataInputStream@@AAJ@Z   [landed: ?TransferBinaryIn@?$CPersistTraits@J@@QAEXPAVCDataInputStream@@PAJ@Z,?TransferBinaryIn@?$CPersistTraits@J@@QBEXAAUCMemoryDataInputStreamReader@@PAJ@Z,?TransferB]
+DESC 00431143 +1d3   agree_unverified ??$Transfer@VCCharString@@@CPersistContext@@QAEXAAVCCharString@@@Z
+OK   0044b890 +412   split_fixable    ?TransferBinaryIn@?$CPersistTraits@_K@@QAEXAAVCMemoryDataInputStream@@AA_K@Z   [landed: ?TransferBinaryIn@?$CPersistTraits@_K@@QBEXAAUCMemoryDataInputStreamReader@@PA_K@Z,?TransferBinaryIn@?$CPersistTraits@_K@@QBEXPAUCMemoryDataInputStreamReader@@P]
+OK   004fce00 +ea    agree_pdb        ?GetMapUID@CWorldMap@@QBEKJ@Z
+OK   00521620 self   agree_pdb        ?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
+OK   005269b0 +301   agree_std        ??$__uninitialized_copy@PAVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@PAV123@@std@@YIPAVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@PAV123@00ABU__false_type@0@@Z
+OK   00993eb0 +110   split_fixable    ?WriteSLONG@CDataOutputStream@@QAEXJ@Z   [landed: ?Consume@CShadowSink@@QAEXPAUCShadowArg@@@Z]
+OK   00993ec0 +402   agree_pdb        ?WriteUHUGE@CDataOutputStream@@QAEX_K@Z
+OK   00994b40 +1e4   agree_pdb        ?GetLength@CMemoryDataOutputStream@@QBEKXZ
+OK   00995e70 +235   agree_pdb        ?PeekData@CMemoryDataOutputStream@@QBEPBXXZ
+OK   00996af0 +c4    split_fixable    ??0CMemoryDataOutputStream@@QAE@XZ   [landed: ??0CMemoryDataOutputStreamMethods@X_00a99840@@QAE@XZ,??0CMemoryDataOutputStreamMethods@X_00a9ba70@@QAE@XZ]
+OK   00996b30 +248   split_fixable    ??1CMemoryDataOutputStream@@UAE@XZ   [landed: ??1CMemoryDataOutputStream@@QAE@XZ,??1CMemoryDataOutputStreamMethods@X_00a99840@@QAE@XZ,??1CMemoryDataOutputStreamMethods@X_00a9ba70@@QAE@XZ]
+OK   009bae50 +d4    agree_pdb        ??0CPersistContext@@QAE@AAVCDataOutputStream@@_N@Z
+OK   00bfea0e +2e7   agree_std        _malloc
+OK   00bfea14 +331   agree_std        _free
+OK   013b86a0 +4     split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+NAME_GATE PASS

@@ -1,0 +1,5 @@
+# CEntityRuntimePersistence::SaveToGameStateBinary
+
+The existing 1,129-byte SaveToGameStateBinary and the selected loader share the 121-byte CPersistTraits<unsigned __int64>::TransferBinaryIn. Both call it at the physical 0044B890 address. Their two donor bodies are in thing_manager.obj. The existing save source expressed this shared inline as a strong external second definition.
+
+The port includes that definition from the existing persistence binary header at its original pre-caller location. All 65 program text symbols of the existing save object remain present. Every code byte and COFF relocation offset, symbol and kind remains identical. Its 121-byte program section alone changes selection from 1 (no duplicates) to 2 (pick any). All 44 relocations in the primary are identical. The companion table records three pre-existing mismatches. The save primary references none of them, and none is reachable from it. All three have identical code, relocation records and selection before and after the port.

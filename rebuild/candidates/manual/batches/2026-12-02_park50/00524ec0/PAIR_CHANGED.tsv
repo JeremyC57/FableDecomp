@@ -1,0 +1,3 @@
+comparison	decorated_name	previous_winner	new_winner	previous_bytes	new_bytes
+separate-candidate-first-pair	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	00675e20.obj	00524ec0.obj	68	65
+separate-candidate-first-pair	??$Transfer@K@CPersistContext@@QAEXAAK@Z	00675e20.obj	00524ec0.obj	68	65
