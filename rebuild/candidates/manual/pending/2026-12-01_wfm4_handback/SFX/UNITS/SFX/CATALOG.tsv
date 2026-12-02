@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00883f10	std::list<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry>::_M_create_node	std::list<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry>	was CRetailList_00883f10::BuyNode (stand-in); the 0x006E4CB0 catalog form

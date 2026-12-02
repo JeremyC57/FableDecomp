@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00881c90   RELOCATION_MATCH PASS   InsertScreenFilterEntry
+
+WINS: 1
+  00881c90 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::?InsertScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABUCScreenFilterParams@CEnvironmentSpellEffectInterface@@ABV?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@W4ScreenEffectPriority@2@@Z

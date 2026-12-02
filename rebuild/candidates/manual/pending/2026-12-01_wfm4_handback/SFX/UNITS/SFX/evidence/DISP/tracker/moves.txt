@@ -1,0 +1,20 @@
+== sandbox HEAD v sandbox new (status moves)
+MOVE 00883f10 split_unknown agree_std
+MOVE 00883fd0 split_unknown agree_std
+MOVE 01277ff8 split_fixable agree_pdb
+new splits: []
+== other record changes (status equal, spellings / count changed)
+CHANGED 008808e0 agree_std 1 -> 1 landed y -> y
+CHANGED 00881c90 agree_pdb 1 -> 1 landed n -> y
+CHANGED 00884770 agree_std 1 -> 1 landed y -> y
+== base after.json v sandbox HEAD (drift since the base, not this unit): 0 moves
+== base v sandbox new, unit addresses:
+00881c90 agree_pdb -> agree_pdb
+00884b60 agree_pdb -> agree_pdb
+00881780 split_fixable -> split_fixable
+00883f10 split_unknown -> agree_std
+00883fd0 split_unknown -> agree_std
+01277ff8 split_fixable -> agree_pdb
+01277ff0 split_fixable -> split_fixable
+008808e0 agree_std -> agree_std
+00880900 agree_std -> agree_std

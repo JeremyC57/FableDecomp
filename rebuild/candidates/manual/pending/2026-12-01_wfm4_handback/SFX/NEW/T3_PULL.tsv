@@ -1,0 +1,5 @@
+tag	line	address	unit_row	relation	action	note
+nf303	570	0x00A01B10	00881c90	relocation target (column 2)	pull_and_restore	not answered: the row binds the PDB self ??0CBaseIntelligentPointer@@QAE@XZ (name_gate OK); the line is about other binders' stand-ins
+nf303	571	0x00A01B50	00881c90	relocation target (column 2)	pull_and_restore	not answered: the row binds the PDB self ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+nf372	2796	0x00C35170	00881c90	names 0x00A01B10 in its text (relocation target)	pull_and_restore	not answered: about row 0x00C35170
+nf374	2833	0x00A01B90	00881c90	relocation target (column 2)	pull_and_restore	not answered: the row binds the PDB self ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z; the line is about binders 0x006A3130 / 0x006A31D0

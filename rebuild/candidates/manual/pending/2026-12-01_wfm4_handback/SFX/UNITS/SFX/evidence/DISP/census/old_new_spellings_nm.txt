@@ -1,0 +1,14 @@
+008808e0 00000000 R ??_7CStackEntry@@6B@
+008808e0          w ??_ECStackEntry@@UAEPAXI@Z
+00880900 00000000 R ??_7CStackEntry@@6B@
+00880900          w ??_ECStackEntry@@UAEPAXI@Z
+00881780          U ?_Buynode@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@QAEPAU_Node@123@ABUCDisplacementMonochromeEffectColourEntry@23@@Z
+00881780          U ?insert@CKeySet@CScreenEffectPriorityStack@NScreenEffect@@QAE?AUinsert_result@123@ABQAUCStackEntry@23@@Z
+00882d00 00000000 R ??_7CStackEntry@@6B@
+00882d00          w ??_ECStackEntry@@UAEPAXI@Z
+00883f10 00000000 R ??_7CDisplacementMonochromeEffectColourEntry@@6B@
+00883f10 00000000 R ??_7CStackEntry@@6B@
+00883f10          w ??_ECStackEntry@@UAEPAXI@Z
+00883f10 00000000 T ?BuyNode@CRetailList_00883f10@@QAEPAUSNode_00883f10@@ABUCDisplacementMonochromeEffectColourEntry@@@Z
+00884b60 00000000 T ??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+00884d40          U ??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ

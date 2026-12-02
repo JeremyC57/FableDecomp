@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00881780   WARN RELOC_NAME: ?_M_create_node@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEPAU?$_List_node@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@ABUCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z -> 00883f10 labelled 'CRetailList_00883f10::BuyNode'
+00881780   RELOCATION_MATCH PASS   InsertDisplacementEntry
+00883f10   WARN STANDIN_LEAF ?_M_create_node@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEPAU?$_List_node@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@ABUCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z (catalog CRetailList_00883f10::BuyNode; names another function)
+00883f10   RELOCATION_MATCH PASS   BuyNode
+00884b60   RELOCATION_MATCH PASS   ~CScreenFilterEntry
+
+WINS: 3
+  00881780 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::?InsertDisplacementEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABVCRGBFloatColour@@W4ScreenEffectPriority@2@@Z
+  00883f10 RELOCATION_MATCH CRetailList_00883f10::?_M_create_node@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEPAU?$_List_node@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@ABUCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z
+  00884b60 RELOCATION_MATCH NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ

@@ -1,0 +1,17 @@
+00881780 NScreenEffect::CScreenEffectPriorityStack::InsertDisplacementEntry RELOCATION_MATCH
+OK   00881780 self   split_fixable    ?InsertDisplacementEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABVCRGBFloatColour@@W4ScreenEffectPriority@2@@Z   [landed: ?Do@CopyHelper@@QAEPAVCCharString@@UTreeIter@@PAV2@0@Z]
+DEBT 00883f10 +63    agree_unverified ?_Buynode@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@QAEPAU_Node@123@ABUCDisplacementMonochromeEffectColourEntry@23@@Z
+FAIL 00883fd0 +8e    split_unknown    ?insert@CKeySet@CScreenEffectPriorityStack@NScreenEffect@@QAE?AUinsert_result@123@ABQAUCStackEntry@23@@Z   [landed: ?insert_unique@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@]
+OK   00bfea70 +1b    agree_pdb        __ftol2
+OK   01277ff8 +5a    split_fixable    ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@   [landed: ??_7CDisplacementMonochromeEffectColourEntry@@6B@]
+OK   01375550 +5     split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBFloatColour: #include "engine/CRGBFloatColour.h"
+FAIL LOCAL_CLASS CScreenEffectPriorityStack: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CStackEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDisplacementMonochromeEffectColourEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS list: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CKeySet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS insert_result: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

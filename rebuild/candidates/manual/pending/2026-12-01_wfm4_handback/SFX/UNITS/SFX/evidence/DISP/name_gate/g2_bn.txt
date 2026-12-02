@@ -1,0 +1,6 @@
+00883f10 std::list<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry>::_M_create_node RELOCATION_MATCH
+OK   00883f10 self   agree_std        ?_M_create_node@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEPAU?$_List_node@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@ABUCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z
+OK   00bfea0e +4     agree_std        _malloc
+OK   01277ff0 +1a    split_fixable    ??_7CStackEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@   [landed: ??_7CStackEntry@@6B@]
+OK   01277ff8 +32    agree_pdb        ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@
+NAME_GATE PASS

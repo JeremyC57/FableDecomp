@@ -7742,6 +7742,7 @@ address	set	witnessed_by_other_row	symbol
 01277ca8	egod	y	??_7CEventKillLocked@NEntityEvents@@6B@
 01277d3c	egod	y	??_7CCombatAction_KickThingOnGround@@6B@
 01277e84	egod	y	??_7CCombatAction_StabThing@@6B@
+01277ff8	egod	y	??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@
 01278014	egod	y	??_7CDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@6B@
 01278028	egod	y	??_7CScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@6B@
 0127803c	egod	y	??_7CRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@6B@

@@ -1,0 +1,11 @@
+00883f10 CRetailList_00883f10::BuyNode RELOCATION_MATCH
+FAIL 00883f10 self   split_unknown    ?BuyNode@CRetailList_00883f10@@QAEPAUSNode_00883f10@@ABUCDisplacementMonochromeEffectColourEntry@@@Z   [landed: ?_Buynode@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@QAEPAU_Node@123@]
+OK   00bfea0e +4     agree_std        _malloc
+FAIL 01277ff0 +1a    split_fixable    ??_7CStackEntry@@6B@   [landed: ??_7CStackEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@]
+FAIL 01277ff8 +32    split_fixable    ??_7CDisplacementMonochromeEffectColourEntry@@6B@   [landed: ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@]
+FAIL LOCAL_CLASS CStackEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SColourRecord: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDisplacementMonochromeEffectColourEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SNode_00883f10: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailList_00883f10: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (8)

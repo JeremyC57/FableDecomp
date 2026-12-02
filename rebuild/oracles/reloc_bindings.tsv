@@ -2997,7 +2997,6 @@ _SpiritHelper	00694d10	008545f0
 ?clear@list_T_00883c00@std@@QAEXXZ	00882b80	00883c00
 ?clear@list_T_00883c80@std@@QAEXXZ	00882c00	00883c80
 ?Erase@CRetailTree_erase00882bc0@@QAEXPAUnode@1@@Z	00882bc0	00883d60
-??_7CDisplacementMonochromeEffectColourEntry@@6B@	01277ff8	00883f10
 ?SetRadialBlurParams@CEnvironmentSpellEffectInterface@@QAEXABUC3DVector_008853a0@@J0JJJJ@Z	00885070	008853a0
 ??0CIDrawEnvironmentRadialBlurParameters@@QAE@ABU0@@Z	00885a80	008857e0
 ?InterpolateRadialBlurParams@CEnvironmentSpellEffectInterface@@SI?AUCBlurParams@@MABU2@0@Z	008854a0	008857e0
@@ -25116,8 +25115,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCCharString@@KM_N2@Z	00492ed1	00849700
 ?IsBlocking@CTCCombat@@QBE_NXZ	007331e0	0085bd70
 ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@	01277ff8	00881780
-?_Buynode@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@QAEPAU_Node@123@ABUCDisplacementMonochromeEffectColourEntry@23@@Z	00883f10	00881780
-?insert@CKeySet@CScreenEffectPriorityStack@NScreenEffect@@QAE?AUinsert_result@123@ABQAUCStackEntry@23@@Z	00883fd0	00881780
 ?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z	004fc180	00891e30
 ??9CCharStringMethods@@QBE_NPBD@Z	0099e960	00897630
 ?ContainsCreature@CTCCombatSpeechTargets@@QAE_NABVCThingCreatureBase@@@Z	00747450	008af5f0
@@ -39616,7 +39613,7 @@ __imp__timeBeginPeriod@4	014404ac	00ca4d80
 ?Initialise@CCreatureAction_InterruptableFarAttack@@UAEXXZ	0087c780	006f85e0
 ?Initialise@CCreatureAction_InterruptableNearAttack@@UAEXXZ	0087c7c0	006f8610
 ?GetType@CEventKicked@NEntityEvents@@UBE?AW4EEventType@2@XZ	0087e760	0087f3a0
-??_ECStackEntry@@UAEPAXI@Z	008808e0	00883f10
+??_ECStackEntry@@UAEPAXI@Z	008808e0	00880900
 ?ResetToDefault@CDisplacementProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEXXZ	008809f0	00880e50
 ?ResetToDefault@CScreenFilterProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEXXZ	00880a10	00880e50
 ?Process@CRadialBlurProcess@CScreenEffectPriorityStack@NScreenEffect@@UAEXMPBUCStackEntry@23@@Z	00880ae0	00880e50
@@ -40804,3 +40801,5 @@ __imp___strrev	014401b8	00c0c950
 ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@VCIsIntelligentPointerToThing@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@$$CBVCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@0@U10@0VCIsIntelligentPointerToThing@@@Z	0076d810	0076cce0
 ?GTargetingFugitiveMakeThingsEnemies@NGlobalConsole@@3_NA	0137574f	0076cce0
 ?IsEnemyOfFaction@CFaction@@QBE_NABV1@@Z	006b94c0	0076cce0
+?_M_create_node@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEPAU?$_List_node@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@ABUCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	00883f10	00881780
+??4?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	00884770	00881c90

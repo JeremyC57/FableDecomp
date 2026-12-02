@@ -1,0 +1,6 @@
+address	debt	note
+00884b60	scaffolding (GOTCHAS nf86 / nf88, NF93 form)	anonymous-namespace ReferenceScreenFilterEntryDestructor (5 bytes, NoDuplicates per-TU ?A0x hash, never called, not retail) keeps the header's inline ~CScreenFilterEntry emitted; the leaf COMDAT is now Any (raw-equal 83 bytes).
+00883f10	emission harness	explicit instantiation of list<CDisplacementMonochromeEffectColourEntry>::_M_create_node (the landed 0x006E4CB0 form); the leaf COMDAT goes NoDuplicates -> Any (raw-equal 88 bytes; pick-any copy also in the new 0x00881780 object, EQ at 0x00883F10).
+00881780	scaffolding opt-in	FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY (NF210, as 0x00881C90): keeps the TU's pick-any _Rb_global<bool>::_M_decrement copy at the owner 0x004294E2's 57-byte body (without it the plain /O2 copy is 64 bytes, NEQ, a gained copy at a table address).
+00881c90 00884b60 00881780 00883f10	pre-existing link duplicates	the definer link of all 90 census objects shows 4 duplicates at HEAD and after the units, all outside the unit: ??0CRadialBlurEntry (00882c90 / 00881690), ??1CTCBulletTime (0079d360 / 0079d110), ?MakeOne@@YAPAXXZ (00880900 and 00882d00 / 008808e0).
+00881780 00883f10 00884b60	missing slot lines	F-WM4SFX-2: three PDB slot spellings the HEAD objects already emit are not tabled (opening splits at stand-in selves); unchanged by the units.

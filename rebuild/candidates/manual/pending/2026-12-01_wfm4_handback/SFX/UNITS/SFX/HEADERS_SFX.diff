@@ -1,0 +1,31 @@
+--- a/rebuild/include/engine/NScreenEffect_CScreenEffectPriorityStack.h
++++ b/rebuild/include/engine/NScreenEffect_CScreenEffectPriorityStack.h
+@@ -18,13 +18,28 @@
+   CEnvironmentSpellEffectInterface::CRadialBlurParams param;
+   CEnvironmentSpellEffectInterface::CRadialBlurPositionParams posparam;
+  };
++#ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_DISPLACEMENT_ENTRY_CTOR
++ // Opt-in (wfm4 SFX, row 0x00881780 InsertDisplacementEntry): FableWin.pdb ??0CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@
++ // NScreenEffect@@QAE@ABVCRGBFloatColour@@J@Z (colour, frames); inline in retail (0x00881780 builds the entry in its frame: the
++ // CDisplacementMonochromeEffectColourEntry vptr 0x01277FF8, the CStackEntry fields, the colour at +0x10). Same members and layout.
++ struct CDisplacementMonochromeEffectColourEntry:public CStackEntry {
++  CDisplacementMonochromeEffectColourEntry(const CRGBFloatColour& c,long frames):CStackEntry(frames),paramcol(c){}
++  CRGBFloatColour paramcol;
++ };
++#else
+  struct CDisplacementMonochromeEffectColourEntry:public CStackEntry {CRGBFloatColour paramcol;};
++#endif
+  struct CScreenFilterEntry;
+  struct CThingGraphicArgPasser;
+  typedef std::vector<CThingGraphicArgPasser> ThingGraphicArgPassers;
+  virtual ~CScreenEffectPriorityStack();
+  void* InsertRadialBlurEntry(float,const CEnvironmentSpellEffectInterface::CRadialBlurParams&,const CEnvironmentSpellEffectInterface::CRadialBlurPositionParams&,ScreenEffectPriority);
+  void ScreenFilterSetFlags(const ThingGraphicArgPassers&,void*);
++#ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_DISPLACEMENT_ENTRY_CTOR
++ // Ego_r.pdb 0x008C26F0 + FableWin.pdb 0x02A58B20 ?InsertDisplacementEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABVCRGBFloatColour@@
++ // W4ScreenEffectPriority@2@@Z = retail 0x00881780.
++ void* InsertDisplacementEntry(float,const CRGBFloatColour&,ScreenEffectPriority);
++#endif
+ #ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_INSERT_FILTER_PASS30
+  void* InsertScreenFilterEntry(float, const CEnvironmentSpellEffectInterface::CScreenFilterParams&, const ThingGraphicArgPassers&, ScreenEffectPriority);
+ #endif

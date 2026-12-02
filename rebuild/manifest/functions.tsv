@@ -26413,7 +26413,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00883d60	~CRetailTree_erase00882bc0	CRetailTree_erase00882bc0	unknown	undefined	0		0	yes	accepted									
 00883db0	RbTree_Clear_00883db0	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CTCCarryable_OnKill_00883db0.cpp
 00883e50	erase	std::_Rb_tree<NScreenEffect::CScreenEffectPriorityStack::CStackEntry *, NScreenEffect::CScreenEffectPriorityStack::CStackEntry *, std::_Identity<NScreenEffect::CScreenEffectPriorityStack::CStackEntry *>, std::less<NScreenEffect::CScreenEffectPriorityStack::CStackEntry *>, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CStackEntry *>>	unknown	undefined	0		0	yes	accepted									
-00883f10	BuyNode	CRetailList_00883f10	__thiscall	CCreatureActionBase *	1	CCreatureAction_TeleportOut *	1	yes	accepted									
+00883f10	_M_create_node	std::list<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry>	__thiscall	CCreatureActionBase *	1	CCreatureAction_TeleportOut *	1	yes	accepted									
 00883fd0	insert_unique	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 008840b0	CIntelligentPointer	CIntelligentPointer<CThing>	__thiscall	undefined	1	CCombatAbilityUseProjectileWeaponDef *	0	yes	accepted									
 008840d0	_M_create_node	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									

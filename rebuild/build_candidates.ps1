@@ -198360,7 +198360,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00883f10'
-        Module = 'CRetailList_00883f10'
+        Module = 'std::list<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry>'
         Source = '00/88/CRetailList00883f10_BuyNode_00883f10.cpp'
         TestSource = '00/88/CRetailList00883f10_BuyNode_00883f10_test.cpp'
         PassPattern = '00883f10_TEST PASS'
@@ -405892,6 +405892,14 @@ $catalog = @(
         TestSource = '00/76/CTCEnemy_IsEnemyOf_0076cce0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0076cce0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00881c90'
+        Module = 'NScreenEffect::CScreenEffectPriorityStack'
+        Source = '00/88/NScreenEffectCScreenEffectPriorityStack_InsertScreenFilterEntry_00881c90.cpp'
+        TestSource = '00/88/NScreenEffectCScreenEffectPriorityStack_InsertScreenFilterEntry_00881c90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00881c90_TEST PASS'
     }
 )
 

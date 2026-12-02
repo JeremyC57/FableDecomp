@@ -1,0 +1,4 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+008808e0	-	slot	??_ECStackEntry@@UAEPAXI@Z	008808e0	self_target	-	slot	-	-	slot	??_7CStackEntry@@6B@#0
+00880900	-	slot	??_ECStackEntry@@UAEPAXI@Z	008808e0	other_witness	self	slot	agree_std	??_GCStackEntry@@UAEPAXI@Z	slot	??_7CStackEntry@@6B@#0
+00882d00	-	slot	??_ECStackEntry@@UAEPAXI@Z	008808e0	other_witness	self	slot	agree_std	??_GCStackEntry@@UAEPAXI@Z	slot	??_7CStackEntry@@6B@#0

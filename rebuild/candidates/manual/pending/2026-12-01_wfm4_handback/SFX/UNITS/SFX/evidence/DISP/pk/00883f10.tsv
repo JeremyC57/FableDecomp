@@ -1,0 +1,8 @@
+# leaf ?_M_create_node@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEPAU?$_List_node@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@ABUCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CStackEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_List_node@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEPAU?$_List_node@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	69	-	n	n	??0CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@UAEPAXI@Z

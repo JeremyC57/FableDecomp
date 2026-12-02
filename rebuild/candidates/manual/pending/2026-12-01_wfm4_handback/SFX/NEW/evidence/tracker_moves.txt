@@ -1,0 +1,13 @@
+== sandbox HEAD (post wfr3 C02+C03) v sandbox HEAD + units + new row
+MOVE 00883f10 split_unknown agree_std
+MOVE 00883fd0 split_unknown agree_std
+MOVE 01277ff8 split_fixable agree_pdb
+moves == EXPECTED_MOVES: True ; new splits: []
+CHANGED 008808e0 agree_std 1 -> 1 landed y -> y
+CHANGED 00881c90 agree_pdb 1 -> 1 landed n -> y
+CHANGED 00884770 agree_std 1 -> 1 landed y -> y
+agree_pdb base 32863 head 32879 new 32880
+agree_std base 5353 head 5355 new 5357
+split_fixable base 3654 head 3639 new 3638
+split_unknown base 6165 head 6163 new 6161
+base v sandbox HEAD moves (drift, not this unit): 18

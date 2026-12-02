@@ -1,0 +1,68 @@
+## stale
+00881780 src same
+00881780 test same
+00883f10 src same
+00883f10 test same
+00884b60 src same
+header same
+## NEW row (overlay)
+00881c90	ns	rc=0	00881c90 RELOCATION_MATCH PASS InsertScreenFilterEntry	0d4b8f9ba5	
+00881c90	st	rc=0	00881c90 RELOCATION_MATCH PASS InsertScreenFilterEntry	0d4b8f9ba5	
+ALLDONE
+## HEAD co-rows
+rows 1
+fh2_ns rc=0 
+00884b60 RELOCATION_MATCH PASS NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::~CScreenFilterEntry
+rows 2
+fhd2_ns rc=0 
+00881780 WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00881780 RELOCATION_MATCH PASS NScreenEffect::CScreenEffectPriorityStack::InsertDisplacementEntry
+00883f10 RELOCATION_MATCH PASS CRetailList_00883f10::BuyNode
+rows 1
+fh2_st rc=0 
+00884b60 RELOCATION_MATCH PASS NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::~CScreenFilterEntry
+rows 2
+fhd2_st rc=0 
+00881780 WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00881780 HEADER_POLICY - NScreenEffect::CScreenEffectPriorityStack::InsertDisplacementEntry
+## new co-rows
+rows 1
+fo2_ns rc=0 
+00884b60 RELOCATION_MATCH PASS NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::~CScreenFilterEntry
+rows 2
+fd2_ns rc=0 
+00881780 RELOCATION_MATCH PASS NScreenEffect::CScreenEffectPriorityStack::InsertDisplacementEntry
+00883f10 RELOCATION_MATCH PASS std::list<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry>::_M_create_nod
+rows 1
+fo2_st rc=0 
+00884b60 RELOCATION_MATCH PASS NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::~CScreenFilterEntry
+rows 2
+fd2_st rc=0 
+00881780 RELOCATION_MATCH PASS NScreenEffect::CScreenEffectPriorityStack::InsertDisplacementEntry
+00883f10 RELOCATION_MATCH PASS std::list<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry>::_M_create_nod
+## name_gate HEAD
+== f2_new_head 00881c90: NAME_GATE FAIL (1)
+FAIL 00883fd0 +319   split_unknown    ?insert_unique@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStac
+== f2_own_head 00884b60: NAME_GATE PASS
+== f2_disp_head 00881780: NAME_GATE FAIL (10)
+DEBT 00883f10 +63    agree_unverified ?_Buynode@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@CScreenEffectPriorityStack@NScreenEffect@@QAEPAU_Node@123@ABUCDisplacementMonoch
+FAIL 00883fd0 +8e    split_unknown    ?insert@CKeySet@CScreenEffectPriorityStack@NScreenEffect@@QAE?AUinsert_result@123@ABQAUCStackEntry@23@@Z   [landed: ?insert_unique@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStac
+FAIL SHARED_HEADER_AVAILABLE (row) CRGBFloatColour: #include "engine/CRGBFloatColour.h"
+FAIL LOCAL_CLASS CScreenEffectPriorityStack: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CStackEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDisplacementMonochromeEffectColourEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS list: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _Node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CKeySet: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS insert_result: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+== f2_bn_head 00883f10: NAME_GATE FAIL (8)
+FAIL 00883f10 self   split_unknown    ?BuyNode@CRetailList_00883f10@@QAEPAUSNode_00883f10@@ABUCDisplacementMonochromeEffectColourEntry@@@Z   [landed: ?_Buynode@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffe
+FAIL 01277ff0 +1a    split_fixable    ??_7CStackEntry@@6B@   [landed: ??_7CStackEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@]
+FAIL 01277ff8 +32    split_fixable    ??_7CDisplacementMonochromeEffectColourEntry@@6B@   [landed: ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@]
+FAIL LOCAL_CLASS CStackEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SColourRecord: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CDisplacementMonochromeEffectColourEntry: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SNode_00883f10: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CRetailList_00883f10: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FINAL_DONE

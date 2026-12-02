@@ -8,7 +8,7 @@
 - **name_gate FAIL (1).** 0x004365B0 split_unknown, a spelling the table already holds (witness 0x005C47D5). This is R-WFM4-4 debt,
   and all three conditions hold:
   - (a) the base tracker (lwr6/post_trk after.json) already reads 0x004365B0 as split_unknown with 9 spellings, and the sandbox with
-    UNITS/ENEMY and this row still reads 9 (`../UNITS/ENEMY/evidence/tracker_compare.txt`);
+    UNITS/ENEMY and this row still reads 9 (`../evidence/tracker_compare.txt`: `after 004365b0 split_unknown 9 y`);
   - (b) the row's binding there, `?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z`,
     equals the landed self (the `// Leaf:` of `00/43/CVectorMap_LowerBound_004365b0.cpp`, tracker self_leaf) character for character;
   - (c) it is name_gate's only FAIL.
@@ -42,7 +42,7 @@ test sha1 0875e77061.
 | table | 14 relocation pairs; 11 already in the table; 3 recorded at landing (`../evidence/relpairs.tsv`): find_if (new owner self) -> 0x0076D810, GTargetingFugitiveMakeThingsEnemies -> 0x0137574F, IsEnemyOfFaction -> 0x006B94C0 (the PDB self). RELOC hard 0, warn 0 |
 | tracker | see below |
 | T3 | no line names 0x0076CCE0 (with or without `0x`); the lines for relocation targets 0x004365B0 / 0x004FC180 / 0x00A01B50 are in `../T3_PULL.tsv` (6 lines, `pull_and_restore`, re-grepped after wfr3-C0203) |
-| holds / claims / locks | no claim or lock names 0x0076CCE0. HOLDS: `pending/2026-11-29_research/HOLDS.tsv` line 320 is the wfm2 test hold on 0x0076CCE0; R-WFM4-1 answers it, so it closes at landing (land_check stage_holds does not read HOLDS files). NAME_FIXES_QUEUE line 523 (QBE -> ABE) is answered by the self |
+| holds / claims / locks | no claim or lock names 0x0076CCE0. HOLDS: `pending/2026-11-29_research/HOLDS.tsv` line 320 is the wfm2 test hold on 0x0076CCE0; R-WFM4-1 answers it, so it closes at landing (land_check stage_holds does not read HOLDS files) (HOLDS.tsv was rewritten at 00:26 UTC during the wfm4-ENEMY landing; at 00:27 no line names 0x0076CCE0, so the coordinator has closed it). NAME_FIXES_QUEUE line 523 (QBE -> ABE) is answered by the self |
 
 ## Tracker dry run (sandbox: current HEAD + UNITS/ENEMY + this row; base lwr6/post_trk after.json)
 **Expected moves (written before the run, `../evidence/trk_expected.txt`):**

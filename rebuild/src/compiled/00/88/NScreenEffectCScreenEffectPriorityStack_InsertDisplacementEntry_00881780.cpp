@@ -1,85 +1,33 @@
 // NScreenEffect::CScreenEffectPriorityStack::InsertDisplacementEntry(float time, const CRGBFloatColour& colour, ScreenEffectPriority priority) -- append a timed displacement colour entry to the stack of its priority, register it in the key set and return it as the effect handle
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00881780, length 157 bytes (+3 int3 padding).
-// PDB: ?InsertDisplacementEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABVCRGBFloatColour@@W4ScreenEffectPriority@2@@Z.
-// Callees: __ftol2 @ 0x00BFEA70 (frames = (long)(time * frame rate), the int frame rate @ 0x01375550), the list's
-// _Buynode(const value_type&) @ 0x00883F10 (copy-constructs a 0x28-byte node: links + the 0x20-byte entry),
-// the key set's insert(const value_type&) @ 0x00883FD0 (pair<iterator,bool> through a hidden pointer, ignored).
-// Entry (CDisplacementMonochromeEffectColourEntry, vtable 0x01277FF8, over CStackEntry 0x01277FF0): +4 a zero word,
-// +8 frame count, +0xC bool, +0x10 CRGBFloatColour. Retail lists are one head-node word each (DisplacementParamStack
-// [3] at +0x6C), the key set sits at +0x78.
-// Shape: the entry is a named local; the inline push_back captures the head node BEFORE _Buynode (edi survives the
-// call) and links before it; the handle (&back()) stays in esi for the return while the set insert takes it by
-// reference from the dead `time` argument slot -- the by-value parameter of a __forceinline AddDisplacementKey.
-#include "fable_compiler.h"
-class CRGBFloatColour { public: float R, G, B, A; };
-
-// agentNF16: the global stand-in CMainGameComponent::GetConstantFPS() (0x01375550) is the protected static CMainGameComponent::ConstantFPS
-//   (?ConstantFPS@CMainGameComponent@@1JA), read through the inline public accessor GetConstantFPS() (Ego_r + FableWin
-//   ?GetConstantFPS@CMainGameComponent@@SIJXZ; shared engine/CMainGameComponent.h). Name-only: the load is the same.
+// Leaf: ?InsertDisplacementEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABVCRGBFloatColour@@W4ScreenEffectPriority@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00881780, length 157 bytes (+3 int3 padding), thiscall.
+// PDB: Ego_r.pdb 0x008C26F0 + FableWin.pdb 0x02A58B20 (the self); FableWin.pdb ??0CDisplacementMonochromeEffectColourEntry@..@QAE@ABVCRGBFloatColour@@J@Z
+//   (the entry constructor, inline here).
+// Callees: __ftol2 @ 0x00BFEA70 (frames = (long)(time * CMainGameComponent::ConstantFPS 0x01375550)), STLport list::_M_create_node
+//   @ 0x00883F10 (kept out of line, FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE: malloc a 0x28-byte node, copy-construct the entry), then
+//   the inline insert(end(), x) links it; set<CStackEntry*>::insert -> _Rb_tree::insert_unique @ 0x00883FD0 (pair through a hidden pointer).
+// Port (wfm4 SFX, 2026-12-01): the HEAD row-local model (CKeySet / list<T>::_Buynode stand-ins, the CStackEntry field names) is replaced by
+//   the shared header's FULL branch, the same form as InsertRadialBlurEntry 0x00881690. FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY (as
+//   0x00881C90): the TU's pick-any _Rb_global<bool>::_M_decrement copy is then the owner 0x004294E2's 57-byte body (pk_all EQ; the plain
+//   /O2 copy is 64 bytes, NEQ). It does not touch the leaf.
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_DISPLACEMENT_ENTRY_CTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
 #include "engine/CMainGameComponent.h"
+#include "engine/NScreenEffect_CScreenEffectPriorityStack.h"
 
-namespace NScreenEffect {
-
-enum ScreenEffectPriority { SEP_LOW, SEP_MEDIUM, SEP_HIGH };
-
-class CScreenEffectPriorityStack {
-public:
-    struct CStackEntry {                             // vtable 0x01277FF0
-        CStackEntry(long frames) : Unknown04(0), Frames(frames), Finished(false) {}
-        virtual ~CStackEntry() {}
-        long Unknown04;                              // +0x04
-        long Frames;                                 // +0x08
-        bool Finished;                               // +0x0C
-    };
-    struct CDisplacementMonochromeEffectColourEntry : CStackEntry {   // vtable 0x01277FF8
-        CDisplacementMonochromeEffectColourEntry(long frames, const CRGBFloatColour& colour)
-            : CStackEntry(frames), Colour(colour) {}
-        virtual ~CDisplacementMonochromeEffectColourEntry() {}
-        CRGBFloatColour Colour;                      // +0x10
-    };
-
-    template <class T> struct list {
-        struct _Node { _Node* _Next; _Node* _Prev; T _Myval; };
-        _Node* _Myhead;
-        _Node* _Buynode(const T& value);             // 0x00883F10
-        void push_back(const T& value)
-        {
-            _Node* where = _Myhead;
-            _Node* node = _Buynode(value);
-            _Node* prev = where->_Prev;
-            node->_Prev = prev;
-            node->_Next = where;
-            prev->_Next = node;
-            where->_Prev = node;
-        }
-        T& back() { return _Myhead->_Prev->_Myval; }
-    };
-
-    struct CKeySet {                                 // set<CStackEntry*>
-        struct iterator { void* _Ptr; };
-        struct insert_result { iterator first; bool second; insert_result() {} };
-        insert_result insert(CStackEntry* const& key);   // 0x00883FD0
-        unsigned char _body[0x0C];
-    };
-
-    void* InsertDisplacementEntry(float time, const CRGBFloatColour& colour, ScreenEffectPriority priority);
-    FABLE_FORCEINLINE void AddDisplacementKey(CStackEntry* key) { DisplacementKeys.insert(key); }
-
-private:
-    void*                                          __vftable;                   // +0x00
-    unsigned char                                  _radial[0x6C - 0x04];
-    list<CDisplacementMonochromeEffectColourEntry> DisplacementParamStack[3];   // +0x6C
-    CKeySet                                        DisplacementKeys;            // +0x78
-};
-
-void* CScreenEffectPriorityStack::InsertDisplacementEntry(float time, const CRGBFloatColour& colour, ScreenEffectPriority priority)
+void* NScreenEffect::CScreenEffectPriorityStack::InsertDisplacementEntry(float dur_secs,const CRGBFloatColour& c,ScreenEffectPriority pri)
 {
-    CDisplacementMonochromeEffectColourEntry entry((long)(time * CMainGameComponent::GetConstantFPS()), colour);
-    list<CDisplacementMonochromeEffectColourEntry>& stack = DisplacementParamStack[priority];
-    stack.push_back(entry);
-    CStackEntry* key = &stack.back();
-    AddDisplacementKey(key);
-    return key;
+ long d=(long)(dur_secs*CMainGameComponent::GetConstantFPS());
+ DisplacementParamStack[pri].push_back(CDisplacementMonochromeEffectColourEntry(c,d));
+ CStackEntry* e=&DisplacementParamStack[pri].back();
+ DisplacementKeys.insert(e);
+ void* k=e;
+ return k;
 }
-
-} // namespace NScreenEffect

@@ -1,6 +1,14 @@
+// NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::~CScreenFilterEntry() -- the screen-filter stack entry's virtual destructor:
+// stores the CScreenFilterEntry vptr, clears and frees the `reset` map (_Rb_tree::_M_erase 0x008834F0 on the root, then the header node
+// through _free), stores the CStackEntry vptr.
 // Leaf: ??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
 // Flags: /Gr
-#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_SCREENFILTER_DTOR_OWNER_PASS30
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00884B60, 83 bytes, thiscall. Name: FableWin.pdb 0x02A59110 (one PDB set).
+// Port (wfm4 SFX, 2026-12-01; GOTCHAS nf86 / nf88, the NF93 qualified-destructor form of 0x0072D990): the body is the header's in-class
+//   `virtual ~CScreenFilterEntry() {}` (engine/NScreenEffect_CScreenEffectPriorityStack.h, INSERT_FILTER_PASS30 branch), so this object
+//   emits it as the same pick-any COMDAT every includer emits (0x00881C90 InsertScreenFilterEntry). It was an out-of-line definition
+//   under the owner opt-in FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_SCREENFILTER_DTOR_OWNER_PASS30, a NoDuplicates COMDAT that a
+//   pick-any copy in an includer would clash with at link (LNK2005).
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -37,6 +45,11 @@
 #include "engine/CMainGameComponent.h"
 
 
-NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::~CScreenFilterEntry()
+namespace {
+// Fidelity: scaffolding, not retail: a non-virtual (qualified) call of the header's inline destructor, which VC7.1 does not expand in
+// place, so this object emits the destructor out of line as a pick-any COMDAT (retail's 0x00884B60). Internal to this TU; never called.
+void ReferenceScreenFilterEntryDestructor(NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry& entry)
 {
+    entry.NScreenEffect::CScreenEffectPriorityStack::CScreenFilterEntry::~CScreenFilterEntry();
+}
 }

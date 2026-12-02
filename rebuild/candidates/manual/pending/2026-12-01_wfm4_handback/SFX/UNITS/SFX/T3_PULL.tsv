@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+nf374	2863	0x00881780	00881780	unit row (column 2)	pull_and_restore	not answered: binder 0x006B8370's stand-in ?Do@CopyHelper@@... binding of 0x00881780; the unit keeps the PDB self and adds no spelling there (line 2870 before the wfr3 C02+C03 landing)

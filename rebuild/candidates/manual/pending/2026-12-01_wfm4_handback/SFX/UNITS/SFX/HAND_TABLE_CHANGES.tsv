@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??_ECStackEntry@@UAEPAXI@Z	008808e0	00883f10 -> 00880900	WM4SFX DISP: slot 0 of ??_7CStackEntry@@6B@, no longer emitted by the ported 0x00883F10; HEAD 00880900 (and 00882d00) still emit the vtable and the slot (witness501s slots_obj: other_witness / self); the spelling is still emitted, so the line stays (NF514)

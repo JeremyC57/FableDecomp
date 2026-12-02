@@ -1,0 +1,13 @@
+## set 0: 90 objects, duplicates 4 
+  DUP ??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z 00882c90.obj 00881690.obj;
+  DUP ??1CTCBulletTime@@UAE@XZ 0079d360.obj 0079d110.obj;
+  DUP ?MakeOne@@YAPAXXZ 00880900.obj 008808e0.obj;
+  DUP ?MakeOne@@YAPAXXZ 00882d00.obj 008808e0.obj;
+## set 1: 91 objects, duplicates 5 
+  DUP ??0CRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAE@ABU012@@Z 00882c90.obj 00881690.obj;
+  DUP ??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ 00881c90.obj 00884b60.obj;
+  DUP ??1CTCBulletTime@@UAE@XZ 0079d360.obj 0079d110.obj;
+  DUP ?MakeOne@@YAPAXXZ 00880900.obj 008808e0.obj;
+  DUP ?MakeOne@@YAPAXXZ 00882d00.obj 008808e0.obj;
+## added by set 1: 1
+  NEWDUP ??1CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ 00881c90.obj 00884b60.obj;

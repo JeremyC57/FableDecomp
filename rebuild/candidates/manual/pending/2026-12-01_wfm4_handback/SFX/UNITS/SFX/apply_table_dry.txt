@@ -1,0 +1,4 @@
+TABLE_CHANGES.tsv: {'delete': 3, 'add': 1} misses 0
+TABLE_CHANGES.tsv: multi-target before 21 after 21 new []
+HAND_TABLE_CHANGES.tsv: {'rewitness': 1} misses 0
+HAND_TABLE_CHANGES.tsv: multi-target before 21 after 21 new []

@@ -1,0 +1,10 @@
+new	00884b60.cpp	classify=genuine	baked=	grade=genuine
+new	00881780.cpp	classify=genuine	baked=	grade=genuine
+new	00883f10.cpp	classify=genuine	baked=	grade=genuine
+new	00881c90.cpp	classify=genuine	baked=	grade=genuine
+new	00881780_test.cpp	classify=genuine	baked=	grade=genuine
+new	00883f10_test.cpp	classify=genuine	baked=	grade=genuine
+new	00881c90_test.cpp	classify=genuine	baked=	grade=genuine
+head	00884b60.cpp	classify=genuine	baked=	grade=genuine
+head	00881780.cpp	classify=genuine	baked=	grade=genuine
+head	00883f10.cpp	classify=genuine	baked=	grade=genuine

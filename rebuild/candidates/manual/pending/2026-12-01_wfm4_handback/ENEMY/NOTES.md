@@ -114,11 +114,11 @@
 
 ## Round 2 (verify_1 fix items; docs only, by the coordinator's instruction while it lands the unit)
 - **T3 line.** DEBT.tsv and FOLLOWUPS.tsv F-WM4E-1 cited T3_PORT_QUEUE line 3245, which is the nf445 GameCODA render-slot line. The
-  nf435 CVectorMap LowerBound line is 3236, as T3_PULL.tsv already said (re-grepped at 00:26 UTC). Corrected.
+  nf435 CVectorMap LowerBound line is 3236, as T3_PULL.tsv already said. Re-grepped at 00:26 and 00:27 UTC, during the wfm4-ENEMY landing: line 3236 is still `nf435 family CVectorMap<ETCInterfaceType> LowerBound split | respell`. Cite it by that text if the number moves. Corrected.
 - **R-WFM4-4.** The DEBT line now names the binders that opened the 0x004365B0 split (0x005EB510, 0x008D0820, 0x00809D60, 0x00809270, 0x0085B5B0, 0x006AC390, 0x00811760, 0x006CE730, from the base tracker's
   spelling witnesses and reloc_bindings), and GATES.md states conditions (a), (b) and (c) one by one.
 - **HOLDS.** I was wrong that no HOLDS line names the rows: `pending/2026-11-29_research/HOLDS.tsv` line 320 is the wfm2 test hold on
-  0x0076CCE0. R-WFM4-1 answers it, so it closes at landing. UNITS/ENEMY/README.md and GATES.md are corrected. No HOLDS line names 0x0076D810.
+  0x0076CCE0. R-WFM4-1 answers it, so it closes at landing (HOLDS.tsv was rewritten at 00:26 UTC during the wfm4-ENEMY landing; at 00:27 no line names 0x0076CCE0, so the coordinator has closed it). UNITS/ENEMY/README.md and GATES.md are corrected. No HOLDS line names 0x0076D810.
 - **Notes the verifier also recorded (no change needed).** The 0x0137574F None -> agree_pdb move was not in my pre-stated list; EXPECTED_MOVES.tsv
   carries it, and the name is one-PDB (egod_carved), so it counts as proven. The R-WFM2-DUP pairs close only with owner ports (F-WM4E-2).
   The 0x0076D810 object gains unreferenced NOADDR pick-any copies (`__find_if`, the iterator tags, `??R` of CIsIntelligentPointerToThing,

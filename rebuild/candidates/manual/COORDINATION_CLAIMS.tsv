@@ -951,3 +951,5 @@ date	account	item	kind	status	note
 2026-12-01	A	wfm4-ENEMY unit ENEMY co-row 0x0076D810 (find_if const-iterator respell for new row 0x0076CCE0)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-02	A	wfm4-ENEMY new row 0x0076CCE0	author	done	landed (batches/2026-12-02_landing_wfm4_enemy)
 2026-12-01	A	wfr3-C04 batch C04 (pool C04 binder rows; 0x008658B0 0x009F6FE0 0x00A2D6C0 0x00967650 pulled by the verifier)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfm4-SFX unit SFX co-rows 0x00884B60 0x00881780 0x00883F10 (owner pick-any port + CKeySet / _Buynode respells for new row 0x00881C90)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-02	A	wfm4-SFX new row 0x00881C90	author	done	landed (batches/2026-12-02_landing_wfm4_sfx)

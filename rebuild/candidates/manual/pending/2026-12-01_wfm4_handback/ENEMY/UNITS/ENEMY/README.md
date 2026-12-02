@@ -75,5 +75,5 @@
 - **Hash-keyed lists.** datum_witnesses / einit_anchors / einit_thunks have no line for 0x0076D810 or 0x0076CCE0, so a changed row_sha1
   opens nothing. No claim names either row. One coordinator HOLDS line names the new row: `pending/2026-11-29_research/HOLDS.tsv` line 320
   (`0076cce0 wfm2 held (P1; matches at HEAD, not landed)`, the test hold). R-WFM4-1 answers it, so it closes at landing (a bookkeeping
-  close: land_check stage_holds reads T3, locks and claims only). No HOLDS line names 0x0076D810.
+  close: land_check stage_holds reads T3, locks and claims only) (HOLDS.tsv was rewritten at 00:26 UTC during the wfm4-ENEMY landing; at 00:27 no line names 0x0076CCE0, so the coordinator has closed it). No HOLDS line names 0x0076D810.
 - **Lock.** WM4ENEMY held 0x0076D810 while editing and released it at hand-back.
