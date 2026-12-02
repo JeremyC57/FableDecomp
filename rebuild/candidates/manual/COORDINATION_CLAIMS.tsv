@@ -1137,3 +1137,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A53C50	author	done	park50 landed C3DAnimation2::GetKeyframeInterpolateFixPos; strict 3077 and object-linked fixture passed.
 2026-12-02	B	0x0054EAC0	author	done	park50 landed NUISystem::CViewport::~CViewport; strict 3077 and object-linked fixture passed.
 2026-12-02	B	0x0041BE70	author	done	Existing Clear owner now emits its original 57-byte member as a pick-any, with a production-linked fixture.
+2026-12-02	B	0x0048FAA0	author	claimed	park50 owner port. Fit DrawTextBox to the shared subtitle renderer header for 00490494.
+2026-12-02	B	0x009F3010	author	claimed	park50 owner port. CSurface owner port for the SaveAsTGA row.
+2026-12-02	B	0x009F3230	author	claimed	park50 owner port. CSurface owner port for the SaveAsTGA row.
