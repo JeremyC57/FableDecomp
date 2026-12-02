@@ -1,39 +1,17 @@
-// CRetailVector_CElement60_008eff40::push_back(const CElement60_008eff40*) -- placement-copy at `last` when there is room (60-byte elements, copy ctor @ 0x008EFF40), else InsertGrow @ 0x008F0450
+// std::vector<Coin>::push_back(const Coin& x) -- STLport: copy-construct at `finish` when there is room (Coin's out-of-line copy constructor @ 0x008EFF40), else regrow through _M_insert_overflow @ 0x008F0450 for one element at the end
+// Leaf: ?push_back@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@QAEXABVCoin@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F0570, oracle length 59 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement60_008eff40::CElement60_008eff40(const CElement60_008eff40&) ; S: add dword ptr [esi+4],0x3c ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
-// Retail vector push_back for 60-byte elements {first, last, end}: with spare capacity the element
-// is copy-constructed in place at `last` (placement new, hence the null test) through the
-// out-of-line copy constructor @ 0x008EFF40 and `last` advances; when full, the reallocating
-// insert @ 0x008F0450 is called for one element with `noTail` set. Its third argument is a
-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
-// The element type is named from the copy constructor's label when unique. One of 11 bodies.
-#include <new>
+// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call Coin::Coin(const Coin&) ; S: add dword ptr [esi+4],0x3c ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call _M_insert_overflow ; pop esi ; ret 4
+// Identity (wfr3 C06 u13; was the generated stand-in CRetailVector_CElement60_008eff40::PushBack_CElement60_008eff40_008f0570): FableWin.pdb
+//   ?push_back@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@QAEXABVCoin@@@Z (one PDB). The 60-byte element is Ego_r.pdb Coin
+//   (engine/Coin.h; the copy constructor ??0Coin@@QAE@ABV0@@Z 0x008EFF40 is the target's self), the regrow call is
+//   ?_M_insert_overflow@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@IAEXPAVCoin@@ABV3@ABU__false_type@2@I_N@Z, the self of the landed
+//   row 0x008F0450 (its __false_type tag temporary homed in this function's dead argument slot).
+// Shape: the header's STLport push_back, explicitly instantiated (the landed 0x004DF9CC / 0x005BC0D3 form); _M_insert_overflow is a
+//   declaration (FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY), so the TU emits no copy of the 0x008F0450 body.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY        // _M_insert_overflow declared only: the call binds the landed 0x008F0450 (no gained copy)
+#include "stlport/fable_containers.h"
+#include "engine/Coin.h"
 
-struct CElement60_008eff40 {
-    unsigned char _body[0x3c];
-    CElement60_008eff40(const CElement60_008eff40& other);           // 0x008EFF40
-};
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
-
-struct CRetailVector_CElement60_008eff40 {
-    CElement60_008eff40* first;
-    CElement60_008eff40* last;
-    CElement60_008eff40* end;
-    void InsertGrow(CElement60_008eff40* where, const CElement60_008eff40& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x008F0450
-    void PushBack_CElement60_008eff40_008f0570(const CElement60_008eff40& value);
-};
-
-void CRetailVector_CElement60_008eff40::PushBack_CElement60_008eff40_008f0570(const CElement60_008eff40& value)
-{
-    if (last != end) {
-        new (last) CElement60_008eff40(value);
-        ++last;
-    }
-    else
-        InsertGrow(last, value, SScalarTag(), 1, true);
-}
+template void std::vector<Coin>::push_back(const Coin&);

@@ -166158,7 +166158,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008f0570'
-        Module = '_global'
+        Module = 'std::vector<Coin>'
         Source = '00/8f/global_PushBackCElement60008eff40008f0570_008f0570.cpp'
         TestSource = '00/8f/global_PushBackCElement60008eff40008f0570_008f0570_test.cpp'
         PassPattern = '008f0570_TEST PASS'

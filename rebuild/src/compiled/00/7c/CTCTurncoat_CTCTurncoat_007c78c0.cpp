@@ -1,5 +1,5 @@
 // CTCTurncoat::CTCTurncoat(CThing& parent) -- constructor: CTCBase, cleared turncoat state and effect pointers, empty stage-effect vector, the turncoat def, then the resistance-recovery delay (frames) and rate (per frame) from the def
-// Leaf: ??0CTCTurncoat
+// Leaf: ??0CTCTurncoat@@QAE@AAVCThing@@@Z
 // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCTurncoat@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCTurncoat@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
@@ -18,24 +18,14 @@
 //        WillTurncoatTimer = 1 after GetSubDef); `secs * fps` truncates through _ftol, `perSec / fps` is `fdivr`.
 class CThing;
 
-struct CDefPointee {
-    virtual void v00();
-    virtual void Destroy();
-    long m_count;
-};
-class CTurncoatDef : public CDefPointee { public:
-    unsigned char _pad_0x08[0x30];
-    float TimeDelayBeforeResistanceRecoverySecs;        // +0x38
-    float ResistanceRecoveryPerSec;                     // +0x3c
-};
-struct CDefPointer {                                    // CDefPointer<const CTurncoatDef>
-    CTurncoatDef* Object;
-    CDefPointer() : Object(0) {}
-    CTurncoatDef* operator->() const { return Object; }
-};
-class CDefClassBase { public:
-    bool GetSubDef_007c8000(CDefPointer* out);                   // 0x007C8000
-};
+// Naming (wfr3 C06): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCTurncoatDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTurncoatDef@@@@@Z, the target's own self (was the stand-in ?GetSubDef_007c8000@CDefClassBase@@QAE_NPAUCDefPointer@@@Z
+//   over row-local CDefClassBase / CDefPointer models). CTurncoatDef comes from engine/CTurncoatDef.h (TimeDelayBeforeResistanceRecoverySecs +0x38, ResistanceRecoveryPerSec +0x3c, as the row-local model had them).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTurncoatDef.h"
 struct CThingDefs {
     unsigned char _pad[0x70];
     CDefClassBase* m_pDefinition;                       // +0x70
@@ -91,7 +81,7 @@ class CTCBase { public:
 class CTCTurncoat : public CTCBase { public:
     long                WillTurncoatTimer;              // +0x0c
     float               CurrentTurncoatedness;          // +0x10
-    CDefPointer         PDef;                           // +0x14
+    CDefPointer<const CTurncoatDef> PDef;               // +0x14
     CIntelligentPointer<CThing> TurncoatedEffect;               // +0x18
     long                TurncoatTimeLast;               // +0x20
     CIntelligentPointer<CThing> TurncoatOriginator;             // +0x24
@@ -109,7 +99,7 @@ CTCTurncoat::CTCTurncoat(CThing& parent)
     : CTCBase(parent), CurrentTurncoatedness(0), TurncoatedEffect(0), TurncoatTimeLast(0), TurncoatOverride(true),
       CurrentRecoveryTimer(0), CreatureTurncoatResistance(0)
 {
-    ParentThing->m_pDefinition->GetSubDef_007c8000(&PDef);
+    ParentThing->m_pDefinition->GetSubDef(&PDef);
     WillTurncoatTimer = 1;
     TimeDelayBeforeResistanceRecoveryFrames = (long)(CMainGameComponent::GetConstantFPS() * PDef->TimeDelayBeforeResistanceRecoverySecs);
     ResistanceRecoveryPerFrame = PDef->ResistanceRecoveryPerSec / CMainGameComponent::GetConstantFPS();

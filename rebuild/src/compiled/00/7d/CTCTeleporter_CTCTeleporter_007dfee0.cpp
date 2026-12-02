@@ -1,6 +1,7 @@
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
+// Leaf: ??0CTCTeleporter@@QAE@AAVCThing@@@Z
 // CTCTeleporter::CTCTeleporter(CThing& parent) -- constructor: CTCBase(parent), own vtable, null PDef, Active/Activated false, HeroInsideRadius true, empty PParticle, WaitingForTutorialToFinish false, then fetches the teleporter definition into PDef
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe @ 0x007DFEE0, 84 bytes (`ret 4`, vtable 0x0126FDA4).
@@ -18,16 +19,14 @@
 //        re-reads the parent from the CTCBase member.
 // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCTeleporter@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCTeleporter@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 class CThing;
+// Naming (wfr3 C06): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCTeleporterDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTeleporterDef@@@@@Z, the target's own self (was the stand-in ?GetSubDef_007e0540@CDefClassBase@@QAE_NPAUCDefPointer@@@Z
+//   over row-local CDefClassBase / CDefPointer models). CTeleporterDef is only named here (forward declaration).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
 class CTeleporterDef;
-
-struct CDefPointer {                                    // CDefPointer<const CTeleporterDef>
-    CTeleporterDef* m_p;
-    CDefPointer() : m_p(0) {}
-};
-
-class CDefClassBase { public:
-    bool GetSubDef_007e0540(CDefPointer* out);                   // 0x007E0540
-};
 
 struct CThingDefs {
     unsigned char _pad[0x70];
@@ -49,7 +48,7 @@ class CTCBase { public:
 };
 
 class CTCTeleporter : public CTCBase { public:
-    CDefPointer PDef;                                   // +0x0c
+    CDefPointer<const CTeleporterDef> PDef;             // +0x0c
     bool Active;                                        // +0x10
     bool Activated;                                     // +0x11
     bool HeroInsideRadius;                              // +0x12
@@ -64,5 +63,5 @@ CTCTeleporter::CTCTeleporter(CThing& parent)
     : CTCBase(parent), Active(false), Activated(false), HeroInsideRadius(true)
 {
     WaitingForTutorialToFinish = false;
-    m_pParentThing->m_pDefinition->GetSubDef_007e0540(&PDef);
+    m_pParentThing->m_pDefinition->GetSubDef(&PDef);
 }

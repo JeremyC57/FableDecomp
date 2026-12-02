@@ -1,0 +1,48 @@
+addr       parity           behav  name
+004294d1   WARN STANDIN_LEAF ??0CClass_004294d1@@QAE@ABUCAllocator@@@Z (catalog _unattributed::CClass_004294d1; address-only name)
+004294d1   RELOCATION_MATCH PASS   CClass_004294d1
+0042a33f   WARN STANDIN_LEAF ??0CStringOwner_0042a33f@@QAE@XZ (catalog _unattributed::CStringOwner_0042a33f; address-only name)
+0042a33f   RELOCATION_MATCH PASS   CStringOwner_0042a33f
+007a6740   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007a6740   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007a6740   RELOCATION_MATCH PASS   OnCreate
+007c78c0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007c78c0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+007c78c0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007c78c0   WARN SHARED_HEADER_AVAILABLE CTCTurncoat (engine/CTCTurncoat.h)
+007c78c0   RELOCATION_MATCH PASS   CTCTurncoat
+007dfee0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007dfee0   WARN SHARED_HEADER_AVAILABLE CTCTeleporter (engine/CTCTeleporter.h)
+007dfee0   RELOCATION_MATCH PASS   CTCTeleporter
+007e1570   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007e1570   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007e1570   RELOCATION_MATCH PASS   OnCreate
+007e2450   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007e2450   RELOCATION_MATCH PASS   CTCFishingRod
+007e36a0   RELOCATION_MATCH PASS   OnSerialise
+00850670   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0085ca40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0088ea20   RELOCATION_MATCH PASS   EntitySetCutsceneBehaviour
+008f0570   RELOCATION_MATCH PASS   PushBack_CElement60_008eff40_008f0570
+00954130   WARN STANDIN_LEAF ?Has@C@@QAEDXZ (catalog CAIStateGroup_MazeBase::HasEnemyBeenKnockedDown; generic placeholder)
+00954130   RELOCATION_MATCH PASS   HasEnemyBeenKnockedDown
+0099b720   RELOCATION_MATCH PASS   CWideString
+00a69550   WARN STANDIN_LEAF ?Unswizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z (catalog CVolumeTexture::ForwardToVolumeLevel; names another function)
+00a69550   RELOCATION_MATCH PASS   ForwardToVolumeLevel
+
+WINS: 15
+  004294d1 RELOCATION_MATCH _unattributed::??0CClass_004294d1@@QAE@ABUCAllocator@@@Z
+  0042a33f RELOCATION_MATCH _unattributed::??0CStringOwner_0042a33f@@QAE@XZ
+  007a6740 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::?OnCreate@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ
+  007c78c0 RELOCATION_MATCH CTCTurncoat::??0CTCTurncoat@@QAE@AAVCThing@@@Z
+  007dfee0 RELOCATION_MATCH CTCTeleporter::??0CTCTeleporter@@QAE@AAVCThing@@@Z
+  007e1570 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::?OnCreate@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@UAEXXZ
+  007e2450 RELOCATION_MATCH CTCFishingRod::??0CTCFishingRod@@QAE@AAVCThing@@@Z
+  007e36a0 RELOCATION_MATCH CTCAtmosPlayer::?OnSerialise@CTCAtmosPlayer@@UAEXAAVCPersistContext@@_N@Z
+  00850670 RELOCATION_MATCH NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo, NCameraModes::CPhysicsForceModelGotoOutsideSimple, NCameraModes::CPhysicsCoordCartesian>::??_GCPhysicsLeaf@@UAEPAXI@Z
+  0085ca40 RELOCATION_MATCH NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo, NCameraModes::CPhysicsForceModelRigid, NCameraModes::CPhysicsCoordRigid>::??_GCPhysicsLeaf_0085ca40@@UAEPAXI@Z
+  0088ea20 RELOCATION_MATCH CGameScriptInterface::?EntitySetCutsceneBehaviour@CGameScriptInterface@@UBEXABVCScriptThing@@W4ECutsceneBehaviour@@@Z
+  008f0570 RELOCATION_MATCH _global::?push_back@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@QAEXABVCoin@@@Z
+  00954130 RELOCATION_MATCH CAIStateGroup_MazeBase::?Has@C@@QAEDXZ
+  0099b720 RELOCATION_MATCH CWideString::??0CWideString@@QAE@ABV0@@Z
+  00a69550 RELOCATION_MATCH CVolumeTexture::?Unswizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z

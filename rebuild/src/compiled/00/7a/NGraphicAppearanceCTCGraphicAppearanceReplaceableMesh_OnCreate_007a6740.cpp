@@ -10,22 +10,20 @@
 // def pointer (a CDefClassBase*) at +0x70.
 // Shape: `this` is copied to eax first (kept for the `add eax,1Ch` argument), the owner's def is loaded
 // into ecx and null-tested, the call is the `if` body; plain `ret`.
-class CDefClassBase;
+// Naming (wfr3 C06): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCReplaceableMeshDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReplaceableMeshDef@@@@@Z, the target's own self (was the stand-in ?GetSubDef_007a6ca0@CDefClassBase@@QAE_NAAUCDefPointer@@@Z
+//   over row-local CDefClassBase / CDefPointer models). CReplaceableMeshDef is only named here (forward declaration).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+class CReplaceableMeshDef;
 
 class CThing { public:
     unsigned char  _pad_0x00[0x70];
     CDefClassBase* PDef;                                // +0x70 (retail)
 };
 
-struct CSubDef;
-
-struct CDefPointer {                                    // CDefPointer<T>, as the landed GetSubDef 0x007A6CA0
-    CSubDef* m_p;
-};
-
-class CDefClassBase { public:
-    bool GetSubDef_007a6ca0(CDefPointer& out);          // 0x007A6CA0
-};
 
 class CTCBase { public:
     virtual void v00();
@@ -44,14 +42,14 @@ class CAGraphicAppearanceComponent { public:
 
 class CTCGraphicAppearanceReplaceableMesh : public CTCBase, public CAGraphicAppearanceComponent { public:
     CPrimitive** PrimHandles[3];                        // +0x10 retail vector<CPrimitive*>
-    CDefPointer  PDef;                                  // +0x1C
+    CDefPointer<const CReplaceableMeshDef> PDef;            // +0x1C
     virtual void OnCreate();
 };
 
 void CTCGraphicAppearanceReplaceableMesh::OnCreate()
 {
     if (ParentThing->PDef)
-        ParentThing->PDef->GetSubDef_007a6ca0(PDef);
+        ParentThing->PDef->GetSubDef(&PDef);
 }
 
 } // namespace NGraphicAppearance

@@ -1,0 +1,8 @@
+## HEAD set: h_004294d1.obj h_0042a33f.obj h_0077d3d0.obj h_007a6740.obj h_007c78c0.obj h_007dfee0.obj h_007e1570.obj h_007e2450.obj h_007e36a0.obj h_007fde70.obj h_008100a0.obj h_00850670.obj h_0085ca40.obj h_0088ea20.obj h_008f0570.obj h_00954130.obj h_0099b720.obj h_00a69550.obj h_0088ea20_copy.obj
+duplicates 1
+  DUP h_0088ea20_copy.obj ?EntitySetCutsceneBehaviour@CGameScriptInterface@@UBEXABVCScriptThing@@W4ECutsceneBehaviour@@@Z in h_0088ea20.obj;
+## new set: n_004294d1.obj n_0042a33f.obj n_0077d3d0.obj n_007a6740.obj n_007c78c0.obj n_007dfee0.obj n_007e1570.obj n_007e2450.obj n_007e36a0.obj n_007fde70.obj n_008100a0.obj n_00850670.obj n_0085ca40.obj n_0088ea20.obj n_008f0570.obj n_00954130.obj n_0099b720.obj n_00a69550.obj n_0088ea20_copy.obj
+duplicates 1
+  DUP n_0088ea20_copy.obj ?EntitySetCutsceneBehaviour@CGameScriptInterface@@UBEXABVCScriptThing@@W4ECutsceneBehaviour@@@Z in n_0088ea20.obj;
+UNRESOLVED 1 ?Unswizzle@CVolume@@QAEXAAVCVolumeLockedBox@@@Z
+LK_DONE

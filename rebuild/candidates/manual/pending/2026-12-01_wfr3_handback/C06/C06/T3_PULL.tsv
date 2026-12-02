@@ -1,0 +1,27 @@
+batch	tag	address	line	action	note
+C06	nf291	0x004c78a0	152	close	u4 (binder 0x0088EA20): ?SetCutscenePauseBehaviour@CThing@@QAEXW4ECutsceneBehaviour@@@Z on engine/CThing.h (the CThing_Retail stand-in is gone); the dry run moves 0x004c78a0 split_fixable -> agree_pdb
+C06	nf291	0x0052e5d0	161	close	u8 (binder 0x004294D1 + 0x0042A33F): both members are NUISystem::CUIState; the calls bind ??0CUIState@NUISystem@@QAE@XZ (Initialise / CMember_0052e5d0Member gone); the dry run moves 0x0052e5d0 split_fixable -> agree_pdb
+C06	nf291	0x008eff40	166	close	u13 (binder 0x008F0570): the CElement60_008eff40 stand-in is gone: the explicit std::vector<Coin>::push_back calls ??0Coin@@QAE@ABV0@@Z; the dry run moves 0x008eff40 split_fixable -> agree_pdb
+C06	nf291	0x0077e430	188	close	u17 (binder 0x0077D3D0): CRegistry::Register_0077e430 is gone: the call binds ??$GetSubDef@VCHeroCentreDef@@@CDefClassBase@@... on engine/CDefClassBase.h + CDefPointer.h; the dry run moves 0x0077e430 split_fixable -> agree_pdb
+C06	nf291	0x007a6ca0	189	close	u18 (binder 0x007A6740): GetSubDef_007a6ca0 is gone: ??$GetSubDef@VCReplaceableMeshDef@@@CDefClassBase@@...; the dry run moves 0x007a6ca0 split_fixable -> agree_pdb
+C06	nf291	0x007c8000	190	close	u19 (binder 0x007C78C0): GetSubDef_007c8000 is gone: ??$GetSubDef@VCTurncoatDef@@@CDefClassBase@@...; the dry run moves 0x007c8000 split_fixable -> agree_pdb
+C06	nf291	0x007e0540	191	close	u20 (binder 0x007DFEE0): GetSubDef_007e0540 is gone: ??$GetSubDef@VCTeleporterDef@@@CDefClassBase@@...; the dry run moves 0x007e0540 split_fixable -> agree_pdb
+C06	nf291	0x007e1400	192	close	u21 (binder 0x007E1570): GetSubDef_007e1400 is gone: ??$GetSubDef@VCMultiStaticMeshDef@@@CDefClassBase@@...; the dry run moves 0x007e1400 split_fixable -> agree_pdb
+C06	nf291	0x007fe5b0	194	close	u24 (binder 0x007FDE70): CDefClassBase_Retail / CSummonDef_Retail are gone: ??$GetSubDef@VCSummonDef@@@CDefClassBase@@...; the dry run moves 0x007fe5b0 split_fixable -> agree_pdb
+C06	nf291	0x00810c80	195	close	u25 (binder 0x008100A0): CDefClassBase_Retail / CExplosiveTrailDef_Retail are gone: ??$GetSubDef@VCExplosiveTrailDef@@@CDefClassBase@@...; the dry run moves 0x00810c80 split_fixable -> agree_pdb
+C06	nf291	0x007e39d0	197	close	u27 (binder 0x007E36A0): Transfer_007e39d0 is gone: the save arm calls ??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@ABV1@@Z on engine/CPersistContext.h; the dry run moves 0x007e39d0 split_fixable -> agree_pdb
+C06	nf294	0x0099e4b0	279	keep	incidental callee of 0x007E36A0 (??0CCharString@@QAE@XZ through fable_string.h, tabled under another witness); family port not touched
+C06	nf294	0x0099ec30	280	keep	incidental callee of 0x007E36A0 (??0CCharString@@QAE@ABV0@@Z, tabled under another witness); family port not touched
+C06	nf299	0x0099B4D0	474	keep	u11 makes 0x0099B720 call the IAE spelling (0x0099B4D0 -> agree_pdb in the dry run); the line is about the QAE copies 0x0099BE70 / 0x0099BF30 / 0x0099BFF0 define, which this batch does not touch
+C06	nf303	0x0099A2E0	563	keep	incidental callee of 0x00A69550 (??1CBaseClass@@UAE@XZ, binding unchanged); census line not touched
+C06	nf303	0x00A01B10	564	keep	incidental callee of 0x007C78C0 / 0x007DFEE0 (??0CBaseIntelligentPointer@@QAE@XZ, tabled under another witness); not touched
+C06	nf303	0x00A01B50	565	keep	0x00954130 still calls its stand-in @Enemy_954130_A@4 (HEAD form); not touched
+C06	nf303	0x009AD410	628	keep	incidental callee of 0x007E36A0 (?GetDefGlobalIndexFromName@CDefinitionManager@@..., tabled under another witness); not touched
+C06	nf303	0x0044C6B0	655	keep	incidental callee of 0x007E36A0 (?Get@CGameDefinitionManager@@SIAAV1@XZ, tabled under another witness); not touched
+C06	nf308	0x0085F010	1050	close	u26 (binder 0x00954130): the line's binder 0x0095C1F0 already binds ?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z (NF439; it witnesses no 0x0085F010 table line); the last stand-in binder was 0x00954130 (?Check_0085f010@M@@QAE_NXZ), which now calls NCreatureMode::IsKnockedDown on engine/NCreatureMode.h; the dry run moves 0x0085F010 split_fixable -> agree_pdb
+C06	nf311	0x0099B720	1170	keep	the line is 0x0099B720's own 13-spelling split, open at the 12 other binders it lists; this batch keeps 0x0099B720's self (13 -> 13 in the dry run) and changes only its callee spelling for 0x0099B4D0 (u11): nothing here answers the line, and the row does not need it closed
+C06	nf313	0x00686800	1298	keep	the three ctor binders already bind the reference form ??0CTCBase@@QAE@AAVCThing@@@Z at HEAD (callee pairs unchanged); the family port is not touched
+C06	nf372	0x00C35170	2787	keep	matched on 0x00A01B10 in the text only; not touched
+C06	nf374	0x00A01B90	2823	keep	incidental callee of 0x007C78C0 (?SetPItem@CBaseIntelligentPointer@@..., tabled under another witness); not touched
+C06	nf374	0x00850530	2904	close	u28 (binder 0x00850670 + 0x0085CA40): the CAsyncData / DiscardAsyncData_00850530 stand-ins are gone in both binders: ??1?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@boost@@QAE@XZ (boost/scoped_ptr.h); the dry run moves 0x00850530 split_fixable -> agree_pdb
+C06	nf423	0x0088EA20	3145	close	u4: 0x0088EA20 now includes engine/CThing.h (FABLE_RETAIL_CTHING + _CUTSCENEPAUSE, the landed 0x00730630 define set) with its leaf RAW_EQUAL and vland RELOCATION_MATCH / PASS, so the line's premise ("including engine/CThing.h DIFFERs the leaf") no longer holds for this row; the CThing_Retail family rows listed in column 3 are not touched (re-key the line to one of them if it stays)

@@ -29705,7 +29705,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008f02e0	__copy	std	__fastcall	Coin *	4	Coin *,Coin *,Coin *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 008f03b0	erase	std::vector	unknown	undefined	0		0	yes	accepted									
 008f0450	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
-008f0570	PushBack_CElement60_008eff40_008f0570	_global	unknown	undefined	0		0	yes	accepted									
+008f0570	push_back	std::vector<Coin>	unknown	undefined	0		0	yes	accepted									
 008f0620	Turn	CCard	__thiscall	void	1	CCard *	1	yes	accepted									
 008f0660	Move	CCard	__thiscall	void	3	CCard *,C3DVector *,bool	1	yes	accepted									
 008f06f0	FrameUpdate	CCard	unknown	undefined	0		0	yes	accepted									
@@ -37760,7 +37760,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a68910	GetAsTextureList	CVolumeTexture	unknown	undefined	0		0	yes	accepted									
 00a68ae0	SaveToDataStream	CVolumeTexture	unknown	undefined	0		0			discovered	gapscan							
 00a68de0	LoadFromDataStream	CVolumeTexture	unknown	undefined	0		0			discovered	gapscan							
-00a69550	ForwardToVolumeLevel	CVolumeTexture	__thiscall	void	4	CPaintMapDialog *,CCharString *,CGuiWindowBox *,float	1	yes	accepted									
+00a69550	Unswizzle	CVolumeTexture	__thiscall	void	4	CPaintMapDialog *,CCharString *,CGuiWindowBox *,float	1	yes	accepted									
 00a69590	`scalar deleting destructor'	CVolumeTexture	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted									
 00a695c0	CVolumeTexture	CVolumeTexture	__thiscall	undefined	1	CTargetPoint *	0	yes	accepted									
 00a696d0	Uninitialise	CTextureManager	__thiscall	void	1	CTextureManager *	1	yes	accepted									

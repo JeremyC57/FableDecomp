@@ -957,3 +957,4 @@ date	account	item	kind	status	note
 2026-12-02	A	wfm4-SCRIPTS new rows 0x00E70460 0x00EBE620	author	done	landed (batches/2026-12-02_landing_wfm4_scripts)
 2026-12-01	A	wfm4-COVER unit COVER owner 0x0097B3F0 (JumpOutFromCover ctor pick-any port for new row 0x0097A1B0)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-02	A	wfm4-COVER new row 0x0097A1B0	author	done	landed (batches/2026-12-02_landing_wfm4_cover)
+2026-12-01	A	wfr3-C06 batch C06 (pool C06 binder rows; 0x0077D3D0 0x007FDE70 0x008100A0 pulled by the verifier)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)

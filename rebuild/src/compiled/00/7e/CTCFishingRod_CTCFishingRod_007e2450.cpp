@@ -12,16 +12,14 @@
 // def class chain. No EH frame: the module is built without /EHsc.
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CDefPointeeBase;
-
-struct CDefPointer {                             // CDefPointer<CFishingRodDef const>
-    CDefPointeeBase* Object;
-    CDefPointer() : Object(0) { }
-};
-
-class CDefClassBase { public:
-    bool GetSubDef_007e2390(CDefPointer* out);            // 0x007E2390 (GetSubDef<CFishingRodDef>)
-};
+// Naming (wfr3 C06): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCFishingRodDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFishingRodDef@@@@@Z, the target's own self (was the stand-in ?GetSubDef_007e2390@CDefClassBase@@QAE_NPAUCDefPointer@@@Z
+//   over row-local CDefClassBase / CDefPointer models). CFishingRodDef is only named here (forward declaration).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+class CFishingRodDef;
 
 class CThing { public:
     unsigned char  _pad[0x70];
@@ -29,12 +27,12 @@ class CThing { public:
 };
 
 class CTCFishingRod : public CTCBase { public:
-    CDefPointer PDef;                            // +0x0c
+    CDefPointer<const CFishingRodDef> PDef;      // +0x0c
     CTCFishingRod(CThing& parent);
 };
 
 CTCFishingRod::CTCFishingRod(CThing& parent)
     : CTCBase(parent), PDef()
 {
-    ParentThing->m_pDefClass->GetSubDef_007e2390(&PDef);
+    ParentThing->m_pDefClass->GetSubDef(&PDef);
 }

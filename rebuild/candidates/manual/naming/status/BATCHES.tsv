@@ -21,9 +21,7 @@ T1	access	CTCMeleeTrap	1	1	engine/CTCMeleeTrap.h	00788198
 T1	access	CTCSoundPlayer	1	1	engine/CTCSoundPlayer.h	0066bc10
 T1	access	CTCTavernGameCardBase	1	1	engine/CTCTavernGameCardBase.h	008f1d40
 T1	access	CThingPhysical	1	1	engine/CThingPhysical.h	006a4d20
-T1	access	CWideString	1	1		0099b4d0
 T1	standin_alias	vector	15	14		00411910 004774d6 004df9ef 004e34b2 005bba94 005e3040 005f9074 006755e0 006fcf10 00708ca0 0082c620 0082c8a0 00ad83a0 00b83df0 00cdbc90
-T1	standin_alias	GetSubDef	9	9		0077e430 007a6ca0 007c8000 007e0540 007e1400 007e2390 007f9330 007fe5b0 00810c80
 T1	standin_alias	pair	7	7		004dd728 005799fd 005f8736 006b8e20 00825090 00827f80 00ae98e0
 T1	standin_alias	(none)	6	6		00cbe2ff 013b7d70 013b8af4 013bace4 013bace8 013bacfc
 T1	standin_alias	GetBestTaskForThing	6	6		0065f856 0065f884 00660034 00660062 00660090 006600be
@@ -31,6 +29,7 @@ T1	standin_alias	remove_if	6	6		006603a0 006603dd 0066041a 00660457 00660494 008
 T1	standin_alias	CBankFile	4	3	engine/CBankFile.h	009cbfe0 009ce370 009cfbc0 012b87f4
 T1	standin_alias	CRenderStateManager	4	3	engine/CRenderStateManager.h	00a04630 00a059e0 01396dc8 01396f9c
 T1	standin_alias	FindMostRecentMessage	4	5		008abf20 0090dee0 0090edc0 00939cb0
+T1	standin_alias	GetSubDef	4	4		0077e430 007f9330 007fe5b0 00810c80
 T1	standin_alias	C3DAnimationUtil	3	4		00c56d30 00c573e0 00c72600
 T1	standin_alias	CCountedPointer	3	3	engine/CCountedPointer.h	0048afb0 0056c0f0 007222b0
 T1	standin_alias	CHoverable	3	3	engine/CHoverable.h	0055b9a0 0055bae0 0055bde0
@@ -39,7 +38,6 @@ T1	standin_alias	CQuestManager	3	1	engine/CQuestManager.h	004af610 004b0c80 004b
 T1	standin_alias	CTCHeroOpinionDeedLog	3	1	engine/CTCHeroOpinionDeedLog.h	006c5920 006c59e0 006c5f80
 T1	standin_alias	CTCInventoryAbilities	3	3	engine/CTCInventoryAbilities.h	005edd04 005ee02e 00c22040
 T1	standin_alias	CTCInventoryExperience	3	3	engine/CTCInventoryExperience.h	0056ff3d 0056ffc5 00576c0b
-T1	standin_alias	CThing	3	4	engine/CThing.h	004c78a0 004c7e50 004c9c40
 T1	standin_alias	GFSerialiseVectorBinaryIn	3	3		00463f9c 0046caf4 004e89f7
 T1	standin_alias	C3DMeshFileMaterialChunk	2	1	engine/C3DMeshFileMaterialChunk.h	00ac0e50 00ac0ee0
 T1	standin_alias	CBankFileAsync	2	4	engine/CBankFileAsync.h	009d5f80 009d6490
@@ -57,6 +55,7 @@ T1	standin_alias	CPlayerGui	2	2	engine/CPlayerGui.h	00437800 0043a2a0
 T1	standin_alias	CTCDoor	2	1	engine/CTCDoor.h	007308f0 00730f90
 T1	standin_alias	CTCHeroExperience	2	2	engine/CTCHeroExperience.h	006d8170 006d83b0
 T1	standin_alias	CTCTargetingPlayer	2	1	engine/CTCTargetingPlayer.h	013baf20 013baf21
+T1	standin_alias	CThing	2	3	engine/CThing.h	004c7e50 004c9c40
 T1	standin_alias	GFSerialiseMapBinaryOut	2	2		004314c8 00475a51
 T1	standin_alias	AttackParticleAndEndPoints	1	1	engine/AttackParticleAndEndPoints.h	00769040
 T1	standin_alias	C2DLineF	1	1	engine/C2DLineF.h	00a56ff0
@@ -189,24 +188,18 @@ T1	standin_alias	CThingCreatureBase	1	1	engine/CThingCreatureBase.h	00665df0
 T1	standin_alias	CThingManager	1	1	engine/CThingManager.h	00520c80
 T1	standin_alias	CThingVillage	1	1	engine/CThingVillage.h	012451bc
 T1	standin_alias	CTools	1	1		00877720
-T1	standin_alias	CUIState	1	2		0052e5d0
 T1	standin_alias	CUserProfileManager	1	1	engine/CUserProfileManager.h	013b7d4c
 T1	standin_alias	CVertexStreamConverter	1	2		00ac4d70
 T1	standin_alias	CVertexStreamFormat	1	2	engine/CVertexStreamFormat.h	00ab37b0
-T1	standin_alias	CVolume	1	1	engine/CVolume.h	00a67450
 T1	standin_alias	CWaterSeaGenerator	1	1		00be91e0
 T1	standin_alias	CWorldMap	1	1	engine/CWorldMap.h	004fc180
-T1	standin_alias	Coin	1	1	engine/Coin.h	008eff40
 T1	standin_alias	GFSerialiseMultiMapBinaryOut	1	1		0046367a
 T1	standin_alias	GetEvent	1	1		008af0a0
 T1	standin_alias	GetPBestThing	1	1		00935040
 T1	standin_alias	NCreatureAI	1	1	engine/NCreatureAI.h	00864600
-T1	standin_alias	NCreatureMode	1	1	engine/NCreatureMode.h	0085f010
 T1	standin_alias	NEngineInternal	1	1	engine/NEngineInternal.h	01436e98
 T1	standin_alias	NParticleEngine	1	1		013d2e2c
 T1	standin_alias	ReadVar	1	1		00516180
-T1	standin_alias	Transfer	1	1		007e39d0
-T1	standin_alias	scoped_ptr	1	1		00850530
 T1	signature	CPersistTraits	12	12	engine/CPersistTraits.h	0040f8a0 0045e011 0045ed25 00464030 0046aaf0 00475b93 0057f9e9 005c0a98 005c19a3 0067aa40 006dc6a0 009e7f90
 T1	signature	vector	12	12		0046aca8 004e9f20 00581284 006c9d50 006d4a20 006dd4a0 00721240 007b5210 00916ce0 00f33d90 00f34bf0 00f353f0
 T1	signature	(none)	7	7		00497890 005578a0 00778610 009e21d0 00cbed00 00cbed82 0143e90c
@@ -3069,7 +3062,6 @@ T3	standin	CRetailVector_CElement28_006eff60	1	1		006f42a0
 T3	standin	CRetailVector_CElement28_00806ae0	1	1		00809970
 T3	standin	CRetailVector_CElement36_008e2fc0	1	1		008e4360
 T3	standin	CRetailVector_CElement60_0082cac0	1	1		0082cea0
-T3	standin	CRetailVector_CElement60_008eff40	1	1		008f0570
 T3	standin	CRetailVector_CElement60_009de890	1	1		009e1870
 T3	standin	CRetailVector_CElement8_00864f80	1	1		008658b0
 T3	standin	CRetailVector_CFirePoint	1	1		00781d30
@@ -5767,7 +5759,6 @@ T3	shared name (2 addresses)	CTCLook	2	2	engine/CTCLook.h	0075dcf0 00ad3940
 T3	shared name (2 addresses)	CThingFilter_HasBuildingAsHome	2	2		006a7f70 006a7f90
 T3	shared name (2 addresses)	CThingNoiseDef	2	2	engine/CThingNoiseDef.h	00c3a760 00c3a780
 T3	shared name (2 addresses)	CUIMiniMapMarker	2	2		005fa530 00613510
-T3	shared name (2 addresses)	CVolumeTexture	2	2	engine/CVolumeTexture.h	009fcd40 00a69550
 T3	shared name (2 addresses)	SNamedCountedPointer	2	2		00a0a550 00a0a610
 T3	shared name (2 addresses)	_Rb_tree	2	2		00ad2580 00ad2790
 T3	shared name (2 addresses)	find_if	2	3		00946d40 00946d80

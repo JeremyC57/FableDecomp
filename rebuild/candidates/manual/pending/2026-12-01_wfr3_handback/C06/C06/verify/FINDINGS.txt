@@ -1,0 +1,62 @@
+C06 verify (wfr3), 2026-12-02
+
+Re-grade (vland --recheck-landed, HEAD v new, non-strict and strict), sample 008f0570 00a69550 007e36a0 0088ea20 007fde70 004294d1
+(logs vland_{h,n}.log, strict_{h,n}.log); extra new-side grade of 007e2450 (vland_7e2450.log):
+  non-strict HEAD 6/6 RELOCATION_MATCH PASS, new 6/6 RELOCATION_MATCH PASS; 007e2450 new RELOCATION_MATCH PASS.
+  strict HEAD 3 PASS + HEADER_POLICY 00a69550 / 007e36a0 / 007fde70; new 5 PASS + HEADER_POLICY 007fde70 (CThing, CTCAISummon). Not worse.
+
+BLOCK 007fde70 and 008100a0 (u24, u25): the row-local CThing is kept and changed beyond a rename: its +0x70 member goes from
+  CDefPointer<CThingDef> to CDefPointer<const CDefClassBase> (retail: CThing::PBaseDef is CDefPointer<const CThingBaseDef>,
+  engine/CThing.h line 95, public GetPBaseDef() line 332). No porter probe of engine/CThing.h for either row.
+  Verifier probes on engine/CThing.h + CThingBaseDef.h (no row-local CThing; `CDefPointer<const CThingBaseDef> thingDef(ParentThing->GetPBaseDef());`):
+    probe/007fde70_cthing.cpp: RELOCATION_MATCH / PASS; strict HEADER_POLICY on CTCAISummon only (CThing warning gone).
+    probe/008100a0_cthing.cpp: RELOCATION_MATCH / PASS; strict HEADER_POLICY on CTCDExplosiveTrail only (CThing warning gone).
+  Rule: RULES_DIGEST "A HEAD row-local class is not kept when an engine header can serve" (wfb1 0x0088E340, wfr1 0x0051DF80) and the
+  verify brief ("a kept model differs from HEAD's only by the rename"). Rework route: the probe source (pk_all / drectve / gained copies
+  then re-run by the porter). Pulling them drops TABLE_CHANGES replace lines 007fe5b0 / 00810c80, EXPECTED_MOVES 007fe5b0 / 00810c80
+  and T3_PULL nf291 lines 194 / 195.
+
+BLOCK 0077d3d0 (u17), same criterion: the batch edits a row-local model of a class with a header (COwner, the parent thing's view:
+  `CRegistry* m_pRegistry` -> `CDefClassBase* m_pRegistry`) with no "cannot serve" reason. Verifier probe probe/0077d3d0_cthing.cpp
+  (CThing* m_pOwner; m_pOwner->PeekBaseDef().GetSubDef(&m_entry); engine/CThing.h + CThingBaseDef.h, no COwner) grades
+  RELOCATION_MATCH / PASS; strict HEADER_POLICY on CTCHeroCentre only (the self's own class, as HEAD). No RELOC_NAME warning.
+  Pulling it drops TABLE_CHANGES replace 0077e430, EXPECTED_MOVES 0077e430, T3_PULL nf291 line 188.
+Block criterion used (all three rows): the batch edits a row-local model of a class that has an engine header, gives no checkable
+  "cannot serve" reason, and a verifier probe on the header passes vland non-strict and strict-not-worse with no RELOC_NAME warning.
+
+Note (five GetSubDef rows 007a6740 007c78c0 007dfee0 007e1570 007e2450): their HEAD row-local thing / CTCBase views are kept
+  unchanged (D2 debt "outside this naming pool"), so strict not-worse is met; but the headers do serve them: probe/007a6740_cthing.cpp (engine/CThing.h
+  HasBaseDef + PeekBaseDef, engine/CTCBase.h, no row-local CThing / CTCBase) grades RELOCATION_MATCH / PASS non-strict AND strict
+  (0 warnings). D2's "port_onto_header" is understated; queue the port (not a block: the classes are not the unit's callee class and
+  the kept models are unchanged).
+
+Names: every new callee spelling is in Ego_r and/or FableWin character for character (??0CUIState@NUISystem@@QAE@XZ, the 8
+  ??$GetSubDef@V<Def>@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBV<Def>@@@@@Z, ??$Transfer@VCDefString@@@CPersistContext@@...,
+  ??1?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@boost@@QAE@XZ (FableWin), ?SetCutscenePauseBehaviour@CThing@@QAEXW4ECutsceneBehaviour@@@Z,
+  ??0Coin@@QAE@ABV0@@Z, ?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z, ?UnassignString@CWideString@@IAEXXZ, ?Unswizzle@CVolume@@...);
+  _M_insert_overflow<Coin> is std-scoped. New selves: push_back<Coin> and CVolumeTexture::Unswizzle are FableWin one-PDB names (proven).
+  No target in fold_list.tsv; reloc_bindings bind each target from one class only (no NF520).
+
+Symbol diffs (evidence/syms, re-read): every changed undefined symbol is a TABLE_CHANGES line; gained defined symbols are pick-any
+  except 00a69550's TU-unique ?ReferenceUnswizzle@?A0x...@@ (anonymous namespace).
+Note (evidence): pk_gained lists 007e2450's gained ??1CTCFishingRod@@UAE@XZ as NOADDR, but it is the landed row 0x007E24D0's self.
+  Verifier pk_all --addrs on the new 007e2450 object: ??1CTCFishingRod@@UAE@XZ EQ at 007e24d0 (35/35, via a2 and o) and
+  ??_GCTCFishingRod@@UAEPAXI@Z EQ at 007e24b0 (30/30). Not leaf-referenced. Gate met; the evidence line should read EQ.
+  Sweep: the 18 NOADDR names of pk_gained against every landed `// Leaf:` line and every tracker-base self / name: only
+  ??1CTCFishingRod@@UAE@XZ (0x007E24D0) is a landed self. No other hidden address.
+  008f0570: no other landed row emits push_back<Coin> (008efb00 calls Coins.push_back inline; no reloc_bindings line targets 0x008F0570).
+
+Census: old tokens grep'd over rebuild/src/compiled (code vs comment) and rebuild/include: every hit outside the batch is a comment
+  (the target rows' "was GetSubDef_<addr>" lines, 008f0280's "replaces CElement60_008eff40"). The two generic spellings: my
+  UnassignString hit set (17 rows naming CWideString + UnassignString) and SetCutscenePauseBehaviour hit set (36 + 0088ea20) equal the
+  porter's compiled census lists; only the batch rows emit the old pairs. Deletes OK.
+
+T3: 26 queue lines name a row or relocation target (any column, with/without 0x; t3_hits.txt); all 26 are in T3_PULL.
+  Line 1170 (nf311, column 2 = 0x0099B720) stays `keep`: by the digest the lander holds 0099b720 while it is open (porter R4).
+HOLDS / claims / account B: no HOLDS file, COORDINATION claim or B line names a batch row.
+Shape: RESULTS 18 ACCEPT, UNITS 3 columns, EXPECTED_MOVES 19 real moves, the edited test in tests/. No oracle.tsv / rec dumps.
+  Porter folder has a symlink C06/rows -> batches/C06/rows (not into the repo; drop it if the folder is copied).
+Rulings left to the coordinator: R1 (borrowed FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION in 0099b720 + its test), R2 (unpredicted
+  009fcd40 standin -> agree_unverified, appended after the run; its made-up self has no descriptive_names line), R3 (member-address
+  COMDAT harness in 00a69550), R4 (T3 1170), R5 (pre-existing LNK2005 007e24d0 / 007e2450, unchanged).
+verify/work cleared with clean.py (no oracle.tsv, no repo symlinks left under verify/).

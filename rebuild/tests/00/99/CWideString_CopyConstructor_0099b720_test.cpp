@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #define FABLE_RETAIL_CWIDESTRING_NOSTRINGS
+#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION   // wfr3 C06 u11: UnassignString protected (IAE), as the row
 #include "fable_string.h"
 
 namespace

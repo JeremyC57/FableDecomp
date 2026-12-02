@@ -1,0 +1,22 @@
+## HEAD set: h_004294d1.obj h_0042a33f.obj h_0077d3d0.obj h_007a6740.obj h_007c78c0.obj h_007dfee0.obj h_007e1570.obj h_007e2450.obj h_007e36a0.obj h_007fde70.obj h_008100a0.obj h_00850670.obj h_0085ca40.obj h_0088ea20.obj h_008f0570.obj h_00954130.obj h_0099b720.obj h_00a69550.obj c2_007c7f50.obj c2_007c7f80.obj c2_007e0460.obj c2_007e0490.obj c2_007e24d0.obj
+duplicates 1
+  DUP c2_007e24d0.obj ??0CTCFishingRod@@QAE@AAVCThing@@@Z in h_007e2450.obj;
+UNRESOLVED 1 ?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCExplosiveTrailDef_Retail@@@@@Z
+UNRESOLVED 1 ?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCSummonDef_Retail@@@@@Z
+UNRESOLVED 1 ?GetSubDef_007a6ca0@CDefClassBase@@QAE_NAAUCDefPointer@@@Z
+UNRESOLVED 1 ?GetSubDef_007c8000@CDefClassBase@@QAE_NPAUCDefPointer@@@Z
+UNRESOLVED 1 ?GetSubDef_007e0540@CDefClassBase@@QAE_NPAUCDefPointer@@@Z
+UNRESOLVED 1 ?GetSubDef_007e1400@CDefClassBase@@QAE_NAAUCDefPointer@@@Z
+UNRESOLVED 1 ?GetSubDef_007e2390@CDefClassBase@@QAE_NPAUCDefPointer@@@Z
+## new set: n_004294d1.obj n_0042a33f.obj n_0077d3d0.obj n_007a6740.obj n_007c78c0.obj n_007dfee0.obj n_007e1570.obj n_007e2450.obj n_007e36a0.obj n_007fde70.obj n_008100a0.obj n_00850670.obj n_0085ca40.obj n_0088ea20.obj n_008f0570.obj n_00954130.obj n_0099b720.obj n_00a69550.obj c2_007c7f50.obj c2_007c7f80.obj c2_007e0460.obj c2_007e0490.obj c2_007e24d0.obj
+duplicates 1
+  DUP c2_007e24d0.obj ??0CTCFishingRod@@QAE@AAVCThing@@@Z in n_007e2450.obj;
+UNRESOLVED 1 ??$GetSubDef@VCExplosiveTrailDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExplosiveTrailDef@@@@@Z
+UNRESOLVED 1 ??$GetSubDef@VCFishingRodDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFishingRodDef@@@@@Z
+UNRESOLVED 1 ??$GetSubDef@VCHeroCentreDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroCentreDef@@@@@Z
+UNRESOLVED 1 ??$GetSubDef@VCMultiStaticMeshDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMultiStaticMeshDef@@@@@Z
+UNRESOLVED 1 ??$GetSubDef@VCReplaceableMeshDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCReplaceableMeshDef@@@@@Z
+UNRESOLVED 1 ??$GetSubDef@VCSummonDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSummonDef@@@@@Z
+UNRESOLVED 1 ??$GetSubDef@VCTeleporterDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTeleporterDef@@@@@Z
+UNRESOLVED 1 ??$GetSubDef@VCTurncoatDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTurncoatDef@@@@@Z
+LK_DONE

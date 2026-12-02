@@ -2,15 +2,16 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00850670, length 57 bytes.
 // Leaf: ??_GCPhysicsLeaf@@UAEPAXI@Z
 // The chunk label is propagated; the vtable (0x01275974) names the class. Shape: the vtable store, the members, `test byte ptr [esp+8],1`, `ret 4`.
+// Naming (wfr3 C06 u28): the member at +0xc is boost::scoped_ptr<NCameraModes::CPhysicsForceModelBase> (the shared boost/scoped_ptr.h,
+//   FABLE_RETAIL_SCOPED_PTR: one T* member, the destructor declared out of line); its destructor 0x00850530 is
+//   ??1?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@boost@@QAE@XZ (the target's own self), was the stand-in __fastcall
+//   DiscardAsyncData_00850530 under a forceinline CAsyncData_00850530 destructor. Both take the member in ecx: same bytes.
 #include "fable_compiler.h"
 void __cdecl operator delete(void* block);         // 0x00BFE9BC
-struct CAsyncData_00850530;
-void __fastcall DiscardAsyncData_00850530(CAsyncData_00850530* data);   // 0x00850530
-struct CAsyncData_00850530 {
-    void* m_pData;
-    FABLE_FORCEINLINE ~CAsyncData_00850530() { DiscardAsyncData_00850530(this); }
-};
+#define FABLE_RETAIL_SCOPED_PTR
+#include "boost/scoped_ptr.h"
 namespace NCameraModes {
+class CPhysicsForceModelBase;
 class CSubComponentBase { public:                        // vtable 0x012758F4
     virtual void v00();
     ~CSubComponentBase() { }                       // inline: the vtable store
@@ -19,7 +20,7 @@ class CSubComponentBase { public:                        // vtable 0x012758F4
 struct CPhysicsLeaf : NCameraModes::CSubComponentBase {              // vtable 0x01275974
     long                 m_4;
     long                 m_8;
-    CAsyncData_00850530  m_asyncData;              // +0x0c
+    boost::scoped_ptr<NCameraModes::CPhysicsForceModelBase> m_asyncData;   // +0x0c (destructor 0x00850530)
     char*                m_pBuffer;                // +0x10
     FABLE_FORCEINLINE virtual ~CPhysicsLeaf()
     {

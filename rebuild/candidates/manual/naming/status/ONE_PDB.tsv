@@ -2798,6 +2798,7 @@ address	set	witnessed_by_other_row	symbol
 0084f490	fablewin	n	??0CPhysicsState@NCameraModes@@QAE@XZ
 0084f740	fablewin	n	??4?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 00850360	fablewin	y	??1CPhysicsForceModelBase@NCameraModes@@QAE@XZ
+00850530	fablewin	y	??1?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@boost@@QAE@XZ
 00850640	fablewin	y	?FrameUpdate@?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@UAEXXZ
 00854310	fablewin	y	??1CScriptModuleSelfTerminateBase@NCameraModes@@UAE@XZ
 00854380	fablewin	y	??1CScriptModuleFOVZoom@NCameraModes@@UAE@XZ
@@ -3320,6 +3321,7 @@ address	set	witnessed_by_other_row	symbol
 008edb80	fablewin	n	?IsPreventingQuickAccessItemUsage@CCreatureAction_Die@@UBE_NXZ
 008efd50	fablewin	n	??1Coin@@UAE@XZ
 008f0080	fablewin	n	??4Coin@@QAEAAV0@ABV0@@Z
+008f0570	fablewin	n	?push_back@?$vector@VCoin@@V?$allocator@VCoin@@@std@@@std@@QAEXABVCoin@@@Z
 008f55e0	fablewin	n	?GetAnimDelayTime@CCreatureAction_DragonFlight@@UBEJXZ
 008f5600	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_DragonFlight@@UBE_NXZ
 008f5610	fablewin	n	?IsMovementUsingPhysics@CCreatureAction_DragonFlight@@UBE_NXZ
@@ -4245,6 +4247,7 @@ address	set	witnessed_by_other_row	symbol
 00a65b50	fablewin	n	?ConsolidateFreeAreas@CMemoryAllocatorBase@@UAEXXZ
 00a66ad0	fablewin	n	?GetKeyName@CKeyboard@@UBE_NW4EInputKey@@AAVCWideString@@@Z
 00a67da0	fablewin	n	??0CVolume@@QAE@PAUIDirect3DVolume9@@@Z
+00a69550	fablewin	n	?Unswizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z
 00a695c0	fablewin	n	??0CVolumeTexture@@QAE@XZ
 00a6acb0	fablewin	y	?DeleteData@?$CCountedPointer@VCVolumeTexture@@@@SIXPAX@Z
 00a6ae60	fablewin	y	?Reset@?$CCountedPointer@VCVolumeTexture@@@@QAEXPAVCVolumeTexture@@@Z

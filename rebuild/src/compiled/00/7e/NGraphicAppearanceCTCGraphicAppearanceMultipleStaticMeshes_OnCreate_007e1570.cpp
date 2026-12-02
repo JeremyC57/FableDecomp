@@ -10,22 +10,20 @@
 // def pointer (a CDefClassBase*) at +0x70.
 // Shape: `this` is copied to eax first (kept for the `add eax,1Ch` argument), the owner's def is loaded
 // into ecx and null-tested, the call is the `if` body; plain `ret`.
-class CDefClassBase;
+// Naming (wfr3 C06): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCMultiStaticMeshDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMultiStaticMeshDef@@@@@Z, the target's own self (was the stand-in ?GetSubDef_007e1400@CDefClassBase@@QAE_NAAUCDefPointer@@@Z
+//   over row-local CDefClassBase / CDefPointer models). CMultiStaticMeshDef is only named here (forward declaration).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+class CMultiStaticMeshDef;
 
 class CThing { public:
     unsigned char  _pad_0x00[0x70];
     CDefClassBase* PDef;                                // +0x70 (retail)
 };
 
-struct CSubDef;
-
-struct CDefPointer {                                    // CDefPointer<T>, as the landed GetSubDef 0x007E1400
-    CSubDef* m_p;
-};
-
-class CDefClassBase { public:
-    bool GetSubDef_007e1400(CDefPointer& out);          // 0x007E1400
-};
 
 class CTCBase { public:
     virtual void v00();
@@ -44,14 +42,14 @@ class CAGraphicAppearanceComponent { public:
 
 struct CTCGraphicAppearanceMultipleStaticMeshes : CTCBase, CAGraphicAppearanceComponent {
     CPrimitive** PrimHandles[3];                        // +0x10 retail vector<CPrimitive*>
-    CDefPointer  PDef;                                  // +0x1C
+    CDefPointer<const CMultiStaticMeshDef> PDef;            // +0x1C
     virtual void OnCreate();
 };
 
 void CTCGraphicAppearanceMultipleStaticMeshes::OnCreate()
 {
     if (ParentThing->PDef)
-        ParentThing->PDef->GetSubDef_007e1400(PDef);
+        ParentThing->PDef->GetSubDef(&PDef);
 }
 
 } // namespace NGraphicAppearance

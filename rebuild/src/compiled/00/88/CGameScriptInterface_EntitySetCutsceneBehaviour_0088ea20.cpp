@@ -6,62 +6,18 @@
 struct CDisplayEngine_Retail;
 struct CPlayerManager_Retail;
 class CWorld;
-struct CThingPhysics_Retail;
-struct CThing_Retail {
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
-    virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
-    virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
-    virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
-    virtual void SetAsDrawable(bool drawable);      // slot 28 (+0x70)
-    unsigned char        _pad04[0xc];              // +0x04 .. +0x10
-    unsigned char        m_type;                   // +0x10 (1 = the player creature, 2 = an AI creature)
-    unsigned char        _pad11[0x4f];
-    CThingPhysics_Retail* m_pPhysics;              // +0x60
-    unsigned char        _pad64[8];
-    CThingPhysics_Retail* GetPhysics() { return m_pPhysics; }
-    unsigned char        m_flags;                  // +0x6c (bit 1 = physical, bit 3 = creature)
-    unsigned char        _pad6d[0x24];
-    unsigned char        m_dead : 1;               // +0x91 bit 0
-    unsigned char        m_91_1 : 7;
-    unsigned char        m_92_0 : 4;               // +0x92
-    unsigned char        m_gameStatePersisted : 1; //       bit 4
-    unsigned char        m_92_5 : 1;
-    unsigned char        m_limboKeepsScript : 1;   //       bit 6
-    unsigned char        _pad93[0x29];
-    unsigned char        m_damageable : 1;         // +0xbc bit 0
-    unsigned char        m_bc_1 : 1;
-    unsigned char        m_respondToHit : 1;       //       bit 2
-    unsigned char        _padbd[0x17];
-    unsigned char        m_houseLockingOverridden : 1;   // +0xd4 bit 0
-    unsigned char        _padd5[0xf];
-    long                 m_shotAccuracyPercentage; // +0xe4
-    unsigned char        _pade8[0x74];
-    unsigned char        m_15c_0 : 6;              // +0x15c
-    unsigned char        m_followsHeroThroughTeleporters : 1;   // bit 6
-    unsigned char        m_15c_7 : 1;
-    unsigned char        m_useMovementInActions : 1;            // +0x15d bit 0
-    unsigned char        m_15d_1 : 7;
-    unsigned char        _pad15e[0x32];
-    float                m_aiMaxWalkingSpeed;      // +0x190
-    unsigned char        _pad194[4];
-    float                m_aiMaxRunningSpeed;      // +0x198
-    unsigned char        _pad19c[0x1c];
-    float                m_playerMaxWalkingSpeed;  // +0x1b8
-    unsigned char        _pad1bc[4];
-    float                m_playerMaxRunningSpeed;  // +0x1c0
-    void SetMaxHealth(float health, bool flag);    // 0x006A5260 (CThingPhysical)
-    bool IsPickPocketable();                       // 0x00665E90 (CThingCreatureBase)
-    void SetHiddenOnMiniMap(bool hidden);          // 0x006626A0 (CThingCreatureBase)
-    void SetHasInformation(long kind, bool a, bool b, bool c);   // 0x00830EB0 (CThingAICreature)
-    void SetAsGameStatePersisted(bool persisted);  // 0x004C7880 (CThing)
-    void ResetMaxRunningSpeedToDefault();          // 0x006A9BC0 (CThingPlayerCreature)
-    void ResetMaxWalkingSpeedToDefault();          // 0x006A9B70 (CThingPlayerCreature; the manifest repeats the running label)
-    void RemoveMovementBlockingModes();            // 0x0085F600
-    void SetCutscenePauseBehaviour(long behaviour);   // 0x004C78A0 (CThing)
-    long GetSex();                                 // 0x00661FF0 (CThingCreatureBase; the label "CPixelShader::CountReferences" is propagated)
-    void PreloadBasicAnimations();                 // 0x00663610 (CThingCreatureBase)
-    void SetInLimbo(bool inLimbo);                 // 0x004C8CF0 (CThing)
-};
+// Naming (wfr3 C06 u4): the thing is the retail CThing of engine/CThing.h (FABLE_RETAIL_CTHING, as the landed CTCDoor::CTCDoor 0x00730630
+//   includes it) and the call binds its opt-in declaration ?SetCutscenePauseBehaviour@CThing@@QAEXW4ECutsceneBehaviour@@@Z
+//   (FABLE_RETAIL_CTHING_CUTSCENEPAUSE; Ego_r.pdb / FableWin.pdb; the target's own self), was the stand-in
+//   ?SetCutscenePauseBehaviour@CThing_Retail@@QAEXJ@Z on the row-local CThing_Retail view. The enum passes as the same word.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_CUTSCENEPAUSE
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CThing.h"
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
@@ -74,7 +30,7 @@ struct CThing_Retail {
 void CGameScriptInterface::EntitySetCutsceneBehaviour(const CScriptThing& thing, ECutsceneBehaviour behaviour) const
 {
     if (thing.IsAlive()) {
-        CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
+        CThing* t = thing.GetPThing();
         t->SetCutscenePauseBehaviour(behaviour);
     }
 }
