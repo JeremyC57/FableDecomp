@@ -1,5 +1,5 @@
 // CAnimSet::CAnimSet(const CAnimSet&) -- memberwise copy constructor of an animation set: update mode, the two vectors (out-of-line copy ctors), the timing/alpha/priority words, the type byte and the five flag bits
-// Leaf: ??0CAnimSet@@
+// Leaf: ??0CAnimSet@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00710B80, length 196 bytes (+12 int3), ret 4, returns `this`.
 // Callees: vector<short>::vector(const vector&) @ 0x00710700 (catalog "CAnimSet::CopyConstruct_Shorts"),
 // vector<CTransitionBlendAlpha>::vector(const vector&) @ 0x007101A0 (catalog "CAnimSet::CopyConstruct_Pairs").
@@ -8,43 +8,14 @@
 // (Looping, Finished, Forwards, HadUpdate, OwnedByMainAnim).
 // Shape: the compiler-style copy: each one-bit field is merged into the destination byte with `xor ; and mask ; xor`,
 // the byte re-read from the source for every bit.
-struct CVectorShort {                              // vector<short> (STLport, 12 bytes)
-    short* _M_start; short* _M_finish; short* _M_end_of_storage;
-    CVectorShort(const CVectorShort& other);       // 0x00710700
-};
-class CTransitionBlendAlpha;
-struct CVectorTransitionBlendAlpha {               // vector<CTransitionBlendAlpha> (STLport, 12 bytes)
-    CTransitionBlendAlpha* _M_start; CTransitionBlendAlpha* _M_finish; CTransitionBlendAlpha* _M_end_of_storage;
-    CVectorTransitionBlendAlpha(const CVectorTransitionBlendAlpha& other);   // 0x007101A0
-};
-class CAnimateThing;
-
-class CAnimSet {
-public:
-    long UpdateMode;                               // +0x00 EAnimUpdateMode
-    CVectorShort Anims;                            // +0x04
-    CVectorTransitionBlendAlpha InternalAlphas;    // +0x10
-    float CurrentPercentageComplete;               // +0x1c
-    float LastPercentageComplete;                  // +0x20
-    float Speed;                                   // +0x24
-    unsigned long FrameInternalAlphasUpdated;      // +0x28
-    float CurrentAlpha;                            // +0x2c
-    float LastAlpha;                               // +0x30
-    float LastUpdateChange;                        // +0x34
-    float ChangeAlphaBy;                           // +0x38
-    CAnimateThing* PAnimator;                      // +0x3c
-    unsigned long Flags;                           // +0x40
-    unsigned long TypeFlags;                       // +0x44
-    long AnimDelay;                                // +0x48
-    long Priority;                                 // +0x4c
-    unsigned char Type;                            // +0x50
-    bool Looping : 1;                              // +0x51 bit 0
-    bool Finished : 1;                             // bit 1
-    bool Forwards : 1;                             // bit 2
-    bool HadUpdate : 1;                            // bit 3
-    bool OwnedByMainAnim : 1;                      // bit 4
-    CAnimSet(const CAnimSet& other);
-};
+// Names (wfr3 C08): moved off the row-local CAnimSet / CVectorShort / CVectorTransitionBlendAlpha models onto engine/CAnimSet.h (the
+//   Ego_r.pdb members at the retail STLport offsets, sizeof 0x54, the copy constructor declared) and the STLport vector copy constructor
+//   declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY: both are out-of-line calls in retail), so the calls bind
+//   ??0?$vector@FV?$allocator@F@std@@@std@@QAE@ABV01@@Z (was ??0CVectorShort@@QAE@ABU0@@Z) and
+//   ??0?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@ABV01@@Z (was
+//   ??0CVectorTransitionBlendAlpha@@QAE@ABU0@@Z).
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#include "engine/CAnimSet.h"
 
 CAnimSet::CAnimSet(const CAnimSet& other)
     : UpdateMode(other.UpdateMode), Anims(other.Anims), InternalAlphas(other.InternalAlphas),

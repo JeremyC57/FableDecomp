@@ -932,7 +932,7 @@ line	tag	address	correct_symbol	status	other_spellings
 938	567	004014a0	?Calc@CCRC@@SIKKPBXK@Z	closed	
 939	567	0099e900	??9CCharString@@QBE_NABV0@@Z	closed	
 940	567	0099bff0	??H@YI?AVCWideString@@PBGABV0@@Z	partial	??H@YI?AVCWideString
-941	567	004d1fe0	??0CSubtitledMessage@@QAE@ABV0@@Z	partial	??0CSubtitledMessage
+941	567	004d1fe0	??0CSubtitledMessage@@QAE@ABV0@@Z	closed	
 942	567	004d1db0	??1CSubtitledMessage@@QAE@XZ	closed	
 943	567	004d2760	?_M_insert_overflow@?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@IAEXPAVCSubtitledMessage@@ABV3@ABU__false_type@2@I_N@Z	partial	?M_insert_overflow@CSubtitledMessageArray@@QAEXPAVCSubtitledMessage@@ABV2@ABU__false_type@@K_N@Z
 944	567	004cea60	?GetMessageFromTextIndex@CSubtitledMessage@@SI?AV1@KPBD@Z	closed	

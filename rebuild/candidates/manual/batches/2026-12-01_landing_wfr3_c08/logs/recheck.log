@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0046f4f0   RELOCATION_MATCH PASS   operator=
+004d1fe0   RELOCATION_MATCH PASS   CSubtitledMessage
+004e1e06   RELOCATION_MATCH PASS   operator=
+00710b80   RELOCATION_MATCH PASS   CAnimSet
+0082cd00   RELOCATION_MATCH PASS   __copy<CMinimapData*,CMinimapData*,int>
+
+WINS: 5
+  0046f4f0 RELOCATION_MATCH CSkyDef::??4CSkyDef@@QAEAAV0@ABV0@@Z
+  004d1fe0 RELOCATION_MATCH CSubtitledMessage::??0CSubtitledMessage@@QAE@ABV0@@Z
+  004e1e06 RELOCATION_MATCH CVillageDef::??4CVillageDef@@QAEAAV0@ABV0@@Z
+  00710b80 RELOCATION_MATCH CAnimSet::??0CAnimSet@@QAE@ABV0@@Z
+  0082cd00 RELOCATION_MATCH std::??$__copy@PAVCMinimapData@@PAV1@H@std@@YIPAVCMinimapData@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z

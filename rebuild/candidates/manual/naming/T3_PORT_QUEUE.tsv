@@ -878,18 +878,14 @@ nf303	0x00431F90	port (census)	binder -: entry 738: every stand-in table line bi
 nf303	0x004433F0	port (census)	binder -: entry 739: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x00454886	port (census)	binder -: entry 740: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 2; tools/census303.py, evidence/census.tsv).
 nf303	0x00456263	port (census)	binder -: entry 741: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
-nf303	0x0045BAAA	port (census)	binder -: entry 742: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x00460C41	port (census)	binder -: entry 744: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x004624C6	port (census)	binder -: entry 746: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x00462CB0	port (census)	binder -: entry 747: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x0046EABD	port (census)	binder -: entry 748: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 2; tools/census303.py, evidence/census.tsv).
-nf303	0x0046F565	port (census)	binder -: entry 749: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x004772A7	port (census)	binder -: entry 750: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x004AD520	port (census)	binder -: entry 751: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 7; tools/census303.py, evidence/census.tsv).
 nf303	0x004AE040	port (census)	binder -: entry 752: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 3; tools/census303.py, evidence/census.tsv).
 nf303	0x004CC290	port (census)	binder -: entry 753: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 3; tools/census303.py, evidence/census.tsv); in the 1-in-10 / HDRFLAG sample: the stand-in's declaring lines in the witness (tools/sample303.py, evidence/census_sample.txt) were read and show the stand-in scope / free function / other class.
-nf303	0x004D07A0	port (census)	binder -: entry 754: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
-nf303	0x004E201F	port (census)	binder -: entry 755: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x004E24BA	port (census)	binder -: entry 756: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 2; tools/census303.py, evidence/census.tsv).
 nf303	0x004EBE1A	port (census)	binder -: entry 758: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x004F9408	port (census)	binder -: entry 759: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1, WRONGCLASS 1; tools/census303.py, evidence/census.tsv).
@@ -909,8 +905,6 @@ nf303	0x006A3C70	port (census)	binder -: entry 773: every stand-in table line bi
 nf303	0x006E6A30	port (census)	binder -: entry 774: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x006F19F0	port (census)	binder -: entry 775: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x006F20A0	port (census)	binder -: entry 776: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
-nf303	0x007101A0	port (census)	binder -: entry 777: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
-nf303	0x00710700	port (census)	binder -: entry 778: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x00719470	port (census)	binder -: entry 779: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x0074DA40	port (census)	binder -: entry 780: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1, WRONGCLASS 1; tools/census303.py, evidence/census.tsv).
 nf303	0x0075B8D0	port (census)	binder -: entry 781: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 2; tools/census303.py, evidence/census.tsv).
@@ -2907,7 +2901,6 @@ nf374	0x00675980	port	NF374 T1 binder respell skipped (skipped-port): binder 0x0
 nf374	0x006DD4A0	port	NF374 T1 binder respell skipped (skipped-port): binder 0x006DD580: STL vector stand-in lacks the allocator argument
 nf374	0x006F43C0	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x006F46D0: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x00708830	port	NF374 T1 binder respell skipped (skipped-port): binder 0x007092B0: STL vector stand-in lacks the allocator argument; binder 0x00709030: stand-in class/namespace in the binder (NF299 Q4); binder 0x00706D10: stand-in class/namespace in the binder (NF299 Q4)
-nf374	0x0082C980	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0082CD00: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x0098CCC0	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0098B420: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x009B4D80	port	NF374 T1 binder respell skipped (skipped-port): binder 0x009B79B0: std::pair class key in an STL stand-in (struct in the PDB)
 nf374	0x00A016F0	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x009FF440: stand-in class/namespace in the binder (NF299 Q4)

@@ -1,0 +1,14 @@
+tag	address	line	action	note
+nf294	0x0099ec30	272	pull_and_restore	0x0099EC30 (CCharString copy ctor) is a relocation target of 0x004D1FE0, HEAD and new alike (??0CCharString@@QAE@ABV0@@Z unchanged, now via fable_string.h); the entry is about ~60 other binders' stand-ins
+nf303	0x00431F10	513	pull_and_restore	0x00431F10 (CDefClassBase::operator=) is a relocation target of 0x004E1E06, spelling unchanged (??4CDefClassBase@@QAEAAV0@ABV0@@Z); the entry names binder 0x004ED2F1 (not in this batch)
+nf303	0x00454886	879	pull_and_restore	0x00454886 (vector<long>::operator=) is a relocation target of 0x004E1E06, which now spells it ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z; the stand-in lines (CLongVector witness 0x004EC174, SArray0C_00454886 witness 0x00517200) stay: entry not answered
+nf303	0x0045BAAA	881	close	entry 742 (STANDIN 1): the one stand-in line ??4SMember0C_30@@QAEAAU0@ABU0@@Z (witness 0x0082CD00) is deleted by this batch (u34); 0x0045BAAA narrows 3 -> 2 spellings in the dry run (its own Reader-era self remains: FOLLOWUPS C08-F12)
+nf303	0x0046F565	886	close	entry 749 (STANDIN 1): ??4CLensFlareElementDefVector@@ replaced by the PDB pair (u5); 0x0046F565 split_fixable -> agree_pdb in the dry run
+nf303	0x004D07A0	891	close	entry 754 (STANDIN 1): ??0?$CTagVector@W4EConversationAttitude@@ replaced by the PDB pair (u8); 0x004D07A0 split_fixable -> agree_pdb in the dry run
+nf303	0x004E201F	892	close	entry 755 (STANDIN 1): ??4CVillageTaskTypeVector@@ replaced by the PDB pair (u9); 0x004E201F split_fixable -> agree_pdb in the dry run
+nf303	0x007101A0	912	close	entry 777 (STANDIN 1): ??0CVectorTransitionBlendAlpha@@ replaced by the PDB pair (u26); 0x007101A0 split_fixable -> agree_pdb in the dry run
+nf303	0x00710700	913	close	entry 778 (STANDIN 1): ??0CVectorShort@@ replaced by the PDB pair (u26); 0x00710700 split_fixable -> agree_pdb in the dry run
+nf311	0x0099EFB0	1139	pull_and_restore	0x0099EFB0 (CCharString::operator=) is a relocation target of 0x004E1E06, spelling unchanged (??4CCharString@@QAEABV0@ABV0@@Z); the entry names binders 0x004D0F80 / 0x008DB030 (not in this batch)
+nf311	0x0099B720	1161	pull_and_restore	0x0099B720 (CWideString copy ctor) is a relocation target of 0x004D1FE0, spelling unchanged (??0CWideString@@QAE@ABV0@@Z); the entry names 12 other binders
+nf374	0x00431ED0	2835	pull_and_restore	0x00431ED0 (CParentDefClassBase::operator=) is a relocation target of 0x0046F4F0, spelling unchanged; the entry names binders 0x0045BDB6 / 0x004EBEBC / 0x0046311F (not in this batch)
+nf374	0x0082C980	2913	close	the skipped T1 respell of binder 0x0082CD00 (stand-in SMember0C_8) is done by this batch (u34, engine/CMinimapData.h); 0x0082C980 split_fixable -> agree_pdb in the dry run

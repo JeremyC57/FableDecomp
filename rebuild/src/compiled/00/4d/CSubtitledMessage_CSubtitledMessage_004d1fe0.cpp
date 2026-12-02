@@ -3,49 +3,23 @@
 //          CCharString(const CCharString&) @ 0x0099EC30, the three STLport tag-vector copy constructors
 //          @ 0x004D07A0 (attitude), 0x004D0830 (animation), 0x004D08A0 (camera).
 // Shape: the compiler-generated memberwise copy; each CVectorMap copies its vector, nothing for the empty comparator, then the Dirty byte (+0x0d).
-// Model: retail CSubtitledMessage is 0x44 bytes (see the landed default ctor 0x004CDB70).
-// Leaf: ??0CSubtitledMessage
-class CWideString {
-public:
-    unsigned short* m_pData;
-    CWideString(const CWideString& other);         // 0x0099B720
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-};
-class CCharString {
-public:
-    void* m_pStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    CCharString(const CCharString& other);         // 0x0099EC30
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-enum EConversationAttitude { ATTITUDE_NONE };
-struct CCameraTagRecord;                           // CSubtitledMessage::CCameraTag (opaque here)
-template <class T> struct CTagVector {             // STLport vector<pair<float, T> >: first / last / end of storage
-    void* m_pFirst;
-    void* m_pLast;
-    void* m_pEnd;
-    CTagVector(const CTagVector& other);           // out of line per element type
-    CTagVector& operator=(const CTagVector& other);
-};
-template <class T> class CKeyPairCompareLess { public: };  // empty comparator (+0x0c)
-template <class T> class CVectorMap { public:             // CVectorMap<float, T, CKeyPairCompareLess<float, T> >, 16 bytes
-    CTagVector<T>          Vector;                 // +0x00
-    CKeyPairCompareLess<T> Compare;                // +0x0c
-    bool                   Dirty;                  // +0x0d
-};
-class CASoundBank;
-class CSubtitledMessage {
-public:
-    CASoundBank*                       PSpeechBank;    // +0x00
-    long                               SpeechIndex;    // +0x04
-    bool                               Speech3D;       // +0x08
-    CWideString                        Text;           // +0x0c
-    CCharString                        Narrator;       // +0x10
-    CVectorMap<EConversationAttitude>  AttitudeTags;   // +0x14
-    CVectorMap<CCharString>            AnimationTags;  // +0x24
-    CVectorMap<CCameraTagRecord>       CameraTags;     // +0x34
-    CSubtitledMessage(const CSubtitledMessage& other);
-};
+// Leaf: ??0CSubtitledMessage@@QAE@ABV0@@Z
+// Names (wfr3 C08): moved off the row-local CSubtitledMessage / CVectorMap / CTagVector / CWideString / CCharString models onto
+//   engine/CSubtitledMessage.h (FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30 declares this copy constructor; the 0x44-byte retail members),
+//   engine/CVectorMap.h (CArray<pair<K,V> > over the STLport vector) and fable_string.h, with the STLport vector copy constructor
+//   declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY: retail calls each tag vector's out of line), so the three tag copies bind
+//   ??0?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QAE@ABV01@@Z and
+//   its CCharString / CCameraTag twins (were ??0?$CTagVector@...@@QAE@ABU0@@Z).
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#include "fable_string.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#include "engine/CVectorMap.h"
+#include "engine/CSubtitledMessage.h"
 
 CSubtitledMessage::CSubtitledMessage(const CSubtitledMessage& other)
     : PSpeechBank(other.PSpeechBank), SpeechIndex(other.SpeechIndex), Speech3D(other.Speech3D),

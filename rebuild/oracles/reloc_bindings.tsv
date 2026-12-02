@@ -468,7 +468,7 @@ _FreeThing@4	00451b82	00453630
 ??0CSubDefInfoVector@@QAE@ABU0@@Z	0046eecf	0046ee98
 @sub_first@12	00450a58	0046f191
 ??_7CAbilityButtonGuiDef@@6B@	0123610c	0046f1b4
-??4CLensFlareElementDefVector@@QAEAAU0@ABU0@@Z	0046f565	0046f4f0
+??4?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEAAV01@ABV01@@Z	0046f565	0046f4f0
 ?CActiveFileReader_Notify@@YIXPAUCActiveFileReader@@HPAE@Z	00450a74	0046f68c
 ?Erase@CRetailVector_elem24@@QAEPAUSElement24@@PAU2@0@Z	00470019	0046ffd0
 ?Insert@CRetailVector_elem24@@QAEXPAUSElement24@@KABU2@@Z	0047005b	0046ffd0
@@ -660,9 +660,9 @@ _FreeThing@4	00451b82	00453630
 ?__unguarded_linear_insert@@YIXPAUSFloatKeyedRecord@@U1@USFloatKeyLess@@@Z	004cfd40	004d1000
 ?LinearInsert_004d0f10@@YIXPAUSElement8@@0U1@USCompare@@@Z	004d0f10	004d14a0
 ?InsertGrow@CRetailVector_SPair28@@QAEXPAUSPair28@@ABU2@ABUSScalarTag@@K_N@Z	004d1360	004d18e0
-??0?$CTagVector@UCCameraTagRecord@@@@QAE@ABU0@@Z	004d08a0	004d1fe0
-??0?$CTagVector@VCCharString@@@@QAE@ABU0@@Z	004d0830	004d1fe0
-??0?$CTagVector@W4EConversationAttitude@@@@QAE@ABU0@@Z	004d07a0	004d1fe0
+??0?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAE@ABV01@@Z	004d08a0	004d1fe0
+??0?$vector@U?$pair@MVCCharString@@@std@@V?$allocator@U?$pair@MVCCharString@@@std@@@2@@std@@QAE@ABV01@@Z	004d0830	004d1fe0
+??0?$vector@U?$pair@MW4EConversationAttitude@@@std@@V?$allocator@U?$pair@MW4EConversationAttitude@@@std@@@2@@std@@QAE@ABV01@@Z	004d07a0	004d1fe0
 ?InsertionSort_004d14a0@@YIXPAUSElement8@@0USCompare@@@Z	004d14a0	004d2470
 ?IntrosortLoop_004d2160@@YIXPAUSElement8@@00JUSCompare@@@Z	004d2160	004d2470
 ?UnguardedInsertionSortAux_004d03c0@@YIXPAUSElement8@@00USCompare@@@Z	004d03c0	004d2470
@@ -2268,8 +2268,8 @@ __CIfmod	00bfeb28	006f99b0
 ?g_ValidateAnimationStates@@3_NA	013b86c9	0070e520
 ?UpdateCachedAnims@CAnimateThing@@QAEXXZ	0070e520	0070e650
 ?BaseGetPMeshAnims@CAnimateThingBase@@QAEXXZ	0070e520	0070e680
-??0CVectorShort@@QAE@ABU0@@Z	00710700	00710b80
-??0CVectorTransitionBlendAlpha@@QAE@ABU0@@Z	007101a0	00710b80
+??0?$vector@FV?$allocator@F@std@@@std@@QAE@ABV01@@Z	00710700	00710b80
+??0?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@ABV01@@Z	007101a0	00710b80
 ?GrowInsert@?$CRetailVector@UCCountedPointer@@@@QAEXPAUCCountedPointer@@ABU2@ABUSInsertTag@@KK@Z	00711a50	00711c50
 ??_7CActionBase@CTCScriptedControl@@6B@	01265504	00711fa0
 ??_7CActionTalkedTo@@6B@	0126580c	00712df0
@@ -7995,7 +7995,7 @@ __imp__GetSysColor@4	01440374	009a5490
 ?CancelForCutscene@CTCPhysicalShieldSpell@@QAEXXZ	0079e500	0072bc60
 ?CancelForCutscene@CTCSummonSpell@@QAEXXZ	0079a660	0072bc60
 ?CancelForCutscene@CTCUnholyPower@@QAEXXZ	00794e60	0072bc60
-??4CVillageTaskTypeVector@@QAEAAU0@ABU0@@Z	004e201f	004e1e06
+??4?$vector@W4EVillageTaskType@@V?$allocator@W4EVillageTaskType@@@std@@@std@@QAEAAV01@ABV01@@Z	004e201f	004e1e06
 ??4CPrizeScoreDefVector@@QAEAAU0@ABU0@@Z	004eaad0	004ea6dd
 ??_7CActionParamULONG@NUISystem@@6B@	0122f844	00549230
 ??4CNavigatorTypeVector@@QAEAAU0@ABU0@@Z	006714b0	00671160
@@ -34652,8 +34652,7 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ?ImeUi_SetAppearance@@YIXPBUIMEUI_APPEARANCE@@@Z	00cb2e20	00405650
 ?ImeUi_SetScreenDimension@@YIXII@Z	00cb2ee0	00405650
 ?Reset@NativeCIME@NUISystem@@QAEXXZ	004051c0	00405650
-??4SMember0C_30@@QAEAAU0@ABU0@@Z	0045baaa	0082cd00
-??4SMember0C_8@@QAEAAU0@ABU0@@Z	0082c980	0082cd00
+??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z	0082c980	0082cd00
 ??0CRenderManagerBase@@QAE@PAVCDisplayManager@@ABVCWideString@@K@Z	009d9a30	009c1050
 ??_7CRenderManager@@6B@	0129b400	009c1050
 ?CreateDevice@CDisplayManager@@QAEJPBUCCreateDeviceParameters@@@Z	009bf7e0	009c1050

@@ -1,0 +1,2 @@
+id	unit	question
+C08-R1	u14 (0x005D85DE / binder 0x005CDD86)	0x005D85DE is reached by the binder's genuine vector<NUISystem::CComponent*> copy (ICF-folded with vector<long>'s identical body); only ??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z is in a PDB set. Is this an NF520-style folded address (leave the CComponent* spelling, list both names), or should the binder be respelled to vector<long>? Held until ruled.

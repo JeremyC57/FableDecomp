@@ -963,3 +963,4 @@ date	account	item	kind	status	note
 2026-12-01	A	wfm4-OPIN unit OPIN owner 0x004538EB (COpinionSet ctor onto the header size-body opt-in, for new row 0x00700AE0)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-02	A	wfm4-OPIN new row 0x00700AE0	author	done	landed (batches/2026-12-02_landing_wfm4_opin)
 2026-12-01	A	wfr3-C07 batch C07 (pool C07 binder rows)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfr3-C08 batch C08 (pool C08 binder rows)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)

@@ -1254,6 +1254,7 @@ address	set	witnessed_by_other_row	symbol
 004e187e	fablewin	n	?Copy@CCameraCollisionDef@@UAEXPBVCDefClassBase@@@Z
 004e1aaf	fablewin	y	??1?$vector@VCTargetPoint@NPlayerTargeting@@V?$allocator@VCTargetPoint@NPlayerTargeting@@@std@@@std@@QAE@XZ
 004e1cfc	fablewin	y	??_GCAttackHistoryCombo@@QAEPAXI@Z
+004e201f	fablewin	y	??4?$vector@W4EVillageTaskType@@V?$allocator@W4EVillageTaskType@@@std@@@std@@QAEAAV01@ABV01@@Z
 004e231a	fablewin	n	?HasFrameUpdate@CTCTargetingPlayer@@UBE_NXZ
 004e25f1	fablewin	y	??1CObjectAugmentationParticleSet@@QAE@XZ
 004e26b6	fablewin	n	?GetSizeofClass@CWeaponDef@@UAEKXZ
@@ -2132,6 +2133,7 @@ address	set	witnessed_by_other_row	symbol
 0070b3d0	fablewin	n	?AnimsCanBeIgnored@CTCAnimationBase@@UBE_NXZ
 0070b600	fablewin	n	?HasFrameUpdate@CTCAnimationComplex@@UBE_NXZ
 0070bd30	fablewin	n	??0CAnimFromFileInfo@@QAE@XZ
+007101a0	fablewin	y	??0?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@QAE@ABV01@@Z
 00710520	fablewin	n	?GetType@C3DAnimationTransitionState@@UBE?AW4EType@C3DAnimationStateBase@@XZ
 00711d50	fablewin	n	??0CDelayedAnimation@CAnimateThing@@QAE@XZ
 00711fa0	fablewin	n	??0CActionBase@CTCScriptedControl@@QAE@XZ
@@ -2742,6 +2744,7 @@ address	set	witnessed_by_other_row	symbol
 00829760	fablewin	n	?Insert@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QAEXABJABV?$CCountedPointer@VCRegionConnectionNode@@@@@Z
 0082c370	fablewin	n	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z
 0082c4c0	fablewin	n	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABVCThing@@J_N@Z
+0082c980	fablewin	y	??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z
 0082f630	fablewin	y	??0?$vector@VCScriptedMapCell@CScriptedMapBrush@@V?$allocator@VCScriptedMapCell@CScriptedMapBrush@@@std@@@std@@QAE@I@Z
 0082f6a0	fablewin	n	??0?$set@_KU?$less@_K@std@@V?$allocator@_K@2@@std@@QAE@XZ
 00834a10	fablewin	y	?DeleteData@?$CCountedPointer@VCAIBrain@@@@SIXPAX@Z
