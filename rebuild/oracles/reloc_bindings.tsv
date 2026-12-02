@@ -3819,12 +3819,7 @@ __imp__EnterCriticalSection@4	0143fe0c	0098e0d0
 __imp__LeaveCriticalSection@4	0143fe10	0098e0d0
 __imp__SetEvent@4	0143fde0	0098e0d0
 __imp__Sleep@4	0143fe1c	0098e0d0
-??ECPendingIterator@@QAEAAU0@XZ	0098f9d0	0098e770
-?erase@CPendingMap@@QAEKABUCPendingObjectSortKey@@@Z	00990cd0	0098e770
-?find@CPendingMap@@QAEPAUSPendingNode@@ABUCPendingObjectSortKey@@@Z	0098fe70	0098e770
-?RemoveObjectFromPendingMap@CThreadedFileManager@@QAEXPAUCFileObject@@@Z	0098e770	0098eb20
-?erase@CObjectMap@@QAEXUCObjectIterator@@@Z	00990430	0098eb20
-?find@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z	009902d0	0098eb20
+?find@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z	009902d0	0098f1e0
 __imp__GlobalFree@4	0143fdf8	0098eb20
 ?erase@CObjectMap@@QAEKABK@Z	00990d60	0098ebc0
 ?Invoke@AutoTinyThunkTarget@@QAEXXZ	0098eff0	0098f0e0
@@ -4113,9 +4108,6 @@ _atexit	004012bc	009f0240
 ?g_allocatorLock@@3PAEA	013caa70	009f2310
 ?g_pRegionEnd@@3PAEA	013caaa8	009f2390
 ?g_pRegionStart@@3PAEA	013caaa4	009f2390
-?g_clearFn0@@3P6GXPAX@ZA	0143fe0c	009f26b0
-?g_clearFn1@@3P6GXPAX@ZA	0143fe10	009f26b0
-?g_perfStatsObject@@3HA	013caa70	009f26b0
 ?GetAllocationSize@CMemoryAllocator@@QAEKPAX@Z	009f2390	009f2920
 ?GetByteColourDepth@CPixelFormat@@QBEKXZ	009e3800	009f4120
 ??_7CInkeyBuffer@@6B@	0129c784	009f49b0
@@ -6654,7 +6646,6 @@ _s_oneOver360	01238e00	00878ce0
 ?Close@CMemoryFile@@UAEXXZ	009e9390	0040a740
 ?DumpToFile@CMemoryFile@@QAEXXZ	009e9330	0040a740
 ?GetIntersectionWithWorldMap@CTools@NCameraModes@@ABE_NABVC3DVector@@0AAV3@1_NP6I_NABVCWorldMap@@002@Z@Z	008751d0	008754a0
-?SetObjectPriority@CThreadedFileManager@@QAEXKJ@Z	0098eff0	0098f1e0
 __imp__SleepEx@8	0143fddc	0098f1e0
 ??_7CMessageClearPrimitives@NTCMessages@@6B@	01239a8c	004c8cf0
 ?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	004c7820	004c8cf0
@@ -7516,7 +7507,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?GetFontNameAndScale@CIMEFont@NUISystem@@ABEXAAVCCharString@@AAM@Z	00404970	00405020
 ?OnHeroBoast@CTCBoastingPodium@@QAEXJAAVCThingCreatureBase@@@Z	00813c50	00782390
 ??A?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAEAAPAVCFileObject@CThreadedFileManager@@ABK@Z	009913d0	0098f0f0
-??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z	00991350	0098eff0
 ?find@CRegionMap@@QAE?AUCRegionIterator@@ABJ@Z	00615870	005fb8f0
 ??$DestroyAux@U?$vector@UAttackParticleAndEndPoints@@@@@@YIXPAU?$vector@UAttackParticleAndEndPoints@@@@0ABUFalseType@@@Z	0076bdd0	007674a0
 ??$DestroyAux@U?$vector@UParticleAndEndPoints@@@@@@YIXPAU?$vector@UParticleAndEndPoints@@@@0ABUFalseType@@@Z	0076bd70	007674a0
@@ -7530,7 +7520,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?Reset@CSpotLightInfoPointer@@QAEXPAUCSpotLightInfo@@@Z	007323d0	007320e0
 ?OnActionUse@CTCTavernBar@@QAEXJ@Z	007ba4f0	007ba8c0
 ?GetSubDef@CDefClassBase@@QAE_NPAUCSoundDefPtr@@@Z	0065f604	007c04a0
-?TreeFind@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z	009902d0	0098eff0
 ?__uninitialized_copy@@YIPAUSNavList@@PBU1@0PAU1@ABU__false_type@@@Z	00a82730	00a85420
 ?__uninitialized_copy@@YIPAUSNavPair@@PBU1@0PAU1@ABU__false_type@@@Z	00a83340	00a85420
 ?TreeFind@CCache@@QAE?AUiterator@1@ABK@Z	00b83520	00b83750
@@ -40819,3 +40808,9 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	008546a0	00855200
 ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ	0057a939	0064ccb3
 ?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV3@0@Z	00656202	0064ccb3
+?_M_find@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU_Rb_tree_node_base@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z	0098fe70	0098e770
+?erase@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAEIABVCPendingObjectSortKey@CThreadedFileManager@@@Z	00990cd0	0098e770
+?RemoveObjectFromPendingMap@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z	0098e770	0098eb20
+?erase@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@@Z	00990430	0098eb20
+?find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@ABK@Z	009902d0	0098eb20
+?SetObjectPriority@CThreadedFileManager@@QAEXKW4EThreadedFilePriority@@@Z	0098eff0	0098f1e0

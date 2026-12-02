@@ -1,0 +1,14 @@
+# round 2 (HEAD after the 05:51 wfm4 STAM landing (reloc_bindings 49b425867dbb, catalog 60ec55841149, build_candidates 55e17f29c1b3, self_symbols 63120e2c328b, rebuild/include tree dbf53bea61b2; pinned 05:53:56 and again at the end, unchanged)): work/tools/mut.py, two behaviour mutations per new test, each must FAIL; ctl = unmutated (0x0098EB20 / 0x0098EFF0 controls are the unmutated test PASS in vland, work/unit/r2nns.log)
+009f26b0 ctl RUN RUN rc 0 009f26b0_TEST PASS => test PASS
+009f26b0 m1_no_enter RUN RUN rc 5 FAIL the call waited for the lock => test FAIL
+009f26b0 m2_no_leave RUN RUN rc 3 FAIL lock released after the call => test FAIL
+0098e770 ctl RUN RUN rc 0 0098e770_TEST PASS => test PASS
+0098e770 m1_no_cursor_step RUN RUN rc 6 FAIL cursor object => test FAIL
+0098e770 m2_no_erase RUN RUN rc 48  left in the queue => test FAIL
+0098eb20 m1_locked_true RUN RUN rc 4 FAIL return value => test FAIL
+0098eb20 m2_no_erase RUN RUN rc 3 FAIL delete count => test FAIL
+0098eff0 m1_no_remove RUN RUN rc 16 t first => test FAIL
+0098eff0 m2_no_priority RUN RUN rc 4 FAIL object priority => test FAIL
+0098e7d0 ctl RUN RUN rc 0 0098e7d0_TEST PASS => test PASS
+0098e7d0 m1_no_unblock RUN RUN rc 3  => test FAIL
+0098e7d0 m2_no_delete RUN RUN rc 3  => test FAIL

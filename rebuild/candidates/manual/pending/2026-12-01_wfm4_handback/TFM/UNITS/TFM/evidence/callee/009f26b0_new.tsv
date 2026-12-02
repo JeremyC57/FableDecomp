@@ -1,0 +1,3 @@
+013caa70	?g_allocatorLock@@3PAEA	x2
+0143fe0c	__imp__EnterCriticalSection@4	x1
+0143fe10	__imp__LeaveCriticalSection@4	x1

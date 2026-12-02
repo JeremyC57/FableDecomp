@@ -5,6 +5,9 @@
 // Callees: _M_upper_bound(const key_type&) const 0x0098FCA0 and _M_lower_bound(const key_type&) const 0x009901D0 (thiscall).
 // Shape (family L057): `return pair<iterator, iterator>(lower_bound(k), upper_bound(k));` -- the upper bound is computed
 //   first (right-to-left arguments) and kept in ebx.
+// wfm4 TFM (rename only): the out-of-line bounds this file binds are declared private, as STLport declares them and as their owners
+//   0x009901D0 / 0x0098FCA0 (respelled in the same unit) and binder 0x00990CD0 spell them (`ABE`); the object differs from HEAD only
+//   in those undefined symbols.
 class CThreadedFileManager {
 public:
     class CFileObject;
@@ -43,8 +46,10 @@ public:
     _Rb_tree_node_base* _M_header;                        // +0x00
     unsigned int _M_node_count;                           // +0x04
     _Compare _M_key_compare;                              // +0x08
+    private:
     _Rb_tree_node_base* _M_lower_bound(const key_type& __k) const;   // 0x009901D0
     _Rb_tree_node_base* _M_upper_bound(const key_type& __k) const;   // 0x0098FCA0
+    public:
     iterator lower_bound(const key_type& __x) { return iterator(_M_lower_bound(__x)); }
     iterator upper_bound(const key_type& __x) { return iterator(_M_upper_bound(__x)); }
     pair<iterator, iterator> equal_range(const key_type& __x)

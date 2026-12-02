@@ -1,0 +1,6 @@
+0098eff0	?SetObjectPriority@CThreadedFileManager@@QAEXKW4EThreadedFilePriority@@@Z	x1
+009902d0	?find@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z	x2
+0143fddc	__imp__SleepEx@8	x1
+0143fde0	__imp__SetEvent@4	x1
+0143fe0c	__imp__EnterCriticalSection@4	x1
+0143fe10	__imp__LeaveCriticalSection@4	x2

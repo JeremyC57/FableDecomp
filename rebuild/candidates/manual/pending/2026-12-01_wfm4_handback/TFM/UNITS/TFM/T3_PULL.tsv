@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+nf374	2835	0x00991350	0098eff0	relocation target 0x00991350 (std::map<CPendingObjectSortKey, CFileObject*>::operator[]), column 2	pull_and_restore	not answered: the line is about binder 0x0098F0F0's stand-in classes; 0x0098EFF0 now binds the PDB-set std spelling 0x0098F0F0 already binds (0x00991350 closes to agree_pdb in the dry run), the binder port stays queued

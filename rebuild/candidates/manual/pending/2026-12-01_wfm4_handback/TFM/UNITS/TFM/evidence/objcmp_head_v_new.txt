@@ -1,0 +1,107 @@
+# every defined external symbol, HEAD (work/head/r2hwd) v new (work/unit/wd_r2nns), round 2 at HEAD after the wfm4 STAM landing (05:55 UTC): RAW_EQUAL / BYTES_EQ_RELOC_DIFF / ONLY_A / ONLY_B / DIFF; selection; size; symbol
+== 0098fca0
+RAW_EQUAL Any 61 0 ??MCPendingObjectSortKey@CThreadedFileManager@@QBE_NABV01@@Z
+RAW_EQUAL Any 7 0 ??R?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@std@@QBEABVCPendingObjectSortKey@CThreadedFileManager
+RAW_EQUAL Any 64 0 ??R?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@QBE_NABVCPendingObjectSortKey@CThreadedFileManager@@0@Z
+RAW_EQUAL Any 6 0 ?_M_root@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_S
+ONLY_B Any 89 ?_M_upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std
+ONLY_A Any 89 ?_M_upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std
+RAW_EQUAL Any 8 0 ?_S_key@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Se
+RAW_EQUAL Any 8 0 ?_S_left@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_S
+RAW_EQUAL Any 8 0 ?_S_right@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_
+RAW_EQUAL Any 8 0 ?_S_value@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_
+== 009f26b0
+ONLY_A NoDuplicates 23 ?ClearPerformanceStats@@YIXPAVCMemoryAllocator@@@Z
+ONLY_B NoDuplicates 23 ?ClearPerformanceStats@CMemoryAllocator@@QAEXXZ
+== 0098e770
+ONLY_B Any 78 ??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCP
+ONLY_B Any 25 ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPen
+ONLY_B Any 13 ??0?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObject
+ONLY_B Any 11 ??0?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObject
+ONLY_B Any 22 ??0?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendi
+ONLY_A Any 11 ??0CPendingObjectSortKey@@QAE@PAUCFileObject@@@Z
+ONLY_B Any 16 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+ONLY_B Any 22 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+ONLY_B Any 62 ??E?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObject
+ONLY_B Any 61 ??MCPendingObjectSortKey@CThreadedFileManager@@QBE_NABV01@@Z
+ONLY_B Any 7 ??R?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@std@@QBEABVCPendingObjectSortKey@CThreadedFileManager
+ONLY_B Any 64 ??R?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@QBE_NABVCPendingObjectSortKey@CThreadedFileManager@@0@Z
+ONLY_B Any 4 ?PeekDeviceID@CThreadedFile@@QBE?AW4EThreadedFileDeviceID@@XZ
+ONLY_B Any 4 ?PeekPhysicalSortKey@CThreadedFile@@QBEKXZ
+ONLY_B Any 6 ?Reference@?$CRemoveObjectFromPendingMapReference@P8CThreadedFileManager@@AEXPAVCFileObject@1@@Z$1?RemoveObjectFromPendingMap@1@AAEX0@Z@?A0x5d8f7a75@@
+ONLY_B Any 91 ?RemoveObjectFromPendingMap@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z
+ONLY_A NoDuplicates 91 ?RemoveObjectFromPendingMap@CThreadedFileManager@@QAEXPAUCFileObject@@@Z
+ONLY_B Any 150 ?_M_find@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_S
+ONLY_B Any 44 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+ONLY_B Any 6 ?_M_root@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_S
+ONLY_B Any 4 ?_S_key@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Se
+ONLY_B Any 4 ?_S_left@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_S
+ONLY_B Any 4 ?_S_right@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_
+ONLY_B Any 4 ?_S_value@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_
+ONLY_B Any 42 ?equal_range@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U
+ONLY_B Any 92 ?erase@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Sel
+ONLY_B Any 5 ?erase@?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$
+ONLY_B Any 21 ?find@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Sele
+ONLY_B Any 21 ?find@?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$p
+ONLY_B Any 21 ?lower_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U
+ONLY_B Any 21 ?upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U
+== 0098eb20
+ONLY_B Any 13 ??0?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@
+ONLY_B Any 11 ??0?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@
+ONLY_A Any 13 ??0CObjectIterator@@QAE@ABU0@@Z
+ONLY_A Any 11 ??0CObjectIterator@@QAE@PAUCObjectNode@@@Z
+ONLY_B Any 15 ??1CFileObject@CThreadedFileManager@@QAE@XZ
+ONLY_A Any 22 ??9CObjectIterator@@QBE_NABU0@@Z
+ONLY_B Any 22 ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+ONLY_B Any 6 ??C?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@
+ONLY_A Any 3 ??CCObjectIterator@@QBEPAUCObjectNode@@XZ
+ONLY_B Any 6 ??D?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@
+ONLY_B Any 39 ??_GCFileObject@CThreadedFileManager@@QAEPAXI@Z
+BYTES_EQ_RELOC_DIFF NoDuplicates 156 8 ?RemoveObject@CThreadedFileManager@@QAE_NK@Z
+ONLY_B Any 11 ?end@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$l
+ONLY_B Any 11 ?end@?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAE?AU?$
+ONLY_A Any 11 ?end@CObjectMap@@QAE?AUCObjectIterator@@XZ
+ONLY_B Any 17 ?erase@?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAEXU?
+ONLY_B Any 22 ?find@?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAE?AU?
+== 0098eff0
+ONLY_B Any 11 ??0?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@
+ONLY_A Any 11 ??0CObjectIterator@@QAE@PAUCObjectNode@@@Z
+ONLY_A Any 11 ??0CPendingObjectSortKey@@QAE@PAUCFileObject@@@Z
+ONLY_B Any 16 ??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+ONLY_A Any 22 ??9CObjectIterator@@QBE_NABU0@@Z
+ONLY_A NoDuplicates 19 ??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z
+ONLY_B Any 6 ??C?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@
+ONLY_A Any 3 ??CCObjectIterator@@QBEPAUCObjectNode@@XZ
+ONLY_B Any 6 ??D?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@
+ONLY_B Any 7 ??R?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@std@@QBEABKABU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@1@@Z
+ONLY_B Any 19 ??R?$less@K@std@@QBE_NABK0@Z
+ONLY_B Any 4 ?PeekDeviceID@CThreadedFile@@QBE?AW4EThreadedFileDeviceID@@XZ
+ONLY_A NoDuplicates 151 ?SetObjectPriority@CThreadedFileManager@@QAEXKJ@Z
+ONLY_B NoDuplicates 151 ?SetObjectPriority@CThreadedFileManager@@QAEXKW4EThreadedFilePriority@@@Z
+ONLY_A NoDuplicates 71 ?TreeFind@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z
+ONLY_B Any 56 ?_M_find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@
+ONLY_B Any 6 ?_M_root@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@
+ONLY_B Any 4 ?_S_key@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U
+ONLY_B Any 4 ?_S_left@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@
+ONLY_B Any 4 ?_S_right@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2
+ONLY_B Any 4 ?_S_value@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2
+ONLY_B Any 11 ?end@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$l
+ONLY_B Any 11 ?end@?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAE?AU?$
+ONLY_A Any 11 ?end@CObjectMap@@QAE?AUCObjectIterator@@XZ
+ONLY_B Any 71 ?find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$
+ONLY_B Any 22 ?find@?$map@KPAVCFileObject@CThreadedFileManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@4@@std@@QAE?AU?
+ONLY_A Any 22 ?find@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z
+== 0098f1e0
+RAW_EQUAL Any 11 0 ??0CObjectIterator@@QAE@PAUCObjectNode@@@Z
+RAW_EQUAL Any 22 0 ??9CObjectIterator@@QBE_NABU0@@Z
+RAW_EQUAL Any 3 0 ??CCObjectIterator@@QBEPAUCObjectNode@@XZ
+RAW_EQUAL Any 57 1 ?IsObjectUnfinished@CThreadedFileManager@@QAE_NABK@Z
+BYTES_EQ_RELOC_DIFF NoDuplicates 181 8 ?WaitForObjectToFinish@CThreadedFileManager@@QAEXK@Z
+RAW_EQUAL Any 11 0 ?end@CObjectMap@@QAE?AUCObjectIterator@@XZ
+== 009906b0
+RAW_EQUAL Any 13 0 ??0?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObject
+RAW_EQUAL Any 11 0 ??0?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObject
+RAW_EQUAL Any 22 0 ??0?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendi
+BYTES_EQ_RELOC_DIFF Any 42 2 ?equal_range@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U
+BYTES_EQ_RELOC_DIFF Any 21 1 ?lower_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U
+BYTES_EQ_RELOC_DIFF Any 21 1 ?upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U

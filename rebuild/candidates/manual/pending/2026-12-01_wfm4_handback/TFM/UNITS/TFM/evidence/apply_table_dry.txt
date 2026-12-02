@@ -1,0 +1,7 @@
+# apply_table --dry, round 2, at HEAD after the 05:51 wfm4 STAM landing (reloc_bindings 49b425867dbb, catalog 60ec55841149, build_candidates 55e17f29c1b3, self_symbols 63120e2c328b, rebuild/include tree dbf53bea61b2; pinned 05:53:56 and again at the end, unchanged)
+## TABLE_CHANGES.tsv
+{'delete': 11, 'add': 6, 'rewitness': 1} misses 0
+multi-target before 21 after 21 new []
+## HAND_TABLE_CHANGES.tsv
+{} misses 0
+multi-target before 21 after 21 new []

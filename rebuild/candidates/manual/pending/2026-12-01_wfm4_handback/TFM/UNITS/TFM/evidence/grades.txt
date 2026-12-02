@@ -1,0 +1,33 @@
+# vland grades, round 2, at HEAD after the 05:51 wfm4 STAM landing (reloc_bindings 49b425867dbb, catalog 60ec55841149, build_candidates 55e17f29c1b3, self_symbols 63120e2c328b, rebuild/include tree dbf53bea61b2; pinned 05:53:56 and again at the end, unchanged). Repo headers (CThreadedFileManager.h, fable_map.h, CMemoryAllocator.h) and the co-row sources / tests byte-equal to UNITS/TFM/orig; no LANDING_IN_PROGRESS during the run (r3final.sh 05:53:56-05:55:06).
+## HEAD strict (stock vland, repo headers)
+0098fca0 HEADER_POLICY -
+009f26b0 LEAF_MISMATCH(?ClearPerformanceStats@@YIXPAVCMemoryAllocator@@@Z) PASS
+0098e770 HEADER_POLICY -
+0098eb20 HEADER_POLICY -
+0098eff0 HEADER_POLICY -
+0098f1e0 HEADER_POLICY -
+009906b0 HEADER_POLICY -
+## HEAD non-strict (stock vland, repo headers; work/head/r2hwd: the objects behind leafcmp / objcmp / definer link set 0)
+0098fca0 MATCH PASS
+009f26b0 RELOCATION_MATCH PASS
+0098e770 RELOCATION_MATCH PASS
+0098eb20 RELOCATION_MATCH PASS
+0098eff0 RELOCATION_MATCH PASS
+0098f1e0 RELOCATION_MATCH PASS
+009906b0 RELOCATION_MATCH PASS
+## new non-strict (UNITS/TFM/rows, overlay = HEADERS/)
+0098fca0 MATCH PASS
+009f26b0 RELOCATION_MATCH PASS
+0098e770 RELOCATION_MATCH PASS
+0098eb20 RELOCATION_MATCH PASS
+0098eff0 RELOCATION_MATCH PASS
+0098f1e0 RELOCATION_MATCH PASS
+009906b0 RELOCATION_MATCH PASS
+## new strict (overlay = HEADERS/, FABLE_ROOT = relabel shadow with relabel.tsv applied to the current catalog)
+0098fca0 HEADER_POLICY -
+009f26b0 RELOCATION_MATCH PASS
+0098e770 RELOCATION_MATCH PASS
+0098eb20 RELOCATION_MATCH PASS
+0098eff0 RELOCATION_MATCH PASS
+0098f1e0 HEADER_POLICY -
+009906b0 HEADER_POLICY -

@@ -159985,7 +159985,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00990430'
-        Module = '_unattributed'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, CThreadedFileManager::CFileObject *>, std::_Select1st<std::pair<unsigned long const, CThreadedFileManager::CFileObject *>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CThreadedFileManager::CFileObject *>>>'
         Source = '00/99/unattributed_Remove00990430_00990430.cpp'
         TestSource = '00/99/unattributed_Remove00990430_00990430_test.cpp'
         PassPattern = '00990430_TEST PASS'
@@ -336912,7 +336912,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00990cd0'
-        Module = 'std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey, pair<const CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*> >'
+        Module = 'std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey,std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*>,std::_Select1st<std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*> >,std::less<CThreadedFileManager::CPendingObjectSortKey>,std::allocator<std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*> > >'
         Source = '00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeypairconstCThreadedFileManagerC_erase_00990cd0.cpp'
         TestSource = '00/99/stdRbtreeCThreadedFileManagerCPendingObjectSortKeypairconstCThreadedFileManagerC_erase_00990cd0_test.cpp'
         PassPattern = '00990cd0_TEST PASS'
@@ -405976,6 +405976,13 @@ $catalog = @(
         TestSource = '00/64/NPlayerGuiCDrawStamina_Draw_0064ccb3_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
         PassPattern = '0064ccb3_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0098e7d0'
+        Module = 'CThreadedFileManager'
+        Source = '00/98/CThreadedFileManager_CloseAllStreamsForFile_0098e7d0.cpp'
+        TestSource = '00/98/CThreadedFileManager_CloseAllStreamsForFile_0098e7d0_test.cpp'
+        PassPattern = '0098e7d0_TEST PASS'
     }
 )
 

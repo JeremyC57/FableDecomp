@@ -9775,7 +9775,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12119	land1120nf177	00b4b830	?UninitialiseTextures@CEngineShadowRenderer@@AAEXXZ	open	?OnReleaseDefaultPoolResources@CEngineShadowRenderer@@UAEXXZ
 12120	land1120nf177	00b4b880	?OnReleaseDefaultPoolResources@CEngineShadowRenderer@@UAEXXZ	no_binding	
 12121	land1120nf177	005da7f0	?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ	partial	?GetWeaponClass@CTCWeapon@@QBEJXZ || ?GetWeaponClass@CTCWeapon_Getters@@QBE?AW4EWeaponClass@@XZ || ?GetWeaponClass@WeaponMethods@@QBEJXZ
-12122	land1120nf177	013caa70	?g_allocatorLock@@3PAEA	partial	?g_perfStatsObject@@3HA
+12122	land1120nf177	013caa70	?g_allocatorLock@@3PAEA	closed	
 12123	land1120nf177	008818a0	?DeleteScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z	closed	
 12124	land1120nf177	00881820	?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z	partial	?DeleteRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect
 12126	land1120nf178	00cdbfb0	??1?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAE@XZ	partial	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@XZ || ?Destroy@CCutsceneCastMap@@QAEXXZ

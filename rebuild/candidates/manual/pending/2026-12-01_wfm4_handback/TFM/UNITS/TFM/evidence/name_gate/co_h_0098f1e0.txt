@@ -1,0 +1,15 @@
+0098f1e0 CThreadedFileManager::WaitForObjectToFinish RELOCATION_MATCH
+DEBT 0098eff0 +48    split_unknown    ?SetObjectPriority@CThreadedFileManager@@QAEXKJ@Z   [landed: ?Invoke@AutoTinyThunkTarget@@QAEXXZ,?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ]
+OK   0098f1e0 self   agree_pdb        ?WaitForObjectToFinish@CThreadedFileManager@@QAEXK@Z
+FAIL 009902d0 +29    split_unknown    ?find@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z   [landed: ?TreeFind@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z,?find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFile]
+OK   0143fddc +92    agree_std        __imp__SleepEx@8
+OK   0143fde0 +88    agree_std        __imp__SetEvent@4
+FAIL 0143fe0c +5     split_unknown    __imp__EnterCriticalSection@4   [landed: ?g_clearFn0@@3P6GXPAX@ZA]
+FAIL 0143fe10 +4e    split_unknown    __imp__LeaveCriticalSection@4   [landed: ?g_clearFn1@@3P6GXPAX@ZA]
+FAIL SHARED_HEADER_AVAILABLE (row) CThreadedFileManager: #include "engine/CThreadedFileManager.h"
+FAIL LOCAL_CLASS _RTL_CRITICAL_SECTION: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileObject: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CObjectNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CObjectIterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CObjectMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

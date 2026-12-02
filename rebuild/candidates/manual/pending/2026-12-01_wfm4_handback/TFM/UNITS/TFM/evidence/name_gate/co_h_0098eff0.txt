@@ -1,0 +1,19 @@
+0098eff0 CThreadedFileManager::SetObjectPriority RELOCATION_MATCH
+DEBT 0098e770 +5f    agree_unverified ?RemoveObjectFromPendingMap@CThreadedFileManager@@QAEXPAUCFileObject@@@Z
+FAIL 0098eff0 self   split_unknown    ?SetObjectPriority@CThreadedFileManager@@QAEXKJ@Z   [landed: ?Invoke@AutoTinyThunkTarget@@QAEXXZ,?Invoke_0098eff0@AutoTinyThunkTarget@@QAEXXZ]
+FAIL 009902d0 +26    split_unknown    ?TreeFind@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z   [landed: ?find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V]
+FAIL 00991350 +82    split_fixable    ??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z   [landed: ??A?$map@VCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@V?$allocator@U?$pair@$$CBVCPen]
+FAIL 0143fe0c +f     split_unknown    __imp__EnterCriticalSection@4   [landed: ?g_clearFn0@@3P6GXPAX@ZA]
+FAIL 0143fe10 +35    split_unknown    __imp__LeaveCriticalSection@4   [landed: ?g_clearFn1@@3P6GXPAX@ZA]
+FAIL SHARED_HEADER_AVAILABLE (row) CThreadedFileManager: #include "engine/CThreadedFileManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThreadedFileManager: #include "engine/CThreadedFileManager.h"
+FAIL LOCAL_CLASS _RTL_CRITICAL_SECTION: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CThreadedFile: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileObject: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CObjectNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CObjectIterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CObjectMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPendingObjectSortKey: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPendingMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPendingObjectMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (16)

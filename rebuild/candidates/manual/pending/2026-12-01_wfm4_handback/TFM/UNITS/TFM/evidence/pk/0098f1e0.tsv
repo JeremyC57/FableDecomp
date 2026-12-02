@@ -1,0 +1,6 @@
+# leaf ?WaitForObjectToFinish@CThreadedFileManager@@QAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CObjectIterator@@QAE@PAUCObjectNode@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CObjectIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCObjectIterator@@QBEPAUCObjectNode@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CObjectMap@@QAE?AUCObjectIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?IsObjectUnfinished@CThreadedFileManager@@QAE_NABK@Z

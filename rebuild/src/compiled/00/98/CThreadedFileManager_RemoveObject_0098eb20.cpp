@@ -1,86 +1,47 @@
-// CThreadedFileManager::RemoveObject(unsigned long uid) -- under the lock, finds the file object by UID; a still-pending object is first taken off its device queue; an object being read (status 1..3) is kept and false returned; otherwise its OVERLAPPED block is freed, the object deleted and the map entry erased (true)
-// Leaf: RemoveObject
+// CThreadedFileManager::RemoveObject(unsigned long uid) -- under the lock, finds the file object by UID; a still-pending object is
+// first taken off its device queue; an object being read (status 1..3) is kept and false returned; otherwise the object is deleted
+// (its destructor frees the OVERLAPPED block) and the map entry erased (true)
+// Leaf: ?RemoveObject@CThreadedFileManager@@QAE_NK@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098EB20, length 155 bytes (padded to 160), `ret 4`.
-// Callees: EnterCriticalSection / LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10), the Objects map find @ 0x009902D0
-// (landed CRetailTree_ulongkey::find, iterator through a hidden pointer), CThreadedFileManager::
-// RemoveObjectFromPendingMap @ 0x0098E770, GlobalFree (IAT 0x0143FDF8), operator delete @ 0x00BFE9BC, the map's
-// erase(iterator) @ 0x00990430 (iterator by value: retail rebuilds it in delete's dead argument slot).
-// Layout: as 0x0098E0D0 (Objects +0x13c, CriticalSection +0x14c); CFileObject (PDB, no container): LoadingStatus
-// +0x1c, Overlapped +0x20; the map node keeps the key at +0x10 and the object at +0x14.
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);    // IAT 0x0143FE0C
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);    // IAT 0x0143FE10
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);   // IAT 0x0143FDE4
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);                   // IAT 0x0143FDE0
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);                // IAT 0x0143FE1C
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);               // IAT 0x0143FE30
-struct _RTL_CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
-extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* hMem);                // IAT 0x0143FDF8
-void operator delete(void* p);                                                           // 0x00BFE9BC
-struct CFileObject {                               // CThreadedFileManager::CFileObject (0x40 bytes)
-    void*         PDst;                            // +0x00 Desc.PDst
-    unsigned long FilePos;                         // +0x04 Desc.FilePos
-    unsigned long Size;                            // +0x08 Desc.Size
-    void*         PCallback;                       // +0x0c Desc.PCallback
-    bool          QueueWhenFinished;               // +0x10 Desc.QueueWhenFinished
-    long          Priority;                        // +0x14 Desc.Priority
-    unsigned long UID;                             // +0x18
-    long          LoadingStatus;                   // +0x1c EFileLoadingStatus
-    void*         Overlapped;                      // +0x20 (GlobalAlloc'd _OVERLAPPED)
-    void*         PManager;                        // +0x24
-    void*         PFile;                           // +0x28 CThreadedFile*
-};
-struct CObjectNode {                               // map<unsigned long, CFileObject*> node
-    unsigned char _color[4];
-    CObjectNode*  parent;
-    CObjectNode*  left;
-    CObjectNode*  right;
-    unsigned long first;                           // +0x10
-    CFileObject*  second;                          // +0x14
-};
-struct CObjectIterator {
-    CObjectNode* current;
-    CObjectIterator(CObjectNode* n) : current(n) { }
-    CObjectIterator(const CObjectIterator& o) : current(o.current) { }
-    bool operator!=(const CObjectIterator& o) const { return current != o.current; }
-    CObjectNode* operator->() const { return current; }
-};
-struct CObjectMap {                                // Objects: map<unsigned long, CFileObject*> (12 bytes in retail)
-    CObjectNode*  head;                            // +0x00
-    unsigned long size;                            // +0x04
-    unsigned long _compare;                        // +0x08
-    CObjectIterator find(const unsigned long& key);   // 0x009902D0
-    void erase(CObjectIterator where);                // 0x00990430
-    CObjectIterator end() { return CObjectIterator(head); }
-};
-class CThreadedFileManager { public:
-    unsigned char _pad00[0x13c];                   // vtable, DeviceQueue, device levels, time slices, current object
-    CObjectMap Objects;                            // +0x13c
-    bool  Initialised;                             // +0x148
-    bool  ExitThread;                              // +0x149
-    bool  ThreadFinished;                          // +0x14a
-    _RTL_CRITICAL_SECTION CriticalSection;         // +0x14c
-    void* Event;                                   // +0x164
-    void RemoveObjectFromPendingMap(CFileObject* object);   // 0x0098E770
-    bool RemoveObject(unsigned long uid);
-};
+// Identity: Ego_r.pdb 0x00AE97C0 / FableWin.pdb 0x0300EC10 ?RemoveObject@CThreadedFileManager@@QAE_NK@Z.
+// Callees: EnterCriticalSection / LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10), the Objects map's find @ 0x009902D0 (iterator
+//   through a hidden pointer), RemoveObjectFromPendingMap @ 0x0098E770, GlobalFree (IAT 0x0143FDF8, the inline ~CFileObject),
+//   operator delete @ 0x00BFE9BC, the map's erase(iterator) @ 0x00990430 (iterator by value, rebuilt in delete's dead argument slot).
+// Model: engine/CThreadedFileManager.h (_REMOVE_OBJECT_PASS30 declaration, the _CLOSE_STREAMS_PASS30 ~CFileObject) on
+//   stlport/fable_map.h. find is declared only (FABLE_RETAIL_CTHREADEDFILE_OBJECT_FIND_DECL, wfm4 TFM): retail re-reads the found
+//   iterator from its frame slot after the three calls (0x0098EB8B), which a visible body lets VC7.1 keep in a register (170 v 156
+//   bytes); erase(iterator) is the FABLE_RETAIL_STLP_TREE_ERASE declaration (out of line in retail).
+// wfm4 TFM: was a row-local model whose find / erase / RemoveObjectFromPendingMap bindings were the stand-ins ?find@CObjectMap /
+//   ?erase@CObjectMap and the public `QAEXPAUCFileObject@@@Z` spelling.
+#define FABLE_RETAIL_CTHREADEDFILE
+#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
+#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+#define FABLE_RETAIL_CTHREADEDFILE_PENDING_BASE_LOOKUPS
+#define FABLE_RETAIL_CTHREADEDFILE_REMOVE_OBJECT_PASS30
+#define FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
+#define FABLE_RETAIL_CTHREADEDFILE_OBJECT_FIND_DECL
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_WIN32_OVERLAPPED_FILE_API_PASS27
+#include "engine/CThreadedFileManager.h"
+
 bool CThreadedFileManager::RemoveObject(unsigned long uid)
 {
     EnterCriticalSection(&CriticalSection);
-    CObjectIterator it = Objects.find(uid);
-    if (it != Objects.end())
-    {
-        CFileObject* object = it->second;
-        if (object->LoadingStatus == 0)
-            RemoveObjectFromPendingMap(object);
-        if (object->LoadingStatus == 1 || object->LoadingStatus == 2 || object->LoadingStatus == 3)
-        {
+    std::map<unsigned long, CFileObject*>::iterator itr = Objects.find(uid);
+    if (itr != Objects.end()) {
+        CFileObject* obj = itr->second;
+        if (obj->LoadingStatus == FILE_LOADING_STATUS_PENDING)
+            RemoveObjectFromPendingMap(obj);
+        if (obj->LoadingStatus == FILE_LOADING_STATUS_PENDING_LOCKED || obj->LoadingStatus == FILE_LOADING_STATUS_READING ||
+            obj->LoadingStatus == FILE_LOADING_STATUS_READ_COMPLETED) {
             LeaveCriticalSection(&CriticalSection);
             return false;
         }
-        if (object->Overlapped)
-            GlobalFree(object->Overlapped);
-        delete object;
-        Objects.erase(it);
+        delete obj;
+        Objects.erase(itr);
     }
     LeaveCriticalSection(&CriticalSection);
     return true;

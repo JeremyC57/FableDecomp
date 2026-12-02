@@ -1,0 +1,3 @@
+0098f9d0	??ECPendingIterator@@QAEAAU0@XZ	x1
+0098fe70	?find@CPendingMap@@QAEPAUSPendingNode@@ABUCPendingObjectSortKey@@@Z	x1
+00990cd0	?erase@CPendingMap@@QAEKABUCPendingObjectSortKey@@@Z	x1

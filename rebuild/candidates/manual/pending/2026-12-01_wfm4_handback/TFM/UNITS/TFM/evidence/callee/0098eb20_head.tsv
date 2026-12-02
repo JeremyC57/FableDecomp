@@ -1,0 +1,7 @@
+0098e770	?RemoveObjectFromPendingMap@CThreadedFileManager@@QAEXPAUCFileObject@@@Z	x1
+009902d0	?find@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z	x1
+00990430	?erase@CObjectMap@@QAEXUCObjectIterator@@@Z	x1
+00bfe9bc	??3@YAXPAX@Z	x1
+0143fdf8	__imp__GlobalFree@4	x1
+0143fe0c	__imp__EnterCriticalSection@4	x1
+0143fe10	__imp__LeaveCriticalSection@4	x2

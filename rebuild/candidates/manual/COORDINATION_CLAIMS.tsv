@@ -983,3 +983,4 @@ date	account	item	kind	status	note
 2026-12-01	A	wfm4-STAM unit STAM: STAM_HEROSTATS 0x0057A939 and the 0x00652FA4 header port with thin rows 0x00645292 0x0064546F 0x00643CDA, for new row 0x0064CCB3	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfm4-STAM unit STAM: STAM_HEROSTATS 0x0057A939 and the 0x00652FA4 header port with thin rows 0x00645292 0x0064546F 0x00643CDA, for new row 0x0064CCB3	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-02	A	wfm4-STAM new row 0x0064CCB3	author	done	landed (batches/2026-12-02_landing_wfm4_stam)
+2026-12-01	A	wfm4-TFM unit TFM: CThreadedFileManager owner ports 0x0098FCA0 0x009F26B0 0x0098E770 0x0098EB20 0x0098EFF0 0x0098F1E0 0x009906B0, for new row 0x0098E7D0	naming	done	wfr3 landing 2026-12-01 (verifier cleared)

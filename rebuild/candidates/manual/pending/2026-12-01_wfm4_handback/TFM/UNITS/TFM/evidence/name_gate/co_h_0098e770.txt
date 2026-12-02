@@ -1,0 +1,15 @@
+0098e770 CThreadedFileManager::RemoveObjectFromPendingMap RELOCATION_MATCH
+FAIL 0098e770 self   agree_unverified ?RemoveObjectFromPendingMap@CThreadedFileManager@@QAEXPAUCFileObject@@@Z
+FAIL 0098f9d0 +3a    split_unknown    ??ECPendingIterator@@QAEAAU0@XZ   [landed: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObjectSortKey@CT]
+DEBT 0098fe70 +2e    agree_unverified ?find@CPendingMap@@QAEPAUSPendingNode@@ABUCPendingObjectSortKey@@@Z
+DEBT 00990cd0 +50    agree_unverified ?erase@CPendingMap@@QAEKABUCPendingObjectSortKey@@@Z
+FAIL RELOC_NAME: ?erase@CPendingMap@@QAEKABUCPendingObjectSortKey@@@Z -> 00990cd0 labelled '_global::CThreadedFileManager_RemovePendingObject'
+FAIL SHARED_HEADER_AVAILABLE (row) CThreadedFileManager: #include "engine/CThreadedFileManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CThreadedFileManager: #include "engine/CThreadedFileManager.h"
+FAIL LOCAL_CLASS CThreadedFile: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileObject: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPendingObjectSortKey: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPendingIterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPendingMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CPendingObjectMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

@@ -493,6 +493,20 @@ protected:
     static const K& __fastcall _S_key(_Link_type x){return KeyOfValue()(_S_value(x));}
 private:
 #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+#ifdef FABLE_RETAIL_CTHREADEDFILE_PENDING_BASE_LOOKUPS
+    // wfm4 TFM opt-in (with _CLOSE_STREAMS_PASS30; row 0x0098E7D0 CThreadedFileManager::CloseAllStreamsForFile): the private,
+    // non-template `_Base_ptr _M_find(const key_type&) const` spelling the landed owner 0x0098FE70 defines (no PDB set names the
+    // STLport instance, R-WFM4-2). Same body as the block below; the find wrapper casts the node back.
+    _Rb_tree_node_base* _M_find(const K& key) const {
+        _Link_type y=this->_M_header._M_data, x=_M_root();
+        while(x) {
+            if(!_M_key_compare(_S_key(x),key)) { y=x; x=_S_left(x); }
+            else x=_S_right(x);
+        }
+        if(y==this->_M_header._M_data || _M_key_compare(key,_S_key(y))) y=this->_M_header._M_data;
+        return y;
+    }
+#else
     // Original STLport 4.6.2 _tree.h (non-template find) returns the typed node.
     _Link_type _M_find(const K& key) const {
         _Link_type y=this->_M_header._M_data, x=_M_root();
@@ -503,6 +517,7 @@ private:
         if(y==this->_M_header._M_data || _M_key_compare(key,_S_key(y))) y=this->_M_header._M_data;
         return y;
     }
+#endif
 #elif defined(FABLE_RETAIL_STLP_TREE_MFIND_DECL)
     // Per-TU opt-in (chunk 1020, row 0x006E94D0 CCombatManager::IsCreatureInAttackRingSector): STLport 4.6.1 _tree.h _M_find, called
     // out of line in that TU (map<unsigned __int64,CCombatantInfo> 0x006F0250: `push &key ; mov ecx,&Combatants ; call`, node in eax)
@@ -555,7 +570,15 @@ public:
     template<class KT> iterator find(const KT& key){return iterator(_M_find(key));}
 #else
 #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+#ifdef FABLE_RETAIL_CTHREADEDFILE_OBJECT_FIND_DECL
+    // wfm4 TFM opt-in (row 0x0098EB20 CThreadedFileManager::RemoveObject): the same non-template find, declared only. Retail calls
+    // the map<unsigned long,CFileObject*> instance 0x009902D0 as an opaque call there: the iterator it wrote is re-read from its
+    // frame slot after RemoveObjectFromPendingMap / GlobalFree / delete (0x0098EB8B), which the visible body lets VC7.1 keep in a
+    // register instead.
+    iterator find(const K& key);
+#else
     iterator find(const K& key){return iterator(static_cast<_Link_type>(_M_find(key)));}
+#endif
 #else
     iterator find(const K& key){return iterator(_M_find(key));}
 #endif
@@ -602,6 +625,11 @@ private:
     _Rb_tree_node_base* _M_lower_bound(const K& key) const;
 #endif
 #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+#ifdef FABLE_RETAIL_CTHREADEDFILE_PENDING_BASE_LOOKUPS
+    // wfm4 TFM opt-in: the private `_Base_ptr _M_upper_bound(const key_type&) const` spelling of this map's out-of-line upper
+    // bound (owner 0x0098FCA0, binder 0x00990CD0; every _M_upper_bound table line binds it). Declaration only.
+    _Rb_tree_node_base* _M_upper_bound(const K& key) const;
+#else
     // Original STLport 4.6.2 _tree.h, private _Link_type return.
 #ifdef FABLE_RETAIL_CTHREADEDFILE_UPPER_OWNER_PASS30
     // STLport 4.6.2 _tree.h, published at 0098FCA0.
@@ -616,6 +644,7 @@ private:
     }
 #else
     _Link_type _M_upper_bound(const K& key) const;
+#endif
 #endif
 #else
     _Rb_tree_node_base* _M_upper_bound(const K& key) const;

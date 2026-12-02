@@ -1,185 +1,217 @@
-// Behaviour test for 0098eff0: src/0098eff0.cpp copied verbatim; the critical section is a real kernel32 one,
-// RemoveObjectFromPendingMap and the pending-map slot lookup are stubbed. CThreadedFileManager::SetObjectPriority
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CThreadedFileManager::SetObjectPriority(unsigned long uid, long priority) -- under the lock, finds the file object by UID; when its priority changes while it is still pending or queued (status 0/1) it is taken off its old device queue, given the new priority and re-inserted into DeviceQueue[device][priority]
-// Leaf: SetObjectPriority
-// Grade: RELOCATION_MATCH (retry helper C) -- same-TU bodies for the Objects map find 0x009902D0 (real lower-bound walk behind an inline find wrapper) and a by-value-key stand-in for the pending map's operator[] 0x00991350: the sort-key temporary then lives in the dead uid slot as retail. The named `device` local, read after the Priority store, gives retail's edx/eax/ecx rotation. Was DIFFER(151v151).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0098EFF0, length 149 bytes (padded to 160), `ret 8`.
-// Callees: EnterCriticalSection / LeaveCriticalSection (IAT 0x0143FE0C / 0x0143FE10), the Objects map find
-// @ 0x009902D0, CThreadedFileManager::RemoveObjectFromPendingMap @ 0x0098E770, the pending map's
-// operator[](const CPendingObjectSortKey&) @ 0x00991350 (returns CFileObject*&).
-// Layout: as 0x0098E0D0 / 0x0098E770: DeviceQueue[2][7] +0x04 (16-byte entries, the map first), Objects +0x13c,
-// CriticalSection +0x14c; CFileObject Priority +0x14, LoadingStatus +0x1c, PFile +0x28 (CThreadedFile DeviceID +4).
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);    // IAT 0x0143FE0C
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);    // IAT 0x0143FE10
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);   // IAT 0x0143FDE4
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);                   // IAT 0x0143FDE0
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);                // IAT 0x0143FE1C
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);               // IAT 0x0143FE30
-struct _RTL_CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
-extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* hMem);                // IAT 0x0143FDF8
-void operator delete(void* p);                                                           // 0x00BFE9BC
-class CThreadedFile { public:
-    void* m_vtable;                                // +0x00
-    long  DeviceID;                                // +0x04 EThreadedFileDeviceID
-};
-struct CFileObject {                               // CThreadedFileManager::CFileObject (0x40 bytes)
-    void*         PDst;                            // +0x00 Desc.PDst
-    unsigned long FilePos;                         // +0x04 Desc.FilePos
-    unsigned long Size;                            // +0x08 Desc.Size
-    void*         PCallback;                       // +0x0c Desc.PCallback
-    bool          QueueWhenFinished;               // +0x10 Desc.QueueWhenFinished
-    long          Priority;                        // +0x14 Desc.Priority
-    unsigned long UID;                             // +0x18
-    long          LoadingStatus;                   // +0x1c EFileLoadingStatus
-    void*         Overlapped;                      // +0x20 (GlobalAlloc'd _OVERLAPPED)
-    void*         PManager;                        // +0x24
-    CThreadedFile* PFile;                          // +0x28
-};
-struct CObjectNode {                               // map<unsigned long, CFileObject*> node
-    unsigned char _color[4];
-    CObjectNode*  parent;
-    CObjectNode*  left;
-    CObjectNode*  right;
-    unsigned long first;                           // +0x10
-    CFileObject*  second;                          // +0x14
-};
-struct CObjectIterator {
-    CObjectNode* current;
-    CObjectIterator(CObjectNode* n) : current(n) { }
-    CObjectIterator(const CObjectIterator& o) : current(o.current) { }
-    bool operator!=(const CObjectIterator& o) const { return current != o.current; }
-    CObjectNode* operator->() const { return current; }
-};
-struct CObjectMap {                                // Objects: map<unsigned long, CFileObject*> (12 bytes in retail)
-    CObjectNode*  head;                            // +0x00
-    unsigned long size;                            // +0x04
-    unsigned long _compare;                        // +0x08
-    CObjectIterator TreeFind(const unsigned long& key);   // 0x009902D0 (_Rb_tree::find)
-    CObjectIterator find(const unsigned long& key) { return TreeFind(key); }
-    void erase(CObjectIterator where);                // 0x00990430
-    CObjectIterator end() { return CObjectIterator(head); }
-};
-#pragma auto_inline(off)
-// Same-TU body of the map<unsigned long, CFileObject*>::find instantiation 0x009902D0 (the landed 0x006699C0 shape).
-__declspec(noinline) CObjectIterator CObjectMap::TreeFind(const unsigned long& key)
-{
-    CObjectNode* result = head;
-    CObjectNode* n = head->parent;
-    while (n) {
-        if (!(n->first < key)) {
-            result = n;
-            n = n->left;
-        }
-        else
-            n = n->right;
-    }
-    CObjectNode* found = result;
-    if (found == head || key < found->first)
-        found = head;
-    return CObjectIterator(found);
+// Behaviour test for 0x0098EFF0 CThreadedFileManager::SetObjectPriority (wfm4 TFM port onto engine/CThreadedFileManager.h).
+// SetObjectPriority is NOT defined here: the grader links the row object, so the graded body runs (with its own pick-any copy of
+// the Objects map's find). The test supplies what the row object leaves undefined: the pending map's operator[] (0x00991350, STLport
+// lower_bound + insert form over the fixture tree) and an instrumented RemoveObjectFromPendingMap (0x0098E770; checks it runs under
+// the lock before the priority changes, then takes the object off its queue). CloseAllStreamsForFile is a test-only hook here (a
+// public member, so it can read the private queues); the real one is not linked.
+#define FABLE_RETAIL_CTHREADEDFILE
+#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
+#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+#define FABLE_RETAIL_CTHREADEDFILE_PENDING_BASE_LOOKUPS
+#define FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
+#define FABLE_RETAIL_CTHREADEDFILEMANAGER_SETOBJECTPRIORITY
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_WIN32_OVERLAPPED_FILE_API_PASS27
+#include "engine/CThreadedFileManager.h"
+#include <stdlib.h>
+#include <stdio.h>
+
+// Real KERNEL32 critical sections; instrumented stand-ins only for the out-of-line callees the row object leaves undefined.
+extern "C" {
+__declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION*);
+__declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
+__declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int,unsigned long);
+__declspec(dllimport) unsigned int __stdcall GlobalFlags(void*);
 }
-#pragma auto_inline(on)
-struct CPendingObjectSortKey {
-    CFileObject* Object;
-    CPendingObjectSortKey(CFileObject* object) : Object(object) { }
-};
-struct CPendingMap {                               // map<CPendingObjectSortKey, CFileObject*>, 12 bytes
-    unsigned char m_allocator;
-    void*         m_head;
-    unsigned long m_size;
-    CFileObject*& operator[](const CPendingObjectSortKey& key);   // 0x00991350
-};
-CFileObject** PendingSlot_00991350(CPendingMap* map, CFileObject* object);
-#pragma auto_inline(off)
-// Same-TU stand-in for map<CPendingObjectSortKey, CFileObject*>::operator[] 0x00991350 (reads the key by value).
-__declspec(noinline) CFileObject*& CPendingMap::operator[](const CPendingObjectSortKey& key)
+static int failures;
+static void check(bool condition, const char* what) { if(!condition) { printf("FAIL %s\n", what); ++failures; } }
+
+namespace std {
+template<class K,class V,class KeyOfValue,class Compare,class A>
+pair<typename _Rb_tree<K,V,KeyOfValue,Compare,A>::iterator,bool>
+_Rb_tree<K,V,KeyOfValue,Compare,A>::insert_unique(const V& item)
 {
-    return *PendingSlot_00991350(this, key.Object);
-}
-#pragma auto_inline(on)
-struct CPendingObjectMap {                         // 16 bytes in retail
-    CPendingMap Objects;                           // +0x00
-    void*       NextObject;                        // +0x0c (iterator)
-};
-class CThreadedFileManager { public:
-    void*             m_vtable;                    // +0x00
-    CPendingObjectMap DeviceQueue[2][7];           // +0x04
-    unsigned char     _padE4[0x13c - 0xe4];        // device levels, time slices, current object
-    CObjectMap Objects;                            // +0x13c
-    bool  Initialised;                             // +0x148
-    bool  ExitThread;                              // +0x149
-    bool  ThreadFinished;                          // +0x14a
-    _RTL_CRITICAL_SECTION CriticalSection;         // +0x14c
-    void* Event;                                   // +0x164
-    void RemoveObjectFromPendingMap(CFileObject* object);   // 0x0098E770
-    void SetObjectPriority(unsigned long uid, long priority);
-};
-void CThreadedFileManager::SetObjectPriority(unsigned long uid, long priority)
-{
-    EnterCriticalSection(&CriticalSection);
-    CObjectIterator it = Objects.find(uid);
-    if (!(it != Objects.end()))
-    {
-        LeaveCriticalSection(&CriticalSection);
-        return;
+    // Fixture setup only: an ordered (unbalanced) binary tree with the STLport header links.
+    _Link_type head=this->_M_header._M_data;
+    _Link_type parent=head;
+    _Link_type current=_M_root();
+    bool left=true;
+    while(current) {
+        parent=current;
+        if(_M_key_compare(KeyOfValue()(item),_S_key(current))) left=true;
+        else if(_M_key_compare(_S_key(current),KeyOfValue()(item))) left=false;
+        else return pair<iterator,bool>(iterator(current),false);
+        current=left?_S_left(current):_S_right(current);
     }
-    CFileObject* object = it->second;
-    if (object->Priority != priority)
-    {
-        if (object->LoadingStatus == 0 || object->LoadingStatus == 1)
-        {
-            RemoveObjectFromPendingMap(object);
-            object->Priority = priority;
-            long device = object->PFile->DeviceID;
-            DeviceQueue[device][priority].Objects[CPendingObjectSortKey(object)] = object;
-        }
-    }
-    LeaveCriticalSection(&CriticalSection);
+    _Link_type node=this->_M_header.allocate(1);
+    new (&node->_M_value_field) V(item);
+    node->_M_left=0;
+    node->_M_right=0;
+    node->_M_parent=parent;
+    node->_M_color=true;
+    if(parent==head) head->_M_parent=head->_M_left=head->_M_right=node;
+    else if(left) { parent->_M_left=node; if(head->_M_left==parent) head->_M_left=node; }
+    else { parent->_M_right=node; if(head->_M_right==parent) head->_M_right=node; }
+    ++_M_node_count;
+    return pair<iterator,bool>(iterator(node),true);
 }
 
-// ---- stubs and driver ----
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* section);
-static int g_removed = 0; static CFileObject* g_removedObj = 0;
-static int g_slots = 0; static CPendingMap* g_slotMap = 0; static CFileObject* g_slotKey = 0; static CFileObject* g_slot = 0;
-void CThreadedFileManager::RemoveObjectFromPendingMap(CFileObject* object) { ++g_removed; g_removedObj = object; }
-CFileObject** PendingSlot_00991350(CPendingMap* map, CFileObject* object) { ++g_slots; g_slotMap = map; g_slotKey = object; return &g_slot; }
-static CThreadedFileManager g_mgr;
-static CObjectNode g_head, g_n10, g_n20;
-static CFileObject g_a, g_b;
-static CThreadedFile g_fileA, g_fileB;
-static void reset() { g_removed = 0; g_removedObj = 0; g_slots = 0; g_slotMap = 0; g_slotKey = 0; g_slot = 0; }
+#ifdef FABLE_RETAIL_STLP_TREE_ERASE_BODY
+template<class Dummy>
+_Rb_tree_node_base* __cdecl _Rb_global<Dummy>::_Rebalance_for_erase(
+    _Rb_tree_node_base* node,_Rb_tree_node_base*& root,_Rb_tree_node_base*& first,_Rb_tree_node_base*& last)
+{
+    // Unlink without recolouring (the fixture trees are plain ordered trees); keeps leftmost / rightmost.
+    _Rb_tree_node_base* head=root->_M_parent;
+    _Rb_tree_node_base* parent=node->_M_parent;
+    _Rb_tree_node_base* child=node->_M_left?node->_M_left:node->_M_right;
+    if(node->_M_left && node->_M_right) {
+        child=node->_M_right;
+        while(child->_M_left) child=child->_M_left;
+        if(child->_M_parent!=node) {
+            child->_M_parent->_M_left=child->_M_right;
+            if(child->_M_right) child->_M_right->_M_parent=child->_M_parent;
+            child->_M_right=node->_M_right;
+            child->_M_right->_M_parent=child;
+        }
+        child->_M_left=node->_M_left;
+        child->_M_left->_M_parent=child;
+    }
+    if(child) child->_M_parent=parent;
+    if(root==node) root=child;
+    else if(parent->_M_left==node) parent->_M_left=child;
+    else parent->_M_right=child;
+    first=last=head;
+    if(root) {
+        first=last=root;
+        while(first->_M_left) first=first->_M_left;
+        while(last->_M_right) last=last->_M_right;
+    }
+    return node;
+}
+#endif
+}
+
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+CWideString::CWideString() {}
+CWideString::~CWideString() {}
+static int next_file;
+CThreadedFile::CThreadedFile() : DeviceID(static_cast<EThreadedFileDeviceID>(next_file%2)),
+    FileHandle(0), Length(0), PhysicalSortKey(100-next_file), OpenedForWrite(false), OpenFlag(true) { ++next_file; }
+
+namespace std {
+template<class K,class V,class C,class A>
+V& map<K,V,C,A>::operator[](const K& k)
+{
+    iterator i=find(k);
+    if(i==end()) i=insert(value_type(k,V())).first;
+    return (*i).second;
+}
+}
+
+static int removals;
+static void* removed_object;
+static int removed_priority;
+static unsigned long step_uid;
+static int step_expect_priority, step_expect_removals, step_expect_queue_device, step_expect_queue_priority;
+static CThreadedFile* files[2];
+
+void CThreadedFileManager::RemoveObjectFromPendingMap(CFileObject* object)
+{
+    ++removals; removed_object=object; removed_priority=object->Desc.Priority;
+    check(CriticalSection.RecursionCount==1, "called under the lock");
+    CPendingObjectSortKey key; key.Object=object;
+    CPendingObjectMap& queue=DeviceQueue[object->PFile->PeekDeviceID()][object->Desc.Priority];
+    std::map<CPendingObjectSortKey,CFileObject*>::iterator i=queue.Objects.find(key);
+    check(i!=queue.Objects.end(), "object was in its old queue");
+    if(i!=queue.Objects.end()) queue.Objects.erase(i);
+}
+
+CThreadedFileManager::CThreadedFileManager() : CurrentlyReadingObject(0), Initialised(true), ExitThread(false),
+    ThreadFinished(false), NextObjectUID(1), BlockPendingObjectProcessingRefCount(0)
+{
+    InitializeCriticalSection(&CriticalSection);
+    for(int d=0;d<THREADED_FILE_DEVICE_COUNT;++d)
+        for(int q=0;q<THREADED_FILE_PRIORITY_COUNT;++q)
+            DeviceQueue[d][q].CurrentPosition=DeviceQueue[d][q].Objects.end();
+    static const EFileLoadingStatus status[5] = { FILE_LOADING_STATUS_PENDING, FILE_LOADING_STATUS_PENDING_LOCKED,
+        FILE_LOADING_STATUS_READING, FILE_LOADING_STATUS_READ_COMPLETED, FILE_LOADING_STATUS_FINISHED };
+    for(int n=0;n<10;++n) {
+        CFileObject* obj=new CFileObject;
+        obj->UID=100+n;
+        obj->LoadingStatus=status[n%5];
+        obj->Overlapped=0;
+        obj->PFile=files[n/5];
+        obj->Desc.FilePos=n;
+        obj->Desc.Priority=THREADED_FILE_PRIORITY_NORMAL;
+        if(obj->LoadingStatus<=FILE_LOADING_STATUS_PENDING_LOCKED) {
+            CPendingObjectSortKey key; key.Object=obj;
+            DeviceQueue[obj->PFile->PeekDeviceID()][obj->Desc.Priority].Objects[key]=obj;
+        }
+        Objects.insert(std::map<unsigned long,CFileObject*>::value_type(obj->UID,obj));
+    }
+}
+CThreadedFileManager::~CThreadedFileManager()
+{
+    for(std::map<unsigned long,CFileObject*>::iterator i=Objects.begin();i!=Objects.end();++i) delete i->second;
+    DeleteCriticalSection(&CriticalSection);
+}
+// Test hook: checks the state after one SetObjectPriority step.
+void CThreadedFileManager::CloseAllStreamsForFile(CThreadedFile*)
+{
+    check(CriticalSection.RecursionCount==0 && CriticalSection.LockCount==-1, "lock released");
+    std::map<unsigned long,CFileObject*>::iterator i=Objects.find(step_uid);
+    if(i==Objects.end()) return;
+    CFileObject* obj=i->second;
+    check(obj->Desc.Priority==step_expect_priority, "object priority");
+    if(step_expect_removals) check(removed_object==obj && removed_priority==THREADED_FILE_PRIORITY_NORMAL, "old queue left first");
+    int count=0;
+    for(int d=0;d<THREADED_FILE_DEVICE_COUNT;++d)
+        for(int q=0;q<THREADED_FILE_PRIORITY_COUNT;++q) {
+            CPendingObjectSortKey key; key.Object=obj;
+            std::map<CPendingObjectSortKey,CFileObject*>::iterator j=DeviceQueue[d][q].Objects.find(key);
+            if(j!=DeviceQueue[d][q].Objects.end()) {
+                ++count;
+                check(d==step_expect_queue_device && q==step_expect_queue_priority, "queued at [device][priority]");
+                check(j->second==obj && j->first.Object==obj, "queue entry maps the object to itself");
+            }
+        }
+    check(count==(step_expect_queue_device>=0?1:0), "queued exactly once (or not at all)");
+}
+
 int main()
 {
-    memset(&g_mgr, 0, sizeof g_mgr);
-    InitializeCriticalSection(&g_mgr.CriticalSection);
-    g_head.parent = &g_n10; g_n10.parent = &g_head; g_n10.right = &g_n20; g_n20.parent = &g_n10;
-    g_n10.first = 10; g_n10.second = &g_a; g_n20.first = 20; g_n20.second = &g_b;
-    g_mgr.Objects.head = &g_head; g_mgr.Objects.size = 2;
-    g_fileA.DeviceID = 0; g_fileB.DeviceID = 1;
-    g_a.PFile = &g_fileA; g_a.Priority = 3; g_a.LoadingStatus = 0;
-    g_b.PFile = &g_fileB; g_b.Priority = 2; g_b.LoadingStatus = 1;
-    reset(); g_mgr.SetObjectPriority(15, 5);                       // unknown uid
-    CHECK(g_removed == 0 && g_slots == 0 && g_a.Priority == 3 && g_b.Priority == 2);
-    reset(); g_mgr.SetObjectPriority(10, 3);                       // same priority
-    CHECK(g_removed == 0 && g_slots == 0 && g_a.Priority == 3);
-    reset(); g_mgr.SetObjectPriority(10, 6);                       // pending (status 0): requeued on device 0
-    CHECK(g_removed == 1 && g_removedObj == &g_a && g_a.Priority == 6);
-    CHECK(g_slots == 1 && g_slotMap == &g_mgr.DeviceQueue[0][6].Objects && g_slotKey == &g_a && g_slot == &g_a);
-    reset(); g_mgr.SetObjectPriority(20, 4);                       // queued (status 1): requeued on device 1
-    CHECK(g_removed == 1 && g_removedObj == &g_b && g_b.Priority == 4);
-    CHECK(g_slots == 1 && g_slotMap == &g_mgr.DeviceQueue[1][4].Objects && g_slot == &g_b);
-    g_b.LoadingStatus = 2;
-    reset(); g_mgr.SetObjectPriority(20, 1);                       // loading (status 2): left alone
-    CHECK(g_removed == 0 && g_slots == 0 && g_b.Priority == 4);
-    g_a.LoadingStatus = 3;
-    reset(); g_mgr.SetObjectPriority(10, 0);
-    CHECK(g_removed == 0 && g_a.Priority == 6);
-    CHECK(g_mgr.CriticalSection.RecursionCount == 0);               // every path left the lock
-    if (fails == 0) printf("0098eff0_TEST PASS\n");
-    return fails;
+    CThreadedFile a, b;   // device 0, device 1
+    files[0]=&a; files[1]=&b;
+    {
+        CThreadedFileManager manager;
+        struct Step { unsigned long uid; int priority; int expect_priority; int removals; int device; int queue_priority; } steps[] = {
+            { 999, 1, 0, 0, -1, -1 },                                        // unknown UID
+            { 100, THREADED_FILE_PRIORITY_NORMAL, THREADED_FILE_PRIORITY_NORMAL, 0, 0, THREADED_FILE_PRIORITY_NORMAL },   // same priority
+            { 100, THREADED_FILE_PRIORITY_HIGH, THREADED_FILE_PRIORITY_HIGH, 1, 0, THREADED_FILE_PRIORITY_HIGH },          // pending
+            { 101, THREADED_FILE_PRIORITY_LOW, THREADED_FILE_PRIORITY_LOW, 1, 0, THREADED_FILE_PRIORITY_LOW },             // pending locked
+            { 102, THREADED_FILE_PRIORITY_HIGH, THREADED_FILE_PRIORITY_NORMAL, 0, -1, -1 },                                // reading
+            { 103, THREADED_FILE_PRIORITY_HIGH, THREADED_FILE_PRIORITY_NORMAL, 0, -1, -1 },                                // read completed
+            { 104, THREADED_FILE_PRIORITY_HIGH, THREADED_FILE_PRIORITY_NORMAL, 0, -1, -1 },                                // finished
+            { 105, THREADED_FILE_PRIORITY_BLOCKING, THREADED_FILE_PRIORITY_BLOCKING, 1, 1, THREADED_FILE_PRIORITY_BLOCKING }, // device 1
+            { 106, THREADED_FILE_PRIORITY_HIGHEST, THREADED_FILE_PRIORITY_HIGHEST, 1, 1, THREADED_FILE_PRIORITY_HIGHEST },
+        };
+        for(unsigned s=0;s<sizeof(steps)/sizeof(steps[0]);++s) {
+            int r0=removals; removed_object=0;
+            step_uid=steps[s].uid; step_expect_priority=steps[s].expect_priority; step_expect_removals=steps[s].removals;
+            step_expect_queue_device=steps[s].device; step_expect_queue_priority=steps[s].queue_priority;
+            manager.SetObjectPriority(steps[s].uid, static_cast<EThreadedFilePriority>(steps[s].priority));
+            check(removals-r0==steps[s].removals, "RemoveObjectFromPendingMap calls");
+            manager.CloseAllStreamsForFile(0);
+        }
+    }
+    if(failures==0) puts("0098eff0_TEST PASS");
+    return failures;
 }

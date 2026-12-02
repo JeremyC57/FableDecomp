@@ -1,0 +1,10 @@
+0098eb20 CThreadedFileManager::RemoveObject RELOCATION_MATCH
+OK   0098e770 +41    agree_pdb        ?RemoveObjectFromPendingMap@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z
+OK   0098eb20 self   agree_pdb        ?RemoveObject@CThreadedFileManager@@QAE_NK@Z
+FAIL 009902d0 +27    split_unknown    ?find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@ABK@Z   [landed: ?find@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z]
+OK   00990430 +76    agree_std        ?erase@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@@Z
+OK   00bfe9bc +67    agree_pdb        ??3@YAXPAX@Z
+OK   0143fdf8 +61    agree_std        __imp__GlobalFree@4
+OK   0143fe0c +10    agree_std        __imp__EnterCriticalSection@4
+OK   0143fe10 +7d    agree_std        __imp__LeaveCriticalSection@4
+NAME_GATE FAIL (1)

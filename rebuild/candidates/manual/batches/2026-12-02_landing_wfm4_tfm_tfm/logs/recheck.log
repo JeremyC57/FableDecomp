@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0098e770   WARN RELOC_NAME: ?erase@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAEIABVCPendingObjectSortKey@CThreadedFileManager@@@Z -> 00990cd0 labelled '_global::CThreadedFileManager_RemovePendingObject'
+0098e770   RELOCATION_MATCH PASS   RemoveObjectFromPendingMap
+0098eb20   WARN RELOC_NAME: ?erase@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@2@@Z -> 00990430 labelled '_unattributed::Remove_00990430'
+0098eb20   RELOCATION_MATCH PASS   RemoveObject
+0098eff0   RELOCATION_MATCH PASS   SetObjectPriority
+0098f1e0   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+0098f1e0   RELOCATION_MATCH PASS   WaitForObjectToFinish
+0098fca0   WARN SHARED_HEADER_AVAILABLE CThreadedFileObjectDesc (engine/CThreadedFileObjectDesc.h)
+0098fca0   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+0098fca0   MATCH            PASS   _M_upper_bound
+009906b0   WARN SHARED_HEADER_AVAILABLE CThreadedFileManager (engine/CThreadedFileManager.h)
+009906b0   RELOCATION_MATCH PASS   equal_range
+009f26b0   RELOCATION_MATCH PASS   ClearPerformanceStats
+
+WINS: 7
+  0098e770 RELOCATION_MATCH CThreadedFileManager::?RemoveObjectFromPendingMap@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z
+  0098eb20 RELOCATION_MATCH CThreadedFileManager::?RemoveObject@CThreadedFileManager@@QAE_NK@Z
+  0098eff0 RELOCATION_MATCH CThreadedFileManager::?SetObjectPriority@CThreadedFileManager@@QAEXKW4EThreadedFilePriority@@@Z
+  0098f1e0 RELOCATION_MATCH CThreadedFileManager::?WaitForObjectToFinish@CThreadedFileManager@@QAEXK@Z
+  0098fca0 MATCH std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey,std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*>,std::_Select1st<std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*> >,std::less<CThreadedFileManager::CPendingObjectSortKey>,std::allocator<std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*> > >::?_M_upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU_Rb_tree_node_base@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z
+  009906b0 RELOCATION_MATCH std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey, std::pair<const CThreadedFileManager::CPendingObjectSortKey, CThreadedFileManager::CFileObject*>, ...>::?equal_range@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@2@@std@@U12@@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z
+  009f26b0 RELOCATION_MATCH CMemoryAllocator::?ClearPerformanceStats@CMemoryAllocator@@QAEXXZ

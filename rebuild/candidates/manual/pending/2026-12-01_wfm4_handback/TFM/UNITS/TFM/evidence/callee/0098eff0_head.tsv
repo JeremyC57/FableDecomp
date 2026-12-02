@@ -1,0 +1,5 @@
+0098e770	?RemoveObjectFromPendingMap@CThreadedFileManager@@QAEXPAUCFileObject@@@Z	x1
+009902d0	?TreeFind@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z	x1
+00991350	??ACPendingMap@@QAEAAPAUCFileObject@@ABUCPendingObjectSortKey@@@Z	x1
+0143fe0c	__imp__EnterCriticalSection@4	x1
+0143fe10	__imp__LeaveCriticalSection@4	x2

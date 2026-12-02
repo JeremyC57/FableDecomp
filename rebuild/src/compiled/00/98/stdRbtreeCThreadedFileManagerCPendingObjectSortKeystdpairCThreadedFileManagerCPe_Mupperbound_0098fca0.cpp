@@ -1,5 +1,5 @@
 // std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey, pair<const key, CFileObject*>, _Select1st, less, allocator>::_M_upper_bound(const CPendingObjectSortKey& k) const -- STLport _Rb_tree::_M_upper_bound of CThreadedFileManager's map<CPendingObjectSortKey, CFileObject*>: the first pending object that sorts after k (by physical file sort key, file position, then object address), the header when none does
-// Leaf: ?_M_upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@
+// Leaf: ?_M_upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU_Rb_tree_node_base@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098FCA0, length 89 bytes, `ret 4`, the node pointer in eax.
 // Callers: CThreadedFileManager::CloseAllStreamsForFile @ 0x0098E7D0 (FINDINGS chunk 482) (call 0x0098EA13), the map's equal_range @ 0x009906B0 (call
 //   0x009906BA), RemovePendingObject @ 0x00990CD0 (call 0x00990CDE) and a helper after the lower bound (0x00990235).
@@ -19,6 +19,10 @@
 //   (class CFileObject, class CPendingObjectSortKey). Earlier landed through the invented stand-in class
 //   CPendingObjectTree_0098fca0 (FINDINGS chunk 482); same bytes. The catalog's `_Tree<_Tmap_traits<...>>::_Lbound` is
 //   propagated (0x0098FE70 is the find, 0x0098FCA0 the upper bound, 0x009901D0 the lower bound).
+// Access (wfm4 TFM): private, as STLport declares it and as binder 0x00990CD0 and every `_M_upper_bound` table line bind it (14 of
+//   14), the same access the sibling instances 0x009901D0 / 0x0098FE70 carry; no PDB set names the STLport instance. This row keeps its
+//   model: engine/CThreadedFileManager.h declares CPendingObjectSortKey / CFileObject private, and VC7.1 checks access in an explicit
+//   instantiation (C2248, two probes: the instance named directly, and through the map's _Rep_type).
 class CThreadedFile {
 public:
     unsigned char _pad00[0x14];
@@ -115,7 +119,9 @@ public:
     static _Link_type _S_right(_Base_ptr __x) { return (_Link_type)__x->_M_right; }
     static _Value& _S_value(_Base_ptr __x) { return ((_Link_type)__x)->_M_value_field; }
     static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(_S_value(__x)); }
+    private:
     _Base_ptr _M_upper_bound(const _Key& __k) const;
+    public:
 };
 
 template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>

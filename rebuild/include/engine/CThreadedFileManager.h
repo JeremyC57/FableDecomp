@@ -30,6 +30,11 @@ public:
     // Ego_r 00AE97C0, FableWin 0300EC10, retail 0098EB20.
     bool RemoveObject(unsigned long uid);
 #endif
+#ifdef FABLE_RETAIL_CTHREADEDFILEMANAGER_SETOBJECTPRIORITY
+    // wfm4 TFM opt-in (row 0x0098EFF0): Ego_r 00AE9D40 / FableWin 0300FF00
+    // ?SetObjectPriority@CThreadedFileManager@@QAEXKW4EThreadedFilePriority@@@Z (public). Declaration only.
+    void SetObjectPriority(unsigned long uid, EThreadedFilePriority priority);
+#endif
 private:
 #endif
     void ProcessObjects();
@@ -97,6 +102,12 @@ private:
     FABLE_STATIC_ASSERT_AT(39, sizeof(CPendingObjectMap) == 0x10);
     void OnFinishObject(CFileObject*);
 #ifdef FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+#ifdef FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
+    // wfm4 TFM opt-in: Ego_r 00AE9420 / FableWin 0300DBE0 ?RemoveObjectFromPendingMap@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z
+    // declared only, for the TUs that call it out of line (0x0098EB20 RemoveObject, 0x0098EFF0 SetObjectPriority; retail calls
+    // 0x0098E770 there). The owner 0x0098E770 and the inlining caller 0x0098E7D0 compile the in-class body below (pick-any).
+    void RemoveObjectFromPendingMap(CFileObject* object);
+#else
     // The editor body reads the device through PeekDeviceID and compares the stored iterator.
 #if defined(FABLE_RETAIL_CTHREADEDFILE_REMOVE_OBJECT_PASS30) && defined(_MSC_VER)
     __declspec(noinline)
@@ -111,6 +122,7 @@ private:
             ++DeviceQueue[device][object->Desc.Priority].CurrentPosition;
         DeviceQueue[device][object->Desc.Priority].Objects.erase(sort_key);
     }
+#endif
 #else
     void RemoveObjectFromPendingMap(CFileObject*);
 #endif

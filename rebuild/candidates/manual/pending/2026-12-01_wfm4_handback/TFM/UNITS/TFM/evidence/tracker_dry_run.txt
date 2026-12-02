@@ -1,0 +1,25 @@
+# tracker dry run, round 2 (work/tools/trk_tfm.py: stage 1 = UNITS/TFM (work/trk_spec1.json), stage 2 = NEW 0x0098E7D0 on top (work/trk_spec2.json)); base = repo naming/status/OPEN.tsv generated 05:51; repo reloc_bindings 49b425867dbb, catalog 60ec55841149, build_candidates 55e17f29c1b3; run 05:56 UTC, no LANDING_IN_PROGRESS
+## stage 1: base -> UNITS
+0098eff0 split_unknown 3 -> split_fixable 3
+0098f9d0 split_unknown 2 -> (closed)
+0098fca0 split_unknown 2 -> (closed)
+0098fe70 split_unknown 2 -> (closed)
+009902d0 split_unknown 3 -> split_unknown 2
+00990cd0 split_unknown 2 -> (closed)
+00991350 split_fixable 2 -> (closed)
+009f26b0 split_fixable 2 -> (closed)
+013caa70 split_unknown 2 -> (closed)
+0143fe0c split_unknown 2 -> (closed)
+0143fe10 split_unknown 2 -> (closed)
+new splits 0
+## stage 2: UNITS -> UNITS + NEW
+new splits 0
+## the three pre-existing splits NEW binds (status n_spellings): base | stage 1 | stage 2
+0042a34e split_unknown 10 | split_unknown 10 | split_unknown 10 | 
+00464ace split_unknown 4 | split_unknown 4 | split_unknown 4 | 
+009902d0 split_unknown 3 | split_unknown 2 | split_unknown 2 | 
+## totals
+base   :  agree_pdb   32977 ; agree_std   5359 ; agree_unverified   3596 ;
+stage 1:  agree_pdb   32980 ; agree_std   5365 ; agree_unverified   3596 ;
+stage 2:  agree_pdb   32980 ; agree_std   5365 ; agree_unverified   3596 ;
+# OPEN.tsv lists only open targets: 0x0098E770 agree_unverified -> agree_pdb and 0x013CAA70 split_unknown 2 -> agree_unverified show in the totals (agree_pdb +3 = 0x0098E770, 0x009F26B0, 0x00991350; agree_std +6; agree_unverified unchanged). Exactly UNITS/TFM/EXPECTED_MOVES.tsv; NEW/EXPECTED_MOVES.tsv (stage 2) is empty.

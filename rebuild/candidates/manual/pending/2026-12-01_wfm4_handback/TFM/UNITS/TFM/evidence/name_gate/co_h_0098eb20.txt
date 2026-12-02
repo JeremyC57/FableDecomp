@@ -1,0 +1,17 @@
+0098eb20 CThreadedFileManager::RemoveObject RELOCATION_MATCH
+DEBT 0098e770 +41    agree_unverified ?RemoveObjectFromPendingMap@CThreadedFileManager@@QAEXPAUCFileObject@@@Z
+OK   0098eb20 self   agree_pdb        ?RemoveObject@CThreadedFileManager@@QAE_NK@Z
+FAIL 009902d0 +27    split_unknown    ?find@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z   [landed: ?TreeFind@CObjectMap@@QAE?AUCObjectIterator@@ABK@Z,?find@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFile]
+DEBT 00990430 +76    agree_unverified ?erase@CObjectMap@@QAEXUCObjectIterator@@@Z
+OK   00bfe9bc +67    agree_pdb        ??3@YAXPAX@Z
+OK   0143fdf8 +61    agree_std        __imp__GlobalFree@4
+FAIL 0143fe0c +10    split_unknown    __imp__EnterCriticalSection@4   [landed: ?g_clearFn0@@3P6GXPAX@ZA]
+FAIL 0143fe10 +7d    split_unknown    __imp__LeaveCriticalSection@4   [landed: ?g_clearFn1@@3P6GXPAX@ZA]
+FAIL RELOC_NAME: ?erase@CObjectMap@@QAEXUCObjectIterator@@@Z -> 00990430 labelled '_unattributed::Remove_00990430'
+FAIL SHARED_HEADER_AVAILABLE (row) CThreadedFileManager: #include "engine/CThreadedFileManager.h"
+FAIL LOCAL_CLASS _RTL_CRITICAL_SECTION: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CFileObject: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CObjectNode: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CObjectIterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CObjectMap: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (10)

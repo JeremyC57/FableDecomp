@@ -1,0 +1,6 @@
+009f26b0 CMemoryAllocator::ClearPerformanceStats RELOCATION_MATCH
+FAIL 009f26b0 self   split_fixable    ?ClearPerformanceStats@@YIXPAVCMemoryAllocator@@@Z   [landed: ?ClearPerformanceStats@CMemoryAllocator@@QAEXXZ]
+DEBT 013caa70 +1     split_unknown    ?g_perfStatsObject@@3HA   [landed: ?g_allocatorLock@@3PAEA]
+FAIL 0143fe0c +7     split_unknown    ?g_clearFn0@@3P6GXPAX@ZA   [landed: __imp__EnterCriticalSection@4]
+FAIL 0143fe10 +12    split_unknown    ?g_clearFn1@@3P6GXPAX@ZA   [landed: __imp__LeaveCriticalSection@4]
+NAME_GATE FAIL (3)

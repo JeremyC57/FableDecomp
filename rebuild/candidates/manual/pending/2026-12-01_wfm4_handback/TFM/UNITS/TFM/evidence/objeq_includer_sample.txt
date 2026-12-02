@@ -1,0 +1,10 @@
+# round 2 (05:55 UTC, HEAD after the wfm4 STAM landing): the 9-includer sample, HEAD headers v overlay (UNITS/TFM/HEADERS), stock vland non-strict objects; every defined symbol + .drectve
+0098ecd0      14 RAW_EQUAL  drectve EQUAL
+00402510      85 RAW_EQUAL  drectve EQUAL
+00ad9d70      60 RAW_EQUAL  drectve EQUAL
+004ff310      20 RAW_EQUAL  drectve EQUAL
+0042b5ec       5 RAW_EQUAL  drectve EQUAL
+004e5878       8 RAW_EQUAL  drectve EQUAL
+006311d0      12 RAW_EQUAL  drectve EQUAL
+008834f0       7 RAW_EQUAL  drectve EQUAL
+00e0a820      63 RAW_EQUAL  drectve EQUAL

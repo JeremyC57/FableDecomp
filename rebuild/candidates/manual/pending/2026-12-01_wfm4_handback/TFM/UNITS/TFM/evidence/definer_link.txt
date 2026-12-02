@@ -1,0 +1,45 @@
+# definer link, round 2 (work/tools/link_dups.py: VC7.1 link /DLL /NOENTRY /FORCE /NODEFAULTLIB /OPT:NOREF /OPT:NOICF, LINK= cleared), objects compiled at HEAD after the wfm4 STAM landing (05:55 UTC)
+# set 0 = 21 HEAD objects (the 7 unit rows, owners 0x0098FE70 0x009902D0 0x00990CD0 0x0098F9D0 0x009905D0 0x00990DC0, includers 0x0098ECD0 0x0098E320 0x0098EBC0 0x0098F0F0 0x00990320 0x00990C60 0x009F26D0, 0x00991350; work/head/r2hwd)
+# set 1 = set 0 with the unit rows' new objects (work/unit/wd_r2nns) + NEW 0x0098E7D0 (work/pay/0098e7d0/wd_st) (22)
+## planted control (expected, stated before the run: 1 new duplicate = the out-of-line NoDuplicates 0x0098E770 RemoveObjectFromPendingMap, probe p1 work/probes/0098e770_p1_outofline.cpp compiled at work/unit/wd_r2ctl, beside NEW's pick-any copy)
+## set 0: 21 objects, duplicates 0 
+## set 1: 22 objects, duplicates 1 
+  DUP ?RemoveObjectFromPendingMap@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z 0098e7d0.obj 0098e770.obj;
+## added by set 1: 1
+  NEWDUP ?RemoveObjectFromPendingMap@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z 0098e7d0.obj 0098e770.obj;
+## real (expected 0 new)
+## set 0: 21 objects, duplicates 0 
+## set 1: 22 objects, duplicates 0 
+## added by set 1: 0
+# owner selection (HEAD objects, work/head/r2own): every symbol NEW 0x0098E7D0 defines that the landed owner object also defines, with its COMDAT selection in the owner and in NEW (Any + Any links; no new pick-any pair beside a NoDuplicates owner)
+0098fa70 owner Any NEW Any 62 ??E?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFile
+0098fa70 owner Any NEW Any 54 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0098f570 owner Any NEW Any 61 ??MCPendingObjectSortKey@CThreadedFileManager@@QBE_NABV01@@Z
+0098f570 owner Any NEW Any 64 ??R?$less@VCPendingObjectSortKey@CThreadedFileManager@@@std@@QBE_NABVCPendingObjectSortKey@CThreadedFileManager@@0@Z
+0098ff50 owner Any NEW Any 78 ??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_N
+0098ff50 owner Any NEW Any 25 ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Non
+0098ff50 owner Any NEW Any 13 ??0?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_trai
+0098ff50 owner Any NEW Any 62 ??E?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_trai
+0098ff50 owner Any NEW Any 54 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00464ace owner Any NEW Any 32 ??$fill_n@PAKIK@std@@YAPAKPAKIABK@Z
+00464ace owner Any NEW Any 19 ??$max@I@std@@YAABIABI0@Z
+00464ace owner Any NEW Any 188 ?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+00464ace owner Any NEW Any 40 ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+00464ace owner Any NEW Any 16 ?deallocate@?$allocator@K@std@@QAEXPAKI@Z
+00464ace owner Any NEW Any 9 ?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ
+005178a0 owner Any NEW Any 17 ??$_Construct@KK@std@@YAXPAKABK@Z
+005178a0 owner Any NEW Any 1 ??$_Destroy@PAK@std@@YAXPAK0@Z
+005178a0 owner Any NEW Any 1 ??$__destroy@PAKK@std@@YAXPAK00@Z
+005178a0 owner Any NEW Any 1 ??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z
+005178a0 owner Any NEW Any 29 ??$fill_n@PAKIK@std@@YAPAKPAKIABK@Z
+005178a0 owner Any NEW Any 17 ??$max@I@std@@YAABIABI0@Z
+005178a0 owner Any NEW Any 3 ??0__true_type@std@@QAE@XZ
+005178a0 owner Any NEW Any 5 ??2@YAPAXIPAX@Z
+005178a0 owner Any NEW Any 14 ?_M_clear@?$vector@KV?$allocator@K@std@@@std@@IAEXXZ
+005178a0 owner Any NEW Any 216 ?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z
+005178a0 owner Any NEW Any 23 ?_M_set@?$vector@KV?$allocator@K@std@@@std@@IAEXPAK00@Z
+005178a0 owner Any NEW Any 40 ?__copy_trivial@std@@YAPAXPBX0PAX@Z
+005178a0 owner Any NEW Any 28 ?allocate@?$allocator@K@std@@QAEPAKIPBX@Z
+005178a0 owner Any NEW Any 18 ?deallocate@?$allocator@K@std@@QAEXPAKI@Z
+005178a0 owner Any NEW Any 50 ?push_back@?$vector@KV?$allocator@K@std@@@std@@QAEXABK@Z
+005178a0 owner Any NEW Any 9 ?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ
