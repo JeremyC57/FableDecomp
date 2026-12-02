@@ -1247,3 +1247,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00EB5750	author	claimed	Continue closest-50 verification after first landing, two parallel agents.
 2026-12-02	B	0x00F277F0	author	claimed	Continue closest-50 verification after first landing, two parallel agents.
 2026-12-02	B	0x01212472	author	claimed	Continue closest-50 verification after first landing, two parallel agents.
+2026-12-02	B	0x00C51F00	author	claimed	Port EAX co-owner to shared SDK types for 00C51F50 and verify native callers.
+2026-12-02	B	0x00C51A20	author	claimed	Port EAX co-owner to shared SDK types for 00C51F50 and verify native callers.
+2026-12-02	B	0x00C68510	author	claimed	Port EAX co-owner to shared SDK types for 00C51F50 and verify native callers.
