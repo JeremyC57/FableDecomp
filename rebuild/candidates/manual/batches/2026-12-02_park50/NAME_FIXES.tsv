@@ -1,2 +1,4 @@
 address	old	proposed	evidence
 00a53c50	C3DAnimation2::CalcLocalBoneTransformation	C3DAnimation2::GetKeyframeInterpolateFixPos	FableWin.pdb 0x03227270, current compiled self and 1,055-byte retail body. New source, oracle and catalogue use the proved self.
+0129ba3c	?g_NormaliseEpsilon@@3MB	?DELTA_NOTIONAL_ZERO@@3MB	All three supplied PDBs and the Ego_d PUB32 record identify DELTA_NOTIONAL_ZERO. The existing binding from 0040ED10 supplies the retail address, also recorded in the NF237 review. Corrected the stale label in labels_landing_2026-11-11cl.tsv.
+004ac940	_global::Std_Vector_Insert_Range_SmartPtr	std::vector<CIntelligentPointer<CThing> >::_M_insert_overflow	The 265-byte landed owner, its self symbol, both current binders (004AD520 and 006562E7), CIntelligentPointer<CThing> RTTI at 01238C6C and the 2026-10-27 familypass5 review agree. Changed only the catalog name.
