@@ -1,0 +1,7 @@
+donor	owner_type	member	field_kind	access	return_primitive	this_const	argument_count	argument_type_or_field_type	field_offset
+Ego_r	0x1cf87	CanBlockWithWeaponClass	LF_ONEMETHOD	public	bool	yes	1	EWeaponClass	-
+Ego_r	0x1cf87	ValidBlockWeaponTypes	LF_MEMBER	public	-	-	-	std::set<enum EWeaponClass,std::less<enum EWeaponClass>,std::allocator<enum EWeaponClass> >	0x20
+FableWin	0x1dc53	CanBlockWithWeaponClass	LF_ONEMETHOD	public	bool	yes	1	EWeaponClass	-
+FableWin	0x1dc53	ValidBlockWeaponTypes	LF_MEMBER	public	-	-	-	std::set<enum EWeaponClass,std::less<enum EWeaponClass>,std::allocator<enum EWeaponClass> >	0x20
+Ego_d	0x1dc53	CanBlockWithWeaponClass	LF_ONEMETHOD	public	bool	yes	1	EWeaponClass	-
+Ego_d	0x1dc53	ValidBlockWeaponTypes	LF_MEMBER	public	-	-	-	std::set<enum EWeaponClass,std::less<enum EWeaponClass>,std::allocator<enum EWeaponClass> >	0x20

@@ -1,0 +1,5 @@
+## set 0: 32 objects, duplicates 1
+  DUP ?IsActive@CCombatAbility@@QBE_NXZ 00733340.obj 007332f0.obj;
+## set 1: 33 objects, duplicates 1
+  DUP ?IsActive@CCombatAbility@@QBE_NXZ 00733340.obj 007332f0.obj;
+## added by set 1: 0

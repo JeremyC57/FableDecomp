@@ -2221,6 +2221,7 @@ address	set	witnessed_by_other_row	symbol
 00733020	fablewin	n	??RCIsHitEventHitBy@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
 00737370	fablewin	y	??0CCombatAbilityMeleeAttackData@@QAE@ABV0@@Z
 00738c90	fablewin	n	??RCGetMaxComboStage@@QAEXABU?$pair@KVCAnimationEntry@@@std@@@Z
+007394c0	fablewin	y	?CanBlockWithWeaponClass@CCombatAbilityBlockingData@@QBE_NW4EWeaponClass@@@Z
 00739a40	fablewin	y	?IsActionReadyForInterruption@CCreatureAction_BlockBroken@@UBE_NXZ
 00739a70	fablewin	n	??0?$multimap@W4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE@XZ
 00739d10	fablewin	n	?HasFrameUpdate@CTCCombat@@EBE_NXZ

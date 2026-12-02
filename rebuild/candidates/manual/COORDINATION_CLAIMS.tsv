@@ -1388,3 +1388,8 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00AD3830	author	done	Verified typed mesh co-owner, both link orders and production-linked fixture. See mesh-group-unit.
 2026-12-02	B	0x00AA8280	author	done	Stock name and byte checks, missing-owner control and linked fixture; see mesh-group-unit.
 2026-12-02	B	0x00AA82C0	author	done	Stock name and byte checks, missing-owner control and linked fixture; see mesh-group-unit.
+2026-12-02	B	0x00738BB0	author	done	512 production-linked STLport lookup cases. Exact original owner and native link verified.
+2026-12-02	B	0x007394C0	author	done	512 production-linked blocking ability set lookups. Exact original owner and native link verified.
+2026-12-02	B	0x007348C0	author	done	66,496 production-linked combat cases. Exact original owner and native link verified.
+2026-12-02	B	0x008E4360	author	claimed	Verify the original icicle vector push_back owner reached by selected 008DE7A0.
+2026-12-02	B	0x008E3890	author	claimed	Verify the original icicle vector erase owner reached by selected 008DE7A0.

@@ -9,6 +9,8 @@
 class CMemoryDataInputStream;class CDataOutputStream;
 class CCombatAbilityData {
 public:
+ // Original definition_manager.obj constructor in both Ego_r and FableWin.
+ CCombatAbilityData(ECombatAbilityInterfaceType);
  CCombatAbilityData(const CCombatAbilityData& p):PercentageChance(p.PercentageChance),SecondsDuration(p.SecondsDuration),SecondsToWaitBeforeRepeat(p.SecondsToWaitBeforeRepeat),Anim(p.Anim),InterfaceType(p.InterfaceType){}
  virtual ~CCombatAbilityData(){}
  long PercentageChance;float SecondsDuration;float SecondsToWaitBeforeRepeat;CDefString Anim;

@@ -3200,7 +3200,6 @@ T3	standin	CTimedTrigger_008f9e60	1	1		008f9e60
 T3	standin	CTorrentVisitor_00c0ea70	1	1		012b2240
 T3	standin	CTrackedTransform_00c404a0	1	2		00c404a0
 T3	standin	CTreeNode_00ac2a30	1	1		00ac2a30
-T3	standin	CTreeOwner_007394c0	1	1		007394c0
 T3	standin	CTreePointer_00c555e0	1	2		00c6bff0
 T3	standin	CTripleCMember_0099eae0_00564b60	1	1		00564b60
 T3	standin	CTripleCMember_0099eae0_00566940	1	1		00566940

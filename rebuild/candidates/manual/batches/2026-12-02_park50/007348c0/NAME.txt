@@ -1,0 +1,27 @@
+OK   0040dce0 +170   split_fixable    ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z   [landed: ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z,?IS_THING_ALIVE@@YI_NABQAVCThing@@@Z,?IS_THING_ALIVE_RAW@@YI_NPBQAVCThing@@@Z]
+FAIL 004365b0 +147   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   0049d810 +1d0   split_fixable    ?GetWorldSeed@CWorld@@QBEPAKXZ   [landed: ?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ]
+OK   004c73d0 +237   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   005da7f0 +1a9   split_fixable    ?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ   [landed: ?GetWeaponClass@@YIHPAUCCategory@@@Z,?GetWeaponClass@CTCWeapon@@QBEJXZ,?GetWeaponClass@CTCWeapon_Getters@@QBE?AW4EWeaponClass@@XZ,?GetWeaponClass@WeaponMethods@]
+OK   006622a0 +35b   agree_pdb        ?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ
+OK   00666820 +6c    agree_pdb        ?UnsheathePrimaryWeapon@CThingCreatureBase@@QAEXXZ
+OK   00686a80 +1c9   agree_pdb        ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+OK   006a1440 +15d   split_fixable    ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ   [landed: ?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ,?GetWeaponInHand@CTCInventoryAbilities@@QBEPAVCThing@@XZ]
+OK   006a1540 +60    agree_pdb        ?IsThingCarryingWeapon@CTCCarrying@@SI_NABVCThing@@@Z
+OK   006d6cb0 +34f   agree_pdb        ?IsToAutoBlock@CTCHeroExperience@@QBE_NXZ
+OK   007332f0 +1db   agree_pdb        ?IsValid@CCombatAbility@@QBE_NABVCCombatAbilityData@@PAK@Z
+OK   00733340 +371   agree_pdb        ?IsUsable@CCombatAbility@@QBE_NXZ
+OK   00734340 +111   agree_std        ?GetBlockAbilityIterator@CTCCombat@@AAE_NAAU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@W4EWeaponClass@@@Z
+OK   007348c0 self   agree_pdb        ?IsToBlock@CTCCombat@@ABE_NABVCHitParameters@@@Z
+OK   00737880 +54    agree_std        ??$__find@PBV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPBV?$CIntelligentPointer@$$CBVCThing@@@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+OK   007394c0 +1b3   agree_pdb        ?CanBlockWithWeaponClass@CCombatAbilityBlockingData@@QBE_NW4EWeaponClass@@@Z
+OK   007446a0 +305   agree_pdb        ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ
+OK   0085fc50 +9d    agree_pdb        ?IsAbleToBlock@NCreatureMode@@YI_NABVCThing@@@Z
+OK   00a01b10 +2b    split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +13    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +3d    split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   00a01c10 +75    split_fixable    ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ,??1CBaseIntelligentPointer@]
+OK   00a14440 +207   agree_pdb        ?AccurateNormalise@C3DVector@@QAEAAV1@XZ
+OK   01237f1c +38    split_fixable    ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@   [landed: ??_7CConstIntelligentPointer@@6B@,??_7CIntelligentPointerConstThing@@6B@,??_7CIntelligentPointerOfThing@@6B@,??_7CIntelligentPointer_CThingConst@@6B@,??_7CThing]
+DEBT 0124f2b8 +2b6   split_unknown    ?TWO_PI@@3NB   [landed: _TWO_PI]
+NAME_GATE FAIL (1)

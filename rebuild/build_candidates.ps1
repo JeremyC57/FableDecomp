@@ -153424,9 +153424,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00738bb0'
-        Module = 'CRetailTree_longkey'
-        Source = '00/73/CRetailTreelongkey_find_00738bb0.cpp'
-        TestSource = '00/73/CRetailTreelongkey_find_00738bb0_test.cpp'
+        Module = 'std::_Rb_tree<EWeaponClass,EWeaponClass,std::_Identity<EWeaponClass>,std::less<EWeaponClass>,std::allocator<EWeaponClass> >'
+        Source = '00/73/stdRbtreeEWeaponClassEWeaponClassstdIdentityEWeaponClassstdlessEWeaponClassstdal_find_00738bb0.cpp'
+        TestSource = '00/73/stdRbtreeEWeaponClassEWeaponClassstdIdentityEWeaponClassstdlessEWeaponClassstdal_find_00738bb0_test.cpp'
         PassPattern = '00738bb0_TEST PASS'
     }
     [pscustomobject]@{
@@ -199220,9 +199220,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007394c0'
-        Module = 'CTreeOwner_007394c0'
-        Source = '00/73/CTreeOwner007394c0_Contains_007394c0.cpp'
-        TestSource = '00/73/CTreeOwner007394c0_Contains_007394c0_test.cpp'
+        Module = 'CCombatAbilityBlockingData'
+        Source = '00/73/CCombatAbilityBlockingData_CanBlockWithWeaponClass_007394c0.cpp'
+        TestSource = '00/73/CCombatAbilityBlockingData_CanBlockWithWeaponClass_007394c0_test.cpp'
         PassPattern = '007394c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -406160,6 +406160,13 @@ $catalog = @(
         TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_CopyTo_00acc490_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = '00acc490_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007348c0'
+        Module = 'CTCCombat'
+        Source = '00/73/CTCCombat_IsToBlock_007348c0.cpp'
+        TestSource = '00/73/CTCCombat_IsToBlock_007348c0_test.cpp'
+        PassPattern = '007348c0_TEST PASS'
     }
 )
 

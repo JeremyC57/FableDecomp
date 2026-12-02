@@ -9800,7 +9800,7 @@ address	symbol	status	leaf_given
 00738720	?remove_copy@@YIPAV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PAV1@00ABV1@@Z	MATCH	remove_copy
 00738780	??_GCPairCounted_00738780@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CPairCounted_00738780
 00738810	?Find_00738810@@YIPAJPAJ0ABJUCIteratorTag@@@Z	MATCH	Find_00738810
-00738bb0	?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z	MATCH	find
+00738bb0	??$find@W4EWeaponClass@@@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QBE?AU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@1@ABW4EWeaponClass@@@Z	MATCH	??$find@W4EWeaponClass@@@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QBE?AU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@1@ABW4EWeaponClass@@@Z
 00738c20	?Destroy_00738c20@@YIXPAUCCountedPointer@@0J@Z	MATCH	Destroy_00738c20
 00738c90	??RCGetMaxComboStage@@QAEXABU?$pair@KVCAnimationEntry@@@std@@@Z	RELOCATION_MATCH	??RCGetMaxComboStage
 00738d10	?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z	MATCH	?lower_bound@CCombatAbilityMap
@@ -9808,7 +9808,7 @@ address	symbol	status	leaf_given
 00738dc0	??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$set@
 00738f30	??$for_each@PBU?$pair@KVCAnimationEntry@@@std@@VCGetMaxComboStage@@@std@@YI?AVCGetMaxComboStage@@PBU?$pair@KVCAnimationEntry@@@0@0V1@@Z	RELOCATION_MATCH	for_each
 00738f90	??$IsAppropriateEntryExisting@VCIsCombatAnimAppropriateFollowingCombo@@@CAnimationSet@@QBE_NABVCIsCombatAnimAppropriateFollowingCombo@@@Z	RELOCATION_MATCH	IsAppropriateEntryExisting
-007394c0	?Contains@CTreeOwner_007394c0@@QAEJJ@Z	RELOCATION_MATCH	Contains
+007394c0	?CanBlockWithWeaponClass@CCombatAbilityBlockingData@@QBE_NW4EWeaponClass@@@Z	RELOCATION_MATCH	?CanBlockWithWeaponClass@CCombatAbilityBlockingData@@QBE_NW4EWeaponClass@@@Z
 00739510	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00739550	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@$$CBVCThing@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
 00739760	??0CCombatAbilityBlockingData_Retail@@QAE@ABU0@@Z	RELOCATION_MATCH	??0CCombatAbilityBlockingData@
@@ -28927,3 +28927,4 @@ address	symbol	status	leaf_given
 00ab9f70	?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z	MATCH	?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z
 00ad1740	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@00ABU__false_type@0@@Z
 00acc490	?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z	RELOCATION_MATCH	?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z
+007348c0	?IsToBlock@CTCCombat@@ABE_NABVCHitParameters@@@Z	RELOCATION_MATCH	?IsToBlock@CTCCombat@@ABE_NABVCHitParameters@@@Z

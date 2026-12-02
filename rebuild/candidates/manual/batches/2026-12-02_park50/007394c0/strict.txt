@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with all three unit members.
+007394c0   RELOCATION_MATCH PASS   CanBlockWithWeaponClass
+512 production-linked blocking ability set lookups

@@ -1,0 +1,3 @@
+Stock VC7.1 strict leaf, relocation and shared-header run with all three unit members.
+00738bb0   MATCH            PASS   find
+512 production-linked STLport lookup cases

@@ -47,3 +47,4 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 013d27c0	?NumberOfClosedStates@CAStarState@CNavigatorAStar@@2JA	egod	Ego_d,Ego_r,FableWin
 0064a9c8	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
 00acc490	?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+007348c0	?IsToBlock@CTCCombat@@ABE_NABVCHitParameters@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin

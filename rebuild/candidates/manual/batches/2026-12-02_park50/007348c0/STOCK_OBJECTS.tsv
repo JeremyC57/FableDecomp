@@ -1,0 +1,13 @@
+address	kind	decorated	bytes	same_unrelocated_bytes	same_relocation_triples
+007348c0	primary	?IsToBlock@CTCCombat@@ABE_NABVCHitParameters@@@Z	920	yes	yes
+007348c0	mapped companion	?IsBlocking@CTCCombat@@QBE_NXZ	4	yes	yes
+007348c0	mapped companion	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z	21	yes	yes
+007348c0	mapped companion	?GetBlockAbilityIterator@CTCCombat@@ABE_NAAU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Const_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@W4EWeaponClass@@@Z	49	yes	yes
+007348c0	mapped companion	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z	32	yes	yes
+007348c0	mapped companion	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	yes	yes
+007348c0	mapped companion	??$__find@PBV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPBV?$CIntelligentPointer@$$CBVCThing@@@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	249	yes	yes
+007348c0	mapped companion	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	63	yes	yes
+007348c0	mapped companion	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	58	yes	yes
+00738bb0	primary	??$find@W4EWeaponClass@@@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QBE?AU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@1@ABW4EWeaponClass@@@Z	71	yes	yes
+007394c0	primary	?CanBlockWithWeaponClass@CCombatAbilityBlockingData@@QBE_NW4EWeaponClass@@@Z	40	yes	yes
+007394c0	mapped companion	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z	22	yes	yes

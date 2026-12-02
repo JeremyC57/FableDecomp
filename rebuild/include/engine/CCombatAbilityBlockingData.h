@@ -8,6 +8,8 @@
 #include "stlport/fable_map.h"
 class CCombatAbilityBlockingData:public CCombatAbilityData {
 public:
+ // Original definition_manager.obj constructor in both Ego_r and FableWin.
+ CCombatAbilityBlockingData(ECombatAbilityInterfaceType, EWeaponClass);
  CCombatAbilityBlockingData(const CCombatAbilityBlockingData&);
 #ifdef FABLE_RETAIL_CTCCOMBAT_ISTOBLOCK_MUTABLE_ITERATOR_OWNER_PASS30
     static ECombatAbilityDataType FABLE_FASTCALL StatGetCombatAbilityDataType() { return COMBAT_ABILITY_DATA_BLOCK; }

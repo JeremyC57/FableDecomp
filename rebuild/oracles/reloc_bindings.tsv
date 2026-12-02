@@ -37890,7 +37890,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ?InsertScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABUCScreenFilterParams@CEnvironmentSpellEffectInterface@@ABV?$vector@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@W4ScreenEffectPriority@2@@Z	00881c90	006b85d0
 ??_7CTCWife@@6B@	0125ed5c	006cf040
 ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z	0057ff92	00706450
-?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z	00738bb0	007394c0
 ??$GetSubDef@VCTargetingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTargetingDef@@@@@Z	007ea960	00802d10
 ?GetTargetingRangeForTargetType@@YIMKABVCTargetingDef@@ABVCThing@@PBV2@@Z	008028d0	00802d10
 ?Initialise@CRegionMinimap@@QAEXXZ	0066dbb0	0082ba00
@@ -40854,3 +40853,11 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z	00ab9f70	00acc490
 ?SetMaterialIndex@C3DMeshFilePrimitiveChunk@@QAEXJ@Z	00abcf10	00acc490
 ?erase@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV3@@Z	00aa91f0	00aa8280
+??$find@W4EWeaponClass@@@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QBE?AU?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_traits@W4EWeaponClass@@@std@@@1@ABW4EWeaponClass@@@Z	00738bb0	007394c0
+??$__find@PBV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YIPBV?$CIntelligentPointer@$$CBVCThing@@@@PBV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	00737880	007348c0
+?UnsheathePrimaryWeapon@CThingCreatureBase@@QAEXXZ	00666820	007348c0
+?IsAbleToBlock@NCreatureMode@@YI_NABVCThing@@@Z	0085fc50	007348c0
+?GetBlockAbilityIterator@CTCCombat@@AAE_NAAU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@std@@W4EWeaponClass@@@Z	00734340	007348c0
+?CanBlockWithWeaponClass@CCombatAbilityBlockingData@@QBE_NW4EWeaponClass@@@Z	007394c0	007348c0
+?IsToAutoBlock@CTCHeroExperience@@QBE_NXZ	006d6cb0	007348c0
+?IsUsable@CCombatAbility@@QBE_NXZ	00733340	007348c0
