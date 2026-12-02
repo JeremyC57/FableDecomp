@@ -1,0 +1,14 @@
+# leaf ??1CTavernGameDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCPrizeScoreDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCPrizeScoreDef@@@std@@QAEXPAVCPrizeScoreDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCPrizeScoreDef@@V1@@std@@YAXPAVCPrizeScoreDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCPrizeScoreDef@@V1@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCPrizeScoreDef@@@std@@YAXPAVCPrizeScoreDef@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ
+EQ	EQ	004df9cc	a,c,o	pickany	35	35	y	y	??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyCTavernGameDef@@YAXPAVCTavernGameDef@@@Z

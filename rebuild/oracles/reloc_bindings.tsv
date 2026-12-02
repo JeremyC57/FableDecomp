@@ -965,8 +965,6 @@ _FreeThing@4	00451b82	00453630
 ??_7CTCHaste@@6B@	012423cc	004e0c61
 ??_7CTCPreCalculatedNavigationRoute@@6B@	01242444	004e0cdf
 ??_7CTavernGameDef@@6B@	012424bc	004e1049
-??1CMemoryBlock@@QAE@XZ	009fc550	004e108c
-?OnReadFinished@CActiveFile@@QAEXXZ	004df9cc	004e108c
 ??_7CExplosionDef@@6B@	012425f4	004e1341
 ??_7CMultiStaticMeshDef@@6B@	0124265c	004e1516
 ??0CIdleStateMap@@QAE@XZ	004dfaa7	004e1537
@@ -987,8 +985,6 @@ _FreeThing@4	00451b82	00453630
 ?AllocateAndCopy@CParticleAttachmentInfoVector@@QAEPAUParticleAttachmentInfo@@IPBU2@0@Z	004e2aab	004e29ba
 ?Clear@CParticleAttachmentInfoVector@@QAEXXZ	004e2aec	004e29ba
 ??0CTCHaste@@QAE@AAVCThing@@@Z	004e0c61	004e2b4b
-??1CAIStateGroup_HoverWanderAroundThing@@QAE@XZ	004e108c	004e2d89
-??1CMember_004df9ef@@QAE@XZ	004df9ef	004e2d89
 ??4CExplosionRingVector@@QAEAAU0@ABU0@@Z	004e2f56	004e2ecf
 ??0CExplosionDef@@QAE@XZ	004e1341	004e3096
 ??_7CTCDExplosion@@6B@	01242a54	004e30e7
@@ -40809,3 +40805,9 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?IsAreaAllSamePreferability@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@@Z	00a76cc0	00a79b30
 ?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	00a78e20	00a79b30
 ??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z	00f25f90	00f25f60
+??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ	004df9cc	004e108c
+??1?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@XZ	004df9ef	004e2d89
+??1CTavernGameDef@@UAE@XZ	004e108c	004e2d89
+?Transfer@CTavernGameShoveHaPennyDef@@UAEXAAVCPersistContext@@@Z	007d0a40	004e1105
+?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ	004e1127	004e1105
+??_ECTavernGameShoveHaPennyDef@@UAEPAXI@Z	004e2d89	004e1105

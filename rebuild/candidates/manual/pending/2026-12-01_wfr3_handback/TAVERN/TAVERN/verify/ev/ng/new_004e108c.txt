@@ -1,0 +1,7 @@
+004e108c CTavernGameDef::~CTavernGameDef RELOCATION_MATCH
+OK   004df9cc +a     split_fixable    ??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ   [landed: ?OnReadFinished@CActiveFile@@QAEXXZ]
+OK   004e108c self   split_fixable    ??1CTavernGameDef@@UAE@XZ   [landed: ??1CAIStateGroup_HoverWanderAroundThing@@QAE@XZ]
+OK   009fc550 +18    split_fixable    ??1CResource@@UAE@XZ   [landed: ??1CMemoryBlock@@QAE@XZ,?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ]
+OK   01230ba0 +10    split_fixable    ??_7CDefPointeeBase@@6B@   [landed: ?CHairCardDef_vftable@@3QAXA,?CPhysicsDef_vftable@@3QAXA,?CTCInventoryItem_vftable@@3QBXB,?CThingMultiArrowShotDef_vftable@@3PBXB,?HHQ_vtbl@@3HA,?PTR__vector_de]
+NAME_GATE PASS
+rc=0 flags=[]

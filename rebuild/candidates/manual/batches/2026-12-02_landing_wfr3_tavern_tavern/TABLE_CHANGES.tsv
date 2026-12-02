@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??1CMemoryBlock@@QAE@XZ	009fc550	004e108c	wfh5 F-WN3A-2: 0x004E108C's stand-in callee spelling; its new leaf binds ??1CResource@@UAE@XZ (already tabled). R522-6 census: 26 landed retail callers of 0x009FC550 whose source names CMemoryBlock compiled at HEAD, none emits the symbol (evidence/census)
+delete	?OnReadFinished@CActiveFile@@QAEXXZ	004df9cc	004e108c	wfh5 F-WN3A-2: 0x004E108C's stand-in callee spelling; new leaf binds the target's self. 0x004E108C is the only retail caller of 0x004DF9CC (evidence/census)
+delete	??1CAIStateGroup_HoverWanderAroundThing@@QAE@XZ	004e108c	004e2d89	wfh5 F-WN3A-2: 0x004E2D89's stand-in callee spelling (0x004E108C's old self); the other caller 0x004E2D54 emits ?Dtor@CTavernGameDef@@QAEXXZ, not this (evidence/census)
+delete	??1CMember_004df9ef@@QAE@XZ	004df9ef	004e2d89	wfh5 F-WN3A-2: 0x004E2D89's stand-in callee spelling; 0x004E2D89 is the only retail caller of 0x004DF9EF and the only source naming CMember_004df9ef
+add	??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ	004df9cc	004e108c	wfh5 F-WN3A-2: leaf relocation of 0x004E108C (witness501s derive: missing, self; FableWin one PDB)
+add	??1?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@XZ	004df9ef	004e2d89	wfh5 F-WN3A-2: leaf relocation of 0x004E2D89 (derive: missing, self; FableWin one PDB)
+add	??1CTavernGameDef@@UAE@XZ	004e108c	004e2d89	wfh5 F-WN3A-2: leaf relocation of 0x004E2D89; the target 0x004E108C takes this self in the same run (Ego_r + FableWin)
+add	?Transfer@CTavernGameShoveHaPennyDef@@UAEXAAVCPersistContext@@@Z	007d0a40	004e1105	wfh5 F-WN3A-2: HP26 slot 18 of ??_7CTavernGameShoveHaPennyDef@@6B@ emitted by 0x004E1105; the target's self is this spelling (agree_pdb; R527-1)
+add	?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ	004e1127	004e1105	wfh5 F-WN3A-2: HP26 slot 20 emitted by 0x004E1105; the target's self is this spelling (agree_pdb; R527-1)
+add	??_ECTavernGameShoveHaPennyDef@@UAEPAXI@Z	004e2d89	004e1105	wfh5 F-WN3A-2: HP26 slot 0 emitted by 0x004E1105 (the object's ??_E spelling, Ego_r one PDB; RN-WN4B-5); the target 0x004E2D89 takes ??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z in the same run (R527-1: the unit is that respell)

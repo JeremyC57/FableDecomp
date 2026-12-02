@@ -1,0 +1,8 @@
+OK 004e108c
+OK 004e2d89
+OK 004e1105
+owner WH5ATAVERN; taken 2026-12-02T03:26:46Z (marker absent)
+RELEASED 004e108c
+RELEASED 004e2d89
+RELEASED 004e1105
+released 2026-12-02T03:49:14Z (all 3, hand-back complete)

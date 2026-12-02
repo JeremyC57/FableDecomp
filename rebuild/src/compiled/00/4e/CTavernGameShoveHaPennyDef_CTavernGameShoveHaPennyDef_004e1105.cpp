@@ -1,45 +1,29 @@
-// CTavernGameShoveHaPennyDef::CTavernGameShoveHaPennyDef() -- the definition's default constructor: CTavernGameDef, the vtable, then the empty member vector
+// CTavernGameShoveHaPennyDef::CTavernGameShoveHaPennyDef() -- the compiler-generated default constructor of the header class: the
+//   out-of-line CTavernGameDef() 0x004E1049, this class's vftable 0x01242524, then Regions default-constructed
 // Leaf: ??0CTavernGameShoveHaPennyDef@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004E1105, 34 bytes, thiscall, plain `ret` (size-optimised module).
-// Identity (proven): stores vtable 0x01242524 (RTTI .?AVCTavernGameShoveHaPennyDef@@); the zeroed vector at +0x1a4 is Ego_r.pdb
-//   CTavernGameShoveHaPennyDef's vector member Regions (12-byte retail vectors after the 0x1A4-byte CTavernGameDef part).
-// Callees: CTavernGameDef::CTavernGameDef() 0x004E1049.
-// Shape (family M040, representative 0x00457073): `optimize("s", on)` -- the base constructor out of line, the vtable
-//   store, then each STLport vector's inline default constructor (three zero stores through `lea eax,[esi+N]`).
-// Header debt: the base is modelled by its retail size, the scalar members before the first vector as opaque bytes
-//   (Ego_r.pdb: none).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E1105, thiscall. Identity: stores vtable 0x01242524, RTTI
+//   .?AVCTavernGameShoveHaPennyDef@@ : CTavernGameDef; Ego_r.pdb / FableWin.pdb ??0CTavernGameShoveHaPennyDef@@QAE@XZ.
+// Port (wfn3 F-B1-3; header opt-in wfh5 F-WN3A-2; unit with the scalar deleting destructor 0x004E2D89 and ~CTavernGameDef 0x004E108C):
+//   the implicit constructor VC7.1 emits for the shared header
+//   class (engine/CTavernGameShoveHaPennyDef.h under FABLE_RETAIL_CTAVERNGAMESHOVEHAPENNYDEF_VIRTUAL_DECLS). This TU also emits the
+//   class's vftable and ??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z, which is the row 0x004E2D89 (an include of this file).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTAVERNGAMEDEF_PRIZESCORES_VECTOR
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_CTAVERNGAMESHOVEHAPENNYDEF_RTTI_DECLS
+#define FABLE_RETAIL_CTAVERNGAMESHOVEHAPENNYDEF_VIRTUAL_DECLS
+#include "fable_string.h"
+#include "engine/CTavernGameShoveHaPennyDef.h"
 #pragma optimize("s", on)
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _STLP_alloc_proxy(const _Alloc& __a, _Tp __p) : _Alloc(__a), _M_data(__p) { }
-    _Tp _M_data;
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
-};
-}
-class CShoveHaPennyRegionDef;
-class CTavernGameDef {
-public:
-    CTavernGameDef();                                              // 0x004E1049
-    virtual ~CTavernGameDef();
-    unsigned char _base[0x1a4 - 4];
-};
-class CTavernGameShoveHaPennyDef : public CTavernGameDef {
-public:
-    CTavernGameShoveHaPennyDef();
-    std::vector<CShoveHaPennyRegionDef> Regions; // +0x1a4
-};
-CTavernGameShoveHaPennyDef::CTavernGameShoveHaPennyDef()
+// (size-optimised def TU; the pragma follows the includes, F519-3)
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit default constructor (this row's leaf), the class's vftable and its
+// scalar deleting destructor (the leaf of 0x004E2D89). Internal to this TU (anonymous namespace); never called.
+void EmitCTavernGameShoveHaPennyDef()
 {
+    delete new CTavernGameShoveHaPennyDef;
+}
 }

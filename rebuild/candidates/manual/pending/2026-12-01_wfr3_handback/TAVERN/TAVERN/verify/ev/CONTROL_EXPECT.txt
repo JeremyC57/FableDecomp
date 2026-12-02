@@ -1,0 +1,1 @@
+planted control: a second copy of the new 0x004E108C object added to set 1 must add exactly 1 duplicate: ?DestroyCTavernGameDef@@YAXPAVCTavernGameDef@@@Z (its only strong non-COMDAT function). Stated before the run.

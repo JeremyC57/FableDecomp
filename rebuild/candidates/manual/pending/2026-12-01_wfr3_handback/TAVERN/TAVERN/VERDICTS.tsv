@@ -1,0 +1,4 @@
+address	verdict	unit	note
+0x004E108C	ACCEPT	wh5a_tavern	??1CAIStateGroup_HoverWanderAroundThing -> ??1CTavernGameDef@@UAE@XZ; baked_address -> genuine
+0x004E1105	ACCEPT	wh5a_tavern	owner; self unchanged, onto engine/CTavernGameShoveHaPennyDef.h + new opt-in
+0x004E2D89	ACCEPT	wh5a_tavern	Option S thin row; -> ??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z

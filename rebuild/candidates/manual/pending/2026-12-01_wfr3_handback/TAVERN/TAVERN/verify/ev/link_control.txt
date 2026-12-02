@@ -1,0 +1,5 @@
+## set 0: 9 objects, duplicates 0 
+## set 1: 10 objects, duplicates 1 
+  DUP ?DestroyCTavernGameDef@@YAXPAVCTavernGameDef@@@Z plant_004e108c.obj 004e108c.obj;
+## added by set 1: 1
+  NEWDUP ?DestroyCTavernGameDef@@YAXPAVCTavernGameDef@@@Z plant_004e108c.obj 004e108c.obj;

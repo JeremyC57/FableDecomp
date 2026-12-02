@@ -1,0 +1,19 @@
+--- a/rebuild/include/engine/CTavernGameShoveHaPennyDef.h
++++ b/rebuild/include/engine/CTavernGameShoveHaPennyDef.h
+@@ -56,6 +56,16 @@
+ public:
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CTAVERNGAMESHOVEHAPENNYDEF_VIRTUAL_DECLS
++    // Opt-in (wfh5 F-WN3A-2, rows 0x004E1105 / 0x004E2D89, which emit this class's vftable): declarations only, no layout change. The
++    // two overrides retail's vftable 0x01242524 holds in slots 18 / 19 (rebuild/manifest/rtti-vtables-full.tsv: Transfer 0x007D0A40, Copy
++    // 0x004EAD02), with the signatures CTavernGameDef declares. Ego_r.pdb + FableWin.pdb:
++    // ?Transfer@CTavernGameShoveHaPennyDef@@UAEXAAVCPersistContext@@@Z and ?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z.
++    // Without them the emitted vftable would bind CTavernGameDef's.
++public:
++    virtual void Transfer(CPersistContext&);
++    virtual void Copy(const CDefClassBase*);
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(52, offsetof(CTavernGameShoveHaPennyDef, Regions) == 0x1a4);
+ FABLE_STATIC_ASSERT_AT(53, offsetof(CTavernGameShoveHaPennyDef, PositionCoinSpeedPC) == 0x1bc);

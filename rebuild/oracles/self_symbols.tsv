@@ -3728,7 +3728,7 @@ address	symbol	status	leaf_given
 004e1006	?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCTargetingSpirit@@SIPAVCTCBase@@AAVCThing@@@Z	004e1006 | ?CTCTargetingSpirit_Alloc@@YIPAUCTCTargetingSpirit@@PAVCThing@@@Z | RELOCATION_MATCH | Alloc
 004e1049	??0CTavernGameDef@@QAE@XZ	RELOCATION_MATCH	??0CTavernGameDef@
 004e1086	?GetSizeofClass@CTavernGameDef@@UAEKXZ	MATCH	?GetSizeofClass@CTavernGameDef@@UAEKXZ
-004e108c	??1CAIStateGroup_HoverWanderAroundThing@@QAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_HoverWanderAroundThing@
+004e108c	??1CTavernGameDef@@UAE@XZ	RELOCATION_MATCH	??1CTavernGameDef@@UAE@XZ
 004e10a8	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@CCoinGameObstacleDef@@UAEXPBVCDefClassBase@@@Z
 004e1127	?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ	MATCH	?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ
 004e112d	?Copy@CTavernGameCoinGolfDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CTavernGameCoinGolfDef@@UAEXPBVCDefClassBase@@@Z
@@ -3828,7 +3828,7 @@ address	symbol	status	leaf_given
 004e2cdf	?Copy@CTurncoatDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CTurncoatDef@@UAEXPBVCDefClassBase@@@Z
 004e2ce4	??4CTurncoatDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CTurncoatDef
 004e2d54	?ScalarDeletingDestructor@CTavernGameDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004e2d89	??_GCHoverWanderAroundThingGroup_004e2d89@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+004e2d89	??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z
 004e2db2	?CTavernGameCardBaseDef_Alloc@@YAPAVCTavernGameCardBaseDef@@XZ	RELOCATION_MATCH	Alloc
 004e2e08	?Copy@CTavernGameSpotTheAdditionDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CTavernGameSpotTheAdditionDef@@UAEXPBVCDefClassBase@@@Z
 004e2e0d	??4CTavernGameSpotTheAdditionDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CTavernGameSpotTheAdditionDef
@@ -28865,3 +28865,4 @@ address	symbol	status	leaf_given
 00a373b0	??0CClassFactory@@IAE@E@Z	RELOCATION_MATCH	??0CClassFactory@@IAE@E@Z
 00a85010	??0CNavigationLayer@CNavQuadTree@@QAE@ABV01@@Z	RELOCATION_MATCH	??0CNavigationLayer@CNavQuadTree@@QAE@ABV01@@Z
 00a85360	??$_Construct@VCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@ABV12@@Z	RELOCATION_MATCH	??$_Construct@VCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@ABV12@@Z
+004e1105	??0CTavernGameShoveHaPennyDef@@QAE@XZ	RELOCATION_MATCH	??0CTavernGameShoveHaPennyDef@@QAE@XZ

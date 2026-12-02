@@ -1,41 +1,24 @@
-// Retail 0x004e108c : CAIStateGroup_HoverWanderAroundThing::~CAIStateGroup_HoverWanderAroundThing
-// Leaf: ??1CAIStateGroup_HoverWanderAroundThing@
-//
-//   push esi; mov esi,ecx
-//   lea ecx,[esi+0x174]; call 0x4df9cc     ; CActiveFile::OnReadFinished on member @ +0x174
-//   mov [esi], 0x1230ba0                    ; store handler/def pointer into field0
-//   mov ecx,esi; pop esi; jmp 0x9fc550      ; tail-call CMemoryBlock::~CMemoryBlock (base)
-//
-// The vtable-range constant 0x1230ba0 is written as an ORDINARY data-member
-// assignment (field0), AFTER the member call — not a compiler vptr reset (which
-// MSVC emits at entry). So this class is destroyed with a non-virtual dtor whose
-// body is { m_file.OnReadFinished(); field0 = (T*)0x1230ba0; } and a base
-// CMemoryBlock destroyed by tail-call.
+// CTavernGameDef::~CTavernGameDef() -- the compiler-generated destructor: destroy PrizeScores (+0x174) through the out-of-line
+//   ~vector<CPrizeScoreDef> 0x004DF9CC, then the inline base chain down to CDefPointeeBase (its vftable store is the only one left) and
+//   the out-of-line ~CResource 0x009FC550 as the tail jump
+// Leaf: ??1CTavernGameDef@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E108C, thiscall. Identity: called by the scalar deleting destructors 0x004E2D54 (slot 0
+//   of vtable 0x012424BC, RTTI .?AVCTavernGameDef@@) and 0x004E2D89 (CTavernGameShoveHaPennyDef : CTavernGameDef); Ego_r.pdb /
+//   FableWin.pdb ??1CTavernGameDef@@UAE@XZ.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTAVERNGAMEDEF_PRIZESCORES_VECTOR
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "fable_string.h"
+#include "engine/CTavernGameDef.h"
+#pragma optimize("s",on)
+// (the pragma follows the includes, F519-3: the header inline copies this TU emits keep the default optimisation)
 
-// Member subobject at +0x174. Its OnReadFinished is the external routine 0x4df9cc.
-struct CActiveFile {
-    unsigned char body[4];
-    CActiveFile();
-    void OnReadFinished();
-};
-
-// Base class at offset 0; first field is a pointer written in the dtor body.
-// Sized so the derived member lands exactly at +0x174. Non-virtual dtor (0x9fc550).
-struct CMemoryBlock {
-    unsigned int* field0;               // +0x00
-    unsigned char pad[0x174 - 4];       // fill to 0x174
-    CMemoryBlock();
-    ~CMemoryBlock();
-};
-
-struct CAIStateGroup_HoverWanderAroundThing : public CMemoryBlock {
-    CActiveFile m_file;                 // +0x174
-    CAIStateGroup_HoverWanderAroundThing();
-    ~CAIStateGroup_HoverWanderAroundThing();
-};
-
-CAIStateGroup_HoverWanderAroundThing::~CAIStateGroup_HoverWanderAroundThing()
+// Emission harness (not a retail function): the class declares no destructor; a qualified call makes VC7.1 emit the implicit
+// destructor's COMDAT, as the deleting destructors' calls do in retail.
+void DestroyCTavernGameDef(CTavernGameDef* def)
 {
-    m_file.OnReadFinished();
-    field0 = (unsigned int*)0x1230ba0;
+    def->CTavernGameDef::~CTavernGameDef();
 }

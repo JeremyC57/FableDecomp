@@ -169,7 +169,7 @@ line	tag	address	correct_symbol	status	other_spellings
 168	523	009ba790	?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ	partial	?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ || ReadAsSymbol
 169	523	009d49b0	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	partial	?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z
 170	523	009fbec0	??0CResource@@QAE@XZ	partial	??0CResource || ??0CResourceNative@@QAE@XZ
-171	523	009fc550	??1CResource@@UAE@XZ	partial	??1CMemoryBlock@@QAE@XZ || ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
+171	523	009fc550	??1CResource@@UAE@XZ	partial	?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
 172	523	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	partial	??0BaseIntelligentPointer@@QAE@XZ || ??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ || ??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ || ??0CBaseIntelligentPointer@FableFill_006a3180@@QAE@XZ || ??0CBaseIntelligentPointer@FableFill_006a3220@@QAE@XZ || ??0CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??0CBaseIntelligentPointer@N006e4bd0@@QAE@XZ || ??0CBaseIntelligentPointer@N00
 173	523	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
 174	523	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	partial	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z || ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3220@
@@ -2454,7 +2454,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2827	c666	00a00b90	?UnInitialise@CGraphicFrame@@QAEXXZ	closed	
 2828	c666	009fe440	?ResetTexture@CFrameData@CGraphicInfoFrame@@QAEXXZ	closed	
 2829	c666	009fcba0	?Uninitialise@CGraphicFrameData@@QAEXXZ	closed	
-2830	c666	009fc550	??1CResource@@UAE@XZ	partial	??1CMemoryBlock@@QAE@XZ || ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
+2830	c666	009fc550	??1CResource@@UAE@XZ	partial	?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
 2831	c666	009e3870	?GetInit@CPixelFormat@@QBE?AVCPixelFormatInit@@XZ	closed	
 2832	c666	0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	partial	?Transfer@CPersistContext@@QAEXAA_N@Z
 2833	c666	00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	closed	
@@ -2468,7 +2468,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2845	c667	00692910	?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ	closed	
 2846	c667	00692c10	?GetWorldMap@CCreatureActionBase@@IAEAAVCWorldMap@@XZ	closed	
 2847	c667	004bfac0	?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z	closed	
-2848	c667	009fc550	??1CResource@@UAE@XZ	partial	??1CMemoryBlock@@QAE@XZ || ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
+2848	c667	009fc550	??1CResource@@UAE@XZ	partial	?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
 2849	c667	00a6b5b0	??1CManagedTextureData@@UAE@XZ	closed	
 2850	c667	009ac7c0	??1CRetailBank@NBankFileManager@@UAE@XZ	closed	
 2851	c667	00b0a060	??1CPSCSplineBase@NParticleEngine@@UAE@XZ	closed	
@@ -3037,7 +3037,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3498	c688	0067a840	?_M_erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@2@@Z	partial	?Erase@CRetailTree_0067d3b0@@QAEXPAUnode@1@@Z || ?Erase@CRetailTree_erase0067a840@@QAEXPAUnode@1@@Z || ?_M_erase@?$map@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@@std@@QAEXPAU_Rb_tree_node_base@2@@Z
 3499	c688	0067a800	?_M_erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@2@@Z	partial	?Erase@CRetailTree_0067d250@@QAEXPAUnode@1@@Z || ?Erase@CRetailTree_erase0067a800@@QAEXPAUnode@1@@Z || ?_M_erase@?$map@W4EOpinionReactionType@@W4EOpinionTargetingConditionType@@U?$less@W4EOpinionReactionType@@@std@@@std@@QAEXPAU_Rb_tree_node_base@2@@Z
 3500	c688	0067a7c0	?_M_erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@2@@Z	partial	?Erase@CRetailTree_0067d0f0@@QAEXPAUnode@1@@Z || ?Erase@CRetailTree_erase0067a7c0@@QAEXPAUnode@1@@Z || ?_M_erase@?$map@W4EOpinionReactionType@@W4EOpinionAttitudeType@@U?$less@W4EOpinionReactionType@@@std@@@std@@QAEXPAU_Rb_tree_node_base@2@@Z
-3501	c688	009fc550	??1CResource@@UAE@XZ	partial	??1CMemoryBlock@@QAE@XZ || ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
+3501	c688	009fc550	??1CResource@@UAE@XZ	partial	?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
 3502	c688	00ad3a10	??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV01@@Z	partial	??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@ABV01@@Z || ??0?$set@ || ??0?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAE@ABU01@@Z || ??0CIndexList@N00ad62b0@@QAE@ABU01@@Z || ??0RetailSet@N00ad7e80@@QAE@ABU01@@Z || ??0SRetailSet_00ad6ae0@@QAE@ABU0@@Z
 3506	w20	00ad3a10	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z	open	??0?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@ABV01@@Z || ??0?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE@ABV01@@Z || ??0?$set@ || ??0?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAE@ABU01@@Z || ??0CIndexList@N00ad62b0@@QAE@ABU01@@Z || ??0RetailSet@N00ad7e80@@QAE@ABU01@@Z || ??0SRetailSet_00ad6ae0@@QAE@ABU0@@Z
 3507	w20	013ca828	?GDefStringTable@@3VCDefStringTable@@A	partial	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A
@@ -3247,7 +3247,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3734	c700	0099a2e0	??1CBaseClass@@UAE@XZ	partial	??1CBase@@UAE@XZ || ??1CBase@NParticleEngine@@QAE@XZ || ??1CBase_0099a2e0@@QAE@XZ
 3735	c700	00aa75c0	??1CChunkedFileChunk@@UAE@XZ	partial	??1CChunkedFileChunk@@QAE@XZ
 3736	c700	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-3737	c700	009fc550	??1CResource@@UAE@XZ	partial	??1CMemoryBlock@@QAE@XZ || ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
+3737	c700	009fc550	??1CResource@@UAE@XZ	partial	?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
 3738	c700	00aac2e0	?Shutdown@CSoundEmitterLH@@UAEXXZ	open	?StopAllSamples@CSoundEmitterLH@@UAEXXZ
 3740	c701	0079bc80	?SetSummoner@CTCSummonableCreature@@QAEXPAVCThingCreatureBase@@@Z	closed	
 3741	c701	00f25e40	??1CArenaCreatureDef@@UAE@XZ	closed	
@@ -3272,7 +3272,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3760	c701	0052ccf0	??1CChangingStateComponent@NUISystem@@UAE@XZ	partial	??1CDraggableInto@NUISystem@@QAE@XZ || ?Dtor@COk@@QAEXXZ
 3761	c701	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	partial	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ || ??1BaseIntelligentPointer@@UAE@XZ || ??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ || ??1CBaseIntelligentPointer@N0080df90@@QAE@XZ || ??1CBaseIntelligentPointer@NCreatureMode@@QAE@XZ || ??1CBaseIntelligentPointer@NRemap006a23e0@@UAE@XZ || ??1CBaseIntelligentPointerCtor@@Q
 3762	c701	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-3763	c701	009fc550	??1CResource@@UAE@XZ	partial	??1CMemoryBlock@@QAE@XZ || ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
+3763	c701	009fc550	??1CResource@@UAE@XZ	partial	?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
 3764	c701	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_588240@@YIXPAX@Z || ?C3DAnimationBuilder_Destruct@@YIXPAX@Z || ?C3DSkeletalMorphParameter_Destruct@@YIXPA
 3765	c702	00543cf0	??1CParticleEffect@NUISystem@@UAE@XZ	closed	
 3766	c702	005474c0	??1CSwappingStateComponent@NUISystem@@UAE@XZ	closed	
@@ -3439,7 +3439,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3927	c710	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	partial	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ || ??1BaseIntelligentPointer@@UAE@XZ || ??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ || ??1CBaseIntelligentPointer@N0080df90@@QAE@XZ || ??1CBaseIntelligentPointer@NCreatureMode@@QAE@XZ || ??1CBaseIntelligentPointer@NRemap006a23e0@@UAE@XZ || ??1CBaseIntelligentPointerCtor@@Q
 3928	c710	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
 3929	c710	00686830	??1CTCBase@@UAE@XZ	partial	??1CBase_00686830@@QAE@XZ || ??1CTCBase@@QAE@XZ || ?Dtor@CTCBandit@@QAEXXZ
-3930	c710	009fc550	??1CResource@@UAE@XZ	partial	??1CMemoryBlock@@QAE@XZ || ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
+3930	c710	009fc550	??1CResource@@UAE@XZ	partial	?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ
 3931	c710	0122ffcc	??_7CAnimFilterBase@@6B@	partial	??_7CAnimFilter@@6B@
 3932	c710	01230ba0	??_7CDefPointeeBase@@6B@	partial	?CHairCardDef_vftable@@3QAXA || ?CPhysicsDef_vftable@@3QAXA || ?CTCInventoryItem_vftable@@3QBXB || ?CThingMultiArrowShotDef_vftable@@3PBXB || ?HHQ_vtbl@@3HA || ?PTR__vector_deleting_destructor__01230ba0@@3PAXA || ?WaypointDestroyVtbl_01230ba0@@3QBQAXB || ?g_CAICreatureWillPowerIndicatorDef_vftable@@3QAXA || ?g_CActivateQuestDef_vftable@@3QAXA || ?g_CBedDef_vftable@@3QAXA || ?g_CBettingDef_vftable@
 3933	c710	012b25a8	??_7CVtable_012b25a8@@6B@	open	??_7CCombatAbilityStrafeDef_00c0ece0@@6B@ || ??_7CCombatAbilityStrafeDef_00c0edf0@@6B@

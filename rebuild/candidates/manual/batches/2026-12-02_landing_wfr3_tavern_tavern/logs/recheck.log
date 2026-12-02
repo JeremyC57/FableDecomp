@@ -1,0 +1,14 @@
+addr       parity           behav  name
+004e108c   RELOCATION_MATCH PASS   ~CTavernGameDef
+004e1105   RELOCATION_MATCH PASS   CTavernGameShoveHaPennyDef
+
+WINS: 2
+  004e108c RELOCATION_MATCH CTavernGameDef::??1CTavernGameDef@@UAE@XZ
+  004e1105 RELOCATION_MATCH CTavernGameShoveHaPennyDef::??0CTavernGameShoveHaPennyDef@@QAE@XZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+004e2d89   WARN STANDIN_LEAF ??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z (catalog CTavernGameShoveHaPennyDef::`scalar_deleting_destructor'; names another function)
+004e2d89   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  004e2d89 RELOCATION_MATCH CTavernGameShoveHaPennyDef::??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z

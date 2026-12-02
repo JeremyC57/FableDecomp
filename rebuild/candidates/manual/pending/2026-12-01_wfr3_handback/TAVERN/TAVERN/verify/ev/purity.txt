@@ -1,0 +1,7 @@
+orig/004e108c.cpp genuine ['0x1230ba0'] [] True
+orig/004e1105.cpp genuine [] [] True
+orig/004e2d89.cpp genuine [] [] True
+rows/004e108c.cpp genuine [] [] True
+rows/004e1105.cpp genuine [] [] True
+rows/004e2d89.cpp genuine [] [] True
+HEADERS/rebuild/include/engine/CTavernGameShoveHaPennyDef.h genuine [] [] True

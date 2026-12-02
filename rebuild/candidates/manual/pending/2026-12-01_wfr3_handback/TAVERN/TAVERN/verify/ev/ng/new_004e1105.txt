@@ -1,0 +1,6 @@
+004e1105 CTavernGameShoveHaPennyDef::CTavernGameShoveHaPennyDef RELOCATION_MATCH
+OK   004e1049 +4     agree_pdb        ??0CTavernGameDef@@QAE@XZ
+OK   004e1105 self   agree_pdb        ??0CTavernGameShoveHaPennyDef@@QAE@XZ
+OK   01242524 +10    agree_pdb        ??_7CTavernGameShoveHaPennyDef@@6B@
+NAME_GATE PASS
+rc=0 flags=[]

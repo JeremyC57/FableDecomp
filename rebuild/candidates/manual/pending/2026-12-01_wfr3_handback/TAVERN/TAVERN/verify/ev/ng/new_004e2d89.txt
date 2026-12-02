@@ -1,0 +1,7 @@
+004e2d89 CTavernGameShoveHaPennyDef::`scalar_deleting_destructor' RELOCATION_MATCH
+OK   004df9ef +a     split_fixable    ??1?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@XZ   [landed: ??1CMember_004df9ef@@QAE@XZ]
+OK   004e108c +11    split_fixable    ??1CTavernGameDef@@UAE@XZ   [landed: ??1CAIStateGroup_HoverWanderAroundThing@@QAE@XZ]
+OK   004e2d89 self   agree_pdb        ??_GCTavernGameShoveHaPennyDef@@UAEPAXI@Z
+OK   00bfe9bc +1e    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS
+rc=0 flags=[]

@@ -1220,6 +1220,8 @@ address	set	witnessed_by_other_row	symbol
 004df4e7	fablewin	y	??0CObstacleNavigatorExternalInterface@@QAE@ABV0@@Z
 004df54f	fablewin	y	??1?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@QAE@XZ
 004df885	fablewin	y	??1?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ
+004df9cc	fablewin	y	??1?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAE@XZ
+004df9ef	fablewin	y	??1?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAE@XZ
 004dfc0b	fablewin	n	??_G?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAEPAXI@Z
 004dffa5	fablewin	n	?Copy@CVillageMemberDef@@UAEXPBVCDefClassBase@@@Z
 004e00e9	fablewin	n	?GetSizeofClass@CQuestCardDef@@UAEKXZ

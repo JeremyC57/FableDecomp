@@ -1,0 +1,13 @@
+004e1105 ??_7CDefPointeeBase@@6B@ 10 slots; non-tabled: 0
+004e1105 ??_7CTavernGameShoveHaPennyDef@@6B@ 25 slots; non-tabled: 4
+    0 004e2d89 UNIT_ADD ??_ECTavernGameShoveHaPennyDef@@UAEPAXI@Z ??_GCHoverWanderAroundThingGroup_004e2d89@@QAEPAXI@Z
+    18 007d0a40 UNIT_ADD ?Transfer@CTavernGameShoveHaPennyDef@@UAEXAAVCPersistContext@@@Z ?
+    19 004ead02 missing ?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z ?
+    20 004e1127 UNIT_ADD ?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ ?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ
+004e2d89 ??_7CDefPointeeBase@@6B@ 10 slots; non-tabled: 0
+004e2d89 ??_7CTavernGameShoveHaPennyDef@@6B@ 25 slots; non-tabled: 4
+    0 004e2d89 UNIT_ADD ??_ECTavernGameShoveHaPennyDef@@UAEPAXI@Z ??_GCHoverWanderAroundThingGroup_004e2d89@@QAEPAXI@Z
+    18 007d0a40 UNIT_ADD ?Transfer@CTavernGameShoveHaPennyDef@@UAEXAAVCPersistContext@@@Z ?
+    19 004ead02 missing ?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z ?
+    20 004e1127 UNIT_ADD ?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ ?GetSizeofClass@CTavernGameShoveHaPennyDef@@UAEKXZ
+004e108c ??_7CDefPointeeBase@@6B@ 10 slots; non-tabled: 0
