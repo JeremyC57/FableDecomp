@@ -1,0 +1,5 @@
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0CCodaVector@@QAE@ABU_CVECTOR@@@Z
+copy	NOADDR	NOADDR	-	pickany	16	n	n	?Get3D@CCodaSource@@QBEPAVCCoda3DSource@@XZ
+129 production-linked scenarios passed with VC7.1 13.10.3077. Linking the fixture alone failed on the production function.

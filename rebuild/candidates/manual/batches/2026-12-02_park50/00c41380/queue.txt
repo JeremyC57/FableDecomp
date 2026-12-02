@@ -1,0 +1,1 @@
+Naming status against 4650e28529: 0 new OPEN addresses, 0 addresses with more spellings. The T3 queue is byte-for-byte unchanged.

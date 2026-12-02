@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00973900   RELOCATION_MATCH PASS   SummonPillarsOld
+
+WINS: 1
+  00973900 RELOCATION_MATCH CAIStateGroup_JackOfBladesBase::?SummonPillarsOld@CAIStateGroup_JackOfBladesBase@@IAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupJackOfBladesBase_SummonPillarsOld_00973900

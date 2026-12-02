@@ -8257,9 +8257,9 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ??1Element@N00ad7e80@@QAE@XZ	00ad4a70	00ad7e80
 ?_M_insert_overflow@?$vector@UElement@N00ad7e80@@@N00ad7e80@@QAEXPAUElement@2@ABU32@ABU__false_type@2@I_N@Z	00ad7c70	00ad7e80
 ??$__push_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@HU12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@HHU10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	00bed880	00bedd70
-?SetA@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c41320	00c41c40
-?SetB@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c41380	00c41c40
-?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z	00c413e0	00c41c40
+?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	00c41320	00c41c40
+?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z	00c41380	00c41c40
+?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z	00c413e0	00c41c40
 ??$__push_heap@UElement@N00cbb4d0@@UCCompareString@2@@N00cbb4d0@@YIXPAUElement@0@HHU10@UCCompareString@0@@Z	00cbac70	00cbb4d0
 ??4Element@N00cbb4d0@@QAEAAU01@ABU01@@Z	00cba700	00cbb4d0
 ??0CCharString@Row00cbc940@@QAE@ABU01@@Z	0099ec30	00cbc940
@@ -10357,7 +10357,7 @@ __imp_??0exception@@QAE@XZ	0143fff8	00c13840
 ?Wait@PKCSemaphore@@QAEXXZ	00c2a090	00c26b20
 ?erase@?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE?AV?$_Ptrit@PAUPKCRequest@@@2@V32@@Z	00c26bc0	00c26b20
 ?erase@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAE?AV?$_Ptrit@PAUPKCStreamRequest@@@2@V32@@Z	00c27020	00c26f80
-_CODA_SetSourcePosition@8	00c33fd0	00c27550
+_CODA_3DSourceSetPosition@8	00c33fd0	00c27550
 _CODA_SetSourceVolume@8	00c35af0	00c27620
 ??_7CCodaPlayback@@6B@	012b4034	00c27af0
 ?GetWordC@CChickenSign@@QBEGXZ	00c1baa0	00c27bc0
@@ -40827,3 +40827,4 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ?Commit@CCodaContext@@QAEXXZ	00c3d460	00c33690
 ?CODA@@3VCCodaContext@@A	0143bb58	00c33690
 ??8CNavigationInput@@QBE_NABV0@@Z	006ccf70	006cbac0
+?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	00c41320	00c33fd0

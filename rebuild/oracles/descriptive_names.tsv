@@ -2140,3 +2140,8 @@ address	symbol	basis	note
 0125d03c	_ROLL_MAGNITUDE_CUTOFF	one-source:pdb	Ego_r and FableWin S_LDATA32 ROLL_MAGNITUDE_CUTOFF, const float, in input_process_jumping_and_rolling.obj. The native ProcessRolling relocation targets 0125D03C (0.8f) through COFF static _ROLL_MAGNITUDE_CUTOFF.
 00c33690	_CODA_Commit@0	one-source:sdk	Original GameCODA 2.10 COFF release and debug definition. Retail call targets and production-linked member behavior verified. See the Park50 batch.
 00c3d460	?Commit@CCodaContext@@QAEXXZ	one-source:sdk	Original GameCODA 2.10 COFF release and debug definition. Retail call targets and production-linked member behavior verified. See the Park50 batch.
+00c33fd0	_CODA_3DSourceSetPosition@8	one-source:sdk	Original GameCODA 2.10 COFF release and debug definition. Retail call targets and production-linked member behavior verified. See the Park50 batch.
+00c41320	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	one-source:sdk	Original GameCODA 2.10 COFF release and debug definition. Retail call targets and production-linked member behavior verified. See the Park50 batch.
+00c41380	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z	one-source:sdk	Original GameCODA 2.10 COFF release and debug definition. Retail call targets and production-linked member behavior verified. See the Park50 batch.
+00c413e0	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z	one-source:sdk	Original GameCODA 2.10 COFF release and debug definition. Retail call targets and production-linked member behavior verified. See the Park50 batch.
+00c41c40	?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z	one-source:sdk	Original GameCODA 2.10 COFF release and debug definition. Retail call targets and production-linked member behavior verified. See the Park50 batch.

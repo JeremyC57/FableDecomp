@@ -1,0 +1,11 @@
+address	sdk_and_rebuilt_symbol	bytes	coff_relocations	exact_retail_bytes
+00c41440	?SetMaxDistance@CCoda3DSource@@QAEXM@Z	42	0	yes
+00c41470	?SetMinDistance@CCoda3DSource@@QAEXM@Z	42	0	yes
+00c414a0	?SetRefDistance@CCoda3DSource@@QAEXM@Z	42	0	yes
+00c414d0	?SetRolloff@CCoda3DSource@@QAEXM@Z	42	0	yes
+00c41500	?SetDoppler@CCoda3DSource@@QAEXM@Z	42	0	yes
+00c41530	?SetConeInner@CCoda3DSource@@QAEXI@Z	31	0	yes
+00c41550	?SetConeOuter@CCoda3DSource@@QAEXI@Z	31	0	yes
+00c41570	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z	42	0	yes
+00c415a0	?SetDirect@CCoda3DSource@@QAEXH@Z	31	0	yes
+00c415c0	?SetDirectHF@CCoda3DSource@@QAEXH@Z	31	0	yes

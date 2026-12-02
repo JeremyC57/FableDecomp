@@ -1,0 +1,5 @@
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z -> 00c51f00 labelled 'CEAXManager::SetVoiceProperty'
+strict_relocations BLOCKED
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ
+Native VC7.1 test-only link fails on CSalBaseVoice::EAXSet. Linking with the production object resolves it. The 256 software-status, source/data pointer, property, size and result scenarios pass.

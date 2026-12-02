@@ -1,0 +1,6 @@
+## set 0: 13 objects, duplicates 3
+  DUP ?SetA@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z 00c41c40.obj 00c41320.obj;
+  DUP ?SetB@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z 00c41c40.obj 00c41380.obj;
+  DUP ?SetC@CameraConstants@Row00c41c40@@QAEXABUVec@2@@Z 00c41c40.obj 00c413e0.obj;
+## set 1: 10 objects, duplicates 0
+## added by set 1: 0

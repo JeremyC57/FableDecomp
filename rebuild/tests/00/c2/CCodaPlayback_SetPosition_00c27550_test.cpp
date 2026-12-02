@@ -1,58 +1,58 @@
-// behaviour test for 0x00C27550 CCodaPlayback::SetPosition: a 3D source gets the Y/Z-swapped position, under the lock
-#include <cstdio>
+// Leaf: ?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z
+// Flags: /EHsc
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_C3DVECTOR_SWAPYZ
+#include "engine/CodaPositionApi.h"
+#include "engine/C3DVector.h"
+#include "libpk/CCodaPlayback.h"
+#include "libpk/PKCProtectionInstance.h"
 
-static int g_locks = 0, g_unlocks = 0, g_depth = 0, g_lockedCalls = 0;
-struct CScopedLock {
-    void* m_pSection; unsigned long m_tick;
-    CScopedLock(void* section) : m_pSection(section), m_tick(0) { ++g_locks; ++g_depth; }
-    ~CScopedLock() { ++g_unlocks; --g_depth; }
-};
-unsigned char g_soundLock[0x18];
 
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() { }
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    C3DVector SwapYZ() const { C3DVector v(X, Z, Y); return v; }
-};
-
-struct CODASource { float volume; C3DVector position; unsigned long playPosition; int stops; };
-void CODA_SetSourceVolume(CODASource* s, float v) { if (g_depth) ++g_lockedCalls; s->volume = v; }
-void CODA_SetSourcePosition(CODASource* s, const C3DVector* p) { if (g_depth) ++g_lockedCalls; s->position = *p; }
-unsigned long CODA_GetSourcePosition(CODASource* s) { if (g_depth) ++g_lockedCalls; return s->playPosition; }
-long CODA_StopSource(CODASource* s, bool) { if (g_depth) ++g_lockedCalls; ++s->stops; return 1; }
-
-struct CPanel { float m_masterVolume; };
-
-struct CCodaPlayback {
-    CODASource*   m_pSource;
-    int           m_loopsLeft;
-    unsigned int  m_loopPoint;
-    int           m_bArmed;
-    bool          m_bLooping, m_b3D, m_bStarted;
-    void SetPosition(const C3DVector& position);
-};
-
-void CCodaPlayback::SetPosition(const C3DVector& position)
-{
-    CScopedLock lock(g_soundLock);
-    if (m_b3D) {
-        C3DVector v;
-        v = position.SwapYZ();
-        CODA_SetSourcePosition(m_pSource, &v);
-    }
+#include <stdio.h>
+#include <assert.h>
+#include <stdlib.h>
+struct CPanel {};
+static int depth, enters, leaves, swaps, calls;
+static CHANDLE handle;
+static C3DVector expected;
+PKCCriticalSection::PKCCriticalSection() {}
+PKCCriticalSection::~PKCCriticalSection() {}
+PKCCriticalSection g_soundLock;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* section) : m_pSection(section), m_tick(0) {
+    assert(section == &g_soundLock && depth == 0); ++depth; ++enters;
 }
-
-int main()
-{
-    CODASource s; s.position = C3DVector(0.0f, 0.0f, 0.0f);
-    CCodaPlayback p; p.m_pSource = &s; p.m_b3D = false;
-    p.SetPosition(C3DVector(1.0f, 2.0f, 3.0f));            // not 3D: untouched
-    bool ok = s.position.X == 0.0f && s.position.Y == 0.0f && s.position.Z == 0.0f;
-    p.m_b3D = true;
-    p.SetPosition(C3DVector(1.0f, 2.0f, 3.0f));
-    ok = ok && s.position.X == 1.0f && s.position.Y == 3.0f && s.position.Z == 2.0f && g_locks == 2 && g_unlocks == 2 && g_lockedCalls == 1;
-    if (!ok) { std::printf("00c27550_TEST FAIL\n"); return 1; }
-    std::printf("00c27550_TEST PASS\n");
-    return 0;
+PKCProtectionInstance::~PKCProtectionInstance() {
+    assert(depth == 1 && m_pSection == &g_soundLock); --depth; ++leaves;
+}
+C3DVector C3DVector::SwapYZ() const {
+    assert(depth == 1 && expected.X == X && expected.Y == Y && expected.Z == Z);
+    C3DVector result(X,Z,Y); ++swaps; return result;
+}
+extern "C" void FABLE_STDCALL CODA_3DSourceSetPosition(CHANDLE h, const CVECTOR* v) {
+    assert(h == handle && depth == 1);
+    assert(v->x == expected.X && v->y == expected.Z && v->z == expected.Y);
+    ++calls;
+}
+void CCodaPlayback::SetSourceProperty20(float) { abort(); }
+void CCodaPlayback::SetVolume(CPanel*,float) { abort(); }
+void CCodaPlayback::v02() { abort(); }
+void CCodaPlayback::v03() { abort(); }
+void CCodaPlayback::v04() { abort(); }
+void CCodaPlayback::v05() { abort(); }
+void CCodaPlayback::SetSourcePropertyFC(float) { abort(); }
+int main() {
+    CCodaPlayback playback;
+    int handles[2];
+    int total = 0, submissions = 0;
+    for (int enabled = 0; enabled < 2; ++enabled) {
+        for (int n=-64; n<=64; ++n) {
+            handle = &handles[(n+64)%2]; playback.m_pSource=handle;
+            playback.m_b3D = enabled != 0;
+            expected = C3DVector(n*0.5f,n*n-2.0f,-n*1.25f);
+            playback.SetPosition(expected); ++total; submissions += enabled;
+            assert(enters == total && leaves == total && depth == 0);
+            assert(swaps == submissions && calls == submissions);
+        }
+    }
+    puts("00c27550_TEST PASS"); return 0;
 }

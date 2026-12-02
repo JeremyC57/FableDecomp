@@ -4,6 +4,15 @@
 #include "engine/CodaProcessingTypes.h"
 class CCodaObjectList;
 // Layout: SDK source256->native252; native final commit word472, complete size476.
+#ifdef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
+// GameCODA 2.10 public CODA.h record used by the native position wrappers.
+struct _C3DSOURCE {
+    CVECTOR vPosition, vVelocity, vConeDirection;
+    unsigned int uiConeInner, uiConeOuter;
+    float fConeOuterGain, fMinDistance, fRefDistance, fMaxDistance, fRolloff, fDoppler;
+    int iDirect, iDirectHF;
+};
+#endif
 class CCoda3DSource:public CCodaSource {
 public:
 #if defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) && !defined(FABLE_RETAIL_CCODACONTEXT_CREATE3D)
@@ -19,6 +28,73 @@ public:
 #endif
  virtual ~CCoda3DSource();
  virtual bool Is3D()const;
+#ifdef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
+ void SetPosition(const CCodaVector&);
+ void SetVelocity(const CCodaVector&);
+ void SetConeDirection(const CCodaVector&);
+ void SetParams(const struct _C3DSOURCE&);
+ void SetMaxDistance(float value) {
+     if (m_fMaxDistance != value) {
+         m_fMaxDistance = value;
+         m_ffCommit |= 0x40000;
+     }
+ }
+ void SetMinDistance(float value) {
+     if (m_fMinDistance != value) {
+         m_fMinDistance = value;
+         m_ffCommit |= 0x40000;
+     }
+ }
+ void SetRefDistance(float value) {
+     if (m_fRefDistance != value) {
+         m_fRefDistance = value;
+         m_ffCommit |= 0x40000;
+     }
+ }
+ void SetConeInner(unsigned int value) {
+     if (m_uiConeInner != value) {
+         m_uiConeInner = value;
+         m_ffCommit |= 0x100000;
+     }
+ }
+ void SetConeOuter(unsigned int value) {
+     if (m_uiConeOuter != value) {
+         m_uiConeOuter = value;
+         m_ffCommit |= 0x100000;
+     }
+ }
+ void SetConeOuterGain(float value) {
+     if (m_fConeOuterGain != value) {
+         m_fConeOuterGain = value;
+         m_ffCommit |= 0x200000;
+     }
+ }
+ void SetRolloff(float value) {
+     if (m_fRolloff != value) {
+         m_fRolloff = value;
+         m_ffCommit |= 0x40000;
+     }
+ }
+ void SetDoppler(float value) {
+     if (m_fDoppler != value) {
+         m_fDoppler = value;
+         m_ffCommit |= 0x10000;
+     }
+ }
+ void SetDirect(int value) {
+     if (m_iDirect != value) {
+         m_iDirect = value;
+         m_ffCommit |= 0x400000;
+     }
+ }
+ void SetDirectHF(int value) {
+     if (m_iDirectHF != value) {
+         m_iDirectHF = value;
+         m_ffCommit |= 0x400000;
+     }
+ }
+#endif
+
  void Commit(const CCodaObjectList&,const CCodaObjectList&,unsigned int);
 #ifdef FABLE_RETAIL_CSALSW3D_CALCPARAMS
  // Retail opt-in (hand4c w24, row 0x00C54C10 CSalSw3DVoice::CalcParams): SDK 2.10 CodeView public accessor

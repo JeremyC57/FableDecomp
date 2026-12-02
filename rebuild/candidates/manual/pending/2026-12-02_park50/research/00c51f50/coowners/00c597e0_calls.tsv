@@ -1,0 +1,3 @@
+offset	coff_symbol	addend	retail_operand_target	effective_address
+21	?CODA@@3VCCodaContext@@A	0x18	0143bb58	0143bb70
+26	?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z	0x0	00c51f00	00c51f00

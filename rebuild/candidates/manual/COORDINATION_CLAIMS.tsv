@@ -1290,3 +1290,11 @@ date	account	item	kind	status	note
 2026-12-02	B	0x004473A0	author	claimed	Restore the PDB-proven const-reference interface used by CMainGameComponent::Init.
 2026-12-02	B	0x009E9F90	author	claimed	Re-port the existing row-local setter to its original NProgressDisplay owner.
 2026-12-02	B	0x00417001	author	claimed	Correct the unique render-frame global binder to the PDB name and type.
+2026-12-02	B	0x00973900	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x00C33FD0	author	done	Re-ported GameCODA SDK owner, verified retail bytes and separately linked native test.
+2026-12-02	B	0x00C41320	author	done	Re-ported GameCODA SDK owner, verified retail bytes and separately linked native test.
+2026-12-02	B	0x00C41380	author	done	Re-ported GameCODA SDK owner, verified retail bytes and separately linked native test.
+2026-12-02	B	0x00C413E0	author	done	Re-ported GameCODA SDK owner, verified retail bytes and separately linked native test.
+2026-12-02	B	0x00C41C40	author	done	Re-ported GameCODA SDK owner, verified retail bytes and separately linked native test.
+2026-12-02	B	0x00C27550	author	done	Shared the SDK C API with the caller and verified 139 bytes and 258 native cases.
+2026-12-02	B	0x006804C0	author	claimed	Reconcile the original CSimVoice reaction-speech map owner with its two donor modules and retail const instantiation.

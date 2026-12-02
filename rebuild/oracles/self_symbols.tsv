@@ -23961,7 +23961,7 @@ address	symbol	status	leaf_given
 00c41530	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	MATCH	SetHeadTurnState
 00c415a0	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	MATCH	SetHeadTurnState
 00c417a0	?SetRange@CRangedObject@@QAEXJJ@Z	MATCH	SetRange
-00c41c40	?Apply@CameraConstants@Row00c41c40@@QAEXPBUInput@2@@Z	RELOCATION_MATCH	Apply
+00c41c40	?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z	RELOCATION_MATCH	?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z
 00c41e40	?SetCombatParameters@CCombatant@@QAEXABUSCombatParameters@@@Z	MATCH	SetCombatParameters
 00c426c0	?SetStreamInput@CCompressorZlib@@QAE_NPAXK@Z	MATCH	SetStreamInput
 00c426f0	?AdvancePositionRelative@StreamReader@@QAE_NJ@Z	MATCH	AdvancePositionRelative
@@ -28902,3 +28902,8 @@ address	symbol	status	leaf_given
 00c33690	_CODA_Commit@0	RELOCATION_MATCH	_CODA_Commit@0
 00c3d460	?Commit@CCodaContext@@QAEXXZ	MATCH	?Commit@CCodaContext@@QAEXXZ
 006cbac0	?GetNextNavPosOnRoute@CTCCreatureNavigation@@QAE?AVCCreatureNavOutput@1@ABVCNavigationInput@@_N1111@Z	RELOCATION_MATCH	?GetNextNavPosOnRoute@CTCCreatureNavigation@@QAE?AVCCreatureNavOutput@1@ABVCNavigationInput@@_N1111@Z
+00c33fd0	_CODA_3DSourceSetPosition@8	RELOCATION_MATCH	_CODA_3DSourceSetPosition@8
+00c41320	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	MATCH	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+00c41380	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z	MATCH	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+00c413e0	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z	MATCH	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+00973900	?SummonPillarsOld@CAIStateGroup_JackOfBladesBase@@IAEXXZ	RELOCATION_MATCH	?SummonPillarsOld@CAIStateGroup_JackOfBladesBase@@IAEXXZ

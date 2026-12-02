@@ -1,0 +1,18 @@
+primary MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0CCodaVector@@QAE@ABU_CVECTOR@@@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??4CCodaVector@@QAEAAV0@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	42	n	n	?SetMaxDistance@CCoda3DSource@@QAEXM@Z
+copy	NOADDR	NOADDR	-	pickany	42	n	n	?SetMinDistance@CCoda3DSource@@QAEXM@Z
+copy	NOADDR	NOADDR	-	pickany	42	n	n	?SetRefDistance@CCoda3DSource@@QAEXM@Z
+copy	NOADDR	NOADDR	-	pickany	31	n	n	?SetConeInner@CCoda3DSource@@QAEXI@Z
+copy	NOADDR	NOADDR	-	pickany	31	n	n	?SetConeOuter@CCoda3DSource@@QAEXI@Z
+copy	NOADDR	NOADDR	-	pickany	42	n	n	?SetConeOuterGain@CCoda3DSource@@QAEXM@Z
+copy	NOADDR	NOADDR	-	pickany	42	n	n	?SetRolloff@CCoda3DSource@@QAEXM@Z
+copy	NOADDR	NOADDR	-	pickany	42	n	n	?SetDoppler@CCoda3DSource@@QAEXM@Z
+copy	NOADDR	NOADDR	-	pickany	31	n	n	?SetDirect@CCoda3DSource@@QAEXH@Z
+copy	NOADDR	NOADDR	-	pickany	31	n	n	?SetDirectHF@CCoda3DSource@@QAEXH@Z
+copy	EQ	EQ	00c41380	strong	96	n	n	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+copy	EQ	EQ	00c413e0	strong	96	n	n	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+copy	EQ	EQ	00c41c40	strong	498	n	n	?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z
+256 production-linked scenarios passed with VC7.1 13.10.3077. Linking the fixture alone failed on the production function.

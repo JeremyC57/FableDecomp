@@ -1,0 +1,6 @@
+archive	object	sdk_defined_symbol	direct_sdk_reference
+CODAApi.lib	Coda3DSource.obj	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	
+CODAApiDbg.lib	Coda3DSource.obj	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	?CODA@@3VCCodaContext@@A
+CODAApiDbg.lib	Coda3DSource.obj	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+CODAApiDbg.lib	Coda3DSource.obj	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+CODAApiDbg.lib	Coda3DSource.obj	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z

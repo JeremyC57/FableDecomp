@@ -275567,9 +275567,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c41c40'
-        Module = '_global'
-        Source = '00/c4/global_CShaderRenderManagerSetCameraAndLights_00c41c40.cpp'
-        TestSource = '00/c4/global_CShaderRenderManagerSetCameraAndLights_00c41c40_test.cpp'
+        Module = 'CCoda3DSource'
+        Source = '00/c4/CCoda3DSource_SetParams_00c41c40.cpp'
+        TestSource = '00/c4/CCoda3DSource_SetParams_00c41c40_test.cpp'
         PassPattern = '00c41c40_TEST PASS'
     }
     [pscustomobject]@{
@@ -357969,9 +357969,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c33fd0'
-        Module = 'global'
-        Source = '00/c3/global_SetVectorA_00c33fd0.cpp'
-        TestSource = '00/c3/global_SetVectorA_00c33fd0_test.cpp'
+        Module = '_global'
+        Source = '00/c3/global_CODA3DSourceSetPosition_00c33fd0.cpp'
+        TestSource = '00/c3/global_CODA3DSourceSetPosition_00c33fd0_test.cpp'
         PassPattern = '00c33fd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -358074,23 +358074,23 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c41320'
-        Module = 'Row00c41c40::CameraConstants'
-        Source = '00/c4/Row00c41c40CameraConstants_SetA_00c41320.cpp'
-        TestSource = '00/c4/Row00c41c40CameraConstants_SetA_00c41320_test.cpp'
+        Module = 'CCoda3DSource'
+        Source = '00/c4/CCoda3DSource_SetPosition_00c41320.cpp'
+        TestSource = '00/c4/CCoda3DSource_SetPosition_00c41320_test.cpp'
         PassPattern = '00c41320_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c41380'
-        Module = 'Row00c41c40::CameraConstants'
-        Source = '00/c4/Row00c41c40CameraConstants_SetB_00c41380.cpp'
-        TestSource = '00/c4/Row00c41c40CameraConstants_SetB_00c41380_test.cpp'
+        Module = 'CCoda3DSource'
+        Source = '00/c4/CCoda3DSource_SetVelocity_00c41380.cpp'
+        TestSource = '00/c4/CCoda3DSource_SetVelocity_00c41380_test.cpp'
         PassPattern = '00c41380_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c413e0'
-        Module = 'Row00c41c40::CameraConstants'
-        Source = '00/c4/Row00c41c40CameraConstants_SetC_00c413e0.cpp'
-        TestSource = '00/c4/Row00c41c40CameraConstants_SetC_00c413e0_test.cpp'
+        Module = 'CCoda3DSource'
+        Source = '00/c4/CCoda3DSource_SetConeDirection_00c413e0.cpp'
+        TestSource = '00/c4/CCoda3DSource_SetConeDirection_00c413e0_test.cpp'
         PassPattern = '00c413e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -406091,6 +406091,13 @@ $catalog = @(
         Source = '00/6c/CTCCreatureNavigation_GetNextNavPosOnRoute_006cbac0.cpp'
         TestSource = '00/6c/CTCCreatureNavigation_GetNextNavPosOnRoute_006cbac0_test.cpp'
         PassPattern = '006cbac0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00973900'
+        Module = 'CAIStateGroup_JackOfBladesBase'
+        Source = '00/97/CAIStateGroupJackOfBladesBase_SummonPillarsOld_00973900.cpp'
+        TestSource = '00/97/CAIStateGroupJackOfBladesBase_SummonPillarsOld_00973900_test.cpp'
+        PassPattern = '00973900_TEST PASS'
     }
 )
 

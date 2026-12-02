@@ -1,0 +1,6 @@
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	static	17	n	n	?AssignCodaVector@@YAXAAU_CVECTOR@@ABVC3DVector@@@Z
+copy	NOADDR	NOADDR	-	static	8	n	n	$L1400
+copy	NOADDR	NOADDR	-	static	10	y	y	__ehhandler$?SetPosition@CCodaPlayback@@UAEXABVC3DVector@@@Z
+258 production-linked cases verify both 3D modes, the lock depth, source handle and swapped axes. Linking the fixture alone failed on CCodaPlayback::SetPosition.
