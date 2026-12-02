@@ -235,7 +235,6 @@ address	symbol	status	leaf_given
 00419323	??0CNetworkClient@@QAE@XZ	RELOCATION_MATCH	??0CNetworkClient@
 00419365	?ScalarDeletingDestructor@CNetworkClient@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004193a0	?SetData@T@@QAEXPAUObj@@@Z	MATCH	DeleteData
-004193c4	?SetData@T@@QAEXPAUObj@@@Z	MATCH	DeleteData
 004193e8	?SetData@T@@QAEXPAUObj@@@Z	MATCH	DeleteData
 0041940c	?SetData@T@@QAEXPAUObj@@@Z	MATCH	DeleteData
 004195f8	?Init@T@@QAEPAU1@HH@Z	MATCH	sub_004195f8
@@ -878,7 +877,6 @@ address	symbol	status	leaf_given
 0044c695	?GetSizeofClass@CSummonerDef@@UAEKXZ	MATCH	?GetSizeofClass@CSummonerDef@@UAEKXZ
 0044c699	??0CExplosiveTrailDef@@QAE@XZ	RELOCATION_MATCH	??0CExplosiveTrailDef@
 0044c6ab	?CExplosiveTrailDef_GetSizeofClass@@YIKPBVCExplosiveTrailDef@@@Z	MATCH	GetSizeofClass
-0044c71f	?operator_new@@YIPAXI@Z	RELOCATION_MATCH	operator_new
 0044f607	??0CThingMultiArrowShotDef@@QAE@XZ	RELOCATION_MATCH	??0CThingMultiArrowShotDef@
 0044f619	?GetSizeofClass@CThingMultiArrowShotDef@@UAEKXZ	MATCH	?GetSizeofClass@CThingMultiArrowShotDef@@UAEKXZ
 0044f620	??_GCSubDefClassBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSubDefClassBase@@UAEPAXI@Z
@@ -27555,7 +27553,6 @@ address	symbol	status	leaf_given
 0121a110	_$E1	RELOCATION_MATCH	g_CStatic_01228a50_01228a50
 0121a350	_$E1	RELOCATION_MATCH	g_CStatic_01228b30_01228b30
 0121a360	_$E1	RELOCATION_MATCH	g_CStatic_01228b70_01228b70
-0121a389	_$E1	RELOCATION_MATCH	g_global_0121a389
 0121a3a0	_$E1	RELOCATION_MATCH	g_CStatic_01228bb0_01228bb0
 0121a3b0	_$E1	RELOCATION_MATCH	g_CStatic_01228bf0_01228bf0
 0121a420	_$E1	RELOCATION_MATCH	g_CStatic_01228c60_01228c60
@@ -28907,3 +28904,10 @@ address	symbol	status	leaf_given
 00c41380	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z	MATCH	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z
 00c413e0	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z	MATCH	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z
 00973900	?SummonPillarsOld@CAIStateGroup_JackOfBladesBase@@IAEXXZ	RELOCATION_MATCH	?SummonPillarsOld@CAIStateGroup_JackOfBladesBase@@IAEXXZ
+004193c4	?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z	MATCH	?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z
+0044c71f	?Set@CGameDefinitionManager@@SIXPAV1@@Z	RELOCATION_MATCH	?Set@CGameDefinitionManager@@SIXPAV1@@Z
+0044c6b0	?Get@CGameDefinitionManager@@SIAAV1@XZ	RELOCATION_MATCH	?Get@CGameDefinitionManager@@SIAAV1@XZ
+0044c6b6	?IsAllocated@CGameDefinitionManager@@SI_NXZ	RELOCATION_MATCH	?IsAllocated@CGameDefinitionManager@@SI_NXZ
+0121a389	_$E1	RELOCATION_MATCH	_$E1
+01228ba2	_$E2	RELOCATION_MATCH	_$E2
+0064822a	?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

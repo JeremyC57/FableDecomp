@@ -1,0 +1,9 @@
+native test linked against verified production object
+cl.exe 0 0044c6b0.test.cpp
+
+link.exe 96 0044c6b0.t.obj : error LNK2019: unresolved external symbol "public: static class CGameDefinitionManager & __fastcall CGameDefinitionManager::Get(void)" (?Get@CGameDefinitionManager@@SIAAV1@XZ) referenced in function _main
+Z:\workspace\fable-lane\park50\round2\alpha\work\0044c6b0\0044c6b0.exe : fatal error LNK1120: 1 unresolved externals
+
+link.exe 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+behavior PASS

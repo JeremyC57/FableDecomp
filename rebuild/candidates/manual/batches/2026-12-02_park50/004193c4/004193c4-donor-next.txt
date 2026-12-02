@@ -1,0 +1,8 @@
+source /workspace/fable-lane/park50/round2/alpha/src/004193c4.cpp leaf ?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z flags ['/Os'] length 23 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	pickany	11	n	n	??0?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAE@PAVCGamePlayerInterface@@@Z
+copy	NOADDR	NOADDR	-	pickany	17	n	n	?swap@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXAAV12@@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	??$checked_delete@VCGamePlayerInterface@@@boost@@YAXPAVCGamePlayerInterface@@@Z
+copy	NOADDR	NOADDR	-	pickany	13	n	n	??1?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAE@XZ

@@ -6171,7 +6171,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8165	land1011bz	0043e1c0	?ReleaseData@?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAEXXZ	partial	??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ
 8166	land1011bz	0044f3b2	?ReleaseData@?$CCountedPointer@VCPhysicalPrimitiveBase@NHitLocations@@@@QAEXXZ	closed	
 8167	land1011bz	0044f3de	?ReleaseData@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXXZ	closed	
-8168	land1011bz	00450142	?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z	partial	?Allocate@CAllocator@@QAEPAXI@Z
+8168	land1011bz	00450142	?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z	closed	
 8169	land1011bz	004850f9	?ReleaseData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXXZ	closed	
 8170	land1011bz	0048afb0	?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ	partial	??1CMember_0048afb0@@QAE@XZ
 8171	land1011bz	0056c050	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@ABV0@@Z	partial	??0CCameraModePointer@@QAE@ABU0@@Z

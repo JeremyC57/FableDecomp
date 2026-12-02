@@ -1,0 +1,7 @@
+pdb	module	procedure	bytes
+Ego_r	player_gui_draw_modules.obj	NPlayerGui::CDrawCombatMultiplier::AddHitByMelee	64
+Ego_r	player_gui_draw_modules.obj	NPlayerGui::CDrawCombatMultiplier::Draw	1617
+Ego_r	player_gui_draw_modules.obj	NPlayerGui::CDrawCombatMultiplier::CDrawCombatMultiplier	38
+FableWin	player_gui_draw_modules.obj	NPlayerGui::CDrawCombatMultiplier::CDrawCombatMultiplier	89
+FableWin	player_gui_draw_modules.obj	NPlayerGui::CDrawCombatMultiplier::Draw	2395
+FableWin	player_gui_draw_modules.obj	NPlayerGui::CDrawCombatMultiplier::AddHitByMelee	110

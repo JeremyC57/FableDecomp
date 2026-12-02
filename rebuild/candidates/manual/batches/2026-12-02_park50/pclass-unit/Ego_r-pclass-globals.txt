@@ -1,0 +1,3 @@
+0x110e 3 0x75318 ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A
+0x110c 2 0x844 CGameDefinitionManager::PClass$initializer$
+0x110d 3 0x75318 CGameDefinitionManager::PClass

@@ -57,7 +57,9 @@ for f in list(glob.glob(str(S / "batch" / "*_oracle.tsv"))) + [ROOT + "/rebuild/
 if retail is None:
     print("no oracle for", addr); print("NAME_GATE FAIL (no oracle)"); sys.exit(0)
 while retail and retail[-1] in (0xCC, 0x90): retail = retail[:-1]
-if not leaf or not leaf.startswith("?") or ("@@" not in leaf and not leaf.endswith("?A0x")):
+import compiler_locals as locals_
+local_pair = locals_.declaration(ROOT, addr, leaf)
+if not local_pair and (not leaf or not leaf.startswith("?") or ("@@" not in leaf and not leaf.endswith("?A0x"))):
     # obj_text falls back to the largest function for a short or plain leaf, so "self" could be the wrong function (advisor, 2026-11-25)
     print("NAME_GATE FAIL (give the row's FULL mangled leaf as the third argument, e.g. '?Name@Class@@QAEXXZ')"); sys.exit(0)
 os.environ["LANDVERIFY_STRICT_LEAF"] = "1"   # the graded symbol must BE the leaf
@@ -69,6 +71,11 @@ if not st.startswith(("MATCH", "RELOCATION")):
     print("NAME_GATE FAIL (row does not match: %s)" % st); sys.exit(0)
 obj = work / (addr + ".obj")
 res = V.obj_text(obj, leaf); selfsym = str(res[2]) if len(res) > 2 else ""
+if local_pair:
+    problem = locals_.prove(ROOT, obj, local_pair)
+    if problem or selfsym != leaf:
+        print("NAME_GATE FAIL (compiler-local identity: %s)" % (problem or "wrong leaf"))
+        sys.exit(0)
 hard, warn, pairs = RI.check(ROOT, V.OBJDUMP, obj, leaf, addr, retail, built=built)
 
 pdb = ns.pdb_names()
@@ -93,7 +100,9 @@ def landed_self(t):
         leaf = ns.leaf_of(r["Source"])
         symbol, how = ns.resolve_leaf(leaf, by.get(t, {}))
         if how != "full" and measured.get(t):
-            return measured[t]
+            measured_symbol = measured[t]
+            record = locals_.declaration(ROOT, t, measured_symbol)
+            return locals_.pdb_name(record, measured_symbol) if record else measured_symbol
         return symbol
     except Exception: return ""
 
@@ -104,9 +113,9 @@ def status(names):
         return "agree_pdb" if s in pdb else ("standin" if ns.STANDIN.search(s) else ("agree_std" if ns.is_std(s) else "agree_unverified"))
     return "split_fixable" if len(pd) == 1 else ("split_pdb_multi" if len(pd) > 1 else "split_unknown")
 
-uses = {(addr, ns.norm(selfsym), "self")}
+uses = {(addr, locals_.pdb_name(local_pair, leaf) if local_pair else ns.norm(selfsym), "self")}
 for off, kind, sym, t in pairs:
-    uses.add(("%08x" % t, ns.norm(sym), "+%x" % off))
+    uses.add(("%08x" % t, ns.norm(RI.binding_spelling(ROOT, addr, sym, t)), "+%x" % off))
 fails = 0
 seen = set()
 for t, s, where in sorted(uses):

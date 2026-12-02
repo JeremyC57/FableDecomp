@@ -1,0 +1,3 @@
+receiver	virtual_slot	name	fixture_observation
+CIEngine	23	SetPersistentPrimitive	Captures every handle and actual point, box or clock sprite submission
+CGraphicDataBank	22	GetGraphicFrameHeight	Checks the middle graphic and frame zero; height appears in the real bar box

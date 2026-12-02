@@ -1,19 +1,30 @@
-// Test for 0x0044C6B0 CGameDefinitionManager::Get: returns the singleton the global points at.
-#include <stdio.h>
-class CGameDefinitionManager;
-CGameDefinitionManager* g_pGameDefinitionManager;
-class CGameDefinitionManager {
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_SET_OWNER_PASS30
+#include "fable_string.h"
+#include "engine/CGameDefinitionManager.h"
+
+#include <cassert>
+#include <cstdio>
+CCountedPointer<CGameDefinitionManager> CGameDefinitionManager::PClass;
+class Probe : public CGameDefinitionManager {
 public:
-    static CGameDefinitionManager& __fastcall Get();
-    int Id;
+    static void set(CGameDefinitionManager* p) { PClass.Data=p; }
 };
 int main()
 {
-    CGameDefinitionManager a, b; a.Id = 1; b.Id = 2;
-    g_pGameDefinitionManager = &a;
-    if (&CGameDefinitionManager::Get() != &a || CGameDefinitionManager::Get().Id != 1) { printf("0044c6b0_TEST FAIL\n"); return 1; }
-    g_pGameDefinitionManager = &b;
-    if (&CGameDefinitionManager::Get() != &b) { printf("0044c6b0_TEST FAIL reread\n"); return 1; }
-    printf("0044c6b0_TEST PASS\n");
+    union Storage { double align; char data[sizeof(CGameDefinitionManager)]; } storage[8];
+    for(int i=0;i<8;++i) {
+        CGameDefinitionManager* p=reinterpret_cast<CGameDefinitionManager*>(&storage[i]);
+        Probe::set(p);
+        assert(&CGameDefinitionManager::Get()==p);
+        Probe::set(0);
+
+    }
+    std::puts("0044c6b0_TEST PASS");
     return 0;
 }

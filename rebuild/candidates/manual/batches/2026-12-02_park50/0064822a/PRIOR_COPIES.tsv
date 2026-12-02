@@ -1,0 +1,6 @@
+symbol	physical_owner	physical_selection	bytes	existing_pickany_owners_full_bytes_and_relocations_equal
+??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	0041a7e0	1	39	0048e78e,0064ccb3
+?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	00643d7c	1	8	00649952,0064ccb3
+?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	00643be2	1	13	00649952,0064ccb3,0064619f
+?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	00643d5d	1	31	00649952
+??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z	00493ac2	1	153	0048e78e,0064ccb3,0064619f

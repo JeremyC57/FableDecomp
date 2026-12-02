@@ -1,0 +1,23 @@
+OK   00405f00 +2d2   agree_pdb        ?GFIntToWideString@@YI?AVCWideString@@J@Z
+OK   00410de0 +4d    agree_pdb        ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+OK   0041be70 +11    agree_pdb        ?Clear@CEnginePrimitiveHandle@@QAEXXZ
+OK   0041beb0 +535   agree_pdb        ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z
+FAIL 004365b0 +66    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00438010 +2df   split_fixable    ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z   [landed: ?Draw2DText@CGameUI@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z]
+OK   00438570 +aa    split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   0043dbf0 +38    agree_pdb        ??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z
+OK   0043f360 +1c    agree_std        ??$for_each@PAVCEnginePrimitiveHandle@@V?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@@std@@YI?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@PAVCEnginePrimitiveHandle@@0V10@@Z
+OK   00449970 +24    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487dc0 +2b    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   0048da62 +48e   agree_pdb        ?GetStringWidth@CFontBank@@QBEMABVCWideString@@@Z
+OK   00493ac2 +172   agree_pdb        ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+OK   00643d5d +147   agree_pdb        ?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z
+OK   0064822a self   agree_pdb        ?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   0065595c +393   agree_pdb        ??0CEnginePrimitive2DClockSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKABVCRGBColour@@KK3W4EEnginePrimitiveBlendMode@@MM11KW4EEngineInterpolationSet@@@Z
+OK   006d63f0 +87    agree_pdb        ?GetExperiencePickupMultiplierCurrentLevelFractionComplete@CTCHeroExperience@@QBEMXZ
+OK   006d6570 +7d    split_fixable    ?GetExperiencePickUpMultiplier@CTCHeroExperience@@QBEJXZ   [landed: ?GetComboMultiplier@CTCHeroStats@@QBEJXZ]
+OK   006d7e10 +b3    agree_pdb        ?GetExperienceMultiplierFallbackIndex@CTCHeroExperience@@QBEJXZ
+OK   0099b510 +2e7   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   009e21d0 +29e   agree_pdb        ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z
+OK   0129ba3c +90    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+NAME_GATE FAIL (1)

@@ -1,0 +1,9 @@
+native test linked against verified production object
+cl.exe 0 0121a389.test.cpp
+
+link.exe 96 0121a389.t.obj : error LNK2019: unresolved external symbol "protected: static class CCountedPointer<class CGameDefinitionManager> CGameDefinitionManager::PClass" (?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A) referenced in function "public: static void * __cdecl PClassFixture::address(void)" (?address@PClassFixture@@SAPAXXZ)
+Z:\workspace\fable-lane\park50\round2\alpha\work\0121a389\0121a389.exe : fatal error LNK1120: 1 unresolved externals
+
+link.exe 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+behavior PASS

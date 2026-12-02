@@ -976,10 +976,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0044c6b6'
-        Module = '_global'
-        Source = '00/44/global_IsAllocated_0044c6b6.cpp'
-        TestSource = '00/44/global_IsAllocated_0044c6b6_test.cpp'
-        PassPattern = '_global_0044c6b6_TEST PASS'
+        Module = 'CGameDefinitionManager'
+        Source = '00/44/CGameDefinitionManager_IsAllocated_0044c6b6.cpp'
+        TestSource = '00/44/CGameDefinitionManager_IsAllocated_0044c6b6_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
+        PassPattern = '0044c6b6_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00661e70'
@@ -3071,10 +3072,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0044c71f'
-        Module = '_global'
-        Source = '00/44/global_operatornew_0044c71f.cpp'
-        TestSource = '00/44/global_operatornew_0044c71f_test.cpp'
-        PassPattern = '_global_0044c71f_TEST PASS'
+        Module = 'CGameDefinitionManager'
+        Source = '00/44/CGameDefinitionManager_Set_0044c71f.cpp'
+        TestSource = '00/44/CGameDefinitionManager_Set_0044c71f_test.cpp'
+        PassPattern = '0044c71f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00451763'
@@ -14926,10 +14927,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '01228ba2'
-        Module = '_global'
-        Source = '01/22/global_GlobalMethodTailThunk01228ba2_01228ba2.cpp'
-        TestSource = '01/22/global_GlobalMethodTailThunk01228ba2_01228ba2_test.cpp'
-        PassPattern = 'AUTO_TINY_01228ba2_TEST PASS'
+        Module = 'CGameDefinitionManager'
+        Source = '01/22/CGameDefinitionManager_PClass_atexit_destructor_01228ba2.cpp'
+        TestSource = '01/22/CGameDefinitionManager_PClass_atexit_destructor_01228ba2_test.cpp'
+        PassPattern = '01228ba2_TEST PASS'
     }
     [pscustomobject]@{
         Address = '01228c30'
@@ -87392,10 +87393,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004193c4'
-        Module = '_global'
-        Source = '00/41/global_DeleteData_004193c4.cpp'
-        TestSource = '00/41/global_DeleteData_004193c4_test.cpp'
-        PassPattern = 'PASS_004193c4'
+        Module = 'boost::scoped_ptr<CGamePlayerInterface>'
+        Source = '00/41/boostscopedptrCGamePlayerInterface_reset_004193c4.cpp'
+        TestSource = '00/41/boostscopedptrCGamePlayerInterface_reset_004193c4_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Os'
+        PassPattern = '004193c4_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004193e8'
@@ -184653,9 +184655,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0121a389'
-        Module = '_global'
-        Source = '01/21/global_gglobal0121a389_0121a389.cpp'
-        TestSource = '01/21/global_gglobal0121a389_0121a389_test.cpp'
+        Module = 'CGameDefinitionManager'
+        Source = '01/21/CGameDefinitionManager_PClass_initializer_0121a389.cpp'
+        TestSource = '01/21/CGameDefinitionManager_PClass_initializer_0121a389_test.cpp'
         PassPattern = '0121a389_TEST PASS'
     }
     [pscustomobject]@{
@@ -406098,6 +406100,14 @@ $catalog = @(
         Source = '00/97/CAIStateGroupJackOfBladesBase_SummonPillarsOld_00973900.cpp'
         TestSource = '00/97/CAIStateGroupJackOfBladesBase_SummonPillarsOld_00973900_test.cpp'
         PassPattern = '00973900_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0064822a'
+        Module = 'NPlayerGui::CDrawCombatMultiplier'
+        Source = '00/64/NPlayerGuiCDrawCombatMultiplier_Draw_0064822a.cpp'
+        TestSource = '00/64/NPlayerGuiCDrawCombatMultiplier_Draw_0064822a_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        PassPattern = '0064822a_TEST PASS'
     }
 )
 

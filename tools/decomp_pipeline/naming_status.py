@@ -489,6 +489,11 @@ def main():
             # R498-3: a toolchain_library row's own claim-line symbol, read like a Leaf line (decorated / undecorated forms agree)
             ls, how = resolve_leaf(toolclaim(t), sp)
             self_leaf, self_how = (norm(ls), "full") if ls else (toolclaim(t), "full")
+        if self_leaf in ("_$E1", "_$E2") and measured.get(t) == self_leaf:
+            import compiler_locals as locals_
+            record = locals_.declaration(ROOT, t, self_leaf)
+            if record:
+                self_leaf = locals_.pdb_name(record, self_leaf)
         if self_leaf: sp.setdefault(self_leaf, set()).add("self")
         # R498-5 fold list (NF501 pilot): rebuild/oracles/fold_list.tsv `address  kept  folded  evidence`, one line per pair whose two
         # PDB-named bodies were compiled and graded equal at that address (same bytes, same relocation symbols and retail targets): the

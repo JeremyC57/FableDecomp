@@ -1,0 +1,2 @@
+OK   owner 0121a389 01/21/CGameDefinitionManager_PClass_initializer_0121a389.cpp members 01228ba2 implicit 0121a389 01228ba2 (DEF ok) (objects: DEF checked)
+s units: 271 checked, 0 failed, 2 unchecked (inline members, no --objdir), 441 implicit members (2 verified)

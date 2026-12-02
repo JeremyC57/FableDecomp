@@ -1,0 +1,12 @@
+PASS two exact local symbols, complete bodies and four resolved target identities
+PASS rejected substituted retail address with otherwise identical bytes
+PASS unrelated translation unit and wrong self leaf keep independent identities
+PASS rejected same spelling externalized | expected a static COFF function for _$E2
+PASS rejected renamed local leaf | missing or ambiguous _$E2
+PASS rejected different code section | wrong extent for _$E2
+PASS rejected index changed to a different local | unexpected relocation in _$E1
+PASS rejected local DIR32 changed to REL32 | wrong COFF relocation kind for _$E2
+PASS rejected changed callee operation | body or relocation set differs for _$E2
+PASS rejected different bound callee | unexpected relocation in _$E2
+PASS rejected different registration target | unexpected relocation in _$E1
+PASS rejected storage merely external | storage is not defined in this object

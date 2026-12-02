@@ -1,0 +1,3 @@
+address	old	new	witness
+00450142	?Allocate@CAllocator@@QAEPAXI@Z	?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z	0044c71f
+013b879c	?g_allocator@@3UCAllocator@@A	?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A	0044c71f

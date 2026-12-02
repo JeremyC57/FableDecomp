@@ -1,0 +1,4 @@
+OK   0044c71f self   agree_pdb        ?Set@CGameDefinitionManager@@SIXPAV1@@Z
+OK   00450142 +7     agree_pdb        ?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z
+OK   013b879c +2     agree_pdb        ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A
+NAME_GATE PASS

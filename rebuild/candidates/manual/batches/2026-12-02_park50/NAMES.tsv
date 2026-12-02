@@ -24,3 +24,4 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 006a40d0	?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 006cbac0	?GetNextNavPosOnRoute@CTCCreatureNavigation@@QAE?AVCCreatureNavOutput@1@ABVCNavigationInput@@_N1111@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 00973900	?SummonPillarsOld@CAIStateGroup_JackOfBladesBase@@IAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
+0064822a	?Draw@CDrawCombatMultiplier@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin

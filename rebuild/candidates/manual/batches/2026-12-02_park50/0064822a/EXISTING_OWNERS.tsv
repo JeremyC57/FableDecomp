@@ -1,0 +1,11 @@
+physical_target	full_symbol	bytes	candidate_selection	group_members_with_identical_body_and_relocations
+0041a7e0	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	39	2	0041a7e0:select1,0048e78e:select2,0064ccb3:select2
+004371a0	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z	34	2	004371a0:select2,0048e78e:select2,0064619f:select2,00652fa4:select2,0065595c:select2
+00643d7c	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	8	2	00643d7c:select1,00649952:select2,0064ccb3:select2
+00643be2	?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	13	2	00643be2:select1,0064619f:select2,00649952:select2,0064ccb3:select2,00652fa4:select2
+00643d5d	?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z	31	2	00643d5d:select1,00649952:select2
+0043dbf0	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z	21	2	0043dbf0:select2,0064ccb3:select2,0068e510:select2
+00493ac2	??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z	153	2	0048e78e:select2,00493ac2:select1,0064619f:select2,0064ccb3:select2,00652fa4:select2
+0065595c	??0CEnginePrimitive2DClockSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKABVCRGBColour@@KK3W4EEnginePrimitiveBlendMode@@MM11KW4EEngineInterpolationSet@@@Z	194	2	0064619f:select2,0065595c:select2
+004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	60	2	004365b0:select2,00649952:select2,0064ccb3:select2,00652fa4:select2,0068e510:select2
+0040f220	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z	12	2

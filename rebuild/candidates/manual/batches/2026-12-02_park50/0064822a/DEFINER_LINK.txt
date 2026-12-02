@@ -1,0 +1,27 @@
+## set 0: 31 objects, duplicates 10
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 0048e78e.obj 0041a7e0.obj;
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 0064ccb3.obj 0041a7e0.obj;
+  DUP ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z 00493ac2.obj 0048e78e.obj;
+  DUP ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 0064619f.obj 00643be2.obj;
+  DUP ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 00649952.obj 00643be2.obj;
+  DUP ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 0064ccb3.obj 00643be2.obj;
+  DUP ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 00652fa4.obj 00643be2.obj;
+  DUP ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 00649952.obj 00643d7c.obj;
+  DUP ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 0064ccb3.obj 00643d7c.obj;
+  DUP ?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z 00649952.obj 00643d5d.obj;
+## set 1: 32 objects, duplicates 14
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 0048e78e.obj 0041a7e0.obj;
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 0064822a.obj 0041a7e0.obj;
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 0064ccb3.obj 0041a7e0.obj;
+  DUP ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z 00493ac2.obj 0048e78e.obj;
+  DUP ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 0064619f.obj 00643be2.obj;
+  DUP ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 0064822a.obj 00643be2.obj;
+  DUP ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 00649952.obj 00643be2.obj;
+  DUP ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 0064ccb3.obj 00643be2.obj;
+  DUP ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z 00652fa4.obj 00643be2.obj;
+  DUP ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 0064822a.obj 00643d7c.obj;
+  DUP ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 00649952.obj 00643d7c.obj;
+  DUP ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ 0064ccb3.obj 00643d7c.obj;
+  DUP ?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z 0064822a.obj 00643d5d.obj;
+  DUP ?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z 00649952.obj 00643d5d.obj;
+## added by set 1: 0

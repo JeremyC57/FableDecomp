@@ -1,0 +1,4 @@
+OK   0044f3de +6     agree_pdb        ?ReleaseData@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXXZ
+OK   01228ba2 self   agree_pdb        `dynamic atexit destructor for 'CGameDefinitionManager::PClass''
+OK   013b879c +1     agree_pdb        ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A
+NAME_GATE PASS

@@ -1,0 +1,5 @@
+source /workspace/fable-lane/park50/round2/alpha/src/0044c6b6.cpp leaf ?IsAllocated@CGameDefinitionManager@@SI_NXZ flags ['/Os'] length 12 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	pickany	8	n	n	?IsNull@?$CCountedPointer@VCGameDefinitionManager@@@@QBE_NXZ

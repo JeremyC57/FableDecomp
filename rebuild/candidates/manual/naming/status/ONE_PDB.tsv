@@ -59,6 +59,7 @@ address	set	witnessed_by_other_row	symbol
 00419108	fablewin	y	?ReleaseData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXXZ
 00419134	fablewin	y	?ShareData@?$CCountedPointer@VCGraphicDataBank@@@@QAEXPAVCGraphicDataBank@@PAVCCPPointerInfo@@@Z
 004191c1	fablewin	y	??1?$CCountedPointer@VCAEnvironmentInteraction@NParticleEngine@@@@QAE@XZ
+004193c4	fablewin	n	?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z
 00419428	fablewin	n	?Reset@?$CCountedPointer@VCLUA@@@@QAEXPAVCLUA@@@Z
 00419463	fablewin	y	??4?$CCountedPointer@VCFontBank@@@@QAEAAV0@ABV0@@Z
 004194b5	fablewin	y	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
@@ -331,6 +332,7 @@ address	set	witnessed_by_other_row	symbol
 0044f3de	fablewin	y	?ReleaseData@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXXZ
 0044f607	fablewin	n	??0CThingMultiArrowShotDef@@QAE@XZ
 0044f619	fablewin	n	?GetSizeofClass@CThingMultiArrowShotDef@@UAEKXZ
+00450142	fablewin	y	?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z
 004509f8	fablewin	n	??_GCCharString@@QAEPAXI@Z
 004513b9	fablewin	y	??$GetDef@VCHeroStatsDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCHeroStatsDef@@@@@Z
 00451e9a	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EInventoryActionType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EInventoryActionType@@@Z
@@ -9512,6 +9514,7 @@ address	set	witnessed_by_other_row	symbol
 013b876c	egod	y	?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA
 013b8770	egod	y	?BackBufferHeight@CUIScreenUnitConverter@NUISystem@@0MA
 013b877c	egod	y	?ScriptDebugString@@3VCWideString@@A
+013b879c	egod	y	?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A
 013b87ac	egod	y	?PWordWrapFont@CSubtitleRenderer@@0PBVCFontBank@@B
 013b8998	egod	y	?PFont@CProgressDisplay@@0V?$CCountedPointer@VCFontBank@@@@A
 013b89a8	egod	y	?NoLookups@CThingSearchTools@@2KA

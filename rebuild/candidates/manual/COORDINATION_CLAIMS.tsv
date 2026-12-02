@@ -1298,3 +1298,10 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C41C40	author	done	Re-ported GameCODA SDK owner, verified retail bytes and separately linked native test.
 2026-12-02	B	0x00C27550	author	done	Shared the SDK C API with the caller and verified 139 bytes and 258 native cases.
 2026-12-02	B	0x006804C0	author	claimed	Reconcile the original CSimVoice reaction-speech map owner with its two donor modules and retail const instantiation.
+2026-12-02	B	0x004193C4	author	done	Verified the shared PClass or Boost implementation with its production-linked fixture and physical-unit link.
+2026-12-02	B	0x0044C71F	author	done	Verified the shared PClass or Boost implementation with its production-linked fixture and physical-unit link.
+2026-12-02	B	0x0044C6B0	author	done	Verified the shared PClass or Boost implementation with its production-linked fixture and physical-unit link.
+2026-12-02	B	0x0044C6B6	author	done	Verified the shared PClass or Boost implementation with its production-linked fixture and physical-unit link.
+2026-12-02	B	0x0121A389	author	done	Verified the shared PClass or Boost implementation with its production-linked fixture and physical-unit link.
+2026-12-02	B	0x01228BA2	author	done	Verified the shared PClass or Boost implementation with its production-linked fixture and physical-unit link.
+2026-12-02	B	0x0064822A	author	done	Park50 verified on 3077 with a production-linked fixture.

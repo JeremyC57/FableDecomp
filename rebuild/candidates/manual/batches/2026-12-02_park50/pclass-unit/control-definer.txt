@@ -1,0 +1,5 @@
+## set 0: 1 objects, duplicates 0
+## set 1: 2 objects, duplicates 1
+  DUP ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A planted_duplicate.obj 0121a389.obj;
+## added by set 1: 1
+  NEWDUP ?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A planted_duplicate.obj 0121a389.obj;

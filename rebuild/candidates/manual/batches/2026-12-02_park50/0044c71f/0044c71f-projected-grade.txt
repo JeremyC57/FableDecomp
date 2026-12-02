@@ -1,0 +1,3 @@
+exact source 0044c71f.cpp b427251c4c036a2f6341f6557a72b73b5b6d0c96f44763c69fa48018d6e4c0a9
+strict leaf ?Set@CGameDefinitionManager@@SIXPAV1@@Z bytes 12 masked equality PASS
+relocations 2 hard 0 warnings 0 literal mismatches 0

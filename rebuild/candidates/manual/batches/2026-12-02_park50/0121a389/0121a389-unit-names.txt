@@ -1,0 +1,4 @@
+OK   004012bc +6     split_fixable    _atexit   [landed: _atexit_impl]
+OK   0121a389 self   agree_pdb        `dynamic initializer for 'CGameDefinitionManager::PClass''
+OK   01228ba2 +1     agree_pdb        `dynamic atexit destructor for 'CGameDefinitionManager::PClass''
+NAME_GATE PASS

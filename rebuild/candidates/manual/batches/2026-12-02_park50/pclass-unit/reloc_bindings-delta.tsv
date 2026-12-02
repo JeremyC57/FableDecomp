@@ -1,0 +1,6 @@
+action	symbol	target	address
+remove	?Allocate@CAllocator@@QAEPAXI@Z	00450142	0044c71f
+remove	?g_allocator@@3UCAllocator@@A	013b879c	0044c71f
+add	?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z	00450142	0044c71f
+add	?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A	013b879c	0044c71f
+add	`dynamic atexit destructor for 'CGameDefinitionManager::PClass''	01228ba2	0121a389

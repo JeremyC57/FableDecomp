@@ -1,0 +1,2 @@
+OK   004193c4 self   agree_pdb        ?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z
+NAME_GATE PASS

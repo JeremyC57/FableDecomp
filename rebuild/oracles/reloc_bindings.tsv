@@ -216,8 +216,6 @@ fpair_00a03bb0	00a03bb0	00445920
 ??_7CGuildMasterDef@@6B@	01232a84	0044c66d
 ??_7CSummonerDef@@6B@	01232aec	0044c683
 ??_7CExplosiveTrailDef@@6B@	01232b54	0044c699
-?Allocate@CAllocator@@QAEPAXI@Z	00450142	0044c71f
-?g_allocator@@3UCAllocator@@A	013b879c	0044c71f
 ??_7CThingMultiArrowShotDef@@6B@	01232bbc	0044f607
 ??0CBase_0044c0c0@@QAE@XZ	0044c0c0	004e284b
 ?LTextTreeWalkThrough_BuildTreeArray@@YIXPAULTextTreeWalkThrough@@UNodeArg@@@Z	004506ed	004506ed
@@ -40828,3 +40826,8 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ?CODA@@3VCCodaContext@@A	0143bb58	00c33690
 ??8CNavigationInput@@QBE_NABV0@@Z	006ccf70	006cbac0
 ?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z	00c41320	00c33fd0
+?Reset@?$CCountedPointer@VCGameDefinitionManager@@@@QAEXPAVCGameDefinitionManager@@@Z	00450142	0044c71f
+?PClass@CGameDefinitionManager@@1V?$CCountedPointer@VCGameDefinitionManager@@@@A	013b879c	0044c71f
+`dynamic atexit destructor for 'CGameDefinitionManager::PClass''	01228ba2	0121a389
+?GetExperienceMultiplierFallbackIndex@CTCHeroExperience@@QBEJXZ	006d7e10	0064822a
+?GetExperiencePickupMultiplierCurrentLevelFractionComplete@CTCHeroExperience@@QBEMXZ	006d63f0	0064822a

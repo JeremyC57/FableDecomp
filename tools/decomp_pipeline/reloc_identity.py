@@ -61,6 +61,15 @@ def bindings_table(root):
                 _BINDINGS.setdefault(r["symbol"], (int(r["target"], 16), r["address"]))
     return _BINDINGS
 
+def binding_spelling(root, addr, symbol, target):
+    # A verified local target has a TU-specific PDB identity in the table.
+    if symbol == "_$E2":
+        import compiler_locals as locals_
+        record = locals_.declaration(root, addr, locals_.INIT)
+        if record and target == int(record["destructor"], 16):
+            return locals_.pdb_name(record, symbol)
+    return symbol
+
 def record_bindings(root, addr, pairs):
     """Append this row's (symbol, target) pairs to the catalog-wide table (new symbols only)."""
     p = Path(root) / "rebuild" / "oracles" / "reloc_bindings.tsv"
@@ -69,6 +78,7 @@ def record_bindings(root, addr, pairs):
     with open(p, "a", encoding="utf-8", newline="") as f:
         if new: f.write("symbol\ttarget\taddress\n")
         for sym, t in sorted(set(pairs)):
+            sym = binding_spelling(root, addr, sym, t)
             if sym not in tbl:
                 f.write(f"{sym}\t{t:08x}\t{addr}\n"); tbl[sym] = (t, addr)
 
@@ -241,6 +251,18 @@ def check(root, objdump, objpath, leaf, addr, retail, roff=0, built=None):
     rel, lab_off = function_relocs(objdump, objpath, leaf, len(retail) + roff, with_labels=True)
     if rel is None: return ([], ["RELOC_UNCHECKED: no object block of the retail length (multi-block TU)"], [])
     pairs = []; sym2t = {}; t2sym = {}; hard = []
+    registered = None
+    if leaf in ("_$E1", "_$E2"):
+        import compiler_locals as locals_
+        registered = locals_.declaration(root, addr, leaf)
+        if registered:
+            problem = locals_.prove(root, objpath, registered)
+            oracle = locals_._oracles(root).get(int(addr, 16))
+            if roff or not oracle or retail != oracle[1]:
+                problem = "caller-selected retail span differs from the named physical oracle"
+            if problem:
+                hard.append(f"RELOC_LOCAL: {addr} {problem}")
+                registered = None
     for off, kind, sym in rel:
         off -= roff
         if off < 0 or off + 4 > len(retail): continue
@@ -266,6 +288,8 @@ def check(root, objdump, objpath, leaf, addr, retail, roff=0, built=None):
     tbl = bindings_table(root); labs = labels(root)
     for sym, ts in sym2t.items():
         t = next(iter(ts))
+        if registered and leaf == "_$E1" and sym == "_$E2" and t == int(registered["destructor"], 16):
+            continue
         if sym in tbl and tbl[sym][0] != t and not sym.startswith("??_7"):
             warn.append(f"RELOC_CONFLICT: {sym} -> {t:08x} here, {tbl[sym][0]:08x} in landed {tbl[sym][1]}")
         lab = labs.get(t)
@@ -318,7 +342,7 @@ def retail_bytes(exe, va, n):
         if sva <= va and va + n <= sva + rawsize: return d[rawptr + va - sva: rawptr + va - sva + n]
     return None
 
-def coff_read(path):
+def coff_read(path, relocation_types=False):
     """Minimal COFF reader: (sections, symbols). sections[i] = dict(name, data, chars, relocs={offset: symbol index});
     symbols = {index: dict(name, value, sec (1-based section number), cls)}."""
     d = Path(path).read_bytes()
@@ -336,11 +360,12 @@ def coff_read(path):
         chars = struct.unpack_from("<I", d, h + 36)[0]
         data = b"" if chars & 0x80 else d[ptr:ptr + size]
         rel = {struct.unpack_from("<I", d, prel + 10 * k)[0]: struct.unpack_from("<I", d, prel + 10 * k + 4)[0] for k in range(nrel)}
-        secs.append({"name": nm, "data": data, "size": size, "chars": chars, "relocs": rel})
+        types = {struct.unpack_from("<I", d, prel + 10 * k)[0]: struct.unpack_from("<H", d, prel + 10 * k + 8)[0] for k in range(nrel)} if relocation_types else {}
+        secs.append({"name": nm, "data": data, "size": size, "chars": chars, "relocs": rel, "reloc_types": types})
     syms = {}; i = 0
     while i < nsym:
-        o = psym + 18 * i; val, sec, _, cls, naux = struct.unpack_from("<IhHBB", d, o + 8)
-        syms[i] = {"name": sname(d[o:o + 8]), "value": val, "sec": sec, "cls": cls}; i += 1 + naux
+        o = psym + 18 * i; val, sec, typ, cls, naux = struct.unpack_from("<IhHBB", d, o + 8)
+        syms[i] = {"name": sname(d[o:o + 8]), "value": val, "sec": sec, "cls": cls, "type": typ}; i += 1 + naux
     return secs, syms
 
 def _cstring(b, wide):

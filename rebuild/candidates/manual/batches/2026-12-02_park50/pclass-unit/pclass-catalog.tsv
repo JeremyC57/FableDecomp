@@ -1,0 +1,5 @@
+address	previous	proposal
+004193c4	CCountedPointer<CEditTransactionBase>::DeleteData	boost::scoped_ptr<CGamePlayerInterface>::reset
+0044c71f	CEngineSubPrimitiveBase::operator_new	CGameDefinitionManager::Set
+01228ba2	_global::Static__Dest_val_std__allocator_CCountedPointer_on_013b879c_01228ba2	`dynamic atexit destructor for 'CGameDefinitionManager::PClass''
+0121a389	_global::g_global_0121a389	`dynamic initializer for 'CGameDefinitionManager::PClass''
