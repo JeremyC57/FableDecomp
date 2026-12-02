@@ -51,3 +51,6 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 00a1d6e0	?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 008de7a0	?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
 0064fdb4	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00a23190	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00a22e10	?MakePerpendicular@CRightHandedSet@@QAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
+004c22c0	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z	fablewin	Ego_d,FableWin

@@ -1,0 +1,5 @@
+## set 0: 1 objects, duplicates 0
+## set 1: 2 objects, duplicates 1
+  DUP ?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z planted-copy.obj 00a23190.obj;
+## added by set 1: 1
+  NEWDUP ?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z planted-copy.obj 00a23190.obj;

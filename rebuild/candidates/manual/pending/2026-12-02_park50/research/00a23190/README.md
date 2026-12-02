@@ -1,0 +1,1 @@
+The original donor-local investigation led to a verified 1,508-byte interpolation and its two physical co-owners. The stock compiler receipts, per-copy comparisons, and independent geometry fixture are in [the completed matrix unit](../../../../batches/2026-12-02_park50/right-handed-set-unit/GATES.md).

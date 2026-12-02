@@ -1,0 +1,3 @@
+004c22c0 C3DVector::Interpolate MATCH
+OK   004c22c0 self   agree_pdb        ?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z
+NAME_GATE PASS

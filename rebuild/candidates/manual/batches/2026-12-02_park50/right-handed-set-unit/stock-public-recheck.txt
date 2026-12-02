@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a22e10   RELOCATION_MATCH PASS   MakePerpendicular
+004c22c0   MATCH            PASS   Interpolate
+
+WINS: 2
+  00a22e10 RELOCATION_MATCH CRightHandedSet::?MakePerpendicular@CRightHandedSet@@QAEXXZ
+  004c22c0 MATCH C3DVector::?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z

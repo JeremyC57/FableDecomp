@@ -1,19 +1,41 @@
-#include <cstdio>
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() {}
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
-    C3DVector operator+(const C3DVector& o) const { return C3DVector(X + o.X, Y + o.Y, Z + o.Z); }
-    C3DVector operator*(float f) const { return C3DVector(X * f, Y * f, Z * f); }
-    C3DVector Interpolate(const C3DVector& to, float t) const { return (to - *this) * t + *this; }
-};
-
-int main()
-{
-    C3DVector a(1.0f, -3.0f, 4.0f), b(3.0f, 1.0f, 6.0f);
-    C3DVector r = a.Interpolate(b, 0.5f);
-    if (r.X != 2.0f || r.Y != -1.0f || r.Z != 5.0f) { std::printf("004c22c0_TEST FAIL\n"); return 1; }
-    std::printf("004c22c0_TEST PASS\n");
+// Exercise the native const-return member with distinct operands, an aliased target and extrapolation.
+#include <stdio.h>
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_INTERPOLATE_DECLARATION
+#include "engine/C3DVector.h"
+int main() {
+    unsigned cases = 0;
+    for (int x = -5; x <= 5; ++x) {
+        for (int y = -4; y <= 4; ++y) {
+            C3DVector a((float)x, (float)y, (float)(x-y));
+            C3DVector b((float)(y+2), (float)(x-3), (float)(x+y));
+            for (int k = -3; k <= 10; ++k) {
+                float t = k * .125f;
+                C3DVector result = a.Interpolate(b,t);
+                C3DVector alias = a.Interpolate(a,t);
+                if (result.X != a.X+(b.X-a.X)*t ||
+                    result.Y != a.Y+(b.Y-a.Y)*t ||
+                    result.Z != a.Z+(b.Z-a.Z)*t ||
+                    alias.X != a.X || alias.Y != a.Y || alias.Z != a.Z)
+                    return 1;
+                ++cases;
+            }
+        }
+    }
+    printf("004c22c0_TEST PASS (%u cases)\n", cases);
     return 0;
+}
+
+// The graphic-appearance object also emits RefreshPrimitivePos. A direct vector
+// interpolation must never enter the scene-level path.
+#include <stdlib.h>
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_PASS22_INTERPOLATE
+#define FABLE_RETAIL_CRIGHTHANDEDSET_SET
+#include "engine/CRightHandedSet.h"
+class CEnginePrimitivePrepareInfo;
+const CEnginePrimitivePrepareInfo* g_pCurrentPrimitivePrepareInfo = 0;
+CRightHandedSet CRightHandedSet::Interpolate(const CRightHandedSet&,float) const {
+    abort();
+    return *this;
 }

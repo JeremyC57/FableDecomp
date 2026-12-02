@@ -251,9 +251,15 @@ public:
     // Original PDB signature and donor01D09580: this + scaled displacement.
     const C3DVector Interpolate(const C3DVector& vector,float interp)const{return *this+(vector-*this)*interp;}
 #endif
-#if defined(FABLE_RETAIL_C3DVECTOR_INTERPOLATE) && !defined(FABLE_RETAIL_CPARTICLE_SPRITE)
+#if defined(FABLE_RETAIL_C3DVECTOR_INTERPOLATE_DECLARATION)
+    const C3DVector Interpolate(const C3DVector& vector, float interp) const;
+#elif defined(FABLE_RETAIL_C3DVECTOR_INTERPOLATE) && !defined(FABLE_RETAIL_CPARTICLE_SPRITE)
     // ?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z (FableWin donor 0x01D09580): the same body without the CParticle opt-in set;
     // RenderSpriteTrail 0x00BCA950 expands it (tangent .Y/.Z read through one strength-reduced address in both the subtract and the add, 0x00BCB215).
+#ifdef FABLE_RETAIL_RIGHTHANDEDSET_INTERPOLATE_PASS30
+    // The two calls in the native basis interpolation expand the 85-byte vector member.
+    FABLE_FORCEINLINE
+#endif
     const C3DVector Interpolate(const C3DVector& vector,float interp)const{return *this+(vector-*this)*interp;}
 #endif
 #ifdef FABLE_RETAIL_C3DVECTOR_CLEAR

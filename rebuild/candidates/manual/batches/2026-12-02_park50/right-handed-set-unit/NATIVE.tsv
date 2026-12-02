@@ -1,0 +1,14 @@
+check	count	result	details
+00a23190	254	PASS	Stock native production-linked entry point
+00a22e10	692	PASS	Stock native production-linked entry point
+004c22c0	1386	PASS	Stock native production-linked entry point
+production joint run 1	9692	PASS	7614 rotation and vector-branch cases, 1386 direct vector interpolation cases, 692 direct basis normalisations.
+production joint run 2	9692	PASS	7614 rotation and vector-branch cases, 1386 direct vector interpolation cases, 692 direct basis normalisations.
+reverse joint run 1	9692	PASS	7614 rotation and vector-branch cases, 1386 direct vector interpolation cases, 692 direct basis normalisations.
+reverse joint run 2	9692	PASS	7614 rotation and vector-branch cases, 1386 direct vector interpolation cases, 692 direct basis normalisations.
+alone	0	EXPECTED_LINK_FAILURE	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z, ?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z, ?MakePerpendicular@CRightHandedSet@@QAEXXZ
+missing_basis	0	EXPECTED_LINK_FAILURE	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z, ?MakePerpendicular@CRightHandedSet@@QAEXXZ
+missing_rotation	0	EXPECTED_LINK_FAILURE	?SetFromRotationMatrix@CQuaternion@@QAEXABVCMatrix3x4@@@Z
+Portable GNU 64-bit joint	9692	PASS	Same source files and arithmetic expectations.
+Portable GNU 32-bit execution	9692	PASS	32-bit i386 static production group under QEMU, four separately compiled translation units.
+Portable GNU 32-bit syntax	8	PASS	Three sources, three row fixtures, joint fixture and expanded joint fixture.

@@ -1,0 +1,5 @@
+change	row
+removed	004c22c0	?Interpolate@C3DVector@@QBE?AV1@ABV1@M@Z	MATCH	Interpolate
+added	004c22c0	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z	MATCH	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z
+added	00a22e10	?MakePerpendicular@CRightHandedSet@@QAEXXZ	RELOCATION_MATCH	?MakePerpendicular@CRightHandedSet@@QAEXXZ
+added	00a23190	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z	RELOCATION_MATCH	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z

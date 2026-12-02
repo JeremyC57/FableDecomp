@@ -1,0 +1,4 @@
+address	retail_length	source_and_flags	identity_evidence
+00a23190	1508	lib_right_handed_set.obj, RTM 3077 /O2 /Oy /W3	Ego_r and FableWin Interpolate. Debug 031E1F60 constructs the matrix then quaternion on each side, calls SetSlerp, and converts the result. Native fast branch tests the destination Up twice.
+00a22e10	358	lib_right_handed_set.obj, RTM 3077 /O2 /Oy /W3	FableWin 031E2370 calls forward normalisation, Up.Dot(Forward), scalar multiplication, subtraction assignment, then up normalisation; both original PDBs place it in the basis unit.
+004c22c0	85	tc_graphic_appearance.obj, RTM 3077 /O2 /Oy /W3	FableWin 01D09580 returns const C3DVector. It calls subtraction on the target, scalar multiplication on that result, then addition on this. All eleven historical const-return emitters match. Existing 004BC340 remains exact at 202 bytes and two bindings.

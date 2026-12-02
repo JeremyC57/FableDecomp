@@ -1,0 +1,7 @@
+00a23190 CRightHandedSet::Interpolate RELOCATION_MATCH
+OK   00a22e10 +12b   agree_pdb        ?MakePerpendicular@CRightHandedSet@@QAEXXZ
+OK   00a23190 self   agree_pdb        ?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z
+OK   00a88de0 +1c9   agree_pdb        ?SetFromRotationMatrix@CQuaternion@@QAEXABVCMatrix3x4@@@Z
+OK   013cb530 +32e   agree_pdb        ?GFastArcCosTable@@3PAMA
+OK   013cd550 +3b7   split_fixable    ?GFastCosTable@@3PAMA   [landed: ?g_CosTable@@3PAMA]
+NAME_GATE PASS

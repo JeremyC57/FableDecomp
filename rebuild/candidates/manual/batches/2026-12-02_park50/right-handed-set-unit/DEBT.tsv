@@ -1,0 +1,10 @@
+address	origin	assessment
+0049ce00	R-WFM2-DUP	An existing strong definition and byte-identical pick-any copies precede this group. 7 selected definitions including the new unit match the native bytes and strict relocation targets.
+0049cf80	R-WFM2-DUP	An existing strong definition and byte-identical pick-any copies precede this group. 6 selected definitions including the new unit match the native bytes and strict relocation targets.
+004bbe10	R-WFM2-DUP	An existing strong definition and byte-identical pick-any copies precede this group. 4 selected definitions including the new unit match the native bytes and strict relocation targets.
+007767a0	R-WFM2-DUP	An existing strong definition and byte-identical pick-any copies precede this group. 4 selected definitions including the new unit match the native bytes and strict relocation targets.
+00a147e0	R-WFM2-DUP	An existing strong definition and byte-identical pick-any copies precede this group. 6 selected definitions including the new unit match the native bytes and strict relocation targets.
+00a22530	R-WFM2-DUP	An existing strong definition and byte-identical pick-any copies precede this group. 6 selected definitions including the new unit match the native bytes and strict relocation targets.
+00a22590	R-WFM2-DUP	An existing strong definition and byte-identical pick-any copies precede this group. 3 selected definitions including the new unit match the native bytes and strict relocation targets.
+LINK 7.10	existing LNK4078	Both native production link orders report the inherited runtime .rdata section attribute warning. The three production objects and fixture contain only read-only .rdata sections. The same diagnostic is recorded on the previously published 0044C6B0 and 008FCA40 links.
+013cd550	existing split_fixable	Interpolate binds the PDB spelling GFastCosTable. The earlier alternate spelling remains in the existing queue. No additional or worsened OPEN targets.

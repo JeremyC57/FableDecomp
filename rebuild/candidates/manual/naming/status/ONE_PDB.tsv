@@ -597,6 +597,7 @@ address	set	witnessed_by_other_row	symbol
 004bbbc0	fablewin	n	?Sort@?$CVectorMap@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@V?$CKeyPairCompareLess@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@@@@QAEXXZ
 004c20d0	fablewin	n	??0C3DPositionInterpolator@@QAE@XZ
 004c2110	fablewin	n	??0C3DOrientationInterpolator@@QAE@XZ
+004c22c0	fablewin	n	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z
 004c24c0	fablewin	y	??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ
 004c3000	fablewin	y	??0CEngineMeshEffectOutlineSmooth@@QAE@MMABVCRGBColour@@EJJ@Z
 004c42d0	fablewin	n	??0?$map@PAXVCRGBColour@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCRGBColour@@@std@@@3@@std@@QAE@XZ

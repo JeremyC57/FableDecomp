@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a23190   RELOCATION_MATCH PASS   Interpolate
+
+WINS: 1
+  00a23190 RELOCATION_MATCH CRightHandedSet::?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CRightHandedSet_Interpolate_00a23190

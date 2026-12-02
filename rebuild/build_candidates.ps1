@@ -406192,6 +406192,13 @@ $catalog = @(
         TestSource = '00/64/NPlayerGuiCDrawQuestInfoCQuestInfoElementBar_DrawAt_0064fdb4_test.cpp'
         PassPattern = '0064fdb4_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a23190'
+        Module = 'CRightHandedSet'
+        Source = '00/a2/CRightHandedSet_Interpolate_00a23190.cpp'
+        TestSource = '00/a2/CRightHandedSet_Interpolate_00a23190_test.cpp'
+        PassPattern = '00a23190_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

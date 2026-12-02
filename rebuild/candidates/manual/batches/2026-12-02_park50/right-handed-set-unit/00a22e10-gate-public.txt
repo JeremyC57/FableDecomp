@@ -1,0 +1,4 @@
+00a22e10 CRightHandedSet::MakePerpendicular RELOCATION_MATCH
+OK   00a22e10 self   agree_pdb        ?MakePerpendicular@CRightHandedSet@@QAEXXZ
+OK   013ce558 +117   agree_pdb        ?GFastOneOverSqrtTable@@3PAKA
+NAME_GATE PASS

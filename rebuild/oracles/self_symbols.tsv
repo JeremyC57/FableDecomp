@@ -2659,7 +2659,7 @@ address	symbol	status	leaf_given
 004c2070	?CopyBackward_SElement12_004c2070@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	CopyBackward_SElement12_004c2070
 004c20f0	??_GC3DPositionInterpolator@@UAEPAXI@Z	RELOCATION_MATCH	??_GC3DPositionInterpolator@@UAEPAXI@Z
 004c2130	?ScalarDeletingDestructor@C3DOrientationInterpolator@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-004c22c0	?Interpolate@C3DVector@@QBE?AV1@ABV1@M@Z	MATCH	Interpolate
+004c22c0	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z	MATCH	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z
 004c29f0	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 004c2ad0	??$__uninitialized_copy@PBVCMeshInfo@NGraphicAppearance@@PAV12@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PBV12@0PAV12@ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PBVCMeshInfo@NGraphicAppearance@@
 004c2b60	??$swap@VCUnprovenElement12_004c2b60@@@std@@YIXAAVCUnprovenElement12_004c2b60@@0@Z	MATCH	??$swap@VCUnprovenElement12_004c2b60@@@std@@
@@ -28933,3 +28933,5 @@ address	symbol	status	leaf_given
 008e38d0	?_M_clear@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXXZ
 008de7a0	?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ
 0064fdb4	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+00a22e10	?MakePerpendicular@CRightHandedSet@@QAEXXZ	RELOCATION_MATCH	?MakePerpendicular@CRightHandedSet@@QAEXXZ
+00a23190	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z	RELOCATION_MATCH	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z

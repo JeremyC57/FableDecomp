@@ -1,0 +1,11 @@
+address	size	masked_differences	strict_bindings	warnings	symbol
+0049cf80	43	0	0	0	??0CRightHandedSet@@QAE@ABV0@@Z
+00a22530	88	0	2	0	?GFFastArcCos@@YIMM@Z
+00a147e0	86	0	2	0	?GFFastSin@@YIMM@Z
+0049ce00	55	0	0	0	?GetRight@CRightHandedSet@@QBE?AVC3DVector@@XZ
+004bbe10	50	0	0	0	?Init@CRightHandedSet@@QAEXABVC3DVector@@0@Z
+004c22c0	85	0	0	0	?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z
+00a23190	1508	0	9	0	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z
+00a22e10	358	0	2	0	?MakePerpendicular@CRightHandedSet@@QAEXXZ
+007767a0	127	0	0	0	?Set@CMatrix3x4@@QAEXABVCRightHandedSet@@ABVC3DVector@@@Z
+00a22590	514	0	6	0	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z

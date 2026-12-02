@@ -1,0 +1,15 @@
+alone
+joint_all_test.obj : error LNK2019: unresolved external symbol "public: void __thiscall CRightHandedSet::MakePerpendicular(void)" (?MakePerpendicular@CRightHandedSet@@QAEXXZ) referenced in function _main
+joint_all_test.obj : error LNK2019: unresolved external symbol "public: class C3DVector const __thiscall C3DVector::Interpolate(class C3DVector const &,float)const " (?Interpolate@C3DVector@@QBE?BV1@ABV1@M@Z) referenced in function _main
+joint_all_test.obj : error LNK2019: unresolved external symbol "public: class CRightHandedSet __thiscall CRightHandedSet::Interpolate(class CRightHandedSet const &,float)const " (?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z) referenced in function _main
+alone.exe : fatal error LNK1120: 3 unresolved externals
+
+missing_basis
+004bc340.obj : error LNK2019: unresolved external symbol "public: class CRightHandedSet __thiscall CRightHandedSet::Interpolate(class CRightHandedSet const &,float)const " (?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z) referenced in function "public: class CRightHandedSet __thiscall C3DOrientationInterpolator::GetInterpolated(float)const " (?GetInterpolated@C3DOrientationInterpolator@@QBE?AVCRightHandedSet@@M@Z)
+joint_all_test.obj : error LNK2001: unresolved external symbol "public: class CRightHandedSet __thiscall CRightHandedSet::Interpolate(class CRightHandedSet const &,float)const " (?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z)
+joint_all_test.obj : error LNK2019: unresolved external symbol "public: void __thiscall CRightHandedSet::MakePerpendicular(void)" (?MakePerpendicular@CRightHandedSet@@QAEXXZ) referenced in function _main
+missing_basis.exe : fatal error LNK1120: 2 unresolved externals
+
+missing_rotation
+00a23190.obj : error LNK2019: unresolved external symbol "public: void __thiscall CQuaternion::SetFromRotationMatrix(class CMatrix3x4 const &)" (?SetFromRotationMatrix@CQuaternion@@QAEXABVCMatrix3x4@@@Z) referenced in function "public: class CRightHandedSet __thiscall CRightHandedSet::Interpolate(class CRightHandedSet const &,float)const " (?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z)
+missing_rotation.exe : fatal error LNK1120: 1 unresolved externals
