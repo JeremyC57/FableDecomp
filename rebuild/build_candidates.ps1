@@ -406077,6 +406077,14 @@ $catalog = @(
         TestSource = '00/8d/NCreatureModeCModeSummonerLightningOrb_FrameUpdate_008dfb00_test.cpp'
         PassPattern = '008dfb00_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '006a40d0'
+        Module = 'CInputProcessJumpingAndRolling'
+        Source = '00/6a/CInputProcessJumpingAndRolling_ProcessRolling_006a40d0.cpp'
+        TestSource = '00/6a/CInputProcessJumpingAndRolling_ProcessRolling_006a40d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '006a40d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

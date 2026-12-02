@@ -40817,3 +40817,10 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?UpdateSceneForPreload@CEnginePrimitiveAttachmentManager@@QAEXXZ	00b3a0d0	00b277a0
 ??0CCreatureAction_SummonerLightningOrbOutOf@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z	008cbe10	008dfb00
 ??0CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@QAE@AAVCThingCreatureBase@@@Z	008cbea0	008dfb00
+?GCheatModeEnableDoubleTapRoll@NGlobalConsole@@3_NA	013b86ee	006a40d0
+?ProcessAnalogJoystickAxis@CInputProcessGameBase@@IBEXAAM@Z	00687a80	006a40d0
+?clear@?$_List_base@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAEXXZ	0048c6d0	006a40d0
+?clear@?$_List_base@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXXZ	0048c700	006a40d0
+?push_back@?$list@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAEXABU?$pair@VC2DVector@@J@2@@Z	006a4a70	006a40d0
+?push_back@?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXABVC3DVector@@@Z	006a4ab0	006a40d0
+_ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+006a40d0   RELOCATION_MATCH PASS   ProcessRolling
+
+WINS: 1
+  006a40d0 RELOCATION_MATCH CInputProcessJumpingAndRolling::?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CInputProcessJumpingAndRolling_ProcessRolling_006a40d0

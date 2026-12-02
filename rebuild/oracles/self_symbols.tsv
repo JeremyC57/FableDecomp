@@ -28898,3 +28898,4 @@ address	symbol	status	leaf_given
 008637d0	?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ	RELOCATION_MATCH	?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ
 00b277a0	?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z	RELOCATION_MATCH	?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z
 008dfb00	?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ
+006a40d0	?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z

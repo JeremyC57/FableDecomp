@@ -21,3 +21,4 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 008637d0	?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
 00b277a0	?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 008dfb00	?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
+006a40d0	?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin

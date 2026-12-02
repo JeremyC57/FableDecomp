@@ -1,0 +1,10 @@
+## set 0: 33 objects, duplicates 3
+  DUP ??0CGameEvent@@QAE@J@Z 0068e510.obj 004159b0.obj;
+  DUP ??0CGameEvent@@QAE@J@Z 0068f470.obj 004159b0.obj;
+  DUP ??0CGameEvent@@QAE@J@Z 00691d70.obj 004159b0.obj;
+## set 1: 34 objects, duplicates 4
+  DUP ??0CGameEvent@@QAE@J@Z 0068e510.obj 004159b0.obj;
+  DUP ??0CGameEvent@@QAE@J@Z 0068f470.obj 004159b0.obj;
+  DUP ??0CGameEvent@@QAE@J@Z 00691d70.obj 004159b0.obj;
+  DUP ??0CGameEvent@@QAE@J@Z 006a40d0.obj 004159b0.obj;
+## added by set 1: 0

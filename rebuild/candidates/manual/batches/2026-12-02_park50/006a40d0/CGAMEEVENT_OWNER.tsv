@@ -1,0 +1,6 @@
+address	comdat_selection	bytes	same_body_as_candidate	same_relocation_records_as_candidate
+006a40d0	2	27	True	True
+004159b0	1	27	True	True
+0068f470	2	27	True	True
+0068e510	2	27	True	True
+00691d70	2	27	True	True

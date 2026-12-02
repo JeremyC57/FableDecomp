@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006a40d0   RELOCATION_MATCH[/GS] PASS   ProcessRolling
+
+WINS: 1
+  006a40d0 RELOCATION_MATCH[/GS] CInputProcessJumpingAndRolling::?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z

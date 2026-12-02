@@ -9498,6 +9498,7 @@ address	set	witnessed_by_other_row	symbol
 013b8674	egod	y	?GRunLUAScript@@3VCCharString@@A
 013b86dc	egod	y	?DebugExpressionsUseSpriteOverrideText@NGlobalConsole@@3_NA
 013b86ec	egod	y	?GJossTestPhysics@NGlobalConsole@@3_NA
+013b86ee	egod	y	?GCheatModeEnableDoubleTapRoll@NGlobalConsole@@3_NA
 013b86ef	egod	y	?GCheatModeEnableRemoveProjectileModeWhenHit@NGlobalConsole@@3_NA
 013b86f8	egod	y	?GDebugPlaySpeechForNarratorName@@3VCCharString@@A
 013b86fc	egod	y	?XBPerfLogFileName@NGlobalConsole@@3VCCharString@@A

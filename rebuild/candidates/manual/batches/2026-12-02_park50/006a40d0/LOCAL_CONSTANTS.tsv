@@ -1,0 +1,5 @@
+donor	module	stream	name	record_kind	CV_type	segment	offset	value_if_immediate
+Ego_r	release\input_process_jumping_and_rolling.obj	0x1da	ROLL_MAGNITUDE_CUTOFF	S_LDATA32	0x276b	2	0x4dcd4	-
+Ego_r	release\input_process_jumping_and_rolling.obj	0x1da	PULSE_LIFETIME	S_LDATA32	0x2a2b	2	0x4dcd8	-
+FableWin	debug\input_process_jumping_and_rolling.obj	0x1d7	ROLL_MAGNITUDE_CUTOFF	S_LDATA32	0x2447	3	0x191180	-
+FableWin	debug\input_process_jumping_and_rolling.obj	0x1d7	PULSE_LIFETIME	S_LDATA32	0x23dd	3	0x191184	-

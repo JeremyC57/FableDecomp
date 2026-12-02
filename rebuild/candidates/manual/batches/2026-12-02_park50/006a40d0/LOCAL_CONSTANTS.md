@@ -1,0 +1,3 @@
+# Rolling cutoff provenance
+
+Both original PC donor modules place ROLL_MAGNITUDE_CUTOFF and PULSE_LIFETIME together as static data, four bytes apart. The type modifiers for the first name resolve to const float in both databases (primitive 0x40, modifier bit 1). The second name is const long (primitive 0x12). The generated 32-bit object has both COFF locals, storage class 3, in the same relative positions. The production primary reads physical 0125D03C, whose floating value is 0.8f. The initial naked name checker classifies the COFF spelling `_ROLL_MAGNITUDE_CUTOFF` as unverified because it lacks the original module-local records. `LOCAL_CONSTANTS.tsv` records their provenance.
