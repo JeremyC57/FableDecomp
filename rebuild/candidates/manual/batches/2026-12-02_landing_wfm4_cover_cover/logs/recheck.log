@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0097b3f0   RELOCATION_MATCH PASS   CCreatureAction_JumpOutFromCover
+
+WINS: 1
+  0097b3f0 RELOCATION_MATCH CCreatureAction_JumpOutFromCover::??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0097b3f0	ACCEPT	??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	WM4COVER unit COVER: owner port onto the header's inline CCreatureAction_JumpOutFromCover ctor (GOTCHAS nf86 / nf88, the 0x00B9C110 local-object form): drops FABLE_RETAIL_JUMP_OUT_FROM_COVER_OWNER_PASS30, so the leaf COMDAT goes NoDuplicates -> Any (raw-equal, 117 bytes, 6 relocations) and the new row 0x0097A1B0 links beside it; self unchanged

@@ -1,0 +1,5 @@
+0097b3f0	??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	Any	0097a1b0.obj
+006961f0	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	Any	0097a1b0.obj
+0069ce20	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	Any	0097a1b0.obj
+0091f990	??$?0VCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	Any	0097a1b0.obj
+0048a4f0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	Any	0097a1b0.obj

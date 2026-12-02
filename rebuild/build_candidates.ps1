@@ -405915,6 +405915,13 @@ $catalog = @(
         TestSource = '00/eb/NScriptCVOracleScriptCVOWoman_Main_00ebe620_test.cpp'
         PassPattern = '00ebe620_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0097a1b0'
+        Module = 'CAIStateGroup_CreatureTakeCover'
+        Source = '00/97/CAIStateGroupCreatureTakeCover_MoveFromCoverToFiringPosition_0097a1b0.cpp'
+        TestSource = '00/97/CAIStateGroupCreatureTakeCover_MoveFromCoverToFiringPosition_0097a1b0_test.cpp'
+        PassPattern = '0097a1b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

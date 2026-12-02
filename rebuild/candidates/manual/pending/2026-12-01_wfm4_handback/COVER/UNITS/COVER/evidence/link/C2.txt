@@ -1,0 +1,9 @@
+## set 0: 77 objects, duplicates 2 
+  DUP ??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ 01214f80.obj 00c3cf40.obj;
+  DUP ??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ 01214f88.obj 00c3cf40.obj;
+## set 1: 78 objects, duplicates 3 
+  DUP ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z head_owner_0097b3f0.obj 0097b3f0.obj;
+  DUP ??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ 01214f80.obj 00c3cf40.obj;
+  DUP ??1CAIStateGroup_CreatureUseCoverBase@@QAE@XZ 01214f88.obj 00c3cf40.obj;
+## added by set 1: 1
+  NEWDUP ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z head_owner_0097b3f0.obj 0097b3f0.obj;

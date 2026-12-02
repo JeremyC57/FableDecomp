@@ -1,0 +1,9 @@
+tag	line	address	unit_row	relation	action	note
+nf293	301	0x00857F30	0097b3f0	relocation target 0x00857F30 (CCombatActionBase ctor), column 2	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf293	311	0x00855AF0	0097b3f0	relocation target 0x00857F30 (CCombatActionBase ctor), column 3	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf303	574	0x0099EAE0	0097b3f0	relocation target 0x0099EAE0 (~CCharString), column 2	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf314	1342	0x0099EBF0	0097b3f0	relocation target 0x0099EBF0 (CCharString ctor), column 2	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf406	3059	0x0066122E	0097b3f0	relocation target 0x0099EBF0 (CCharString ctor), column 4	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf404	3064	0x0099B510 0x0099EAE0	0097b3f0	relocation target 0x0099EAE0 (~CCharString), column 2,4	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf418	3131	0x00438570	0097b3f0	relocation target 0x0099EAE0 (~CCharString), column 4	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf418	3131	0x00438570	0097b3f0	relocation target 0x0099EBF0 (CCharString ctor), column 4	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows

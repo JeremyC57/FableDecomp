@@ -1,0 +1,3 @@
+symbol	target	witness
+?GetAnimationIndex@CCombatActionBase@@UBEJXZ	008565b0	0097b3f0
+?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ	008565d0	0097b3f0

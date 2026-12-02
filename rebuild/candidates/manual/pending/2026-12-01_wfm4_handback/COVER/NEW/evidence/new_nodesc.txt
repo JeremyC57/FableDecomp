@@ -1,0 +1,20 @@
+0097a1b0 CAIStateGroup_CreatureTakeCover::MoveFromCoverToFiringPosition RELOCATION_MATCH
+OK   004c1060 +49    agree_pdb        ?GetFocalPos@CTCGraphicAppearance@NGraphicAppearance@@QBE?AVC3DVector@@M@Z
+OK   004c73d0 +307   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   0062e900 +3ad   agree_pdb        ??1CCombatActionBase@@UAE@XZ
+OK   006b0850 +25d   agree_pdb        ?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ
+OK   0097a1b0 self   agree_pdb        ?MoveFromCoverToFiringPosition@CAIStateGroup_CreatureTakeCover@@AAE_NABVC3DVector@@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z
+OK   0097b3f0 +397   agree_pdb        ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
+OK   0097db70 +39f   agree_pdb        ?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z
+OK   0097e200 +2ea   split_fixable    ?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ   [landed: ?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ,?AIAction_DoNothing@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEJXZ,?AIAction_DoNothing@CAIStateGroup_UsesSeat@@Q]
+OK   0097f3a0 +3fe   agree_pdb        ?AIAction_ProjectileAttackAndStrafeToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@V?$CIntelligentPointer@$$CBVCThing@@@@AA_NW4EMovementType@@_N@Z
+OK   00a01b10 +3c6   split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +12    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +3dc   split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   00a12450 +264   agree_pdb        ?GetPointIntersectionFromTo@CPhysicsMeshObject@@QBE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z
+OK   00a127d0 +272   agree_pdb        ??1CPhysicsMeshObject@@UAE@XZ
+OK   01237f1c +3cf   split_fixable    ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@   [landed: ??_7CConstIntelligentPointer@@6B@,??_7CIntelligentPointerConstThing@@6B@,??_7CIntelligentPointerOfThing@@6B@,??_7CIntelligentPointer_CThingConst@@6B@,??_7CThing]
+DEBT 0124f2b8 +16d   split_unknown    ?TWO_PI@@3NB   [landed: _TWO_PI]
+FAIL 01298860 +342   agree_unverified _MAX_JUMP_OUT_DISTANCE
+FAIL 01298864 +335   agree_unverified _MIN_JUMP_OUT_DISTANCE
+NAME_GATE FAIL (2)

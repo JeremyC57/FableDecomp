@@ -1,0 +1,49 @@
+## start 00:54:14
+owner src same
+owner test same
+header same
+## NEW row
+0097a1b0	ns	rc=0	0097a1b0 RELOCATION_MATCH PASS MoveFromCoverToFiringPosition	0fb434bc99	
+0097a1b0	st	rc=0	0097a1b0 RELOCATION_MATCH PASS MoveFromCoverToFiringPosition	0fb434bc99	
+ALLDONE
+## owner HEAD / new
+0097b3f0 RELOCATION_MATCH PASS CCreatureAction_JumpOutFromCover::CCreatureAction_JumpOutFromCover
+0097b3f0 RELOCATION_MATCH PASS CCreatureAction_JumpOutFromCover::CCreatureAction_JumpOutFromCover
+0097b3f0 RELOCATION_MATCH PASS CCreatureAction_JumpOutFromCover::CCreatureAction_JumpOutFromCover
+0097b3f0 RELOCATION_MATCH PASS CCreatureAction_JumpOutFromCover::CCreatureAction_JumpOutFromCover
+## name_gate
+== f2_new_nodesc 0097a1b0: NAME_GATE FAIL (2) 
+DEBT 0124f2b8 +16d   split_unknown    ?TWO_PI@@3NB   [landed: _TWO_PI]
+FAIL 01298860 +342   agree_unverified _MAX_JUMP_OUT_DISTANCE
+FAIL 01298864 +335   agree_unverified _MIN_JUMP_OUT_DISTANCE
+== f2_new_desc 0097a1b0: NAME_GATE PASS 
+DEBT 0124f2b8 +16d   split_unknown    ?TWO_PI@@3NB   [landed: _TWO_PI]
+DESC 01298860 +342   agree_unverified _MAX_JUMP_OUT_DISTANCE
+DESC 01298864 +335   agree_unverified _MIN_JUMP_OUT_DISTANCE
+== f2_own_head 0097b3f0: NAME_GATE PASS 
+== f2_own_new 0097b3f0: NAME_GATE PASS 
+## pk
+== 0097a1b0 42 lines; # leaf ?MoveFromCoverToFiringPosition@CAIStateGroup_CreatureTakeCover@@AAE_NABVC3DVector@@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z  source_a=yes  
+      6 EQ      35 NOADDR 
+## definers
+0097b3f0	??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	Any	0097a1b0.obj
+006961f0	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	Any	0097a1b0.obj
+0069ce20	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThing@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@@Z	Any	0097a1b0.obj
+0091f990	??$?0VCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	Any	0097a1b0.obj
+0048a4f0	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	Any	0097a1b0.obj
+## symcmp owner HEAD v new
+RAW_EQUAL Any 25 0 ??0C3DVector@@QAE@ABV0@@Z
+RAW_EQUAL NoDuplicates->Any 117 6 ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
+ONLY_B Any 5 ??1CCreatureAction_JumpOutFromCover@@UAE@XZ
+RAW_EQUAL Any 324 81 ??_7CCreatureAction_JumpOutFromCover@@6B@
+RAW_EQUAL Any 12 0 ??_C@_0M@PGBMBOGC@SWORD_SWING?$AA@
+RAW_EQUAL Any 30 2 ??_GCCreatureAction_JumpOutFromCover@@UAEPAXI@Z
+ONLY_B NoDuplicates 45 ?ReferenceJumpOutFromCoverCtor@?A0x6eb5f27b@@YAXAAVCThingCreatureBase@@0ABVC3DVector@@@Z
+## symcmp NEW v earlier NEW (link object)
+     50 RAW_EQUAL
+## apply_table dry
+{'add': 2} misses 0
+multi-target before 21 after 21 new []
+{} misses 0
+multi-target before 21 after 21 new []
+## end 00:54:40 

@@ -1,0 +1,5 @@
+## set 0: 9 objects, duplicates 0 
+## set 1: 10 objects, duplicates 1 
+  DUP ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z 0097a1b0.obj 0097b3f0.obj;
+## added by set 1: 1
+  NEWDUP ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z 0097a1b0.obj 0097b3f0.obj;

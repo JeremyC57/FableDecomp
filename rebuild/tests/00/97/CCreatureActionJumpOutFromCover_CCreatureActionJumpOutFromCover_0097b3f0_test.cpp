@@ -1,6 +1,5 @@
 // Leaf: ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
 // Flags:
-#define FABLE_RETAIL_JUMP_OUT_FROM_COVER_OWNER_PASS30
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CTHING
@@ -24,10 +23,8 @@
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_JumpOutFromCover.h"
 
-#ifndef FABLE_COVER_CTOR_TEST_LINK
-CCreatureAction_JumpOutFromCover::CCreatureAction_JumpOutFromCover(CThingCreatureBase& creature, CThingCreatureBase& target, const C3DVector& direction)
-        : CCombatActionBase(creature, target, 150, GetSoundPair(creature, "SWORD_SWING")), JumpDirection(direction) {}
-#endif
+// wfm4 COVER: the row is now the header's inline constructor (engine/CCreatureAction_JumpOutFromCover.h, FABLE_RETAIL_MOVE_FROM_COVER_PASS30
+// without the owner opt-in), so the test exercises that one body; the externals it calls are the instrumented stubs below.
 
 #include <new>
 #include <stdio.h>

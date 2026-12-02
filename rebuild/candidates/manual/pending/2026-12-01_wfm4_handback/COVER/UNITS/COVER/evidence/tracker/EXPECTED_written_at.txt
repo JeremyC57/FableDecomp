@@ -1,0 +1,6 @@
+Wed Dec  2 00:49:34 UTC 2026
+Written before any tracker run. Expected, sandbox HEAD v sandbox HEAD + unit COVER + NEW 0x0097A1B0:
+ moves: 01298860 (no record) -> agree_descriptive; 01298864 (no record) -> agree_descriptive. Nothing else moves.
+ record changes with equal status: 0097a1b0 agree_pdb landed n -> y; 0124f2b8 stays split_unknown with 2 spellings (?TWO_PI@@3NB, _TWO_PI);
+ 008565b0 / 008565d0 stay agree_pdb (the two self slot adds of TABLE_CHANGES add a second witness of the self spelling); 0097b3f0 agree_pdb unchanged.
+ new splits: 0.

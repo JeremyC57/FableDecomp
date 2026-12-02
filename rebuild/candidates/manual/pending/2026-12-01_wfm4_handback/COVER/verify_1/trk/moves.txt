@@ -1,0 +1,13 @@
+rec keys sample ['target', 'status', 'tier', 'landed', 'catalog', 'self_leaf', 'pdb_spelling', 'klass', 'spellings', 'n_spellings', 'names', 'source', 'fix', 'rtti']
+MOVE 01298860 None agree_descriptive
+MOVE 01298864 None agree_descriptive
+new splits []
+changed same-status ['008565b0', '008565d0', '0097a1b0', '0097b3f0'] 4
+REC 0124f2b8 {'status': 'split_unknown', 'landed': 'n', 'self_leaf': '', 'spellings': '?TWO_PI@@3NB (00853830) || _TWO_PI (008185b0)', 'n_spellings': 2}
+REC 0097a1b0 {'status': 'agree_pdb', 'landed': 'y', 'self_leaf': '?MoveFromCoverToFiringPosition@CAIStateGroup_CreatureTakeCover@@AAE_NABVC3DVector@@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z', 'spellings': '?MoveFromCoverToFiringPosition@CAIStateGroup_CreatureTakeCover@@AAE_NABVC3DVector@@ABV?$CIntelligentPointer@$$CBVCThing@@@@@Z (0097a630,self)', 'n_spellings': 1}
+REC 0097b3f0 {'status': 'agree_pdb', 'landed': 'y', 'self_leaf': '??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z', 'spellings': '??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z (0097a1b0,self)', 'n_spellings': 1}
+REC 008565b0 {'status': 'agree_pdb', 'landed': 'y', 'self_leaf': '?GetAnimationIndex@CCombatActionBase@@UBEJXZ', 'spellings': '?GetAnimationIndex@CCombatActionBase@@UBEJXZ (0097b3f0,self)', 'n_spellings': 1}
+REC 008565d0 {'status': 'agree_pdb', 'landed': 'y', 'self_leaf': '?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ', 'spellings': '?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ (0097b3f0,self)', 'n_spellings': 1}
+REC 01298860 {'status': 'agree_descriptive', 'landed': 'n', 'self_leaf': '', 'spellings': '_MAX_JUMP_OUT_DISTANCE (0097a1b0)', 'n_spellings': 1}
+REC 01298864 {'status': 'agree_descriptive', 'landed': 'n', 'self_leaf': '', 'spellings': '_MIN_JUMP_OUT_DISTANCE (0097a1b0)', 'n_spellings': 1}
+REC 0097b4c0 {'status': 'rtti_identified', 'landed': 'y', 'self_leaf': '?CCreatureAction_JumpOutFromCover_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JumpOutFromCover@@HI@Z', 'spellings': '?CCreatureAction_JumpOutFromCover_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_JumpOutFromCover@@HI@Z (self)', 'n_spellings': 1}

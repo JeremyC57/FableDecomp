@@ -1,0 +1,5 @@
+# leaf ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_JumpOutFromCover@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	45	-	n	n	?ReferenceJumpOutFromCoverCtor@?A0x881a3413@@YAXAAVCThingCreatureBase@@0ABVC3DVector@@@Z
+EQ	EQ	0097b4c0	o	pickany	30	30	n	n	??_GCCreatureAction_JumpOutFromCover@@UAEPAXI@Z

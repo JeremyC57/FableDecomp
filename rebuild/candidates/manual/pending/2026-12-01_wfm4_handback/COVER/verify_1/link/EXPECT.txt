@@ -1,0 +1,6 @@
+verify_1 reduced definer link (written before the run, 2026-12-02). Objects: my strict compiles of NEW 0x0097A1B0, owner HEAD (orig/) and
+owner new (UNITS/COVER/rows), plus HEAD compiles of the landed definers 006961f0 0069ce20 0091f990 0048a4f0 and the four siblings
+0097b4c0 0097b620 0097b5f0 008b7040 (ext8). Reduced from the porter's 75-object census (census audited: my grep gives the same 72 + 3).
+A: set0 = ext8 + HEAD owner; set1 = set0 + NEW.            expected added = 1 (??0CCreatureAction_JumpOutFromCover...: V1 blocker).
+B: set0 = ext8 + HEAD owner; set1 = ext8 + new owner + NEW. expected added = 0.
+C (planted control): set0 = B set1; set1 = B set1 + HEAD owner obj.  expected added = 1 (same symbol).

@@ -1,0 +1,12 @@
+Written before the runs (wfm4 COVER, 2026-12-02). ext = 75 HEAD objects: every landed row whose source names CCreatureAction_JumpOutFromCover,
+CAIStateGroup_CreatureTakeCover or CAIStateGroup_CreatureUseCoverBase (72 after dropping the owner 0097b3f0; includes the four JumpOutFromCover
+siblings 0097b4c0, 0097b620, 0097b5f0, 008b7040), plus the landed definers (self_symbols / Leaf lines, definers.py) of every external symbol the
+two new objects define that are not already in that census: 0069ce20, 0091f990, 0048a4f0 (006961f0 is in the census).
+run A: set0 = ext + HEAD owner 0097b3f0;  set1 = set0 + new row 0097a1b0.
+       expected: added by set 1 = 1 (??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z: the row's pick-any copy
+       beside HEAD owner's NoDuplicates COMDAT; the V1 blocker reproduced).
+run B: set0 = ext + HEAD owner 0097b3f0;  set1 = ext + new owner 0097b3f0 + new row 0097a1b0.
+       expected: added by set 1 = 0.
+control C (planted): set0 = run B set1; set1 = run B set1 + HEAD 0097b3f0.obj (a NoDuplicates ??0CCreatureAction_JumpOutFromCover).
+       expected: added by set 1 = 1 (??0CCreatureAction_JumpOutFromCover...), proving the link reports a pick-any v NoDuplicates pair.
+Set-0 duplicates among ext are pre-existing; only "added by set 1" is the gate.

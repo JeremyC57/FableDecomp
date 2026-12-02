@@ -40801,3 +40801,8 @@ __imp___strrev	014401b8	00c0c950
 ?IsEnemyOfFaction@CFaction@@QBE_NABV1@@Z	006b94c0	0076cce0
 ?_M_create_node@?$list@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@V?$allocator@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@IAEPAU?$_List_node@UCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@2@ABUCDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	00883f10	00881780
 ??4?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$_Select1st@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@VCThingGraphicByPassFlagState@CScreenFilterEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	00884770	00881c90
+?GetAnimationIndex@CCombatActionBase@@UBEJXZ	008565b0	0097b3f0
+?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ	008565d0	0097b3f0
+??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	0097b3f0	0097a1b0
+_MAX_JUMP_OUT_DISTANCE	01298860	0097a1b0
+_MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0

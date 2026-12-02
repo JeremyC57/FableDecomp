@@ -1,0 +1,7 @@
+RAW_EQUAL Any 25 0 ??0C3DVector@@QAE@ABV0@@Z
+RAW_EQUAL NoDuplicates->Any 117 6 ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
+ONLY_B Any 5 ??1CCreatureAction_JumpOutFromCover@@UAE@XZ
+RAW_EQUAL Any 324 81 ??_7CCreatureAction_JumpOutFromCover@@6B@
+RAW_EQUAL Any 12 0 ??_C@_0M@PGBMBOGC@SWORD_SWING?$AA@
+RAW_EQUAL Any 30 2 ??_GCCreatureAction_JumpOutFromCover@@UAEPAXI@Z
+ONLY_B NoDuplicates 45 ?ReferenceJumpOutFromCoverCtor@?A0x83b7a2cc@@YAXAAVCThingCreatureBase@@0ABVC3DVector@@@Z
