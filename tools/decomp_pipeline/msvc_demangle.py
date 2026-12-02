@@ -110,8 +110,12 @@ def function_template_name(symbol: str) -> str:
     try:
         p = _P(symbol[1:], strict=True)
         name = _qname(p, [])
-        # The selected grammar recognizes ordinary free function templates only.
-        if p.peek() != 'Y' or not symbol.endswith('Z'):
+        # Accept free functions and x86 nonstatic, nonvirtual thiscall members.
+        # A/I/Q select private/protected/public, followed by A/B for mutable/const this.
+        member = p.peek(3)
+        is_thiscall_member = (len(member) == 3 and member[0] in 'AIQ'
+                              and member[1] in 'AB' and member[2] == 'E')
+        if (p.peek() != 'Y' and not is_thiscall_member) or not symbol.endswith('Z'):
             return ""
         return name
     except (IndexError, ValueError, TypeError):

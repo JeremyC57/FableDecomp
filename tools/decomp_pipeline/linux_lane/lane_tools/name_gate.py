@@ -80,10 +80,21 @@ if desc_path and os.path.exists(desc_path):
         f = l.split("\t")
         if len(f) >= 3 and f[0] and not f[0].startswith("#"): desc[(f[0].lower().replace("0x", "").zfill(8), f[1])] = f[2]
 
+# The compiled self is authoritative for a source whose Leaf is intentionally a prefix.
+measured = {}
+for row in ns.read_tsv(str(Path(ROOT) / "rebuild/oracles/self_symbols.tsv"))[1:]:
+    if len(row) >= 3:
+        measured[row[0].lower()] = row[1] if row[2] in ("MATCH", "RELOCATION_MATCH") else ""
+
 def landed_self(t):
     r = ent.get(t)
     if not r: return ""
-    try: return ns.resolve_leaf(ns.leaf_of(r["Source"]), {})[0]
+    try:
+        leaf = ns.leaf_of(r["Source"])
+        symbol, how = ns.resolve_leaf(leaf, by.get(t, {}))
+        if how != "full" and measured.get(t):
+            return measured[t]
+        return symbol
     except Exception: return ""
 
 def status(names):
@@ -104,6 +115,14 @@ for t, s, where in sorted(uses):
     have = {ns.norm(x) for x in by.get(t, {})}
     ls = landed_self(t)
     if ls and t != addr: have.add(ns.norm(ls))
+    if ns.ANON.search(s) or any(ns.ANON.search(n) for n in have):
+        # Like the tracker, choose the representative within this physical target.
+        # Keep the existing spelling first if no PDB, descriptive or self name decides.
+        preferred = next((name for target, name in desc if target == t), "")
+        aliases = ns.anonymous_aliases(list(sorted(have)) + ([s] if s not in have else []),
+                                       pdb, preferred, ls)
+        have = {aliases.get(name, name) for name in have}
+        s = aliases.get(s, s)
     before = status(have) if have else "none"
     after = status(have | {s})
     if after in ("agree_pdb", "agree_std"): v = "OK"

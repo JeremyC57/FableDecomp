@@ -357,13 +357,30 @@ def table_spellings(text):
 ANON = re.compile(r"\?A0x[0-9a-fA-F]{8}@")   # per-TU anonymous-namespace hash (see the merge in main)
 
 
+def anonymous_aliases(names, pdb, descriptive="", self_leaf=""):
+    """Group path-hash variants only among the spellings measured at one address."""
+    groups = collections.defaultdict(list)
+    for name in names:
+        if ANON.search(name):
+            groups[ANON.sub("?A0x@", name)].append(name)
+    aliases = {}
+    for variants in groups.values():
+        if len(variants) < 2:
+            continue
+        representative = next((s for s in variants if s in pdb), None)
+        if not representative:
+            representative = next((s for s in (descriptive, self_leaf) if s in variants), variants[0])
+        aliases.update((s, representative) for s in variants if s != representative)
+    return aliases
+
+
 def norm(sym):
     """one spelling per address for the compiler's deleting-dtor alias pair: the vector form ??_E is reported as ??_G."""
     return "??_G" + sym[4:] if sym.startswith("??_E") else sym
 
 
 def complete(sym):
-    if sym.startswith("?"): return "@@" in sym and not sym.endswith("@")
+    if sym.startswith("?"): return "@@" in sym and not sym.endswith(("@", "?A0x"))
     return bool(sym)
 
 
@@ -481,15 +498,9 @@ def main():
         # The anonymous-namespace tag ?A0x<8 hex>@ is a per-translation-unit hash (from the source path): two rows naming one
         # file-local global or function spell it with different hashes. Merge such spellings (prefer the PDB one, then the
         # registered best guess, then the self) so a hash difference alone is not counted as a split (Codex p29 landing).
-        if any("?A0x" in s for s in sp):
-            groups = collections.defaultdict(list)
-            for s in sp: groups[ANON.sub("?A0x@", s)].append(s)
-            dsym = descr.get(t.lower().replace("0x", "").zfill(8), "")
-            for g in groups.values():
-                if len(g) < 2: continue
-                rep = next((s for s in g if s in pdb), None) or (dsym if dsym in g else None) or (self_leaf if self_leaf in g else g[0])
-                for s in g:
-                    if s != rep: sp[rep] |= sp.pop(s)
+        dsym = descr.get(t.lower().replace("0x", "").zfill(8), "")
+        for variant, representative in anonymous_aliases(sp, pdb, dsym, self_leaf).items():
+            sp[representative] |= sp.pop(variant)
         if t in ent and self_how != "full": unmeasured[self_how] += 1
         if not sp:
             status[t] = "unmeasured"

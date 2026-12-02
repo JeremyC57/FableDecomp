@@ -37,6 +37,16 @@ class NestedTemplateLabelTests(unittest.TestCase):
                 self.assertFalse(reloc_identity.label_agrees(self.copy,self.copy_label.replace(old,new)))
         self.assertTrue(reloc_identity.label_agrees(self.copy,self.copy_label.replace(' const *','   const* ').replace(', ', ' , ')))
 
+    def test_qualified_member_template(self):
+        symbol = '??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z'
+        label = 'CThingSearchTools::GetAllThingsInRoughArea<CThing, std::vector<CThing *, std::allocator<CThing *>>, CFilter_Bind2<CThingFilter_HasDefGlobalIndex, CThingFilter_In2DRange>>'
+        self.assertTrue(reloc_identity.label_agrees(symbol, label))
+        for changed in [label.replace('CThingSearchTools::', 'CWorld::'),
+                        label.replace('CThing *', 'CThing const *', 1),
+                        label.replace('CThingFilter_In2DRange', 'CThingFilter_IsNot')]:
+            self.assertFalse(reloc_identity.label_agrees(symbol, changed))
+        self.assertFalse(reloc_identity.label_agrees(symbol.replace('@@QBEX', '@@QZEX'), label))
+
     def test_standin_owner_is_still_a_failure(self):
         symbol = '?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z'
         self.assertFalse(reloc_identity.label_agrees(symbol, 'STL::Vector16_string16::InsertGrow_00ad5f80'))
