@@ -1,0 +1,7 @@
+OK   004014a0 +13e   agree_pdb        ?Calc@CCRC@@SIKKPBXK@Z
+OK   0099a2d0 +149   split_fixable    ??0CBaseClass@@QAE@XZ   [landed: ??0CBase@N_0099a2d0@@QAE@XZ,??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ,??0CBaseClass@NFoot008f7bd0@@QAE@XZ,??0CBaseNative@@QAE@XZ]
+OK   0099a2e0 +11f   split_fixable    ??1CBaseClass@@UAE@XZ   [landed: ??1CBase@@UAE@XZ,??1CBase@NParticleEngine@@QAE@XZ,??1CBase_0099a2e0@@QAE@XZ]
+OK   00b0f9f0 +116   agree_std        ?_M_insert_overflow@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@IAEXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@ABU32@ABU__false_type@2@I_N@Z
+OK   00b17410 self   agree_pdb        ?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z
+OK   0125fee4 +38    split_fixable    ??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@   [landed: ??_7?$CParticleUpdateParamDesc@KK@@6B@,??_7?$CParticleUpdateParamDesc@KK@FableCopy_006e1f80@@6B@,??_7CParticleUpdateParamDesc@@6B@]
+NAME_GATE PASS

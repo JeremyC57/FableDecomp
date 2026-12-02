@@ -1,0 +1,7 @@
+# Orbit parameter registration
+
+Ego_r and FableWin identify CollectUpdateParameters in psc_orbit.obj. The debug donor calls the key builder, constructs an indexed descriptor, inserts it, and destroys the descriptor three times. Retail uses the suffixes .Primary, .Secondary and .Tertiary in the same order.
+
+The source uses the shared engine declarations and the PDB-derived CCRC::Calc loop over CRC32TAB. With only a CRC declaration VC7.1 produces the right length but reuses a single descriptor slot, leaving 57 differing bytes. Showing the original inline body restores the alternate slot, the register choices and all 459 bytes. The compiler still calls the CRC member at all three sites. The emitted 56-byte CRC member and its table operand are exact. All 19 relocation operands and all three literals pass. Every mapped companion matches at its identified address, including the 254-byte overflow and the 126-byte map insert.
+
+The separately compiled test retained and dispatched through 900 descriptors while alternating two orbit objects across vector growth. A bitwise CRC reference supplies the expected key for each suffix and seed. The native and 32-bit GNU builds pass. Omitting the selected object leaves just CollectUpdateParameters unresolved on each compiler. In the native 30-to-31-object link every previously prevailing function retains its bytes and relocation identities in both orders, and both CRC winners are exact. The PDB-based name gate passes with the canonical names for the previously split base constructor, destructor and descriptor vtable.

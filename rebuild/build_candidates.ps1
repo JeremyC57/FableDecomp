@@ -406207,6 +406207,14 @@ $catalog = @(
         TestSource = '00/52/NThingManagerCEntityRuntimePersistence_LoadFromGameStateBinary_00524ec0_test.cpp'
         PassPattern = '00524ec0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00b17410'
+        Module = 'NParticleEngine::CPSCOrbit'
+        Source = '00/b1/NParticleEngineCPSCOrbit_CollectUpdateParameters_00b17410.cpp'
+        TestSource = '00/b1/NParticleEngineCPSCOrbit_CollectUpdateParameters_00b17410_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00b17410_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -299,7 +299,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00ae1a90	CParticleProgram::ExecuteProgram	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	304			
 00ae2e20	CParticleProgram::OptimiseSpringOrder	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1389v1293)	original	1296			
 00afae50	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: The accepted inline split removes the extra IsActive, GetRecordedPos and TransformPosIfLocal calls. The receiver allocation and frame differ from the prologue onward.	gapscan	2416			
-00b17410	NParticleEngine::CPSCOrbit::NParticleEngine::CPSCOrbit::vfunc_10	parked (in the pool)	differs	UNMATCHED: parked	2026-12-02 park50: DIFFER, 57 masked positions, 459 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: emitted copy differs; reserved (CODEX30): Codex hold EXACT_PRIMARY__HISTORICAL_CRC_COPIES_HOLD)	gapscan	944			
 00b1bc80	NParticleEngine::CPSCDecalRenderer::GetComponentCost	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	288			
 00b22f30	NParticleEngine::GFInterpolateArray	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	400			
 00b2f760	CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	96			

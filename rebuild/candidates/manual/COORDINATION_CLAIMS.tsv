@@ -1453,3 +1453,4 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C10A30	author	claimed	Validate the CPKVoiceParams constructor reached by the positional sound support group for 00C1C460.
 2026-12-02	B	0x00C203A0	author	claimed	Validate the message-list owner constructor reached by the positional sound support group for 00C1C460.
 2026-12-02	B	0x00C13600	author	claimed	Validate the scalar deleting destructor reached by the positional sound support group for 00C1C460.
+2026-12-02	B	0x00B17410	author	done	459 bytes, all 19 relocations and named physical CRC at 004014A0, public stock and both link orders verified.

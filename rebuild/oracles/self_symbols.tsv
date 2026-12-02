@@ -28937,3 +28937,4 @@ address	symbol	status	leaf_given
 00a23190	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z	RELOCATION_MATCH	?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z
 00521620	?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
 00524ec0	?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
+00b17410	?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z	RELOCATION_MATCH	?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z
