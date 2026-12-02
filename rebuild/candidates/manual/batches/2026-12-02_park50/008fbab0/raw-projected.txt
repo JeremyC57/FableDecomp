@@ -1,0 +1,4 @@
+008fbab0 ?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ RELOCATION_MATCH
+OK   008fbab0 self   agree_std        ?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ
+OK   00bfea14 +20    agree_std        _free
+NAME_GATE PASS

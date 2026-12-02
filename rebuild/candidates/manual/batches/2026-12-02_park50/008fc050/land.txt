@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008fc050   RELOCATION_MATCH PASS   UpdateScan<std::list<CPhysicsMeshObject,std::allocator<CPhysicsMeshObject> > >
+
+WINS: 1
+  008fc050 RELOCATION_MATCH NCameraModes::CPhysicsForceModelBase::??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NCameraModesCPhysicsForceModelBase_allocatorCPhysicsMeshObject_008fc050

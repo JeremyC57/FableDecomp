@@ -1,0 +1,31 @@
+source 008fca40/source.cpp leaf ??$transform@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@std@@V?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@2@VCGetMeshObject@NCameraModes@@@std@@YI?AV?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@0@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@0@0V10@VCGetMeshObject@NCameraModes@@@Z flags [] length 193 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+copy	NOADDR	NOADDR	-	pickany	8	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+copy	EQ	EQ	00405c10	pickany	5	n	n	??2@YAPAXIPAX@Z
+copy	EQ	EQ	0041c780	pickany	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+copy	EQ	EQ	0041c7a0	pickany	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+copy	EQ	EQ	0041c7c0	pickany	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+copy	NOADDR	NOADDR	-	pickany	24	n	n	??RCGetMeshObject@NCameraModes@@QBE?BVCPhysicsMeshObject@@PBVCThing@@@Z
+copy	NOADDR	NOADDR	-	pickany	20	n	n	??0?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	27	n	n	?Release@?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAEXXZ
+copy	NOADDR	NOADDR	-	pickany	6	n	n	??D?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@std@@QBEAAPBVCThing@@XZ
+copy	NOADDR	NOADDR	-	pickany	9	n	n	??E?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@std@@QAEAAU01@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??D?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@std@@QAEAAV01@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??E?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@std@@QAEAAV01@XZ
+copy	NOADDR	NOADDR	-	pickany	11	n	n	??0?$_List_iterator@VCPhysicsMeshObject@@U?$_Nonconst_traits@VCPhysicsMeshObject@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+copy	NOADDR	NOADDR	-	pickany	11	n	n	??0CBaseClass@@QAE@ABV0@@Z
+copy	EQ_AMBIG	EQ	004371f0	pickany	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+copy	EQ_AMBIG	NEQ	0099a470	pickany	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+copy	NOADDR	NOADDR	-	pickany	31	n	n	?allocate@?$allocator@U?$_List_node@VCPhysicsMeshObject@@@std@@@std@@QAEPAU?$_List_node@VCPhysicsMeshObject@@@2@IPBX@Z
+copy	NOADDR	NOADDR	-	pickany	27	n	n	??1?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	11	n	n	?end@?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAE?AU?$_List_iterator@VCPhysicsMeshObject@@U?$_Nonconst_traits@VCPhysicsMeshObject@@@std@@@2@XZ
+copy	NOADDR	NOADDR	-	pickany	57	n	n	??0CPhysicsMeshObject@@QAE@ABV0@@Z
+copy	EQ	EQ	006a6ba0	pickany	30	n	n	??_GCPhysicsMeshObject@@UAEPAXI@Z
+copy	NOADDR	NOADDR	-	pickany	74	n	n	?_M_create_node@?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@IAEPAU?$_List_node@VCPhysicsMeshObject@@@2@ABVCPhysicsMeshObject@@@Z
+copy	NOADDR	NOADDR	-	pickany	99	n	n	?insert@?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAE?AU?$_List_iterator@VCPhysicsMeshObject@@U?$_Nonconst_traits@VCPhysicsMeshObject@@@std@@@2@U32@ABVCPhysicsMeshObject@@@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	?push_back@?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXABVCPhysicsMeshObject@@@Z
+copy	NOADDR	NOADDR	-	pickany	33	n	n	??4?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@std@@QAEAAV01@ABVCPhysicsMeshObject@@@Z

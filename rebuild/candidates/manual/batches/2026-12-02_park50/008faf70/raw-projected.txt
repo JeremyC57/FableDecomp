@@ -1,0 +1,13 @@
+008faf70 ?DoThingEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ RELOCATION_MATCH
+OK   00615540 +1f0   agree_std        ??1?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ
+OK   00877720 +52    agree_pdb        ?GetStandardThings@CTools@NCameraModes@@QBEXAAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@M@Z
+OK   008fa9f0 +c5    agree_pdb        ?GetPointsList@CPhysicsCollisionPointsObject@NCameraModes@@QAEXXZ
+OK   008faf70 self   agree_pdb        ?DoThingEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+OK   008fbab0 +1d6   agree_std        ?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ
+OK   008fbdd0 +60    agree_pdb        ??$remove_if@V?$unary_negate@VCGetThingsWithCollisionMesh@NCameraModes@@@std@@@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXV?$unary_negate@VCGetThingsWithCollisionMesh@NCameraModes@@@1@@Z
+OK   008fc050 +be    agree_pdb        ??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z
+OK   008fca40 +a2    agree_std        ??$transform@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@std@@V?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@2@VCGetMeshObject@NCameraModes@@@std@@YI?AV?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@0@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@0@0V10@VCGetMeshObject@NCameraModes@@@Z
+OK   00bfea0e +29    agree_std        _malloc
+OK   00bfea14 +1e4   agree_std        _free
+DEBT 013893ac +105   split_unknown    ?UnitSet@@3QBVC3DVector@@B   [landed: ?g_EvasionSampleOffsets@@3QBVC3DVector@@B,?g_ForceModelPotentialSampleOffsets@@3PAVC3DVector@@A]
+NAME_GATE PASS

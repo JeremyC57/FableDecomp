@@ -1,0 +1,14 @@
+cl.exe 0
+ 008faf70.test.cpp
+
+
+link.exe 96
+ 008faf70.t.obj : error LNK2019: unresolved external symbol "public: virtual class C3DVector __thiscall NCameraModes::CPhysicsForceModelBase::DoThingEvasion(void)" (?DoThingEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ) referenced in function "public: virtual class C3DVector __thiscall NCameraModes::ScanFixture::DoThingEvasion(void)" (?DoThingEvasion@ScanFixture@NCameraModes@@UAE?AVC3DVector@@XZ)
+Z:\workspace\fable-lane\park50\round2\008faf70\008faf70.exe : fatal error LNK1120: 1 unresolved externals
+
+
+link.exe 0
+ LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+
+fixture PASS

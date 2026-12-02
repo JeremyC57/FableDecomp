@@ -1,0 +1,14 @@
+cl.exe 0
+ 008fbab0.test.cpp
+
+
+link.exe 96
+ 008fbab0.t.obj : error LNK2019: unresolved external symbol "public: void __thiscall std::_List_base<class CPhysicsMeshObject,class std::allocator<class CPhysicsMeshObject> >::clear(void)" (?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ) referenced in function _main
+Z:\workspace\fable-lane\park50\round2\008fbab0\008fbab0.exe : fatal error LNK1120: 1 unresolved externals
+
+
+link.exe 0
+ LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+
+fixture PASS

@@ -1,0 +1,5 @@
+cl.exe 0 group-fixture.cpp
+
+link.exe 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+group-fixture.exe 0 Camera integration PASS 3096 scenarios

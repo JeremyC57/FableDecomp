@@ -1,0 +1,8 @@
+stdListBaseCPhysicsMeshObject_clear_008fbab0.cpp
+object 008fbab0.obj
+name ?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ
+retail bytes 58
+relocations 1
+errors []
+warnings []
+map rows ['0001:000014c0       ?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ 100024c0 f i 008fbab0.obj']

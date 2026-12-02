@@ -1,0 +1,5 @@
+source /workspace/fable-lane/park50/round2/008fbab0/source.cpp leaf ?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ flags [] length 58 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	pickany	18	n	n	?deallocate@?$allocator@U?$_List_node@VCPhysicsMeshObject@@@std@@@std@@QAEXPAU?$_List_node@VCPhysicsMeshObject@@@2@I@Z

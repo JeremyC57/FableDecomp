@@ -1,0 +1,8 @@
+source /workspace/fable-lane/park50/round2/00615540/source.cpp leaf ??1?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ flags [] length 62 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??1?$allocator@U?$_List_node@PBVCThing@@@std@@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	18	n	n	?deallocate@?$allocator@U?$_List_node@PBVCThing@@@std@@@std@@QAEXPAU?$_List_node@PBVCThing@@@2@I@Z
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PBVCThing@@@std@@U12@V?$allocator@U?$_List_node@PBVCThing@@@std@@@2@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	47	n	n	?clear@?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXXZ

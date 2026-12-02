@@ -37927,10 +37927,10 @@ _MAX_FACING_DIFFERENCE	012817f0	008c7e50
 ?InsertGrow@CRetailVector_CElement36_008e2fc0@@QAEXPAUCElement36_008e2fc0@@ABU2@ABUSScalarTag@@K_N@Z	008e3aa0	008e4360
 ?SetSpecificSamplePitch@CTCSoundPlayer@@QAEXKM@Z	0066afa0	008ef400
 ?SetSpecificSampleVolume@CTCSoundPlayer@@QAEXKM@Z	0066aff0	008ef400
-?GetStandardThings@CTools@@QAEXAAUCThingList@N_00615540@@ABVC3DVector@@M@Z	00877720	008faf70
-?clear@CMeshList@@QAEXXZ	008fbab0	008faf70
-?UpdateScan@CPhysicsForceModelBase@NCameraModes@@QAEXAAVCPhysicsCollisionPointsObject@2@AAUCMeshList@@ABVC3DVector@@JM@Z	008fc050	008faf70
-?transform@@YI?AUSMeshBackInserter@@USThingListIterator@@0U1@VCGetMeshObject@NCameraModes@@@Z	008fca40	008faf70
+?GetStandardThings@CTools@NCameraModes@@QBEXAAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@M@Z	00877720	008faf70
+?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ	008fbab0	008faf70
+??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z	008fc050	008faf70
+??$transform@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@std@@V?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@2@VCGetMeshObject@NCameraModes@@@std@@YI?AV?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@0@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@0@0V10@VCGetMeshObject@NCameraModes@@@Z	008fca40	008faf70
 ??0CMessageEventFilter_IsTargettedAtThing@@QAE@ABVCThing@@@Z	006af290	00919a70
 ??_7CCreatureAction_JumpOutFromCover@@6B@	0129888c	0097b3f0
 ??$GetPFirstThingInRoughArea@VCThingFilter_IsAICreatureMatchingTypeAndFactionNearby@@$$CBVCThingAICreature@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsAICreatureMatchingTypeAndFactionNearby@@PAPBVCThingAICreature@@@Z	00987430	009863e0
@@ -40849,3 +40849,4 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ?RegisterTCs@CTCBase@@SIXXZ	004ee23f	004184bd
 ?SetToDisplayText@NProgressDisplay@@YIX_N@Z	009e9f90	004184bd
 ?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z	004193c4	004184bd
+??$remove_if@V?$unary_negate@VCGetThingsWithCollisionMesh@NCameraModes@@@std@@@?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAEXV?$unary_negate@VCGetThingsWithCollisionMesh@NCameraModes@@@1@@Z	008fbdd0	008faf70

@@ -87576,10 +87576,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00615540'
-        Module = '_global'
-        Source = '00/61/CGuiControlTreePane_SortTreeRecursively_00615540.cpp'
-        TestSource = '00/61/CGuiControlTreePane_SortTreeRecursively_00615540_test.cpp'
-        PassPattern = 'PASS_00615540'
+        Module = 'std::_List_base<const CThing*,std::allocator<const CThing*> >'
+        Source = '00/61/stdListBaseConstCThingPtr_Destructor_00615540.cpp'
+        TestSource = '00/61/stdListBaseConstCThingPtr_Destructor_00615540_test.cpp'
+        PassPattern = '00615540_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0063f360'
@@ -175050,9 +175050,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008fbab0'
-        Module = '_unattributed'
-        Source = '00/8f/unattributed_clearCRetailList008fbab0_008fbab0.cpp'
-        TestSource = '00/8f/unattributed_clearCRetailList008fbab0_008fbab0_test.cpp'
+        Module = 'std::_List_base<CPhysicsMeshObject,std::allocator<CPhysicsMeshObject> >'
+        Source = '00/8f/stdListBaseCPhysicsMeshObject_clear_008fbab0.cpp'
+        TestSource = '00/8f/stdListBaseCPhysicsMeshObject_clear_008fbab0_test.cpp'
         PassPattern = '008fbab0_TEST PASS'
     }
     [pscustomobject]@{
@@ -406115,6 +406115,14 @@ $catalog = @(
         Source = '00/41/CMainGameComponent_Init_004184bd.cpp'
         TestSource = '00/41/CMainGameComponent_Init_004184bd_test.cpp'
         PassPattern = '004184bd_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008fc050'
+        Module = 'NCameraModes::CPhysicsForceModelBase'
+        Source = '00/8f/NCameraModesCPhysicsForceModelBase_UpdateScanListCPhysicsMeshObject_008fc050.cpp'
+        TestSource = '00/8f/NCameraModesCPhysicsForceModelBase_UpdateScanListCPhysicsMeshObject_008fc050_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT144'
+        PassPattern = '008fc050_TEST PASS'
     }
 )
 

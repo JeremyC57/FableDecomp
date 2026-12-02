@@ -6443,7 +6443,7 @@ address	symbol	status	leaf_given
 006154c0	?StdList_InitEmpty_006154c0@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_InitEmpty_006154c0
 006154e0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 00615520	?DoublyLinkedList_InitializeHead@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	DoublyLinkedList_InitializeHead
-00615540	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
+00615540	??1?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ
 00615580	??0_Rb_tree_base_node0x18_00615580@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x18_00615580@std@@
 006155b0	??0CRetailBlock0x6c@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0CRetailBlock0x6c@
 00615650	??0_Rb_tree_base_node0x1c_00615650@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x1c_00615650@std@@
@@ -15531,8 +15531,8 @@ address	symbol	status	leaf_given
 008fa7e0	?GetVelocity@CPhysicsForceModelBase@@QBE?AVC3DVector@@XZ	MATCH	GetVelocity
 008faa80	?DoCreatureEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	RELOCATION_MATCH	?DoCreatureEvasion@CPhysicsForceModelBase@
 008fadb0	?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	RELOCATION_MATCH	?DoGroundEvasion@CPhysicsForceModelBase@
-008faf70	?DoThingEvasion@CPhysicsForceModelBase@NCameraModes@@QAE?AVC3DVector@@XZ	RELOCATION_MATCH	?DoThingEvasion@CPhysicsForceModelBase@
-008fbab0	?clear_CRetailList_008fbab0@CRetailList_008fbab0@@QAEXXZ	RELOCATION_MATCH	clear_CRetailList_008fbab0
+008faf70	?DoThingEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ	RELOCATION_MATCH	?DoThingEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+008fbab0	?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@QAEXXZ
 008fbcb0	?GetPointIntersection@CPhysicsForceModelBase@NCameraModes@@QAE_NAAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@JABVC3DVector@@1AAV5@@Z	RELOCATION_MATCH	?GetPointIntersection@CPhysicsForceModelBase@NCameraModes@@
 008fbd20	??0list_T_0x8_008fbd20@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_008fbd20@std@@
 008fbd40	??0list_T_0x8_008fbd40@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_008fbd40@std@@
@@ -15544,7 +15544,7 @@ address	symbol	status	leaf_given
 008fbea0	??1list_T_008fbea0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_008fbea0@std@@
 008fbf10	??$_M_insert_dispatch@U?$_List_iterator@VC3DVector@@U?$_Const_traits@VC3DVector@@@std@@@std@@@?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXU?$_List_iterator@VC3DVector@@U?$_Nonconst_traits@VC3DVector@@@std@@@1@U?$_List_iterator@VC3DVector@@U?$_Const_traits@VC3DVector@@@std@@@1@1ABU__false_type@1@@Z	RELOCATION_MATCH	??$_M_insert_dispatch@
 008fc9e0	??0list_T_0x8_008fc9e0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_008fc9e0@std@@
-008fca40	??$transform@U?$_List_iterator@PBVCThing@@@std@@V?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@2@VCGetMeshObject@NCameraModes@@@std@@YI?AV?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@0@U?$_List_iterator@PBVCThing@@@0@0V10@VCGetMeshObject@NCameraModes@@@Z	RELOCATION_MATCH	??$transform@
+008fca40	??$transform@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@std@@V?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@2@VCGetMeshObject@NCameraModes@@@std@@YI?AV?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@0@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@0@0V10@VCGetMeshObject@NCameraModes@@@Z	RELOCATION_MATCH	??$transform@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@std@@V?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@2@VCGetMeshObject@NCameraModes@@@std@@YI?AV?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@0@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@0@0V10@VCGetMeshObject@NCameraModes@@@Z
 008fcbd0	?DoAttractToPoint@CPhysicsForceModelGotoOutsideSimple@NCameraModes@@UAE?AVC3DVector@@XZ	RELOCATION_MATCH	DoAttractToPoint
 008fcc10	?DoVelocityDamping@CPhysicsForceModelGotoOutsideSimple@NCameraModes@@UAE?AVC3DVector@@XZ	RELOCATION_MATCH	DoVelocityDamping
 008fcec0	?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
@@ -28913,3 +28913,4 @@ address	symbol	status	leaf_given
 004473a0	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z	RELOCATION_MATCH	??0CGamePlayerInterface@@QAE@ABVCMainGameComponent@@ABVCPlayerManager@@@Z
 009e9f90	?SetToDisplayText@NProgressDisplay@@YIX_N@Z	RELOCATION_MATCH	?SetToDisplayText@NProgressDisplay@@YIX_N@Z
 004184bd	?Init@CMainGameComponent@@UAEXXZ	RELOCATION_MATCH	?Init@CMainGameComponent@@UAEXXZ
+008fc050	??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z	RELOCATION_MATCH	??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z

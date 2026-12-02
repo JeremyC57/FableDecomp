@@ -1,0 +1,14 @@
+cl.exe 0
+ 008fca40.test.cpp
+
+
+link.exe 96
+ 008fca40.t.obj : error LNK2019: unresolved external symbol "class std::back_insert_iterator<class std::list<class CPhysicsMeshObject,class std::allocator<class CPhysicsMeshObject> > > __fastcall std::transform<struct std::_List_iterator<class CThing const *,struct std::_Nonconst_traits<class CThing const *> >,class std::back_insert_iterator<class std::list<class CPhysicsMeshObject,class std::allocator<class CPhysicsMeshObject> > >,class NCameraModes::CGetMeshObject>(struct std::_List_iterator<class CThing const *,struct std::_Nonconst_traits<class CThing const *> >,struct std::_List_iterator<class CThing const *,struct std::_Nonconst_traits<class CThing const *> >,class std::back_insert_iterator<class std::list<class CPhysicsMeshObject,class std::allocator<class CPhysicsMeshObject> > >,class NCameraModes::CGetMeshObject)" (??$transform@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@std@@V?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@2@VCGetMeshObject@NCameraModes@@@std@@YI?AV?$back_insert_iterator@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@0@U?$_List_iterator@PBVCThing@@U?$_Nonconst_traits@PBVCThing@@@std@@@0@0V10@VCGetMeshObject@NCameraModes@@@Z) referenced in function _main
+Z:\workspace\fable-lane\park50\round2\008fca40\008fca40.exe : fatal error LNK1120: 1 unresolved externals
+
+
+link.exe 0
+ LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+
+fixture PASS

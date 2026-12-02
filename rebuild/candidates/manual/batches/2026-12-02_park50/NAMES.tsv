@@ -31,3 +31,4 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 013b7d6c	?GRenderFrame@@3KA	egod	Ego_d,Ego_r,FableWin
 013b7d70	?GWorldFrame@@3KA	egod	Ego_d,Ego_r,FableWin
 013caa38	?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	egod	Ego_d,Ego_r,FableWin
+008fc050	??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z	egor,fablewin	Ego_d,Ego_r,FableWin

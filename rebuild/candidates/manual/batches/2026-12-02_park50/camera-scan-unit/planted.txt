@@ -1,0 +1,5 @@
+## set 0: 1 objects, duplicates 0
+## set 1: 2 objects, duplicates 1
+  DUP ?DoThingEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ second-copy.obj array.obj;
+## added by set 1: 1
+  NEWDUP ?DoThingEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ second-copy.obj array.obj;

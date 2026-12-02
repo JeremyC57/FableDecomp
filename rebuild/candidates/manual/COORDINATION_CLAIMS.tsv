@@ -1319,3 +1319,8 @@ date	account	item	kind	status	note
 2026-12-02	B	0x009E9F90	author	done	Verified the original NProgressDisplay owner, counted pointer, virtual dispatch and 75 production-linked scenarios.
 2026-12-02	B	0x00417001	author	done	Corrected the GRenderFrame binding against both original PDBs, 620 unchanged raw bytes, and 256 production-linked cases.
 2026-12-02	B	0x00417747	author	done	Corrected GWorldFrame against both original PDBs, 596 unchanged raw bytes, the branch fixture and 64 production-linked calls.
+2026-12-02	B	0x008FC050	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x00615540	author	done	Camera scan unit. Complete physical owner, relocation, production-linked fixture and grouped link verified.
+2026-12-02	B	0x008FBAB0	author	done	Camera scan unit. Complete physical owner, relocation, production-linked fixture and grouped link verified.
+2026-12-02	B	0x008FAF70	author	done	Camera scan unit. Complete physical owner, relocation, production-linked fixture and grouped link verified.
+2026-12-02	B	0x008FCA40	author	done	Camera scan unit. Complete physical owner, relocation, production-linked fixture and grouped link verified.

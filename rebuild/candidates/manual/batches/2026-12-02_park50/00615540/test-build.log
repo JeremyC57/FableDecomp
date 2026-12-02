@@ -1,0 +1,14 @@
+cl.exe 0
+ 00615540.test.cpp
+
+
+link.exe 96
+ 00615540.t.obj : error LNK2019: unresolved external symbol "public: __thiscall std::_List_base<class CThing const *,class std::allocator<class CThing const *> >::~_List_base<class CThing const *,class std::allocator<class CThing const *> >(void)" (??1?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ) referenced in function "public: __thiscall std::list<class CThing const *,class std::allocator<class CThing const *> >::~list<class CThing const *,class std::allocator<class CThing const *> >(void)" (??1?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ)
+Z:\workspace\fable-lane\park50\round2\00615540\00615540.exe : fatal error LNK1120: 1 unresolved externals
+
+
+link.exe 0
+ LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+
+fixture PASS

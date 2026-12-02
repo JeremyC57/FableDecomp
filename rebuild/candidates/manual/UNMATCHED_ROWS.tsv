@@ -154,7 +154,6 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 008f92ef	_global	Catch@008f92ef	14	not a separate function (inside a landed extent; 2026-12-01)		0		original
 008f92fd	_gapscan	sub_008f92fd	35	parked		0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ1/differ/008f92fd.cpp	gapscan/boundary
 008fa800	_global	DoAttractToPoint_ComputeAcceleration	496	parked		0	rebuild/candidates/manual/pending/2026-10-24_linux_hand482/differ/008fa800.cpp	original
-008fc050	_global	DoThingEvasion_BuildParticleTrail	992	reserved (acctB park50 continuation, 2026-12-02)	2026-12-02 park50: RELOCATION_MATCH, held, 984 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: link / owner hold; reserved (CODEX30): Codex hold EXACT_PRIMARY_COMPANION_OWNER_HOLD)	0	rebuild/candidates/manual/pending/2026-10-24_linux_hand482/differ/008fc050.cpp	original
 00903f30	CScriptGameResourceObjectScriptedThing	CScriptGameResourceObjectScriptedThing::FollowPreCalculatedRoute	256	parked	codex pass24 PARKED: The allocator exchanges proute and ai_move_type from 0x00903F75.	15	rebuild/candidates/manual/pending/2026-11-18_codex_pass24_open/00903f30/00903f30.cpp	original
 0090ebe0	_global	FindMessage	352	parked		0	rebuild/candidates/manual/pending/2026-10-28_chatgpt_pass8/differ/0090ebe0.cpp	original
 00914d80	CAIStateGroup_KidWanderNearKids	?Update@CAIStateGroup_KidWanderNearKids@@UAEXXZ	368	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand993_fable_test/differ/00914d80.cpp	original

@@ -1,0 +1,8 @@
+stdListBaseConstCThingPtr_Destructor_00615540.cpp
+object 00615540.obj
+name ??1?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ
+retail bytes 62
+relocations 2
+errors []
+warnings []
+map rows ['0001:00001460       ??1?$_List_base@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@QAE@XZ 10002460 f i 00615540.obj']
