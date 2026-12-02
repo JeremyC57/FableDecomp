@@ -1140,3 +1140,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x0048FAA0	author	claimed	park50 owner port. Fit DrawTextBox to the shared subtitle renderer header for 00490494.
 2026-12-02	B	0x009F3010	author	claimed	park50 owner port. CSurface owner port for the SaveAsTGA row.
 2026-12-02	B	0x009F3230	author	claimed	park50 owner port. CSurface owner port for the SaveAsTGA row.
+2026-12-02	B	0x00D05910	author	claimed	park50 pair: test the shared registration owner together with its 1,400-byte Assassin Main.
+2026-12-02	B	0x00D05FE0	author	claimed	park50 pair: test the shared registration owner together with its 1,400-byte Assassin Main.
