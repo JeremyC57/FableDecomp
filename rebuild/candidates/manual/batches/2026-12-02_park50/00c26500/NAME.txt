@@ -1,0 +1,2 @@
+DESC 00c26500 self   agree_unverified ?GetFirstBlock@CPooledResource@@QAEKXZ
+NAME_GATE PASS

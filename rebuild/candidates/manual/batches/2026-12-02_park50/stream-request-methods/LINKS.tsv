@@ -1,0 +1,5 @@
+comparison	link_exit_code	new_duplicate_diagnostics	selected_to_correct_method_owners	payload_owners
+before-ascending	0	0	0	-,-,-
+before-descending	0	0	0	-,-,-
+after-ascending	0	0	3	00c26500.obj,00c26520.obj,00c26560.obj
+after-descending	0	0	3	00c26500.obj,00c26520.obj,00c26560.obj

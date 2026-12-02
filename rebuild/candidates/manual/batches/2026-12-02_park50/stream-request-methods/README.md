@@ -1,0 +1,5 @@
+# Stream request methods
+
+The selected PlayStreamed calls each of these three physical members once. The retail direct-call and jump census found no other direct caller. Each corrected compiler object contains one text section and zero relocations. Native LINK with PlayStreamed in ascending and descending order binds all three calls to their matching production objects. Both baseline controls leave those same calls unresolved. The group link uses unresolved externals for the other PlayStreamed dependencies. All behavior executables link with every required definition.
+
+The range fixtures change request state from the virtual block-size callback. This verifies that the implementation captures its numerator before the callback, including unsigned overflow and non-power-of-two divisors. The activation fixture observes the new state from the manager list callback, checks its receiver and item pointers, and checks that unrelated request state survives. VC7.1 and GNU32 independently passed 3,616 cases each. The legacy header inline bodies received the same evaluation-order correction. No live source opts into those inlines.

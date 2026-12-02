@@ -44136,9 +44136,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26560'
-        Module = 'CIsThingAlive'
-        Source = '00/c2/CIsThingAlive_operator_00c26560.cpp'
-        TestSource = '00/c2/CIsThingAlive_operator_00c26560_test.cpp'
+        Module = 'CPooledResource'
+        Source = '00/c2/CPooledResource_Activate_00c26560.cpp'
+        TestSource = '00/c2/CPooledResource_Activate_00c26560_test.cpp'
         PassPattern = '00c26560_TEST PASS'
     }
     [pscustomobject]@{
@@ -62337,10 +62337,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26500'
-        Module = 'CGameScriptInterface'
-        Source = '00/c2/CGameScriptInterface_SetDebugCameraType_00c26500.cpp'
-        TestSource = '00/c2/CGameScriptInterface_SetDebugCameraType_00c26500_test.cpp'
-        PassPattern = 'BEHAVIOUR_OK'
+        Module = 'CPooledResource'
+        Source = '00/c2/CPooledResource_GetFirstBlock_00c26500.cpp'
+        TestSource = '00/c2/CPooledResource_GetFirstBlock_00c26500_test.cpp'
+        PassPattern = '00c26500_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2a600'
@@ -65411,10 +65411,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26520'
-        Module = 'CShaderRenderManager'
-        Source = '00/c2/CShaderRenderManager_SetShadowFadeTransform_00c26520.cpp'
-        TestSource = '00/c2/CShaderRenderManager_SetShadowFadeTransform_00c26520_test.cpp'
-        PassPattern = 'PARITY_OK'
+        Module = 'CPooledResource'
+        Source = '00/c2/CPooledResource_GetBlockCount_00c26520.cpp'
+        TestSource = '00/c2/CPooledResource_GetBlockCount_00c26520_test.cpp'
+        PassPattern = '00c26520_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a5d5f0'

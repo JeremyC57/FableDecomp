@@ -37,8 +37,18 @@ public:
 };
 #ifdef FABLE_RETAIL_STREAMED_REQUEST_CALLEES_PASS23
 #include "libpk/CSoundEventManager.h"
-inline unsigned long CPooledResource::GetFirstBlock(){return (m_key-m_offset)/m_pBank->m_pStream->GetBlockSize();}
-inline unsigned long CPooledResource::GetBlockCount(){return (m_offset+m_size+m_tail)/m_pBank->m_pStream->GetBlockSize();}
+inline unsigned long CPooledResource::GetFirstBlock()
+{
+    const unsigned long aligned = m_key - m_offset;
+    const unsigned long block = m_pBank->m_pStream->GetBlockSize();
+    return aligned / block;
+}
+inline unsigned long CPooledResource::GetBlockCount()
+{
+    const unsigned long paddedSize = m_tail + m_offset + m_size;
+    const unsigned long block = m_pBank->m_pStream->GetBlockSize();
+    return paddedSize / block;
+}
 inline void CPooledResource::Activate(CSoundEventManager*manager){m_state=1;manager->m_events.Add(this);}
 #endif
 #ifdef FABLE_RETAIL_STREAMED_REQUEST_CTOR_PASS23

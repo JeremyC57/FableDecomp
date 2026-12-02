@@ -1458,3 +1458,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C3DA00	author	done	GameCODA SDK definition and two library archives, strict native comparator, linked fixture and both physical orders verified.
 2026-12-02	B	0x00C3D710	author	done	GameCODA SDK definition and two library archives, strict native comparator, linked fixture and both physical orders verified.
 2026-12-02	B	0x00C3EA90	author	done	GameCODA SDK definition and two library archives, strict native comparator, linked fixture and both physical orders verified.
+2026-12-02	B	0x00C26500	author	done	30 bytes exact, 1296 separately linked native and 1296 GNU32 behavior cases. Original stream request and grouped physical owners verified.
+2026-12-02	B	0x00C26520	author	done	35 bytes exact, 1296 separately linked native and 1296 GNU32 behavior cases. Original stream request and grouped physical owners verified.
+2026-12-02	B	0x00C26560	author	done	24 bytes exact, 1024 separately linked native and 1024 GNU32 behavior cases. Original stream request and grouped physical owners verified.

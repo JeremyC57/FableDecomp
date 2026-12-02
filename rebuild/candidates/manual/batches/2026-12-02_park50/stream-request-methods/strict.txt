@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c26500   MATCH            PASS   GetFirstBlock
+00c26520   MATCH            PASS   GetBlockCount
+00c26560   MATCH            PASS   Activate
+
+WINS: 3
+  00c26500 MATCH CPooledResource::?GetFirstBlock@CPooledResource@@QAEKXZ
+  00c26520 MATCH CPooledResource::?GetBlockCount@CPooledResource@@QAEKXZ
+  00c26560 MATCH CPooledResource::?Activate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z

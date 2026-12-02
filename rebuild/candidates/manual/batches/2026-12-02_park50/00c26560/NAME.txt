@@ -1,0 +1,2 @@
+DESC 00c26560 self   agree_unverified ?Activate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+NAME_GATE PASS

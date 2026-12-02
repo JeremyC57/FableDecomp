@@ -23250,8 +23250,8 @@ address	symbol	status	leaf_given
 00c26390	?Release@CStreamBuffer@@QAEXPAUCPanel@@@Z	RELOCATION_MATCH	?Release@CStreamBuffer@@
 00c26410	?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	RELOCATION_MATCH	AddUsers
 00c26480	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	RELOCATION_MATCH	RemoveUsers
-00c26500	?SetDebugCameraType@@YIIPAUSelf@@@Z	MATCH	SetDebugCameraType
-00c26560	??RCIsThingAlive@@QAE_NPAX@Z	MATCH	??RCIsThingAlive@
+00c26500	?GetFirstBlock@CPooledResource@@QAEKXZ	MATCH	?GetFirstBlock@CPooledResource@@QAEKXZ
+00c26560	?Activate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	MATCH	?Activate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
 00c265b0	?Release@CPooledResource@@QAEXPAUCPooledResourceManager@@@Z	RELOCATION_MATCH	?Release@CPooledResource
 00c26600	?SetDword_00c26600@CClass_00c26600@@QAEXJJ@Z	MATCH	SetDword_00c26600
 00c26610	?Get@T@@QAE_NH@Z	MATCH	sub_00c26610
@@ -28939,3 +28939,4 @@ address	symbol	status	leaf_given
 00524ec0	?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
 00b17410	?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z	RELOCATION_MATCH	?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z
 00c3ea90	?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z	MATCH	?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z
+00c26520	?GetBlockCount@CPooledResource@@QAEKXZ	MATCH	?GetBlockCount@CPooledResource@@QAEKXZ
