@@ -1,11 +1,15 @@
-// CAIStateGroup_MinionReactToApology::IsRunnable() -- runnable when the creature's entity-events component holds a
+// CAIStateGroup_MinionReactToApology::IsRunnable() -- runnable when the creature's entity-events component holds an
 // Leaf: ?IsRunnable@CAIStateGroup_MinionReactToApology@@UAE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// "hit by" event.
+// "apology received" event.
+// Name fix (wfr3 C25): the callee 0x0091D0A0 is Ego_r.pdb / FableWin.pdb ??$GetEvent@VCEventApologyReceived@NEntityEvents@@VCEventFilter_None@2@@
+//   CTCEntityEvents@@QBE_NPAPAVCEventApologyReceived@NEntityEvents@@ABVCEventFilter_None@2@@Z, the public const member template of
+//   engine/CTCEntityEvents.h (FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL, flattened layout) with the event and filter classes of the
+//   landed sibling 0x0091D190 (the same instance); was the row-local non-template GetEvent(const CEventHitBy**, const CEventFilter_None&).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0091D120, length 104 bytes (+ int3 padding). Vtable slot 11.
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, type 0x42 = CTCEntityEvents, bit 2 of the
-// bitset dword at +0x28, read as a byte into cl before the frame is set up), CTCEntityEvents::GetEvent<const
-// CEventHitBy, CEventFilter_None>(const CEventHitBy**, const CEventFilter_None&) @ 0x0091D0A0 (`ret 8`).
+// bitset dword at +0x28, read as a byte into cl before the frame is set up), CTCEntityEvents::GetEvent<
+// NEntityEvents::CEventApologyReceived, NEntityEvents::CEventFilter_None> @ 0x0091D0A0 (`ret 8`).
 // Shape: the interface miss returns false straight away (shared `xor al,al`); the out pointer is a null-
 // initialised local homed in the dead key slot (`mov [esp+10h],0` after the pushes), the empty filter is a
 // one-byte temporary in the high byte of the first slot (`lea edx,[esp+7]`, user constructor so no store);
@@ -70,14 +74,15 @@ class CAIStateGroupBase { public:
 long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
 unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
 
-struct CEventHitBy;
-struct CEventFilter_None {
-    CEventFilter_None() { }
+#define FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_DECL
+#include "engine/CTCEntityEvents.h"                    // interface type 0x42
+namespace NEntityEvents {
+class CEventApologyReceived;
+class CEventFilter_None {
+public:
+    CEventFilter_None() {}
 };
-
-class CTCEntityEvents { public:                        // interface type 0x42
-    bool GetEvent(const CEventHitBy** ppEvent, const CEventFilter_None& filter);   // 0x0091D0A0
-};
+}
 
 struct CAIStateGroup_MinionReactToApology : CAIStateGroupBase {
     virtual bool IsRunnable();
@@ -87,8 +92,8 @@ bool CAIStateGroup_MinionReactToApology::IsRunnable()
 {
     CTCEntityEvents* pEvents;
     if (PBrain->PCreature->GetTC(TCI_ENTITY_EVENTS, &pEvents)) {
-        const CEventHitBy* pEvent = 0;
-        pEvents->GetEvent(&pEvent, CEventFilter_None());
+        NEntityEvents::CEventApologyReceived* pEvent = 0;
+        pEvents->GetEvent(&pEvent, NEntityEvents::CEventFilter_None());
         if (pEvent)
             return true;
     }

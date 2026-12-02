@@ -1,0 +1,12 @@
+C25 verify (2026-12-02 ~08:30Z), 1 row 0x0091D120 (u21)
+- Names: ??$GetEvent@VCEventApologyReceived@...@Z found char-for-char in egor_pdb_names.tsv:25682 and fablewin_pdb_names.tsv:101164; already bound by 0x0091D190 (reloc_bindings.tsv:32823).
+- Source form: diff vs HEAD = stand-in CTCEntityEvents/CEventHitBy/CEventFilter_None -> engine/CTCEntityEvents.h GETEVENT_DECL + NEntityEvents fwd/filter; owner models unchanged. No __asm/naked/_emit/volatile.
+- Census: old token ?GetEvent@CTCEntityEvents@@QAE_NPAPBUCEventHitBy@@ABUCEventFilter_None@@@Z only at reloc_bindings.tsv:3686 (witness 0091d120); no other landed source declares a non-template GetEvent(const CEventHitBy**, const CEventFilter_None&) on global types (0x005EB510 / 0x00911C20 use NEntityEvents:: types and other names).
+- Regrade (logs/): vland HEAD RELOCATION_MATCH PASS, new RELOCATION_MATCH PASS; strict HEADER_POLICY both sides, CTCEntityEvents warning gone on new.
+- T3: the only line naming 0x0091D0A0/0x0091D120 is now line 1134 (T3 rewritten 08:25:27Z, after the porter's 08:22 recheck); line 1136 now is nf311 0x009107B0. T3_PULL says 1136 -> FIX.
+- DEBT C25-D3 says no engine header serves CEventApologyReceived; rebuild/include/engine/NEntityEvents_CEventApologyReceived.h exists (row forward-declares only) -> fix text.
+- Repo moved after the dry run (reloc_bindings.tsv 08:24:56Z, T3 08:25:27Z): lander's own tracker rerun must confirm EXPECTED_MOVES.
+- Census rerun (no head): the only global-scope CEventHitBy/CEventFilter_None + non-template GetEvent(const CEventHitBy**, const CEventFilter_None&) is 0091d120; 0095a7d0 spells other filters. OPEN.tsv:1175 lists exactly two spellings (PDB: 0091d190,self; old: 0091d120). One PDB name for the target: not NF520 folded.
+- NF531-1 rhs ?GetEvent@CTCEntityEvents@@QBE_NPAPAVCEventApologyReceived...: 0 hits in reloc_bindings.tsv.
+- Definer link: pk_n shows ??0CEventFilter_None@NEntityEvents@@QAE@XZ pickany; link_C25 duplicates 0 both sides.
+- T3: 0x0040F020 / 0x0091D190 in no T3 line; COORDINATION_CLAIMS / HEADER_QUEUE / pending HOLDS: none name the batch row or targets. T3_PULL is a hand step (no tool reads it).

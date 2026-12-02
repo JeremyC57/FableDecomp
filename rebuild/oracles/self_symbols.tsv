@@ -28881,3 +28881,4 @@ address	symbol	status	leaf_given
 0098e7d0	?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z	RELOCATION_MATCH	?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z
 00baf9e0	?RenderPrimitive@CEnginePrimitiveManagerSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	RELOCATION_MATCH	?RenderPrimitive@CEnginePrimitiveManagerSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
 008c48a0	?FinishAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ
+0091d120	?IsRunnable@CAIStateGroup_MinionReactToApology@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionReactToApology@@UAE_NXZ

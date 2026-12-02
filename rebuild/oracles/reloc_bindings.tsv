@@ -3683,7 +3683,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	0097e200	0091bcf0
 ?StopFlyingAround@CTCNymph@@QAEXJ@Z	0080f870	0091c130
 @FableReactBaseInit_91cc90@4	008fcec0	0091cc90
-?GetEvent@CTCEntityEvents@@QAE_NPAPBUCEventHitBy@@ABUCEventFilter_None@@@Z	0091d0a0	0091d120
 ?IsTargetFleeing@CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods@@QAE_NXZ	0091e270	0091e480
 ?HasMode@CTCModeHolder@@QAE_NK@Z	00811340	0091e700
 ??_7CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@6B@	0128ffd4	0091eb60

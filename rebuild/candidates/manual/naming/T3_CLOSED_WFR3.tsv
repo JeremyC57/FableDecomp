@@ -81,3 +81,4 @@ nf310	0x009FA450	port	binder 0x00A3B730 returns a stand-in CLockedRect (PDB CSur
 nf303	0x006A8A80	port (census)	binder 0x00936070: entry 543: not stale; stand-in filter class CThingFilter_OnFire for CThingFilter_IsOnFire: port.
 nf311	0x0062FE60	port	binder 0x00433670: only stand-in binder 0x00433670 is in T3_PORT_QUEUE (nf303 port census)
 rename2	0x00936070	self respell	rename2 measured ??RCThingFilter_OnFire@@QBE_NABVCThing@@@Z -> ??RCThingFilter_IsOnFire@@QBE_NABVCThing@@@Z (caller's graded symbol moved ??$GetPBestLeafThing@V?$CFilter_Bind2@UCT)
+nf311	0x0091D0A0	port	binder 0x0091d120: every stand-in line binds through MADEUP (MADEUP = a class / scope / type token in neither PDB name set; WRONGCLASS = another class; FREE = free function or C stub; HASH = anonymous-namespace hash, TU-path dependent; SIG = parameter / return types differ): port

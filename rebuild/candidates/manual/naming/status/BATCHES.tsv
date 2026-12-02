@@ -744,7 +744,6 @@ T1	other	GFSerialiseVectorBinaryOut	1	1		00466a75
 T1	other	GetAllLeafThings	1	1		00617780
 T1	other	GetAllThings	1	1		0048d400
 T1	other	GetComponent	1	1		0085ad30
-T1	other	GetEvent	1	1		0091d0a0
 T1	other	GetPFirstThing	1	1		0056d050
 T1	other	GetPFirstThingInRoughArea	1	1		0096f260
 T1	other	GetPTarget	1	1		006af520

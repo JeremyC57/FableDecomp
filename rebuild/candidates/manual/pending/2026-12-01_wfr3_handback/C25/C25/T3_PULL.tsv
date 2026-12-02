@@ -1,0 +1,2 @@
+tag	address	line	action	note
+nf311	0x0091D0A0	1136	close	binder 0x0091D120 (column 4) now calls the target through engine/CTCEntityEvents.h GETEVENT_DECL as ??$GetEvent@VCEventApologyReceived@NEntityEvents@@VCEventFilter_None@2@@CTCEntityEvents@@QBE_NPAPAVCEventApologyReceived@NEntityEvents@@ABVCEventFilter_None@2@@Z; its stand-in line (witness 0x0091D120) is deleted, and the other binder 0x0091D190 already spells the PDB self; the dry run moves 0x0091D0A0 split_fixable -> agree_pdb
