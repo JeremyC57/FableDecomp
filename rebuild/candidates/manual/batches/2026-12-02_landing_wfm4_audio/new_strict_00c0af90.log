@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c0af90   RELOCATION_MATCH PASS   GetGainTarget
+
+WINS: 1
+  00c0af90 RELOCATION_MATCH CAudioParamBlock::?GetGainTarget@CAudioParamBlock@@UAEMK@Z

@@ -43813,7 +43813,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c0af00	SetMaskBit8	_global	__fastcall	bool	2	CWideString *,long	1	yes	accepted									
 00c0af20	Update	CAudioParamBlock	unknown	undefined	0		0	yes	accepted									
 00c0af90	sub_00c0af90	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00c0b060	ReadFirst	CUnprovenAudioChannelBank	unknown	undefined	0		0			discovered	gapscan							
+00c0b060	GetGainValue	CAudioParamBlock	unknown	undefined	0		0			discovered	gapscan							
 00c0b130	GetPitch	CAudioParamBlock	unknown	undefined	0		0	yes	accepted									
 00c0b180	MultiplyMaskedParams	_global	unknown	undefined	0		0	yes	accepted									
 00c0b200	CAudioParamBlock	CAudioParamBlock	unknown	undefined	0		0	yes	accepted									

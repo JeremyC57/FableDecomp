@@ -1,0 +1,3 @@
+tag	line	address	unit_row	relation	action	note
+nf418	3091	floatpool	00c0af90	relocation target 0x0122DEDC (0.0f, __real@00000000) named in column 4	pull_and_restore	not answered: the row spells its float constants as literals (__real@ pool, the direction this line asks for: pi / 2pi / -pi are literals, not kPi / kTwoPi / kMinusPi data); it binds no float-pool data symbol
+nf418	3092	0x006CFEC0	00c0af90	relocation target 0x0122DEDC named in column 4	pull_and_restore	not answered: about 0x006CFEC0 dead g_zero declaration; this row binds 0x0122DEDC only through __real@00000000

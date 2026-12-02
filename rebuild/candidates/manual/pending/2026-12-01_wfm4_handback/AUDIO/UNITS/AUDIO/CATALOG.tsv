@@ -1,0 +1,2 @@
+address	catalog_name	module	note
+00c0b060	CAudioParamBlock::GetGainValue	CAudioParamBlock	slot 2 of table 0x012B1E84; was CUnprovenAudioChannelBank::ReadFirst (relabel.tsv)

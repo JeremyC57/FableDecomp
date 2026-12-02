@@ -1,0 +1,8 @@
+# NEW parent object v NEW funclet object (same TU)
+RAW_EQUAL NoDuplicates 193 14 ?GetGainTarget@CAudioParamBlock@@UAEMK@Z
+RAW_EQUAL Any 4 0 __real@00000000
+RAW_EQUAL Any 4 0 __real@40490fdb
+RAW_EQUAL Any 4 0 __real@40c90fdb
+RAW_EQUAL Any 4 0 __real@c0490fdb
+# .drectve NEW v HEAD sibling
+EQUAL 00c0af90.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '

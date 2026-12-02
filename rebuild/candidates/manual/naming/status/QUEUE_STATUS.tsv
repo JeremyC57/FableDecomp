@@ -8216,7 +8216,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10332	land1116p23	00c0e360	?GetFileNameWithoutExtension@CString@@QBE?AV1@XZ	closed	
 10333	land1116p23	00c0dbb0	?GetHash@CString@@QBEKXZ	closed	
 10334	land1116p23	00c1f4e0	?InsertDriver@CEventTriggerRef@@QAEJKPAX@Z	closed	
-10335	land1116p23	00c0af90	?ReadSecond@CUnprovenAudioChannelBank@@UAEMI@Z	no_binding	
+10335	land1116p23	00c0af90	?ReadSecond@CUnprovenAudioChannelBank@@UAEMI@Z	open	?GetGainTarget@CAudioParamBlock@@UAEMK@Z
 10337	land1116p23	00c17640	?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCScriptHost@@PBUSBankRequest@@@Z	partial	?Load@CProcessor_00c09110@@QAI_NPBGPAVCUnprovenPKObject_00c099f0@@PAUCBankLoadDesc_00c08d40@@@Z
 10338	land1116p23	00c2e0c0	??0CBankProcessor@@QAE@PAUCBankData@@PAXPAVCLoadLog@@@Z	open	??0CBankProcessor@@QAE@PAUCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z || ??0CBankProcessor@@QAE@PAVCBankData@@PAVCScriptHost@@PAVCLoadLog@@@Z
 10339	land1116p23	00c2eb00	?Load@CBankProcessor@@QAEXXZ	closed	

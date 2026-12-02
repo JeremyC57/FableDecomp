@@ -1,0 +1,5 @@
+# leaf ?GetGainTarget@CAudioParamBlock@@UAEMK@Z  source_a=yes  
+EQ	EQ	00c0b4c0	c	pickany	63	63	n	n	?WrapAngle@@YGMM@Z
+EQ	EQ	00c0b770	o	pickany	50	-	n	n	?GetTarget@CRampedParam@@QBEMXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L508
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetGainTarget@CAudioParamBlock@@UAEMK@Z

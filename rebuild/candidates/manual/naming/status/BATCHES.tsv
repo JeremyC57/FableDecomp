@@ -2229,7 +2229,6 @@ T3	standin	CTypedContainer_00c30730	2	2		01213f30 01213f38
 T3	standin	CTypedContainer_00c30940	2	2		01213fb4 01213fbc
 T3	standin	CUIComponent_00c1e180	2	2		00c1e180 012125e2
 T3	standin	CUnprovenAudioBuffer_00C591F0	2	2		00c57f00 00c58630
-T3	standin	CUnprovenAudioChannelBank	2	2		00c0b060 01210ea7
 T3	standin	CUnprovenBase_00c3a520	2	2		00c3a520 012b54c4
 T3	standin	CUnprovenMMXAudioBuffer_00C3F660	2	2		00c5c050 00c5c070
 T3	standin	CUnprovenPKAgent_00c363e0	2	2		00c363e0 0121445b

@@ -1,0 +1,3 @@
+# leaf ?GetGainTarget@CAudioParamBlock@@UAEMK@Z  source_a=yes  
+EQ	EQ	01210e95	o	static	8	-	n	n	$L484
+EQ	EQ	01210e9d	o	static	10	-	y	y	__ehhandler$?GetGainTarget@CAudioParamBlock@@UAEMK@Z

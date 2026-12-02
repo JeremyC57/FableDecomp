@@ -1,0 +1,17 @@
+--- a/rebuild/include/libpk/CAudioParamBlock.h
++++ b/rebuild/include/libpk/CAudioParamBlock.h
+@@ -9,6 +9,14 @@
+ // The constructor at 00C0B200 installs the 9-slot table at 012B1E84. Slot 0 is SetSlot.
+ struct CAudioParamBlock {
+     virtual void SetSlot(unsigned long slot, void* gain, void* pitch);
++#ifdef FABLE_RETAIL_AUDIOPARAMBLOCK_GAIN_READERS
++    // Opt-in (wfm4 AUDIO, rows 0x00C0AF90 / 0x00C0B060): slots 1 and 2 of the table at 012B1E84 (retail table read: slot 1 =
++    // 0x00C0AF90, slot 2 = 0x00C0B060). Under the global libpk lock each returns the target (+4) / the current value (+0) of
++    // gain m_gains[index] (wrapped once into [-pi, pi) for an angle gain), 0.0 for index >= 16. Descriptive names
++    // (libpk has no PDB, RTTI or class strings); the index type is the slot siblings' `unsigned long` (SetSlot, 0x00C0AA40...).
++    virtual float GetGainTarget(unsigned long index);   // slot 1, 0x00C0AF90
++    virtual float GetGainValue(unsigned long index);    // slot 2, 0x00C0B060
++#endif
+     float GetPitch(float value, unsigned short mask) const;
+ 
+     CRampedParam m_gains[16];

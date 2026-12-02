@@ -1,0 +1,14 @@
+# mutation runs (tcomp.sh: /Od /W3 test build on the shared headers + overlay), 2026-12-02T04:06:04Z
+# m1_field: reads the other CRampedParam field; m2_nowrap: angle wrap removed; m3_nolock: guard removed; m4_bound: index > 16
+af90_m1_field: RUN rc 1 L returned value
+af90_m2_nowrap: RUN rc 1 L returned value
+af90_m3_nolock: RUN rc 1 d, once
+af90_m4_bound: RUN rc 1 IL returned value
+b060_m1_field: RUN rc 1 L returned value
+b060_m2_nowrap: RUN rc 1 L returned value
+b060_m3_nolock: RUN rc 1 d, once
+b060_m4_bound: RUN rc 1 IL returned value
+00c0af90_test: RUN rc 0 00c0af90_TEST PASS 960
+00c0b060_test: RUN rc 0 00c0b060_TEST PASS 960
+01210e95_test: RUN rc 0 01210e95_TEST PASS 960
+01210ea7_test: RUN rc 0 01210ea7_TEST PASS 960

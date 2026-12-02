@@ -1,0 +1,11 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00c0b060	CUnprovenAudioChannelBank	Channels	4	CAudioParamBlock	m_gains	4	SAME_OFFSET
+00c0b060	CUnprovenAngularChannel	First	0	CRampedParam	m_value	0	SAME_OFFSET
+00c0b060	CUnprovenAngularChannel	WrapAngle	48	CRampedParam	m_bAngle	48	SAME_OFFSET
+00c0b060	CUnprovenAngularChannel	sizeof	sizeof=52	CRampedParam	sizeof	sizeof=52	SAME_OFFSET
+00c0af90	CUnprovenAudioChannelBank	Channels	4	CAudioParamBlock	m_gains	4	SAME_OFFSET
+00c0af90	CUnprovenAngularChannel	Second	4	CRampedParam	m_target	4	SAME_OFFSET
+00c0af90	CUnprovenAngularChannel	WrapAngle	48	CRampedParam	m_bAngle	48	SAME_OFFSET
+00c0af90	CUnprovenAngularChannel	sizeof	sizeof=52	CRampedParam	sizeof	sizeof=52	SAME_OFFSET
+00c0af90	CUnprovenAudioChannelBank	sizeof	sizeof=968	CAudioParamBlock	sizeof	sizeof=968	SAME_OFFSET
+00c0af90	CUnprovenAudioChannelBank	Owner	964	CAudioParamBlock	m_soundSystem	964	SAME_OFFSET

@@ -1,0 +1,52 @@
+# leaf + defined externals HEAD v new, 0x00C0B060 (map: self ReadFirst->GetGainValue, ehhandler likewise, g_lock_0143bb14->g_settingsLock)
+RAW_EQUAL NoDuplicates 193 14 ?GetGainValue@CAudioParamBlock@@UAEMK@Z
+    (2, '__except_list', 6) | (2, '__except_list', 6)
+    (9, '__ehhandler$?GetGainValue@CAudioParamBlock@@UAEMK@Z', 6) | (9, '__ehhandler$?GetGainValue@CAudioParamBlock@@UAEMK@Z', 6)
+    (17, '__except_list', 6) | (17, '__except_list', 6)
+    (28, '?g_settingsLock@@3VPKCCriticalSection@@A', 6) | (28, '?g_settingsLock@@3VPKCCriticalSection@@A', 6)
+    (37, '??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z', 20) | (37, '??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z', 20)
+    (63, '??1PKCProtectionInstance@@QAE@XZ', 20) | (63, '??1PKCProtectionInstance@@QAE@XZ', 20)
+    (69, '__real@00000000', 6) | (69, '__real@00000000', 6)
+    (81, '__except_list', 6) | (81, '__except_list', 6)
+    (112, '__real@40490fdb', 6) | (112, '__real@40490fdb', 6)
+    (125, '__real@40c90fdb', 6) | (125, '__real@40c90fdb', 6)
+    (133, '__real@c0490fdb', 6) | (133, '__real@c0490fdb', 6)
+    (146, '__real@40c90fdb', 6) | (146, '__real@40c90fdb', 6)
+    (167, '??1PKCProtectionInstance@@QAE@XZ', 20) | (167, '??1PKCProtectionInstance@@QAE@XZ', 20)
+    (183, '__except_list', 6) | (183, '__except_list', 6)
+RAW_EQUAL Any 4 0 __real@00000000
+RAW_EQUAL Any 4 0 __real@40490fdb
+RAW_EQUAL Any 4 0 __real@40c90fdb
+RAW_EQUAL Any 4 0 __real@c0490fdb
+
+# every non-debug section HEAD v new under the same map ($L / $T labels normalised)
+sections 9 9
+EQUAL .drectve .drectve 42 0
+EQUAL .text .text 193 14
+EQUAL .text$x .text$x 18 3
+EQUAL .rdata .rdata 4 0
+EQUAL .rdata .rdata 4 0
+EQUAL .rdata .rdata 4 0
+EQUAL .rdata .rdata 4 0
+EQUAL .xdata$x .xdata$x 36 2
+EQUAL .sxdata .sxdata 4 0
+
+# raw symcmp, no map
+ONLY_B NoDuplicates 193 ?GetGainValue@CAudioParamBlock@@UAEMK@Z
+ONLY_A NoDuplicates 193 ?ReadFirst@CUnprovenAudioChannelBank@@QAEMI@Z
+RAW_EQUAL Any 4 0 __real@00000000
+RAW_EQUAL Any 4 0 __real@40490fdb
+RAW_EQUAL Any 4 0 __real@40c90fdb
+RAW_EQUAL Any 4 0 __real@c0490fdb
+
+# .drectve
+EQUAL 00c0b060.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 01210ea7.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+
+# GetPitch includer 0x00C0B130: HEAD header v unit header, strict objects (row; test object)
+RAW_EQUAL NoDuplicates 71 5 ?GetPitch@CAudioParamBlock@@QBEMMG@Z
+RAW_EQUAL Any 4 0 __real@3e800000
+RAW_EQUAL Any 4 0 __real@40800000
+      4 EQUAL
+      1 sections
+      9 RAW_EQUAL

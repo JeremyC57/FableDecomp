@@ -1,0 +1,6 @@
+== UN_compact.tsv v head_compact.tsv
+MOVE 00c0af90 (no record) -> agree_descriptive
+MOVE 00c0b060 standin -> agree_descriptive
+MOVE 01210e95 (no record) -> agree_descriptive
+MOVE 01210ea7 standin -> agree_descriptive
+new splits: []

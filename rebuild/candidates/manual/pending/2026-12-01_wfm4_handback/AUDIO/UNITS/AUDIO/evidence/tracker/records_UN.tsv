@@ -1,0 +1,5 @@
+00c0af90	agree_descriptive	1	y	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	CAudioParamBlock::GetGainTarget	?GetGainTarget@CAudioParamBlock@@UAEMK@Z (self)
+00c0b060	agree_descriptive	1	y	?GetGainValue@CAudioParamBlock@@UAEMK@Z	CAudioParamBlock::GetGainValue	?GetGainValue@CAudioParamBlock@@UAEMK@Z (self)
+01210e95	agree_descriptive	1	y	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	_global::Unwind@01210e95	?GetGainTarget@CAudioParamBlock@@UAEMK@Z (self)
+01210ea7	agree_descriptive	1	y	?GetGainValue@CAudioParamBlock@@UAEMK@Z	_global::Unwind@01210ea7	?GetGainValue@CAudioParamBlock@@UAEMK@Z (self)
+0143bb14	split_unknown	7	n			?g_AtmosProfileSection_0143bb14@@3PAEA (00c14820) || ?g_AudioProfileSection_0143bb14@@3PAEA (00c0aa10) || ?g_SteeringTimer@@3PADA (00c094a0) || ?g_lock_0143bb14@@3UCGlobalLockTarget@@A (00c12300) || ?g_lock_0143bb14@@3VPKCCriticalSection@@A (00c10b00) || ?g_settingsLock@@3UPKCCriticalSection@@A (00c14b50) || ?g_settingsLock@@3VPKCCriticalSection@@A (00c14b50)

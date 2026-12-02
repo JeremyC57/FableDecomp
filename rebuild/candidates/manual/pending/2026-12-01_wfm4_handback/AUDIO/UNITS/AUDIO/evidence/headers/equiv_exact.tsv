@@ -1,0 +1,2 @@
+00c0b130	src	DIFF		rebuild/src/compiled/00/c0/CAudioParamBlock_GetPitch_00c0b130.cpp
+00c0b130	test	DIFF		rebuild/tests/00/c0/CAudioParamBlock_GetPitch_00c0b130_test.cpp

@@ -1,0 +1,14 @@
+00c0b060 CUnprovenAudioChannelBank::ReadFirst RELOCATION_MATCH
+DEBT 00000000 +11    agree_unverified __except_list
+FAIL 00c0b060 self   standin          ?ReadFirst@CUnprovenAudioChannelBank@@QAEMI@Z
+DEBT 00c0ffc0 +25    agree_unverified ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z
+DEBT 00c0ffe0 +3f    agree_unverified ??1PKCProtectionInstance@@QAE@XZ
+FAIL 0143bb14 +1c    split_unknown    ?g_lock_0143bb14@@3VPKCCriticalSection@@A   [landed: ?g_AtmosProfileSection_0143bb14@@3PAEA,?g_AudioProfileSection_0143bb14@@3PAEA,?g_SteeringTimer@@3PADA,?g_lock_0143bb14@@3UCGlobalLockTarget@@A,?g_settingsLock@@]
+FAIL SHARED_HEADER_AVAILABLE (row) PKCCriticalSection: #include "libpk/PKCCriticalSection.h"
+FAIL SHARED_HEADER_AVAILABLE (row) PKCProtectionInstance: #include "libpk/PKCProtectionInstance.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CUnprovenAudioChannelBank: #include "libpk/CUnprovenAudioChannelBank.h"
+FAIL SHARED_HEADER_AVAILABLE (test) PKCCriticalSection: #include "libpk/PKCCriticalSection.h"
+FAIL SHARED_HEADER_AVAILABLE (test) PKCProtectionInstance: #include "libpk/PKCProtectionInstance.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CUnprovenAudioChannelBank: #include "libpk/CUnprovenAudioChannelBank.h"
+FAIL LOCAL_CLASS CUnprovenAngularChannel: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

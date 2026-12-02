@@ -1,0 +1,58 @@
+## start 2026-12-02T04:06:49Z
+same orig/00c0b060.cpp
+same orig/00c0b060_test.cpp
+same orig/01210ea7.cpp
+same orig/01210ea7_test.cpp
+header same
+CFader.h 2026-11-26 23:45:04.689482395 +0000
+PKCProtectionInstance.h 2026-11-12 02:04:41.517015041 +0000
+PKCCriticalSection.h 2026-11-12 02:04:41.517015041 +0000
+CString.h 2026-12-01 21:10:10.804582996 +0000
+overlay = hand-back
+## head payload
+head/payload.json == fresh
+## NEW rows
+00c0af90	ns	rc=0	00c0af90 RELOCATION_MATCH PASS GetGainTarget	346b639930	
+00c0af90	st	rc=0	00c0af90 RELOCATION_MATCH PASS GetGainTarget	346b639930	
+01210e95	ns	rc=0	01210e95 RELOCATION_MATCH PASS Unwind@01210e95	cfa29458e4	
+01210e95	st	rc=0	01210e95 RELOCATION_MATCH PASS Unwind@01210e95	cfa29458e4	
+## unit HEAD / new / new-no-relabel
+00c0b060 RELOCATION_MATCH PASS CUnprovenAudioChannelBank::ReadFirst
+01210ea7 RELOCATION_MATCH PASS _global::Unwind@01210ea7
+00c0b060 RELOCATION_MATCH PASS CAudioParamBlock::GetGainValue
+01210ea7 RELOCATION_MATCH PASS _global::Unwind@01210ea7
+00c0b060 HEADER_POLICY - CUnprovenAudioChannelBank::ReadFirst
+01210ea7 RELOCATION_MATCH PASS _global::Unwind@01210ea7
+00c0b060 RELOCATION_MATCH PASS CAudioParamBlock::GetGainValue
+01210ea7 RELOCATION_MATCH PASS _global::Unwind@01210ea7
+00c0b060 RELOCATION_MATCH PASS CUnprovenAudioChannelBank::ReadFirst
+01210ea7 RELOCATION_MATCH PASS _global::Unwind@01210ea7
+## includer 0x00C0B130
+00c0b130 RELOCATION_MATCH PASS CAudioParamBlock::GetPitch
+00c0b130 RELOCATION_MATCH PASS CAudioParamBlock::GetPitch
+      4 EQUAL       1 sections 
+## name_gate
+== f1_new_desc 00c0af90: NAME_GATE PASS 
+== f1_new_nodesc 00c0af90: NAME_GATE FAIL (1) 
+== f1_own_head 00c0b060: NAME_GATE FAIL (9) 
+== f1_own_new 00c0b060: NAME_GATE PASS 
+## pk
+== 00c0af90 3 lines; # leaf ?GetGainTarget@CAudioParamBlock@@UAEMK@Z  source_a=yes  
+      2 EQ 
+## objects
+      9 EQUAL       1 sections 
+EQUAL 00c0b060.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+## definers
+(end definers)
+## apply_table dry
+{} misses 0
+multi-target before 21 after 21 new []
+## T3 / queue lines
+nf418	0x006CFEC0
+nf418	0x0129B004
+3091:nf418	floatpool	baked	Float pool da
+3092:nf418	0x006CFEC0	hygiene	CTCWife::I
+land1116p23	0x00C0AF90	?ReadSecond@CUnprovenAudioChannelBank@@UAEMI@Z
+c602	0x0143BB14	?g_lock_0143bb14@@3VPKCCriticalSection@@A
+land1011v	0x0143bb14	?LHAudioCriticalSection@@3VPKCCriticalSection@@A
+## end 2026-12-02T04:07:19Z 

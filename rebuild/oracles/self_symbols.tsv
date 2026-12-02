@@ -26288,7 +26288,7 @@ address	symbol	status	leaf_given
 01210e58	?SetName@CNameTable_00c0ac30@@QAEXKPBD@Z	RELOCATION_MATCH	Unwind@01210e58
 01210e6a	?DescribeBitset_00c0ad10@@YI?AVCString@@PBV1@KG@Z	RELOCATION_MATCH	Unwind@01210e6a
 01210e72	?DescribeBitset_00c0ad10@@YI?AVCString@@PBV1@KG@Z	RELOCATION_MATCH	Unwind@01210e72
-01210ea7	?ReadFirst@CUnprovenAudioChannelBank@@QAEMI@Z	RELOCATION_MATCH	Unwind@01210ea7
+01210ea7	?GetGainValue@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainValue@CAudioParamBlock@@UAEMK@Z
 01210eb9	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	RELOCATION_MATCH	Unwind@01210eb9
 01210ed1	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	RELOCATION_MATCH	Unwind@01210ed1
 01210ee9	??0CAudioParamBlock@@QAE@PAUCSoundSystem@@@Z	RELOCATION_MATCH	Unwind@01210ee9
@@ -28868,3 +28868,6 @@ address	symbol	status	leaf_given
 004e1105	??0CTavernGameShoveHaPennyDef@@QAE@XZ	RELOCATION_MATCH	??0CTavernGameShoveHaPennyDef@@QAE@XZ
 004dd8ff	??0CCarryingDef@@QAE@XZ	RELOCATION_MATCH	??0CCarryingDef@@QAE@XZ
 005458a0	?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z	RELOCATION_MATCH	?AssignSpell@CSpellContainer@NUISystem@@UAEJAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z
+00c0b060	?GetGainValue@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainValue@CAudioParamBlock@@UAEMK@Z
+00c0af90	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainTarget@CAudioParamBlock@@UAEMK@Z
+01210e95	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainTarget@CAudioParamBlock@@UAEMK@Z

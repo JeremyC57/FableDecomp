@@ -1,0 +1,23 @@
+# Old-spelling census (every landed source, test and header; full grep, not sampled), 2026-12-02T03:57:21Z
+## ReadFirst@CUnprovenAudioChannelBank
+rebuild/src/compiled/00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060.cpp
+rebuild/tests/00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060_test.cpp
+rebuild/tests/01/21/global_Unwind01210ea7_01210ea7_test.cpp
+## CUnprovenAudioChannelBank
+rebuild/include/libpk/CUnprovenAudioChannelBank.h
+rebuild/src/compiled/00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060.cpp
+rebuild/src/compiled/01/21/global_Unwind01210ea7_01210ea7.cpp
+rebuild/tests/00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060_test.cpp
+rebuild/tests/01/21/global_Unwind01210ea7_01210ea7_test.cpp
+## CUnprovenAngularChannel
+rebuild/include/libpk/CUnprovenAudioChannelBank.h
+rebuild/src/compiled/00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060.cpp
+rebuild/tests/00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060_test.cpp
+rebuild/tests/01/21/global_Unwind01210ea7_01210ea7_test.cpp
+## g_pi_0128f604
+rebuild/src/compiled/00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060.cpp
+rebuild/tests/00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060_test.cpp
+rebuild/tests/01/21/global_Unwind01210ea7_01210ea7_test.cpp
+## table lines (reloc_bindings.tsv) naming CUnprovenAudioChannelBank: 0
+## includers of the 0x00C0B060 file (naming_status.includers_of): 01210ea7 (funclet) only
+rebuild/src/compiled/01/21/global_Unwind01210ea7_01210ea7.cpp

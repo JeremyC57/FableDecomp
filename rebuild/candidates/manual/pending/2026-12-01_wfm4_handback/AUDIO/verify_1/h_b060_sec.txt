@@ -1,0 +1,235 @@
+
+Format: COFF-i386
+Arch: i386
+AddressSize: 32bit
+Sections [
+  Section {
+    Number: 1
+    Name: .drectve (2E 64 72 65 63 74 76 65)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 42
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x100A00)
+      IMAGE_SCN_ALIGN_1BYTES (0x100000)
+      IMAGE_SCN_LNK_INFO (0x200)
+      IMAGE_SCN_LNK_REMOVE (0x800)
+    ]
+    SectionData (
+      0000: 2F444546 41554C54 4C49423A 224C4942  |/DEFAULTLIB:"LIB|
+      0010: 4322202F 44454641 554C544C 49423A22  |C" /DEFAULTLIB:"|
+      0020: 4F4C444E 414D4553 2220               |OLDNAMES" |
+    )
+  }
+  Section {
+    Number: 2
+    Name: .debug$S (2E 64 65 62 75 67 24 53)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 226
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x42100040)
+      IMAGE_SCN_ALIGN_1BYTES (0x100000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_MEM_DISCARDABLE (0x2000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+    SectionData (
+      0000: 02000000 A2000900 00000000 9B5A3A5C  |.............Z:\|
+      0010: 746D705C 636C6175 64652D30 5C2D686F  |tmp\claude-0\-ho|
+      0020: 6D652D75 7365722D 4661626C 65446563  |me-user-FableDec|
+      0030: 6F6D705C 38393839 61383566 2D373236  |omp\8989a85f-726|
+      0040: 662D3464 64392D61 3231662D 35383566  |f-4dd9-a21f-585f|
+      0050: 38383832 65306366 5C736372 61746368  |8882e0cf\scratch|
+      0060: 7061645C 7732325C 77666D34 5C415544  |pad\w22\wfm4\AUD|
+      0070: 494F5C76 65726966 795F315C 7061795C  |IO\verify_1\pay\|
+      0080: 685F6230 36305C77 645F6E73 5C30305C  |h_b060\wd_ns\00\|
+      0090: 63305C30 30633062 3036305C 30306330  |c0\00c0b060\00c0|
+      00A0: 62303630 2E6F626A 38001310 01020000  |b060.obj8.......|
+      00B0: 06000D00 0A00050C 0D000A00 050C214D  |..............!M|
+      00C0: 6963726F 736F6674 20285229 204F7074  |icrosoft (R) Opt|
+      00D0: 696D697A 696E6720 436F6D70 696C6572  |imizing Compiler|
+      00E0: 0000                                 |..|
+    )
+  }
+  Section {
+    Number: 3
+    Name: .text (2E 74 65 78 74 00 00 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 193
+    RelocationCount: 14
+    LineNumberCount: 0
+    Characteristics [ (0x60501020)
+      IMAGE_SCN_ALIGN_16BYTES (0x500000)
+      IMAGE_SCN_CNT_CODE (0x20)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_EXECUTE (0x20000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+    SectionData (
+      0000: 64A10000 00006AFF 68000000 00506489  |d.....j.h....Pd.|
+      0010: 25000000 0083EC08 568BF168 00000000  |%.......V..h....|
+      0020: 8D4C2408 E8000000 008B4424 1C83F810  |.L$.......D$....|
+      0030: 72298D4C 2404C744 2414FFFF FFFFE800  |r).L$..D$.......|
+      0040: 000000D9 05000000 005E8B4C 24086489  |.........^.L$.d.|
+      0050: 0D000000 0083C414 C204006B C034D944  |...........k.4.D|
+      0060: 30048A4C 303484C9 8D443004 7428D815  |0..L04...D0.t(..|
+      0070: 00000000 DFE0F6C4 017508D8 25000000  |.........u..%...|
+      0080: 00EB13D8 15000000 00DFE0F6 C4057A06  |..............z.|
+      0090: D8050000 00008D4C 2404D95C 241CC744  |.......L$..\$..D|
+      00A0: 2414FFFF FFFFE800 000000D9 44241C8B  |$...........D$..|
+      00B0: 4C240C5E 64890D00 00000083 C414C204  |L$.^d...........|
+      00C0: 00                                   |.|
+    )
+  }
+  Section {
+    Number: 4
+    Name: .text$x (2E 74 65 78 74 24 78 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 18
+    RelocationCount: 3
+    LineNumberCount: 0
+    Characteristics [ (0x60501020)
+      IMAGE_SCN_ALIGN_16BYTES (0x500000)
+      IMAGE_SCN_CNT_CODE (0x20)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_EXECUTE (0x20000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+    SectionData (
+      0000: 8D4DECE9 00000000 B8000000 00E90000  |.M..............|
+      0010: 0000                                 |..|
+    )
+  }
+  Section {
+    Number: 5
+    Name: .rdata (2E 72 64 61 74 61 00 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 4
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x40301040)
+      IMAGE_SCN_ALIGN_4BYTES (0x300000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+    SectionData (
+      0000: DB0F49C0                             |..I.|
+    )
+  }
+  Section {
+    Number: 6
+    Name: .rdata (2E 72 64 61 74 61 00 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 4
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x40301040)
+      IMAGE_SCN_ALIGN_4BYTES (0x300000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+    SectionData (
+      0000: DB0FC940                             |...@|
+    )
+  }
+  Section {
+    Number: 7
+    Name: .rdata (2E 72 64 61 74 61 00 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 4
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x40301040)
+      IMAGE_SCN_ALIGN_4BYTES (0x300000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+    SectionData (
+      0000: DB0F4940                             |..I@|
+    )
+  }
+  Section {
+    Number: 8
+    Name: .rdata (2E 72 64 61 74 61 00 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 4
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x40301040)
+      IMAGE_SCN_ALIGN_4BYTES (0x300000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+    SectionData (
+      0000: 00000000                             |....|
+    )
+  }
+  Section {
+    Number: 9
+    Name: .xdata$x (2E 78 64 61 74 61 24 78)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 36
+    RelocationCount: 2
+    LineNumberCount: 0
+    Characteristics [ (0x40301040)
+      IMAGE_SCN_ALIGN_4BYTES (0x300000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+    SectionData (
+      0000: FFFFFFFF 00000000 20059319 01000000  |........ .......|
+      0010: 00000000 00000000 00000000 00000000  |................|
+      0020: 00000000                             |....|
+    )
+  }
+  Section {
+    Number: 10
+    Name: .sxdata (2E 73 78 64 61 74 61 00)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 4
+    RelocationCount: 0
+    LineNumberCount: 0
+    Characteristics [ (0x300200)
+      IMAGE_SCN_ALIGN_4BYTES (0x300000)
+      IMAGE_SCN_LNK_INFO (0x200)
+    ]
+    SectionData (
+      0000: 25000000                             |%...|
+    )
+  }
+  Section {
+    Number: 11
+    Name: .debug$F (2E 64 65 62 75 67 24 46)
+    VirtualSize: 0x0
+    VirtualAddress: 0x0
+    RawDataSize: 16
+    RelocationCount: 1
+    LineNumberCount: 0
+    Characteristics [ (0x42101040)
+      IMAGE_SCN_ALIGN_1BYTES (0x100000)
+      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)
+      IMAGE_SCN_LNK_COMDAT (0x1000)
+      IMAGE_SCN_MEM_DISCARDABLE (0x2000000)
+      IMAGE_SCN_MEM_READ (0x40000000)
+    ]
+    SectionData (
+      0000: 00000000 C1000000 05000000 01001B00  |................|
+    )
+  }
+]

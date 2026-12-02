@@ -1,8 +1,20 @@
-// CUnprovenAudioChannelBank::ReadFirst(unsigned int) -- Read a channel and apply one signed-angle wrap under the module guard.
-// Leaf: ?ReadFirst@CUnprovenAudioChannelBank@@QAEMI@Z
+// CAudioParamBlock::GetGainValue(unsigned long index) -- slot 2 of the libpk audio parameter block (table 0x012B1E84): under the
+//   global libpk lock, the current value of ramped gain index (wrapped into [-pi, pi) when the gain is an angle), 0.0 for index >= 16.
+// Leaf: ?GetGainValue@CAudioParamBlock@@UAEMK@Z
 // Flags: /EHsc
-// Identity: descriptive. Own getters share scoped module critical section0143bb14 via original PKCProtectionInstance00c0ffc0/00c0ffe0. Own indexed record52 atreceiver4, floats0/4 and bool48; capacity16 independently corroborated by neighboring count00c0aa10. If wrapping enabled, value>=pi subtracts2pi, value<-pi adds2pi exactly once. Actual literal floats0128f604/608 and012b1eb8 confirmed. Library owner/field names remain descriptive, no PDB claims.
-// Layout: polymorphic owner prefix4, channel52 with explicit unknown8..47 region; original guard8 and Win32 criticalsection24. No active engine owner header.
-extern const float g_pi_0128f604,g_twopi_0128f608,g_minuspi_012b1eb8;class PKCCriticalSection{public:void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};class PKCProtectionInstance{public:PKCCriticalSection* Section;unsigned long EntryTick;PKCProtectionInstance(PKCCriticalSection*);~PKCProtectionInstance();};extern PKCCriticalSection g_lock_0143bb14;
-class CUnprovenAngularChannel{public:float First,Second;unsigned char UnprovenFields08[40];bool WrapAngle;};class CUnprovenAudioChannelBank{public:virtual void UnknownSlot0(){}CUnprovenAngularChannel Channels[16];float ReadFirst(unsigned int);float ReadSecond(unsigned int);};
-float CUnprovenAudioChannelBank::ReadFirst(unsigned int index){PKCProtectionInstance guard(&g_lock_0143bb14);if(index>=16)return 0.0f;CUnprovenAngularChannel& channel=Channels[index];const float value=channel.First;return channel.WrapAngle ? (value>=3.1415927410125732f ? value-6.2831854820251465f : (value<-3.1415927410125732f ? value+6.2831854820251465f : value)) : value;}
+#define FABLE_RETAIL_AUDIOPARAMBLOCK_GAIN_READERS
+#include "libpk/CAudioParamBlock.h"
+#include "libpk/PKCProtectionInstance.h"
+extern PKCCriticalSection g_settingsLock;          // 0x0143BB14
+
+float CAudioParamBlock::GetGainValue(unsigned long index)
+{
+    PKCProtectionInstance lock(&g_settingsLock);
+    if (index >= 16)
+        return 0.0f;
+    CRampedParam& gain = m_gains[index];
+    const float value = gain.m_value;
+    return gain.m_bAngle ?
+        (value >= 3.1415927410125732f ? value - 6.2831854820251465f :
+         (value < -3.1415927410125732f ? value + 6.2831854820251465f : value)) : value;
+}

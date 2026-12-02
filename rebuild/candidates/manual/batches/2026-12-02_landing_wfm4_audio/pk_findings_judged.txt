@@ -1,0 +1,6 @@
+post: 00c0b060: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L484
+post: 01210ea7: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	8	-	n	n	$L485
+post: pk_all --leaf: 2 finding(s)
+  00c0b060: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetGainValue@CAudioParamBlock@@UAEMK@Z
+  01210ea7: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetGainValue@CAudioParamBlock@@UAEMK@Z
+post: re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)

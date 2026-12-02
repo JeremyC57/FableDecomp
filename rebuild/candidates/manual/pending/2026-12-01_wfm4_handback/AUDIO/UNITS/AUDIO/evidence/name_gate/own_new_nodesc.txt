@@ -1,0 +1,7 @@
+00c0b060 CUnprovenAudioChannelBank::ReadFirst RELOCATION_MATCH
+DEBT 00000000 +11    agree_unverified __except_list
+FAIL 00c0b060 self   agree_unverified ?GetGainValue@CAudioParamBlock@@UAEMK@Z
+DEBT 00c0ffc0 +25    agree_unverified ??0PKCProtectionInstance@@QAE@PAVPKCCriticalSection@@@Z
+DEBT 00c0ffe0 +3f    agree_unverified ??1PKCProtectionInstance@@QAE@XZ
+DEBT 0143bb14 +1c    split_unknown    ?g_settingsLock@@3VPKCCriticalSection@@A   [landed: ?g_AtmosProfileSection_0143bb14@@3PAEA,?g_AudioProfileSection_0143bb14@@3PAEA,?g_SteeringTimer@@3PADA,?g_lock_0143bb14@@3UCGlobalLockTarget@@A,?g_lock_0143bb14@]
+NAME_GATE FAIL (1)

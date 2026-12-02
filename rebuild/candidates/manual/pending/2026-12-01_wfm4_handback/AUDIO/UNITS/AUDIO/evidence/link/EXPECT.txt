@@ -1,0 +1,9 @@
+Definer link expectations (written before the run), wfm4 AUDIO:
+- ext = the HEAD objects of the six landed CAudioParamBlock rows (0x00C0B200 ctor, 0x00C0A9A0 dtor, 0x00C0B380 SetSlot, 0x00C0B130
+  GetPitch, 0x00C0B420 GetGain, 0x00C0AF20 Update). definers.py finds NO landed definer of any symbol the new objects define
+  (GetGainTarget / GetGainValue / __real@ pool constants), so nothing else is added. One object per TU: funclet rows are excluded.
+- A = ext + HEAD 0x00C0B060.                                     expected: N0 duplicates (whatever ext carries today)
+- B = ext + new 0x00C0B060 + NEW 0x00C0AF90.                     expected: added 0 against A
+- C (planted control) = B + NEW funclet 0x01210E95's object (a second copy of the 0x00C0AF90 TU).
+                                                                 expected: added >= 1 against A, at least
+                                                                 ?GetGainTarget@CAudioParamBlock@@UAEMK@Z (LNK2005 / LNK4006)

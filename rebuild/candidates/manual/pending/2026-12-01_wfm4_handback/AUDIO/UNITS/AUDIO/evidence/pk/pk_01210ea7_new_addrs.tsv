@@ -1,0 +1,3 @@
+# leaf ?GetGainValue@CAudioParamBlock@@UAEMK@Z  source_a=yes  
+SELF	SELF	-	-	static	8	-	n	n	$L485
+EQ	EQ	01210eaf	o	static	10	-	y	y	__ehhandler$?GetGainValue@CAudioParamBlock@@UAEMK@Z

@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+00c0b060	?GetGainValue@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainValue@CAudioParamBlock@@UAEMK@Z
+01210ea7	?GetGainValue@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	Unwind@01210ea7

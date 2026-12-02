@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c0b060   WARN STANDIN_LEAF ?GetGainValue@CAudioParamBlock@@UAEMK@Z (catalog CUnprovenAudioChannelBank::ReadFirst; names another function)
+00c0b060   RELOCATION_MATCH PASS   ReadFirst
+01210ea7   RELOCATION_MATCH PASS   Unwind@01210ea7
+
+WINS: 2
+  00c0b060 RELOCATION_MATCH CUnprovenAudioChannelBank::?GetGainValue@CAudioParamBlock@@UAEMK@Z
+  01210ea7 RELOCATION_MATCH _global::Unwind@01210ea7

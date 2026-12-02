@@ -1,0 +1,4 @@
+== UN_compact.tsv v U_compact.tsv
+MOVE 00c0af90 (no record) -> agree_descriptive
+MOVE 01210e95 (no record) -> agree_descriptive
+new splits: []

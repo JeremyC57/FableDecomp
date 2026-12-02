@@ -1,0 +1,3 @@
+address	module	name
+00c0af90	CAudioParamBlock	GetGainTarget
+01210e95	_global	Unwind@01210e95

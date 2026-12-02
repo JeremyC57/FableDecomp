@@ -1,0 +1,3 @@
+written 2026-12-02T03:55:22Z before any tracker sandbox run
+stage U (UNITS/AUDIO alone): 00c0b060 standin->agree_descriptive; 01210ea7 standin->agree_descriptive; 0143bb14 stays split_unknown with 7 spellings; no other status move; 0 new splits
+stage UN (U + NEW): additionally 00c0af90 None->agree_descriptive; 01210e95 None->agree_descriptive; 0 new splits; counts vs HEAD sandbox: standin -2, agree_descriptive +4

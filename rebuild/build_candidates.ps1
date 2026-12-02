@@ -359515,7 +359515,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c0b060'
-        Module = 'CUnprovenAudioChannelBank'
+        Module = 'CAudioParamBlock'
         Source = '00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060.cpp'
         TestSource = '00/c0/CUnprovenAudioChannelBank_ReadFirst_00c0b060_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -405949,6 +405949,22 @@ $catalog = @(
         Source = '00/54/NUISystemCSpellContainer_AssignSpell_005458a0.cpp'
         TestSource = '00/54/NUISystemCSpellContainer_AssignSpell_005458a0_test.cpp'
         PassPattern = '005458a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c0af90'
+        Module = 'CAudioParamBlock'
+        Source = '00/c0/CAudioParamBlock_GetGainTarget_00c0af90.cpp'
+        TestSource = '00/c0/CAudioParamBlock_GetGainTarget_00c0af90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '00c0af90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '01210e95'
+        Module = '_global'
+        Source = '01/21/global_Unwind01210e95_01210e95.cpp'
+        TestSource = '01/21/global_Unwind01210e95_01210e95_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '01210e95_TEST PASS'
     }
 )
 
