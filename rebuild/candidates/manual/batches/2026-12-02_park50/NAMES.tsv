@@ -13,3 +13,4 @@ CNATGAPixel	CNATGAPixel		Ego_d,Ego_r,FableWin
 CRGBALong	CRGBALong	egor,fablewin	Ego_d,Ego_r,FableWin
 CSurfaceLockedRect	CSurfaceLockedRect	egor,fablewin	Ego_d,Ego_r,FableWin
 CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
+00cbf29f	?CutsceneCameraPreloader@@YI_NAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NPAJ@Z	egor,fablewin	Ego_d,Ego_r,FableWin

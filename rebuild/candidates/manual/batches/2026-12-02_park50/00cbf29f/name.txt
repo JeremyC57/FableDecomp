@@ -1,0 +1,14 @@
+00cbf29f _global::CutsceneCameraPreloader RELOCATION_MATCH
+OK   0099e5a0 +286   agree_pdb        ?FindCharPos@CCharString@@QBEJD@Z
+OK   0099eae0 +240   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +115   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099ec30 +338   split_fixable    ??0CCharString@@QAE@ABV0@@Z   [landed: ??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z,??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z,??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z,??0CCharString@F]
+OK   0099ec70 +2c6   agree_pdb        ?GetSubString@CCharString@@QBE?AV1@KK@Z
+OK   0099f560 +2ce   agree_pdb        ?RemoveWhiteSpaceBeginEnd@CCharString@@QAEXXZ
+OK   009e9f40 +35e   split_fixable    ?DisplayProgress@NProgressDisplay@@YIXABVCCharString@@M_N1@Z   [landed: ?DisplayProgress@@YIXABVCCharString@@M_N1@Z,?DisplayProgress@@YIXABVCCharString@@_NM1@Z,?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z]
+OK   00bfeaf8 +14d   agree_std        _strncmp
+OK   00cbf29f self   agree_pdb        ?CutsceneCameraPreloader@@YI_NAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NPAJ@Z
+OK   0129aaf4 +129   split_fixable    ?NullChar@CCharString@@1DB   [landed: ?CUnprovenGlobal_0129aaf4@@3QBDB,?Empty@NErase005dcf70@@3QBDB,?EmptyString@@3PADA,?EmptyString@X_009eb590@@3QBDB,?NullChar@CCharString@@2DB,?g_CCharStringEmptyT]
+OK   013d2838 +36b   agree_pdb        ?PActiveProcess@CASuspendableProcess@@1PAV1@A
+OK   0143e8f8 +2da   split_fixable    ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A   [landed: ?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A,?g_pScriptTimerManager@@3PAUCTimerManager@@A]
+NAME_GATE PASS

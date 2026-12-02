@@ -1,0 +1,17 @@
+address	path
+00403a00	00/40/CCharString_GetLength_00403a00.cpp
+00403a10	00/40/CCharString_operatorcharconst_00403a10.cpp
+00429a79	00/42/CSmallVectorCANavQuadTreeNodeconst_operator_00429a79.cpp
+004900f5	00/49/CSubtitleRenderer_DrawTextPrimitives_004900f5.cpp
+00492381	00/49/CSubtitleRenderer_ProcessEmbeddedGraphicTags_00492381.cpp
+00896b60	00/89/CGameScriptInterface_KickOffQuestStartScreen_00896b60.cpp
+0099e5a0	00/99/CCharString_FindCharPos_0099e5a0.cpp
+0099eae0	00/99/CCharString_CCharString_0099eae0.cpp
+0099ebf0	00/99/CCharString_Constructor_0099ebf0.cpp
+0099ec30	00/99/CCharString_CCharStringcopy_0099ec30.cpp
+0099ec70	00/99/CCharString_GetSubString_0099ec70.cpp
+0099f560	00/99/CCharString_RemoveWhiteSpaceBeginEnd_0099f560.cpp
+009e9f40	00/9e/NProgressDisplay_DisplayProgress_009e9f40.cpp
+00a44880	00/a4/CSuspendableProcessMicrothread_RunSuspendableProcess_00a44880.cpp
+00bfeaf8	00/bf/global_strncmp_00bfeaf8.cpp
+00cbfb7d	00/cb/global_RunCutsceneMacro_00cbfb7d.cpp

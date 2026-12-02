@@ -406015,6 +406015,14 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /Gr /GS'
         PassPattern = '009f4590_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00cbf29f'
+        Module = '_global'
+        Source = '00/cb/global_CutsceneCameraPreloader_00cbf29f.cpp'
+        TestSource = '00/cb/global_CutsceneCameraPreloader_00cbf29f_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy /Gr'
+        PassPattern = '00cbf29f_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -28889,3 +28889,4 @@ address	symbol	status	leaf_given
 009f3010	?ReadOnlyLock@CSurface@@QBE?AVCSurfaceLockedRect@@K@Z	MATCH	?ReadOnlyLock@CSurface@@QBE?AVCSurfaceLockedRect@@K@Z
 009f4590	?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z	RELOCATION_MATCH	?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z
 0041be70	?Clear@CEnginePrimitiveHandle@@QAEXXZ	MATCH	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+00cbf29f	?CutsceneCameraPreloader@@YI_NAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NPAJ@Z	RELOCATION_MATCH	?CutsceneCameraPreloader@@YI_NAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NPAJ@Z

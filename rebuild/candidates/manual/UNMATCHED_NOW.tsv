@@ -385,7 +385,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00cb2590	ImeUI_FormatCompStringDisplay	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	224			
 00cbe5f0	Particle_CalcTargetPosition	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	163			
 00cbf13c	FindNearestEntity_ByDirection	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	355			
-00cbf29f	CutsceneCameraPreloader	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 936 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: name hold (naming ports); reserved (CODEX30): Codex hold EXACT_PRIMARY__NAMING_PORTS_IN_PROGRESS)	original	936			
 00cbf7fe	PlayCutsceneSound	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	465			
 00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2821v2755)	gapscan	2768			
 00cf4ec0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main	parked (in the pool)	differs	UNMATCHED: parked (2026-11-22: terminal (A) by advisor ruling, owner-delegated: proven per-callee inline tie; forced oracle RELOCATION_MATCH, stock best DIFFER(6180v6164); reopens only on a FableWin read of line 887: pending/2026-11-22_auth16/00cf4ec0/TERMINAL.md)	DIFFER(6244v6164)	gapscan	6176			

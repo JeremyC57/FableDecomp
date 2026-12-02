@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00cbf29f   RELOCATION_MATCH PASS   CutsceneCameraPreloader
+
+WINS: 1
+  00cbf29f RELOCATION_MATCH _global::?CutsceneCameraPreloader@@YI_NAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_NPAJ@Z
