@@ -1313,3 +1313,4 @@ date	account	item	kind	status	note
 2026-12-02	B	0x007B6300	author	claimed	Remove the obsolete 187-byte strong vector insertion copy from the typed water search; retain its original 602-byte primary and verify the actual 216-byte callee.
 2026-12-02	B	0x00615540	author	claimed	Reconcile the STLport owner of list<const CThing*> destruction in the matched 510-byte DoThingEvasion caller.
 2026-12-02	B	0x008FBAB0	author	claimed	Reconcile the STLport owner of list<CPhysicsMeshObject> clearing in the matched 510-byte DoThingEvasion caller.
+2026-12-02	B	0x008FCA40	author	claimed	Recover the camera caller’s original STLport transform iterator and physical co-owner.
