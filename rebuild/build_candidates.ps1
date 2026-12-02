@@ -258148,6 +258148,7 @@ $catalog = @(
         Module = 'NPlayerGui::CDrawQuickAccessIcons'
         Source = '00/64/NPlayerGuiCDrawQuickAccessIcons_DrawIcon_00645292.cpp'
         TestSource = '00/64/NPlayerGuiCDrawQuickAccessIcons_DrawIcon_00645292_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O1 /GS'
         PassPattern = '00645292_TEST PASS'
     }
     [pscustomobject]@{
@@ -394223,6 +394224,7 @@ $catalog = @(
         Module = 'NPlayerGui::CDrawQuickAccessIcons'
         Source = '00/64/NPlayerGuiCDrawQuickAccessIcons_DrawEffectAtPos_0064546f.cpp'
         TestSource = '00/64/NPlayerGuiCDrawQuickAccessIcons_DrawEffectAtPos_0064546f_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O1 /GS'
         PassPattern = '0064546f_TEST PASS'
     }
     [pscustomobject]@{
@@ -396499,7 +396501,7 @@ $catalog = @(
         Module = 'NPlayerGui::CDrawQuickAccessIcons'
         Source = '00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp'
         TestSource = '00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /O1 /GS'
         PassPattern = '00652fa4_TEST PASS'
     }
     [pscustomobject]@{
@@ -401117,6 +401119,7 @@ $catalog = @(
         Module = 'NPlayerGui'
         Source = '00/64/NPlayerGui_GFAnchorToBottomLeft_00643cda.cpp'
         TestSource = '00/64/NPlayerGui_GFAnchorToBottomLeft_00643cda_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O1 /GS'
         PassPattern = '00643cda_TEST PASS'
     }
     [pscustomobject]@{
@@ -405965,6 +405968,14 @@ $catalog = @(
         TestSource = '01/21/global_Unwind01210e95_01210e95_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '01210e95_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0064ccb3'
+        Module = 'NPlayerGui::CDrawStamina'
+        Source = '00/64/NPlayerGuiCDrawStamina_Draw_0064ccb3.cpp'
+        TestSource = '00/64/NPlayerGuiCDrawStamina_Draw_0064ccb3_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        PassPattern = '0064ccb3_TEST PASS'
     }
 )
 

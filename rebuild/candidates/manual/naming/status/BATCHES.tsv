@@ -363,7 +363,7 @@ T1	other	CTCInventoryItem	5	7	engine/CTCInventoryItem.h	005d8e50 005d97f0 005d98
 T1	other	CThingCreatureBase	5	8	engine/CThingCreatureBase.h	00661d20 00662a00 00662ef0 00662fa0 00666d10
 T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
 T1	other	remove_if	5	5		004b91a0 004b9250 00711800 007118c0 0073e790
-T1	other	CBaseIntelligentPointer	4	52		00a01b10 00a01b50 00a01b90 00a01c10
+T1	other	CBaseIntelligentPointer	4	51		00a01b10 00a01b50 00a01b90 00a01c10
 T1	other	CChangingStateComponent	4	8		0052c730 0052cab0 0052ccf0 0052cf40
 T1	other	CCombatActionBase	4	10	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
 T1	other	CPlayerGui	4	6	engine/CPlayerGui.h	004374d0 00438010 00438440 00438570
@@ -785,7 +785,6 @@ T2	access	CTCShop	2	2	engine/CTCShop.h	00772720 00772790
 T2	access	CBankFileAsyncData	1	2	engine/CBankFileAsyncData.h	009d54e0
 T2	access	CCharString	1	1		0099ea60
 T2	access	CDefinitionManager	1	1	engine/CDefinitionManager.h	009ae150
-T2	access	CDrawQuickAccessIcons	1	1		00645292
 T2	access	CEngineInternalPrimitiveSprite	1	1	engine/CEngineInternalPrimitiveSprite.h	00bad670
 T2	access	CFactionManager	1	1	engine/CFactionManager.h	006b93d0
 T2	access	CPlayerGui	1	1	engine/CPlayerGui.h	00439ab0
@@ -3144,7 +3143,6 @@ T3	standin	CTCBulletTime_Methods	1	1		0079c680
 T3	standin	CTCCountedComponent_007b5130	1	1		007b5130
 T3	standin	CTCGraphicAppearanceSprite_00c15b90	1	1		01211bf4
 T3	standin	CTCGraphicAppearanceSprite_00c15c00	1	1		01211c06
-T3	standin	CTCHeroStats_Retail	1	1		0057a939
 T3	standin	CTCHero_00c12270	1	1		012116b3
 T3	standin	CTCHighlightItem_Methods	1	1		0077cde0
 T3	standin	CTCInventoryItem_Methods	1	1		005d9380

@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+00652fa4	?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+00645292	?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z	RELOCATION_MATCH	?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z
+0064546f	?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z	RELOCATION_MATCH	?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z
+00643cda	?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	RELOCATION_MATCH	?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z

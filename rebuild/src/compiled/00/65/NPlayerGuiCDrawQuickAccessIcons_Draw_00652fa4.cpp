@@ -1,11 +1,12 @@
 // NPlayerGui::CDrawQuickAccessIcons::Draw(const CEnginePrimitivePrepareInfo& info) -- draws the d-pad quick-access HUD: the ring sprites, the guild-seal top ring with its tooltip, the context-sensitive and quick-access item icons with their seal / lamp effects, ability crosses, charge graphics and key tooltips, kills unused effects, and the flash / d-pad middle sprites.
-// Inline-budget: FABLE_FORCEINLINE header twins, each measured in this row: FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE (without it DIFFER 4606v4653), FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE (4638v4653) and _RELEASE_FORCEINLINE (4639v4653): this size TU expands the primitive-handle Clear -> Reset -> Release chains that a plain inline leaves as calls (opt-in evidence rows 0x007CACB0, 0x00A69B70, 0x00651B04); FABLE_RETAIL_C2DVECTOR_TOC2DCOORDI's forced ToC2DCoordI (retail expands it at 0x00653F29, C2DVector.h comment); FABLE_RETAIL_C2DVECTOR_ISNONZERO_FORCEINLINE only for the carried same-TU DrawEffectAtPos 0x0064546F body (Draw's own bytes are identical without it; DrawEffectAtPos graded from this source: DIFFER 389v406 without it). `#pragma auto_inline(off)` round the carried GFAnchorToBottomLeft 0x00643CDA / DrawIcon 0x00645292 / DrawEffectAtPos bodies, which retail calls (each grades RELOCATION_MATCH at its own address from this source).
-// FITTED: (1) `C2DVector text;` of the guild-seal tooltip is declared one scope out (in the `if (topGraphic > 0)` block, before the tooltip `if`): it has no constructor code, and its c2 record is then created before the tooltip condition, so the function's second 32-record chunk gets ids 384.. instead of 416.. (net record count unchanged), which puts `i` (record 394 instead of 426) below the loop temporary of `(i + 1) % 10` (key 412) -> retail's `mov ecx,[ebp+5Ch] ... mov eax,[ebp+10h] ; add eax,ecx` at 0x00653E01 / 0x00653E11 with every x87 sum order kept (measured with c2's operand-sort comparator log, wfB1 NOTES); (2) seal spelling `def.GuildSealMainLevelUpOffset + def.DPadRingsPos`, FABLE_FORCEINLINE ToC2DCoordI. EVIDENCED: CIntelligentPointer::operator-> as its debug body with one assert (FABLE_RETAIL_CINTELLIGENTPOINTER_ARROW_ASSERTED_BODY: FableWin.pdb ??C 336 b / 92 i = one ASSERT by a VC7.1 /Od calibration; the two named locals it keeps are what this row needs at its two Effects-> sites, every shorter body grades 4653v4653 DIFFER); GFToScreen (PDB-named identity copy, FableWin size-proven) at every copied sprite position; the sprite constructor 0x00493AC2 and C2DBoxF corners constructor 0x004371A0 are header COMDATs whose bodies this TU sees (called, not expanded; see the definition below): only with both visible does c2 schedule the flash sprite's `fst [ebp-4]` after the third `push ebx` (0x006540C3).
+// Inline-budget: FABLE_FORCEINLINE header twins, each measured in this row: FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE (without it DIFFER 4606v4653), FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE (4638v4653) and _RELEASE_FORCEINLINE (4639v4653): this size TU expands the primitive-handle Clear -> Reset -> Release chains that a plain inline leaves as calls (opt-in evidence rows 0x007CACB0, 0x00A69B70, 0x00651B04); FABLE_RETAIL_C2DVECTOR_TOC2DCOORDI's forced ToC2DCoordI (retail expands it at 0x00653F29, C2DVector.h comment); FABLE_RETAIL_C2DVECTOR_ISNONZERO_FORCEINLINE only for the carried same-TU DrawEffectAtPos 0x0064546F body (Draw's own bytes are identical without it; DrawEffectAtPos graded from this source: DIFFER 389v406 without it). `#pragma auto_inline(off)` round the carried GFAnchorToBottomLeft 0x00643CDA / DrawIcon 0x00645292 bodies, which retail calls (each grades RELOCATION_MATCH at its own address from this source). The carried DrawEffectAtPos 0x0064546F body (also called, five sites) sits after the region: VC7.1 does not inline it into Draw without the pragma (object HEAD v new: every symbol byte-equal), and inside the region the implicit ~CIntelligentPointer<CParticleEmitter> was first generated there and so never expanded: Draw and DrawEffectAtPos called it at the five temporaries (+0xF42 / +0xFF2, DrawEffectAtPos +0x92 / +0x12A / +0x179), where retail calls ~CBaseIntelligentPointer 0x00A01C10 directly (0x00653EE6, 0x00653F96, 0x00645501, 0x00645599, 0x006455E8; wfm4 STAM).
+// FITTED: (1) `C2DVector text;` of the guild-seal tooltip is declared one scope out (in the `if (topGraphic > 0)` block, before the tooltip `if`): it has no constructor code, and its c2 record is then created before the tooltip condition, so the function's second 32-record chunk gets ids 384.. instead of 416.. (net record count unchanged), which puts `i` (record 394 instead of 426) below the loop temporary of `(i + 1) % 10` (key 412) -> retail's `mov ecx,[ebp+5Ch] ... mov eax,[ebp+10h] ; add eax,ecx` at 0x00653E01 / 0x00653E11 with every x87 sum order kept (measured with c2's operand-sort comparator log, wfB1 NOTES); (2) seal spelling `def.GuildSealMainLevelUpOffset + def.DPadRingsPos`, FABLE_FORCEINLINE ToC2DCoordI. EVIDENCED: CIntelligentPointer::operator-> as its debug body with one assert (FABLE_RETAIL_CINTELLIGENTPOINTER_ARROW_ASSERTED_BODY: FableWin.pdb ??C 336 b / 92 i = one ASSERT by a VC7.1 /Od calibration; the two named locals it keeps are what this row needs at its two Effects-> sites, every shorter body grades 4653v4653 DIFFER); GFToScreen (PDB-named identity copy, FableWin size-proven) at every copied sprite position; the sprite constructor 0x00493AC2 and C2DBoxF corners constructor 0x004371A0 are header COMDATs whose bodies this TU sees (called, not expanded; the header bodies FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_CRIME_CTOR and FABLE_RETAIL_C2DBOXF_CORNERS, see the note above them): only with both visible does c2 schedule the flash sprite's `fst [ebp-4]` after the third `push ebx` (0x006540C3).
 // Leaf: ?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
-// Flags: /GS
+// Flags: /O1 /GS
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00652FA4, 4,653 bytes (ret 4 at 0x006541CE). Frame pointer (`lea ebp,[esp-74h]`), /GS cookie, size TU.
+// TU (Option S, wfm4 STAM): retail compiles DrawIcon 0x00645292, DrawEffectAtPos 0x0064546F and GFAnchorToBottomLeft 0x00643CDA in this translation unit, ahead of Draw: Draw's frame and x87 order need all three bodies visible (declared only: DIFFER 4659v4653 without DrawIcon, 21 bytes off without DrawEffectAtPos, 317 bytes off without GFAnchorToBottomLeft; wfm4 STAM NOTES). So this source defines all four, and rows 0x00645292 / 0x0064546F / 0x00643CDA are thin rows that include it (the nf251 / Option S pattern). The class is engine/NPlayerGui_CDrawQuickAccessIcons.h (FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_DRAW_DECLS declares the two private helpers).
+// Mode: a size TU given on the command line (/O1; the same object as /O2 + a row-head optimize("s"), every symbol raw-equal), so the per-type speed bodies below can reset with optimize("", on) (nf189). Retail keeps the /O2 owners' bodies of the six pick-any copies Draw references; each is an explicit specialization compiled under optimize("ty", on): CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound const 0x004365B0 (FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27) and non-const 0x0040F020 / 0x006804C0 (_LOWERBOUND_SPEED_OWNER), bitset<274>::test 0x00410DE0 (FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY), vector<CEnginePrimitiveHandle>::erase 0x00440D70 and resize 0x00443F90 (FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES, with FABLE_RETAIL_STLP_COPY_NOINLINE: erase calls __copy 0x00440260).
 // Identity: RTTI vtable 0x0125A704 slot 2; Ego_r.pdb ?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z.
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ARROW_ASSERTED_BODY
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRGBCOLOUR
@@ -115,6 +116,16 @@
 #define FABLE_RETAIL_CWORLD_GUILDSEALRECALLPOS
 #define FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
+#define FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_NPLAYERGUI_CHARGE_GRAPHIC_PASS26
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_DRAW_DECLS
+#define FABLE_RETAIL_CTCLIGHT_ACTIVE_PASS27
+#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_CRIME_CTOR
+#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/C2DVector.h"
@@ -172,24 +183,10 @@
 #include "engine/_quarantine/CAbilityDef.h"
 #include "engine/CTCInventory.h"
 #include "engine/CTCLight.h"
-// CEnginePrimitive2DSprite::CEnginePrimitive2DSprite (position overload) 0x00493AC2 is a header COMDAT that retail CALLS here: it sits in a run of template
-// instantiations (0x00493911 .. 0x00493BF4: list / deque bases, std::copy, uninitialized_copy) and has 30 callers in many TUs, so its body is visible to this TU.
-// Text = the landed row rebuild/src/compiled/00/49/CEnginePrimitive2DSprite_CEnginePrimitive2DSprite_00493ac2.cpp (same initialiser list). Its C2DBoxF corners
-// constructor 0x004371A0 is visible the same way (FABLE_RETAIL_C2DBOXF_CORNERS, existing shared opt-in). With both bodies visible c2 knows the position
-// temporary of each sprite is not captured, which is what orders the flash sprite's x87 store against the argument pushes as retail (0x006540BB..0x006540CB).
-inline CEnginePrimitive2DSprite::CEnginePrimitive2DSprite(unsigned __int64 id, const C2DVector& position, EEngine2DLayer layer,
-                                                   unsigned long bank_index, unsigned long frame,
-                                                   EEnginePrimitiveBlendMode blend_mode,
-                                                   EEngineInterpolationSet interpolation_set, float start_angle,
-                                                   float end_angle, unsigned char alpha, unsigned char red,
-                                                   unsigned char green, unsigned char blue, unsigned long flags,
-                                                   const C2DVector& uv_offsets_start, const C2DVector& uv_offsets_end)
-    : CEnginePrimitive((EEnginePrimitiveType)0x22, interpolation_set), ClipBox(position, position), Layer(layer),
-      BankIndex(bank_index), Frame(frame), StartAngle(start_angle), EndAngle(end_angle), BlendMode(blend_mode),
-      Colour(red, green, blue, alpha), ClipBoxIsPos(true), Flags(flags), Texture(0), UVOffsetsStart(uv_offsets_start),
-      UVOffsetsEnd(uv_offsets_end)
-{
-}
+#include "engine/NPlayerGui_CDrawQuickAccessIcons.h"
+// The sprite position constructor 0x00493AC2 is the header body (FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_CRIME_CTOR, with the FableWin three-argument
+// CEnginePrimitive constructor): retail calls it here, and its body must be visible with the C2DBoxF corners constructor 0x004371A0
+// (FABLE_RETAIL_C2DBOXF_CORNERS) for c2 to order the flash sprite's x87 store against the argument pushes as retail (0x006540BB..0x006540CB).
 extern long HUDRingAlpha;                                             // 0x01375744 (unnamed .data dword, 255; descriptive name; read as byte and as dword here)
 extern C2DVector QuickAccessNumberOffset;                             // 0x01375404 (unnamed static C2DVector (0.1f, 0.01f); descriptive name)
 void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);   // 0x009E21D0
@@ -198,42 +195,18 @@ namespace NParticleEngine {
 CParticleEmitterManager& __fastcall GetParticleEmitterManager();      // 0x00AEAAF0
 }
 using NParticleEngine::CParticleEmitter;
-inline bool CTCLight::IsActive() const { return Active; }             // FableWin ?IsActive@CTCLight@@QBE_NXZ, expanded here ([light+1Ch])
 extern CDisplayManager* GPDisplayManager;                             // 0x013B8390 ?GPDisplayManager@@3PAVCDisplayManager@@A
 namespace NPlayerGui {
 #pragma auto_inline(off)
-C2DVector __fastcall GFAnchorToBottomLeft(const C2DVector& pos)      // 0x00643CDA (landed; defined earlier in this source file)
+C2DVector __fastcall GFAnchorToBottomLeft(const C2DVector& pos)      // 0x00643CDA (Option S: thin row 0x00643CDA)
 {
     return C2DVector(pos.X, (float)GPDisplayManager->GetRenderTargetDimensions().Y + pos.Y - 480.0f);
 }
 #pragma auto_inline(on)
 
-class CDrawQuickAccessIcons : public CDrawBase {
-public:
-    virtual void Draw(const CEnginePrimitivePrepareInfo& info);                                         // slot 2
-private:
-    void DrawEffectAtPos(const C2DCoordI& pos, long effect, long index);                                // 0x0064546F
-    void DrawIcon(const CEnginePrimitivePrepareInfo& info, const C2DVector& position, float alpha, long index, long back, long icon,
-                  bool special);                                                                        // 0x00645292
-    void DrawChargeGraphic(const CEnginePrimitivePrepareInfo& info, const C2DVector& offset, long index);   // 0x0064D7A6
-    long                   ChargingSoundID;                // +0x28
-    long                   ChargingButtonIndex;            // +0x2c
-    float                  ChargeLevel;                    // +0x30
-    bool                   Charging;                       // +0x34
-    bool                   ChargeComplete;                 // +0x35
-    float                  ChargeFade;                     // +0x38
-    long                   FlashButton;                    // +0x3c
-    CFadeInFadeOutBase     FlashFade;                      // +0x40
-    CEnginePrimitiveHandle ChargeUpPrimitiveHandle;        // +0x5c
-    std::vector<CEnginePrimitiveHandle> SpecialPrimitiveHandles;        // +0x64
-    std::vector<CEnginePrimitiveHandle> QuickAccessSpellCrossHandles;   // +0x70
-    std::vector<CIntelligentPointer<CParticleEmitter> > Effects;        // +0x7c
-    std::vector<C2DCoordI> EffectPositions;                             // +0x88
-};
-
 #pragma auto_inline(off)
 void CDrawQuickAccessIcons::DrawIcon(const CEnginePrimitivePrepareInfo& info, const C2DVector& position, float alpha, long index, long back,
-                                     long icon, bool special)   // 0x00645292 (landed; earlier in this source file)
+                                     long icon, bool special)   // 0x00645292 (Option S: thin row 0x00645292)
 {
     const CPlayerGuiDef* def = &CPlayerGui::PeekGuiDef();
     std::vector<CEnginePrimitiveHandle>& handles = special ? SpecialPrimitiveHandles : PrimitiveHandles;
@@ -258,8 +231,9 @@ void CDrawQuickAccessIcons::DrawIcon(const CEnginePrimitivePrepareInfo& info, co
         info.Engine.SetPersistentPrimitive(handles[index], sprite, 0xc0);
     }
 }
+#pragma auto_inline(on)
 
-void CDrawQuickAccessIcons::DrawEffectAtPos(const C2DCoordI& pos, long effect, long index)   // 0x0064546F (landed; earlier in this source file)
+void CDrawQuickAccessIcons::DrawEffectAtPos(const C2DCoordI& pos, long effect, long index)   // 0x0064546F (Option S: thin row 0x0064546F)
 {
     if (pos.ToC2DCoordF().IsNonZero()) {
         if (Effects[index].GetPItem() && pos != EffectPositions[index]) {
@@ -282,7 +256,6 @@ void CDrawQuickAccessIcons::DrawEffectAtPos(const C2DCoordI& pos, long effect, l
         }
     }
 }
-#pragma auto_inline(on)
 
 
 void CDrawQuickAccessIcons::Draw(const CEnginePrimitivePrepareInfo& info)

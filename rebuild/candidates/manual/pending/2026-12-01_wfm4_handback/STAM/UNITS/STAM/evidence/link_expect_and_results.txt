@@ -1,0 +1,12 @@
+Definer link, UNITS/STAM round 2 (WM4STAM, 2026-12-02). Expectations written before the runs.
+- ext = the 23 landed rows (other than the unit's own four) that define an external symbol of the unit object (definers.py on the
+  0x00652FA4 object: 26 addresses minus 0x00652FA4 / 0x0064546F / 0x00643CDA; 0x00645292 is not listed, its HEAD self is QAE).
+- Run U: set 0 = ext + the HEAD objects of 0x00652FA4, 0x00645292, 0x0064546F, 0x00643CDA; set 1 = ext + the unit object once (the three
+  thin rows compile the same TU; UNITS.tsv kind S). Expected added: 0. Expected gone from set 1: HEAD's two strong pairs
+  ?DrawEffectAtPos@... (0x00652FA4 v 0x0064546F) and ?GFAnchorToBottomLeft@... (0x00652FA4 v 0x00643CDA).
+- Planted control UC: set 1 + the thin row 0x00645292's object (same TU, a second copy). Expected added against set 0: exactly 2,
+  ?Draw@CDrawQuickAccessIcons@... and ?DrawIcon@CDrawQuickAccessIcons@...AAE... (both NoDuplicates). DrawEffectAtPos and
+  GFAnchorToBottomLeft are already duplicated in set 0, so they are not "added"; pick-any copies never pair.
+Results (05:2xZ, current HEAD): set 0 has 21 duplicates (HEAD's own pairs, including the two strong pairs above); set 1 has 19: the two
+strong pairs are gone, the other 19 are the same HEAD-carried pick-any pairs (CEnginePrimitiveHandle members, GFToScreen, ToC2DCoordI ...).
+Run U added 0. Control UC added exactly 2 (?Draw@... and ?DrawIcon@...AAE..., 00645292.obj v 00652fa4.obj), as expected.

@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+nf378	2904	0x0057A939	0057a939	the unit row itself, column 2	close	answered: the unit ports 0x0057A939 onto engine/CTCHeroStats.h and respells its self to ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ (Ego_r + FableWin), the respell the line asks for; real test on the headers. Close after landing.

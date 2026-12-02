@@ -1,0 +1,3 @@
+MASKED_EQUAL unmasked_diff_bytes=0 relocs head=1 new=1
+EQUAL g3_new.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAME
+leaf raw bytes + relocations equal: True 17

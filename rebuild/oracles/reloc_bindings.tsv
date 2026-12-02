@@ -28100,7 +28100,6 @@ _UseCardBaseInput	01383c3f	007d6870
 ?clear@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXXZ	00579353	005f1b10
 ?clear@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAEXXZ	005f8890	005f1b10
 ?insert@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE?AU?$_List_iterator@W4EHeroAbility@@U?$_Nonconst_traits@W4EHeroAbility@@@std@@@2@U32@ABW4EHeroAbility@@@Z	005f88c8	005f1b10
-??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ	00a01c10	00652fa4
 ?DrawChargeGraphic@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@J@Z	0064d7a6	00652fa4
 ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z	0064546f	00652fa4
 ?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z	00645292	00652fa4
@@ -40818,3 +40817,5 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ??RCCreateIndicesFromItemNames@@QAEXABVCCharString@@@Z	008ed440	008ed510
 ??RCCreateItemNamesFromIndices@@QAEXABU?$pair@JVCCharString@@@std@@@Z	008ed3b0	008ed4d0
 ?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	008546a0	00855200
+?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ	0057a939	0064ccb3
+?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV3@0@Z	00656202	0064ccb3

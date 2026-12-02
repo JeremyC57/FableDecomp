@@ -980,3 +980,6 @@ date	account	item	kind	status	note
 2026-12-01	A	wfr3-C13 closure pool C13 rows 0x005546F0 0x0054E640	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C15 closure pool C15 row 0x004A2D70	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C14 closure pool C14 rows 0x004B0310 0x008546A0 0x008ED4D0 0x008ED510	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfm4-STAM unit STAM: STAM_HEROSTATS 0x0057A939 and the 0x00652FA4 header port with thin rows 0x00645292 0x0064546F 0x00643CDA, for new row 0x0064CCB3	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfm4-STAM unit STAM: STAM_HEROSTATS 0x0057A939 and the 0x00652FA4 header port with thin rows 0x00645292 0x0064546F 0x00643CDA, for new row 0x0064CCB3	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-02	A	wfm4-STAM new row 0x0064CCB3	author	done	landed (batches/2026-12-02_landing_wfm4_stam)

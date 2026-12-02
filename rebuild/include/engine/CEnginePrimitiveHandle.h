@@ -8,6 +8,24 @@
 #include "engine/CBaseClass.h"
 #include "engine/CEnginePersistentPrimitiveBase.h"
 #include "engine/CIVCountedPointer.h"
+#if defined(FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES)
+// Part 1 of the per-type opt-in at the end of this file (wfm4 STAM, row 0x00652FA4). Fidelity: scaffolding, not retail. The resize
+// owner 0x00443F90 destroys its default handle temporary with the plain CIVCountedPointer::Release() body (the one used when
+// FABLE_RETAIL_CIVCOUNTEDPOINTER is not defined): release, Delete at zero, then `Object = 0` on every path (0x00444028 `mov [esp+0Ch],0`
+// also reached from the null test at 0x00443FFA). A TU that defines FABLE_RETAIL_CIVCOUNTEDPOINTER (with _RELEASE_FORCEINLINE for its
+// Clear -> Reset -> Release chains) stores the zero inside the null test only, so its resize copy differs by that store. This explicit
+// specialization of the Data member's destructor spells that plain Release() body in place (the default `~CIVCountedPointer() { Release(); }`
+// with that body, same semantics); it is declared before CEnginePrimitiveHandle so the handle's destructor uses it. Only for the default
+// destructor branch of engine/CIVCountedPointer.h.
+#if defined(FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30) || defined(FABLE_RETAIL_CTHINGMARKER_DRAW_PASS29) || defined(FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR) || defined(FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT)
+#error FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES specializes the default ~CIVCountedPointer only
+#endif
+template<> inline CIVCountedPointer<CEnginePersistentPrimitiveBase>::~CIVCountedPointer() {
+    CIVCountedPointeeBase* object = Object;
+    if (object && object->Release() == 0) object->Delete();
+    Object = 0;
+}
+#endif
 #if defined(FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30) && defined(_MSC_VER)
 #pragma optimize("ty", on)
 #endif
@@ -108,4 +126,31 @@ private:
 #pragma optimize("", on)
 #endif
 FABLE_STATIC_ASSERT_AT(76, sizeof(CEnginePrimitiveHandle) == 8);
+#if defined(FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES) && defined(_MSC_VER)
+// Per-type opt-in (wfm4 STAM, R-WM4SPELL-2; row 0x00652FA4 NPlayerGui::CDrawQuickAccessIcons::Draw). Fidelity: scaffolding, not retail.
+// Retail keeps the /O2 bodies of vector<CEnginePrimitiveHandle>::erase(iterator, iterator) (77 bytes at 0x00440D70: the __fastcall
+// __copy 0x00440260, then the vacated elements' virtual destructors in an inline loop) and resize(size_type) (177 bytes at 0x00443F90:
+// resize(n, _Tp()) expanded around the default handle temporary, erase 0x00440D70 / _M_fill_insert 0x00442350 called, the temporary's
+// destructor expanded); both landed rows are /O2 with no pragma. A size TU's end-of-TU instances are 52 / 40 bytes (_Destroy and
+// resize(n, x) called out of line). An explicit specialization is an ordinary definition and takes the optimize mode at its own point,
+// so both are compiled under optimize("ty", on); `optimize("", on)` then returns to the command line, so the includer gives its size
+// mode as /O1, not as a row-head pragma (nf189). The bodies are fable_containers.h's default vector::erase(iterator, iterator) and
+// resize(size_type), token for token, with _Tp = CEnginePrimitiveHandle. They sit here, not in fable_containers.h, because the
+// specialization needs CEnginePrimitiveHandle complete (resize builds a _Tp()); define the macro before the first include of this
+// header, and use neither member before it.
+#if defined(FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE) || defined(FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_NOINLINE) || defined(FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL) || defined(FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE) || defined(FABLE_RETAIL_UISTATE_VECTOR_TRANSFER_PASS31) || defined(FABLE_RETAIL_PALETTE_BUILD_PASS30)
+#error FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES specializes the default inline erase(iterator, iterator) and resize(size_type) only
+#endif
+#include "stlport/fable_containers.h"
+#pragma optimize("ty", on)
+namespace std {
+template<> inline vector<CEnginePrimitiveHandle,allocator<CEnginePrimitiveHandle> >::iterator
+vector<CEnginePrimitiveHandle,allocator<CEnginePrimitiveHandle> >::erase(iterator first,iterator last) {
+    iterator result=__copy_ptrs(last,this->_M_finish,first,_IsPODType());
+    _Destroy(result,this->_M_finish);this->_M_finish=result;return first;
+}
+template<> inline void vector<CEnginePrimitiveHandle,allocator<CEnginePrimitiveHandle> >::resize(size_type n) { resize(n,CEnginePrimitiveHandle()); }
+}
+#pragma optimize("", on)
+#endif
 #endif

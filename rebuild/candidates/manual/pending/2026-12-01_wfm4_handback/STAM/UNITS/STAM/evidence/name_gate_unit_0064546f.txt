@@ -1,0 +1,23 @@
+0064546f NPlayerGui::CDrawQuickAccessIcons::DrawEffectAtPos RELOCATION_MATCH
+OK   00438570 +ab    split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   00487050 +f4    agree_pdb        ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+OK   0064546f self   agree_pdb        ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z
+OK   00655318 +115   agree_pdb        ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
+OK   0065533c +123   agree_pdb        ??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+OK   00a01b50 +144   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01c10 +12b   split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   00aeaaf0 +105   agree_pdb        ?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ
+OK   00aeb790 +10c   agree_pdb        ?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z
+OK   00aee8c0 +15a   agree_pdb        ?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ
+OK   0129ba3c +13    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DCoordI: #include "engine/C2DCoordI.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C3DVector: #include "engine/C3DVector.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CRightHandedSet: #include "engine/CRightHandedSet.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CParticleEmitter: #include "engine/CParticleEmitter.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CParticleEmitterManager: #include "engine/CParticleEmitterManager.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPlayerGuiDef: #include "engine/CPlayerGuiDef.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CDrawQuickAccessIcons: #include "engine/NPlayerGui_CDrawQuickAccessIcons.h"
+NAME_GATE FAIL (10)

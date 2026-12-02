@@ -1,0 +1,17 @@
+Written before the run (2026-12-02T05:07:09Z). Headers: stlport/fable_containers.h (20 lines inserted after the bitset<274>::test speed-owner
+block, below the header's last abort()), engine/CVectorMap.h (block appended before the guard's #endif), engine/CEnginePrimitiveHandle.h
+(part 1 after the includes, part 2 before the guard's #endif), engine/NPlayerGui_CDrawQuickAccessIcons.h (block after the PASS26 one).
+Every added line sits inside an #if of one of four new macros; census: 0 landed files (src, tests, include, build_candidates) name any of
+them. Closure (hclosure.py, text superset): 21,797 rows. equiv_check.py, repo headers v repo + UNITS/STAM/HEADERS overlay, source and
+test of every closure row through gcc cpp -P: expected 0 DIFF (no __LINE__ user follows an insertion point in these headers).
+
+Results (05:07-05:16Z, current HEAD):
+- Full run, repo tree v the overlay-only new tree (UNITS/STAM/HEADERS, the rest via -idirafter): 21,797 rows checked, 12 DIFF lines on 10
+  rows (equiv_full_overlay_only.tsv). All 10 are a __FILE__ artifact of that tree shape: e.g. CArray.h's index assert expands __FILE__ to
+  the -idirafter absolute path, which equiv_check's `replace(tree, 'TREE')` rewrites for the repo tree but not for the overlay tree
+  (0x0047034B: the gcc -P outputs differ only there; normalised text identical).
+- Rerun of those 10 rows with equal-shape trees (work/clos/A = exact copies of the four repo headers, work/clos/B = the four unit
+  headers, everything else via -idirafter for both): 0 DIFF.
+- Planted control (tree C = B + one unguarded typedef after each header's include guard; every 1000th closure row, 22 rows): 13 rows DIFF
+  (equiv_plant.tsv); the other 9 are hclosure's text superset (their include sits in an untaken #if or reaches no planted header).
+- objeq sample (objeq.txt): 8 rows across the four headers compiled with A v B: every symbol RAW_EQUAL.

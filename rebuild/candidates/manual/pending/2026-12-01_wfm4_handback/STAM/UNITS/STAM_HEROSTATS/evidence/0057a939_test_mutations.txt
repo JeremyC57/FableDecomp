@@ -1,0 +1,6 @@
+0x0057A939 real test (work/test/gs/t1.cpp = gs_p1.cpp row text verbatim + harness.cpp): PASS (5 cases).
+Mutations of the row body (each FAILs):
+m1 element [1] instead of [0]: check line 123 (value).
+m2 no counted copy (reads the manager's pointer directly): case 4 fails (no slot-1 delete when the copy held the last reference).
+m3 the copy keeps an extra reference (AddRef, no matching release): check line 127 (count left 2).
+m4 a constant 60: check line 124 (no GetDefinitionManager call), and case 3 (value -7 not read).

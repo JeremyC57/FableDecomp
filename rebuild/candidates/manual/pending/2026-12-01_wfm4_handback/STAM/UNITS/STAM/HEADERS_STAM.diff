@@ -1,0 +1,145 @@
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -2305,6 +2305,26 @@
+     return _Unchecked_test(n);
+ }
+ #endif
++#if defined(FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY) && defined(_MSC_VER)
++// Per-type opt-in (wfm4 STAM, row 0x00652FA4 NPlayerGui::CDrawQuickAccessIcons::Draw), the pragma-carrying twin of
++// FABLE_RETAIL_STLP_BITSET_TEST_SPEED_OWNER_PASS27 for a TU whose size mode is on the command line (/O1). Fidelity: scaffolding, not retail.
++// Retail keeps the /O2 body of std::bitset<274>::test (63 bytes at 0x00410DE0, landed row /O2: the range check, then _Unchecked_test
++// expanded, `shl` / `shr 5` / `neg ; sbb ; neg`); a size TU's end-of-TU instance tail-jumps to _Unchecked_test instead (31 bytes). An
++// explicit specialization takes the optimize mode at its own point, so it is compiled under optimize("ty", on); `optimize("", on)` then
++// returns to the command line, so the includer gives its size mode as /O1, not as a row-head pragma (nf189). The body is
++// FABLE_RETAIL_STLP_BITSET_TEST_SPEED_OWNER_PASS27's, token for token. Below the header's last abort(), as the SPELL block below.
++#if defined(FABLE_RETAIL_STLP_BITSET_TEST_SPEED_OWNER_PASS27) || defined(FABLE_RETAIL_STLP_BITSET_TEST_OWNER_PASS27) || defined(FABLE_RETAIL_STLP_BITSET_TEST_DECL)
++#error FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY specializes the default inline bitset<274>::test only
++#endif
++#pragma optimize("ty", on)
++template<> inline bool bitset<274>::test(size_t n) const
++{
++    if (n >= 274)
++        __stl_throw_out_of_range("bitset");
++    return _Unchecked_test(n);
++}
++#pragma optimize("", on)
++#endif
+ #ifdef FABLE_RETAIL_STLP_LIST_BASE_DTOR_NUISYSTEM_CCOMPONENT_SPEED_BODY
+ // Per-type opt-in (wfm4 SPELL, R-WM4SPELL-2; row 0x005458A0 NUISystem::CSpellContainer::AssignSpell), the per-type form of NF349
+ // (engine/CDefinitionManager.h GETDEF_<T>_SIZE_BODY) the other way round. Fidelity: scaffolding, not retail. A row that ends in
+--- a/rebuild/include/engine/CVectorMap.h
++++ b/rebuild/include/engine/CVectorMap.h
+@@ -434,4 +434,35 @@
+     }
+ }
+ #endif
++#if defined(FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER) && defined(_MSC_VER)
++// Per-type opt-in (wfm4 STAM, row 0x00652FA4 NPlayerGui::CDrawQuickAccessIcons::Draw): the non-const twin of
++// FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27. Fidelity: scaffolding, not retail. Retail keeps the /O2 body of
++// CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound (60 bytes, 0x0040F020 and its byte-identical 0x006804C0; their landed rows are /O2
++// with no pragma): `cmp [esi+eax*8],edi` then `lea esi,[esi+eax*8+8]`. A size TU's end-of-TU instance CSEs the address into edx (61
++// bytes). An explicit specialization is an ordinary definition and takes the optimize mode at its own point, so it is compiled under
++// optimize("ty", on); `optimize("", on)` then returns to the command line, so the includer must give its size mode on the command line
++// (/O1), not as a row-head pragma (nf189). The body is the default out-of-line LowerBound above, token for token. Not with
++// FABLE_RETAIL_UPDATE_CURFEW_PASS29, which specializes the same member.
++#ifdef FABLE_RETAIL_UPDATE_CURFEW_PASS29
++#error FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER and FABLE_RETAIL_UPDATE_CURFEW_PASS29 specialize the same LowerBound
++#endif
++#include "engine/ETCInterfaceType.h"
++class CTCBase;
++#pragma optimize("ty", on)
++template<> inline __declspec(noinline)
++CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::iterator
++CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::LowerBound(const ETCInterfaceType& key)
++{
++    iterator first=this->begin();
++    long count=this->end()-first;
++    while(count>0) {
++        long half=count/2;
++        iterator middle=first+half;
++        if(middle->first<key) { first=middle+1; count-=half+1; }
++        else count=half;
++    }
++    return first;
++}
++#pragma optimize("", on)
++#endif
+ #endif
+--- a/rebuild/include/engine/CEnginePrimitiveHandle.h
++++ b/rebuild/include/engine/CEnginePrimitiveHandle.h
+@@ -8,6 +8,24 @@
+ #include "engine/CBaseClass.h"
+ #include "engine/CEnginePersistentPrimitiveBase.h"
+ #include "engine/CIVCountedPointer.h"
++#if defined(FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES)
++// Part 1 of the per-type opt-in at the end of this file (wfm4 STAM, row 0x00652FA4). Fidelity: scaffolding, not retail. The resize
++// owner 0x00443F90 destroys its default handle temporary with the plain CIVCountedPointer::Release() body (the one used when
++// FABLE_RETAIL_CIVCOUNTEDPOINTER is not defined): release, Delete at zero, then `Object = 0` on every path (0x00444028 `mov [esp+0Ch],0`
++// also reached from the null test at 0x00443FFA). A TU that defines FABLE_RETAIL_CIVCOUNTEDPOINTER (with _RELEASE_FORCEINLINE for its
++// Clear -> Reset -> Release chains) stores the zero inside the null test only, so its resize copy differs by that store. This explicit
++// specialization of the Data member's destructor spells that plain Release() body in place (the default `~CIVCountedPointer() { Release(); }`
++// with that body, same semantics); it is declared before CEnginePrimitiveHandle so the handle's destructor uses it. Only for the default
++// destructor branch of engine/CIVCountedPointer.h.
++#if defined(FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30) || defined(FABLE_RETAIL_CTHINGMARKER_DRAW_PASS29) || defined(FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR) || defined(FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT)
++#error FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES specializes the default ~CIVCountedPointer only
++#endif
++template<> inline CIVCountedPointer<CEnginePersistentPrimitiveBase>::~CIVCountedPointer() {
++    CIVCountedPointeeBase* object = Object;
++    if (object && object->Release() == 0) object->Delete();
++    Object = 0;
++}
++#endif
+ #if defined(FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30) && defined(_MSC_VER)
+ #pragma optimize("ty", on)
+ #endif
+@@ -108,4 +126,31 @@
+ #pragma optimize("", on)
+ #endif
+ FABLE_STATIC_ASSERT_AT(76, sizeof(CEnginePrimitiveHandle) == 8);
++#if defined(FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES) && defined(_MSC_VER)
++// Per-type opt-in (wfm4 STAM, R-WM4SPELL-2; row 0x00652FA4 NPlayerGui::CDrawQuickAccessIcons::Draw). Fidelity: scaffolding, not retail.
++// Retail keeps the /O2 bodies of vector<CEnginePrimitiveHandle>::erase(iterator, iterator) (77 bytes at 0x00440D70: the __fastcall
++// __copy 0x00440260, then the vacated elements' virtual destructors in an inline loop) and resize(size_type) (177 bytes at 0x00443F90:
++// resize(n, _Tp()) expanded around the default handle temporary, erase 0x00440D70 / _M_fill_insert 0x00442350 called, the temporary's
++// destructor expanded); both landed rows are /O2 with no pragma. A size TU's end-of-TU instances are 52 / 40 bytes (_Destroy and
++// resize(n, x) called out of line). An explicit specialization is an ordinary definition and takes the optimize mode at its own point,
++// so both are compiled under optimize("ty", on); `optimize("", on)` then returns to the command line, so the includer gives its size
++// mode as /O1, not as a row-head pragma (nf189). The bodies are fable_containers.h's default vector::erase(iterator, iterator) and
++// resize(size_type), token for token, with _Tp = CEnginePrimitiveHandle. They sit here, not in fable_containers.h, because the
++// specialization needs CEnginePrimitiveHandle complete (resize builds a _Tp()); define the macro before the first include of this
++// header, and use neither member before it.
++#if defined(FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE) || defined(FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_NOINLINE) || defined(FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL) || defined(FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE) || defined(FABLE_RETAIL_UISTATE_VECTOR_TRANSFER_PASS31) || defined(FABLE_RETAIL_PALETTE_BUILD_PASS30)
++#error FABLE_RETAIL_STLP_VECTOR_CENGINEPRIMITIVEHANDLE_SPEED_BODIES specializes the default inline erase(iterator, iterator) and resize(size_type) only
++#endif
++#include "stlport/fable_containers.h"
++#pragma optimize("ty", on)
++namespace std {
++template<> inline vector<CEnginePrimitiveHandle,allocator<CEnginePrimitiveHandle> >::iterator
++vector<CEnginePrimitiveHandle,allocator<CEnginePrimitiveHandle> >::erase(iterator first,iterator last) {
++    iterator result=__copy_ptrs(last,this->_M_finish,first,_IsPODType());
++    _Destroy(result,this->_M_finish);this->_M_finish=result;return first;
++}
++template<> inline void vector<CEnginePrimitiveHandle,allocator<CEnginePrimitiveHandle> >::resize(size_type n) { resize(n,CEnginePrimitiveHandle()); }
++}
++#pragma optimize("", on)
++#endif
+ #endif
+--- a/rebuild/include/engine/NPlayerGui_CDrawQuickAccessIcons.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawQuickAccessIcons.h
+@@ -27,6 +27,16 @@
+     float GetActivationTimeForButton(long button_index);
+     void DrawChargeGraphic(const CEnginePrimitivePrepareInfo& info, const C2DVector& button_offset, long button_index);
+ #endif
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_DRAW_DECLS
++private:
++    // Opt-in (wfm4 STAM, row 0x00652FA4 Draw): add-only declarations of the two private helpers Draw calls, both PDB sets (Ego_r and
++    // FableWin): ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z and
++    // ?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z, out of line in retail
++    // (landed rows 0x0064546F and 0x00645292; Draw calls them at five and two sites). Declarations only.
++    void DrawEffectAtPos(const C2DCoordI& pos, long effect, long index);                       // 0x0064546F
++    void DrawIcon(const CEnginePrimitivePrepareInfo& info, const C2DVector& position, float alpha, long index, long back, long icon,
++                  bool special);                                                             // 0x00645292
++#endif
+ protected:
+     unsigned long ChargingSoundID;
+     long ChargingButtonIndex;

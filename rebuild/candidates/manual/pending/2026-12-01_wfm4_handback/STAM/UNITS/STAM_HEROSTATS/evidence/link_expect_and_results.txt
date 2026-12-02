@@ -1,0 +1,35 @@
+Expectations written before the link runs (WM4STAM, 2026-12-02):
+- ext = the 28 landed definers of any external symbol the NEW 0x0064CCB3 object or the unit's 0x00652FA4 object defines (definers.txt).
+- Set 0 of every run (ext + HEAD 0x00652FA4) carries HEAD's pre-existing duplicates: 0x00652FA4 defines GFAnchorToBottomLeft and
+  DrawEffectAtPos NoDuplicates, as their own rows 0x00643CDA / 0x0064546F do (its carried same-TU bodies). Expected: exactly those 2.
+- Run A (HEAD): set 0 = ext + HEAD 0x00652FA4; set 1 = ext + HEAD 0x00652FA4 + NEW 0x0064CCB3. Expected added: 0.
+- Run B (unit + NEW): set 0 = ext + HEAD 0x00652FA4; set 1 = ext + unit 0x00652FA4 + NEW 0x0064CCB3. Expected added: 0.
+- Planted control C: set 1 of B + the HEAD 0x00652FA4 object again. Expected added: exactly 1, ?Draw@CDrawQuickAccessIcons@... (both strong);
+  the other two strong symbols of that object are already duplicated in set 0, so they are not "added".
+
+Results and correction (written after the runs):
+- Set 0 has 21 duplicates, not 2: the ext objects pair with each other (CEnginePrimitiveHandle members, ToC2DCoordI: rows outside the unit)
+  and with HEAD 0x00652FA4's pick-any copies of owner rows (GFToScreen, the sprite ctor, GetDef/GetSubDef). All are HEAD's own pairs.
+- A added 2 and B added 2, the same two, both from NEW alone (the unit object adds 0):
+  ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z (NEW pick-any v owner 0x0041A7E0 NoDuplicates) and
+  ?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ (NEW pick-any v owner 0x00643D7C NoDuplicates).
+  HEAD already carries both pairs: run H (0x0041A7E0 + 0x00643D7C + landed 0x00647AB4 CDrawHealth::Draw) gives exactly these two, and the
+  census pair_census.tsv shows 12 landed objects with the GetPlayer copy and 25 with the C2DBoxF copy. R-WFM2-DUP: debt, not a hold.
+- Control C added 4, not the 1 I wrote: "added" is measured against set 0, so C carries B's 2, plus ?Draw@CDrawQuickAccessIcons and
+  ?DrawIcon@CDrawQuickAccessIcons (I missed that DrawIcon is defined only by 0x00652FA4). The planted pair is detected.
+
+Second co-row 0x0057A939 (written before runs D and E, WM4STAM 2026-12-02):
+- definers.py: no landed row defines any external symbol of the ported 0x0057A939 object (its PDB-spelled self and 9 pick-any copies).
+- Run D: set 0 = ext + HEAD 0x00652FA4 + HEAD 0x0057A939; set 1 = ext + unit 0x00652FA4 + NEW 0x0064CCB3 + port 0x0057A939.
+  Expected added: the same 2 HEAD-carried pairs as run B (C2DBoxF ctor, CDrawBase::GetPlayer), nothing from 0x0057A939.
+- Planted control E: set 1 of D + a second copy of the port object (gs_new2.obj). Expected added: 3 = D's 2 +
+  ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ (NoDuplicates self twice); its pick-any copies pair with nothing.
+Results D/E: D added 2 (C2DBoxF ctor v 0x0041A7E0, GetPlayer v 0x00643D7C; both HEAD-carried, as B). E added 3 = those 2 +
+?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ gs_new2 v gs_new. As expected; the port adds no pair.
+
+UNITS/STAM_HEROSTATS alone, objects rebuilt at HEAD after the wfm4-AUDIO landing (04:26Z), written before runs F / G:
+- definers.py on the port object: no landed definer of any of its external symbols (expected again).
+- Run F: set 0 = HEAD 0x0057A939; set 1 = port 0x0057A939. Expected added: 0 (its 9 pick-any copies have no landed owner; the
+  self is renamed).
+- Planted control G: set 1 + a second copy of the port object. Expected added: exactly 1, ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ.
+Results F / G: F added 0, G added exactly 1 (?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ g3_new2 v g3_new). As expected.

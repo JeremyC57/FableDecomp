@@ -1,0 +1,10 @@
+Written before the tracker runs (WM4STAM round 2, base = current HEAD sandbox 05:10Z, trk2/base.tsv).
+Stage A = UNITS/STAM_HEROSTATS + UNITS/STAM (land_all lands both first):
+- 0x0057A939: standin -> agree_pdb (self respelled to the PDB name; a narrowing, 1 -> 1 spelling).
+- 0x00645292: split_fixable (T2, 2 spellings: QAE self, AAE bound by 0x00652FA4) -> agree_pdb, 1 spelling (AAE; self and 0x00652FA4).
+  A narrowing to the PDB spelling, the T3 nf370 fix.
+- 0x00A01C10: split_fixable, 13 spellings, unchanged (witness lists may move; the deleted derived-destructor line is not one of them).
+- 0x00652FA4 / 0x0064546F / 0x00643CDA: agree_pdb, unchanged. 0x004365B0 / 0x0040F020: split_unknown, counts unchanged.
+- Nothing else changes status. New splits: 0.
+Stage B = stage A + NEW 0x0064CCB3: 0x0064CCB3 agree_pdb landed n -> y (not a move); witness-list changes only (0x00A01C10,
+0x00656202, 0x004365B0 ...). New splits: 0.

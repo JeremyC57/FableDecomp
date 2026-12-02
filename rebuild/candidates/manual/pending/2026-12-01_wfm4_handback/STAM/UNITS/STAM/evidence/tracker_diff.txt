@@ -1,0 +1,12 @@
+== base (HEAD sandbox 05:10Z) -> stage A (UNITS/STAM_HEROSTATS + UNITS/STAM)
+MOVE 0057a939 standin|T3|y|1 -> agree_pdb||y|1 | self ?GetStartingMaxStamina@CTCHeroStats_Retail@@QBEJXZ -> ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ
+MOVE 00645292 split_fixable|T2|y|2 -> agree_pdb||y|1 | self ?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@QAEXABVCEnginePrimitivePre -> ?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePre
+WITNESS 00a01c10 split_fixable spellings 13 (lists changed)
+status totals changed: {'agree_pdb': (32968, 32970), 'standin': (8374, 8373), 'split_fixable': (3575, 3574)}
+new splits: 0
+== stage A -> stage B (+ NEW 0x0064CCB3)
+WITNESS 0057a939 agree_pdb spellings 1 (lists changed)
+MOVE 0064ccb3 agree_pdb||n|1 -> agree_pdb||y|1 | self  -> ?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+WITNESS 00656202 agree_std spellings 1 (lists changed)
+status totals changed: {}
+new splits: 0

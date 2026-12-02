@@ -1,0 +1,5 @@
+00643cda NPlayerGui::GFAnchorToBottomLeft RELOCATION_MATCH
+OK   00643cda self   agree_pdb        ?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+OK   009bedc0 +14    agree_pdb        ?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ
+OK   013b8390 +c     agree_pdb        ?GPDisplayManager@@3PAVCDisplayManager@@A
+NAME_GATE PASS

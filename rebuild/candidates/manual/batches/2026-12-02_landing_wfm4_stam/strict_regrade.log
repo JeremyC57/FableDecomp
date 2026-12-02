@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0064ccb3   RELOCATION_MATCH PASS   Draw
+
+WINS: 1
+  0064ccb3 RELOCATION_MATCH NPlayerGui::CDrawStamina::?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

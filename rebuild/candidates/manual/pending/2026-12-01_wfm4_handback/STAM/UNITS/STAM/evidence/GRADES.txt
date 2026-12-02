@@ -1,0 +1,28 @@
+# vland grades at current HEAD (2026-12-02 04:59-05:05Z; no landing marker). u_ = unit (FABLE_HDR_OVERLAY = UNITS/STAM headers + the new 0x00652FA4 source for the thin rows' include; flags from the // Flags: lines), h_ = HEAD sources with HEAD catalog flags. ns = non-strict, st = LANDVERIFY_STRICT_HEADERS/LEAF/RELOCS=1.
+h	00652fa4	ns	00652fa4 RELOCATION_MATCH PASS NPlayerGui::CDrawQuickAccessIcons::Draw	warnings=5
+h	00652fa4	st	00652fa4 HEADER_POLICY - NPlayerGui::CDrawQuickAccessIcons::Draw	warnings=1
+u	00652fa4	ns	00652fa4 RELOCATION_MATCH PASS NPlayerGui::CDrawQuickAccessIcons::Draw	warnings=3
+u	00652fa4	st	00652fa4 RELOC_IDENTITY - NPlayerGui::CDrawQuickAccessIcons::Draw	warnings=3
+h	00645292	ns	00645292 RELOCATION_MATCH PASS NPlayerGui::CDrawQuickAccessIcons::DrawIcon	warnings=9
+h	00645292	st	00645292 HEADER_POLICY - NPlayerGui::CDrawQuickAccessIcons::DrawIcon	warnings=9
+u	00645292	ns	00645292 RELOCATION_MATCH PASS NPlayerGui::CDrawQuickAccessIcons::DrawIcon	warnings=0
+u	00645292	st	00645292 RELOCATION_MATCH PASS NPlayerGui::CDrawQuickAccessIcons::DrawIcon	warnings=0
+h	0064546f	ns	0064546f RELOCATION_MATCH PASS NPlayerGui::CDrawQuickAccessIcons::DrawEffectAtPos	warnings=2
+h	0064546f	st	0064546f HEADER_POLICY - NPlayerGui::CDrawQuickAccessIcons::DrawEffectAtPos	warnings=1
+u	0064546f	ns	0064546f RELOCATION_MATCH PASS NPlayerGui::CDrawQuickAccessIcons::DrawEffectAtPos	warnings=1
+u	0064546f	st	0064546f RELOC_IDENTITY - NPlayerGui::CDrawQuickAccessIcons::DrawEffectAtPos	warnings=1
+h	00643cda	ns	00643cda RELOCATION_MATCH PASS NPlayerGui::GFAnchorToBottomLeft	warnings=0
+h	00643cda	st	00643cda RELOCATION_MATCH PASS NPlayerGui::GFAnchorToBottomLeft	warnings=0
+u	00643cda	ns	00643cda RELOCATION_MATCH PASS NPlayerGui::GFAnchorToBottomLeft	warnings=0
+u	00643cda	st	00643cda RELOCATION_MATCH PASS NPlayerGui::GFAnchorToBottomLeft	warnings=0
+# u_00652fa4 ns warnings:
+00652fa4   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00652fa4   WARN RELOC_NAME: ?GetGuildSealAlpha@CPlayerGui@@QBEMXZ -> 00437820 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CPart
+00652fa4   WARN RELOC_NAME: ?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z -> 0072c430 labelled 'CTCSpecialAbilities::CTCSpecialAbilities::GetAbilityAvailability'
+# h_00652fa4 ns warnings:
+00652fa4   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+00652fa4   WARN RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+00652fa4   WARN RELOC_NAME: ?GetGuildSealAlpha@CPlayerGui@@QBEMXZ -> 00437820 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CPart
+00652fa4   WARN RELOC_NAME: ?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z -> 0072c430 labelled 'CTCSpecialAbilities::CTCSpecialAbilities::GetAbilityAvailability'
+00652fa4   WARN RELOC_NAME: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ -> 00a01c10 labelled 'CBaseIntelligentPointer::~CBaseIntelligentPointer'
+regrade after the comment-only edit of line 3 (05:25Z): ns RELOCATION_MATCH PASS, st RELOC_IDENTITY (3 WARN, as before); every symbol of the st object RAW_EQUAL to the 04:59Z object (symcmp)

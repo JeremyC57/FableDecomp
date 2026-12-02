@@ -1,0 +1,26 @@
+0064ccb3 NPlayerGui::CDrawStamina::Draw RELOCATION_MATCH
+OK   00410de0 +43    agree_pdb        ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+OK   0041beb0 +25a   agree_pdb        ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DBoxF@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEKABVC2DVector@@5@Z
+OK   00434840 +448   agree_pdb        ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+OK   00434870 +465   agree_pdb        ?Update@CFadeInFadeOutBase@@QAEXM@Z
+FAIL 004365b0 +5c    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00438570 +37    split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   0043dbf0 +26    agree_pdb        ??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z
+OK   00449970 +12    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487050 +52f   agree_pdb        ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+OK   00487dc0 +19    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   0048da30 +481   split_fixable    ?IsOpen@CFadeInFadeOutBase@@QBE_NXZ   [landed: ?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ]
+OK   00493ac2 +111   agree_pdb        ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+OK   0057a939 +14a   agree_pdb        ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ
+OK   00643d5d +22d   agree_pdb        ?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z
+OK   006445ba +408   agree_pdb        ?ClearEffects@CDrawBase@NPlayerGui@@SIXAAV?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@@Z
+OK   0064ccb3 self   agree_pdb        ?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   00655318 +4de   agree_pdb        ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
+OK   0065533c +4ea   agree_pdb        ??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+OK   00656202 +415   agree_std        ?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV3@0@Z
+OK   00a01b50 +498   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01c10 +4f2   split_pdb_multi  ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ,??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1]
+OK   00aeaaf0 +543   agree_pdb        ?GetParticleEmitterManager@NParticleEngine@@YIAAVCParticleEmitterManager@1@XZ
+OK   00aeb790 +54a   agree_pdb        ?Create2DEmitter@CParticleEmitterManager@NParticleEngine@@QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z
+OK   00aee8c0 +4b2   agree_pdb        ?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ
+NAME_GATE FAIL (1)

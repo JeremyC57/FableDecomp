@@ -1,0 +1,24 @@
+Written before the tracker runs (WM4STAM):
+- 0x0064CCB3: agree_pdb -> agree_pdb (landed n -> y). Not a move.
+- 0x00A01C10: split_fixable, 13 spellings, unchanged (the tracker record does not list the derived-destructor spelling; the row and the
+  unit only add witnesses of ??1CBaseIntelligentPointer@@UAE@XZ, the PDB spelling).
+- 0x004365B0: split_unknown, 9 spellings, unchanged (NEW binds the landed self spelling).
+- No other record changes status. EXPECTED_MOVES: none. New splits: 0.
+
+Run 2 (written before it runs, WM4STAM 2026-12-02 ~04:35Z): spec_new2.json = NEW 0x0064CCB3 + units 0x00652FA4 (destructor rebind)
+and 0x0057A939 (port, self respelled to ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ).
+- 0x0057A939: standin -> agree_pdb (a narrowing; EXPECTED_MOVES `0057a939 standin agree_pdb`). Run 1 showed split_fixable 1 -> 2 with
+  the HEAD stand-in self beside NEW's PDB-spelled binding; the respell removes the stand-in spelling.
+- 0x0064CCB3, 0x00A01C10, 0x004365B0: as in run 1 (no move).
+- No other record changes status. New splits: 0. Totals: standin -1, agree_pdb +1, everything else equal.
+Results run 2 (HEAD base re-run at 04:22Z, same HEAD): 4 records change. 0x0057A939 standin T3 -> agree_pdb (as expected; witnesses
+0064ccb3 + self). 0x0064CCB3 landed n -> y, agree_pdb. 0x00656202 (vector erase, agree_std) gains witness 0064ccb3. 0x00A01C10
+split_fixable T1, 13 spellings, unchanged status: its base-spelling witness list loses 00652fa4 (HEAD listed 00652fa4 there through the
+derived-destructor table line the unit deletes; the unit and NEW bind the base pair, already recorded under 00692f30, NF517). Totals:
+standin 8376 -> 8375, agree_pdb 32956 -> 32957, T3 18583 -> 18582. New splits 0.
+
+Run 3 (written before it runs, WM4STAM 2026-12-02 ~04:35Z), after the wfm4-AUDIO landing: base = HEAD, sandbox = UNITS/STAM_HEROSTATS
+alone (0x0057A939 port, no NEW, no 0x00652FA4). Expected: 0x0057A939 standin T3 -> agree_pdb (witness: self only); no other record
+changes; totals standin -1, agree_pdb +1, T3 -1. New splits 0.
+Results run 3 (04:32:57-04:33:11Z): exactly 0x0057A939 standin T3 -> agree_pdb (witness self); totals standin 8374 -> 8373, agree_pdb
+32956 -> 32957; nothing else changes. As expected. New splits 0.

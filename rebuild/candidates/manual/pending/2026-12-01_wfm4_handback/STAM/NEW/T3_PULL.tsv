@@ -1,0 +1,10 @@
+tag	line	address	unit_row	relation	action	note
+nf290	241	0x004365B0	0064ccb3	relocation target 0x004365B0, column 3	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf301	431	0x00449970	0064ccb3	relocation target 0x00449970, column 4	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf303	552	0x00A01B50	0064ccb3	relocation target 0x00A01B50, column 2	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf309	1200	0x0048DA30	0064ccb3	relocation target 0x0048DA30, column 2	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf314	1304	0x00438570	0064ccb3	relocation target 0x00438570, column 2	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf321	1986	0x004365B0	0064ccb3	relocation target 0x004365B0, column 4	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf321	1991	0x004365B0	0064ccb3	relocation target 0x004365B0, column 4	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows
+nf378	2904	0x0057A939	0064ccb3	relocation target 0x0057A939, column 2	none	closed by UNITS/STAM_HEROSTATS (0x0057A939 port, self respelled to the spelling NEW binds), which lands first; nothing for NEW to pull or restore.
+nf435	3181	0x004365B0	0064ccb3	relocation target 0x004365B0, column 4	pull_and_restore	not answered: the row binds the spelling name_gate reads OK / DEBT there and adds none; the line is about other binders or rows

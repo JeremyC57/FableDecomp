@@ -1,0 +1,9 @@
+# objeq sample (WM4STAM round 2, 2026-12-02T05:13:31Z): each landed source compiled twice with its catalog flags, FABLE_HDR_OVERLAY = work/clos/A (exact copies of the four repo headers) v work/clos/B (the four UNITS/STAM headers), equal-length paths; symcmp per external symbol
+0064d7a6 [/GS]:      22 RAW_EQUAL 
+00657580 []:      38 RAW_EQUAL 
+00ba0fc0 [/d2inlT200]:      45 RAW_EQUAL 
+00b15b50 []:       7 RAW_EQUAL 
+008c19b0 []:      16 RAW_EQUAL 
+00b1d550 []:      30 RAW_EQUAL 
+008c0180 []:       4 RAW_EQUAL 
+00652fa4 [/GS]:     144 RAW_EQUAL 

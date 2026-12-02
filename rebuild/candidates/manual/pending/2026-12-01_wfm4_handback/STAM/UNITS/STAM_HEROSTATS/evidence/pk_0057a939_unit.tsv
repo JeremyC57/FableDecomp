@@ -1,0 +1,10 @@
+# leaf ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCHeroStatsDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroStatsDef@@@@QBEPBVCHeroStatsDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCHeroStatsDef@@@@QAEXXZ
+EQ	EQ	0040f220	b	pickany	12	12	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCHeroStatsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetPHeroStatsDef@CGameDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCHeroStatsDef@@@@XZ

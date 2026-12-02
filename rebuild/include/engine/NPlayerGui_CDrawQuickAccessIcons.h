@@ -27,6 +27,16 @@ private:
     float GetActivationTimeForButton(long button_index);
     void DrawChargeGraphic(const CEnginePrimitivePrepareInfo& info, const C2DVector& button_offset, long button_index);
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWQUICKACCESSICONS_DRAW_DECLS
+private:
+    // Opt-in (wfm4 STAM, row 0x00652FA4 Draw): add-only declarations of the two private helpers Draw calls, both PDB sets (Ego_r and
+    // FableWin): ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z and
+    // ?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z, out of line in retail
+    // (landed rows 0x0064546F and 0x00645292; Draw calls them at five and two sites). Declarations only.
+    void DrawEffectAtPos(const C2DCoordI& pos, long effect, long index);                       // 0x0064546F
+    void DrawIcon(const CEnginePrimitivePrepareInfo& info, const C2DVector& position, float alpha, long index, long back, long icon,
+                  bool special);                                                             // 0x00645292
+#endif
 protected:
     unsigned long ChargingSoundID;
     long ChargingButtonIndex;

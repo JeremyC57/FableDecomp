@@ -1,0 +1,6 @@
+tracker run 3: UNITS/STAM_HEROSTATS alone v HEAD base (same HEAD, after the wfm4-AUDIO landing): changed records (address | status | tier | landed | n_spellings | self)
+HEAD 0057a939 | standin | T3 | y | 1 | ?GetStartingMaxStamina@CTCHeroStats_Retail@@QBEJXZ
+NEW  0057a939 | agree_pdb |  | y | 1 | ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ
+     spellings HEAD ?GetStartingMaxStamina@CTCHeroStats_Retail@@QBEJXZ (self)
+     spellings NEW  ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ (self)
+status totals that change: {'agree_pdb': (32956, 32957), 'standin': (8374, 8373)}

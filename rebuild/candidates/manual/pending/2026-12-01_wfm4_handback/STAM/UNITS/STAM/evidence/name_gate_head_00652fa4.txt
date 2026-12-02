@@ -1,0 +1,69 @@
+00652fa4 NPlayerGui::CDrawQuickAccessIcons::Draw RELOCATION_MATCH
+OK   00405f00 +e80   agree_pdb        ?GFIntToWideString@@YI?AVCWideString@@J@Z
+DEBT 00408c90 +47b   agree_unverified ?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NPAVCActionInputControl@@@Z
+OK   00408f50 +82d   agree_pdb        ?GetAssignedInputForContextSensitiveItemAction@CUserProfileManager@@QAE_NW4EGameAction@@_NJAAVCActionInputControl@@@Z
+OK   0040d2a0 +420   split_fixable    ?Get@CUserProfileManager@@SIAAV1@XZ   [landed: ?GFGetSaveGameDirectoryName@@YG?AVCWideString@@XZ,?GetUserProfileManager@NUISystem@@YIPAUCUserProfileManager@1@XZ,@Dest_val_music_resolve@4]
+FAIL 0040f020 +134   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00410de0 +11b   agree_pdb        ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+OK   0042af3c +b6f   agree_pdb        ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+OK   0042b040 +64b   agree_pdb        ??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+OK   00434840 +1049  agree_pdb        ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z
+OK   00434870 +105a  agree_pdb        ?Update@CFadeInFadeOutBase@@QAEXM@Z
+OK   004348d0 +10c9  agree_pdb        ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ
+FAIL 004365b0 +747   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@ABK@Z,?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z,?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z,?LowerBound@CInt]
+OK   00437820 +394   agree_pdb        ?GetGuildSealAlpha@CPlayerGui@@QBEMXZ
+OK   00438010 +522   split_fixable    ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z   [landed: ?Draw2DText@CGameUI@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z]
+OK   00438570 +55    split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   00439ab0 +592   agree_pdb        ?GetButtonAlpha@CPlayerGui@@QBEMJ_N00@Z
+OK   0043a4d0 +2a    agree_pdb        ?SetGuildSealLevelUpPos@CPlayerGui@@QAEXABVC2DVector@@@Z
+OK   0043dbd0 +44    agree_pdb        ??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThingPlayerCreature@@@Z
+OK   00440d70 +69    agree_std        ?erase@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@PAV3@0@Z
+OK   00443f90 +a0    agree_pdb        ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z
+OK   004460c0 +5c5   agree_pdb        ?IsQuickAccessEventInQueue@CGamePlayerInterface@@QBE_NJW4EInputButtonEventType@@J@Z
+OK   00446720 +4b0   split_fixable    ?GetActionName@CGamePlayerInterface@@SI_NABVCActionInputControl@@AAVCWideString@@_N@Z   [landed: ?GetActionName@@YI_NABVCActionInputControl@@AAVCWideString@@_N@Z]
+OK   00449970 +32    agree_pdb        ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+OK   00487510 +5b7   agree_pdb        ?GetJoystickDeviceNumber@CPlayer@@QBEJXZ
+OK   00487dc0 +39    agree_pdb        ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ
+OK   0048da30 +1062  split_fixable    ?IsOpen@CFadeInFadeOutBase@@QBE_NXZ   [landed: ?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ]
+OK   00493ac2 +1154  agree_pdb        ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+OK   00581cfd +5fa   agree_pdb        ?GetContextSensitiveItemGraphicIndex@CTCInventory@@QBEJJ@Z
+OK   00581e33 +62f   agree_pdb        ?GetQuickAccessItem@CTCInventory@@QBEJJ@Z
+OK   00581e6f +153   agree_pdb        ?UpdateContextSensitiveItemFades@CTCInventory@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   00581fa4 +99e   agree_pdb        ?GetQuickAccessItemGraphicIndex@CTCInventory@@QBEJJ@Z
+OK   005936c2 +b87   split_fixable    ??$GetSubDef@VCAbilityDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAbilityDef@@@@@Z   [landed: ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@VCAbilityDef@@@@@Z]
+OK   005bdf08 +351   agree_pdb        ?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z
+OK   005edf08 +bea   agree_pdb        ?IsAbilityAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z
+OK   005ee49a +c02   agree_pdb        ?IsAbleToUseAbility@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@_N@Z
+OK   00643cda +10f6  agree_pdb        ?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+OK   00643d5d +112a  agree_pdb        ?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z
+OK   00645292 +7bd   agree_pdb        ?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z
+OK   0064546f +70c   agree_pdb        ?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z
+OK   0064d7a6 +7d3   agree_pdb        ?DrawChargeGraphic@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@J@Z
+OK   00652fa4 self   agree_pdb        ?Draw@CDrawQuickAccessIcons@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   00655318 +f27   agree_pdb        ??0?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAE@PAVCParticleEmitter@NParticleEngine@@@Z
+OK   0065533c +f3b   agree_pdb        ??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+OK   0072c430 +c76   agree_pdb        ?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z
+OK   0099aed0 +4a3   split_fixable    ??0CWideString@@QAE@XZ   [landed: ??0CCharString@N_0099aed0@@QAE@XZ,?Release@SubA@@QAE_JXZ]
+OK   0099b510 +52a   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   0099eae0 +340   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +326   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   009ad410 +335   split_fixable    ?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z   [landed: ?CountObjects@ObjContainer@@QAEHH@Z,?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z,?GetDefGlobalIndexFromName@CDefinit]
+OK   009e1da0 +89a   agree_pdb        ?GFAXToVX@@YIMM@Z
+OK   009e1dd0 +88b   agree_pdb        ?GFAYToVY@@YIMM@Z
+OK   009e21d0 +4e3   agree_pdb        ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z
+OK   00a01b50 +f02   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01c10 +f43   split_pdb_multi  ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ   [landed: ??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1CBaseIntelligentPointer@N006a2e20@]
+OK   00aee8c0 +f1d   agree_pdb        ?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ
+OK   00bfe9f9 +121f  agree_pdb        @__security_check_cookie@4
+OK   00bfea70 +10d4  agree_pdb        __ftol2
+OK   0129ba3c +2e1   agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+DEBT 01375404 +e12   agree_unverified ?QuickAccessNumberOffset@@3VC2DVector@@A
+DEBT 01375744 +1c9   split_unknown    ?HUDRingAlpha@@3JA   [landed: ?HUDRingAlpha@@3EA]
+DEBT 0139c8a8 +c     agree_unverified ___security_cookie
+FAIL RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+FAIL RELOC_NAME: ?GetGuildSealAlpha@CPlayerGui@@QBEMXZ -> 00437820 labelled 'std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>'
+FAIL RELOC_NAME: ?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z -> 0072c430 labelled 'CTCSpecialAbilities::CTCSpecialAbilities::GetAbilityAvailability'
+FAIL RELOC_NAME: ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ -> 00a01c10 labelled 'CBaseIntelligentPointer::~CBaseIntelligentPointer'
+FAIL SHARED_HEADER_AVAILABLE (row) CDrawQuickAccessIcons: #include "engine/NPlayerGui_CDrawQuickAccessIcons.h"
+FAIL SHARED_HEADER_AVAILABLE (test) C2DVector: #include "engine/C2DVector.h"
+NAME_GATE FAIL (8)

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0057a939   RELOCATION_MATCH PASS   GetStartingMaxStamina
+
+WINS: 1
+  0057a939 RELOCATION_MATCH CTCHeroStats::?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ

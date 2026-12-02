@@ -1,64 +1,33 @@
 // CTCHeroStats::GetStartingMaxStamina() const -- the stamina cap at magic-power level 0 from the hero-stats definition, read through a counted def-pointer copy
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A939, 41 bytes.
-// Callees: CTCBase::GetDefinitionManager() @ 0x006869D0 (ParentThing's definition holder: the global @ 0x013B8A1C, +0x20),
-//          CHeroStatsDef virtual slot 1 (+0x04, destroy when the count drops to zero).
-//
-// Shape: the holder's CDefPointer<const CHeroStatsDef> (+0xDC) copied into a local (`test ecx,ecx ; je ; inc dword
-// ptr [ecx+4]` = the copy constructor's add-ref), MaxStaminaPointsPerMagicPowerLevel[0] read into esi (`push esi`
-// after the add-ref), then the local's destructor releases with no null test (`dec dword ptr [ecx+4] ; jne ;
-// call [vt+4]`). Size TU (#pragma optimize("s", on)). Two details carry the match: the add-ref / release are inline
-// members of the pointee (a release written in the pointer's destructor schedules the `dec` ahead of the value
-// read), and the copy comes from an inline holder accessor returning the def pointer BY VALUE
-// (`GetDefinitionManager()->GetHeroStatsDef()`): copying the member directly binds a reference and emits
-// `add eax,0DCh ; mov ecx,[eax]` (size) or a dead `add eax,0DCh` (speed) where retail loads `mov ecx,[eax+0DCh]`.
-// Layout: retail CHeroStatsDef sits 0x2C below the PDB at this vector (smaller definition head, 12-byte vectors):
-// MaxStaminaPointsPerMagicPowerLevel's first pointer +0x114 (PDB +0x134).
+// Leaf: ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057A939, 41 bytes. Size TU (`#pragma optimize("s", on)` after the includes).
+// Name: Ego_r.pdb 0x0056DEB5 / FableWin.pdb 0x01E64B67 ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ (declared in engine/CTCHeroStats.h).
+// Callees: CTCBase::GetDefinitionManager() const 0x006869D0; the copy's destructor releases through CIVCountedPointeeBase::Release, which
+//          calls Delete (virtual slot 1, `call [eax+4]`) when the count reaches zero.
+// Shape: GetPHeroStatsDef() returns the manager's CDefPointer<const CHeroStatsDef> (+0xDC) BY VALUE: the copy ctor's inline add-ref
+// (`test ecx,ecx ; je ; inc dword ptr [ecx+4]`), MaxStaminaPointsPerMagicPowerLevel[0] (+0x114) read into esi, then the temporary's
+// release with no null test (`dec dword ptr [ecx+4] ; jne ; call [eax+4]`). Port (WM4STAM, 2026-12-02) of the row-local
+// CTCHeroStats_Retail / CHeroStatsDefPointer model onto the engine headers; leaf bytes and the one relocation unchanged.
+#define FABLE_RETAIL_HUD_STAMINA_PASS30
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_STAMINA
+#define FABLE_RETAIL_CTCHEROSTATS_MODIFYSTAMINA
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_DEFPOINTERS
+#define FABLE_RETAIL_CDEFPOINTER_ORIGINAL_DIRECT_DEREF_PASS26
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
 
-#include "fable_compiler.h"
+#include "engine/CHeroStatsDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCHeroStats.h"
 #pragma optimize("s", on)
 
-class CHeroStatsDef { public:
-    virtual void v00();
-    virtual void Destroy();                    // slot 1 (+0x04)
-    long          RefCount;                    // +0x04 CDefPointeeBase
-    unsigned char _pad_0x08[0x10C];
-    long*         MaxStaminaPointsPerMagicPowerLevel;   // +0x114 vector<long>::_First (PDB +0x134)
-    FABLE_FORCEINLINE void AddRef() { ++RefCount; }
-    FABLE_FORCEINLINE void Release() { if (--RefCount == 0) Destroy(); }
-};
-
-struct CHeroStatsDefPointer {                  // CDefPointer<const CHeroStatsDef>
-    CHeroStatsDef* Object;
-    FABLE_FORCEINLINE CHeroStatsDefPointer(const CHeroStatsDefPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            Object->AddRef();
-    }
-    FABLE_FORCEINLINE ~CHeroStatsDefPointer() { Object->Release(); }
-    CHeroStatsDef* operator->() const { return Object; }
-};
-
-class CGameDefinitionManager { public:
-    unsigned char        _pad_0x00[0xDC];
-    CHeroStatsDefPointer PHeroStatsDef;        // +0xDC
-    CHeroStatsDefPointer GetHeroStatsDef() const { return PHeroStatsDef; }
-};
-
-class CTCBase
+long CTCHeroStats::GetStartingMaxStamina() const
 {
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
-};
-
-struct CTCHeroStats_Retail : public CTCBase {
-    void*         __vftable;                   // +0x00
-    void*         ParentThing;                 // +0x04 CTCBase
-
-    long GetStartingMaxStamina() const;
-};
-
-long CTCHeroStats_Retail::GetStartingMaxStamina() const
-{
-    CHeroStatsDefPointer def = GetDefinitionManager().GetHeroStatsDef();
-    return def->MaxStaminaPointsPerMagicPowerLevel[0];
+    return GetDefinitionManager().GetPHeroStatsDef()->MaxStaminaPointsPerMagicPowerLevel[0];
 }

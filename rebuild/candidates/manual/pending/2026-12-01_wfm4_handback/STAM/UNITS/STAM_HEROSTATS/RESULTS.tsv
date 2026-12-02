@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0057a939	ACCEPT	?GetStartingMaxStamina@CTCHeroStats_Retail@@QBEJXZ	?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ	WM4STAM unit STAM_HEROSTATS: port onto engine/CTCHeroStats.h + CGameDefinitionManager / CDefPointer / CHeroStatsDef headers (the row-local CTCHeroStats_Retail and CHeroStatsDefPointer models go); self respelled to the PDB name (Ego_r.pdb + FableWin.pdb ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ) that NEW 0x0064CCB3 binds, so no split opens (R-WFM4-2); leaf bytes raw-equal, the one relocation unchanged; real test on the headers

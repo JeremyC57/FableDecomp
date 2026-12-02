@@ -1,0 +1,4 @@
+0057a939 CTCHeroStats::GetStartingMaxStamina RELOCATION_MATCH
+OK   0057a939 self   agree_pdb        ?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ
+OK   006869d0 +1     agree_pdb        ?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ
+NAME_GATE PASS

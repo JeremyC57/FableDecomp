@@ -133,3 +133,11 @@ Drafts: `rebuild/candidates/manual/pending/2026-12-01_wfm2_handback/P1|P2/rows|t
   - The 2026-11-24 "NEQ copy identical to one already landed" decision governs NEW rows. RN-W2B-1 / R502-2 hold respells of landed rows only.
   - A row never defines a header class's members in its own text. Size-mode member bodies go in an add-only header opt-in, and a per-type template specialization goes in a fable_containers.h opt-in.
   - An inline_depth region with an `// Inline-budget:` line is accepted.
+
+- **R-WM4STAM-1 (STAM, 2026-12-02).**
+  - A respell of a landed row that keeps pre-existing leaf-referenced NEQ copies does not land (RN-W2B-1).
+  - The 2026-11-24 decision does not apply while a fix (a header port making the copies EQ) is on record. Do the fix.
+- **RN-WM4STAM-1 / -2 (STAM round 2).**
+  - An Option S thin row's pick-any copies are judged against its owner's HEAD object: a NEQ that is already there is debt.
+  - Strict RELOC_IDENTITY caused only by a subset of HEAD's catalog-label RELOC_NAME warnings counts as no worse (R-WM4EAX-1).
+- **R-WM4TFM-1 (TFM).** R-WFM4-4 is read per line. Several pre-existing split FAILs are debt when each one shows (a) and (b) and has its own DEBT line, and no FAIL of any other kind remains.

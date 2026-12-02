@@ -1,0 +1,286 @@
+# census.py: landed rows compiled from HEAD with catalog flags; refs = .text relocations to ??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ, defines = the object defines it
+006445ba	OK	refs=0	defines=y	/O2 /Oy /W3
+006451dd	OK	refs=0	defines=y	/O2 /Oy /W3
+0064546f	OK	refs=0	defines=y	/O2 /Oy /W3
+00645ce9	OK	refs=0	defines=y	/O2 /Oy /W3
+00645f8d	OK	refs=0	defines=y	/O2 /Oy /W3
+00646580	OK	refs=0	defines=y	/O2 /Oy /W3
+00647ab4	OK	refs=0	defines=y	/O2 /Oy /W3
+00652fa4	OK	refs=5	defines=y	/O2 /Oy /W3 /GS
+006548a5	OK	refs=0	defines=n	/O2 /Oy /W3
+006568f2	OK	refs=0	defines=y	/O2 /Oy /W3
+00657037	OK	refs=0	defines=y	/O2 /Oy /W3
+006e0be0	OK	refs=0	defines=n	/O2 /Oy /W3
+006e1080	OK	refs=0	defines=n	/O2 /Oy /W3
+006e1e60	OK	refs=0	defines=n	/O2 /Oy /W3
+00735fd0	OK	refs=0	defines=n	/O2 /Oy /W3
+00766660	OK	refs=0	defines=n	/O2 /Oy /W3
+0079c880	OK	refs=0	defines=y	/O2 /Oy /W3
+0079cf30	OK	refs=0	defines=y	/O2 /Oy /W3
+0079d020	OK	refs=0	defines=y	/O2 /Oy /W3
+0079d110	OK	refs=0	defines=y	/O2 /Oy /W3
+0079d360	OK	refs=0	defines=y	/O2 /Oy /W3
+0079d7e0	OK	refs=0	defines=y	/O2 /Oy /W3
+007b9ec0	OK	refs=0	defines=n	/O2 /Oy /W3
+007ccf50	OK	refs=0	defines=n	/O2 /Oy /W3 /Gr
+0080d0b0	OK	refs=0	defines=n	/O2 /Oy /W3
+008c4cb0	OK	refs=0	defines=n	/O2 /Oy /W3
+00b0dc20	OK	refs=0	defines=y	/O2 /Oy /W3 /d2inlT200
+004a3740	OK	refs=0	defines=n	/O2 /Oy /W3
+004b5500	OK	refs=0	defines=n	/O2 /Oy /W3
+0064bfba	OK	refs=0	defines=n	/O2 /Oy /W3 /Gr
+0064c869	OK	refs=0	defines=n	/O2 /Oy /W3
+006a5d90	OK	refs=0	defines=n	/O2 /Oy /W3 /d2inlS29
+006b3ff0	OK	refs=0	defines=n	/O2 /Oy /W3
+006c9490	OK	refs=0	defines=n	/O2 /Oy /W3
+0072e130	OK	refs=0	defines=n	/O2 /Oy /W3
+00722740	OK	refs=0	defines=n	/O2 /Oy /W3
+0074c130	OK	refs=0	defines=n	/O2 /Oy /W3
+00750e30	OK	refs=0	defines=n	/O2 /Oy /W3
+00772bb0	OK	refs=0	defines=n	/O2 /Oy /W3 /d2inlT116
+0078c900	OK	refs=0	defines=n	/O2 /Oy /W3
+0078ecd0	OK	refs=0	defines=n	/O2 /Oy /W3
+007805d0	OK	refs=0	defines=n	/O2 /Oy /W3
+0079c750	OK	refs=0	defines=n	/O2 /Oy /W3
+0079cc80	OK	refs=0	defines=n	/O2 /Oy /W3
+0079deb0	OK	refs=0	defines=n	/O2 /Oy /W3
+007a1380	OK	refs=0	defines=n	/O2 /Oy /W3
+007a1b20	OK	refs=0	defines=n	/O2 /Oy /W3
+007b0360	OK	refs=0	defines=n	/O2 /Oy /W3
+007be4e0	OK	refs=0	defines=n	/O2 /Oy /W3
+007be3e0	OK	refs=0	defines=n	/O2 /Oy /W3
+007c3220	OK	refs=0	defines=n	/O2 /Oy /W3 /Gr
+007ce7a0	OK	refs=0	defines=n	/O2 /Oy /W3
+007c57c0	OK	refs=0	defines=n	/O2 /Oy /W3
+007c3fb0	OK	refs=0	defines=n	/O2 /Oy /W3
+007c4430	OK	refs=0	defines=n	/O2 /Oy /W3 /Gr
+007c25a0	OK	refs=0	defines=n	/O2 /Oy /W3
+007c6e50	OK	refs=0	defines=n	/O2 /Oy /W3
+007c7c40	OK	refs=0	defines=n	/O2 /Oy /W3
+007c7a00	OK	refs=0	defines=n	/O2 /Oy /W3
+007c1000	OK	refs=0	defines=n	/O2 /Oy /W3
+007dd540	OK	refs=0	defines=n	/O2 /Oy /W3
+007de710	OK	refs=0	defines=n	/O2 /Oy /W3
+007fe040	OK	refs=0	defines=n	/O2 /Oy /W3
+007f2dc0	OK	refs=0	defines=n	/O2 /Oy /W3
+007f26b0	OK	refs=0	defines=n	/O2 /Oy /W3
+0080d300	OK	refs=0	defines=n	/O2 /Oy /W3 /Gr
+00814260	OK	refs=0	defines=n	/O2 /Oy /W3
+008315c0	OK	refs=0	defines=n	/O2 /Oy /W3
+008548b0	OK	refs=0	defines=n	/O2 /Oy /W3
+008ceb50	OK	refs=0	defines=n	/O2 /Oy /W3
+008dc720	OK	refs=0	defines=n	/O2 /Oy /W3
+008dec80	OK	refs=0	defines=n	/O2 /Oy /W3
+008d7f10	OK	refs=0	defines=n	/O2 /Oy /W3
+008dd0f0	OK	refs=0	defines=n	/O2 /Oy /W3
+008da410	OK	refs=0	defines=n	/O2 /Oy /W3
+008ddad0	OK	refs=0	defines=n	/O2 /Oy /W3 /d2inlT65
+008daa80	OK	refs=0	defines=n	/O2 /Oy /W3
+008e8060	OK	refs=0	defines=n	/O2 /Oy /W3
+008e0060	OK	refs=0	defines=n	/O2 /Oy /W3
+008e03b0	OK	refs=0	defines=n	/O2 /Oy /W3
+008f3630	OK	refs=0	defines=n	/O2 /Oy /W3
+00974770	OK	refs=0	defines=n	/O2 /Oy /W3
+00489d40	OK	refs=0	defines=n	/O2 /Oy /W3
+004b1d30	OK	refs=0	defines=n	/O2 /Oy /W3
+004dbe39	OK	refs=0	defines=n	/O2 /Oy /W3
+00502b00	OK	refs=0	defines=n	/O2 /Oy /W3
+005cb2b0	OK	refs=0	defines=n	/O2 /Oy /W3
+005ea650	OK	refs=0	defines=n	/O2 /Oy /W3
+0061b610	OK	refs=0	defines=n	/O2 /Oy /W3
+0061e6d0	OK	refs=0	defines=n	/O2 /Oy /W3
+0065b854	OK	refs=0	defines=n	/O2 /Oy /W3
+00682810	OK	refs=0	defines=n	/O2 /Oy /W3
+006a1f80	OK	refs=0	defines=n	/O2 /Oy /W3
+006b2260	OK	refs=0	defines=n	/O2 /Oy /W3
+006c14d0	OK	refs=0	defines=n	/O2 /Oy /W3
+006c6990	OK	refs=0	defines=n	/O2 /Oy /W3
+006c6e80	OK	refs=0	defines=n	/O2 /Oy /W3
+006c8780	OK	refs=0	defines=n	/O2 /Oy /W3
+006c9c60	OK	refs=0	defines=n	/O2 /Oy /W3
+006d18a0	OK	refs=0	defines=n	/O2 /Oy /W3 /GS
+006d53c0	OK	refs=0	defines=n	/O2 /Oy /W3
+006de8c0	OK	refs=0	defines=n	/O2 /Oy /W3
+006df860	OK	refs=0	defines=n	/O2 /Oy /W3
+006dfa50	OK	refs=0	defines=n	/O2 /Oy /W3
+006e31e0	OK	refs=0	defines=n	/O2 /Oy /W3
+007120d0	OK	refs=0	defines=n	/O2 /Oy /W3
+00713510	OK	refs=0	defines=n	/O2 /Oy /W3
+007153b0	OK	refs=0	defines=n	/O2 /Oy /W3
+0072f170	OK	refs=0	defines=n	/O2 /Oy /W3
+0072f750	OK	refs=0	defines=n	/O2 /Oy /W3
+0074af50	OK	refs=0	defines=n	/O2 /Oy /W3
+0074b2b0	OK	refs=0	defines=n	/O2 /Oy /W3
+007677e0	OK	refs=0	defines=n	/O2 /Oy /W3 /d2inlT60
+0077d5b0	OK	refs=0	defines=n	/O2 /Oy /W3 /GS
+00783a30	OK	refs=0	defines=n	/O2 /Oy /W3
+00785620	OK	refs=0	defines=n	/O2 /Oy /W3
+0078b070	OK	refs=0	defines=n	/O2 /Oy /W3
+0078c4c0	OK	refs=0	defines=n	/O2 /Oy /W3
+0078f8f0	OK	refs=0	defines=n	/O2 /Oy /W3
+007941d0	OK	refs=0	defines=n	/O2 /Oy /W3
+00794e60	OK	refs=0	defines=n	/O2 /Oy /W3
+0079acc0	OK	refs=0	defines=n	/O2 /Oy /W3
+007a09b0	OK	refs=0	defines=n	/O2 /Oy /W3
+007a7d20	OK	refs=0	defines=n	/O2 /Oy /W3
+007a9fe0	OK	refs=0	defines=n	/O2 /Oy /W3
+007af490	OK	refs=0	defines=n	/O2 /Oy /W3
+007b1a30	OK	refs=0	defines=n	/O2 /Oy /W3
+007b6810	OK	refs=0	defines=n	/O2 /Oy /W3
+007b90f0	OK	refs=0	defines=n	/O2 /Oy /W3
+007bf790	OK	refs=0	defines=n	/O2 /Oy /W3
+007bfe30	OK	refs=0	defines=n	/O2 /Oy /W3
+007c0690	OK	refs=0	defines=n	/O2 /Oy /W3
+007c22f0	OK	refs=0	defines=n	/O2 /Oy /W3
+007c6aa0	OK	refs=0	defines=n	/O2 /Oy /W3
+007c93b0	OK	refs=0	defines=n	/O2 /Oy /W3
+007c99f0	OK	refs=0	defines=n	/O2 /Oy /W3
+007cacb0	OK	refs=0	defines=n	/O2 /Oy /W3
+007cc2b0	OK	refs=0	defines=n	/O2 /Oy /W3
+007ccb00	OK	refs=0	defines=n	/O2 /Oy /W3
+007cdd10	OK	refs=0	defines=n	/O2 /Oy /W3
+007eb110	OK	refs=0	defines=n	/O2 /Oy /W3
+007eb1a0	OK	refs=0	defines=n	/O2 /Oy /W3
+007ebea0	OK	refs=0	defines=n	/O2 /Oy /W3 /GS
+007f08b0	OK	refs=0	defines=n	/O2 /Oy /W3
+007fc210	OK	refs=0	defines=n	/O2 /Oy /W3
+00803280	OK	refs=0	defines=n	/O2 /Oy /W3
+00803d60	OK	refs=0	defines=n	/O2 /Oy /W3 /d2inlT68
+00804020	OK	refs=0	defines=n	/O2 /Oy /W3 /d2inlT68
+00805600	OK	refs=0	defines=n	/O2 /Oy /W3
+008101f0	OK	refs=0	defines=n	/O2 /Oy /W3
+00813010	OK	refs=0	defines=n	/O2 /Oy /W3
+00813460	OK	refs=0	defines=n	/O2 /Oy /W3
+00832260	OK	refs=0	defines=n	/O2 /Oy /W3
+00846dd0	OK	refs=0	defines=n	/O2 /Oy /W3
+00847ac0	OK	refs=0	defines=n	/O2 /Oy /W3
+00859ef0	OK	refs=0	defines=n	/O2 /Oy /W3
+00868ce0	OK	refs=0	defines=n	/O2 /Oy /W3
+0089b5b0	OK	refs=0	defines=n	/O2 /Oy /W3
+008a7a70	OK	refs=0	defines=n	/O2 /Oy /W3
+008a8260	OK	refs=0	defines=n	/O2 /Oy /W3
+008a9880	OK	refs=0	defines=n	/O2 /Oy /W3 /Gr
+008a99f0	OK	refs=0	defines=n	/O2 /Oy /W3
+008ba3c0	OK	refs=0	defines=n	/O2 /Oy /W3
+008c5c60	OK	refs=0	defines=n	/O2 /Oy /W3
+008c64f0	OK	refs=0	defines=n	/O2 /Oy /W3
+008d5300	OK	refs=0	defines=n	/O2 /Oy /W3
+008d8330	OK	refs=0	defines=n	/O2 /Oy /W3
+008d9740	OK	refs=0	defines=n	/O2 /Oy /W3
+008da7a0	OK	refs=0	defines=n	/O2 /Oy /W3
+008dae10	OK	refs=0	defines=n	/O2 /Oy /W3
+008dd7e0	OK	refs=0	defines=n	/O2 /Oy /W3
+008eacb0	OK	refs=0	defines=n	/O2 /Oy /W3
+008ef520	OK	refs=0	defines=n	/O2 /Oy /W3 /Oi
+008efb00	OK	refs=0	defines=n	/O2 /Oy /W3
+008f3310	OK	refs=0	defines=n	/O2 /Oy /W3
+008ff027	OK	refs=0	defines=n	/O2 /Oy /W3
+008ffbc8	OK	refs=0	defines=n	/O2 /Oy /W3
+008ffc9c	OK	refs=0	defines=n	/O2 /Oy /W3
+0090010e	OK	refs=0	defines=n	/O2 /Oy /W3
+009002c9	OK	refs=0	defines=n	/O2 /Oy /W3
+0090c670	OK	refs=0	defines=n	/O2 /Oy /W3
+0090d030	OK	refs=0	defines=n	/O2 /Oy /W3 /d2inlT91
+0090e5d0	OK	refs=0	defines=n	/O2 /Oy /W3 /d2inlT80
+009106e0	OK	refs=0	defines=n	/O2 /Oy /W3
+00910df0	OK	refs=0	defines=n	/O2 /Oy /W3
+00911300	OK	refs=0	defines=n	/O2 /Oy /W3
+00915b60	OK	refs=0	defines=n	/O2 /Oy /W3
+00918b90	OK	refs=0	defines=n	/O2 /Oy /W3
+00919ae0	OK	refs=0	defines=n	/O2 /Oy /W3 /d2inlT64
+0091c6a0	OK	refs=0	defines=n	/O2 /Oy /W3
+0091ddd0	OK	refs=0	defines=n	/O2 /Oy /W3
+00920a00	OK	refs=0	defines=n	/O2 /Oy /W3
+00921440	OK	refs=0	defines=n	/O2 /Oy /W3
+00922860	OK	refs=0	defines=n	/O2 /Oy /W3
+009236c0	OK	refs=0	defines=n	/O2 /Oy /W3
+00926ed0	OK	refs=0	defines=n	/O2 /Oy /W3
+009289b0	OK	refs=0	defines=n	/O2 /Oy /W3
+0092c740	OK	refs=0	defines=n	/O2 /Oy /W3
+0092d1f0	OK	refs=0	defines=n	/O2 /Oy /W3
+0092da20	OK	refs=0	defines=n	/O2 /Oy /W3
+0092fab0	OK	refs=0	defines=n	/O2 /Oy /W3
+00930480	OK	refs=0	defines=n	/O2 /Oy /W3
+00931390	OK	refs=0	defines=n	/O2 /Oy /W3
+00933db0	OK	refs=0	defines=n	/O2 /Oy /W3
+00935c40	OK	refs=0	defines=n	/O2 /Oy /W3 /Os
+009387f0	OK	refs=0	defines=n	/O2 /Oy /W3
+0093d270	OK	refs=0	defines=n	/O2 /Oy /W3
+0093ef30	OK	refs=0	defines=n	/O2 /Oy /W3
+0093f3c0	OK	refs=0	defines=n	/O2 /Oy /W3
+00940310	OK	refs=0	defines=n	/O2 /Oy /W3
+00940960	OK	refs=0	defines=n	/O2 /Oy /W3
+00941fc0	OK	refs=0	defines=n	/O2 /Oy /W3
+00943c20	OK	refs=0	defines=n	/O2 /Oy /W3
+00943cf0	OK	refs=0	defines=n	/O2 /Oy /W3 /Gr
+00944300	OK	refs=0	defines=n	/O2 /Oy /W3
+009456a0	OK	refs=0	defines=n	/O2 /Oy /W3 /Gr
+00945bd0	OK	refs=0	defines=n	/O2 /Oy /W3
+00946400	OK	refs=0	defines=n	/O2 /Oy /W3
+00947280	OK	refs=0	defines=n	/O2 /Oy /W3
+009473e0	OK	refs=0	defines=n	/O2 /Oy /W3
+009482a0	OK	refs=0	defines=n	/O2 /Oy /W3
+009486d0	OK	refs=0	defines=n	/O2 /Oy /W3
+00948880	OK	refs=0	defines=n	/O2 /Oy /W3
+00949ab0	OK	refs=0	defines=n	/O2 /Oy /W3
+0094b400	OK	refs=0	defines=n	/O2 /Oy /W3
+0094b8b0	OK	refs=0	defines=n	/O2 /Oy /W3
+0094bca0	OK	refs=0	defines=n	/O2 /Oy /W3
+0094c050	OK	refs=0	defines=n	/O2 /Oy /W3
+0094c850	OK	refs=0	defines=n	/O2 /Oy /W3
+0094d430	OK	refs=0	defines=n	/O2 /Oy /W3
+0094f180	OK	refs=0	defines=n	/O2 /Oy /W3
+0094f480	OK	refs=0	defines=n	/O2 /Oy /W3
+0094fc00	OK	refs=0	defines=n	/O2 /Oy /W3
+009531a0	OK	refs=0	defines=n	/O2 /Oy /W3
+00954900	OK	refs=0	defines=n	/O2 /Oy /W3
+00954b50	OK	refs=0	defines=n	/O2 /Oy /W3
+00955620	OK	refs=0	defines=n	/O2 /Oy /W3
+00956e70	OK	refs=0	defines=n	/O2 /Oy /W3
+00956fe0	OK	refs=0	defines=n	/O2 /Oy /W3
+009582d0	OK	refs=0	defines=n	/O2 /Oy /W3
+00958840	OK	refs=0	defines=n	/O2 /Oy /W3
+00959800	OK	refs=0	defines=n	/O2 /Oy /W3
+0095e0b0	OK	refs=0	defines=n	/O2 /Oy /W3
+0095ef80	OK	refs=0	defines=n	/O2 /Oy /W3
+0095fb40	OK	refs=0	defines=n	/O2 /Oy /W3
+009609b0	OK	refs=0	defines=n	/O2 /Oy /W3
+00961640	OK	refs=0	defines=n	/O2 /Oy /W3
+00962d50	OK	refs=0	defines=n	/O2 /Oy /W3 /Gr
+009644f0	OK	refs=0	defines=n	/O2 /Oy /W3
+00964da0	OK	refs=0	defines=n	/O2 /Oy /W3
+00965640	OK	refs=0	defines=n	/O2 /Oy /W3
+009658b0	OK	refs=0	defines=n	/O2 /Oy /W3
+00966030	OK	refs=0	defines=n	/O2 /Oy /W3
+00966290	OK	refs=0	defines=n	/O2 /Oy /W3
+009663a0	OK	refs=0	defines=n	/O2 /Oy /W3
+00966930	OK	refs=0	defines=n	/O2 /Oy /W3
+00966af0	OK	refs=0	defines=n	/O2 /Oy /W3
+00966da0	OK	refs=0	defines=n	/O2 /Oy /W3
+00967650	OK	refs=0	defines=n	/O2 /Oy /W3
+00968fa0	OK	refs=0	defines=n	/O2 /Oy /W3
+00969e70	OK	refs=0	defines=n	/O2 /Oy /W3
+0096cb40	OK	refs=0	defines=n	/O2 /Oy /W3
+0096ddb0	OK	refs=0	defines=n	/O2 /Oy /W3
+0096df50	OK	refs=0	defines=n	/O2 /Oy /W3
+00970b60	OK	refs=0	defines=n	/O2 /Oy /W3
+00970c10	OK	refs=0	defines=n	/O2 /Oy /W3
+00970f30	OK	refs=0	defines=n	/O2 /Oy /W3
+00972830	OK	refs=0	defines=n	/O2 /Oy /W3
+00972990	OK	refs=0	defines=n	/O2 /Oy /W3
+00972cc0	OK	refs=0	defines=n	/O2 /Oy /W3
+00972f30	OK	refs=0	defines=n	/O2 /Oy /W3 /GS
+00974110	OK	refs=0	defines=n	/O2 /Oy /W3
+00975bb0	OK	refs=0	defines=n	/O2 /Oy /W3
+0097a630	OK	refs=0	defines=n	/O2 /Oy /W3
+0097bb30	OK	refs=0	defines=n	/O2 /Oy /W3
+0097bda0	OK	refs=0	defines=n	/O2 /Oy /W3
+0097c900	OK	refs=0	defines=n	/O2 /Oy /W3
+0097d6f0	OK	refs=0	defines=n	/O2 /Oy /W3
+0097e380	OK	refs=0	defines=n	/O2 /Oy /W3
+0097ef60	OK	refs=0	defines=n	/O2 /Oy /W3
+0097f3a0	OK	refs=0	defines=n	/O2 /Oy /W3
+0097fea0	OK	refs=0	defines=n	/O2 /Oy /W3
+00980bd0	OK	refs=0	defines=n	/O2 /Oy /W3
+009810b0	OK	refs=0	defines=n	/O2 /Oy /W3
+00a50c20	OK	refs=0	defines=n	/O2 /Oy /W3

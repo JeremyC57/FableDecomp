@@ -1,0 +1,31 @@
+pk_all --leaf=<row Leaf> --tsv, 2026-12-02 05:2xZ. HEAD side: each row's own HEAD object (repo table). New side: the unit object (one TU for all four)
+with the repo table minus TABLE_CHANGES' delete (FABLE_ROOT=work/pkroot, refreshed from the 05:06 table). Columns as pk_all:
+verdict status address sources kind size catalog_len leafref reach symbol. 'owner HEAD' = the same symbol's verdict in HEAD's 0x00652FA4 object.
+
+== 0x00645292: HEAD object 2 copies; unit object 133; gained non-EQ 113 (7 NEQ, 106 NOADDR); gained NEQ:
+  NEQ	NEQ	00548610	b	pickany	17	18	n	n	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ	owner HEAD: NEQ n,n
+  NEQ	NEQ	0041be50	c	pickany	22	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ	owner HEAD: NEQ n,y
+  NEQ	NEQ	0041c500	c	pickany	28	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	owner HEAD: NEQ n,n
+  NEQ	NEQ	0043f9b0	c	pickany	15	109	n	n	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z	owner HEAD: NEQ n,n
+  NEQ	NEQ	0041be70	b	pickany	58	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ	owner HEAD: NEQ n,n
+  NEQ	NEQ	00440260	a2,b,c	pickany	41	129	n	n	??$__copy@PAVCEnginePrimitiveHandle@@PAV1@H@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABUrandom_access_iterator	owner HEAD: NEQ n,y
+  NEQ	NEQ	004118c0	b	pickany	8	-	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	owner HEAD: NEQ n,n
+  leafref y among them: 0; reach y: 0
+== 0x0064546F: HEAD object 15 copies; unit object 133; gained non-EQ 100 (7 NEQ, 93 NOADDR); gained NEQ:
+  NEQ	NEQ	00548610	b	pickany	17	18	n	n	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ	owner HEAD: NEQ n,n
+  NEQ	NEQ	0041be50	c	pickany	22	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ	owner HEAD: NEQ n,y
+  NEQ	NEQ	0041c500	c	pickany	28	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	owner HEAD: NEQ n,n
+  NEQ	NEQ	0043f9b0	c	pickany	15	109	n	n	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z	owner HEAD: NEQ n,n
+  NEQ	NEQ	0041be70	b	pickany	58	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ	owner HEAD: NEQ n,n
+  NEQ	NEQ	00440260	a2,b,c	pickany	41	129	n	n	??$__copy@PAVCEnginePrimitiveHandle@@PAV1@H@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABUrandom_access_iterator	owner HEAD: NEQ n,y
+  NEQ	NEQ	004118c0	b	pickany	8	-	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	owner HEAD: NEQ n,n
+  leafref y among them: 0; reach y: 0
+== 0x00643CDA: HEAD object 1 copies; unit object 133; gained non-EQ 113 (7 NEQ, 106 NOADDR); gained NEQ:
+  NEQ	NEQ	00548610	b	pickany	17	18	n	n	?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ	owner HEAD: NEQ n,n
+  NEQ	NEQ	0041be50	c	pickany	22	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ	owner HEAD: NEQ n,y
+  NEQ	NEQ	0041c500	c	pickany	28	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	owner HEAD: NEQ n,n
+  NEQ	NEQ	0043f9b0	c	pickany	15	109	n	n	??4CEnginePrimitiveHandle@@QAEAAV0@ABV0@@Z	owner HEAD: NEQ n,n
+  NEQ	NEQ	0041be70	b	pickany	58	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ	owner HEAD: NEQ n,n
+  NEQ	NEQ	00440260	a2,b,c	pickany	41	129	n	n	??$__copy@PAVCEnginePrimitiveHandle@@PAV1@H@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABUrandom_access_iterator	owner HEAD: NEQ n,y
+  NEQ	NEQ	004118c0	b	pickany	8	-	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	owner HEAD: NEQ n,n
+  leafref y among them: 0; reach y: 0

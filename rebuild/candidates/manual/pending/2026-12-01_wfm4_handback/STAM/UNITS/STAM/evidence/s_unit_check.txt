@@ -1,0 +1,2 @@
+OK   owner 00652fa4 00/65/NPlayerGuiCDrawQuickAccessIcons_Draw_00652fa4.cpp members 00643cda 00645292 0064546f implicit 00643cda (DEF ok) (objects: DEF checked)
+s units: 1 checked, 0 failed, 0 unchecked (inline members, no --objdir), 1 implicit members (1 verified)

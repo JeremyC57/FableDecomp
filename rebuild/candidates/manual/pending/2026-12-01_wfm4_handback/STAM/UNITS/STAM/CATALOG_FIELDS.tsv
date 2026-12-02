@@ -1,0 +1,5 @@
+batch	address	field	catalog_now	catalog_new	note
+STAM	00652fa4	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /O1 /GS	Option S owner: the row's // Flags: /O1 /GS (size mode on the command line; optimize("", on) resets to it, nf189). Required: without /O1 all four rows DIFFER. recheck.py reads this field
+STAM	00645292	CompilerFlags	-	/O2 /Oy /W3 /O1 /GS	Option S thin member: one object, one flag set (the owner 0x00652FA4 flags, character for character; s_unit_check)
+STAM	0064546f	CompilerFlags	-	/O2 /Oy /W3 /O1 /GS	Option S thin member: one object, one flag set (the owner 0x00652FA4 flags, character for character; s_unit_check)
+STAM	00643cda	CompilerFlags	-	/O2 /Oy /W3 /O1 /GS	Option S thin member: one object, one flag set (the owner 0x00652FA4 flags, character for character; s_unit_check)

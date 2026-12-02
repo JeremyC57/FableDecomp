@@ -5307,7 +5307,7 @@ address	symbol	status	leaf_given
 0057a82a	?Drink@CTCHeroStats_Retail@@QAEXM@Z	RELOCATION_MATCH	Drink
 0057a8af	?GetHeroStatExperience@CTCHeroStats_Retail@@QBEJJ@Z	MATCH	GetHeroStatExperience
 0057a90b	?GetMaxExtraMaxHealth@CTCHeroStats_Retail@@QBEMXZ	RELOCATION_MATCH	GetMaxExtraMaxHealth
-0057a939	?GetStartingMaxStamina@CTCHeroStats_Retail@@QBEJXZ	RELOCATION_MATCH	GetStartingMaxStamina
+0057a939	?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ	RELOCATION_MATCH	?GetStartingMaxStamina@CTCHeroStats@@QBEJXZ
 0057a962	?GetMaxExtraMaxStamina@CTCHeroStats_Retail@@QBEJXZ	RELOCATION_MATCH	GetMaxExtraMaxStamina
 0057a989	?GetFavouriteRegion@CTCHeroStats@@QBE?AVCWideString@@AAJ@Z	RELOCATION_MATCH	GetFavouriteRegion
 0057aa5b	?GetFavouriteAbility@CTCHeroStats_Retail@@QBEJXZ	MATCH	GetFavouriteAbility
@@ -6869,7 +6869,7 @@ address	symbol	status	leaf_given
 00644ec4	?UpdateTick@CDrawQuestInfo@NPlayerGui@@QAEXJ_N@Z	MATCH	UpdateTick
 00644f85	?UpdateMiniGame@CDrawQuestInfo@NPlayerGui@@QAEXABVCRGBColour@@@Z	MATCH	UpdateMiniGame
 00644ffc	?ClearPrimitivesIfNecessary@CDrawAbilityButtons@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	ClearPrimitivesIfNecessary
-00645292	?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z	RELOCATION_MATCH	DrawIcon
+00645292	?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z	RELOCATION_MATCH	?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z
 0064560d	?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawScriptScreenText@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 00645829	?ClearPrimitivesIfNecessary@CDrawMeleeActionButtonEffects@NPlayerGui@@UAEXXZ	RELOCATION_MATCH	ClearPrimitivesIfNecessary
 00645ce9	?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	RELOCATION_MATCH	?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z
@@ -28874,3 +28874,6 @@ address	symbol	status	leaf_given
 0043a2a0	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z	RELOCATION_MATCH	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z
 009cfb70	?PostInitEntries@CBankFile@@AAEXXZ	RELOCATION_MATCH	?PostInitEntries@CBankFile@@AAEXXZ
 008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ
+00643cda	?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z	RELOCATION_MATCH	?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
+0064546f	?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z	RELOCATION_MATCH	?DrawEffectAtPos@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVC2DCoordI@@JJ@Z
+0064ccb3	?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?Draw@CDrawStamina@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

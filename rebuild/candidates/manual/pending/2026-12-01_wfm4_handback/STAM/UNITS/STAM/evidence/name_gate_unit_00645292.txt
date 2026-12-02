@@ -1,0 +1,7 @@
+00645292 NPlayerGui::CDrawQuickAccessIcons::DrawIcon RELOCATION_MATCH
+OK   00438570 +c     split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   00493ac2 +1b2   agree_pdb        ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInterpolationSet@@MMEEEEK11@Z
+OK   00643d5d +18d   agree_pdb        ?ScaleAlpha@CDrawBase@NPlayerGui@@QBEEE@Z
+OK   00645292 self   agree_pdb        ?DrawIcon@CDrawQuickAccessIcons@NPlayerGui@@AAEXABVCEnginePrimitivePrepareInfo@@ABVC2DVector@@MJJJ_N@Z
+OK   00bfea70 +185   agree_pdb        __ftol2
+NAME_GATE PASS

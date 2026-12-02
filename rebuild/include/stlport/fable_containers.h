@@ -2305,6 +2305,26 @@ template<> inline bool bitset<274>::test(size_t n) const
     return _Unchecked_test(n);
 }
 #endif
+#if defined(FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY) && defined(_MSC_VER)
+// Per-type opt-in (wfm4 STAM, row 0x00652FA4 NPlayerGui::CDrawQuickAccessIcons::Draw), the pragma-carrying twin of
+// FABLE_RETAIL_STLP_BITSET_TEST_SPEED_OWNER_PASS27 for a TU whose size mode is on the command line (/O1). Fidelity: scaffolding, not retail.
+// Retail keeps the /O2 body of std::bitset<274>::test (63 bytes at 0x00410DE0, landed row /O2: the range check, then _Unchecked_test
+// expanded, `shl` / `shr 5` / `neg ; sbb ; neg`); a size TU's end-of-TU instance tail-jumps to _Unchecked_test instead (31 bytes). An
+// explicit specialization takes the optimize mode at its own point, so it is compiled under optimize("ty", on); `optimize("", on)` then
+// returns to the command line, so the includer gives its size mode as /O1, not as a row-head pragma (nf189). The body is
+// FABLE_RETAIL_STLP_BITSET_TEST_SPEED_OWNER_PASS27's, token for token. Below the header's last abort(), as the SPELL block below.
+#if defined(FABLE_RETAIL_STLP_BITSET_TEST_SPEED_OWNER_PASS27) || defined(FABLE_RETAIL_STLP_BITSET_TEST_OWNER_PASS27) || defined(FABLE_RETAIL_STLP_BITSET_TEST_DECL)
+#error FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY specializes the default inline bitset<274>::test only
+#endif
+#pragma optimize("ty", on)
+template<> inline bool bitset<274>::test(size_t n) const
+{
+    if (n >= 274)
+        __stl_throw_out_of_range("bitset");
+    return _Unchecked_test(n);
+}
+#pragma optimize("", on)
+#endif
 #ifdef FABLE_RETAIL_STLP_LIST_BASE_DTOR_NUISYSTEM_CCOMPONENT_SPEED_BODY
 // Per-type opt-in (wfm4 SPELL, R-WM4SPELL-2; row 0x005458A0 NUISystem::CSpellContainer::AssignSpell), the per-type form of NF349
 // (engine/CDefinitionManager.h GETDEF_<T>_SIZE_BODY) the other way round. Fidelity: scaffolding, not retail. A row that ends in

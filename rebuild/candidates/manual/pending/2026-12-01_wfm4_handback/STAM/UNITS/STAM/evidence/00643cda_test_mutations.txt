@@ -1,0 +1,4 @@
+m1: return C2DVector(pos.X, (float)GPDisplayManager->GetRenderTargetDimensions().Y + pos.Y - 479.0f); => 00643cda RELOCATION_MATCH FAIL NPlayerGui::GFAnchorToBottomLeft
+m2: return C2DVector(pos.X, (float)GPDisplayManager->GetRenderTargetDimensions().X + pos.Y - 480.0f); => 00643cda RELOCATION_MATCH FAIL NPlayerGui::GFAnchorToBottomLeft
+m3: return C2DVector(pos.Y, (float)GPDisplayManager->GetRenderTargetDimensions().Y + pos.Y - 480.0f); => 00643cda RELOCATION_MATCH FAIL NPlayerGui::GFAnchorToBottomLeft
+m4: return C2DVector(pos.X, pos.Y); => 00643cda RELOCATION_MATCH FAIL NPlayerGui::GFAnchorToBottomLeft
