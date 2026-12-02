@@ -1279,3 +1279,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x008637D0	author	done	Park50 verified on 3077 with a production-linked fixture.
 2026-12-02	B	0x00B277A0	author	done	Park50 verified on 3077 with a production-linked fixture.
 2026-12-02	B	0x008DFB00	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x00C41380	author	claimed	Re-port the SDK-proven velocity and cone-direction setters called by CCoda3DSource::SetParams.
+2026-12-02	B	0x00C413E0	author	claimed	Re-port the SDK-proven velocity and cone-direction setters called by CCoda3DSource::SetParams.
+2026-12-02	B	0x006CCF70	author	claimed	Re-port CNavigationInput equality against the common header proven in tc_creature_navigation.obj in both donor PDBs.
