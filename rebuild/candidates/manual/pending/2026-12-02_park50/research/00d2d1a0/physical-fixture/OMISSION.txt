@@ -1,0 +1,3 @@
+alloc.obj : error LNK2001: unresolved external symbol "private: virtual void __thiscall NScript::CQ_EndGameFocalSitesScript::CBattleMinion::Main(void)" (?Main@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ)
+fixture.obj : error LNK2019: unresolved external symbol "private: virtual void __thiscall NScript::CQ_EndGameFocalSitesScript::CBattleMinion::Main(void)" (?Main@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ) referenced in function "public: virtual __thiscall CSpawnedFuncBase::~CSpawnedFuncBase(void)" (??1CSpawnedFuncBase@@UAE@XZ)
+missing-selected.exe : fatal error LNK1120: 1 unresolved externals

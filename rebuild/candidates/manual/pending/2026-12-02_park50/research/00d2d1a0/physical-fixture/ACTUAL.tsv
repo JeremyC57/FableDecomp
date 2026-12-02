@@ -1,0 +1,7 @@
+source	retail	code_bytes	object_bytes	masked_positional_differences	strict_binding_count	strict_status	object_symbol
+620-byte source	00d2d1a0	620	620	0	36	PASS	?Main@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+620-byte source	00e241b0	84	73	63		different PHYSICAL body	??1CIsThingAlive@NScript@@UAE@XZ
+620-byte source	00cdf160	45	39	19		different PHYSICAL body	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+626-byte source	00d2d1a0	620	626	427		different PHYSICAL body	?Main@CBattleMinion@CQ_EndGameFocalSitesScript@NScript@@EAEXXZ
+626-byte source	00e241b0	84	84	0	5	PASS	??1CIsThingAlive@NScript@@UAE@XZ
+626-byte source	00cdf160	45	46	21		different PHYSICAL body	??_GCIsThingAlive@NScript@@UAEPAXI@Z

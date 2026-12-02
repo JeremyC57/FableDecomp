@@ -1,0 +1,6 @@
+--- a/rebuild/include/engine/CQ_EndGameFocalSitesScript.h
++++ b/rebuild/include/engine/CQ_EndGameFocalSitesScript.h
+@@ -29,0 +30 @@
++    CQ_EndGameFocalSitesScript(CScriptDataBase*, CGameScriptInterfaceBase&);
+@@ -117,0 +119 @@
++    virtual ~CBattleMinion();

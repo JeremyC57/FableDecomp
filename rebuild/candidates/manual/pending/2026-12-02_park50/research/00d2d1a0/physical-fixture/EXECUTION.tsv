@@ -1,0 +1,6 @@
+check	scenarios	result
+normal VC7.1 physical group	585	PASS
+reverse VC7.1 physical group	585	PASS
+canonical ordinary destructor VC7.1 group	585	PASS
+i386 GNU normal group	585	PASS
+selected physical object omitted, peers restored	0	LNK1120 (one unresolved Main)

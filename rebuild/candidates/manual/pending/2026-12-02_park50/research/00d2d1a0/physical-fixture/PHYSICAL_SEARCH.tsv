@@ -1,0 +1,7 @@
+object_form	symbol	extent	masked_match_addresses	matches_with_all_relocation_identities
+baseline	??_GCIsThingAlive@NScript@@UAEPAXI@Z	39	00413480,00413780,0052e2f0	none
+baseline	??1CIsThingAlive@NScript@@UAE@XZ	73	none	none
+full	??_GCIsThingAlive@NScript@@UAEPAXI@Z	46	none	none
+full	??1CIsThingAlive@NScript@@UAE@XZ	84	00e241b0,00ef7ab0	00e241b0,00ef7ab0
+ctorplain_dtorplain_1_2	??_GCIsThingAlive@NScript@@UAEPAXI@Z	104	none	none
+ctorplain_dtorplain_1_2	??1CIsThingAlive@NScript@@UAE@XZ	84	00e241b0,00ef7ab0	00e241b0,00ef7ab0

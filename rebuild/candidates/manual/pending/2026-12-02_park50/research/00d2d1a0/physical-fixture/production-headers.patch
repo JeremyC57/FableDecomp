@@ -1,0 +1,105 @@
+--- a/rebuild/include/engine/CIsThingAlive.h
++++ b/rebuild/include/engine/CIsThingAlive.h
+@@ -61,0 +62,18 @@
++#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
++// Inline-budget: the predicate temporary calls its thing copy during construction and its member destructor during cleanup.
++#ifdef _MSC_VER
++#pragma inline_depth(1)
++#endif
++FABLE_FORCEINLINE NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++#ifdef _MSC_VER
++#pragma inline_depth(1)
++#endif
++FABLE_FORCEINLINE NScript::CIsThingAlive::~CIsThingAlive() { }
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++#endif
++
+--- a/rebuild/include/engine/CQ_EndGameFocalSitesScript.h
++++ b/rebuild/include/engine/CQ_EndGameFocalSitesScript.h
+@@ -34,0 +35,3 @@
++#ifdef FABLE_RETAIL_END_GAME_BATTLE_MINION_PASS29
++    void FadeCreatureUp(CScriptThing);
++#endif
+@@ -68,2 +71,2 @@
+-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_EndGameFocalSitesScript) == 0x94);
+-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_EndGameFocalSitesScript::CEndGameScythe) == 0x1c);
++FABLE_STATIC_ASSERT_AT(68, sizeof(NScript::CQ_EndGameFocalSitesScript) == 0x94);
++FABLE_STATIC_ASSERT_AT(69, sizeof(NScript::CQ_EndGameFocalSitesScript::CEndGameScythe) == 0x1c);
+@@ -88 +91 @@
+-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_EndGameFocalSitesScript::CEndGameJackOfBlades) == 0x1c);
++FABLE_STATIC_ASSERT_AT(88, sizeof(NScript::CQ_EndGameFocalSitesScript::CEndGameJackOfBlades) == 0x1c);
+@@ -110,0 +114,16 @@
++#ifdef FABLE_RETAIL_END_GAME_BATTLE_MINION_PASS29
++namespace NScript {
++class CQ_EndGameFocalSitesScript::CBattleMinion : public CEntityScriptBase {
++public:
++    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_EndGameFocalSitesScript&, CScriptDataBase*, const CScriptThing&);
++    virtual CScriptBase* GetParentScript() const;
++private:
++    virtual void Main();
++    virtual void Init();
++    virtual void OnPredicateFail();
++protected:
++    CQ_EndGameFocalSitesScript& ParentClass;
++    CQ_SunnyvaleMasterData* PMasterData;
++};
++}
++#endif
+--- a/rebuild/include/engine/CScriptGameResourceObjectBase.h
++++ b/rebuild/include/engine/CScriptGameResourceObjectBase.h
+@@ -35,0 +36,4 @@
++#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
++FABLE_FORCEINLINE CScriptGameResourceObjectBase::CScriptGameResourceObjectBase() {}
++#endif
++
+--- a/rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h
++++ b/rebuild/include/engine/CScriptGameResourceObjectScriptedThingBase.h
+@@ -131,0 +132,4 @@
++#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
++FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase::CScriptGameResourceObjectScriptedThingBase() {}
++#endif
++
+--- a/rebuild/include/engine/CScriptThing.h
++++ b/rebuild/include/engine/CScriptThing.h
+@@ -324,0 +325,4 @@
++#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
++inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
++#endif
++
+--- a/rebuild/include/engine/CSpawnedFunc1.h
++++ b/rebuild/include/engine/CSpawnedFunc1.h
+@@ -47,0 +48,15 @@
++#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
++// Inline-budget: the constructor copies its script-thing argument at one level of expansion.
++#ifdef _MSC_VER
++#pragma inline_depth(1)
++#endif
++template<>
++FABLE_FORCEINLINE CSpawnedFunc1<NScript::CQ_EndGameFocalSitesScript,CScriptThing>::CSpawnedFunc1(
++    const CCharString& name, unsigned long id, NScript::CQ_EndGameFocalSitesScript* pclass,
++    void (NScript::CQ_EndGameFocalSitesScript::*func)(CScriptThing), CScriptThing par1)
++    : CSpawnedFuncBase(name,id), Func(func), PClass(pclass), Par1(par1) {}
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++#endif
++
+--- a/rebuild/include/engine/fable_nscript_forward.h
++++ b/rebuild/include/engine/fable_nscript_forward.h
+@@ -45,0 +46,3 @@
++#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
++#include "engine/EAIStateGroupType.h"
++#else
+@@ -46,0 +50 @@
++#endif
+@@ -101,0 +106,3 @@
++#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
++#include "engine/EAIStateGroupType.h"
++#else
+@@ -102,0 +110 @@
++#endif
