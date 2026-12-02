@@ -40824,3 +40824,5 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?push_back@?$list@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAEXABU?$pair@VC2DVector@@J@2@@Z	006a4a70	006a40d0
 ?push_back@?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXABVC3DVector@@@Z	006a4ab0	006a40d0
 _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
+?Commit@CCodaContext@@QAEXXZ	00c3d460	00c33690
+?CODA@@3VCCodaContext@@A	0143bb58	00c33690

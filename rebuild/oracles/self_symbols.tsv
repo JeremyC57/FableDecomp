@@ -28899,3 +28899,5 @@ address	symbol	status	leaf_given
 00b277a0	?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z	RELOCATION_MATCH	?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z
 008dfb00	?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ
 006a40d0	?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+00c33690	_CODA_Commit@0	RELOCATION_MATCH	_CODA_Commit@0
+00c3d460	?Commit@CCodaContext@@QAEXXZ	MATCH	?Commit@CCodaContext@@QAEXXZ

@@ -14626,9 +14626,9 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c33690'
         Module = '_global'
-        Source = '00/c3/global_GlobalMethodTailThunk00c33690_00c33690.cpp'
-        TestSource = '00/c3/global_GlobalMethodTailThunk00c33690_00c33690_test.cpp'
-        PassPattern = 'AUTO_TINY_00c33690_TEST PASS'
+        Source = '00/c3/global_CODACommit_00c33690.cpp'
+        TestSource = '00/c3/global_CODACommit_00c33690_test.cpp'
+        PassPattern = '00c33690_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c336a0'
@@ -65391,10 +65391,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d460'
-        Module = 'CShaderRenderManager'
-        Source = '00/c3/CShaderRenderManager_OnPostViewportChanged_00c3d460.cpp'
-        TestSource = '00/c3/CShaderRenderManager_OnPostViewportChanged_00c3d460_test.cpp'
-        PassPattern = 'PARITY_OK'
+        Module = 'CCodaContext'
+        Source = '00/c3/CCodaContext_Commit_00c3d460.cpp'
+        TestSource = '00/c3/CCodaContext_Commit_00c3d460_test.cpp'
+        PassPattern = '00c3d460_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00655fe9'

@@ -1,0 +1,5 @@
+archive	object	sdk_defined_symbol	direct_sdk_reference
+CODAApi.lib	ApiGlobal.obj	_CODA_Commit@0	?CODA@@3VCCodaContext@@A
+CODAApi.lib	ApiGlobal.obj	_CODA_Commit@0	?Commit@CCodaContext@@QAEXXZ
+CODAApiDbg.lib	ApiGlobal.obj	_CODA_Commit@0	?CODA@@3VCCodaContext@@A
+CODAApiDbg.lib	ApiGlobal.obj	_CODA_Commit@0	?Commit@CCodaContext@@QAEXXZ

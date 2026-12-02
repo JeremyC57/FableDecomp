@@ -60,6 +60,10 @@ class CCodaContext : public CCodaObjectBase { public:
 #else
 class CCodaContext : public CCodaObject { public:
 #endif
+
+#ifdef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
+    void Commit();
+#endif
 #if defined(FABLE_RETAIL_CCODACONTEXT_SETERROR) || (defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) || defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE))
 #ifdef FABLE_RETAIL_CCODACONTEXT_CREATE3D
     void SetError(int error);

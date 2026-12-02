@@ -1,0 +1,6 @@
+archive	object	sdk_defined_symbol	direct_sdk_reference
+CODAApi.lib	CodaContext.obj	?Commit@CCodaContext@@QAEXXZ	
+CODAApiDbg.lib	CodaContext.obj	?Commit@CCodaContext@@QAEXXZ	?CODA@@3VCCodaContext@@A
+CODAApiDbg.lib	CodaContext.obj	?Commit@CCodaContext@@QAEXXZ	?Commit@CCoda3DSource@@QAEXABVCCodaObjectList@@0I@Z
+CODAApiDbg.lib	CodaContext.obj	?Commit@CCodaContext@@QAEXXZ	?Commit@CCodaEnvironment@@QAEXXZ
+CODAApiDbg.lib	CodaContext.obj	?Commit@CCodaContext@@QAEXXZ	?Commit@CCodaListener@@QAEXXZ
