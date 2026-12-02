@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+rewitness	??0CArenaCreatureDefVector@@QAE@ABU0@@Z	00f25d20	00f25f50	coordinator hand fix (verifier C09 fix items; NF514 / R522-6: a spelling still emitted keeps its line, rewitnessed): landed 0x00F25F50 still emits it from its own ??0CArenaWaveDef body (C09-F7 ports it)
+add	??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z	00f25f90	00f25f60	unit 00f25f60 (u15): the binder spells the call by its PDB name; the stand-in line is kept (below)
+rewitness	??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z	00f25f90	00f25ca0	coordinator hand fix (verifier C09 fix items; NF514 / R522-6: a spelling still emitted keeps its line, rewitnessed): landed 0x00F25CA0 still emits it from its own operator= body (C09-F7 ports it)

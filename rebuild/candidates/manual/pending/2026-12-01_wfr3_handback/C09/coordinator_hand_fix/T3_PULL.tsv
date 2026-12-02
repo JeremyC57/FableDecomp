@@ -1,0 +1,18 @@
+tag	address	line	action	note
+nf285	0x00A373B0	27	pull_and_restore	0x00A373B0 is batch row u7 itself (column 2): the entry is about the OTHER spelling of that address, the stand-in ??0CNavigatorBase_00a373b0@@QAE@J@Z witnessed by 0x00A15670; this batch keeps the binder's own PDB self (??0CClassFactory@@IAE@E@Z) and does not touch that stand-in line, so the entry stays open (restore after the landing)
+nf285	0x0099A2F0	21	pull_and_restore	0x0099A2F0 (CBaseClassNonCopyable ctor) is a relocation target of 0x00A373B0, spelling unchanged (??0CBaseClassNonCopyable@@IAE@XZ, HEAD and new); the entry is about the N_0099a2f0 stand-in lines (??0CBaseObject@N_0099a2f0 witness 0x009E2E30, ??0CBaseClass@N_0099a2f0 witness 0x005177E0), not this row
+nf287	0x0046644c	65	pull_and_restore	0x0046644C (CDefClassBase copy ctor) is a relocation target of 0x00F25C60, spelling unchanged (??0CDefClassBase@@QAE@ABV0@@Z, now through CSubDefClassBase's implicit copy); the entry names the FableCopy_0067c9f0 stand-in of binder 0x0067C9F0
+nf303	0x00431F10	513	pull_and_restore	0x00431F10 (CDefClassBase::operator=) is a relocation target of 0x00F25F60, spelling unchanged (??4CDefClassBase@@QAEAAV0@ABV0@@Z); the entry names binder 0x004ED2F1 (not in this batch)
+nf303	0x00993EB0	613	pull_and_restore	0x00993EB0 (CDataOutputStream::WriteSLONG) is a relocation target of the five Transfer rows, spelling unchanged (?WriteSLONG@CDataOutputStream@@QAEXJ@Z); the entry is about other binders' stand-ins
+nf303	0x00404500	681	pull_and_restore	0x00404500 (CPersistContext::CheckCRC) is a relocation target of the five Transfer rows, spelling unchanged (?CheckCRC@CPersistContext@@IAEXPBD@Z); the entry is about other binders' FREE / WRONGCLASS stand-ins
+nf413	0x00404500	3085	pull_and_restore	as line 681: CheckCRC is a relocation target, spelling unchanged; the entry is about binder 0x004522F4
+nf414	0x00404500	3089	pull_and_restore	as line 681: the entry is about binder 0x00452B4D
+nf415	0x00404500	3096	pull_and_restore	as line 681: the entry is about binders 0x00451E11 / 0x0045228F
+nf303	0x00F25D20	923	pull_and_restore	coordinator: kept (the old stand-in spelling is still emitted by 0x00F25F50 / 0x00F25CA0; rewitnessed, C09-F7). entry 794 (STANDIN 1): the one stand-in line ??0CArenaCreatureDefVector@@QAE@ABU0@@Z (witness 0x00F25C60) is deleted by this batch (u14; the PDB pair is tabled under 0x00F281E0); 0x00F25D20 split_fixable -> agree_pdb in the dry run
+nf303	0x00F25F90	924	pull_and_restore	coordinator: kept (the old stand-in spelling is still emitted by 0x00F25F50 / 0x00F25CA0; rewitnessed, C09-F7). entry 795 (STANDIN 1): ??4CArenaCreatureDefVector@@ replaced by the PDB pair (u15); 0x00F25F90 split_fixable -> agree_pdb in the dry run
+nf311	0x00A38150	1118	close	binder 0x00A373B0's ?resize@?$CVector@VCClassTypeInfo@@@@QAEXK@Z replaced by the PDB pair (u7); 0x00A38150 split_fixable -> agree_pdb in the dry run
+nf311	0x00F280A0	1120	close	binder 0x00F27EA0's stand-in lines (resize of vector<CWaveRecord3C>, wrapper vftable) replaced by the PDB pairs (u16); 0x00F280A0 and 0x00F27EA0 -> agree_pdb in the dry run
+nf311	0x00F28810	1121	close	binder 0x00F28610's stand-in lines replaced by the PDB pairs (u17); 0x00F28810 and 0x00F28610 -> agree_pdb in the dry run
+nf312	0x00F34BF0	1305	close	binder 0x00F349F0 no longer defines a global `vector`: the call is std::vector<CArenaRoundDef>::resize(unsigned int) (u19); 0x00F34BF0 -> agree_pdb in the dry run
+nf312	0x00F353F0	1306	close	binder 0x00F351F0 likewise (u20); 0x00F353F0 -> agree_pdb in the dry run
+nf374	0x00F33D90	2910	close	binder 0x00F33B90's global vector stand-in replaced by std::vector<CFireHeartPatternDef>::resize(unsigned int) (u18); 0x00F33D90 -> agree_pdb in the dry run
