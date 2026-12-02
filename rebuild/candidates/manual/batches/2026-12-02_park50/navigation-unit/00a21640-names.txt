@@ -1,0 +1,6 @@
+FAIL 00a21640 +17    split_unknown    ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z   [landed: ?Detach_00a21640@CTCCarryable@@QAEXI@Z,?Erase@CRetailTree_erase00a21640@@QAEXPAUnode@1@@Z]
+OK   00bfea14 +47    agree_std        _free
+OK   013d27b8 +1d    agree_pdb        ?NumberOfAStarStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27bc +34    agree_pdb        ?NumberOfOpenStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27c0 +41    agree_pdb        ?NumberOfClosedStates@CAStarState@CNavigatorAStar@@2JA
+NAME_GATE FAIL (1)

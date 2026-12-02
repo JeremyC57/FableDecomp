@@ -1,0 +1,8 @@
+32-bit GCC C++03 syntax: navigation source PASS; production-linked fixture source PASS.
+64-bit GCC C++03: production and fixture compiled, linked and executed using the host difference type for the heap helper and a link-visible tree instantiation.
+navigation 0
+group_fixture 0
+link 0
+00a21640_TEST PASS (225 subtree cases)
+00a1cc30_TEST PASS (128 final routes, 4 navigation sequences, 24 edge intersections and 8 edge costs)
+Exit 0

@@ -1,0 +1,62 @@
+address	before	after
+00405c10	compiled	unchanged witness
+0041c780	compiled	unchanged witness
+0041c7a0	compiled	unchanged witness
+0041c7b0	compiled	unchanged witness
+0041c7c0	compiled	unchanged witness
+0041c830	compiled	unchanged witness
+006cd240	compiled	unchanged witness
+009e2460	compiled	unchanged witness
+00a14f70	compiled	unchanged witness
+00a15420	compiled	unchanged witness
+00a154d0	compiled	unchanged witness
+00a155c0	compiled	unchanged witness
+00a1a0a0	compiled	merged
+00a1a170	compiled	unchanged witness
+00a1a260	compiled	unchanged witness
+00a1a7e0	compiled	merged
+00a1c010	compiled	unchanged witness
+00a1ca70	compiled	unchanged witness
+00a1cb40	compiled	unchanged witness
+00a1cc30	unlanded or external	merged
+00a1ceb0	compiled	merged
+00a1d290	compiled	merged
+00a1d5d0	compiled	unchanged witness
+00a1de30	compiled	unchanged witness
+00a1e370	compiled	merged
+00a1e5c0	compiled	unchanged witness
+00a20240	compiled	unchanged witness
+00a205c0	compiled	unchanged witness
+00a206f0	compiled	unchanged witness
+00a20750	compiled	unchanged witness
+00a20970	compiled	unchanged witness
+00a214c0	compiled	unchanged witness
+00a21640	compiled	merged
+00a216a0	compiled	unchanged witness
+00a21b20	compiled	unchanged witness
+00a21c30	compiled	unchanged witness
+00a21cb0	compiled	unchanged witness
+00a21d90	compiled	unchanged witness
+00a21fc0	compiled	unchanged witness
+00a22010	compiled	unchanged witness
+00a22130	compiled	unchanged witness
+00a221b0	compiled	unchanged witness
+00a22360	compiled	unchanged witness
+00a223a0	compiled	unchanged witness
+00a22460	compiled	unchanged witness
+00a75b30	compiled	unchanged witness
+00a76240	compiled	unchanged witness
+00a763f0	compiled	unchanged witness
+00bfea0e	compiled	unchanged witness
+00bfea14	compiled	unchanged witness
+00bfeae6	compiled	unchanged witness
+0129ba3c	unlanded or external	excluded
+0139713c	unlanded or external	excluded
+013d27b0	unlanded or external	excluded
+013d27b4	unlanded or external	excluded
+013d27b8	unlanded or external	excluded
+013d27bc	unlanded or external	excluded
+013d27c0	unlanded or external	excluded
+013d27c4	unlanded or external	excluded
+013d27c8	unlanded or external	excluded
+013d27cc	unlanded or external	excluded

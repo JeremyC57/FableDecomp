@@ -16,6 +16,14 @@ float FABLE_FASTCALL GFGet2DDistance(const C2DVector&,const C2DVector&);
 // Layout: both original PDB types; native states24,three blocked nodes30/40/50,
 // OpenList60,Route8c,flagsbc..c3. Real containers replace inherited opaque arrays.
 class CNavigatorAStar:public CNavigatorBase {
+#ifdef FABLE_NAV_ROUTE_TEST_FIXTURE
+ friend class CNavRouteFixture;
+#endif
+#ifdef FABLE_RETAIL_CNAVIGATORASTAR_PRECALC_ROUTE
+public:
+ // Ego_r and FableWin: CNavigatorAStar overrides slot 15 of the navigator base.
+ virtual void InitialiseFromPreCalculatedRoute(const C3DVector&, const std::vector<std::pair<C2DVector,unsigned char> >&, const C3DVector&);
+#endif
 private:
 #ifdef FABLE_RETAIL_CNAVIGATORASTAR_CTOR_PASS23
  // Both PDBs: Ego_r00b88fc0 and FableWin031a7370; original private constructor.

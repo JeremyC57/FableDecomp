@@ -1,0 +1,15 @@
+EXIT 0
+Negative fixture-only control
+Fixture-only unresolved ?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
+Fixture-only unresolved ?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z
+Fixture-only unresolved ?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z
+Fixture-only unresolved ?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z
+Fixture-only unresolved ?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z
+Fixture-only unresolved ?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z
+Fixture-only unresolved ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z
+EXIT 96
+Real release object and fixture; both native data locations supplied from this executable’s own MAP
+EXIT 0
+00a21640_TEST PASS (225 subtree cases)
+00a1cc30_TEST PASS (128 final routes, 4 navigation sequences, 24 edge intersections and 8 edge costs)
+EXIT 0

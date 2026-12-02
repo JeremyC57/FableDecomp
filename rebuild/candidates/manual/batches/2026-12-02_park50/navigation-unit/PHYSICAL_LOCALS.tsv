@@ -1,0 +1,4 @@
+symbol	COFF_section	section_offset	COFF_storage_class
+?CallsLeftBeforeDisplayingCounters@?A0x31673351@@3JA	3	0x00000000	2
+?NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates@?A0x31673351@@3JA	4	0x00000004	2
+?NumberOfPeopleCalculatingRoute@?A0x31673351@@3JA	4	0x00000000	2

@@ -1,0 +1,13 @@
+retail_address	donor	donor_segment	donor_offset	donor_address	storage	CV_type	name	PUB32
+013d27b0	Ego_r	3	0x137eec	0132feec	S_LDATA32	0x12	NumberOfPeopleCalculatingRoute	?NumberOfPeopleCalculatingRoute@?A0x79f76f80@@3JA
+013d27b4	Ego_r	3	0x137ef0	0132fef0	S_LDATA32	0x12	NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates	?NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates@?A0x79f76f80@@3JA
+0139713c	Ego_r	3	0x2fb14	01227b14	S_LDATA32	0x12	CallsLeftBeforeDisplayingCounters	?CallsLeftBeforeDisplayingCounters@?A0x79f76f80@@3JA
+013d27b8	Ego_r	3	0x137ef4	0132fef4	S_GDATA32	0x12	NumberOfAStarStates	?NumberOfAStarStates@CAStarState@CNavigatorAStar@@2JA
+013d27bc	Ego_r	3	0x137ef8	0132fef8	S_GDATA32	0x12	NumberOfOpenStates	?NumberOfOpenStates@CAStarState@CNavigatorAStar@@2JA
+013d27c0	Ego_r	3	0x137efc	0132fefc	S_GDATA32	0x12	NumberOfClosedStates	?NumberOfClosedStates@CAStarState@CNavigatorAStar@@2JA
+013d27b0	FableWin	4	0x17f8a4	04bbf8a4	S_LDATA32	0x12	NumberOfPeopleCalculatingRoute	?NumberOfPeopleCalculatingRoute@?A0x79f76f80@@3JA
+013d27b4	FableWin	4	0x17f8a8	04bbf8a8	S_LDATA32	0x12	NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates	?NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates@?A0x79f76f80@@3JA
+0139713c	FableWin	4	0x28d80	04a68d80	S_LDATA32	0x12	CallsLeftBeforeDisplayingCounters	?CallsLeftBeforeDisplayingCounters@?A0x79f76f80@@3JA
+013d27b8	FableWin	4	0x17f8ac	04bbf8ac	S_GDATA32	0x12	NumberOfAStarStates	?NumberOfAStarStates@CAStarState@CNavigatorAStar@@2JA
+013d27bc	FableWin	4	0x17f8b0	04bbf8b0	S_GDATA32	0x12	NumberOfOpenStates	?NumberOfOpenStates@CAStarState@CNavigatorAStar@@2JA
+013d27c0	FableWin	4	0x17f8b4	04bbf8b4	S_GDATA32	0x12	NumberOfClosedStates	?NumberOfClosedStates@CAStarState@CNavigatorAStar@@2JA

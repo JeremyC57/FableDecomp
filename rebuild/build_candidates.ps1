@@ -406131,6 +406131,13 @@ $catalog = @(
         TestSource = '00/7b/CTCWaterWader_FrameUpdate_007b5e50_test.cpp'
         PassPattern = '007b5e50_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a1cc30'
+        Module = 'CNavigatorAStar'
+        Source = '00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30.cpp'
+        TestSource = '00/a1/CNavigatorAStar_ConstructFinalRoute_00a1cc30_test.cpp'
+        PassPattern = '00a1cc30_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

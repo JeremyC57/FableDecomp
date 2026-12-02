@@ -15,7 +15,7 @@ address	name	evidence
 004C73D0	?GetPos@CThing@@QBEABVC3DVector@@XZ	chunk Q7 (landing cl): reloc_bindings (35) + Ego_r.pdb
 004C08C0	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z	chunk Q7 (landing cl): reloc_bindings + Ego_r.pdb
 0129BA3C	?DELTA_NOTIONAL_ZERO@@3MB	Park50 correction: all three original PDBs, the existing 0040ED10 relocation binding and the NF237 review identify this constant.
-013D27B8	?NoOfStates@CAStarState@CNavigatorAStar@@2JA	chunk Q7 (landing cl): reloc_bindings + labels_chunks718_725 (used by 0x00A1CC30; the parked draft calls it g_AStarStat_b8)
+013D27B8	?NumberOfAStarStates@CAStarState@CNavigatorAStar@@2JA	Both original lib_navigator_a_star donor PUB32 records and ConstructFinalRoute absolute operands; see navigation-unit/COUNTERS.tsv.
 00582754	?RevertVideoChanges@CTCInventory@@QAEXXZ	chunk Q7 (landing cl): reloc_bindings + Ego_r.pdb / FableWin.pdb; called by 0x0047E9AE
 0047E196	?SaveGame@CTCInGameMenu@@QAEXJ@Z	chunk Q7 (landing cl): Ego_r.pdb name set; called by 0x0047E9AE
 00405F00	?GFIntToWideString@@YI?AVCWideString@@J@Z	chunk Q7 (landing cl): Ego_r.pdb / FableWin.pdb (the only PDB spelling; reloc_bindings also carries IntToWideString / LongToWideString, both invented); called by 0x0047E9AE and the landed 0x0058AF10

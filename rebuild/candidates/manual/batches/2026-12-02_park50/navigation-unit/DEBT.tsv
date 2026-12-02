@@ -1,0 +1,4 @@
+target	inherited_origin	affected_unit_rows	tracker_treatment
+00a21640	00a22130;00a21b20	00a1cc30,00a21640,00a1ceb0,00a1e370	R-WFM4-4. The full STLport _M_erase is the landed self. Adding the route after its six co-owners leaves the three existing spellings unchanged.
+00a221b0	00a221b0 legacy CRetailTree owner	00a1ceb0,00a1d290	Existing co-owner references are unmodified. Both affected raw primaries are preserved and their total gate failures decrease.
+00a20750	00a20750 legacy global _Adjust_heap owner	00a1d290	Existing co-owner reference is unmodified. Its raw primary is preserved and its total gate failures decrease.

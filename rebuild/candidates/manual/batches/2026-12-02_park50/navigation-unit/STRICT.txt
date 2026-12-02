@@ -1,0 +1,7 @@
+00a21640 strict RELOCATION_MATCH 90 bytes 6 target identities; literals exact
+00a1cc30 strict RELOCATION_MATCH 632 bytes 21 target identities; literals exact
+00a1ceb0 strict RELOCATION_MATCH 992 bytes 36 target identities; literals exact
+00a1d290 strict RELOCATION_MATCH 817 bytes 44 target identities; literals exact
+00a1a7e0 strict RELOCATION_MATCH 862 bytes 16 target identities; literals exact
+00a1e370 strict RELOCATION_MATCH 588 bytes 9 target identities; literals exact
+00a1a0a0 strict RELOCATION_MATCH 151 bytes 1 target identities; literals exact

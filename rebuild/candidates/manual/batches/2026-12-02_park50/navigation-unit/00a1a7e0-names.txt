@@ -1,0 +1,4 @@
+OK   00a1a7e0 self   agree_pdb        ?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z
+OK   00a75b30 +104   agree_pdb        ?GetSize@CANavQuadTreeNode@@QBEMXZ
+OK   0129ba3c +13a   agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+NAME_GATE PASS

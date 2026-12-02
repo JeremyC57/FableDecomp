@@ -1,0 +1,8 @@
+013d27b0 at 00a1cc66 in 00a1cc30 CNavigatorAStar::ConstructFinalRoute
+013d27b0 at 00a1ce8e in 00a1cc30 CNavigatorAStar::ConstructFinalRoute
+013d27b0 at 00a1cec4 in 00a1ceb0 CNavigatorAStar::Initialise
+013d27b0 at 00a1d0b1 in 00a1ceb0 CNavigatorAStar::Initialise
+013d27b0 at 00a1d2ab in 00a1d290 CNavigatorAStar::CalculateRoute
+013d27b0 at 00a1e384 in 00a1e370 CNavigatorAStar::InitialiseFromPreCalculatedRoute
+013d27b4 at 00a1cc77 in 00a1cc30 CNavigatorAStar::ConstructFinalRoute
+013d27b4 at 00a1d2c6 in 00a1d290 CNavigatorAStar::CalculateRoute

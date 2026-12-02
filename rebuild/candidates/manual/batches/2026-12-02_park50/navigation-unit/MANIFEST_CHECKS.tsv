@@ -1,0 +1,7 @@
+address	stock_vland_strict_leaf	stock_manifest_behavior	catalog_name_check	actual_branch_catalog_name
+00a21640	RELOCATION_MATCH	PASS	PASS	std::_Rb_tree<long, std::pair<long const, CNavigatorAStar::CAStarState>>::_M_erase
+00a1ceb0	RELOCATION_MATCH	PASS	PASS	CNavigatorAStar::Initialise
+00a1d290	RELOCATION_MATCH	PASS	PASS	CNavigatorAStar::CalculateRoute
+00a1a7e0	RELOCATION_MATCH	PASS	PASS	CNavigatorAStar::GetIntersectionPointsBetweenNodes
+00a1e370	RELOCATION_MATCH	PASS	PASS	CNavigatorAStar::InitialiseFromPreCalculatedRoute
+00a1a0a0	RELOCATION_MATCH	PASS	PASS	CNavigatorAStar::GetCostFromNodeToNode

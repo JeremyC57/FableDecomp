@@ -1,0 +1,11 @@
+OK   00a14f70 +1fa   agree_pdb        ?GetNodeAt@CNavigatorManager@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@E@Z
+OK   00a155c0 +20    split_fixable    ??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEXVCIsNavigator@@@Z   [landed: ?Notify@SubObject@@QAEXPAX@Z,_Forward]
+OK   00a1de30 +164   agree_pdb        ?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVC3DVector@@@Z
+OK   00a1e370 self   agree_pdb        ?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
+OK   00a20970 +1a5   agree_pdb        ?SetGoal@CSteeringAgent@@QAEXABVC2DVector@@0@Z
+FAIL 00a21640 +37    split_unknown    ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z   [landed: ?Detach_00a21640@CTCCarryable@@QAEXI@Z,?Erase@CRetailTree_erase00a21640@@QAEXPAUnode@1@@Z]
+OK   00bfea0e +100   agree_std        _malloc
+OK   00bfea14 +66    agree_std        _free
+OK   00bfeae6 +9e    agree_std        _memmove
+DEBT 013d27b0 +14    agree_unverified ?NumberOfPeopleCalculatingRoute@?A0x31673351@@3JA
+NAME_GATE FAIL (1)

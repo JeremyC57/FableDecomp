@@ -1,0 +1,12 @@
+## set 0: 50 objects, duplicates 5
+  DUP ??1CRetailTree_erase00a21640@@QAE@XZ 00a223a0.obj 00a22130.obj;
+  DUP ?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z 00a1d290.obj 00a1a0a0.obj;
+  DUP ?IsEqual@CNavigatorAStar@@ABE_NPBVCANavQuadTreeNode@@0@Z 00a1e5c0.obj 00a1a170.obj;
+  DUP ?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z 00a1c010.obj 00a1a260.obj;
+  DUP ?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z 00a1e5c0.obj 00a1a260.obj;
+## set 1: 45 objects, duplicates 4
+  DUP ??1CRetailTree_erase00a21640@@QAE@XZ 00a223a0.obj 00a22130.obj;
+  DUP ?IsEqual@CNavigatorAStar@@ABE_NPBVCANavQuadTreeNode@@0@Z 00a1e5c0.obj 00a1a170.obj;
+  DUP ?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z 00a1c010.obj 00a1a260.obj;
+  DUP ?IsRouteClear@CNavigatorAStar@@ABE_NABVCNavWayPoint@@0_N@Z 00a1e5c0.obj 00a1a260.obj;
+## added by set 1: 0

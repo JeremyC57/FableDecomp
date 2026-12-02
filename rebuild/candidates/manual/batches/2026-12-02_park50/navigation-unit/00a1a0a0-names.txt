@@ -1,0 +1,3 @@
+OK   009e2460 +13    agree_pdb        ?GFGet2DDistance@@YIMABVC2DVector@@0@Z
+OK   00a1a0a0 self   agree_pdb        ?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z
+NAME_GATE PASS

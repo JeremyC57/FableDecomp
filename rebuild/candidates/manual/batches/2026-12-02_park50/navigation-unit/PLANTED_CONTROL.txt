@@ -1,0 +1,21 @@
+## set 0: 1 objects, duplicates 0
+## set 1: 2 objects, duplicates 9
+  DUP ?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z planted_owner.obj navigation.obj;
+  DUP ?CallsLeftBeforeDisplayingCounters@?A0x93af8951@@3JA planted_owner.obj navigation.obj;
+  DUP ?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z planted_owner.obj navigation.obj;
+  DUP ?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z planted_owner.obj navigation.obj;
+  DUP ?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z planted_owner.obj navigation.obj;
+  DUP ?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z planted_owner.obj navigation.obj;
+  DUP ?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z planted_owner.obj navigation.obj;
+  DUP ?NumberOfPeopleCalculatingRoute@?A0x93af8951@@3JA planted_owner.obj navigation.obj;
+  DUP ?NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates@?A0x93af8951@@3JA planted_owner.obj navigation.obj;
+## added by set 1: 9
+  NEWDUP ?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z planted_owner.obj navigation.obj;
+  NEWDUP ?CallsLeftBeforeDisplayingCounters@?A0x93af8951@@3JA planted_owner.obj navigation.obj;
+  NEWDUP ?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z planted_owner.obj navigation.obj;
+  NEWDUP ?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z planted_owner.obj navigation.obj;
+  NEWDUP ?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z planted_owner.obj navigation.obj;
+  NEWDUP ?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z planted_owner.obj navigation.obj;
+  NEWDUP ?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z planted_owner.obj navigation.obj;
+  NEWDUP ?NumberOfPeopleCalculatingRoute@?A0x93af8951@@3JA planted_owner.obj navigation.obj;
+  NEWDUP ?NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates@?A0x93af8951@@3JA planted_owner.obj navigation.obj;

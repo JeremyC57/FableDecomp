@@ -1,0 +1,21 @@
+OK   009e2460 +183   agree_pdb        ?GFGet2DDistance@@YIMABVC2DVector@@0@Z
+OK   00a15420 +5b    agree_pdb        ?IsNavigatorAllowedToCalculateRoute@CNavigatorQueueManager@@QBE_NABVCNavigatorBase@@@Z
+OK   00a1a0a0 +156   agree_pdb        ?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z
+OK   00a1cc30 +307   agree_pdb        ?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z
+OK   00a1d290 self   agree_pdb        ?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z
+FAIL 00a20750 +a2    split_unknown    ??$__adjust_heap@PAPAVCAStarState@CNavigatorAStar@@HPAV12@VCAStarStateTotalGreaterThan@@@std@@YIXPAPAVCAStarState@CNavigatorAStar@@HHPAV12@VCAStarStateTotalGreaterThan@@@Z   [landed: ?_Adjust_heap@@YIXPAPAUCAStarState@@JJPAU1@VCAStarStateTotalGreaterThan@@@Z]
+OK   00a216a0 +117   agree_std        ?find@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@2@ABJ@Z
+OK   00a21c30 +1a1   agree_pdb        ??$UpdateElement@VCAStarStateTotalGreaterThan@@@?$CPriorityQueue@PAVCAStarState@CNavigatorAStar@@@@QAEXABQAVCAStarState@CNavigatorAStar@@ABVCAStarStateTotalGreaterThan@@@Z
+FAIL 00a221b0 +22c   split_unknown    ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@2@@Z   [landed: ?InsertUnique_CRetailTree_00a221b0@CRetailTree_00a221b0@@QAE?AUSPairIB@@ABUSValue@@@Z]
+OK   00a22460 +28a   agree_pdb        ??$Push@VCAStarStateTotalGreaterThan@@@?$CPriorityQueue@PAVCAStarState@CNavigatorAStar@@@@QAEXABQAVCAStarState@CNavigatorAStar@@ABVCAStarStateTotalGreaterThan@@@Z
+OK   00a763f0 +c2    split_fixable    ??8CANavQuadTreeNode@@QBE_NABV0@@Z   [landed: ??8CANavQuadTreeNode@@QBEHABV0@@Z]
+DEBT 0139713c +3b    agree_unverified ?CallsLeftBeforeDisplayingCounters@?A0x31673351@@3JA
+DEBT 013d27b0 +1b    agree_unverified ?NumberOfPeopleCalculatingRoute@?A0x31673351@@3JA
+DEBT 013d27b4 +36    agree_unverified ?NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates@?A0x31673351@@3JA
+OK   013d27b8 +1     agree_pdb        ?NumberOfAStarStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27bc +15    agree_pdb        ?NumberOfOpenStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27c0 +25    agree_pdb        ?NumberOfClosedStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27c4 +20    agree_pdb        ?MaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27c8 +2a    agree_pdb        ?NumberOfClosedStatesDuringMaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27cc +30    agree_pdb        ?NumberOfOpenStatesDuringMaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
+NAME_GATE FAIL (2)

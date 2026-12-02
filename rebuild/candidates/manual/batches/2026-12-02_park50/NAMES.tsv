@@ -33,3 +33,15 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 013caa38	?PProgressDisplay@NProgressDisplay@@3V?$CCountedPointer@VCAProgressDisplay@@@@A	egod	Ego_d,Ego_r,FableWin
 008fc050	??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 007b5e50	?FrameUpdate@CTCWaterWader@@UAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
+00a1cc30	?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00a1a7e0	?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00a1ceb0	?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00a1d290	?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00a1e370	?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00a1a0a0	?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+013d27b0	?NumberOfPeopleCalculatingRoute@?A0x79f76f80@@3JA	egod	Ego_d,Ego_r,FableWin
+013d27b4	?NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates@?A0x79f76f80@@3JA	egod	Ego_d,Ego_r,FableWin
+0139713c	?CallsLeftBeforeDisplayingCounters@?A0x79f76f80@@3JA	egod	Ego_d,Ego_r,FableWin
+013d27b8	?NumberOfAStarStates@CAStarState@CNavigatorAStar@@2JA	egod	Ego_d,Ego_r,FableWin
+013d27bc	?NumberOfOpenStates@CAStarState@CNavigatorAStar@@2JA	egod	Ego_d,Ego_r,FableWin
+013d27c0	?NumberOfClosedStates@CAStarState@CNavigatorAStar@@2JA	egod	Ego_d,Ego_r,FableWin

@@ -1339,6 +1339,7 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A1A0A0	author	claimed	Verify existing GetCostFromNodeToNode as a physical co-owner of the navigation translation unit.
 2026-12-02	B	0x0064AE66	author	claimed	Verify the original guild seal ClearMessages method binding the deque at 00655FE9.
 2026-12-02	B	0x00643D7C	author	claimed	Verify the original CDrawBase::GetPlayer owner and its guild seal caller in the production-linked group.
+2026-12-02	B	0x00A1CC30	author	done	Park50 verified on 3077 with a production-linked fixture.
 2026-12-02	B	0x00A21730	author	claimed	Verify the original STLport find_if specialization for the navigation width scan.
 2026-12-02	B	0x00993B10	author	claimed	Verify the stale persistence first-binder correction and its native callers.
 2026-12-02	B	0x00A4FE60	author	claimed	Verify the stale persistence first-binder correction and its native callers.
@@ -1350,3 +1351,9 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00AD69B0	author	claimed	Verify the typed mesh/STL owner reached by the selected 00ACC490 reconstruction.
 2026-12-02	B	0x00AD1740	author	claimed	Verify the typed mesh/STL owner reached by the selected 00ACC490 reconstruction.
 2026-12-02	B	0x00AD1780	author	claimed	Verify the typed mesh/STL owner reached by the selected 00ACC490 reconstruction.
+2026-12-02	B	0x00A21640	author	done	Verified 90 bytes in the physical lib_navigator_a_star group, including native execution, literal identities and grouped definition census.
+2026-12-02	B	0x00A1CEB0	author	done	Verified 992 bytes in the physical lib_navigator_a_star group, including native execution, literal identities and grouped definition census.
+2026-12-02	B	0x00A1D290	author	done	Verified 817 bytes in the physical lib_navigator_a_star group, including native execution, literal identities and grouped definition census.
+2026-12-02	B	0x00A1A7E0	author	done	Verified 862 bytes in the physical lib_navigator_a_star group, including native execution, literal identities and grouped definition census.
+2026-12-02	B	0x00A1E370	author	done	Verified 588 bytes in the physical lib_navigator_a_star group, including native execution, literal identities and grouped definition census.
+2026-12-02	B	0x00A1A0A0	author	done	Verified 151 bytes in the physical lib_navigator_a_star group, including native execution, literal identities and grouped definition census.

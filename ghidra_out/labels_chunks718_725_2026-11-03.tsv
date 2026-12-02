@@ -181,10 +181,10 @@ address	name	evidence
 00988680	CShaderRenderManager::SetAmbientColour	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand721/round3): Ego_r ?SetAmbientColour@CShaderRenderManager@@QAEXABVCRGBFloatColour@@@Z (catalog name)
 00989960	CShaderRenderManager::SetShadowFadeFactors	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand721/round3): Ego_r ?SetShadowFadeFactors@CShaderRenderManager@@QAEXMMM@Z (catalog name)
 0099a300	CBaseClassNonCopyable::~CBaseClassNonCopyable	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand721/round3): reloc_bindings ??1CBaseClassNonCopyable@@MAE@XZ; the directional light's inline destructor chain ends there
-013d27b0	g_AStarSearchesInProgress	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand721/round4): descriptive (no PDB data name found): decremented when the navigator held states, incremented on a new search
-013d27b8	CNavigatorAStar::CAStarState::NoOfStates	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand721/round4): static counter the CAStarState ctor/copy ctor/dtor bump (round-3 model; PDB static member spelling)
-013d27bc	CNavigatorAStar::CAStarState::NoOfStatesOnOpenList	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand721/round4): static counter bumped by SetOnOpen
-013d27c0	CNavigatorAStar::CAStarState::NoOfStatesOnClosedList	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand721/round4): static counter
+013d27b0	NumberOfPeopleCalculatingRoute	Both original lib_navigator_a_star donor PUB32 records and ConstructFinalRoute absolute operands; see navigation-unit/COUNTERS.tsv.
+013d27b8	CNavigatorAStar::CAStarState::NumberOfAStarStates	Both original lib_navigator_a_star donor PUB32 records and ConstructFinalRoute absolute operands; see navigation-unit/COUNTERS.tsv.
+013d27bc	CNavigatorAStar::CAStarState::NumberOfOpenStates	Both original lib_navigator_a_star donor PUB32 records and ConstructFinalRoute absolute operands; see navigation-unit/COUNTERS.tsv.
+013d27c0	CNavigatorAStar::CAStarState::NumberOfClosedStates	Both original lib_navigator_a_star donor PUB32 records and ConstructFinalRoute absolute operands; see navigation-unit/COUNTERS.tsv.
 00b23b80	CEngine::SetWindow	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand722): slot 5 of CEngine vtable 0x012A0F3C; Ego_r + FableWin ?SetWindow@CEngine@@UAEXPBVC2DBoxF@@@Z; argument bytes = callee ret 0x4
 00b2fc00	CEngineCamera::SetGameWindow	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand722): Ego_r + FableWin ?SetGameWindow@CEngineCamera@@QAEXPBVC2DBoxF@@@Z; tail-jump target of CEngine::SetWindow 0x00B23B80 on the CEngineCamera component pointer 0x01436EA0; same argument bytes
 00b23bb0	CEngine::AddPrimitive	chunks 718-725 landing 2026-11-03 (2026-11-03_linux_hand722): slot 20 of CEngine vtable 0x012A0F3C; Ego_r + FableWin ?AddPrimitive@CEngine@@UAEXABVCEnginePrimitive@@@Z; argument bytes = callee ret 0x4

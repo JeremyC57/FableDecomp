@@ -18836,7 +18836,7 @@ address	symbol	status	leaf_given
 00a19c00	??_GCANavQuadTreeNode@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00a19ce0	?CSB_CreateLineList@@YGXH@Z	MATCH	CreateLineList
 00a19cf0	?CSB_Reset@@YIXXZ	MATCH	Reset
-00a1a0a0	?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z	RELOCATION_MATCH	GetCostFromNodeToNode
+00a1a0a0	?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z	RELOCATION_MATCH	?GetCostFromNodeToNode@CNavigatorAStar@@ABEMPBVCANavQuadTreeNode@@0_N@Z
 00a1a150	?Interrupt@CNavigatorAStar@@UAEXXZ	RELOCATION_MATCH	?Interrupt@CNavigatorAStar@@UAEXXZ
 00a1a1a0	?IsCurrentNavigabilityBetter@CSteeringAgent@@QAE_NXZ	MATCH	?IsCurrentNavigabilityBetter@CSteeringAgent@@QAE_NXZ
 00a1a1d0	?GetMyNodeAt@CNavigatorAStar@@QAEPAUCANavQuadTreeNode_00a1a1d0@@PBVC3DVector@@@Z	RELOCATION_MATCH	GetMyNodeAt
@@ -18848,7 +18848,7 @@ address	symbol	status	leaf_given
 00a1c950	??1CSteeringAgent@@QAE@XZ	RELOCATION_MATCH	??1CSteeringAgent
 00a1cb40	??1CNavigatorAStar@@UAE@XZ	RELOCATION_MATCH	??1CNavigatorAStar
 00a1d5d0	?CalculateRouteFromTo@CNavigatorAStar@@UAEXABVC3DVector@@0AAUCRoutePointVector@@@Z	RELOCATION_MATCH	?CalculateRouteFromTo@CNavigatorAStar@@
-00a1e370	?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABUCRoutePointVector@@0@Z	RELOCATION_MATCH	?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@
+00a1e370	?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z	RELOCATION_MATCH	?InitialiseFromPreCalculatedRoute@CNavigatorAStar@@UAEXABVC3DVector@@ABV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@0@Z
 00a1fb00	?MoveToPos@CNavigatorAStar@@QAEXJJJJJJJJJJJ@Z	RELOCATION_MATCH	MoveToPos
 00a1fb50	?MoveToPosProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z	RELOCATION_MATCH	MoveToPosProximity
 00a1fba0	?MoveToNavLineOfSightProximity@CNavigatorAStar@@QAEXJJJJJJJJJJJJ@Z	RELOCATION_MATCH	MoveToNavLineOfSightProximity
@@ -28916,3 +28916,8 @@ address	symbol	status	leaf_given
 008fc050	??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z	RELOCATION_MATCH	??$UpdateScan@V?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@@CPhysicsForceModelBase@NCameraModes@@IAEXAAVCPhysicsCollisionPointsObject@1@AAV?$list@VCPhysicsMeshObject@@V?$allocator@VCPhysicsMeshObject@@@std@@@std@@ABVC3DVector@@JM@Z
 007b6300	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasDefGlobalIndex@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
 007b5e50	?FrameUpdate@CTCWaterWader@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCWaterWader@@UAEXXZ
+00a1cc30	?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z	RELOCATION_MATCH	?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z
+00a21640	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z	RELOCATION_MATCH	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z
+00a1ceb0	?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z	RELOCATION_MATCH	?Initialise@CNavigatorAStar@@AAEXPBVCANavQuadTreeNode@@0ABVC2DVector@@10ABVC3DVector@@_N3M@Z
+00a1d290	?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z	RELOCATION_MATCH	?CalculateRoute@CNavigatorAStar@@AAE_N_N@Z
+00a1a7e0	?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z	RELOCATION_MATCH	?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z
