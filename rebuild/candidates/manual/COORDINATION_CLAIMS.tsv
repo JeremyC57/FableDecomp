@@ -1366,3 +1366,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A42830	author	done	725 production-linked bank lookups. Exact original owner and native link verified.
 2026-12-02	B	0x0064AE66	author	done	1,024 production-linked queue clear cases. Exact original owner and native link verified.
 2026-12-02	B	0x0064A9C8	author	done	8,192 production-linked dialogue cases. Exact original owner and native link verified.
+2026-12-02	B	0x008E2E00	author	claimed	Check the nested CIcicleData constructor reached by the selected 008DE7A0 and its vector appender against both PDBs and the physical owners.
+2026-12-02	B	0x008E2FC0	author	claimed	Check the nested CIcicleData constructor reached by the selected 008DE7A0 and its vector appender against both PDBs and the physical owners.
