@@ -1423,3 +1423,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00F270B0	author	claimed	Hero Souls creature definition scalar deleting destructor, vtable slot 0 at 012FB500, calls 00F270D0.
 2026-12-02	B	0x00654CB9	author	done	1,089 production-linked identity comparisons. Exact original owner and native link verified.
 2026-12-02	B	0x0064FDB4	author	done	318 production-linked quest-bar cases. Exact original owner and native link verified.
+2026-12-02	B	0x00521620	author	claimed	Same thing_manager.obj SaveToGameStateBinary and its 121-byte unsigned 64-bit traits reader, shared with the selected binary loader.
+2026-12-02	B	0x0078DDB0	author	claimed	Shared owner for both selected spell rows. Original donor module tc_divine_wrath.obj.
