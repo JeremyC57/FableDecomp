@@ -31546,7 +31546,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048524c'
-        Module = 'CCountedPointer<NUISystem::CAction>'
+        Module = 'CCountedPointer<NUISystem::CMenuEntry>'
         Source = '00/48/CCountedPointerNUISystemCAction_ShareData_0048524c.cpp'
         TestSource = '00/48/CCountedPointerNUISystemCAction_ShareData_0048524c_test.cpp'
         PassPattern = 'FRONTEND_0048524c_TEST PASS'
@@ -165273,7 +165273,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f283d0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/f2/global_UninitFillNCElement6000f25c6000f283d0_00f283d0.cpp'
         TestSource = '00/f2/global_UninitFillNCElement6000f25c6000f283d0_00f283d0_test.cpp'
         PassPattern = '00f283d0_TEST PASS'
@@ -170191,7 +170191,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a2bc70'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a2/global_CopyCElement4000a2b4e000a2bc70_00a2bc70.cpp'
         TestSource = '00/a2/global_CopyCElement4000a2b4e000a2bc70_00a2bc70_test.cpp'
         PassPattern = '00a2bc70_TEST PASS'
@@ -173138,7 +173138,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065fe69'
-        Module = 'CRetailList_CValue_0065d5a0'
+        Module = 'std::_List_base'
         Source = '00/65/CRetailListCValue0065d5a0_clear_0065fe69.cpp'
         TestSource = '00/65/CRetailListCValue0065d5a0_clear_0065fe69_test.cpp'
         PassPattern = '0065fe69_TEST PASS'

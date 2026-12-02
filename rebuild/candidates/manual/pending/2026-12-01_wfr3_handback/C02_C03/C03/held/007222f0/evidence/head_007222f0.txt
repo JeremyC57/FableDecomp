@@ -1,0 +1,9 @@
+007222f0 CCountedPointer_007222b0::Reset RELOCATION_MATCH
+FAIL 007222b0 +50    split_fixable    ?Destroy_007222b0@@YIXPAX@Z   [landed: ?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z]
+FAIL 007222f0 self   split_fixable    ?Reset@CCountedPointer_007222b0@@QAEXPAX@Z   [landed: ?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z,?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAp]
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+FAIL RELOC_NAME: ?Destroy_007222b0@@YIXPAX@Z -> 007222b0 labelled 'CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>::DeleteData'
+FAIL LOCAL_CLASS SCountBlock: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCountedPointer_007222b0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)

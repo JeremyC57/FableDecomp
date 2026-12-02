@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0048524c   RELOCATION_MATCH PASS   ShareData
+0065fe69   WARN STANDIN_LEAF ?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXXZ (catalog CRetailList_CValue_0065d5a0::clear; names another function)
+0065fe69   RELOCATION_MATCH PASS   clear
+009d5200   RELOCATION_MATCH PASS   OpenFileReadWrite
+00a2bc70   RELOCATION_MATCH PASS   Copy_CElement40_00a2b4e0_00a2bc70
+00a3ac40   RELOCATION_MATCH PASS   Compress
+00f283d0   RELOCATION_MATCH PASS   UninitFillN_CElement60_00f25c60_00f283d0
+
+WINS: 6
+  0048524c RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXPAVCMenuEntry@NUISystem@@PAVCCPPointerInfo@@@Z
+  0065fe69 RELOCATION_MATCH CRetailList_CValue_0065d5a0::?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXXZ
+  009d5200 RELOCATION_MATCH CBankFileAsync::?OpenFileReadWrite@CBankFileAsync@@UAEXABVCWideString@@KK@Z
+  00a2bc70 RELOCATION_MATCH _global::??$__copy@PAVC3DAnimationInfo@@PAV1@H@std@@YIPAVC3DAnimationInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a3ac40 RELOCATION_MATCH CCompressorZlib::?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z
+  00f283d0 RELOCATION_MATCH _global::??$uninitialized_fill_n@PAVCArenaWaveDef@@IV1@@std@@YIPAVCArenaWaveDef@@PAV1@IABV1@@Z

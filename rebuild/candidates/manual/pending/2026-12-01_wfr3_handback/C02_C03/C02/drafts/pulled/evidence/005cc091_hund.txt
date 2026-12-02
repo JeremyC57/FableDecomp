@@ -1,0 +1,3 @@
+??1CBaseIntelligentPointer@@UAE@XZ
+??1CCreatureActionBase@@UAE@XZ
+??1CMember_0048afb0@@QAE@XZ

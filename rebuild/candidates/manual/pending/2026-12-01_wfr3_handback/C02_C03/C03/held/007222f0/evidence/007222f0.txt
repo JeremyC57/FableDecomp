@@ -1,0 +1,4 @@
+head leaf ?Reset@CCountedPointer_007222b0@@QAEXPAX@Z 103
+new  leaf ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z 103
+RENAME ?Destroy_007222b0@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z
+LEAF RAW_EQUAL 103/103 RELOC_OFFSETS_EQUAL

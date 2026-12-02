@@ -1,0 +1,10 @@
+C03 verifier (2026-12-01). Pool C03, batch batches/C03 (6 rows). No block, no fix.
+Checked:
+- names: all 9 new spellings in egor/fablewin PDB sets (DeleteData x2, CCountedPointer ctor and Reset FableWin-only = one PDB); PeekCameraPos / GetNextPrimitive FableWin; no target in fold_list.tsv.
+- source: diff rows/ v HEAD (orig/ == HEAD byte for byte); JackGetUp / StopEatingAtTable / EatAtTable only _quarantine headers (R522-7 fine); no __asm/naked/_emit/volatile.
+- census: old tokens grep'd over rebuild/src/compiled (mangled + source spelling); CEngineCameraMethods in 4 other rows = declaration only, objects checked by porter (no emitted symbol); reloc_bindings.tsv lines match TABLE_CHANGES.
+- vland re-grade, own payloads, HEAD v new, plain + strict, all 6 rows: plain RELOCATION_MATCH/PASS both sides; strict 00718a00/00b23170 PASS both, other 4 HEADER_POLICY both; no new-only warning.
+- T3: independent scan (8-hex, 0x, short forms) of all rows + relocation targets: 19 hits, all in T3_PULL. Claims: NF372 claimed line 545 closed by 548 (done). HOLDS: none. Locks released. UNMATCHED: none.
+- shape: RESULTS 6 ACCEPT, UNITS 3 cols, EXPECTED_MOVES 9 real moves, tests/ empty (unchanged HEAD tests, R-WFB1-TEST debt in DEBT.tsv).
+Notes: 00b936e0 portable branch no longer compiles (disclosed in DEBT); 0096c9a0 row-local helpers GetCreature/Random now emitted under the PDB class CAIStateGroup_EatAtTable (NOADDR pick-any, not tabled; GetCreature shadows PDB CAIStateGroupBase::GetCreature with another signature).
+may_land: 00718a00 00b23170 008c2490 0096c9a0 00b91f50 00b936e0

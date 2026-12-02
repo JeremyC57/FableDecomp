@@ -1,0 +1,6 @@
+007222f0 CCountedPointer_007222b0::Reset RELOCATION_MATCH
+OK   007222b0 +50    split_fixable    ?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z   [landed: ?Destroy_007222b0@@YIXPAX@Z]
+OK   007222f0 self   split_fixable    ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z   [landed: ?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z,?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z]
+OK   00bfe9bc +1f    agree_pdb        ??3@YAXPAX@Z
+OK   00bfea1a +3a    agree_pdb        ??2@YAPAXI@Z
+NAME_GATE PASS

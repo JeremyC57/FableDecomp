@@ -1,0 +1,15 @@
+address	from	to
+007180b0	split_fixable	agree_pdb
+00718a00	split_fixable	agree_pdb
+007222b0	split_fixable	agree_pdb
+007222f0	split_fixable	agree_pdb
+00b230e0	split_fixable	agree_pdb
+00b23170	split_fixable	agree_pdb
+008c3810	split_fixable	agree_pdb
+0096c820	split_fixable	agree_pdb
+0096c9a0	split_fixable	agree_pdb
+00b308e0	split_fixable	agree_pdb
+00b8fe60	split_fixable	agree_pdb
+Tue Dec  1 23:29:59 UTC 2026
+EXPECTED_MOVES.tsv (9 lines) was rewritten when u2 left the batch, before the 6-row tracker run (trk6.sh, launched after the edit);
+the 6-row run gave exactly those 9 SPLIT_CLOSED and nothing else (trkdiff_C03.txt).

@@ -1,0 +1,7 @@
+# defined: lost / gained
+> ??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+# undefined: lost / gained
+< ??1CMember_0048afb0@@QAE@XZ
+> ?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

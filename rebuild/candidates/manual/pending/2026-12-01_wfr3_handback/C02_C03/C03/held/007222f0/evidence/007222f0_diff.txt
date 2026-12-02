@@ -1,0 +1,10 @@
+# defined: lost / gained
+< ??0SCountBlock@@QAE@PAX@Z
+< ?Reset@CCountedPointer_007222b0@@QAEXPAX@Z
+> ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+> ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z
+# undefined: lost / gained
+< ?Destroy_007222b0@@YIXPAX@Z
+> ?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

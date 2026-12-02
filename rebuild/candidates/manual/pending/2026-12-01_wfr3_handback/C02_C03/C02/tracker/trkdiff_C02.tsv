@@ -1,0 +1,13 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	004850f9	split_fixable	agree_pdb	2	1	unit:0048524c	?ReleaseData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXXZ (005b76d1,self)
+SPLIT_CLOSED	0048524c	split_fixable	agree_pdb	2	1	unit:0048524c	?ShareData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXPAVCMenuEntry@NUISystem@@PAVCCPPointerInfo@@@Z (005b76d1,self)
+SPLIT_CLOSED	0065d5a0	split_fixable	agree_pdb	2	1	unit:0065fe69	??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ (00660141,self)
+CHANGED	0065fe69	split_unknown	split_unknown	2	2	unit:0065fe69	?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXXZ (self) || @Helper_660611@4 (00660611)
+SPLIT_CLOSED	00929fc0	split_fixable	agree_pdb	2	1	unit:0092a0c0	?GetObjectWithScriptName@CAIStateGroup_ApprenticeHero@@IAEPAVCThingGameObject@@ABVCCharString@@@Z (0092ace0,self)
+SPLIT_CLOSED	009d1160	split_fixable	agree_pdb	2	1	unit:009d5200	?OpenFileReadWrite@CBankFile@@UAEXABVCWideString@@KK@Z (009d5200,self)
+SPLIT_CLOSED	00a2b4e0	split_fixable	agree_pdb	2	1	unit:00a2bc70	??4C3DAnimationInfo@@QAEAAV0@ABV0@@Z (00a2bc70,self)
+SPLIT_CLOSED	00a2bc70	split_unknown	agree_std	2	1	unit:00a2bc70	??$__copy@PAVC3DAnimationInfo@@PAV1@H@std@@YIPAVC3DAnimationInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z (00a2cbd0,self)
+CHANGED	00a3aa40	split_fixable	split_fixable	2	2	unit:00a3ac40	?InternalCompress@CCompressorZlib@@QAEKPBXKPAXK@Z (00a3ac40,self) || ?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z (00a3add0)
+CHANGED	00a3ac40	rtti_identified	agree_pdb	1	1	unit:00a3ac40	?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z (self)
+SPLIT_CLOSED	00f25c60	split_fixable	agree_pdb	2	1	unit:00f283d0	??0CArenaWaveDef@@QAE@ABV0@@Z (00f25bb0,self)
+SPLIT_CLOSED	00f283d0	split_unknown	agree_std	2	1	unit:00f283d0	??$uninitialized_fill_n@PAVCArenaWaveDef@@IV1@@std@@YIPAVCArenaWaveDef@@PAV1@IABV1@@Z (00f281e0,self)

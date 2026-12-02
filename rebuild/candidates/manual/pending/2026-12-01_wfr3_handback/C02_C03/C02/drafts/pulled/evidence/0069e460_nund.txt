@@ -1,0 +1,7 @@
+??0CTrack@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@PAVCThing@@@Z
+??2@YAPAXI@Z
+??3@YAXPAX@Z
+?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z
+?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z
+?g_CameraModeDef@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A

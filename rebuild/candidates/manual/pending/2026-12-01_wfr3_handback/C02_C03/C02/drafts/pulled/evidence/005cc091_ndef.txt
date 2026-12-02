@@ -1,0 +1,4 @@
+??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+??1CAggregate_005cc091@@QAE@XZ
+@comp.id
+@feat.00

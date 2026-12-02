@@ -1,0 +1,4 @@
+head leaf ?SetTrackFirstCamPointMode@CGameCameraManager@@QAEXXZ 145
+new  leaf ?SetTrackFirstCamPointMode@CGameCameraManager@@QAEXXZ 145
+RENAME ?Destroy_0056c0f0@@YIXPAX@Z -> ?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z
+LEAF RAW_EQUAL 145/145 RELOC_OFFSETS_EQUAL

@@ -1,0 +1,14 @@
+## HEAD set: 00718a00.obj 007222f0.obj 00b23170.obj 008c2490.obj 0096c9a0.obj 00b91f50.obj 00b936e0.obj 00717710.obj 007222b0.obj 00728000.obj 0073a8e0.obj 0073ae10.obj 00848730.obj 00848db0.obj 008664f0.obj 00867010.obj 008b9ff0.obj 008c1e80.obj 008c1f70.obj 008c7600.obj 008cb060.obj 008cb1a0.obj 008ccd70.obj 008ed950.obj 008f39a0.obj 008f41d0.obj 008f4320.obj 008f4480.obj 0094fbb0.obj
+duplicates 1
+  DUP 0073ae10.obj ?AllocateMode@CTCCreatureModeManager@@IAE?AV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@K@Z in 0073a8e0.obj;
+UNRESOLVED 19 ?AddMode@CTCCreatureModeManager@@QAE_NV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z
+UNRESOLVED 1 ?StartFlying@CAIStateGroup_JackDragon@@AAEXAAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@V?$CCountedPointer@VCCreatureActionBase@@@@@Z
+## new set: 00718a00.obj 007222f0.obj 00b23170.obj 008c2490.obj 0096c9a0.obj 00b91f50.obj 00b936e0.obj 00717710.obj 007222b0.obj 00728000.obj 0073a8e0.obj 0073ae10.obj 00848730.obj 00848db0.obj 008664f0.obj 00867010.obj 008b9ff0.obj 008c1e80.obj 008c1f70.obj 008c7600.obj 008cb060.obj 008cb1a0.obj 008ccd70.obj 008ed950.obj 008f39a0.obj 008f41d0.obj 008f4320.obj 008f4480.obj 0094fbb0.obj
+duplicates 3
+  DUP 007222b0.obj ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z in 007222f0.obj;
+  DUP 00728000.obj ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z in 007222f0.obj;
+  DUP 0073ae10.obj ?AllocateMode@CTCCreatureModeManager@@IAE?AV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@K@Z in 0073a8e0.obj;
+UNRESOLVED 19 ?AddMode@CTCCreatureModeManager@@QAE_NV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z
+UNRESOLVED 1 ?DeleteData@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z
+UNRESOLVED 1 ?StartFlying@CAIStateGroup_JackDragon@@AAEXAAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@V?$CCountedPointer@VCCreatureActionBase@@@@@Z
+LK_DONE

@@ -1,33 +1,16 @@
-// CCountedPointer_007180b0::CCountedPointer_007180b0(T*) -- adopt the object: null-checked count block with the per-type destroy function
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00718A00, oracle length 78 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
+// CCountedPointer<CTCCreatureModeManager::CModeBase>::CCountedPointer(T*) -- adopt the mode: null-checked count block {1, DeleteData, object}
+// Leaf: ??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00718A00, oracle length 78 bytes, thiscall `ret 4`.
 // Retail bytes:  mov eax,[esp+4] ; test eax,eax ; push esi ; mov esi,ecx ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset Destroy ; mov [eax+8],ecx ; mov [esi+4],eax ; mov eax,esi ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; mov eax,esi ; pop esi ; ret 4 ; Z: mov dword ptr [esi+4],0 ; mov eax,esi ; pop esi ; ret 4
-// Constructor of the intrusive-count smart pointer {object, count block}: stores the object,
-// then for a non-null object allocates the 12-byte block {1, destroy fn 0x007180B0, object}
-// (operator new @ 0x00BFEA1A, null-checked), else leaves the block pointer null. Named like the
-// Reset family (unique manifest label, else the destroy function). One of 21 bodies.
-void __fastcall Destroy_007180b0(void* object);   // 0x007180B0: the per-type deleter stored in the block
-
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_007180b0), m_pObject(object) { }
-};
-
-struct CCountedPointer_007180b0 {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    CCountedPointer_007180b0(void* object);
-};
-
-CCountedPointer_007180b0::CCountedPointer_007180b0(void* object)
-    : m_pObject(object)
-{
-    if (object)
-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
-    else
-        m_pCount = 0;
-}
+// Names (wfr3 C03 u1): the PDB spelling FableWin.pdb ??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z
+//   is the one the landed caller 0x008C1900 already binds at this address (engine/CCountedPointer.h names 0x00718A00 for it, chunk 764); the stored
+//   deleter 0x007180B0 is ?DeleteData@?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@SIXPAX@Z (its own row's self). Was the stand-in
+//   CCountedPointer_007180b0::CCountedPointer_007180b0(void*) with a row-local count block and the free deleter Destroy_007180b0.
+// Form: the explicit instantiation of engine/CCountedPointer.h's (T*) constructor (default body: test the argument, the block re-reads Data
+//   through `this`, a failed new leaves Info 0), the landed 0x00836580 recipe; FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY leaves the
+//   stored deleter an external reference to its owner row 0x007180B0.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS   // names only CModeBase: no STLport, so no libcp .drectve line (NF462)
+#include "engine/CCountedPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+template CCountedPointer<CTCCreatureModeManager::CModeBase>::CCountedPointer(CTCCreatureModeManager::CModeBase*);

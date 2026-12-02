@@ -1,0 +1,31 @@
+40	nf285	008c2490	row	0x008C3810	standin_alias port
+40	nf285	008c3810	target	0x008C3810	standin_alias port
+44	nf285	0096c820	target	0x0096C820	standin_alias port
+44	nf285	0096c9a0	row	0x0096C820	standin_alias port
+53	nf284	007180b0	target	deferred-12	CCountedPointer nested / template T, multi-binder, ReleaseData / dtor stand-ins: 0x007180B0 0x007222B0 0x00B230E0 0x0056C0F0 0x0085A5A0 0x004850F9 0x0048AFB0 0x005ED2C0 0x0065D5A0 0x006E46F0
+53	nf284	007222b0	target	deferred-12	CCountedPointer nested / template T, multi-binder, ReleaseData / dtor stand-ins: 0x007180B0 0x007222B0 0x00B230E0 0x0056C0F0 0x0085A5A0 0x004850F9 0x0048AFB0 0x005ED2C0 0x0065D5A0 0x006E46F0
+53	nf284	00b230e0	target	deferred-12	CCountedPointer nested / template T, multi-binder, ReleaseData / dtor stand-ins: 0x007180B0 0x007222B0 0x00B230E0 0x0056C0F0 0x0085A5A0 0x004850F9 0x0048AFB0 0x005ED2C0 0x0065D5A0 0x006E46F0
+72	nf287	00b308e0	target	0x00b308e0	entry 47: binder(s) opened (tri3): stand-in class token ?ClipWorldSpaceBoundingBox@CEngineCameraMethods@@QBE_NABVC3DBoundingBox@@MAA_N@Z [00b91f50 defines CEngineCameraMethods]. A respell needs the re
+72	nf287	00b91f50	row	0x00b308e0	entry 47: binder(s) opened (tri3): stand-in class token ?ClipWorldSpaceBoundingBox@CEngineCameraMethods@@QBE_NABVC3DBoundingBox@@MAA_N@Z [00b91f50 defines CEngineCameraMethods]. A respell needs the re
+74	nf287	00b8fe60	target	0x00b8fe60	entry 49: binder(s) opened (tri3): stand-in class token ?RemoveFromList@CPrimitiveMethods@@QAEXXZ [00b936e0 defines CPrimitiveMethods]. A respell needs the real class / parameter types (a new or renam
+74	nf287	00b936e0	row	0x00b8fe60	entry 49: binder(s) opened (tri3): stand-in class token ?RemoveFromList@CPrimitiveMethods@@QAEXXZ [00b936e0 defines CPrimitiveMethods]. A respell needs the real class / parameter types (a new or renam
+329	nf295	007222f0	row	0x007222f0	entry 10 (ENTRIES line 11): NF294 entry 66: CCountedPointerMeshMorphSet stand-in class; global CMeshMorphSet element (PDB CTCAppearanceMorphBase::CMeshMorphSet): ports
+381	nf296	0073a8a0	target	0x0073a8a0	entry 456: unit 4. Local CTCCreatureModeManager: HasMode(unsigned long) (QAE) -> IsModeActive const (Ego_r + FableWin QBE_NK; donor CTCKrakenTentacle::GetShouldStrike / CCreatureAction_JackFall::Finis
+577	nf303	00a01b50	target	0x00A01B50	port (census)
+584	nf303	0099eae0	target	0x0099EAE0	port (census)
+618	nf303	00693ef0	target	0x00693EF0	port (census)
+655	nf303	00b919c0	target	0x00B919C0	port (census)
+1089	nf310	006644f0	target	0x006644F0	port
+1353	nf314	0099ebf0	target	0x0099EBF0	port (census)
+1728	route4-identity	0062e900	target	0x00868350	identity research
+1730	route4-identity	0062e900	target	0x008C9690	identity research
+1731	route4-identity	0062e900	target	0x008CED90	identity research
+1732	route4-identity	0062e900	target	0x008CEDD0	identity research
+2727	nf340	0040f020	target	0x0040F020	pick-any debt (copy)
+2843	nf374	00859a20	target	0x00859A20	standin_alias port
+2920	nf374	0073aba0	target	0x0073E790	standin_alias port
+3073	nf406	0099ebf0	target	0x0066122E	identity
+3078	nf404	0099eae0	target	0x0099B510 0x0099EAE0	sweep
+3145	nf418	0099eae0	target	0x00438570	port
+3145	nf418	0099ebf0	target	0x00438570	port
+3245	nf435	0040f020	target	family	CVectorMap<ETCInterfaceType> LowerBound split | respell

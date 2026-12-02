@@ -1,0 +1,12 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	007180b0	split_fixable	agree_pdb	2	1	unit:00718a00	?DeleteData@?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@SIXPAX@Z (00867010,self)
+SPLIT_CLOSED	00718a00	split_fixable	agree_pdb	2	1	unit:00718a00	??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z (008c1900,self)
+SPLIT_CLOSED	007222b0	split_fixable	agree_pdb	2	1	unit:007222f0	?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z (007222f0,self)
+SPLIT_NARROWED	007222f0	split_fixable	split_fixable	4	3	unit:007222f0	?Reset@?$CCountedPointer@UCMeshMorphSet@@@@QAEXPAUCMeshMorphSet@@@Z (007275c0) || ?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z (00728000,self) || ?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z (0071e180)
+SPLIT_CLOSED	008c3810	split_fixable	agree_pdb	2	1	unit:008c2490	??0CCreatureAction_JackGetUp@@QAE@AAVCThingCreatureBase@@@Z (008c2490,self)
+SPLIT_CLOSED	0096c820	split_fixable	agree_pdb	2	1	unit:0096c9a0	??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z (0096c9a0,self)
+SPLIT_CLOSED	0096c9a0	split_fixable	agree_pdb	2	1	unit:0096c9a0	?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z (0096cd70,self)
+SPLIT_CLOSED	00b230e0	split_fixable	agree_pdb	2	1	unit:00b23170	?DeleteData@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z (00b23170,self)
+SPLIT_CLOSED	00b23170	split_fixable	agree_pdb	2	1	unit:00b23170	?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z (00b22310,self)
+SPLIT_CLOSED	00b308e0	split_fixable	agree_pdb	2	1	unit:00b91f50	?ClipWorldSpaceBoundingBox@CEngineCamera@@QBE_NABVC3DBoundingBox@@MAA_N@Z (00b92500,self)
+SPLIT_CLOSED	00b8fe60	split_fixable	agree_pdb	2	1	unit:00b936e0	?RemoveFromList@CEngineInternalPrimitiveBase@@QAEXXZ (00b8ff70,self)

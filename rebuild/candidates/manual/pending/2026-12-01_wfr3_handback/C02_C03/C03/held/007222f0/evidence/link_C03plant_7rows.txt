@@ -1,0 +1,7 @@
+## HEAD set: 00718a00.obj 007222f0.obj 00b23170.obj 008c2490.obj 0096c9a0.obj 00b91f50.obj 00b936e0.obj plant_h.obj
+duplicates 1
+  DUP plant_h.obj ?Eat@CAIStateGroupEatAtTableMethods@@QAE_NPAVCThing@@@Z in 0096c9a0.obj;
+## new set: 00718a00.obj 007222f0.obj 00b23170.obj 008c2490.obj 0096c9a0.obj 00b91f50.obj 00b936e0.obj plant_n.obj
+duplicates 1
+  DUP plant_n.obj ?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z in 0096c9a0.obj;
+LK_DONE

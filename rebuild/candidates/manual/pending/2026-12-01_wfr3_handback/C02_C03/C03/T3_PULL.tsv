@@ -1,0 +1,24 @@
+batch	tag	address	line	action	note
+C03	nf285	0x008C3810	40	close	u9 (binder 0x008C2490) now calls ??0CCreatureAction_JackGetUp@@QAE@AAVCThingCreatureBase@@@Z (the target self, R522-7 rename in the row-local declaration); stand-in line replaced; 0x008C3810 -> agree_pdb in the dry run
+C03	nf285	0x0096C820	44	close	u11 (binder 0x0096C9A0) now calls ??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z (the target self); stand-in line replaced; 0x0096C820 -> agree_pdb in the dry run
+C03	nf284	deferred-12	53	pull_and_restore	answers 2 of the 10 deferred-12 addresses: u1 / u3 rebind the stored deleters 0x007180B0 / 0x00B230E0 to their PDB DeleteData selves (both -> agree_pdb); 0x007222B0 (u2) is not in this batch (held: its strong Reset specialization clashes at link with landed 0x007222B0 / 0x00728000 instantiations) and the other seven addresses are untouched, so the line stays
+C03	nf287	0x00b308e0	72	close	u24 (binder 0x00B91F50) ported onto engine/CEngineCamera.h (FABLE_RETAIL_CENGINECAMERA_POSITION + FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27): calls ?ClipWorldSpaceBoundingBox@CEngineCamera@@QBE_NABVC3DBoundingBox@@MAA_N@Z; stand-in line deleted (NF517 duplicate); 0x00B308E0 -> agree_pdb
+C03	nf287	0x00b8fe60	74	close	u26 (binder 0x00B936E0) calls ?RemoveFromList@CEngineInternalPrimitiveBase@@QAEXXZ through engine/CEngineInternalPrimitiveBase.h (ATTACHED + PASS27); stand-in line deleted (NF517 duplicate); 0x00B8FE60 -> agree_pdb
+C03	nf296	0x0073a8a0	381	pull_and_restore	relocation target 0x0073A8A0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf303	0x00A01B50	577	pull_and_restore	relocation target 0x00A01B50 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf303	0x0099EAE0	584	pull_and_restore	relocation target 0x0099EAE0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf303	0x00693EF0	618	pull_and_restore	relocation target 0x00693EF0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf303	0x00B919C0	655	pull_and_restore	relocation target 0x00B919C0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf310	0x006644F0	1089	pull_and_restore	relocation target 0x006644F0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf314	0x0099EBF0	1353	pull_and_restore	relocation target 0x0099EBF0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	route4-identity	0x00868350	1728	pull_and_restore	relocation target 0x0062E900 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	route4-identity	0x008C9690	1730	pull_and_restore	relocation target 0x0062E900 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	route4-identity	0x008CED90	1731	pull_and_restore	relocation target 0x0062E900 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	route4-identity	0x008CEDD0	1732	pull_and_restore	relocation target 0x0062E900 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf340	0x0040F020	2727	pull_and_restore	relocation target 0x0040F020 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf374	0x00859A20	2843	pull_and_restore	relocation target 0x00859A20 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf374	0x0073E790	2920	pull_and_restore	relocation target 0x0073ABA0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf406	0x0066122E	3073	pull_and_restore	relocation target 0x0099EBF0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf404	0x0099B510 0x0099EAE0	3078	pull_and_restore	relocation target 0x0099EAE0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf418	0x00438570	3145	pull_and_restore	relocation target 0x0099EAE0,0x0099EBF0 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch
+C03	nf435	family	3245	pull_and_restore	relocation target 0x0040F020 of a batch row, its spelling unchanged HEAD -> new (callee diff); the line is not answered by this batch

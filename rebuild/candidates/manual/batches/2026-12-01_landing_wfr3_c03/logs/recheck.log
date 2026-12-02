@@ -1,0 +1,46 @@
+addr       parity           behav  name
+00718a00   RELOCATION_MATCH PASS   CCountedPointer
+008c2490   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008c2490   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008c2490   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c2490   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c2490   WARN SHARED_HEADER_AVAILABLE CCreatureAction_JackFall (engine/CCreatureAction_JackFall.h)
+008c2490   RELOCATION_MATCH PASS   FinishAction
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0096c9a0   RELOCATION_MATCH PASS   Eat
+00b23170   RELOCATION_MATCH PASS   Reset
+00b91f50   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEngineFadeDistance (engine/CEngineFadeDistance.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderUtil (engine/CEnginePrimitiveRenderUtil.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEngineSceneGridCell (engine/CEngineSceneGridCell.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEngineSceneRenderStats (engine/CEngineSceneRenderStats.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CShadowClipVolume (engine/CShadowClipVolume.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEngineSceneMap (engine/CEngineSceneMap.h)
+00b91f50   WARN SHARED_HEADER_AVAILABLE CEngineScene (engine/CEngineScene.h)
+00b91f50   RELOCATION_MATCH PASS   PreloadPrimitives
+00b936e0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b936e0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00b936e0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00b936e0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveOcclusionManager (engine/CEnginePrimitiveOcclusionManager.h)
+00b936e0   WARN SHARED_HEADER_AVAILABLE CEngineSceneGridCell (engine/CEngineSceneGridCell.h)
+00b936e0   RELOCATION_MATCH PASS   CheckVisibilityResults
+
+WINS: 6
+  00718a00 RELOCATION_MATCH CCountedPointer<CTCCreatureModeManager::CModeBase>::??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z
+  008c2490 RELOCATION_MATCH CCreatureAction_JackFall::?FinishAction@CCreatureAction_JackFall@@UAEXXZ
+  0096c9a0 RELOCATION_MATCH CAIStateGroup_EatAtTable::?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z
+  00b23170 RELOCATION_MATCH CCountedPointer<NParticleEngine::CPSCSplineBase::CSplinePosParamData>::?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z
+  00b91f50 RELOCATION_MATCH CEngineSceneGrid::?PreloadPrimitives@CEngineSceneGrid@@QAE_NKKABVCEngineCamera@@K@Z
+  00b936e0 RELOCATION_MATCH CEngineSceneGridCell::?CheckVisibilityResults@CEngineSceneGridCell@@AAE_NW4EEngineOcclusionLayer@@KK_N@Z

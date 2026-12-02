@@ -1,0 +1,5 @@
+address	kind	note
+0065fe69	R524-1 renamed pick-any	HEAD's unreferenced ??_GCValue_0065d5a0@@QAEPAXI@Z becomes ??_G?$CCountedPointer@VCVillageTaskHorn@@@@QAEPAXI@Z (pk NOADDR, leafref n, reach n); a non-PDB defined pick-any, not a self (T3 nf423 line 3165)
+0092a0c0	row-local model kept	local CThing / CAIBrain / CInterfaceMap models are HEAD's and untouched by this rename-only unit (strict HEADER_POLICY HEAD and new alike)
+00a3ac40	R527-1 sampled slot census	the new self is the virtual ?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z; one landed emitter of ??_7CCompressorZlib@@6B@ (0x00996990) was census-compiled and its slot read holds slot 0 only (??_E); other header-constructing rows (0x009AE390, 0x009967E0, 0x009C72B0, ...) were not compiled, so a Compress slot pair onto 0x00A3AC40 (now tableable) may exist untabled
+0065fe69 0092a0c0 009d5200 00a2bc70 00a3ac40 00f283d0	R-WFB1-TEST	the HEAD tests of 6 rows are self-contained mocks that do not link the row (behaviour PASS both sides); only 0x0048524C's test was rewritten to link the row

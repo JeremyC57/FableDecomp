@@ -1,0 +1,4 @@
+0048524c	CCountedPointer<NUISystem::CMenuEntry>	ShareData
+0065fe69	std::_List_base	clear
+00a2bc70	std	__copy
+00f283d0	std	uninitialized_fill_n

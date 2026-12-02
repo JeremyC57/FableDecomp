@@ -1,0 +1,19 @@
+0069e460 CGameCameraManager::SetTrackFirstCamPointMode RELOCATION_MATCH
+OK   0056c0f0 +60    split_fixable    ?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z   [landed: ?Destroy_0056c0f0@@YIXPAX@Z]
+OK   00697e20 +6a    split_fixable    ?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z   [landed: ?SetCameraMode@CCombatSequence_WillLightning@@QAEXV?$CCountedPointer@UCCameraModeBase@@@@@Z,?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z,?SetP]
+DEBT 0069df80 +31    agree_unverified ??0CTrack@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@PAVCThing@@@Z
+FAIL 0069e460 self   agree_unverified ?SetTrackFirstCamPointMode@CGameCameraManager@@QAEXXZ
+OK   00a01b50 +10    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00bfea1a +1c    agree_pdb        ??2@YAPAXI@Z
+DEBT 013ba8d8 +29    split_unknown    ?g_CameraModeDef@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A   [landed: ?DEFAULT_CAMERA_MODE_DEF@?A0x07ae4999@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A,?DEFAULT_CAMERA_MODE_DEF@?A0x289d77e1@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A,]
+FAIL SHARED_HEADER_AVAILABLE (row) CDefPointer: #include "engine/CDefPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CIntelligentPointer: #include "engine/CIntelligentPointer.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CList: #include "engine/CList.h"
+FAIL SHARED_HEADER_AVAILABLE (row) CGameCameraManager: #include "engine/CGameCameraManager.h"
+FAIL LOCAL_CLASS CBaseIntelligentPointer: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_node_base: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_node: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS _List_iterator: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBase: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CTrack: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (11)

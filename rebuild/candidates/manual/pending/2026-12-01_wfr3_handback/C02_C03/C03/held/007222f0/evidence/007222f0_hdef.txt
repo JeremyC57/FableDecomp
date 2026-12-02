@@ -1,0 +1,4 @@
+??0SCountBlock@@QAE@PAX@Z
+?Reset@CCountedPointer_007222b0@@QAEXPAX@Z
+@comp.id
+@feat.00

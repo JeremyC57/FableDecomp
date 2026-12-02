@@ -1,25 +1,17 @@
-// _Uninit_fill_n<CElement60_00f25c60*> -- placement-copy `count` copies of value from first (60-byte elements, copy ctor @ 0x00F25C60), return the advanced pointer
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F283D0, oracle length 42 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call CElement60_00f25c60::CElement60_00f25c60(const CElement60_00f25c60&) ; S: add esi,0x3c ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 4
-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
-// the value reference on the stack): copy-constructs `count` elements in place with
-// placement new (hence the null test on the destination) through the out-of-line copy
-// constructor @ 0x00F25C60 and returns the advanced destination. `ret 4` pops the value
-// reference. The element type is named from the copy constructor's label when
-// unique. One of 12 bodies.
-#include <new>
-
-struct CElement60_00f25c60 {
-    unsigned char _body[0x3c];
-    CElement60_00f25c60(const CElement60_00f25c60& other);           // 0x00F25C60
-};
-
-CElement60_00f25c60* __fastcall UninitFillN_CElement60_00f25c60_00f283d0(CElement60_00f25c60* first, unsigned long count, const CElement60_00f25c60& value)
-{
-    for (; 0 < count; --count, ++first)
-        new (first) CElement60_00f25c60(value);
-    return first;
-}
+// std::uninitialized_fill_n<CArenaWaveDef*, unsigned int, CArenaWaveDef>(first, n, x) -- placement-copy n copies of x from first (60-byte
+//   elements, copy ctor @ 0x00F25C60), return the advanced pointer
+// Leaf: ??$uninitialized_fill_n@PAVCArenaWaveDef@@IV1@@std@@YIPAVCArenaWaveDef@@PAV1@IABV1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00F283D0, oracle length 42 bytes, __fastcall (first in ecx, n in edx, the value
+//   reference on the stack, `ret 4`).
+// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call CArenaWaveDef::CArenaWaveDef(const CArenaWaveDef&) ; S: add esi,0x3c ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 4
+// wfr3 C02 (u15): was the stand-in free function ?UninitFillN_CElement60_00f25c60_00f283d0@@... over a local 60-byte CElement60 with an
+//   out-of-line copy ctor. Identity: the copy ctor 0x00F25C60 is Ego_r.pdb ??0CArenaWaveDef@@QAE@ABV0@@Z (the landed 0x00F25C60 self,
+//   declared by engine/CArenaWaveDef.h; sizeof 0x3C = the stride), and this helper's std spelling is the one the landed vector code
+//   already binds (0x00F281E0, the tracker spelling of 0x00F283D0). Shape: the header's STLport uninitialized_fill_n, the out-of-line
+//   __fastcall COMDAT form (FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE, as 0x00AD7B90), explicitly instantiated; the inline
+//   non-POD __uninitialized_fill_n loop is its body.
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CArenaWaveDef.h"
+template CArenaWaveDef* __fastcall std::uninitialized_fill_n<CArenaWaveDef*, unsigned int, CArenaWaveDef>(CArenaWaveDef*, unsigned int, const CArenaWaveDef&);

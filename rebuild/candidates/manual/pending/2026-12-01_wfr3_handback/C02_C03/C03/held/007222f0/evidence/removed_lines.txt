@@ -1,0 +1,37 @@
+SUMMARY.txt:	007222f0	leaf=[?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z] defined=[?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z ]	LEAF RAW_EQUAL 103/103 RELOC_OFFSETS_EQUAL	DRECTVE_EQUAL	neq_new=0 neq_head=0	callee_diff=2
+callee_abs.txt:	007222f0_new.tsv	007222b0	?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z	SELF	agree_pdb
+callee_abs.txt:	007222f0_new.tsv	00bfe9bc	??3@YAXPAX@Z	SELF	agree_pdb
+callee_abs.txt:	007222f0_new.tsv	00bfea1a	??2@YAPAXI@Z	SELF	agree_pdb
+hash_lists.txt:	007222f0 3fd1cbc9745d9e3fa7b2077cc09a4fdcfa93c2b4 includes_compiled=0 hits: 0
+land_check_shape.txt:	007222f0 T3 nf295
+land_check_shape.txt:	007222f0 lock W3C03
+orig_cmp.txt:	007222f0 src=SAME test=SAME
+purity.tsv:	007222f0.cpp	classify=genuine	grade=genuine	classify=genuine	grade=genuine
+rederive.tsv:	007222f0	?Destroy_007222b0@@YIXPAX@Z	007222b0	GONE
+rederive.tsv:	007222f0	??2@YAPAXI@Z	00bfea1a	NEW (tabled under another witness)
+rederive.tsv:	007222f0	??3@YAXPAX@Z	00bfe9bc	NEW (tabled under another witness)
+rederive.tsv:	007222f0	?DeleteData@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@SIXPAX@Z	007222b0	NEW (untabled)
+name_gate/SUMMARY.txt:	007222f0	HEAD NAME_GATE FAIL (5)	NEW NAME_GATE PASS
+oldspelling_census.tsv:	Destroy_007222b0	./00/72/CCountedPointer007222b0_Reset_007222f0.cpp 	only batch rows
+oldspelling_census.tsv:	CCountedPointer_007222b0	./00/72/CCountedPointer007222b0_Reset_007222f0.cpp 	only batch rows
+layout/spec.tsv:	007222f0	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/orig/007222f0.cpp	CCountedPointer_007222b0	m_pObject	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/rows/007222f0.cpp	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	Data
+layout/spec.tsv:	007222f0	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/orig/007222f0.cpp	CCountedPointer_007222b0	m_pCount	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/rows/007222f0.cpp	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	Info
+layout/spec.tsv:	007222f0	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/orig/007222f0.cpp	CCountedPointer_007222b0	sizeof	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/rows/007222f0.cpp	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	sizeof
+layout/spec.tsv:	007222f0	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/orig/007222f0.cpp	SCountBlock	m_references	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/rows/007222f0.cpp	CCPPointerInfo	RefCount
+layout/spec.tsv:	007222f0	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/orig/007222f0.cpp	SCountBlock	m_pfnDestroy	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/rows/007222f0.cpp	CCPPointerInfo	DeleteFunc
+layout/spec.tsv:	007222f0	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/orig/007222f0.cpp	SCountBlock	m_pObject	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/rows/007222f0.cpp	CCPPointerInfo	Data
+layout/spec.tsv:	007222f0	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/orig/007222f0.cpp	SCountBlock	sizeof	/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C03/batches/C03/rows/007222f0.cpp	CCPPointerInfo	sizeof
+layout/laymove.tsv:	007222f0	CCountedPointer_007222b0	m_pObject	0	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	Data	0	SAME_OFFSET
+layout/laymove.tsv:	007222f0	CCountedPointer_007222b0	m_pCount	4	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	Info	4	SAME_OFFSET
+layout/laymove.tsv:	007222f0	CCountedPointer_007222b0	sizeof	sizeof=8	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	sizeof	sizeof=8	SAME_OFFSET
+layout/laymove.tsv:	007222f0	SCountBlock	m_references	0	CCPPointerInfo	RefCount	0	SAME_OFFSET
+layout/laymove.tsv:	007222f0	SCountBlock	m_pfnDestroy	4	CCPPointerInfo	DeleteFunc	4	SAME_OFFSET
+layout/laymove.tsv:	007222f0	SCountBlock	m_pObject	8	CCPPointerInfo	Data	8	SAME_OFFSET
+layout/laymove.tsv:	007222f0	SCountBlock	sizeof	sizeof=12	CCPPointerInfo	sizeof	sizeof=12	SAME_OFFSET
+layout/laymove.log:	007222f0	CCountedPointer_007222b0	m_pObject	0	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	Data	0	SAME_OFFSET
+layout/laymove.log:	007222f0	CCountedPointer_007222b0	m_pCount	4	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	Info	4	SAME_OFFSET
+layout/laymove.log:	007222f0	CCountedPointer_007222b0	sizeof	sizeof=8	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	sizeof	sizeof=8	SAME_OFFSET
+layout/laymove.log:	007222f0	SCountBlock	m_references	0	CCPPointerInfo	RefCount	0	SAME_OFFSET
+layout/laymove.log:	007222f0	SCountBlock	m_pfnDestroy	4	CCPPointerInfo	DeleteFunc	4	SAME_OFFSET
+layout/laymove.log:	007222f0	SCountBlock	m_pObject	8	CCPPointerInfo	Data	8	SAME_OFFSET
+layout/laymove.log:	007222f0	SCountBlock	sizeof	sizeof=12	CCPPointerInfo	sizeof	sizeof=12	SAME_OFFSET

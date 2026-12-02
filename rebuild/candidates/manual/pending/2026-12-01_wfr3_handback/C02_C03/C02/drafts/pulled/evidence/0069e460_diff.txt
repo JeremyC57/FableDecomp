@@ -1,0 +1,10 @@
+# defined: lost / gained
+< ??0SCountBlock@@QAE@PAX@Z
+> ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+> ??1?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ
+# undefined: lost / gained
+< ?Destroy_0056c0f0@@YIXPAX@Z
+> ??3@YAXPAX@Z
+> ?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z
+# vt/dtor defs HEAD: 0 new: 0
+# VTDEF_EQUAL

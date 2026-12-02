@@ -1,4 +1,5 @@
 // CCompressorZlib::Compress(const void* source, unsigned long sourceSize, void* dest, unsigned long destSize, CCompressionInfo& info) -- write the 13-byte block header ("1PMC", sizes, method 6) and deflate the source behind it; report the sizes through info
+// Leaf: ?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A3AC40, 127 bytes (128 with padding). Vtable 0x01245974 slot 5.
 // Callees: CCompressorZlib::InternalCompress(const void*, ulong, void*, ulong) 0x00A3AA40 (the deflate
 //          worker; returns the compressed byte count).
@@ -11,6 +12,14 @@
 // The info words are written from the values (VC does not forward the header stores through the
 // possibly-aliasing pointer), in retail's order: compressed size first on the header-only path.
 // `sourceSize <= 0` on the unsigned size gives retail's `test ; ja` (an `== 0` test emits `jne`).
+
+// Port (wfr3 C02, 2026-12-01): the row-local CCompressorZlib_Retail stand-in replaced by the retail engine/CCompressorZlib.h
+// (FABLE_RETAIL_CACOMPRESSOR / FABLE_RETAIL_CCOMPRESSORZLIB, the const-input Compress is slot 5; InternalCompress through
+// FABLE_RETAIL_CCOMPRESSORZLIB_NATIVE_BUFFER_PASS27, as 0x009AE390), so the callee binds the 0x00A3AA40 self-row symbol
+// ?InternalCompress@CCompressorZlib@@QAEKPBXKPAXK@Z and the row its own Ego_r.pdb spelling. CCompressionInfo has no engine header.
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_CCOMPRESSORZLIB_NATIVE_BUFFER_PASS27
 #include "engine/CCompressorZlib.h"
 
 #pragma pack(push, 1)
@@ -31,20 +40,8 @@ FABLE_STATIC_ASSERT(sizeof(SCompressedBlock) == 13);
 const unsigned long kCompressedBlockTag = 0x434D5031;           // "1PMC"
 const unsigned char kZlibMethod = 6;
 
-struct CCompressorZlib_Retail {
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void Compress(const void* source, unsigned long sourceSize, void* dest, unsigned long destSize, CCompressionInfo& info);   // slot 5
-    unsigned char _body[0x54];                                  // +0x04..+0x57 (CACompressor, z_stream, flags)
-    unsigned long InternalCompress(const void* source, unsigned long sourceSize, void* dest, unsigned long destSize);   // 0x00A3AA40
-};
 
-FABLE_STATIC_ASSERT(sizeof(CCompressorZlib_Retail) == sizeof(CCompressorZlib)); // engine header: retail STLport 4.6 layout
-
-void CCompressorZlib_Retail::Compress(const void* source, unsigned long sourceSize, void* dest, unsigned long destSize, CCompressionInfo& info)
+void CCompressorZlib::Compress(const void* source, unsigned long sourceSize, void* dest, unsigned long destSize, CCompressionInfo& info)
 {
     SCompressedBlock* block = (SCompressedBlock*)dest;
     if (sourceSize <= 0) {

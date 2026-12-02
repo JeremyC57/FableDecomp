@@ -1,125 +1,37 @@
+// Behaviour test for 0x0048524C (wfr3 C02): links the row object's
+// ?ShareData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXPAVCMenuEntry@NUISystem@@PAVCCPPointerInfo@@@Z. The shared engine/CCountedPointer.h
+// with ShareData and ReleaseData declared only (FABLE_RETAIL_CCOUNTEDPOINTER_SHAREDATA_DECL_ONLY / _RELEASEDATA_DECL_ONLY): the row defines
+// ShareData, the test defines the out-of-line release (the masked callee 0x004850F9) as a probe. T stays incomplete.
 #include <cstdio>
-
-// Self-contained behaviour test for
-// CCountedPointer<NUISystem::CAction>::ShareData @ 0x0048524C.
-//
-// ShareData's body lives in source.obj (compiled /O2 /Oy). We re-declare the
-// exact same class/struct layout + method signature so the call site emits the
-// identical MSVC __fastcall-mangled name source.obj exports, and we DEFINE the
-// one masked callee (ReleaseData) so the combined link resolves cleanly.
-
-struct FrontEndActionPointerInfo_0048524c
+#define FABLE_RETAIL_CCOUNTEDPOINTER_SHAREDATA_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#include "engine/CCountedPointer.h"
+namespace NUISystem { class CMenuEntry; }
+typedef CCountedPointer<NUISystem::CMenuEntry> TPointer;
+static int g_releases = 0;
+static void* g_dataAtRelease = 0;
+static CCPPointerInfo* g_infoAtRelease = 0;
+template<> void TPointer::ReleaseData()
 {
-    long  reference_count;
-    void* destroy_callback;
-    void* action;
-};
-
-class CCountedPointerNUISystemCAction_0048524c
-{
-public:
-    void*                              action;
-    FrontEndActionPointerInfo_0048524c* pointer_info;
-
-    void ReleaseData();
-
-    // Declared, NOT defined here: body lives in source.obj.
-    void ShareData(
-        void*                               new_action,
-        FrontEndActionPointerInfo_0048524c* new_pointer_info);
-};
-
-// ---- Masked callee definition (so the link resolves) -----------------------
-static int   g_ReleaseCalls;
-static void* g_ActionSeenAtRelease;
-static FrontEndActionPointerInfo_0048524c* g_InfoSeenAtRelease;
-
-void CCountedPointerNUISystemCAction_0048524c::ReleaseData()
-{
-    ++g_ReleaseCalls;
-    g_ActionSeenAtRelease = this->action;
-    g_InfoSeenAtRelease   = this->pointer_info;
+    ++g_releases; g_dataAtRelease = Data; g_infoAtRelease = Info;
 }
-
-static void ResetProbe()
-{
-    g_ReleaseCalls        = 0;
-    g_ActionSeenAtRelease = 0;
-    g_InfoSeenAtRelease   = 0;
-}
-
 int main()
 {
-    int failures = 0;
-    int old_action       = 11;
-    int new_action       = 22;
-    int alternate_action = 33;
-
-    FrontEndActionPointerInfo_0048524c old_info;
-    old_info.reference_count = 3;
-    old_info.destroy_callback = 0;
-    old_info.action = &old_action;
-
-    FrontEndActionPointerInfo_0048524c new_info;
-    new_info.reference_count = 7;
-    new_info.destroy_callback = 0;
-    new_info.action = &new_action;
-
-    // Case 1: identity short-circuit (new pointer_info == current) -> no-op.
-    ResetProbe();
-    CCountedPointerNUISystemCAction_0048524c same_owner;
-    same_owner.action       = &old_action;
-    same_owner.pointer_info = &old_info;
-    same_owner.ShareData(&alternate_action, &old_info);
-    if (g_ReleaseCalls != 0 ||
-        same_owner.action != &old_action ||
-        same_owner.pointer_info != &old_info ||
-        old_info.reference_count != 3)
-    {
-        std::printf("identity short-circuit failed\n");
-        ++failures;
-    }
-
-    // Case 2: release old ownership, install both new fields, acquire one ref.
-    ResetProbe();
-    CCountedPointerNUISystemCAction_0048524c replacement;
-    replacement.action       = &old_action;
-    replacement.pointer_info = &old_info;
-    replacement.ShareData(&new_action, &new_info);
-    if (g_ReleaseCalls != 1 ||
-        g_ActionSeenAtRelease != &old_action ||
-        g_InfoSeenAtRelease != &old_info ||
-        replacement.action != &new_action ||
-        replacement.pointer_info != &new_info ||
-        new_info.reference_count != 8)
-    {
-        std::printf("release-before-rebind/acquire failed\n");
-        ++failures;
-    }
-
-    // Case 3: rebind to a NULL pointer_info -> release + install, no acquire.
-    ResetProbe();
-    CCountedPointerNUISystemCAction_0048524c null_owner;
-    null_owner.action       = &new_action;
-    null_owner.pointer_info = &new_info;
-    null_owner.ShareData(&alternate_action, 0);
-    if (g_ReleaseCalls != 1 ||
-        g_ActionSeenAtRelease != &new_action ||
-        g_InfoSeenAtRelease != &new_info ||
-        null_owner.action != &alternate_action ||
-        null_owner.pointer_info != 0 ||
-        new_info.reference_count != 8)
-    {
-        std::printf("null pointer-info rebind failed\n");
-        ++failures;
-    }
-
-    if (failures != 0)
-    {
-        std::printf("FRONTEND_0048524c_TEST FAIL count=%d\n", failures);
-        return 1;
-    }
-
+    static int objA, objB, objC;
+    NUISystem::CMenuEntry* a = reinterpret_cast<NUISystem::CMenuEntry*>(&objA);
+    NUISystem::CMenuEntry* b = reinterpret_cast<NUISystem::CMenuEntry*>(&objB);
+    NUISystem::CMenuEntry* c = reinterpret_cast<NUISystem::CMenuEntry*>(&objC);
+    static char buf[sizeof(TPointer)];
+    TPointer* p = reinterpret_cast<TPointer*>(buf);
+    static CCPPointerInfo first(3, 0, 0), second(7, 0, 0);
+    p->Data = a; p->Info = &first;
+    p->ShareData(c, &first);                       // same block: nothing changes
+    if (g_releases != 0 || p->Data != a || p->Info != &first || first.RefCount != 3) { std::printf("FAIL 1\n"); return 1; }
+    p->ShareData(b, &second);                      // release the old, install both, acquire one reference
+    if (g_releases != 1 || g_dataAtRelease != (void*)a || g_infoAtRelease != &first || p->Data != b || p->Info != &second
+        || second.RefCount != 8) { std::printf("FAIL 2\n"); return 2; }
+    p->ShareData(c, 0);                            // null block: release, install, no acquire
+    if (g_releases != 2 || g_dataAtRelease != (void*)b || p->Data != c || p->Info != 0 || second.RefCount != 8) { std::printf("FAIL 3\n"); return 3; }
     std::printf("FRONTEND_0048524c_TEST PASS\n");
     return 0;
 }

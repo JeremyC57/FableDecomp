@@ -507,6 +507,8 @@ address	set	witnessed_by_other_row	symbol
 004791c8	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EDialogueLayer@NSpeechGainManager@@@@QAEXAAVCMemoryDataInputStream@@AAW4EDialogueLayer@NSpeechGainManager@@@Z
 0047926c	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECrimeSeverity@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECrimeSeverity@@@Z
 0047bde0	fablewin	n	??0CQuestDesc@CHeroLogBook@@QAE@ABV01@@Z
+004850f9	fablewin	y	?ReleaseData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXXZ
+0048524c	fablewin	y	?ShareData@?$CCountedPointer@VCMenuEntry@NUISystem@@@@QAEXPAVCMenuEntry@NUISystem@@PAVCCPPointerInfo@@@Z
 004852d1	fablewin	n	??_GCWideString@@QAEPAXI@Z
 00486360	fablewin	n	?Init@CAInputProcess@@UAEXXZ
 00486370	fablewin	n	?Cleanup@CAInputProcess@@UAEXXZ
@@ -1737,6 +1739,7 @@ address	set	witnessed_by_other_row	symbol
 0065d507	fablewin	y	??1?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@XZ
 0065d533	fablewin	y	??1?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@XZ
 0065d574	fablewin	y	?ReleaseData@?$CCountedPointer@VCVillageTaskTorch@@@@QAEXXZ
+0065d5a0	fablewin	y	??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ
 0065d5cc	fablewin	y	?ReleaseData@?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAEXXZ
 0065d5f8	fablewin	y	?ReleaseData@?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAEXXZ
 0065d89b	fablewin	y	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@ABV0@@Z
@@ -2136,11 +2139,13 @@ address	set	witnessed_by_other_row	symbol
 00717eb0	fablewin	n	??0?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@QAE@XZ
 00717f90	fablewin	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@XZ
 00718080	fablewin	y	?DeleteData@?$CCountedPointer@VCScriptConversation@NTCScriptedControl@@@@SIXPAX@Z
+007180b0	fablewin	y	?DeleteData@?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@SIXPAX@Z
 007186d0	fablewin	n	?PerformAction@CCreatureAction_AimMissileWeapon@@UAEXXZ
 007187c0	fablewin	y	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@0@Z
 00718860	fablewin	n	??0?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@QAE@PAVCScriptGameResourceObjectScriptedThing@@@Z
 00718940	fablewin	y	?Reset@?$CCountedPointer@VCScriptConversation@NTCScriptedControl@@@@QAEXPAVCScriptConversation@NTCScriptedControl@@@Z
 007189c0	fablewin	n	??0?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@PAVCScriptConversation@NTCScriptedControl@@@Z
+00718a00	fablewin	y	??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z
 00718d50	fablewin	y	??1CCreatureAction_PerformExpression@@UAE@XZ
 00719a40	fablewin	n	?GetInterfaceType@CTCScriptedControl@@UBE?AW4ETCInterfaceType@@XZ
 00719d50	fablewin	n	??0CCreatureAction_AimMissileWeapon@@QAE@ABV0@@Z
@@ -3958,6 +3963,7 @@ address	set	witnessed_by_other_row	symbol
 0096c070	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_WhisperJumpIntoSky@@UBE_NXZ
 0096c080	fablewin	n	?IsToEvadeAllHits@CCreatureAction_WhisperJumpIntoSky@@UBE_NXZ
 0096c740	fablewin	y	?IsToEvadeAllHits@CCreatureAction_ThunderLightningStorm@@UBE_NXZ
+0096c820	fablewin	y	??0CCreatureAction_StopEatingAtTable@@QAE@AAVCThingCreatureBase@@@Z
 0096daa0	fablewin	y	??$sort_heap@PAPAVCThing@@V?$CAdaptThingCompareToSTLComparitor@VCThingCompare_Nearest@@@@@std@@YIXPAPAVCThing@@0V?$CAdaptThingCompareToSTLComparitor@VCThingCompare_Nearest@@@@@Z
 00971870	fablewin	n	??0CCreatureAction_DuckAndCover@@QAE@ABV0@@Z
 00976e20	fablewin	n	??$GetTC@VCTCJackPillar@@@CThing@@QAE_NPAPAVCTCJackPillar@@@Z
@@ -4191,6 +4197,7 @@ address	set	witnessed_by_other_row	symbol
 00a29f50	fablewin	y	?Reset@?$CCountedPointer@VC3DQuadricBasedMeshOptimiser@@@@QAEXPAVC3DQuadricBasedMeshOptimiser@@@Z
 00a29fc0	fablewin	y	?Reset@?$CCountedPointer@VC3DMeshStripifier@@@@QAEXPAVC3DMeshStripifier@@@Z
 00a2b3c0	fablewin	y	??4C3DMeshInfo@@QAEAAV0@ABV0@@Z
+00a2b4e0	fablewin	y	??4C3DAnimationInfo@@QAEAAV0@ABV0@@Z
 00a2cfa0	fablewin	n	??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
 00a2d250	fablewin	n	??0?$map@KV?$CCountedPointer@VC3DAnimation2@@@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKV?$CCountedPointer@VC3DAnimation2@@@@@std@@@3@@std@@QAE@XZ
 00a32620	fablewin	y	?GetRoot@C3DMeshFile@@QBE?AV?$CCountedPointer@$$CBVC3DMeshFileRootChunk@@@@XZ
@@ -4433,7 +4440,9 @@ address	set	witnessed_by_other_row	symbol
 00b1b450	fablewin	n	?GetComponentType@CPSCSpline@NParticleEngine@@UBE?AW4EPSCType@2@XZ
 00b1b460	fablewin	n	?GetComponentSubType@CPSCSpline@NParticleEngine@@UBE?AW4EPSCSubType@2@XZ
 00b1ff30	fablewin	n	?GetComponentType@CPSCDecalRenderer@NParticleEngine@@UBE?AW4EPSCType@2@XZ
+00b230e0	fablewin	y	?DeleteData@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@SIXPAX@Z
 00b23110	fablewin	n	??_GCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEPAXI@Z
+00b23170	fablewin	y	?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z
 00b232f0	fablewin	y	?SetEnvironmentalEffectsAlwaysUpdate@CIEngine@@UAEX_N@Z
 00b23300	fablewin	y	?SetWorld@CIEngine@@UAEXPBVCIDrawWorld@@@Z
 00b23310	fablewin	y	?WorldFrameUpdate@CIEngine@@UAEX_N@Z
@@ -6495,6 +6504,7 @@ address	set	witnessed_by_other_row	symbol
 00f1cb20	fablewin	n	?Main@CCagedBalverine@CQ_ArenaScript@NScript@@EAEXXZ
 00f1cc60	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCQ_ArenaScript@NScript@@@@UAEXXZ
 00f25b70	fablewin	y	??1?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAE@XZ
+00f25c60	fablewin	y	??0CArenaWaveDef@@QAE@ABV0@@Z
 00f25ca0	fablewin	n	?GetSizeofClass@CArenaWaveDef@@UAEKXZ
 00f25dd0	fablewin	y	??0CArenaCreatureDef@@QAE@ABV0@@Z
 00f25f10	fablewin	y	??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z

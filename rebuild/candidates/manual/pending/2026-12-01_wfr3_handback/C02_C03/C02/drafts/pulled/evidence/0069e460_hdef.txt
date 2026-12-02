@@ -1,0 +1,10 @@
+??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z
+??0?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@@QAE@PAU_List_node_base@@@Z
+??0SCountBlock@@QAE@PAX@Z
+??D?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?SetTrackFirstCamPointMode@CGameCameraManager@@QAEXXZ
+?begin@?$CList@V?$CIntelligentPointer@VCThing@@@@@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@@@XZ
+?front@?$CList@V?$CIntelligentPointer@VCThing@@@@@@QAEAAV?$CIntelligentPointer@VCThing@@@@XZ
+@comp.id
+@feat.00

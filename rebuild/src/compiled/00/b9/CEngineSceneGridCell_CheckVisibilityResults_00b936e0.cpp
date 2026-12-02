@@ -3,6 +3,11 @@
 // Naming (NF541, 2026-11-30): Ego_r.pdb / FableWin.pdb, the spelling engine/CEngineSceneGridCell.h declares (NF533-1): private, the layer
 //   an EEngineOcclusionLayer from engine/EEngineOcclusionLayer.h (R489-3; was long). Was
 //   ?CheckVisibilityResults@CEngineSceneGridCell@@QAE_NJKK_N@Z.
+// Naming (wfr3 C03 u26): the list removal 0x00B8FE60 binds its PDB spelling ?RemoveFromList@CEngineInternalPrimitiveBase@@QAEXXZ (its own row's
+//   self), declared by engine/CEngineInternalPrimitiveBase.h under FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27 (the landed 0x00B92950 opt-in);
+//   was the row-local stand-in CPrimitiveMethods::RemoveFromList. The PASS27 declaration lives in the header's attached branch
+//   (FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED, as 0x00B92950), whose private NextPrimitive is read through the PDB getter
+//   GetNextPrimitive (FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_NEXT_PASS23).
 #include "fable_compiler.h"
 #include "engine/EEngineOcclusionLayer.h"
 #define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
@@ -13,6 +18,9 @@
 class CEngineSceneGridCell;
 class CEngineInternalPrimitiveBase { public:void* __vftable;unsigned char _pad_0x04[sizeof(long)],_pad_0x08[sizeof(long)];unsigned long EnginePrimitiveFlags;float AlphaMipBias,FadeDistance_FadeBeginDistance,FadeDistance_MaxDrawDistance;unsigned long OcclusionLayerBitMask;CEngineSceneGridCell* GridCell;unsigned char Other[16];CEngineInternalPrimitiveBase* NextPrimitive;void* RefPrimitive;CEngineInternalPrimitiveBase* NextLayerMask;void* RefLayerMask;};
 #else
+#define FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_NEXT_PASS23
 #include "engine/CEngineInternalPrimitiveBase.h"
 #include "engine/CEngineInternalPrimitiveOcclusionBase.h"
 #include "engine/CEnginePersistentPrimitiveBase.h"
@@ -46,19 +54,18 @@ struct CEnginePrimitiveOcclusionManagerMethods:CEnginePrimitiveOcclusionManager 
 };
 extern CEnginePrimitiveOcclusionManagerMethods* g_pPrimitiveOcclusionManager; //01436e58
 class CEngineSceneGridCell { public:CEngineSceneGridCell* Parent;CEngineInternalPrimitiveBase* FirstPrimitive;float BoundingBox[6],DrawDistance;CEnginePrimitiveHandle GroupPrimitiveHandle[2];long LocalCount;unsigned long TotalCount,RenderMask,OccludedLayers;unsigned char Flags,OccludedFrames,PreloadFrames;void DeleteOcclusionGroup(long layer,bool reset);private:bool CheckVisibilityResults(EEngineOcclusionLayer layer,unsigned long,unsigned long,bool force);public:};
-struct CPrimitiveMethods:CEngineInternalPrimitiveBase {void RemoveFromList();}; //00b8fe60
 struct CNativeOcclusionGroup {CNativeOcclusionBase Base;CEngineSceneGridCell* GridCell;void* Grid;unsigned long GridX,GridY,FramesRendered;};
 static FABLE_FORCEINLINE bool IsLayerVisible(CNativeOcclusionBase* p,long layer){if(layer!=-1){CEnginePrimitiveOcclusionInfo* info=p->OcclusionInfo[layer];if(info && g_pPrimitiveOcclusionManager->IsVisible(info))return true;}return false;}
 bool CEngineSceneGridCell::CheckVisibilityResults(EEngineOcclusionLayer layer,unsigned long,unsigned long,bool force){
  bool visible=false;
  for(CEngineInternalPrimitiveBase* p=FirstPrimitive;p;){
-  CEngineInternalPrimitiveBase* next=p->NextPrimitive;
+  CEngineInternalPrimitiveBase* next=p->GetNextPrimitive();
   CNativeOcclusionBase* occ=reinterpret_cast<CPrimitiveVirtuals*>(p)->GetAsOcclusionPrimitive();
   if(occ && (force || (occ->Base.EnginePrimitiveFlags&0x4000) || IsLayerVisible(occ,layer))){
    visible=true;OccludedFrames=0;
    if(reinterpret_cast<CPersistentPrimitiveMethods*>(p)->Type==0x29){
     CNativeOcclusionGroup* group=reinterpret_cast<CNativeOcclusionGroup*>(p);CEngineSceneGridCell* cell=group->GridCell;
-    reinterpret_cast<CPrimitiveMethods*>(p)->RemoveFromList();cell->DeleteOcclusionGroup(layer,group->FramesRendered>1);
+    reinterpret_cast<CEngineInternalPrimitiveBase*>(p)->RemoveFromList();cell->DeleteOcclusionGroup(layer,group->FramesRendered>1);
    }
   }
   p=next;

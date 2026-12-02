@@ -1,0 +1,3 @@
+id	question
+C02-R1	u7 / u8 / u9: ??0C3DAnimationUtil@@QAE@XZ is the self of three retail addresses (0x00C56D30, 0x00C573E0, 0x00C72600) and is tabled to 0x00C72600 only; binding it at 0x00C56D30 / 0x00C573E0 makes it multi-target (R525-2), and the 0x00C56860 / 0x00C56CD0 factories (operator new 0x00C3C360, 0x88-byte objects) do not fit a C3DAnimationUtil identity. Which address keeps the PDB name (NF520 fold or wrong selves)?
+C02-R2	u20: ??0CBaseIntelligentPointer@@QAE@XZ is tabled to the game-side 0x00A01B10; the CItem-library member ctor 0x00C35170 (binders 0x00C1F640 / 0x00C20230) also self-claims it. Two-target binding (R525-2) or a distinct library spelling?

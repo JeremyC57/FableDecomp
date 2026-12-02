@@ -3826,7 +3826,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004851b6	pair	std::pair<CWideString, bool>	unknown	undefined	0		0			discovered	gapscan							
 0048521a	fill<CDateAndTime*,CDateAndTime>	std	__fastcall	void	3	CHeroMarriageInfo *,CHeroMarriageInfo *,CHeroMarriageInfo *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\global_FillCHeroMarriageInfoCHeroMarriageInfo_0048521a.cpp
 00485239	uninitialized_fill_n<CDateAndTime*,unsigned int,CDateAndTime>	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\vectorEWeaponClass_UmoveEWeaponClass_00485239.cpp
-0048524c	ShareData	CCountedPointer<NUISystem::CAction>	__thiscall	void	3	CCountedPointer<NUISystem::CAction> *,CAction *,CCPPointerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CCountedPointerNUISystemCAction_ShareData_0048524c.cpp
+0048524c	ShareData	CCountedPointer<NUISystem::CMenuEntry>	__thiscall	void	3	CCountedPointer<NUISystem::CAction> *,CAction *,CCPPointerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CCountedPointerNUISystemCAction_ShareData_0048524c.cpp
 0048528f	__copy<CCharString *, CCharString *, int>	std	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	3	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *	1	yes	accepted									
 004852d1	`scalar deleting destructor'	CWideString	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CLandscapeBackgroundPatch_vectordeletingdestructor_004852d1.cpp
 004852fb	AddChildPrimitive	CEngineInternalPrimitiveBase	__thiscall	ulong	3	CEngineInternalPrimitiveBase *,CEnginePrimitive *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CEngineInternalPrimitiveBase_AddChildPrimitive_004852fb.cpp
@@ -14477,7 +14477,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0065fdf2	StdList_Insert_0065fdf2	_global	__stdcall	void **	3	void **,void *,unsigned long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\65\global_ListNodeInsertBefore0065fdf2_0065fdf2.cpp
 0065fe17	StdList_CreateNode_sz0x10_0065fe17	_global	__fastcall	CScriptDataBase *	0		1	yes	accepted									
 0065fe38	clear	CRetailList_CValue_0065d574	__thiscall	void	1	CNavigatorQueueManager *	1	yes	accepted									
-0065fe69	clear	CRetailList_CValue_0065d5a0	__thiscall	void	1	CNavigatorQueueManager *	1	yes	accepted									
+0065fe69	clear	std::_List_base	__thiscall	void	1	CNavigatorQueueManager *	1	yes	accepted									
 0065fe9a	clear	CRetailList_CValue_0065d507	__thiscall	void	1	CNavigatorQueueManager *	1	yes	accepted									
 0065fecb	clear	CRetailList_CValue_0065d533	__thiscall	void	1	CNavigatorQueueManager *	1	yes	accepted									
 0065fefc	clear	CRetailList_CValue_0065d5cc	__thiscall	void	1	CNavigatorQueueManager *	1	yes	accepted									
@@ -36440,7 +36440,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a2b9d0	_M_erase	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CCountedPointer<C3DAnimation2>>, std::_Select1st<std::pair<unsigned long const, CCountedPointer<C3DAnimation2>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CCountedPointer<C3DAnimation2>>>>	unknown	undefined	0		0	yes	accepted									
 00a2bbb0	Copy_C3DMeshInfo_00a2bbb0	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a2bc00	__copy<CPhysicsMeshInfo *, CPhysicsMeshInfo *, int>	std	__fastcall	CPhysicsMeshInfo *	4	CPhysicsMeshInfo *,CPhysicsMeshInfo *,CPhysicsMeshInfo *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00a2bc70	Copy_CElement40_00a2b4e0_00a2bc70	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00a2bc70	__copy	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a2bd20	__destroy_aux<CCountedPointer<CMeshDataBankEntry>*>	std	__fastcall	void	4	pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00a2bd70	`scalar_deleting_destructor'	C3DAnimationInfo	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a2\CLandscapeBackgroundPatch_vectordeletingdestructor_00a2bd70.cpp
 00a2be00	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
@@ -55313,7 +55313,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f28100	resize	CRetailVector_elem60	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
 00f28170	erase	std::vector<CArenaWaveDef, std::allocator<CArenaWaveDef>>	unknown	undefined	0		0	yes	accepted									
 00f281e0	_M_fill_insert	std::vector<CArenaWaveDef, std::allocator<CArenaWaveDef>>	unknown	undefined	0		0	yes	accepted									
-00f283d0	UninitFillN_CElement60_00f25c60_00f283d0	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
+00f283d0	uninitialized_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00f28400	_M_insert_overflow	std::vector<CArenaWaveDef, std::allocator<CArenaWaveDef>>	unknown	undefined	0		0	yes	accepted									
 00f28550	Resize	CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>	__thiscall	void	2	CQ_HeroSoulsScript *,CPersistContext *	1	yes	accepted									
 00f285c0	__EH_epilog3	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f2\global_EHepilog3_00f285c0.cpp

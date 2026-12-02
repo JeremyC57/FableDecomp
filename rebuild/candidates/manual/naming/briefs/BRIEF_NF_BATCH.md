@@ -1,3 +1,12 @@
+- **wfr3 C02 / C03 landing (2026-12-02; coordinator):** 12 binder rows, 18 moves (agree_pdb 32,879). Landing:
+  `batches/2026-12-01_landing_wfr3_c03/README.md`.
+  - **C03-1: yes.** A header under `rebuild/include/engine/_quarantine/` does not serve a class (generated, unreconciled): a rename
+    inside the row-local declaration of such a class is R522-7. A class with a real engine header still goes to port_onto_header.
+  - **C03-2: yes.** A row's own stand-in class renamed to its PDB class (name and access only, no member / vfptr / layout change)
+    may ride with the callee rename. Made-up inline helpers that move onto the PDB class are NOADDR pick-any debt.
+  - **R-WFM4-1..4** (wfm4 round, `pending/2026-12-01_wfm4_handback/BRIEF.md`): new-row tests run the row on the real classes
+    (closes R-WFM2P1-3); the PDB spelling decides a callee's return type (closes R-WFM2P1-2); an unre-derivable PDB local-data
+    name is a one-source lead; a pre-existing split a new row does not open is debt.
 - **wfr1 round (2026-12-01; coordinator via the advisor): header round wfh4 (10 items) and naming round wfn3 (2 pools), porter ->
   adversarial verifier.** 46 rows land (26 in 8 header units, 20 in naming batches N1 / N2; agree_pdb 32,809 -> 32,831).
   Landing: `batches/2026-12-01_landing_wfh4_defs/README.md`, `batches/2026-12-01_landing_wfn3_n1/README.md`.

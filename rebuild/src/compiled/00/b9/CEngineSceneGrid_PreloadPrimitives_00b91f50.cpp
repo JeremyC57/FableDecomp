@@ -1,5 +1,10 @@
 // CEngineSceneGrid::PreloadPrimitives -- native 00b91f50, CEngineCamera overload.
-// Leaf: PreloadPrimitives
+// Leaf: ?PreloadPrimitives@CEngineSceneGrid@@QAE_NKKABVCEngineCamera@@K@Z
+// Naming (wfr3 C03 u24): the frustum test 0x00B308E0 binds its PDB spelling ?ClipWorldSpaceBoundingBox@CEngineCamera@@QBE_NABVC3DBoundingBox@@MAA_N@Z
+//   (its own row's self), declared by engine/CEngineCamera.h's retail class (FABLE_RETAIL_CENGINECAMERA_POSITION) under
+//   FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27 (the landed 0x00B92950 opt-ins); the camera position is the header's inline PeekCameraPos().
+//   Was the row-local stand-in CEngineCameraMethods (ClipWorldSpaceBoundingBox / Position) with its local C2DBoxF / CMatrix3x4 /
+//   CEngineCameraDesc views, now the header's.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 #ifndef CHUNK236_SCENE_NATIVE_RESUME_H
 #define CHUNK236_SCENE_NATIVE_RESUME_H
@@ -15,6 +20,9 @@
 #define CEngineInternalPrimitiveBase CEngineInternalPrimitiveBase_PDB
 #include "engine/CEngineInternalPrimitiveBase.h"
 #undef CEngineInternalPrimitiveBase
+#define FABLE_RETAIL_CENGINECAMERA_POSITION
+#define FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_SCENEGRID_VISIBILITY_PASS27   // declares CEngineCamera::ClipWorldSpaceBoundingBox (retail 0x00B308E0)
 #include "engine/CEngineCamera.h"
 #include "engine/CEnginePrimitiveTypeInfo.h"
 #ifndef _MSC_VER
@@ -23,14 +31,7 @@
 #include "engine/C3DVector.h"
 class C3DBoundingSphere { public:C3DVector Center;float Radius;};
 class C3DBoundingBox { public:C3DVector MinCoord,MaxCoord;bool IntersectsSolid(const C3DBoundingSphere&) const;}; //00ADECC0
-class CMatrix3x4 { public:float Values[12];};
 class CEngineFadeDistance { public:float FadeBeginDistance,MaxDrawDistance;};
-class C2DBoxF { public:float TLX,TLY,BRX,BRY;};
-struct CEngineCameraDesc {C2DBoxF Window;CMatrix3x4 RotationMatrix;C3DVector WorldPosition;float HorizontalFOV,VerticalFOV;bool Use2DFOV;float NearZPlane,FarZPlane,ZBufferStart,ZBufferEnd;bool StateValid;};
-struct CEngineCameraMethods:CEngineCamera {
- bool ClipWorldSpaceBoundingBox(const C3DBoundingBox&,float,bool&) const; //00B308E0
- const C3DVector& Position()const{return reinterpret_cast<const CEngineCameraDesc*>(CameraDesc)->WorldPosition;}
-};
 class CEnginePrimitiveHandle;class CEnginePrimitive;class CEnginePrimitiveAnimation;class CEnginePrimitivePosition;class CEngineMeshEffect;class CEngineInternalPrimitiveOcclusionBase;
 template<class T>class CIVCountedPointer;
 namespace std {template<class T>struct less;template<class T>class allocator;template<class K,class V>struct pair;template<class K,class V,class C,class A>class map;}
@@ -136,9 +137,9 @@ bool CEngineSceneGrid::PreloadPrimitives(unsigned long x,unsigned long y,const C
  CEngineSceneGridCell* cell=GridCells[x+y*Size];bool result=false;
  C3DBoundingBox bounds;float distance;
  if(cell&&GetCellBoundingBoxAndDrawDistance(bounds,distance,x,y)){
-  bool inside; if(static_cast<const CEngineCameraMethods&>(volume).ClipWorldSpaceBoundingBox(bounds,distance,inside)){
+  bool inside; if(volume.ClipWorldSpaceBoundingBox(bounds,distance,inside)){
    for(CEngineInternalPrimitiveBase* primitive=cell->FirstPrimitive;primitive;primitive=primitive->NextPrimitive){
-    if(primitive->IsInsideFrustum(volume,inside)) {bool loaded=NEngineInternal::GPPrimitiveTypeInfo->PrimitiveManagers[primitive->Type]->PreloadPrimitive(*primitive,static_cast<const CEngineCameraMethods&>(volume).Position(),flags);primitive->PreloadStat=loaded?2:1;result|=loaded;}
+    if(primitive->IsInsideFrustum(volume,inside)) {bool loaded=NEngineInternal::GPPrimitiveTypeInfo->PrimitiveManagers[primitive->Type]->PreloadPrimitive(*primitive,volume.PeekCameraPos(),flags);primitive->PreloadStat=loaded?2:1;result|=loaded;}
    }
    if(LevelDown)for(unsigned long yy=0;yy<2;++yy)for(unsigned long xx=0;xx<2;++xx)result|=LevelDown->PreloadPrimitives(x*2+xx,y*2+yy,volume,flags);
   }
