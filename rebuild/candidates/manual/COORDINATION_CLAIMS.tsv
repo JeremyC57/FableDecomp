@@ -1393,3 +1393,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x007348C0	author	done	66,496 production-linked combat cases. Exact original owner and native link verified.
 2026-12-02	B	0x008E4360	author	claimed	Verify the original icicle vector push_back owner reached by selected 008DE7A0.
 2026-12-02	B	0x008E3890	author	claimed	Verify the original icicle vector erase owner reached by selected 008DE7A0.
+2026-12-02	B	0x008E3AA0	author	claimed	Verify the original group vector insertion owner reached by the vector ports of the selected 008DE7A0 icicle update.
+2026-12-02	B	0x008E34C0	author	claimed	Verify the original icicle range copy owner reached by the vector ports of the selected 008DE7A0 icicle update.
+2026-12-02	B	0x008E38D0	author	claimed	Verify the original vector clear owner reached by the vector ports of the selected 008DE7A0 icicle update.
