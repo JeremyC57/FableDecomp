@@ -1,0 +1,14 @@
+## set new: 006e70a0.obj 00cddb40.obj 00cbe09a.obj 00cbe0b3.obj 00e95380.obj 006e7a60.obj 007e70e0.obj 004aa840.obj 004ab170.obj 00cdf160.obj 007e72a0.obj 007e74d0.obj 006e7af0.obj 006e7ab0.obj 006e7b60.obj 006e7b80.obj 00d647f0.obj 00d62480.obj 00e64fb0.obj 00e63890.obj 00e6bc50.obj 00d5ae70.obj 00d8bcd0.obj 00d706e0.obj 00ed8680.obj 00ed5f50.obj 00ed17d0.obj 00e70460.obj 00ebe620.obj
+duplicates 12
+  DUP 00cbe0b3.obj ??1CWideScreenMagicPauseEntities@@QAE@XZ in 00cbe09a.obj;
+  DUP 00d62480.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00e64fb0.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00e63890.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00e6bc50.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00d5ae70.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00d8bcd0.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00d706e0.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00ed8680.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00ed5f50.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00ed17d0.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;
+  DUP 00ebe620.obj ??0CScriptGameResourceObjectMovieBase@@QAE@XZ in 006e7b60.obj;

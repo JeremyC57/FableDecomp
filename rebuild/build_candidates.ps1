@@ -405901,6 +405901,20 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00881c90_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00e70460'
+        Module = 'NScript::CV_DemonDoorsScript::CDF_BeEvil'
+        Source = '00/e7/NScriptCVDemonDoorsScriptCDFBeEvil_Main_00e70460.cpp'
+        TestSource = '00/e7/NScriptCVDemonDoorsScriptCDFBeEvil_Main_00e70460_test.cpp'
+        PassPattern = '00e70460_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ebe620'
+        Module = 'NScript::CV_OracleScript::CVO_Woman'
+        Source = '00/eb/NScriptCVOracleScriptCVOWoman_Main_00ebe620.cpp'
+        TestSource = '00/eb/NScriptCVOracleScriptCVOWoman_Main_00ebe620_test.cpp'
+        PassPattern = '00ebe620_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,23 @@
+Definer link (RHP8-6), expected counts written BEFORE the run (R504-8). /DLL /NOENTRY /FORCE /NODEFAULTLIB, LNK2005 + LNK4006 lines counted
+(dlink.py, the ENEMY unit's tool with this unit's paths).
+Definers: the 16 landed rows whose self is a symbol one of the two new objects defines (006e70a0 00cddb40 00cbe09a 00cbe0b3 00e95380
+006e7a60 007e70e0 004aa840 004ab170 00cdf160 007e72a0 007e74d0 006e7af0 006e7ab0 006e7b60 006e7b80), and the 11 HEAD rows prec.py found
+emitting the two pick-any copies that sit beside NoDuplicates owners (00d647f0 00d62480 00e64fb0 00e63890 00e6bc50 00d5ae70 00d8bcd0
+00d706e0 00ed8680 00ed5f50 00ed17d0). All HEAD objects from work/head/wd (vland --recheck-landed at this HEAD).
+run HEAD: the 27 HEAD objects. Expected 22, all pre-existing R-WFM2-DUP pairs:
+  ??1CWideScreenMagicPauseEntities@@QAE@XZ (owner 00cbe0b3 NoDuplicates) against the pick-any copies of the 11 sample rows and of 00cbe09a (12);
+  ??0CScriptGameResourceObjectMovieBase@@QAE@XZ (owner 006e7b60 NoDuplicates) against the pick-any copies of 10 sample rows (all but 00d647f0) (10).
+run new: the HEAD set + the strict objects of 0x00E70460 and 0x00EBE620. Expected 25: the 22 above + the pause dtor copy of each new object (2)
+  + the MovieBase ctor copy of 0x00EBE620 (1). 0 on either self (no other definer).
+run plant: the new set + a second copy of the 0x00E70460 object. Expected 27: the 25 above + ?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ
+  (1, the planted strong NoDuplicates self) + the plant's pause dtor copy against owner 00cbe0b3 (1).
+
+## Result of the three runs above, and the second ordering (written after them, before the order-2 runs)
+Observed HEAD 11, new 12, plant 13, not 22 / 25 / 27. The difference is link order, not a new pair: the linker keeps the first definition it
+meets and reports a later copy only when one of the two is NoDuplicates. In the order above 00cbe09a (pick-any copy of the pause dtor) comes
+before its NoDuplicates owner 00cbe0b3, so only the owner reports (1 line) and every later pick-any copy (the 11 sample rows, both new objects,
+the plant) links silently against 00cbe09a's copy. 006e7b60 (NoDuplicates MovieBase ctor) comes before its 10 pick-any emitters, so each reports.
+new - HEAD = 1 (00ebe620's MovieBase ctor copy, the pair HEAD already has 10 times); plant - new = 1 (the planted strong self).
+Order 2: the same sets with the two NoDuplicates owners first (00cbe0b3, 006e7b60, then the rest in the order above). Expected:
+run HEAD2 22 (pause dtor: 00cbe09a + 11 sample rows = 12; MovieBase ctor: 10), run new2 25 (+ pause dtor of both new objects 2, + MovieBase ctor
+of 0x00EBE620 1), run plant2 27 (+ planted self 1, + plant's pause dtor 1).

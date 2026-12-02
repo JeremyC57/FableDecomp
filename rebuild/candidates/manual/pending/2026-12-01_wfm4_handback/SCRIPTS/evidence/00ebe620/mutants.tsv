@@ -1,0 +1,20 @@
+id	old	new	compile	run	verdict
+0	'while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST))'	'while (!Game.StartScriptingEntity(Me, seh_me, (EScriptAIPriority)0))'	OK	rc=1	KILLED
+1	'Game.EntitySetAsKillable(Me, false, false);'	'Game.EntitySetAsKillable(Me, true, false);'	OK	rc=1	KILLED
+2	'Game.SetThingHasInformation(Me, false, false, false);'	'Game.SetThingHasInformation(Me, false, true, false);'	OK	rc=1	KILLED
+3	'    Game.EntitySetAsKillable(Me, false, false);\n    Game.EntitySetAsToAddToComboMultiplierWhenHit(Me, false);\n'	'    Game.EntitySetAsToAddToComboMultiplierWhenHit(Me, false);\n    Game.EntitySetAsKillable(Me, false, false);\n'	OK	rc=1	KILLED
+4	'            if (!SaidIntro) {'	'            if (SaidIntro) {'	OK	rc=1	KILLED
+5	'                SaidIntro = true;\n'	'                ;\n'	OK	rc=1	KILLED
+6	'"TEXT_QST_B20_WOMAN_REMINDER"'	'"TEXT_QST_B20_WOMAN_ON_TALK"'	OK	rc=1	KILLED
+7	'Me.MsgIsHitBy("SCRIPT_NAME_HERO") || ('	'Me.MsgIsHitBy("SCRIPT_NAME_HERO") && ('	OK	rc=1	KILLED
+8	'&& !Me.MsgIsHitBySpecialAbilityFrom('	'&& Me.MsgIsHitBySpecialAbilityFrom('	OK	rc=1	KILLED
+9	'HERO_ABILITY_HEAL_LIFE_SPELL'	'(EHeroAbility)0'	OK	rc=1	KILLED
+10	'Game.EntitySetThingAsAllyOfThing(Game.GetHero(), Me);'	';'	OK	rc=1	KILLED
+11	'            Game.EntitySetThingAsAllyOfThing(Me, Game.GetHero());\n            Game.EntitySetThingAsAllyOfThing(Game.GetHero(), Me);\n'	'            Game.EntitySetThingAsAllyOfThing(Game.GetHero(), Me);\n            Game.EntitySetThingAsAllyOfThing(Me, Game.GetHero());\n'	OK	rc=1	KILLED
+12	'"TEXT_QST_B20_WOMAN_ON_HIT"'	'"TEXT_QST_B20_WOMAN_REMINDER"'	OK	rc=1	KILLED
+13	'        seh_me.Release();\n'	'        ;\n'	OK	rc=1	KILLED
+14	'    } while (!IsActiveThreadTerminating());'	'    } while (IsActiveThreadTerminating());'	OK	rc=1	KILLED
+15	'    Game.SetThingHasInformation(Me, false, false, false);\n    if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }\n'	'    Game.SetThingHasInformation(Me, false, false, false);\n'	OK	rc=1	KILLED
+16	'            CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);\n            if (!SaidIntro)'	'            if (!SaidIntro)'	OK	rc=1	KILLED
+17	'    SetPredicate(CIsThingAlive(Me));\n'	'    ;\n'	OK	rc=1	KILLED
+18	'            Game.EntitySetThingAsAllyOfThing(Me, Game.GetHero());\n'	'            Game.EntitySetThingAsAllyOfThing(Me, Me);\n'	OK	rc=1	KILLED

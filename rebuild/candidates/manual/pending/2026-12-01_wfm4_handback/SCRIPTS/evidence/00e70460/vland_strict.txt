@@ -1,0 +1,2 @@
+00e70460   RELOCATION_MATCH PASS   Main
+  00e70460 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_BeEvil::?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ

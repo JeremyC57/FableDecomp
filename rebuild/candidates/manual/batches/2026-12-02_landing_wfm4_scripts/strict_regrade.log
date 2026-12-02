@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00e70460   RELOCATION_MATCH PASS   Main
+00ebe620   RELOCATION_MATCH PASS   Main
+
+WINS: 2
+  00e70460 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_BeEvil::?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ
+  00ebe620 RELOCATION_MATCH NScript::CV_OracleScript::CVO_Woman::?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ

@@ -1,0 +1,6 @@
+Tracker dry run, expected moves written BEFORE the run. Sandbox A: current HEAD (empty spec). Sandbox B: current HEAD + the two NEW rows as
+verify_and_land would add them (catalog entry, source, self_symbols line, catalog oracle line, record_bindings of their relocation pairs).
+- 0x00E70460: no record -> agree_pdb, landed y, 1 spelling ?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ (egor + fablewin).
+- 0x00EBE620: no record -> agree_pdb, landed y, 1 spelling ?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ (egor + fablewin).
+- Every relocation pair of both rows is already in reloc_bindings.tsv (evidence/relpairs_<addr>.tsv: 25 + 19 pairs, all `present`), so
+  record_bindings appends nothing: no other record changes, no spelling count moves, NEW_SPLIT 0.

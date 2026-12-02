@@ -1,0 +1,41 @@
+symbol	section	kind	self	landed_definer_rows
+??1CScriptGameResourceObjectBase@@UAE@XZ	.text	comdat:Any		
+??_7CScriptGameResourceObjectBase@@6B@	.rdata	comdat:Any		
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	.text	comdat:Any		006e70a0
+??0CPredicateBase@NScript@@QAE@XZ	.text	comdat:Any		
+??_7CPredicateBase@NScript@@6B@	.rdata	comdat:Any		
+??1CPredicateBase@NScript@@UAE@XZ	.text	comdat:Any		
+??_GCPredicateBase@NScript@@UAEPAXI@Z	.text	comdat:Any		00cddb40
+??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z	.text	comdat:Any		00cbe09a
+??1CWideScreenMagicPauseEntities@@QAE@XZ	.text	comdat:Any		00cbe0b3
+?Return@TRetVoid@@QAEXXZ	.text	comdat:Any		00e95380
+??0CScriptGameResourceObjectBase@@QAE@XZ	.text	comdat:Any		006e7a60
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	.text	comdat:Any		
+??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	.text	comdat:Any		
+?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ	.text	comdat:Any		007e70e0
+?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ	.text	comdat:Any		
+?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAEXXZ	.text	comdat:Any		006e7af0
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	.text	comdat:Any		
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	.text	comdat:Any		
+??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ	.text	comdat:Any		006e7ab0
+??1CScriptThing@@UAE@XZ	.text	comdat:Any		004aa840
+??_7CScriptThing@@6B@	.rdata	comdat:Any		
+??_GCScriptThing@@UAEPAXI@Z	.text	comdat:Any		004ab170
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z	.text	comdat:Any		
+??_7CIsThingAlive@NScript@@6B@	.rdata	comdat:Any		
+??_GCIsThingAlive@NScript@@UAEPAXI@Z	.text	comdat:Any		00cdf160
+??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	.text	comdat:Any		007e72a0
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	.rdata	comdat:Any		
+??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	.text	comdat:Any		007e74d0
+??0CScriptGameResourceObjectMovieBase@@QAE@XZ	.text	comdat:Any		006e7b60
+??_7CScriptGameResourceObjectMovieBase@@6B@	.rdata	comdat:Any		
+??1CScriptGameResourceObjectMovieBase@@UAE@XZ	.text	comdat:Any		006e7b80
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	.text	comdat:Any		
+??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z	.text	comdat:Any		
+?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ	.text	comdat:NoDuplicates	SELF	
+??_C@_0BK@ODKKPIC@TEXT_QST_B20_WOMAN_ON_HIT?$AA@	.rdata	comdat:Any		
+??_C@_0BM@GIMBFGMK@TEXT_QST_B20_WOMAN_REMINDER?$AA@	.rdata	comdat:Any		
+??_C@_0BL@GCKEOOMJ@TEXT_QST_B20_WOMAN_ON_TALK?$AA@	.rdata	comdat:Any		
+__real@00000000	.rdata	comdat:Any		
+??_C@_00CNPNBAHC@?$AA@	.rdata	comdat:Any		
+??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	.rdata	comdat:Any		

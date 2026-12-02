@@ -1,0 +1,12 @@
+coord_base v my_base diffs 40
+my_base v unit diffs 2
+  00e70460 None -> agree_pdb | spellings 0 -> 59 | catalog,fix,klass,landed,n_spellings,names,pdb_sets,pdb_spelling,rtti,self_leaf,source,spellings,status,target,tier
+  00ebe620 None -> agree_pdb | spellings 0 -> 54 | catalog,fix,klass,landed,n_spellings,names,pdb_sets,pdb_spelling,rtti,self_leaf,source,spellings,status,target,tier
+status totals changed: {'agree_pdb': '32890 -> 32892'}
+NEW_SPLIT 0
+
+Note: trkcmp's "spellings 0 -> 59 / 54" counts characters of the `spellings` string field; the records themselves read n_spellings 1
+(sbB rec.json: 0x00E70460 and 0x00EBE620 agree_pdb, landed y, pdb_sets egor,fablewin, one spelling each, the self).
+coord_base v my_base: 40 records differ between lwr6/post_trk after.json and sandbox A (current HEAD, empty spec); they are the landings since
+that base (wfm4 ENEMY / SFX, wfr3), and none is a unit row or a relocation target of either row.
+Expected (evidence/trk_expected.txt) = observed: 2 moves (None -> agree_pdb, landed y), nothing else, NEW_SPLIT 0.

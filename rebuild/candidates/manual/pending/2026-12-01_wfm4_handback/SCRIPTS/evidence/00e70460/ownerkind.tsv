@@ -1,0 +1,13 @@
+symbol	mine	owner_row	owner_selection	verdict
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	comdat:Any	006e70a0	Any	ok
+??_GCPredicateBase@NScript@@UAEPAXI@Z	comdat:Any	00cddb40	Any	ok
+??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z	comdat:Any	00cbe09a	Any	ok
+??1CWideScreenMagicPauseEntities@@QAE@XZ	comdat:Any	00cbe0b3	NoDuplicates	DUPLICATE
+?Return@TRetVoid@@QAEXXZ	comdat:Any	00e95380	Any	ok
+??0CScriptGameResourceObjectBase@@QAE@XZ	comdat:Any	006e7a60	Any	ok
+?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ	comdat:Any	007e70e0	Any	ok
+??1CScriptThing@@UAE@XZ	comdat:Any	004aa840	Any	ok
+??_GCScriptThing@@UAEPAXI@Z	comdat:Any	004ab170	Any	ok
+??_GCIsThingAlive@NScript@@UAEPAXI@Z	comdat:Any	00cdf160	Any	ok
+??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	comdat:Any	007e72a0	Any	ok
+??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	comdat:Any	007e74d0	Any	ok

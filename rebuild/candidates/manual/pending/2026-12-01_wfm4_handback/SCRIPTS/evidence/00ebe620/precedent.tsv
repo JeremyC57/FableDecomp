@@ -1,0 +1,3 @@
+symbol	mine	owner_row	owner_selection	owner_vs_mine	head_pickany_emitters_in_sample
+??1CWideScreenMagicPauseEntities@@QAE@XZ	comdat:Any	00cbe0b3	NoDuplicates	owner_body_identical	00cbe09a:identical,00d5ae70:identical,00d62480:identical,00d647f0:identical,00d706e0:identical,00d8bcd0:identical,00e63890:identical,00e64fb0:identical,00e6bc50:identical,00ed17d0:identical,00ed5f50:identical,00ed8680:identical
+??0CScriptGameResourceObjectMovieBase@@QAE@XZ	comdat:Any	006e7b60	NoDuplicates	owner_body_identical	00d5ae70:identical,00d62480:identical,00d706e0:identical,00d8bcd0:identical,00e63890:identical,00e64fb0:identical,00e6bc50:identical,00ed17d0:identical,00ed5f50:identical,00ed8680:identical

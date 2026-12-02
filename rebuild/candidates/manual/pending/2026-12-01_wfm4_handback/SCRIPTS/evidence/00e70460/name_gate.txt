@@ -1,0 +1,28 @@
+00e70460 NScript::CV_DemonDoorsScript::CDF_BeEvil::Main RELOCATION_MATCH
+OK   004aa840 +382   split_fixable    ??1CScriptThing@@UAE@XZ   [landed: ??1CScriptThing@@QAE@XZ,??1CScriptThingCopy@@UAE@XZ,??1CScriptThingParam@@UAE@XZ,??1CScriptThingRuntime@@UAE@XZ,??1ScriptMethods@@UAE@XZ,??1ScriptThingCopy@@QAE]
+OK   004abe90 +34    split_fixable    ??0CScriptThing@@QAE@ABV0@@Z   [landed: ??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z,??0CElement12_004abe90@@QAE@ABU0@@Z,??0CScriptThing@@QAE@PAX@Z,??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z,??0CSc]
+OK   006e7b60 +30c   agree_pdb        ??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+OK   006e7b80 +404   split_fixable    ??1CScriptGameResourceObjectMovieBase@@UAE@XZ   [landed: ??1CScriptGameResourceObjectMovieBase@@QAE@XZ,??1CScriptGameResourceObjectMovieFull@@UAE@XZ,?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ,?DestroyOutOfLin]
+OK   007e7390 +3a8   agree_pdb        ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z
+OK   007e7450 +3b1   split_fixable    ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ   [landed: ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ]
+OK   007e7490 +35c   agree_pdb        ?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ
+OK   007e74d0 +107   split_fixable    ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ   [landed: ??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ,?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ]
+OK   0099a380 +d     split_fixable    ??0CBaseObject@@IAE@XZ   [landed: ??0CVillageTask@@QAE@XZ]
+OK   0099a430 +9a    split_fixable    ??1CBaseObject@@MAE@XZ   [landed: ??1CBaseObjectDtor@@UAE@XZ]
+OK   0099eae0 +174   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +155   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00bfe9bc +7e    agree_pdb        ??3@YAXPAX@Z
+OK   00cbe2ff +1bf   split_fixable    ?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z   [landed: ?IsWithinDistance@@YI_NABUScriptMethods@@ABVCScriptThing@@M@Z]
+OK   00cbe3ea +29c   agree_pdb        ?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z
+OK   00cd23b9 +aa    agree_pdb        ?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+OK   00cd2770 +b7    agree_pdb        ?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+OK   00e241b0 +49    agree_pdb        ??1CIsThingAlive@NScript@@UAE@XZ
+OK   00e6f040 +631   agree_pdb        ?FadeOutFaceAndOpenDoor@CV_DemonDoorsScript@NScript@@QAEXABVCScriptThing@@ABVCCharString@@@Z
+OK   00e70460 self   agree_pdb        ?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ
+OK   00f35b10 +40    split_fixable    ?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z   [landed: ?SetPredicate@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@QAEXAAVCIsThingAlive@3@@Z,?SetPredicate@CSignpost@CPersonalScript_alextestScript@NScript@@QA]
+OK   00f35b30 +190   agree_pdb        ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+OK   0126008c +95    split_fixable    ??_7CScriptGameResourceObjectBase@@6B@   [landed: ??_7CScriptGameResourceObjectBaseDtor@@6B@]
+OK   0127094c +1f    agree_pdb        ??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+OK   012c32f0 +2f    agree_pdb        ??_7CIsThingAlive@NScript@@6B@
+OK   0143e90c +1a1   split_fixable    ?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A   [landed: ?pGlobalScriptDef@@3PAVCScriptDef@@A]
+NAME_GATE PASS

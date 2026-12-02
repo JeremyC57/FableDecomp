@@ -1,0 +1,45 @@
+row	target	status	n_spellings_A	n_spellings_B	landed	row_symbol==self_leaf	row_symbol==pdb_spelling	self_leaf
+00e70460	004aa840	split_fixable	7	7	y	y	y	??1CScriptThing@@UAE@XZ
+00e70460	004abe90	split_fixable	11	11	y	y	y	??0CScriptThing@@QAE@ABV0@@Z
+00e70460	006e7b60	agree_pdb	1	1	y	y	y	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+00e70460	006e7b80	split_fixable	5	5	y	y	y	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00e70460	007e7390	agree_pdb	1	1	y	y	y	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing
+00e70460	007e7450	split_fixable	2	2	y	y	y	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UB
+00e70460	007e7490	agree_pdb	1	1	y	y	y	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScr
+00e70460	007e74d0	split_fixable	3	3	y	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+00e70460	0099a380	split_fixable	2	2	y	y	y	??0CBaseObject@@IAE@XZ
+00e70460	0099a430	split_fixable	2	2	y	y	y	??1CBaseObject@@MAE@XZ
+00e70460	0099eae0	split_fixable	54	54	y	y	y	??1CCharString@@QAE@XZ
+00e70460	0099ebf0	split_fixable	11	11	y	y	y	??0CCharString@@QAE@PBDJ@Z
+00e70460	00bfe9bc	agree_pdb	1	1	y	y	y	??3@YAXPAX@Z
+00e70460	00cbe2ff	split_fixable	2	2	y	y	y	?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z
+00e70460	00cbe3ea	agree_pdb	1	1	y	y	y	?IsDistanceBetweenThingsOver@@YI_NABVCScriptThing@@0M@Z
+00e70460	00cd23b9	agree_pdb	1	1	y	y	y	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+00e70460	00cd2770	agree_pdb	1	1	y	y	y	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+00e70460	00e241b0	agree_pdb	1	1	y	y	y	??1CIsThingAlive@NScript@@UAE@XZ
+00e70460	00e6f040	agree_pdb	1	1	y	y	y	?FadeOutFaceAndOpenDoor@CV_DemonDoorsScript@NScript@@QAEXABVCScriptThi
+00e70460	00f35b10	split_fixable	3	3	y	y	y	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00e70460	00f35b30	agree_pdb	1	1	y	y	y	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+00e70460	0126008c	split_fixable	2	2	n	n	y	
+00e70460	0127094c	agree_pdb	1	1	n	n	y	
+00e70460	012c32f0	agree_pdb	1	1	n	n	y	
+00e70460	0143e90c	split_fixable	2	2	n	n	y	
+00ebe620	004aa840	split_fixable	7	7	y	y	y	??1CScriptThing@@UAE@XZ
+00ebe620	004abe90	split_fixable	11	11	y	y	y	??0CScriptThing@@QAE@ABV0@@Z
+00ebe620	006e7b60	agree_pdb	1	1	y	y	y	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+00ebe620	006e7b80	split_fixable	5	5	y	y	y	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00ebe620	007e7390	agree_pdb	1	1	y	y	y	?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing
+00ebe620	007e7450	split_fixable	2	2	y	y	y	?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UB
+00ebe620	007e7490	agree_pdb	1	1	y	y	y	?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScr
+00ebe620	007e74d0	split_fixable	3	3	y	y	y	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+00ebe620	0099a380	split_fixable	2	2	y	y	y	??0CBaseObject@@IAE@XZ
+00ebe620	0099eae0	split_fixable	54	54	y	y	y	??1CCharString@@QAE@XZ
+00ebe620	0099ebf0	split_fixable	11	11	y	y	y	??0CCharString@@QAE@PBDJ@Z
+00ebe620	00cd23b9	agree_pdb	1	1	y	y	y	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+00ebe620	00cd2770	agree_pdb	1	1	y	y	y	?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+00ebe620	00e241b0	agree_pdb	1	1	y	y	y	??1CIsThingAlive@NScript@@UAE@XZ
+00ebe620	00f35b10	split_fixable	3	3	y	y	y	?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z
+00ebe620	00f35b30	agree_pdb	1	1	y	y	y	?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+00ebe620	01260ef4	agree_pdb	1	1	n	n	y	
+00ebe620	0127094c	agree_pdb	1	1	n	n	y	
+00ebe620	012c32f0	agree_pdb	1	1	n	n	y	

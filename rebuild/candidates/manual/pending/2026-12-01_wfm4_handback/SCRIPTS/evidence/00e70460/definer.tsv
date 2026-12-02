@@ -1,0 +1,38 @@
+symbol	section	kind	self	landed_definer_rows
+??1CScriptGameResourceObjectBase@@UAE@XZ	.text	comdat:Any		
+??_7CScriptGameResourceObjectBase@@6B@	.rdata	comdat:Any		
+??_GCScriptGameResourceObjectBase@@UAEPAXI@Z	.text	comdat:Any		006e70a0
+??0CPredicateBase@NScript@@QAE@XZ	.text	comdat:Any		
+??_7CPredicateBase@NScript@@6B@	.rdata	comdat:Any		
+??1CPredicateBase@NScript@@UAE@XZ	.text	comdat:Any		
+??_GCPredicateBase@NScript@@UAEPAXI@Z	.text	comdat:Any		00cddb40
+??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z	.text	comdat:Any		00cbe09a
+??1CWideScreenMagicPauseEntities@@QAE@XZ	.text	comdat:Any		00cbe0b3
+?Return@TRetVoid@@QAEXXZ	.text	comdat:Any		00e95380
+??0CScriptGameResourceObjectBase@@QAE@XZ	.text	comdat:Any		006e7a60
+??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	.text	comdat:Any		
+?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ	.text	comdat:Any		007e70e0
+?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ	.text	comdat:Any		
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	.text	comdat:Any		
+??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	.text	comdat:Any		
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	.text	comdat:Any		
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ	.text	comdat:Any		
+??1CScriptThing@@UAE@XZ	.text	comdat:Any		004aa840
+??_7CScriptThing@@6B@	.rdata	comdat:Any		
+??_GCScriptThing@@UAEPAXI@Z	.text	comdat:Any		004ab170
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z	.text	comdat:Any		
+??_7CIsThingAlive@NScript@@6B@	.rdata	comdat:Any		
+??_GCIsThingAlive@NScript@@UAEPAXI@Z	.text	comdat:Any		00cdf160
+??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	.text	comdat:Any		007e72a0
+??_7CScriptGameResourceObjectScriptedThingBase@@6B@	.rdata	comdat:Any		
+??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	.text	comdat:Any		007e74d0
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z	.text	comdat:Any		
+?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ	.text	comdat:NoDuplicates	SELF	
+??_C@_09FPPIIFPG@DD_BeEvil?$AA@	.rdata	comdat:Any		
+??_C@_0CK@LFFPDGEO@TEXT_QST_088_BE_EVIL_ALREADY_EVI@	.rdata	comdat:Any		
+??_C@_0BN@JEJNJIKP@TEXT_QST_088_BE_EVIL_OPENING?$AA@	.rdata	comdat:Any		
+??_C@_0BL@CJNKINNK@TEXT_QST_088_BE_EVIL_INTRO?$AA@	.rdata	comdat:Any		
+__real@00000000	.rdata	comdat:Any		
+??_C@_00CNPNBAHC@?$AA@	.rdata	comdat:Any		
+??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@	.rdata	comdat:Any		
+??_C@_0BC@DOKPMNKA@REGION_EXIT_POINT?$AA@	.rdata	comdat:Any		

@@ -1,0 +1,22 @@
+00ebe620 NScript::CV_OracleScript::CVO_Woman::Main RELOCATION_MATCH
+OK   004aa840 +1fa   split_fixable    ??1CScriptThing@@UAE@XZ   [landed: ??1CScriptThing@@QAE@XZ,??1CScriptThingCopy@@UAE@XZ,??1CScriptThingParam@@UAE@XZ,??1CScriptThingRuntime@@UAE@XZ,??1ScriptMethods@@UAE@XZ,??1ScriptThingCopy@@QAE]
+OK   004abe90 +22    split_fixable    ??0CScriptThing@@QAE@ABV0@@Z   [landed: ??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z,??0CElement12_004abe90@@QAE@ABU0@@Z,??0CScriptThing@@QAE@PAX@Z,??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z,??0CSc]
+OK   006e7b60 +41f   agree_pdb        ??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+OK   006e7b80 +32a   split_fixable    ??1CScriptGameResourceObjectMovieBase@@UAE@XZ   [landed: ??1CScriptGameResourceObjectMovieBase@@QAE@XZ,??1CScriptGameResourceObjectMovieFull@@UAE@XZ,?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ,?DestroyOutOfLin]
+OK   007e7390 +220   agree_pdb        ?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z
+OK   007e7450 +229   split_fixable    ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ   [landed: ?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ]
+OK   007e7490 +1d4   agree_pdb        ?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ
+OK   007e74d0 +566   split_fixable    ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ   [landed: ??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ,?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ]
+OK   0099a380 +15a   split_fixable    ??0CBaseObject@@IAE@XZ   [landed: ??0CVillageTask@@QAE@XZ]
+OK   0099eae0 +136   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +11c   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00cd23b9 +70    agree_pdb        ?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+OK   00cd2770 +7d    agree_pdb        ?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+OK   00e241b0 +37    agree_pdb        ??1CIsThingAlive@NScript@@UAE@XZ
+OK   00ebe620 self   agree_pdb        ?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ
+OK   00f35b10 +2e    split_fixable    ?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z   [landed: ?SetPredicate@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@QAEXAAVCIsThingAlive@3@@Z,?SetPredicate@CSignpost@CPersonalScript_alextestScript@NScript@@QA]
+OK   00f35b30 +149   agree_pdb        ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ
+OK   01260ef4 +16d   agree_pdb        ??_7CScriptGameResourceObjectMovieBase@@6B@
+OK   0127094c +63    agree_pdb        ??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+OK   012c32f0 +1d    agree_pdb        ??_7CIsThingAlive@NScript@@6B@
+NAME_GATE PASS
