@@ -1,0 +1,6 @@
+new	004538eb.cpp	classify=genuine	baked=	grade=genuine
+new	004538eb_test.cpp	classify=genuine	baked=	grade=genuine
+new	00700ae0.cpp	classify=genuine	baked=	grade=genuine
+new	00700ae0_test.cpp	classify=genuine	baked=	grade=genuine
+head	004538eb.cpp	classify=genuine	baked=	grade=genuine
+header	CTCCreatureOpinionOfHero.h	classify=genuine	baked=	grade=genuine

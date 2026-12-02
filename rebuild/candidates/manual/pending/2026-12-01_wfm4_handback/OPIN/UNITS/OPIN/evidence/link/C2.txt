@@ -1,0 +1,21 @@
+## set 0: 42 objects, duplicates 8 
+  DUP ??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z 0067c2f0.obj 00678760.obj;
+  DUP ??0CTCOpinionSource@@QAE@AAVCThing@@@Z 00771a90.obj 00771360.obj;
+  DUP ?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z 00700ae0.obj 00701750.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0064bfba.obj 004365b0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00845b10.obj 004365b0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0064bfba.obj 004365b0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0093c2f0.obj 004365b0.obj;
+  DUP ?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z 00700320.obj 007002a0.obj;
+## set 1: 43 objects, duplicates 9 
+  DUP ??0COpinionSet@@QAE@XZ 004538eb.obj 00678760.obj;
+  DUP ??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z 0067c2f0.obj 00678760.obj;
+  DUP ??0CTCOpinionSource@@QAE@AAVCThing@@@Z 00771a90.obj 00771360.obj;
+  DUP ?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z 00700ae0.obj 00701750.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0064bfba.obj 004365b0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 00845b10.obj 004365b0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0064bfba.obj 004365b0.obj;
+  DUP ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z 0093c2f0.obj 004365b0.obj;
+  DUP ?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z 00700320.obj 007002a0.obj;
+## added by set 1: 1
+  NEWDUP ??0COpinionSet@@QAE@XZ 004538eb.obj 00678760.obj;

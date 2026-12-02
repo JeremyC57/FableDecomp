@@ -1,0 +1,13 @@
+00701750 rc=0 
+00701750 WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+00701750 WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+00701750 RELOCATION_MATCH PASS COpinionReactionManager::GetThingOpinionOfPlayer
+00678760 rc=0 
+00678760 RELOCATION_MATCH PASS CPersistTraits<std::list<CReactionMatch*> >::TransferIn
+00771660 rc=0 
+00771660 WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00771660 WARN SHARED_HEADER_AVAILABLE CTCOpinionSource (engine/CTCOpinionSource.h)
+00771660 RELOCATION_MATCH PASS CTCOpinionSource::OnCreate
+00701590 rc=0 
+00701590 RELOCATION_MATCH PASS COpinionReactionManager::GetReactionMatchStrength
+ALLDONE

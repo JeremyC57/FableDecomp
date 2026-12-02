@@ -1,0 +1,9 @@
+new ns rc=0 
+00700ae0 RELOCATION_MATCH PASS GetOpinions
+new st rc=0 
+00700ae0 RELOCATION_MATCH PASS GetOpinions
+own_new ns rc=0 
+own_new st rc=0 
+own_head ns rc=0 
+own_head st rc=0 
+ALLDONE

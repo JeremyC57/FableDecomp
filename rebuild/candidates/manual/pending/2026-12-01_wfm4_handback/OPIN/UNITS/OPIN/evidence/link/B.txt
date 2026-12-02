@@ -1,0 +1,11 @@
+## set 0: 37 objects, duplicates 3 
+  DUP ??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z 0067c2f0.obj 00678760.obj;
+  DUP ??0CTCOpinionSource@@QAE@AAVCThing@@@Z 00771a90.obj 00771360.obj;
+  DUP ?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z 00700320.obj 007002a0.obj;
+## set 1: 38 objects, duplicates 4 
+  DUP ??0CReactionMatch_Sphere@@QAE@W4EOpinionReactionType@@ABVCOpinionSet@@M@Z 0067c2f0.obj 00678760.obj;
+  DUP ??0CTCOpinionSource@@QAE@AAVCThing@@@Z 00771a90.obj 00771360.obj;
+  DUP ?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z 00700ae0.obj 00701750.obj;
+  DUP ?Match@CReactionMatch_AsymmetricPyramidRetail@@QAEMABVCOpinionSet@@@Z 00700320.obj 007002a0.obj;
+## added by set 1: 1
+  NEWDUP ?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z 00700ae0.obj 00701750.obj;

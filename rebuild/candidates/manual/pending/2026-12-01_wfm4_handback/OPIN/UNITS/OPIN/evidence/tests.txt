@@ -1,0 +1,7 @@
+# test runs (verify_and_land behaviour_of form: /Od /W3, self-contained link, run under Wine), FABLE_HDR_OVERLAY = UNITS/OPIN/HEADERS
+UNITS/OPIN/tests/004538eb_test.cpp                     -> RUN rc 0 CApprenticeSpeedTest_004538eb_TEST PASS
+  mutation m1: header copy with `OpinionValues(4)`     -> RUN rc 1 CApprenticeSpeedTest_004538eb_TEST FAIL 138
+NEW/tests/00700ae0_test.cpp (final, values[0]=1.75f)   -> RUN rc 0 00700ae0_TEST PASS (2048 cases)
+  mutation n_m1: pasted body `- 1.5f` -> `- 1.25f`     -> RUN rc 1 (case 41 line 288)
+  mutation n_m2: VillageOpinionScaling -> 1.0f         -> RUN rc 1 (case 93 line 288)
+  (with the wfm2 test data, n_m1 PASSED: values[0] made ret[0] clamp to -1 either way. values[0] is now 1.75f so the crime branch is observable.)

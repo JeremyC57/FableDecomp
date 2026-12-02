@@ -1,0 +1,2 @@
+DIFF NoDuplicates 138 1 ?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z
+# A = HEAD 0x00701750 object (its visibility-only stand-in body), B = NEW 0x00700AE0 strict object (the retail-matching body, RELOCATION_MATCH 1322 bytes)

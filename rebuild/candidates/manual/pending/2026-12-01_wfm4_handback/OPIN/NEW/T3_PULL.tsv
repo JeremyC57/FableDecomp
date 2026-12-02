@@ -1,0 +1,5 @@
+tag	line	address	unit_row	relation	action	note
+nf290	242	0x006AC390	00700ae0	names relocation target 0x004365B0 in its text	pull_and_restore	not answered (line numbers re-read after the 01:43 landing: 250 / 2019 / 2024 / 3222 before): about binder 0x006AC390's CInterfaceMap::LowerBound stand-in; the row binds the landed self spelling of 0x004365B0
+nf321	2010	0x00904EE0	00700ae0	names relocation target 0x004365B0 in its text	pull_and_restore	not answered: about row 0x00904EE0
+nf321	2015	0x00965520	00700ae0	names relocation target 0x004365B0 in its text	pull_and_restore	not answered: about row 0x00965520
+nf435	3211	family	00700ae0	names relocation target 0x004365B0 (split family 0x0040F020 / 0x004365B0)	pull_and_restore	not answered: the row adds no spelling there (9 -> 9); R-WFM4-4 debt

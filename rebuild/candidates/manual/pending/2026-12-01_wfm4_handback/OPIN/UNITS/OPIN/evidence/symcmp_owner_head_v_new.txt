@@ -1,0 +1,15 @@
+RAW_EQUAL Any 1 0 ??$_Destroy@PAM@std@@YAXPAM0@Z
+RAW_EQUAL Any 1 0 ??$__destroy@PAMM@std@@YAXPAM00@Z
+RAW_EQUAL Any 1 0 ??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+RAW_EQUAL Any 35 1 ??0?$CArray@M@@QAE@I@Z
+RAW_EQUAL Any 3 0 ??0?$allocator@M@std@@QAE@XZ
+RAW_EQUAL NoDuplicates->Any 33 1 ??0COpinionSet@@QAE@XZ
+RAW_EQUAL Any 3 0 ??0__true_type@std@@QAE@XZ
+RAW_EQUAL Any 14 1 ??1?$CArray@M@@QAE@XZ
+RAW_EQUAL Any 1 0 ??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+RAW_EQUAL Any 14 1 ??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+RAW_EQUAL Any 1 0 ??1?$allocator@M@std@@QAE@XZ
+RAW_EQUAL Any 14 1 ??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+ONLY_B Any 5 ??2@YAPAXIPAX@Z
+ONLY_B NoDuplicates 14 ?ReferenceOpinionSetCtor@?A0x<tu>@@YAXPAX@Z
+RAW_EQUAL Any 20 1 ?deallocate@?$allocator@M@std@@QAEXPAMI@Z

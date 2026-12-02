@@ -1,0 +1,13 @@
+# written 2026-12-02T01:32:13Z, before any link run
+ext = 36 HEAD objects (work/ext1.txt + ext2.txt): every landed row whose source names COpinionSet (33, minus the owner) plus the landed
+definers of any symbol the NEW / new-owner objects define (definers.py: 00410de0 004365b0 00450e3a 004516e7 0057ef86).
+A  : set1 = ext + HEAD owner ; set2 = set1 + NEW              expect added 1: ??0COpinionSet@@QAE@XZ, NEW v HEAD 004538eb (NoDuplicates); the V1 blocker reproduced.
+B  : set1 = ext + new owner  ; set2 = set1 + NEW              expect added 0.
+C  : control: set1 = B.set2  ; set2 = set1 + HEAD owner obj   expect added >= 1 (??0COpinionSet strong HEAD owner v the pick-any copies).
+D  : set0 HEAD owner v new owner (ext + owner each): the HEAD duplicates on ??0COpinionSet between the strong HEAD owner and the
+     pick-any copies of 00678760 (CTOR_INDEX noinline) disappear; no duplicate added.
+# appended 2026-12-02T01:46:39Z, before the B2 / C2 runs: ext2 = ext + 4 landed rows with a strong R3 copy of the const
+# CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound (0x0064BFBA, 0x00648820, 0x0093C2F0) or the non-const one (0x00845B10), found by the
+# source census of every class-member symbol NEW defines (GATES.md). NEW's own LowerBound copy is pick-any (Any), like every includer.
+B2 : set1 = ext2 + new owner ; set2 = set1 + NEW              expect added 1: only the GetOpinions pair (R-WFM4-5).
+C2 : control: set1 = B2.set2 ; set2 = set1 + HEAD owner obj   expect added 1 (??0COpinionSet).

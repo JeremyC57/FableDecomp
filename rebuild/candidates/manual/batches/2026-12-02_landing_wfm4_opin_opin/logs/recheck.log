@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004538eb   RELOCATION_MATCH PASS   COpinionSet
+
+WINS: 1
+  004538eb RELOCATION_MATCH COpinionSet::??0COpinionSet@@QAE@XZ

@@ -28855,3 +28855,5 @@ address	symbol	status	leaf_given
 00c3c5c0	??1CVtable_012b5860@@UAE@XZ	RELOCATION_MATCH	??1CVtable_012b5860@@UAE@XZ
 00c3d9a0	??_ECCodaListener@@UAEPAXI@Z	RELOCATION_MATCH	??_ECCodaListener@@UAEPAXI@Z
 00c4cf80	??_GCCodaObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCodaObject@@UAEPAXI@Z
+004538eb	??0COpinionSet@@QAE@XZ	RELOCATION_MATCH	??0COpinionSet@@QAE@XZ
+00700ae0	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	RELOCATION_MATCH	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z

@@ -1,0 +1,6 @@
+$O/work/unit/u_owner_ns.log:004538eb   RELOCATION_MATCH PASS   COpinionSet::COpinionSet
+$O/work/unit/u_owner_ns.log:  004538eb RELOCATION_MATCH COpinionSet::??0COpinionSet@@QAE@XZ
+$O/work/unit/u_owner_st.log:004538eb   RELOCATION_MATCH PASS   COpinionSet::COpinionSet
+$O/work/unit/u_owner_st.log:  004538eb RELOCATION_MATCH COpinionSet::??0COpinionSet@@QAE@XZ
+$O/work/head/h_owner.log:004538eb   RELOCATION_MATCH PASS   COpinionSet::COpinionSet
+$O/work/head/h_owner.log:  004538eb RELOCATION_MATCH COpinionSet::??0COpinionSet@@QAE@XZ

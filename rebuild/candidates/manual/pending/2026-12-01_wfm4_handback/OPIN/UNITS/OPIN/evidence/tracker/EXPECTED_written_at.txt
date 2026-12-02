@@ -1,0 +1,7 @@
+2026-12-02T01:39:42Z EXPECTED_MOVES written before any tracker run: no status move.
+- 0x00700AE0: landed n -> y, status agree_pdb -> agree_pdb (1 spelling, the PDB self).
+- 0x004538EB: agree_pdb, 1 spelling, unchanged (the owner port keeps its self and its one binding).
+- 0x004365B0: split_unknown, 9 spellings before and after (the row binds the landed self spelling).
+- 0x004516E7: split_unknown, 2 spellings before and after (the owner keeps binding the self spelling).
+- 0x00681790 / 0x006817C0: agree_pdb, 1 spelling; the row adds a witness with the same spelling.
+- 0 new splits.

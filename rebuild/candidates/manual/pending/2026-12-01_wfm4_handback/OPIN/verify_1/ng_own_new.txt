@@ -1,0 +1,4 @@
+004538eb COpinionSet::COpinionSet::COpinionSet RELOCATION_MATCH
+FAIL 004516e7 +18    split_unknown    ??0?$vector@MV?$allocator@M@std@@@std@@QAE@IABMABV?$allocator@M@1@@Z   [landed: ?GetLookDirHelper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAE@Z]
+OK   004538eb self   agree_pdb        ??0COpinionSet@@QAE@XZ
+NAME_GATE FAIL (1)

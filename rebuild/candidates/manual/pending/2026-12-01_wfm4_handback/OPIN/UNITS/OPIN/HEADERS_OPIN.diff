@@ -1,0 +1,35 @@
+--- a/rebuild/include/engine/CTCCreatureOpinionOfHero.h
++++ b/rebuild/include/engine/CTCCreatureOpinionOfHero.h
+@@ -96,7 +96,12 @@
+ #ifdef _MSC_VER
+     __declspec(noinline)
+ #endif
++#ifdef FABLE_RETAIL_COPINIONSET_CTOR_SIZE_BODY
++    // Nested opt-in (wfm4 OPIN, rows 0x004538EB / 0x00700AE0): the same inline constructor, defined after the class (below).
++    inline COpinionSet();
++#else
+     COpinionSet() : OpinionValues(5) {}
++#endif
+     float& operator[](long index) { return OpinionValues[index]; }
+ #endif
+ #ifdef FABLE_RETAIL_COPINIONSET_INDEX
+@@ -115,6 +120,19 @@
+ #endif
+ };
+ #endif
++#if defined(FABLE_RETAIL_COPINIONSET_CTOR_INDEX) && defined(FABLE_RETAIL_COPINIONSET_CTOR_SIZE_BODY)
++// (same opt-in, wfm4 OPIN; the NF184 CAnimInit form) Fidelity: scaffolding, not retail. VC7.1 emits the inline constructor as a
++// pick-any COMDAT in every TU that calls it. Retail's copy at 0x004538EB is 33 bytes from a size-optimised frame-pointer TU
++// (`push ebp ; mov ebp,esp ; push ecx ; push ecx`, the 0.0f and allocator temporaries at [ebp-8] / [ebp-1]); a /O2 TU emits 40.
++// The advisor pick-any rule (EXTRA_RULES 2026-11-20) needs the owner's body, so the definition is compiled under that TU's
++// optimize("s", on), then the command-line settings are restored. Same body. Owner check: the owner row 0x004538EB sets
++// `#pragma optimize("s",on)` itself (after its includes). `#pragma optimize("", on)` below returns to the command-line settings (VC7.1
++// has no push / pop for optimize), so a row that uses this opt-in must not carry a row-head optimize pragma before its include of
++// this header (nf189).
++#pragma optimize("s", on)
++inline COpinionSet::COpinionSet() : OpinionValues(5) {}
++#pragma optimize("", on)
++#endif
+ 
+ class CTCCreatureOpinionOfHero : public CTCBase {
+ #ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29

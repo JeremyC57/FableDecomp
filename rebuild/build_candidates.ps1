@@ -405922,6 +405922,13 @@ $catalog = @(
         TestSource = '00/97/CAIStateGroupCreatureTakeCover_MoveFromCoverToFiringPosition_0097a1b0_test.cpp'
         PassPattern = '0097a1b0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00700ae0'
+        Module = 'COpinionReactionManager'
+        Source = '00/70/COpinionReactionManager_GetOpinions_00700ae0.cpp'
+        TestSource = '00/70/COpinionReactionManager_GetOpinions_00700ae0_test.cpp'
+        PassPattern = '00700ae0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

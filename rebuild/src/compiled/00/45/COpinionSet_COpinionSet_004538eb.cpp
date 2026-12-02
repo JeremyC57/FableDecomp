@@ -16,18 +16,29 @@
 //   ??0?$vector@MV?$allocator@M@std@@@std@@QAE@IABMABV?$allocator@M@1@@Z (CArray<float>(n) forwards n and T(), engine/CArray.h);
 //   the landed row at 0x004516E7 is still labelled CTCEnemy::SetFaction and binders spell it Persist_Serialize / GetLookDirHelper
 //   (NAME_FIXES.tsv).
-#pragma optimize("s",on)
+// Header port (wfm4 OPIN, 2026-12-02; F-WFM2P1-1 / F-WFM2P1-2): the row-local `class COpinionSet` model and its strong out-of-line
+//   definition are gone. The constructor is the engine header's inline one (engine/CTCCreatureOpinionOfHero.h, opt-ins
+//   FABLE_RETAIL_COPINIONSET_CTOR_INDEX + the size-body FABLE_RETAIL_COPINIONSET_CTOR_SIZE_BODY, which compiles it under this TU's
+//   optimize("s", on)), so this object emits it as a pick-any COMDAT like every includer (GOTCHAS nf86 / nf88): the new row 0x00700AE0
+//   and the landed 0x00678760 / 0x00771660 then link beside it. The TU's own `optimize("s",on)` moves after the include (nf189).
 #define FABLE_RETAIL_CARRAY_SIZE_CTOR_FORCEINLINE
 #define FABLE_RETAIL_STLP_VECTOR_FILL_OUTOFLINE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
+#define FABLE_RETAIL_COPINIONSET_CTOR_INDEX
+#define FABLE_RETAIL_COPINIONSET_CTOR_SIZE_BODY
 
-#include "engine/CArray.h"
+#include <new>
+#include "engine/CTCCreatureOpinionOfHero.h"
+#pragma optimize("s",on)
 
-class COpinionSet {
-public:
-    COpinionSet();
-    CArray<float> OpinionValues;                                         // +0x00 (Ego_r.pdb; retail STLport vector 12 bytes)
-};
-
-COpinionSet::COpinionSet() : OpinionValues(5)
+namespace {
+// Fidelity: scaffolding, not retail (GOTCHAS nf86 / nf88; the 0x0042D910 / 0x00415B80 form): a placement construction through the
+//   header's inline constructor (declared __declspec(noinline) by the CTOR_INDEX opt-in), so this object emits the constructor out of
+//   line as a pick-any COMDAT. Internal to this TU (hashed name); never called.
+void ReferenceOpinionSetCtor(void* where)
 {
+    new (where) COpinionSet;
+}
 }

@@ -1,0 +1,9 @@
+own_new ns rc=0 
+004538eb RELOCATION_MATCH PASS COpinionSet::COpinionSet
+own_new st rc=0 
+004538eb RELOCATION_MATCH PASS COpinionSet::COpinionSet
+own_head ns rc=0 
+004538eb RELOCATION_MATCH PASS COpinionSet::COpinionSet
+own_head st rc=0 
+004538eb RELOCATION_MATCH PASS COpinionSet::COpinionSet
+ALLDONE

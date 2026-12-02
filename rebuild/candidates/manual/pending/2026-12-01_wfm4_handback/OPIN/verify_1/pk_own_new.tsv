@@ -1,0 +1,15 @@
+# leaf ??0COpinionSet@@QAE@XZ  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@M@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@M@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAMMV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@M@std@@QAEXPAMI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAM@std@@YAXPAM0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@MV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAMM@std@@YAXPAM00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAM@std@@YAXPAM0@Z
+EQ	EQ	0041971e	b	pickany	14	14	n	n	??1?$vector@MV?$allocator@M@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@M@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0?$CArray@M@@QAE@I@Z
+NOADDR	NOADDR	-	-	strong	14	-	n	n	?ReferenceOpinionSetCtor@?A0x9eaa4fdf@@YAXPAX@Z

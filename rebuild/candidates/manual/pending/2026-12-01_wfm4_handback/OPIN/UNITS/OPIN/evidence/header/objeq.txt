@@ -1,0 +1,5 @@
+00678760 symbols 68 nonequal 0
+00684420 symbols 22 nonequal 0
+00701590 symbols 51 nonequal 0
+0095ef80 symbols 71 nonequal 0
+007020d0 symbols 7 nonequal 0

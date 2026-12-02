@@ -1,0 +1,17 @@
+h_00677740 rc=0 
+00677740 MATCH PASS CReactionMatch_MRPyramid::GetMatchType
+o_00677740 rc=0 
+00677740 MATCH PASS CReactionMatch_MRPyramid::GetMatchType
+h_0065bffa rc=0 
+0065bffa RELOCATION_MATCH PASS CTCVillage::IsReportedOrUnreportedCrimeKnown
+o_0065bffa rc=0 
+0065bffa RELOCATION_MATCH PASS CTCVillage::IsReportedOrUnreportedCrimeKnown
+h_006de280 rc=0 
+006de280 RELOCATION_MATCH PASS CTCTrophy::TerminateMinigame
+o_006de280 rc=0 
+006de280 RELOCATION_MATCH PASS CTCTrophy::TerminateMinigame
+h_0097fea0 rc=0 
+0097fea0 RELOCATION_MATCH PASS CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp
+o_0097fea0 rc=0 
+0097fea0 RELOCATION_MATCH PASS CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp
+ALLDONE

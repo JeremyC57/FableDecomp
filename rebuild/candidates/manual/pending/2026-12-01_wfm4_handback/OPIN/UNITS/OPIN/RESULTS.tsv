@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004538eb	ACCEPT	??0COpinionSet@@QAE@XZ	??0COpinionSet@@QAE@XZ	WM4OPIN unit OPIN: owner port onto engine/CTCCreatureOpinionOfHero.h (opt-ins FABLE_RETAIL_COPINIONSET_CTOR_INDEX + new FABLE_RETAIL_COPINIONSET_CTOR_SIZE_BODY, HEADERS_OPIN.diff) with the nf86 / nf88 placement helper: the row-local COpinionSet model and its strong definition go, the leaf COMDAT goes NoDuplicates -> Any (raw-equal, 33 bytes), removing the HEAD LNK2005 against 0x00678760 and letting the new row 0x00700AE0 link beside it; real test on the engine header
