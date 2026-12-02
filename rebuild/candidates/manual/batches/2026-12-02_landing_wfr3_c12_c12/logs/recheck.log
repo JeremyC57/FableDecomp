@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0070d920   WARN STANDIN_LEAF ?Init@CAnimateThing@@QAEXABVCAnimInit@@@Z (catalog CTCAnimation::SetMainAnim; names another function)
+0070d920   RELOCATION_MATCH PASS   SetMainAnim
+00713010   RELOCATION_MATCH PASS   IsCameraToBeSetupDueToMovedSetupPositions
+00726660   WARN STANDIN_LEAF ??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z (catalog std::for_each; names another function)
+00726660   RELOCATION_MATCH PASS   for_each
+009cfb70   RELOCATION_MATCH PASS   PostInitEntries
+
+WINS: 4
+  0070d920 RELOCATION_MATCH CTCAnimation::?Init@CAnimateThing@@QAEXABVCAnimInit@@@Z
+  00713010 RELOCATION_MATCH NTCScriptedControl::CActionTalkBase::?IsCameraToBeSetupDueToMovedSetupPositions@CActionTalkBase@NTCScriptedControl@@ABE_NABVCCameraTag@CSubtitledMessage@@@Z
+  00726660 RELOCATION_MATCH std::??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z
+  009cfb70 RELOCATION_MATCH CBankFile::?PostInitEntries@CBankFile@@AAEXXZ

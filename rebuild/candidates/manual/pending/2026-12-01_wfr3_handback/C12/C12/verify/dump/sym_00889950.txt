@@ -1,0 +1,33 @@
+    Name: .file
+    Section: IMAGE_SYM_DEBUG (-2)
+    StorageClass: File (0x67)
+      FileName: Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfr3\C12\verify\work\wd_C12\00\88\00889950\00889950.cpp
+    Name: @comp.id
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    StorageClass: Static (0x3)
+    Name: @feat.00
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    StorageClass: Static (0x3)
+    Name: .drectve
+    Section: .drectve (1)
+    StorageClass: Static (0x3)
+      Selection: 0x0
+    Name: .debug$S
+    Section: .debug$S (2)
+    StorageClass: Static (0x3)
+      Selection: 0x0
+    Name: .text
+    Section: .text (3)
+    StorageClass: Static (0x3)
+      Selection: Any (0x2)
+    Name: ??$__copy@PAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@H@std@@YIPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+    Section: .text (3)
+    StorageClass: External (0x2)
+    Name: ??4CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEAAV01@ABV01@@Z
+    Section: IMAGE_SYM_UNDEFINED (0)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (4)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (3)

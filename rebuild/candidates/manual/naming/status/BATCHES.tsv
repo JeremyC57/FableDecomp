@@ -257,7 +257,6 @@ T1	signature	CAIStateGroup_NymphAttack	1	1	engine/CAIStateGroup_NymphAttack.h	00
 T1	signature	CAIStateGroup_RangedCombatUsePreferredFirePoint	1	1	engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h	0095d4c0
 T1	signature	CAIStateGroup_RecoverStealableItem	1	1	engine/CAIStateGroup_RecoverStealableItem.h	009652c0
 T1	signature	CActionInputControl	1	1	engine/CActionInputControl.h	00410120
-T1	signature	CActionTalkBase	1	1		00712340
 T1	signature	CBlurredAttitudesDef	1	1	engine/CBlurredAttitudesDef.h	0067c6d0
 T1	signature	CCRCSymbolMap	1	1	engine/CCRCSymbolMap.h	013d27e8
 T1	signature	CCharString	1	1		0099e5f0
@@ -365,7 +364,6 @@ T1	other	CTCInventoryItem	5	7	engine/CTCInventoryItem.h	005d8e50 005d97f0 005d98
 T1	other	CThingCreatureBase	5	8	engine/CThingCreatureBase.h	00661d20 00662a00 00662ef0 00662fa0 00666d10
 T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
 T1	other	remove_if	5	5		004b91a0 004b9250 00711800 007118c0 0073e790
-T1	other	CArray	4	4	engine/CArray.h	009b4b80 009b7b10 009e7680 00b83d30
 T1	other	CBaseIntelligentPointer	4	52		00a01b10 00a01b50 00a01b90 00a01c10
 T1	other	CCombatActionBase	4	10	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
 T1	other	CPlayerGui	4	6	engine/CPlayerGui.h	004374d0 00438010 00438440 00438570
@@ -382,6 +380,7 @@ T1	other	GFSerialiseMapBinaryOut	4	1		0045df1e 0067b8b0 0067b930 0067b9b0
 T1	other	NCreatureMode	4	3	engine/NCreatureMode.h	0085f120 0085f3e0 0085f600 0085fbc0
 T1	other	set	4	11		00514400 00738dc0 00826000 00ad3a10
 T1	other	CAFile	3	2	engine/CAFile.h	00998570 00999c50 00999cb0
+T1	other	CArray	3	3	engine/CArray.h	009b4b80 009e7680 00b83d30
 T1	other	CBankFile	3	4	engine/CBankFile.h	009cbb80 009ccdc0 009cd620
 T1	other	CBaseClass	3	9	engine/CBaseClass.h	0099a2d0 0099a2e0 01231710
 T1	other	CBaseObject	3	3	engine/CBaseObject.h	0099a380 0099a3b0 0099a430
@@ -413,7 +412,6 @@ T1	other	Transfer	3	3		004859ad 00580371 00800b90
 T1	other	C3DMeshFileRootChunk	2	1	engine/C3DMeshFileRootChunk.h	00a9b030 00a9b0c0
 T1	other	C3DVector	2	2	engine/C3DVector.h	00a13c60 00c25860
 T1	other	CAIStateGroup_ThrowLogsOnFire	2	2	engine/CAIStateGroup_ThrowLogsOnFire.h	00917050 009170b0
-T1	other	CAnimateThing	2	3	engine/CAnimateThing.h	0070d580 0070e8b0
 T1	other	CAnimationData	2	3		00a24d70 00a25b20
 T1	other	CBase	2	5		0084e420 0123a3e0
 T1	other	CBlendedEnvironmentTheme	2	3	engine/CBlendedEnvironmentTheme.h	006b5df0 008864a0
@@ -516,9 +514,9 @@ T1	other	CActionTurnToFacePosition	1	1		01265534
 T1	other	CActiveEntityScriptBase	1	35	engine/CActiveEntityScriptBase.h	00ce1110
 T1	other	CAnimFilterAnyGroup	1	1	engine/CAnimFilterAnyGroup.h	0127261c
 T1	other	CAnimFilterBase	1	1	engine/CAnimFilterBase.h	0122ffcc
+T1	other	CAnimateThing	1	2	engine/CAnimateThing.h	0070e8b0
 T1	other	CAnimationSet	1	1	engine/CAnimationSet.h	005dc340
 T1	other	CAppearanceModifierDef	1	1	engine/CAppearanceModifierDef.h	0045641a
-T1	other	CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature	1	1		00726160
 T1	other	CBS_Teacher	1	1		00e55ce0
 T1	other	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d58d0
 T1	other	CBankFileAsyncData	1	1	engine/CBankFileAsyncData.h	009d5620
@@ -1103,7 +1101,6 @@ T3	signature	CAIStateGroup_OpinionReactionRoot	1	1	engine/CAIStateGroup_OpinionR
 T3	signature	CAIStateGroup_UsesSeat	1	2	engine/CAIStateGroup_UsesSeat.h	009387c0
 T3	signature	CANavQuadTreeNode	1	1	engine/CANavQuadTreeNode.h	00a763f0
 T3	signature	CActionInputControl	1	1	engine/CActionInputControl.h	0040ed10
-T3	signature	CActionTalkBase	1	1		00713010
 T3	signature	CAnimSet	1	2	engine/CAnimSet.h	0070d030
 T3	signature	CAppearanceModifierDef	1	1	engine/CAppearanceModifierDef.h	0057a43e
 T3	signature	CAutoPickupBar	1	1		006543ff
@@ -1343,7 +1340,6 @@ T3	other	CEnvironmentSpellEffectInterpolator	6	7	engine/CEnvironmentSpellEffectI
 T3	other	CTCWeapon	6	9	engine/CTCWeapon.h	004d3c91 005da540 005da5a0 005da7f0 005daa00 005dad10
 T3	other	CWorld	6	7	engine/CWorld.h	0049c9b0 0049d850 0049d9b0 0049e7c0 004a08d0 004ae8d0
 T3	other	GFSerialiseVectorBinaryOut	6	6		0046486f 00465820 00468ee2 00469728 00475dc7 004e85dc
-T3	other	CAnimateThing	5	7	engine/CAnimateThing.h	0070d100 0070d8c0 0070d8e0 0070d900 0070d920
 T3	other	CBankFile	5	15	engine/CBankFile.h	009cbb90 009cc190 009cc1d0 009ce360 009cea70
 T3	other	CCharString	5	5		00403a00 00403a10 0099e500 0099ef90 0099f390
 T3	other	CQuestManager	5	6	engine/CQuestManager.h	004af280 004af6d0 004b02f0 004b0540 004b14f0
@@ -1353,6 +1349,7 @@ T3	other	CTCInventoryAbilities	5	6	engine/CTCInventoryAbilities.h	0041c965 0041c
 T3	other	CTCPerceiveThing	5	7	engine/CTCPerceiveThing.h	00661600 00744830 007449b0 007449e0 00744d00
 T3	other	CThingAICreature	5	9	engine/CThingAICreature.h	00512210 00512260 008300d0 008300e0 008300f0
 T3	other	TransferVector	5	5		0049b8d0 006192f0 00619710 006197d0 00619890
+T3	other	CAnimateThing	4	6	engine/CAnimateThing.h	0070d100 0070d8c0 0070d8e0 0070d900
 T3	other	CDefinitionManager	4	5	engine/CDefinitionManager.h	009acca0 009ad2e0 009ad9e0 009ada10
 T3	other	CDisplayManager	4	4	engine/CDisplayManager.h	009be800 009be8f0 009bf160 009bf220
 T3	other	CEdgeStipVertexArray	4	4	engine/CEdgeStipVertexArray.h	00bfbe40 00bfbf40 00bfc040 00bfc140
@@ -1468,7 +1465,6 @@ T3	other	NAnimationEvents	2	6		006f90b0 006f90c0
 T3	other	PerCreatureInfo	2	4		0078e4a0 00793a80
 T3	other	TeleportData	2	2		00d15170 00d18c50
 T3	other	TransferMap	2	2		00475026 0047550f
-T3	other	_For_each	2	2		00726660 00727500
 T3	other	basic_string	2	3		00777db0 00777f80
 T3	other	fill	2	2		0065572d 00a32100
 T3	other	make_heap	2	2		005f93c1 005f93e6
@@ -1816,6 +1812,7 @@ T3	other	LHHttp2	1	1	engine/LHHttp2.h	0083ea50
 T3	other	NThingShot	1	1		007bedf0
 T3	other	PeekTCDriver	1	1		00617d30
 T3	other	TransferVectorOfSubComponents	1	1		00f274d0
+T3	other	_For_each	1	1		00727500
 T3	other	for_each	1	1		006fce00
 T3	other	remove_if	1	3		00a155c0
 T3	standin	T	1030	1030		004036a0 00404940 00405730 0040e010 0040e480 00410090 00415ae0 00415e84 004193c4 004195f8 0041c580 00428d39 00428ef4 004293db 004293f2 00429403 004295fa 00429db7 0042f804 0042feac 00434950 00436140 00436170 004361b0 00437460 004379a0 0043c440 0043c4d0 0043c560 0043c590 0043c620 0043c660 0043c6b0 0043c740 0043c7d0 0043c850 0043ccb0 0043d0c0 0043e170 0043e390 0043e3b0 0043f700 0043fdc0 0043fe80 00440020 0044b880 00450c72 0047b970 004852fb 004853d8 004853e9 0048544c 0048db08 0049373e 0049374f 00493760 0049ac60 0049ac80 0049aca0 0049b060 0049d210 004a78f0 004a7ee0 004a83a0 004a8430 004a8490 004a9090 004aca70 004aefa0 004ba740 004c3830 004c75a0 004cb450 004cb770 004cc3b0 004d744a 004d796e 004d79c6 004d79d7 004d79e8 004dac5e 004dacaa 004dadca 004dae1d 004db70f 004dbee7 004de65d 004de6b3 004de73e 004fae90 0050bd80 0050ed10 00511d40 005297a0 0053cdc3 0053cde1 0053cdf2 0053ce17 0053ce24 0053ce2b 0053ce5f 0053ce66 0053ce6d 0053e880 0053e8b0 0053fc00 00543ac0 00543ad0 0054e550 00550800 00550b80 00550b90 00550ba0 00550bb0 00550bc0 00550bd0 00554130 00554140 00555100 00555110 00556330 005590b0 00559690 005596a0 005596b0 005596c0 0055a330 0055a360 0055a370 00564bb0 00565530 00565f90 00566320 0056a760 0056a810 0056c7a0 00578cb2 00578ce6 00578d41 00578d52 00578dda 00578e1c 00578e22 00578e39 0057f0d7 0057f0e8 0057f1c7 0057f1f6 0057f425 0057f504 00581928 00592424 00592875 00592886 00592897 0059aa32 0059aae8 0059ab1f 0059ab30 0059b6ed 005b1255 005b167f 005b16e8 005b172e 005ba1cc 005ba3e4 005c0822 005cbf2e 005cc5e8 005d80f3 005d82bd 005d8cb0 005df4b0 005dfc70 005f7aa6 005f7d41 005f7d52 005f7d63 005f7d74 005f7dc3 005f7e12 006144b0 0061a0c0 0061a160 0062eae0 00637140 00654f34 00654f46 00654f57 00656ecc 006571b7 0065d966 00668850 0066bfb0 0067f560 00680440 00680450 00685130 00685150 00685230

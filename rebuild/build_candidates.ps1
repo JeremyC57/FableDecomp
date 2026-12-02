@@ -35489,7 +35489,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070d920'
-        Module = 'CTCAnimation'
+        Module = 'CAnimateThing'
         Source = '00/70/CTCAnimation_SetMainAnim_0070d920.cpp'
         TestSource = '00/70/CTCAnimation_SetMainAnim_0070d920_test.cpp'
         PassPattern = '0070d920_TEST PASS'

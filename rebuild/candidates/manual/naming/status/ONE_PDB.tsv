@@ -2183,6 +2183,7 @@ address	set	witnessed_by_other_row	symbol
 00724be0	fablewin	n	?GetLastRHSet@CTCPhysicsStandard@@UBEABVCRightHandedSet@@XZ
 00724c00	fablewin	n	?IsAffectedByGravity@CTCPhysicsStandard@@UBE_NXZ
 00724c20	fablewin	n	?IsAffectedByWind@CTCPhysicsStandard@@UBE_NXZ
+00726160	fablewin	y	??RCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@QBEXPAVCThing@@@Z
 007284e0	fablewin	n	?IsComponentSerialisable@CTCRandomAppearanceMorph@@UBE_NXZ
 007299f0	fablewin	n	?HasFrameUpdate@CTCCreatureExpression@@UBE_NXZ
 0072a410	fablewin	n	?IsSerialiseCreatable@CTCActionUseScriptedHook@@UBE_NXZ

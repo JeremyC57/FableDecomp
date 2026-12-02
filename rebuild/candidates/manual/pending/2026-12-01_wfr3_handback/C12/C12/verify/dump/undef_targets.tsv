@@ -1,0 +1,10 @@
+??$sort@PAU?$pair@KK@std@@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@0V?$CKeyPairCompareLess@KK@@@Z	009b85a0
+??4CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEAAV01@ABV01@@Z	006b5df0
+??RCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@QBEXPAVCThing@@@Z	
+?CameraSetupHorizontalTolerance@@3MB	012654ec
+?CameraSetupVerticalTolerance@@3MB	012654e8
+?DeallocateUnusedMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ	009b7b10
+?GetCameraSetupPositions@CActionTalkBase@NTCScriptedControl@@ABEXABVCCameraTag@CSubtitledMessage@@AAPBVCThing@@AAVC3DVector@@12@Z	00712340
+?PackRuntimeData@CBankFile@@AAEXXZ	009cd740
+?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z	0070d580
+__fltused	

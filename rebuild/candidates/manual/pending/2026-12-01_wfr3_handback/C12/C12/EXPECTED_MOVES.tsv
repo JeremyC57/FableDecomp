@@ -1,0 +1,9 @@
+address	from	to
+0x0070D580	split_fixable	agree_pdb
+0x0070D920	split_fixable	agree_pdb
+0x00712340	split_fixable	agree_pdb
+0x00713010	split_fixable	agree_pdb
+0x00726160	split_fixable	agree_pdb
+0x00726660	split_fixable	agree_pdb
+0x00889950	standin	agree_std
+0x009B7B10	split_fixable	agree_pdb

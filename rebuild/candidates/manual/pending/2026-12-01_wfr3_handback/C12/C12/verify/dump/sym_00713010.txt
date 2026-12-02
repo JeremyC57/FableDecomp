@@ -1,0 +1,90 @@
+    Name: .file
+    Section: IMAGE_SYM_DEBUG (-2)
+    StorageClass: File (0x67)
+      FileName: Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfr3\C12\verify\work\wd_C12\00\71\00713010\00713010.cpp
+    Name: @comp.id
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    StorageClass: Static (0x3)
+    Name: @feat.00
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    StorageClass: Static (0x3)
+    Name: .drectve
+    Section: .drectve (1)
+    StorageClass: Static (0x3)
+      Selection: 0x0
+    Name: .debug$S
+    Section: .debug$S (2)
+    StorageClass: Static (0x3)
+      Selection: 0x0
+    Name: .text
+    Section: .text (3)
+    StorageClass: Static (0x3)
+      Selection: Any (0x2)
+    Name: _fabsf
+    Section: .text (3)
+    StorageClass: External (0x2)
+    Name: __fltused
+    Section: IMAGE_SYM_UNDEFINED (0)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (4)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (3)
+    Name: .text
+    Section: .text (5)
+    StorageClass: Static (0x3)
+      Selection: Any (0x2)
+    Name: _sqrtf
+    Section: .text (5)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (6)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (5)
+    Name: .text
+    Section: .text (7)
+    StorageClass: Static (0x3)
+      Selection: Any (0x2)
+    Name: ??0C3DVector@@QAE@XZ
+    Section: .text (7)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (8)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (7)
+    Name: .text
+    Section: .text (9)
+    StorageClass: Static (0x3)
+      Selection: Any (0x2)
+    Name: ??0C3DVector@@QAE@MMM@Z
+    Section: .text (9)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (10)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (9)
+    Name: .text
+    Section: .text (11)
+    StorageClass: Static (0x3)
+      Selection: NoDuplicates (0x1)
+    Name: ?IsCameraToBeSetupDueToMovedSetupPositions@CActionTalkBase@NTCScriptedControl@@ABE_NABVCCameraTag@CSubtitledMessage@@@Z
+    Section: .text (11)
+    StorageClass: External (0x2)
+    Name: ?CameraSetupHorizontalTolerance@@3MB
+    Section: IMAGE_SYM_UNDEFINED (0)
+    StorageClass: External (0x2)
+    Name: ?CameraSetupVerticalTolerance@@3MB
+    Section: IMAGE_SYM_UNDEFINED (0)
+    StorageClass: External (0x2)
+    Name: ?GetCameraSetupPositions@CActionTalkBase@NTCScriptedControl@@ABEXABVCCameraTag@CSubtitledMessage@@AAPBVCThing@@AAVC3DVector@@12@Z
+    Section: IMAGE_SYM_UNDEFINED (0)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (12)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (11)

@@ -9320,7 +9320,7 @@ address	symbol	status	leaf_given
 0070d8c0	?RemoveCombinationAnimsOfType@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	RELOCATION_MATCH	RemoveCombinationAnimsOfType
 0070d8e0	?RemoveCombinationAnim@CTCAnimation@@QAEXPAUCCountedPointer@@@Z	RELOCATION_MATCH	RemoveCombinationAnim
 0070d900	?AddChild@CSpellContainerList@@QAEXPAUCComponentPtr@@@Z	RELOCATION_MATCH	AddChild
-0070d920	?op_del@@YGXPAX@Z	RELOCATION_MATCH	SetMainAnim
+0070d920	?Init@CAnimateThing@@QAEXABVCAnimInit@@@Z	RELOCATION_MATCH	?Init@CAnimateThing@@QAEXABVCAnimInit@@@Z
 0070e520	?UpdateCachedAnims@CAnimateThing@@QAEXXZ	RELOCATION_MATCH	UpdateCachedAnims
 0070e650	?GetInterpolatedMeshAnim@CAnimateThing@@QAEXPAVC3DAnimationBlendState@@M@Z	RELOCATION_MATCH	GetInterpolatedMeshAnim
 0070e680	?GetPMeshAnims@CAnimateThing@@QAEXPAPAVC3DAnimationBlendState@@0@Z	RELOCATION_MATCH	GetPMeshAnims
@@ -9376,7 +9376,7 @@ address	symbol	status	leaf_given
 00712ce0	?TerminateActionByName@CTCScriptedControl@@QAE_NABVCCharString@@@Z	RELOCATION_MATCH	TerminateActionByName
 00712d70	?IsActionRunning@CTCScriptedControl@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	?IsActionRunning@CTCScriptedControl@@QBE_NABVCCharString@@@Z
 00712df0	??0CActionTalkedTo@@QAE@PAVCThing@@PAVCBaseObject@@@Z	RELOCATION_MATCH	??0CActionTalkedTo@
-00713010	?IsCameraToBeSetupDueToMovedSetupPositions@CActionTalkBase@NTCScriptedControl@@QBE_NABUCCameraTag@CSubtitledMessage@2@@Z	RELOCATION_MATCH	IsCameraToBeSetupDueToMovedSetupPositions
+00713010	?IsCameraToBeSetupDueToMovedSetupPositions@CActionTalkBase@NTCScriptedControl@@ABE_NABVCCameraTag@CSubtitledMessage@@@Z	RELOCATION_MATCH	?IsCameraToBeSetupDueToMovedSetupPositions@CActionTalkBase@NTCScriptedControl@@ABE_NABVCCameraTag@CSubtitledMessage@@@Z
 00713180	??0CActionSummonerLightningAttackTarget@NTCScriptedControl@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CActionSummonerLightningAttackTarget
 00713200	??0CActionPickUpGenericBox@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CActionPickUpGenericBox@
 00713240	?Update@CActionTalkedTo@@QAEXXZ	RELOCATION_MATCH	Update
@@ -9607,7 +9607,7 @@ address	symbol	status	leaf_given
 00725ef0	?CTCPhysicsControlled_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsControlled@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00726340	??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??RCApplyAdditionalPlayerImpulseIfTooClose
 00726610	?for_each@@YI?AVCApplyAdditionalPlayerImpulseIfTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	RELOCATION_MATCH	for_each
-00726660	??$for_each@PAPAVCThing@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThing@@0V1@@Z	RELOCATION_MATCH	for_each
+00726660	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z	RELOCATION_MATCH	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z
 007266c0	??0CTCPhysicsNavigator@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CTCPhysicsNavigator
 00726700	?ResetPosition@CTCPhysicsNavigator_Methods@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	ResetPosition
 00726750	?CTCPhysicsNavigator_SetPosition@@YIXPAXHPBUVec3@@@Z	RELOCATION_MATCH	SetPosition
@@ -28872,3 +28872,4 @@ address	symbol	status	leaf_given
 00c0af90	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainTarget@CAudioParamBlock@@UAEMK@Z
 01210e95	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainTarget@CAudioParamBlock@@UAEMK@Z
 0043a2a0	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z	RELOCATION_MATCH	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z
+009cfb70	?PostInitEntries@CBankFile@@AAEXXZ	RELOCATION_MATCH	?PostInitEntries@CBankFile@@AAEXXZ

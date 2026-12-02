@@ -1941,7 +1941,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2225	c630	00632830	??$GFSerialiseMapBinaryIn@JW4ETableSprites@@...@@	open	??$GFSerialiseMapBinaryIn@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@@Z || ??$GFSerialiseMapBinaryIn@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSpr
 2227	c631	00c59c60	?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	partial	?SetVibrato@CCodaVoice@@ || ?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z
 2228	c631	00c59b00	?SecondsToMixBlocks@@YAJM@Z	partial	?TimeToFrames@CSalBaseVoice@@KAHM@Z
-2229	c631	00726660	??$for_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z	open	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z || for_each
+2229	c631	00726660	??$for_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z	open	??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z
 2230	c631	00686ae0	?GetThingManager@CTCBase@@IAEAAVCThingManager@@XZ	closed	
 2231	c631	006afd40	?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ	open	?GetThingSearchTools@CTCPhysicsBase@@IBEABVCThingSearchTools@@XZ
 2232	c631	0091a6f0	?IsInWorkHours@?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@IBE_NXZ	closed	
@@ -5139,7 +5139,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7062	land1011v	006cade0	??4?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEAAV01@ABV01@@Z	partial	??4?$CRetailVector@UCCompositeBlendDesc@N00bee420@@@N00bee420@@QAEAAU01@ABU01@@Z || ??4?$CRetailVector@VCCompositeBlendDesc@@@@QAEAAU0@ABU0@@Z || ??4?$vector@UCCompositeBlendDesc@FableAssign_006cade0@@@FableAssign_006cade0@@QAEAAU01@ABU01@@Z || ??4CSurfaceList@@QAEAAU0@ABU0@@Z
 7063	land1011v	006cb6e0	?GetNearbyWanderPosition@CTCCreatureNavigation@@QBE_NABVC3DVector@@MAAV2@_N@Z	closed	
 7064	land1011v	0070b8a0	?clear@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXXZ	partial	?clear@?$_List_base@VCAnimSet@@@@QAEXXZ || ?clear@CAnimSetList@@QAEXXZ || ?clear@CRetailList_NavigatorQueue@@QAEXXZ || @CActiveFile_base_Cleanup@4 || @base_70b8a0@4 || Clear
-7065	land1011v	0070d580	?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z	partial	?gd_sub@@YGHPAXHH@Z
+7065	land1011v	0070d580	?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z	closed	
 7066	land1011v	0072f0e0	?SetRespawnable@CTCDummyVillager@@QAEX_N@Z	partial	EnableNavigator
 7067	land1011v	0072f750	?CreateVillager@CTCDummyVillager@@QAEPAVCThingAICreature@@AAVCTCVillage@@ABVC3DVector@@_N@Z	closed	
 7068	land1011v	0073a8a0	?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z	partial	?HasMode@CTCCreatureModeManager@@QAE_NJ@Z || ?HasMode@CTCCreatureModeManager@@QAE_NK@Z || IsModeActive

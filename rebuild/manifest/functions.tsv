@@ -18424,7 +18424,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0070d8c0	RemoveCombinationAnimsOfType	CTCAnimation	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d8c0.cpp
 0070d8e0	RemoveCombinationAnim	CTCAnimation	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d8e0.cpp
 0070d900	AddChild	NUISystem::CSpellContainerList	__thiscall	void	2	CSpellContainerList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CSpellContainerList_AddChild_0070d900.cpp
-0070d920	SetMainAnim	CTCAnimation	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\global_operatordelete_0070d920.cpp
+0070d920	Init	CAnimateThing	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\global_operatordelete_0070d920.cpp
 0070d940	CalcInterpolatedMeshAnim	CAnimateThing	__thiscall	C3DAnimationBlendState	4	CAnimateThing *,CCompleteAnimation *,CDelayedAnimation *,float	1	yes	accepted									
 0070e2a0	CalcCachedAnims	CAnimateThing	__thiscall	void	1	CAnimateThing *	1	yes	accepted									
 0070e520	UpdateCachedAnims	CAnimateThing	__thiscall	void	1	CAnimateThing *	1	yes	accepted									
@@ -18968,7 +18968,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00726160	operator()	CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature	__thiscall	void	2	CApplyAdditionalImpulseIfInCombatAndTooClose *,CThing *	1	yes	accepted									
 00726340	operator()	CApplyAdditionalPlayerImpulseIfTooClose	__thiscall	void	2	CApplyAdditionalPlayerImpulseIfTooClose *,CThing *	1	yes	accepted									
 00726610	for_each	_global	__fastcall	CApplyAdditionalImpulseIfInCombatAndTooClose	3	CThingCreatureBase * *,CThingCreatureBase * *,CApplyAdditionalImpulseIfInCombatAndTooClose	1	yes	accepted									
-00726660	for_each	std	__fastcall	CAddDefNamesToComboBox	3	pair<long,CCharString> *,pair<long,CCharString> *,CAddDefNamesToComboBox	1	yes	accepted									
+00726660	_For_each	std	__fastcall	CAddDefNamesToComboBox	3	pair<long,CCharString> *,pair<long,CCharString> *,CAddDefNamesToComboBox	1	yes	accepted									
 007266c0	CTCPhysicsNavigator	CTCPhysicsNavigator	__thiscall	undefined	2	CTCPhysicsBase *,CThing *	0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\72\0x007266C0_CTCPhysicsBase_CTCPhysicsBase.cpp				
 00726700	ResetPosition	CTCPhysicsNavigator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00726750	SetPosition	CTCPhysicsNavigator	__thiscall	void	2	CTCPhysicsNavigator *,C3DVector *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\72\CTCPhysicsNavigator_SetPosition_00726750.cpp

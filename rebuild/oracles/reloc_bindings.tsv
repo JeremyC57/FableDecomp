@@ -2259,7 +2259,6 @@ __CIfmod	00bfeb28	006f99b0
 ??1CAnimateThing@@QAE@XZ	0070ba90	0070bb80
 ?Insert@SubList@@QAEXPAUCCountedPointer@@@Z	00711800	0070d8c0
 ?Push@CSubList@@QAEXPAUCComponentPtr@@@Z	007118c0	0070d900
-?gd_sub@@YGHPAXHH@Z	0070d580	0070d920
 ?CalcCachedAnims@CAnimateThing@@ABEXXZ	0070e2a0	0070e520
 ?g_ValidateAnimationStates@@3_NA	013b86c9	0070e520
 ?UpdateCachedAnims@CAnimateThing@@QAEXXZ	0070e520	0070e650
@@ -8738,7 +8737,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@ABV0@@Z	0065d89b	0065f96d
 ??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z	0065f116	0065f96d
 ??RCCollectEventNames@@QAEXABVCEvent@NAnimationEvents@@@Z	006fcc80	006fce00
-??RCApplyAdditionalImpulseIfInCombatAndTooClose@@QAEXPAVCThing@@@Z	00726160	00726660
 ?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@@std@@_N@2@ABVCCharString@@@Z	004ac380	004b9f10
 ?__unguarded_linear_insert@std@@YIXPAU?$pair@JJ@1@U21@USKeyEntryALess@@@Z	005f7cd0	005f85ab
 ?__unguarded_linear_insert@std@@YIXPAU?$pair@JJ@1@U21@USKeyEntryBLess@@@Z	005f7d15	005f85f1
@@ -14058,7 +14056,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__inplace_stable_sort@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@VCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@0VCAnimSetItPriorityLessThan@@@Z	00711640	00711b80
 ?IsAbleToMove@@YI_NPAVCThing@@@Z	0085f3e0	0096ee90
 ?RemoveMovementBlockingModes@@YIXPAVCThing@@@Z	0085f600	0096ee90
-?GetCameraSetupPositions@CActionTalkBase@NTCScriptedControl@@QBEXABUCCameraTag@CSubtitledMessage@2@AAPBVCThing@@AAVC3DVector@@12@Z	00712340	00713010
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180
 ?OnEntityInterrupted@CQuestManager@@QAEXAAVCThing@@@Z	004afbb0	00713850
 ??0CActionTalkedTo@NTCScriptedControl@@QAE@PAVCThing@@PAVCBaseObject@@@Z	00712df0	00714d30
@@ -32514,7 +32511,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?SetEngineThemeAtIncludingExtraCells@CMap@@IAEXJJKK@Z	0081ef30	0081f240
 ?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	0081fa90	00820140
 ??$for_each@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCAddFreeSeatToList@@@std@@YI?AVCAddFreeSeatToList@@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@0V1@@Z	00938e90	00938bf0
-?DeallocateUnusedMemory@CCRCVectorMap@@QAEXXZ	009b7b10	009cfb70
 ?PackRuntimeData@CBankFile@@AAEXXZ	009cd740	009cfb70
 ?CalculateInternalChecksum@CInputManager@@QBEKXZ	009f5170	009f5650
 ?SetEventsFromEventPackage@CInputManager@@IAEXABVCInputEventPackage@@@Z	009f54d0	009f5650
@@ -40824,3 +40820,4 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?Transfer@CKrakenDef@@UAEXAAVCPersistContext@@@Z	004e80e3	004def86
 ?Copy@CKrakenDef@@UAEXPBVCDefClassBase@@@Z	004e3168	004def86
 ?GetSizeofClass@CKrakenDef@@UAEKXZ	004defa3	004def86
+??RCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@QBEXPAVCThing@@@Z	00726160	00726660

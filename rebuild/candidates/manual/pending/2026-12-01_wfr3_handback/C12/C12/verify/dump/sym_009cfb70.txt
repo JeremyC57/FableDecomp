@@ -1,0 +1,87 @@
+    Name: .file
+    Section: IMAGE_SYM_DEBUG (-2)
+    StorageClass: File (0x67)
+      FileName: Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfr3\C12\verify\work\wd_C12\00\9c\009cfb70\009cfb70.cpp
+    Name: @comp.id
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    StorageClass: Static (0x3)
+    Name: @feat.00
+    Section: IMAGE_SYM_ABSOLUTE (-1)
+    StorageClass: Static (0x3)
+    Name: .drectve
+    Section: .drectve (1)
+    StorageClass: Static (0x3)
+      Selection: 0x0
+    Name: .debug$S
+    Section: .debug$S (2)
+    StorageClass: Static (0x3)
+      Selection: 0x0
+    Name: .text
+    Section: .text (3)
+    StorageClass: Static (0x3)
+      Selection: Any (0x2)
+    Name: ?begin@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@XZ
+    Section: .text (3)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (4)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (3)
+    Name: .text
+    Section: .text (5)
+    StorageClass: Static (0x3)
+      Selection: Any (0x2)
+    Name: ?end@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEPAU?$pair@KK@2@XZ
+    Section: .text (5)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (6)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (5)
+    Name: .text
+    Section: .text (7)
+    StorageClass: Static (0x3)
+      Selection: Any (0x2)
+    Name: ??_I@YGXPAXIHP6EX0@Z@Z
+    Section: .text (7)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (8)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (7)
+    Name: .text
+    Section: .text (9)
+    StorageClass: Static (0x3)
+      Selection: Any (0x2)
+    Name: ?Update@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QAEXXZ
+    Section: .text (9)
+    StorageClass: External (0x2)
+    Name: ??$sort@PAU?$pair@KK@std@@V?$CKeyPairCompareLess@KK@@@std@@YIXPAU?$pair@KK@0@0V?$CKeyPairCompareLess@KK@@@Z
+    Section: IMAGE_SYM_UNDEFINED (0)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (10)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (9)
+    Name: .text
+    Section: .text (11)
+    StorageClass: Static (0x3)
+      Selection: NoDuplicates (0x1)
+    Name: ?PostInitEntries@CBankFile@@AAEXXZ
+    Section: .text (11)
+    StorageClass: External (0x2)
+    Name: ?PackRuntimeData@CBankFile@@AAEXXZ
+    Section: IMAGE_SYM_UNDEFINED (0)
+    StorageClass: External (0x2)
+    Name: ?DeallocateUnusedMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ
+    Section: IMAGE_SYM_UNDEFINED (0)
+    StorageClass: External (0x2)
+    Name: .debug$F
+    Section: .debug$F (12)
+    StorageClass: Static (0x3)
+      Selection: Associative (0x5)
+      AssocSection: .text (11)

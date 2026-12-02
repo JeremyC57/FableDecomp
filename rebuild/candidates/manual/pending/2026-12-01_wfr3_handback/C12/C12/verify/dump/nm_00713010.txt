@@ -1,0 +1,11 @@
+00000000 T ??0C3DVector@@QAE@MMM@Z
+00000000 T ??0C3DVector@@QAE@XZ
+         U ?CameraSetupHorizontalTolerance@@3MB
+         U ?CameraSetupVerticalTolerance@@3MB
+         U ?GetCameraSetupPositions@CActionTalkBase@NTCScriptedControl@@ABEXABVCCameraTag@CSubtitledMessage@@AAPBVCThing@@AAVC3DVector@@12@Z
+00000000 T ?IsCameraToBeSetupDueToMovedSetupPositions@CActionTalkBase@NTCScriptedControl@@ABE_NABVCCameraTag@CSubtitledMessage@@@Z
+00600c05 a @comp.id
+00000001 a @feat.00
+         U __fltused
+00000000 T _fabsf
+00000000 T _sqrtf
