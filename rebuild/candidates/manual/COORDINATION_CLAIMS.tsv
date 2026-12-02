@@ -1400,3 +1400,4 @@ date	account	item	kind	status	note
 2026-12-02	B	0x008D9650	author	claimed	Verify the OnDeactivate caller of the icicle range-copy owner at 008E34C0.
 2026-12-02	B	0x00A21730	author	done	Verified 100 bytes with the navigation-width unit and the production-linked fixture.
 2026-12-02	B	0x00A57A40	author	done	Verified 130 bytes with the navigation-width unit and the production-linked fixture.
+2026-12-02	B	0x008E4500	author	claimed	Reconcile the existing strong Ice Troll loop constructor with the physical FrameUpdate translation unit. The native combined link exposed both definitions.

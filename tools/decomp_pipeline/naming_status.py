@@ -358,13 +358,16 @@ ANON = re.compile(r"\?A0x[0-9a-fA-F]{8}@")   # per-TU anonymous-namespace hash (
 
 
 def anonymous_aliases(names, pdb, descriptive="", self_leaf=""):
-    """Group path-hash variants only among the spellings measured at one address."""
+    """Resolve TU-hash variants using measurements and curated donor evidence at one address."""
     groups = collections.defaultdict(list)
     for name in names:
         if ANON.search(name):
             groups[ANON.sub("?A0x@", name)].append(name)
     aliases = {}
-    for variants in groups.values():
+    for signature, variants in groups.items():
+        if descriptive in pdb and ANON.sub("?A0x@", descriptive) == signature:
+            aliases.update((s, descriptive) for s in variants if s != descriptive)
+            continue
         if len(variants) < 2:
             continue
         representative = next((s for s in variants if s in pdb), None)
@@ -505,7 +508,7 @@ def main():
         # registered best guess, then the self) so a hash difference alone is not counted as a split (Codex p29 landing).
         dsym = descr.get(t.lower().replace("0x", "").zfill(8), "")
         for variant, representative in anonymous_aliases(sp, pdb, dsym, self_leaf).items():
-            sp[representative] |= sp.pop(variant)
+            sp.setdefault(representative, set()).update(sp.pop(variant))
         if t in ent and self_how != "full": unmeasured[self_how] += 1
         if not sp:
             status[t] = "unmeasured"

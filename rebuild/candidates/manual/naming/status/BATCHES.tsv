@@ -1572,6 +1572,7 @@ T3	other	CIsHitEventBlocked	1	1		00810f50
 T3	other	CIsHitEventHitByShot	1	1		00810f70
 T3	other	CIsHitEventHitByThingWithScriptName	1	1		00811100
 T3	other	CIsSeatWithSpaceOwnedBy	1	1		00945e70
+T3	other	CIsUsableIciclePoint	1	2		008e2e40
 T3	other	CIsVeryCloseMotionlessCreature	1	1	engine/CIsVeryCloseMotionlessCreature.h	00942230
 T3	other	CItem	1	1	engine/CItem.h	005bec40
 T3	other	CJoystick	1	1	engine/CJoystick.h	009e4470
@@ -4763,7 +4764,6 @@ T3	-	CIntelligentPointer_00c1fe00	1	2		00c1fe00
 T3	-	CInterpolatedFloat_00c3a950	1	4		00c3a950
 T3	-	CInventoryItem_00c27a60	1	2		00c27a60
 T3	-	CIsNearCampfireWithSpace	1	2	engine/CIsNearCampfireWithSpace.h	00939a50
-T3	-	CIsUsableIciclePoint	1	2		008e2e40
 T3	-	CItemDispatcher	1	3		00c10140
 T3	-	CItemTable	1	2		00c34870
 T3	-	CItemVisitor	1	3		012b260c

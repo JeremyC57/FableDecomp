@@ -29,3 +29,14 @@ class AnonymousAliasTests(unittest.TestCase):
         other_address = symbol.replace('1234abcd', 'bbbbbbbb')
         self.assertEqual(anonymous_aliases([symbol], {other_address}), {})
         self.assertEqual(anonymous_aliases([symbol, symbol.replace('1234abcd', '123')], set()), {})
+
+    def test_curated_pdb_hash_at_same_address(self):
+        donor = '??RFilter@?A0x1234abcd@@QBE_NABVCPoint@@@Z'
+        measured = donor.replace('1234abcd', '9876abcd')
+        self.assertEqual(anonymous_aliases([measured], {donor}, donor), {measured: donor})
+        self.assertEqual(anonymous_aliases([measured], {donor}), {})
+        self.assertEqual(anonymous_aliases([measured], set(), donor), {})
+        for distinct in (donor.replace('Filter@', 'Filter@Game@'),
+                         donor.replace('QBE', 'QAE'), donor.replace('ABV', 'ABU'),
+                         donor.replace('Point', 'Point2D')):
+            self.assertEqual(anonymous_aliases([measured], {distinct}, distinct), {})

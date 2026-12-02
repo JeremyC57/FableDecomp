@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h
++++ b/rebuild/include/engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h
+@@ -23,6 +23,9 @@
+         C3DVector Position;
+     };
+     virtual void FrameUpdate();
++#ifdef FABLE_RETAIL_ICICLE_ASSAULT_DEACTIVATE
++    virtual void OnDeactivate();
++#endif
+ private:
+     bool IsTimeToQuit() const {
+         return Timer > CMainGameComponent::GetConstantFPS() * PDef->SecondsForIcicleAssault && Icicles.empty();
