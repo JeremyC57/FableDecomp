@@ -1129,3 +1129,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00EB5750	author	claimed	park50 closest recorded matches, FullDecomp-B
 2026-12-02	B	0x00F277F0	author	claimed	park50 closest recorded matches, FullDecomp-B
 2026-12-02	B	0x01212472	author	claimed	park50 closest recorded matches, FullDecomp-B
+2026-12-02	B	0x005B9641	author	released	Historical match belongs to a helper, not the primary.
+2026-12-02	B	0x00A90260	author	claimed	park50: two operand bytes differ in pass24.
