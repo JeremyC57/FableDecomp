@@ -4265,9 +4265,9 @@ address	set	witnessed_by_other_row	symbol
 00a73c80	fablewin	n	?Update@?$CVectorMap@JVC3DMeshVolume@@V?$CKeyPairCompareLess@JVC3DMeshVolume@@@@@@QAEXXZ
 00a73ca0	fablewin	n	?Update@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QAEXXZ
 00a74940	fablewin	y	?reserve@?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXI@Z
-00a7b930	fablewin	n	?HasNeighbours@CNavQuadTreeNode@@UBE_NXZ
-00a7b940	fablewin	n	?GetRegionID@CNavQuadTreeNode@@UBEJXZ
-00a7b950	fablewin	n	?GetNodeType@CNavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+00a7b930	fablewin	y	?HasNeighbours@CNavQuadTreeNode@@UBE_NXZ
+00a7b940	fablewin	y	?GetRegionID@CNavQuadTreeNode@@UBEJXZ
+00a7b950	fablewin	y	?GetNodeType@CNavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
 00a7d950	fablewin	n	?MakeRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 00a7d960	fablewin	n	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 00a7dbf0	fablewin	y	?push_back@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXABQBVCANavQuadTreeNode@@@Z

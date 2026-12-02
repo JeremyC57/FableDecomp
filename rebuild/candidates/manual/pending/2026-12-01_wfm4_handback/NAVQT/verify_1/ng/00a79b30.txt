@@ -1,0 +1,19 @@
+00a79b30 CNavQuadTreeNode::Initialise RELOCATION_MATCH
+OK   00a75ca0 +19e   agree_pdb        ?SetTLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+OK   00a75ce0 +2b0   agree_pdb        ?SetTRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+OK   00a75d20 +3c2   agree_pdb        ?SetBLNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+OK   00a75d60 +4d4   agree_pdb        ?SetBRNode@CNavQuadTreeNode@@IAEXPAVCANavQuadTreeNode@@@Z
+OK   00a76370 +1ee   agree_pdb        ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+OK   00a76640 +2c    agree_pdb        ?GoToHigherDetail@CNavQuadTreeNode@@IBE_NABV?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@@Z
+OK   00a76a30 +192   agree_pdb        ??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEE@Z
+OK   00a76cc0 +63    agree_pdb        ?IsAreaAllSamePreferability@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@@Z
+OK   00a76e00 +138   agree_pdb        ?GetPreferabilityCostForNode@CNavQuadTree@@QBEEPBVCANavQuadTreeNode@@@Z
+OK   00a78e20 +4d    agree_pdb        ?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+OK   00a79930 +153   agree_pdb        ??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+FAIL 00a79b30 +100   split_fixable    ?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z   [landed: ?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAU?$vector@_KU?$allocator@_K@std@@@std@@@Z]
+OK   00bfea14 +507   agree_std        _free
+OK   00bfea1a +11f   agree_pdb        ??2@YAPAXI@Z
+DEBT 0129dcac +88    agree_unverified ?g_QuadTreeLevelSizes@@3QBMB
+OK   0129dcd4 +201   agree_pdb        ??_7CNavQuadTreeNode@@6B@
+DEBT 013d2d2c +15a   agree_unverified ?BlockedNode@CNavQuadTree@@2VCNavBlockedQuadTreeNode@@A
+NAME_GATE FAIL (1)

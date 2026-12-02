@@ -311,7 +311,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00a68de0	CVolumeTexture::LoadFromDataStream	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(923v919)	gapscan	1904			
 00a74180	NavMesh_ProcessLine_Indices	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	480			
 00a77780	NavigationGraph_BreadthFirstSearch	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	304			
-00a79b30	CNavQuadTreeNode::Initialise	parked (in the pool)	matches, held	UNMATCHED: parked	recorded match, regrade at HEAD pending (audit 2026-11-28: needs review / ruling; reserved (CODEX30): Codex hold EXACT_PRIMARY__INTEGRATION_REVIEW)	original	1392			x87 operand/evaluation order: VC7.1 canonicalises commutative operands and reassociates sums by operand memory class; kn
 00a7a0a0	CNavQuadTree::SetUpRegions	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(1270v1222)	original	1232			
 00a7a8d0	CNavQuadTree::Initialise	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1680			basic-block placement: case order in the source, positive nested ifs vs early returns, merged `case N:`/`default:` label
 00a868c0	CIPhysicsFacesSegmentBase::Calculate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	624			

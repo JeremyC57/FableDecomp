@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00a79b30   RELOCATION_MATCH PASS   Initialise
+
+WINS: 1
+  00a79b30 RELOCATION_MATCH CNavQuadTreeNode::?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z

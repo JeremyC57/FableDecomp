@@ -1,54 +1,38 @@
 // CNavQuadTreeNode::CNavQuadTreeNode(const C2DVector&, unsigned char, unsigned char, const CNavQuadTree&, ENavQuadTreeNodeType&, vector<unsigned __int64>&) -- build an inner quad-tree node with no children yet and let Initialise subdivide it
-// Leaf: ??0CNavQuadTreeNode
+// Leaf: ??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A7A570, 98 bytes (+ int3 padding; `ret 18h`).
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0 (out of line, vtable 0x0129A7C4), CNavQuadTreeNode::Initialise(const CNavQuadTree&,
 //   ENavQuadTreeNodeType&, vector<unsigned __int64>&) @ 0x00A79B30. Vtables: CANavQuadTreeNode 0x0129CBBC, CNavQuadTreeNode 0x0129DCD4.
-// Layout = Ego_r.pdb: CANavQuadTreeNode {vptr, Position +4, QuadTreeLevel +0xc, NavLayer +0xd, LeafNode +0xe, Blocked +0xf},
-//   CNavQuadTreeNode + TLNode..BRNode +0x10..+0x1c.
+// Names: Ego_r.pdb / FableWin.pdb ??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+//   and ?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z (STLport's
+//   std::vector is a class: `V?$vector@_KV?$allocator`).
 // Shape: the inline CANavQuadTreeNode ctor (its vtable store, the position through C2DVector's memberwise copy ctor, level,
 //   layer, LeafNode = true, Blocked = false) merges with the derived initialisers (four null children); every store lands before
-//   the derived vtable store. A LeafNode body assignment in the derived ctor stores after that vtable; the POD position copy
-//   schedules the level store before the last argument load.
-class C2DVector { public:
-    float X, Y;
-    C2DVector(const C2DVector& other) : X(other.X), Y(other.Y) { }
-};
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();
-    CBaseClassNonCopyable();                                       // 0x0099A2F0
-};
-class CNavQuadTree;
-enum ENavQuadTreeNodeType { NAV_NODE_QUADTREE = 0 };
-namespace std {
-template <class T> struct allocator { };
-template <class T, class A = allocator<T> > struct vector { T* _M_start; T* _M_finish; T* _M_end_of_storage; };
-}
-class CANavQuadTreeNode : public CBaseClassNonCopyable { public:
-    C2DVector     Position;                        // +0x04
-    unsigned char QuadTreeLevel;                   // +0x0c
-    unsigned char NavLayer;                        // +0x0d
-    bool          LeafNode;                        // +0x0e
-    bool          Blocked;                         // +0x0f
-    CANavQuadTreeNode(const C2DVector& pos, unsigned char level, unsigned char layer)
-        : Position(pos), QuadTreeLevel(level), NavLayer(layer), LeafNode(true), Blocked(false) { }
-    virtual ~CANavQuadTreeNode();
-};
-class CNavQuadTreeNode : public CANavQuadTreeNode { public:
-    CANavQuadTreeNode* TLNode;                     // +0x10
-    CANavQuadTreeNode* TRNode;                     // +0x14
-    CANavQuadTreeNode* BLNode;                     // +0x18
-    CANavQuadTreeNode* BRNode;                     // +0x1c
-    CNavQuadTreeNode(const C2DVector& pos, unsigned char level, unsigned char layer, const CNavQuadTree& tree,
-                     ENavQuadTreeNodeType& type, std::vector<unsigned __int64>& switchableIds);
-    virtual ~CNavQuadTreeNode();
-protected:
-    void Initialise(const CNavQuadTree& tree, ENavQuadTreeNodeType& type, std::vector<unsigned __int64>& switchableIds);   // 0x00A79B30
-};
+//   the derived vtable store, then the call to Initialise.
+// Header port (wfm4 NAVQT, 2026-12-02; F-M2P2-1): the row-local C2DVector / CBaseClassNonCopyable / CANavQuadTreeNode /
+//   CNavQuadTreeNode / `struct vector` models are gone. The constructor is the engine header's inline one (engine/CNavQuadTreeNode.h
+//   under FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30, the form CNavQuadTreeNode::Initialise 0x00A79B30 expands at its four child sites),
+//   so this object emits it as a pick-any COMDAT like every includer (GOTCHAS nf86 / nf88).
+#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+#define FABLE_RETAIL_CNAVQUADTREENODE
+#define FABLE_RETAIL_CNAVQUADTREENODE_GETLEAF_PASS26
+#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
+#define FABLE_RETAIL_CNAVQUADTREENODE_RTTI_DECLS
+#define FABLE_RETAIL_CANAVQUADTREENODE
+#define FABLE_RETAIL_CANAVQUADTREENODE_GENERATOR_CTOR
+#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_STLP_VECTOR
+#include <new>
+#include "engine/CNavQuadTreeNode.h"
 
-CNavQuadTreeNode::CNavQuadTreeNode(const C2DVector& pos, unsigned char level, unsigned char layer, const CNavQuadTree& tree,
-                                   ENavQuadTreeNodeType& type, std::vector<unsigned __int64>& switchableIds)
-    : CANavQuadTreeNode(pos, level, layer), TLNode(0), TRNode(0), BLNode(0), BRNode(0)
+namespace {
+// Fidelity: scaffolding, not retail (GOTCHAS nf86 / nf88; the 0x004538EB form): a placement construction through the header's inline
+//   constructor, so this object emits the constructor out of line as a pick-any COMDAT. Internal to this TU (hashed name); never called.
+void ReferenceNavQuadTreeNodeCtor(void* where, const C2DVector& pos, const CNavQuadTree& quad_tree, ENavQuadTreeNodeType& type_node_should_be,
+                                  std::vector<unsigned __int64>& unique_ids_blocking)
 {
-    Initialise(tree, type, switchableIds);
+    new (where) CNavQuadTreeNode(pos, 0, 0, quad_tree, type_node_should_be, unique_ids_blocking);
+}
 }

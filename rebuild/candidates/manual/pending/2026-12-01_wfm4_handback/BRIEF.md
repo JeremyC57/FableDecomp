@@ -121,3 +121,10 @@ Drafts: `rebuild/candidates/manual/pending/2026-12-01_wfm2_handback/P1|P2/rows|t
 - Disk is very tight (about 2 GB free for everyone): keep work/ small, clean compile dirs after each row, keep at most one tracker
   record dump, never copy the repo or rebuild/ into your folder. If a write fails for space, stop and report.
 - Run Python on anything outside the repo with `-I`.
+
+- **R-WFM4-6 (NAVQT, 2026-12-02).** An `inline_depth` budget pragma around a single `#include` may land as debt when:
+  - it has an `// Inline-budget:` line;
+  - it is reset right after the include;
+  - the header's emitted copies still read EQ.
+
+  The debt is recorded with a follow-up to move it into a header opt-in. A size or `optimize` pragma around an include stays a blocker (OPIN).

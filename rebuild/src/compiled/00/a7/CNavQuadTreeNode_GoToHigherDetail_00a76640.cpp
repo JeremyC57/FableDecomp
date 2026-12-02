@@ -1,61 +1,43 @@
-// CNavQuadTreeNode::GoToHigherDetail(const vector<C2DBoxF>& areas) const -- whether any corner of this node's square (centre Position, side from the per-level size table) lies inside one of the high-detail areas
-// Leaf: GoToHigherDetail
+// CNavQuadTreeNode::GoToHigherDetail(const vector<C2DBoxF>& detailed_areas) const -- whether any corner of this node's square (centre Position, side from the per-level size table) lies inside one of the high-detail areas
+// Leaf: ?GoToHigherDetail@CNavQuadTreeNode@@IBE_NABV?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A76640, 289 bytes (+ int3 padding), `ret 4`; 8-aligned frame.
 // Callees: C2DBoxF::ContainsPoint(const C2DVector&) 0x00535CD0 (out of line for the last two
-//   corners; the first two expansions are inlined).
+//   corners; the first two tests are expanded in place).
 // Globals: the per-level node size table 0x0129DCAC (float[]), the 0.5f literal.
-// Layout: CANavQuadTreeNode Position +4, QuadTreeLevel +0xc; C2DBoxF {TLX, TLY, BRX, BRY}; STLport vector (first, last).
-// Shape: an early empty-range return, then the node box before the loop; the four corner tests are one
-//   `||` chain: the first two through an inline float-pair Contains, the last two through the out-of-line ContainsPoint
-//   with C2DVector temporaries (8-byte locals, hence the aligned frame).
-class C2DVector { public:
-    float X, Y;
-    C2DVector(float x, float y) : X(x), Y(y) { }
-};
-class C2DBoxF { public:
-    float TLX, TLY, BRX, BRY;
-    bool Contains(float x, float y) const { return x >= TLX && x < BRX && y >= TLY && y < BRY; }
-    bool ContainsPoint(const C2DVector& p) const;  // 0x00535CD0
-};
-struct C2DBoxFVector {                             // STLport vector<C2DBoxF>
-    C2DBoxF* _M_start;
-    C2DBoxF* _M_finish;
-    C2DBoxF* _M_end_of_storage;
-};
-extern const float g_QuadTreeLevelSizes[];         // 0x0129DCAC
+// Names: Ego_r.pdb / FableWin.pdb ?GoToHigherDetail@CNavQuadTreeNode@@IBE_NABV?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@@Z
+//   (protected, const, `const std::vector<C2DBoxF>&`).
+// Shape: an early empty-range return (both ends loaded first, the end kept in a register), then the node box before the loop; the
+//   four corner tests are one `||` chain: the first two expanded in place, the last two through the out-of-line ContainsPoint with
+//   C2DVector temporaries (8-byte locals, hence the aligned frame).
+// Header port (wfm4 NAVQT, 2026-12-02): the row-local C2DVector / C2DBoxF / CANavQuadTreeNode / CNavQuadTreeNode models and the
+//   `struct C2DBoxFVector` stand-in (self `?GoToHigherDetail@CNavQuadTreeNode@@QBE_NABUC2DBoxFVector@@@Z`, in no PDB) are gone: the
+//   row compiles on engine/CNavQuadTreeNode.h, whose protected declaration gives the PDB self that CNavQuadTreeNode::Initialise
+//   0x00A79B30 calls. The node box is the header's inline GetAreaCovering (GetSize under the landed g_QuadTreeLevelSizes spelling,
+//   FABLE_RETAIL_NAVQUADTREE_BUILD_LANDED_LEVEL_SIZES, ruling R-WFM4-3).
+#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+#define FABLE_RETAIL_NAVQUADTREE_BUILD_LANDED_LEVEL_SIZES
+#define FABLE_RETAIL_CNAVQUADTREENODE
+#define FABLE_RETAIL_CNAVQUADTREENODE_GETLEAF_PASS26
+#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
+#define FABLE_RETAIL_CNAVQUADTREENODE_RTTI_DECLS
+#define FABLE_RETAIL_CANAVQUADTREENODE
+#define FABLE_RETAIL_CANAVQUADTREENODE_GENERATOR_CTOR
+#define FABLE_RETAIL_CANAVQUADTREENODE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CNavQuadTreeNode.h"
 
-class CANavQuadTreeNode {
-public:
-    virtual void v00();
-    C2DVector     Position;                        // +0x04
-    unsigned char QuadTreeLevel;                   // +0x0c
-    unsigned char NavLayer;                        // +0x0d
-    bool          LeafNode;                        // +0x0e
-    bool          Blocked;                         // +0x0f
-};
-class CNavQuadTreeNode : public CANavQuadTreeNode {
-public:
-    const CANavQuadTreeNode* TLNode;               // +0x10
-    const CANavQuadTreeNode* TRNode;               // +0x14
-    const CANavQuadTreeNode* BLNode;               // +0x18
-    const CANavQuadTreeNode* BRNode;               // +0x1c
-    bool GoToHigherDetail(const C2DBoxFVector& areas) const;
-};
-
-bool CNavQuadTreeNode::GoToHigherDetail(const C2DBoxFVector& areas) const
+bool CNavQuadTreeNode::GoToHigherDetail(const std::vector<C2DBoxF>& detailed_areas) const
 {
-    const C2DBoxF* area = areas._M_start;
-    const C2DBoxF* end = areas._M_finish;
+    std::vector<C2DBoxF>::const_iterator area = detailed_areas.begin();
+    std::vector<C2DBoxF>::const_iterator end = detailed_areas.end();
     if (area == end)
         return false;
-    float half = g_QuadTreeLevelSizes[QuadTreeLevel] * 0.5f;
-    C2DBoxF box;
-    box.TLX = Position.X - half;
-    box.TLY = Position.Y - half;
-    box.BRX = half + Position.X;
-    box.BRY = half + Position.Y;
+    C2DBoxF box = GetAreaCovering();
     for (; area != end; ++area) {
-        if (area->Contains(box.TLX, box.TLY) || area->Contains(box.BRX, box.TLY)
+        if ((box.TLX >= area->TLX && box.TLX < area->BRX && box.TLY >= area->TLY && box.TLY < area->BRY)
+            || (box.BRX >= area->TLX && box.BRX < area->BRX && box.TLY >= area->TLY && box.TLY < area->BRY)
             || area->ContainsPoint(C2DVector(box.TLX, box.BRY)) || area->ContainsPoint(C2DVector(box.BRX, box.BRY)))
             return true;
     }

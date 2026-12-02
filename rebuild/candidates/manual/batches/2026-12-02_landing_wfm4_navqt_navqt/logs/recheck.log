@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00a76640   RELOCATION_MATCH PASS   GoToHigherDetail
+00a78e20   RELOCATION_MATCH PASS   IsAreaClear
+00a7a570   RELOCATION_MATCH PASS   CNavQuadTreeNode
+
+WINS: 3
+  00a76640 RELOCATION_MATCH CNavQuadTreeNode::?GoToHigherDetail@CNavQuadTreeNode@@IBE_NABV?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@@Z
+  00a78e20 RELOCATION_MATCH CNavQuadTree::?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+  00a7a570 RELOCATION_MATCH CNavQuadTreeNode::??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z

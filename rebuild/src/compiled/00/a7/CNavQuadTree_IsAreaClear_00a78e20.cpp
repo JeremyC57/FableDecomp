@@ -20,96 +20,28 @@
 // Retail-asm: 0x00A78F80 `fistp dword ptr [ebp-14h]` / 0x00A78FC8 / 0x00A79010 / 0x00A7905E (each with its `fild ; fadd ; fstp ;
 //   mov eax ; cmp eax ; jne ; inc dword ptr`): the engine's GFFloatToLongFloor inline-asm block, expanded four times; this row
 //   calls the shared helper (engine/GFFloatToLongFloor.h) and has no asm of its own.
-// Headers: engine/CNavQuadTree.h FABLE_RETAIL_CNAVQUADTREE, engine/CANavQuadTreeNode.h FABLE_RETAIL_CANAVQUADTREENODE (chunk 721
-//   + slots 9..15, GetSize / GetAreaCovering), new engine/C2DLineF.h, CNavRegion.h, CNavigationPosition.h.
+// Owner port (wfm4 NAVQT, 2026-12-02): retail compiles IsAreaClear, IsAreaBlockedByLines, the two growth paths and
+//   CNavQuadTreeNode::Initialise 0x00A79B30 in one TU; the shared engine/CNavQuadTreeBuild.inl carries those same-TU bodies (inline
+//   under auto_inline(off), so each stays a call, as retail) for every row of that TU. This row's former copies of the bodies (a
+//   strong IsAreaBlockedByLines beside its owner 0x00A76F30, strong growth paths, a strong self) are gone: the object now emits all
+//   of them as pick-any COMDATs like the Initialise row (GOTCHAS nf86 / nf88), so the two rows link side by side. The level table
+//   reads under the landed g_QuadTreeLevelSizes spelling (FABLE_RETAIL_NAVQUADTREE_BUILD_LANDED_LEVEL_SIZES, ruling R-WFM4-3).
+// Headers: engine/CNavQuadTree.h FABLE_RETAIL_CNAVQUADTREE, engine/CANavQuadTreeNode.h FABLE_RETAIL_CANAVQUADTREENODE (GetSize /
+//   GetAreaCovering), engine/CNavQuadTreeBuild.inl FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30, engine/C2DLineF.h, engine/GFFloatToLongFloor.h.
+#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+#define FABLE_RETAIL_NAVQUADTREE_BUILD_LANDED_LEVEL_SIZES
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_CANAVQUADTREENODE
 #define FABLE_RETAIL_CNAVQUADTREE
 #include "engine/CNavQuadTree.h"
-#include "engine/GFFloatToLongFloor.h"
+#include "engine/CNavQuadTreeBuild.inl"
 
-extern const float DELTA_NOTIONAL_ZERO;                 // 0x0129BA3C
-
-#pragma auto_inline(off)
-// The same-TU body of 0x00A76F30 (the landed row's logic).
-bool CNavQuadTree::IsAreaBlockedByLines(const C2DBoxF& area, const std::vector<const std::list<C2DLineF>*>& lineLists) const
+namespace {
+// Fidelity: scaffolding, not retail (GOTCHAS nf86 / nf88; the 0x0041C7A0 form): takes the address of the shared same-TU body so this
+//   object emits it as a pick-any COMDAT. Internal to this TU (hashed name); nothing calls it.
+bool (CNavQuadTree::*ReferenceIsAreaClear())(const CANavQuadTreeNode*, bool&, std::vector<unsigned __int64>&) const
 {
-    for (std::vector<const std::list<C2DLineF>*>::const_iterator it = lineLists.begin(); it != lineLists.end(); ++it) {
-        const std::list<C2DLineF>* lines = *it;
-        for (std::list<C2DLineF>::const_iterator it2 = lines->begin(); it2 != lines->end(); ++it2) {
-            const C2DLineF& line = *it2;
-            if (line.GetHighestX() - area.TLX <= -DELTA_NOTIONAL_ZERO)
-                continue;
-            if (line.GetLowestX() - area.BRX >= DELTA_NOTIONAL_ZERO)
-                continue;
-            if (line.GetHighestY() - area.TLY <= -DELTA_NOTIONAL_ZERO)
-                continue;
-            if (line.GetLowestY() - area.BRY >= DELTA_NOTIONAL_ZERO)
-                continue;
-            if (area.ContainsPoint(line.Point1) || area.ContainsPoint(line.Point2) || line.IntersectsWith(area))
-                return true;
-        }
-    }
-    return false;
+    return &CNavQuadTree::IsAreaClear;
 }
-// STLport _vector.c growth paths (the header's __true_type body), out of line in retail.
-template<> void std::vector<const std::list<C2DLineF>*>::_M_insert_overflow(iterator position, const value_type& x,
-    const __true_type&, size_type fillLength, bool atEnd)
-{
-    const size_type oldSize = size(); const size_type len = oldSize + (max)(oldSize, fillLength);
-    value_type* newStart = this->_M_end_of_storage.allocate(len);
-    value_type* newFinish = (value_type*)__copy_trivial(this->_M_start, position, newStart);
-    newFinish = fill_n(newFinish, fillLength, x);
-    if (!atEnd) newFinish = (value_type*)__copy_trivial(position, this->_M_finish, newFinish);
-    _M_clear(); _M_set(newStart, newFinish, newStart + len);
-}
-template<> void std::vector<unsigned __int64>::_M_insert_overflow(iterator position, const value_type& x,
-    const __true_type&, size_type fillLength, bool atEnd)
-{
-    const size_type oldSize = size(); const size_type len = oldSize + (max)(oldSize, fillLength);
-    value_type* newStart = this->_M_end_of_storage.allocate(len);
-    value_type* newFinish = (value_type*)__copy_trivial(this->_M_start, position, newStart);
-    newFinish = fill_n(newFinish, fillLength, x);
-    if (!atEnd) newFinish = (value_type*)__copy_trivial(position, this->_M_finish, newFinish);
-    _M_clear(); _M_set(newStart, newFinish, newStart + len);
-}
-#pragma auto_inline(on)
-
-bool CNavQuadTree::IsAreaClear(const CANavQuadTreeNode* node, bool& switchable, std::vector<unsigned __int64>& ids) const
-{
-    switchable = false;
-    C2DBoxF area = node->GetAreaCovering();
-    if (node->NavLayer == 0 && !TopologyWeights.empty()) {
-        for (long x = (long)(area.TLX - MapPos.X); x < area.BRX - MapPos.X; ++x)
-            for (long y = (long)(area.TLY - MapPos.Y); y < area.BRY - MapPos.Y; ++y)
-                if (TopologyWeights[(long)(y * MapWidth + x)] == 255)
-                    return false;
-    }
-    std::vector<const std::list<C2DLineF>*> lines;
-    const std::vector<std::list<C2DLineF> >& lineLists = NavigationLayers[node->NavLayer].LineLists;
-    if (!lineLists.empty()) {
-        C2DVector relPos = node->Position - MapPos;
-        long minX = GFFloatToLongFloor((relPos.X - node->GetSize() * 0.5f) / 8.0f);
-        long minY = GFFloatToLongFloor((relPos.Y - node->GetSize() * 0.5f) / 8.0f);
-        long maxX = GFFloatToLongFloor((relPos.X + node->GetSize() * 0.5f) / 8.0f);
-        long maxY = GFFloatToLongFloor((relPos.Y + node->GetSize() * 0.5f) / 8.0f);
-        if (maxX == minX) ++maxX;
-        if (maxY == minY) ++maxY;
-        for (unsigned long x = minX; x < (unsigned long)maxX; ++x)
-            for (unsigned long y = minY; y < (unsigned long)maxY; ++y)
-                lines.push_back(&lineLists[(long)(x + y * MapWidth / 8.0f)]);
-    }
-    if (IsAreaBlockedByLines(area, lines))
-        return false;
-    const CVectorMap<unsigned __int64, std::list<C2DLineF> >& switchables = NavigationLayers[node->NavLayer].SwitchableLineLists;
-    for (CVectorMap<unsigned __int64, std::list<C2DLineF> >::const_iterator it = switchables.begin(); it != switchables.end(); ++it) {
-        std::vector<const std::list<C2DLineF>*> switchLines;
-        switchLines.push_back(&it->second);
-        if (IsAreaBlockedByLines(area, switchLines)) {
-            switchable = true;
-            ids.push_back(it->first);
-        }
-    }
-    return !switchable;
 }

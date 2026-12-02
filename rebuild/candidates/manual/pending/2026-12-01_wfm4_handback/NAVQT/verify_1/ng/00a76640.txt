@@ -1,0 +1,5 @@
+00a76640 CNavQuadTreeNode::GoToHigherDetail RELOCATION_MATCH
+OK   00535cd0 +da    agree_pdb        ?ContainsPoint@C2DBoxF@@QBE_NABVC2DVector@@@Z
+OK   00a76640 self   agree_pdb        ?GoToHigherDetail@CNavQuadTreeNode@@IBE_NABV?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@@Z
+DEBT 0129dcac +22    agree_unverified ?g_QuadTreeLevelSizes@@3QBMB
+NAME_GATE PASS

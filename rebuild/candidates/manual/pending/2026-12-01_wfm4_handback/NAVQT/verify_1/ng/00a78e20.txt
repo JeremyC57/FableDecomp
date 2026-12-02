@@ -1,0 +1,9 @@
+00a78e20 CNavQuadTree::IsAreaClear RELOCATION_MATCH
+FAIL 00617370 +3c8   split_unknown    ?_M_insert_overflow@?$vector@_KV?$allocator@_K@std@@@std@@IAEXPA_KAB_KABU__true_type@2@I_N@Z   [landed: ?_M_insert_overflow@?$vector@_K@std@@QAEXPA_KAB_KABU__true_type@2@I_N@Z]
+OK   00a76f30 +31a   agree_pdb        ?IsAreaBlockedByLines@CNavQuadTree@@ABE_NABVC2DBoxF@@ABV?$vector@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@@Z
+OK   00a78e20 self   agree_pdb        ?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+OK   00a81590 +2e8   agree_std        ?_M_insert_overflow@?$vector@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@IAEXPAPBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@ABQBV32@ABU__true_type@2@I_N@Z
+OK   00bfea14 +32b   agree_std        _free
+OK   00bfea70 +2b5   agree_pdb        __ftol2
+DEBT 0129dcac +18c   agree_unverified ?g_QuadTreeLevelSizes@@3QBMB
+NAME_GATE FAIL (1)

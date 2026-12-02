@@ -1,0 +1,7 @@
+# leaf ?GoToHigherDetail@CNavQuadTreeNode@@IBE_NABV?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxF@@QAE@MMMM@Z
+EQ	EQ	00a75b30	b	pickany	12	12	n	n	?GetSize@CANavQuadTreeNode@@QBEMXZ
+EQ	EQ	00a763b0	b	pickany	61	61	n	n	?GetAreaCovering@CANavQuadTreeNode@@QBE?AVC2DBoxF@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QBEPBVC2DBoxF@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QBEPBVC2DBoxF@@XZ

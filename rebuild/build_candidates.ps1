@@ -405936,6 +405936,13 @@ $catalog = @(
         TestSource = '00/c6/CEAXListener_CEAXListener_00c604e0_test.cpp'
         PassPattern = '00c604e0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a79b30'
+        Module = 'CNavQuadTreeNode'
+        Source = '00/a7/CNavQuadTreeNode_Initialise_00a79b30.cpp'
+        TestSource = '00/a7/CNavQuadTreeNode_Initialise_00a79b30_test.cpp'
+        PassPattern = '00a79b30_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

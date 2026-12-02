@@ -19832,7 +19832,7 @@ address	symbol	status	leaf_given
 00a76530	?CNavSwitchableLeafNode_HasNeighbours@@YI_NPAVCNavSwitchableLeafNode@@@Z	MATCH	HasNeighbours
 00a76550	?GetMemoryUsage@CNavSwitchableLeafNode@@QBEKAAJ000@Z	MATCH	GetMemoryUsage
 00a76580	??0CNavQuadTreeNode@@QAE@PBVC2DVector@@EEPAVCAFile@@@Z	RELOCATION_MATCH	??0CNavQuadTreeNode
-00a76640	?GoToHigherDetail@CNavQuadTreeNode@@QBE_NABUC2DBoxFVector@@@Z	RELOCATION_MATCH	GoToHigherDetail
+00a76640	?GoToHigherDetail@CNavQuadTreeNode@@IBE_NABV?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@@Z	RELOCATION_MATCH	?GoToHigherDetail@CNavQuadTreeNode@@IBE_NABV?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@@Z
 00a768c0	??0CNavBlockedQuadTreeNode@@QAE@_N0@Z	RELOCATION_MATCH	??0CNavBlockedQuadTreeNode@
 00a769a0	?CalculateNeighbours@CNavQuadTree@@ABEXAAU?$vector@PAVCANavQuadTreeNode@@U?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z	RELOCATION_MATCH	?CalculateNeighbours@CNavQuadTree
 00a76a80	??1CNavNavigableLeafNode@@UAE@XZ	RELOCATION_MATCH	??1CNavNavigableLeafNode
@@ -19851,7 +19851,7 @@ address	symbol	status	leaf_given
 00a78680	??0CNavRegion@@QAE@JJ@Z	RELOCATION_MATCH	??0CNavRegion@@
 00a789f0	?AddToIndexTable@CNavQuadTreeNode@@UBEXAAJAAU?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@U?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@@Z	RELOCATION_MATCH	?AddToIndexTable@CNavQuadTreeNode
 00a78dd0	?UnblockAllSwitchableNodes@CNavQuadTree@@AAEXXZ	RELOCATION_MATCH	?UnblockAllSwitchableNodes@CNavQuadTree@@AAEXXZ
-00a7a570	??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAU?$vector@_KU?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	??0CNavQuadTreeNode
+00a7a570	??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
 00a7a650	?LinkToNeighbouringMaps@CNavQuadTree@@QAEXABVCNavigatorManager@@@Z	DIFFER(275v264)	LinkToNeighbouringMaps
 00a7a760	??0CNavQuadTree@@QAE@XZ	RELOCATION_MATCH	??0CNavQuadTree
 00a7b930	?HasNeighbours@CNavQuadTreeNode@@UBE_NXZ	MATCH	?HasNeighbours@CNavQuadTreeNode@@UBE_NXZ
@@ -28860,3 +28860,5 @@ address	symbol	status	leaf_given
 0056f4ba	?RevertExperiencePoints@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z	RELOCATION_MATCH	?RevertExperiencePoints@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z
 0056f597	?SaveAfter@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z	RELOCATION_MATCH	?SaveAfter@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z
 00c604e0	??0CEAXListener@@QAE@W4EAXVERSION@@@Z	RELOCATION_MATCH	??0CEAXListener@@QAE@W4EAXVERSION@@@Z
+00a78e20	?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+00a79b30	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z

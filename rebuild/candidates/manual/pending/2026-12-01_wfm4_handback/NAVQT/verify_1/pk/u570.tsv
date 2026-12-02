@@ -1,0 +1,9 @@
+# leaf ??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+EQ	EQ	00a76370	c	pickany	57	57	n	n	??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CANavQuadTreeNode@@UAE@XZ
+EQ_AMBIG	EQ	00a19c00	c	pickany	36	36	n	n	??_GCANavQuadTreeNode@@UAEPAXI@Z
+EQ_AMBIG	EQ	00a7d990	c	pickany	36	36	n	n	??_GCANavQuadTreeNode@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCNavQuadTreeNode@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	96	-	n	n	?ReferenceNavQuadTreeNodeCtor@?A0xcb02711f@@YAXPAXABVC2DVector@@ABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z

@@ -1,0 +1,24 @@
+00a7a570.obj size 92 slots 23
+   -1 ??_ECANavQuadTreeNode@@UAEPAXI@Z
+   0 ?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+   1 ?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
+   2 __purecall
+   3 ?IsNeighbourOf@CANavQuadTreeNode@@UBE_NPBV1@@Z
+   4 __purecall
+   5 __purecall
+   6 ?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ
+   7 ?GetPreferabilityCost@CANavQuadTreeNode@@UBEEXZ
+   8 ?IsSwitchable@CANavQuadTreeNode@@UBE_NXZ
+   9 ?IsSwitchableOn@CANavQuadTreeNode@@UBE_N_K@Z
+   10 __purecall
+   11 __purecall
+   12 __purecall
+   13 __purecall
+   14 __purecall
+   15 ?SetUpNeighboursWithLeaf@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z
+   16 ?SetUpNeighbours@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z
+   17 ?CalculateChildrenNeighbours@CANavQuadTreeNode@@MAEXXZ
+   18 ?RemoveNeighbours@CANavQuadTreeNode@@MAEXXZ
+   19 __purecall
+   20 __purecall
+   21 __purecall

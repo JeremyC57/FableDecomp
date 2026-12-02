@@ -1,0 +1,5 @@
+verify_1 definer census, expectation written before the run (2026-12-02 ~03:10):
+set0 = HEAD objects of every landed definer (self_symbols + Leaf lines) of any external symbol the four new objects define, + HEAD 00a78e20/00a7a570/00a76640.
+set1 = the same owners + unit 00a78e20/00a7a570/00a76640 + NEW 00a79b30.
+Expected: pairs (symbol, NoDuplicates-or-strong definer present with another definer) in set1 minus set0 = 0.
+Planted control: set1 + HEAD 00a78e20.obj -> exactly 3 added: IsAreaClear, _M_insert_overflow<unsigned __int64>, _M_insert_overflow<list const*>.

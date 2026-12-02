@@ -259,7 +259,6 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 00a68de0	CVolumeTexture	LoadFromDataStream	1904	parked	DIFFER(923v919)	2	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00a68de0.cpp	gapscan/boundary
 00a74180	_global	NavMesh_ProcessLine_Indices	480	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand512/differ/00a74180.cpp	original
 00a77780	_global	NavigationGraph_BreadthFirstSearch	304	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand512/differ/00a77780.cpp	original
-00a79b30	CNavQuadTreeNode	Initialise	1392	parked	recorded match, regrade at HEAD pending (audit 2026-11-28: needs review / ruling; reserved (CODEX30): Codex hold EXACT_PRIMARY__INTEGRATION_REVIEW)	0	rebuild/candidates/manual/pending/2026-10-23_linux_hand320/differ/00a79b30.cpp	original
 00a7a0a0	CNavQuadTree	SetUpRegions	1232	parked	DIFFER(1270v1222)	2	rebuild/candidates/manual/pending/2026-11-13_codex_released/differ/00a7a0a0.cpp	original
 00a7a8d0	CNavQuadTree	Initialise	1680	parked		0	rebuild/candidates/manual/pending/2026-10-23_linux_hand320/differ/00a7a8d0.cpp	original
 00a868c0	CIPhysicsFacesSegmentBase	Calculate	624	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand534/differ/00a868c0.cpp	original

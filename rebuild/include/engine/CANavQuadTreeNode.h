@@ -192,7 +192,15 @@ public:
     float GetSize() const;                                                               // 0x00A75B30
 #else
 #ifdef FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+#ifdef FABLE_RETAIL_NAVQUADTREE_BUILD_LANDED_LEVEL_SIZES
+    // Nested opt-in (wfm4 NAVQT: rows 0x00A79B30 CNavQuadTreeNode::Initialise, 0x00A78E20 CNavQuadTree::IsAreaClear, 0x00A76640
+    // CNavQuadTreeNode::GoToHigherDetail; ruling R-WFM4-3): the build TU reads the side table 0x0129DCAC under the registered spelling
+    // every landed binder uses (g_QuadTreeLevelSizes, descriptive_names.tsv), not the one-source LEVEL_SIZE above, so it opens no
+    // second name at that address. Same load, same bytes.
+    float GetSize() const { return g_QuadTreeLevelSizes[QuadTreeLevel]; }
+#else
     float GetSize() const { return LEVEL_SIZE[QuadTreeLevel]; }
+#endif
 #else
     float GetSize() const { return g_QuadTreeLevelSizes[QuadTreeLevel]; }
 #endif

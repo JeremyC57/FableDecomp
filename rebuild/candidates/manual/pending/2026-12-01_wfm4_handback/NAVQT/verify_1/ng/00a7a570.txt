@@ -1,0 +1,7 @@
+00a7a570 CNavQuadTreeNode::CNavQuadTreeNode RELOCATION_MATCH
+OK   0099a2f0 +4     split_fixable    ??0CBaseClassNonCopyable@@IAE@XZ   [landed: ??0CBaseClass@N_0099a2f0@@QAE@XZ,??0CBaseObject@N_0099a2f0@@QAE@XZ]
+FAIL 00a79b30 +58    split_fixable    ?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z   [landed: ?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAU?$vector@_KU?$allocator@_K@std@@@std@@@Z]
+OK   00a7a570 self   agree_pdb        ??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+OK   0129cbbc +e     agree_pdb        ??_7CANavQuadTreeNode@@6B@
+OK   0129dcd4 +53    agree_pdb        ??_7CNavQuadTreeNode@@6B@
+NAME_GATE FAIL (1)

@@ -1,0 +1,10 @@
+DUP ??0CANavQuadTreeNode@@QAE@ABVC2DVector@@EE@Z 00a76370.obj:NoDuplicates 00a7a570.obj:Any
+DUP ?GetAreaCovering@CANavQuadTreeNode@@QBE?AVC2DBoxF@@XZ 00a763b0.obj:NoDuplicates 00a78e20.obj:Any
+DUP ?GetHighestX@C2DLineF@@QBEMXZ 00a56bb0.obj:NoDuplicates 00a76f30.obj:Any 00a78e20.obj:Any
+DUP ?GetHighestY@C2DLineF@@QBEMXZ 00a56c10.obj:NoDuplicates 00a76f30.obj:Any 00a78e20.obj:Any
+DUP ?GetLowestX@C2DLineF@@QBEMXZ 00a56b80.obj:NoDuplicates 00a76f30.obj:Any 00a78e20.obj:Any
+DUP ?GetLowestY@C2DLineF@@QBEMXZ 00a56be0.obj:NoDuplicates 00a76f30.obj:Any 00a78e20.obj:Any
+DUP ?GetSize@CANavQuadTreeNode@@QBEMXZ 00a75b30.obj:NoDuplicates 00a78e20.obj:Any
+DUP ?IsAreaBlockedByLines@CNavQuadTree@@ABE_NABVC2DBoxF@@ABV?$vector@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@ 00a76f30.obj:NoDuplicates 00a78e20.obj:NoDuplicates
+DUP ?MakeOne@@YAPAXXZ 00a19c00.obj:NoDuplicates 00a7d990.obj:NoDuplicates
+DUP ?_M_insert_overflow@?$vector@PBV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@PBV?$list@V 00a78e20.obj:NoDuplicates 00a81590.obj:Any
