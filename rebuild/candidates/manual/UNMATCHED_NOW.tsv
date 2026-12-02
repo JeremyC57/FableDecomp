@@ -184,7 +184,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00854180	NCameraModes::CScriptModuleSpline::NCameraModes::CScriptModuleSpline::vfunc_1	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	400			
 00856310	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	608			
 00858e00	`anonymousnamespace'::GetHelperPointNamesFromStrikeEventName	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	576			
-008637d0	CThingBodyReorienter::CheckForNewBodyReorientationAngle	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 1223 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match, regrade at HEAD pending (audit 2026-11-28: companion row must land with it; reserved (CODEX30): Codex hold EXACT_PRIMARY_TEST_PASS__COMPANION_REBASE)	original	1232			
 00864ff0	CTCCreatureHitNotification::DrawHitNotification	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	240			
 00871a80	CActionEventTriggerParticle::Dispatch	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	576			(graded only in the batch STATUS, no header residue) callee-saved / scratch register choice: a use-weight tie (esi > edi
 008722d0	ParticleMorph_UpdatePositionWithVelocity	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	432			

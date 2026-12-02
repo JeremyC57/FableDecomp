@@ -1,0 +1,16 @@
+OK   004408a0 +28f   agree_std        ?_M_insert_overflow@?$vector@MV?$allocator@M@std@@@std@@IAEXPAMABMABU__true_type@2@I_N@Z
+OK   004c0560 +2c    agree_pdb        ?GetHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@M@Z
+OK   004c08c0 +54    split_fixable    ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z   [landed: ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z]
+OK   004c73d0 +8b    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   006b0850 +fd    agree_pdb        ?GetPhysicsMeshObject@CTCPhysicsBase@@QBE?AVCPhysicsMeshObject@@XZ
+OK   008637d0 self   agree_pdb        ?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ
+OK   00a01b50 +e3    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a12450 +118   agree_pdb        ?GetPointIntersectionFromTo@CPhysicsMeshObject@@QBE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z
+OK   00a127d0 +3c0   agree_pdb        ??1CPhysicsMeshObject@@UAE@XZ
+OK   00bfea14 +4a7   agree_std        _free
+OK   00bfeb28 +23a   agree_std        __CIfmod
+OK   013bac48 +6f    agree_pdb        ?MAIN_FOCAL_POSITION_NAME@@3VCCharString@@B
+OK   013bac54 +4f    agree_pdb        ?EYE_LEFT_DUMMY_OBJECT_NAME@@3VCCharString@@B
+OK   013bac5c +27    agree_pdb        ?HEAD_POS_HELPER_NAME@@3VCCharString@@B
+OK   013ce558 +1af   agree_pdb        ?GFastOneOverSqrtTable@@3PAKA
+NAME_GATE PASS

@@ -1,0 +1,6 @@
+## set 0: 21 objects, duplicates 1
+  DUP ?fabs@@YAMM@Z 008633b0.obj 00415a10.obj;
+## set 1: 22 objects, duplicates 2
+  DUP ?fabs@@YAMM@Z 008633b0.obj 00415a10.obj;
+  DUP ?fabs@@YAMM@Z 008637d0.obj 00415a10.obj;
+## added by set 1: 0

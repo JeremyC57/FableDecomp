@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008637d0   RELOCATION_MATCH PASS   CheckForNewBodyReorientationAngle
+
+WINS: 1
+  008637d0 RELOCATION_MATCH CThingBodyReorienter::?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ

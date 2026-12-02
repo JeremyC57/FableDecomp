@@ -1,0 +1,5 @@
+# Production-linked geometry test
+
+The private `CheckForNewBodyReorientationAngle` member is absent from the fixture translation unit. Linking the fixture alone fails on the missing production member. Its separate native object resolves that reference and all 192 cases pass. The receiver is a constructed `CThingBodyReorienter`; its actual vector owns the candidate intelligent pointers. The fixture uses its declared public update member as the test driver for the private member and observed state.
+
+The cases vary four helper outcomes (no helper, head helper, eye dummy and focal fallback), eight candidate shapes, three initial rotation directions, and two head directions. They cover null and missed candidates, shallow and impassable steep contacts, tiny horizontal normals, clockwise and anticlockwise selection, and the two-normal average. The triangle-query, helper-point and physics callbacks are controlled collaborators using the game's 32-bit ABI. The square-root seed table is calculated at run time with the formula also used by the existing software-lighting fixture. Native linking reports the existing section-attribute warning LNK4078.

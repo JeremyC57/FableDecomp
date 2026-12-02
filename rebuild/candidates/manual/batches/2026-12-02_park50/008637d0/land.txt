@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008637d0   RELOCATION_MATCH PASS   CheckForNewBodyReorientationAngle
+
+WINS: 1
+  008637d0 RELOCATION_MATCH CThingBodyReorienter::?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CThingBodyReorienter_CheckForNewBodyReorientationAngle_008637d0

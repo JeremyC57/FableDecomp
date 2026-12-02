@@ -406054,6 +406054,14 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ace600_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '008637d0'
+        Module = 'CThingBodyReorienter'
+        Source = '00/86/CThingBodyReorienter_CheckForNewBodyReorientationAngle_008637d0.cpp'
+        TestSource = '00/86/CThingBodyReorienter_CheckForNewBodyReorientationAngle_008637d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '008637d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
