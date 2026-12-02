@@ -1311,3 +1311,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00680910	author	claimed	Reconcile the sole legacy CVoiceMap caller with const CSimVoice::EntryExists(EReactionSpeechType) from both sim_voice.obj donors.
 2026-12-02	B	0x00417747	author	claimed	Correct the actual GWorldFrame store shown at 013B7D70 by both original UpdateForcedTickSpeed donor functions.
 2026-12-02	B	0x007B6300	author	claimed	Remove the obsolete 187-byte strong vector insertion copy from the typed water search; retain its original 602-byte primary and verify the actual 216-byte callee.
+2026-12-02	B	0x00615540	author	claimed	Reconcile the STLport owner of list<const CThing*> destruction in the matched 510-byte DoThingEvasion caller.
+2026-12-02	B	0x008FBAB0	author	claimed	Reconcile the STLport owner of list<CPhysicsMeshObject> clearing in the matched 510-byte DoThingEvasion caller.
