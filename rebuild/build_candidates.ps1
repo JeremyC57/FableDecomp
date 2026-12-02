@@ -155658,8 +155658,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008e4500'
         Module = 'CCreatureAction_IceTrollIcicleAssaultLoop'
-        Source = '00/8e/CCreatureActionIceTrollIcicleAssaultLoop_CCreatureActionIceTrollIcicleAssaultLoop_008e4500.cpp'
-        TestSource = '00/8e/CCreatureActionIceTrollIcicleAssaultLoop_CCreatureActionIceTrollIcicleAssaultLoop_008e4500_test.cpp'
+        Source = '00/8e/CCreatureAction_IceTrollIcicleAssaultLoop_CCreatureActionIceTrollIcicleAssaultLoop_008e4500.cpp'
+        TestSource = '00/8e/CCreatureAction_IceTrollIcicleAssaultLoop_CCreatureActionIceTrollIcicleAssaultLoop_008e4500_test.cpp'
         PassPattern = '008e4500_TEST PASS'
     }
     [pscustomobject]@{
@@ -166088,9 +166088,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e4360'
-        Module = '_global'
-        Source = '00/8e/global_PushBackCElement36008e2fc0008e4360_008e4360.cpp'
-        TestSource = '00/8e/global_PushBackCElement36008e2fc0008e4360_008e4360_test.cpp'
+        Module = 'std::vector<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,std::allocator<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >'
+        Source = '00/8e/stdVectorIcicleData_push_back_008e4360.cpp'
+        TestSource = '00/8e/stdVectorIcicleData_push_back_008e4360_test.cpp'
         PassPattern = '008e4360_TEST PASS'
     }
     [pscustomobject]@{
@@ -202990,7 +202990,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e2b60'
-        Module = '`anonymous namespace''::CGetBestIciclePointForTarget'
+        Module = '(anonymous namespace)::CGetBestIciclePointForTarget'
         Source = '00/8e/CGetBestIciclePointForTarget_GetBestPosition_008e2b60.cpp'
         TestSource = '00/8e/CGetBestIciclePointForTarget_GetBestPosition_008e2b60_test.cpp'
         PassPattern = '008e2b60_TEST PASS'
@@ -203655,9 +203655,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e2e00'
-        Module = 'SIcicleRecord_008e2e00'
-        Source = '00/8e/SIcicleRecord008e2e00_SIcicleRecord008e2e00_008e2e00.cpp'
-        TestSource = '00/8e/SIcicleRecord008e2e00_SIcicleRecord008e2e00_008e2e00_test.cpp'
+        Module = 'NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData'
+        Source = '00/8e/IcicleData_CIcicleData_008e2e00.cpp'
+        TestSource = '00/8e/IcicleData_CIcicleData_008e2e00_test.cpp'
         PassPattern = '008e2e00_TEST PASS'
     }
     [pscustomobject]@{
@@ -227051,7 +227051,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e2a90'
-        Module = '`anonymous namespace''::CGetBestIciclePointForTarget'
+        Module = '(anonymous namespace)::CGetBestIciclePointForTarget'
         Source = '00/8e/CGetBestIciclePointForTarget_CGetBestIciclePointForTarget_008e2a90.cpp'
         TestSource = '00/8e/CGetBestIciclePointForTarget_CGetBestIciclePointForTarget_008e2a90_test.cpp'
         PassPattern = '008e2a90_TEST PASS'
@@ -227213,9 +227213,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e2fc0'
-        Module = 'CIcicleData'
-        Source = '00/8e/CIcicleData_CIcicleData_008e2fc0.cpp'
-        TestSource = '00/8e/CIcicleData_CIcicleData_008e2fc0_test.cpp'
+        Module = 'NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData'
+        Source = '00/8e/IcicleData_CIcicleData_008e2fc0.cpp'
+        TestSource = '00/8e/IcicleData_CIcicleData_008e2fc0_test.cpp'
         PassPattern = '008e2fc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -276099,9 +276099,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e3aa0'
-        Module = 'std::vector<CIcicleData>'
-        Source = '00/8e/STLvectorCIcicleData_Minsertoverflow_008e3aa0.cpp'
-        TestSource = '00/8e/STLvectorCIcicleData_Minsertoverflow_008e3aa0_test.cpp'
+        Module = 'std::vector<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,std::allocator<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >'
+        Source = '00/8e/stdVectorIcicleData_M_insert_overflow_008e3aa0.cpp'
+        TestSource = '00/8e/stdVectorIcicleData_M_insert_overflow_008e3aa0_test.cpp'
         PassPattern = '008e3aa0_TEST PASS'
     }
     [pscustomobject]@{
@@ -284117,8 +284117,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008e2f10'
         Module = 'std'
-        Source = '00/8e/std_foreach_008e2f10.cpp'
-        TestSource = '00/8e/std_foreach_008e2f10_test.cpp'
+        Source = '00/8e/std_for_each_008e2f10.cpp'
+        TestSource = '00/8e/std_for_each_008e2f10_test.cpp'
         PassPattern = '008e2f10_TEST PASS'
     }
     [pscustomobject]@{
@@ -284896,8 +284896,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008e34c0'
         Module = 'std'
-        Source = '00/8e/global_CopyIcicleData008e34c0_008e34c0.cpp'
-        TestSource = '00/8e/global_CopyIcicleData008e34c0_008e34c0_test.cpp'
+        Source = '00/8e/std_copyIcicleData_008e34c0.cpp'
+        TestSource = '00/8e/std_copyIcicleData_008e34c0_test.cpp'
         PassPattern = '008e34c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -297567,8 +297567,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008e3430'
         Module = 'std'
-        Source = '00/8e/STL_partition_008e3430.cpp'
-        TestSource = '00/8e/STL_partition_008e3430_test.cpp'
+        Source = '00/8e/std_partition_008e3430.cpp'
+        TestSource = '00/8e/std_partition_008e3430_test.cpp'
         PassPattern = '008e3430_TEST PASS'
     }
     [pscustomobject]@{
@@ -312360,9 +312360,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e3890'
-        Module = 'std::vector<CIcicleData>'
-        Source = '00/8e/STLvectorCIcicleData_erase_008e3890.cpp'
-        TestSource = '00/8e/STLvectorCIcicleData_erase_008e3890_test.cpp'
+        Module = 'std::vector<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,std::allocator<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >'
+        Source = '00/8e/stdVectorIcicleData_erase_008e3890.cpp'
+        TestSource = '00/8e/stdVectorIcicleData_erase_008e3890_test.cpp'
         PassPattern = '008e3890_TEST PASS'
     }
     [pscustomobject]@{
@@ -332180,9 +332180,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008e38d0'
-        Module = 'std::vector'
-        Source = '00/8e/stdvector_Mclear_008e38d0.cpp'
-        TestSource = '00/8e/stdvector_Mclear_008e38d0_test.cpp'
+        Module = 'std::vector<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,std::allocator<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >'
+        Source = '00/8e/stdVectorIcicleData_M_clear_008e38d0.cpp'
+        TestSource = '00/8e/stdVectorIcicleData_M_clear_008e38d0_test.cpp'
         PassPattern = '008e38d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -353791,8 +353791,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '008e2e40'
         Module = '(anonymous namespace)::CIsUsableIciclePoint'
-        Source = '00/8e/anonymousnamespaceCIsUsableIciclePoint_operator_008e2e40.cpp'
-        TestSource = '00/8e/anonymousnamespaceCIsUsableIciclePoint_operator_008e2e40_test.cpp'
+        Source = '00/8e/CIsUsableIciclePoint_operator_008e2e40.cpp'
+        TestSource = '00/8e/CIsUsableIciclePoint_operator_008e2e40_test.cpp'
         PassPattern = '008e2e40_TEST PASS'
     }
     [pscustomobject]@{
@@ -406176,6 +406176,13 @@ $catalog = @(
         TestSource = '00/a1/CNavigatorAStar_CalculateNavigableWidthOfLine_00a1d6e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a1d6e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008de7a0'
+        Module = 'NCreatureMode::CModeIceTrollGroundSmashIcicleAssault'
+        Source = '00/8d/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_FrameUpdate_008de7a0.cpp'
+        TestSource = '00/8d/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_FrameUpdate_008de7a0_test.cpp'
+        PassPattern = '008de7a0_TEST PASS'
     }
 )
 

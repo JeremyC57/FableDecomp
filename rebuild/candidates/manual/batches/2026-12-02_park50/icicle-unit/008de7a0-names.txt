@@ -1,0 +1,40 @@
+OK   0040dce0 +269   split_fixable    ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z   [landed: ?IS_THING_ALIVE@@YI_NABQAUCThingNative@@@Z,?IS_THING_ALIVE@@YI_NABQAVCThing@@@Z,?IS_THING_ALIVE_RAW@@YI_NPBQAVCThing@@@Z]
+FAIL 0040f020 +3a5   split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   0049d810 +19c   split_fixable    ?GetWorldSeed@CWorld@@QBEPAKXZ   [landed: ?GetRandom@CQuakeWorld@@QAEAAUCQuakeRandom@@XZ]
+OK   004a96f0 +280   split_fixable    ??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z   [landed: ??0CIntelligentPointer@@QAE@PAVCThing@@@Z,??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z,??0CIntelligentPointerConstThing@N_004a96f0@@QAE@PBVCThing@@@Z,??0]
+OK   004a9760 +28e   split_fixable    ??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z   [landed: ?destroy@Pair@@QAEXUAlloc@@@Z]
+OK   004c9b80 +440   split_fixable    ?Kill@CThing@@QAEX_N@Z   [landed: ?Kill@CThing@NCreatureMode@@QAEX_N@Z,?Kill@CThing@X_006e11f0@@QAEX_N@Z]
+OK   004cc340 +184   split_fixable    ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z   [landed: ?IS_THING_ALIVE@@YI_NABUCIntelligentPointerThing@@@Z,?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThing@@@@@Z]
+OK   004cdae0 +1bd   agree_pdb        ?GFRandom@@YIKKPAK@Z
+OK   0062e900 +81    agree_pdb        ??1CCombatActionBase@@UAE@XZ
+OK   006644f0 +78    split_fixable    ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z   [landed: ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z]
+OK   006e0880 +25a   split_fixable    ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z   [landed: ?Create@CTCDParticleEmitter@NFoot008f7bd0@@SIPAUCThing@2@JABUC3DVector@2@_N@Z]
+OK   00703210 +342   agree_pdb        ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z
+OK   0073a680 +195   agree_pdb        ?GetWorld@CModeBase@CTCCreatureModeManager@@QBEAAVCWorld@@XZ
+OK   0073ac50 +13    split_fixable    ?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ   [landed: ?BaseFrameUpdate@CModeBerserk@@QAEXXZ,?BaseFrameUpdate@ModeDrained@@QAEXXZ,?FrameUpdate@CModeBase@@QAEXXZ,?FrameUpdate@CModeBase@@UAEXXZ,?FrameUpdate@CModeBase@]
+OK   00787c0c +4ae   agree_pdb        ?ManualReset@CTCTrapBase@@QAEXXZ
+OK   00787c1b +494   split_fixable    ?IsOpen@CTCTrapBase@@QBE_NXZ   [landed: ?GetTarget_00787c1b@CClass_00787c1b@@UAEPAVCBaseObject@@XZ]
+OK   00788388 +3c8   split_fixable    ?ManualTrigger@CTCTrapBase@@QAEXXZ   [landed: ?fn_00788388@@YIXPAUMT@@@Z]
+OK   0078839a +3c1   agree_pdb        ?SetThingAsImmune@CTCTrapBase@@QAEXAAVCThing@@@Z
+OK   0080ffb0 +385   agree_pdb        ?RandomiseThingOrientationAroundDirection@NExplosiveTrailHelpers@@YIXAAVCThing@@ABVC3DVector@@@Z
+OK   00858030 +64    agree_pdb        ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+OK   008de7a0 self   agree_pdb        ?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ
+OK   008e2a90 +217   agree_pdb        ??0CGetBestIciclePointForTarget@?A0xcee9a82c@@QAE@ABVCThing@@M@Z
+OK   008e2b60 +22a   agree_pdb        ?GetBestPosition@CGetBestIciclePointForTarget@?A0xcee9a82c@@QBE_NAAVC3DVector@@@Z
+OK   008e2e00 +276   agree_pdb        ??0CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ
+OK   008e2f10 +223   agree_std        ??$for_each@PAVC3DVector@@VCGetBestIciclePointForTarget@?A0x67e25ad2@@@std@@YI?AVCGetBestIciclePointForTarget@?A0x67e25ad2@@PAVC3DVector@@0V12@@Z
+OK   008e3430 +16c   agree_std        ??$__partition@PAVC3DVector@@VCIsUsableIciclePoint@?A0x67e25ad2@@@std@@YIPAVC3DVector@@PAV1@0VCIsUsableIciclePoint@?A0x67e25ad2@@ABUbidirectional_iterator_tag@0@@Z
+OK   008e3890 +4ba   agree_std        ?erase@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAEPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV345@@Z
+OK   008e4360 +2ce   agree_pdb        ?push_back@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAEXABVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z
+OK   008e4560 +ee    agree_pdb        ??0CCreatureAction_IceTrollIcicleAssaultOutOf@@QAE@AAVCThingCreatureBase@@@Z
+OK   0099eae0 +34d   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +31d   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   00a01b10 +3d1   split_fixable    ??0CBaseIntelligentPointer@@QAE@XZ   [landed: ??0BaseIntelligentPointer@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ,??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ,??0CBaseIntelligen]
+OK   00a01b50 +1f9   split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01b90 +3e3   split_fixable    ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z   [landed: ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z,?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z,?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVC]
+OK   00a01c10 +297   split_fixable    ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ,??1CBaseIntelligentPointer@]
+OK   00bfea70 +12d   agree_pdb        __ftol2
+OK   01238c6c +3de   split_fixable    ??_7?$CIntelligentPointer@VCThing@@@@6B@   [landed: ??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@,??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@,??_7?$CIntelligentPointer@VCTh]
+OK   012860a4 +73    agree_pdb        ??_7CCreatureAction_IceTrollIcicleAssaultLoop@@6B@
+OK   01375550 +1c    split_fixable    ?ConstantFPS@CMainGameComponent@@1JA   [landed: ?g_framesPerSecond@@3JA]
+NAME_GATE FAIL (1)

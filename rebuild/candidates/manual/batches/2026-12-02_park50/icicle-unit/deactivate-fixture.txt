@@ -1,0 +1,8 @@
+compile 0 test.cpp
+
+negative 96 test.obj : error LNK2019: unresolved external symbol "public: virtual void __thiscall NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::OnDeactivate(void)" (?OnDeactivate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ) referenced in function _main
+Z:\workspace\fable-lane\park50\round2\008de7a0\deactivate\test\deactivate.exe : fatal error LNK1120: 1 unresolved externals
+
+positive 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+run 0 008d9650_TEST PASS 484

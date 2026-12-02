@@ -3300,7 +3300,7 @@ address	set	witnessed_by_other_row	symbol
 008e4420	fablewin	y	??0CCreatureAction_TrollVulnerableInto@@QAE@AAVCThingCreatureBase@@@Z
 008e4490	fablewin	y	??0CCreatureAction_TrollVulnerableOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008e4500	fablewin	n	??0CCreatureAction_IceTrollIcicleAssaultLoop@@QAE@AAVCThingCreatureBase@@@Z
-008e4560	fablewin	n	??0CCreatureAction_IceTrollIcicleAssaultOutOf@@QAE@AAVCThingCreatureBase@@@Z
+008e4560	fablewin	y	??0CCreatureAction_IceTrollIcicleAssaultOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008e4750	fablewin	n	?IsToEvadeAllHits@CCreatureAction_ScorpionSummon@@UBE_NXZ
 008e4800	fablewin	n	??0CCreatureAction_ForcePushOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008e4860	fablewin	y	??0CCombatAction_Guildmaster_HealFollowersRelease@@QAE@AAVCThingCreatureBase@@@Z

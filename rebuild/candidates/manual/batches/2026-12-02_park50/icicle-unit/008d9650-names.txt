@@ -1,0 +1,9 @@
+FAIL 0040f020 +77    split_unknown    ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z   [landed: ?LowerBound@CTCMap@@QAEPAUSTCEntry@@ABK@Z,?lower_bound@HeroMap@@QAEPAUMapNode@@PBJ@Z]
+OK   00787c0c +96    agree_pdb        ?ManualReset@CTCTrapBase@@QAEXXZ
+OK   00833a10 +1a    agree_pdb        ?SuspendAI@CThingAICreature@@QAEX_NPAX@Z
+OK   00861d00 +8     split_fixable    ?OnDeactivate@CModeStandBase@@UAEXXZ   [landed: ?CMode_Base_OnActivate@@YIXPAX@Z,?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z,?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z,?OnDeactivate@CMode]
+OK   008d9650 self   agree_pdb        ?OnDeactivate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ
+OK   008e34c0 +b0    agree_std        ??$__copy@PAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@H@std@@YIPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV123@00ABUrandom_access_iterator_tag@0@PAH@Z
+OK   00a01b50 +3c    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a01c10 +c9    split_fixable    ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ,??1CBaseIntelligentPointer@]
+NAME_GATE FAIL (1)

@@ -1401,3 +1401,23 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A21730	author	done	Verified 100 bytes with the navigation-width unit and the production-linked fixture.
 2026-12-02	B	0x00A57A40	author	done	Verified 130 bytes with the navigation-width unit and the production-linked fixture.
 2026-12-02	B	0x008E4500	author	claimed	Reconcile the existing strong Ice Troll loop constructor with the physical FrameUpdate translation unit. The native combined link exposed both definitions.
+2026-12-02	B	0x008DE7A0	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x008D9650	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E4360	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E3890	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E3AA0	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E38D0	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E34C0	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E2E00	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E2FC0	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E2A90	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E2B60	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E2E40	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E2F10	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E3430	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x008E4500	author	done	Ice Troll physical owner with exact retail bytes, callers, naming and native fixture. See batch icicle-unit.
+2026-12-02	B	0x00A22E10	author	claimed	Same-unit original MakePerpendicular and Interpolate, both donor compilands lib_right_handed_set.obj.
+2026-12-02	B	0x004C22C0	author	claimed	Matrix interpolation const-return C3DVector::Interpolate, complete 85-byte retail extent and FableWin call chain.
+2026-12-02	B	0x00F279E0	author	claimed	Shared typed uninitialized_fill_n used by the Hero Souls creature definition insertion.
+2026-12-02	B	0x00F27A10	author	claimed	Shared Hero Souls creature definition vector overflow, reached from the selected fill insertion.
+2026-12-02	B	0x00F270B0	author	claimed	Hero Souls creature definition scalar deleting destructor, vtable slot 0 at 012FB500, calls 00F270D0.

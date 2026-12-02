@@ -1,0 +1,4 @@
+OK   00858030 +22    agree_pdb        ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+OK   008e4500 self   agree_pdb        ??0CCreatureAction_IceTrollIcicleAssaultLoop@@QAE@AAVCThingCreatureBase@@@Z
+OK   012860a4 +28    agree_pdb        ??_7CCreatureAction_IceTrollIcicleAssaultLoop@@6B@
+NAME_GATE PASS

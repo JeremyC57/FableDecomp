@@ -8,6 +8,4 @@ The 59-byte push_back, 64-byte erase, 263-byte insertion, 125-byte range copy, 5
 
 Both debug PDBs agree on the complete names of the three local predicates and queries. The curated names carry their original translation-unit tag. The name checker accepts a different compiler-generated tag only when the address-specific donor record and every other part of the signature agree. The 232-byte OnDeactivate caller now uses the same nested element and STLport range copy as erase. Its ten relocation targets match, and its independently linked fixture passes 484 combinations of parent class, vector size, and null, dead or live traps. Omitting the production object leaves just OnDeactivate unresolved.
 
-The projected changes add no new or widened OPEN target. The two component-map calls use the established 0040F020 spelling under R-NF435-1. Grouped link and stock replay evidence is being collected before landing the selected row.
-
-The first grouped link identified one duplicate. Both the existing owner at 008E4500 and the new gameplay unit supply the Ice Troll loop-action constructor. The owner is reserved for reconciliation before landing.
+The final unit, production source paths, linked tests and corrected physical owners are recorded in the batch icicle-unit directory.

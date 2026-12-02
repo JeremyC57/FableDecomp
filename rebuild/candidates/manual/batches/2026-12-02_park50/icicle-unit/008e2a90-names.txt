@@ -1,0 +1,3 @@
+OK   004c73d0 +15    split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   008e2a90 self   agree_pdb        ??0CGetBestIciclePointForTarget@?A0xcee9a82c@@QAE@ABVCThing@@M@Z
+NAME_GATE PASS

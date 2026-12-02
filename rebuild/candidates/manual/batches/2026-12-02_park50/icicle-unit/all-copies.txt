@@ -1,0 +1,22 @@
+008de7a0 True {'NOADDR': 62, 'EQ': 14}
+008e2a90 True {'NOADDR': 62, 'EQ': 14}
+008e2b60 True {'NOADDR': 62, 'EQ': 14}
+008e2e40 True {'NOADDR': 62, 'EQ': 14}
+008e2f10 True {'NOADDR': 62, 'EQ': 14}
+008e3430 True {'NOADDR': 62, 'EQ': 14}
+008e2e00 True {'NOADDR': 2, 'EQ_AMBIG': 2, 'EQ': 1}
+   EQ_AMBIG 004b6830 18 n n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+   EQ_AMBIG 006c4ce0 18 n n ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+008e2fc0 True {'NOADDR': 2, 'EQ_AMBIG': 4, 'EQ': 1}
+   EQ_AMBIG 004a9730 37 n n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+   EQ_AMBIG 006a2ba0 37 n n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+   EQ_AMBIG 0080dec0 37 n n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+   EQ_AMBIG 0080e1a0 37 n n ??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+008e4360 True {'EQ': 7, 'NOADDR': 21}
+008e3890 True {'EQ': 7, 'NOADDR': 21}
+008e3aa0 True {'EQ': 7, 'NOADDR': 21}
+008e34c0 True {'EQ': 7, 'NOADDR': 21}
+008e38d0 True {'EQ': 7, 'NOADDR': 21}
+008e33d0 True {'EQ': 7, 'NOADDR': 21}
+008d9650 True {'NOADDR': 33, 'EQ': 7}
+008e4500 True {'NOADDR': 62, 'EQ': 14}

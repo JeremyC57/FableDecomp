@@ -49,3 +49,4 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 00acc490	?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 007348c0	?IsToBlock@CTCCombat@@ABE_NABVCHitParameters@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 00a1d6e0	?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+008de7a0	?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin

@@ -1,0 +1,4 @@
+OK   008e2fc0 +15    agree_pdb        ??0CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@ABV012@@Z
+OK   008e3aa0 +33    agree_std        ?_M_insert_overflow@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@ABV345@ABU__false_type@2@I_N@Z
+OK   008e4360 self   agree_pdb        ?push_back@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAEXABVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z
+NAME_GATE PASS

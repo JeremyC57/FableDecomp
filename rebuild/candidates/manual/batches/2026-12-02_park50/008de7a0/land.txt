@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008de7a0   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  008de7a0 RELOCATION_MATCH NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NCreatureModeCModeIceTrollGroundSmashIcicleAssault_FrameUpdate_008de7a0

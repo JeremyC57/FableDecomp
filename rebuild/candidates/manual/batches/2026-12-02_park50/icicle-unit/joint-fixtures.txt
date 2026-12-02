@@ -1,0 +1,25 @@
+gameplay compile 0 existing unchanged object
+gameplay missing 96 gameplay.obj : error LNK2019: unresolved external symbol "public: virtual void __thiscall NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::FrameUpdate(void)" (?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ) referenced in function _main
+gameplay.obj : error LNK2019: unresolved external symbol "public: void __thiscall std::vector<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,class std::allocator<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >::push_back(class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData const &)" (?push_back@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAEXABVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z) referenced in function _main
+gameplay.obj : error LNK2019: unresolved external symbol "public: __thiscall NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData::CIcicleData(void)" (??0CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ) referenced in function _main
+Z:\workspace\fable-lane\park50\round2\008de7a0\joint\gameplay.exe : fatal error LNK1120: 3 unresolved externals
+
+gameplay production 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+gameplay run 0 008de7a0_TEST PASS 10800
+
+storage compile 0 existing unchanged object
+storage missing 96 storage.obj : error LNK2019: unresolved external symbol "public: class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData * __thiscall std::vector<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,class std::allocator<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >::erase(class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData *)" (?erase@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAEPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV345@@Z) referenced in function _main
+storage.obj : error LNK2019: unresolved external symbol "public: void __thiscall std::vector<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,class std::allocator<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >::push_back(class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData const &)" (?push_back@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAEXABVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z) referenced in function _main
+storage.obj : error LNK2019: unresolved external symbol "public: __thiscall NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData::CIcicleData(void)" (??0CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ) referenced in function _main
+storage.obj : error LNK2019: unresolved external symbol "protected: void __thiscall std::vector<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,class std::allocator<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >::_M_insert_overflow(class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData *,class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData const &,struct std::__false_type const &,unsigned int,bool)" (?_M_insert_overflow@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@ABV345@ABU__false_type@2@I_N@Z) referenced in function "public: void __thiscall Records::Insert(unsigned int,class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData const &,unsigned int)" (?Insert@Records@@QAEXIABVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@I@Z)
+storage.obj : error LNK2019: unresolved external symbol "protected: void __thiscall std::vector<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,class std::allocator<class NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >::_M_clear(void)" (?_M_clear@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXXZ) referenced in function "public: void __thiscall Records::Release(void)" (?Release@Records@@QAEXXZ)
+Z:\workspace\fable-lane\park50\round2\008de7a0\joint\storage.exe : fatal error LNK1120: 5 unresolved externals
+
+storage production 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+storage run 0 008e4360_TEST PASS
+008e3890_TEST PASS
+008e3aa0_TEST PASS
+008e34c0_TEST PASS
+008e38d0_TEST PASS

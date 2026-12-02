@@ -1,0 +1,2 @@
+OK   008e2b60 self   agree_pdb        ?GetBestPosition@CGetBestIciclePointForTarget@?A0xcee9a82c@@QBE_NAAVC3DVector@@@Z
+NAME_GATE PASS

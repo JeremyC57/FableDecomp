@@ -1,0 +1,9 @@
+# Ice Troll frame update and storage
+
+FrameUpdate and six previously catalogued owners compile from their original gameplay unit. The nested icicle constructors and the vector operations use the engine's shared CIcicleData type. OnDeactivate now uses the same STLport range copy as erase. Both Ego_r and FableWin identify the local point functors. Their complete signatures and donor addresses are recorded in the descriptive-name table.
+
+All 1,239 frame bytes and its 58 relocation operands match retail. Both native link orders selected exact code for all sixteen checked extents. Grouping the prior 49 objects into the final 40 physical production objects eliminates the duplicate loop-action constructor detected in the intermediate build. Adding a second gameplay object deliberately reproduced real duplicates.
+
+The combined gameplay fixture ran 10,800 cases with the real constructors and vector operations. Its link map identifies each production provider. The separate storage suite ran 720 insertion, erasure and lifetime combinations against the real constructors. The independently linked default and copy constructors each passed 256 cases. OnDeactivate passed 484 cases covering the parent type and every arrangement of up to four null, dead and live traps. The loop-action constructor passed 256 guarded-storage cases verifying its base arguments, virtual behavior and object extent. Each standalone fixture also demonstrated the expected unresolved production symbol on omission.
+
+The new and existing bodies pass strict code, literal and relocation checks. The inherited component-map split at 0040F020 retains three spellings under R-NF435-1. The tracker shows zero new or widened OPEN rows relative to the batch baseline. The all-copies report identifies unreachable smart-pointer helpers that match multiple already-recorded physical addresses. Their emitted bodies agree at each reported address.

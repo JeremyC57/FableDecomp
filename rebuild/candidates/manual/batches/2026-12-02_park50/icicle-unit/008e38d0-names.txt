@@ -1,0 +1,4 @@
+OK   008e38d0 self   agree_std        ?_M_clear@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXXZ
+OK   00a01c10 +14    split_fixable    ??1CBaseIntelligentPointer@@UAE@XZ   [landed: ??1BaseIntelligentPointer@@UAE@XZ,??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ,??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ,??1CBaseIntelligentPointer@]
+OK   00bfea14 +2e    agree_std        _free
+NAME_GATE PASS

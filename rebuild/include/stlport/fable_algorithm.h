@@ -87,8 +87,30 @@ mem_fun_ref(_Result (_Tp::*__f)() const) { return const_mem_fun_ref_t<_Result,_T
 #endif
 #ifdef FABLE_RETAIL_COMBATRING_ASSIGN_PASS27
 // STLport 4.6 _algo.h selects the bidirectional partition for a random-access range.
+#ifdef FABLE_RETAIL_STLP_BIDIRECTIONAL_PARTITION_BODY
+// Out-of-line bidirectional partition used by the ice troll's viable-point selection.
+template<class It,class Predicate>
+It FABLE_FASTCALL __partition(It first,It last,Predicate pred,const bidirectional_iterator_tag&) {
+    for (;;) {
+        for (;;) {
+            if (first == last) return first;
+            if (!pred(*first)) break;
+            ++first;
+        }
+        --last;
+        for (;;) {
+            if (first == last) return first;
+            if (pred(*last)) break;
+            --last;
+        }
+        std::swap(*first,*last);
+        ++first;
+    }
+}
+#else
 template<class It,class Predicate>
 It FABLE_FASTCALL __partition(It,It,Predicate,const bidirectional_iterator_tag&);
+#endif
 template<class It,class Predicate>
 inline It FABLE_FASTCALL partition(It first,It last,Predicate pred) {
     return __partition(first,last,pred,typename iterator_traits<It>::iterator_category());

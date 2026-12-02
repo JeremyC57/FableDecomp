@@ -1,0 +1,54 @@
+address	source_or_role
+0040dce0	00/40/global_ISTHINGALIVECThingBuilding_0040dce0.cpp
+0040f020	00/40/CVectorMap_LowerBound_0040f020.cpp
+0049d810	00/49/CWorld_GetWorldSeed_0049d810.cpp
+004a96f0	00/4a/CIntelligentPointer_CThing_CIntelligentPointer_004a96f0.cpp
+004a9760	00/4a/CIntelligentPointerCThingCreatureBase_operator_004a9760.cpp
+004c73d0	00/4c/CThing_GetPosition_004c73d0.cpp
+004c9b80	00/4c/CThing_Kill_004c9b80.cpp
+004cc340	00/4c/global_ISTHINGALIVECIntelligentPointerCThing_004cc340.cpp
+004cdae0	00/4c/global_GFRandom_004cdae0.cpp
+0062e900	00/62/CCombatActionBase_CCombatActionBase_0062e900.cpp
+006644f0	00/66/CThingCreatureBase_SetCurrentAction_006644f0.cpp
+006e0880	00/6e/CTCDParticleEmitter_Create_006e0880.cpp
+00703210	00/70/CThingObject_Create_00703210.cpp
+0073a680	00/73/CTCCreatureModeManagerCModeBase_GetWorld_0073a680.cpp
+0073ac50	00/73/CTCCreatureModeManagerCModeBase_FrameUpdate_0073ac50.cpp
+00787c0c	00/78/CTCTrapBase_ManualReset_00787c0c.cpp
+00787c1b	00/78/CTCTrapBase_IsOpen_00787c1b.cpp
+00788388	00/78/CTCTrapBase_ManualTrigger_00788388.cpp
+0078839a	00/78/CTCTrapBase_SetThingAsImmune_0078839a.cpp
+0080ffb0	00/80/NExplosiveTrailHelpers_RandomiseThingOrientationAroundDirection_0080ffb0.cpp
+00833a10	00/83/CThingAICreature_SuspendAI_00833a10.cpp
+00858030	00/85/CCombatActionBase_CCombatActionBase_00858030.cpp
+00861d00	00/86/CModeStandBase_OnDeactivate_00861d00.cpp
+008d9650	00/8d/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_OnDeactivate_008d9650.cpp
+008de7a0	non-catalogued code or data
+008e2a90	00/8e/CGetBestIciclePointForTarget_CGetBestIciclePointForTarget_008e2a90.cpp
+008e2b60	00/8e/CGetBestIciclePointForTarget_GetBestPosition_008e2b60.cpp
+008e2db0	00/8e/STL_swap_008e2db0.cpp
+008e2e00	00/8e/SIcicleRecord008e2e00_SIcicleRecord008e2e00_008e2e00.cpp
+008e2e40	00/8e/anonymousnamespaceCIsUsableIciclePoint_operator_008e2e40.cpp
+008e2f10	00/8e/std_foreach_008e2f10.cpp
+008e2fc0	00/8e/CIcicleData_CIcicleData_008e2fc0.cpp
+008e33d0	00/8e/std_uninitializedcopyNCreatureModeCModeIceTrollGroundSmashIcicleAssaultCIcicleDataNCreatureModeCModeIceTrollGroundSmashIcicleAssaultCIcicleData_008e33d0.cpp
+008e3430	00/8e/STL_partition_008e3430.cpp
+008e34c0	00/8e/global_CopyIcicleData008e34c0_008e34c0.cpp
+008e3890	00/8e/STLvectorCIcicleData_erase_008e3890.cpp
+008e38d0	00/8e/stdvector_Mclear_008e38d0.cpp
+008e3aa0	00/8e/STLvectorCIcicleData_Minsertoverflow_008e3aa0.cpp
+008e4360	00/8e/global_PushBackCElement36008e2fc0008e4360_008e4360.cpp
+008e4500	00/8e/CCreatureActionIceTrollIcicleAssaultLoop_CCreatureActionIceTrollIcicleAssaultLoop_008e4500.cpp
+008e4560	00/8e/CCreatureActionIceTrollIcicleAssaultOutOf_CCreatureActionIceTrollIcicleAssaultOutOf_008e4560.cpp
+0099eae0	00/99/CCharString_CCharString_0099eae0.cpp
+0099ebf0	00/99/CCharString_Constructor_0099ebf0.cpp
+00a01b10	00/a0/CBaseIntelligentPointer_CBaseIntelligentPointer_00a01b10.cpp
+00a01b50	00/a0/CBaseIntelligentPointer_GetPItem_00a01b50.cpp
+00a01b90	00/a0/CBaseIntelligentPointer_SetPItem_00a01b90.cpp
+00a01c10	00/a0/CBaseIntelligentPointer_CBaseIntelligentPointer_00a01c10.cpp
+00bfea0e	00/bf/global_malloc_00bfea0e.cpp
+00bfea14	00/bf/global_free_00bfea14.cpp
+00bfea70	00/bf/global_ftol2_00bfea70.cpp
+01238c6c	non-catalogued code or data
+012860a4	non-catalogued code or data
+01375550	non-catalogued code or data

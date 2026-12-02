@@ -1,0 +1,13 @@
+## set 0: 1 objects, duplicates 0
+## set 1: 2 objects, duplicates 5
+  DUP ??0CGetBestIciclePointForTarget@?A0x67e25ad2@@QAE@ABVCThing@@M@Z duplicate.obj 008de7a0.obj;
+  DUP ??RCGetBestIciclePointForTarget@?A0x67e25ad2@@QAEXABVC3DVector@@@Z duplicate.obj 008de7a0.obj;
+  DUP ??RCIsUsableIciclePoint@?A0x67e25ad2@@QBE_NABVC3DVector@@@Z duplicate.obj 008de7a0.obj;
+  DUP ?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ duplicate.obj 008de7a0.obj;
+  DUP ?GetBestPosition@CGetBestIciclePointForTarget@?A0x67e25ad2@@QBE_NAAVC3DVector@@@Z duplicate.obj 008de7a0.obj;
+## added by set 1: 5
+  NEWDUP ??0CGetBestIciclePointForTarget@?A0x67e25ad2@@QAE@ABVCThing@@M@Z duplicate.obj 008de7a0.obj;
+  NEWDUP ??RCGetBestIciclePointForTarget@?A0x67e25ad2@@QAEXABVC3DVector@@@Z duplicate.obj 008de7a0.obj;
+  NEWDUP ??RCIsUsableIciclePoint@?A0x67e25ad2@@QBE_NABVC3DVector@@@Z duplicate.obj 008de7a0.obj;
+  NEWDUP ?FrameUpdate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ duplicate.obj 008de7a0.obj;
+  NEWDUP ?GetBestPosition@CGetBestIciclePointForTarget@?A0x67e25ad2@@QBE_NAAVC3DVector@@@Z duplicate.obj 008de7a0.obj;
