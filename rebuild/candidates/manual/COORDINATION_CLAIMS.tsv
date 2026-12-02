@@ -995,3 +995,4 @@ date	account	item	kind	status	note
 2026-12-01	A	wfr3-C23 pool C23: 0x00A3B730	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C24 pool C24: 0x009FCD40 0x00433670 0x00936070 (0x00531BA0 pulled)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C25 pool C25: 0x0091D120	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfr3-C26 pool C26: 0x006DDA20 0x006CEFE0 0x00749EA0 0x00787D4F 0x007DF610	naming	done	wfr3 landing 2026-12-01 (verifier cleared)

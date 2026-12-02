@@ -2092,7 +2092,7 @@ _JR_Helper@8	00687d50	006a40b0
 ?Run@CThingCreatureBase@@QAEXXZ	00661d20	006cda00
 ??_7CGroundNavigatorExternalInterface@@6B@	0125ec9c	006ce670
 ?g_registeredObstacles@@3UCObstaclesList@@A	013d2834	006ce670
-?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointer_CHeroMarriageDef@@@Z	006d3d00	006cefe0
+??$GetSubDef@VCHeroMarriageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMarriageDef@@@@@Z	006d3d00	006cefe0
 ?IsCourtableAndNotBlockingIt@CTCWife@@QBE_NXZ	006cf810	006cf890
 ?IsOfferingSex@CTCWife@@QBE_NXZ	006ceea0	006d0590
 ?IsWillingToMarry@CTCWife@@QBE_NXZ	006cfec0	006d0590
@@ -2111,7 +2111,6 @@ _JR_Helper@8	00687d50	006a40b0
 ??1CAttackHistoryList@@QAE@XZ	006da9a0	006db7e0
 ??1CPickupList@@QAE@XZ	0053c965	006db7e0
 ?CopyCtor@CWideString@@QAEXPAUPairSrc@@@Z	004f9408	006dba30
-?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrophyDef@@@Z	005da300	006dda20
 ?clear@CWitnessList@@QAEXXZ	00510d40	006dda20
 ??_7CTCTrophy@@6B@	0125fc54	006ddae0
 ?SetForceFrameUpdate@CThing@@QAEX_N@Z	004c7c60	006ddae0
@@ -2432,7 +2431,7 @@ __CIfmod	00bfeb28	006f99b0
 ?InsertionSort_00749170@@YIXPAUSElement4@@0USCompare@@@Z	00749170	00749740
 ?IntrosortLoop_007496b0@@YIXPAUSElement4@@00JUSCompare@@@Z	007496b0	00749740
 ?UnguardedInsertionSortAux_00748c10@@YIXPAUSElement4@@00USCompare@@@Z	00748c10	00749740
-?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer_CreatureGeneratorDef@@@Z	0074d160	00749ea0
+??$GetSubDef@VCCreatureGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@@Z	0074d160	00749ea0
 ?g_GeneratedCreatureCount@@3JA	013bad54	0074af50
 ?g_GeneratedCreatureLimit@@3JA	013824a8	0074a190
 ?helper_4e8a87@EWBlock@@QAEPAUEWeaponClass@@PAU2@PAPAU2@@Z	004e8a87	0074ddb0
@@ -2544,7 +2543,6 @@ __CIfmod	00bfeb28	006f99b0
 ?IsNavigationMapActivated@CNavigatorManager@@QBE_NJ@Z	00a14eb0	00787580
 ?SetSwitchableNodesAsBlocked@CNavigatorManager@@QAEXJ_K_N@Z	00a15470	00787580
 ??_7CTCSwitchableNavigation@@6B@	0123c02c	007876d0
-?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrapDef@@@Z	00788e53	00787d4f
 ??_7CTCProjectileTrap@@6B@	0126b90c	00787ddc
 ?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z	004ad520	0078839a
 ?InitialiseContinuousPlay@CTCMeleeTrap@@AAEXXZ	00788198	007883c3
@@ -2650,7 +2648,7 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CTCWallMount@@6B@	0126fb7c	007de4a0
 ?IsGameStatePersisted@CThing@@QBE_NXZ	004c8280	007df3e0
 ??_7CTCWallMountEffects@@6B@	0126fc84	007df610
-?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointer_CWallMountEffectsDef@@@Z	007df9e0	007df610
+??$GetSubDef@VCWallMountEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWallMountEffectsDef@@@@@Z	007df9e0	007df610
 ??_7CTCTeleporter@@6B@	0126fda4	007dfee0
 ?g_SprintEnabled@@3_NA	013b86c5	007e0700
 ??0CTCBase@@QAE@AAVCThing@@@Z	00686800	007e08e0

@@ -1,4 +1,5 @@
 // CTCTrophy::OnCreate() -- fetches the trophy def from the owner's def, empties the available-witness list, and makes the trophy mountable unless the def is a fake trophy
+// Leaf: ?OnCreate@CTCTrophy@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006DDA20, length 43 bytes.
 // Callees: CDefClassBase::GetSubDef<CTrophyDef>(CDefPointer<const CTrophyDef>*) @ 0x005DA300 (on the owner thing's def
 // at +0x70; the manifest template argument "CAICreatureWillPowerIndicatorDef" is propagated), std::list<
@@ -7,25 +8,27 @@
 // Shape: &PDef stays in edi across both calls and its Object is re-read; `test al,al ; sete dl` is the bool `!FakeTrophy`.
 // Layout: Ego_r.pdb CTCTrophy with the retail one-pointer std::list (PDB 12 bytes -> 4): PDef +0x0C,
 // AvailableWitnesses +0x34, WitnessesAchieved +0x38, the Waiting* flags +0x3C, IsGlobalTC +0x40,
-// CurrentInstructionsPage +0x44, Mountable +0x48. CTrophyDef (PDB): EvilTrophy +0x34, FakeTrophy +0x35. No engine header.
-class CTrophyDef { public:
-    unsigned char _pad[0x34];
-    bool          EvilTrophy;               // +0x34
-    bool          FakeTrophy;               // +0x35
-};
-
-struct CDefPointerTrophyDef {
-    const CTrophyDef* Object;
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointerTrophyDef* out);   // 0x005DA300
-};
-
-class CThing { public:
-    unsigned char  _pad[0x70];
-    CDefClassBase* Def;                     // +0x70
-};
+// CurrentInstructionsPage +0x44, Mountable +0x48. CTrophyDef (PDB): EvilTrophy +0x34, FakeTrophy +0x35 (engine/CTrophyDef.h, retail branch).
+// Naming (wfr3 C26): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z, the target's own self (was the stand-in
+//   ?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrophyDef@@@Z over row-local CDefClassBase / CDefPointerTrophyDef / CTrophyDef models).
+//   CTrophyDef comes from engine/CTrophyDef.h (retail branch FABLE_RETAIL_CTROPHYDEF: EvilTrophy +0x34, FakeTrophy +0x35, as the
+//   row-local model had them). The parent thing is the engine/CThing.h thing (no row-local CThing view): its def is read in
+//   place through PeekBaseDef() (+0x70, inline: `return *PBaseDef;`).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTROPHYDEF
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTrophyDef.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
 
 struct CWitnessList {                       // retail std::list<CIntelligentPointer<CThingAICreature> >, sentinel pointer only
     void* _M_head;
@@ -40,7 +43,7 @@ struct CWitnessList {                       // retail std::list<CIntelligentPoin
 #include "engine/CTCBase.h"
 
 class CTCTrophy : public CTCBase  { public:
-    CDefPointerTrophyDef PDef;              // +0x0C
+    CDefPointer<const CTrophyDef> PDef;     // +0x0C
     unsigned char        _pad_0x10[0x24];   // +0x10 NonMinigameDeedHandle .. FrameForNextGainedWitnessSound
     CWitnessList         AvailableWitnesses;   // +0x34
     CWitnessList         WitnessesAchieved;    // +0x38
@@ -56,7 +59,7 @@ class CTCTrophy : public CTCBase  { public:
 
 void CTCTrophy::OnCreate()
 {
-    ParentThing->Def->GetSubDef(&PDef);
+    ParentThing->PeekBaseDef().GetSubDef(&PDef);
     AvailableWitnesses.clear();
-    Mountable = !PDef.Object->FakeTrophy;
+    Mountable = !PDef->FakeTrophy;
 }

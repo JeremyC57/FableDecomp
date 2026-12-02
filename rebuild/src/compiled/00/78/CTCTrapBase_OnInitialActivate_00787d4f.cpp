@@ -1,5 +1,4 @@
 // Leaf: ?OnInitialActivate@CTCTrapBase@@UAEXXZ
-#pragma optimize("s", on)
 // CTCTrapBase::OnInitialActivate() -- fetches the trap def from the owner's def, caches the trap type, hands an optional def value to the owner's +0x60 object, runs InitTrap and sets a flag bit on the owner's +0x64 component
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00787D4F, length 69 bytes. Size TU: the flag set is a read-modify-write
 // `or byte ptr [eax+59h],2` only under `optimize("s",on)` (speed gives mov/or/mov) -- the pragma also fixes the eax/edi colouring.
@@ -10,20 +9,19 @@
 // owner (+0x04) is re-read for each use. `or byte ptr [eax+59h],2` is a flag bit set on the +0x64 component.
 // Layout: CTCTrapBase.h is the PDB layout (PTrapDef_Object +0x60, TrapType +0x68); the retail constructor 0x0078918D
 // puts them at +0x54 / +0x5C (12-byte STLport vectors), so a local model is used.
-class CTrapDef { public:
-    unsigned char _pad[0x38];
-    long          TrapType;                 // +0x38
-    unsigned char _pad3c[0x10];
-    long          OwnerValue;               // +0x4C (handed to the owner's +0x60 object when non-zero)
-};
-
-struct CDefPointerTrapDef {
-    CTrapDef* Object;
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointerTrapDef* out);   // 0x00788E53
-};
+// Naming (wfr3 C26): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCTrapDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrapDef@@@@@Z, the target's own self (was the stand-in
+//   ?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrapDef@@@Z over row-local CDefClassBase / CDefPointerTrapDef / CTrapDef models).
+//   CTrapDef comes from engine/CTrapDef.h: TrapType +0x38 and UntriggeredCollisionMesh +0x4c (the value the row-local model called
+//   OwnerValue), as the row-local model had them.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTrapDef.h"
+#pragma optimize("s", on)                  // after the includes (F519-3)
 
 struct COwnerObject60 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -76,10 +74,10 @@ class CTCTrapBase { public:
     virtual void InitTrap();                // slot 28 (+0x70)
     CThing*            Thing;               // +0x04
     unsigned char      _pad_0x08[0x4C];
-    CDefPointerTrapDef PTrapDef;            // +0x54
+    CDefPointer<const CTrapDef> PTrapDef;   // +0x54
     unsigned char      _pad_0x58[0x4];      // +0x58 Active, Triggered, LastTriggerOnProximity
     long               TrapType;            // +0x5C
-    const CTrapDef& GetTrapDef() const { return *PTrapDef.Object; }
+    const CTrapDef& GetTrapDef() const { return *PTrapDef; }
     virtual void OnInitialActivate();
 };
 
@@ -87,8 +85,8 @@ void CTCTrapBase::OnInitialActivate()
 {
     Thing->Def->GetSubDef(&PTrapDef);
     TrapType = GetTrapDef().TrapType;
-    if (GetTrapDef().OwnerValue != 0)
-        Thing->m_p60->Receive(GetTrapDef().OwnerValue);
+    if (GetTrapDef().UntriggeredCollisionMesh != 0)
+        Thing->m_p60->Receive(GetTrapDef().UntriggeredCollisionMesh);
     InitTrap();
     Thing->m_p64->Flag1 = 1;
 }

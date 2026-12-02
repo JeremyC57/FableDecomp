@@ -1,0 +1,23 @@
+addr       parity           behav  name
+006cefe0   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006cefe0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006cefe0   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+006cefe0   RELOCATION_MATCH PASS   OnCreate
+006dda20   WARN SHARED_HEADER_AVAILABLE CTCTrophy (engine/CTCTrophy.h)
+006dda20   RELOCATION_MATCH PASS   OnCreate
+00749ea0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00749ea0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00749ea0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGenerator (engine/CTCCreatureGenerator.h)
+00749ea0   RELOCATION_MATCH PASS   OnCreate
+00787d4f   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00787d4f   WARN SHARED_HEADER_AVAILABLE CTCTrapBase (engine/CTCTrapBase.h)
+00787d4f   RELOCATION_MATCH PASS   OnInitialActivate
+007df610   WARN SHARED_HEADER_AVAILABLE CTCWallMountEffects (engine/CTCWallMountEffects.h)
+007df610   RELOCATION_MATCH PASS   CTCWallMountEffects
+
+WINS: 5
+  006cefe0 RELOCATION_MATCH CTCWife::?OnCreate@CTCWife@@QAEXXZ
+  006dda20 RELOCATION_MATCH CTCTrophy::?OnCreate@CTCTrophy@@UAEXXZ
+  00749ea0 RELOCATION_MATCH CTCCreatureGenerator::?OnCreate@CTCCreatureGenerator@@UAEXXZ
+  00787d4f RELOCATION_MATCH CTCTrapBase::?OnInitialActivate@CTCTrapBase@@UAEXXZ
+  007df610 RELOCATION_MATCH CTCWallMountEffects::??0CTCWallMountEffects@@QAE@AAVCThing@@@Z

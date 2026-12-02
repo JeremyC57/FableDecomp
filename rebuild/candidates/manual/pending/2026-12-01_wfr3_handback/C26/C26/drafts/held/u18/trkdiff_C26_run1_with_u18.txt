@@ -1,0 +1,9 @@
+005da300 split_fixable 2 -> agree_pdb 1 | ??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z (005d9930,self)
+006d3d00 split_fixable 2 -> agree_pdb 1 | ??$GetSubDef@VCHeroMarriageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMarriageDef@@@@@Z (006cefe0,self)
+0074d160 split_fixable 2 -> agree_pdb 1 | ??$GetSubDef@VCCreatureGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@@Z (00749ea0,self)
+007815a0 split_fixable 2 -> agree_pdb 1 | ??$GetSubDef@VCFlammableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCFlammableDef@@@@@Z (00780d20,self)
+00788e53 split_fixable 2 -> agree_pdb 1 | ??$GetSubDef@VCTrapDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrapDef@@@@@Z (0094d780,self)
+007df9e0 split_fixable 2 -> agree_pdb 1 | ??$GetSubDef@VCWallMountEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWallMountEffectsDef@@@@@Z (007df610,self)
+SUMMARY {('split_fixable', 'agree_pdb'): 6}
+COUNTS base {'agree_unverified': 3595, 'agree_std': 5364, 'agree_pdb': 33006, 'split_fixable': 3546, 'split_unknown': 6146, 'rtti_identified': 1936, 'agree_descriptive': 2102, 'standin': 8373, 'rtti_conflict': 94, 'split_pdb_multi': 45, 'unmeasured': 17}
+COUNTS new  {'agree_unverified': 3595, 'agree_std': 5364, 'agree_pdb': 33012, 'split_fixable': 3540, 'split_unknown': 6146, 'rtti_identified': 1936, 'agree_descriptive': 2102, 'standin': 8373, 'rtti_conflict': 94, 'split_pdb_multi': 45, 'unmeasured': 17}

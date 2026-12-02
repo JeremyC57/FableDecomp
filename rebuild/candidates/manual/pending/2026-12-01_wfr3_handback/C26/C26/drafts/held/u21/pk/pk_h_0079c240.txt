@@ -1,0 +1,6 @@
+# leaf ??0CTCSummonableCreature@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointerSummonable@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+NEQ	NEQ	004d6915	bf	pickany	30	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NEQ	NEQ	0079c570	bf,c	pickany	40	70	n	n	??_GCTCSummonableCreature@@UAEPAXI@Z

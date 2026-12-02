@@ -1,4 +1,5 @@
 // CTCWife::OnCreate() -- fetch the hero-marriage def, then stagger the gift-culling timer with a world-random frame below the culling interval
+// Leaf: ?OnCreate@CTCWife@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CEFE0, length 92 bytes (+ int3 padding).
 // Callees: CTCBase::GetDefinitionManager() @ 0x006869D0 (the global definitions holder [0x013B8A1C]+0x20; manifest
 // "_Cons_val<...>" is propagated), CDefClassBase::GetSubDef<CHeroMarriageDef> @ 0x006D3D00 (manifest
@@ -12,6 +13,17 @@
 // (a bare chain pushes the argument first); the def object is read into a local right after GetSubDef (ebx), its interval read after the seed call; the
 // inline world-random step stores the LCG value then the rotated seed, then `if (range != 0) return seed % range; return 0;` (the
 // zero case placed second; the early `return 0` polarity puts it first).
+// Naming (wfr3 C26): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCHeroMarriageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMarriageDef@@@@@Z, the target's own self (was the
+//   stand-in ?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointer_CHeroMarriageDef@@@Z over row-local CDefClassBase / CDefPointer models).
+//   CHeroMarriageDef is engine/CHeroMarriageDef.h's retail branch (FABLE_RETAIL_CTCWIFE_MARRY: CSubDefClassBase-derived,
+//   FramesBetweenCullingOldGifts +0x50 as before).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCWIFE_MARRY
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
 #include "engine/CHeroMarriageDef.h"
 
 long __fastcall GFROR13(unsigned long);   // 0x00497890
@@ -24,14 +36,6 @@ inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
         return seed % range;
     return 0;
 }
-
-struct CDefPointer_CHeroMarriageDef {
-    const CHeroMarriageDef* Object;
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer_CHeroMarriageDef* out);      // 0x006D3D00
-};
 
 class CGameDefinitionManager { public:
     unsigned char  _pad_00[0xd0];
@@ -50,7 +54,7 @@ class CTCWife : public CTCBase { public:                                        
     void*                        ParentThing;               // +0x04
     bool                         ToBeRemoved;               // +0x08
     bool                         IsInGlobalUpdateTCs;       // +0x09
-    CDefPointer_CHeroMarriageDef PHeroMarriageDef;          // +0x0c
+    CDefPointer<const CHeroMarriageDef> PHeroMarriageDef;   // +0x0c
     unsigned char                _pad_0x10[0x78];
     unsigned long                FrameLastCulledGiftsReceived;   // +0x88 (PDB +0x8c)
     void OnCreate();
@@ -60,7 +64,7 @@ void CTCWife::OnCreate()
 {
     const CGameDefinitionManager* definitions = (&GetDefinitionManager());
     definitions->m_pMarriageDefs->GetSubDef(&PHeroMarriageDef);
-    const CHeroMarriageDef* def = PHeroMarriageDef.Object;
+    const CHeroMarriageDef* def = PHeroMarriageDef.Get();
     unsigned long* seed = GetPWorldSeed();
     FrameLastCulledGiftsReceived = WorldRandomRange(*seed, def->FramesBetweenCullingOldGifts);
 }

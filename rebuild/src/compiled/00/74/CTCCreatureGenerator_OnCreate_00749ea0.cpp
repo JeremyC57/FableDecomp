@@ -1,6 +1,7 @@
 // CTCCreatureGenerator::OnCreate() -- fetches the generator def from the parent thing's def class; with a def, the random effect / sound countdowns are set to its intervals in frames; the activation frame starts one self-trigger reset interval in the past; the parent thing becomes level-persistent
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+// Leaf: ?OnCreate@CTCCreatureGenerator@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00749EA0, length 95 bytes.
 // Callees: CDefClassBase::GetSubDef<CCreatureGeneratorDef>(CDefPointer<CCreatureGeneratorDef const>&) @
 // 0x0074D160 (landed). Global: the frame-rate long @ 0x01375550 (15).
@@ -14,19 +15,18 @@
 // Shape: the def pointer's address stays in edi from the call's push to the null test; seconds * rate is
 // `mov reg,[def+n] ; imul reg,[rate]`; the negated activation frame is `imul ; neg`; LevelPersistent is a
 // one-bit bitfield set (`mov al ; or al,10h ; mov`), the parent thing re-read into esi.
-class CCreatureGeneratorDef { public:
-    unsigned char _pad[0x38];
-    long          SecondsBetweenEffects;                    // +0x38
-    long          SecondsBetweenSoundEffects;               // +0x3c
-};
-
-struct CDefPointer_CreatureGeneratorDef {                   // CDefPointer<CCreatureGeneratorDef const>: one word
-    const CCreatureGeneratorDef* Object;
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer_CreatureGeneratorDef& out);  // 0x0074D160
-};
+// Naming (wfr3 C26): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCCreatureGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@@Z, the target's own self
+//   (was the stand-in ?GetSubDef@CDefClassBase@@QAE_NAAUCDefPointer_CreatureGeneratorDef@@@Z over row-local CDefClassBase / CDefPointer /
+//   CCreatureGeneratorDef models). CCreatureGeneratorDef comes from engine/CCreatureGeneratorDef.h (SecondsBetweenEffects +0x38,
+//   SecondsBetweenSoundEffects +0x3c behind the 12-byte retail vector, as the row-local model had them).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CCreatureGeneratorDef.h"
 
 class CThing { public:
     unsigned char  _pad0[0x70];
@@ -63,7 +63,7 @@ class CTCCreatureGenerator : public CTCBase  {
     unsigned char                    _pad38[0x20];          // +0x38
     long                             ActivationFrame;       // +0x58
     unsigned char                    _pad5c[0x30];          // +0x5c
-    CDefPointer_CreatureGeneratorDef PDef;                  // +0x8c
+    CDefPointer<const CCreatureGeneratorDef> PDef;          // +0x8c
     unsigned char                    PRandomParticle[8];    // +0x90 CIntelligentPointer<CThing>
     long                             FramesUntilRandomEffect;        // +0x98
     long                             FramesUntilRandomSoundEffect;   // +0x9c
@@ -72,10 +72,10 @@ class CTCCreatureGenerator : public CTCBase  {
 
 void CTCCreatureGenerator::OnCreate()
 {
-    ParentThing->DefClass->GetSubDef(PDef);
-    if (PDef.Object) {
-        FramesUntilRandomEffect = PDef.Object->SecondsBetweenEffects * CMainGameComponent::GetConstantFPS();
-        FramesUntilRandomSoundEffect = PDef.Object->SecondsBetweenSoundEffects * CMainGameComponent::GetConstantFPS();
+    ParentThing->DefClass->GetSubDef(&PDef);
+    if (!PDef.IsNull()) {
+        FramesUntilRandomEffect = PDef->SecondsBetweenEffects * CMainGameComponent::GetConstantFPS();
+        FramesUntilRandomSoundEffect = PDef->SecondsBetweenSoundEffects * CMainGameComponent::GetConstantFPS();
     }
     ActivationFrame = -(SelfTriggerResetInterval * CMainGameComponent::GetConstantFPS());
     ParentThing->LevelPersistent = 1;

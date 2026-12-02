@@ -1,0 +1,9 @@
+tag	address	line	action	note
+nf303	0x005DA300	785	close	census entry 616 (SAME_TYPEDIFF): its only stand-in line (?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointerTrophyDef@@@Z, witness 0x006DDA20) is deleted; binder 0x006DDA20 now calls the PDB self ??$GetSubDef@VCTrophyDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrophyDef@@@@@Z
+nf303	0x006D3D00	786	close	census entry 621: the stand-in line (witness 0x006CEFE0) is replaced by the PDB self ??$GetSubDef@VCHeroMarriageDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroMarriageDef@@@@@Z
+nf303	0x0074D160	792	close	census entry 631: the stand-in line (witness 0x00749EA0) is replaced by the PDB self ??$GetSubDef@VCCreatureGeneratorDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureGeneratorDef@@@@@Z
+nf303	0x00788E53	796	close	census entry 637: the stand-in line (witness 0x00787D4F) is deleted; binder 0x00787D4F now calls the PDB self ??$GetSubDef@VCTrapDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTrapDef@@@@@Z (tabled under another witness)
+nf303	0x007DF9E0	801	close	census entry 647: the stand-in line (witness 0x007DF610) is replaced by the PDB self ??$GetSubDef@VCWallMountEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWallMountEffectsDef@@@@@Z
+nf303	0x00A01B10	543	keep	a relocation target of 0x007DF610 (??0CBaseIntelligentPointer@@QAE@XZ) whose spelling this batch does not change
+nf372	0x00C35170	2711	keep	names 0x00A01B10 (a relocation target of 0x007DF610) in its text; spelling unchanged by this batch
+nf313	0x00686800	1241	keep	the CTCBase(CThing&) ctor family; 0x007DF610 calls ??0CTCBase@@QAE@AAVCThing@@@Z unchanged

@@ -14,6 +14,20 @@
 // Shape: the derived vtable is stored first, the null def pointer (inline constructor) and the confirmation
 // enum are cleared around the creature pointer's base call, its vtable follows; FrameEffectLastUsed starts at
 // 0xC0000000 (a "long ago" frame); the body then asks the owner's def (CThing +0x70) for the sub-def into PDef.
+// Naming (wfr3 C26): the sub-def call is the member template declared in engine/CDefClassBase.h (declaration only;
+//   CDefClassBase_GetSubDef.h is not included, so the call stays out of line) on the shared engine/CDefPointer.h handle:
+//   ??$GetSubDef@VCWallMountEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWallMountEffectsDef@@@@@Z, the target's own self
+//   (was the stand-in ?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointer_CWallMountEffectsDef@@@Z over row-local CDefClassBase / CDefPointer_CWallMountEffectsDef / CDefPointer_CThingDef / CThing models). The parent thing is the engine/CThing.h
+//   thing (no row-local CThing view): its def is read in place through PeekBaseDef() (+0x70, inline: `return *PBaseDef;`).
+//   CWallMountEffectsDef is only named here (forward declaration).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 class CThing;
@@ -26,29 +40,10 @@ class CBaseObjectPointer;
 
 class CThingCreatureBase;
 
-struct CDefPointer_CWallMountEffectsDef {
-    const CWallMountEffectsDef* Object;
-    CDefPointer_CWallMountEffectsDef() : Object(0) { }
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer_CWallMountEffectsDef* out);  // 0x007DF9E0
-};
-
-struct CDefPointer_CThingDef {
-    CDefClassBase* Object;
-    CDefClassBase* operator->() const { return Object; }
-};
-
-class CThing { public:
-    unsigned char         _pad_00[0x70];
-    CDefPointer_CThingDef PDef;                             // +0x70
-};
-
 enum EWallMountEffectsConfirmationType { WALL_MOUNT_CONFIRMATION_NONE = 0 };
 
 class CTCWallMountEffects : public CTCBase { public:                // vtable 0x0126FC84
-    CDefPointer_CWallMountEffectsDef        PDef;                       // +0x0c
+    CDefPointer<const CWallMountEffectsDef> PDef;                       // +0x0c
     EWallMountEffectsConfirmationType       WaitingForConfirmation;     // +0x10
     CIntelligentPointer<CThingCreatureBase>  CreaturePerformingAction;   // +0x14
     long                                    FrameEffectLastUsed;        // +0x1c
@@ -62,5 +57,5 @@ CTCWallMountEffects::CTCWallMountEffects(CThing& thing)
     , FrameEffectLastUsed((long)0xC0000000)
     , ObjectWasGamePersistant(false)
 {
-    ParentThing->PDef->GetSubDef(&PDef);
+    ParentThing->PeekBaseDef().GetSubDef(&PDef);
 }
