@@ -1,0 +1,27 @@
+# leaf ??1CViewport@NUISystem@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@00@Z
+EQ	EQ	0041be70	b	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z
+NOADDR	NOADDR	-	-	pickany	93	-	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	c	pickany	114	114	n	n	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+EQ	EQ	0054ec50	b	pickany	8	8	n	n	??_ECViewport@NUISystem@@W3AEPAXI@Z
+EQ	EQ	0054ec60	b	pickany	8	8	n	n	??_ECViewport@NUISystem@@WBI@AEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCViewport@NUISystem@@UAEPAXI@Z

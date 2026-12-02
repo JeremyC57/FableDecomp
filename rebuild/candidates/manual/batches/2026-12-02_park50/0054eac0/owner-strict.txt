@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0041be70   MATCH            PASS   Clear
+
+WINS: 1
+  0041be70 MATCH CEnginePrimitiveHandle::?Clear@CEnginePrimitiveHandle@@QAEXXZ

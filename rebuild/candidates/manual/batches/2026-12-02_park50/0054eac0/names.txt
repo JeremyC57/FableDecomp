@@ -1,0 +1,10 @@
+0054eac0 ~CViewport RELOCATION_MATCH
+OK   0052ccf0 +ef    split_fixable    ??1CChangingStateComponent@NUISystem@@UAE@XZ   [landed: ??1CDraggableInto@NUISystem@@QAE@XZ,?Dtor@COk@@QAEXXZ]
+OK   0054eac0 self   agree_pdb        ??1CViewport@NUISystem@@UAE@XZ
+OK   0099a2e0 +e5    split_fixable    ??1CBaseClass@@UAE@XZ   [landed: ??1CBase@@UAE@XZ,??1CBase@NParticleEngine@@QAE@XZ,??1CBase_0099a2e0@@QAE@XZ]
+OK   00bfea14 +96    agree_std        _free
+OK   0122f598 +9f    split_fixable    ??_7CEnginePrimitiveHandle@@6B@   [landed: ??_7CBatchRecord_0122f598@@6B@,??_7CEnginePrimitiveHandle@NUISystem@@6B@,??_7CEnginePrimitiveHandleNative@@6B@,?C3DAnimationBlendState_vtable@@3QAXA]
+OK   01249a30 +1b    split_fixable    ??_7CViewport@NUISystem@@6BCActionParam@1@@   [landed: ??_7CViewport@NUISystem@@6BIComponentB@1@@]
+OK   01249a38 +14    split_fixable    ??_7CViewport@NUISystem@@6BCObserver@1@@   [landed: ??_7CViewport@NUISystem@@6BIComponentA@1@@]
+OK   01249a5c +d     split_fixable    ??_7CViewport@NUISystem@@6BCUIInterface@1@@   [landed: ??_7CViewport@NUISystem@@6BCComponentRoot@1@@]
+NAME_GATE PASS

@@ -28884,3 +28884,4 @@ address	symbol	status	leaf_given
 0091d120	?IsRunnable@CAIStateGroup_MinionReactToApology@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionReactToApology@@UAE_NXZ
 007df610	??0CTCWallMountEffects@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCWallMountEffects@@QAE@AAVCThing@@@Z
 00a53c50	?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@Z	RELOCATION_MATCH	?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@Z
+0054eac0	??1CViewport@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CViewport@NUISystem@@UAE@XZ

@@ -405991,6 +405991,13 @@ $catalog = @(
         TestSource = '00/a5/C3DAnimation2_GetKeyframeInterpolateFixPos_00a53c50_test.cpp'
         PassPattern = '00a53c50_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0054eac0'
+        Module = 'NUISystem::CViewport'
+        Source = '00/54/NUISystemCViewport_CViewport_0054eac0.cpp'
+        TestSource = '00/54/NUISystemCViewport_CViewport_0054eac0_test.cpp'
+        PassPattern = '0054eac0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,42 @@
+Owner pre/post selection 1 2 leaf bytes equal True size 57 relocations equal True
+## set 0: 15 objects, duplicates 19 
+  DUP ??0CViewport@NUISystem@@QAE@J@Z 0054ec50.obj 0054ea00.obj;
+  DUP ??0CViewport@NUISystem@@QAE@J@Z 0054ec60.obj 0054ea00.obj;
+  DUP ??0CViewport@NUISystem@@QAE@J@Z 0054ec70.obj 0054ea00.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a22590.obj 00a22530.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a4cec0.obj 00a22530.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a4d330.obj 00a22530.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a52760.obj 00a22530.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a53860.obj 00a22530.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a22590.obj 00a147e0.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a4cec0.obj 00a147e0.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a4d330.obj 00a147e0.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a52760.obj 00a147e0.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a53860.obj 00a147e0.obj;
+  DUP ?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z 00a53860.obj 00a4cec0.obj;
+  DUP ?InlineGetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@KM@Z 00a52760.obj 00a4cec0.obj;
+  DUP ?SetSlerp@CQuaternion@@QAEXABV1@0M@Z 00a4cec0.obj 00a22590.obj;
+  DUP ?SetSlerp@CQuaternion@@QAEXABV1@0M@Z 00a4d330.obj 00a22590.obj;
+  DUP ?SetSlerp@CQuaternion@@QAEXABV1@0M@Z 00a52760.obj 00a22590.obj;
+  DUP ?SetSlerp@CQuaternion@@QAEXABV1@0M@Z 00a53860.obj 00a22590.obj;
+## set 1: 16 objects, duplicates 19 
+  DUP ??0CViewport@NUISystem@@QAE@J@Z 0054ec50.obj 0054ea00.obj;
+  DUP ??0CViewport@NUISystem@@QAE@J@Z 0054ec60.obj 0054ea00.obj;
+  DUP ??0CViewport@NUISystem@@QAE@J@Z 0054ec70.obj 0054ea00.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a22590.obj 00a22530.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a4cec0.obj 00a22530.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a4d330.obj 00a22530.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a52760.obj 00a22530.obj;
+  DUP ?GFFastArcCos@@YIMM@Z 00a53860.obj 00a22530.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a22590.obj 00a147e0.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a4cec0.obj 00a147e0.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a4d330.obj 00a147e0.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a52760.obj 00a147e0.obj;
+  DUP ?GFFastSin@@YIMM@Z 00a53860.obj 00a147e0.obj;
+  DUP ?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z 00a53860.obj 00a4cec0.obj;
+  DUP ?InlineGetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@KM@Z 00a52760.obj 00a4cec0.obj;
+  DUP ?SetSlerp@CQuaternion@@QAEXABV1@0M@Z 00a4cec0.obj 00a22590.obj;
+  DUP ?SetSlerp@CQuaternion@@QAEXABV1@0M@Z 00a4d330.obj 00a22590.obj;
+  DUP ?SetSlerp@CQuaternion@@QAEXABV1@0M@Z 00a52760.obj 00a22590.obj;
+  DUP ?SetSlerp@CQuaternion@@QAEXABV1@0M@Z 00a53860.obj 00a22590.obj;
+## added by set 1: 0

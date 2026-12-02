@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0054eac0   RELOCATION_MATCH PASS   ~CViewport
+
+WINS: 1
+  0054eac0 RELOCATION_MATCH NUISystem::CViewport::??1CViewport@NUISystem@@UAE@XZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NUISystemCViewport_CViewport_0054eac0

@@ -1135,3 +1135,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C12E50	author	claimed	park50 closest: measured 13 differing byte positions in 741.
 2026-12-02	B	0x0041BE70	author	claimed	Viewport destructor closure: port the existing primitive handle Clear owner to shared inline emission.
 2026-12-02	B	0x00A53C50	author	done	park50 landed C3DAnimation2::GetKeyframeInterpolateFixPos; strict 3077 and object-linked fixture passed.
+2026-12-02	B	0x0054EAC0	author	done	park50 landed NUISystem::CViewport::~CViewport; strict 3077 and object-linked fixture passed.
+2026-12-02	B	0x0041BE70	author	done	Existing Clear owner now emits its original 57-byte member as a pick-any, with a production-linked fixture.
