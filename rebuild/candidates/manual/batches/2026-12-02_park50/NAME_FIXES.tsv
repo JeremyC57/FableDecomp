@@ -31,3 +31,4 @@ address	old	proposed	evidence
 013d27b8	CNavigatorAStar::CAStarState::NoOfStates	CNavigatorAStar::CAStarState::NumberOfAStarStates	Two original PDB data records and actual native accesses. See navigation-unit/COUNTERS.tsv.
 013d27bc	CNavigatorAStar::CAStarState::NoOfStatesOnOpenList	CNavigatorAStar::CAStarState::NumberOfOpenStates	Two original PDB data records and actual native accesses. See navigation-unit/COUNTERS.tsv.
 013d27c0	CNavigatorAStar::CAStarState::NoOfStatesOnClosedList	CNavigatorAStar::CAStarState::NumberOfClosedStates	Two original PDB data records and actual native accesses. See navigation-unit/COUNTERS.tsv.
+00993b10	??1CDataInputStream@@UAE@XZ (first binder 00a4fe60)	??1CDataStream@@UAE@XZ	Retired the stale derived-class entry. Both rebuilt callers resolve directly to the CDataStream destructor and the destination stores its RTTI-backed vtable. See research/00524ec0/CALLERS.tsv.

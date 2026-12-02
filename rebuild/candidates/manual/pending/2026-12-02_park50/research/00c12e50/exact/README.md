@@ -1,0 +1,7 @@
+# CSoundEventManager::PlayStreamed at 00C12E50
+
+Wine 11 and VC 13.10.3077 compiled the shared-header source with /O2 /Oy /W3 /EHsc. The 741-byte function matched all positions after masking its 33 real COFF relocation operands. The final difference in the previous source was the placement of the offset store. Giving the newly allocated request its identity and bank before writing the contiguous stream-range fields reproduces retail.
+
+The same object emits the scope-lock destructor cleanup at 012117A5 (8 bytes), unfinished allocation cleanup at 012117AD (11 bytes), and the handler at 012117B8 (10 bytes). Its unwind map and FuncInfo occupy 44 bytes starting at 0136A888. EXTENTS.tsv and OPERANDS.tsv include all 40 operands across the three sections. The handler uses the original MSVCR71 import thunk 00BFEB34. The COFF exception-list symbol encodes FS:[0] with a zero operand.
+
+The /Od /W3 fixture failed to link without the production object and passed all 9,600 normal cases with it. Recompiling the fixture with /EHsc and linking the same production object passed the same cases plus three controlled exceptions, raised in the lookup, parameter load and read. The test checks lock release and the outstanding request in each applicable path. The SDK and the three supplied game PDBs do not identify the private libpk types used here. Existing names for this module are descriptive. STRICT.txt records the six conflicts with existing physical-owner labels. The name and shared-header checks for those owners remain open.

@@ -661,7 +661,7 @@ line	tag	address	correct_symbol	status	other_spellings
 666	538	004a21f0	?LoadGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z	closed	
 667	538	004a2d70	?LoadHeroStateInternal@CWorld@@IAE_NABVCWideString@@@Z	closed	
 668	538	00515ad0	??0?$CArray@VCMapInfo@@@@QAE@I@Z	partial	??0?$vector@
-669	538	00993b10	??1CMemoryDataInputStream@@UAE@XZ	open	??1CDataInputStream@@UAE@XZ || ??1CDataStream@@UAE@XZ
+669	538	00993b10	??1CMemoryDataInputStream@@UAE@XZ	open	??1CDataStream@@UAE@XZ
 670	540	009e2560	?TransferOut@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCCharString@@ABJ@Z	partial	?AppendIntegerText_009e2560@@YIXPAVCPersistContext@@AAVCCharString@@ABH@Z || ?TransferOutLong@@YIXAAVCPersistContext@@AAVCCharString@@PAJ@Z || ?TransferOutLong@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z || ?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z || ?TransferOut_009e2560@@YIXPAVCPersistContext@@JPAJ@Z || @Transfer_9e2560@12 || AppendLongToString
 671	540	009e2590	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	partial	?TransferIn@@YIXPAVCPersistContext@@PAVCStringParser@@PAJ@Z || TransferIn
 672	540	0040e630	?TransferOut@?$CPersistTraits@VCCharString@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABV3@@Z	closed	
@@ -2124,7 +2124,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2469	codex50	01375550	?ConstantFPS@CMainGameComponent@@1JA	partial	?g_framesPerSecond@@3JA
 2470	codex50	00857520	?Initialise@CCombatActionBase@@UAEXXZ	partial	?BaseInit@CCreatureAction_ScorpionRecover_Methods@@QAEXXZ || ?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z
 2471	codex50	00833a10	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z	closed	
-2472	codex50	00993b10	??1CDataStream@@UAE@XZ	partial	??1CDataInputStream@@UAE@XZ
+2472	codex50	00993b10	??1CDataStream@@UAE@XZ	closed	
 2473	codex50	00661540	?GFGetAngleXYTo@@YIMABVC3DVector@@0@Z	closed	
 2474	codex50	013b89fc	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A	partial	?g_pQuestManager@@3PAUCQuestManager_Retail@@A
 2475	codex50	0064a3ed	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	partial	?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z
@@ -3686,7 +3686,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4200	cx11	00a99110	?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@XZ	closed	
 4201	cx11	00aae5b0	?GetMovementVector@C3DAnimFileHelpersChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileMovementVectorChunk@@@@XZ	closed	
 4202	cx11	00a4cdd0	?ReadCompressedFromFile@C3DAnimationSequence@@QAEXAAVCDataInputStream@@KPAVC3DAnimationSequenceData@@AAVCSimpleMemoryPool@@@Z	closed	
-4203	cx11	00993b10	??1CDataInputStream@@UAE@XZ	partial	??1CDataStream@@UAE@XZ
+4203	cx11	00993b10	??1CDataInputStream@@UAE@XZ	open	??1CDataStream@@UAE@XZ
 4204	cx11	00a4efc0	?InitialiseFromFileData@C3DAnimationSequenceData@@QAE_NABVC3DAnimFileSequenceChunk@@AAVCSimpleMemoryPool@@@Z	closed	
 4205	cx11	00568850	?push_back@?$vector@MV?$allocator@M@std@@@std@@QAEXABM@Z	closed	
 4206	cx11	009bab50	?WriteString@CPersistContext@@QAEXABVCCharString@@@Z	closed	
@@ -3723,7 +3723,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4241	cx11c	00a3aa10	?Initialise@CCompressorZlib@@AAEXXZ	closed	
 4242	cx11c	00995d30	?ReadNullTerminatedString@CMemoryDataInputStream@@UAE?AVCCharString@@XZ	closed	
 4243	cx11c	004fce00	?GetMapUID@CWorldMap@@QBEKJ@Z	closed	
-4244	cx11c	00993b10	??1CDataStream@@UAE@XZ	partial	??1CDataInputStream@@UAE@XZ
+4244	cx11c	00993b10	??1CDataStream@@UAE@XZ	closed	
 4245	cx11c	0042b312	??$GetDef@VCUIMiscThingsDef@NUISystem@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@@Z	closed	
 4246	cx11c	0047c140	?_M_insert_overflow@?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@IAEXPAVCHeroLogBookEntry@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@VCHeroLogBookEntry@CHeroLogBook@@
 4247	cx11c	005bfd5e	?OnSerialise@CTCInventoryBase@NInventory@@MAEXAAVCPersistContext@@_N@Z	closed	
@@ -10001,7 +10001,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12469	land1122p26	0097e200	?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	partial	?AIAction_DoNothing@CAIStateGroupBaseA@@QAEJXZ || ?AIAction_DoNothing@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEJXZ || ?AIAction_DoNothing@CAIStateGroup_UsesSeat@@QAEJXZ || ?AIAction_DoNothing@DragonMethods@@QAEJXZ
 12470	land1122p26	00984f60	?FleeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	closed	
 12471	land1122p26	00987f70	?Set@CPreTransposedBoneMatrix@@QAEXABVCMatrix3x4@@@Z	no_binding	
-12472	land1122p26	00993b10	??1CDataStream@@UAE@XZ	partial	??1CDataInputStream@@UAE@XZ
+12472	land1122p26	00993b10	??1CDataStream@@UAE@XZ	closed	
 12473	land1122p26	009aed70	?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z	closed	
 12474	land1122p26	009b4d80	?reserve@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z	open	?reserve@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@ || ?reserve@?$vector@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@V?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEXI@Z
 12475	land1122p26	009c7d90	?Sizeof@CTextEntry@NGameText@@QBEKXZ	open	?Sizeof@CTextEntry@NGameText@@UBEKXZ

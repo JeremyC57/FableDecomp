@@ -20553,7 +20553,6 @@ __imp__printf	01440004	00c5fa50
 ?_M_insert_overflow@?$vector@VCPixelFormat@@V?$allocator@VCPixelFormat@@@std@@@std@@IAEXPAVCPixelFormat@@ABV3@ABU__false_type@2@I_N@Z	009c2e30	009c0880
 ?_M_insert_overflow@?$vector@W4ESurfaceMultisampleType@@V?$allocator@W4ESurfaceMultisampleType@@@std@@@std@@IAEXPAW4ESurfaceMultisampleType@@ABW43@ABU__false_type@2@I_N@Z	009c2ca0	009c0880
 ??1?$CCountedPointer@VC3DAnimFileXAllocationSizeChunk@@@@QAE@XZ	00a52f40	00a4fe60
-??1CDataInputStream@@UAE@XZ	00993b10	00a4fe60
 ?FindFirstObject@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileObjectChunk@@@@XZ	00a99110	00a4fe60
 ?GetHelpers@C3DAnimFileRootChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileHelpersChunk@@@@XZ	00a99390	00a4fe60
 ?GetMovementTrack@C3DAnimFileMovementVectorChunk@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileSequenceChunk@@@@XZ	00aaea00	00a4fe60

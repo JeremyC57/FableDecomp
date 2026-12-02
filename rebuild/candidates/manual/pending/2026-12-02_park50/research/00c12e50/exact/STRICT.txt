@@ -1,0 +1,9 @@
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?PlayDriver@CSoundEventManager@@QAEPAVCSoundEvent@@PAXJPBUCPKVoiceParams@@J@Z -> 00c12cd0 labelled 'CSoundEventManager::StartEvent'
+reloc RELOC_NAME: ??0CPooledResource@@QAE@XZ -> 00c266e0 labelled 'CNavigationTask_012b3fdc::CNavigationTask_012b3fdc'
+reloc RELOC_NAME: ?Activate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z -> 00c26560 labelled 'NScript::CIsThingAlive::operator()'
+reloc RELOC_NAME: ?GetBlockCount@CPooledResource@@QAEKXZ -> 00c26520 labelled 'CShaderRenderManager::SetShadowFadeTransform'
+reloc RELOC_NAME: ?GetFirstBlock@CPooledResource@@QAEKXZ -> 00c26500 labelled 'CGameScriptInterface::SetDebugCameraType'
+reloc RELOC_NAME: ??1CPooledResource@@QAE@XZ -> 00c26550 labelled '_global::SetMemberConst_00c26550'
+strict_relocations BLOCKED

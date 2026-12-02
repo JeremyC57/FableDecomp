@@ -1357,3 +1357,7 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A1A7E0	author	done	Verified 862 bytes in the physical lib_navigator_a_star group, including native execution, literal identities and grouped definition census.
 2026-12-02	B	0x00A1E370	author	done	Verified 588 bytes in the physical lib_navigator_a_star group, including native execution, literal identities and grouped definition census.
 2026-12-02	B	0x00A1A0A0	author	done	Verified 151 bytes in the physical lib_navigator_a_star group, including native execution, literal identities and grouped definition census.
+2026-12-02	B	0x00993B10	naming	done	Retired the superseded derived-stream destructor binder. Two original caller targets and retail RTTI agree; evidence in park50/research/00524ec0.
+2026-12-02	B	0x00A4FE60	naming	done	Retired the superseded derived-stream destructor binder. Two original caller targets and retail RTTI agree; evidence in park50/research/00524ec0.
+2026-12-02	B	0x007394C0	author	claimed	Verify the existing weapon-combat owner reached by selected 007348C0.
+2026-12-02	B	0x00738BB0	author	claimed	Verify the existing weapon-combat owner reached by selected 007348C0.

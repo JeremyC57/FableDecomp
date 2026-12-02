@@ -1,0 +1,3 @@
+caller	retail_bytes	caller_symbol	operand_offset	linked_symbol	retail_target
+00a4fe60	1709	?InitialiseSharedAnimation@C3DAnimation2@@QAE_NABVC3DAnimFile@@W4EAnimationType@@@Z	0x558	??1CDataStream@@UAE@XZ	00993b10
+009ff590	275	?NotifyEntryAdded@CGraphicDataBank@@MAEXKKABV?$CArray@D@@@Z	0x105	??1CDataStream@@UAE@XZ	00993b10

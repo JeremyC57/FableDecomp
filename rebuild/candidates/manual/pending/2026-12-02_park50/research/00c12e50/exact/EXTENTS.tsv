@@ -1,0 +1,4 @@
+section	retail_address	size	masked_differences	operands
+.text	00c12e50	741	0	33
+.text$x	012117a5	29	0	4
+.xdata$x	0136a888	44	0	3

@@ -1,0 +1,7 @@
+# ScriptedThingBase destructor and Assassin2::Main
+
+The retail vtable selects 007E7520. With the ordinary shared counted-pointer release implementation and an empty out-of-line ScriptedThingBase destructor, the compiler reproduces all 1,400 bytes of Main. The ordinary destructor is 72 bytes against the 66-byte original at 007E74D0. Its scalar deleting destructor is 93 bytes against 87. The extra six bytes write a derived vtable.
+
+Using the implicit destructor and an inline general counted-pointer destructor, the same compiler reproduces the 66-byte ordinary destructor and all 87 bytes of the scalar destructor, including its four operands. The scalar calls operator delete at 00BFE9BC (+0x1F and +0x4A), stores the base vtable 0126008C (+0x38) and calls CBaseObject::~CBaseObject at 0099A430 (+0x3D). The resulting Main is 1,381 bytes. Four retail calls to the movie counted-pointer cleanup at 006E7AB0 are missing at +0x398, +0x4C3, +0x4FE and +0x551. The final branch layout also changes.
+
+The novtable experiment drops a required vtable identity and fails the reachable-table check. The existing case ruling excludes per-type counted-pointer shortcuts. No tested shared source configuration reproduces the reachable scalar destructor and this Main simultaneously. These new measurements are for Assassin2. The earlier 1,400-byte primaries and independent 10,404-case fixtures for both siblings are recorded in the parent directory.
