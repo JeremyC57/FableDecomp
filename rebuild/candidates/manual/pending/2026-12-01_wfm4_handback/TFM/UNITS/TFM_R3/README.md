@@ -3,6 +3,9 @@
 UNITS/TFM and NEW 0x0098E7D0 landed at 06:17-06:20 UTC (lwm4f), before round 3 could change them. This run dir carries the round-3
 verify_2 items that touch the repo. Everything is graded at the post-landing HEAD.
 
+**Landed 2026-12-02 06:41:50 (492bb4d94b).** Round 4 changed only this README (Lander note, R-WM4TFM-2 wording) and added
+`evidence/name_gate_new_post_landing_r4.txt` (FAIL (4) at 492bb4d94b, the same lines as the HAND evidence).
+
 ## Rows
 | unit | row | change |
 |---|---|---|
@@ -18,7 +21,7 @@ verify_2 items that touch the repo. Everything is graded at the post-landing HEA
 - **EXPECTED_MOVES.tsv:** `009901d0 agree_std -> split_unknown`, in the lander's format (no count; the count is 2). It is the only move.
   - It is not a new split in the objects. Before UNITS/TFM the QBE spelling was bound by 0x00991350 and 0x009906B0, after it by 0x00991350
     alone. The table just never recorded it.
-  - R-WM4TFM-2 (RULINGS_NEEDED, non-blocking) asks how R-WFM4-4 (a) reads for it.
+  - R-WM4TFM-2 (COORDINATOR_RULING.md, 06:33) answered yes: R-WFM4-4 (a) is counted on the corrected base (2 spellings before, 2 after).
 - **relabel.tsv, DESCRIPTIVE.tsv:** empty.
 - **T3_PULL.tsv:** nf340 (0x00464ACE, a relocation target of the row), pull_and_restore, not answered.
   - Not listed: nf374 (0x00991350). It names the HAND witness, which is neither a row nor a relocation target here.
@@ -41,5 +44,7 @@ verify_2 items that touch the repo. Everything is graded at the post-landing HEA
   - agree_std 5365 -> 5364, split_unknown 6147 -> 6148.
   - Unchanged: 0x0042A34E 10, 0x00464ACE 4, 0x009902D0 2, 0x0098EFF0 split_fixable 3.
 - **Lock:** 0098e7d0 was taken by WM4TFM for the grading and released at hand-back.
-- **Lander note:** COORDINATION_CLAIMS lines 914 / 924 (2026-12-01 A, wfm2 landing prep, status `claimed`) still name 0x0098E7D0, and
-  land_check `pre` refuses rows named by an open claim. Settle them first (F-WM4TFM-11).
+- **Lander note (corrected in round 4):** no open claim names 0x0098E7D0. COORDINATION_CLAIMS line 914 (2026-12-01 A, wfm2 landing prep,
+  `claimed`) is superseded by line 924 (same account and item, `done`), and land_check `newest_claims` keeps only the newest line per
+  (account, item), so the holds stage finds no open claim for the row. The earlier note here, that 914 / 924 were both `claimed` and that
+  `pre` refuses the row, was wrong (verify_3 fix item). Nothing to settle.

@@ -23,7 +23,7 @@ NEW and UNITS/TFM landed at 06:17-06:20 UTC. The round-3 changes go in `../UNITS
 - **0x009901D0 against R-WFM4-4 / R-WM4TFM-1.**
   - (b) holds: the row binds ABE, equal to the landed self character for character.
   - (a) holds in the objects: 2 spellings before UNITS/TFM (0x00991350 and 0x009906B0 bound QBE), and 2 after it and with NEW (0x00991350 QBE).
-  - (a) does not hold in the uncorrected base tracker, which read agree_std because the table lacked the line. See RULINGS_NEEDED.
+  - (a) does not hold in the uncorrected base tracker, which read agree_std because the table lacked the line. R-WM4TFM-2 (06:33): yes, (a) is counted on the corrected base.
   - DEBT.tsv has its own line (binder 0x00991350, port F-WM4TFM-6).
 - **Inline-budget marker (verify_2 note).** Lines 3-4 of the row now name the device, the header opt-in
   FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30, in the `<device> -- <sites; evidence>` form (`../UNITS/TFM_R3/rows/0098e7d0.cpp`).

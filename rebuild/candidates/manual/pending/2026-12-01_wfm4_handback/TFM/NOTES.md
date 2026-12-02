@@ -2,13 +2,39 @@
 
 ## Outcome
 - **Landed 2026-12-02 (lwm4f):** UNITS/TFM and NEW 0x0098E7D0. Round 3 hands back a follow-up, `UNITS/TFM_R3/`: a HAND table correction at 0x009901D0
-  and a comment-only marker fix of the landed row. See "Round 3" below.
+  and a comment-only marker fix of the landed row. See "Round 3" below. UNITS/TFM_R3 landed at 06:41:50 (492bb4d94b); round 4 only
+  corrects hand-back text (see "Round 4").
 - **UNITS/TFM:** 7 co-rows, ready, severable. Land it first. Its gates are in `UNITS/TFM/README.md`.
 - **NEW 0x0098E7D0 CThreadedFileManager::CloseAllStreamsForFile:** ready (round 2, R-WM4TFM-1). Land it after the unit.
   - name_gate reads 3 FAILs. Each is a pre-existing split (0x0042A34E, 0x00464ACE, 0x009902D0) that shows (a) and (b) on its own
     and has its own DEBT line naming the binders. Every other line reads OK. See `NEW/GATES.md`.
   - Round 3: with the UNITS/TFM_R3 table correction it reads 4 FAILs. The 4th is the 0x009901D0 split, already in the objects; it has its own
-    DEBT line, and R-WM4TFM-2 is asked.
+    DEBT line, and R-WM4TFM-2 answered yes (06:33).
+
+## Round 4 (verify_3, 2026-12-02)
+- **State.** UNITS/TFM_R3 was landed by the coordinator at 06:41:50 (492bb4d94b) while this round read the verdict. The landed row equals
+  `UNITS/TFM_R3/rows/0098e7d0.cpp` byte for byte, the test is unchanged, and reloc_bindings changed by exactly the HAND add and rewitness
+  at 0x009901D0. OPEN.tsv now has `009901d0 split_unknown 2`.
+- **Fix item (claims statement): the verifier is right; corrected.** Line 914 (`claimed`) and line 924 (`done`) have the same account and
+  item; land_check `newest_claims` keeps the newest line per (account, item), and my own run of that logic at HEAD returns no open claim
+  naming 0x0098E7D0. Round 3's "both still `claimed`, `pre` refuses the row" read the status column per line without the supersede
+  rule. Corrected in UNITS/TFM_R3/README.md (Lander note), F-WM4TFM-11 and the round-3 lander-bookkeeping note below. COORDINATION_CLAIMS
+  itself is not touched.
+- **Stale ruling wording:** R-WM4TFM-2 was answered yes at 06:33 (COORDINATOR_RULING.md). The "asked" wording is updated in the README,
+  NEW/GATES.md and these notes, and the line is removed from RULINGS_NEEDED.tsv (as R-WM4TFM-1 was).
+- **Note (Inline-budget summary incomplete): accepted, not changed in the row.** The row is landed (492bb4d94b), so a comment edit now would
+  be a new follow-up land for a comment only. The complete device is: the PASS30 region sets `#pragma optimize("y",off)` and
+  `optimize("s",on)`, holds a FABLE_FORCEINLINE `fill_n<unsigned long*,unsigned int,unsigned long>` specialization, and wraps the
+  `vector<unsigned long>::_M_insert_overflow` specialization in `#pragma auto_inline(off)`; `__copy_trivial` is FABLE_FORCEINLINE at header
+  scope (fable_containers.h line 255). Recorded as F-WM4TFM-12 for the next edit of the row.
+- **Note (HAND makes name_gate read one more split):** no action; it is R-WM4TFM-2's accepted move, and it is now landed.
+- **Gate re-run at 492bb4d94b (06:44:05-06:44:07, no LANDING_IN_PROGRESS, HEAD unchanged across it):** name_gate on the landed row and test
+  with the repo table reads NAME_GATE FAIL (4), the same lines as the round-3 HAND evidence (0x0042A34E, 0x00464ACE, 0x009901D0, 0x009902D0
+  split_unknown, all with DEBT lines; every other line OK): `UNITS/TFM_R3/evidence/name_gate_new_post_landing_r4.txt`. Nothing else is
+  re-run: this round changes no row, test, header or table line, and the landing applied the graded text and table lines unchanged.
+- **Lock:** none taken this round (no row edit). The 0098e7d0 lock directory is absent.
+- **Repo copy:** the 492bb4d94b commit carries the round-3 text under rebuild/candidates/manual/pending/2026-12-01_wfm4_handback/TFM/
+  (NOTES.md line 54, FOLLOWUPS F-WM4TFM-11, UNITS/TFM_R3/README.md Lander note). Re-sync it from this folder; I did not edit the repo.
 
 ## Round 3 (verify_2, 2026-12-02)
 - **State when the round started.** UNITS/TFM and NEW 0x0098E7D0 were landed by the coordinator at 06:17-06:20 UTC (lwm4f), while this
@@ -31,7 +57,7 @@
     - co-row 0x009906B0 FAIL (10) -> FAIL (11);
     - tracker 0x009901D0 agree_std -> split_unknown 2, the only move.
   - The 4th DEBT line names binder 0x00991350 (F-WM4TFM-6). R-WFM4-4 (a) holds in the objects but not in the uncorrected base tracker,
-    so it is asked in RULINGS_NEEDED (R-WM4TFM-2), with a proposal.
+    so it was asked in RULINGS_NEEDED (R-WM4TFM-2); the coordinator answered yes at 06:33 (counted on the corrected base).
 - **Problem 2 (fix), 0x0098EFF0 / binder 0x0098F0E0:** DEBT and FOLLOWUPS (F-WM4TFM-9) lines added.
   - They name the respell 0x0098F0E0 needs: the PDB SetObjectPriority callee, `?Manager@CThreadedFile@@0VCThreadedFileManager@@A` for
     0x013BC870 (Ego_d carved name set only, one PDB; landed by 0x0098F090), and a real self.
@@ -51,7 +77,8 @@
 - **Note, g_allocatorLock:** DEBT line plus F-WM4TFM-10 (find the retail name or register a descriptive line for 0x013CAA70).
 - **Note, lander bookkeeping:** checked after the landing.
   - The HOLDS.tsv and UNMATCHED_ROWS.tsv lines for 0x0098E7D0 are already gone.
-  - COORDINATION_CLAIMS lines 914 / 924 (wfm2 landing prep, 19 rows, `claimed`) still name it. Recorded in F-WM4TFM-11.
+  - (Corrected in round 4.) COORDINATION_CLAIMS line 914 (wfm2 landing prep, `claimed`) is superseded by line 924 (same account and item,
+    `done`), so no open claim names the row. F-WM4TFM-11 says so.
 - **Lock:** 0098e7d0 held by WM4TFM while UNITS/TFM_R3/rows was graded, released at hand-back. No other lock taken.
 - **Packaging:** a land_scripted run dir, `UNITS/TFM_R3/`. It holds:
   - rows.txt, rows/ and orig/ (HEAD source and test);
