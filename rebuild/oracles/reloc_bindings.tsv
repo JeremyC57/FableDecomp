@@ -40812,3 +40812,8 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?FindFirstPrimitive@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@XZ	00aba810	00ace600
 ?FindNextBone@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileBoneChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFileBoneChunk@@@@@Z	00aba5c0	00ace600
 ?FindNextPrimitive@C3DMeshFileSubMeshChunk@@QAE?AV?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@ABV?$CCountedPointer@$$CBVC3DMeshFilePrimitiveChunk@@@@@Z	00aba8a0	00ace600
+?ChangeScene@CEngineResourceManager@@QAEXXZ	00b3b4a0	00b277a0
+?SetTexturePointersValidForFrames@CGraphicDataBank@@QAEXK@Z	009fd120	00b277a0
+?UpdateSceneForPreload@CEnginePrimitiveAttachmentManager@@QAEXXZ	00b3a0d0	00b277a0
+??0CCreatureAction_SummonerLightningOrbOutOf@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z	008cbe10	008dfb00
+??0CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@QAE@AAVCThingCreatureBase@@@Z	008cbea0	008dfb00

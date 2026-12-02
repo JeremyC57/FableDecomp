@@ -28896,3 +28896,5 @@ address	symbol	status	leaf_given
 0080c6d0	?UpdateDynamicHitThings@CTCDExplosion@@AAEXMM@Z	RELOCATION_MATCH	?UpdateDynamicHitThings@CTCDExplosion@@AAEXMM@Z
 00ace600	??0COptimisedMesh@QuadricOptimiserInternals@@QAE@AAVC3DMeshFile@@@Z	RELOCATION_MATCH	??0COptimisedMesh@QuadricOptimiserInternals@@QAE@AAVC3DMeshFile@@@Z
 008637d0	?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ	RELOCATION_MATCH	?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ
+00b277a0	?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z	RELOCATION_MATCH	?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z
+008dfb00	?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ

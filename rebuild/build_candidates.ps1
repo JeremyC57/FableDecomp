@@ -406062,6 +406062,21 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008637d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00b277a0'
+        Module = 'CEngine'
+        Source = '00/b2/CEngine_LoadNewScene_00b277a0.cpp'
+        TestSource = '00/b2/CEngine_LoadNewScene_00b277a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00b277a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008dfb00'
+        Module = 'NCreatureMode::CModeSummonerLightningOrb'
+        Source = '00/8d/NCreatureModeCModeSummonerLightningOrb_FrameUpdate_008dfb00.cpp'
+        TestSource = '00/8d/NCreatureModeCModeSummonerLightningOrb_FrameUpdate_008dfb00_test.cpp'
+        PassPattern = '008dfb00_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

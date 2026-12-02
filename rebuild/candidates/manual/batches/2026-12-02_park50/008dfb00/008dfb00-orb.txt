@@ -1,0 +1,34 @@
+source /workspace/fable-lane/park50/round2/alpha/src/008dfb00.cpp leaf ?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ flags [] length 1001 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+strict_relocations PASS
+link.exe 96 008dfb00.t.obj : error LNK2019: unresolved external symbol "public: virtual void __thiscall NCreatureMode::CModeSummonerLightningOrb::FrameUpdate(void)" (?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ) referenced in function "void __cdecl run(struct `anonymous namespace'::Case,int)" (?run@@YAXUCase@?A0x3c26d3da@@H@Z)
+Z:\workspace\fable-lane\park50\round2\alpha\work\008dfb00\008dfb00.exe : fatal error LNK1120: 1 unresolved externals
+behavior PASS
+copy	NOADDR	NOADDR	-	pickany	7	n	n	_fabsf
+copy	NOADDR	NOADDR	-	pickany	7	n	n	?fabs@@YAMM@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0C3DVector@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0C3DVector@@QAE@MMM@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0C3DVector@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	35	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	35	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	20	n	n	?GetSquaredMagnitude2D@C3DVector@@QBEMXZ
+copy	NOADDR	NOADDR	-	pickany	27	n	n	?Dot@C3DVector@@QBE?BMABV1@@Z
+copy	NOADDR	NOADDR	-	pickany	57	n	n	?Cross@C3DVector@@QBE?BV1@ABV1@@Z
+copy	NOADDR	NOADDR	-	pickany	60	n	n	?IsNonZero@C3DVector@@QBE_NXZ
+copy	EQ	EQ	00487050	pickany	46	n	n	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+copy	NOADDR	NOADDR	-	pickany	12	n	n	?IsDead@CThing@@QBE_NXZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetGameCamera@CWorld@@QAEPAVCAIGameCameraBase@@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetCameraTools@CGameCameraManager@@QBEABVCTools@NCameraModes@@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetParentThing@CModeBase@CTCCreatureModeManager@@QAEAAVCThing@@XZ
+copy	NOADDR	NOADDR	-	pickany	18	n	n	?GFArcCos@@YIMN@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	?GFCos@@YINM@Z
+copy	NOADDR	NOADDR	-	pickany	11	n	n	?GFSqr@@YIMM@Z
+copy	NOADDR	NOADDR	-	pickany	5	n	n	??1CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAE@XZ
+copy	NOADDR	NOADDR	-	pickany	5	n	n	??1CCreatureAction_SummonerLightningOrbOutOf@@UAE@XZ
+copy	NOADDR	NOADDR	-	pickany	5	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+copy	NOADDR	NOADDR	-	pickany	5	n	n	??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+copy	NOADDR	NOADDR	-	pickany	16	n	n	??$GFLimitUpper@MM@@YIXAAMABM@Z
+copy	NOADDR	NOADDR	-	pickany	12	n	n	??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+copy	EQ	EQ	004cc340	pickany	36	n	n	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z

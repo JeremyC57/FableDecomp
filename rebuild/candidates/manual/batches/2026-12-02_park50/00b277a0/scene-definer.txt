@@ -1,0 +1,19 @@
+## set 0: 29 objects, duplicates 7
+  DUP ??0CCamera@@QAE@ABV0@@Z 00b28ed0.obj 0049d380.obj;
+  DUP ??0CCamera@@QAE@ABV0@@Z 00b29840.obj 0049d380.obj;
+  DUP ??0CCamera@@QAE@ABV0@@Z 00b2aa70.obj 0049d380.obj;
+  DUP ??0CRightHandedSet@@QAE@ABV0@@Z 0049d380.obj 0049cf80.obj;
+  DUP ??0CRightHandedSet@@QAE@ABV0@@Z 00b28ed0.obj 0049cf80.obj;
+  DUP ??0CRightHandedSet@@QAE@ABV0@@Z 00b29840.obj 0049cf80.obj;
+  DUP ??0CRightHandedSet@@QAE@ABV0@@Z 00b2aa70.obj 0049cf80.obj;
+## set 1: 30 objects, duplicates 9
+  DUP ??0CCamera@@QAE@ABV0@@Z 00b277a0.obj 0049d380.obj;
+  DUP ??0CCamera@@QAE@ABV0@@Z 00b28ed0.obj 0049d380.obj;
+  DUP ??0CCamera@@QAE@ABV0@@Z 00b29840.obj 0049d380.obj;
+  DUP ??0CCamera@@QAE@ABV0@@Z 00b2aa70.obj 0049d380.obj;
+  DUP ??0CRightHandedSet@@QAE@ABV0@@Z 0049d380.obj 0049cf80.obj;
+  DUP ??0CRightHandedSet@@QAE@ABV0@@Z 00b277a0.obj 0049cf80.obj;
+  DUP ??0CRightHandedSet@@QAE@ABV0@@Z 00b28ed0.obj 0049cf80.obj;
+  DUP ??0CRightHandedSet@@QAE@ABV0@@Z 00b29840.obj 0049cf80.obj;
+  DUP ??0CRightHandedSet@@QAE@ABV0@@Z 00b2aa70.obj 0049cf80.obj;
+## added by set 1: 0

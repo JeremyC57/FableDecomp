@@ -1,0 +1,17 @@
+OK   004c73d0 +1f1   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   004c7cc0 +304   agree_pdb        ?GetDefName@CThing@@QBE?AVCDefString@@XZ
+OK   005fa740 +30b   split_fixable    ??9CDefString@@QBE_NPBD@Z   [landed: ?Assign@CExprField@@QAEXPBD@Z]
+OK   0062e900 +3da   agree_pdb        ??1CCombatActionBase@@UAE@XZ
+OK   006644f0 +3d1   split_fixable    ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z   [landed: ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z]
+OK   0073a680 +31a   agree_pdb        ?GetWorld@CModeBase@CTCCreatureModeManager@@QBEAAVCWorld@@XZ
+OK   0073ac50 +d     split_fixable    ?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ   [landed: ?BaseFrameUpdate@CModeBerserk@@QAEXXZ,?BaseFrameUpdate@ModeDrained@@QAEXXZ,?FrameUpdate@CModeBase@@QAEXXZ,?FrameUpdate@CModeBase@@UAEXXZ,?FrameUpdate@CModeBase@]
+OK   00877c40 +3a7   split_fixable    ?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@12@_N@Z   [landed: ?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAJAAPBVCThing@@J_N@Z,?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAMPAPAVCThing@@J_N@Z,?I]
+OK   008cbe10 +3c9   agree_pdb        ??0CCreatureAction_SummonerLightningOrbOutOf@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z
+OK   008cbea0 +3b5   agree_pdb        ??0CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@QAE@AAVCThingCreatureBase@@@Z
+OK   008dfb00 self   agree_pdb        ?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ
+OK   00a01b50 +17    split_fixable    ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ   [landed: ?GetHomeId@HomeObj@@QAEHXZ,?GetId@Subobject@@QAEHXZ,?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ,?GetPItem@?$CIntelligentPoin]
+OK   00a13c60 +15e   split_fixable    ?Rotate@C3DVector@@QAEXABV1@M@Z   [landed: ?Rotate@CQuakeVector@@QAEXABU1@M@Z]
+OK   00a14440 +28c   agree_pdb        ?AccurateNormalise@C3DVector@@QAEAAV1@XZ
+OK   00bfeba2 +e7    agree_std        __CIacos
+OK   0129ba3c +272   agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+NAME_GATE PASS

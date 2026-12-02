@@ -1,0 +1,14 @@
+native test linked against verified production object
+cl.exe 0 00b277a0.test.cpp
+Z:\workspace\fable-lane\park50\round2\alpha\work\00b277a0\00b277a0.test.cpp(255) : warning C4800: 'int' : forcing value to bool 'true' or 'false' (performance warning)
+Z:\workspace\fable-lane\park50\round2\alpha\work\00b277a0\00b277a0.test.cpp(255) : warning C4800: 'CEnginePrimitiveOcclusionManager *' : forcing value to bool 'true' or 'false' (performance warning)
+Z:\workspace\fable-lane\park50\round2\alpha\work\00b277a0\00b277a0.test.cpp(255) : warning C4805: '==' : unsafe mix of type 'int' and type 'bool' in operation
+Z:\workspace\fable-lane\park50\round2\alpha\work\00b277a0\00b277a0.test.cpp(255) : warning C4800: 'CEnginePrimitiveAttachmentManager *' : forcing value to bool 'true' or 'false' (performance warning)
+Z:\workspace\fable-lane\park50\round2\alpha\work\00b277a0\00b277a0.test.cpp(255) : warning C4805: '==' : unsafe mix of type 'int' and type 'bool' in operation
+
+link.exe 96 00b277a0.t.obj : error LNK2019: unresolved external symbol "private: void __thiscall CEngine::LoadNewScene(class CEngineInterpolationInfo const &)" (?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z) referenced in function "public: virtual void __thiscall CEngine::Render(class CEngineInterpolationInfo const &,unsigned long)" (?Render@CEngine@@UAEXABVCEngineInterpolationInfo@@K@Z)
+Z:\workspace\fable-lane\park50\round2\alpha\work\00b277a0\00b277a0.exe : fatal error LNK1120: 1 unresolved externals
+
+link.exe 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+behavior PASS

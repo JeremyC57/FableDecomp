@@ -19,3 +19,5 @@ CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin
 0080c6d0	?UpdateDynamicHitThings@CTCDExplosion@@AAEXMM@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 00ace600	??0COptimisedMesh@QuadricOptimiserInternals@@QAE@AAVC3DMeshFile@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
 008637d0	?CheckForNewBodyReorientationAngle@CThingBodyReorienter@@AAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
+00b277a0	?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+008dfb00	?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin

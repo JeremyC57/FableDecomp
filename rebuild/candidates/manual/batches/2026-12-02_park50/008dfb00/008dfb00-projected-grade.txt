@@ -1,0 +1,5 @@
+exact source 008dfb00.cpp c2e509564ca47b16165cbf2e4d1b322886f0bbd2eed5f040adaf6858eb02ee43
+strict leaf ?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ bytes 1001 masked equality PASS
+relocations 35 hard 0 warnings 0 literal mismatches 0
+EQ 00487050 46 ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+EQ 004cc340 36 ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z

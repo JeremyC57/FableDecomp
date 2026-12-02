@@ -1,0 +1,30 @@
+OK   0042fa30 +16a   split_fixable    ??0CEngineInterpolationInfo@@QAE@XZ   [landed: ??0CMember_0042fa30Member@@QAE@XZ]
+OK   0049d380 +55    agree_pdb        ??0CCamera@@QAE@ABV0@@Z
+OK   0099e4b0 +3a3   split_fixable    ??0CCharString@@QAE@XZ   [landed: ??0CCharString@N006d41f0@@QAE@XZ,?HelperReset@C3DAnimationBlendState@@QAEXXZ,?Init@SubInit@@QAEXXZ,?Release@SubB@@QAE_JXZ]
+OK   0099eae0 +37a   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +353   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099efb0 +371   split_fixable    ??4CCharString@@QAEABV0@ABV0@@Z   [landed: ??4SymbolString@@QAEAAU0@ABU0@@Z]
+OK   0099f0a0 +409   agree_pdb        ??YCCharString@@QAEABV0@ABV0@@Z
+OK   009a4ec0 +e4    agree_pdb        ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+OK   009e1bc0 +125   agree_pdb        ?GFGetTime@@YINXZ
+OK   009f8200 +ec    agree_pdb        ?FrameEnd@CGraphicBankManager@@QAEXXZ
+OK   009fd120 +2fc   agree_pdb        ?SetTexturePointersValidForFrames@CGraphicDataBank@@QAEXK@Z
+OK   00b277a0 self   agree_pdb        ?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z
+OK   00b29840 +6d    agree_std        ?_M_insert_overflow@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@IAEXPAVCCamera@@ABV3@ABU__false_type@2@I_N@Z
+OK   00b2f740 +2e    agree_pdb        ?StartNewScene@CEnginePrimitiveOcclusionManager@@QAEXXZ
+OK   00b2fbf0 +1f0   agree_pdb        ?SetGameCamera@CEngineCamera@@QAEXPBVCCamera@@@Z
+OK   00b2fc00 +ac    agree_pdb        ?SetGameWindow@CEngineCamera@@QAEXPBVC2DBoxF@@@Z
+OK   00b314e0 +1fe   agree_pdb        ?Process@CEngineCamera@@QAEX_N@Z
+OK   00b31700 +7b    agree_pdb        ??0CEngineCamera@@QAE@_N@Z
+OK   00b3a0d0 +bb    agree_pdb        ?UpdateSceneForPreload@CEnginePrimitiveAttachmentManager@@QAEXXZ
+OK   00b3b4a0 +1f    agree_pdb        ?ChangeScene@CEngineResourceManager@@QAEXXZ
+OK   00b3b7f0 +240   agree_pdb        ?ProcessLoading@CEngineResourceManager@@QAEX_NN@Z
+OK   00b59730 +599   agree_pdb        ??1CEngineComponent@@UAE@XZ
+OK   00bfea14 +58a   agree_std        _free
+OK   00bfeb3a +3ce   agree_std        _strstr
+OK   0129aaf4 +3b0   split_fixable    ?NullChar@CCharString@@1DB   [landed: ?CUnprovenGlobal_0129aaf4@@3QBDB,?Empty@NErase005dcf70@@3QBDB,?EmptyString@@3PADA,?EmptyString@X_009eb590@@3QBDB,?NullChar@CCharString@@2DB,?g_CCharStringEmptyT]
+OK   01436e58 +25    split_fixable    ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A   [landed: ?g_pPrimitiveOcclusionManager@@3PAUCEnginePrimitiveOcclusionManagerMethods@@A,?g_pPrimitiveOcclusionManager@@3PAVCEnginePrimitiveOcclusionManager@@A]
+OK   01436e70 +b2    agree_pdb        ?GPPrimitiveAttachmentManager@NEngineInternal@@3PAVCEnginePrimitiveAttachmentManager@@A
+OK   01436e98 +1a    split_fixable    ?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A   [landed: ?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A]
+OK   01436ea0 +52f   agree_pdb        ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A
+NAME_GATE PASS

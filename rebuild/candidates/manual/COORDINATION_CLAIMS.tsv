@@ -1277,3 +1277,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C27550	author	claimed	Re-port the listener-space helper or an existing SDK audio owner/caller for the sound-world position update.
 2026-12-02	B	0x00C41C40	author	claimed	Re-port the listener-space helper or an existing SDK audio owner/caller for the sound-world position update.
 2026-12-02	B	0x008637D0	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x00B277A0	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x008DFB00	author	done	Park50 verified on 3077 with a production-linked fixture.

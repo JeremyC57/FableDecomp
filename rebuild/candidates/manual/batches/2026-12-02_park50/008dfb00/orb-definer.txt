@@ -1,0 +1,8 @@
+## set 0: 19 objects, duplicates 2
+  DUP ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z 007de710.obj 00487050.obj;
+  DUP ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z 0121ac70.obj 00487050.obj;
+## set 1: 20 objects, duplicates 3
+  DUP ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z 007de710.obj 00487050.obj;
+  DUP ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z 008dfb00.obj 00487050.obj;
+  DUP ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z 0121ac70.obj 00487050.obj;
+## added by set 1: 0

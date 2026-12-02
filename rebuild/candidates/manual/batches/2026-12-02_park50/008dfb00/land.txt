@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008dfb00   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  008dfb00 RELOCATION_MATCH NCreatureMode::CModeSummonerLightningOrb::?FrameUpdate@CModeSummonerLightningOrb@NCreatureMode@@UAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NCreatureModeCModeSummonerLightningOrb_FrameUpdate_008dfb00
