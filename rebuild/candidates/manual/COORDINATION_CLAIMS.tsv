@@ -1324,3 +1324,5 @@ date	account	item	kind	status	note
 2026-12-02	B	0x008FBAB0	author	done	Camera scan unit. Complete physical owner, relocation, production-linked fixture and grouped link verified.
 2026-12-02	B	0x008FAF70	author	done	Camera scan unit. Complete physical owner, relocation, production-linked fixture and grouped link verified.
 2026-12-02	B	0x008FCA40	author	done	Camera scan unit. Complete physical owner, relocation, production-linked fixture and grouped link verified.
+2026-12-02	B	0x00A21640	author	claimed	Verify the canonical STLport tree owner and binder for navigation row 00A1CC30.
+2026-12-02	B	0x00A1A7E0	author	claimed	Verify the physical intersection method shared with navigation row 00A1CC30.
