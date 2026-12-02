@@ -1,0 +1,7 @@
+address	length	compiled	masked_differences	checked_operands	remaining_label_warnings
+008de7a0	1239	1239	0	58	RELOC_NAME: ??0CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@XZ -> 008e2e00 labelled 'SIcicleRecord_008e2e00::SIcicleRecord_008e2e00'
+008e2a90	122	122	0	1	
+008e2b60	49	49	0	0	
+008e2e40	89	89	0	0	
+008e2f10	158	158	0	0	
+008e3430	137	137	0	2
