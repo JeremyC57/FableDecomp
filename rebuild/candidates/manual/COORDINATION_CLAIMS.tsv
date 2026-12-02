@@ -1305,3 +1305,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x0121A389	author	done	Verified the shared PClass or Boost implementation with its production-linked fixture and physical-unit link.
 2026-12-02	B	0x01228BA2	author	done	Verified the shared PClass or Boost implementation with its production-linked fixture and physical-unit link.
 2026-12-02	B	0x0064822A	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x008FC050	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x007B5CA0	author	claimed	Reconcile the original 419-byte CTCWaterWader::IsInWater owner with its FrameUpdate caller and both tc_water_wader.obj donors.
+2026-12-02	B	0x008FAF70	author	claimed	Re-port the unique DoThingEvasion caller using the original UpdateScan specialization and mesh list.
