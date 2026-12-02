@@ -1,0 +1,12 @@
+compile range 0 range.cpp
+
+compile range_test 0 range_test.cpp
+
+functions ['??2@YAPAXIPAX@Z', '??0__false_type@std@@QAE@XZ', '??$_Construct@VCHeroSoulsCreatureDef@@V1@@std@@YIXPAVCHeroSoulsCreatureDef@@ABV1@@Z', '??$__uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@ABU__false_type@0@@Z', '??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z']
+parity ??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z 42 True [(24, '??0CHeroSoulsCreatureDef@@QAE@ABV0@@Z', 20)]
+missing 96 range_test.obj : error LNK2019: unresolved external symbol "class CHeroSoulsCreatureDef * __fastcall std::uninitialized_fill_n<class CHeroSoulsCreatureDef *,unsigned int,class CHeroSoulsCreatureDef>(class CHeroSoulsCreatureDef *,unsigned int,class CHeroSoulsCreatureDef const &)" (??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z) referenced in function _main
+missing.exe : fatal error LNK1120: 1 unresolved externals
+
+production 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+run 0 00f279e0_TEST PASS 1900

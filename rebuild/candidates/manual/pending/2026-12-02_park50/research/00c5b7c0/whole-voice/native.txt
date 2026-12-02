@@ -1,0 +1,8 @@
+test 0 test.cpp
+
+missing 96 test.obj : error LNK2019: unresolved external symbol "public: virtual unsigned int __thiscall CSalSwBaseVoice::Update(class CCodaSource *,__int64)" (?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z) referenced in function _main
+missing.exe : fatal error LNK1120: 1 unresolved externals
+
+production 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+execute 0 00c5b7c0_TEST PASS 6144

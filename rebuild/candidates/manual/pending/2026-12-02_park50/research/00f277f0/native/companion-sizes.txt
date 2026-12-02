@@ -1,0 +1,19 @@
+range 0 range.cpp
+
+range 0xf279e0 42 0
+dtor 0 dtor.cpp
+
+dtor 0xf27060 57 0
+dtor 0xf270b0 30 0
+size_member 0 size_member.cpp
+
+size_member 0xf27060 57 7
+size_member 0xf270b0 52 35
+size_member 0xf277f0 493 0
+size_member 0xf27a10 397 206
+size_inline 0 size_inline.cpp
+
+size_inline 0xf27060 57 7
+size_inline 0xf270b0 52 35
+size_inline 0xf277f0 493 0
+size_inline 0xf27a10 397 206
