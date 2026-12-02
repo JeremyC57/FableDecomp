@@ -39627,7 +39627,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ac7a90	ContainsAllVertices	QuadricOptimiserInternals::CVertexPairContraction	unknown	undefined	0		0	yes	accepted									
 00ac7b00	CleanUp	QuadricOptimiserInternals::CVertexPairContraction	__thiscall	void	1	CVertexPairContraction *	1	yes	accepted									
 00ac7cb0	GetFaceNormal	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	C3DVector	2	COptimisedPrimitive *,COptimisedFace *	1	yes	accepted									
-00ac7e10	FindFaceTextureTangents	COptimisedPrimitive	__thiscall	void	2	COptimisedPrimitive *,COptimisedFace *	1	yes	accepted									
+00ac7e10	FindFaceTextureTangents	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	void	2	COptimisedPrimitive *,COptimisedFace *	1	yes	accepted									
 00ac7eb0	ComputeSelfContraction	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	void	2	COptimisedPrimitive *,CVertexPairContraction *	1	yes	accepted									
 00ac7fc0	Contains	CResourceIndex_00ac7fc0	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted									
 00ac7ff0	GetGroupDifference	QuadricOptimiserInternals::COptimisedVertex	unknown	undefined	0		0	yes	accepted									

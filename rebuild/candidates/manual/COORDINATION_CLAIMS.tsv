@@ -987,3 +987,4 @@ date	account	item	kind	status	note
 2026-12-01	A	wfr3-C16 pool C16: 006fce00 009b08c0 009c42f0 00baf9e0 00be1e70 (0x00845270 held, C16-R1 denied)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C17 pool C17: u11 binders 0x005BC5C6 0x006894C0 (target 0x00A043A0); u24 held (C17-R1 denied)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfm4-TFM-R3 TFM follow-up R3: 0x009901D0 table correction (R-WM4TFM-2) and the 0x0098E7D0 Inline-budget comment	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfr3-C18 pool C18: 0x008C48A0 0x00AC7E10	naming	done	wfr3 landing 2026-12-01 (verifier cleared)

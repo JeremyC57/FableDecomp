@@ -437,7 +437,6 @@ T1	other	CMainGameComponent	2	4	engine/CMainGameComponent.h	01375550 013b86a0
 T1	other	CManager	2	2	engine/CManager.h	006f90d0 006f96c0
 T1	other	CMemoryAllocatorBase	2	5	engine/CMemoryAllocatorBase.h	013d28d4 013d28d8
 T1	other	CModeStandBase	2	8	engine/CModeStandBase.h	00861d00 008621a0
-T1	other	COptimisedPrimitive	2	2	engine/COptimisedPrimitive.h	00ac7300 00acd0e0
 T1	other	CParentDefClassBase	2	5	engine/CParentDefClassBase.h	00431ed0 0046ee98
 T1	other	CParticleEmitterList	2	2	engine/CParticleEmitterList.h	00aeb060 00aeb190
 T1	other	CParticleUpdateParameters	2	5	engine/CParticleUpdateParameters.h	006e2500 0125ffdc
@@ -621,7 +620,6 @@ T1	other	CMessageOnMeshReplaced	1	1		0126cb54
 T1	other	CMessageOnPickup	1	1		012554e0
 T1	other	CMiniMapDisplay	1	2	engine/CMiniMapDisplay.h	0082b7c0
 T1	other	CModeKnockedDown	1	1		01267e78
-T1	other	CModeScorpionKingTailPlunge	1	1		008d7430
 T1	other	CModeScripted	1	1		01267670
 T1	other	CModeSitBase	1	1		008d7ca0
 T1	other	CModeSitFloor	1	2		01267bbc
@@ -638,6 +636,7 @@ T1	other	CObjectTypeCollection	1	1		00bde600
 T1	other	CObserver	1	1	engine/CObserver.h	0052da20
 T1	other	COpinionReactionManager	1	1	engine/COpinionReactionManager.h	00701750
 T1	other	COptimisedMesh	1	1	engine/COptimisedMesh.h	00acd500
+T1	other	COptimisedPrimitive	1	1	engine/COptimisedPrimitive.h	00acd0e0
 T1	other	COrbitState	1	1		00b16410
 T1	other	CParticleEmitter	1	1	engine/CParticleEmitter.h	00af0380
 T1	other	CParticleEmitterInfo	1	1		00af1480
@@ -796,7 +795,7 @@ T2	other	C3DAnimationInfo	1	2	engine/C3DAnimationInfo.h	00a269c0
 T2	other	CTCTavernGame	1	3	engine/CTCTavernGame.h	005ec0f0
 T2	other	CThingGameObject	1	5	engine/CThingGameObject.h	00838a40
 T2	other	CThingPlayerCreature	1	3	engine/CThingPlayerCreature.h	006a9640
-T3	standin_alias	CCountedPointer	68	68	engine/CCountedPointer.h	00403db0 0041956c 00443540 00444600 004447c0 00444910 004449f0 00444bb0 00444c90 004ab300 004ab370 004bb9d0 0050cdd0 0050cde0 0050ceb0 0050cec0 0050cf90 0050cfa0 0050d030 0050d040 0050d0a0 0050d120 0050d180 0050d230 00618660 006570bc 00657138 0065e198 0065e1db 0065e25a 0065e29d 0065e2e0 0065e33b 00676840 00695a00 006c3ac0 006d6260 00704430 007374f0 0073d180 00822bf0 00822c00 00822ca0 00822cb0 00822d10 00822d90 00822e60 00822ea0 00834d30 0085a840 0085b250 00863090 008ab230 008c5980 008ebdd0 00a47060 00a52ce0 00a52d90 00a5fc30 00a6e9a0 00a7c0a0 00a8cb70 00a9a420 00a9ced0 00aecc30 00aeccc0 00b23240 00b95a30
+T3	standin_alias	CCountedPointer	69	69	engine/CCountedPointer.h	00403db0 0041956c 00443540 00444600 004447c0 00444910 004449f0 00444bb0 00444c90 004ab300 004ab370 004bb9d0 0050cdd0 0050cde0 0050ceb0 0050cec0 0050cf90 0050cfa0 0050d030 0050d040 0050d0a0 0050d120 0050d180 0050d230 00618660 006570bc 00657138 0065e198 0065e1db 0065e25a 0065e29d 0065e2e0 0065e33b 00676840 00695a00 006c3ac0 006d6260 00704430 007374f0 0073d180 00822bf0 00822c00 00822ca0 00822cb0 00822d10 00822d90 00822e60 00822ea0 00834d30 0085a840 0085b250 00863090 008ab230 008c58f0 008c5980 008ebdd0 00a47060 00a52ce0 00a52d90 00a5fc30 00a6e9a0 00a7c0a0 00a8cb70 00a9a420 00a9ced0 00aecc30 00aeccc0 00b23240 00b95a30
 T3	standin_alias	GetDef	42	43		00415890 0042aeda 0042b144 004ab920 004ab990 004d0910 00513160 0057ff30 005f89f2 005f8a57 005f8ab9 005f8b1b 00637650 006697e0 00685d90 00685e70 006b2660 006f0e80 00737f80 00737ff0 0074f760 0078da50 00792350 007923c0 00798c10 0079bd10 0079dbb0 0079f0e0 007a5080 007a90f0 007ab530 007c4f80 007c6600 007cc8e0 007ce100 007cec90 007cf2e0 0082e1e0 0083b000 0083b970 0083bd10 0083d630
 T3	standin_alias	vector	22	23		004121d0 0041971e 00429a79 0045cfde 004942c3 004dcfbb 005156d0 0051d200 00543c90 0056d490 0056dce0 005e1eb0 0066c4d0 0074d120 0074fae0 00841a70 00a44c20 00cd2d0b 00cd3a79 00cdb960 00dfde30 00f26e60
 T3	standin_alias	GFSerialiseMapBinaryOut	19	19		00431277 0045da9a 0045f31f 00461695 004618c9 00463cdb 004645e0 00466848 0046fa57 004e507f 004e52b3 004e5636 004e5a39 004e628d 004e67c0 004e6a5b 004e7a62 004e9356 004ec62f
@@ -1222,6 +1221,7 @@ T3	signature	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSiz
 T3	signature	CMeshBankStateBlock	1	1	engine/CMeshBankStateBlock.h	00a2d710
 T3	signature	CMeshDataBank	1	1	engine/CMeshDataBank.h	00a23b00
 T3	signature	CModeConversation	1	1		008d92c0
+T3	signature	CModeScorpionKingTailPlunge	1	1		008d81f0
 T3	signature	CModeStandBase	1	1	engine/CModeStandBase.h	0073d860
 T3	signature	CMultiStatBar	1	1		006543af
 T3	signature	CNavBlockedQuadTreeNode	1	1	engine/CNavBlockedQuadTreeNode.h	00a768c0
@@ -1360,7 +1360,6 @@ T3	other	CComponent	3	5		0052e830 005303f0 00535c10
 T3	other	CCreatureActionBase	3	11	engine/CCreatureActionBase.h	00692380 006925a0 006925e0
 T3	other	CDrawQuestInfo	3	5		006463f0 0064f6dc 00654593
 T3	other	CGameJoystickManager	3	4	engine/CGameJoystickManager.h	0049bb30 0049bb40 0049bb50
-T3	other	COptimisedPrimitive	3	3	engine/COptimisedPrimitive.h	00ac7e10 00ac85d0 00acd900
 T3	other	CParticleMorphs	3	3		004e793c 004e794c 0081ad50
 T3	other	CSplinePosParamData	3	3		00b21450 00b214c0 00b21c90
 T3	other	CSplineRandomOffsetData	3	3		00b20fd0 00b21090 00b21160
@@ -1416,6 +1415,7 @@ T3	other	CMessageEventFilter_IsTargettedAtThing	2	3		006af1e0 006af290
 T3	other	CMultiStatBar	2	2		00646d90 00646da7
 T3	other	CNetworkClient	2	2	engine/CNetworkClient.h	00419352 004ae9d0
 T3	other	COpinionReactionManager	2	7	engine/COpinionReactionManager.h	00700780 007008c0
+T3	other	COptimisedPrimitive	2	2	engine/COptimisedPrimitive.h	00ac85d0 00acd900
 T3	other	CPhysicsForceModelBase	2	2		00850410 008fa7e0
 T3	other	CPixelFormat	2	3	engine/CPixelFormat.h	009e3800 009e3820
 T3	other	CPlayer	2	2	engine/CPlayer.h	006334f0 00633510
@@ -4591,7 +4591,6 @@ T3	-	CCountedPointer_00696560	1	2		00696830
 T3	-	CCountedPointer_006e26f0	1	3		006e2710
 T3	-	CCountedPointer_00732330	1	3		007323d0
 T3	-	CCountedPointer_008c2d70	1	2		008c3260
-T3	-	CCountedPointer_008c57e0	1	2		008c58f0
 T3	-	CCountedPointer_009a6c00	1	2		009a72d0
 T3	-	CCountedPointer_009a73b0	1	2		009a7510
 T3	-	CCountedPointer_00ba7cf0	1	2		00ba7cf0
@@ -4841,7 +4840,6 @@ T3	-	CModeDragonStrafe	1	2		008ddfb0
 T3	-	CModeIceTrollGroundSmashIcicleAssault	1	2		008c7c00
 T3	-	CModeJackOfBladesFlash	1	2		008d7e60
 T3	-	CModeScorpionKingExhausted	1	2		008d82b0
-T3	-	CModeScorpionKingTailPlunge	1	2		008d81f0
 T3	-	CModeSitBase	1	2		00f35a10
 T3	-	CModeSummonerLightningOrb	1	2		008cc180
 T3	-	CModeSummonerSummon	1	2		008cc0b0

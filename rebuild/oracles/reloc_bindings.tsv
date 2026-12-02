@@ -14981,7 +14981,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?WriteToFile@CParticleProgram@@QBEXAAVCDataOutputStream@@@Z	00ae2230	00ac3b00
 ?ConvertFrom@CVertexStreamConverter@@AAEXPBDW4EVertexStreamDataType@@AAVC4DVector@@ABVCVertexCompressionParams@@@Z	00ac44d0	00ac4d70
 ?ConvertTo@CVertexStreamConverter@@AAEXPADW4EVertexStreamDataType@@ABVC4DVector@@ABVCVertexCompressionParams@@@Z	00ac4910	00ac4d70
-?FindTextureTangent@COptimisedPrimitive@@QAE?AVC3DVector@@ABV2@00MMM@Z	00ac7300	00ac7e10
 ?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z	00acc490	00acd5a0
 ?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	00acf440	00acd5a0
 ?DetectFoldOver@COptimisedPrimitive@@QAE_NPAVCSubContraction@QuadricOptimiserInternals@@PAUC3DVector@3@@Z	00acd0e0	00acd900
@@ -34669,9 +34668,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ??0?$CCountedPointer@UCModeJackOfBladesFlash@@@@QAE@PAUCModeJackOfBladesFlash@@@Z	008c3260	008c0c00
 ??0CModeJackOfBladesFlash@@QAE@PAVCThing@@@Z	008d7e60	008c0c00
 ?SetTarget@CModeJackOfBladesFlash@@QAEXPAVCThing@@@Z	008d7320	008c0c00
-??0?$CCountedPointer@UCModeScorpionKingTailPlunge@@@@QAE@PAUCModeScorpionKingTailPlunge@@@Z	008c58f0	008c48a0
-??0CModeScorpionKingTailPlunge@@QAE@PAVCThing@@@Z	008d81f0	008c48a0
-?SetTarget@CModeScorpionKingTailPlunge@@QAEXPAVCThing@@@Z	008d7430	008c48a0
 ??$GetAllLeafThings@VCThingObject@@V?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z	0077ec20	0077d5b0
 ??0CNavConnectorNode@@QAE@PBVCANavQuadTreeNode@@0@Z	00a78a90	00a793d0
 ?DeleteData@?$CCountedPointer@VCNavConnectorNode@@@@SIXPAX@Z	00a82fa0	00a793d0
@@ -40810,3 +40806,7 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ??RCFillEvents@NAnimationEvents@@QAEXABVCEvent@1@@Z	006fcc80	006fce00
 ?RenderSprite@CEnginePrimitiveManagerSprites@@IAEXAAVCEngineInternalPrimitiveSprite@@@Z	00bade40	00baf9e0
 ?_M_lower_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QBEPAU_Rb_tree_node_base@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z	009901d0	00991350
+??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z	008c58f0	008c48a0
+??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	008d81f0	008c48a0
+?SetTarget@CModeScorpionKingTailPlunge@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z	008d7430	008c48a0
+?FindTextureTangent@COptimisedPrimitive@QuadricOptimiserInternals@@AAE?AVC3DVector@@ABV3@00MMM@Z	00ac7300	00ac7e10

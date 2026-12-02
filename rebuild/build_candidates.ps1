@@ -228874,7 +228874,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ac7e10'
-        Module = 'COptimisedPrimitive'
+        Module = 'QuadricOptimiserInternals::COptimisedPrimitive'
         Source = '00/ac/COptimisedPrimitive_FindFaceTextureTangents_00ac7e10.cpp'
         TestSource = '00/ac/COptimisedPrimitive_FindFaceTextureTangents_00ac7e10_test.cpp'
         PassPattern = '00ac7e10_TEST PASS'

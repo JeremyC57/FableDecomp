@@ -1,0 +1,2 @@
+tag	address	line	action	note
+nf374	0x00859A20	2757	pull_and_restore	names relocation target 0x00859A20 (CCombatActionBase::FinishAction, column 2) of batch row 0x008C48A0; the pair ?FinishAction@CCombatActionBase@@MAEXXZ -> 0x00859A20 is unchanged HEAD v new (REPRODUCES, tabled under another witness); the entry (binders 0x00865E20 / 0x0085BAF0) is not answered by this batch

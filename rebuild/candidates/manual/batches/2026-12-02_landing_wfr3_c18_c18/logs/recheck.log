@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008c48a0   RELOCATION_MATCH PASS   FinishAction
+00ac7e10   RELOCATION_MATCH PASS   FindFaceTextureTangents
+
+WINS: 2
+  008c48a0 RELOCATION_MATCH CCreatureAction_ScorpionTailPlunge::?FinishAction@CCreatureAction_ScorpionTailPlunge@@UAEXXZ
+  00ac7e10 RELOCATION_MATCH COptimisedPrimitive::?FindFaceTextureTangents@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXAAVCOptimisedFace@2@@Z
