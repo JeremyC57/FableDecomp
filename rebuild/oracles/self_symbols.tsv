@@ -19420,7 +19420,7 @@ address	symbol	status	leaf_given
 00a56ff0	?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	RELOCATION_MATCH	OnLeft
 00a57430	?GetDist@C2DLineF@@QBEMABV1@PAM1PA_N@Z	RELOCATION_MATCH	GetDist
 00a577b0	?IntersectsWith@C2DLineF@X_00a577b0@@QBE_NABUC2DBoxF@2@@Z	RELOCATION_MATCH	IntersectsWith
-00a57a40	?IsWithinDist@C2DLineF@@QBEHABVC2DVector@@M@Z	RELOCATION_MATCH	IsWithinDist
+00a57a40	?IsWithinDist@C2DLineF@@QAE_NABVC2DVector@@M@Z	RELOCATION_MATCH	?IsWithinDist@C2DLineF@@QAE_NABVC2DVector@@M@Z
 00a57ad0	?IntersectsWith@C2DLineF@@QAEHPBVC2DBoxI@@@Z	RELOCATION_MATCH	IntersectsWith
 00a57bd0	?IntersectsWith@C2DLineF@@QAEHPBVC2DBoxF@@@Z	RELOCATION_MATCH	IntersectsWith
 00a57cc0	?GetDist@C2DLineF@@QBEMABVC2DBoxF@@PAM1PA_N@Z	RELOCATION_MATCH	GetDist
@@ -28928,3 +28928,5 @@ address	symbol	status	leaf_given
 00ad1740	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@00ABU__false_type@0@@Z
 00acc490	?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z	RELOCATION_MATCH	?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z
 007348c0	?IsToBlock@CTCCombat@@ABE_NABVCHitParameters@@@Z	RELOCATION_MATCH	?IsToBlock@CTCCombat@@ABE_NABVCHitParameters@@@Z
+00a21730	??$__find_if@U?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@V?$value_equals@MPBVCANavQuadTreeNode@@@@@std@@YI?AU?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@0@U10@0V?$value_equals@MPBVCANavQuadTreeNode@@@@ABUinput_iterator_tag@0@@Z	MATCH	??$__find_if@U?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@V?$value_equals@MPBVCANavQuadTreeNode@@@@@std@@YI?AU?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@0@U10@0V?$value_equals@MPBVCANavQuadTreeNode@@@@ABUinput_iterator_tag@0@@Z
+00a1d6e0	?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z	RELOCATION_MATCH	?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z

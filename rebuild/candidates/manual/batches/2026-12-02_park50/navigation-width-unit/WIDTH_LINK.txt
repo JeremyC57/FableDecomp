@@ -1,0 +1,12 @@
+## set 0: 48 objects, duplicates 4
+  DUP ?MakeOne@@YAPAXXZ 00a7d990.obj 00a19c00.obj;
+  DUP ?fabs@@YAMM@Z 00a15140.obj 00415a10.obj;
+  DUP ?fabs@@YAMM@Z 00a169b0.obj 00415a10.obj;
+  DUP ?fabs@@YAMM@Z 00a1cc30.obj 00415a10.obj;
+## set 1: 48 objects, duplicates 5
+  DUP ?MakeOne@@YAPAXXZ 00a7d990.obj 00a19c00.obj;
+  DUP ?fabs@@YAMM@Z 00a15140.obj 00415a10.obj;
+  DUP ?fabs@@YAMM@Z 00a169b0.obj 00415a10.obj;
+  DUP ?fabs@@YAMM@Z 00a1cc30.obj 00415a10.obj;
+  DUP ?fabs@@YAMM@Z 00a1d6e0.obj 00415a10.obj;
+## added by set 1: 0

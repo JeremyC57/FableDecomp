@@ -1,0 +1,6 @@
+former_symbol	restored_symbol	size	equal_bytes	equal_relocations
+??0C2DVector@@QAE@MM@Z	??0C2DVector@@QAE@MM@Z	18	True	True
+??HC2DVector@@QBE?AV0@ABV0@@Z	??HC2DVector@@QBE?AV0@ABV0@@Z	26	True	True
+??GC2DVector@@QBE?AV0@ABV0@@Z	??GC2DVector@@QBE?AV0@ABV0@@Z	26	True	True
+??DC2DVector@@QBE?AV0@M@Z	??DC2DVector@@QBE?BV0@M@Z	25	True	True
+?GetLengthSquared@C2DVector@@QBEMXZ	?GetSquaredMagnitude@C2DVector@@QBEMXZ	20	True	True

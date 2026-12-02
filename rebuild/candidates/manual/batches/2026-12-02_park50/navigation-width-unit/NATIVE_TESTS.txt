@@ -1,0 +1,46 @@
+Controlled geometry boundary
+exit 0
+Fixture-only unresolved ?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z
+Fixture-only unresolved ??$__find_if@U?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@V?$value_equals@MPBVCANavQuadTreeNode@@@@@std@@YI?AU?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@0@U10@0V?$value_equals@MPBVCANavQuadTreeNode@@@@ABUinput_iterator_tag@0@@Z
+exit 96
+Linked optimized production
+exit 0
+Local compiler symbol ?output_world@?1??CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z@4_NA + 7
+Ordinary manifest behavior
+00a21730_TEST PASS (480 iterator ranges and targets)
+00a1d6e0_TEST PASS
+exit 0
+Actual source-local flag enabled on alternating cases
+00a21730_TEST PASS (480 iterator ranges and targets)
+00a1d6e0_TEST PASS
+exit 0
+
+Joint navigation, iterator and geometry owners
+exit 0
+Fixture-only unresolved ?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z
+Fixture-only unresolved ??$__find_if@U?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@V?$value_equals@MPBVCANavQuadTreeNode@@@@@std@@YI?AU?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@0@U10@0V?$value_equals@MPBVCANavQuadTreeNode@@@@ABUinput_iterator_tag@0@@Z
+exit 96
+Linked optimized production
+exit 0
+Local compiler symbol ?output_world@?1??CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z@4_NA + 7
+Ordinary manifest behavior
+00a21730_TEST PASS (480 iterator ranges and targets)
+00a1d6e0_TEST PASS
+exit 0
+Actual source-local flag enabled on alternating cases
+00a21730_TEST PASS (480 iterator ranges and targets)
+00a1d6e0_TEST PASS
+exit 0
+
+Width plus the joint fixture, without the geometry object: exactly one unresolved C2DLineF::IsWithinDist with the original spelling.
+Geometry fixture: 153125 integer-grid comparisons. Stock Windows recheck PASS.
+GNU C++03 host checks:
+width.cpp 0
+typed_test.cpp 0
+geometry-pass.cpp 0
+geometry_test.cpp 0
+geometry link 0
+00a57a40_TEST PASS (153125 distance comparisons) 0
+combined GNU link 0
+00a21730_TEST PASS (480 iterator ranges and targets)
+00a1d6e0_TEST PASS 0

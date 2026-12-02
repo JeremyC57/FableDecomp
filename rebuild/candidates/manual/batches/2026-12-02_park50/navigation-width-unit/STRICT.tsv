@@ -1,0 +1,4 @@
+address	module	compiler	flags	bytes	relocation_identities	checked_string_literals	purity	shared_header_definitions	result
+00a1d6e0	lib_navigator_a_star.obj	VC7.1 RTM 13.10.3077	/O2 /Oy /W3 /Gr	1863	37	0	genuine	0	RELOCATION_MATCH
+00a21730	lib_navigator_a_star.obj	VC7.1 RTM 13.10.3077	/O2 /Oy /W3 /Gr	100	0	0	genuine	0	MATCH
+00a57a40	lib_line.obj	VC7.1 RTM 13.10.3077	/O2 /Oy /W3	130	0	0	genuine	0	RELOCATION_MATCH

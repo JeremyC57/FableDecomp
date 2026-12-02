@@ -1396,4 +1396,7 @@ date	account	item	kind	status	note
 2026-12-02	B	0x008E3AA0	author	claimed	Verify the original group vector insertion owner reached by the vector ports of the selected 008DE7A0 icicle update.
 2026-12-02	B	0x008E34C0	author	claimed	Verify the original icicle range copy owner reached by the vector ports of the selected 008DE7A0 icicle update.
 2026-12-02	B	0x008E38D0	author	claimed	Verify the original vector clear owner reached by the vector ports of the selected 008DE7A0 icicle update.
+2026-12-02	B	0x00A1D6E0	author	done	Park50 verified on 3077 with a production-linked fixture.
 2026-12-02	B	0x008D9650	author	claimed	Verify the OnDeactivate caller of the icicle range-copy owner at 008E34C0.
+2026-12-02	B	0x00A21730	author	done	Verified 100 bytes with the navigation-width unit and the production-linked fixture.
+2026-12-02	B	0x00A57A40	author	done	Verified 130 bytes with the navigation-width unit and the production-linked fixture.

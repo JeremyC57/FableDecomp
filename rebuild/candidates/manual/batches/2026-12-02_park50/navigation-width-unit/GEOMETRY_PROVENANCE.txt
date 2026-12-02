@@ -1,0 +1,17 @@
+Ego_r .\Release\lib_line.obj PDB procedure 00baf9f0 208 bytes ['?IsWithinDist@C2DLineF@@QAE_NABVC2DVector@@M@Z', 'C2DLineF::IsWithinDist']
+Ego_r local this
+Ego_r local pos
+Ego_r local dist
+Ego_r local centre
+FableWin .\Debug\lib_line.obj PDB procedure 0324de90 168 bytes ['?IsWithinDist@C2DLineF@@QAE_NABVC2DVector@@M@Z', 'C2DLineF::IsWithinDist']
+FableWin local this
+FableWin local pos
+FableWin local dist
+FableWin local centre
+FableWin local rad_sqr
+FableWin local dist_sqr
+FableWin local dist_sqr_to_pos
+retail manifest callers
+00a1db36 call 00a1d6e0 CNavigatorAStar::CalculateNavigableWidthOfLine consumes the low Boolean result byte
+00a1dcb3 call 00a1d6e0 CNavigatorAStar::CalculateNavigableWidthOfLine consumes the low Boolean result byte
+Scanned loaded sections for a stored little-endian pointer to 00A57A40. Found 0.

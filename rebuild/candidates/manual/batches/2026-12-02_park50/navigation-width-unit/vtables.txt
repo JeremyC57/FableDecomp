@@ -1,0 +1,26 @@
+VFTABLE ??_7CANavQuadTreeNode@@6B@ class CANavQuadTreeNode obj_slots 23 retail_vtables ['0x129cbbc'] bound
+  retail 0x129cbbc slots 23 agree 23 / 23 COUNT OK
+    0 agree    ??_GCANavQuadTreeNode@@UAEPAXI@Z ret=0xa19c00 body36 EQ relocs EQ
+    1 agree    ?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ ret=0xa19b60
+    2 agree    ?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ ret=0xa19b50
+    3 agree    __purecall ret=0xbfea08
+    4 agree    ?IsNeighbourOf@CANavQuadTreeNode@@UBE_NPBV1@@Z ret=0xa19b70
+    5 agree    __purecall ret=0xbfea08
+    6 agree    __purecall ret=0xbfea08
+    7 agree    ?GetRegion@CANavQuadTreeNode@@UBEPBVCNavRegion@@XZ ret=0xa19b80
+    8 agree    ?GetPreferabilityCost@CANavQuadTreeNode@@UBEEXZ ret=0xa19b90
+    9 agree    ?IsSwitchable@CANavQuadTreeNode@@UBE_NXZ ret=0xa19ba0
+   10 agree    ?IsSwitchableOn@CANavQuadTreeNode@@UBE_N_K@Z ret=0xa19bb0
+   11 agree    __purecall ret=0xbfea08
+   12 agree    __purecall ret=0xbfea08
+   13 agree    __purecall ret=0xbfea08
+   14 agree    __purecall ret=0xbfea08
+   15 agree    __purecall ret=0xbfea08
+   16 agree    ?SetUpNeighboursWithLeaf@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z ret=0xa19bc0
+   17 agree    ?SetUpNeighbours@CANavQuadTreeNode@@MAEXW4ENavQuadTreeNeighbours@@PAV1@@Z ret=0xa19bd0
+   18 agree    ?CalculateChildrenNeighbours@CANavQuadTreeNode@@MAEXXZ ret=0xa19be0
+   19 agree    ?RemoveNeighbours@CANavQuadTreeNode@@MAEXXZ ret=0xa19bf0
+   20 agree    __purecall ret=0xbfea08
+   21 agree    __purecall ret=0xbfea08
+   22 agree    __purecall ret=0xbfea08
+SUMMARY {'agree': 23}

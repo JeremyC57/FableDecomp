@@ -60,5 +60,21 @@ class NestedTemplateLabelTests(unittest.TestCase):
         symbol = '?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z'
         self.assertFalse(reloc_identity.label_agrees(symbol, 'STL::Vector16_string16::InsertGrow_00ad5f80'))
 
+    def test_const_primitive_inside_navigation_iterator(self):
+        symbol = '??$__find_if@U?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@V?$value_equals@MPBVCANavQuadTreeNode@@@@@std@@YI?AU?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@0@U10@0V?$value_equals@MPBVCANavQuadTreeNode@@@@ABUinput_iterator_tag@0@@Z'
+        label = 'std::__find_if<std::_Rb_tree_iterator<std::pair<float const,CANavQuadTreeNode const *>,std::_Nonconst_traits<std::pair<float const,CANavQuadTreeNode const *>>>,value_equals<float,CANavQuadTreeNode const *>>'
+        self.assertTrue(reloc_identity.label_agrees(symbol, label))
+        from standin_leaf import standin
+        self.assertIsNone(standin(symbol, label))
+        self.assertIsNone(standin(symbol, label.replace('float const,', 'float const , ')))
+        for wrong in (label.replace('float const', 'float'), label.replace('_Nonconst_traits', '_Const_traits'),
+                      label.replace('std::__find_if', 'other::__find_if'), label.replace('CANavQuadTreeNode', 'CA NavQuadTreeNode')):
+            self.assertIsNotNone(standin(symbol, wrong))
+        self.assertFalse(reloc_identity.label_agrees(symbol, label.replace('float const', 'float')))
+        self.assertFalse(reloc_identity.label_agrees(symbol, label.replace('_Nonconst_traits', '_Const_traits')))
+        # MSVC's extended volatile and compound CV encodings still require their own grammar.
+        for unsupported in ('$$CCM', '$$CDM', '$$CBPAH'):
+            self.assertFalse(reloc_identity.label_agrees(symbol.replace('$$CBM', unsupported), label))
+
 if __name__ == '__main__':
     unittest.main()

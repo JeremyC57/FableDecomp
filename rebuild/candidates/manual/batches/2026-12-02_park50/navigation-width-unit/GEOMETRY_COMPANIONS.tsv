@@ -1,0 +1,6 @@
+symbol	status	address	bytes
+??0C2DVector@@QAE@MM@Z	NOADDR	-	18
+??HC2DVector@@QBE?AV0@ABV0@@Z	NOADDR	-	26
+??GC2DVector@@QBE?AV0@ABV0@@Z	NOADDR	-	26
+??DC2DVector@@QBE?BV0@M@Z	NOADDR	-	25
+?GetSquaredMagnitude@C2DVector@@QBEMXZ	NOADDR	-	20

@@ -1,0 +1,5 @@
+row	target	observed	proof	prior_binders
+00a1d6e0	0042a34e	raw name_gate split_unknown	R-WFM4-4 / R-WM4TFM-1. Existing landed self ?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z; 10 spellings before and after.	0042adb6,004c36c0,00519560,0052d940,0056a980,00694020,00783240,009d6490,009f03b0
+00a1d6e0	004416e0	raw name_gate split_unknown	R-WFM4-4 / R-WM4TFM-1. Existing landed self ?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z; 3 spellings before and after.	0043a4d0,00a5a910
+00a1d6e0	013d27e0	raw name_gate agree_unverified	S_LDATA32 Boolean local in both original overload records. The physical leaf binds this static at +7. The linked test toggled it on alternating cases.
+00a1d6e0	00415a10	native weak fabs beside strong owner	R-WFM2-DUP. Exact 7-byte math.h specialization; zero relocations. Three baseline weak copies were already linked beside this owner. FableWin C2DVector::operator== calls the float overload twice.	00a15140,00a169b0,00a1cc30

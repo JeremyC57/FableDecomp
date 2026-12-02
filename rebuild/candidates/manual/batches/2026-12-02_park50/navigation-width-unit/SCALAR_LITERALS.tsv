@@ -1,0 +1,11 @@
+row	relocation_offset	retail_target	value	size	result
+00a1d6e0	+206	01237f0c	10	4	EQ
+00a1d6e0	+226	01237f0c	10	4	EQ
+00a1d6e0	+241	0125b254	1.100000024	4	EQ
+00a1d6e0	+44e	0122f59c	0.5	4	EQ
+00a1d6e0	+490	0122dedc	0	4	EQ
+00a1d6e0	+5cb	0122f59c	0.5	4	EQ
+00a1d6e0	+609	0122dedc	0	4	EQ
+00a57a40	+16	0122f59c	0.5	4	EQ
+00a57a40	+1f	0122f59c	0.5	4	EQ
+00a57a40	+44	0123078c	0.25	4	EQ

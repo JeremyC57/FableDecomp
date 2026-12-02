@@ -301436,6 +301436,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/a2/global_findif_00a21730.cpp'
         TestSource = '00/a2/global_findif_00a21730_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a21730_TEST PASS'
     }
     [pscustomobject]@{
@@ -406167,6 +406168,14 @@ $catalog = @(
         Source = '00/73/CTCCombat_IsToBlock_007348c0.cpp'
         TestSource = '00/73/CTCCombat_IsToBlock_007348c0_test.cpp'
         PassPattern = '007348c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a1d6e0'
+        Module = 'CNavigatorAStar'
+        Source = '00/a1/CNavigatorAStar_CalculateNavigableWidthOfLine_00a1d6e0.cpp'
+        TestSource = '00/a1/CNavigatorAStar_CalculateNavigableWidthOfLine_00a1d6e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a1d6e0_TEST PASS'
     }
 )
 

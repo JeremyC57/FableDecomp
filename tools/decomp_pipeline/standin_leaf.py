@@ -72,5 +72,11 @@ def standin(sym,catname):
     elif free and _n(cm) and _n(cm) in _n(gm) and (not cc or _n(cc) in _n(gm)): return None      # Class_Method free function
     elif gm==cm and gc and cc and (_n(cc) in _n(gc) or _n(gc) in _n(cc)): return None              # real method, stand-in class
     elif free and _n(cm) and _n(cm) in _n(gm): why='free function lacks its class'
+    elif sym.startswith('??$') and '<' in catname:
+        # Deeply nested iterator traits can outgrow cat_mc's method-only heuristic.
+        from reloc_identity import qualified_template_agrees
+        if qualified_template_agrees(sym, catname):
+            return None
+        why='names another function'
     else: why='names another function'
     return '%s (catalog %s; %s)'%(sym,catname,why)

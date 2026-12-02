@@ -1,0 +1,6 @@
+definer	COFF_kind	size	identity	relocation_count
+00415a10	strong	7	EQ	0
+00a15140	pickany	7	EQ	0
+00a169b0	pickany	7	EQ	0
+00a1cc30	pickany	7	EQ	0
+00a1d6e0	pickany	7	EQ	0

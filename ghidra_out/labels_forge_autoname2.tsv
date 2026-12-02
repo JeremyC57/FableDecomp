@@ -1303,7 +1303,7 @@
 00a03900	std_vector_expand_1dword	[forge-autoname2 conf=high <- wf] Vector reallocation with element size 4 bytes, handles insertion gaps.
 00a0f350	MemoryPool_EnsureCapacity	[forge-autoname2 conf=high <- wf] Calls FUN_00a0ee50, loops malloc(0x80) with growing counter. Reserves pool capacity for fixed-size blocks.
 00a139b0	std_vector_expand_12bytes	[forge-autoname2 conf=high <- wf] Vector reallocation with element size 0xc (12 bytes), destroys/copies pairs. vector<pair> expansion.
-00a15890	CNavigatorManager_InitializeNavigationData	[forge-autoname2 conf=high <- wf] String 'nav.data', fprintf calls, GetNodeAt, CNavBlockedQuadTreeNode construction, QuadTree processing. Navigation data export.
+00a15890	CNavigatorManager::OutputWorld	Original Ego_r and FableWin lib_navigator_manager PUB32; existing retail binding from 00A16050.
 00a169b0	Vector2_Find	[forge-autoname2 conf=high <- wf] Binary search on float array (8 dword step=2 floats), compares ABS(diff) against tolerance. Vector pair search with epsilon.
 00a17190	std_vector_insert_4bytes	[forge-autoname2 conf=high <- wf] Vector insert: malloc, memmove around insertion point, fill N copies of 4-byte element.
 00a17270	std_vector_insert_4bytes_variant	[forge-autoname2 conf=high <- wf] Identical to 00a17190; likely compiled duplicate of vector::insert.

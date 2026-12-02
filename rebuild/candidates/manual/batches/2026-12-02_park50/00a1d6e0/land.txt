@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a1d6e0   RELOCATION_MATCH PASS   CalculateNavigableWidthOfLine
+
+WINS: 1
+  00a1d6e0 RELOCATION_MATCH CNavigatorAStar::?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CNavigatorAStar_CalculateNavigableWidthOfLine_00a1d6e0

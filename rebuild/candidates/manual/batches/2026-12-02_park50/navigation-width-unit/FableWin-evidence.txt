@@ -1,0 +1,2 @@
+Module .\Debug\lib_navigator_a_star.obj module stream 1137 defining procedure ('CNavigatorAStar::CalculateNavigableWidthOfLine', 52110864, 3160) procedure decoration ['?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z', 'CNavigatorAStar::CalculateNavigableWidthOfLine'] record kind 0x110c type 0x30 data location 04bbf8dd public aliases None
+OutputWorld .\Debug\lib_navigator_manager.obj 031c7810 3795 ['?OutputWorld@CNavigatorManager@@QAEXABVC2DVector@@E@Z', 'CNavigatorManager::OutputWorld']

@@ -1,0 +1,4 @@
+FableWin 018a5730 ('fabs', 17, 'debug\\main_game_component.obj') ['?fabs@@YAMM@Z', 'fabs']
+FableWin 01fdbe00 ('C2DVector::operator==', 122, 'debug\\ui_def1.obj') ['??8C2DVector@@QBE_NABV0@@Z', 'C2DVector::operator==']
+call +1d 018a5730 ['?fabs@@YAMM@Z', 'fabs']
+call +4a 018a5730 ['?fabs@@YAMM@Z', 'fabs']

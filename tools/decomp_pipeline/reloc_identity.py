@@ -164,6 +164,12 @@ def _qualified_tokens(name):
     # Preserve identifier boundaries and punctuation (notably cv, pointer and reference modifiers).
     return re.findall(r"\w+|::|[^\w\s]", name)
 
+def qualified_template_agrees(symbol, label):
+    """Compare a complete supported MSVC function-template name, preserving token boundaries."""
+    from msvc_demangle import function_template_name
+    qualified = function_template_name(symbol)
+    return _qualified_tokens(qualified) == _qualified_tokens(label) if qualified else None
+
 def label_agrees(sym, label):
     """True when the retail label plausibly names what the symbol names; None when undecidable."""
     kind, leaf, cls = sym_identity(sym)
@@ -183,18 +189,15 @@ def label_agrees(sym, label):
     if sym.startswith("??$") and "<" in L and re.search(r":\s+:", L):
         return False
     if sym.startswith("??$?8"):
-        from msvc_demangle import function_template_name
-        qualified = function_template_name(sym)
-        return bool(qualified and _qualified_tokens(qualified) == _qualified_tokens(L))
+        return bool(qualified_template_agrees(sym, L))
     if nl == nll or nl in nll or nll in nl:
         return True
     # A qualifier inside a template argument can be the last "::" in a label.
     # Recover the complete name and compare all qualifications, arguments and indirections.
     if sym.startswith("??$") and "<" in L:
-        from msvc_demangle import function_template_name
-        qualified = function_template_name(sym)
-        if qualified:
-            return _qualified_tokens(qualified) == _qualified_tokens(L)
+        agrees = qualified_template_agrees(sym, L)
+        if agrees is not None:
+            return agrees
     return False
 
 CRT_TOKENS = ("new", "delete", "malloc", "free", "realloc", "calloc", "memcpy", "memset", "memmove", "memcmp", "strlen", "strcpy", "strcmp", "strncpy", "strcat", "sprintf", "rand", "srand")

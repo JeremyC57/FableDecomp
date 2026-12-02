@@ -1433,7 +1433,7 @@
 00a21410	DoublyLinkedList_InitNode_12bytes_Alt4	autoname-t5 [medium]: Fastcall malloc(0xc); circular list init
 00a214a0	DoublyLinkedList_InitNode_20bytes_Alt2	autoname-t5 [medium]: Fastcall malloc(0x14); circular list init pattern
 00a21520	Container_Erase	autoname-t5 [medium]: thiscall, calls CMemoryAllocatorVariableSize::Erase and free, decrements refcount — container element removal
-00a21730	BinarySearchTree_FindNextWithValue_int	autoname-t5 [medium]: thiscall tree navigation; searches for node with matching value at offset 0x14, returns in param_1
+00a21730	std::__find_if<std::_Rb_tree_iterator<std::pair<float const,CANavQuadTreeNode const *>,std::_Nonconst_traits<std::pair<float const,CANavQuadTreeNode const *>>>,value_equals<float,CANavQuadTreeNode const *>>	Original STLport input iterator dispatch; 100-byte full qualified two-argument iterator owner emitted by the matched navigation-width caller.
 00a21830	DoublyLinkedList_InitNode_32bytes	autoname-t5 [medium]: Allocates 0x20, initializes forward/back self-pointers; linked-list node constructor
 00a21860	DoublyLinkedList_InitNode_12bytes	autoname-t5 [medium]: Allocates 0xc, creates self-referential forward/back pointers; list node init
 00a218c0	DoublyLinkedList_InitNode_12bytes_v2	autoname-t5 [medium]: Allocates 0xc, self-pointer structure; linked-list node constructor

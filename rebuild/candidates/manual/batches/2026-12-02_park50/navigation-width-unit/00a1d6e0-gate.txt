@@ -1,0 +1,24 @@
+FAIL 0042a34e +33d   split_unknown    ?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z   [landed: ?Helper_0042a34e@@YAPAXPAXPAPAX11@Z,?RebalanceForErase@@YAPAUSRbTreeNode@@PAU1@AAPAU1@11@Z,?Rebalance_for_erase@@YAPAUSCutSceneNode@@PAU1@AAPAU1@11@Z,?_Rb_tree_]
+FAIL 004416e0 +320   split_unknown    ?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z   [landed: ?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXPAVC2DVector@@ABV3@ABU__true_type@2@I_N@Z,?_M_insert_overflow@C2DVectorVector@]
+OK   0099a300 +2bf   split_pdb_multi  ??1CBaseClassNonCopyable@@MAE@XZ   [landed: ??1CAFile@@UAE@XZ,??1CBaseClass@NFactory006ac910@@UAE@XZ,??1CBaseClass@N_0099a300@@UAE@XZ,??1CBaseClassNonCopyable@@QAE@XZ,??1CBaseClassNonCopyable@@UAE@XZ,??1C]
+OK   00a14540 +5c    agree_pdb        ?Normalise@C2DVector@@QAEAAV1@XZ
+OK   00a14f70 +11a   agree_pdb        ?GetNodeAt@CNavigatorManager@@QBEPBVCANavQuadTreeNode@@ABVC2DVector@@E@Z
+OK   00a15140 +371   agree_pdb        ?GetNextNeighbour@CNavigatorManager@@QAEPBVCANavQuadTreeNode@@ABV2@PBV2@ABVC2DVector@@PA_N@Z
+OK   00a15890 +2b    agree_pdb        ?OutputWorld@CNavigatorManager@@QAEXABVC2DVector@@E@Z
+OK   00a169b0 +3d1   agree_std        ??$__find@PAVC2DVector@@V1@@std@@YIPAVC2DVector@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+OK   00a1d6e0 self   agree_pdb        ?CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z
+OK   00a20f50 +70c   agree_std        ?_M_erase@?$_Rb_tree@MU?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@Z
+OK   00a21730 +3fa   agree_std        ??$__find_if@U?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@V?$value_equals@MPBVCANavQuadTreeNode@@@@@std@@YI?AU?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@0@U10@0V?$value_equals@MPBVCANavQuadTreeNode@@@@ABUinput_iterator_tag@0@@Z
+OK   00a21e80 +1f5   agree_std        ?_M_insert@?$_Rb_tree@MU?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@U?$less@M@2@V?$allocator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBMPBVCANavQuadTreeNode@@@2@0@Z
+OK   00a220e0 +2d9   agree_pdb        ??1?$multimap@MPBVCANavQuadTreeNode@@U?$less@M@std@@V?$allocator@U?$pair@$$CBMPBVCANavQuadTreeNode@@@std@@@3@@std@@QAE@XZ
+OK   00a57a40 +457   agree_pdb        ?IsWithinDist@C2DLineF@@QAE_NABVC2DVector@@M@Z
+OK   00a57cc0 +1a8   agree_pdb        ?GetDist@C2DLineF@@QBEMABVC2DBoxF@@PAM1PA_N@Z
+OK   00a75b30 +43f   agree_pdb        ?GetSize@CANavQuadTreeNode@@QBEMXZ
+OK   00a76240 +3b6   split_fixable    ??4CNavBlockedQuadTreeNode@@QAEABV0@ABV0@@Z   [landed: ??4CNavBlockedQuadTreeNode_Retail@@QAEAAU0@ABU0@@Z]
+OK   00a763b0 +19b   agree_pdb        ?GetAreaCovering@CANavQuadTreeNode@@QBE?AVC2DBoxF@@XZ
+OK   00a768c0 +107   split_fixable    ??0CNavBlockedQuadTreeNode@@QAE@EE@Z   [landed: ??0CNavBlockedQuadTreeNode@@QAE@_N0@Z]
+OK   00bfea0e +cb    agree_std        _malloc
+OK   00bfea14 +2cd   agree_std        _free
+OK   0129cbbc +2ba   agree_pdb        ??_7CANavQuadTreeNode@@6B@
+DEBT 013d27e0 +7     agree_unverified ?output_world@?1??CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z@4_NA
+NAME_GATE FAIL (2)

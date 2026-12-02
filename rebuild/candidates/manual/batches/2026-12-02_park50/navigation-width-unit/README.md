@@ -1,0 +1,11 @@
+# Navigation width
+
+CNavigatorAStar::CalculateNavigableWidthOfLine traverses the neighboring navigation cells in increasing distance from the route segment. It tracks the closest obstruction on each side. The linked fixture covers both traversal directions, the optional width clamp, blocked or missing endpoints, switchable cells, repeated neighbors, and the debug world-output path.
+
+The selected entry at 00A1D6E0 is 1,863 bytes. Its physical object defines the 100-byte STLport input-iterator specialization at 00A21730. Both rows select the same optimized translation unit. The geometry member at 00A57A40 is a separate 130-byte owner. All three extents were measured with Visual C++ 7.1 RTM 13.10.3077. The 1,872-byte and 144-byte historical slot sizes for the route and geometry methods include alignment padding.
+
+The release and debug original PDB module streams both place the Boolean named output_world in this same five-argument CNavigatorAStar member. In the rebuilt object a class-3 static COFF symbol in its own section resolves the width leaf's offset +7 to 013D27E0. The fixture locates its own compiled static through the actual relocation and linked map, then toggles it on alternating cases. Both PDBs also identify CNavigatorManager::OutputWorld with the same parameter types as the existing caller at 00A16050.
+
+At 00A21730 the two-argument STLport iterator includes its mutable iterator traits and a pair whose first member is a const float. The native width function calls that exact specialization. Its checked-in thin source selects the same 100-byte symbol. A narrow strict MSVC parser update reads the extended top-level const primitive encoding inside template arguments. The tests accept the complete original decoration and reject a change in traits, constness, namespace or unsupported extended qualification. The stand-in checker also consults this exact parsed identity when the fixed-depth method-name parser cannot resolve a nested template.
+
+The two direct retail calls to 00A57A40 both originate in the selected width method. Both consume the byte Boolean result. Both donor PDBs identify the non-const C2DLineF::IsWithinDist in lib_line.obj. Its original geometry compares the squared distance to the center of the segment against the squared segment radius plus the squared distance allowance.
