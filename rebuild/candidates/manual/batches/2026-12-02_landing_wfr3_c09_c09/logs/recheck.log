@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00a373b0   RELOCATION_MATCH PASS   CClassFactory
+00f25c60   RELOCATION_MATCH PASS   CArenaWaveDef
+00f25f60   RELOCATION_MATCH PASS   operator=
+00f27ea0   WARN STANDIN_LEAF ??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z (catalog CPersistContext::Transfer<CWaveRecord3C>; names another function)
+00f27ea0   RELOCATION_MATCH PASS   Transfer<CWaveRecord3C>
+00f28610   WARN STANDIN_LEAF ??$TransferVectorOfSubComponents@VCHeroSoulsWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@@Z (catalog CPersistContext::Transfer<CWaveRecord38>; names another function)
+00f28610   RELOCATION_MATCH PASS   Transfer<CWaveRecord38>
+00f33b90   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CFireHeartPatternDef>
+00f349f0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CArenaRoundDef>
+00f351f0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CHeroSoulsRoundDef>
+
+WINS: 8
+  00a373b0 RELOCATION_MATCH CClassFactory::??0CClassFactory@@IAE@E@Z
+  00f25c60 RELOCATION_MATCH CArenaWaveDef::??0CArenaWaveDef@@QAE@ABV0@@Z
+  00f25f60 RELOCATION_MATCH CArenaWaveDef::??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
+  00f27ea0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z
+  00f28610 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCHeroSoulsWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@@Z
+  00f33b90 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z
+  00f349f0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z
+  00f351f0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z

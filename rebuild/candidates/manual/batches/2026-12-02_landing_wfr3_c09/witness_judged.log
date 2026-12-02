@@ -1,0 +1,8 @@
+OK   hand table lines: all 3 HAND_TABLE_CHANGES lines are in the table
+OK   re-witness (slot reader, 10 rows): rows with a missing pair 0 of 10; control 14 of 16 table lines reproduced (0 through a slot), 2 not
+NOTE derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 3} misses 0
+multi-target before 21 after 21 new []
+FAIL re-witness control: 2 table line(s) of the rows NOT_REPRODUCED
+      NOT_REPRODUCED 00f25ca0 ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z 00f25f90
+      NOT_REPRODUCED 00f25f50 ??0CArenaCreatureDefVector@@QAE@ABU0@@Z 00f25d20
+STOPPED at post: see /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/lwr13/post_C09/UNEXPECTED.txt

@@ -1,0 +1,36 @@
+C09 verify (wfr3), 2026-12-02
+Rows: 00f33b90 00f349f0 00f351f0 00f27ea0 00f28610 00f25c60 00f25f60 00a373b0 (all 8 re-graded; fewer than 12)
+
+Re-grade (current tree, after wfm4-EAX landing): vland HEAD 8/8 RELOCATION_MATCH PASS, new 8/8 RELOCATION_MATCH PASS;
+strict HEAD 8 HEADER_POLICY -> new 8 RELOCATION_MATCH PASS (00f27ea0 / 00f28610 WARN STANDIN_LEAF until relabel.tsv applies).
+Logs: vland_h.log vland_n.log strict_h.log strict_n.log.
+
+Names: every new self / callee / table spelling is in egor or fablewin PDB names, except the two wrapper vftables
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@6B@ / ...VCHeroSoulsWaveDef... which are in
+egod_carved_names only (one PDB: allowed). The wrapper virtuals the new objects emit (EAE Size / Resize / AreDefaultValsApplied /
+SetDefaultValsApplied / Transfer) match the PDB spellings. No target in fold_list.tsv. 012fb598 / 012fb5ac slot-1 Resize selves
+(00f28550 / 00f28d90) agree_pdb on CArenaWaveDef / CHeroSoulsWaveDef; callers 00f27e60 / 00f285d0 are CArenaRoundDef /
+CHeroSoulsRoundDef::Transfer: element identity holds.
+
+Source form: no row-local class in any new row; all on engine headers + fable_containers.h opt-ins already used by landed rows.
+No __asm / naked / _emit / volatile.
+
+T3: every T3_PORT_QUEUE line naming a row or a relocation target (17 lines) is in T3_PULL. HOLDS (2026-11-29_research/HOLDS.tsv and
+pending HOLDS): no hit. Open claims: NF372 claim (line 545) naming 00f25c60 / 00a373b0 is closed by line 548. Locks: all released.
+
+Census (census_nm.txt, compiled HEAD 00f25f50 / 00f25ca0):
+  00f25f50.obj: U ??0CArenaCreatureDefVector@@QAE@ABU0@@Z ; T ??0CArenaWaveDef@@QAE@ABV0@@Z ; T ??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
+  00f25ca0.obj: U ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z ; T ??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
+  -> both old spellings the batch deletes / replaces are still emitted by landed objects outside the batch.
+     RULES_DIGEST: "A spelling still emitted keeps its table line, rewitnessed; it is never deleted (NF514, R522-6, R522-8)."
+
+COMDAT selection (link2_syms.txt; llvm-readobj, objects compiled after the wfm4-NAVQT landing):
+  00f25f50.obj: ??0CArenaWaveDef@@QAE@ABV0@@Z NoDuplicates (its body holds the REL32 to ??0CArenaCreatureDefVector, link2_00f25f50_dis.txt);
+                Copy leaf references only ??4CArenaWaveDef (Any).
+  00f25ca0.obj: ??4CArenaWaveDef@@QAEAAV0@ABV0@@Z NoDuplicates (references ??4CArenaCreatureDefVector).
+  -> both are pre-existing strong duplicates of the batch selves 0x00F25C60 / 0x00F25F60 (HEAD and new alike); the porter's definer
+     link sets never included these objects, and DEBT C09-D2 calls them "references outside their leaves".
+  New Transfer objects (00f33b90, 00f27ea0) define their instantiations Any; caller 0x00F2D6E0 defines the FireHeart / ArenaRound /
+  HeroSoulsRound instantiations Any too: no definer conflict.
+
+Verdict: 00f25c60 / 00f25f60 not cleared as handed back (TABLE delete / replace of a still-emitted spelling); the other six clear.

@@ -1,0 +1,5 @@
+id	rows	debt	why_not_a_hold
+C09-D1	all 8	the HEAD tests of these rows are self-contained mocks that never include the row's classes (R-WFB1-TEST), so no test was edited and tests/ is empty	the tests link and run at HEAD and are unaffected by the respell
+C09-D2	0x00F25F50 0x00F25CA0	both landed objects still emit references to ??0CArenaCreatureDefVector@@QAE@ABU0@@Z / ??4CArenaCreatureDefVector@@... outside their leaves; there is no table pair for those references (no binding), and this batch deletes the ??0 stand-in line only because the PDB pair is already under witness 0x00F281E0 (NF517)	not a rewitness: no table line names those references; FOLLOWUPS C09-F7 ports the two rows
+C09-D3	0x00A373B0	??_GCClassFactory@@UAEPAXI@Z pick-any copy NEQ (30 v 78 bytes at 0x00A38080), leafref n reach n	the HEAD object emits the same NEQ copy (RHP25-2: reach-only NEQ present at HEAD is debt)
+C09-D4	0x00A373B0	definer link C09own: 1 duplicate ??0CClassFactory@@IAE@E@Z, from the landed owner object 0x00A38080 that defines a strong copy of the ctor	pre-existing: the HEAD link shows the same 1 duplicate (HEAD = new = 1); evidence/link_C09_expected.txt ADDENDUM

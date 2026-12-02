@@ -55303,7 +55303,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f27da0	__copy_ptrs<CHeroSoulsWaveDef const *, CHeroSoulsWaveDef *>	std	unknown	undefined	0		0	yes	accepted									
 00f27e00	__copy_ptrs<CHeroSoulsRoundDef const *, CHeroSoulsRoundDef *>	std	unknown	undefined	0		0	yes	accepted									
 00f27e60	Transfer	CArenaRoundDef	unknown	undefined	0		0			discovered	gapscan							
-00f27ea0	Transfer<CWaveRecord3C>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,char *,char *	1	yes	accepted									
+00f27ea0	TransferVectorOfSubComponents<CArenaWaveDef>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,char *,char *	1	yes	accepted									
 00f28010	Size	CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>	unknown	undefined	0		0			discovered	boundary							
 00f28030	AreDefaultValsApplied	CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>	unknown	undefined	0		0			discovered	boundary							
 00f28050	SetDefaultValsApplied	CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>	unknown	undefined	0		0			discovered	boundary							
@@ -55318,7 +55318,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f28550	Resize	CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>	__thiscall	void	2	CQ_HeroSoulsScript *,CPersistContext *	1	yes	accepted									
 00f285c0	__EH_epilog3	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\f2\global_EHepilog3_00f285c0.cpp
 00f285d0	Transfer	CHeroSoulsRoundDef	unknown	undefined	0		0			discovered	gapscan							
-00f28610	Transfer<CWaveRecord38>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,char *,char *	1	yes	accepted									
+00f28610	TransferVectorOfSubComponents<CHeroSoulsWaveDef>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,char *,char *	1	yes	accepted									
 00f28780	Size	CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>	unknown	undefined	0		0			discovered	boundary							
 00f287a0	AreDefaultValsApplied	CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>	unknown	undefined	0		0			discovered	boundary							
 00f287c0	SetDefaultValsApplied	CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>	unknown	undefined	0		0			discovered	boundary							

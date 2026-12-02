@@ -9373,6 +9373,8 @@ address	set	witnessed_by_other_row	symbol
 012fb430	egod	y	??_7CHeroSoulsRoundDef@@6B@
 012fb498	egod	y	??_7CHeroSoulsWaveDef@@6B@
 012fb500	egod	y	??_7CHeroSoulsCreatureDef@@6B@
+012fb598	egod	y	??_7?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@6B@
+012fb5ac	egod	y	??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@6B@
 012fb5c8	egod	y	??_7CScriptDef@@6B@
 012fb630	egod	y	??_7CRegionScriptDef@@6B@
 012fb6e0	egod	y	??_7CCutsceneDef@@6B@

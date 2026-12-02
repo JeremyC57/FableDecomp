@@ -1,0 +1,17 @@
+## 00f33b90.obj
+[91](sec 31)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z
+## 00f2d6e0.obj
+[3821](sec 1296)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??$TransferVectorOfSubComponents@VCConversation@@@CPersistContext@@QAEXPBDAAV?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@@Z
+[3876](sec 1313)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z
+[3928](sec 1330)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??$TransferVectorOfSubComponents@VCFeatDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@@Z
+[3980](sec 1347)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z
+[4032](sec 1364)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z
+## 00f25f50.obj
+[17](sec  3)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??0CArenaWaveDef@@QAE@ABV0@@Z
+[19](sec  0)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??0CArenaCreatureDefVector@@QAE@ABU0@@Z
+[33](sec  8)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
+## 00f27ea0.obj
+[91](sec 31)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z
+## 00f25ca0.obj
+[17](sec  3)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
+[18](sec  0)(fl 0x00)(ty  20)(scl   2) (nx 0) 0x00000000 ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z

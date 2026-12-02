@@ -1,5 +1,5 @@
-// CArenaWaveDef::CArenaWaveDef(const CArenaWaveDef&) -- copy constructor: base CDefClassBase(other), own vtable, NumWaveCreatures, the Creatures vector by its copy constructor, ShortWave
-// Leaf: ??0CArenaWaveDef
+// CArenaWaveDef::CArenaWaveDef(const CArenaWaveDef&) -- copy constructor: base CSubDefClassBase(other) (the CDefClassBase copy out of line), own vtable, NumWaveCreatures, the Creatures vector by its copy constructor, ShortWave
+// Leaf: ??0CArenaWaveDef@@QAE@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F25C60, length 51 bytes.
 // Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C,
 //          vector<CArenaCreatureDef> copy constructor @ 0x00F25D20.
@@ -13,30 +13,20 @@
 // 0x00F25CB0 stores the CDefClassBase vtable 0x01230BA0 before the base destructor 0x009FC550).
 // Shape: user-style memberwise copy constructor: base call, vtable store (scheduled after the
 // first `lea`), the long through eax, the vector out of line, the bool through dl.
-
-class CDefClassBase { public:
-    virtual void v00();
-    unsigned char _body[0x24];                                            // +0x04..+0x28 (0x25 bytes + alignment)
-    CDefClassBase(const CDefClassBase& other);                            // 0x0046644C
-};
-
-struct CArenaCreatureDefVector {                                          // retail std::vector<CArenaCreatureDef> (12 bytes)
-    void* m_first;
-    void* m_last;
-    void* m_end;
-    CArenaCreatureDefVector(const CArenaCreatureDefVector& other);        // 0x00F25D20
-};
-
-class CArenaWaveDef : public CDefClassBase { public:                                    // vtable 0x012FB2F0 (no RTTI)
-    long                    NumWaveCreatures;                             // +0x28
-    CArenaCreatureDefVector Creatures;                                    // +0x2c
-    bool                    ShortWave;                                    // +0x38
-    virtual void v00();
-    CArenaWaveDef(const CArenaWaveDef& other);
-};
+// Port (wfr3 C09, 2026-12-02): onto engine/CArenaWaveDef.h (copy constructor declared, sizeof 0x3c, the CSubDefClassBase base whose
+//   implicit copy calls CDefClassBase(const CDefClassBase&) 0x0046644C: the landed CArenaCreatureDef copy 0x00F25DD0 form) with the
+//   STLport vector copy constructor declared only (FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY: retail calls
+//   std::vector<CArenaCreatureDef>'s copy 0x00F25D20 out of line). The implicit destructors are the landed default ctor 0x00F280E0's.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CARENAWAVEDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_CARENACREATUREDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#include "engine/CArenaWaveDef.h"
 
 CArenaWaveDef::CArenaWaveDef(const CArenaWaveDef& other)
-    : CDefClassBase(other)
+    : CSubDefClassBase(other)
     , NumWaveCreatures(other.NumWaveCreatures)
     , Creatures(other.Creatures)
     , ShortWave(other.ShortWave)

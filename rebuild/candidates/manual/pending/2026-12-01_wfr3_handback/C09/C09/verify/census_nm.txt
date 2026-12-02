@@ -1,0 +1,13 @@
+## /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C09/verify/work/wdc/00/f2/00f25f50/00f25f50.t.obj
+## /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C09/verify/work/wdc/00/f2/00f25f50/00f25f50.obj
+         U ??0CArenaCreatureDefVector@@QAE@ABU0@@Z
+00000000 T ??0CArenaWaveDef@@QAE@ABV0@@Z
+00000000 T ??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
+00000000 R ??_7CArenaWaveDef@@6B@
+00000000 T ?Copy@CArenaWaveDef@@UAEXPBVCDefClassBase@@@Z
+         U ?v00@CArenaWaveDef@@UAEXXZ
+## /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C09/verify/work/wdc/00/f2/00f25ca0/00f25ca0.t.obj
+## /tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C09/verify/work/wdc/00/f2/00f25ca0/00f25ca0.obj
+         U ??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z
+00000000 T ??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
+00000000 T ?GetSizeofClass@CArenaWaveDef@@UAEKXZ

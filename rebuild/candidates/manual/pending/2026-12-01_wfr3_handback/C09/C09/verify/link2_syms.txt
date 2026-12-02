@@ -1,0 +1,43 @@
+## 00f33b90.obj
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@6B@ .rdata External
+??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z .text External
+      2       Selection: 0x0
+     16       Selection: Any (0x2)
+     14       Selection: Associative (0x5)
+## 00f2d6e0.obj
+??_7?$CPersistContext_TransferableVector@VCCharString@@@@6B@ .rdata External
+??_7?$CPersistContext_TransferableVector@M@@6B@ .rdata External
+??_7?$CPersistContext_TransferableVector@J@@6B@ .rdata External
+??_7?$CPersistContext_TransferableVector@VCDefString@@@@6B@ .rdata External
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCConversation@@@@6B@ .rdata External
+??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z .text External
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@6B@ .rdata External
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCFeatDef@@@@6B@ .rdata External
+??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z .text External
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@6B@ .rdata External
+??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z .text External
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@6B@ .rdata External
+      2       Selection: 0x0
+   1168       Selection: Any (0x2)
+    213       Selection: Associative (0x5)
+      1       Selection: NoDuplicates (0x1)
+## 00f25f50.obj
+??0CArenaWaveDef@@QAE@ABV0@@Z .text External
+??0CArenaCreatureDefVector@@QAE@ABU0@@Z IMAGE_SYM_UNDEFINED External
+??4CArenaWaveDef@@QAEAAV0@ABV0@@Z .text External
+      2       Selection: 0x0
+      3       Selection: Any (0x2)
+      4       Selection: Associative (0x5)
+      2       Selection: NoDuplicates (0x1)
+## 00f27ea0.obj
+??_7?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@6B@ .rdata External
+??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z .text External
+      2       Selection: 0x0
+     16       Selection: Any (0x2)
+     14       Selection: Associative (0x5)
+## 00f25ca0.obj
+??4CArenaWaveDef@@QAEAAV0@ABV0@@Z .text External
+??4CArenaCreatureDefVector@@QAEAAU0@ABU0@@Z IMAGE_SYM_UNDEFINED External
+      2       Selection: 0x0
+      2       Selection: Associative (0x5)
+      2       Selection: NoDuplicates (0x1)

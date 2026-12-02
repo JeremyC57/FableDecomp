@@ -26069,13 +26069,13 @@ address	symbol	status	leaf_given
 00f21300	?GivePrizeFund@CQ_ArenaScript@NScript@@QAEXXZ	RELOCATION_MATCH	GivePrizeFund
 00f25ac0	??1CRetailVector_poly0x38@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_poly0x38@
 00f25b30	?Get@T@@QAEHXZ	MATCH	sub_00f25b30
-00f25c60	??0CArenaWaveDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CArenaWaveDef
+00f25c60	??0CArenaWaveDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CArenaWaveDef@@QAE@ABV0@@Z
 00f25ce0	??1CRetailVector_poly0x38@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_poly0x38@
 00f25e10	?Get@T@@QAEHXZ	MATCH	GetSizeofClass
 00f25e20	??_GCArenaCreatureDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCArenaCreatureDef@@UAEPAXI@Z
 00f25f00	_Forward	RELOCATION_MATCH	Copy
 00f25f10	??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z
-00f25f60	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CArenaWaveDef
+00f25f60	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
 00f26110	??1CRetailVector_poly0x38@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_poly0x38@
 00f26250	??$TransferVectorOfSubComponents@VCArenaCreatureDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@
 00f26490	?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z	RELOCATION_MATCH	resize
@@ -26090,7 +26090,7 @@ address	symbol	status	leaf_given
 00f279e0	?UninitFillN_CElement52_00f27060_00f279e0@@YIPAVCHeroSoulsCreatureDef@@PAV1@KABV1@@Z	RELOCATION_MATCH	UninitFillN_CElement52_00f27060_00f279e0
 00f27bc0	??4?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEAAU01@ABU01@@Z	RELOCATION_MATCH	??4
 00f27d10	??1CRetailVector_poly0x38@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_poly0x38@
-00f27ea0	??$Transfer@VCWaveRecord3C@@@CPersistContext@@QAEXPBDAAU?$vector@VCWaveRecord3C@@@@@Z	RELOCATION_MATCH	Transfer
+00f27ea0	??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z
 00f28010	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAEJXZ	MATCH	Size
 00f28030	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAE_NJ@Z	MATCH	AreDefaultValsApplied
 00f28050	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAEXJ_N@Z	MATCH	SetDefaultValsApplied
@@ -26098,7 +26098,7 @@ address	symbol	status	leaf_given
 00f28100	?resize@CRetailVector_elem60@@QAEXKABUSElement60@@@Z	RELOCATION_MATCH	resize
 00f283d0	??$uninitialized_fill_n@PAVCArenaWaveDef@@IV1@@std@@YIPAVCArenaWaveDef@@PAV1@IABV1@@Z	RELOCATION_MATCH	??$uninitialized_fill_n@PAVCArenaWaveDef@@IV1@@std@@YIPAVCArenaWaveDef@@PAV1@IABV1@@Z
 00f285c0	?Init@T@@QAEPAU1@HH@Z	MATCH	__EH_epilog3
-00f28610	??$Transfer@VCWaveRecord38@@@CPersistContext@@QAEXPBDAAU?$vector@VCWaveRecord38@@@@@Z	RELOCATION_MATCH	Transfer
+00f28610	??$TransferVectorOfSubComponents@VCHeroSoulsWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCHeroSoulsWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@@Z
 00f28780	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAEJXZ	MATCH	Size
 00f287a0	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAE_NJ@Z	MATCH	AreDefaultValsApplied
 00f287c0	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAEXJ_N@Z	MATCH	SetDefaultValsApplied
@@ -26120,7 +26120,7 @@ address	symbol	status	leaf_given
 00f334c0	?_Umove_EWeaponClass@@YIPAUEWeaponClass@@PAUVecBase@@PAXPAU1@@Z	RELOCATION_MATCH	_Umove<EWeaponClass*>
 00f336f0	??0CConversation@@QAE@XZ	RELOCATION_MATCH	??0CConversation
 00f33730	?resize@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@QAEXIABVCConversation@@@Z	RELOCATION_MATCH	?resize@?$vector@VCConversation@@
-00f33b90	??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAU?$vector@VCFireHeartPatternDef@@@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@
+00f33b90	??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCFireHeartPatternDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@@Z
 00f33d00	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEJXZ	MATCH	Size
 00f33d20	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAE_NJ@Z	MATCH	AreDefaultValsApplied
 00f33d40	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCFireHeartPatternDef@@@@UAEXJ_N@Z	MATCH	SetDefaultValsApplied
@@ -26129,14 +26129,14 @@ address	symbol	status	leaf_given
 00f344c0	??0CVtable_012fb778@@QAE@XZ	RELOCATION_MATCH	??0CFeatDef@
 00f344f0	?Size@?$CPersistContext_TransferableVector@VCFeatDef@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@
 00f349b0	?Resize@CPersistContext_TransferableVector@@UAEXK@Z	RELOCATION_MATCH	Resize
-00f349f0	??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAU?$vector@VCArenaRoundDef@@@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@
+00f349f0	??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z
 00f34b60	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAEJXZ	MATCH	Size
 00f34b80	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAE_NJ@Z	MATCH	AreDefaultValsApplied
 00f34ba0	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAEXJ_N@Z	MATCH	SetDefaultValsApplied
 00f34bd0	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAEXAAVCPersistContext@@J@Z	MATCH	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents
 00f34c50	?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z	RELOCATION_MATCH	resize
 00f351e0	?Init@T@@QAEPAU1@HH@Z	MATCH	__EH_epilog3
-00f351f0	??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAU?$vector@VCHeroSoulsRoundDef@@@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@
+00f351f0	??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z
 00f35360	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAEJXZ	MATCH	Size
 00f35380	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAE_NJ@Z	MATCH	AreDefaultValsApplied
 00f353a0	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAEXJ_N@Z	MATCH	SetDefaultValsApplied
@@ -28862,3 +28862,4 @@ address	symbol	status	leaf_given
 00c604e0	??0CEAXListener@@QAE@W4EAXVERSION@@@Z	RELOCATION_MATCH	??0CEAXListener@@QAE@W4EAXVERSION@@@Z
 00a78e20	?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
 00a79b30	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+00a373b0	??0CClassFactory@@IAE@E@Z	RELOCATION_MATCH	??0CClassFactory@@IAE@E@Z

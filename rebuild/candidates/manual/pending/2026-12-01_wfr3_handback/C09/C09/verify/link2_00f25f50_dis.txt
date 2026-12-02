@@ -1,0 +1,87 @@
+
+/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfr3/C09/verify/work/wdl/00/f2/00f25f50/00f25f50.obj:	file format coff-i386
+
+Disassembly of section .text:
+
+00000000 <??0CArenaWaveDef@@QAE@ABV0@@Z>:
+       0:      	pushl	%esi
+       1:      	pushl	%edi
+       2:      	movl	0xc(%esp), %edi
+       6:      	pushl	%edi
+       7:      	movl	%ecx, %esi
+       9:      	calll	0xe <??0CArenaWaveDef@@QAE@ABV0@@Z+0xe>
+			0000000a:  IMAGE_REL_I386_REL32	??0CDefClassBase@@QAE@ABV0@@Z
+       e:      	leal	0x2c(%edi), %ecx
+      11:      	movl	$0x0, (%esi)
+			00000013:  IMAGE_REL_I386_DIR32	??_7CArenaWaveDef@@6B@
+      17:      	movl	0x28(%edi), %eax
+      1a:      	pushl	%ecx
+      1b:      	leal	0x2c(%esi), %ecx
+      1e:      	movl	%eax, 0x28(%esi)
+      21:      	calll	0x26 <??0CArenaWaveDef@@QAE@ABV0@@Z+0x26>
+			00000022:  IMAGE_REL_I386_REL32	??0CArenaCreatureDefVector@@QAE@ABU0@@Z
+      26:      	movb	0x38(%edi), %dl
+      29:      	popl	%edi
+      2a:      	movb	%dl, 0x38(%esi)
+      2d:      	movl	%esi, %eax
+      2f:      	popl	%esi
+      30:      	retl	$0x4
+
+Disassembly of section .text:
+
+00000000 <??4CDefClassBase@@QAEAAV0@ABV0@@Z>:
+       0:      	pushl	%esi
+       1:      	movl	0x8(%esp), %esi
+       5:      	movl	%ecx, %eax
+       7:      	pushl	%edi
+       8:      	leal	0x4(%eax), %edx
+       b:      	subl	%eax, %esi
+       d:      	movl	$0x24, %edi
+      12:      	movb	(%esi,%edx), %cl
+      15:      	movb	%cl, (%edx)
+      17:      	incl	%edx
+      18:      	decl	%edi
+      19:      	jne	0x12 <??4CDefClassBase@@QAEAAV0@ABV0@@Z+0x12>
+      1b:      	popl	%edi
+      1c:      	popl	%esi
+      1d:      	retl	$0x4
+
+Disassembly of section .text:
+
+00000000 <??4CArenaWaveDef@@QAEAAV0@ABV0@@Z>:
+       0:      	pushl	%ebp
+       1:      	movl	0x8(%esp), %ebp
+       5:      	pushl	%esi
+       6:      	movl	%ecx, %eax
+       8:      	movl	%ebp, %esi
+       a:      	pushl	%edi
+       b:      	leal	0x4(%eax), %edx
+       e:      	subl	%eax, %esi
+      10:      	movl	$0x24, %edi
+      15:      	movb	(%esi,%edx), %cl
+      18:      	movb	%cl, (%edx)
+      1a:      	incl	%edx
+      1b:      	decl	%edi
+      1c:      	jne	0x15 <??4CArenaWaveDef@@QAEAAV0@ABV0@@Z+0x15>
+      1e:      	movl	0x28(%ebp), %edx
+      21:      	movl	%edx, 0x28(%eax)
+      24:      	leal	0x2c(%ebp), %ecx
+      27:      	movl	(%ecx), %esi
+      29:      	leal	0x2c(%eax), %edx
+      2c:      	movl	%esi, (%edx)
+      2e:      	movl	0x4(%ecx), %esi
+      31:      	movl	%esi, 0x4(%edx)
+      34:      	movl	0x8(%ecx), %ecx
+      37:      	popl	%edi
+      38:      	movl	%ecx, 0x8(%edx)
+      3b:      	movb	0x38(%ebp), %dl
+      3e:      	popl	%esi
+      3f:      	movb	%dl, 0x38(%eax)
+      42:      	popl	%ebp
+      43:      	retl	$0x4
+
+Disassembly of section .text:
+
+00000000 <?Copy@CArenaWaveDef@@UAEXPBVCDefClassBase@@@Z>:
+       0:      	jmp	0x5 <?Copy@CArenaWaveDef@@UAEXPBVCDefClassBase@@@Z+0x5>
+			00000001:  IMAGE_REL_I386_REL32	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z
