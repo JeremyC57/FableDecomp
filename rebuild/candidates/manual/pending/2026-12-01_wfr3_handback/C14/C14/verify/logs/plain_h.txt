@@ -1,0 +1,14 @@
+004b0310   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004b0310   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+004b0310   WARN RELOC_NAME: ?DestroyScript@@YIXPAX@Z -> 004b6ad0 labelled 'CCountedPointer<CScriptBase>::DeleteData'
+004b0310   RELOCATION_MATCH PASS   CActiveQuest
+008546a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008546a0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008546a0   RELOCATION_MATCH PASS   Initialise
+008ed4d0   RELOCATION_MATCH PASS   Copy_ToNameInserter8_008ed4d0
+008ed510   RELOCATION_MATCH PASS   Copy_ToNameInserter4_008ed510
+WINS: 4
+  004b0310 RELOCATION_MATCH CActiveQuest::??0CActiveQuest
+  008546a0 RELOCATION_MATCH CCreatureAction_SpiritReturnToHero::?CCreatureAction_SpiritReturnToHero_Initialise@@YIXPAVCCreatureAction_SpiritReturnToHero@@@Z
+  008ed4d0 RELOCATION_MATCH _global::Copy_ToNameInserter8_008ed4d0
+  008ed510 RELOCATION_MATCH _global::Copy_ToNameInserter4_008ed510

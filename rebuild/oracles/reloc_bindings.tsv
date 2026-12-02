@@ -590,8 +590,6 @@ _FreeThing@4	00451b82	00453630
 @FableCameraSubTick_4afdb0@4	004b8bb0	004afdb0
 ?Clear@BoastList@@QAEXXZ	004b8c00	004aff80
 ?Remove@SubList@@QAEXPAVCCharString@@@Z	004b9250	004b02f0
-?DestroyScript@@YIXPAX@Z	004b6ad0	004b0310
-?DestroyScriptData@@YIXPAX@Z	004b6ae0	004b0310
 ?SubCheck@@YI_NPAUSubNode@@@Z	007022a0	004b0540
 ?IsVignette@CTCQuestCard@@QBE_NXZ	007022e0	004b1110
 ?insert@CParamList@@QAE?AUSParamIterator@@U2@ABUSThingActionParam@@@Z	004b99e0	004b14f0
@@ -8698,8 +8696,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?PoolFree@@YIXPAX@Z	00c16680	00c27e60
 ??4CRecordHead@@QAEAAV0@ABV0@@Z	00431f10	004ed2f1
 ??4SVector@@QAEAAU0@ABU0@@Z	00888ee0	008893d0
-??4CDefNameInserter8@@QAEAAU0@ABUSDefEntry8@@@Z	008ed3b0	008ed4d0
-??4CDefNameInserter4@@QAEAAU0@ABUSDefEntry4@@@Z	008ed440	008ed510
 ??4SRecord20@@QAEAAU0@ABU0@@Z	00992630	009929c0
 ??4SArray0C_00454886@@QAEAAU0@ABU0@@Z	00454886	00517200
 ??4SArray0C_00515320@@QAEAAU0@ABU0@@Z	00515320	0051cae0
@@ -14413,7 +14409,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CPhysicsForceModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z	00850410	00850580
 ?GetAutoSaveDisplayName@CUserProfileManager@@QAE?AVCWideString@@XZ	004069e0	00851770
 ?SetUpTransitionCamera@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXABVC3DVector@@000JM@Z	00851ed0	008524c0
-?CCreatureActionBase_Initialise@@YIXPAVCCreatureAction_SpiritReturnToHero@@@Z	00694d10	008546a0
 ??0CCreatureAction_BlockBase@@QAE@ABV0@@Z	00855ee0	00855e80
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008569c0
 ?SetAnimation@CCombatActionBase@@QAEXPBVCAnimationEntry@@MM@Z	00693030	00856ac0
@@ -40818,3 +40813,8 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?Copy@CKrakenDef@@UAEXPBVCDefClassBase@@@Z	004e3168	004def86
 ?GetSizeofClass@CKrakenDef@@UAEKXZ	004defa3	004def86
 ??RCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@QBEXPAVCThing@@@Z	00726160	00726660
+?DeleteData@?$CCountedPointer@VCScriptBase@@@@SIXPAX@Z	004b6ad0	004b0310
+?DeleteData@?$CCountedPointer@VCScriptDataBase@@@@SIXPAX@Z	004b6ae0	004b0310
+??RCCreateIndicesFromItemNames@@QAEXABVCCharString@@@Z	008ed440	008ed510
+??RCCreateItemNamesFromIndices@@QAEXABU?$pair@JVCCharString@@@std@@@Z	008ed3b0	008ed4d0
+?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	008546a0	00855200

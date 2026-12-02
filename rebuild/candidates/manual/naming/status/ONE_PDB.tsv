@@ -580,6 +580,8 @@ address	set	witnessed_by_other_row	symbol
 004af000	fablewin	n	?LoadSectionLongName@CCodeSectionManager@@QAEXVCCharString@@@Z
 004b6830	fablewin	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
 004b6a80	fablewin	n	??1?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAE@XZ
+004b6ad0	fablewin	y	?DeleteData@?$CCountedPointer@VCScriptBase@@@@SIXPAX@Z
+004b6ae0	fablewin	y	?DeleteData@?$CCountedPointer@VCScriptDataBase@@@@SIXPAX@Z
 004b75e0	fablewin	n	??_GCCharString@@QAEPAXI@Z
 004b7650	fablewin	n	??4?$pair@VCCharString@@VCPersistInfo@CRuntimeQuestPersistence@NQuestManager@@@std@@QAEAAU01@ABU01@@Z
 004b77e0	fablewin	n	??_GCCharString@@QAEPAXI@Z
@@ -3323,6 +3325,8 @@ address	set	witnessed_by_other_row	symbol
 008e8de0	fablewin	n	??0CCreatureAction_BriarRoseInvulnerableTeleport@@QAE@ABV0@@Z
 008ec770	fablewin	n	?IsToEvadeAllHits@CCreatureAction_UndeadReturnToEarth@@UBE_NXZ
 008ec780	fablewin	n	?GetAnimationTransitionInTime@CCreatureAction_UndeadReturnToEarth@@UBEJXZ
+008ed3b0	fablewin	y	??RCCreateItemNamesFromIndices@@QAEXABU?$pair@JVCCharString@@@std@@@Z
+008ed440	fablewin	y	??RCCreateIndicesFromItemNames@@QAEXABVCCharString@@@Z
 008edb40	fablewin	n	?PerformAction@CCreatureAction_Die@@UAEXXZ
 008edb50	fablewin	n	?GetAnimationTransitionInTime@CCreatureAction_Die@@UBEJXZ
 008edb60	fablewin	n	?GetAnimDelayTime@CCreatureAction_Die@@UBEJXZ

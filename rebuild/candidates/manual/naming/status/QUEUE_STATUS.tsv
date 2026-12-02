@@ -5591,7 +5591,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7563	land1011bb	0066c880	?GetTGAPositionFromWorldCoordinates@CRegionMinimap@@QBEXABVC3DVector@@AAVC2DCoordI@@@Z	closed	
 7564	land1011bb	006869d0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	closed	
 7565	land1011bb	00693ef0	??1CCreatureActionBase@@UAE@XZ	partial	??1CCreatureActionBase || ??1CCreatureAction_PlayAnimationBase@@QAE@XZ
-7566	land1011bb	00694d10	?Initialise@CCreatureActionBase@@UAEXXZ	partial	?CCreatureActionBase_Initialise@@YIXPAVCCreatureAction_SpiritReturnToHero@@@Z || _SpiritHelper
+7566	land1011bb	00694d10	?Initialise@CCreatureActionBase@@UAEXXZ	partial	_SpiritHelper
 7567	land1011bb	00697cc0	?UpdateRightStickLookAround@CGameCameraManager@@AAEXXZ	closed	
 7568	land1011bb	0069f230	??0CCreatureAction_UseObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@_N@Z	closed	
 7569	land1011bb	006a1440	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	partial	?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ || ?GetWeaponInHand@CTCInventoryAbilities@@QBEPAVCThing@@XZ
@@ -10632,7 +10632,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13472	nf323	008571a0	?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ	closed	
 13473	nf323	00865a80	?GetAnimationTransitionInTime@CCreatureAction_BeDazed@@UBEJXZ	closed	
 13474	nf323	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	open	GetWeaponTrailUsedInStrikeAction
-13475	nf323	008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	open	?CCreatureAction_SpiritReturnToHero_Initialise@@YIXPAVCCreatureAction_SpiritReturnToHero@@@Z
+13475	nf323	008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	closed	
 13476	nf323	00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	closed	
 13477	nf323	00856170	?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ	closed	
 13478	nf323	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	no_binding	

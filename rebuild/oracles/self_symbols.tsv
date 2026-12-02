@@ -2499,7 +2499,7 @@ address	symbol	status	leaf_given
 004b00c0	?IsQuestRegistered@CQuestManager@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	IsQuestRegistered
 004b0160	?OnQuestFinishScreenDisplayed@CQuestManager@@QAE_NABVCCharString@@@Z	RELOCATION_MATCH	OnQuestFinishScreenDisplayed
 004b02f0	?RemoveAvailableQuestCardType@CQuestManager@@QAEXPAVCCharString@@@Z	RELOCATION_MATCH	RemoveAvailableQuestCardType
-004b0310	??0CActiveQuest@@QAE@JABVCCharString@@PAVCScriptInfo@@PAVCScriptBase@@PAVCScriptDataBase@@_N@Z	RELOCATION_MATCH	??0CActiveQuest
+004b0310	??0CActiveQuest@CQuestManager@@QAE@JABVCCharString@@ABVCScriptInfo@@PAVCScriptBase@@PAVCScriptDataBase@@_N@Z	RELOCATION_MATCH	??0CActiveQuest@CQuestManager@@QAE@JABVCCharString@@ABVCScriptInfo@@PAVCScriptBase@@PAVCScriptDataBase@@_N@Z
 004b0540	?CQuestManager_GetActiveExclusiveQuestName@@YIPAVCCharString@@PAUQManager@@@Z	RELOCATION_MATCH	GetActiveExclusiveQuestName
 004b0aa0	?RemoveActiveQuestCard@CQuestManager@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	RemoveActiveQuestCard
 004b0c80	?GetActiveQuestCardFromScriptName@CQuestManager@@QBEPAVCThing@@ABVCCharString@@@Z	RELOCATION_MATCH	GetActiveQuestCardFromScriptName
@@ -15399,8 +15399,8 @@ address	symbol	status	leaf_given
 008ece80	?ScalarDeletingDestructor@CTCDegradableBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 008ecef0	??$__find_if@PAU?$pair@JVCCharString@@@std@@VCIsItemWithDefIndex@@@std@@YIPAU?$pair@JVCCharString@@@0@PAU10@0VCIsItemWithDefIndex@@ABUrandom_access_iterator_tag@0@@Z	MATCH	__find_if
 008ed2b0	?OnSerialise@CTCContainer@@QAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCContainer@@
-008ed4d0	?Copy_ToNameInserter8_008ed4d0@@YI?AUCDefNameInserter8@@PBUSDefEntry8@@0U1@@Z	RELOCATION_MATCH	Copy_ToNameInserter8_008ed4d0
-008ed510	?Copy_ToNameInserter4_008ed510@@YI?AUCDefNameInserter4@@PBUSDefEntry4@@0U1@@Z	RELOCATION_MATCH	Copy_ToNameInserter4_008ed510
+008ed4d0	??$for_each@PAU?$pair@JVCCharString@@@std@@VCCreateItemNamesFromIndices@@@std@@YI?AVCCreateItemNamesFromIndices@@PAU?$pair@JVCCharString@@@0@0V1@@Z	RELOCATION_MATCH	??$for_each@PAU?$pair@JVCCharString@@@std@@VCCreateItemNamesFromIndices@@@std@@YI?AVCCreateItemNamesFromIndices@@PAU?$pair@JVCCharString@@@0@0V1@@Z
+008ed510	??$for_each@PAVCCharString@@VCCreateIndicesFromItemNames@@@std@@YI?AVCCreateIndicesFromItemNames@@PAVCCharString@@0V1@@Z	RELOCATION_MATCH	??$for_each@PAVCCharString@@VCCreateIndicesFromItemNames@@@std@@YI?AVCCreateIndicesFromItemNames@@PAVCCharString@@0V1@@Z
 008ed590	?GetRandomObject@CObjectFamilyDef@@QBEJXZ	DIFFER(141v166)	GetRandomObject
 008ed650	??0CCreatureAction_Die@@QAE@PAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_Die
 008ed950	?Initialise@CCombatAction_FallStunned@@UAEXXZ	RELOCATION_MATCH	Initialise
@@ -28873,3 +28873,4 @@ address	symbol	status	leaf_given
 01210e95	?GetGainTarget@CAudioParamBlock@@UAEMK@Z	RELOCATION_MATCH	?GetGainTarget@CAudioParamBlock@@UAEMK@Z
 0043a2a0	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z	RELOCATION_MATCH	?AddScriptScreenText@CPlayerGui@@QAEXABVCWideString@@ABVC2DVector@@ABVCRGBColour@@ABVCCharString@@@Z
 009cfb70	?PostInitEntries@CBankFile@@AAEXXZ	RELOCATION_MATCH	?PostInitEntries@CBankFile@@AAEXXZ
+008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ

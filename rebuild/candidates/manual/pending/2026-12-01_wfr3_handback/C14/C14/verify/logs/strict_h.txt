@@ -1,0 +1,11 @@
+004b0310   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004b0310   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+004b0310   HEADER_POLICY    -      CActiveQuest
+008546a0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008546a0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008546a0   HEADER_POLICY    -      Initialise
+008ed4d0   RELOCATION_MATCH PASS   Copy_ToNameInserter8_008ed4d0
+008ed510   RELOCATION_MATCH PASS   Copy_ToNameInserter4_008ed510
+WINS: 2
+  008ed4d0 RELOCATION_MATCH _global::Copy_ToNameInserter8_008ed4d0
+  008ed510 RELOCATION_MATCH _global::Copy_ToNameInserter4_008ed510

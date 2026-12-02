@@ -1,0 +1,9 @@
+004b0310   RELOCATION_MATCH PASS   CActiveQuest
+008546a0   RELOCATION_MATCH PASS   Initialise
+008ed4d0   RELOCATION_MATCH PASS   Copy_ToNameInserter8_008ed4d0
+008ed510   RELOCATION_MATCH PASS   Copy_ToNameInserter4_008ed510
+WINS: 4
+  004b0310 RELOCATION_MATCH CActiveQuest::??0CActiveQuest@CQuestManager@@QAE@JABVCCharString@@ABVCScriptInfo@@PAVCScriptBase@@PAVCScriptDataBase@@_N@Z
+  008546a0 RELOCATION_MATCH CCreatureAction_SpiritReturnToHero::?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ
+  008ed4d0 RELOCATION_MATCH _global::??$for_each@PAU?$pair@JVCCharString@@@std@@VCCreateItemNamesFromIndices@@@std@@YI?AVCCreateItemNamesFromIndices@@PAU?$pair@JVCCharString@@@0@0V1@@Z
+  008ed510 RELOCATION_MATCH _global::??$for_each@PAVCCharString@@VCCreateIndicesFromItemNames@@@std@@YI?AVCCreateIndicesFromItemNames@@PAVCCharString@@0V1@@Z

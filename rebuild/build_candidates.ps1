@@ -235900,7 +235900,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004b0310'
-        Module = 'CActiveQuest'
+        Module = 'CQuestManager::CActiveQuest'
         Source = '00/4b/CActiveQuest_CActiveQuest_004b0310.cpp'
         TestSource = '00/4b/CActiveQuest_CActiveQuest_004b0310_test.cpp'
         PassPattern = '004b0310_TEST PASS'
@@ -282858,14 +282858,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008ed4d0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/8e/global_CopyToNameInserter8008ed4d0_008ed4d0.cpp'
         TestSource = '00/8e/global_CopyToNameInserter8008ed4d0_008ed4d0_test.cpp'
         PassPattern = '008ed4d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008ed510'
-        Module = '_global'
+        Module = 'std'
         Source = '00/8e/global_CopyToNameInserter4008ed510_008ed510.cpp'
         TestSource = '00/8e/global_CopyToNameInserter4008ed510_008ed510_test.cpp'
         PassPattern = '008ed510_TEST PASS'

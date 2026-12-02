@@ -1,0 +1,12 @@
+2026-12-02T05:00:48Z claim OK 008546a0
+2026-12-02T05:02:09Z claim OK 00996230
+2026-12-02T05:03:07Z claim OK 004b0310
+2026-12-02T05:04:40Z claim OK 007eb030
+2026-12-02T05:07:57Z release RELEASED 00996230 (probe matched, but the unit cannot close: other landed emitters of the old spelling; not edited)
+2026-12-02T05:07:57Z release RELEASED 007eb030 (probe matched, but the unit cannot close: other landed emitters of the old spelling; not edited)
+2026-12-02T05:20:33Z claim OK 008ed510
+2026-12-02T05:20:33Z claim OK 008ed4d0
+2026-12-02T05:26:35Z release RELEASED 004b0310 (batch row; work finished, handed to land)
+2026-12-02T05:26:35Z release RELEASED 008546a0 (batch row; work finished, handed to land)
+2026-12-02T05:26:35Z release RELEASED 008ed510 (batch row; work finished, handed to land)
+2026-12-02T05:26:35Z release RELEASED 008ed4d0 (batch row; work finished, handed to land)

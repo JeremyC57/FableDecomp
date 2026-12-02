@@ -979,3 +979,4 @@ date	account	item	kind	status	note
 2026-12-01	A	wfr3-C12 closure pool C12 rows 0x0070D920 0x00726660 0x009CFB70 0x00713010 (0x00889950 held)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C13 closure pool C13 rows 0x005546F0 0x0054E640	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-01	A	wfr3-C15 closure pool C15 row 0x004A2D70	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfr3-C14 closure pool C14 rows 0x004B0310 0x008546A0 0x008ED4D0 0x008ED510	naming	done	wfr3 landing 2026-12-01 (verifier cleared)

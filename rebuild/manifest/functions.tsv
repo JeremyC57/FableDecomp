@@ -4763,7 +4763,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004b0160	OnQuestFinishScreenDisplayed	CQuestManager	__thiscall	bool	2	CQuestManager *,CCharString *	1	yes	accepted									
 004b01b0	IsRegionValidInRegionLockingMode	CQuestManager	unknown	undefined	0		0	yes	accepted									
 004b02f0	RemoveAvailableQuestCardType	CQuestManager	__thiscall	void	2	CQuestManager *,CCharString *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CQuestManager_RemoveAvailableQuestCardType_004b02f0.cpp
-004b0310	CActiveQuest	CActiveQuest	__thiscall	undefined	7	CActiveQuest *,long,CCharString *,CScriptInfo *,CScriptBase *,CScriptDataBase *,bool	0	yes	accepted									
+004b0310	CActiveQuest	CQuestManager::CActiveQuest	__thiscall	undefined	7	CActiveQuest *,long,CCharString *,CScriptInfo *,CScriptBase *,CScriptDataBase *,bool	0	yes	accepted									
 004b0540	GetActiveExclusiveQuestName	CQuestManager	__thiscall	CCharString *	1	CQuestManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4b\CQuestManager_GetActiveExclusiveQuestName_004b0540.cpp
 004b05c0	TransferBoasts	CQuestManager	__thiscall	void	2	CQuestManager *,CPersistContext *	1	yes	accepted									
 004b0a30	AddPendingQuestToDeactivate	CQuestManager	unknown	undefined	0		0	yes	accepted									
@@ -29634,8 +29634,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008ed2b0	OnSerialise	CTCContainer	unknown	undefined	0		0	yes	accepted									
 008ed3b0	operator()	CCreateItemNamesFromIndices	unknown	undefined	0		0	yes	accepted									
 008ed440	operator()	CCreateIndicesFromItemNames	unknown	undefined	0		0	yes	accepted									
-008ed4d0	Copy_ToNameInserter8_008ed4d0	_global	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	3	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *	1	yes	accepted									
-008ed510	Copy_ToNameInserter4_008ed510	_global	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	3	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *	1	yes	accepted									
+008ed4d0	for_each	std	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	3	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *	1	yes	accepted									
+008ed510	for_each	std	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	3	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *	1	yes	accepted									
 008ed590	GetRandomObject	CObjectFamilyDef	__thiscall	long	1	CObjectFamilyDef *	1	yes	accepted	PASS	primary			D:\Documents\FableTLC\lift\reports\primary\code\00\8e\0x008ED590_CObjectFamilyDef_GetRandomObject.cpp	PASS	PASS	DIFFER	D:\Documents\FableTLC\rebuild\src\compiled\00\8e\CObjectFamilyDef_GetRandomObject_008ed590.cpp
 008ed650	CCreatureAction_Die	CCreatureAction_Die	__thiscall	undefined	2	CCreatureAction_StabbedToDeath *,CThingCreatureBase *	0	yes	accepted									
 008ed6e0	OnAnimationLoaded	CCreatureAction_BeStunned	__thiscall	void	1	CCombatAction_GenericStrikeResponseKnockdownRecoverBase *	1	yes	accepted									

@@ -1,0 +1,9 @@
+address	from	to
+0x004B0310	split_fixable	agree_pdb
+0x004B6AD0	split_fixable	agree_pdb
+0x004B6AE0	agree_unverified	agree_pdb
+0x008546A0	rtti_identified	agree_pdb
+0x008ED510	split_unknown	agree_std
+0x008ED4D0	split_unknown	agree_std
+0x008ED440	split_fixable	agree_pdb
+0x008ED3B0	split_fixable	agree_pdb
