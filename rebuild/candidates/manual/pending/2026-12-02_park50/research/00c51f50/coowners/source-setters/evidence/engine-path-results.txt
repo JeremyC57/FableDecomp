@@ -1,0 +1,12 @@
+engine-fixture 0 engine-path.cpp
+
+actual-commit 0 CCodaEnvironment_Commit_00c40d10.cpp
+
+engine-path-forward-run.log EAX dispatch, properties, setters and environment commit PASS 288 scenarios
+engine-path-forward.log LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+engine-path-omit-commit.log listener-wide.obj : error LNK2019: unresolved external symbol "public: void __thiscall CCodaEnvironment::Commit(void)" (?Commit@CCodaEnvironment@@QAEXXZ) referenced in function "private: int __thiscall CCodaEAX::SetCODAListenerProperty(void *)" (?SetCODAListenerProperty@CCodaEAX@@AAEHPAX@Z)
+engine-path-omit-commit.exe : fatal error LNK1120: 1 unresolved externals
+engine-path-omit-setenv.log l symbol "public: void __thiscall CCoda3DSource::SetEnvFxParams(struct _C3DSOURCEENVFX const &)" (?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z) referenced in function "private: int __thiscall CCodaEAX::SetCODASourceProperty(unsigned int,enum EAXGUID,unsigned int,void *,unsigned int)" (?SetCODASourceProperty@CCodaEAX@@AAEHIW4EAXGUID@@IPAXI@Z)
+engine-path-omit-setenv.exe : fatal error LNK1120: 1 unresolved externals
+engine-path-reverse-run.log EAX dispatch, properties, setters and environment commit PASS 288 scenarios
+engine-path-reverse.log LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)

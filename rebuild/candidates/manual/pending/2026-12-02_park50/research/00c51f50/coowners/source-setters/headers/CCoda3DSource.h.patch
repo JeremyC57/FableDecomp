@@ -1,0 +1,21 @@
+--- a/rebuild/include/engine/CCoda3DSource.h
++++ b/rebuild/include/engine/CCoda3DSource.h
+@@ -81,6 +81,10 @@
+          m_ffCommit |= 0x10000;
+      }
+  }
++#ifdef FABLE_RETAIL_CCODA3DSOURCE_PROPERTY_OWNERS
++ void SetDirect(int);
++ void SetDirectHF(int);
++#else
+  void SetDirect(int value) {
+      if (m_iDirect != value) {
+          m_iDirect = value;
+@@ -93,6 +97,7 @@
+          m_ffCommit |= 0x400000;
+      }
+  }
++#endif
+ #endif
+
+ #ifdef FABLE_RETAIL_CCODAEAX_DISPATCH

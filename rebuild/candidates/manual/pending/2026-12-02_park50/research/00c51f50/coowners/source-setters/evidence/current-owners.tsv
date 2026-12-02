@@ -1,0 +1,10 @@
+target	retail_sdk_or_inferred_leaf	current_compiled_source	current_compiled_leaf	self_symbols_entry
+00c40830	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	00/c4/CProjectionOwner00c40830_SetProjection_00c40830.cpp	SetProjection	?SetProjection@CProjectionOwner_00c40830@@QAEXPBUSProjectionBlock@@@Z
+00c40d10	?Commit@CCodaEnvironment@@QAEXXZ	00/c4/CCodaEnvironment_Commit_00c40d10.cpp	?Commit@CCodaEnvironment@@QAEXXZ	?Commit@CCodaEnvironment@@QAEXXZ
+00c415a0	?SetDirect@CCoda3DSource@@QAEXH@Z	00/c4/CTCLook_SetHeadTurnState_00c415a0.cpp	unspecified	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z
+00c415c0	?SetDirectHF@CCoda3DSource@@QAEXH@Z	00/c4/CLibpkObject1D8_SetWord1A0_00c415c0.cpp	?SetWord1A0@CLibpkObject1D8@@QAEXJ@Z	(absent)
+00c41e40	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z	00/c4/CCombatant_SetCombatParameters_00c41e40.cpp	unspecified	?SetCombatParameters@CCombatant@@QAEXABUSCombatParameters@@@Z
+00c44860	?SetDirectLevel@CCoda2DSource@@QAEXH@Z	00/c4/CTCLook_SetHeadTurnState_00c44860.cpp	unspecified	?SetDirect@C2DAudioObject@@QAEXJ@Z
+00c44880	?SetReverbLevel@CCoda2DSource@@QAEXH@Z	00/c4/CRenderSetting00c44880_SetValue_00c44880.cpp	SetValue	?SetValue@CRenderSetting_00c44880@@QAEXJ@Z
+00c4e3c0	?SetCODAListenerProperty@CCodaEAX@@AAEHPAX@Z	00/c4/CEAXManager_ApplyListenerProperties_00c4e3c0.cpp	?ApplyListenerProperties@CEAXManager@@QAEHPBU_EAXLISTENERPROPERTIES@@@Z	(absent)
+00c4ea30	?SetCODASourceProperty@CCodaEAX@@AAEHIW4EAXGUID@@IPAXI@Z	00/c4/CEAXManager_ApplyVoiceBufferProperties_00c4ea30.cpp	?ApplyVoiceBufferProperties@CEAXManager@@QAEJPAUCEAXVoice@@KKPAXK@Z	(absent)

@@ -1,0 +1,31 @@
+00c40830 0 00c40830_test.cpp
+
+00c415a0 0 00c415a0_test.cpp
+
+00c415c0 0 00c415c0_test.cpp
+
+00c41e40 0 00c41e40_test.cpp
+
+00c44860 0 00c44860_test.cpp
+
+00c44880 0 00c44880_test.cpp
+
+00c52980 0 00c52980_test.cpp
+
+all 0 all_test.cpp
+
+00c40830 00c40830_TEST PASS 512 scenarios LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+00c415a0 00c415a0_TEST PASS 392 scenarios LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+00c415c0 00c415c0_TEST PASS 392 scenarios LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+00c41e40 00c41e40_TEST PASS 3072 scenarios LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+00c44860 00c44860_TEST PASS 392 scenarios LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+00c44880 00c44880_TEST PASS 392 scenarios LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+00c52980 00c52980_TEST PASS 80 scenarios LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+all all_TEST PASS 5232 scenarios LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)

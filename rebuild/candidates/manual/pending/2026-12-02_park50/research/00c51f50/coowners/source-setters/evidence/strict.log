@@ -1,0 +1,15 @@
+00c40830 45 2 True
+ live [] []
+00c415a0 31 0 True
+ live [] []
+00c415c0 31 0 True
+ live [] []
+00c41e40 368 0 True
+ live [] []
+00c44860 28 0 True
+ live [] []
+00c44880 28 0 True
+ live [] []
+00c52980 134 8 True
+ live [] ["RELOC_NAME: ?EAXSet@CSalPlatform@@QAEHPBU_GUID@@HPAXH@Z -> 00c3eb60 labelled 'CCodaSystem::SetEAXProperty'", "RELOC_NAME: ?CreateEnvironment@CCodaContext@@QAEPAVCCodaEnvironment@@XZ -> 00c3dde0 labelled 'CAudioSystem::CreateListenerState'", "RELOC_NAME: ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z -> 00c40830 labelled 'CProjectionOwner_00c40830::SetProjection'", "RELOC_NAME: ?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z -> 00c68f90 labelled 'CEAXListener::SetEffectProperty_00c68f90'", "RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'"]
+inbound 00c52980 [] []

@@ -1,0 +1,23 @@
+test	removed owner or physical unit	unresolved members
+00c40830	00c40830	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z
+00c415a0	00c415a0	?SetDirect@CCoda3DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+00c415c0	00c415c0	?SetDirectHF@CCoda3DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+00c41e40	00c41e40	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z
+00c44860	00c44860	?SetDirectLevel@CCoda2DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+00c44880	00c44880	?SetReverbLevel@CCoda2DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+00c52980	00c52980	?SetEAXParams@CCodaEAX@@QAEHPBU_GUID@@HPAXH@Z
+all	00c40830	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z
+all	00c415a0	?SetDirect@CCoda3DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+all	00c415c0	?SetDirectHF@CCoda3DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+all	00c41e40	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z
+all	00c44860	?SetDirectLevel@CCoda2DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+all	00c44880	?SetReverbLevel@CCoda2DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+all	00c52980	?SetEAXParams@CCodaEAX@@QAEHPBU_GUID@@HPAXH@Z
+00c41320	00c41c40	?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+00c41380	00c41c40	?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+00c413e0	00c41c40	?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z
+00c415a0	00c41c40	?SetDirect@CCoda3DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+00c415c0	00c41c40	?SetDirectHF@CCoda3DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+00c41c40	00c41c40	?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z
+all	00c41c40	?SetDirect@CCoda3DSource@@QAEXH@Z,?SetDirectHF@CCoda3DSource@@QAEXH@Z,?testLevel@@YAXW4LevelKind@@@Z
+engine	00c41c40	?SetCODASourceProperty@CCodaEAX@@AAEHIW4EAXGUID@@IPAXI@Z,?SetDirect@CCoda3DSource@@QAEXH@Z,?SetDirectHF@CCoda3DSource@@QAEXH@Z

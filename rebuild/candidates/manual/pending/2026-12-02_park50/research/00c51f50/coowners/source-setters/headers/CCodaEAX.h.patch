@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CCodaEAX.h
++++ b/rebuild/include/engine/CCodaEAX.h
+@@ -41,6 +41,9 @@
+ public:
+ #ifdef FABLE_RETAIL_CCODAEAX_SOURCE_BINDERS
+     int Create();
++#endif
++#ifdef FABLE_RETAIL_CCODAEAX_DISPATCH
++ int SetEAXParams(const GUID*, int, void*, int);
+ #endif
+  enum EAX_MODE { EAX_SW, EAX_HW };
+ #ifdef FABLE_RETAIL_CSALSW3D_CALCPARAMS

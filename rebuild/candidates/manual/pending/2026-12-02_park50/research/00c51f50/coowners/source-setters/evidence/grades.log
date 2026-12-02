@@ -1,0 +1,21 @@
+00c40830 0
+ GRADE 00c40830 45 45 2 0 ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z
+ companions []
+00c415a0 0
+ GRADE 00c415a0 31 31 0 0 ?SetDirect@CCoda3DSource@@QAEXH@Z
+ companions []
+00c415c0 0
+ GRADE 00c415c0 31 31 0 0 ?SetDirectHF@CCoda3DSource@@QAEXH@Z
+ companions []
+00c41e40 0
+ GRADE 00c41e40 368 368 0 0 ?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z
+ companions []
+00c44860 0
+ GRADE 00c44860 28 28 0 0 ?SetDirectLevel@CCoda2DSource@@QAEXH@Z
+ companions []
+00c44880 0
+ GRADE 00c44880 28 28 0 0 ?SetReverbLevel@CCoda2DSource@@QAEXH@Z
+ companions []
+00c52980 0
+ GRADE 00c52980 134 134 8 0 ?SetEAXParams@CCodaEAX@@QAEHPBU_GUID@@HPAXH@Z
+ companions [('?GetSal@CCodaContext@@QAEAAVCSalPlatform@@XZ', 'pickany', 4)]

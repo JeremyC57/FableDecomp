@@ -1,0 +1,18 @@
+0 00c41c40.cpp
+
+??0CCodaVector@@QAE@ABU_CVECTOR@@@Z 25 25 pickany -> pickany raw_EQ True operand_EQ True
+??4CCodaVector@@QAEAAV0@ABV0@@Z 25 25 pickany -> pickany raw_EQ True operand_EQ True
+?SetConeDirection@CCoda3DSource@@QAEXABVCCodaVector@@@Z 96 96 strong -> strong raw_EQ True operand_EQ True
+?SetConeInner@CCoda3DSource@@QAEXI@Z 31 31 pickany -> pickany raw_EQ True operand_EQ True
+?SetConeOuter@CCoda3DSource@@QAEXI@Z 31 31 pickany -> pickany raw_EQ True operand_EQ True
+?SetConeOuterGain@CCoda3DSource@@QAEXM@Z 42 42 pickany -> pickany raw_EQ True operand_EQ True
+?SetDirect@CCoda3DSource@@QAEXH@Z 31 31 pickany -> strong raw_EQ True operand_EQ True
+?SetDirectHF@CCoda3DSource@@QAEXH@Z 31 31 pickany -> strong raw_EQ True operand_EQ True
+?SetDoppler@CCoda3DSource@@QAEXM@Z 42 42 pickany -> pickany raw_EQ True operand_EQ True
+?SetMaxDistance@CCoda3DSource@@QAEXM@Z 42 42 pickany -> pickany raw_EQ True operand_EQ True
+?SetMinDistance@CCoda3DSource@@QAEXM@Z 42 42 pickany -> pickany raw_EQ True operand_EQ True
+?SetParams@CCoda3DSource@@QAEXABU_C3DSOURCE@@@Z 498 498 strong -> strong raw_EQ True operand_EQ True
+?SetPosition@CCoda3DSource@@QAEXABVCCodaVector@@@Z 96 96 strong -> strong raw_EQ True operand_EQ True
+?SetRefDistance@CCoda3DSource@@QAEXM@Z 42 42 pickany -> pickany raw_EQ True operand_EQ True
+?SetRolloff@CCoda3DSource@@QAEXM@Z 42 42 pickany -> pickany raw_EQ True operand_EQ True
+?SetVelocity@CCoda3DSource@@QAEXABVCCodaVector@@@Z 96 96 strong -> strong raw_EQ True operand_EQ True

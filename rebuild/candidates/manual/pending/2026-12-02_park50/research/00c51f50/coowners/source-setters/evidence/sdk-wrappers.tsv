@@ -1,0 +1,11 @@
+archive	member	caller	callee	corresponding_retail_wrapper
+CODAApi.lib	ApiEnvironment.obj	_CODA_EnvironmentSetParams@8	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	00c339c0
+CODAApi.lib	Api3DSource.obj	_CODA_3DSourceSetDirect@8	?SetDirect@CCoda3DSource@@QAEXH@Z	00c341e0
+CODAApi.lib	Api3DSource.obj	_CODA_3DSourceSetDirectHF@8	?SetDirectHF@CCoda3DSource@@QAEXH@Z	00c34210
+CODAApi.lib	Api2DSource.obj	_CODA_2DSourceSetDirectLevel@8	?SetDirectLevel@CCoda2DSource@@QAEXH@Z	00c36010
+CODAApi.lib	Api2DSource.obj	_CODA_2DSourceSetReverbLevel@8	?SetReverbLevel@CCoda2DSource@@QAEXH@Z	00c36040
+CODAApiDbg.lib	ApiEnvironment.obj	_CODA_EnvironmentSetParams@8	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	00c339c0
+CODAApiDbg.lib	Api3DSource.obj	_CODA_3DSourceSetDirect@8	?SetDirect@CCoda3DSource@@QAEXH@Z	00c341e0
+CODAApiDbg.lib	Api3DSource.obj	_CODA_3DSourceSetDirectHF@8	?SetDirectHF@CCoda3DSource@@QAEXH@Z	00c34210
+CODAApiDbg.lib	Api2DSource.obj	_CODA_2DSourceSetDirectLevel@8	?SetDirectLevel@CCoda2DSource@@QAEXH@Z	00c36010
+CODAApiDbg.lib	Api2DSource.obj	_CODA_2DSourceSetReverbLevel@8	?SetReverbLevel@CCoda2DSource@@QAEXH@Z	00c36040

@@ -1,0 +1,18 @@
+00c41320 0 CCoda3DSource_SetPosition_00c41320_test.cpp
+
+00c41380 0 CCoda3DSource_SetVelocity_00c41380_test.cpp
+
+00c413e0 0 CCoda3DSource_SetConeDirection_00c413e0_test.cpp
+
+00c41c40 0 CCoda3DSource_SetParams_00c41c40_test.cpp
+
+00c41320 00c41320_TEST PASS
+00c41380 00c41380_TEST PASS
+00c413e0 00c413e0_TEST PASS
+00c41c40 00c41c40_TEST PASS
+00c415a0 00c415a0_TEST PASS 392 scenarios
+00c415c0 00c415c0_TEST PASS 392 scenarios
+all-forward all_TEST PASS 5232 scenarios
+all-reverse all_TEST PASS 5232 scenarios
+engine-forward EAX dispatch, properties, setters and environment commit PASS 288 scenarios
+engine-reverse EAX dispatch, properties, setters and environment commit PASS 288 scenarios

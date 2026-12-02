@@ -1,0 +1,19 @@
+## set 0: 49 objects, duplicates 6
+  DUP ?CalcConeGain@CCoda3DSource@@ABEMXZ 00c41fb0.obj 00c41a70.obj;
+  DUP ?CalcDirectionAndDistance@CCoda3DSource@@AAEMAAVCCodaVector@@ABV2@@Z 00c41fb0.obj 00c418f0.obj;
+  DUP ?CalcDistanceGain@CCoda3DSource@@ABEMXZ 00c41fb0.obj 00c41990.obj;
+  DUP ?CalcDoppler@CCoda3DSource@@ABEMXZ 00c41fb0.obj 00c41a20.obj;
+  DUP ?CalcEnvFxGain@CCoda3DSource@@ABEMM@Z 00c41fb0.obj 00c41bb0.obj;
+  DUP ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z 01214fe0.obj 00c3da60.obj;
+## set 1: 49 objects, duplicates 8
+  DUP ?CalcConeGain@CCoda3DSource@@ABEMXZ 00c41fb0.obj 00c41a70.obj;
+  DUP ?CalcDirectionAndDistance@CCoda3DSource@@AAEMAAVCCodaVector@@ABV2@@Z 00c41fb0.obj 00c418f0.obj;
+  DUP ?CalcDistanceGain@CCoda3DSource@@ABEMXZ 00c41fb0.obj 00c41990.obj;
+  DUP ?CalcDoppler@CCoda3DSource@@ABEMXZ 00c41fb0.obj 00c41a20.obj;
+  DUP ?CalcEnvFxGain@CCoda3DSource@@ABEMM@Z 00c41fb0.obj 00c41bb0.obj;
+  DUP ?Create2DSource@CCodaContext@@QAEPAVCCoda2DSource@@I@Z 01214fe0.obj 00c3da60.obj;
+  DUP ?SetDirect@CCoda3DSource@@QAEXH@Z 00c41c40.obj 00c415a0.obj;
+  DUP ?SetDirectHF@CCoda3DSource@@QAEXH@Z 00c41c40.obj 00c415c0.obj;
+## added by set 1: 2
+  NEWDUP ?SetDirect@CCoda3DSource@@QAEXH@Z 00c41c40.obj 00c415a0.obj;
+  NEWDUP ?SetDirectHF@CCoda3DSource@@QAEXH@Z 00c41c40.obj 00c415c0.obj;
