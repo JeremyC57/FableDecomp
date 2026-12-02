@@ -1461,3 +1461,10 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C26500	author	done	30 bytes exact, 1296 separately linked native and 1296 GNU32 behavior cases. Original stream request and grouped physical owners verified.
 2026-12-02	B	0x00C26520	author	done	35 bytes exact, 1296 separately linked native and 1296 GNU32 behavior cases. Original stream request and grouped physical owners verified.
 2026-12-02	B	0x00C26560	author	done	24 bytes exact, 1024 separately linked native and 1024 GNU32 behavior cases. Original stream request and grouped physical owners verified.
+2026-12-02	B	0x00C12D50	author	claimed	Park50 PlayStreamed nested constructor caller correction. Confirm original relocations and production tests.
+2026-12-02	B	0x00C13310	author	claimed	Park50 PlayStreamed nested constructor caller correction. Confirm original relocations and production tests.
+2026-12-02	B	0x00C37840	author	claimed	Park50 PlayStreamed nested constructor caller correction. Confirm original relocations and production tests.
+2026-12-02	B	0x00C44AB0	author	claimed	Park50 PlayStreamed nested constructor caller correction. Confirm original relocations and production tests.
+2026-12-02	B	0x00C621B0	author	claimed	Park50 PlayStreamed nested constructor caller correction. Confirm original relocations and production tests.
+2026-12-02	B	0x00C62530	author	claimed	Park50 PlayStreamed nested constructor caller correction. Confirm original relocations and production tests.
+2026-12-02	B	0x00C11D00	author	claimed	Park50 audio caller and shared header verification.
