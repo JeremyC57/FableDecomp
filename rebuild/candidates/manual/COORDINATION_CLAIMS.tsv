@@ -1250,3 +1250,4 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C51F00	author	claimed	Port EAX co-owner to shared SDK types for 00C51F50 and verify native callers.
 2026-12-02	B	0x00C51A20	author	claimed	Port EAX co-owner to shared SDK types for 00C51F50 and verify native callers.
 2026-12-02	B	0x00C68510	author	claimed	Port EAX co-owner to shared SDK types for 00C51F50 and verify native callers.
+2026-12-02	B	0x00AD5F80	author	claimed	Port the vector insertion growth owner to the authentic shared type for 00ACE600.
