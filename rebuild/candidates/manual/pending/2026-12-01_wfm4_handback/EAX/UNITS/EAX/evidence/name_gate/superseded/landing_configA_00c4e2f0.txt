@@ -1,0 +1,6 @@
+00c4e2f0 _unattributed::CreateProgress_00c4e2f0 RELOCATION_MATCH
+DEBT 00000000 +11    agree_unverified __except_list
+DEBT 00c3c360 +1f    split_unknown    _CodaMalloc   [landed: ??2C3DAnimationUtil_00c55f00@@SAPAXI@Z,??2CAIStateGroupBase_00c3f970@@SAPAXI@Z,??2CDerived_00c56860@@SAPAXI@Z,??2CDerived_00c56cd0@@SAPAXI@Z,??2CIndexBuffer_00c]
+FAIL 00c4e2f0 self   split_unknown    ?CreateEAXListener@CCodaEAX@@AAEHXZ   [landed: ?Probe@AudioEnvironment@N00c52840@@QAEHXZ]
+DEBT 00c604e0 +3b    agree_unverified ??0CEAXListener@@QAE@W4EAXVERSION@@@Z
+NAME_GATE FAIL (1)

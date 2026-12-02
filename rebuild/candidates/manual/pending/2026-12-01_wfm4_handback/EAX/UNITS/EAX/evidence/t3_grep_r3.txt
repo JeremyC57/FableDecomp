@@ -1,0 +1,2 @@
+# round 3 (post-wfr3-C07 HEAD): grep of rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv for the unit rows 0x00C4E2F0 / 0x012160C0 / 0x00C52840, the NEW row 0x00C604E0 and the relocation targets 0x00C51A20 / 0x00C68F90 / 0x00C3C360 / 0x00C33100 (any case, with and without 0x)
+# end (no line = no hit)

@@ -38169,14 +38169,10 @@ __allmul	00bfeb50	00bfb810
 ?InitSubSystemA@CUnknownSystem1D8@@QAE_NPAXPAUSSystemInitParams@@@Z	00c3ec30	00c3fd20
 ?InitSubSystemB@CUnknownSystem1D8@@QAE_NPAXPAUSSystemInitParams@@@Z	00c3f9d0	00c3fd20
 __alldiv	00f3fc50	00c3fd20
-??0CProgress_00c4e2f0@@QAE@J@Z	00c604e0	00c4e2f0
-??2CProgress_00c4e2f0@@SAPAXI@Z	00c3c360	00c4e2f0
 ?SetEAXProperty@CEAXManager@@QAEJPBU_GUID@@KPAUCEAXVoice@@PAXK@Z	00c4f600	00c51a20
 _DSPROPSETID_EAX30_BufferProperties	012b9428	00c51a20
 _DSPROPSETID_EAX30_ListenerProperties	012b9418	00c51a20
 ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z	00c51a20	00c51eb0
-?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z	00c51a20	00c52840
-?Probe@AudioEnvironment@N00c52840@@QAEHXZ	00c4e2f0	00c52840
 ?g_mixRing@@3VCAudioRingBuffer@@A	0143bf68	00c5af50
 ?BeginSound@CAudioSource@@QAEXPAVCAudioObject@@@Z	00c59bc0	00c5b250
 ?ScheduleSound@CSoftwareVoice@@QAEXPAVCAudioObject@@_J@Z	00c5acb0	00c5b250
@@ -40796,3 +40792,6 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ??_ECDefClassBase@@UAEPAXI@Z	0042dab0	0042d9e0
 ?TransformForcedOpinion@CTCCreatureOpinionOfHero@@QBEMW4EOpinion@@M@Z	00681790	00700ae0
 ?TransformOpinionFromHeroStats@CTCCreatureOpinionOfHero@@QBEMW4EOpinion@@M@Z	006817c0	00700ae0
+??0CEAXListener@@QAE@W4EAXVERSION@@@Z	00c604e0	00c4e2f0
+?CreateEAXListener@CCodaEAX@@AAEHXZ	00c4e2f0	00c52840
+?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z	00c51a20	00c52840

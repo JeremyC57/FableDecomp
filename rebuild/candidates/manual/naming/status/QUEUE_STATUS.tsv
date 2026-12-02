@@ -4951,7 +4951,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6811	land0811w	005e29d0	?Insert@CAnimComponentVectorMap@@QAEXPAUCAnimComponentEntry@@PBU2@PBUCComponentCompare@@KK@Z	partial	?InsertOverflow@CEntryVector@@QAEXPAUSKeyedEntry@@ABU2@ABUSScalarTag@@K_N@Z || ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@ || ?_M_insert_overflow@?$vector@U?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@QAEXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@ABU2@ABU__false_type@@I_N@Z || ?_M_insert_overflow@?$vector@U?$pair@W4EAnimCompon
 6812	land0811w	005e3ad0	?SortComponents@@YIXPAUCAnimComponentEntry@@0UCComponentCompare@@@Z	partial	??$sort@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@std@@YIXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@0V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z || @gui_bool_helper@12
 6814	land0811x	00c4a3b0	?Refill@CBufferedReader_00c4aa40@@QAEXXZ	open	?Refill@PKCBufferedReader@@QAEXXZ
-6815	land0811x	00c51a20	?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z	partial	?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z || ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
+6815	land0811x	00c51a20	?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z	partial	?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z || ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
 6816	land0811x	00c58740	?RouteShort4@CUnprovenAudioBuffer_00C591F0@@QAEXPBFPBG@Z	partial	?MixQuad16@CMixBuffer@@QAEXPBFPBG@Z
 6817	land0811x	00c415a0	?SetHeadTurnState@@YIXPAVCTCLook@@HJ@Z	open	?SetDirect@CLibpkObject1D8@@QAEXJ@Z
 6818	land0811x	00c415c0	?SetWord1A0@CLibpkObject1D8@@QAEXJ@Z	partial	?SetDirectHF@CLibpkObject1D8@@QAEXJ@Z
@@ -9706,7 +9706,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12015	land1120nf165	00c5cf20	?Remove@CSalSwBuffer@@QAEXI@Z	open	?CommitRead@CAudioRingBuffer@@ || ?CommitRead@CAudioRingBuffer@@QAEXK@Z
 12016	land1120nf165	00c68f90	?EAX4FXSlot@CEAXListener@@QAEHKKPAXKPAPAU_CHANGES@@@Z	open	?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
 12017	land1120nf165	00c51eb0	?SetEAX4FXSlot@CCodaEAX@@AAEHIIPAXIPAUEAXSOURCE_tag@@@Z	open	?SetFXSlotProperty@CEAXManager@@QAEJKKPAXKPAUCEAXVoice@@@Z
-12018	land1120nf165	00c51a20	?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z	open	?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z || ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z || ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
+12018	land1120nf165	00c51a20	?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z	partial	?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z || ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
 12019	land1120nf165	00c5ff60	?DeleteBuffer@CEAXListener@@QAEHPAVCEAXBuffer@@@Z	open	?RemoveSource@CEAXListener@@QAEJPAVCEAXBuffer@@@Z
 12020	land1120nf165	00c5ca60	?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z	closed	
 12021	land1120nf165	00c5a1f0	?Release@CSalSwBaseVoice@@UAEXXZ	open	?Stop@CSoftwareVoice@@UAEXXZ || ?Stop@CVtable_012b5c60@@UAEXXZ

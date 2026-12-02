@@ -1,0 +1,13 @@
+written 2026-12-02T02:13:36Z before any round-2 tracker run (round 2: unit 00c52840 moved out to ../../HELD/00c52840; 012160c0 DESCRIPTIVE line added).
+Sandboxes, all from the current repo: H = HEAD; U = H + UNITS/EAX (00c4e2f0 + funclet 012160c0, relabel, DESCRIPTIVE 00c4e2f0 + 012160c0);
+UN = U + NEW 0x00C604E0 (catalog, self, relocs, DESCRIPTIVE 00c604e0).
+Stage 1, H -> U (what land_check post sees after land_all of UNITS/EAX; this is UNITS/EAX/EXPECTED_MOVES.tsv):
+  00c604e0 standin -> agree_unverified   (only spelling = the binder's SDK spelling; its DESCRIPTIVE line travels with NEW)
+  012160c0 standin -> agree_descriptive  (funclet DESCRIPTIVE line; parent stays split so RP-1 does not apply)
+  00c4e2f0 no move: split_unknown, 2 spellings (?CreateEAXListener@CCodaEAX@@AAEHXZ self v binder 00c52840 ?Probe@AudioEnvironment@N00c52840@@QAEHXZ)
+  00c3c360 no move: split_unknown, 20 -> 19 spellings
+Stage 2, U -> UN (NEW/EXPECTED_MOVES.tsv):
+  00c604e0 agree_unverified -> agree_descriptive
+Cumulative H -> UN (UNITS/EAX/EXPECTED_MOVES_AFTER_NEW.tsv):
+  00c604e0 standin -> agree_descriptive; 012160c0 standin -> agree_descriptive
+0 new or wider splits at every stage.

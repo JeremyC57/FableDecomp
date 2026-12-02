@@ -1,0 +1,3 @@
+address	catalog_name	module	note
+00c4e2f0	CCodaEAX::CreateEAXListener	CCodaEAX	was _unattributed::CreateProgress_00c4e2f0 (address-only stand-in)
+00c52840	CCodaEAX::Create	CCodaEAX	was CPersistContext_TransferableVector<CSoundBankEntry>::Resize (propagated manifest label of another function)

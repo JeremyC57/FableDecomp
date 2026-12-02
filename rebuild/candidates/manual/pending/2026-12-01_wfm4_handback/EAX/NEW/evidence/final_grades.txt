@@ -1,0 +1,10 @@
+00c604e0	ns	rc=0	00c604e0 RELOCATION_MATCH PASS CEAXListener	680780c375	
+00c604e0	st	rc=0	00c604e0 RELOCATION_MATCH PASS CEAXListener	680780c375	
+# round 3 (post-wfr3-C07 HEAD, 02:42Z, no landing marker): grade.sh (repo) and strict on the unit shadow (relabel 00c4e2f0 + 00c52840)
+ns repo: 00c604e0   RELOCATION_MATCH PASS   CEAXListener
+st repo: 00c604e0   RELOCATION_MATCH PASS   CEAXListener
+st on UNITS/EAX shadow: 00c604e0   RELOCATION_MATCH PASS   CEAXListener
+# round 3, second pass (post-wfr3-C08 HEAD, tables 02:43:54; graded 02:49:50-02:49:55Z, no landing marker): the same three grades
+ns repo: 00c604e0   RELOCATION_MATCH PASS   CEAXListener
+st repo: 00c604e0   RELOCATION_MATCH PASS   CEAXListener
+st on UNITS/EAX shadow: 00c604e0   RELOCATION_MATCH PASS   CEAXListener

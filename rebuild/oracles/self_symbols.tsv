@@ -24166,9 +24166,9 @@ address	symbol	status	leaf_given
 00c4e1b0	?SetData@CAudioSoundBuffer@@QAEJPBUSWaveData@@@Z	RELOCATION_MATCH	?SetData@CAudioSoundBuffer@@
 00c4e2a0	??0CVtable_012b87f4@@QAE@_N@Z	RELOCATION_MATCH	??0CVtable_012b87f4@
 00c4e2d0	?OnResize@@YIXPAVCGuiWindow@@@Z	MATCH	OnResize
-00c4e2f0	?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ	RELOCATION_MATCH	CreateProgress_00c4e2f0
+00c4e2f0	?CreateEAXListener@CCodaEAX@@AAEHXZ	RELOCATION_MATCH	?CreateEAXListener@CCodaEAX@@AAEHXZ
 00c4f220	??1CBankFile@@QAE@XZ	RELOCATION_MATCH	??1CBankFile@
-00c52840	?InitialiseReverb@AudioEnvironment@N00c52840@@QAEHXZ	RELOCATION_MATCH	InitialiseReverb
+00c52840	?Create@CCodaEAX@@QAEHXZ	RELOCATION_MATCH	?Create@CCodaEAX@@QAEHXZ
 00c52a80	_CPUAheadCounterCallback	MATCH	CPUAheadCounterCallback
 00c52aa0	?IsCpuidSupported@@YAEXZ	MATCH	?IsCpuidSupported@@
 00c52ad0	?GetIntelModelName@CCpuInfo@@QBEPBDXZ	RELOCATION_MATCH	?GetIntelModelName@CCpuInfo@@
@@ -27345,7 +27345,7 @@ address	symbol	status	leaf_given
 01216073	??0CAudioPlatform@@QAE@XZ	RELOCATION_MATCH	Unwind@01216073
 0121607e	??0CAudioPlatform@@QAE@XZ	RELOCATION_MATCH	Unwind@0121607e
 012160a0	?CreateMasterObject_00c4d340@@YAJPAX0PAPAUCMaster_00c4d340@@@Z	RELOCATION_MATCH	Unwind@012160a0
-012160c0	?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ	RELOCATION_MATCH	Unwind@012160c0
+012160c0	?CreateEAXListener@CCodaEAX@@AAEHXZ	RELOCATION_MATCH	?CreateEAXListener@CCodaEAX@@AAEHXZ (parent)
 012160e0	??1CBankFile@@QAE@XZ	RELOCATION_MATCH	Unwind@012160e0
 01216100	??0CAIStateGroupBase_00c54090@@QAE@XZ	RELOCATION_MATCH	Unwind@01216100
 01216120	??1CScriptDefinitionManager_00c54110@@QAE@XZ	RELOCATION_MATCH	Unwind@01216120
@@ -28859,3 +28859,4 @@ address	symbol	status	leaf_given
 00700ae0	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z	RELOCATION_MATCH	?GetOpinions@COpinionReactionManager@@ABEXPBVCTCCreatureOpinionOfHero@@AAVCOpinionSet@@PBVCTCOpinionSource@@@Z
 0056f4ba	?RevertExperiencePoints@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z	RELOCATION_MATCH	?RevertExperiencePoints@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z
 0056f597	?SaveAfter@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z	RELOCATION_MATCH	?SaveAfter@SExpSpendUndo@@QAEXPAVCTCHeroExperience@@@Z
+00c604e0	??0CEAXListener@@QAE@W4EAXVERSION@@@Z	RELOCATION_MATCH	??0CEAXListener@@QAE@W4EAXVERSION@@@Z

@@ -1,0 +1,2 @@
+address	module	name	note
+00c604e0	CEAXListener	CEAXListener	CEAXListener::CEAXListener(EAXVERSION) (GameCODA SDK spelling, DESCRIPTIVE). UNMATCHED_ROWS label CEnvironmentSpellEffectInterface names another function (vtable 0x012B9340 is ??_7CEAXListener)

@@ -1,0 +1,14 @@
+written 2026-12-02T01:30:13Z before any tracker run.
+Moves expected (HEAD sandbox -> HEAD + unit + NEW sandbox):
+  00c604e0 standin -> agree_descriptive (one spelling ??0CEAXListener@@QAE@W4EAXVERSION@@@Z: NEW self + binder 00c4e2f0; DESCRIPTIVE line)
+  00c4e2f0 split_unknown -> agree_descriptive (self CreateEAXListener + binder 00c52840 now the same spelling; DESCRIPTIVE line)
+  012160c0 standin -> agree_descriptive (funclet self = parent's new SDK self; DESCRIPTIVE line)
+Records expected to change with equal status / spelling count (not moves):
+  00c52840 split_unknown, 2 spellings (self Create@CCodaEAX v binder 00c3df10 Resize@CIndexBuffer_00c3df10)
+  00c51a20 split_unknown, 3 spellings (Apply@AudioEnvironment -> ProcessChanges@CCodaEAX)
+  00c3c360 split_unknown, one spelling fewer (??2CProgress_00c4e2f0 gone; _CodaMalloc is the self)
+  012b9340 / 012b9438 / 012b9468 / 012b94b8: one more witness (NEW row)
+0 new splits.
+Correction after run 1 (2026-12-02T01:31:43Z): 012160c0 read agree_std, not agree_descriptive. naming_status gives a funclet (kind funclet)
+agree_std once its parent is closed (naming_status.py near line 692), whatever descriptive line it has. The 012160c0 DESCRIPTIVE line is
+dropped as unneeded, and EXPECTED_MOVES now says standin -> agree_std. The other two moves were as written. 0 new splits.

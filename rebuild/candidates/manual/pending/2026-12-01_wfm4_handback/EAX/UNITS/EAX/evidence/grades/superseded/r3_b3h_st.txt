@@ -1,0 +1,4 @@
+# rc.sh b3h_st at the current HEAD (oracles 12-02 02:01), 2026-12-02 round 3; summary lines of vland.log
+00c4e2f0 LEAF_MISMATCH(?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ) PASS CreateProgress_00c4e2f0
+012160c0 RELOCATION_MATCH PASS Unwind@012160c0
+00c52840 LEAF_MISMATCH(?InitialiseReverb@AudioEnvironment@N00c52840@@QAEHXZ) PASS Resize

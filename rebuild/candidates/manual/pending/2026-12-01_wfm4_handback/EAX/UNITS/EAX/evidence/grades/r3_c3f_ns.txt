@@ -1,0 +1,7 @@
+# rc.sh c3f_ns, round 3 at the post-wfr3-C08 HEAD (tables 02:43:54; graded 02:49:36Z, no landing marker); vland.log summary lines
+00c4e2f0 RELOCATION_MATCH PASS CreateProgress_00c4e2f0
+012160c0 RELOCATION_MATCH PASS Unwind@012160c0
+00c52840 WARN RELOC_NAME: ?CreateEAXListener@CCodaEAX@@AAEHXZ -> 00c4e2f0 labelled '_unattributed::CreateProgress_00c4e2f0'
+00c52840 WARN RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c52840 WARN STANDIN_LEAF ?Create@CCodaEAX@@QAEHXZ (catalog CPersistContext_TransferableVector<CSoundBankEntry>::Resize; names another function)
+00c52840 RELOCATION_MATCH PASS Resize

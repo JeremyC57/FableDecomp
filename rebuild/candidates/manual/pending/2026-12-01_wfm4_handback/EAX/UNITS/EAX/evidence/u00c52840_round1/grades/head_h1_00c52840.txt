@@ -1,0 +1,8 @@
+00c4e2f0   WARN RELOC_NAME: ??2CProgress_00c4e2f0@@SAPAXI@Z -> 00c3c360 labelled 'CodaMalloc'
+00c4e2f0   WARN STANDIN_LEAF ?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ (catalog _unattributed::CreateProgress_00c4e2f0; address-only name)
+00c4e2f0   RELOCATION_MATCH PASS   _unattributed::CreateProgress_00c4e2f0
+012160c0   DIFFER(91v11)    PASS   _global::Unwind@012160c0
+00c52840   WARN RELOC_NAME: ?Probe@AudioEnvironment@N00c52840@@QAEHXZ -> 00c4e2f0 labelled '_unattributed::CreateProgress_00c4e2f0'
+00c52840   WARN RELOC_NAME: ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c52840   WARN STANDIN_LEAF ?InitialiseReverb@AudioEnvironment@N00c52840@@QAEHXZ (catalog CPersistContext_TransferableVector<CSoundBankEntry>::Resize; names another function)
+00c52840   RELOCATION_MATCH PASS   CPersistContext_TransferableVector<CSoundBankEntry>::Resize

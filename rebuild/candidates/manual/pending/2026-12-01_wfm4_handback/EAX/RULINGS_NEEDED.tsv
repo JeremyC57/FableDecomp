@@ -1,0 +1,2 @@
+id	address	question	evidence	proposal
+# None open. R-WM4EAX-1 (0x00C52840 lands in UNITS/EAX although it keeps the landed callee spelling SetEffectProperty_00c68f90 with its respell queued) was ruled YES by the coordinator on 2026-12-02 (COORDINATOR_RULING.md; brief, "Coordinator rulings"). Round 3 applies it: configuration B.

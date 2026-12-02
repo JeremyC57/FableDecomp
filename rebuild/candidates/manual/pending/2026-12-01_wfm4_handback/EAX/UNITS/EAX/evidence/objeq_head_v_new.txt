@@ -1,0 +1,39 @@
+# leaf HEAD v new (symcmp/leafcmp on the final objects)
+len 91 91 | raw EQUAL | masked EQUAL | sel NoDuplicates -> NoDuplicates
+reloc offsets/types EQUAL 6 6
+  rename +0x3 __ehhandler$?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ -> __ehhandler$?CreateEAXListener@CCodaEAX@@AAEHXZ
+  rename +0x1f ??2CProgress_00c4e2f0@@SAPAXI@Z -> _CodaMalloc
+  rename +0x3b ??0CProgress_00c4e2f0@@QAE@J@Z -> ??0CEAXListener@@QAE@W4EAXVERSION@@@Z
+len 311 311 | raw EQUAL | masked EQUAL | sel NoDuplicates -> NoDuplicates
+reloc offsets/types EQUAL 3 3
+  rename +0xf1 ?Probe@AudioEnvironment@N00c52840@@QAEHXZ -> ?CreateEAXListener@CCodaEAX@@AAEHXZ
+  rename +0x12a ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z -> ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z
+# object symbol sets HEAD v new
+ONLY_B Any 5 ??2CCodaObjectBase@@SAPAXI@Z
+ONLY_B Any 5 ??3CCodaObjectBase@@SAXPAX@Z
+ONLY_B NoDuplicates 91 ?CreateEAXListener@CCodaEAX@@AAEHXZ
+ONLY_A NoDuplicates 91 ?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ
+ONLY_A Any 143 ??0ReverbProperties@N00c52840@@QAE@XZ
+ONLY_B NoDuplicates 311 ?Create@CCodaEAX@@QAEHXZ
+ONLY_A NoDuplicates 311 ?InitialiseReverb@AudioEnvironment@N00c52840@@QAEHXZ
+# funclet block (.text$x) of 012160c0.obj HEAD v new (instructions and relocations; bytes compared equal)
+  HEAD:
+         0:      	mov	eax, dword ptr [ebp - 0x10]
+         3:      	push	eax
+         4:      	call	0x9 <.text$x+0x9>
+  			00000005:  IMAGE_REL_I386_REL32	??3CProgress_00c4e2f0@@SAXPAX@Z
+         9:      	pop	ecx
+         a:      	ret
+         b:      	mov	eax, 0x0
+  new:
+         0:      	mov	eax, dword ptr [ebp - 0x10]
+         3:      	push	eax
+         4:      	call	0x9 <.text$x+0x9>
+  			00000005:  IMAGE_REL_I386_REL32	??3CCodaObjectBase@@SAXPAX@Z
+         9:      	pop	ecx
+         a:      	ret
+         b:      	mov	eax, 0x0
+# .drectve
+EQUAL 00c4e2f0.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 00c52840.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 012160c0.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '

@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??0CProgress_00c4e2f0@@QAE@J@Z	00c604e0	00c4e2f0	WM4EAX: the row-local CProgress_00c4e2f0 ctor stand-in; the port binds ??0CEAXListener@@QAE@W4EAXVERSION@@@Z there (add below). Old-spelling census: no other landed source spells CProgress_00c4e2f0
+delete	??2CProgress_00c4e2f0@@SAPAXI@Z	00c3c360	00c4e2f0	WM4EAX: the row-local class operator new stand-in; the port calls _CodaMalloc directly (CCodaObjectBase inline forwarder), and that pair is already in the table (witness 00c42dd0). Census: no other landed source spells CProgress_00c4e2f0
+add	??0CEAXListener@@QAE@W4EAXVERSION@@@Z	00c604e0	00c4e2f0	WM4EAX: GameCODA SDK constructor (DESCRIPTIVE, with the NEW row 0x00C604E0 self)
+delete	?Probe@AudioEnvironment@N00c52840@@QAEHXZ	00c4e2f0	00c52840	WM4EAX: row-local AudioEnvironment stand-in; the port binds ?CreateEAXListener@CCodaEAX@@AAEHXZ (add below). Census: no other landed source spells N00c52840 / AudioEnvironment
+delete	?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z	00c51a20	00c52840	WM4EAX: row-local AudioEnvironment stand-in; the port binds the header spelling ?ProcessChanges@CCodaEAX@@... (add below). Census: no other landed source spells N00c52840 / AudioEnvironment
+add	?CreateEAXListener@CCodaEAX@@AAEHXZ	00c4e2f0	00c52840	WM4EAX: equals the 0x00C4E2F0 self after unit 00c4e2f0 (GameCODA SDK)
+add	?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z	00c51a20	00c52840	WM4EAX: GameCODA SDK spelling (engine/CCodaEAX.h); 0x00C51A20 stays split_unknown with 3 spellings (Apply replaced), DEBT

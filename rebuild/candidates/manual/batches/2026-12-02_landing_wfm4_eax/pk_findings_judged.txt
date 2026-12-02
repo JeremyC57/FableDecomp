@@ -1,0 +1,10 @@
+post: 00c4e2f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+post: 00c4e2f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??3CCodaObjectBase@@SAXPAX@Z
+post: 00c4e2f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1193
+post: 012160c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??2CCodaObjectBase@@SAPAXI@Z
+post: 012160c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	static	11	-	n	n	$L1194
+post: pk_all --leaf: 4 finding(s)
+  00c4e2f0: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateEAXListener@CCodaEAX@@AAEHXZ
+  012160c0: `# leaf` line does not name ?CreateEAXListener@CCodaEAX@@AAEHXZ (parent)
+  012160c0: gained copy, not EQ, at a table address (NF532-4): NOREAD	NOREAD	5f5f3100	a	pickany	5	-	n	n	??3CCodaObjectBase@@SAXPAX@Z
+  012160c0: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateEAXListener@CCodaEAX@@AAEHXZ

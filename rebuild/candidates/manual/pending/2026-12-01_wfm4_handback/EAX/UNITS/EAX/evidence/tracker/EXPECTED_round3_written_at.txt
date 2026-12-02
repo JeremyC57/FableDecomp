@@ -1,0 +1,16 @@
+written 2026-12-02T02:39:34Z before the round-3 U_B / UN_B tracker runs (the H run was done first, as the base; it is not a measurement of the unit).
+Round 3 = configuration B (coordinator ruling R-WM4EAX-1: 0x00C52840 lands in UNITS/EAX). Sandboxes, all from the current repo:
+H = HEAD; U_B = H + UNITS/EAX (units 00c4e2f0 {0x00C4E2F0, funclet 0x012160C0} and 00c52840; relabel 00c4e2f0 + 00c52840;
+DESCRIPTIVE 00c4e2f0, 012160c0, 00c52840); UN_B = U_B + NEW 0x00C604E0 (catalog, self, relocs, DESCRIPTIVE 00c604e0).
+Base facts read from H before writing this: 00c4e2f0 split_unknown 2, 012160c0 standin, 00c52840 split_unknown 2 (self v binder 0x00C3DF10's
+?Resize@CIndexBuffer_00c3df10@@QAEJXZ), 00c604e0 standin, 00c51a20 split_unknown 3, 00c3c360 split_unknown 20, 00c68f90 standin 1;
+the NF498 SDK funclets 0x01216180 / 0x01216360 (DESCRIPTIVE lines) read agree_std through RP-1.
+Stage 1, H -> U_B (UNITS/EAX/EXPECTED_MOVES.tsv; land_check post after land_all of UNITS/EAX):
+  00c4e2f0 split_unknown -> agree_descriptive  (1 spelling ?CreateEAXListener@CCodaEAX@@AAEHXZ: the self and binder 00c52840 agree)
+  012160c0 standin -> agree_std                 (RP-1: thin funclet row whose parent is closed; its DESCRIPTIVE line is the NF498 form)
+  00c604e0 standin -> agree_unverified          (only the binder's SDK spelling; its DESCRIPTIVE line travels with NEW)
+  no move: 00c52840 split_unknown 2 -> 2 (self ?Create@CCodaEAX@@QAEHXZ v binder 0x00C3DF10's ?Resize@CIndexBuffer_00c3df10, F-WM4EAX-2);
+           00c51a20 split_unknown 3 -> 3 (Apply -> ProcessChanges); 00c3c360 split_unknown 20 -> 19; 00c68f90 standin 1 -> 1
+Stage 2, U_B -> UN_B (NEW/EXPECTED_MOVES.tsv; verify_and_land of NEW straight after UNITS):
+  00c604e0 agree_unverified -> agree_descriptive
+0 new or wider splits at every stage.

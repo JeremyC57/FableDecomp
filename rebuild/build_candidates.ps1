@@ -186393,7 +186393,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4e2f0'
-        Module = '_unattributed'
+        Module = 'CCodaEAX'
         Source = '00/c4/unattributed_CreateProgress00c4e2f0_00c4e2f0.cpp'
         TestSource = '00/c4/unattributed_CreateProgress00c4e2f0_00c4e2f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
@@ -275572,7 +275572,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c52840'
-        Module = 'CPersistContext_TransferableVector<CSoundBankEntry>'
+        Module = 'CCodaEAX'
         Source = '00/c5/CPersistContextTransferableVectorCSoundBankEntry_Resize_00c52840.cpp'
         TestSource = '00/c5/CPersistContextTransferableVectorCSoundBankEntry_Resize_00c52840_test.cpp'
         PassPattern = '00c52840_TEST PASS'
@@ -405928,6 +405928,13 @@ $catalog = @(
         Source = '00/70/COpinionReactionManager_GetOpinions_00700ae0.cpp'
         TestSource = '00/70/COpinionReactionManager_GetOpinions_00700ae0_test.cpp'
         PassPattern = '00700ae0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c604e0'
+        Module = 'CEAXListener'
+        Source = '00/c6/CEAXListener_CEAXListener_00c604e0.cpp'
+        TestSource = '00/c6/CEAXListener_CEAXListener_00c604e0_test.cpp'
+        PassPattern = '00c604e0_TEST PASS'
     }
 )
 

@@ -1,0 +1,7 @@
+00c604e0 CEAXListener::CEAXListener RELOCATION_MATCH
+FAIL 00c604e0 self   split_unknown    ??0CEAXListener@@QAE@W4EAXVERSION@@@Z   [landed: ??0CProgress_00c4e2f0@@QAE@J@Z]
+OK   012b9340 +95    agree_std        ??_7CEAXListener@@6B@
+DEBT 012b9438 +216   agree_unverified _EAX_NULL_GUID
+DEBT 012b9468 +3f3   agree_unverified _EAXPROPERTYID_EAX40_FXSlot0
+DEBT 012b94b8 +1d6   agree_unverified _EAX_REVERB_EFFECT
+NAME_GATE FAIL (1)

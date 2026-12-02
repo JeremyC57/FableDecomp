@@ -1,0 +1,14 @@
+# r3 leaf HEAD (c3h_ns) v new (c3f_ns), at the post-wfr3-C08 HEAD
+len 311 311 | raw EQUAL | masked EQUAL | sel NoDuplicates -> NoDuplicates
+reloc offsets/types EQUAL 3 3
+  rename +0xf1 ?Probe@AudioEnvironment@N00c52840@@QAEHXZ -> ?CreateEAXListener@CCodaEAX@@AAEHXZ
+  rename +0x12a ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z -> ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z
+len 91 91 | raw EQUAL | masked EQUAL | sel NoDuplicates -> NoDuplicates
+reloc offsets/types EQUAL 6 6
+  rename +0x3 __ehhandler$?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ -> __ehhandler$?CreateEAXListener@CCodaEAX@@AAEHXZ
+  rename +0x1f ??2CProgress_00c4e2f0@@SAPAXI@Z -> _CodaMalloc
+  rename +0x3b ??0CProgress_00c4e2f0@@QAE@J@Z -> ??0CEAXListener@@QAE@W4EAXVERSION@@@Z
+# .drectve HEAD v new
+EQUAL 00c52840.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 00c4e2f0.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '
+EQUAL 012160c0.obj 1 b'/DEFAULTLIB:"LIBC" /DEFAULTLIB:"OLDNAMES" '

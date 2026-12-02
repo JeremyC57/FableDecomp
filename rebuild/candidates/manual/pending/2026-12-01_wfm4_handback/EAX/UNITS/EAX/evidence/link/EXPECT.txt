@@ -1,0 +1,11 @@
+Written 2026-12-02T01:32:33Z before the link runs.
+ext = 106 HEAD objects: every landed row whose source names CEAXListener or CCodaEAX (grep of rebuild/src/compiled), plus the landed
+definers of symbols the new objects define (definers.py: 0x00C3C830 ??1CCodaObjectBase Any, 0x00C60AD0 ??_GCEAXListener), minus the unit rows.
+Sets (link_dups.py, /OPT:NOREF /OPT:NOICF):
+  A = ext + HEAD 00c4e2f0.obj + HEAD 00c52840.obj + NEW 00c604e0.obj
+  B = ext + new 00c4e2f0.obj + new 00c52840.obj + NEW 00c604e0.obj
+  C (planted control) = B + new 012160c0.obj (the funclet row compiles the parent TU again) -> expected +1 v B:
+      ?CreateEAXListener@CCodaEAX@@AAEHXZ (NoDuplicates twice). ??2/??3CCodaObjectBase are Any there, so they add nothing.
+Expected: A v ext-only and B v ext-only add 0 duplicates; C v B adds exactly 1.
+The funclet row 0x012160C0 stays out of A and B: it re-compiles its parent's TU, so its object always duplicates the parent's
+(HEAD too: ?CreateProgress twice). Retail has one TU.

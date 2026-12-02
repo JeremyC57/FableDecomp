@@ -1,0 +1,7 @@
+# rc.sh c3pr_ctl, round 3 strict, post-wfr3-C08 HEAD (02:49:46Z); ctl = shadow with the unit relabel only, rel = plus the probe line 00c51a20 CCodaEAX ProcessChanges
+00c52840 WARN RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c52840 RELOC_IDENTITY - Create
+00c51a20 RELOCATION_MATCH PASS QueueCommit
+00c51eb0 RELOCATION_MATCH PASS SetFXSlotProperty
+00c51f00 WARN SHARED_HEADER_AVAILABLE CEAXBuffer (engine/CEAXBuffer.h)
+00c51f00 HEADER_POLICY - SetVoiceProperty

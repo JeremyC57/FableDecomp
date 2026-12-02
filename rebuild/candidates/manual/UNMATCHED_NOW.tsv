@@ -373,7 +373,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c5e2c0	_gapscan::sub_00c5e2c0	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	272			
 00c5e4e0	_gapscan::sub_00c5e4e0	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	336			
 00c5f6a0	Audio_ExpandADPCM_Mono	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	336			
-00c604e0	CEnvironmentSpellEffectInterface::CEnvironmentSpellEffectInterface	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	1104			
 00c61d10	CAmbientEvent::Trigger	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	592			
 00c64420	CEaxContext::SetPrimaryFXSlotID	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	432			
 00c69a70	NScript::CQ_GuildTrainingSkillScript::NScript::CQ_GuildTrainingSkillScript::AllocateMemory	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	240			

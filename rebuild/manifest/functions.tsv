@@ -46900,7 +46900,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4e1b0	SetData	CAudioSoundBuffer	unknown	undefined	0		0	yes	accepted									
 00c4e2a0	CVtable_012b87f4	CVtable_012b87f4	__thiscall	undefined	1	CIndexBuffer *	0	yes	accepted									
 00c4e2d0	OnResize	CGuiWindow	__thiscall	void	1	CGuiWindow *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CGuiWindow_OnResize_00c4e2d0.cpp
-00c4e2f0	CreateProgress_00c4e2f0	_unattributed	__fastcall	CScriptDataBase *	0		1	yes	accepted									
+00c4e2f0	CreateEAXListener	CCodaEAX	__fastcall	CScriptDataBase *	0		1	yes	accepted									
 00c4e350	GetEffectProperty	CEAXManager	unknown	undefined	0		0			discovered	gapscan							
 00c4e380	GetVoiceProperty	CEAXManager	unknown	undefined	0		0	yes	accepted									
 00c4e3c0	CShaderRenderManager_SetupProjection	_global	unknown	undefined	0		0	yes	accepted									
@@ -46915,7 +46915,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c51eb0	SetFXSlotProperty	CEAXManager	unknown	undefined	0		0			discovered	boundary							
 00c51f00	SetVoiceProperty	CEAXManager	unknown	undefined	0		0	yes	accepted									
 00c51f50	CDrawGuildSeal_SetProperty	_global	unknown	undefined	0		0	yes	accepted									
-00c52840	Resize	CPersistContext_TransferableVector<CSoundBankEntry>	__thiscall	void	2	CPersistContext_TransferableVector<CSoundBankEntry> *,long	1	yes	accepted									
+00c52840	Create	CCodaEAX	__thiscall	void	2	CPersistContext_TransferableVector<CSoundBankEntry> *,long	1	yes	accepted									
 00c52980	SetListenerProperty	CEAXManager	unknown	undefined	0		0	yes	accepted									
 00c52a80	CPUAheadCounterCallback	CEngineDebug	__cdecl	void	1	ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\global_CPUAheadCounterCallback_00c52a80.cpp
 00c52aa0	IsCpuidSupported	_global	unknown	undefined	0		0	yes	accepted									

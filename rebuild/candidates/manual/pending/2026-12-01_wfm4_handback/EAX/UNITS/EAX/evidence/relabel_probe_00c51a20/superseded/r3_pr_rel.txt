@@ -1,0 +1,8 @@
+# rc.sh pr_rel at the current HEAD (oracles 12-02 02:01), 2026-12-02 round 3; summary lines of vland.log
+00c52840 RELOCATION_MATCH PASS Create
+00c51a20 WARN STANDIN_LEAF ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z (catalog CCodaEAX::ProcessChanges; names another function)
+00c51a20 RELOCATION_MATCH PASS ProcessChanges
+00c51eb0 WARN RELOC_NAME: ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z -> 00c51a20 labelled 'CCodaEAX::ProcessChanges'
+00c51eb0 RELOC_IDENTITY - SetFXSlotProperty
+00c51f00 WARN SHARED_HEADER_AVAILABLE CEAXBuffer (engine/CEAXBuffer.h)
+00c51f00 HEADER_POLICY - SetVoiceProperty

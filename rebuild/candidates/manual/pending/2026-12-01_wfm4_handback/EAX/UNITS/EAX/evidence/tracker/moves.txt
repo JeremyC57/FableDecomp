@@ -1,0 +1,68 @@
+Round 3 (2026-12-02 02:50:06-02:50:29Z, no landing marker; repo after the wfr3-C08 landing, tables 02:43:54). Configuration B (ruling R-WM4EAX-1).
+trk_sandbox25.py (byte-equal to the verifier's verify_1/work/trk.py), three sandboxes from the current repo:
+H = HEAD; U_B = H + UNITS/EAX (units 00c4e2f0 {0x00C4E2F0, funclet 0x012160C0} and 00c52840, relabel 00c4e2f0 + 00c52840, DESCRIPTIVE 00c4e2f0, 012160c0, 00c52840);
+UN_B = U_B + NEW 0x00C604E0 (catalog, self, relocs, DESCRIPTIVE 00c604e0). Relocation pairs: the round-3 name_gate pairs of the fresh objects.
+Expectations written first: EXPECTED_round3_written_at.txt (02:39:34Z). Every stage equals its expectation.
+History: a first pass at 02:39:40 overlapped the wfr3-C07 marker (void); a second at 02:43:02-02:43:27 (post-C07) read the same moves;
+wfr3-C08 then changed the tables at 02:43:54, so this third pass is the one of record. All three read the same moves.
+
+Stage 1  H -> U_B  (UNITS/EAX/EXPECTED_MOVES.tsv; land_check post after land_all of UNITS/EAX; land_check compares status moves only)
+MOVES 3
+  00c4e2f0	split_unknown -> agree_descriptive	spellings 2 -> 1
+  00c604e0	standin -> agree_unverified	spellings 1 -> 1
+  012160c0	standin -> agree_std	spellings 1 -> 1
+changed, same status 3
+  00c3c360	split_unknown	spellings 20 -> 19
+  00c51a20	split_unknown	spellings 3 -> 3
+  00c52840	split_unknown	spellings 2 -> 2
+new or wider splits 0
+table lines removed (witness = a unit row, symbol no longer bound):
+  ??0CProgress_00c4e2f0@@QAE@J@Z	00c604e0	00c4e2f0
+  ??2CProgress_00c4e2f0@@SAPAXI@Z	00c3c360	00c4e2f0
+  ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z	00c51a20	00c52840
+  ?Probe@AudioEnvironment@N00c52840@@QAEHXZ	00c4e2f0	00c52840
+records:
+  H    00c4e2f0 split_unknown     2 ?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ | ?Probe@AudioEnvironment@N00c52840@@QAEHXZ
+  H    012160c0 standin           1 ?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ
+  H    00c52840 split_unknown     2 ?InitialiseReverb@AudioEnvironment@N00c52840@@QAEHXZ | ?Resize@CIndexBuffer_00c3df10@@QAEJXZ
+  H    00c51a20 split_unknown     3 ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z | ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z | ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
+  H    00c604e0 standin           1 ??0CProgress_00c4e2f0@@QAE@J@Z
+  H    00c68f90 standin           1 ?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
+  UB   00c4e2f0 agree_descriptive 1 ?CreateEAXListener@CCodaEAX@@AAEHXZ
+  UB   012160c0 agree_std         1 ?CreateEAXListener@CCodaEAX@@AAEHXZ
+  UB   00c52840 split_unknown     2 ?Create@CCodaEAX@@QAEHXZ | ?Resize@CIndexBuffer_00c3df10@@QAEJXZ
+  UB   00c51a20 split_unknown     3 ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z | ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z | ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
+  UB   00c604e0 agree_unverified  1 ??0CEAXListener@@QAE@W4EAXVERSION@@@Z
+  UB   00c68f90 standin           1 ?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
+  UNB  00c4e2f0 agree_descriptive 1 ?CreateEAXListener@CCodaEAX@@AAEHXZ
+  UNB  012160c0 agree_std         1 ?CreateEAXListener@CCodaEAX@@AAEHXZ
+  UNB  00c52840 split_unknown     2 ?Create@CCodaEAX@@QAEHXZ | ?Resize@CIndexBuffer_00c3df10@@QAEJXZ
+  UNB  00c51a20 split_unknown     3 ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z | ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z | ?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z
+  UNB  00c604e0 agree_descriptive 1 ??0CEAXListener@@QAE@W4EAXVERSION@@@Z
+  UNB  00c68f90 standin           1 ?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
+queue (QUEUE_STATUS.tsv, H v U_B): open 1160 -> 1159, partial 2903 -> 2904. The one line that moves is NAME_FIXES_QUEUE line 12018
+  (land1120nf165, 0x00C51A20 ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z) open -> partial: binder 0x00C52840 now binds the
+  queued spelling. Line 6815 (land0811x, 0x00C51A20 QueueCommit) stays partial, with Apply replaced by ProcessChanges among its other spellings.
+  FUNCLETS_DONE.tsv gains 012160c0 <- 00c4e2f0 (RP-1). The T3 tier count goes 18598 -> 18595 (summary lines below).
+
+Stage 2  U_B -> UN_B  (NEW/EXPECTED_MOVES.tsv; verify_and_land of NEW straight after UNITS)
+MOVES 1
+  00c604e0	agree_unverified -> agree_descriptive	spellings 1 -> 1
+changed, same status 0
+new or wider splits 0
+
+Cumulative  H -> UN_B  (for reference)
+MOVES 3
+  00c4e2f0	split_unknown -> agree_descriptive	spellings 2 -> 1
+  00c604e0	standin -> agree_descriptive	spellings 1 -> 1
+  012160c0	standin -> agree_std	spellings 1 -> 1
+changed, same status 3
+  00c3c360	split_unknown	spellings 20 -> 19
+  00c51a20	split_unknown	spellings 3 -> 3
+  00c52840	split_unknown	spellings 2 -> 2
+new or wider splits 0
+
+Summary lines:
+  H: total 64221 {'agree_unverified': 3600, 'agree_std': 5358, 'agree_pdb': 32920, 'split_fixable': 3609, 'split_unknown': 6158, 'rtti_identified': 1945, 'agree_descriptive': 2096, 'standin': 8379, 'rtti_conflict': 94, 'split_pdb_multi': 45, 'unmeasured': 17} tiers {'T3': 18598, 'T1': 1560, 'T2': 27} queue {'open': 1160, 'partial': 2
+  UB: total 64221 {'agree_unverified': 3601, 'agree_std': 5359, 'agree_pdb': 32920, 'split_fixable': 3609, 'split_unknown': 6157, 'rtti_identified': 1945, 'agree_descriptive': 2097, 'standin': 8377, 'rtti_conflict': 94, 'split_pdb_multi': 45, 'unmeasured': 17} tiers {'T3': 18595, 'T1': 1560, 'T2': 27} queue {'open': 1159, 'partial': 2
+  UNB: total 64221 {'agree_unverified': 3600, 'agree_std': 5359, 'agree_pdb': 32920, 'split_fixable': 3609, 'split_unknown': 6157, 'rtti_identified': 1945, 'agree_descriptive': 2098, 'standin': 8377, 'rtti_conflict': 94, 'split_pdb_multi': 45, 'unmeasured': 17} tiers {'T3': 18595, 'T1': 1560, 'T2': 27} queue {'open': 1159, 'partial': 2

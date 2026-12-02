@@ -1,24 +1,18 @@
-// CBankFile_00c4e2f0::CreateProgress() -- EH-framed: `new CProgress(1)` (0x4f0 bytes through the class operator new @ 0x00C3C360, constructor @ 0x00C604E0) stored into the member at +0xe4; returns 0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4E2F0, oracle length 91 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; push 4F0h ; mov esi,ecx ; call operator new ; add esp,4 ; mov [esp+4],eax ; test eax,eax ; mov dword ptr [esp+10h],0 ; je null ; push 1 ; mov ecx,eax ; call CProgress::CProgress ; jmp store ; null: xor eax,eax ; store: mov ecx,[esp+8] ; mov [esi+0E4h],eax ; xor eax,eax ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
-// EH state 0 covers the constructor call (the funclet passes the block to the class operator
-// delete). The manifest label (`Alloc`) is propagated; the classes are named by address (the
-// member at +0xe4 is the one deleted by the destructor at 0x00C4F220).
-struct CProgress_00c4e2f0 {
-    unsigned char _body[0x4f0];
-    static void* operator new(unsigned int size);   // 0x00C3C360
-    static void operator delete(void* block);
-    CProgress_00c4e2f0(long kind);         // 0x00C604E0
-};
+// 00c4e2f0 CCodaEAX::CreateEAXListener
+// Leaf: ?CreateEAXListener@CCodaEAX@@AAEHXZ
+// GameCODA 2.10 CodaEAX.obj (SDK symbol, Codex pass 30): the software-EAX context allocates its translation listener.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4E2F0, 91 bytes, /EHsc. `new` goes through the CCodaObjectBase class operator
+// (CodaMalloc @ 0x00C3C360, 0x4f0 bytes = sizeof(CEAXListener)); `push 1` is EAX1, the EAXVERSION argument of the listener
+// constructor @ 0x00C604E0; the result is stored in m_pEAXListener (+0xe4, released by 0x00C4E2D0). EH state 0 covers the
+// constructor call; its funclet (0x012160C0, which includes this file) hands the block to the class operator delete
+// (0x00C33100, `jmp CodaFree`).
+#define FABLE_RETAIL_CCODAEAX_SOURCE_BINDERS
+#define FABLE_RETAIL_CEAXLISTENER_CREATE_PASS30
+#include "engine/CCodaEAX.h"
+#include "engine/CEAXListener.h"
 
-struct CBankFile_00c4e2f0 {
-    unsigned char _pad[0xe4];
-    CProgress_00c4e2f0* m_pProgress;       // +0xe4
-    long CreateProgress();
-};
-
-long CBankFile_00c4e2f0::CreateProgress()
+int CCodaEAX::CreateEAXListener()
 {
-    m_pProgress = new CProgress_00c4e2f0(1);
+    m_pEAXListener = new CEAXListener(EAX1);
     return 0;
 }

@@ -1,0 +1,1 @@
+funclet test control (work/tools/ctl.sh): the 0x00C4E2F0 row compiled /O2 /Oy /W3 WITHOUT /EHsc (no unwind funclet) and linked with tests/012160c0_test.cpp -> RUN rc 2 012160c0_TEST FAIL unwind (expected: the test reads the funclet's CodaFree call)

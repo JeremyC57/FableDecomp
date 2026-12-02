@@ -1,0 +1,5 @@
+00c4e2f0   WARN RELOC_NAME: ??2CProgress_00c4e2f0@@SAPAXI@Z -> 00c3c360 labelled 'CodaMalloc'
+00c4e2f0   WARN STANDIN_LEAF ?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ (catalog _unattributed::CreateProgress_00c4e2f0; address-only name)
+00c4e2f0   RELOCATION_MATCH PASS   CreateProgress_00c4e2f0
+012160c0   RELOCATION_MATCH PASS   Unwind@012160c0
+WINS: 2

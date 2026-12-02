@@ -1,0 +1,9 @@
+00c4e2f0 _unattributed::CreateProgress_00c4e2f0 RELOCATION_MATCH
+DEBT 00000000 +11    agree_unverified __except_list
+FAIL 00c3c360 +1f    split_unknown    ??2CProgress_00c4e2f0@@SAPAXI@Z   [landed: ??2C3DAnimationUtil_00c55f00@@SAPAXI@Z,??2CAIStateGroupBase_00c3f970@@SAPAXI@Z,??2CDerived_00c56860@@SAPAXI@Z,??2CDerived_00c56cd0@@SAPAXI@Z,??2CIndexBuffer_00c]
+FAIL 00c4e2f0 self   split_unknown    ?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ   [landed: ?Probe@AudioEnvironment@N00c52840@@QAEHXZ]
+FAIL 00c604e0 +3b    standin          ??0CProgress_00c4e2f0@@QAE@J@Z
+FAIL RELOC_NAME: ??2CProgress_00c4e2f0@@SAPAXI@Z -> 00c3c360 labelled 'CodaMalloc'
+FAIL LOCAL_CLASS CProgress_00c4e2f0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CBankFile_00c4e2f0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

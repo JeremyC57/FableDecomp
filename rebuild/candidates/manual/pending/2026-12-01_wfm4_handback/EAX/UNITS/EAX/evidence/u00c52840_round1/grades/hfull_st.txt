@@ -1,0 +1,3 @@
+00c52840   WARN RELOC_NAME: ?Probe@AudioEnvironment@N00c52840@@QAEHXZ -> 00c4e2f0 labelled '_unattributed::CreateProgress_00c4e2f0'
+00c52840   WARN RELOC_NAME: ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c52840   RELOC_IDENTITY   -      Resize

@@ -1,0 +1,7 @@
+00c4e2f0	orig/00c4e2f0.cpp	CBankFile_00c4e2f0	m_pProgress	rows/00c4e2f0.cpp	CCodaEAX	m_pEAXListener
+00c4e2f0	orig/00c4e2f0.cpp	CProgress_00c4e2f0	sizeof	rows/00c4e2f0.cpp	CEAXListener	sizeof
+00c52840	orig/00c52840.cpp	N00c52840::AudioEnvironment	Current	rows/00c52840.cpp	CCodaEAX	m_EnvState
+00c52840	orig/00c52840.cpp	N00c52840::AudioEnvironment	Properties	rows/00c52840.cpp	CCodaEAX	m_pEAXListener
+00c52840	orig/00c52840.cpp	N00c52840::ReverbProperties	sizeof	rows/00c52840.cpp	_CENVIRONMENT	sizeof
+00c52840	orig/00c52840.cpp	N00c52840::ReverbProperties	P26	rows/00c52840.cpp	_CENVIRONMENT	iAirAbsorptionHF
+00c52840	orig/00c52840.cpp	N00c52840::ReverbProperties	P16	rows/00c52840.cpp	_CENVIRONMENT	fSize

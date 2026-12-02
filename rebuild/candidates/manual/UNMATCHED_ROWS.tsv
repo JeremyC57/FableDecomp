@@ -324,7 +324,6 @@ address	module	name	length_estimate	status	best_grade_on_record	grades_on_record
 00c5e2c0	_gapscan	sub_00c5e2c0	272	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand605/differ/00c5e2c0.cpp	gapscan/boundary
 00c5e4e0	_gapscan	sub_00c5e4e0	336	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand595/differ/00c5e4e0.cpp	gapscan/boundary
 00c5f6a0	_global	Audio_ExpandADPCM_Mono	336	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand595/differ/00c5f6a0.cpp	original
-00c604e0	CEnvironmentSpellEffectInterface	CEnvironmentSpellEffectInterface	1104	parked		0	rebuild/candidates/manual/pending/2026-11-11_linux_handQ4/differ/00c604e0.cpp	original
 00c61d10	CAmbientEvent	Trigger	592	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand687/differ/00c61d10.cpp	original
 00c64420	CEaxContext	SetPrimaryFXSlotID	432	parked		0	rebuild/candidates/manual/pending/2026-10-27_linux_hand601/differ/00c64420.cpp	original
 00c69a70	NScript::CQ_GuildTrainingSkillScript	NScript::CQ_GuildTrainingSkillScript::AllocateMemory	240	parked		0	rebuild/candidates/manual/pending/2026-10-24_linux_hand342/differ/00c69a70.cpp	original

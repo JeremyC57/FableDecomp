@@ -1,0 +1,8 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00c4e2f0	CBankFile_00c4e2f0	m_pProgress	228	CCodaEAX	m_pEAXListener	228	SAME_OFFSET
+00c4e2f0	CProgress_00c4e2f0	sizeof	sizeof=1264	CEAXListener	sizeof	sizeof=1264	SAME_OFFSET
+00c52840	N00c52840::AudioEnvironment	Current	8	CCodaEAX	m_EnvState	8	SAME_OFFSET
+00c52840	N00c52840::AudioEnvironment	Properties	228	CCodaEAX	m_pEAXListener	228	SAME_OFFSET
+00c52840	N00c52840::ReverbProperties	sizeof	sizeof=108	_CENVIRONMENT	sizeof	sizeof=108	SAME_OFFSET
+00c52840	N00c52840::ReverbProperties	P26	104	_CENVIRONMENT	iAirAbsorptionHF	104	SAME_OFFSET
+00c52840	N00c52840::ReverbProperties	P16	64	_CENVIRONMENT	fSize	64	SAME_OFFSET

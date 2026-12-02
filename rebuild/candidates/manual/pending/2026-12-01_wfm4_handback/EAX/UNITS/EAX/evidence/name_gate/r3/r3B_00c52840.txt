@@ -1,0 +1,7 @@
+00c52840 CPersistContext_TransferableVector<CSoundBankEntry>::Resize RELOCATION_MATCH
+DESC 00c4e2f0 +f1    agree_unverified ?CreateEAXListener@CCodaEAX@@AAEHXZ
+DEBT 00c51a20 +12a   split_unknown    ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z   [landed: ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z,?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z]
+FAIL 00c52840 self   split_unknown    ?Create@CCodaEAX@@QAEHXZ   [landed: ?Resize@CIndexBuffer_00c3df10@@QAEJXZ]
+FAIL 00c68f90 +11c   standin          ?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
+FAIL RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+NAME_GATE FAIL (3)

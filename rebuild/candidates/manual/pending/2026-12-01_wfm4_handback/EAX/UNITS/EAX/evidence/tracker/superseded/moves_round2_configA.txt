@@ -1,0 +1,31 @@
+Round 2 (2026-12-02 02:13-02:14Z, no landing marker; repo after the wfm4-OPIN landing). trk_sandbox25.py (hp37, the verifier's script, byte-equal),
+three sandboxes from the current repo: H = HEAD; U = H + UNITS/EAX (00c4e2f0 + funclet 012160c0, relabel 00c4e2f0, DESCRIPTIVE 00c4e2f0 + 012160c0);
+UN = U + NEW 0x00C604E0 (catalog, self, relocs, DESCRIPTIVE 00c604e0). Unit 00c52840 is NOT in any sandbox (held, ../../HELD/00c52840).
+Expectations written first: EXPECTED_round2_written_at.txt (02:13:36Z). Every stage equals its expectation.
+
+Stage 1  H -> U  (UNITS/EAX/EXPECTED_MOVES.tsv; what land_check post sees after land_all of UNITS/EAX)
+MOVES (2):
+  00c604e0	standin -> agree_unverified	spellings 1 (the binder's SDK spelling; its DESCRIPTIVE line travels with NEW)
+  012160c0	standin -> agree_descriptive	spellings 1 (funclet DESCRIPTIVE line; the parent stays split, so RP-1 agree_std does not apply)
+records changed, status equal:
+  00c3c360	split_unknown	spellings 20 -> 19	(??2CProgress_00c4e2f0 gone)
+  00c4e2f0	split_unknown	spellings 2 -> 2	(?CreateProgress@CBankFile_00c4e2f0 -> ?CreateEAXListener@CCodaEAX@@AAEHXZ self; binder 00c52840 ?Probe@AudioEnvironment@N00c52840@@QAEHXZ unchanged) DEBT
+new or wider splits: 0
+count deltas: agree_unverified 3600 -> 3601, standin 8379 -> 8377, agree_descriptive 2096 -> 2097
+table lines removed: 2 (??0CProgress_00c4e2f0 -> 00c604e0, ??2CProgress_00c4e2f0 -> 00c3c360)
+
+Stage 2  U -> UN  (NEW/EXPECTED_MOVES.tsv; verify_and_land of NEW right after UNITS)
+MOVES (1):
+  00c604e0	agree_unverified -> agree_descriptive
+new or wider splits: 0
+count deltas: agree_unverified 3601 -> 3600, agree_descriptive 2097 -> 2098
+
+Cumulative  H -> UN  (UNITS/EAX/EXPECTED_MOVES_AFTER_NEW.tsv; use this file if post is run once after both landings)
+MOVES (2):
+  00c604e0	standin -> agree_descriptive
+  012160c0	standin -> agree_descriptive
+records changed, status equal: 00c3c360 split_unknown 20 -> 19; 00c4e2f0 split_unknown 2 -> 2
+new or wider splits: 0
+count deltas: standin 8379 -> 8377, agree_descriptive 2096 -> 2098
+
+Round 1 (superseded): its moves (00c4e2f0 -> agree_descriptive, 012160c0 -> agree_std) assumed unit 00c52840 landed too (config B).

@@ -1,0 +1,4 @@
+# rc.sh c3h_st, round 3 at the post-wfr3-C08 HEAD (tables 02:43:54; graded 02:49:31Z, no landing marker); vland.log summary lines
+00c4e2f0 LEAF_MISMATCH(?CreateProgress@CBankFile_00c4e2f0@@QAEJXZ) PASS CreateProgress_00c4e2f0
+012160c0 RELOCATION_MATCH PASS Unwind@012160c0
+00c52840 LEAF_MISMATCH(?InitialiseReverb@AudioEnvironment@N00c52840@@QAEHXZ) PASS Resize

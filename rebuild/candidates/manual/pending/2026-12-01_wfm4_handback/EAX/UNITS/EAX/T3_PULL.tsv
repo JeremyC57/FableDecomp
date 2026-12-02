@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+nf404	3043	0x00C3C830	-	not a unit row and not a relocation target: 0x00C3C830 (??1CCodaObjectBase Any) is a pick-any copy the NEW row emits, read EQ by pk	none	listed for completeness; a column-4 tests note of nf404 (`nf404 tests respell ... 0x00C3C830's repo test is a bare PASS print (kept)`). Line numbers move with landings: 3043 at 2026-12-02 02:46Z (3051 when the verifier read it, 3059 at 02:15Z, 3053 at 02:40Z: the queue shrinks as landings close lines); match by content

@@ -1,0 +1,21 @@
+# old-spelling census at the current HEAD, round 3 (grep -rl over rebuild/src/compiled and rebuild/tests; table lines by symbol)
+## CProgress_00c4e2f0
+  rebuild/src/compiled/00/c4/unattributed_CreateProgress00c4e2f0_00c4e2f0.cpp
+  table lines: 2
+    ??0CProgress_00c4e2f0@@QAE@J@Z	00c604e0	00c4e2f0
+    ??2CProgress_00c4e2f0@@SAPAXI@Z	00c3c360	00c4e2f0
+## CBankFile_00c4e2f0
+  rebuild/src/compiled/00/c4/unattributed_CreateProgress00c4e2f0_00c4e2f0.cpp
+  table lines: 0
+## N00c52840
+  rebuild/src/compiled/00/c5/CPersistContextTransferableVectorCSoundBankEntry_Resize_00c52840.cpp
+  rebuild/tests/00/c5/CPersistContextTransferableVectorCSoundBankEntry_Resize_00c52840_test.cpp
+  table lines: 2
+    ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z	00c51a20	00c52840
+    ?Probe@AudioEnvironment@N00c52840@@QAEHXZ	00c4e2f0	00c52840
+## AudioEnvironment
+  rebuild/src/compiled/00/c5/CPersistContextTransferableVectorCSoundBankEntry_Resize_00c52840.cpp
+  rebuild/tests/00/c5/CPersistContextTransferableVectorCSoundBankEntry_Resize_00c52840_test.cpp
+  table lines: 2
+    ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z	00c51a20	00c52840
+    ?Probe@AudioEnvironment@N00c52840@@QAEHXZ	00c4e2f0	00c52840

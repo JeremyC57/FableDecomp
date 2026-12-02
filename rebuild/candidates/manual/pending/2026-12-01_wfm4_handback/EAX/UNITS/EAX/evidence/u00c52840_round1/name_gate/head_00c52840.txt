@@ -1,0 +1,10 @@
+00c52840 CPersistContext_TransferableVector<CSoundBankEntry>::Resize RELOCATION_MATCH
+DEBT 00c4e2f0 +f1    agree_unverified ?Probe@AudioEnvironment@N00c52840@@QAEHXZ
+DEBT 00c51a20 +12a   split_unknown    ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z   [landed: ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z,?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z]
+FAIL 00c52840 self   split_unknown    ?InitialiseReverb@AudioEnvironment@N00c52840@@QAEHXZ   [landed: ?Resize@CIndexBuffer_00c3df10@@QAEJXZ]
+FAIL 00c68f90 +11c   standin          ?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
+FAIL RELOC_NAME: ?Probe@AudioEnvironment@N00c52840@@QAEHXZ -> 00c4e2f0 labelled '_unattributed::CreateProgress_00c4e2f0'
+FAIL RELOC_NAME: ?Apply@AudioEnvironment@N00c52840@@QAEXPAU_CHANGES@@I@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+FAIL LOCAL_CLASS ReverbProperties: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS AudioEnvironment: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (6)

@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00c4e2f0	?CreateEAXListener@CCodaEAX@@AAEHXZ	RELOCATION_MATCH	?CreateEAXListener@CCodaEAX@@AAEHXZ
+012160c0	?CreateEAXListener@CCodaEAX@@AAEHXZ	RELOCATION_MATCH	Unwind@012160c0
+00c52840	?Create@CCodaEAX@@QAEHXZ	RELOCATION_MATCH	?Create@CCodaEAX@@QAEHXZ

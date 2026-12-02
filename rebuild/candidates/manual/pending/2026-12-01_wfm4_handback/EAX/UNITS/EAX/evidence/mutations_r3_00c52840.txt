@@ -1,0 +1,6 @@
+# 00c52840 test and mutations, re-run in round 3 at the current HEAD (work/tools/tcomp.sh: /Od /W3, the verify_and_land behaviour_of form)
+real test (tests/00c52840_test.cpp)                          RUN rc 0  00c52840_TEST PASS
+c1: lRoom -10000 -> -1000 (the slot-0 EAXREVERB_ROOM value)  RUN rc 1  00c52840_TEST FAIL success path
+c3: ProcessChanges(lpChanges, 0) -> ProcessChanges(0, 0)     RUN rc 1  00c52840_TEST FAIL success path
+c4: if (Error == 0) -> if (Error >= 0)                       RUN rc 2  00c52840_TEST FAIL error path
+(round 1 also had c2: env.fDensity 1.0f -> 0.5f, FAIL; not re-run)

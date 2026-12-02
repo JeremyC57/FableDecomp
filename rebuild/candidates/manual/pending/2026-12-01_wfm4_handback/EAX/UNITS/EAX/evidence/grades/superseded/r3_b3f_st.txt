@@ -1,0 +1,5 @@
+# rc.sh b3f_st at the current HEAD (oracles 12-02 02:01), 2026-12-02 round 3; summary lines of vland.log
+00c4e2f0 RELOCATION_MATCH PASS CreateEAXListener
+012160c0 RELOCATION_MATCH PASS Unwind@012160c0
+00c52840 WARN RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c52840 RELOC_IDENTITY - Create
