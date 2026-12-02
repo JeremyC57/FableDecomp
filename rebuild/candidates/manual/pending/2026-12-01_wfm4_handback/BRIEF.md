@@ -47,6 +47,10 @@ you work, because the coordinator lands the wfr3 naming round beside you. Re-gra
   It gets a DEBT.tsv line naming the binder that opened the split. A port that closes that old split is optional and severable: its own
   run dir, full gates, at most two probes, else a FOLLOWUPS line. It never delays the row's hand-back. (0x00881C90: the 0x00883FD0
   split is from binder 0x00881780's row-local CKeySet; its port goes in UNITS/sfx_keyset or FOLLOWUPS.)
+- **R-WFM4-5 (mid-round, WM4OPIN).** A new row whose own self is already strongly defined by a landed sibling's pre-existing R3 copy
+  (a visibility-only body kept for the same-TU optimiser, EXTRA_RULES R3) lands as the owner with the pair booked as R3 debt, when an
+  Option S unit has been probed and fails. GATES.md shows the census (the sibling is the only other definer), whether the copy equals
+  the retail body, and the failed probes. DEBT and FOLLOWUPS lines name the sibling. (0x00700AE0 v 0x00701750.)
 - Pick-any duplicates (R-WFM2-DUP) and splits a new row would open against a landed binder (R-M2P2-1) are cleared by porting the
   owner or binder in the SAME unit. Nothing is left queued.
 
