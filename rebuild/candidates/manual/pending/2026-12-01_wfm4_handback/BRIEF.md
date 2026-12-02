@@ -15,8 +15,8 @@ emits that way (statement order, temporaries, loop shape, inline vs call, const 
 the STL form in stlport/). Then edit the source by hand, one deliberate change at a time, and re-grade. Write in NOTES.md what each
 difference was and which source change fixed it. A tool is for checking (vland, pk_all, name_gate), not for searching blindly.
 
-HEAD at launch: FullDecomp 0eda4e0ee5 (agree_pdb 32,863, agree_std 5,353). Tracker base (read only):
-`/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/lwr6/post_trk/trk/after.json`. HEAD moves while
+HEAD at launch: FullDecomp 0eda4e0ee5; after the restart (2026-12-02) HEAD is f4f671862d (agree_pdb 32,911, agree_std 5,358). Tracker base (read only):
+`/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/lwm4o/trk/after.json`. HEAD moves while
 you work, because the coordinator lands the wfr3 naming round beside you. Re-grade against the current repo before you hand back.
 
 ## Read first
