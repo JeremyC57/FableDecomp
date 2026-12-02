@@ -1,0 +1,17 @@
+Unchanged neighboring compilation units 27 sections 153
+landed-ascending-before duplicates 1 physical_names 113
+landed-ascending-after duplicates 1 physical_names 114
+range winner 00f279e0 42
+landed-descending-before duplicates 1 physical_names 113
+landed-descending-after duplicates 1 physical_names 114
+range winner 00f279e0 42
+with-fill-ascending-before duplicates 2 physical_names 117
+with-fill-ascending-after duplicates 2 physical_names 118
+range winner 00f279e0 42
+with-fill-descending-before duplicates 2 physical_names 117
+with-fill-descending-after duplicates 2 physical_names 118
+range winner 00f279e0 42
+landed ascending changed [] lost ['?UninitFillN_CElement52_00f27060_00f279e0@@YIPAVCHeroSoulsCreatureDef@@PAV1@KABV1@@Z'] gained ['??$_Construct@VCHeroSoulsCreatureDef@@V1@@std@@YIXPAVCHeroSoulsCreatureDef@@ABV1@@Z', '??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z']
+landed descending changed [] lost ['?UninitFillN_CElement52_00f27060_00f279e0@@YIPAVCHeroSoulsCreatureDef@@PAV1@KABV1@@Z'] gained ['??$_Construct@VCHeroSoulsCreatureDef@@V1@@std@@YIXPAVCHeroSoulsCreatureDef@@ABV1@@Z', '??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z']
+with-fill ascending changed [] lost ['?UninitFillN_CElement52_00f27060_00f279e0@@YIPAVCHeroSoulsCreatureDef@@PAV1@KABV1@@Z'] gained ['??$_Construct@VCHeroSoulsCreatureDef@@V1@@std@@YIXPAVCHeroSoulsCreatureDef@@ABV1@@Z', '??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z']
+with-fill descending changed [] lost ['?UninitFillN_CElement52_00f27060_00f279e0@@YIPAVCHeroSoulsCreatureDef@@PAV1@KABV1@@Z'] gained ['??$_Construct@VCHeroSoulsCreatureDef@@V1@@std@@YIXPAVCHeroSoulsCreatureDef@@ABV1@@Z', '??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z']

@@ -20,6 +20,11 @@ public:
     // Opt-in (NF190, 2026-11-20): out of line at 0x00F27190 (landed row; ??4CHeroSoulsCreatureDef@@QAEAAV0@ABV0@@Z).
     CHeroSoulsCreatureDef& operator=(const CHeroSoulsCreatureDef&);
 #endif
+#ifdef FABLE_RETAIL_CHEROSOULSCREATUREDEF_TRANSFER_AND_SIZE
+    // The Hero Souls definition vtable at 0x012FB500 overrides the base slots at 18 and 20.
+    virtual void Transfer(CPersistContext&);                              // 0x00F27100
+    virtual unsigned long GetSizeofClass();                               // 0x00F270A0
+#endif
     CCharString CreatureType;                                            // +0x28
     CCharString Location;                                                // +0x2c
     long NumCreatures;                                                   // +0x30

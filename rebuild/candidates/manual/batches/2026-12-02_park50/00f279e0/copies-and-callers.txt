@@ -1,0 +1,6 @@
+COFF EQ EQ 00405c10 5 n n ??2@YAPAXIPAX@Z
+COFF NOADDR NOADDR - 3 n n ??0__false_type@std@@QAE@XZ
+COFF NOADDR NOADDR - 11 n n ??$_Construct@VCHeroSoulsCreatureDef@@V1@@std@@YIXPAVCHeroSoulsCreatureDef@@ABV1@@Z
+COFF NOADDR NOADDR - 42 n n ??$__uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@ABU__false_type@0@@Z
+Instantiated parent [('0x137', '??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z', '0xf279e0')]
+retail direct call 0xf27926 + 0x136

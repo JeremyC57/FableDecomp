@@ -1,0 +1,16 @@
+address	strict_parity	linked_behavior	catalog_name
+008d9650	RELOCATION_MATCH	PASS	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::OnDeactivate
+008e2e00	RELOCATION_MATCH	PASS	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData::CIcicleData
+008e2fc0	RELOCATION_MATCH	PASS	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData::CIcicleData
+008e4360	RELOCATION_MATCH	PASS	std::vector<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,std::allocator<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >::push_back
+008e4500	RELOCATION_MATCH	PASS	CCreatureAction_IceTrollIcicleAssaultLoop::CCreatureAction_IceTrollIcicleAssaultLoop
+008e2a90	RELOCATION_MATCH	PASS	`anonymous namespace'::CGetBestIciclePointForTarget::CGetBestIciclePointForTarget
+008e2b60	RELOCATION_MATCH	PASS	`anonymous namespace'::CGetBestIciclePointForTarget::GetBestPosition
+008e2e40	MATCH	PASS	(anonymous namespace)::CIsUsableIciclePoint::operator()
+008e2f10	RELOCATION_MATCH	PASS	std::for_each
+008e3430	RELOCATION_MATCH	PASS	std::__partition
+008e3890	RELOCATION_MATCH	PASS	std::vector<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,std::allocator<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >::erase
+008e3aa0	RELOCATION_MATCH	PASS	std::vector<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,std::allocator<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >::_M_insert_overflow
+008e34c0	RELOCATION_MATCH	PASS	std::__copy<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData *,NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData *,int>
+008e38d0	RELOCATION_MATCH	PASS	std::vector<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData,std::allocator<NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CIcicleData> >::_M_clear
+008de7a0	RELOCATION_MATCH	PASS	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::FrameUpdate

@@ -26083,7 +26083,7 @@ address	symbol	status	leaf_given
 00f273b0	??1CRetailVector_poly0x34@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_poly0x34@
 00f274d0	??$Transfer@VCCreatureEntry@@@CPersistContext@@QAEXPBDAAU?$vector@VCCreatureEntry@@@@@Z	RELOCATION_MATCH	Transfer
 00f27680	?Size@?$CPersistContext_TransferableVector@VCHeroSoulsCreatureDef@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@
-00f279e0	?UninitFillN_CElement52_00f27060_00f279e0@@YIPAVCHeroSoulsCreatureDef@@PAV1@KABV1@@Z	RELOCATION_MATCH	UninitFillN_CElement52_00f27060_00f279e0
+00f279e0	??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z	RELOCATION_MATCH	uninitialized_fill_n
 00f27bc0	??4?$vector@UCHeroSoulsWaveDef@N00f27bc0@@@N00f27bc0@@QAEAAU01@ABU01@@Z	RELOCATION_MATCH	??4
 00f27d10	??1CRetailVector_poly0x38@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_poly0x38@
 00f27ea0	??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z

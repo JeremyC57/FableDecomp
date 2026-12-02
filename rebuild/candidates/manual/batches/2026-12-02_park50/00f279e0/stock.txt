@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00f279e0   RELOCATION_MATCH PASS   std::uninitialized_fill_n<CHeroSoulsCreatureDef*,unsigned int,CHeroSoulsCreatureDef>
+
+WINS: 1
+  00f279e0 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z

@@ -1447,3 +1447,6 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00C335C0	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
 2026-12-02	B	0x00C3DA00	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
 2026-12-02	B	0x00C1C3F0	author	claimed	Validate the supporting positional sound and mirrored frame owners for the selected 00C1C460.
+2026-12-02	B	0x00F279E0	author	done	42-byte STLport range construction, one proved copy-ctor edge, retail caller and four native catalog links.
+2026-12-02	B	0x00C3D710	author	claimed	GameCODA CodaContext.obj SetValidSpeakers, invoked from 00C3DA00.
+2026-12-02	B	0x00C3EA90	author	claimed	CSalPlatform::SetOutputConfig called from native CCodaContext, C_ERR_PLATFORM on this platform.

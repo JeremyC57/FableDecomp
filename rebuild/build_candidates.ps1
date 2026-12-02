@@ -165275,9 +165275,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f279e0'
-        Module = '_global'
-        Source = '00/f2/global_UninitFillNCElement5200f2706000f279e0_00f279e0.cpp'
-        TestSource = '00/f2/global_UninitFillNCElement5200f2706000f279e0_00f279e0_test.cpp'
+        Module = 'std'
+        Source = '00/f2/std_uninitializedfillnCHeroSoulsCreatureDefunsignedintCHeroSoulsCreatureDef_00f279e0.cpp'
+        TestSource = '00/f2/std_uninitializedfillnCHeroSoulsCreatureDefunsignedintCHeroSoulsCreatureDef_00f279e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00f279e0_TEST PASS'
     }
     [pscustomobject]@{
