@@ -5,7 +5,7 @@ PRIM = {'C': 'signed char', 'D': 'char', 'E': 'unsigned char', 'F': 'short', 'G'
         'X': 'void', '_N': 'bool', '_J': '__int64', '_K': 'unsigned __int64', '_W': 'wchar_t'}
 
 class _P:
-    def __init__(self, s): self.s = s; self.i = 0
+    def __init__(self, s, strict=False): self.s = s; self.i = 0; self.strict = strict
     def peek(self, n=1): return self.s[self.i:self.i + n]
     def take(self, n=1): r = self.s[self.i:self.i + n]; self.i += n; return r
 
@@ -17,6 +17,7 @@ def _num(p):
     else:
         v = 0
         while c != '@':
+            if p.strict and c not in 'ABCDEFGHIJKLMNOP': raise ValueError('invalid number')
             v = v * 16 + (ord(c) - ord('A')); c = p.take()
     return -v if neg else v
 
@@ -33,7 +34,10 @@ def _frag(p, names):
     r = _ident(p); names.append(r); return r
 
 def _ident(p):
-    j = p.s.index('@', p.i); r = p.s[p.i:j]; p.i = j + 1; return r
+    j = p.s.index('@', p.i); r = p.s[p.i:j]; p.i = j + 1
+    if p.strict and (not r.isascii() or not r.isidentifier()):
+        raise ValueError('unsupported name fragment')
+    return r
 
 def _qname(p, names):
     parts = []
@@ -53,10 +57,15 @@ def _type(p, names):
     if p.peek(2) == 'W4': p.take(2); return _qname(p, names)
     if c in 'PQ':
         p.take(); cv = p.take()
+        if p.strict and (c != 'P' or cv not in ('A', 'B')):
+            raise ValueError('unsupported pointer qualifier')
         t = _type(p, names)
         return t + (' const' if cv == 'B' else '') + ' *'
     if c == 'A':
-        p.take(); cv = p.take(); t = _type(p, names); return t + (' const' if cv == 'B' else '') + ' &'
+        p.take(); cv = p.take()
+        if p.strict and cv not in ('A', 'B'): raise ValueError('unsupported reference qualifier')
+        t = _type(p, names); return t + (' const' if cv == 'B' else '') + ' &'
+    if p.strict and p.peek(2) == '$$': raise ValueError('unsupported extended type qualifier')
     if p.peek(4) == '$$CB': p.take(4); return _type(p, names) + ' const '
     if p.peek(4) == '$$CA': p.take(4); return _type(p, names)
     raise ValueError('type ' + p.s[p.i:p.i + 8])
@@ -93,6 +102,21 @@ def last(n: str) -> str:
 
 def norm(n: str) -> str:
     return n.replace(' ', '').replace('_', '').replace('struct', '').replace('class', '')
+
+def function_template_name(symbol: str) -> str:
+    """Return a complete qualified MSVC function-template name when the type grammar supports it."""
+    if not symbol.startswith("??$"):
+        return ""
+    try:
+        p = _P(symbol[1:], strict=True)
+        name = _qname(p, [])
+        # The selected grammar recognizes ordinary free function templates only.
+        if p.peek() != 'Y' or not symbol.endswith('Z'):
+            return ""
+        return name
+    except (IndexError, ValueError, TypeError):
+        return ""
+
 
 if __name__ == '__main__':
     import sys

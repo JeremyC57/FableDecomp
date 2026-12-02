@@ -150,6 +150,10 @@ _CRT_ALIASES = {"chkstk": "alloca_probe"}
 
 def _norm(s): return re.sub(r"[^a-z0-9]", "", s.lower())
 
+def _qualified_tokens(name):
+    # Preserve identifier boundaries and punctuation (notably cv, pointer and reference modifiers).
+    return re.findall(r"\w+|::|[^\w\s]", name)
+
 def label_agrees(sym, label):
     """True when the retail label plausibly names what the symbol names; None when undecidable."""
     kind, leaf, cls = sym_identity(sym)
@@ -166,7 +170,18 @@ def label_agrees(sym, label):
         return _norm(leaf) in _norm(L) or "operator" in L.lower()
     if kind == "c": return nl == nll or nl in nll or nll in nl
     if not nl or not nll: return None
-    return nl == nll or nl in nll or nll in nl
+    if sym.startswith("??$") and "<" in L and re.search(r":\s+:", L):
+        return False
+    if nl == nll or nl in nll or nll in nl:
+        return True
+    # A qualifier inside a template argument can be the last "::" in a label.
+    # Recover the complete name and compare all qualifications, arguments and indirections.
+    if sym.startswith("??$") and "<" in L:
+        from msvc_demangle import function_template_name
+        qualified = function_template_name(sym)
+        if qualified:
+            return _qualified_tokens(qualified) == _qualified_tokens(L)
+    return False
 
 CRT_TOKENS = ("new", "delete", "malloc", "free", "realloc", "calloc", "memcpy", "memset", "memmove", "memcmp", "strlen", "strcpy", "strcmp", "strncpy", "strcat", "sprintf", "rand", "srand")
 
