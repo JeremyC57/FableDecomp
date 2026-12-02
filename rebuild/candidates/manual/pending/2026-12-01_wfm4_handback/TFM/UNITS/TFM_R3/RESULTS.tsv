@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0098e7d0	ACCEPT	?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z	?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z	WM4TFM round 3 (verify_2 note): the // Inline-budget: marker (lines 3-4) names its device, header opt-in FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30, in the EXTRA_RULES <device> -- <sites; evidence> form; comment-only, object code-equal to HEAD; plus HAND table correction at 0x009901D0

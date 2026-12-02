@@ -12,6 +12,27 @@ build_candidates `55e17f29c1b3`, self_symbols `63120e2c328b`, the whole `rebuild
 - The STAM landing changed `stlport/fable_containers.h`, which fable_map.h includes, so every compile gate was re-run after it.
 - No grade was taken while `LANDING_IN_PROGRESS` existed.
 
+## Round 3 (2026-12-02, after the landing): verify_2 items
+NEW and UNITS/TFM landed at 06:17-06:20 UTC. The round-3 changes go in `../UNITS/TFM_R3/`, graded at the post-landing HEAD (`../UNITS/TFM_R3/evidence/gates_r3.txt`).
+- **Table (verify_2 problem 1).** 0x009901D0 was split in the objects but not in the table. 0x00991350 binds the public QBE `_M_lower_bound`
+  (untabled), and the one ABE line named 0x00991350 as witness. `../UNITS/TFM_R3/HAND_TABLE_CHANGES.tsv` adds the QBE line and rewitnesses the ABE
+  line to 0x00990CD0. With it:
+  - name_gate reads **FAIL (4)**: 0x0042A34E, 0x00464ACE, 0x009902D0 and now 0x009901D0, all split_unknown. Every other line is OK.
+  - The tracker has 1 move, 0x009901D0 agree_std -> split_unknown 2 (`../UNITS/TFM_R3/EXPECTED_MOVES.tsv`).
+  - "0 new splits" and "FAIL (3)" below held only while that binding was untabled.
+- **0x009901D0 against R-WFM4-4 / R-WM4TFM-1.**
+  - (b) holds: the row binds ABE, equal to the landed self character for character.
+  - (a) holds in the objects: 2 spellings before UNITS/TFM (0x00991350 and 0x009906B0 bound QBE), and 2 after it and with NEW (0x00991350 QBE).
+  - (a) does not hold in the uncorrected base tracker, which read agree_std because the table lacked the line. See RULINGS_NEEDED.
+  - DEBT.tsv has its own line (binder 0x00991350, port F-WM4TFM-6).
+- **Inline-budget marker (verify_2 note).** Lines 3-4 of the row now name the device, the header opt-in
+  FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30, in the `<device> -- <sites; evidence>` form (`../UNITS/TFM_R3/rows/0098e7d0.cpp`).
+  - vland non-strict and strict: RELOCATION_MATCH PASS, test PASS.
+  - The object is code-equal to the landed one: 169 of 170 sections equal, and only `.debug$S` differs, by the work-dir path.
+  - Purity is genuine.
+
+## Round 2 gates (as handed back, before the landing)
+
 ## vland (`work/r2/new_*.log`)
 - Non-strict: RELOCATION_MATCH PASS, test PASS.
 - Strict (stock catalog): RELOCATION_MATCH PASS, test PASS. The only WARN is STANDIN_LEAF against the old catalog name

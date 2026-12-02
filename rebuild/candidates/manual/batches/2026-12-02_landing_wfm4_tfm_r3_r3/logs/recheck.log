@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0098e7d0   RELOCATION_MATCH PASS   CloseAllStreamsForFile
+
+WINS: 1
+  0098e7d0 RELOCATION_MATCH CThreadedFileManager::?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z

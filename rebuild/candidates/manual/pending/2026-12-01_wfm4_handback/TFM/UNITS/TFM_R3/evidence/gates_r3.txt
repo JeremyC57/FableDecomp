@@ -1,0 +1,42 @@
+# UNITS/TFM_R3 gates, 2026-12-02 06:21:37-06:31:11 UTC (table, tracker and co-row name_gate 06:21-06:24; final row text 06:31), at HEAD after the TFM landing (UNITS/TFM + NEW 0x0098E7D0) and the wfr3 C16 landing.
+# Pins at start (work/r3/pin_start.txt): reloc_bindings bd7fb627b5a5, self_symbols c5b032d8a5e8, catalog 7ccc2c1d1c98,
+# build_candidates b86ad8f7c4f7, CThreadedFileManager.h 626d19016dea, fable_map.h c4dca284f275, fable_containers.h 72e5b4e7b259,
+# include tree 2aa481117513. The next change to any of them was the wfr3 C17 landing (marker 06:25:15; table 06:25:24), after the last grade.
+
+## apply_table --dry HAND_TABLE_CHANGES.tsv (work/r3/hand_apply.txt)
+{'add': 1, 'rewitness': 1} misses 0
+multi-target before 21 after 21 new []
+0x009901D0 lines after it: ABE witness 00990cd0; QBE witness 00991350.
+
+## NEW 0x0098E7D0 vland (recheck payload of the landed row; payload_fix2 = the same with rows/0098e7d0.cpp)
+Final row text graded 06:31:02-06:31:11 (pins work/r3/pin2_start.txt, taken after the C17 landing finished), an earlier wording 06:23.
+landed source, non-strict: RELOCATION_MATCH PASS, test PASS
+rows/0098e7d0.cpp, non-strict: RELOCATION_MATCH PASS, test PASS, no WARN (the compiled .cpp in the vland work dir carries the new marker)
+rows/0098e7d0.cpp, strict (HEADERS + LEAF + RELOCS): RELOCATION_MATCH PASS, test PASS, no WARN
+Object compare, landed source v rows/0098e7d0.cpp (non-strict objects):
+sections 170 170 differing [(2, '.debug$S', 217, 217)]
+symbol table (name modulo ?A0x hash, section, storage class) equal: True
+The one differing section is .debug$S (the work-dir path inside it). Code, data, COMDATs, relocations and symbols are unchanged, so
+pk_all and the definer link carry over from the landing unchanged.
+
+## purity (crawl/purity.py classify)
+0098e7d0.cpp genuine
+CThreadedFileManager_CloseAllStreamsForFile_0098e7d0_test.cpp genuine
+
+## name_gate (final row text, 06:31; repo name_gate.py; work/r3/ng_env.py adds one env hook, TBL = the table copy with HAND applied)
+NEW 0x0098E7D0, HEAD table: NAME_GATE FAIL (3)  (0x0042A34E, 0x00464ACE, 0x009902D0; 0x009901D0 reads OK agree_std)
+NEW 0x0098E7D0, HEAD table + HAND: NAME_GATE FAIL (4)  (the same three + 0x009901D0 split_unknown; 11 OK lines, no DEBT / DESC / header / code-rule line)
+  0x009901D0: the row binds the ABE spelling, equal character for character to the landed self (self_symbols.tsv 009901d0).
+co-row 0x009906B0, HEAD table: NAME_GATE FAIL (10)  (1 SHARED_HEADER_AVAILABLE + 9 LOCAL_CLASS)
+co-row 0x009906B0, HEAD table + HAND: NAME_GATE FAIL (11)  (the same + 0x009901D0 split_unknown)
+
+## tracker dry run (work/r3/trk_r3.sh: shadow repo, naming_status.py base v HAND-corrected table)
+move 009901d0 agree_std (not open) -> split_unknown 2
+moves 1
+unchanged 0042a34e split_unknown 10
+unchanged 00464ace split_unknown 4
+unchanged 009902d0 split_unknown 2
+unchanged 0098eff0 split_fixable 3
+base: agree_std 5365; split_unknown 6147
+HAND: agree_std 5364; split_unknown 6148
+The base is a fresh naming_status run at the pinned HEAD. The repo status written later by the C17 landing (06:25:30) differs from it at one target only, 0x00A043A0 (not a TFM address).

@@ -1,10 +1,70 @@
 # WM4TFM notes (wfm4, unit TFM, 2026-12-02)
 
 ## Outcome
+- **Landed 2026-12-02 (lwm4f):** UNITS/TFM and NEW 0x0098E7D0. Round 3 hands back a follow-up, `UNITS/TFM_R3/`: a HAND table correction at 0x009901D0
+  and a comment-only marker fix of the landed row. See "Round 3" below.
 - **UNITS/TFM:** 7 co-rows, ready, severable. Land it first. Its gates are in `UNITS/TFM/README.md`.
 - **NEW 0x0098E7D0 CThreadedFileManager::CloseAllStreamsForFile:** ready (round 2, R-WM4TFM-1). Land it after the unit.
   - name_gate reads 3 FAILs. Each is a pre-existing split (0x0042A34E, 0x00464ACE, 0x009902D0) that shows (a) and (b) on its own
     and has its own DEBT line naming the binders. Every other line reads OK. See `NEW/GATES.md`.
+  - Round 3: with the UNITS/TFM_R3 table correction it reads 4 FAILs. The 4th is the 0x009901D0 split, already in the objects; it has its own
+    DEBT line, and R-WM4TFM-2 is asked.
+
+## Round 3 (verify_2, 2026-12-02)
+- **State when the round started.** UNITS/TFM and NEW 0x0098E7D0 were landed by the coordinator at 06:17-06:20 UTC (lwm4f), while this
+  round was reading.
+  - The landed headers equal UNITS/TFM/HEADERS byte for byte.
+  - The landed row equals NEW/rows except for the final newline.
+  - The work/ and verify_2/work trees were cleared after the landing. So every round-3 gate was re-taken from scratch at the post-landing
+    HEAD, in work/r3 (new small tools: ng_env.py, trk_r3.sh).
+  - Fixes that touch the repo go in `UNITS/TFM_R3/`; UNITS/TFM and NEW/ are kept as the landed record.
+- **Problem 1 (fix), the 0x009901D0 table: done in UNITS/TFM_R3/HAND_TABLE_CHANGES.tsv.**
+  - Access letters checked per object, not from truncated greps:
+    - 0x00991350 binds QBE (its row-local model declares a const `_M_lower_bound`; source unchanged since 2026-11-12, includes only stddef.h);
+    - 0x00990CD0 binds ABE;
+    - 0x009906B0 bound QBE at HEAD and binds ABE after UNITS/TFM (UNITS/TFM/evidence/callee);
+    - the self is ABE.
+  - The table had only `ABE ... 009901d0 00991350`. HAND adds `QBE 009901d0 00991350` and rewitnesses ABE to 0x00990CD0 (the landed emitter
+    that does not move). It is a HAND file because a witness outside a run's rows would be dropped from TABLE_CHANGES (land_check).
+  - Effect:
+    - NEW name_gate FAIL (3) -> FAIL (4) (+0x009901D0 split_unknown; (b) holds);
+    - co-row 0x009906B0 FAIL (10) -> FAIL (11);
+    - tracker 0x009901D0 agree_std -> split_unknown 2, the only move.
+  - The 4th DEBT line names binder 0x00991350 (F-WM4TFM-6). R-WFM4-4 (a) holds in the objects but not in the uncorrected base tracker,
+    so it is asked in RULINGS_NEEDED (R-WM4TFM-2), with a proposal.
+- **Problem 2 (fix), 0x0098EFF0 / binder 0x0098F0E0:** DEBT and FOLLOWUPS (F-WM4TFM-9) lines added.
+  - They name the respell 0x0098F0E0 needs: the PDB SetObjectPriority callee, `?Manager@CThreadedFile@@0VCThreadedFileManager@@A` for
+    0x013BC870 (Ego_d carved name set only, one PDB; landed by 0x0098F090), and a real self.
+  - Its current source declares only `Invoke_0098eff0` / `g_AutoTinyThunkObject_013bc870`, so the table's `?Invoke@` and
+    `?g_AutoTinyThunkObject@@` lines witnessed by it look stale; a re-derive at that respell should delete them.
+  - Not ported here (optional and severable under R-WFM4-4).
+- **Problem 3 (fix), "impossible" wording:** reworded in DEBT (0098fca0, 009906b0) and F-WM4TFM-5.
+  - Two member-function explicit-instantiation probes stop at C2248.
+  - The 0x0098E770 class-template scaffolding route, paired with an `_M_upper_bound` body opt-in, is not probed. A header port is open.
+- **Note, Inline-budget marker:** UNITS/TFM_R3/rows/0098e7d0.cpp rewords lines 3-4 to `<device> -- <sites; evidence>`. The device named is the header
+  opt-in FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30: fable_containers.h `#pragma optimize("s",on)` region plus FABLE_FORCEINLINE
+  fill_n / __copy_trivial.
+  - The original sentence is kept verbatim after the `--` (the first wording at 06:23 had re-attributed the 216 B figure; it was replaced
+    because that attribution was not checked). The line count is the same, so nothing shifts.
+  - The final text was graded 06:31: vland ns + strict RELOCATION_MATCH PASS, test PASS; the compiled .cpp carries the new marker.
+  - Object code-equal to the landed one: only `.debug$S` differs, by the work-dir path. Purity genuine.
+- **Note, g_allocatorLock:** DEBT line plus F-WM4TFM-10 (find the retail name or register a descriptive line for 0x013CAA70).
+- **Note, lander bookkeeping:** checked after the landing.
+  - The HOLDS.tsv and UNMATCHED_ROWS.tsv lines for 0x0098E7D0 are already gone.
+  - COORDINATION_CLAIMS lines 914 / 924 (wfm2 landing prep, 19 rows, `claimed`) still name it. Recorded in F-WM4TFM-11.
+- **Lock:** 0098e7d0 held by WM4TFM while UNITS/TFM_R3/rows was graded, released at hand-back. No other lock taken.
+- **Packaging:** a land_scripted run dir, `UNITS/TFM_R3/`. It holds:
+  - rows.txt, rows/ and orig/ (HEAD source and test);
+  - head/payload.json (recheck.py, no bytes);
+  - RESULTS ACCEPT, UNITS, SELF_SYMBOLS and an empty TABLE_CHANGES;
+  - the HAND file, EXPECTED_MOVES in the lander's format (status names without counts, as lwm4f's EXPECTED_MOVES.tsv), and T3_PULL (nf340);
+  - README and evidence.
+  It is used because the edited row is now a landed row, and land_all applies HAND files only from a run dir. The draft folder was moved
+  to work/r3/R3_FIX_draft.
+- **Gotchas met:** the coordinator cleared work/ and verify_2/work after the landing, so the round-2 tools (name_gate_env.py, trk_tfm.py,
+  census.py) are gone. Round 3 re-made only what it needed:
+  - work/r3/ng_env.py: the TBL hook only;
+  - work/r3/trk_r3.sh: a symlink shadow with a table copy and a git-free naming_status copy.
 
 ## Round 2 (coordinator ruling R-WM4TFM-1, 2026-12-02)
 - **Ruling applied:** R-WFM4-4 is read per line.
