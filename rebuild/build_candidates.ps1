@@ -68460,10 +68460,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3ea90'
-        Module = '_global'
-        Source = '00/c3/AddChildPrimitive_AddChildPrimitive_00c3ea90.cpp'
-        TestSource = '00/c3/AddChildPrimitive_AddChildPrimitive_00c3ea90_test.cpp'
-        PassPattern = 'OK_00c3ea90'
+        Module = 'CSalPlatform'
+        Source = '00/c3/CSalPlatform_SetOutputConfig_00c3ea90.cpp'
+        TestSource = '00/c3/CSalPlatform_SetOutputConfig_00c3ea90_test.cpp'
+        PassPattern = '00c3ea90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c465e0'
@@ -199950,9 +199950,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3da00'
-        Module = 'CEnginePrimitive'
-        Source = '00/c3/CEnginePrimitive_AddChildPrimitiveWithSettings_00c3da00.cpp'
-        TestSource = '00/c3/CEnginePrimitive_AddChildPrimitiveWithSettings_00c3da00_test.cpp'
+        Module = 'CCodaContext'
+        Source = '00/c3/CCodaContext_SetOutputConfig_00c3da00.cpp'
+        TestSource = '00/c3/CCodaContext_SetOutputConfig_00c3da00_test.cpp'
         PassPattern = '00c3da00_TEST PASS'
     }
     [pscustomobject]@{
@@ -306271,9 +306271,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d710'
-        Module = 'CAudioOutput_00c3d710'
-        Source = '00/c3/CAudioOutput00c3d710_ApplySpeakerMode_00c3d710.cpp'
-        TestSource = '00/c3/CAudioOutput00c3d710_ApplySpeakerMode_00c3d710_test.cpp'
+        Module = 'CCodaContext'
+        Source = '00/c3/CCodaContext_SetValidSpeakers_00c3d710.cpp'
+        TestSource = '00/c3/CCodaContext_SetValidSpeakers_00c3d710_test.cpp'
         PassPattern = '00c3d710_TEST PASS'
     }
     [pscustomobject]@{
@@ -306415,8 +306415,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00c335c0'
         Module = '_global'
-        Source = '00/c3/global_AudioSystemQuery_00c335c0.cpp'
-        TestSource = '00/c3/global_AudioSystemQuery_00c335c0_test.cpp'
+        Source = '00/c3/global_CODASetOutputConfig_00c335c0.cpp'
+        TestSource = '00/c3/global_CODASetOutputConfig_00c335c0_test.cpp'
         PassPattern = '00c335c0_TEST PASS'
     }
     [pscustomobject]@{

@@ -1,0 +1,3 @@
+archive	object	definition
+CODAApi.lib	CodaContext.obj	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+CODAApiDbg.lib	CodaContext.obj	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z

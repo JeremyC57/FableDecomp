@@ -1,0 +1,3 @@
+DESC 00c3d710 self   agree_unverified ?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z
+DEBT 0139c988 +1f    split_unknown    ?g_SalCaps@@3U_CCAPS@@A   [landed: ?g_UnprovenAudioConfig_0139C988@@3UCUnprovenAudioConfiguration24@@A,?g_audioConfig@@3USAudioConfig@@A,?g_defaults_0139c988@@3USBlock160@@A,?g_record_0139c988@@3]
+NAME_GATE PASS

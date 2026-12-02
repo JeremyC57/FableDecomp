@@ -1,0 +1,1 @@
+The C++-only name checker accepts symbols beginning with a question mark. For this C stdcall export, the stock strict-leaf check selects the complete symbol _CODA_SetOutputConfig@8. Its external definition occurs in both SDK archives. Both relocation names resolve with zero warnings.

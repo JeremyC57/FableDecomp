@@ -1,0 +1,3 @@
+archive	object	definition
+CODAApi.lib	CodaContext.obj	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z
+CODAApiDbg.lib	CodaContext.obj	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z

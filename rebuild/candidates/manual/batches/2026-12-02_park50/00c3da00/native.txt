@@ -1,0 +1,2 @@
+00c3da00   RELOCATION_MATCH PASS   SetOutputConfig
+00c3da00_TEST PASS 1440 under Wine (VC7.1 RTM). The same fixture passed on i386 GNU C++03. Omitting the production method on either compiler failed with only its symbol unresolved.

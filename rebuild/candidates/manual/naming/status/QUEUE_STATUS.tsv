@@ -2869,7 +2869,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3264	cg10	013ce558	?GFastOneOverSqrtTable@@3PAKA	closed	
 3265	cg10	01436e18	?GPRenderManager@NEngineInternal@@3PAVCRenderManager@@A	partial	?g_pRenderManagerCore@@3PAUCRenderManagerCore@@A || ?g_pRenderManagerCore@@3PAUCRenderManagerCoreView@@A || ?g_pRenderManagerCore@@3PAVCRenderManagerCore@@A
 3266	cg10	01436e98	?GPResourceManager@NEngineInternal@@3PAVCEngineResourceManager@@A	partial	?g_pEngine_01436e98@@3PAUCEngineGlobal_01436e98@@A
-3267	cg10	0143bb48	?CODA_Error@@3HA	partial	?g_lastError_0143bb48@@3JA
+3267	cg10	0143bb48	?CODA_Error@@3HA	closed	
 3268	cg10	0143bb58	?CODA@@3VCCodaContext@@A	partial	?gErrorState@@3UCErrorState@@A || ?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A || ?g_CUnprovenSingleton_0143bb58@@3VCUnprovenSingleton_0143bb58@@A || ?g_ErrorState@@3UCErrorState@@A || ?g_allocInstance@@3UAlloc@@A || ?g_audioSystem@@3UCAudioSystem@@A || ?g_audioSystem@@3VCAudioSystem@@A || ?g_errSink@@3UErrSink@@A || ?g_listenerStateFactory@@3UCListenerStateFactory@@A || ?g_resultLog_0143bb
 3269	cg10	0143bc78	?m_bInitialized@CSalCpuInfo@@0_NA	partial	?g_cpuDetected@@3_NA
 3270	cg10	0143bc7c	?m_bHasSSE@CSalCpuInfo@@0_NA	open	?g_bUseSimd@@3_NA || ?g_cpuHasSSE@@3_NA
@@ -6078,7 +6078,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8068	land1011bu	013ca828	?GDefStringTable@@3VCDefStringTable@@A	partial	?g_DefStringTable@NErase005dcf70@@3UCDefStringTable@1@A
 8069	land1011bu	01436e7c	?GPPrimitiveRenderer2D@NEngineInternal@@3PAVCEnginePrimitiveRenderer2D@@A	closed	
 8070	land1011bu	01436ea0	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A	closed	
-8071	land1011bu	0143bb48	?CODA_Error@@3HA	partial	?g_lastError_0143bb48@@3JA
+8071	land1011bu	0143bb48	?CODA_Error@@3HA	closed	
 8072	land1011bu	0143bb58	?CODA@@3VCCodaContext@@A	partial	?gErrorState@@3UCErrorState@@A || ?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A || ?g_CUnprovenSingleton_0143bb58@@3VCUnprovenSingleton_0143bb58@@A || ?g_ErrorState@@3UCErrorState@@A || ?g_allocInstance@@3UAlloc@@A || ?g_audioSystem@@3UCAudioSystem@@A || ?g_audioSystem@@3VCAudioSystem@@A || ?g_errSink@@3UErrSink@@A || ?g_listenerStateFactory@@3UCListenerStateFactory@@A || ?g_resultLog_0143bb
 8073	land1011bu	0143bc28	?m_ffSourceCommit@CCodaEnvironment@@0IA	partial	?g_flags_0143bc28@@3KA || ?g_renderFlags_0143bc28@@3KA
 8075	land1011bw	0041d8e7	?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ	closed	

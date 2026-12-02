@@ -23592,7 +23592,7 @@ address	symbol	status	leaf_given
 00c334d0	?AudioSystem_Create@@YGPAUCAudioSystem@@KPBX@Z	RELOCATION_MATCH	AudioSystem_Create
 00c334f0	?Check@T@@QAE_NPAUThing@@@Z	MATCH	??RCThingFilter_IsValid@
 00c33590	?AudioSystem_GetDeviceInfo@@YGXPAK0@Z	RELOCATION_MATCH	AudioSystem_GetDeviceInfo
-00c335c0	?AudioSystem_Query@@YGHJJ@Z	RELOCATION_MATCH	AudioSystem_Query
+00c335c0	_CODA_SetOutputConfig@8	RELOCATION_MATCH	_CODA_SetOutputConfig@8
 00c336b0	?SetTarget@CRenderTargetOwner_00c336b0@@QAEXPAX@Z	MATCH	SetTarget
 00c336f0	?AudioSystem_SetListenerTarget@@YGXPAX@Z	RELOCATION_MATCH	AudioSystem_SetListenerTarget
 00c33770	?InitTimerGlobals@@YAXXZ	RELOCATION_MATCH	InitTimerGlobals
@@ -23889,10 +23889,10 @@ address	symbol	status	leaf_given
 00c3d310	?SetSign8C@CVtable_012B5870@@QAEXJ@Z	RELOCATION_MATCH	SetSign8C
 00c3d660	?DiscardMorphEvent@CAudioEventManager_00c3d660@@QAEXPAUCMorphEvent_00c3d660@@@Z	RELOCATION_MATCH	?DiscardMorphEvent@CAudioEventManager_00c3d660@@
 00c3d6a0	?DiscardScreenEvent@CAudioEventManager_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	RELOCATION_MATCH	?DiscardScreenEvent@CAudioEventManager_00c3d6a0@@
-00c3d710	?ApplySpeakerMode@CAudioOutput_00c3d710@@QAEXJ@Z	RELOCATION_MATCH	?ApplySpeakerMode@CAudioOutput_00c3d710@@
+00c3d710	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z	RELOCATION_MATCH	?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z
 00c3d970	??0C3DAnimationUtil@@QAE@XZ	RELOCATION_MATCH	??0C3DAnimationUtil@
 00c3d990	?Get@T@@QAE_NXZ	MATCH	sub_00c3d990
-00c3da00	?AddChildPrimitiveWithSettings@CEnginePrimitive@@QAE_NPAXJ@Z	RELOCATION_MATCH	AddChildPrimitiveWithSettings
+00c3da00	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z	RELOCATION_MATCH	?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
 00c3dcd0	?CreateCharacterMorphAction@CTCHeroStats_00c3dcd0@@QAEPAUCAction_00c3dcd0@@XZ	RELOCATION_MATCH	CreateCharacterMorphAction
 00c3df10	?CreateIndexBuffer@CTCHeroStats_00c3df10@@QAEPAUCIndexBuffer_00c3df10@@XZ	RELOCATION_MATCH	CreateSoundBankResizeAction
 00c3e260	?InitDefaultDescriptor_00c3e260@@YAXPAUSDescriptor_00c3e260@@@Z	RELOCATION_MATCH	InitDefaultDescriptor_00c3e260
@@ -28938,3 +28938,4 @@ address	symbol	status	leaf_given
 00521620	?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
 00524ec0	?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?LoadFromGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z
 00b17410	?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z	RELOCATION_MATCH	?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z
+00c3ea90	?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z	MATCH	?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z

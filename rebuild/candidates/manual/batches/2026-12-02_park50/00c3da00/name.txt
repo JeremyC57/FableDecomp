@@ -1,0 +1,6 @@
+DESC 00c3d710 +1e    agree_unverified ?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z
+DESC 00c3da00 self   agree_unverified ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z
+DESC 00c3ea90 +12    agree_unverified ?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z
+DEBT 0143bb48 +35    agree_unverified ?CODA_Error@@3HA
+DEBT 0143bb58 +3f    split_unknown    ?CODA@@3VCCodaContext@@A   [landed: ?gErrorState@@3UCErrorState@@A,?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A,?g_CUnprovenSingleton_0143bb58@@3VCUnprovenSingleton_0143bb58@@A,?g_ErrorStat]
+NAME_GATE PASS

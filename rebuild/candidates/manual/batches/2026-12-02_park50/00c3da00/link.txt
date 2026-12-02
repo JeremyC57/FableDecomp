@@ -1,0 +1,14 @@
+prior-ascending objects 16 functions 38 duplicate lines 0
+prior-descending objects 16 functions 38 duplicate lines 0
+new-ascending objects 16 functions 39 duplicate lines 0
+new-descending objects 16 functions 39 duplicate lines 0
+ascending unrelated changed/lost [] new duplicate warnings set()
+ascending 00c335c0 _CODA_SetOutputConfig@8 29
+ascending 00c3da00 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z 86
+ascending 00c3d710 ?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z 150
+ascending 00c3ea90 ?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z 8
+descending unrelated changed/lost [] new duplicate warnings set()
+descending 00c335c0 _CODA_SetOutputConfig@8 29
+descending 00c3da00 ?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z 86
+descending 00c3d710 ?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z 150
+descending 00c3ea90 ?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z 8

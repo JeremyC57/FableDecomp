@@ -1,0 +1,2 @@
+DESC 00c3ea90 self   agree_unverified ?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z
+NAME_GATE PASS

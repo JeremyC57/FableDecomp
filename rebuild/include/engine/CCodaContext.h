@@ -5,6 +5,9 @@
 #include "engine/CODA_PlatformTypes.h"
 #endif
 #include "engine/CCodaObjectBase.h"
+#ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
+#include "engine/CodaProcessingTypes.h"
+#endif
 #ifdef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
 #include "engine/CodaPlatformDesc.h"
 #endif
@@ -61,6 +64,12 @@ class CCodaContext : public CCodaObjectBase { public:
 class CCodaContext : public CCodaObject { public:
 #endif
 
+#ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
+    bool SetOutputConfig(COUTPUTCONFIG config, int speakerSeparation);
+private:
+    void SetValidSpeakers(COUTPUTCONFIG config);
+public:
+#endif
 #ifdef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
     void Commit();
 #endif

@@ -5701,10 +5701,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7SExpSpendUndo_00c3d7d0@@6B@	012b5870	00c3d7d0
 ??0CIcicleData@@QAE@XZ	00c42d60	00c3d970
 ??_7C3DAnimationUtil@@6B@	012b5ab0	00c3d970
-?AddChildPrimitive@CEngineInternalPrimitiveBase_00c3da00@@QAEJPAXJ@Z	00c3ea90	00c3da00
-?ApplySettings@CEnginePrimitive@@QAEXPAX@Z	00c3d710	00c3da00
-?g_lastError_0143bb48@@3JA	0143bb48	00c3da00
-?g_pfnReport_0143bbd4@@3P6GXJ@ZA	0143bbd4	00c3da00
 ??2CMorphAction_00c3dcd0@@SAPAXI@Z	00c3c360	00c3dcd0
 ??_7CMorphAction_00c3dcd0@@6B@	012b5a80	00c3dcd0
 ?Discard@CTCHeroStats_00c3dcd0@@QAEXPAUCAction_00c3dcd0@@@Z	00c3d660	00c3dcd0
@@ -10384,8 +10380,6 @@ _CODA_SetSourceVolume@8	00c35af0	00c27620
 ?PushFree@CNodePool_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	00c3ca00	00c3d6a0
 ?ReleaseResource@CScreenEvent_00c3d6a0@@QAEXXZ	00c40800	00c3d6a0
 ?RemoveActive@CNodePool_00c3d6a0@@QAEXPAUCScreenEvent_00c3d6a0@@@Z	00c3c9e0	00c3d6a0
-?g_speakerChannels_0139ca04@@3JA	0139ca04	00c3d710
-?g_speakerMask_0139ca08@@3JA	0139ca08	00c3d710
 _s_audioActive_0143bc14	0143bc14	00c3e760
 ?Process@CLevelMeter_00c3e800@@QAEXJJ@Z	00c547d0	00c3e800
 ?Seek@CPKRiffReader_00c427d0@@QAE_NJ@Z	00c426f0	00c427d0
@@ -10404,7 +10398,6 @@ __imp__strncmp	01440138	00c2ecd0
 ?g_audioSystem@@3UCAudioSystem@@A	0143bb58	00c334d0
 ?GetFirstInfo@CAudioDevice@@QAEKXZ	00c3ea60	00c33590
 ?GetSecondInfo@CAudioDevice@@QAEKXZ	00c3ea80	00c33590
-?Query@CAudioSystem@@QAE_NJJ@Z	00c3da00	00c335c0
 ?g_anchor_01443000@@3UCAnchor_01443000@@A	01443000	00c33770
 ?g_record_0143bc18@@3UCStaticRecord_0143bc18@@A	0143bc18	00c33770
 ?SetError@CAudioSystem@@QAEXJ@Z	00c3d090	00c33dc0
@@ -40875,3 +40868,6 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ?_M_clear@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@IAEXXZ	008e38d0	008e3aa0
 ??$?8$$CBVCThingPhysical@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z	00654cb9	0064fdb4
 ?SetGamePersistentSaveDataCompressed@CEntityRuntimePersistence@NThingManager@@QAEXJPBXKK@Z	00523910	00524ec0
+?SetOutputConfig@CCodaContext@@QAE_NW4COUTPUTCONFIG@@H@Z	00c3da00	00c335c0
+?SetOutputConfig@CSalPlatform@@QAEHW4COUTPUTCONFIG@@H@Z	00c3ea90	00c3da00
+?SetValidSpeakers@CCodaContext@@AAEXW4COUTPUTCONFIG@@@Z	00c3d710	00c3da00

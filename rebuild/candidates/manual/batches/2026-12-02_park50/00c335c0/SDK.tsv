@@ -1,0 +1,3 @@
+archive	object	definition
+CODAApi.lib	ApiGlobal.obj	_CODA_SetOutputConfig@8
+CODAApiDbg.lib	ApiGlobal.obj	_CODA_SetOutputConfig@8

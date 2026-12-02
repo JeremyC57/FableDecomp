@@ -7,4 +7,7 @@ typedef __int64 CREFTIME;
 #else
 typedef long long CREFTIME;
 #endif
+#ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
+#define C_ERR_PLATFORM (-8)
+#endif
 #endif

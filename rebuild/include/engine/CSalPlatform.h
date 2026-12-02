@@ -38,6 +38,9 @@ class CSalMixer;class CSalSw2DVoice;class CSalSw3DVoice;class CSalBaseReverb;cla
 // Layout: original complete SDK472-byte platform; native timerStart400 exactly.
 class CSalPlatform:public CSalContext {
 public:
+#ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
+ int SetOutputConfig(COUTPUTCONFIG config, int speakerSeparation);
+#endif
  bool ReadyToProcess();
  void ProcessXtc();
  int ProcessOutput();
