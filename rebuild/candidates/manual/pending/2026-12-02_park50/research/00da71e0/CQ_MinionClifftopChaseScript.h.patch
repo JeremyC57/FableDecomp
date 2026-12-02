@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CQ_MinionClifftopChaseScript.h
++++ b/rebuild/include/engine/CQ_MinionClifftopChaseScript.h
+@@ -25,6 +25,9 @@
+ class CQ_MinionClifftopChaseScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+ public:
+     virtual void RegisterMain();
++#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
++    void GuardChatter(CScriptThing Guard);
++#endif
+     virtual void Main();                                                 // 0x00DA34B0
+     virtual void Init();                                                 // 0x00DA3100
+     void WatchForTermination();                                          // 0x00DA3F40

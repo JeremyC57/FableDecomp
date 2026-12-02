@@ -1,0 +1,11 @@
+--- a/rebuild/include/engine/CScriptThing.h
++++ b/rebuild/include/engine/CScriptThing.h
+@@ -322,4 +322,8 @@
+ inline CScriptThing::~CScriptThing() { }
+ inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
+ #endif
++#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
++inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
++#endif
++
+ #endif // FABLE_ENGINE_CSCRIPTTHING_H

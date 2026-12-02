@@ -1,0 +1,5 @@
+unit	target	symbol	debt_or_exclusion
+00490494	0041a7e0	C2DBoxF(C2DVector const&, C2DExtentsF const&)	Existing pick-any beside NoDuplicates. Full 39-byte body and relocation list equal HEAD 0048e78e.
+00490494	0048db35	CUserProfileManager::IsSubtitlingEnabled	Existing pick-any beside NoDuplicates. Full 17-byte body and relocation list equal HEAD 00493281. HEAD 0088f890 emits a different 18-byte pick-any.
+00490494	00434870	CFadeInFadeOutBase::Update	Existing pick-any beside NoDuplicates in HEAD 0048e78e (90 bytes). The candidate's 95-byte pick-any equals the owner's full 95-byte body and all its relocations. R-WFM2-DUP.
+00490494	0048e0a2	CSubtitleRenderer::DrawBox	No landed owner in base eca15f8f22. The production-linked fixture supplies the PDB-named callee and verifies argument identity and the layer.

@@ -1,0 +1,5 @@
+candidate_symbol	physical_address	HEAD_witness	candidate_length	witness_length	selection	raw_bytes_equal	relocs_equal	selection_equal
+??4CDefClassBase@@QAEAAV0@ABV0@@Z	00431f10	00431ed0	102	102	2	True	True	True
+?GFRandom@@YIKKPAK@Z	004cdae0	0097a630	47	47	2	True	True	True
+??0CCardDef@@QAE@XZ	007d7a00	004fa0a9	18	18	2	True	True	True
+??1CCardDef@@UAE@XZ	007d7950	004fa0a9	5	5	2	True	True	True

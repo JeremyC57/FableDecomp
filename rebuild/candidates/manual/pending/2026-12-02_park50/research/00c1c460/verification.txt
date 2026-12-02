@@ -1,0 +1,5 @@
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?TransformPointThroughMirroredFrame@@YI?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z -> 00c1c330 labelled '_global::AIMatrixPointHelper_00c1c330'
+reloc RELOC_NAME: _CODA_3DSourceSetPosition@8 -> 00c33fd0 labelled 'SetVectorA'
+reloc RELOC_NAME: _CODA_Commit@0 -> 00c33690 labelled '_global::Static_OnPostViewportChanged_on_0143bb58_00c33690'
+strict_relocations BLOCKED

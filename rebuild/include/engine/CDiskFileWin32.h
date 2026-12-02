@@ -30,7 +30,7 @@ public:
     virtual void Write(const void*,long,CASuspendableProcess*);
     virtual void SetPosition(long);
     virtual void MovePosition(long);
-#ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#if defined(FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29) || defined(FABLE_RETAIL_TGA_DISK_POSITION_PASS29)
     virtual long GetPosition() const;
 #else
     virtual long GetPosition() const { return Position; }

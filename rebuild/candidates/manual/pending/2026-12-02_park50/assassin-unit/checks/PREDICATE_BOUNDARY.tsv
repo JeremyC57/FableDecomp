@@ -1,0 +1,11 @@
+table	slot	entry	target	verified_role
+CIsThingAlive	0	012c32f0	00cdf120	predicate operator()
+CIsThingAlive	1	012c32f4	00cdf130	predicate Clone
+CIsThingAlive	2	012c32f8	00cdf160	scalar deleting destructor
+CKG_Gate	0	012c32fc	00cdf240	CKG_Gate scalar deleting destructor
+CKG_Gate	1	012c3300	00cdf260	CKG_Gate Main
+CKG_Gate	2	012c3304	00cdebb0	CEntityScriptBase Init
+CKG_Gate	3	012c3308	00cdf230	CKG_Gate GetParentScript
+CKG_Gate	4	012c330c	00cdebc0	CEntityScriptBase OnPersist
+CKG_Gate	5	012c3310	00cdebd0	CEntityScriptBase OnPredicateFail
+CKG_Gate	6	012c3314	00cdebe0	entity script slot 6

@@ -1,0 +1,106 @@
+source /workspace/FableDecomp/rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/00acc490/00acc490.cpp leaf ?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z flags ['/O2', '/Oy', '/Gr', '/GS'] length 1888 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z -> 00acf420 labelled '_global::DeleteViaVtable0_00acf420'
+reloc RELOC_NAME: ?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z -> 00acf3b0 labelled '_global::DeleteViaVtable0_00acf3b0'
+reloc RELOC_NAME: ?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z -> 00ab9f70 labelled '_global::SetMember_dword0x2c_00ab9f70'
+reloc RELOC_NAME: ??$__destroy_aux@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@0ABU__false_type@0@@Z -> 00ad3830 labelled '_global::DestroyRange_CountedPointer_00ad3830'
+reloc RELOC_NAME: ?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z -> 00acf430 labelled '_global::DeleteViaVtable0_00acf430'
+strict_relocations BLOCKED
+behavior PASS
+copy	NOADDR	NOADDR	-	pickany	18	n	n	??0C2DVector@@QAE@MM@Z
+copy	NOADDR	NOADDR	-	pickany	17	n	n	?ToC2DVector@C3DVector@@QBE?AVC2DVector@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0C3DVector@@QAE@XZ
+copy	EQ	EQ	00405c10	pickany	5	n	n	??2@YAPAXIPAX@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0__false_type@std@@QAE@XZ
+copy	EQ	EQ	004292c0	pickany	44	n	n	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+copy	EQ	EQ	0041c830	pickany	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?GetA@COptimisedFace@QuadricOptimiserInternals@@QBEKXZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetB@COptimisedFace@QuadricOptimiserInternals@@QBEKXZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetC@COptimisedFace@QuadricOptimiserInternals@@QBEKXZ
+copy	NOADDR	NOADDR	-	pickany	10	n	n	?GetVertexIndex@COptimisedFace@QuadricOptimiserInternals@@QBEKK@Z
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetParent@CChunkedFileChunk@@QAEPAVCChunkedFileSuperChunk@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0C3DVertex2@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	23	n	n	?SetPosition@C3DVertex2@@QAEXABVC3DVector@@@Z
+copy	NOADDR	NOADDR	-	pickany	26	n	n	?SetNormal@C3DVertex2@@QAEXABVC3DVector@@@Z
+copy	NOADDR	NOADDR	-	pickany	18	n	n	?SetTextureCoord@C3DVertex2@@QAEXABVC2DVector@@@Z
+copy	NOADDR	NOADDR	-	pickany	6	n	n	?GetStaticChunkType@C3DMeshFileVerticesChunk@@SIPBDXZ
+copy	NOADDR	NOADDR	-	pickany	18	n	n	??0C3DVertexBlend2@@QAE@KM@Z
+copy	NOADDR	NOADDR	-	pickany	6	n	n	?GetStaticChunkType@C3DMeshFileGroupChunk@@SIPBDXZ
+copy	NOADDR	NOADDR	-	pickany	31	n	n	??0C3DTriangle2@@QAE@GGG@Z
+copy	NOADDR	NOADDR	-	pickany	16	n	n	?SetVertexIndex@C3DTriangle2@@QAEXKG@Z
+copy	NOADDR	NOADDR	-	pickany	6	n	n	?GetStaticChunkType@C3DMeshFileTrianglesChunk@@SIPBDXZ
+copy	NOADDR	NOADDR	-	pickany	29	n	n	?size@?$vector@VCOptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+copy	NOADDR	NOADDR	-	pickany	25	n	n	?size@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QBEIXZ
+copy	NOADDR	NOADDR	-	pickany	9	n	n	?size@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QBEIXZ
+copy	NOADDR	NOADDR	-	pickany	9	n	n	?size@?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QBEIXZ
+copy	NOADDR	NOADDR	-	pickany	53	n	n	??1?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??D?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@QBEAAVC3DMeshFileVerticesChunk@@XZ
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	53	n	n	??1?$CCountedPointer@VCChunkedFileChunk@@@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??C?$CCountedPointer@VCChunkedFileChunk@@@@QBEPAVCChunkedFileChunk@@XZ
+copy	NOADDR	NOADDR	-	pickany	9	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	62	n	n	??E?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@std@@QAEAAU01@XZ
+copy	NOADDR	NOADDR	-	pickany	53	n	n	??1?$CCountedPointer@VC3DMeshFileGroupChunk@@@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??C?$CCountedPointer@VC3DMeshFileGroupChunk@@@@QBEPAVC3DMeshFileGroupChunk@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??D?$CCountedPointer@VC3DMeshFileGroupChunk@@@@QBEAAVC3DMeshFileGroupChunk@@XZ
+copy	NOADDR	NOADDR	-	pickany	53	n	n	??1?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??C?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@QBEPAVC3DMeshFileTrianglesChunk@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?begin@?$vector@VCOptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCOptimisedVertex@QuadricOptimiserInternals@@XZ
+copy	NOADDR	NOADDR	-	pickany	17	n	n	??A?$vector@VCOptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCOptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEAAVCOptimisedVertex@QuadricOptimiserInternals@@I@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?begin@?$vector@VCOptimisedFace@QuadricOptimiserInternals@@V?$allocator@VCOptimisedFace@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCOptimisedFace@QuadricOptimiserInternals@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?begin@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCChunkedFileChunk@@@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?begin@?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QAEPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@XZ
+copy	NOADDR	NOADDR	-	pickany	12	n	n	??A?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QAEAAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@I@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??1?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@QAE@XZ
+copy	EQ	EQ	00acf420	pickany	11	y	y	?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z
+copy	NOADDR	NOADDR	-	pickany	6	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@std@@QBEAAU?$pair@$$CBKM@1@XZ
+copy	EQ	EQ	00acf3b0	pickany	11	y	y	?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z
+copy	EQ	EQ	00acf430	pickany	11	y	y	?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V1@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	11	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@1@@Z
+copy	NOADDR	NOADDR	-	pickany	8	n	n	?deallocate@?$__malloc_alloc@$0A@@std@@SIXPAXI@Z
+copy	NOADDR	NOADDR	-	pickany	5	n	n	??0?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@QAE@ABV01@@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??$?0VC3DMeshFileVerticesChunk@@@?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??$?0VC3DMeshFileGroupChunk@@@?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??$?0VC3DMeshFileTrianglesChunk@@@?$CCountedPointer@VCChunkedFileChunk@@@@QAE@ABV?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@@Z
+copy	NOADDR	NOADDR	-	pickany	23	n	n	?_M_set@?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@00@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0?$CCountedPointer@VC3DMeshFileGroupChunk@@@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	10	n	n	?allocate@?$__malloc_alloc_allocate@$0A@@std@@SIPAXI@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	??$max@I@std@@YIABIABI0@Z
+copy	NOADDR	NOADDR	-	pickany	73	n	n	??_G?$CCountedPointer@VC3DMeshFileGroupChunk@@@@QAEPAXI@Z
+copy	NOADDR	NOADDR	-	pickany	17	n	n	?At@?$CArray@VCOptimisedVertex@QuadricOptimiserInternals@@@@QAEAAVCOptimisedVertex@QuadricOptimiserInternals@@I@Z
+copy	NOADDR	NOADDR	-	pickany	17	n	n	??A?$CArray@VCOptimisedVertex@QuadricOptimiserInternals@@@@QAEAAVCOptimisedVertex@QuadricOptimiserInternals@@I@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	??A?$CArray@VCOptimisedFace@QuadricOptimiserInternals@@@@QAEAAVCOptimisedFace@QuadricOptimiserInternals@@I@Z
+copy	NOADDR	NOADDR	-	pickany	12	n	n	??A?$CArray@V?$CCountedPointer@VCChunkedFileChunk@@@@@@QAEAAV?$CCountedPointer@VCChunkedFileChunk@@@@I@Z
+copy	NOADDR	NOADDR	-	pickany	12	n	n	?At@?$CArray@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@@QAEAAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@I@Z
+copy	NOADDR	NOADDR	-	pickany	12	n	n	??A?$CArray@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@@QAEAAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@I@Z
+copy	NOADDR	NOADDR	-	pickany	78	n	n	??0?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@QAE@PAVC3DMeshFileVerticesChunk@@@Z
+copy	NOADDR	NOADDR	-	pickany	6	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@std@@QBEPAU?$pair@$$CBKM@1@XZ
+copy	NOADDR	NOADDR	-	pickany	78	n	n	??0?$CCountedPointer@VC3DMeshFileGroupChunk@@@@QAE@PAVC3DMeshFileGroupChunk@@@Z
+copy	NOADDR	NOADDR	-	pickany	78	n	n	??0?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@QAE@PAVC3DMeshFileTrianglesChunk@@@Z
+copy	NOADDR	NOADDR	-	pickany	14	n	n	?begin@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@2@XZ
+copy	NOADDR	NOADDR	-	pickany	11	n	n	?end@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@2@XZ
+copy	NOADDR	NOADDR	-	pickany	18	n	n	?deallocate@?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@QAEXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@I@Z
+copy	NOADDR	NOADDR	-	pickany	11	n	n	??0?$_STLP_alloc_proxy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V1@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@1@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@Z
+copy	NOADDR	NOADDR	-	pickany	21	n	n	??$_Construct@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V1@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@ABV1@@Z
+copy	NOADDR	NOADDR	-	pickany	28	n	n	?allocate@?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@QAEPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@IPBX@Z
+copy	NOADDR	NOADDR	-	pickany	50	n	n	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@00ABU__false_type@0@@Z
+copy	NOADDR	NOADDR	-	pickany	46	n	n	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z
+copy	NOADDR	NOADDR	-	pickany	53	n	n	??$_Destroy@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@Z
+copy	NOADDR	NOADDR	-	pickany	14	n	n	?begin@?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@2@XZ
+copy	NOADDR	NOADDR	-	pickany	11	n	n	?end@?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@2@XZ
+copy	NOADDR	NOADDR	-	pickany	14	n	n	??1?$_Vector_base@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	15	n	n	??0?$_Vector_base@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@1@@Z
+copy	EQ	EQ	00ad3830	pickany	76	y	y	??$__destroy_aux@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@0ABU__false_type@0@@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	??0?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@1@@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	??$__destroy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V1@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@00@Z
+copy	NOADDR	NOADDR	-	pickany	13	n	n	??$_Destroy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@0@Z
+copy	NOADDR	NOADDR	-	pickany	37	n	n	?_M_clear@?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@IAEXXZ
+copy	NOADDR	NOADDR	-	pickany	37	n	n	??1?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	218	n	n	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@ABV3@ABU__false_type@2@I_N@Z
+copy	NOADDR	NOADDR	-	pickany	37	n	n	??1?$CArray@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	13	n	n	??0?$CArray@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	64	n	n	?push_back@?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@QAEXABV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@Z

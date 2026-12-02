@@ -1,0 +1,39 @@
+--- a/rebuild/include/engine/CQ_UndeadRisingScript.h
++++ b/rebuild/include/engine/CQ_UndeadRisingScript.h
+@@ -47,7 +47,11 @@
+     bool MissionSucceeded;                                               // +0x52
+     bool MissionFailed;                                                  // +0x53
+     bool LightsActivated[8];                                             // +0x54
+-    enum { QUEST_STATUS_NOT_STARTED, QUEST_STATUS_COLLECTING_TOKENS, QUEST_STATUS_FIGHTING_BOSSES, QUEST_STATUS_COMPLETED } quest_status;   // +0x5c
++#ifdef FABLE_RETAIL_UNDEAD_RISING_FIREFLY_PASS29
++    enum { NOT_ACTIVE, GRUNT_BATTLE, BOSS_BATTLE, FINISHED } quest_status;
++#else
++    enum { QUEST_STATUS_NOT_STARTED, QUEST_STATUS_COLLECTING_TOKENS, QUEST_STATUS_FIGHTING_BOSSES, QUEST_STATUS_COMPLETED } quest_status;
++#endif   // +0x5c
+     std::vector<CScriptThing> activation_points;                         // +0x60
+     std::vector<CScriptThing> boss_points;                               // +0x6c
+     class CUndeadRisingFirefly;                                          // Alloc 0x00E0C970
+@@ -57,7 +61,22 @@
+     class CUndeadRisingCentre;                                           // Alloc 0x00E0D760
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_UndeadRisingScript) == 0x78);
++FABLE_STATIC_ASSERT_AT(60, sizeof(NScript::CQ_UndeadRisingScript) == 0x78);
++#ifdef FABLE_RETAIL_UNDEAD_RISING_FIREFLY_PASS29
++namespace NScript {
++class CQ_UndeadRisingScript::CUndeadRisingFirefly : public CEntityScriptBase {
++public:
++    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_UndeadRisingScript&, CScriptDataBase*, const CScriptThing&);
++    virtual CScriptBase* GetParentScript() const;
++private:
++    virtual void Main();
++    virtual void Init();
++protected:
++    CQ_UndeadRisingScript& ParentClass;
++    CQ_SunnyvaleMasterData* PMasterData;
++};
++}
++#endif
+
+ #endif // FABLE_RETAIL_NSCRIPT
+ #endif // FABLE_ENGINE_CQ_UNDEADRISINGSCRIPT_H

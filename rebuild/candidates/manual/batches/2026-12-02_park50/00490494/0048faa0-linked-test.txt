@@ -1,0 +1,5 @@
+0048faa0.cpp
+
+LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+0048faa0_TEST PASS (24 argument identity cases)

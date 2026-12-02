@@ -1,0 +1,3 @@
+primary RELOCATION_MATCH
+reloc RELOC_ALIAS: __CxxThrowException@8 -> 00bfeb84 is the import thunk 'MSVCR71.DLL::_CxxThrowException'
+strict_relocations BLOCKED

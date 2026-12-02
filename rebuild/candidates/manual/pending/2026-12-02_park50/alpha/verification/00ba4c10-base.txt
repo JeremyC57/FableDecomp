@@ -1,0 +1,55 @@
+source /workspace/FableDecomp/rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/00ba4c10/00ba4c10.cpp leaf ?PreloadPrimitive@CEnginePrimitiveManagerStaticMeshesBase@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z flags ['/Gr', '/d2inlT400'] length 1159 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+strict_relocations BLOCKED
+behavior PASS
+copy	NOADDR	NOADDR	-	pickany	9	n	n	@sqrtf@4
+copy	NOADDR	NOADDR	-	pickany	7	n	n	?sqrt@@YAMM@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0C3DVector@@QAE@MMM@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0C3DVector@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	35	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	31	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+copy	EQ	EQ	00c25970	pickany	33	n	n	?GetMagnitude@C3DVector@@QBEMXZ
+copy	NOADDR	NOADDR	-	pickany	86	n	n	?TransformPoint@CMatrix3x4@@QBEXAAVC3DVector@@@Z
+copy	EQ	EQ	004038c0	pickany	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+copy	EQ	EQ	00401400	pickany	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+copy	NOADDR	NOADDR	-	pickany	7	n	n	?GetTextureBank@CMeshDataBank@@QBEPBVCGraphicDataBank@@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?PeekBank@CMeshDataBankEntry@@IBEPBVCMeshDataBank@@XZ
+copy	NOADDR	NOADDR	-	pickany	23	n	n	?GetCenter@C3DBoundingSphere@@QBE?BVC3DVector@@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetRadius@C3DBoundingSphere@@QBEMXZ
+copy	NOADDR	NOADDR	-	pickany	10	n	n	?PeekTextureBank@C3DMeshInfo@@QBEPBVCGraphicDataBank@@XZ
+copy	NOADDR	NOADDR	-	pickany	11	n	n	?GetLODError@C3DMeshInfo@@QBEMK@Z
+copy	NOADDR	NOADDR	-	pickany	30	n	n	?HasLOD@C3DMeshInfo@@QBE_NK@Z
+copy	NOADDR	NOADDR	-	pickany	31	n	n	??0C3DBoundingSphere@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?IsDegenerateTriangles@C3DMeshMaterial@@QBE_NXZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetDiffuseMapBankIndex@C3DMeshMaterial@@QBEKXZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetBumpMapBankIndex@C3DMeshMaterial@@QBEKXZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetReflectionMapBankIndex@C3DMeshMaterial@@QBEKXZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetMaterialIndex@CStaticBlock@N3DPrimitive@@QBEJXZ
+copy	NOADDR	NOADDR	-	pickany	30	n	n	?GetBoundingSphere@C3DPrimitive2@@QBE?AVC3DBoundingSphere@@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetAverageTextureStretch@C3DPrimitive2@@QBEMXZ
+copy	NOADDR	NOADDR	-	pickany	15	n	n	?GetStaticBlock@C3DPrimitive2@@QAEPAVCStaticBlock@N3DPrimitive@@K@Z
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetStaticBlockCount@C3DPrimitive2@@QBEKXZ
+copy	NOADDR	NOADDR	-	pickany	21	n	n	?GetMaterial@C3DMesh2@@QBEPBVC3DMeshMaterial@@K@Z
+copy	NOADDR	NOADDR	-	pickany	7	n	n	?GetPrimitiveCount@C3DMesh2@@QBEKXZ
+copy	NOADDR	NOADDR	-	pickany	21	n	n	?GetPrimitive@C3DMesh2@@QBEPAVC3DPrimitive2@@K@Z
+copy	NOADDR	NOADDR	-	pickany	5	n	n	?GetWidth@CGraphicInfo@@QBEKXZ
+copy	EQ	EQ	0048d940	pickany	58	n	n	?GFFloatToLongFloor@@YIJM@Z
+copy	NOADDR	NOADDR	-	pickany	11	n	n	?GFGetTopBitInByte@@YIKE@Z
+copy	NOADDR	NOADDR	-	pickany	12	n	n	?GetLODErrorTolerance@CEnginePrimitiveRenderUtil@@SIMXZ
+copy	NOADDR	NOADDR	-	pickany	12	n	n	?GetLODVirtualScreenSizeFOVAdjusted@CEnginePrimitiveRenderUtil@@SIMXZ
+copy	NOADDR	NOADDR	-	pickany	12	n	n	?GetMipmapSizeMultiplier@CEnginePrimitiveRenderUtil@@SIMXZ
+copy	NOADDR	NOADDR	-	pickany	100	n	n	?GetAppropriateLOD@CEnginePrimitiveManagerMeshBase@@SIKPBVC3DMeshInfo@@MMM@Z
+copy	NOADDR	NOADDR	-	pickany	16	n	n	??0?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+copy	EQ	EQ	00a36ec0	pickany	53	n	n	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??C?$CCountedPointer@$$CBVC3DMesh2@@@@QBEPBVC3DMesh2@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??C?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBEPAVCMeshData@C3DMeshInfo@@XZ
+copy	NOADDR	NOADDR	-	pickany	10	n	n	?IsNull@?$CIVCountedPointer@VCMeshData@C3DMeshInfo@@@@QBE_NXZ
+copy	NOADDR	NOADDR	-	pickany	10	n	n	?IsNull@?$CIVCountedPointer@VC3DMeshLODInfo@@@@QBE_NXZ
+copy	NOADDR	NOADDR	-	pickany	14	n	n	??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z
+copy	NOADDR	NOADDR	-	pickany	25	n	n	?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ
+copy	NOADDR	NOADDR	-	pickany	30	n	n	?GetBoundingSphere@C3DMeshInfo@@QBE?AVC3DBoundingSphere@@XZ
+copy	NOADDR	NOADDR	-	pickany	44	n	n	?GetBestCurrentDetailLevel@C3DMeshInfo@@QBEKXZ
+copy	NOADDR	NOADDR	-	pickany	60	n	n	?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z
+copy	EQ	EQ	00ba9cb0	pickany	403	n	n	?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC3DMeshMaterial@@PBVCGraphicDataBank@@@Z

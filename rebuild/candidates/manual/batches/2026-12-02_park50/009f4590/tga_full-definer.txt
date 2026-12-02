@@ -1,0 +1,36 @@
+## set 0: 36 objects, duplicates 14
+  DUP ??1CDiskFileWin32@@UAE@XZ 004a21f0.obj 00401630.obj;
+  DUP ??1CDiskFileWin32@@UAE@XZ 009b08c0.obj 00401630.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f3010.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f33e0.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f37e0.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f3b00.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f3da0.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f40a0.obj 009f2f90.obj;
+  DUP ?GetHeight@CSurface@@QBEKXZ 009f3b00.obj 00415bf0.obj;
+  DUP ?GetHeight@CSurface@@QBEKXZ 009f3da0.obj 00415bf0.obj;
+  DUP ?GetWidth@CSurface@@QBEKXZ 009f3b00.obj 00415bd0.obj;
+  DUP ?GetWidth@CSurface@@QBEKXZ 009f3da0.obj 00415bd0.obj;
+  DUP ?fill@std@@YIXPAE0ABE@Z 009afb90.obj 0047ce40.obj;
+  DUP ?fill@std@@YIXPAE0ABE@Z 00a4efc0.obj 0047ce40.obj;
+## set 1: 37 objects, duplicates 19
+  DUP ??1CDiskFileWin32@@UAE@XZ 004a21f0.obj 00401630.obj;
+  DUP ??1CDiskFileWin32@@UAE@XZ 009b08c0.obj 00401630.obj;
+  DUP ??1CDiskFileWin32@@UAE@XZ 009f4590.obj 00401630.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f3010.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f33e0.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f37e0.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f3b00.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f3da0.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f40a0.obj 009f2f90.obj;
+  DUP ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 009f4590.obj 009f2f90.obj;
+  DUP ?GetHeight@CSurface@@QBEKXZ 009f3b00.obj 00415bf0.obj;
+  DUP ?GetHeight@CSurface@@QBEKXZ 009f3da0.obj 00415bf0.obj;
+  DUP ?GetHeight@CSurface@@QBEKXZ 009f4590.obj 00415bf0.obj;
+  DUP ?GetWidth@CSurface@@QBEKXZ 009f3b00.obj 00415bd0.obj;
+  DUP ?GetWidth@CSurface@@QBEKXZ 009f3da0.obj 00415bd0.obj;
+  DUP ?GetWidth@CSurface@@QBEKXZ 009f4590.obj 00415bd0.obj;
+  DUP ?fill@std@@YIXPAE0ABE@Z 009afb90.obj 0047ce40.obj;
+  DUP ?fill@std@@YIXPAE0ABE@Z 009f4590.obj 0047ce40.obj;
+  DUP ?fill@std@@YIXPAE0ABE@Z 00a4efc0.obj 0047ce40.obj;
+## added by set 1: 0

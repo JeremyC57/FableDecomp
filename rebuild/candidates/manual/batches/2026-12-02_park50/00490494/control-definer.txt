@@ -1,0 +1,5 @@
+## set 0: 1 objects, duplicates 0
+## set 1: 2 objects, duplicates 1
+  DUP ?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z planted_duplicate.obj 00490494.obj;
+## added by set 1: 1
+  NEWDUP ?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z planted_duplicate.obj 00490494.obj;

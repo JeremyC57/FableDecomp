@@ -1,0 +1,16 @@
+source /workspace/FableDecomp/rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/004184bd/004184bd.cpp leaf ?Init@CMainGameComponent@@UAEXXZ flags ['/O2', '/Oy'] length 1285 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?DELTA_NOTIONAL_ZERO@@3MB -> 0129ba3c labelled '?g_NormaliseEpsilon@@3MB'
+reloc RELOC_NAME: ?Set@CGameDefinitionManager@@SIXPAV1@@Z -> 0044c71f labelled 'CEngineSubPrimitiveBase::operator_new'
+reloc RELOC_NAME: ?reset@?$scoped_ptr@VCGamePlayerInterface@@@boost@@QAEXPAVCGamePlayerInterface@@@Z -> 004193c4 labelled 'CCountedPointer<CEditTransactionBase>::DeleteData'
+strict_relocations BLOCKED
+behavior PASS
+copy	NOADDR	NOADDR	-	pickany	13	n	n	?SetAutoSaveCheckPointExists@CWorld@@QAEX_N@Z
+copy	NOADDR	NOADDR	-	pickany	7	n	n	?GetRefreshRate@CDisplayManager@@QBEJXZ
+copy	NOADDR	NOADDR	-	pickany	23	n	n	?SetAppReinitFunc@CSystemManager@@QAEXP6IXPAX@Z0@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??D?$scoped_ptr@VCPlayerManager@@@boost@@QBEAAVCPlayerManager@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??D?$scoped_ptr@VCWorld@@@boost@@QBEAAVCWorld@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ
+copy	NOADDR	NOADDR	-	pickany	7	n	n	?PeekDebugFont@CMainGameComponent@@QBEABVCFontBank@@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ

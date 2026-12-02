@@ -1,0 +1,5 @@
+## set 0: 17 objects, duplicates 2
+  DUP ?Alloc@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d059b0.obj 00d05910.obj;
+  DUP ?Alloc@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z 00d06080.obj 00d05fe0.obj;
+## set 1: 19 objects, duplicates 0
+## added by set 1: 0

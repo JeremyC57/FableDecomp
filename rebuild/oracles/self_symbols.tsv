@@ -2135,7 +2135,7 @@ address	symbol	status	leaf_given
 0048f6bd	?GetTextFromTextTag@CSubtitleRenderer@@AAE_NABVCWideString@@AAV2@@Z	RELOCATION_MATCH	GetTextFromTextTag
 0048f7c0	?SetButton1OverrideText@CSubtitleRenderer@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	SetButton1OverrideText
 0048f881	?SetButton2OverrideText@CSubtitleRenderer@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	SetButton2OverrideText
-0048faa0	?DrawBox@CSubtitleRenderer@@QAEXJABVCBoxStyle@@ABVC2DBoxF@@@Z	RELOCATION_MATCH	DrawBox@CSubtitleRenderer
+0048faa0	?DrawTextBox@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@@Z	RELOCATION_MATCH	?DrawTextBox@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@@Z
 004908da	?SetCutsceneActionMode@CSubtitleRenderer@@QAEX_NABVCCharString@@@Z	RELOCATION_MATCH	SetCutsceneActionMode
 00490927	?IsAllowedToSetText@CSubtitleRenderer@@QBE_N_N@Z	RELOCATION_MATCH	?IsAllowedToSetText@CSubtitleRenderer@@QBE_N_N@Z
 00490a22	?IsInInteractiveState@CSubtitleRenderer@@QBE_NXZ	RELOCATION_MATCH	?IsInInteractiveState@CSubtitleRenderer@@QBE_NXZ
@@ -18360,7 +18360,7 @@ address	symbol	status	leaf_given
 009f2ec0	?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z	MATCH	?InitialiseFromPreallocatedSurface@CSurface@@QAEXPAUIDirect3DSurface9@@_N@Z
 009f2f10	?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z	MATCH	?InitialiseFromTextureMipmap@CSurface@@QAEXPAUIDirect3DSurface9@@@Z
 009f3220	?CopyC2DVector@@YI?AVC2DVector@@ABV1@J@Z	MATCH	CanMove
-009f3230	?InitialiseAsImage@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@_N@Z	RELOCATION_MATCH	InitialiseAsImage
+009f3230	?InitialiseAsImage@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@_N@Z	RELOCATION_MATCH	?InitialiseAsImage@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@_N@Z
 009f32a0	?InitialiseAsDepthBuffer@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@W4ESurfaceMultisampleType@@_N@Z	RELOCATION_MATCH	InitialiseAsDepthBuffer
 009f3310	?InitialiseAsRenderTarget@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@J_N2@Z	RELOCATION_MATCH	InitialiseAsRenderTarget
 009f3390	?GetPitch@CSurface@@QBEKXZ	RELOCATION_MATCH	?GetPitch@CSurface@@QBEKXZ
@@ -28885,3 +28885,7 @@ address	symbol	status	leaf_given
 007df610	??0CTCWallMountEffects@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCWallMountEffects@@QAE@AAVCThing@@@Z
 00a53c50	?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@Z	RELOCATION_MATCH	?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@Z
 0054eac0	??1CViewport@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CViewport@NUISystem@@UAE@XZ
+00490494	?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+009f3010	?ReadOnlyLock@CSurface@@QBE?AVCSurfaceLockedRect@@K@Z	MATCH	?ReadOnlyLock@CSurface@@QBE?AVCSurfaceLockedRect@@K@Z
+009f4590	?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z	RELOCATION_MATCH	?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z
+0041be70	?Clear@CEnginePrimitiveHandle@@QAEXXZ	MATCH	?Clear@CEnginePrimitiveHandle@@QAEXXZ

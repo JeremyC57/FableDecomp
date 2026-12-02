@@ -1,0 +1,15 @@
+type	size	offset	stored_type	field
+CSurfaceLockedRect	16	0	C2DExtentsI	Dimensions
+CSurfaceLockedRect	16	8	long	Pitch
+CSurfaceLockedRect	16	12	uchar *	PMem
+CRGBALong	4	0	uchar	B
+CRGBALong	4	1	uchar	G
+CRGBALong	4	2	uchar	R
+CRGBALong	4	3	uchar	A
+CATGAPixel	4	0	uchar	B
+CATGAPixel	4	1	uchar	G
+CATGAPixel	4	2	uchar	R
+CATGAPixel	4	3	uchar	A
+CNATGAPixel	3	0	uchar	B
+CNATGAPixel	3	1	uchar	G
+CNATGAPixel	3	2	uchar	R

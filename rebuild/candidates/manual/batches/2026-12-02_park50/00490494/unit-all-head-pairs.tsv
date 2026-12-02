@@ -1,0 +1,5 @@
+unit	candidate	owner	symbol	old_witness	old_selection	new_selection	owner_selection	new_size	old_size	full_bytes_equal	full_relocations_equal
+subtitle	00490494	0041a7e0	??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z	0048e78e	2	2	1	39	39	True	True
+subtitle	00490494	0048db35	?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ	00493281	2	2	1	17	17	True	True
+subtitle	00490494	0048db35	?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ	0088f890	2	2	1	17	18	False	True
+subtitle	00490494	00434870	?Update@CFadeInFadeOutBase@@QAEXM@Z	0048e78e	2	2	1	95	90	False	False

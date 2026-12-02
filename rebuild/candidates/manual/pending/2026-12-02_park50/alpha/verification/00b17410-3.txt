@@ -1,0 +1,3 @@
+source /workspace/fable-lane/park50/alpha/src/00b17410.cpp leaf ?CollectUpdateParameters@CPSCOrbit@NParticleEngine@@UAEXAAV?$CParticleUpdateParameters@KK@2@ABK@Z flags ['/Gr'] length 459 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary DIFFER(459v459)

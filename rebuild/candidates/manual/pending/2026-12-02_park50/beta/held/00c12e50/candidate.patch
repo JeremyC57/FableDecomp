@@ -1,0 +1,29 @@
+--- a/rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012117a5/012117a5.cpp
++++ b/rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012117a5/012117a5.cpp
+@@ -1,4 +1,4 @@
+-// 012117a5 CSoundEventManager::PlayStreamed parent00c12e50 and generated cleanup
++// CSoundEventManager::PlayStreamed -- reuse a resident driver or queue a block-aligned stream read.
+ // Grade: DIFFER(741v741) -- required parent has13 nonrelocated byte differences: one offset-store order
+ // Leaf: ?PlayStreamed@CSoundEventManager@@UAEJPAVCStreamSoundBank@@JKPBUInput@@@Z
+ // Flags: /EHsc
+@@ -7,17 +7,16 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+ #define FABLE_RETAIL_CSOUNDEVENTGROUP
+ #define FABLE_RETAIL_LIBPK_STREAM_BUFFER_PASS22
++#include <new>
+ #include "libpk/CSoundEventManager.h"
+ #include "libpk/CPooledResource.h"
+ #include "libpk/CSoundEventGroup.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;
+-void* __cdecl operator new(unsigned int);
+-void __cdecl operator delete(void*);
++extern PKCCriticalSection g_settingsLock;
+
+ long CSoundEventManager::PlayStreamed(CStreamSoundBank* bank, long position, unsigned long size, const Input* settings)
+ {
+-    PKCProtectionInstance lock(&g_lock_0143bb14);
++    PKCProtectionInstance lock(&g_settingsLock);
+     if (bank->m_pStream == 0)
+         return -1;
+     void* sample = bank->m_samples.FindByKey(&position);

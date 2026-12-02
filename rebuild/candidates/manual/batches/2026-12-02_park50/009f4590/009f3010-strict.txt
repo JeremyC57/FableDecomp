@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009f3010   MATCH            PASS   ReadOnlyLock
+
+WINS: 1
+  009f3010 MATCH CSurface::?ReadOnlyLock@CSurface@@QBE?AVCSurfaceLockedRect@@K@Z

@@ -1,0 +1,4 @@
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	EQ_AMBIG	NEQ	0099a470	pickany	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+copy	NEQ	NEQ	00e241b0	pickany	14	n	n	??1CIsThingAlive@NScript@@UAE@XZ

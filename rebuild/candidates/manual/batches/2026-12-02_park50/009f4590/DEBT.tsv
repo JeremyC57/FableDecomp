@@ -1,0 +1,10 @@
+unit	target	symbol	debt_or_exclusion
+009f4590	009f3010	CSurface::ReadOnlyLock	Ported owner and new caller both emit selection 2. 144/144 raw equal.
+009f4590	009f3230	CSurface::InitialiseAsImage	Ported owner and new caller both emit selection 2. 107/107 strict match.
+009f4590	00401630	CDiskFileWin32::~CDiskFileWin32	Existing pick-any beside NoDuplicates. 30 bytes and all relocations identical to HEAD 009b08c0 and 004a21f0.
+009f4590	0047ce40	std::fill(unsigned char*, unsigned char*, unsigned char const&)	Existing pick-any beside NoDuplicates. 46 bytes and all relocations identical to HEAD 009afb90 and 00a4efc0.
+009f4590	009f2f90	CSurface::GetDimensions	Existing pick-any beside NoDuplicates. 39 bytes and all relocations identical to HEAD 009f33e0, 009f37e0, 009f3b00, 009f3da0 and 009f40a0.
+009f4590	00415bd0	CSurface::GetWidth	Unreached 24-byte pick-any differs from target and equals HEAD 009f3b00 and 009f3da0 including relocations. Documented AUTH30 debt.
+009f4590	00415bf0	CSurface::GetHeight	Unreached 24-byte pick-any differs from target and equals HEAD 009f3b00 and 009f3da0 including relocations. Documented AUTH30 debt.
+009f4590	0041c9c0	CSurface scalar deleting destructor	R-LINKORDER-1 expressly names this row. 58-byte generated copy equals HEAD 009f3da0 including relocations. Earlier HEAD 004979a0 supplies the 36-byte retail copy.
+009f4590	0099a300	CAFile::~CAFile	Folded alias of CBaseClassNonCopyable::~CBaseClassNonCopyable. Unreached 5-byte thunk, documented in AUTH30 c0/ESCALATE.md.

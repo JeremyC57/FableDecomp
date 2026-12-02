@@ -1,0 +1,2 @@
+parent 00c298d0 COFF section size 542 start offset 364 remaining bytes 178 masked mismatches 0
+The two neighbouring handler entry addresses are inside this one compiled function. The catch at 0x00c29a3c is followed by ordinary control flow in the same parent section.

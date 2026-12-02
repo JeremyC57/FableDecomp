@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0048faa0   RELOCATION_MATCH PASS   DrawTextBox
+
+WINS: 1
+  0048faa0 RELOCATION_MATCH CSubtitleRenderer::?DrawTextBox@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@@Z

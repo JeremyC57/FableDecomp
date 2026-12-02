@@ -1,0 +1,19 @@
+OK   0099a300 +31b   split_pdb_multi  ??1CBaseClassNonCopyable@@MAE@XZ   [landed: ??1CAFile@@UAE@XZ,??1CBaseClass@NFactory006ac910@@UAE@XZ,??1CBaseClass@N_0099a300@@UAE@XZ,??1CBaseClassNonCopyable@@QAE@XZ,??1CBaseClassNonCopyable@@UAE@XZ,??1C]
+OK   0099a560 +2bd   agree_pdb        ?SetLength@CDiskFileWin32@@UAEXJ@Z
+OK   0099a920 +309   split_fixable    ?Close@CDiskFileWin32@@UAEXXZ   [landed: ?Member599270@@YIXPAX@Z]
+OK   0099aa90 +2d1   split_fixable    ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z   [landed: ?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z]
+OK   0099ad80 +2a8   agree_pdb        ??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z
+OK   0099b510 +312   split_fixable    ??1CWideString@@QAE@XZ   [landed: ?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ,@SubMemberDtor@4]
+OK   009e3790 +88    agree_pdb        ?Initialise@CPixelFormat@@QAEXJJJJ_N@Z
+OK   009e3800 +21b   split_fixable    ?GetByteColourDepth@CPixelFormat@@QBEKXZ   [landed: ?CPixelFormat_GetByteColourDepth@@YIKPAVCPixelFormat@@@Z]
+OK   009f3010 +db    agree_pdb        ?ReadOnlyLock@CSurface@@QBE?AVCSurfaceLockedRect@@K@Z
+OK   009f3230 +ac    agree_pdb        ?InitialiseAsImage@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@_N@Z
+OK   009f37e0 +ba    agree_pdb        ?CopyFromSurface@CSurface@@QAEXPBVC2DBoxI@@ABV1@0K@Z
+OK   009f4590 self   agree_pdb        ?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z
+OK   00bfe9f9 +353   agree_pdb        @__security_check_cookie@4
+OK   00bfea0e +195   agree_std        _malloc
+OK   00bfea14 +329   agree_std        _free
+OK   0122d06c +304   split_fixable    ??_7CDiskFileWin32@@6B@   [landed: ?CDiskFileWin32_vftable@@3PBXB]
+OK   0122f84c +33c   split_fixable    ??_7CSurface@@6B@   [landed: ?CSurface_vftable@@3PBXB,?g_CSurfaceVtable@@3PAPAXA]
+DEBT 0139c8a8 +7     agree_unverified ___security_cookie
+NAME_GATE PASS

@@ -37864,7 +37864,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ?_M_increment@@YAPAUSMapNode@@PAU1@@Z	004292c0	00463334
 ?clear@CStringLongMap@@QAEXXZ	0043027a	00463334
 ?insert_equal@CStringLongMap@@QAE?AUCStringLongIterator@@ABUCStringLongPair@@@Z	004636cf	00463334
-?DrawBox@@YIXJABVCBoxStyle@@ABVC2DBoxF@@J@Z	0048e0a2	0048faa0
 ?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@J@Z	00820b80	004fe510
 ?_Rb_tree_rebalance_for_erase@std@@YAPAU_Rb_tree_node_base@1@PAU21@AAPAU21@11@Z	0042a34e	0052d940
 ??$__find@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	00534f20	00531b40
@@ -40796,3 +40795,8 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ??4CSimVoice@@QAEAAV0@ABV0@@Z	0046313e	0046311f
 ??0CUIDef@NUISystem@@QAE@XZ	0062fe60	00433670
 ??RCThingFilter_IsOnFire@@QBE_NABVCThing@@@Z	006a8a80	00936070
+?DrawButtonGraphics@CSubtitleRenderer@@AAE_NABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@_N@Z	0048e78e	00490494
+?DrawButtonText@CSubtitleRenderer@@AAE_NABVC2DVector@@_N@Z	0048fab6	00490494
+?DrawTextBox@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@@Z	0048faa0	00490494
+?DrawTextPrimitives@CSubtitleRenderer@@AAE?AVC2DBoxF@@ABVCEnginePrimitivePrepareInfo@@ABV2@1@Z	004900f5	00490494
+?DrawBox@CSubtitleRenderer@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z	0048e0a2	0048faa0

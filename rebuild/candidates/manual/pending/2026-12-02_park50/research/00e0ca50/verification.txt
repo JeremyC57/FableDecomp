@@ -1,0 +1,3 @@
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	NEQ	NEQ	008ab980	pickany	51	y	y	??4CScriptThing@@QAEAAV0@ABV0@@Z

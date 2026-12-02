@@ -1,0 +1,9 @@
+target	symbol	caller_size	witness	witness_size	same_object_bytes	same_relocation_names_offsets_types	witness_selection
+00415bd0	?GetWidth@CSurface@@QBEKXZ	24	009f3b00	24	True	True	2
+00415bd0	?GetWidth@CSurface@@QBEKXZ	24	009f3da0	24	True	True	2
+00415bd0	?GetWidth@CSurface@@QBEKXZ	24	00415bd0	18	False	False	1
+00415bf0	?GetHeight@CSurface@@QBEKXZ	24	009f3b00	24	True	True	2
+00415bf0	?GetHeight@CSurface@@QBEKXZ	24	009f3da0	24	True	True	2
+00415bf0	?GetHeight@CSurface@@QBEKXZ	24	00415bf0	19	False	False	1
+0041c9c0	??_GCSurface@@UAEPAXI@Z	58	009f3da0	58	True	True	2
+0041c9c0	??_GCSurface@@UAEPAXI@Z	58	004979a0	36	False	False	2

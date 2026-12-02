@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009f3230   RELOCATION_MATCH PASS   InitialiseAsImage
+
+WINS: 1
+  009f3230 RELOCATION_MATCH CSurface::?InitialiseAsImage@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@_N@Z

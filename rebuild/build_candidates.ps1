@@ -260739,8 +260739,9 @@ $catalog = @(
     [pscustomobject]@{
         Address = '0048faa0'
         Module = 'CSubtitleRenderer'
-        Source = '00/48/CSubtitleRenderer_DrawBox_0048faa0.cpp'
-        TestSource = '00/48/CSubtitleRenderer_DrawBox_0048faa0_test.cpp'
+        Source = '00/48/CSubtitleRenderer_DrawTextBox_0048faa0.cpp'
+        TestSource = '00/48/CSubtitleRenderer_DrawTextBox_0048faa0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0048faa0_TEST PASS'
     }
     [pscustomobject]@{
@@ -405997,6 +405998,22 @@ $catalog = @(
         Source = '00/54/NUISystemCViewport_CViewport_0054eac0.cpp'
         TestSource = '00/54/NUISystemCViewport_CViewport_0054eac0_test.cpp'
         PassPattern = '0054eac0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00490494'
+        Module = 'CSubtitleRenderer'
+        Source = '00/49/CSubtitleRenderer_DrawPreparePrimitivesForEngine_00490494.cpp'
+        TestSource = '00/49/CSubtitleRenderer_DrawPreparePrimitivesForEngine_00490494_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00490494_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009f4590'
+        Module = 'CSurface'
+        Source = '00/9f/CSurface_SaveAsTGA_009f4590.cpp'
+        TestSource = '00/9f/CSurface_SaveAsTGA_009f4590_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy /Gr /GS'
+        PassPattern = '009f4590_TEST PASS'
     }
 )
 

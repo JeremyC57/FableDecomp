@@ -1,0 +1,21 @@
+OK   00a155c0 +26a   split_fixable    ??$remove_if@VCIsNavigator@@@?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAEXVCIsNavigator@@@Z   [landed: ?Notify@SubObject@@QAEXPAX@Z,?remove_if@CNavigatorList@@QAEXVCIsNavigator@@@Z]
+OK   00a1a7e0 +101   agree_pdb        ?GetIntersectionPointsBetweenNodes@CNavigatorAStar@@ABE?AU?$pair@VC2DVector@@V1@@std@@ABVCANavQuadTreeNode@@0M@Z
+OK   00a1cc30 self   agree_pdb        ?ConstructFinalRoute@CNavigatorAStar@@AAEXPBVCAStarState@1@@Z
+FAIL 00a21640 +222   split_unknown    ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@U?$_Select1st@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@@@2@@Z   [landed: ?Detach_00a21640@CTCCarryable@@QAEXI@Z,?Erase@CRetailTree_erase00a21640@@QAEXPAUnode@1@@Z,?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCAStarState@CNavigatorAStar@@@std@]
+OK   00a75b30 +113   agree_pdb        ?GetSize@CANavQuadTreeNode@@QBEMXZ
+OK   00bfea0e +133   agree_std        _malloc
+OK   00bfea14 +5d    agree_std        _free
+OK   00bfeae6 +250   agree_std        _memmove
+DEBT 013d27b0 +25e   agree_unverified ?NumberOfPeopleCalculatingRoute@@3JA
+DEBT 013d27b4 +47    agree_unverified ?NumberOfPeopleCalculatingRouteDuringMaximumNumberOfStates@@3JA
+OK   013d27b8 +14    agree_pdb        ?NumberOfAStarStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27bc +2c    agree_pdb        ?NumberOfOpenStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27c0 +26    agree_pdb        ?NumberOfClosedStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27c4 +1a    agree_pdb        ?MaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27c8 +3c    agree_pdb        ?NumberOfClosedStatesDuringMaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
+OK   013d27cc +42    agree_pdb        ?NumberOfOpenStatesDuringMaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
+FAIL RELOC_NAME: ?NumberOfAStarStates@CAStarState@CNavigatorAStar@@2JA -> 013d27b8 labelled 'CNavigatorAStar::CAStarState::NoOfStates'
+FAIL RELOC_NAME: ?NumberOfClosedStates@CAStarState@CNavigatorAStar@@2JA -> 013d27c0 labelled 'CNavigatorAStar::CAStarState::NoOfStatesOnClosedList'
+FAIL RELOC_NAME: ?NumberOfOpenStates@CAStarState@CNavigatorAStar@@2JA -> 013d27bc labelled 'CNavigatorAStar::CAStarState::NoOfStatesOnOpenList'
+FAIL RELOC_NAME: ?NumberOfPeopleCalculatingRoute@@3JA -> 013d27b0 labelled 'g_AStarSearchesInProgress'
+NAME_GATE FAIL (5)

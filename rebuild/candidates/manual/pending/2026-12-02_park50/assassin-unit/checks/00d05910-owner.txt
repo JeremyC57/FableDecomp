@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d05910   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00d05910 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CAssassin2::?Alloc@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z

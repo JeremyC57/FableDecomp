@@ -1,0 +1,61 @@
+source /workspace/FableDecomp/rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/00b277a0/00b277a0.cpp leaf ?LoadNewScene@CEngine@@AAEXABVCEngineInterpolationInfo@@@Z flags ['/Gr'] length 1446 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+reloc RELOC_ALIAS: _strstr -> 00bfeb3a is the import thunk 'MSVCR71.DLL::strstr'
+reloc RELOC_NAME: ?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A -> 01436ea0 labelled 'g_pEngineCamera'
+strict_relocations BLOCKED
+behavior PASS
+copy	NOADDR	NOADDR	-	pickany	25	n	n	??0C3DVector@@QAE@ABV0@@Z
+copy	EQ	EQ	00405c10	pickany	5	n	n	??2@YAPAXIPAX@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0__false_type@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0forward_iterator_tag@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	32	n	n	??0C2DBoxF@@QAE@MMMM@Z
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?PeekCameraPos@CEngineCamera@@QBEABVC3DVector@@XZ
+copy	NOADDR	NOADDR	-	pickany	7	n	n	?PeekLookVector@CEngineCamera@@QBEABVC3DVector@@XZ
+copy	NOADDR	NOADDR	-	pickany	52	n	n	??0CEngineComponentLoadNewSceneParams@@QAE@ABVCEngineComponentParams@@ABVCEngineCamera@@MK@Z
+copy	NOADDR	NOADDR	-	pickany	14	n	n	?GetGraphicBank@CEngineResourceManager@@QAEPAVCGraphicDataBank@@W4EGraphicBankNo@@@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	??0CEngineComponentParams@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	14	n	n	??A?$CArray@VCCamera@@@@QAEAAVCCamera@@I@Z
+copy	NOADDR	NOADDR	-	pickany	29	n	n	?size@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@QBEIXZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?begin@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?end@?$vector@PAVCEngineComponent@@V?$allocator@PAVCEngineComponent@@@std@@@std@@QAEPAPAVCEngineComponent@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?Get@?$CCountedPointer@VCGraphicBankManager@@@@QBEPAVCGraphicBankManager@@XZ
+copy	NOADDR	NOADDR	-	pickany	3	n	n	?begin@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@QAEPAVCCamera@@XZ
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?end@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@QAEPAVCCamera@@XZ
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??1?$allocator@VCDebugScriptElement@CEngineCamera@@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	18	n	n	?deallocate@?$allocator@VCDebugScriptElement@CEngineCamera@@@std@@QAEXPAVCDebugScriptElement@CEngineCamera@@I@Z
+copy	EQ	EQ	0049cf80	pickany	43	n	n	??0CRightHandedSet@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	23	n	n	?_M_set@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@IAEXPAVCCamera@@00@Z
+copy	NOADDR	NOADDR	-	pickany	28	n	n	?allocate@?$allocator@VCCamera@@@std@@QAEPAVCCamera@@IPBX@Z
+copy	NOADDR	NOADDR	-	pickany	18	n	n	?deallocate@?$allocator@VCCamera@@@std@@QAEXPAVCCamera@@I@Z
+copy	NOADDR	NOADDR	-	pickany	15	n	n	??$max@I@std@@YIABIABI0@Z
+copy	NOADDR	NOADDR	-	pickany	72	n	n	??$__copy@PAVCCamera@@PAV1@H@std@@YIPAVCCamera@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??$_Destroy@VCDebugScriptElement@CEngineCamera@@@std@@YIXPAVCDebugScriptElement@CEngineCamera@@@Z
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??$_Destroy@VCCamera@@@std@@YIXPAVCCamera@@@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+copy	EQ	EQ	00403a10	pickany	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+copy	NOADDR	NOADDR	-	pickany	224	n	n	?Replace@CCharString@@QAEXABV1@0@Z
+copy	NOADDR	NOADDR	-	pickany	4	n	n	?GetGraphicBankManager@CSystemManager@@QAEPAVCGraphicBankManager@@XZ
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??1?$_STLP_alloc_proxy@PAVCDebugScriptElement@CEngineCamera@@V12@V?$allocator@VCDebugScriptElement@CEngineCamera@@@std@@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	20	n	n	??$__copy_ptrs@PAVCCamera@@PAV1@@std@@YIPAVCCamera@@PAV1@00ABU__false_type@0@@Z
+copy	EQ	EQ	0049d380	pickany	97	y	y	??0CCamera@@QAE@ABV0@@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??$__destroy_aux@PAVCDebugScriptElement@CEngineCamera@@@std@@YIXPAVCDebugScriptElement@CEngineCamera@@0ABU__false_type@0@@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??$__destroy_aux@PAVCCamera@@@std@@YIXPAVCCamera@@0ABU__false_type@0@@Z
+copy	NOADDR	NOADDR	-	pickany	14	n	n	??1?$_Vector_base@VCDebugScriptElement@CEngineCamera@@V?$allocator@VCDebugScriptElement@CEngineCamera@@@std@@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	11	n	n	??$_Construct@VCCamera@@V1@@std@@YIXPAVCCamera@@ABV1@@Z
+copy	EQ	EQ	00b28ed0	pickany	131	n	y	??$__uninitialized_copy@PAVCCamera@@PAV1@@std@@YIPAVCCamera@@PAV1@00ABU__false_type@0@@Z
+copy	EQ	EQ	00b28f60	pickany	122	n	y	??$__uninitialized_fill_n@PAVCCamera@@IV1@@std@@YIPAVCCamera@@PAV1@IABV1@ABU__false_type@0@@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??$__destroy@PAVCDebugScriptElement@CEngineCamera@@V12@@std@@YIXPAVCDebugScriptElement@CEngineCamera@@00@Z
+copy	NOADDR	NOADDR	-	pickany	3	n	n	??$__destroy@PAVCCamera@@V1@@std@@YIXPAVCCamera@@00@Z
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??$_Destroy@PAVCDebugScriptElement@CEngineCamera@@@std@@YIXPAVCDebugScriptElement@CEngineCamera@@0@Z
+copy	NOADDR	NOADDR	-	pickany	1	n	n	??$_Destroy@PAVCCamera@@@std@@YIXPAVCCamera@@0@Z
+copy	NOADDR	NOADDR	-	pickany	14	n	n	?_M_clear@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@IAEXXZ
+copy	NOADDR	NOADDR	-	pickany	14	n	n	??1?$vector@VCDebugScriptElement@CEngineCamera@@V?$allocator@VCDebugScriptElement@CEngineCamera@@@std@@@std@@QAE@XZ
+copy	NOADDR	NOADDR	-	pickany	38	n	n	?erase@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@QAEPAVCCamera@@PAV3@0@Z
+copy	EQ	EQ	00b29840	pickany	211	y	y	?_M_insert_overflow@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@IAEXPAVCCamera@@ABV3@ABU__false_type@2@I_N@Z
+copy	NOADDR	NOADDR	-	pickany	14	n	n	??1?$CArray@VCDebugScriptElement@CEngineCamera@@@@QAE@XZ
+copy	EQ	EQ	00b2aa70	pickany	59	n	n	?push_back@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@QAEXABVCCamera@@@Z
+copy	NOADDR	NOADDR	-	pickany	30	n	n	?clear@?$vector@VCCamera@@V?$allocator@VCCamera@@@std@@@std@@QAEXXZ
+copy	NOADDR	NOADDR	-	pickany	30	n	n	??1CEngineCamera@@UAE@XZ

@@ -1,0 +1,86 @@
+--- a/rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012117a5/012117a5_test.cpp
++++ b/rebuild/candidates/manual/pending/2026-11-16_codex_pass23_open/012117a5/012117a5_test.cpp
+@@ -27,57 +27,9 @@
+ #include "libpk/CPooledResource.h"
+ #include "libpk/CSoundEventGroup.h"
+ #include "libpk/PKCProtectionInstance.h"
+-extern PKCCriticalSection g_lock_0143bb14;
++extern PKCCriticalSection g_settingsLock;
+
+-long CSoundEventManager::PlayStreamed(CStreamSoundBank* bank, long position, unsigned long size, const Input* settings)
+-{
+-    PKCProtectionInstance lock(&g_lock_0143bb14);
+-    if (bank->m_pStream == 0)
+-        return -1;
+-    void* sample = bank->m_samples.FindByKey(&position);
+-    if (sample) {
+-        void* driver = bank->m_drivers.FindByKey(&sample);
+-        if (driver) {
+-            CPKVoiceParams params;
+-            params.Load(settings);
+-            CSoundEvent* entry = PlayDriver(driver, 0, &params, 0);
+-            if (entry)
+-                return entry->Index;
+-            return -1;
+-        }
+-    }
+-    long padding = bank->m_padding;
+-    unsigned long offset = GetStreamBlockOffset(bank->m_pStream, position);
+-    long tail = GetStreamBlockTail(bank->m_pStream, position, size);
+-    long handle = m_events.AllocateHandle(this, tail + offset + size, padding);
+-    if (handle < 0)
+-        return -1;
+-    m_events.Pool.Lock(handle);
+-    CPooledResource* request = new CPooledResource;
+-    long id = m_nextId++;
+-    request->m_id = id;
+-    request->m_offset = offset;
+-    request->m_tail = tail;
+-    request->m_handle = handle;
+-    request->m_flag = 0;
+-    request->m_pBank = bank;
+-    request->m_size = size;
+-    request->m_key = position;
+-    request->m_padding = padding;
+-    request->m_params.Load(settings);
+-    request->Activate(this);
+-    if (!bank->m_pStream->Read(request->GetFirstBlock(), request->GetBlockCount(), offset + size,
+-                               m_events.Pool.GetPointerFromHandle(handle), request, StreamOwner)) {
+-        m_events.Pool.Unlock(handle);
+-        request->Release(this);
+-        delete request;
+-        return -1;
+-    }
+-    return id;
+-}
+-
+-
+-
++// Use PlayStreamed from the separate graded production object.
+
+ void CSoundEventManager::AddToWorld(void*) { abort(); }
+ void CSoundEventManager::SetMember888(long) { abort(); }
+@@ -163,9 +115,9 @@
+ PKCCriticalSection::PKCCriticalSection(){}PKCCriticalSection::~PKCCriticalSection(){}
+ void PKCCriticalSection::Enter(){assert(LockDepth==0);++LockDepth;++Enters;}
+ void PKCCriticalSection::Leave(){assert(LockDepth==1);--LockDepth;++Leaves;}
+-PKCCriticalSection g_lock_0143bb14;
+-PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection*p):m_pSection(p),m_tick(0){assert(p==&g_lock_0143bb14);p->Enter();}
+-PKCProtectionInstance::~PKCProtectionInstance(){assert(m_pSection==&g_lock_0143bb14);m_pSection->Leave();}
++PKCCriticalSection g_settingsLock;
++PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection*p):m_pSection(p),m_tick(0){assert(p==&g_settingsLock);p->Enter();}
++PKCProtectionInstance::~PKCProtectionInstance(){assert(m_pSection==&g_settingsLock);m_pSection->Leave();}
+
+ // Real shared list types are constructed normally. Their external container work is controlled here.
+ template<class T>void PKCTRList<T>::MorphToArray(){abort();}
+@@ -235,8 +187,8 @@
+  for(int mode=0;mode<5;++mode)for(int alloc=0;alloc<2;++alloc)for(int read=0;read<2;++read)for(int p=0;p<5;++p)for(int s=0;s<4;++s)for(int b=0;b<3;++b)for(int pad=0;pad<2;++pad)for(int id=0;id<2;++id)for(int owner=0;owner<2;++owner){Run(mode,alloc,read,positions[p],sizes[s],blocks[b],paddings[pad],ids[id],owners[owner],0);++count;}
+ #ifndef _MSC_VER
+  for(int n=1;n<=3;++n)Run(3,0,1,7,31,4,3,31,77,n);
+- assert(count==9600);puts("012117a5_TEST PASS");
++ assert(count==9600);puts("00c12e50_TEST PASS");
+ #else
+- assert(count==9600);puts("012117a5_TEST PASS");
++ assert(count==9600);puts("00c12e50_TEST PASS");
+ #endif
+  return 0;}

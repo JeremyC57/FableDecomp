@@ -1,0 +1,4 @@
+OK   009a4ec0 +2d    agree_pdb        ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+OK   009f3230 self   agree_pdb        ?InitialiseAsImage@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@_N@Z
+OK   0129ba40 +46    split_fixable    ?GD3DFormats@@3QBVCD3DFormatInfo@@B   [landed: ?g_FablePixelFormatTable@@3PAUFablePixelFormatRecord@@A,?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A,?g_PixelFormatTable@@3PAUSPixelFormatInfo@@A,?g_texFormatTa]
+NAME_GATE PASS

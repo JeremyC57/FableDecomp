@@ -1,0 +1,4 @@
+address	linkable_sections_and_relocations	symbol_table	sections	differing_debug_sections
+00ea2720	EQ	EQ	111	.debug$S
+009b08c0	EQ	EQ	18	.debug$S
+00d059e0	EQ	EQ	19	.debug$S

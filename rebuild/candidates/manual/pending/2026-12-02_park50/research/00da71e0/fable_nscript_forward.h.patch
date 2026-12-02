@@ -1,0 +1,26 @@
+--- a/rebuild/include/engine/fable_nscript_forward.h
++++ b/rebuild/include/engine/fable_nscript_forward.h
+@@ -43,7 +43,11 @@
+ }
+ #if defined(_MSC_VER)
+ typedef unsigned __int64 FableNScriptUInt64;                           // the PDB's unsigned __int64 (thing unique IDs)
++#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
++#include "engine/EAIStateGroupType.h"
++#else
+ enum EAIStateGroupType;
++#endif
+ #ifdef FABLE_RETAIL_CONVERSATION_CAMERA_PASS29
+ enum ECameraOp {
+     CAM_OP_SPEAKEE_LEFT_ZOOM_ON_SPEAKER = 0,
+@@ -99,7 +103,11 @@
+ namespace NEntityEvents { enum EEventType; }
+ #else
+ typedef unsigned long long FableNScriptUInt64;
++#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
++#include "engine/EAIStateGroupType.h"
++#else
+ enum EAIStateGroupType { };
++#endif
+ #ifdef FABLE_RETAIL_CONVERSATION_CAMERA_PASS29
+ enum ECameraOp {
+     CAM_OP_SPEAKEE_LEFT_ZOOM_ON_SPEAKER = 0,

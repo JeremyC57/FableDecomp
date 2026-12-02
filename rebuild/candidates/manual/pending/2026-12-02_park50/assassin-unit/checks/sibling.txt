@@ -1,0 +1,3 @@
+inclass_sibling_s15 DIFFER(1491v1400)
+?Main@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ 1491 masked-equal False
+??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z 46 masked-equal False

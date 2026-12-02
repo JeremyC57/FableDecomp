@@ -1,0 +1,10 @@
+00490494 source BLOCKED /workspace/FableDecomp/rebuild/include/fable_string.h:629:73: error: ‘_stricmp’ was not declared in this scope; did you mean ‘strncmp’?
+00490494 test BLOCKED /workspace/FableDecomp/rebuild/include/fable_string.h:629:73: error: ‘_stricmp’ was not declared in this scope; did you mean ‘strncmp’?
+0048faa0 source BLOCKED /workspace/FableDecomp/rebuild/include/fable_string.h:629:73: error: ‘_stricmp’ was not declared in this scope; did you mean ‘strncmp’?
+0048faa0 test BLOCKED /workspace/FableDecomp/rebuild/include/fable_string.h:629:73: error: ‘_stricmp’ was not declared in this scope; did you mean ‘strncmp’?
+009f3010 source PASS
+009f3010 test PASS
+009f3230 source BLOCKED /workspace/FableDecomp/rebuild/include/rebuild_abi.h:44:77: error: size ‘-1’ of array ‘fable_static_assert_100’ is negative
+009f3230 test BLOCKED /workspace/FableDecomp/rebuild/include/fable_string.h:629:73: error: ‘_stricmp’ was not declared in this scope; did you mean ‘strncmp’?
+009f4590 source BLOCKED /workspace/FableDecomp/rebuild/include/fable_string.h:629:73: error: ‘_stricmp’ was not declared in this scope; did you mean ‘strncmp’?
+009f4590 test BLOCKED /workspace/FableDecomp/rebuild/include/fable_string.h:629:73: error: ‘_stricmp’ was not declared in this scope; did you mean ‘strncmp’?

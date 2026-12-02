@@ -1,0 +1,15 @@
+unit	candidate	owner	symbol	old_witness	old_selection	new_selection	owner_selection	new_size	old_size	full_bytes_equal	full_relocations_equal
+tga	009f4590	00401630	??1CDiskFileWin32@@UAE@XZ	004a21f0	2	2	1	30	30	True	True
+tga	009f4590	00401630	??1CDiskFileWin32@@UAE@XZ	009b08c0	2	2	1	30	30	True	True
+tga	009f4590	009f2f90	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f3010	1	2	1	39	39	True	True
+tga	009f4590	009f2f90	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f33e0	2	2	1	39	39	True	True
+tga	009f4590	009f2f90	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f37e0	2	2	1	39	39	True	True
+tga	009f4590	009f2f90	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f3b00	2	2	1	39	39	True	True
+tga	009f4590	009f2f90	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f3da0	2	2	1	39	39	True	True
+tga	009f4590	009f2f90	?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ	009f40a0	2	2	1	39	39	True	True
+tga	009f4590	00415bf0	?GetHeight@CSurface@@QBEKXZ	009f3b00	2	2	1	24	24	True	True
+tga	009f4590	00415bf0	?GetHeight@CSurface@@QBEKXZ	009f3da0	2	2	1	24	24	True	True
+tga	009f4590	00415bd0	?GetWidth@CSurface@@QBEKXZ	009f3b00	2	2	1	24	24	True	True
+tga	009f4590	00415bd0	?GetWidth@CSurface@@QBEKXZ	009f3da0	2	2	1	24	24	True	True
+tga	009f4590	0047ce40	?fill@std@@YIXPAE0ABE@Z	009afb90	2	2	1	46	46	True	True
+tga	009f4590	0047ce40	?fill@std@@YIXPAE0ABE@Z	00a4efc0	2	2	1	46	46	True	True

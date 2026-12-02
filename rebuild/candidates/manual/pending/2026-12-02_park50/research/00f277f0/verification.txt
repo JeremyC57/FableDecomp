@@ -1,0 +1,4 @@
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ??$uninitialized_fill_n@PAVCHeroSoulsCreatureDef@@IV1@@std@@YIPAVCHeroSoulsCreatureDef@@PAV1@IABV1@@Z -> 00f279e0 labelled '_global::UninitFillN_CElement52_00f27060_00f279e0'
+strict_relocations BLOCKED
+copy	NEQ	NEQ	00f27a10	pickany	371	y	y	?_M_insert_overflow@?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@IAEXPAVCHeroSoulsCreatureDef@@ABV3@ABU__false_type@2@I_N@Z

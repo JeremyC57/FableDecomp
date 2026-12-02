@@ -1,0 +1,3 @@
+source /workspace/fable-lane/park50/alpha/src/00a23190.cpp leaf ?Interpolate@CRightHandedSet@@QBE?AV1@ABV1@M@Z flags [] length 1508 overlay None
+purity genuine header_findings [] bare_forceinline []
+primary DIFFER(1511v1508)

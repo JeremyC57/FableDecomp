@@ -1,0 +1,8 @@
+addr       parity           behav  name
+009f4590   RELOCATION_MATCH PASS   SaveAsTGA
+
+WINS: 1
+  009f4590 RELOCATION_MATCH CSurface::?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CSurface_SaveAsTGA_009f4590

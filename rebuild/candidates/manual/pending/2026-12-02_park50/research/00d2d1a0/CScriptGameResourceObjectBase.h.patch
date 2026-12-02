@@ -1,0 +1,11 @@
+--- a/rebuild/include/engine/CScriptGameResourceObjectBase.h
++++ b/rebuild/include/engine/CScriptGameResourceObjectBase.h
+@@ -33,4 +33,8 @@
+ };
+ FABLE_STATIC_ASSERT_AT(30, sizeof(CScriptGameResourceObjectBase) == 0x8);
+ #endif // FABLE_RETAIL_BASE_OBJECT
++#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
++FABLE_FORCEINLINE CScriptGameResourceObjectBase::CScriptGameResourceObjectBase() {}
++#endif
++
+ #endif // FABLE_ENGINE_CSCRIPTGAMERESOURCEOBJECTBASE_H

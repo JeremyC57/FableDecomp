@@ -1,0 +1,2 @@
+OK   009f3010 self   agree_pdb        ?ReadOnlyLock@CSurface@@QBE?AVCSurfaceLockedRect@@K@Z
+NAME_GATE PASS

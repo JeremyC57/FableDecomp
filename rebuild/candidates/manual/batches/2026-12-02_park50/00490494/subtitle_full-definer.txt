@@ -1,0 +1,24 @@
+## set 0: 21 objects, duplicates 9
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 0048e78e.obj 0041a7e0.obj;
+  DUP ?Clear@CEnginePrimitiveHandle@@QAEXXZ 0048e78e.obj 0041be70.obj;
+  DUP ?GFVXToAX@@YIMM@Z 009e1e70.obj 009e1e10.obj;
+  DUP ?GFVYToAY@@YIMM@Z 009e1e70.obj 009e1e40.obj;
+  DUP ?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z 0048e78e.obj 0048e062.obj;
+  DUP ?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z 0048fab6.obj 0048e062.obj;
+  DUP ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ 00493281.obj 0048db35.obj;
+  DUP ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ 0088f890.obj 0048db35.obj;
+  DUP ?Update@CFadeInFadeOutBase@@QAEXM@Z 0048e78e.obj 00434870.obj;
+## set 1: 22 objects, duplicates 12
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 0048e78e.obj 0041a7e0.obj;
+  DUP ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z 00490494.obj 0041a7e0.obj;
+  DUP ?Clear@CEnginePrimitiveHandle@@QAEXXZ 0048e78e.obj 0041be70.obj;
+  DUP ?GFVXToAX@@YIMM@Z 009e1e70.obj 009e1e10.obj;
+  DUP ?GFVYToAY@@YIMM@Z 009e1e70.obj 009e1e40.obj;
+  DUP ?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z 0048e78e.obj 0048e062.obj;
+  DUP ?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z 0048fab6.obj 0048e062.obj;
+  DUP ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ 00490494.obj 0048db35.obj;
+  DUP ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ 00493281.obj 0048db35.obj;
+  DUP ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ 0088f890.obj 0048db35.obj;
+  DUP ?Update@CFadeInFadeOutBase@@QAEXM@Z 0048e78e.obj 00434870.obj;
+  DUP ?Update@CFadeInFadeOutBase@@QAEXM@Z 00490494.obj 00434870.obj;
+## added by set 1: 0

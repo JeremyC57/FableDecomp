@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00d05a60   RELOCATION_MATCH PASS   Main
+
+WINS: 1
+  00d05a60 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CAssassin2::?Main@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCQBanditCampBossBattleScriptCAssassin2_Main_00d05a60

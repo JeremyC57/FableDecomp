@@ -1,0 +1,5 @@
+object	bytes	equal_current_full_bytes	equal_current_full_relocations	physical_87_byte_masked_match
+00d05a60	30	True	True	False
+00d06130	30	True	True	False
+00e50fd0	87	False	False	True
+00ea2720	30	True	True	False

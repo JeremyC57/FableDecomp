@@ -1,0 +1,4 @@
+primary RELOCATION_MATCH
+strict_relocations PASS
+behavior PASS
+copy	NEQ	NEQ	00ef7ab0	pickany	25	n	n	??1CIsThingConscious@NScript@@UAE@XZ

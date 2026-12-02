@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00d06080   MATCH            PASS   GetParentScript
+
+WINS: 1
+  00d06080 MATCH NScript::CQ_BanditCampBossBattleScript::CAssassin3::?GetParentScript@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ

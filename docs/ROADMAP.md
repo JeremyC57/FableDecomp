@@ -7,6 +7,8 @@ Superseded inputs: `docs/journal/2026-09/{PLAN_pre-roadmap,BACKLOG_pre-roadmap,A
 
 ## Current focus (2026-09)
 
+- [x] 2026-12-02 Account B graded the 50 closest parked rows and landed four. Forty-two additional primary bodies match and remain held. One address falls inside another function, and three still differ. [Results](../rebuild/candidates/manual/pending/2026-12-02_park50/RESULTS.tsv)
+
 - [x] 2026-11-03 Chunks 733-737 + landing rounds e-h + inline revisits 2-3: 46,554 / 49,564 (93.927%), 56.019% of function bytes; `// Revisit: inline-depth` rows 129 -> 65 (records `batches/2026-11-03_landing_e` .. `_landing_h`, `_inline_revisit2/3`; resume from `docs/HANDOFF.md`).
 - [ ] 2026-11-03 The 65 remaining inline-depth rows: retail's out-of-line CScriptThing copy/dtor inside inline-expanded special members (16+ rows), UI Pointer ctors, ~CTimer, dead-branch rows (`docs/pipeline/INLINE_DEPTH_REVISIT.md`).
 - [ ] 2026-11-03 Owner input needed: `cvdump` of Ego_r.pdb / FableWin.pdb for NUISystem::CUIScreenUnitConverter::BackBufferWidth / BackBufferHeight access (chunk 733's two rows and the landed `@@2` binders wait on it).

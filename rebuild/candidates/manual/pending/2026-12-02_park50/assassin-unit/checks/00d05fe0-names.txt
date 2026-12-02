@@ -1,0 +1,7 @@
+OK   004abe90 +2c    split_fixable    ??0CScriptThing@@QAE@ABV0@@Z   [landed: ??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z,??0CElement12_004abe90@@QAE@ABU0@@Z,??0CScriptThing@@QAE@PAX@Z,??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z,??0CSc]
+OK   00bfea1a +4d    agree_pdb        ??2@YAPAXI@Z
+OK   00cdee00 +63    agree_pdb        ?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z
+OK   00d05fe0 self   agree_pdb        ?Alloc@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+OK   012c3224 +27    split_fixable    ??_7CEntityScriptBase@@6B@   [landed: ??_7CVtable_012c3224@@6B@]
+OK   012c8d84 +36    agree_pdb        ??_7CAssassin3@CQ_BanditCampBossBattleScript@NScript@@6B@
+NAME_GATE PASS

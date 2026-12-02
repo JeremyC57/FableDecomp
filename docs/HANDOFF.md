@@ -5,6 +5,10 @@ naming debt, the order of work). This session's details: `docs/journal/2026-11/2
 of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the end of `docs/pipeline/GOTCHAS.md`. Agent rules:
 `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md`. The 2026-11-01 page is at the end of
 `docs/journal/HANDOFF_ARCHIVE.md`.
+## Account B, 2026-12-02
+
+The closest-50 review landed the viewport destructor, keyframe interpolation, subtitle preparation and TGA writer. The remaining rows have been released. Each hold has a measured result and a source or patch path. [Per-row handoff](../rebuild/candidates/manual/pending/2026-12-02_park50/RESULTS.tsv)
+
 ## Account A, 2026-11-28 late (owner: naming resumed, two agents)
 - **Owner (2026-11-28):** "start working on continuing naming based on the latest naming audit. Use two agents opus 5.5 high. Make a plan
   first to be efficient." This lifts the 2026-11-26/27 naming pause.

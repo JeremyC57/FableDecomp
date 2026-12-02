@@ -1,0 +1,18 @@
+--- a/rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/00524ec0/00524ec0.cpp
++++ b/rebuild/candidates/manual/pending/2026-12-01_wfm1_matches/rows/00524ec0/00524ec0.cpp
+@@ -15,7 +15,6 @@
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+ #define FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_LOADSCRIPT
+-#define FABLE_RETAIL_ENTITY_LOAD_BINARY_PASS30
+ #include "fable_assert.h"
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+@@ -29,6 +28,7 @@
+ #include "engine/CWorldMap.h"
+ #include "engine/CWorld.h"
+ #include "engine/CMainGameComponent.h"
++#define FABLE_RETAIL_ENTITY_LOAD_BINARY_PASS30
+ #include "engine/NThingManager_CEntityRuntimePersistence.h"
+
+ #include "engine/fable_runtime_persistence_binary.h"

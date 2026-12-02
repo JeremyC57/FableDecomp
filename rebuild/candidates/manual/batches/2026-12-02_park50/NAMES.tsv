@@ -1,0 +1,15 @@
+address_or_type	production_symbol	indexed_symbol_sources	literal_name_in_supplied_PDBs
+00490494	?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+0048faa0	?DrawTextBox@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+0054eac0	??1CViewport@NUISystem@@UAE@XZ	egor,fablewin	Ego_d,Ego_r,FableWin
+0041be70	?Clear@CEnginePrimitiveHandle@@QAEXXZ	egor,fablewin	Ego_d,Ego_r,FableWin
+009f4590	?SaveAsTGA@CSurface@@QBE_NABVCWideString@@PBVC2DExtentsI@@_N@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+009f3010	?ReadOnlyLock@CSurface@@QBE?AVCSurfaceLockedRect@@K@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+009f3230	?InitialiseAsImage@CSurface@@QAE_NABVC2DExtentsI@@ABVCPixelFormat@@_N@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+00a53c50	?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@Z	fablewin	Ego_d,FableWin
+0048e0a2	?DrawBox@CSubtitleRenderer@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z	egor,fablewin	Ego_d,Ego_r,FableWin
+CATGAPixel	CATGAPixel		Ego_d,Ego_r,FableWin
+CNATGAPixel	CNATGAPixel		Ego_d,Ego_r,FableWin
+CRGBALong	CRGBALong	egor,fablewin	Ego_d,Ego_r,FableWin
+CSurfaceLockedRect	CSurfaceLockedRect	egor,fablewin	Ego_d,Ego_r,FableWin
+CDiskFileWin32	CDiskFileWin32	egor,fablewin,egod	Ego_d,Ego_r,FableWin

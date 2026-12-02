@@ -1,0 +1,10 @@
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+reloc RELOC_NAME: ?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z -> 00c5b480 labelled 'CSoftwareVoice::ProcessSampleBlock'
+reloc RELOC_NAME: ?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z -> 00c5b300 labelled 'CSoftwareVoice::AdvanceBuffer'
+reloc RELOC_NAME: ?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z -> 00c5af50 labelled 'CSoftwareVoice::ClearMix'
+reloc RELOC_NAME: ?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z -> 00c5afc0 labelled 'CSoftwareVoice::ApplyFilter'
+reloc RELOC_NAME: ?ProcessLP@CSalSwFilter@@QAEXPAFI@Z -> 00c6bae0 labelled 'CStateVariableFilter::Filter'
+reloc RELOC_NAME: ?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z -> 00c6b9d0 labelled 'CStateVariableFilter::FilterWithGain'
+strict_relocations BLOCKED
+behavior PASS

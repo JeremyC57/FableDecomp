@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00490494   RELOCATION_MATCH PASS   DrawPreparePrimitivesForEngine
+
+WINS: 1
+  00490494 RELOCATION_MATCH CSubtitleRenderer::?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CSubtitleRenderer_DrawPreparePrimitivesForEngine_00490494

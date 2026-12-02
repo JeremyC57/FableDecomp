@@ -1,0 +1,1 @@
+2,083 unchanged row sources and their catalogued tests compared. One row referenced the absolute preprocessor include root in __FILE__. After mapping just that path to the same root the full preprocessed contents were identical. Planted typedef detected in 00D04AE0. No changed default tokens.

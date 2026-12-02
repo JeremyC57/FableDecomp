@@ -1,0 +1,12 @@
+007d75a0 GetRandomCard RELOCATION_MATCH
+OK   00431f90 +10b   split_fixable    ??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEAAV01@ABV01@@Z   [landed: ??4?$CRetailVector@UCSubDefInfo@@@@QAEAAU0@ABU0@@Z,??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAU01@ABU01@@Z,??4?$vector@U?$pair@KVCSubDefI]
+OK   00497890 +7a    split_fixable    ?GFROR13@@YIJK@Z   [landed: ?GFROR13@@YIKK@Z]
+OK   00686da0 +63    agree_pdb        ?GetPWorldSeed@CTCBase@@IBEPAKXZ
+OK   007d75a0 self   agree_pdb        ?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z
+OK   008f0b20 +15    agree_pdb        ?GetCardDef@CTCTavernGameCardBase@@QAEXPAV?$CDefPointer@$$CBVCTavernGameCardBaseDef@@@@@Z
+OK   009fbec0 +1e    split_fixable    ??0CResource@@QAE@XZ   [landed: ??0CResourceNative@@QAE@XZ]
+OK   009fc550 +1a5   split_fixable    ??1CResource@@UAE@XZ   [landed: ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ]
+OK   00bfea14 +191   agree_std        _free
+OK   01230ba0 +1a0   split_fixable    ??_7CDefPointeeBase@@6B@   [landed: ?CHairCardDef_vftable@@3QAXA,?CPhysicsDef_vftable@@3QAXA,?CTCInventoryItem_vftable@@3QBXB,?CThingMultiArrowShotDef_vftable@@3PBXB,?HHQ_vtbl@@3HA,?PTR__vector_de]
+OK   01243a44 +57    agree_pdb        ??_7CCardDef@@6B@
+NAME_GATE PASS

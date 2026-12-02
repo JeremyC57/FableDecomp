@@ -1,0 +1,11 @@
+address	probe	parity
+00da71e0	ordinary_predicate	DIFFER(1548v1549)
+00da71e0	shared_predicate_owner	DIFFER(1596v1549)
+00da71e0	inline_predicate_base	RELOCATION_MATCH
+00db3fa0	external_destructor	DIFFER(4072v4042)
+00db3fa0	predicate_call	DIFFER(4072v4042)
+00e0ca50	shared_assignment	DIFFER(1151v1223)
+00eb5750	shared_movie	DIFFER(1434v1536)
+00f277f0	declared_overflow	DIFFER(557v493)
+00d05a60	out_of_line_stb	RELOCATION_MATCH
+00d06130	out_of_line_stb	RELOCATION_MATCH

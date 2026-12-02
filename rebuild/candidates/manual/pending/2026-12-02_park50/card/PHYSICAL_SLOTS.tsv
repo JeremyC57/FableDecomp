@@ -1,0 +1,5 @@
+table	slots	matched_slots	deleting_destructor	length	masked_bytes	reloc_targets
+CDefPointeeBase	10	10	0042d9a0	36	EQ	EQ
+CDefClassBase	25	25	0042dab0	36	EQ	EQ
+CParentDefClassBase	25	25	004303f0	54	EQ	EQ
+CCardDef	25	25	004ec0d4	28	EQ	EQ

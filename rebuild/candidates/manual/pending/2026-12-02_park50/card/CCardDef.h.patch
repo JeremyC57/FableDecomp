@@ -1,0 +1,32 @@
+--- a/rebuild/include/engine/CCardDef.h
++++ b/rebuild/include/engine/CCardDef.h
+@@ -13,14 +13,28 @@
+ #include "rebuild_abi.h"
+ #include "engine/CParentDefClassBase.h"
+ class CPersistContext;
++#if defined(_MSC_VER) && defined(FABLE_RETAIL_CCARDDEF_CTOR_PASS29)
++// Fidelity: scaffolding, not retail. The member that emits the CCardDef vtable
++// uses the size mode of 004ec0d4, its physical 28-byte scalar deleting destructor.
++#pragma optimize("s", on)
++#endif
+ class CCardDef : public CParentDefClassBase {
+ public:
++#ifdef FABLE_RETAIL_CCARDDEF_CTOR_PASS29
++    CCardDef();
++#endif
+     virtual void Transfer(CPersistContext&);                 // slot 18
+     virtual void Copy(const CDefClassBase*);                 // slot 19
+     virtual unsigned long GetSizeofClass();                  // slot 20
+     long          CardName;                                 // +0x3C
+     long          CardVal;                                  // +0x40
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCardDef) == 0x44);
++#ifdef FABLE_RETAIL_CCARDDEF_CTOR_PASS29
++inline CCardDef::CCardDef() {}
++#endif
++#if defined(_MSC_VER) && defined(FABLE_RETAIL_CCARDDEF_CTOR_PASS29)
++#pragma optimize("", on)
++#endif
++FABLE_STATIC_ASSERT_AT(24, sizeof(CCardDef) == 0x44);
+ #endif // FABLE_RETAIL_DEF_CLASS_BASE
+ #endif // FABLE_ENGINE_CCARDDEF_H

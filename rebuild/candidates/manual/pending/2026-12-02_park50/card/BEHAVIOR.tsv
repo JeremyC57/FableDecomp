@@ -1,0 +1,6 @@
+profile	case	result
+VC7.1 /Od standalone test link	selected method absent	LNK2019 GetRandomCard
+VC7.1 stock strict linked graded object	empty deck history, reject first-half repeats, match second-half pair	007d75a0_TEST PASS
+GNU C++03 separately compiled runtime	same fixture	007d75a0_TEST PASS
+GNU C++03 wrong duplicate predicate	negative control	assert abort
+GNU C++03 wrong pair predicate	negative control	assert abort

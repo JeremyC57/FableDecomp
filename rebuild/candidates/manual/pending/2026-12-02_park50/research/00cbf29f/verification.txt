@@ -1,0 +1,4 @@
+primary RELOCATION_MATCH
+reloc RELOC_ALIAS: _strncmp -> 00bfeaf8 is the import thunk 'MSVCR71.DLL::strncmp'
+strict_relocations BLOCKED
+behavior PASS

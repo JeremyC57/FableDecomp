@@ -1,0 +1,4 @@
+primary RELOCATION_MATCH
+strict_relocations PASS
+behavior PASS
+copy	NEQ	NEQ	006e7b80	pickany	25	y	y	??1CScriptGameResourceObjectMovieBase@@UAE@XZ

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007d75a0   RELOCATION_MATCH PASS   GetRandomCard
+
+WINS: 1
+  007d75a0 RELOCATION_MATCH CTCTavernGameCardPairs::?GetRandomCard@CTCTavernGameCardPairs@@UAEXAAJ0JJ@Z

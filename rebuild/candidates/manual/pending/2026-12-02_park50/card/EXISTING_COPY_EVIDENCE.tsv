@@ -1,0 +1,4 @@
+source	address	unit	reason
+wfm-next50	0x00431F10	CDefClassBase assignment compiler context	007D75A0 and existing 00431ED0 emit identical 102-byte pickany bodies without relocations. The retail 77-byte form forces the GetRandomCard primary to 433/465. Unreached by that primary.
+wfm-next50	0x007D7A00	CCardDef constructor compiler context	007D75A0 and existing 004FA0A9 emit identical 18-byte pickany bodies, same two relocations and selection. Retail constructor is 51. Size mode is needed for the physical 28-byte deleting destructor at 004EC0D4. Unreached by the 465-byte primary.
+wfm-next50	0x007D7950	CCardDef destructor compiler context	007D75A0 and existing 004FA0A9 emit identical 5-byte pickany jump to the parent destructor. 007D7950 owns the 33-byte ordinary destructor. Unreached by the 465-byte primary.

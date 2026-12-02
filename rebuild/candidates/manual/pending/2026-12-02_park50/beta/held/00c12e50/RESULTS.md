@@ -1,0 +1,7 @@
+# PlayStreamed remains held at 13 differing bytes
+
+The selected source emits 741 bytes. Thirteen relocated-mask comparison positions differ from retail, all within offsets 477 through 490. The offset field store moves across the handle, flag and bank stores. VC7.1 emitted exactly the same 741 raw primary bytes and the same 33 relocation records as the previous best after replacing the handwritten 32-bit operator new signature with standard `<new>`.
+
+The final hand-authored probe reused the requested size after saving it to the request object. Adding the block prefix at that point shortens the offset lifetime and produces the correct I/O count. The compiler saved that sum across Activate, changed register allocation before the request was allocated, and left the offset store early. Its 739-byte primary had 352 masked positional differences, including the two-byte length difference. The separately linked VC7.1 fixture passed all 9,600 cases for this probe.
+
+The selected portable source passed the same 9,600 normal cases in VC7.1 and GNU C++03. GNU also executed the fixture's three exception paths. Each fixture called the method in a separately compiled production object. The original unsigned-int allocator declaration failed GNU C++03 on a 64-bit host. Standard `<new>` resolves that error and preserves native code generation. The row retains the six relocation-identity warnings listed in the batch report.
