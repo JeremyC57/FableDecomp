@@ -1,0 +1,4 @@
+address	bytes	COFF_relocations	native_fixture	omission
+00c4f600	9204	61	176 property calls	one unresolved external without production
+00c51eb0	76	2	24,576 scenarios	one unresolved external without production
+00c68f90	1552	67	all 32 effect or slot property IDs and invalid cases	one unresolved external without production

@@ -1,0 +1,4 @@
+0 play.cpp
+
+?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z 741 0 33
+operands versus original 741/741 prior object [(3, '__ehhandler$?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z', '__ehhandler$?PlayStreamed@CSoundEventManager@@UAEJPAVCScriptHost@@JKPBUInput@@@Z'), (175, '?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z', '?Load@CPKVoiceParams@@QAEXPBUInput@@@Z'), (517, '?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z', '?Load@CPKVoiceParams@@QAEXPBUInput@@@Z')]

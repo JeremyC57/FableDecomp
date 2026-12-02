@@ -1,0 +1,4 @@
+0 load.cpp
+
+?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z 296 0 [] 12 [(89, '?SetGain@CPKVoiceParams@@QAEXM@Z', 20), (106, '?SetPitch@CPKVoiceParams@@QAEXM@Z', 20), (123, '?SetMinDistance@CPKVoiceParams@@QAEXM@Z', 20), (140, '?SetMaxDistance@CPKVoiceParams@@QAEXM@Z', 20), (157, '?SetPriority@CPKVoiceParams@@QAEXI@Z', 20), (174, '?SetLoopCount@CPKVoiceParams@@QAEXH@Z', 20), (191, '?SetGroup@CPKVoiceParams@@QAEXI@Z', 20), (211, '?SetInterruptable@CPKVoiceParams@@QAEX_N@Z', 20), (228, '?SetPitchVariation@CPKVoiceParams@@QAEXM@Z', 20), (245, '?SetProbability@CPKVoiceParams@@QAEXM@Z', 20), (266, '?SetGainFaderSends@CPKVoiceParams@@QAEXGG@Z', 20), (287, '?SetPitchFaderSends@CPKVoiceParams@@QAEXGG@Z', 20)]
+match True

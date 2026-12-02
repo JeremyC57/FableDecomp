@@ -1,0 +1,10 @@
+SDK release listener ?SetCODAListenerProperty@CCodaEAX@@AAE_NPAX@Z source extent 872 external property callees ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z ?Commit@CCodaEnvironment@@QAEXXZ
+SDK release source ?SetCODASourceProperty@CCodaEAX@@AAE_NIW4EAXGUID@@IPAXI@Z source extent 1995 external property callees ?SetDirect@CCoda3DSource@@QAEXH@Z ?SetDirectHF@CCoda3DSource@@QAEXH@Z ?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z ?SetDirectLevel@CCoda2DSource@@QAEXH@Z ?SetReverbLevel@CCoda2DSource@@QAEXH@Z
+SDK debug listener ?SetCODAListenerProperty@CCodaEAX@@AAE_NPAX@Z source extent 1200 external property callees ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z ?Commit@CCodaEnvironment@@QAEXXZ
+SDK debug source ?SetCODASourceProperty@CCodaEAX@@AAE_NIW4EAXGUID@@IPAXI@Z source extent 3536 external property callees ?SetDirect@CCoda3DSource@@QAEXH@Z ?SetDirectHF@CCoda3DSource@@QAEXH@Z ?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z ?SetDirectLevel@CCoda2DSource@@QAEXH@Z ?SetReverbLevel@CCoda2DSource@@QAEXH@Z
+absolute pointers anywhere in file-backed mapped sections listener []
+absolute pointers anywhere in file-backed mapped sections source []
+live listener [] ["RELOC_NAME: ?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z -> 00c40830 labelled 'CProjectionOwner_00c40830::SetProjection'"]
+live source [] ["RELOC_NAME: ?SetDirect@CCoda3DSource@@QAEXH@Z -> 00c415a0 labelled 'CTCLook::SetHeadTurnState'", "RELOC_NAME: ?SetDirectHF@CCoda3DSource@@QAEXH@Z -> 00c415c0 labelled 'CLibpkObject1D8::SetWord1A0'", "RELOC_NAME: ?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z -> 00c41e40 labelled 'CCombatant::SetCombatParameters'", "RELOC_NAME: ?SetReverbLevel@CCoda2DSource@@QAEXH@Z -> 00c44880 labelled 'CRenderSetting_00c44880::SetValue'"]
+projected listener [] []
+projected source [] []

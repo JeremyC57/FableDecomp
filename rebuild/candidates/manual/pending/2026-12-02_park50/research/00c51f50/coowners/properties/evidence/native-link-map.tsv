@@ -1,0 +1,8 @@
+image	symbol	defining_object
+listener	?SetCODAListenerProperty@CCodaEAX@@AAEHPAX@Z	listener-wide.obj
+source	?SetCODASourceProperty@CCodaEAX@@AAEHIW4EAXGUID@@IPAXI@Z	source-wide.obj
+joint	?SetCODAListenerProperty@CCodaEAX@@AAEHPAX@Z	listener-wide.obj
+joint	?SetCODASourceProperty@CCodaEAX@@AAEHIW4EAXGUID@@IPAXI@Z	source-wide.obj
+dispatch	?EAXSet@CCodaEAX@@AAEHPBU_GUID@@IPAUEAXSOURCE_tag@@PAXI@Z	dispatch-real.obj
+dispatch	?SetCODAListenerProperty@CCodaEAX@@AAEHPAX@Z	listener-wide.obj
+dispatch	?SetCODASourceProperty@CCodaEAX@@AAEHIW4EAXGUID@@IPAXI@Z	source-wide.obj

@@ -1,0 +1,12 @@
+dispatch-real 0 00c4f600.cpp
+
+dispatch-test 0 dispatch-test.cpp
+
+dispatch-group-run.log EAX dispatch and properties PASS 3168 scenarios
+dispatch-group-without-dispatch-real.log dispatch-test.obj : error LNK2019: unresolved external symbol "private: int __thiscall CCodaEAX::EAXSet(struct _GUID const *,unsigned int,struct EAXSOURCE_tag *,void *,unsigned int)" (?EAXSet@CCodaEAX@@AAEHPBU_GUID@@IPAUEAXSOURCE_tag@@PAXI@Z) referenced in function "public: int __thiscall CCodaEAX::Create(void)" (?Create@CCodaEAX@@QAEHXZ)
+dispatch-group-without-dispatch-real.exe : fatal error LNK1120: 1 unresolved externals
+dispatch-group-without-listener-wide.log dispatch-real.obj : error LNK2019: unresolved external symbol "private: int __thiscall CCodaEAX::SetCODAListenerProperty(void *)" (?SetCODAListenerProperty@CCodaEAX@@AAEHPAX@Z) referenced in function "private: int __thiscall CCodaEAX::EAXSet(struct _GUID const *,unsigned int,struct EAXSOURCE_tag *,void *,unsigned int)" (?EAXSet@CCodaEAX@@AAEHPBU_GUID@@IPAUEAXSOURCE_tag@@PAXI@Z)
+dispatch-group-without-listener-wide.exe : fatal error LNK1120: 1 unresolved externals
+dispatch-group-without-source-wide.log dispatch-real.obj : error LNK2019: unresolved external symbol "private: int __thiscall CCodaEAX::SetCODASourceProperty(unsigned int,enum EAXGUID,unsigned int,void *,unsigned int)" (?SetCODASourceProperty@CCodaEAX@@AAEHIW4EAXGUID@@IPAXI@Z) referenced in function "private: int __thiscall CCodaEAX::EAXSet(struct _GUID const *,unsigned int,struct EAXSOURCE_tag *,void *,unsigned int)" (?EAXSet@CCodaEAX@@AAEHPBU_GUID@@IPAUEAXSOURCE_tag@@PAXI@Z)
+dispatch-group-without-source-wide.exe : fatal error LNK1120: 1 unresolved externals
+dispatch-group.log LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)

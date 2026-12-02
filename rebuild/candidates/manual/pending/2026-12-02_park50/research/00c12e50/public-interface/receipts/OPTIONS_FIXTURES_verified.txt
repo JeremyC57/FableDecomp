@@ -1,0 +1,8 @@
+00c0a860 link 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+00c0a860 run 0 00c0a860_TEST PASS 2048 cases
+00c0a880 link 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+00c0a880 run 0 00c0a880_TEST PASS 512 cases
+00c0a8a0 link 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+00c0a8a0 run 0 00c0a8a0_TEST PASS 512 cases
+00c0a8c0 link 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+00c0a8c0 run 0 00c0a8c0_TEST PASS 512 cases

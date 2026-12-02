@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CCoda2DSource.h
++++ b/rebuild/include/engine/CCoda2DSource.h
+@@ -11,6 +11,10 @@
+ #endif
+ #ifdef FABLE_RETAIL_CSALSW2D_CALCPARAMS_PASS29
+  const CODA2DSOURCE& Get2DParams() const { return m_2D; }
++#endif
++#ifdef FABLE_RETAIL_CCODAEAX_DISPATCH
++ void SetDirectLevel(int);
++ void SetReverbLevel(int);
+ #endif
+ private:
+  CODA2DSOURCE m_2D;

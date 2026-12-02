@@ -1,0 +1,5 @@
+view	row	compiled_bytes	retail_bytes	all_relocations	different_after_relocations	hard	warnings	literal_check	float_constants_at_retail_addresses
+live	00c4e3c0	875	875	41	0	0	1	[]	38/38
+live	00c4ea30	1182	1182	35	0	0	4	[]	30/30
+projected	00c4e3c0	875	875	41	0	0	0	[]	38/38
+projected	00c4ea30	1182	1182	35	0	0	0	[]	30/30

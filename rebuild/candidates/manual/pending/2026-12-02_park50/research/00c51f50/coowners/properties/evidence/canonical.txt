@@ -1,0 +1,18 @@
+canonical compile 0 listener-wide.cpp
+source-wide.cpp
+Generating Code...
+
+canonical compile 0 listener-test.cpp
+source-test.cpp
+joint-test.cpp
+Generating Code...
+
+listener grade (875, 0)
+source grade (1182, 0)
+00c4e3c0_TEST PASS 396 scenarios
+listener omit listener LNK2019
+00c4ea30_TEST PASS 14256 scenarios
+source omit source LNK2019
+EAX properties PASS 14652 scenarios
+joint omit listener LNK2019
+joint omit source LNK2019

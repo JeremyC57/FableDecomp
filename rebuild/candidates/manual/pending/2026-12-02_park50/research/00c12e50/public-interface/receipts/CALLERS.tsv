@@ -1,0 +1,13 @@
+address	operand	mode	reaching_function	containing_name	confirmed_decoded_boundary
+00c12cd0	00c12e18	call	00c12d50	_global::Combat_ResolveBlockWithGeometry	True
+00c12cd0	00c12f0f	call	00c12e50	CSoundEventManager::PlayStreamed	True
+00c266e0	00c12fe8	call	00c12e50	CSoundEventManager::PlayStreamed	True
+00c26560	00c1305c	call	00c12e50	CSoundEventManager::PlayStreamed	True
+00c26520	00c13095	call	00c12e50	CSoundEventManager::PlayStreamed	True
+00c26500	00c1309d	call	00c12e50	CSoundEventManager::PlayStreamed	True
+00c26550	00c130ce	call	00c12e50	CSoundEventManager::PlayStreamed	True
+00c12cd0	00c13184	call	00c13140	CSoundEventManager::Play	True
+00c12cd0	00c1323e	call	00c131c0	CSoundSystem_00c131c0::PlaySoundList	True
+00c26550	00c13603	call	00c13600	_global::ScalarDeletingDtor_00c13600	True
+00c12cd0	00c269db	call	00c267e0	CStreamLoadHandler::Process	True
+00c26550	00c269ef	call	00c267e0	CStreamLoadHandler::Process	True

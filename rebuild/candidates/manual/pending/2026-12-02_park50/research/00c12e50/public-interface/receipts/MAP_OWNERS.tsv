@@ -1,0 +1,15 @@
+symbol	prevailing_production_object
+?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@	00c12cd0.obj
+?PlayEvent@CSoundEventManager	play.obj
+??0CPooledResource@@	00c266e0.obj
+??0CSoundPlayParameterOverride@@	00c203a0.obj
+??1CPooledResource@@	00c26550.obj
+?GetFirstBlock@CPooledResource	00c26500.obj
+?GetBlockCount@CPooledResource	00c26520.obj
+?Activate@CPooledResource	00c26560.obj
+?Deactivate@CPooledResource	00c26580.obj
+?Release@CPooledResource	00c265b0.obj
+??0CPKVoiceParams@@	00c266e0.obj
+?IsActive@CPooledResource@@	00c265b0.obj
+?Load@CPKVoiceParams@@	load.obj
+??0CEventPlayOptions@LHA@@	LHACEventPlayOptions_CEventPlayOptions_00c0a790.obj

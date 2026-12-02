@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CodaEnvironment.h
++++ b/rebuild/include/engine/CodaEnvironment.h
+@@ -65,6 +65,9 @@
+  static unsigned int m_ffSourceCommit;
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CCODAEAX_DISPATCH
++ void SetParams(const _CENVIRONMENT&);
++#endif
+  const CENVIRONMENT& GetParams()const{return m_Params;}
+  unsigned int GetCommit()const{return m_ffCommit;}
+ private:

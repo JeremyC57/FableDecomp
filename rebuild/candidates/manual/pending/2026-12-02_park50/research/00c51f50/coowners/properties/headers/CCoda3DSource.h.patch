@@ -1,0 +1,16 @@
+--- a/rebuild/include/engine/CCoda3DSource.h
++++ b/rebuild/include/engine/CCoda3DSource.h
+@@ -95,6 +95,13 @@
+  }
+ #endif
+
++#ifdef FABLE_RETAIL_CCODAEAX_DISPATCH
++#ifndef FABLE_RETAIL_SOUND_POSITION_WRAPPERS
++ void SetDirect(int);
++ void SetDirectHF(int);
++#endif
++ void SetEnvFxParams(const _C3DSOURCEENVFX&);
++#endif
+  void Commit(const CCodaObjectList&,const CCodaObjectList&,unsigned int);
+ #ifdef FABLE_RETAIL_CSALSW3D_CALCPARAMS
+  // Retail opt-in (hand4c w24, row 0x00C54C10 CSalSw3DVoice::CalcParams): SDK 2.10 CodeView public accessor

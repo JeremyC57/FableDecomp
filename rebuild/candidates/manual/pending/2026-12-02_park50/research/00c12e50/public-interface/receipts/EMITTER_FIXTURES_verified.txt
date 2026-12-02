@@ -1,0 +1,2 @@
+00aabf60 link 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+00aabf60 run 0 00aabf60_TEST PASS

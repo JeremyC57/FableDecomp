@@ -1,0 +1,6 @@
+operand	compiled_external	physical_target
+0x43e	?SetDirect@CCoda3DSource@@QAEXH@Z	00c415a0
+0x446	?SetDirectHF@CCoda3DSource@@QAEXH@Z	00c415c0
+0x452	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z	00c41e40
+0x473	?SetDirectLevel@CCoda2DSource@@QAEXH@Z	00c44860
+0x48e	?SetReverbLevel@CCoda2DSource@@QAEXH@Z	00c44880

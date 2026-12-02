@@ -1,0 +1,10 @@
+compile 0 pair.cpp
+Z:\workspace\fable-lane\park50\round2\beta\local\streamed-owners\public-abi\pair.cpp(120) : warning C4805: '==' : unsafe mix of type 'const int' and type 'bool' in operation
+
+link 0 LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+run 0 00c27c10_TEST PASS 1024 override masks
+Native exceptions PASS 3
+00c12e50_TEST PASS
+
+14 production owners including both LHA options constructor and real CPKVoiceParams::Load

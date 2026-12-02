@@ -1,0 +1,3 @@
+operand	compiled_external	physical_target
+0x350	?SetParams@CCodaEnvironment@@QAEXABU_CENVIRONMENT@@@Z	00c40830
+0x358	?Commit@CCodaEnvironment@@QAEXXZ	00c40d10

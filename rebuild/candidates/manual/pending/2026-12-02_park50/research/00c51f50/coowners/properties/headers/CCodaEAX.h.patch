@@ -1,0 +1,25 @@
+--- a/rebuild/include/engine/CCodaEAX.h
++++ b/rebuild/include/engine/CCodaEAX.h
+@@ -28,6 +28,11 @@
+     EAXSOURCE_tag* pNext;
+ };
+ #endif
++#ifdef FABLE_RETAIL_CCODAEAX_DISPATCH
++// GameCODA 2.10 debug CodeView, type 10DA.
++enum EAXGUID { NONE=0, EAX2B=1, EAX3B=2, EAX4S=4, EAX2L=0x8000, EAX3L=0x10000,
++    EAX4FX0=0x20000, EAX4FX1=0x40000, EAX4FX2=0x80000, EAX4FX3=0x100000, EAX4CTX=0x200000 };
++#endif
+ class CCodaEAX:public CCodaObjectBase {
+ #ifdef FABLE_RETAIL_CCODAEAX_VOICE_SET_PASS30
+     // Inferred: the native CSalBaseVoice member calls private SetEAX4Source directly.
+@@ -51,6 +56,10 @@
+ #endif
+ #ifdef FABLE_RETAIL_CCODAEAX_SOURCE_BINDERS
+     int CreateEAXListener();
++#ifdef FABLE_RETAIL_CCODAEAX_DISPATCH
++    int SetCODAListenerProperty(void* properties);
++    int SetCODASourceProperty(unsigned int source, EAXGUID guid, unsigned int id, void* data, unsigned int size);
++#endif
+     int EAXSet(const GUID*, unsigned int, EAXSOURCE_tag*, void*, unsigned int);
+     int SetEAX4FXSlot(unsigned int, unsigned int, void*, unsigned int, EAXSOURCE_tag*);
+ #endif

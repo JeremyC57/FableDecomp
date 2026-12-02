@@ -1,0 +1,18 @@
+00c0a860 0 00c0a860.cpp
+
+?OverrideLoopCount@CEventPlayOptions@LHA@@QAEXH@Z 14 14 0 0 []
+00c0a880 0 00c0a880.cpp
+
+?OverrideInterruptable@CEventPlayOptions@LHA@@QAEX_N@Z 14 14 0 0 []
+00c0a8a0 0 00c0a8a0.cpp
+
+?OverrideGainFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z 24 24 0 1 []
+00c0a8c0 0 00c0a8c0.cpp
+
+?OverridePitchFaderSend@CEventPlayOptions@LHA@@QAEXI_N@Z 24 24 0 1 []
+00aabd50 0 00aabd50.cpp
+
+?PlaySoundEvent@CSoundEmitterLH@@UAEKAAVCASoundBank@@ABVCCharString@@_NABVCSoundInit@@2@Z 515 515 0 13 []
+00aabf60 0 00aabf60.cpp
+
+?PlaySample@CSoundEmitterLH@@UAEKAAVCASoundBank@@J_NABVCSoundInit@@1@Z 620 620 0 14 []

@@ -1,0 +1,18 @@
+sdk_identity	target	site	transfer	containing_start	current_compiled_identity_or_catalog	physical_bytes	boundary_evidence
+CCoda2DSource::SetDirectLevel	00c44860	00c3602b	call	00c36010	physical procedure in catalog gap	36	aligned start after padding; return and following padding
+CCoda2DSource::SetDirectLevel	00c44860	00c4eea2	call	00c4ea30	CEAXManager::ApplyVoiceBufferProperties	1182	contained in full catalog oracle
+CCoda2DSource::SetReverbLevel	00c44880	00c3605b	call	00c36040	physical procedure in catalog gap	36	aligned start after padding; return and following padding
+CCoda2DSource::SetReverbLevel	00c44880	00c4eebd	call	00c4ea30	CEAXManager::ApplyVoiceBufferProperties	1182	contained in full catalog oracle
+CCoda3DSource::SetDirect	00c415a0	00c341f9	call	00c341e0	physical procedure in catalog gap	34	aligned start after padding; return and following padding
+CCoda3DSource::SetDirect	00c415a0	00c4ee6d	call	00c4ea30	CEAXManager::ApplyVoiceBufferProperties	1182	contained in full catalog oracle
+CCoda3DSource::SetDirectHF	00c415c0	00c34229	call	00c34210	physical procedure in catalog gap	34	aligned start after padding; return and following padding
+CCoda3DSource::SetDirectHF	00c415c0	00c4ee75	call	00c4ea30	CEAXManager::ApplyVoiceBufferProperties	1182	contained in full catalog oracle
+CCoda3DSource::SetEnvFxParams	00c41e40	00c4ee81	call	00c4ea30	CEAXManager::ApplyVoiceBufferProperties	1182	contained in full catalog oracle
+CCodaEAX::SetCODAListenerProperty	00c4e3c0	00c51919	call	00c4f600	SetEAXProperty	9204	contained in full catalog oracle
+CCodaEAX::SetCODASourceProperty	00c4ea30	00c5130e	call	00c4f600	SetEAXProperty	9204	contained in full catalog oracle
+CCodaEnvironment::Commit	00c40d10	00c3d5c4	call	00c3d470	CCodaContext::Process	408	contained in full catalog oracle
+CCodaEnvironment::Commit	00c40d10	00c4e717	call	00c4e3c0	CEAXManager::ApplyListenerProperties	875	contained in full catalog oracle
+CCodaEnvironment::Commit	00c40d10	00c529c0	call	00c52980	CEAXManager::SetListenerProperty	134	contained in full catalog oracle
+CCodaEnvironment::SetParams	00c40830	00c339c9	call	00c339c0	physical procedure in catalog gap	17	aligned start after padding; return and following padding
+CCodaEnvironment::SetParams	00c40830	00c4e70f	call	00c4e3c0	CEAXManager::ApplyListenerProperties	875	contained in full catalog oracle
+CCodaEnvironment::SetParams	00c40830	00c529b8	call	00c52980	CEAXManager::SetListenerProperty	134	contained in full catalog oracle
