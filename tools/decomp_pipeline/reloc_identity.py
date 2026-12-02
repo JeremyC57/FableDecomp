@@ -26,6 +26,7 @@ bodies), so only the in-row check rejects by default. `LANDVERIFY_STRICT_RELOCS=
 other two reject as well. Every binding is returned so the landing record can keep it.
 """
 import csv, glob, os, re, struct, subprocess
+from functools import lru_cache
 from pathlib import Path
 
 _LABELS = None
@@ -169,6 +170,29 @@ def label_agrees(sym, label):
 
 CRT_TOKENS = ("new", "delete", "malloc", "free", "realloc", "calloc", "memcpy", "memset", "memmove", "memcmp", "strlen", "strcpy", "strcmp", "strncpy", "strcat", "sprintf", "rand", "srand")
 
+@lru_cache(maxsize=None)
+def verified_import_thunks(root):
+    """Exact COFF names and PE imports proven by the library-signature scan."""
+    path = Path(root) / "rebuild/oracles/library_signatures.tsv"
+    thunks = set()
+    if not path.is_file():
+        return thunks
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            if (row["kind"] != "import_thunk" or row["confidence"] != "high"
+                    or row["length"] != "6" or row["reloc_ok"] != "1" or row["reloc_bad"] != "0"):
+                continue
+            # The scan records the export from the PE import directory. In
+            # particular, decorated COFF names and ordinal imports need not
+            # have the same spelling as the DLL export.
+            symbol = row["symbol"]
+            prefix = "+2:DIR32:__imp_" + symbol + "="
+            match = re.fullmatch(re.escape(prefix) + r"0x[0-9A-Fa-f]+\[ok\] \(([^!()]+)!([^()]+)\)", row["relocations"])
+            if match and match[1].lower() == row["member"].lower():
+                thunks.add((int(row["address"], 16), symbol, match[1].lower(), match[2]))
+    return thunks
+
+
 def _crt_claim(sym):
     """What CRT function a symbol claims to be, from its identity or its alias tokens; None = no claim."""
     kind, leaf, cls = sym_identity(sym)
@@ -237,7 +261,11 @@ def check(root, objdump, objpath, leaf, addr, retail, roff=0, built=None):
             # wrong (operator new vs malloc, operator delete vs free, scalar vs array forms); a
             # descriptive alias with no CRT claim only warns (rename it to the real function)
             claim = _crt_claim(sym); thunk = lab_cmp.split("::", 1)[1].lower()
-            if claim is None: warn.append(f"RELOC_ALIAS: {sym} -> {t:08x} is the import thunk '{lab}'")
+            if claim is None:
+                dll, export = lab.split("::", 1)
+                if (t, sym, dll.lower(), export) in verified_import_thunks(root):
+                    continue
+                warn.append(f"RELOC_ALIAS: {sym} -> {t:08x} is the import thunk '{lab}'")
             elif _norm(claim.replace("[]", " array")) != _norm(thunk.replace("[]", " array")): hard.append(f"RELOC_IDENTITY: {sym} -> {t:08x} is the import thunk '{lab}'")
             continue
         if label_agrees(sym, lab_cmp) is False: warn.append(f"RELOC_NAME: {sym} -> {t:08x} labelled '{lab}'")
