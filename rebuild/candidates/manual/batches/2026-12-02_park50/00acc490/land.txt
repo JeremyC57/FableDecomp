@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00acc490   RELOCATION_MATCH PASS   CopyTo
+
+WINS: 1
+  00acc490 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  QuadricOptimiserInternalsCOptimisedPrimitive_CopyTo_00acc490

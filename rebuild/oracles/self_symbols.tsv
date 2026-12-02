@@ -20227,8 +20227,8 @@ address	symbol	status	leaf_given
 00aa7db0	??0CChunkedFile@@QAE@ABV?$CCountedPointer@VCChunkedFileSuperChunk@@@@@Z	RELOCATION_MATCH	??0CChunkedFile@@QAE@ABV?$CCountedPointer@VCChunkedFileSuperChunk@@@@@Z
 00aa7df0	??1CChunkedFile@@UAE@XZ	RELOCATION_MATCH	??1CChunkedFile@@UAE@XZ
 00aa7ea0	?CountSubChunksOfType@CChunkedFileSuperChunk@@QBEJPBD@Z	RELOCATION_MATCH	CountSubChunksOfType
-00aa8280	?RemoveSubChunk@CChunkedFileSuperChunk_Retail@@QAEXAAUCCountedChunkPointer@@@Z	RELOCATION_MATCH	RemoveSubChunk
-00aa82c0	?RemoveSubChunksOfType@CChunkedFileSuperChunk@@QAEXPBD@Z	RELOCATION_MATCH	RemoveSubChunksOfType
+00aa8280	?RemoveSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	RELOCATION_MATCH	?RemoveSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+00aa82c0	?RemoveSubChunksOfType@CChunkedFileSuperChunk@@QAEXPBD@Z	RELOCATION_MATCH	?RemoveSubChunksOfType@CChunkedFileSuperChunk@@QAEXPBD@Z
 00aa8360	??0CChunkedFileSuperChunk@@QAE@PBD@Z	RELOCATION_MATCH	??0CChunkedFileSuperChunk
 00aa83b0	??0CChunkedFileSuperChunk_Retail@@QAE@ABUSChunkInfo@@@Z	RELOCATION_MATCH	??0CChunkedFileSuperChunk@
 00aa8460	?InitNewInstance@CChunkedFileSuperChunk_Retail@@QBEPAUCChunkedFileChunk_Retail@@PAU2@@Z	RELOCATION_MATCH	InitNewInstance
@@ -20570,9 +20570,9 @@ address	symbol	status	leaf_given
 00ac85d0	?CollapseSegments@COptimisedPrimitive@@QAEXM@Z	RELOCATION_MATCH	CollapseSegments
 00aca450	?UpdatePairContractions@COptimisedVertex@QuadricOptimiserInternals@X_00aca450@@QAEXIAAUCOptimisedPrimitive@23@@Z	RELOCATION_MATCH	UpdatePairContractions
 00acd900	?DetectFoldOver@COptimisedPrimitive@@QAE_NPAVCVertexPairContraction@QuadricOptimiserInternals@@@Z	RELOCATION_MATCH	DetectFoldOver
-00acf3b0	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
-00acf420	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
-00acf430	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
+00acf3b0	?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z
+00acf420	?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z
+00acf430	?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z
 00acf440	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
 00acffe0	??$__uninitialized_fill_n@PAVCOptimisedEdge@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedEdge@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@
 00ad0100	??0COptimisedFace@@QAE@ABU0@@Z	MATCH	??0COptimisedFace
@@ -20586,7 +20586,7 @@ address	symbol	status	leaf_given
 00ad0ff0	?DestroyValue_00ad0ff0@@YIXPAUSValue@@@Z	RELOCATION_MATCH	DestroyValue_00ad0ff0
 00ad11a0	??R?$less@U?$pair@JJ@std@@@std@@QBE_NABU?$pair@JJ@1@0@Z	MATCH	??R?$less@U?$pair@JJ@std@@@std@@
 00ad1700	??$__uninitialized_fill_n@PAVCOptimisedBone@@IV1@@std@@YIPAVCOptimisedBone@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@
-00ad1780	?UninitFillN_CPairCountedRef8_00ad1780@@YIPAUCPairCountedRef8@@PAU1@KABU1@UCRetailAllocator@@@Z	MATCH	UninitFillN_CPairCountedRef8_00ad1780
+00ad1780	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z	MATCH	??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z
 00ad1800	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 00ad18a0	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 00ad1a00	?UninitFillN_CElement72_00ad0100_00ad1a00@@YIPAUCElement72_00ad0100@@PAU1@KABU1@@Z	RELOCATION_MATCH	UninitFillN_CElement72_00ad0100_00ad1a00
@@ -20613,7 +20613,7 @@ address	symbol	status	leaf_given
 00ad33e0	??_GCPairCounted_00ad33e0@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CPairCounted_00ad33e0
 00ad3440	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKM@2@0@Z	RELOCATION_MATCH	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKM@std@@
 00ad3500	?_M_copy@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBKM@std@@@2@PAU32@0@Z	RELOCATION_MATCH	?_M_copy@?$_Rb_tree@KU?$pair@$$CBKM@std@@
-00ad3830	?DestroyRange_CountedPointer_00ad3830@@YIXPAUCCountedPointer@@0UCRetailAllocator@@@Z	RELOCATION_MATCH	DestroyRange_CountedPointer_00ad3830
+00ad3830	??$__destroy_aux@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@0ABU__false_type@0@@Z
 00ad3900	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00ad3940	?IsTurningBody@CTCLook@@QAE_NUArg@@@Z	RELOCATION_MATCH	IsTurningBody
 00ad39a0	??1CRetailTree_erase00ad14e0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00ad14e0@
@@ -20657,7 +20657,7 @@ address	symbol	status	leaf_given
 00ad6740	??A?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@@std@@QAEAAV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@ABU?$pair@JJ@1@@Z	RELOCATION_MATCH	??A?$map@U?$pair@JJ@std@@
 00ad6810	??1CRetailTree_erase00ad5240@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00ad5240@
 00ad68d0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@
-00ad69b0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCUnprovenPointee_00ad69b0@@@@V?$allocator@V?$CCountedPointer@VCUnprovenPointee_00ad69b0@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCUnprovenPointee_00ad69b0@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
+00ad69b0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@V?$allocator@V?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@ABV3@ABU__false_type@2@I_N@Z
 00ad6ae0	?UninitCopy_FlagSetPair_00ad6ae0@@YIPAUSFlagSetPair_00ad6ae0@@PBU1@0PAU1@ABU__false_type@@@Z	RELOCATION_MATCH	UninitCopy_FlagSetPair_00ad6ae0
 00ad6b50	??$fill@PAVCUniqueVertex@QuadricOptimiserInternals@@V12@@std@@YIXPAVCUniqueVertex@QuadricOptimiserInternals@@0ABV12@@Z	RELOCATION_MATCH	??$fill@PAVCUniqueVertex@QuadricOptimiserInternals@@
 00ad6f10	??$__introsort_loop@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@V123@HP6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@00HP6I_NABV123@1@Z@Z	RELOCATION_MATCH	??$__introsort_loop@
@@ -28924,3 +28924,6 @@ address	symbol	status	leaf_given
 00643d7c	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ	RELOCATION_MATCH	?GetPlayer@CDrawBase@NPlayerGui@@QAEAAVCPlayer@@XZ
 00655fe9	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	RELOCATION_MATCH	?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ
 0064a9c8	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ	RELOCATION_MATCH	?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ
+00ab9f70	?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z	MATCH	?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z
+00ad1740	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@00ABU__false_type@0@@Z
+00acc490	?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z	RELOCATION_MATCH	?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z

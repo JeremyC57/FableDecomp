@@ -1,0 +1,9 @@
+address	old	proposed
+00acf3b0	_global::DeleteViaVtable0_00acf3b0	CCountedPointer<C3DMeshFileGroupChunk>::DeleteData
+00acf420	_global::DeleteViaVtable0_00acf420	CCountedPointer<C3DMeshFileVerticesChunk>::DeleteData
+00acf430	_global::DeleteViaVtable0_00acf430	CCountedPointer<C3DMeshFileTrianglesChunk>::DeleteData
+00ab9f70	_global::SetMember_dword0x2c_00ab9f70	C3DMeshFileGroupChunk::SetBoneIndex
+00ad69b0	std::vector::_M_insert_overflow	std::vector<CCountedPointer<C3DMeshFileGroupChunk>,std::allocator<CCountedPointer<C3DMeshFileGroupChunk> > >::_M_insert_overflow
+00ad1740	std::__uninitialized_copy<CCountedPointer<CUnprovenPointee_00ad69b0> *, CCountedPointer<CUnprovenPointee_00ad69b0> *>	std::__uninitialized_copy<CCountedPointer<C3DMeshFileGroupChunk> *,CCountedPointer<C3DMeshFileGroupChunk> *>
+00ad1780	_global::UninitFillN_CPairCountedRef8_00ad1780	std::__uninitialized_fill_n<CCountedPointer<C3DMeshFileGroupChunk> *,unsigned int,CCountedPointer<C3DMeshFileGroupChunk>>
+00ad3830	_global::DestroyRange_CountedPointer_00ad3830	std::__destroy_aux<CCountedPointer<C3DMeshFileGroupChunk> *>

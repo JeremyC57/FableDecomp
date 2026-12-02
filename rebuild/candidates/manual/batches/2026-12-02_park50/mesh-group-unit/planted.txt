@@ -1,0 +1,5 @@
+## set 0: 1 objects, duplicates 0
+## set 1: 2 objects, duplicates 1
+  DUP ?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z planted.obj 00acc490.obj;
+## added by set 1: 1
+  NEWDUP ?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z planted.obj 00acc490.obj;

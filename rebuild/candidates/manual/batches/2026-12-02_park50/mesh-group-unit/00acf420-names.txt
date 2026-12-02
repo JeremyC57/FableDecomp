@@ -1,0 +1,2 @@
+OK   00acf420 self   agree_pdb        ?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z
+NAME_GATE PASS

@@ -4362,6 +4362,9 @@ address	set	witnessed_by_other_row	symbol
 00ac4220	fablewin	y	??$fill@PAVC3DVertexBlend2@@V1@@std@@YIXPAVC3DVertexBlend2@@0ABV1@@Z
 00ac6210	fablewin	n	??1CMapFilenames@C3DMeshFileEngineMaterialChunk@@UAE@XZ
 00aced20	fablewin	n	??0C3DOptimisedMeshBase@@QAE@XZ
+00acf3b0	fablewin	y	?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z
+00acf420	fablewin	y	?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z
+00acf430	fablewin	y	?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z
 00ad1e80	fablewin	y	?GetRoot@C3DMeshFile@@QAE?AV?$CCountedPointer@VC3DMeshFileRootChunk@@@@XZ
 00ad26d0	fablewin	y	??0?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@QAE@ABV01@@Z
 00ad3960	fablewin	n	??0?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ

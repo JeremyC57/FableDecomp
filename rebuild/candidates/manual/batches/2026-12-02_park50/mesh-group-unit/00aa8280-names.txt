@@ -1,0 +1,3 @@
+OK   00aa8280 self   agree_pdb        ?RemoveSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+OK   00aa91f0 +34    agree_std        ?erase@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV3@@Z
+NAME_GATE PASS

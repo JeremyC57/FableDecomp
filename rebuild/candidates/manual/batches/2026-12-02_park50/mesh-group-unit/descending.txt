@@ -1,0 +1,7 @@
+## set 0: 31 objects, duplicates 3
+  DUP ??2@YAPAXIPAX@Z 00abcc20.obj 00ad5f80.obj;
+  DUP ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z 00acf3b0.obj 00acf430.obj;
+  DUP ?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z 00acf420.obj 00acf430.obj;
+## set 1: 32 objects, duplicates 1
+  DUP ??2@YAPAXIPAX@Z 00abcc20.obj 00ad69b0.obj;
+## added by set 1: 0

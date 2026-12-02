@@ -1377,3 +1377,14 @@ date	account	item	kind	status	note
 2026-12-02	B	0x008E3430	author	claimed	Verify the physical anonymous icicle predicate and its STLport calls in selected frame update 008DE7A0.
 2026-12-02	B	0x00654CB9	author	claimed	Verify the PDB-identified comparison reached by the selected DrawAt.
 2026-12-02	B	0x00AA82C0	author	claimed	Replace the last local chunk-array erase witness with the original typed chunk-removal caller.
+2026-12-02	B	0x00ACC490	author	done	Park50 verified on 3077 with a production-linked fixture.
+2026-12-02	B	0x00ACF3B0	author	done	Verified typed mesh co-owner, both link orders and production-linked fixture. See mesh-group-unit.
+2026-12-02	B	0x00ACF420	author	done	Verified typed mesh co-owner, both link orders and production-linked fixture. See mesh-group-unit.
+2026-12-02	B	0x00ACF430	author	done	Verified typed mesh co-owner, both link orders and production-linked fixture. See mesh-group-unit.
+2026-12-02	B	0x00AB9F70	author	done	Verified typed mesh co-owner, both link orders and production-linked fixture. See mesh-group-unit.
+2026-12-02	B	0x00AD69B0	author	done	Verified typed mesh co-owner, both link orders and production-linked fixture. See mesh-group-unit.
+2026-12-02	B	0x00AD1740	author	done	Verified typed mesh co-owner, both link orders and production-linked fixture. See mesh-group-unit.
+2026-12-02	B	0x00AD1780	author	done	Verified typed mesh co-owner, both link orders and production-linked fixture. See mesh-group-unit.
+2026-12-02	B	0x00AD3830	author	done	Verified typed mesh co-owner, both link orders and production-linked fixture. See mesh-group-unit.
+2026-12-02	B	0x00AA8280	author	done	Stock name and byte checks, missing-owner control and linked fixture; see mesh-group-unit.
+2026-12-02	B	0x00AA82C0	author	done	Stock name and byte checks, missing-owner control and linked fixture; see mesh-group-unit.

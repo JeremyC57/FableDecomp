@@ -1,0 +1,3 @@
+OK   00ad3830 self   agree_std        ??$__destroy_aux@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@0ABU__false_type@0@@Z
+OK   00bfe9bc +2c    agree_pdb        ??3@YAXPAX@Z
+NAME_GATE PASS

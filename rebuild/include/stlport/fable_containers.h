@@ -504,8 +504,11 @@ template<class I> inline void _Destroy(I first,I last) {
 #pragma auto_inline(on)
 #endif
 // _uninitialized.h
-#if defined(FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29)
-// Inline-budget: the native 316-byte non-POD overflow expands the guarded STLport placement-copy loops.
+#if defined(FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL)
+// Out-of-line nontrivial range operations used by the mesh group vector at 0x00AD69B0.
+template<class I,class O> O FABLE_FASTCALL __uninitialized_copy(I, I, O, const __false_type&);
+#elif defined(FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29)
+// Retail inline budget: the native 316-byte non-POD overflow expands the guarded STLport placement-copy loops.
 template<class I,class O> FABLE_FORCEINLINE O FABLE_FASTCALL __uninitialized_copy(I first,I last,O result,const __false_type&) {
     O cur = result;
     for (; first != last; ++first, ++cur)
@@ -571,8 +574,11 @@ template<class T> inline T* __uninitialized_copy(const T* first,const T* last,T*
     return (T*)__copy_trivial(first,last,result);
 }
 #endif
-#if defined(FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29)
-// Inline-budget: the native 316-byte non-POD overflow expands the guarded STLport placement-copy loops.
+#if defined(FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL)
+// Out-of-line nontrivial range operations used by the mesh group vector at 0x00AD69B0.
+template<class I,class N,class T> I FABLE_FASTCALL __uninitialized_fill_n(I, N, const T&, const __false_type&);
+#elif defined(FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29)
+// Retail inline budget: the native 316-byte non-POD overflow expands the guarded STLport placement-copy loops.
 template<class I,class N,class T> FABLE_FORCEINLINE I FABLE_FASTCALL __uninitialized_fill_n(I first,N n,const T& value,const __false_type&) {
     for(;n>0;--n,++first) if(first) _Construct(first,value);
     return first;

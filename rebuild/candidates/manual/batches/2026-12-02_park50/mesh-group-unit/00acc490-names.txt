@@ -1,0 +1,24 @@
+OK   00aa8280 +68b   split_fixable    ?RemoveSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z   [landed: ?RemoveSubChunk@CChunkedFileSuperChunk_Retail@@QAEXAAUCCountedChunkPointer@@@Z]
+OK   00aa82c0 +101   agree_pdb        ?RemoveSubChunksOfType@CChunkedFileSuperChunk@@QAEXPBD@Z
+OK   00aa84f0 +176   agree_pdb        ?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+OK   00ab9f70 +2bd   agree_pdb        ?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z
+OK   00abc650 +281   agree_pdb        ??0C3DMeshFileGroupChunk@@QAE@XZ
+OK   00abc780 +118   agree_pdb        ??0C3DMeshFileVerticesChunk@@QAE@XZ
+OK   00abc860 +522   agree_pdb        ??0C3DMeshFileTrianglesChunk@@QAE@XZ
+OK   00abcc20 +3e7   agree_pdb        ?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z
+OK   00abceb0 +224   agree_pdb        ?AddVertex@C3DMeshFileVerticesChunk@@QAEXABVC3DVertex2@@@Z
+OK   00abcec0 +62a   agree_pdb        ?AddTriangle@C3DMeshFileTrianglesChunk@@QAEXABVC3DTriangle2@@@Z
+OK   00abcf10 +24    agree_pdb        ?SetMaterialIndex@C3DMeshFilePrimitiveChunk@@QAEXJ@Z
+OK   00aca5f0 +23c   agree_pdb        ?LimitGroupCount@COptimisedVertex@QuadricOptimiserInternals@@QAEXK@Z
+OK   00acc490 self   agree_pdb        ?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z
+OK   00acf3b0 +2a6   agree_pdb        ?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z
+OK   00acf420 +13d   agree_pdb        ?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z
+OK   00acf430 +543   agree_pdb        ?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z
+OK   00ad3830 +369   agree_std        ??$__destroy_aux@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@0ABU__false_type@0@@Z
+OK   00bfe9bc +1a1   agree_pdb        ??3@YAXPAX@Z
+OK   00bfe9f9 +756   agree_pdb        @__security_check_cookie@4
+OK   00bfea0e +30d   agree_std        _malloc
+OK   00bfea14 +379   agree_std        _free
+OK   00bfea1a +108   agree_pdb        ??2@YAPAXI@Z
+DEBT 0139c8a8 +4     agree_unverified ___security_cookie
+NAME_GATE PASS

@@ -4524,8 +4524,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ??0CRetailString@@QAE@ABVCCharString@@@Z	0099ec30	00aa7c70
 ?WriteNullTerminatedString@CDataOutputStream@@QAEXABVCCharString@@@Z	00995ae0	00aa7c70
 ??_7CChunkedFile@@6B@	0129e4e8	00aa7db0
-?Erase@CRetailChunkArray@@QAEXPAUCCountedChunkPointer@@@Z	00aa91f0	00aa8280
-?erase@CChunkArray@@QAEPAUCChunkPointer@@PAU2@@Z	00aa91f0	00aa82c0
 ??_7CChunkedFileSuperChunk_Retail@@6B@	0129e4f0	00aa83b0
 ??4CRetailChunkArray@@QAEAAU0@ABU0@@Z	00aa9330	00aa8460
 ??_7CChunkedFileSaver@@6B@	0129e46c	00aa8d30
@@ -12466,9 +12464,9 @@ _fclose	00bfea20	00402130
 ??$fill@PAVC3DVertexBlend2@@V1@@std@@YIXPAVC3DVertexBlend2@@0ABV1@@Z	00ac4220	00ac42f0
 ??$uninitialized_fill_n@PAVC3DVertexBlend2@@IV1@@std@@YIPAVC3DVertexBlend2@@PAV1@IABV1@@Z	00ac42c0	00ac42f0
 ?_M_insert_overflow@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@IAEXPAVC3DVertexBlend2@@ABV3@ABU__false_type@2@I_N@Z	00abeb40	00ac42f0
-??$__destroy_aux@PAV?$CCountedPointer@VCUnprovenPointee_00ad69b0@@@@@std@@YIXPAV?$CCountedPointer@VCUnprovenPointee_00ad69b0@@@@0ABU__false_type@0@@Z	00ad3830	00ad69b0
-??$__uninitialized_copy@PAV?$CCountedPointer@VCUnprovenPointee_00ad69b0@@@@PAV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00ad69b0@@@@PAV1@00ABU__false_type@0@@Z	00ad1740	00ad69b0
-??$__uninitialized_fill_n@PAV?$CCountedPointer@VCUnprovenPointee_00ad69b0@@@@IV1@@std@@YIPAV?$CCountedPointer@VCUnprovenPointee_00ad69b0@@@@PAV1@IABV1@ABU__false_type@0@@Z	00ad1780	00ad69b0
+??$__destroy_aux@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@@std@@YIXPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@0ABU__false_type@0@@Z	00ad3830	00ad69b0
+??$__uninitialized_copy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@00ABU__false_type@0@@Z	00ad1740	00ad69b0
+??$__uninitialized_fill_n@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@IV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@IABV1@ABU__false_type@0@@Z	00ad1780	00ad69b0
 ??F?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@QAEAAU01@XZ	00adae60	00adb740
 ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@0@Z	00adb670	00adb740
 ??$__uninitialized_copy@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@PAU10@00ABU__false_type@0@@Z	00ae9860	00aea440
@@ -40845,3 +40843,14 @@ _ROLL_MAGNITUDE_CUTOFF	0125d03c	006a40d0
 ?CallsLeftBeforeDisplayingCounters@?A0x31673351@@3JA	0139713c	00a1d290
 ?_M_pop_front_aux@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXXZ	00655ca7	00655fe9
 ?pop_front@?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXXZ	00655fe9	0064ae66
+?AddTriangle@C3DMeshFileTrianglesChunk@@QAEXABVC3DTriangle2@@@Z	00abcec0	00acc490
+?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z	00abcc20	00acc490
+?AddVertex@C3DMeshFileVerticesChunk@@QAEXABVC3DVertex2@@@Z	00abceb0	00acc490
+?DeleteData@?$CCountedPointer@VC3DMeshFileGroupChunk@@@@SIXPAX@Z	00acf3b0	00acc490
+?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z	00acf430	00acc490
+?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z	00acf420	00acc490
+?LimitGroupCount@COptimisedVertex@QuadricOptimiserInternals@@QAEXK@Z	00aca5f0	00acc490
+?RemoveSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	00aa8280	00acc490
+?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z	00ab9f70	00acc490
+?SetMaterialIndex@C3DMeshFilePrimitiveChunk@@QAEXJ@Z	00abcf10	00acc490
+?erase@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCChunkedFileChunk@@@@PAV3@@Z	00aa91f0	00aa8280

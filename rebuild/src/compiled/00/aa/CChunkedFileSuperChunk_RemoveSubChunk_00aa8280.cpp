@@ -1,45 +1,23 @@
-// CChunkedFileSuperChunk::RemoveSubChunk(CCountedPointer<CChunkedFileChunk>&) -- find the sub-chunk whose
-// object matches, detach it (Parent = 0) and erase its slot from the SubChunks array (sibling jump into the
-// array's Erase with the iterator written over the incoming argument slot).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AA8280, length 56 bytes.
-// Callees: CArray<CCountedPointer<CChunkedFileChunk>>::Erase(iterator) @ 0x00AA91F0 (manifest label
-// CScriptBase::RemovePredicate is propagated garbage).
-// Retail CArray is 12 bytes {Begin, End, Capacity}: the PDB header's 16-byte SubChunks at +0x10 agrees on
-// the offset but not the size (everything after +0x1c sits 4 bytes high in the header), hence the local model.
+// CChunkedFileSuperChunk::RemoveSubChunk detaches and erases the matching counted child.
+// Leaf: ?RemoveSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+#define FABLE_RETAIL_QUADRIC_COPY_TO_PASS30
+#define FABLE_RETAIL_CHUNK_READER_PASS29
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_SUBCHUNKS_TYPED
 #include "engine/CChunkedFileSuperChunk.h"
-#include "engine/CChunkedFileChunk.h"
-struct CCountedChunkPointer {                   // CCountedPointer<CChunkedFileChunk>
-    CChunkedFileChunk* Object;                  // +0
-    void*              Info;                    // +4
-};
-struct CRetailChunkArray {                      // CArray<CCountedPointer<CChunkedFileChunk>> (retail, 12 bytes)
-    CCountedChunkPointer* Begin;                // +0
-    CCountedChunkPointer* End;                  // +4
-    CCountedChunkPointer* Capacity;             // +8
-    void Erase(CCountedChunkPointer* where);    // 0x00AA91F0
-};
-struct CChunkedFileSuperChunk_Retail {
-    unsigned char     _base_0x00[0x10];         // CChunkedFileChunk
-    CRetailChunkArray SubChunks;                // +0x10
-    CRetailChunkArray RegisteredSubChunkTypes;  // +0x1c
-    unsigned long     CurrentChunkIndex;        // +0x28
-    void RemoveSubChunk(CCountedChunkPointer& chunk);
-};
-FABLE_STATIC_ASSERT(offsetof(CChunkedFileSuperChunk_Retail, SubChunks) == offsetof(CChunkedFileSuperChunk, SubChunks));
 
-void CChunkedFileSuperChunk_Retail::RemoveSubChunk(CCountedChunkPointer& chunk)
+void CChunkedFileSuperChunk::RemoveSubChunk(const CCountedPointer<CChunkedFileChunk>& chunk)
 {
-    CCountedChunkPointer* it = SubChunks.Begin;
-    CCountedChunkPointer* end = SubChunks.End;
-    if (it == end)
-        return;
-    CChunkedFileChunk* object = chunk.Object;
-    do {
-        if (it->Object == object) {
-            it->Object->Parent = 0;
-            SubChunks.Erase(it);
+    CArray<CCountedPointer<CChunkedFileChunk> >::iterator it = SubChunks.begin();
+    for (; it != SubChunks.end(); ++it) {
+        if (it->Get() == chunk.Get()) {
+            it->Get()->SetParent(0);
+            SubChunks.erase(it);
             return;
         }
-        ++it;
-    } while (it != end);
+    }
 }

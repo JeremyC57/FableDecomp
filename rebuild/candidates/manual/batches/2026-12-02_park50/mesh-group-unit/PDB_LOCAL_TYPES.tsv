@@ -1,0 +1,15 @@
+Ego_r	.\Release\lib_3d_quadric_optimiser_internals.obj	QuadricOptimiserInternals::COptimisedPrimitive::CopyTo	1677
+Ego_r	0x1111	dst_prim	0x5bb44	C3DMeshFilePrimitiveChunk*
+Ego_r	0x110b	vertex_chunk	0x63f35	CCountedPointer<C3DMeshFileVerticesChunk>
+Ego_r	0x110b	group_chunks	0x64204	CArray<CCountedPointer<C3DMeshFileGroupChunk> >
+Ego_r	0x110b	group_chunk	0x63f19	CCountedPointer<C3DMeshFileGroupChunk>
+Ego_r	0x110b	subchunk	0x27492	CCountedPointer<CChunkedFileChunk>
+FableWin	.\Debug\lib_3d_quadric_optimiser_internals.obj	QuadricOptimiserInternals::COptimisedPrimitive::CopyTo	2383
+FableWin	0x110b	dst_prim	0x68d91	C3DMeshFilePrimitiveChunk*
+FableWin	0x110b	vertex_chunk	0x73590	CCountedPointer<C3DMeshFileVerticesChunk>
+FableWin	0x110b	group_chunks	0x73958	CArray<CCountedPointer<C3DMeshFileGroupChunk> >
+FableWin	0x110b	group_chunk	0x68cac	C3DMeshFileGroupChunk*
+FableWin	0x110b	group_chunk	0x735e4	CCountedPointer<C3DMeshFileGroupChunk>
+FableWin	0x110b	c_group	0x12	0x12
+FableWin	0x110b	c_chunk	0x22	0x22
+FableWin	0x110b	subchunk	0x29a58	CCountedPointer<CChunkedFileChunk>

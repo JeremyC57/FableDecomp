@@ -1,0 +1,2 @@
+OK   00ab9f70 self   agree_pdb        ?SetBoneIndex@C3DMeshFileGroupChunk@@QAEXJ@Z
+NAME_GATE PASS

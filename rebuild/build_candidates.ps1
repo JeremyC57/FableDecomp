@@ -28796,24 +28796,27 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00acf3b0'
-        Module = '_global'
-        Source = '00/ac/global_DeleteData_00acf3b0.cpp'
-        TestSource = '00/ac/global_DeleteData_00acf3b0_test.cpp'
-        PassPattern = 'AUTO_TINY_00acf3b0_TEST PASS'
+        Module = 'CCountedPointer<C3DMeshFileGroupChunk>'
+        Source = '00/ac/CCountedPointerC3DMeshFileGroupChunk_DeleteData_00acf3b0.cpp'
+        TestSource = '00/ac/CCountedPointerC3DMeshFileGroupChunk_DeleteData_00acf3b0_test.cpp'
+        PassPattern = '00acf3b0_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00acf420'
-        Module = '_global'
-        Source = '00/ac/global_DeleteData_00acf420.cpp'
-        TestSource = '00/ac/global_DeleteData_00acf420_test.cpp'
-        PassPattern = 'AUTO_TINY_00acf420_TEST PASS'
+        Module = 'CCountedPointer<C3DMeshFileVerticesChunk>'
+        Source = '00/ac/CCountedPointerC3DMeshFileVerticesChunk_DeleteData_00acf420.cpp'
+        TestSource = '00/ac/CCountedPointerC3DMeshFileVerticesChunk_DeleteData_00acf420_test.cpp'
+        PassPattern = '00acf420_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00acf430'
-        Module = '_global'
-        Source = '00/ac/global_DeleteData_00acf430.cpp'
-        TestSource = '00/ac/global_DeleteData_00acf430_test.cpp'
-        PassPattern = 'AUTO_TINY_00acf430_TEST PASS'
+        Module = 'CCountedPointer<C3DMeshFileTrianglesChunk>'
+        Source = '00/ac/CCountedPointerC3DMeshFileTrianglesChunk_DeleteData_00acf430.cpp'
+        TestSource = '00/ac/CCountedPointerC3DMeshFileTrianglesChunk_DeleteData_00acf430_test.cpp'
+        PassPattern = '00acf430_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00af0710'
@@ -66579,10 +66582,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ab9f70'
-        Module = '_global'
-        Source = '00/ab/AddExclusiveObserver_AddExclusiveObserver_00ab9f70.cpp'
-        TestSource = '00/ab/AddExclusiveObserver_AddExclusiveObserver_00ab9f70_test.cpp'
-        PassPattern = 'OK_00ab9f70'
+        Module = 'C3DMeshFileGroupChunk'
+        Source = '00/ab/C3DMeshFileGroupChunk_SetBoneIndex_00ab9f70.cpp'
+        TestSource = '00/ab/C3DMeshFileGroupChunk_SetBoneIndex_00ab9f70_test.cpp'
+        PassPattern = '00ab9f70_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00b2fbf0'
@@ -160274,10 +160278,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad1780'
-        Module = '_global'
-        Source = '00/ad/global_UninitFillNCPairCountedRef800ad1780_00ad1780.cpp'
-        TestSource = '00/ad/global_UninitFillNCPairCountedRef800ad1780_00ad1780_test.cpp'
+        Module = 'std'
+        Source = '00/ad/std_UninitializedFillNCCountedPointerC3DMeshFileGroupChunk_00ad1780.cpp'
+        TestSource = '00/ad/std_UninitializedFillNCCountedPointerC3DMeshFileGroupChunk_00ad1780_test.cpp'
         PassPattern = '00ad1780_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00b38500'
@@ -171361,10 +171366,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad3830'
-        Module = '_global'
-        Source = '00/ad/global_DestroyRangeCountedPointer00ad3830_00ad3830.cpp'
-        TestSource = '00/ad/global_DestroyRangeCountedPointer00ad3830_00ad3830_test.cpp'
+        Module = 'std'
+        Source = '00/ad/std_DestroyAuxCCountedPointerC3DMeshFileGroupChunk_00ad3830.cpp'
+        TestSource = '00/ad/std_DestroyAuxCCountedPointerC3DMeshFileGroupChunk_00ad3830_test.cpp'
         PassPattern = '00ad3830_TEST PASS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
     }
     [pscustomobject]@{
         Address = '00af0d80'
@@ -324727,9 +324733,9 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad69b0'
-        Module = 'std::vector'
-        Source = '00/ad/stdvector_Minsertoverflow_00ad69b0.cpp'
-        TestSource = '00/ad/stdvector_Minsertoverflow_00ad69b0_test.cpp'
+        Module = 'std::vector<CCountedPointer<C3DMeshFileGroupChunk>,std::allocator<CCountedPointer<C3DMeshFileGroupChunk> > >'
+        Source = '00/ad/stdVectorCCountedPointerC3DMeshFileGroupChunk_MInsertOverflow_00ad69b0.cpp'
+        TestSource = '00/ad/stdVectorCCountedPointerC3DMeshFileGroupChunk_MInsertOverflow_00ad69b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ad69b0_TEST PASS'
     }
@@ -357444,8 +357450,8 @@ $catalog = @(
     [pscustomobject]@{
         Address = '00ad1740'
         Module = 'std'
-        Source = '00/ad/std_uninitializedcopy_00ad1740.cpp'
-        TestSource = '00/ad/std_uninitializedcopy_00ad1740_test.cpp'
+        Source = '00/ad/std_UninitializedCopyCCountedPointerC3DMeshFileGroupChunk_00ad1740.cpp'
+        TestSource = '00/ad/std_UninitializedCopyCCountedPointerC3DMeshFileGroupChunk_00ad1740_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ad1740_TEST PASS'
     }
@@ -406146,6 +406152,14 @@ $catalog = @(
         Source = '00/64/NPlayerGuiCDrawGuildSeal_DisplayNextMessage_0064a9c8.cpp'
         TestSource = '00/64/NPlayerGuiCDrawGuildSeal_DisplayNextMessage_0064a9c8_test.cpp'
         PassPattern = '0064a9c8_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00acc490'
+        Module = 'QuadricOptimiserInternals::COptimisedPrimitive'
+        Source = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_CopyTo_00acc490.cpp'
+        TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_CopyTo_00acc490_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
+        PassPattern = '00acc490_TEST PASS'
     }
 )
 

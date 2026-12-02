@@ -1,0 +1,2 @@
+OK   00ad1740 self   agree_std        ??$__uninitialized_copy@PAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@@std@@YIPAV?$CCountedPointer@VC3DMeshFileGroupChunk@@@@PAV1@00ABU__false_type@0@@Z
+NAME_GATE PASS
