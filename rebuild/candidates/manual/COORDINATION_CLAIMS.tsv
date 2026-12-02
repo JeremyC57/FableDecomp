@@ -1133,3 +1133,4 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A90260	author	claimed	park50: two operand bytes differ in pass24.
 2026-12-02	B	0x00A90260	author	released	Fresh measurement disproved the two-byte mismatch count.
 2026-12-02	B	0x00C12E50	author	claimed	park50 closest: measured 13 differing byte positions in 741.
+2026-12-02	B	0x0041BE70	author	claimed	Viewport destructor closure: port the existing primitive handle Clear owner to shared inline emission.
