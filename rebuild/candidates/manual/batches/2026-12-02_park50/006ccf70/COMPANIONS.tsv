@@ -1,0 +1,5 @@
+# leaf ??8CNavigationInput@@QBE_NABV0@@Z  source_a=yes
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??8C3DVector@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceNavigationComparison@?A0xbdcdb784@@YAP8CNavigationInput@@BE_NABV2@@ZXZ

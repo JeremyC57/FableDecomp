@@ -1,0 +1,3 @@
+OK   006ccf70 self   agree_pdb        ??8CNavigationInput@@QBE_NABV0@@Z
+OK   0129ba3c +19    agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+NAME_GATE PASS

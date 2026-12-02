@@ -1,0 +1,4 @@
+object	selection	bytes	same_unrelocated_bytes_as_candidate	same_relocation_records_as_candidate
+strong_owner_before	1	134	True	False
+shared_owner_after	2	134	True	True
+new_route_caller	2	134	True	True

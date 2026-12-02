@@ -1,0 +1,5 @@
+pdb	module	procedure	bytes
+Ego_r	tc_creature_navigation.obj	CTCCreatureNavigation::GetNextNavPosOnRoute	900
+Ego_r	tc_creature_navigation.obj	CNavigationInput::operator==	214
+FableWin	tc_creature_navigation.obj	CTCCreatureNavigation::GetNextNavPosOnRoute	1868
+FableWin	tc_creature_navigation.obj	CNavigationInput::operator==	201

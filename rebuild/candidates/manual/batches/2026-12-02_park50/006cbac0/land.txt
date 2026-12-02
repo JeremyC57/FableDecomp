@@ -1,0 +1,8 @@
+addr       parity           behav  name
+006cbac0   RELOCATION_MATCH PASS   GetNextNavPosOnRoute
+
+WINS: 1
+  006cbac0 RELOCATION_MATCH CTCCreatureNavigation::?GetNextNavPosOnRoute@CTCCreatureNavigation@@QAE?AVCCreatureNavOutput@1@ABVCNavigationInput@@_N1111@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CTCCreatureNavigation_GetNextNavPosOnRoute_006cbac0

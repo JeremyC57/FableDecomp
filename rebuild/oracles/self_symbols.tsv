@@ -8533,7 +8533,7 @@ address	symbol	status	leaf_given
 006cbe30	?AssignTarget_006cbe30@CClass_006cbe30@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	SetThingToIgnore
 006cc6b0	?OnCreate@CTCCreatureNavigation@@UAEXXZ	RELOCATION_MATCH	OnCreate
 006ccb50	?Release@?$CDefPointer@$$CBVCCreatureNavigationDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCCreatureNavigationDef@@@@QAEXXZ
-006ccf70	??8CNavigationInput@@QBE_NABV0@@Z	RELOCATION_MATCH	??8CNavigationInput
+006ccf70	??8CNavigationInput@@QBE_NABV0@@Z	RELOCATION_MATCH	??8CNavigationInput@@QBE_NABV0@@Z
 006cd0a0	??1?$CDefPointer@$$CBVCCreatureNavigationDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCCreatureNavigationDef@@@@QAE@XZ
 006cd240	?size@?$list@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QBEIXZ	MATCH	?size@?$list@VCNavWayPoint@@V?$allocator@VCNavWayPoint@@@std@@@std@@QBEIXZ
 006cd3b0	??$GetPBestThing@V?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@VCThingCompare_Nearest@@VCThingGameObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@ABVCThingCompare_Nearest@@PAPAVCThingGameObject@@@Z	RELOCATION_MATCH	??$GetPBestThing@V?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@VCThingCompare_Nearest@@VCThingGameObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@ABVCThingCompare_Nearest@@PAPAVCThingGameObject@@@Z
@@ -28901,3 +28901,4 @@ address	symbol	status	leaf_given
 006a40d0	?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z	RELOCATION_MATCH	?ProcessRolling@CInputProcessJumpingAndRolling@@AAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 00c33690	_CODA_Commit@0	RELOCATION_MATCH	_CODA_Commit@0
 00c3d460	?Commit@CCodaContext@@QAEXXZ	MATCH	?Commit@CCodaContext@@QAEXXZ
+006cbac0	?GetNextNavPosOnRoute@CTCCreatureNavigation@@QAE?AVCCreatureNavOutput@1@ABVCNavigationInput@@_N1111@Z	RELOCATION_MATCH	?GetNextNavPosOnRoute@CTCCreatureNavigation@@QAE?AVCCreatureNavOutput@1@ABVCNavigationInput@@_N1111@Z

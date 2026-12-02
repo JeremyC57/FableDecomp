@@ -406085,6 +406085,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '006a40d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '006cbac0'
+        Module = 'CTCCreatureNavigation'
+        Source = '00/6c/CTCCreatureNavigation_GetNextNavPosOnRoute_006cbac0.cpp'
+        TestSource = '00/6c/CTCCreatureNavigation_GetNextNavPosOnRoute_006cbac0_test.cpp'
+        PassPattern = '006cbac0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

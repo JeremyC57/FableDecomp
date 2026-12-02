@@ -1,0 +1,2 @@
+fixture	separately_compiled_owner	selected_symbol_undefined_without_owner	cases	result
+VC7.1	true	true	50688	PASS

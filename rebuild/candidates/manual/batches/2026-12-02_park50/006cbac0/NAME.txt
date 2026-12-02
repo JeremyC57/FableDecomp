@@ -1,0 +1,14 @@
+OK   00497890 +ff    split_fixable    ?GFROR13@@YIJK@Z   [landed: ?GFROR13@@YIKK@Z]
+OK   004978a0 +dd    split_fixable    ?GFFloatRandom@@YIMMPAK@Z   [landed: ?FloatRandom@@YIMMPAUCQuakeRandom@@@Z]
+OK   0049d870 +30b   agree_pdb        ?GetFrame@CWorld@@SIJXZ
+OK   004c73d0 +1bb   split_fixable    ?GetPos@CThing@@QBEABVC3DVector@@XZ   [landed: ?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ,?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ]
+OK   00686a70 +306   agree_pdb        ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+OK   00686a80 +19d   agree_pdb        ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ
+OK   00686ae0 +18f   agree_pdb        ?GetThingManager@CTCBase@@IAEAAVCThingManager@@XZ
+OK   00686da0 +be    agree_pdb        ?GetPWorldSeed@CTCBase@@IBEPAKXZ
+OK   006a4d00 +240   agree_pdb        ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ
+OK   006cbac0 self   agree_pdb        ?GetNextNavPosOnRoute@CTCCreatureNavigation@@QAE?AVCCreatureNavOutput@1@ABVCNavigationInput@@_N1111@Z
+OK   006ccf70 +24    agree_pdb        ??8CNavigationInput@@QBE_NABV0@@Z
+OK   0085f3e0 +3c    split_fixable    ?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z   [landed: ?IsAbleToMove@@YI_NPAVCThing@@@Z]
+OK   0129ba3c +2e5   agree_pdb        ?DELTA_NOTIONAL_ZERO@@3MB
+NAME_GATE PASS

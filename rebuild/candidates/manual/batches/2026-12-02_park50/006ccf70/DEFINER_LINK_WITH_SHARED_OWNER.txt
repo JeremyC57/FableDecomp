@@ -1,0 +1,13 @@
+## set 0: 18 objects, duplicates 4
+  DUP ?GFRandom@@YIKKPAK@Z 0097a630.obj 004cdae0.obj;
+  DUP ?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC3DMeshMaterial@@PBVCGraphicDataBank@@@Z 00ba9cb0.obj 00ba5260.obj;
+  DUP ?GetMagnitude@C3DVector@@QBEMXZ 00c25970.obj 00ba5260.obj;
+  DUP ?fabs@@YAMM@Z 006ccf70.obj 00415a10.obj;
+## set 1: 19 objects, duplicates 6
+  DUP ?GFRandom@@YIKKPAK@Z 006cbac0.obj 004cdae0.obj;
+  DUP ?GFRandom@@YIKKPAK@Z 0097a630.obj 004cdae0.obj;
+  DUP ?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC3DMeshMaterial@@PBVCGraphicDataBank@@@Z 00ba9cb0.obj 00ba5260.obj;
+  DUP ?GetMagnitude@C3DVector@@QBEMXZ 00c25970.obj 00ba5260.obj;
+  DUP ?fabs@@YAMM@Z 006cbac0.obj 00415a10.obj;
+  DUP ?fabs@@YAMM@Z 006ccf70.obj 00415a10.obj;
+## added by set 1: 0
