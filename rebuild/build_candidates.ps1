@@ -63198,7 +63198,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad75d0'
-        Module = '_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std'
+        Module = 'std'
         Source = '00/ad/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00ad75d0.cpp'
         TestSource = '00/ad/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00ad75d0_test.cpp'
         PassPattern = 'CONSVAL_OK'

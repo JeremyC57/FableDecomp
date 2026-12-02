@@ -969,3 +969,4 @@ date	account	item	kind	status	note
 2026-12-01	A	wfm4-NAVQT unit NAVQT co-rows 0x00A7A570 0x00A78E20 0x00A76640 (CNavQuadTreeNode ctor / IsAreaClear / GetAreaCovering onto engine/CNavQuadTreeNode.h for new row 0x00A79B30)	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
 2026-12-02	A	wfm4-NAVQT new row 0x00A79B30	author	done	landed (batches/2026-12-02_landing_wfm4_navqt)
 2026-12-01	A	wfr3-C09 closure pool C09 rows 0x00F33B90 0x00F349F0 0x00F351F0 0x00F27EA0 0x00F28610 0x00F25C60 0x00F25F60 0x00A373B0	naming	done	wfr3 landing 2026-12-01 (verifier cleared)
+2026-12-01	A	wfr3-C10 closure pool C10 rows 0x00AD75D0 0x00A85360 0x00A85E40 0x00A85010	naming	done	wfr3 landing 2026-12-01 (verifier cleared)

@@ -4629,8 +4629,6 @@ __chkstk	00bfea30	00ab6060
 ?Erase@CRetailTree_erase00ad3300@@QAEXPAUnode@1@@Z	00ad3300	00ad4f30
 ?Erase@CRetailTree_erase00ad3fb0@@QAEXPAUnode@1@@Z	00ad3fb0	00ad5f00
 ?Erase@CRetailTree_erase00ad5240@@QAEXPAUnode@1@@Z	00ad5240	00ad6810
-?Copy@First@@QAEXPAX@Z	00ad26d0	00ad75d0
-?Copy@Second@@QAEXPAX@Z	00ad2730	00ad75d0
 ??1CMember_00ad83a0@@QAE@XZ	00ad83a0	00ad88c0
 ?EraseSubtree@CRetailTree@@QAEXPAUnode@1@@Z	004507a1	00ad90c0
 ?AddGroup@CVertexGroupBlock@@QAEXK@Z	00ad91f0	00ad9260
@@ -8643,9 +8641,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??0CCharString@N00a3fb60@@QAE@ABU01@@Z	0099ec30	00a3fb60
 ??0CCharString@N00a6ed30@@QAE@ABU01@@Z	0099ec30	00a6ed30
 ??0CCharString@N00a6fdc0@@QAE@ABU01@@Z	0099ec30	00a6fdc0
-??0CArrayNodes@N00a85360@@QAE@ABU01@@Z	00a80b80	00a85360
-??0CLineListVector@N00a85360@@QAE@ABU01@@Z	00a83170	00a85360
-??0CSwitchableLineVector@N00a85360@@QAE@ABU01@@Z	00a83a30	00a85360
 ??0CCharString@N00ad15c0@@QAE@ABU01@@Z	0099ec30	00ad15c0
 ??0CIndexList@N00ad62b0@@QAE@ABU01@@Z	00ad3a10	00ad62b0
 ??0CCharString@N00af2b70@@QAE@ABU01@@Z	0099ec30	00af2b70
@@ -10044,8 +10039,6 @@ __imp__LocalFree@4	0143fe78	00a5ed60
 ?_M_fill_insert@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$vector_allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@IABV32@@Z	00a84690	00a85240
 ?erase@?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$vector_allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@2@PAV32@0@Z	00a84090	00a85240
 ??0?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE@ABV01@@Z	00a80b80	00a85e40
-??0?$vector@V?$list@VC2DLineF@@@std@@V?$allocator@V?$list@VC2DLineF@@@std@@@2@@std@@QAE@ABV01@@Z	00a83170	00a85e40
-??0?$vector@V?$pair@_KV?$list@VC2DLineF@@@std@@@std@@V?$allocator@V?$pair@_KV?$list@VC2DLineF@@@std@@@std@@@2@@std@@QAE@ABV01@@Z	00a83a30	00a85e40
 ?_M_insert_overflow@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@IAEXPAVCNavigationLayer@CNavQuadTree@@ABV34@ABU__false_type@2@I_N@Z	00a85b90	00a85e40
 ?CalculateVertexSize@CVertexStreamFormat@@QBEKXZ	00ab37b0	00a910e0
 ??$__uninitialized_copy@PAUSKeyRecord32@@PAU1@@std@@YIPAUSKeyRecord32@@PAU1@00ABU__false_type@0@@Z	00a95a10	00a96b30

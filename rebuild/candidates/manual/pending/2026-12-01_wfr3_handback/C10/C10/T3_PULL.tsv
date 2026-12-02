@@ -1,0 +1,6 @@
+tag	address	line	action	note
+nf303	0x00A80B80	917	close	entry 788 (STANDIN 1): the one stand-in line ??0CArrayNodes@N00a85360@@QAE@ABU01@@Z (witness 0x00A85360) is deleted by this batch (u13, engine/CNavQuadTree.h port); 0x00A80B80 split_fixable -> agree_pdb in the dry run
+nf303	0x00AD2730	920	close	entry 791 (STANDIN 1): the one stand-in line ?Copy@Second@@QAEXPAX@Z (witness 0x00AD75D0) is deleted by this batch (u14, engine/COptimisedSubMesh.h port); 0x00AD2730 split_fixable -> agree_pdb in the dry run
+nf311	0x00AD26D0	1202	close	binder 0x00AD75D0's MADEUP stand-in ?Copy@First@@QAEXPAX@Z is gone (u14: the row is now std::_Construct<COptimisedSubMesh> on engine/COptimisedSubMesh.h); 0x00AD26D0 split_fixable -> agree_pdb in the dry run
+nf313	0x00A83170	1278	close	ENTRIES line 51: 0x00A85E40's abbreviated one-parameter local list model is gone (u13, engine/CNavQuadTree.h + fable_containers.h); the made-up N00a85360 line goes with 0x00A85360's port; 0x00A83170 split_fixable -> agree_pdb in the dry run
+nf313	0x00A83A30	1279	close	ENTRIES line 52 (as line 51, plus the class-tagged local pair): both stand-in lines (0x00A85E40, 0x00A85360) are deleted by this batch; 0x00A83A30 split_fixable -> agree_pdb in the dry run

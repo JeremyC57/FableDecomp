@@ -1,0 +1,16 @@
+00ad75d0   WARN RELOC_NAME: ?Copy@First@@QAEXPAX@Z -> 00ad26d0 labelled 'std::vector<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>, std::allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>>>::vector'
+00ad75d0   WARN RELOC_NAME: ?Copy@Second@@QAEXPAX@Z -> 00ad2730 labelled 'std::vector::vector'
+00ad75d0   RELOCATION_MATCH PASS   pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>
+00a85360   WARN RELOC_NAME: ??0CArrayNodes@N00a85360@@QAE@ABU01@@Z -> 00a80b80 labelled 'std::vector::vector'
+00a85360   WARN RELOC_NAME: ??0CLineListVector@N00a85360@@QAE@ABU01@@Z -> 00a83170 labelled 'std::vector<std::list<C2DLineF, std::allocator<C2DLineF>>, std::allocator<std::list<C2DLineF, std::allocator<C2DLineF>>>>::vector'
+00a85360   WARN RELOC_NAME: ??0CSwitchableLineVector@N00a85360@@QAE@ABU01@@Z -> 00a83a30 labelled 'std::vector<std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF>>>, std::allocator<std::pair<unsigned __int64, std::list<C2DLineF, std::allocator<C2DLineF>>>>>::vector'
+00a85360   WARN STANDIN_LEAF ?_Construct@N00a85360@@YIXPAUCNavigationLayer@1@ABU21@@Z (catalog std::_Construct; names another function)
+00a85360   RELOCATION_MATCH PASS   _Construct
+00a85e40   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a85e40   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a85e40   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a85e40   HEADER_POLICY    -      push_back
+00a85010   WARN SHARED_HEADER_AVAILABLE C2DLineF (engine/C2DLineF.h)
+00a85010   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a85010   HEADER_POLICY    -      CNavigationLayer
+WINS: 2

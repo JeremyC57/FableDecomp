@@ -25,6 +25,7 @@
     0x004E108C / 0x004E2D89 wait for the header unit F-WN3A-2.
   - **RN-WN3A-3: yes.** `delete new X;` in an anonymous-namespace function is accepted as the emission harness of a ctor-owner row
     whose constructor is the implicit one (0x0045264E), with a DEBT line naming the harness. The object must define the `??0` leaf.
+  - **C10-R1: yes.** `new (where) X(other);` in a never-called anonymous-namespace function is the RN-WN3A-3 harness for an IMPLICIT copy constructor owner (0x00A85010 ??0CNavigationLayer@CNavQuadTree@@QAE@ABV01@@Z): Any leaf, RAW_EQUAL, one DEBT line, no pragma.
   - **RN-WN3A-4: yes.** A slot pair the unit's own object emits onto itself goes in HAND with a landed witness outside the run, and is
     applied only when the target's respell lands.
   - **RN-WN3A-5: a sampled emitter census is debt when the unit only adds or rewitnesses lines.** A unit that deletes or retires a

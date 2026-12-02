@@ -49,3 +49,8 @@ nf311	0x00F28810	port	binder 0x00f28610: every stand-in line binds through MADEU
 nf312	0x00F34BF0	port	binder 0x00F349F0 defines a global stand-in `template <class T> struct vector` (?$vector@..@@ not in std, resize(long))
 nf312	0x00F353F0	port	binder 0x00F351F0 defines a global stand-in `template <class T> struct vector` (not in std, resize(long))
 nf374	0x00F33D90	port	NF374 T1 binder respell skipped (skipped-port): binder 0x00F33B90: global vector stand-in; PDB is std::vector<...,allocator>::resize(unsigned int)
+nf303	0x00A80B80	port (census)	binder -: entry 788: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
+nf303	0x00AD2730	port (census)	binder -: entry 791: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
+nf311	0x00AD26D0	port	binder 0x00ad75d0: every stand-in line binds through MADEUP (MADEUP = a class / scope / type token in neither PDB name set; WRONGCLASS = another class; FREE = free function or C stub; HASH = anonymous-namespace hash, TU-path dependent; SIG = parameter / return types differ): port
+nf313	0x00A83170	port	ENTRIES line 51: 0x00A85E40's local list<C2DLineF> argument lacks its allocator (abbreviated local STL model); made-up N00a85360
+nf313	0x00A83A30	port	ENTRIES line 52: as line 51 (and a class-tagged local pair)

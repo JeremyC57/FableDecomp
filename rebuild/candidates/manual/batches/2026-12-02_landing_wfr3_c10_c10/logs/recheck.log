@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00a85010   RELOCATION_MATCH PASS   CNavigationLayer
+00a85360   RELOCATION_MATCH PASS   _Construct
+00a85e40   RELOCATION_MATCH PASS   push_back
+00ad75d0   WARN STANDIN_LEAF ??$_Construct@VCOptimisedSubMesh@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@ABV12@@Z (catalog std::_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std::pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>; names another function)
+00ad75d0   RELOCATION_MATCH PASS   pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>
+
+WINS: 4
+  00a85010 RELOCATION_MATCH CNavQuadTree::CNavigationLayer::??0CNavigationLayer@CNavQuadTree@@QAE@ABV01@@Z
+  00a85360 RELOCATION_MATCH std::??$_Construct@VCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@ABV12@@Z
+  00a85e40 RELOCATION_MATCH std::vector::?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z
+  00ad75d0 RELOCATION_MATCH _Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std::??$_Construct@VCOptimisedSubMesh@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@ABV12@@Z

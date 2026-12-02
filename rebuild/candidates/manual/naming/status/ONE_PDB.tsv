@@ -4272,6 +4272,7 @@ address	set	witnessed_by_other_row	symbol
 00a7d960	fablewin	n	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 00a7dbf0	fablewin	y	?push_back@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXABQBVCANavQuadTreeNode@@@Z
 00a80360	fablewin	y	??0?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QAE@I@Z
+00a80b80	fablewin	y	??0?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAE@ABV01@@Z
 00a812f0	fablewin	n	?DeallocateMemory@?$CArray@PAVCANavQuadTreeNode@@@@QAEXXZ
 00a81340	fablewin	n	??0?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE@XZ
 00a81380	fablewin	n	??1?$map@PBVCANavQuadTreeNode@@JU?$less@PBVCANavQuadTreeNode@@@std@@V?$allocator@U?$pair@QBVCANavQuadTreeNode@@J@std@@@3@@std@@QAE@XZ
@@ -4347,6 +4348,7 @@ address	set	witnessed_by_other_row	symbol
 00ac6210	fablewin	n	??1CMapFilenames@C3DMeshFileEngineMaterialChunk@@UAE@XZ
 00aced20	fablewin	n	??0C3DOptimisedMeshBase@@QAE@XZ
 00ad1e80	fablewin	y	?GetRoot@C3DMeshFile@@QAE?AV?$CCountedPointer@VC3DMeshFileRootChunk@@@@XZ
+00ad26d0	fablewin	y	??0?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@QAE@ABV01@@Z
 00ad3960	fablewin	n	??0?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ
 00ad4010	fablewin	y	?reserve@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z
 00ad4810	fablewin	y	??4?$insert_iterator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@QAEAAV01@ABK@Z

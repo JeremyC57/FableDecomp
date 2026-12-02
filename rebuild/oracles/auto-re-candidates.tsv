@@ -8987,7 +8987,7 @@ address	name	length	bytes
 00a2daf0	std::_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std::pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>	31	568bf185f6578bfa741257e83011f7ff83c704578d4e04e864deffff5f5ec3
 00a35310	NPlayerGui::CSetIllustratorAsDrawing::operator()	31	568bf18b4e0433c08a06508b46088d14808d1491e827feffffc6460c005ec3
 00a48650	std::_Cons_val<std::allocator<std::pair<CCharString_const_,std::pair<long,long>_>_>,std::pair<CCharString_const_,std::pair<long,long>_>,std::pair<class_CCharString_const_,struct_std::pair<long,long>_>_>	31	568bf185f6578bfa741257e8d065f5ff8b47048946048b4f08894e085f5ec3
-00ad75d0	std::_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std::pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>	31	568bf185f6578bfa741257e8f0b0ffff83c70c578d4e0ce844b1ffff5f5ec3
+00ad75d0	std::_Construct	31	568bf185f6578bfa741257e8f0b0ffff83c70c578d4e0ce844b1ffff5f5ec3
 00adc310	std::_Construct<CVertexGroupBlock, CVertexGroupBlock>	31	568bf185f6578bfa741257e85091a5ff83c70c578d4e0ce814abfbff5f5ec3
 00ae4fc0	_global::Fill_Elem0x4_00ae4fc0	31	3bca74188b442404568da424000000008b30893183c1043bca75f55ec20400
 00b23bc0	CEngine::SetPersistentPrimitive	31	8b44240c8b4c24088b5424046a0050518b0d806e430152e8c4e80000c20c00

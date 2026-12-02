@@ -19979,7 +19979,7 @@ address	symbol	status	leaf_given
 00a858f0	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	RELOCATION_MATCH	OnInitialActivate
 00a85930	??$__destroy_aux@PAVCNavigationLayer@CNavQuadTree@@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAVCNavigationLayer@CNavQuadTree
 00a85e20	?CNavQuadTree_scalar_deleting_destructor@@YIPAXPAVCNavQuadTree@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00a85e40	?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z	RELOCATION_MATCH	?push_back@?$vector@
+00a85e40	?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z	RELOCATION_MATCH	?push_back@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXABVCNavigationLayer@CNavQuadTree@@@Z
 00a85f30	?ResizeCleared@CMarkerVector_00a85f30@@QAEXI@Z	RELOCATION_MATCH	ResizeCleared
 00a85f90	??_GCIPhysicsFacesSegmentBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00a85fb0	?Sizeof@CPhysicsFacesSegmentBranch@@MBEJXZ	MATCH	?Sizeof@CPhysicsFacesSegmentBranch@@MBEJXZ
@@ -20669,7 +20669,7 @@ address	symbol	status	leaf_given
 00ad7050	??4COptimisedVertex@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4COptimisedVertex
 00ad7300	??1CRetailTree_erase00ad5240@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00ad5240@
 00ad7400	??1COptimisedVertex@QuadricOptimiserInternals@@QAE@XZ	RELOCATION_MATCH	??1COptimisedVertex
-00ad75d0	?ConsValPairCCharStringCArray@@YIXPAD0@Z	RELOCATION_MATCH	??0?$pair@
+00ad75d0	??$_Construct@VCOptimisedSubMesh@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@ABV12@@Z	RELOCATION_MATCH	??$_Construct@VCOptimisedSubMesh@QuadricOptimiserInternals@@V12@@std@@YIXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@ABV12@@Z
 00ad75f0	??$__uninitialized_copy@PBVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@@std@@YIPAVCOptimisedSubMesh@QuadricOptimiserInternals@@PBV12@0PAV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PBVCOptimisedSubMesh
 00ad76e0	??$__uninitialized_fill_n@PAVCOptimisedSubMesh@QuadricOptimiserInternals@@IV12@@std@@YIPAVCOptimisedSubMesh@QuadricOptimiserInternals@@PAV12@IABV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCOptimisedSubMesh
 00ad77f0	??0COptimisedVertex@QuadricOptimiserInternals@@QAE@ABV01@@Z	RELOCATION_MATCH	??0COptimisedVertex
@@ -28863,3 +28863,5 @@ address	symbol	status	leaf_given
 00a78e20	?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	?IsAreaClear@CNavQuadTree@@QBE_NPBVCANavQuadTreeNode@@AA_NAAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
 00a79b30	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z	RELOCATION_MATCH	?Initialise@CNavQuadTreeNode@@IAEXABVCNavQuadTree@@AAW4ENavQuadTreeNodeType@@AAV?$vector@_KV?$allocator@_K@std@@@std@@@Z
 00a373b0	??0CClassFactory@@IAE@E@Z	RELOCATION_MATCH	??0CClassFactory@@IAE@E@Z
+00a85010	??0CNavigationLayer@CNavQuadTree@@QAE@ABV01@@Z	RELOCATION_MATCH	??0CNavigationLayer@CNavQuadTree@@QAE@ABV01@@Z
+00a85360	??$_Construct@VCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@ABV12@@Z	RELOCATION_MATCH	??$_Construct@VCNavigationLayer@CNavQuadTree@@V12@@std@@YIXPAVCNavigationLayer@CNavQuadTree@@ABV12@@Z
