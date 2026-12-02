@@ -1338,3 +1338,4 @@ date	account	item	kind	status	note
 2026-12-02	B	0x00A42830	author	claimed	Verify the original deque or lipsync owner reached at 0064A9C8 and regrade the production-linked group.
 2026-12-02	B	0x00A1A0A0	author	claimed	Verify existing GetCostFromNodeToNode as a physical co-owner of the navigation translation unit.
 2026-12-02	B	0x0064AE66	author	claimed	Verify the original guild seal ClearMessages method binding the deque at 00655FE9.
+2026-12-02	B	0x00643D7C	author	claimed	Verify the original CDrawBase::GetPlayer owner and its guild seal caller in the production-linked group.
