@@ -1,0 +1,38 @@
+--- a/rebuild/include/engine/CCodaContext.h
++++ b/rebuild/include/engine/CCodaContext.h
+@@ -76,6 +76,10 @@
+ #if defined(FABLE_RETAIL_CCODACONTEXT_SETERROR) || (defined(FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE) || defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE))
+ #ifdef FABLE_RETAIL_CCODACONTEXT_CREATE3D
+     void SetError(int error);
++#ifdef FABLE_RETAIL_CODA_ENVIRONMENT_FACTORY
++    CCodaEnvironment* CreateEnvironment();
++    void ReleaseEnvironment(CCodaEnvironment*);
++#endif
+     CCoda3DSource* Create3DSource(unsigned int ffCaps);
+ #ifdef FABLE_RETAIL_CCODACONTEXT_CREATE2D
+     // Original SDK CodeView and native00C3DA60; same owner/public calling convention.
+--- a/rebuild/include/engine/CCodaObject.h
++++ b/rebuild/include/engine/CCodaObject.h
+@@ -6,6 +6,9 @@
+ // Native CCodaSource m_ffCaps+0c, queue+54 and buffer+78 confirm it.
+ class CCodaObject:public CCodaObjectBase {
+ public:
++#ifdef FABLE_RETAIL_CODA_ENVIRONMENT_FACTORY
++ CCodaObject();
++#endif
+  virtual ~CCodaObject();
+ #if !defined(FABLE_RETAIL_CCODACONTEXT_PROCESS) && !defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) && !defined(FABLE_RETAIL_PASS22_CCODA3D_CREATE)
+  virtual bool IsBuffer()const;
+--- a/rebuild/include/engine/CodaEnvironment.h
++++ b/rebuild/include/engine/CodaEnvironment.h
+@@ -52,6 +52,10 @@
+ class CSalReverb;
+ class CCodaEnvironment:public CCodaObject {
+ public:
++#ifdef FABLE_RETAIL_CODA_ENVIRONMENT_FACTORY
++ CCodaEnvironment() : m_pReverb(0) {}
++ int Create();
++#endif
+  virtual ~CCodaEnvironment();
+ #ifdef FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+  CCodaEnvironment();

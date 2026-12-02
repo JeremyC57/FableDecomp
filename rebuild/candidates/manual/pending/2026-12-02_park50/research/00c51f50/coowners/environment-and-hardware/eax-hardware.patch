@@ -1,0 +1,57 @@
+--- /dev/null
++++ b/rebuild/include/engine/CSalHw.h
+@@ -0,0 +1,26 @@
++#ifndef FABLE_ENGINE_CSALHW_H
++#define FABLE_ENGINE_CSALHW_H
++#include "engine/CCodaObjectBase.h"
++struct _GUID;
++struct _CRESOURCEDESC;
++struct CPLATFORMDESC;
++class CSalVoice;
++class CSalBaseReverb;
++
++class CSalHw : public CCodaObjectBase {
++public:
++    virtual ~CSalHw();
++#ifdef FABLE_RETAIL_EAX_HARDWARE_DISPATCH
++    // GameCODA 2.10 CodeView field list for CSalHw, virtual slots +04 through +24.
++    virtual int Create(const _CRESOURCEDESC*, const CPLATFORMDESC*) = 0;
++    virtual void Release() = 0;
++    virtual void SetCaps() = 0;
++    virtual CSalVoice* Create2DVoice() = 0;
++    virtual CSalVoice* Create3DVoice() = 0;
++    virtual CSalBaseReverb* CreateReverb() = 0;
++    virtual void SetHeadroom(int) = 0;
++    virtual int EAXSet(const _GUID*, int, void*, int) = 0;
++    virtual int EAXGet(const _GUID*, int, void*, int) = 0;
++#endif
++};
++#endif
+--- a/rebuild/include/engine/CSalOpenAL.h
++++ b/rebuild/include/engine/CSalOpenAL.h
+@@ -10,9 +10,7 @@
+ extern const GUID SAL_EAX30_BufferProperties;
+ #endif
+ extern const GUID SAL_EAX30_ListenerProperties;
+-class CSalHw:public CCodaObjectBase {
+-public:virtual ~CSalHw();
+-};
++#include "engine/CSalHw.h"
+ // Layout: SDK CSalOpenAL members; native resolver and global object prove +e8/+f0.
+ // This retail library version has one extra pointer before those SDK slots.
+ // Entire 0x1b0 native object is preserved; unmodelled API pointers remain opaque.
+--- a/rebuild/include/engine/CSalPlatform.h
++++ b/rebuild/include/engine/CSalPlatform.h
+@@ -36,8 +36,12 @@
+ };
+ class CSalMixer;class CSalSw2DVoice;class CSalSw3DVoice;class CSalBaseReverb;class CSalOutput;class CSalOutputConfig;class CSalHw;struct _CBUFFERDESC;
+ // Layout: original complete SDK472-byte platform; native timerStart400 exactly.
++struct _GUID;
+ class CSalPlatform:public CSalContext {
+ public:
++#ifdef FABLE_RETAIL_EAX_HARDWARE_DISPATCH
++ int EAXSet(const _GUID*, int, void*, int);
++#endif
+ #ifdef FABLE_RETAIL_CODA_OUTPUT_CONFIG
+  int SetOutputConfig(COUTPUTCONFIG config, int speakerSeparation);
+ #endif

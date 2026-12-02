@@ -1,0 +1,5 @@
+# Hardware and software environment dispatch
+
+Both GameCODA archives identify the public CCodaContext::CreateEnvironment and CSalPlatform::EAXSet used by CCodaEAX::SetEAXParams. The native factory reproduces 291 bytes with 20 physical relocations. Its independently linked fixture passes 320 pooled, allocated, refused, and failure-path scenarios including the process-wide error latch, callback and list operations. The hardware method matches all 25 bytes without relocations. The SDK hardware receiver at platform +0x1D4 dispatches through slot +0x20. A derived hardware device verifies the virtual ABI, signed arguments, absent-device return and forwarded statuses across 1,056 native scenarios. Omitting each production method from its corresponding fixture leaves that method unresolved.
+
+Several older pool and environment-owner labels remain in the live catalog. The factory object also emits a 25-byte constructor, a 30-byte scalar deleting destructor, a 35-byte error setter and two allocator thunks. Their physical placement and callers are part of the outstanding group check.
