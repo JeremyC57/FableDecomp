@@ -1,0 +1,7 @@
+source /workspace/fable-lane/park50/round2/00c5b7c0/00c6bae0.cpp leaf ?ProcessLP@CSalSwFilter@@QAEXPAFI@Z flags [] length 235 overlay None
+purity naked_asm header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+reloc RELOC_NAME: ?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z -> 00c6b8c0 labelled 'CStateVariableFilter::FilterRamped'
+strict_relocations BLOCKED
+copy	NOADDR	NOADDR	-	pickany	13	n	n	?FtoL@@YAJM@Z
+copy	NOADDR	NOADDR	-	pickany	32	n	n	?FloatToLongTruncate@@YAJM@Z

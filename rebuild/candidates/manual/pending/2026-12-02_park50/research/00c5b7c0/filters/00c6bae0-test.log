@@ -1,0 +1,14 @@
+cl.exe 0
+ 00c6bae0.test.cpp
+
+
+link.exe 96
+ 00c6bae0.t.obj : error LNK2019: unresolved external symbol "public: void __thiscall CSalSwFilter::ProcessLP(short *,unsigned int)" (?ProcessLP@CSalSwFilter@@QAEXPAFI@Z) referenced in function _main
+Z:\workspace\fable-lane\park50\round2\00c6bae0\00c6bae0.exe : fatal error LNK1120: 1 unresolved externals
+
+
+link.exe 0
+ LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+
+
+fixture PASS

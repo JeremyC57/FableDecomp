@@ -1,0 +1,6 @@
+source /workspace/fable-lane/park50/round2/00c5b7c0/00c6b7c0.cpp leaf ?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z flags [] length 249 overlay None
+purity naked_asm header_findings [] bare_forceinline []
+primary RELOCATION_MATCH
+strict_relocations PASS
+copy	NOADDR	NOADDR	-	pickany	13	n	n	?FtoL@@YAJM@Z
+copy	NOADDR	NOADDR	-	pickany	32	n	n	?FloatToLongTruncate@@YAJM@Z

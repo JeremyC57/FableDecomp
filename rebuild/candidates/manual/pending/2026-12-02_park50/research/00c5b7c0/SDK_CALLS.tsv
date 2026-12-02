@@ -1,0 +1,9 @@
+retail	bytes	retail_label	sdk_member	sdk_symbol	release_extent_including_padding	debug_extent_including_padding	release_masked_differences_over_retail_extent	existing_binding_sources
+00c5b7c0	1330	CSalSwBaseVoice::Update	SalSwBaseVoice.obj	?Update@CSalSwBaseVoice@@UAEIPAVCCodaSource@@_J@Z	1321	2240	465
+00c3c4a0	4	NCreatureMode::CModeBlock::GetAnimFilter	SalBufferBase.obj	?GetDesc@CSalBufferBase@@QBEABU_CBUFFERDESC@@XZ	4	32	0	00c43390,00c35e30,00c3c750,00c3f510
+00c5b480	831	CSoftwareVoice::ProcessSampleBlock	SalSwBaseVoice.obj	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	831	1344	29
+00c5b300	309	CSoftwareVoice::AdvanceBuffer	SalSwBaseVoice.obj	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z	309	592	7
+00c5af50	108	CSoftwareVoice::ClearMix	SalSwBaseVoice.obj	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	108	192	3
+00c5afc0	105	CSoftwareVoice::ApplyFilter	SalSwBaseVoice.obj	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	105	320	2
+00c6bae0	235	CStateVariableFilter::Filter	SalSwFilter.obj	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z	235	320	0	00c5afc0
+00c6b9d0	269	CStateVariableFilter::FilterWithGain	SalSwFilter.obj	?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z	269	368	0	00c5afc0
