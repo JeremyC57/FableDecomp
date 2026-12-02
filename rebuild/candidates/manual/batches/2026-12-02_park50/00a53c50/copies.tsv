@@ -1,0 +1,17 @@
+# leaf ?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GFFloatToLongNear@@YIJM@Z
+EQ	EQ	00a22530	o	pickany	88	88	n	n	?GFFastArcCos@@YIMM@Z
+EQ	EQ	00a147e0	o	pickany	86	86	n	n	?GFFastSin@@YIMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	?Dot@CQuaternion@@QBEMABV1@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?SetIdentity@CQuaternion@@QAEXXZ
+EQ	EQ	00a22590	o	pickany	514	514	n	n	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@C4DVector@@QAEXABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?SetPosition@C3DKeyframe@@QAEXABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??DC3DVectorWord@C3DAnimationSequenceData@@QBE?AVC3DVector@@M@Z
+EQ	EQ	00a52760	o	pickany	1004	1004	n	n	?InlineGetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@KM@Z
+EQ	EQ	00a53860	o	pickany	1005	1005	n	n	?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Reference@?$CKeyframeMethodReference@$H?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@ZA@@?A0xd9ba1a7e@@SAP8C3DAnimation2@@BEXKAAVC3DKeyframe@@KM@ZXZ

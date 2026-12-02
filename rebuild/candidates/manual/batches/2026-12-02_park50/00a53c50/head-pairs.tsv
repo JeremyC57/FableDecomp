@@ -1,0 +1,11 @@
+target	symbol	candidate_selection	owner_selection	existing_head_copy	existing_selection	size	reloc_count	bytes_identical	relocations_identical
+00a22530	?GFFastArcCos@@YIMM@Z	pickany	strong	00a4cec0	pickany	88	7	True	True
+00a22530	?GFFastArcCos@@YIMM@Z	pickany	strong	00a4d330	pickany	88	7	True	True
+00a147e0	?GFFastSin@@YIMM@Z	pickany	strong	00a4cec0	pickany	86	5	True	True
+00a147e0	?GFFastSin@@YIMM@Z	pickany	strong	00a4d330	pickany	86	5	True	True
+00a22590	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	pickany	strong	00a4cec0	pickany	514	24	True	True
+00a22590	?SetSlerp@CQuaternion@@QAEXABV1@0M@Z	pickany	strong	00a4d330	pickany	514	24	True	True
+00a52760	?InlineGetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@KM@Z	pickany	strong	00a4cec0	pickany	1004	23	True	True
+00a52760	?InlineGetKeyframeInterpolate@C3DAnimationSequenceData@@QBEXAAVC3DKeyframe@@KM@Z	pickany	strong	00a4d330	pickany	1004	23	True	True
+00a53860	?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z	pickany	strong	00a4cec0	pickany	1005	23	True	True
+00a53860	?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z	pickany	strong	00a4d330	pickany	1005	23	True	True

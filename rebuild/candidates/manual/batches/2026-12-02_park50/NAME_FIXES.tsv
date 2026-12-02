@@ -1,0 +1,2 @@
+address	old	proposed	evidence
+00a53c50	C3DAnimation2::CalcLocalBoneTransformation	C3DAnimation2::GetKeyframeInterpolateFixPos	FableWin.pdb 0x03227270, current compiled self and 1,055-byte retail body. New source, oracle and catalogue use the proved self.

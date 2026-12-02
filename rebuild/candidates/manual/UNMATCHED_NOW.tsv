@@ -297,7 +297,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00a446fa	CIngredientOwner::Init	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	31			
 00a44719	NScript_MicroThread_Idle	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	39			
 00a46594	GetDefaultVal<CObjectAugmentationParticleSet>	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	236			
-00a53c50	C3DAnimation2::CalcLocalBoneTransformation	parked (in the pool)	matches, held	UNMATCHED: parked	recorded match, regrade at HEAD pending (audit 2026-11-28: link / owner hold; reserved (CODEX30): Codex hold EXACT_PRIMARY__HISTORICAL_INTERPOLATOR_OWNER_HOLD)	original	1216			
 00a57030	C2DLineF::Intersects2D	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	272			callee-saved / scratch register choice: a use-weight tie (esi > edi > ebx > ebp preference); moves one use between expre
 00a57140	C2DLineF::GetPointOnInfiniteLine	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	96			
 00a571a0	C2DLineF::GetPointOnLine	parked (in the pool)	differs	UNMATCHED: parked	codex pass24 PARKED: From 00A57210 the optional output tests and temporary x87 values differ. The public const leaf and optional output pointee types agree with both donors.	original	656			x87 operand/evaluation order: VC7.1 canonicalises commutative operands and reassociates sums by operand memory class; kn

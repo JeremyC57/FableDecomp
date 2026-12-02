@@ -405984,6 +405984,13 @@ $catalog = @(
         TestSource = '00/98/CThreadedFileManager_CloseAllStreamsForFile_0098e7d0_test.cpp'
         PassPattern = '0098e7d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a53c50'
+        Module = 'C3DAnimation2'
+        Source = '00/a5/C3DAnimation2_GetKeyframeInterpolateFixPos_00a53c50.cpp'
+        TestSource = '00/a5/C3DAnimation2_GetKeyframeInterpolateFixPos_00a53c50_test.cpp'
+        PassPattern = '00a53c50_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,1 @@
+PASS GCC 14.2.0 -m32 -std=c++03 -DFABLE_PORTABLE with shared-header __cdecl mapped to GCC cdecl attribute, source and test

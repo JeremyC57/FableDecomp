@@ -4251,6 +4251,7 @@ address	set	witnessed_by_other_row	symbol
 00a53080	fablewin	n	??0?$CIntelligentPointer@VC3DAnimation2@@@@QAE@PAVC3DAnimation2@@@Z
 00a537f0	fablewin	y	?GetRoot@C3DAnimFile@@QBE?AV?$CCountedPointer@$$CBVC3DAnimFileRootChunk@@@@XZ
 00a53860	fablewin	n	?InlineGetKeyframeInterpolate@C3DAnimationSequence@@QBEXAAVC3DKeyframe@@KM@Z
+00a53c50	fablewin	n	?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@Z
 00a54580	fablewin	y	??0?$vector@VC3DKeyframe@@V?$allocator@VC3DKeyframe@@@std@@@std@@QAE@I@Z
 00a55420	fablewin	n	??1C3DAnimFileSequenceChunk@@UAE@XZ
 00a5a7d0	fablewin	y	??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z

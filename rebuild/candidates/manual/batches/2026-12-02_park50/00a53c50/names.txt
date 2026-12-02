@@ -1,0 +1,5 @@
+00a53c50 C3DAnimation2::GetKeyframeInterpolateFixPos RELOCATION_MATCH
+OK   00a53c50 self   agree_pdb        ?GetKeyframeInterpolateFixPos@C3DAnimation2@@ABEXKAAVC3DKeyframe@@KM@Z
+OK   013cb530 +128   agree_pdb        ?GFastArcCosTable@@3PAMA
+OK   013cd550 +1a8   split_fixable    ?GFastCosTable@@3PAMA   [landed: ?g_CosTable@@3PAMA]
+NAME_GATE PASS
