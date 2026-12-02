@@ -1,0 +1,2 @@
+id	unit	question
+C19-R1	u5	T3_PORT_QUEUE line 476 (nf300, 0x00403FF0) names the whole CPersistTraits family as a FAMILY UNIT "all-or-nothing, one family per hand-back" (15 targets in column 3). This batch closes one member, 0x0057F9E9 (with 0x00581284 and the binder 0x00581404), on the shared header body, and leaves the other 14 as they are (none is touched or regressed). May a family member close alone (the wfr3 pool assigned it as a unit), with line 476 kept open and narrowed, or must the batch wait for the whole family?

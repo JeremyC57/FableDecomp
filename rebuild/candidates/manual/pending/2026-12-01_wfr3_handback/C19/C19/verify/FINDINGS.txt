@@ -1,0 +1,9 @@
+C19 verify (1 row, 0x00581404). Re-grade after the C18 landing; orig/ still equals the repo row.
+vland HEAD RELOCATION_MATCH/PASS (WARN SHARED_HEADER_AVAILABLE CDataInputStream, CPersistTraits) -> new RELOCATION_MATCH/PASS.
+strict HEAD HEADER_POLICY -> new RELOCATION_MATCH/PASS.
+Names: self, TransferBinaryIn and resize spellings are in Ego_r and FableWin PDB name sets character for character.
+Census: both old mangled tokens only in oracles/reloc_bindings.tsv (witness 0x00581404); CMemoryDataInputStreamReader+CHeroMarriageInfo only in 0x00581404.
+Defined pick-any symbols (ReadType<long>, vector operator[], Read, ReadSLONG, begin): no landed // Leaf: owner.
+T3: lines 476 (nf300 FAMILY UNIT) and 2844 (nf374) unchanged; 0x00993CA0 and 0x0058165D on no T3 line.
+BLOCK: T3 line 476 is "all-or-nothing, one family per hand-back"; this batch closes 0x0057F9E9 alone. Precedent: NF569 held 0x0067C020 and
+NF570 held 0x006DD580 under the same FAMILY UNIT line; no ruling allows a single member to close. Needs the coordinator's ruling C19-R1.

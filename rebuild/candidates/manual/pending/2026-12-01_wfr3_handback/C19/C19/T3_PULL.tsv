@@ -1,0 +1,3 @@
+tag	address	line	action	note
+nf374	0x00581284	2844	close	NF374 T1 skipped-port answered: binder 0x00581404 is on stlport/fable_containers.h (the allocator vector, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL) and binds ?resize@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXI@Z; the dry run moves 0x00581284 split_fixable -> agree_pdb
+nf300	0x00403FF0	476	keep	narrow: FAMILY UNIT line: target 0x0057F9E9 (column 3) closes in this batch (split_fixable -> agree_pdb, binder 0x00581404 on engine/CPersistTraits.h); the other 14 family targets are untouched; ruling C19-R1 asks whether a member may close alone; line 476 can drop 0x0057F9E9 from its list

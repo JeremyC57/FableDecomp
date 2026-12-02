@@ -13576,8 +13576,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?push_back@?$list@VCHeroMarriageInfo@@@std@@QAEXABVCHeroMarriageInfo@@@Z	0058056f	005810da
 ?__copy@std@@YI?AV?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@@std@@@1@U?$_List_iterator@VCHeroMarriageInfo@@@1@0V21@ABUinput_iterator_tag@1@PAH@Z	005810ae	0058123a
 ?GetLookDir_helper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAD@Z	00581266	005813a0
-?TransferBinaryIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCHeroMarriageInfo@@@Z	0057f9e9	00581404
-?resize@?$vector@VCHeroMarriageInfo@@@std@@QAEXI@Z	00581284	00581404
 ?Copy@CTCInventoryBase@@QAEXPBVCTCBase@@@Z	005bfb96	00583a6d
 ?ConstructItemEntry@CTCInventory@@QAEXJJPAVCList@NUISystem@@PAVCComponent@3@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0058a0c7	0058ef79
 ?ConstructItemEntryPC@CTCInventory@@QAEXJJPAVCList@NUISystem@@PAVCComponent@3@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0058e208	00590198
@@ -40810,3 +40808,5 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	008d81f0	008c48a0
 ?SetTarget@CModeScorpionKingTailPlunge@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z	008d7430	008c48a0
 ?FindTextureTangent@COptimisedPrimitive@QuadricOptimiserInternals@@AAE?AVC3DVector@@ABV3@00MMM@Z	00ac7300	00ac7e10
+?TransferBinaryIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCMemoryDataInputStream@@AAVCHeroMarriageInfo@@@Z	0057f9e9	00581404
+?resize@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXI@Z	00581284	00581404

@@ -5433,7 +5433,7 @@ address	symbol	status	leaf_given
 00581353	??1?$vector@V?$CDefPointer@$$CBVCTattooDef@@@@V?$allocator@V?$CDefPointer@$$CBVCTattooDef@@@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	OnReadFinished
 00581376	?Construct_CRangeString_00581376@CRangeString_00581376@@QAEPAU1@USIterator@@0PAX@Z	RELOCATION_MATCH	vector<CHeroMarriageInfo> > >
 005813a0	?GetLookDirection@CTCCameraPointScripted@@QAEPAV1@PAVC3DVector@@PAVCRightHandedSet@@@Z	RELOCATION_MATCH	list<CHeroMarriageInfo> > >
-00581404	??$GFSerialiseVectorBinaryIn@VCHeroMarriageInfo@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCHeroMarriageInfo@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryIn
+00581404	??$GFSerialiseVectorBinaryIn@VCHeroMarriageInfo@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryIn@VCHeroMarriageInfo@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@Z
 005814ac	?GetClassTypeName@CTCHeroStats@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCHeroStats@@UBE?AVCCharString@@XZ
 005814c9	?CTCHeroStats_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00581765	?IsInvalidCustomTattoo@CTattooDef@@QBE_NXZ	RELOCATION_MATCH	IsInvalidCustomTattoo

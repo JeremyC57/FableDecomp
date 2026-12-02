@@ -200,8 +200,8 @@ T1	standin_alias	NCreatureAI	1	1	engine/NCreatureAI.h	00864600
 T1	standin_alias	NEngineInternal	1	1	engine/NEngineInternal.h	01436e98
 T1	standin_alias	NParticleEngine	1	1		013d2e2c
 T1	standin_alias	ReadVar	1	1		00516180
-T1	signature	CPersistTraits	12	12	engine/CPersistTraits.h	0040f8a0 0045e011 0045ed25 00464030 0046aaf0 00475b93 0057f9e9 005c0a98 005c19a3 0067aa40 006dc6a0 009e7f90
-T1	signature	vector	9	9		0046aca8 004e9f20 00581284 006c9d50 006d4a20 006dd4a0 00721240 007b5210 00916ce0
+T1	signature	CPersistTraits	11	11	engine/CPersistTraits.h	0040f8a0 0045e011 0045ed25 00464030 0046aaf0 00475b93 005c0a98 005c19a3 0067aa40 006dc6a0 009e7f90
+T1	signature	vector	8	8		0046aca8 004e9f20 006c9d50 006d4a20 006dd4a0 00721240 007b5210 00916ce0
 T1	signature	(none)	6	6		00497890 005578a0 00778610 00cbed00 00cbed82 0143e90c
 T1	signature	CEnvironmentSpellEffectInterface	5	2	engine/CEnvironmentSpellEffectInterface.h	00884e90 00884f60 00884fe0 008854a0 00885680
 T1	signature	CThingCreatureBase	4	5	engine/CThingCreatureBase.h	00662550 006644f0 00664d40 006668a0
@@ -1030,7 +1030,7 @@ T3	standin_alias	multimap	1	1		0045433f
 T3	signature	map	16	17		0042d131 0042d1b7 0042d45d 0047cb50 0051bf90 00594a08 005bbc4e 0076aff0 009efcf0 00a2e290 00a617e0 00ad6420 00ad6740 00adbff0 00b2f5e0 00cd39b1
 T3	signature	vector	13	13		0045baaa 0046f06a 0049b7f0 004ba7a0 005806df 005f9f5a 006253d0 006d4680 00770d60 007b9ec0 00808470 009cb7d0 00ae7d10
 T3	signature	CPersistTraits	12	19	engine/CPersistTraits.h	00403ff0 00405940 0040efb0 0044b890 004cbc70 004e959d 005cc6c0 00614da0 006778a0 006c78f0 007e3820 007e3930
-T3	signature	GFSerialiseVectorBinaryIn	10	11		00412c70 00464d23 00465852 00468f15 00581404 005c2ad8 00672530 006c9e40 006d4b40 006dd580
+T3	signature	GFSerialiseVectorBinaryIn	9	10		00412c70 00464d23 00465852 00468f15 005c2ad8 00672530 006c9e40 006d4b40 006dd580
 T3	signature	GFSerialiseVectorBinaryOut	8	9		0040fca0 00464ced 0057f109 005c12a1 006724f0 006c7ba0 006d3a30 006dc550
 T3	signature	list	8	9		00479449 004ba550 004cc820 00617230 0067bcc0 00711a10 0075f660 007c5080
 T3	signature	GFSerialiseMapBinaryOut	5	5		00469309 004e910f 004ec85a 00756540 007ad270

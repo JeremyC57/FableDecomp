@@ -161,3 +161,4 @@
   - **Coordinator fixes:** 0x00520C80's comment and P1 NOTES now say `?NullChar@CCharString@@1DB` is Ego_d only (one PDB set). The
     WasRenderedLastFrame HAND rewitness left with 0x00751BC0. T3 closes owned by pulled rows were flipped to restore (lines for 0x0041AB00,
     0x0052F1B0, 0x005296B0, 0x0086C4D0, 0x006E0F10, 0x004BE490, 0x004C9D60).
+- **C19-R1 (2026-12-02, coordinator):** a member of a T3 "FAMILY UNIT (all-or-nothing)" line may close alone when its binder port uses the family's existing shared header body with no header edit, closes the member fully, opens no split, and passes the definer link; the family line stays open for the rest.

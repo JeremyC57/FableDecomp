@@ -1,0 +1,2 @@
+id	rows	debt	basis
+C19-D1	0x00581404	the HEAD test rebuild/tests/00/58/global_GFSerialiseVectorBinaryInCHeroMarriageInfo_00581404_test.cpp is a self-contained behaviour model (its own Stream / Vec / Traits) that does not link the row; unchanged, PASS on both sides	R-WFB1-TEST

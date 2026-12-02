@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00581404   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn<CHeroMarriageInfo>
+
+WINS: 1
+  00581404 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCHeroMarriageInfo@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@Z
