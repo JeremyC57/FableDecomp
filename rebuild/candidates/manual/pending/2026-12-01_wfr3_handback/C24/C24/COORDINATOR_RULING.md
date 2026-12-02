@@ -1,0 +1,5 @@
+# Coordinator rulings (2026-12-02): C24
+
+- **Verifier block: 0x00531BA0 pulled.** An open HOLDS line names the row for the leaf-referenced NEQ copy its new object still carries; a callee respell does not land while that copy remains (HEAD-has-it-too included). Pulled with its TABLE_CHANGES line (ConvertToScreen -> 0x0052E580), its EXPECTED_MOVES line (0x0052E580) and T3 nf303 line 756 (kept open).
+- **C24-R1: yes.** 0x00433670 lands while T3 line 755 (its own split as a callee target, FREE ?CreateUIDef@@YAPAXXZ witnessed by 0x004336BC) stays open (C06-R4 shape).
+- **C24-R2: yes, no DESCRIPTIVE line for 0x00936070's self.** It renames a row-local stand-in class to its PDB name (CThingFilter_IsOnFire, C03-2); the self stays a stand-in template instance (CThingSearchToolsMethods) until the whole-row port C24-F7 gives it the FableWin `??$GetPBestLeafThing@...@CThingSearchTools@@...`. descriptive_names lists best-guess names, not stand-ins. C03 precedent (0x0096C9A0) governs over the C02 0x0092A0C0 pull.

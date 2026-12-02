@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00433670   RELOCATION_MATCH PASS   Alloc
+00936070   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00936070   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+00936070   WARN SHARED_HEADER_AVAILABLE CThingFilter_In2DRange (engine/CThingFilter_In2DRange.h)
+00936070   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00936070   WARN SHARED_HEADER_AVAILABLE CThingCompare_Nearest (engine/CThingCompare_Nearest.h)
+00936070   WARN RELOC_NAME: ??$?RVCThingBuilding@@@CThingCompare_Nearest@@QBEPAVCThingBuilding@@PAV1@0@Z -> 0092be70 labelled 'CThingCompare_Nearest::operator()<CThingBuilding>'
+00936070   RELOCATION_MATCH PASS   GetPBestLeafThing
+009fcd40   WARN STANDIN_LEAF ?Swizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z (catalog CVolumeTexture::ForwardToVolumeLevel; names another function)
+009fcd40   RELOCATION_MATCH PASS   ForwardToVolumeLevel
+
+WINS: 3
+  00433670 RELOCATION_MATCH NUISystem::CUIDef::?Alloc@CUIDef@NUISystem@@SIPAVCDefClassBase@@XZ
+  00936070 RELOCATION_MATCH CThingSearchTools::??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z
+  009fcd40 RELOCATION_MATCH CVolumeTexture::?Swizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z

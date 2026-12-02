@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?Helper@CVolume@@QAEXPAX@Z	00a67440	009fcd40	unit u28: 0x009FCD40 calls the target through engine/CVolume.h (FABLE_RETAIL_CVOLUME_HP7_DECLS) as the PDB self ?Swizzle@CVolume@@QAEXAAVCVolumeLockedBox@@@Z (tabled under 0x009FD9B0: NF517, no add); census evidence/census/oldspelling_census.txt: no other landed object emits the old pair
+delete	??0CUIDef@@QAE@XZ	0062fe60	00433670	unit u12: 0x00433670 news NUISystem::CUIDef from engine/NUISystem_CUIDef.h; the old global stand-in pair has no other emitter (census)
+add	??0CUIDef@NUISystem@@QAE@XZ	0062fe60	00433670	unit u12: the PDB self of 0x0062FE60 (Ego_r.pdb / FableWin.pdb), untabled before; the new object binds it (evidence/callee/00433670_new.tsv)
+delete	??RCThingFilter_OnFire@@QBE_NABVCThing@@@Z	006a8a80	00936070	unit u2: the row-local stand-in filter class is renamed to the PDB CThingFilter_IsOnFire (no engine header); the old pair has no other emitter (census)
+add	??RCThingFilter_IsOnFire@@QBE_NABVCThing@@@Z	006a8a80	00936070	unit u2: the PDB self of 0x006A8A80 (Ego_r.pdb / FableWin.pdb), untabled before; the new object binds it (evidence/callee/00936070_new.tsv)

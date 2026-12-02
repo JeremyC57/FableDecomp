@@ -35516,7 +35516,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009fcca0	`scalar deleting destructor'	CBankStateBlock	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 009fccf0	~CVolume	CVolume	__thiscall	void	1	CVolume *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CVolume_CVolume_009fccf0.cpp
 009fcd10	`scalar deleting destructor'	CVolume	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
-009fcd40	ForwardToVolumeLevel	CVolumeTexture	__thiscall	void	4	CPaintMapDialog *,CCharString *,CGuiWindowBox *,float	1	yes	accepted									
+009fcd40	Swizzle	CVolumeTexture	__thiscall	void	4	CPaintMapDialog *,CCharString *,CGuiWindowBox *,float	1	yes	accepted									
 009fcef0	GetDefault	CGraphicBankStateBlock	__thiscall	void	2	CGraphicBankStateBlock *,CBankStateBlock &	1	yes	accepted									
 009fd020	Set	CGraphicBankStateBlock	__thiscall	void	2	CGraphicBankStateBlock *,CBankStateBlock const *	1	yes	accepted									
 009fd0b0	GetDataFormatVersion	CGraphicDataBank	__thiscall	ulong	1	CGraphicDataBank *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CGraphicDataBank_GetDataFormatVersion_009fd0b0.cpp

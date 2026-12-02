@@ -127,7 +127,6 @@ _helper_5b155a	0042a8bd	0042b44a
 ?PTR__vector_deleting_destructor__01230ba0@@3PAXA	01230ba0	004303f0
 ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z	004292c0	00431277
 @Ring_reset@4	0099eae0	00433040
-??0CUIDef@@QAE@XZ	0062fe60	00433670
 ??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z	009b0470	00433693
 ??_7CStartupDefinitionManager@@6B@	0123117c	00433693
 ?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z	0043368c	00433693
@@ -4145,7 +4144,6 @@ _Helper_9fc540@4	009fc170	009fc540
 ??_7CResourceList@@6B@	0129c808	009fc570
 ??_7CBankStateBlock@@6B@	0129c82c	009fcca0
 ??_7CVolume@@6B@	0129c840	009fccf0
-?Helper@CVolume@@QAEXPAX@Z	00a67440	009fcd40
 ?SetScene@CResourceList_009fd0c0@@QAEXJ@Z	009fc160	009fd0c0
 ?WritePixelFormat@CDataOutputStream@@QAEXPAUSPixelFormat_009fd1e0@@@Z	00993f60	009fd1e0
 ??_7CGraphicInfoFrame@@6B@	0129c878	009fdb80
@@ -14638,7 +14636,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ	008fcf90	00933310
 ?GetCuriosityThing@CThingCreatureBase@@QAEPAVCThing@@XZ	0082fec0	00933aa0
 ??$?RVCThingBuilding@@@CThingCompare_Nearest@@QBEPAVCThingBuilding@@PAV1@0@Z	0092be70	00936070
-??RCThingFilter_OnFire@@QBE_NABVCThing@@@Z	006a8a80	00936070
 ??$?RVCThingObject@@@CThingCompare_Nearest@@QBEPAVCThingObject@@PAV1@0@Z	00916b10	00939af0
 ??RCIsNearCampfireWithSpace@@QBE_NPBVCThing@@@Z	00939a50	00939af0
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@@@@Z	00939c60	00939d00
@@ -40802,3 +40799,5 @@ _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
 ?TransferBinaryIn@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCMemoryDataInputStream@@AAVCHeroMarriageInfo@@@Z	0057f9e9	00581404
 ?resize@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXI@Z	00581284	00581404
 ??4CSimVoice@@QAEAAV0@ABV0@@Z	0046313e	0046311f
+??0CUIDef@NUISystem@@QAE@XZ	0062fe60	00433670
+??RCThingFilter_IsOnFire@@QBE_NABVCThing@@@Z	006a8a80	00936070

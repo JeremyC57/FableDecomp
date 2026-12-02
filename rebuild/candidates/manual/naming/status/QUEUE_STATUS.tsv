@@ -10476,7 +10476,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13312	land1123nf286	005955ab	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	partial	?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
 13313	land1123nf286	00be6f70	?Render@CLandscapeBackgroundPatch@@AAE_N_N@Z	closed	
 13314	land1123nf287	009e1da0	?GFAXToVX@@YIMM@Z	closed	
-13315	land1123nf287	0062fe60	??0CUIDef@NUISystem@@QAE@XZ	partial	??0CUIDef@@QAE@XZ
+13315	land1123nf287	0062fe60	??0CUIDef@NUISystem@@QAE@XZ	closed	
 13316	land1123nf288	004be000	?GetNoDummyObjects@CTCGraphicAppearance@NGraphicAppearance@@QBEJABVCCharString@@M@Z	partial	GetNoDummyObjects
 13317	land1123nf288	006d7f20	?UpdateComboMultiplier@CTCHeroExperience@@AAEX_N@Z	closed	
 13318	land1123nf288	0057aad9	?GetPercentageThroughRenownLevel@CTCHeroStats@@QBEMXZ	closed	
@@ -10491,7 +10491,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13327	land1123nf288	005e9aa0	?EndRound@CTCTavernGame@@UAEXXZ	partial	?EndRound@CTCTavernGame@@QAEXXZ
 13328	land1123nf289	00449b60	?GetMultiplayerColour@CPlayerManager@@QBE?AVCRGBColour@@J@Z	partial	GetMultiplayerColour
 13329	land1123nf291	007022e0	?IsVignette@CTCQuestCard@@QBE_NXZ	closed	
-13330	land1123nf291	0062fe60	??0CUIDef@NUISystem@@QAE@XZ	partial	??0CUIDef@@QAE@XZ
+13330	land1123nf291	0062fe60	??0CUIDef@NUISystem@@QAE@XZ	closed	
 13331	land1123nf290	00f3b970	?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z	closed	
 13332	land1123nf290	0049d8f0	?SetAsPaused@CWorld@@IAEX_N@Z	closed	
 13334	land1123nf290	004fb310	?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ	closed	
@@ -10535,7 +10535,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13372	land1123nf299	00771620	?PushNewSourceDef@CTCOpinionSource@@QAE_NABVCCharString@@@Z	closed	
 13373	land1123nf299	00a67460	?Uninitialise@CVolume@@QAEX_N@Z	closed	
 13374	land1123nf299	00a629d0	?Clear@CPackedUIntArray@@QAEXXZ	closed	
-13375	land1123nf299	009fcd40	?ForwardToVolumeLevel@CVolumeTexture@@QAEXKPAX@Z	open	ForwardToVolumeLevel
+13375	land1123nf299	009fcd40	?ForwardToVolumeLevel@CVolumeTexture@@QAEXKPAX@Z	open	?Swizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z
 13376	land1123nf300	00b98a50	??0CEngineSubPrimitiveBase@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	partial	??0CEngineSubPrimitiveBase@
 13377	land1123nf300	00a6e9a0	?Reset@?$CCountedPointer@$$CBVCIPhysicsFacesSegmentBase@@@@QAEXPBVCIPhysicsFacesSegmentBase@@@Z	closed	
 13378	land1123nf300	009f4c60	?IsJoystickEventInQueue@CInputManager@@QBE_NW4EInputEventType@@JAAVCInputEvent@@J@Z	partial	?IsJoystickEventInQueue@CInputManager@@QAE_NJJPAVCInputEvent@@J@Z || ?IsJoystickEventInQueue@CInputManager@@QAE_NW4EInputEventType@@JPAVCInputEvent@@J@Z || IsJoystickEventInQueue

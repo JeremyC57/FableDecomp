@@ -481,7 +481,7 @@ address	symbol	status	leaf_given
 0043318d	??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@QAEXAAV?$vector@VCActionInputControl@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorBinary@VCActionInputControl@@@CPersistContext@@
 0043336a	?erase@?$vector@VCCharString@@@std@@QAEPAVCCharString@@PAV3@0@Z	RELOCATION_MATCH	?erase@
 00433504	??$uninitialized_fill_n@PAVCCharString@@IV1@@std@@YIPAVCCharString@@PAV1@IABV1@@Z	RELOCATION_MATCH	??$uninitialized_fill_n
-00433670	?CUIDef_Alloc@@YAPAUCUIDef@@XZ	RELOCATION_MATCH	Alloc
+00433670	?Alloc@CUIDef@NUISystem@@SIPAVCDefClassBase@@XZ	RELOCATION_MATCH	?Alloc@CUIDef@NUISystem@@SIPAVCDefClassBase@@XZ
 0043368c	?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z	MATCH	?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z
 00433693	??0CStartupDefinitionManager@@QAE@ABVCWideString@@@Z	RELOCATION_MATCH	??0CStartupDefinitionManager
 00433cec	??$__copy@PAVCWideString@@PAV1@H@std@@YIPAVCWideString@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy
@@ -16623,7 +16623,7 @@ address	symbol	status	leaf_given
 00935970	?DestroyMembers@CCreatureAction_00935970@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 00935a40	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 00936020		RELOCATION_MATCH	?Update@CAIStateGroup_MinionPutOutFires@@UAEXXZ	
-00936070	??$GetPBestLeafThing@V?$CFilter_Bind2@UCThingFilter_OnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@UCThingFilter_OnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z	RELOCATION_MATCH	GetPBestLeafThing
+00936070	??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z	RELOCATION_MATCH	??$GetPBestLeafThing@V?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_IsOnFire@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z
 00936590	?OnReplace@CAIStateGroup_MinionWatchFires@@UAEXXZ	RELOCATION_MATCH	OnReplace
 009365e0	?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	?InitStateGroup@CAIStateGroup_MinionWatchFires@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 00936750	??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@PAVCThingDeadCreature@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
@@ -18521,7 +18521,7 @@ address	symbol	status	leaf_given
 009fcba0	?Uninitialise@CGraphicFrameData@@QAEXXZ	RELOCATION_MATCH	Uninitialise
 009fccf0	??1CVolume@@UAE@XZ	RELOCATION_MATCH	??1CVolume@@UAE@XZ
 009fcd10	??_GCVolume@@UAEPAXI@Z	RELOCATION_MATCH	??_GCVolume@@UAEPAXI@Z
-009fcd40	?ForwardToVolumeLevel@CVolumeTexture@@QAEXKPAX@Z	RELOCATION_MATCH	ForwardToVolumeLevel
+009fcd40	?Swizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z	RELOCATION_MATCH	?Swizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z
 009fcef0	?GetDefault@CGraphicBankStateBlockMethods@@QAEXAAVCBankStateBlock@@@Z	RELOCATION_MATCH	GetDefault
 009fd020	?Set@CGraphicBankStateBlock@@QAEXABV1@@Z	MATCH	Set
 009fd0b0	?GetDataFormatVersion@CGraphicDataBank@@MAEKXZ	MATCH	?GetDataFormatVersion@CGraphicDataBank@@MAEKXZ

@@ -719,7 +719,6 @@ T1	other	CThingAICreature	1	1	engine/CThingAICreature.h	006d5ab0
 T1	other	CThingBaseDef	1	2	engine/CThingBaseDef.h	00463950
 T1	other	CThingBodyReorienter	1	1	engine/CThingBodyReorienter.h	00863790
 T1	other	CThingFilter_IsInFOV	1	1	engine/CThingFilter_IsInFOV.h	006a7380
-T1	other	CThingFilter_IsOnFire	1	1		006a8a80
 T1	other	CThingGameObject	1	1	engine/CThingGameObject.h	00838aa0
 T1	other	CThingHolySite	1	1	engine/CThingHolySite.h	00529ad0
 T1	other	CThingPlayerCreature	1	1	engine/CThingPlayerCreature.h	006ac200
@@ -727,7 +726,7 @@ T1	other	CThreadedFile	1	3		013bc870
 T1	other	CThreadedFileManager	1	1	engine/CThreadedFileManager.h	0098eff0
 T1	other	CTools	1	3		00877c40
 T1	other	CTriangleStripifier2	1	2	engine/CTriangleStripifier2.h	00f3ea50
-T1	other	CUIDef	1	1		0062fe60
+T1	other	CUIDef	1	1		00433670
 T1	other	CUIInterface	1	1		01246044
 T1	other	CUIScreenUnitConverter	1	1		0052e580
 T1	other	CUniqueVertex	1	1		00ad4a70
@@ -738,7 +737,6 @@ T1	other	CVertexShaderConstantLayout	1	1	engine/CVertexShaderConstantLayout.h	00
 T1	other	CVertexShaderInput	1	3	engine/CVertexShaderInput.h	00ab3b10
 T1	other	CView3DThirdPerson	1	1		0069e940
 T1	other	CVillagePeopleDef	1	1	engine/CVillagePeopleDef.h	0045473f
-T1	other	CVolume	1	1	engine/CVolume.h	00a67440
 T1	other	CWorldMap	1	1	engine/CWorldMap.h	0063a300
 T1	other	GFDataIsInsideBlock	1	1		00bfb750
 T1	other	GFSerialiseVectorBinaryIn	1	1		00466aa7
@@ -1774,7 +1772,6 @@ T3	other	CThingFilter_IsUnconscious	1	1		006a73e0
 T3	other	CThingScriptUIDReplacer	1	1	engine/CThingScriptUIDReplacer.h	0083e1b0
 T3	other	CThingSearchTools	1	3	engine/CThingSearchTools.h	0049c780
 T3	other	CTimer	1	2	engine/CTimer.h	00cd4470
-T3	other	CUIDef	1	2		00433670
 T3	other	CUIMiniMapMarker	1	1		00612980
 T3	other	CV_ArcheryCompetitionScript	1	1	engine/CV_ArcheryCompetitionScript.h	00e32fe0
 T3	other	CV_BeardyBaldyScript	1	1	engine/CV_BeardyBaldyScript.h	00e50650

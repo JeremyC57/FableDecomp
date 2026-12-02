@@ -4157,6 +4157,7 @@ address	set	witnessed_by_other_row	symbol
 009f9990	fablewin	n	??0CProfileTreeEntry@CProfileManager@@QAE@XZ
 009f99c0	fablewin	n	??1CProfileTreeEntry@CProfileManager@@QAE@XZ
 009f9cd0	fablewin	n	??0CRenderTarget@@QAE@XZ
+009fcd40	fablewin	n	?Swizzle@CVolumeTexture@@QAEXJAAVCVolumeLockedBox@@@Z
 009ffb50	fablewin	n	??0CManagedTextureOwner@@QAE@XZ
 009ffd20	fablewin	y	?DeleteData@?$CCountedPointer@VCTextureManager@@@@SIXPAX@Z
 00a002e0	fablewin	y	?Reset@?$CCountedPointer@VCTextureManager@@@@QAEXPAVCTextureManager@@@Z

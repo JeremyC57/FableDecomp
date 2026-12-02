@@ -1,0 +1,8 @@
+tag	address	line	action	note
+nf303	0x006A8A80	504	close	binder 0x00936070 now calls the target through the PDB class name CThingFilter_IsOnFire (??RCThingFilter_IsOnFire@@QBE_NABVCThing@@@Z); the stand-in line is deleted and the PDB pair added (TABLE_CHANGES); tracker 0x006A8A80 split_fixable -> agree_pdb
+nf303	0x00433670	755	keep	0x00433670's own split as a callee target (FREE 1 = ?CreateUIDef@@YAPAXXZ of witness 0x004336BC) is not answered: this batch only respells 0x00433670's self to the PDB ?Alloc@CUIDef@NUISystem@@ (3 -> 2 spellings, still split_fixable); batch row in column 2 (C06-R4 precedent: land with the line kept)
+nf303	0x0052E580	756	close	the only stand-in (FREE 1) was 0x00531BA0's ?ConvertToScreen@@YI?AVC2DVector@@V1@@Z; it now binds ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z; tracker 0x0052E580 split_fixable -> agree_pdb
+nf311	0x0062FE60	1051	close	binder 0x00433670 (column 4 / note) now news NUISystem::CUIDef through engine/NUISystem_CUIDef.h: ??0CUIDef@NUISystem@@QAE@XZ; tracker 0x0062FE60 split_fixable -> agree_pdb
+rename2	0x00936070	3158	close	exactly this respell (??RCThingFilter_OnFire -> ??RCThingFilter_IsOnFire, the caller's graded symbol moves with it), now graded RELOCATION_MATCH / PASS with full gates
+nf303	0x0099A2E0	543	keep	names relocation target 0x0099A2E0 (~CBaseClass, 0x009FCD40's temporary CVolume dtor chain) in column 2; its binding ??1CBaseClass@@UAE@XZ is unchanged by this batch
+nf311	0x0049C780	1119	keep	names relocation target 0x0049C780 in column 2; 0x00936070 still binds the stand-in ?PeekTypeList@CThingSearchToolsMethods@@ (unchanged, DEBT C24-D3)
