@@ -32399,7 +32399,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00662160'
-        Module = 'CVertexBufferWin32'
+        Module = 'CThingCreatureBase'
         Source = '00/66/CVertexBufferWin32_CVertexBufferWin32DoSizeof_00662160.cpp'
         TestSource = '00/66/CVertexBufferWin32_CVertexBufferWin32DoSizeof_00662160_test.cpp'
         PassPattern = 'PASS_DOSIZEOF_12345'
@@ -82399,7 +82399,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4cf80'
-        Module = 'CVtable_012b8778'
+        Module = 'CCodaObject'
         Source = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c4cf80.cpp'
         TestSource = '00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c4cf80_test.cpp'
         PassPattern = 'PASS_00c4cf80'
@@ -218937,7 +218937,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c4cf40'
-        Module = 'CVtable_012B8778'
+        Module = 'CCodaObject'
         Source = '00/c4/CVtable012B8778_CVtable012B8778_00c4cf40.cpp'
         TestSource = '00/c4/CVtable012B8778_CVtable012B8778_00c4cf40_test.cpp'
         PassPattern = '00c4cf40_TEST PASS'
@@ -349083,7 +349083,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3d9a0'
-        Module = 'CMorphAction_00c3dcd0'
+        Module = 'CCodaListener'
         Source = '00/c3/CMorphAction00c3dcd0_vectordeletingdestructor_00c3d9a0.cpp'
         TestSource = '00/c3/CMorphAction00c3dcd0_vectordeletingdestructor_00c3d9a0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

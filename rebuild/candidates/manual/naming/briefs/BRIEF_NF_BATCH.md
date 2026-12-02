@@ -1,3 +1,8 @@
+- **wfn4 N2 + wfm4 landings (2026-12-02; coordinator):** rulings RN-WN4B-2 yes (TU `#pragma auto_inline(off)` round an SDK out-of-line
+  destructor, matching the vendor object's build), RN-WN4B-3 yes (style datum name over an address placeholder, registered), RN-WN4B-5
+  keep the object's `??_E` spelling, RN-WN4B-6 non-PDB slot adds are dropped to debt (the NF570/571 lesson), R-WFM4-5 (a new owner beside
+  a sibling's pre-existing R3 visibility copy lands with the pair as R3 debt after a failed Option S probe; 0x00700AE0 v 0x00701750).
+  Landings: `batches/2026-12-02_landing_wfn4_n2/`, `batches/2026-12-02_landing_wfm4_*`.
 - **wfr3 C02 / C03 landing (2026-12-02; coordinator):** 12 binder rows, 18 moves (agree_pdb 32,879). Landing:
   `batches/2026-12-01_landing_wfr3_c03/README.md`.
   - **C03-1: yes.** A header under `rebuild/include/engine/_quarantine/` does not serve a class (generated, unreconciled): a rename

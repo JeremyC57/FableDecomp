@@ -1,0 +1,14 @@
+0042dab0 ('rtti_identified', 1) -> ('agree_pdb', 1) | ??_GCDefClassBase@@UAEPAXI@Z (0042d9e0,self)
+0044f620 ('rtti_identified', 1) -> ('agree_pdb', 1) | ??_GCSubDefClassBase@@UAEPAXI@Z (0044c0c0,self)
+00662160 ('agree_unverified', 1) -> ('agree_pdb', 1) | ?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ (self)
+00664d40 ('split_fixable', 3) -> ('split_fixable', 2) | ?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ (00666d10,self) || ?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@VCCombatTypeDef@@@@XZ (00667c00)
+00666d10 ('split_fixable', 6) -> ('split_fixable', 4) | ?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ (008b8bc0) || ?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ (006e8050,self) || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ (006e9700) || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ (
+007331a0 ('split_fixable', 2) -> ('agree_pdb', 1) | ?IsAbleToBeKnockedDown@CTCCombat@@QBE_NXZ (00667d30,self)
+00c3d7b0 ('split_unknown', 2) -> ('agree_descriptive', 1) | ??1CCodaListener@@UAE@XZ (00c3dfd0,self)
+00c3d9a0 ('standin', 1) -> ('agree_std', 1) | ??_GCCodaListener@@UAEPAXI@Z (self)
+00c4cf40 ('split_unknown', 2) -> ('split_unknown', 2) | ??1CAIStateGroupBase_00c3cf40@@QAE@XZ (00c3cf40) || ??1CCodaObject@@UAE@XZ (00c4cf80,self)
+00c4cf80 ('standin', 1) -> ('agree_descriptive', 1) | ??_GCCodaObject@@UAEPAXI@Z (self)
+012b5868 ('split_unknown', 15) -> ('split_unknown', 14) | ??_7CActionBase_00c5d790@@6B@ (00c5d790) || ??_7CActionParamBase_00c577b0@@6B@ (00c577b0) || ??_7CActionParamBase_00c5eef0@@6B@ (00c5eef0) || ??_7CBankFileBase_00c4f220@@6B@ (00c4f220) || ??_7CBase_00c56370@@6B@ (00c56370) || ??_7CBase_012b5868@@6B@ (00c6e630) || ??_7CCodaObjectBase@@6B@ (00c3e2a0) 
+012b8778 ('split_unknown', 2) -> ('split_unknown', 2) | ??_7CBase_00c4cf20@@6B@ (00c4cf20) || ??_7CCodaObject@@6B@ (00c4cf40)
+0143bb3c ('standin', 1) -> ('agree_descriptive', 1) | ?g_EmptyCString@@3VCString@@A (00c1ec60)
+SUMMARY {('rtti_identified', 'agree_pdb'): 2, ('agree_unverified', 'agree_pdb'): 1, ('split_fixable', 'split_fixable'): 2, ('split_fixable', 'agree_pdb'): 1, ('split_unknown', 'agree_descriptive'): 1, ('standin', 'agree_std'): 1, ('split_unknown', 'split_unknown'): 3, ('standin', 'agree_descriptive'): 2}

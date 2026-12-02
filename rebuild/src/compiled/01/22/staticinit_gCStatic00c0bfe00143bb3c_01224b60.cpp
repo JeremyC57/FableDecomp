@@ -1,4 +1,4 @@
-// dynamic initializer for CString g_CString_0143bb3c @ 0x0143BB3C -- default-constructs it out of line, then registers its destructor with atexit
+// dynamic initializer for CString g_EmptyCString @ 0x0143BB3C -- default-constructs it out of line, then registers its destructor with atexit
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01224B60, oracle length 27 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -13,7 +13,11 @@
 // The object is a libpk CString (engine/CString.h): ctor CString(const char*) 0x00C0BFE0 ??0CString@@QAE@PBD@Z, dtor 0x00C0BA40
 // ??1CString@@QAE@XZ through the atexit thunk 0x0122AE00 (name-fix NF38; was the stand-in struct CStatic_00c0bfe0). The object's own
 // name is descriptive (no source names it).
+// Name (wfn4 IDENT-BAKED, RN-B3-2): was the address placeholder g_CString_0143bb3c; the object is a libpk CString built from the empty
+//   literal and only ever returned by address (0x00C1EC60, the shared slot of nine libpk vftables 0x012B3428..0x012B3578), so it is
+//   registered as the descriptive g_EmptyCString (Lionhead g_ style; no PDB, string or SDK names it: DESCRIPTIVE line; not g_EmptyString, the landed name of the char[] 0x0129AAF4).
+// Leaf: _$E1
 #define FABLE_RETAIL_CSTRING_BUILDERS
 #include "engine/CString.h"
 
-CString g_CString_0143bb3c("");
+CString g_EmptyCString("");

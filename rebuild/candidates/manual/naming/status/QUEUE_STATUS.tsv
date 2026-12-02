@@ -131,7 +131,7 @@ line	tag	address	correct_symbol	status	other_spellings
 130	523	005da750	?GetCreatedShotDefGlobalIndex@CTCWeapon@@QBEJXZ	closed	
 131	523	00662410	?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ	closed	
 132	523	00662650	?FinishCurrentAction@CThingCreatureBase@@QAEXXZ	closed	
-133	523	00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	partial	?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ || ?GetSub@@YIPAVCThingCreatureBase@@PAVCTCCombat@@@Z
+133	523	00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	partial	?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ
 134	523	0066e370	?_M_insert_overflow@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@IAEXPAVC3DVector@@ABV3@ABU__false_type@2@I_N@Z	closed	
 135	523	006869d0	?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ	closed	
 136	523	006924b0	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	partial	?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z
@@ -4027,7 +4027,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4561	c725	00c1eb10	??1CVtable_012b3404@@UAE@XZ	partial	??1CUIComponentBase_00c1e180@@QAE@XZ || ?Op@C@@QAEXXZ
 4562	c723	00c2a890	?SendStateAndReset@CNavigatorSwitch@@QAEXXZ	closed	
 4563	c725	00c426e0	?Close@CVtable_012b4f9c@@UAEXXZ	partial	??1CBase_00c426e0@@QAE@XZ || ?Close@CWADFile_00c347b0@@QAEXXZ || ?M@C00c426e0@@QAEXXZ
-4564	c725	00c4cf40	??1CVtable_012B8778@@UAE@XZ	partial	??1CAIStateGroupBase_00c3cf40@@QAE@XZ || ??1CVtable_012B8778
+4564	c725	00c4cf40	??1CVtable_012B8778@@UAE@XZ	open	??1CAIStateGroupBase_00c3cf40@@QAE@XZ || ??1CCodaObject@@UAE@XZ
 4565	c723	00f3ea50	?GenerateTriangleListAndStrip@CTriangleStripifier2@@QAEXAAV?$CArray@G@@00@Z	partial	?GenerateStrips@CTriangleStripifier2@@QAEXABV?$CArray@G@@AAV2@AAV?$CArray@J@@@Z || ?GenerateTriangleListAndStrip@CTriangleStripifier2@@QAEXAAUCIndexArray@@00@Z
 4566	c722	01436e44	?g_pEngineWeatherRenderer@@3PAVCEngineWeatherRenderer@@A	partial	?g_pShaderBankStateBlock@@3PAUCShaderBankStateBlock@@A
 4567	c722	01436e60	?g_pEngineShadowRenderer@@3PAVCEngineShadowRenderer@@A	open	?GPShadowRenderer@NEngineInternal@@3PAVCEngineShadowRenderer@@A
@@ -5407,7 +5407,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7364	land1011aq	00527e00	??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@U?$_Select1st@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@1@AB_K@Z	closed	
 7365	land1011aq	00580d21	?insert_unique@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@_N@2@ABU?$pair@QAXM@2@@Z	closed	
 7366	land1011aq	00634190	?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z	closed	
-7367	land1011aq	00664d40	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ	partial	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@VCCombatTypeDef@@@@XZ || ?GetPCombatTypeDef@CThingCreatureBase_Methods@@QAE?AUCDefPointer_CombatTypeDef@@XZ
+7367	land1011aq	00664d40	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ	partial	?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@VCCombatTypeDef@@@@XZ
 7368	land1011aq	00669640	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	partial	GetDef
 7369	land1011aq	00669770	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z	partial	GetDef
 7370	land1011aq	00687540	?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z	closed	
@@ -7966,11 +7966,11 @@ line	tag	address	correct_symbol	status	other_spellings
 10072	land1115gb	00c3d0d0	??1CCoda2DSource@@UAE@XZ	partial	??1CUnprovenObject_00c3d8b0@@UAE@XZ || _Forward
 10073	land1115gb	00c3d0e0	??1CCoda3DSource@@UAE@XZ	partial	??1CUnprovenObject_00c3d910@@UAE@XZ || _Forward
 10074	land1115gb	00c3d0f0	??_ECCodaEnvironment@@UAEPAXI@Z	open	??_ECListenerState@@UAEPAXI@Z
-10075	land1115gb	00c3d7b0	??1CCodaListener@@UAE@XZ	partial	??1CMorphAction_00c3dcd0@@UAE@XZ
+10075	land1115gb	00c3d7b0	??1CCodaListener@@UAE@XZ	closed	
 10076	land1115gb	00c3d8b0	??_ECCoda2DSource@@UAEPAXI@Z	open	??_ECUnprovenObject_00c3d8b0@@UAEPAXI@Z
 10077	land1115gb	00c3d910	??_ECCoda3DSource@@UAEPAXI@Z	open	??_ECUnprovenObject_00c3d910@@UAEPAXI@Z
 10078	land1115gb	00c3d970	??0CCoda3DSource@@QAE@XZ	partial	??0C3DAnimationUtil@
-10079	land1115gb	00c3d9a0	??_ECCodaListener@@UAEPAXI@Z	open	??_ECMorphAction_00c3dcd0@@UAEPAXI@Z
+10079	land1115gb	00c3d9a0	??_ECCodaListener@@UAEPAXI@Z	closed	
 10080	land1115gb	00c3dfd0	?Create@CCodaContext@@QAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z	partial	?Initialise@CAudioSystem@@QAE_NKPBX@Z
 10081	land1115gb	00c41060	?Create@CCoda3DSource@@UAE_NI@Z	closed	
 10082	land1115gb	00c42dd0	?Create@CCodaSource@@UAE_NI@Z	partial	?Open@CAudioObject@@UAE_NK@Z
@@ -9760,8 +9760,8 @@ line	tag	address	correct_symbol	status	other_spellings
 12100	land1120nf174	0054eac0	??1CViewport@NUISystem@@UAE@XZ	closed	
 12101	land1120nf174	00e2ab60	??0	open	??0CV_AmbushScamScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 12103	land1120nf175	00c59710	?Release@CSalBaseVoice@@UAEXXZ	open	?Stop@CCodaVoice@@UAEXXZ || ?Stop@CVtable_012B5C10@@UAEXXZ
-12104	land1120nf175	00c3f3d0	??1CSalBaseVoice@@UAE@XZ	open	??1CVtable_012B5C10 || ??1CVtable_012B5C10@@UAE@XZ
-12105	land1120nf175	00c4cf40	??1CCodaObject@@UAE@XZ	open	??1CAIStateGroupBase_00c3cf40@@QAE@XZ || ??1CVtable_012B8778 || ??1CVtable_012B8778@@UAE@XZ
+12104	land1120nf175	00c3f3d0	??1CSalBaseVoice@@UAE@XZ	open	??1CVtable_012B5C10@@UAE@XZ
+12105	land1120nf175	00c4cf40	??1CCodaObject@@UAE@XZ	partial	??1CAIStateGroupBase_00c3cf40@@QAE@XZ
 12106	land1120nf175	00c5a700	?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z	partial	?UpdatePitchEnvelopeStages@CCodaVoice@@QAE_NPBUSPitchEnvelopeParams@@_N@Z
 12108	landB1120p25b	00a14040	?RotateXY@C3DVector@@QAEXM@Z	closed	
 12109	landB1120p25b	004c73d0	?GetPos@CThing@@QBEABVC3DVector@@XZ	partial	?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ || ?GetPosition@CThingCreatureBase@NFoot008f7bd0@@QBEABUC3DVector@2@XZ
@@ -10566,7 +10566,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13403	land1123nf304	0082e780	??1CScriptedMapBrush@@UAE@XZ	closed	
 13405	land1123nf305	0048da30	?IsOpen@CFadeInFadeOutBase@@QBE_NXZ	partial	?Method_0048da30@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ
 13406	land1123nf305	00730c00	?Open@CTCDoor@@IAEX_N@Z	partial	Open
-13407	land1123nf305	00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	partial	?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ || ?GetSub@@YIPAVCThingCreatureBase@@PAVCTCCombat@@@Z
+13407	land1123nf305	00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	partial	?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ
 13408	land1123nf306	00b8d0b0	?GetResult@CEngineOcclusionManager@@QAEKK_N@Z	partial	?GetQueryResult@CEngineOcclusionManager@@QAEKJ_N@Z || ?IsQueryVisible@CEngineOcclusionManager@@QAEJK_N@Z || AddChildPrimitive
 13409	land1123nf306	00bacdd0	?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	partial	?RegisterPrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAEXPAUCEngineInternalPrimitiveNative@@_N@Z
 13410	land1123nf306	00437ce0	?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ	partial	?GetMiniMapDisplay@CGameUI@@QAEPAVCMiniMapDisplay@@J@Z || ?GetMiniMapDisplay@CGameUI_Retail@@QAEPAUCMiniMapDisplay_Retail@@XZ
@@ -10586,7 +10586,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13425	land1123nf312	00497890	?GFROR13@@YIJK@Z	partial	?GFROR13@@YIKK@Z || GFROR13
 13427	land1123nf316	006b0210	?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z	closed	
 13428	land1123nf314	0070b460	?GetAnimation@CTCAnimationComplex@@QAEAAVCAnimateThing@@XZ	partial	?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ || ?GetControlFlags@CTCInterface5A@@QAEPAUCControlFlags@@XZ || ?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ
-13429	land1123nf314	00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	partial	?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ || ?GetSub@@YIPAVCThingCreatureBase@@PAVCTCCombat@@@Z
+13429	land1123nf314	00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	partial	?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@@QBEPBVCCombatTypeDef@@XZ || ?GetCombatTypeDef@CThingCreatureBase@CombatLists@@QAEPAVCCombatTypeDef@@XZ
 13430	land1123nf314	005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	partial	??1CAggregate_005cc091@ || ??1CBase_005cc091@@QAE@XZ || ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ
 13431	land1123nf314	00a24a80	?BeginLoadingStats@C3DMeshInfo@@QBEX_N@Z	partial	?BeginLoadingStats@C3DMeshInfo@@QAEX_N@Z || BeginLoadingStats
 13432	land1123nf314	00861e00	??0CModeStandBase@@QAE@AAVCThing@@@Z	partial	??0CBase_00861e00@@QAE@PAVCThing@@@Z || ??0CModeBase_00861e00@@QAE@PAVCThing@@@Z || ??0CModeStandBase@@QAE@PAVCThing@@@Z || CModeStandBase

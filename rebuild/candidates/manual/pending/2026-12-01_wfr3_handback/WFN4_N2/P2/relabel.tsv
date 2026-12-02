@@ -1,0 +1,4 @@
+00662160	CThingCreatureBase	GetEyeGraphic
+00c4cf40	CCodaObject	~CCodaObject
+00c4cf80	CCodaObject	`scalar_deleting_destructor'
+00c3d9a0	CCodaListener	`vector deleting destructor'

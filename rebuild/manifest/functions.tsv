@@ -14604,7 +14604,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006620f0	GetDefHoverMediumSpeed	CThingCreatureBase	__thiscall	float	1	CTCPhysicsBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CTCPhysicsBase_GetAirResistance_006620f0.cpp
 00662100	GetDefHoverFastSpeed	CThingCreatureBase	__thiscall	float	1	CTCPhysicsBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CTCPhysicsBase_GetAirResistance_00662100.cpp
 00662110	MakeNoise	CThingCreatureBase	__thiscall	void	2	CThingCreatureBase *,CCharString *	1	yes	accepted									
-00662160	DoSizeof	CVertexBufferWin32	__thiscall	ulong	1	CVertexBufferWin32 *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CVertexBufferWin32_CVertexBufferWin32DoSizeof_00662160.cpp
+00662160	GetEyeGraphic	CThingCreatureBase	__thiscall	ulong	1	CVertexBufferWin32 *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CVertexBufferWin32_CVertexBufferWin32DoSizeof_00662160.cpp
 00662170	GetMember_dword0xe0_deref0x124_00662170	_global	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CPixelShader_CountReferences_00662170.cpp
 00662190	GetAirResistance	CTCPhysicsBase	__thiscall	float	1	CTCPhysicsBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CTCPhysicsBase_GetAirResistance_00662190.cpp
 006621a0	AreDefaultValsApplied	CPersistContext_TransferableSubComponent<CCreatureStatsDef>	__thiscall	bool	1	CPersistContext_TransferableSubComponent<CCreatureStatsDef> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CPersistContextTransferableSubComponentCCreatureStatsDef_AreDefaultValsApplied_006621a0.cpp
@@ -46294,7 +46294,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c3d910	`vector deleting destructor'	CUnprovenObject_00c3d910	unknown	undefined	0		0			discovered	gapscan							
 00c3d970	CVtable_012b5ab0	CVtable_012b5ab0	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00c3d990	sub_00c3d990	_global	unknown	undefined	0		0			discovered	gapscan							
-00c3d9a0	`vector deleting destructor'	CMorphAction_00c3dcd0	unknown	undefined	0		0			discovered	gapscan							
+00c3d9a0	`vector deleting destructor'	CCodaListener	unknown	undefined	0		0			discovered	gapscan							
 00c3da00	AddChildPrimitiveWithSettings	CEnginePrimitive	unknown	undefined	0		0	yes	accepted									
 00c3da60	Create2DSource	CCodaContext	unknown	undefined	0		0	yes	accepted									
 00c3db80	Create3DSource	CCodaContext	unknown	undefined	0		0	yes	accepted									
@@ -46874,8 +46874,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c4ced0	Link	CPooledNode	__fastcall	void	2	_func_uint_wchar_t *,_func_uint *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\global_WordWrapSetCallback_00c4ced0.cpp
 00c4cef0	Unlink	CPooledNode	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
 00c4cf20	CPooledNode	CPooledNode	__thiscall	undefined	1	CIndexBuffer *	0	yes	accepted									
-00c4cf40	~CVtable_012B8778	CVtable_012B8778	__thiscall	void	1	CTCWeapon *	1	yes	accepted									
-00c4cf80	vfunc_0	CVtable_012b8778	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c4cf80.cpp
+00c4cf40	~CCodaObject	CCodaObject	__thiscall	void	1	CTCWeapon *	1	yes	accepted									
+00c4cf80	`scalar_deleting_destructor'	CCodaObject	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c4\CLandscapeBackgroundPatch_vectordeletingdestructor_00c4cf80.cpp
 00c4d000	CAudioPlatform	CAudioPlatform	__thiscall	undefined	1	TeleportData *	0	yes	accepted									
 00c4d070	ReleaseVoice	CAudioPlatform	unknown	undefined	0		0	yes	accepted									
 00c4d1f0	Shutdown	CAudioPlatform	__fastcall	void	1	CEngineInterpolationInfo *	1	yes	accepted									

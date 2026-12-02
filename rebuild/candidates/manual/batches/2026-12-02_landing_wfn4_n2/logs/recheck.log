@@ -1,0 +1,54 @@
+addr       parity           behav  name
+0044c0c0   RELOCATION_MATCH PASS   CSubDefClassBase
+00662160   WARN STANDIN_LEAF ?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ (catalog CVertexBufferWin32::DoSizeof; names another function)
+00662160   MATCH            PASS   DoSizeof
+00666d10   RELOCATION_MATCH PASS   GetCombatTypeDef
+007331a0   RELOCATION_MATCH PASS   IsAbleToBeKnockedDown
+00c1ec60   RELOCATION_MATCH PASS   sub_00c1ec60
+00c3c5c0   WARN RELOC_NAME: ??1CCodaObject@@UAE@XZ -> 00c4cf40 labelled 'CVtable_012B8778::~CVtable_012B8778'
+00c3c5c0   RELOCATION_MATCH PASS   ~CVtable_012b5860
+00c3d9a0   WARN RELOC_NAME: ??_M@YGXPAXIHP6EX0@Z@Z -> 00bfeed8 labelled '`eh_vector_destructor_iterator''
+00c3d9a0   WARN STANDIN_LEAF ??_ECCodaListener@@UAEPAXI@Z (catalog CMorphAction_00c3dcd0::`vector deleting destructor'; names another function)
+00c3d9a0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00c3f3d0   WARN RELOC_NAME: ??1CCodaObject@@UAE@XZ -> 00c4cf40 labelled 'CVtable_012B8778::~CVtable_012B8778'
+00c3f3d0   WARN STANDIN_LEAF ??1CVtable_012B5C10@@UAE@XZ (catalog CCodaVoice::~CCodaVoice; address-only name)
+00c3f3d0   RELOCATION_MATCH PASS   ~CCodaVoice
+00c4cf40   WARN STANDIN_LEAF ??1CCodaObject@@UAE@XZ (catalog CVtable_012B8778::~CVtable_012B8778; names another function)
+00c4cf40   RELOCATION_MATCH PASS   ~CVtable_012B8778
+01224b60   WARN RELOC_CONFLICT: _$E2 -> 0122ae00 here, 01228930 in landed 01219f00
+01224b60   WARN RELOC_NAME: _$E2 -> 0122ae00 labelled '_global::Static_Release_on_0143bb3c_0122ae00'
+01224b60   RELOCATION_MATCH PASS   g_CStatic_00c0bfe0_0143bb3c
+0122ae00   WARN STANDIN_LEAF ?GlobalMethodTailThunk_0122ae00@@YIXXZ (catalog _global::Static_Release_on_0143bb3c_0122ae00; address-only name)
+0122ae00   RELOCATION_MATCH PASS   Static_Release_on_0143bb3c_0122ae00
+
+WINS: 11
+  0044c0c0 RELOCATION_MATCH CSubDefClassBase::??0CSubDefClassBase@@QAE@XZ
+  00662160 MATCH CVertexBufferWin32::?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ
+  00666d10 RELOCATION_MATCH CThingCreatureBase::?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ
+  007331a0 RELOCATION_MATCH CTCCombat::?IsAbleToBeKnockedDown@CTCCombat@@QBE_NXZ
+  00c1ec60 RELOCATION_MATCH _gapscan::?Get@T@@QAEHXZ
+  00c3c5c0 RELOCATION_MATCH CVtable_012b5860::??1CVtable_012b5860@@UAE@XZ
+  00c3d9a0 RELOCATION_MATCH CMorphAction_00c3dcd0::??_ECCodaListener@@UAEPAXI@Z
+  00c3f3d0 RELOCATION_MATCH CVtable_012B5C10::??1CVtable_012B5C10@@UAE@XZ
+  00c4cf40 RELOCATION_MATCH CVtable_012B8778::??1CCodaObject@@UAE@XZ
+  01224b60 RELOCATION_MATCH _static_init::_$E1
+  0122ae00 RELOCATION_MATCH _global::?GlobalMethodTailThunk_0122ae00@@YIXXZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0042dab0   WARN STANDIN_LEAF ??_GCDefClassBase@@UAEPAXI@Z (catalog CDefClassBase::`scalar_deleting_destructor'; names another function)
+0042dab0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0044f620   WARN STANDIN_LEAF ??_GCSubDefClassBase@@UAEPAXI@Z (catalog CSubDefClassBase::`scalar_deleting_destructor'; names another function)
+0044f620   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00c4cf80   WARN RELOC_NAME: ??1CCodaObject@@UAE@XZ -> 00c4cf40 labelled 'CVtable_012B8778::~CVtable_012B8778'
+00c4cf80   RELOCATION_MATCH PASS   vfunc_0
+
+WINS: 3
+  0042dab0 RELOCATION_MATCH CDefClassBase::??_GCDefClassBase@@UAEPAXI@Z
+  0044f620 RELOCATION_MATCH CSubDefClassBase::??_GCSubDefClassBase@@UAEPAXI@Z
+  00c4cf80 RELOCATION_MATCH CVtable_012b8778::??_GCCodaObject@@UAEPAXI@Z
+# ---- includers of the landed files
+addr       parity           behav  name
+012151e0   RELOCATION_MATCH PASS   Unwind@012151e0
+
+WINS: 1
+  012151e0 RELOCATION_MATCH _global::Unwind@012151e0

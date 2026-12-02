@@ -1875,7 +1875,7 @@ _RbIncrement	004292c0	0065ce56
 ?SheatheAllWeapons@CThingCreatureBase@@QAEXXZ	006647f0	006649c0
 ?UnsheatheWeapon@CThingCreatureBase@@IAEXJ_N@Z	006648d0	006649c0
 ?IsInMode@CTCCreatureModeQuery@@QBE_NJ@Z	00811340	00664c60
-?GetPCombatTypeDef@CThingCreatureBase_Methods@@QAE?AUCDefPointer_CombatTypeDef@@XZ	00664d40	00666d10
+?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ	00664d40	00666d10
 ??1CTCMapwho@@QAE@XZ	00863790	00668ed0
 ?Destroy_00668e20@@YIXPAX@Z	00668e20	00669440
 ?base_read@@YIXPAX@Z	00669b50	0066a1c0
@@ -5902,8 +5902,7 @@ __CIpow	00bfeb40	00c40e50
 ??_7?$PKCStaticQueue@USReadRequest@@@@6B@	012b8364	00c4bb00
 ?gfr_conv@@YGHH@Z	00c4c1d0	00c4c2c0
 ?h@PH@@QAEHH@Z	00c4c1d0	00c4c2d0
-??_7CVtable_012B5868@@6B@	012b5868	00c4cf40
-??_7CVtable_012B8778@@6B@	012b8778	00c4cf40
+??_7CCodaObject@@6B@	012b8778	00c4cf40
 ??0CMaster_00c4d340@@QAE@XZ	00c3e520	00c4d340
 ??2CMaster_00c4d340@@SAPAXI@Z	00c3c360	00c4d340
 ?Init@CMaster_00c4d340@@QAEJPAX0@Z	00c3fd20	00c4d340
@@ -6311,7 +6310,7 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ?BaseDtor_0099a300@@YIXPAX@Z	0099a300	004016b0
 ?Member599270@@YIXPAX@Z	0099a920	004016b0
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	0041bd80
-?g_vtable@@3PAPAXA	01230ba0	0042dab0
+?g_vtable@@3PAPAXA	01230ba0	0044f71b
 ??1CCharString@@QAE@XZ	0099eae0	00443cf0
 ??1CMiniMapDisplay@@UAE@XZ	00442610	00443cf0
 ??1CDraw2DText@NPlayerGui@@QAE@XZ	00443140	00444d70
@@ -14123,7 +14122,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetStrafeAnimName@CTCFireballSpell@@QBE?AVCCharString@@XZ	007c85f0	0072b870
 ?GetStrafeAnimName@CTCWillLightning@@QBE?AVCCharString@@XZ	0079f610	0072b870
 ?SetupFromData@CTCDummyVillager@@QAEXKPAVCThingBuilding@@0_N@Z	0072f170	0072f2f0
-?GetSub@@YIPAVCThingCreatureBase@@PAVCTCCombat@@@Z	00666d10	007331a0
 ?GetAnimFromName@CThingCreatureBase@@QAEPAVCAnimationEntry@@ABVCCharString@@J@Z	00662a00	00663510
 ?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAU?$CRetailVector@PBVCAnimationEntry@@@@@Z	006668a0	00733690
 ?ForEachAnimation@@YI?AVCGetMaxComboStage@@PBUCAnimationEntryPair@@0V1@@Z	00738f30	00733910
@@ -17393,7 +17391,6 @@ __imp__DebugBreak@0	0143fe64	00c16750
 ?RemoveAt@?$CPtrArray@PAUCTableEntry@@@@QAEXK@Z	00c42b80	00c34ff0
 ?M@C00c361e0@@QAEMXZ	00c361e0	00c36cc0
 ?DispatchMessage_CMailboxQueue_00c392f0@CMailboxQueue_00c392f0@@QAEPAXPAX@Z	00c392f0	00c38b10
-??1CMorphAction_00c3dcd0@@UAE@XZ	00c3d7b0	00c3d9a0
 ?Clear@CLimiter@@QAEXXZ	00c592d0	00c3f000
 ?MillibelsToAmplitude_00c40ee0@@YAMJ@Z	00c40ee0	00c412d0
 ?Initialise@CDecodedStream@@QAE_NXZ	00c54510	00c547a0
@@ -21164,7 +21161,7 @@ __imp__CreateEventA@16	0143fec4	00c5e650
 ??_7CVtable_012b32a0@@6B@	012b32a0	00c1d8b0
 ??_7CVtable_012b33a4@@6B@	012b33a4	00c1e080
 ?Close@CVtable_012b4f9c@@UAEXXZ	00c426e0	00c34780
-??1CVtable_012B8778@@UAE@XZ	00c4cf40	00c3c5c0
+??1CCodaObject@@UAE@XZ	00c4cf40	00c3c5c0
 ??1CVtable_012b8df8@@UAE@XZ	00c57310	00c56d60
 ??_7CVtable_012b8d98@@6B@	012b8d98	00c56d60
 ??1CVtable_012b8ed4@@UAE@XZ	00c577b0	00c57410
@@ -30726,7 +30723,7 @@ _CreateSource_00c35ec0@4	00c35ec0	00c49820
 ?CheckForBanditTollPaid@CV_BanditTollScript@NScript@@QAEXXZ	00e4e800	00e4b5b0
 ?SetUpBanditToll@CTollBandit@CV_BanditTollScript@NScript@@AAEXXZ	00e4e0e0	00e4b5b0
 ?Should_I_Flee@CTollBandit@CV_BanditTollScript@NScript@@AAEXAAVCScriptGameResourceObjectScriptedThingBase@@@Z	00e4df20	00e4b5b0
-?g_CString_0143bb3c@@3VCString@@A	0143bb3c	01224b60
+?g_EmptyCString@@3VCString@@A	0143bb3c	01224b60
 ??1CAIStateGroupInfo@@QAE@XZ	008fe93b	0122a20a
 ?Describe@CSoundEvent@@QAE?AVCString@@PAUCSoundEventManager@@@Z	00c21040	00c12720
 ?Get@CSoundEventPool@@QAEPAUCSoundEvent@@K@Z	00c13620	00c12720
@@ -40798,3 +40795,5 @@ __imp___strrev	014401b8	00c0c950
 ??0CCreatureAction_JumpOutFromCover@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	0097b3f0	0097a1b0
 _MAX_JUMP_OUT_DISTANCE	01298860	0097a1b0
 _MIN_JUMP_OUT_DISTANCE	01298864	0097a1b0
+??_ECSubDefClassBase@@UAEPAXI@Z	0044f620	0044c0c0
+??_ECDefClassBase@@UAEPAXI@Z	0042dab0	0042d9e0

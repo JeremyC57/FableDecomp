@@ -1,0 +1,8 @@
+?GetPCombatTypeDef@CThingCreatureBase_Methods@@QAE?AUCDefPointer_CombatTypeDef@@XZ	00664d40	00666d10
+?GetSub@@YIPAVCThingCreatureBase@@PAVCTCCombat@@@Z	00666d10	007331a0
+?g_vtable@@3PAPAXA	01230ba0	0042dab0
+??_7CVtable_012B5868@@6B@	012b5868	00c4cf40
+??_7CVtable_012B8778@@6B@	012b8778	00c4cf40
+??1CVtable_012B8778@@UAE@XZ	00c4cf40	00c3c5c0
+??1CMorphAction_00c3dcd0@@UAE@XZ	00c3d7b0	00c3d9a0
+?g_CString_0143bb3c@@3VCString@@A	0143bb3c	01224b60

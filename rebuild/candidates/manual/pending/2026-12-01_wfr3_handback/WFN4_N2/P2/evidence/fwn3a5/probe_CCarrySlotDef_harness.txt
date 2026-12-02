@@ -1,0 +1,1 @@
+Z:\tmp\claude-0\-home-user-FableDecomp\8989a85f-726f-4dd9-a21f-585f8882e0cf\scratchpad\w22\wfn4\P2\work\cl1_tcarry\x.cpp(8) : error C2512: 'CCarrySlotDef' : no appropriate default constructor available

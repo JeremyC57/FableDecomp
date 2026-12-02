@@ -1,0 +1,1 @@
+qualified ~CSubDefClassBase() harness: object defines only ??_7CDefPointeeBase / ??_GCDefPointeeBase (the derived vftable store is dead; no ??_7CSubDefClassBase, no ??_GCSubDefClassBase)

@@ -1,0 +1,11 @@
+
+/tmp/claude-0/-home-user-FableDecomp/8989a85f-726f-4dd9-a21f-585f8882e0cf/scratchpad/w22/wfn4/P2/work/cl1_ce50/x.obj:	file format coff-i386
+
+Disassembly of section .text:
+
+00000000 <??0CCodaListener@@QAE@XZ>:
+       0: 8b c1                        	mov	eax, ecx
+       2: c7 00 00 00 00 00            	mov	dword ptr [eax], 0x0
+			00000004:  IMAGE_REL_I386_DIR32	??_7CCodaListener@@6B@
+       8: c7 40 48 00 00 00 80         	mov	dword ptr [eax + 0x48], 0x80000000
+       f: c3                           	ret

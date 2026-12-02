@@ -1,0 +1,25 @@
+Tracker dry run (trk_sandbox25 via job_trk.sh), predictions written Wed Dec  2 01:22:49 UTC 2026 before the spec run, from the base records (base_rec.json):
+  00662160 agree_unverified -> agree_pdb (self ?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ, Ego_r)
+  007331a0 split_fixable -> agree_pdb (self = the 00667d30 spelling ?IsAbleToBeKnockedDown@CTCCombat@@QBE_NXZ)
+  0042dab0 rtti_identified -> agree_pdb (??_GCDefClassBase@@UAEPAXI@Z; slot ??_E folds to it)
+  0044f620 rtti_identified -> agree_pdb (??_GCSubDefClassBase@@UAEPAXI@Z)
+  00c4cf80 standin -> agree_descriptive (??_GCCodaObject, DESCRIPTIVE line)
+  00c3d9a0 standin -> agree_descriptive (??_ECCodaListener, DESCRIPTIVE line)
+  00c3d7b0 split_unknown -> agree_descriptive (??1CMorphAction_00c3dcd0 line deleted; ??1CCodaListener alone, existing descriptive line)
+  0143bb3c standin -> agree_descriptive (?g_EmptyCString, DESCRIPTIVE line) -- if the tracker reads data descriptive lines
+  no status move (narrowing only): 00666d10 split_fixable 6 -> 4 spellings; 00664d40 split_fixable 3 -> 2; 00c4cf40 split_unknown 2 -> 2
+  (CCodaObject + the held 00c3cf40 spelling); 012b8778 split_unknown 2 -> 2.
+  unchanged: 0044c0c0, 00c3c5c0, 00c3f3d0, 00c1ec60, 01224b60, 0122ae00, 01230ba0 (rewitness only).
+
+Result (tracker/trkdiff_N2.txt; base2 and n2 both REPO_STABLE on the same tree stamp e80022d4..., totals 64221 = 64221):
+  all eight predicted moves happened, with one difference: 00c3d9a0 reads standin -> agree_std (not agree_descriptive): the tracker
+  reads the self folded to ??_GCCodaListener@@UAEPAXI@Z (the object symbol is ??_E, the DESCRIPTIVE line keeps the object spelling).
+  0 new splits. Narrowings: 00666d10 6 -> 4, 00664d40 3 -> 2, 012b5868 15 -> 14 (the deleted ??_7CVtable_012B5868 spelling; not
+  predicted above), 00c4cf40 2 -> 2 and 012b8778 2 -> 2 (respelt, no count change).
+Rows that do not close, and why:
+  00666d10 / 00664d40: the other spellings belong to held rows (006e9700 006eba60 008b8bc0: F-WN4B-3) and 00667c00 (nf311 binder).
+  00c4cf40: ??1CAIStateGroupBase_00c3cf40 is bound by the held 0x00C3CF40 (F-WN4B-2). 012b8778: ??_7CBase_00c4cf20 of 0x00C4CF20 (F-WN4B-1).
+  0044c0c0: ??0CBase_0044c0c0 of 0x004E284B (nf372 line 2791). 00c3c5c0 / 00c3f3d0 / 00c1ec60 / 01224b60 / 0122ae00: selves unchanged
+  (placeholder class / scope names with no name evidence; the datum respell is what these rows carry).
+Run 1 (tracker/trkdiff_N2_run1_unfiltered.txt) fed nf.py xr pairs without reloc_identity's SKIP_PREFIXES filter and so recorded two
+sandbox-only records (__ehhandler$ of 00c3f3d0 at 012151e8, the ??_C empty literal at 0122d70e); the spec was filtered and re-run (n2).

@@ -1,0 +1,8 @@
+7560c7560
+< ??1CCodaObject@@UAE@XZ	00c4cf40	00c4cf80
+---
+> ??1CCodaObject@@UAE@XZ	00c4cf40	00c3c5c0
+37403c37403
+< ?g_EmptyCString@@3VCString@@A	0143bb3c	00c1ec60
+---
+> ?g_EmptyCString@@3VCString@@A	0143bb3c	01224b60

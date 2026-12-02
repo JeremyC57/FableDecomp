@@ -1,33 +1,28 @@
-// CVtable_012B8778::~CVtable_012B8778() -- destroy an intrusive doubly-linked node: unhook it from its neighbours, clear its links, fall back to the root vtable
-// Leaf: ??1CVtable_012B8778
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4CF40, length 49 bytes (+ int3 padding).
-// Label correction: the manifest's "CTCWeapon::FrameUpdate" is propagated. The body stores vtable 0x012B8778 (no
-// complete-object locator: a no-RTTI module, so the class is named by its vtable), whose constructor is 0x00C4CF20
-// (vptr, +4 = +8 = 0). Its neighbours are the node's Link(prev, next) @ 0x00C4CED0 and Unlink() @ 0x00C4CEF0 (landed
-// callers 0x00C3CA00 / 0x00C3D610 call this node "CPooledCombatAction"); this destructor is Unlink() inlined
-// byte-for-byte (one zero register for the tests and the clears) followed by the root base's vtable 0x012B5868.
-// Shape: own vtable first, the inline Unlink, then the root's user-declared empty virtual destructor stores its
-// vtable (a compiler-generated one would drop that store).
-struct CVtable_012B5868 {                                   // root of the module's polymorphic classes
-    virtual ~CVtable_012B5868() { }
-};
+// CCodaObject::~CCodaObject() -- the GameCODA object destructor: unhook the object from its list neighbours, clear its links, then the
+//   inline CCodaObjectBase destructor restores the root vftable 0x012B5868
+// Leaf: ??1CCodaObject@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4CF40, length 49 bytes (+ int3 padding): own vftable 0x012B8778 (one slot: the scalar
+//   deleting destructor 0x00C4CF80), the inline unlink (one zero register for the tests and the clears), the root vftable 0x012B5868.
+// Name (wfn4 F-N2-4; was ??1CVtable_012B8778@@UAE@XZ on a row-local model named by its vftable): GameCODA SDK 2.10 ??1CCodaObject@@UAE@XZ
+//   (CODAApi.lib Object.obj, no PDB; one-source, DESCRIPTIVE line): engine/CCodaObject.h is the SDK class (vptr, m_pPrev +4, m_pNext +8,
+//   12 bytes), and the landed ~CCodaListener 0x00C3D7B0 already tail-jumps here under this spelling. The 0x012B8778 vftable has one
+//   slot, so the header's release profile without the nine Is* virtuals is the retail one (FABLE_RETAIL_PASS22_CCODA3D_CREATE); the
+//   root destructor is the inline one of engine/CCodaObjectBase.h (FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR, NF404).
+#define FABLE_RETAIL_PASS22_CCODA3D_CREATE
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR
+#include "engine/CCodaObject.h"
+// TU: the SDK object (Object.obj) keeps this destructor out of line in its own scalar deleting destructor 0x00C4CF80 (`call 0x00C4CF40`);
+//   VC7.1 /O2 here would expand it there (71 bytes v 30), so automatic inlining is off for this definition (the /Ob1 behaviour: only
+//   functions marked inline expand; the inline ~CCodaObjectBase still does).
+#pragma auto_inline(off)
 
-struct CVtable_012B8778 : CVtable_012B5868 {                // intrusive list node, 12 bytes
-    CVtable_012B8778* m_pPrev;                              // +0x04
-    CVtable_012B8778* m_pNext;                              // +0x08
-    void Unlink()                                           // 0x00C4CEF0 out of line
-    {
-        if (m_pPrev)
-            m_pPrev->m_pNext = m_pNext;
-        if (m_pNext)
-            m_pNext->m_pPrev = m_pPrev;
-        m_pPrev = 0;
-        m_pNext = 0;
-    }
-    virtual ~CVtable_012B8778();
-};
-
-CVtable_012B8778::~CVtable_012B8778()
+CCodaObject::~CCodaObject()
 {
-    Unlink();
+    if (m_pPrev)
+        m_pPrev->m_pNext = m_pNext;
+    if (m_pNext)
+        m_pNext->m_pPrev = m_pPrev;
+    m_pPrev = 0;
+    m_pNext = 0;
 }
+#pragma auto_inline(on)

@@ -1,0 +1,18 @@
+batch	tag	address	line	action	note
+N2	nf303	0x009FBEC0	706	pull_and_restore	0x009FBEC0 (??0CResource) is a relocation target of the new 0x0044C0C0 (TU of 0x0044F620); census line about other binders; unchanged by N2
+N2	nf303	0x009FC550	708	pull_and_restore	0x009FC550 (??1CResource) is a relocation target of the new 0x0042DAB0 / 0x0044F620; census line about other binders; unchanged by N2
+N2	nf311	0x00664D40	1166	pull_and_restore	0x00664D40 is a relocation target of 0x00666D10; N2 moves 0x00666D10 onto the self spelling (split 3 -> 2 spellings, narrowing); the binder 0x00667C00 the line names is untouched, the split stays
+N2	route4-identity	0x004303F0	1659	pull_and_restore	0x004303F0 is the slot target ??_ECParentDefClassBase of the owner TU of thin row 0x0042DAB0 (withheld under R527-1, DEBT D-WN4B-3); identity line not answered
+N2	nf359	0x0044C1BB	2767	pull_and_restore	names row 0x0044C0C0 (??0CSubDefClassBase, self unchanged old = new) in its text; the line is the 0x00749810 pick-any copy debt; N2 does not define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE; unchanged
+N2	nf359	0x0044F71B	2768	pull_and_restore	0x0044F71B is the new witness of the ?g_vtable rewitness (HAND); the line is the ??_GCTCNoiseDef copy debt; unchanged
+N2	nf372	0x004E0A05	2791	pull_and_restore	names row 0x0044C0C0 in its text (the ??0CBase_0044c0c0 table line of 0x004E284B); N2 does not touch 0x004E284B; unchanged
+N2	nf404	catalog	3068	pull_and_restore	0x012B5868 (CCodaObjectBase vftable) is a relocation target of the new 0x00C4CF40; the line is an nf404 catalog relabel of other rows; unchanged
+N2	nf404	0x00C5D570 0x00C5D5B0 0x00C56E60 0x00C3C840	3077	pull_and_restore	0x00C3C840 ??_GCCodaObjectBase (and 0x012B5868) : the new 0x00C4CF40 object emits the ??_ECCodaObjectBase slot to 0x00C3C840, not tabled (FOLLOWUP F-WN4B-7); identity line not answered
+N2	nf404	0x00C5D570 0x00C5D5B0 0x00C56E60 0x00C3C840	3078	pull_and_restore	as line 3077 (0x00C3C840 / 0x012B5868); not answered
+N2	nf413	integration	3103	pull_and_restore	0x0122D70E (the empty literal) is a relocation target of 0x01224B60, HEAD and new alike; integration cleanup line; unchanged
+N2	nf415	vtable	3118	pull_and_restore	0x01230BA0 (??_7CDefPointeeBase) is a relocation target of the new 0x0042DAB0 / 0x0044F620 (they now emit the vftable instead of the invented ?g_vtable datum, which is rewitnessed); neither row is in the nf415 HOLD_ROWS list; family line not answered
+N2	nf419	0x00000000-0xFFFFFFFF	3133	pull_and_restore	false positive: the 00000000 hit is the line's range text 0x00000000-0xFFFFFFFF v the __except_list target 0 of 0x00C3F3D0; unchanged
+N2	nf432	family	3215	pull_and_restore	0x00C3C840 ??_GCCodaObjectBase held row (nf432); N2 only reads its slot (F-WN4B-7); unchanged
+N2	nf441	family	3229	pull_and_restore	0x012B5868: GameCODA family line; N2 respells the SDK CCodaObject dtor 0x00C4CF40 / ??_G 0x00C4CF80 / vftable 0x012B8778 (descriptive, one-source SDK) and deletes the ??_7CVtable_012B5868 spelling (split 15 -> 14); the family is far from closed
+N2	rename2	0x00C3DFD0	3245	pull_and_restore	0x00C3DFD0 carries the gained-copy census (??_ECCodaListener EQ 84/84 at 0x00C3D9A0); rename2 measurement line; unchanged
+N2	nf415	0x00C1EC60 0x00CD3F40	3272	pull_and_restore	names row 0x00C1EC60: N2 binds the datum 0x0143BB3C as ?g_EmptyCString (best-evidence descriptive, basis style) in place of the address placeholder; the self ?Get@T@@QAEHXZ (shared slot of nine libpk vftables) is still a placeholder and 0x00CD3F40 is untouched, so the line stays
