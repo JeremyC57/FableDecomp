@@ -2085,7 +2085,6 @@ _JR_Helper@8	00687d50	006a40b0
 ??0CTCBase@@QAE@AAVCThing@@@Z	00686800	006bf8a0
 ??_7CTCBuyableHouse@@6B@	0125d6a4	006bf8a0
 ?GetValueOfTrophies@CTCBuyableHouse@@QBEJXZ	006bffd0	006c0270
-?SetDressLevel@CTCBuyableHouse_Methods@@QAEXH@Z	006c0330	006c04b0
 ?SetMapAsChanged@CEditWorldMap@@QAEXJ_N@Z	004fcfe0	006c20b0
 ??0CLevelLoaderBase_00a44740@@QAE@JJM@Z	00a44740	006c26b0
 ??_7CLevelLoader@@6B@	0125d9b0	006c26b0
@@ -3159,7 +3158,6 @@ _SpiritHelper	00694d10	008545f0
 ??1BaseIntelligentPointer@@UAE@XZ	00a01c10	008a99f0
 ??_7IntelligentPointer@@6B@	01238c6c	008a99f0
 ?PushBack@PointerVector@@QAEXABUIntelligentPointer@@@Z	006a3c70	008a99f0
-?SetAllCarriedThingsAsBypassFilter@CarryingMethods@@QAEXPAX@Z	006a2520	008a99f0
 ?SetBypassScreenFilter@CEnvironmentSpellEffectInterfaceMethods@@QAEXABUPointerVector@@PAX@Z	006b83e0	008a99f0
 ??_7CScriptModuleDolly@NCameraModes@@6B@	01278160	008aae80
 ??_7CScriptModuleDollyThing@NCameraModes@@6B@	01278188	008aaef0
@@ -6870,7 +6868,7 @@ _wcscmp	00bfe94c	004fdab0
 ?GetSubDef@CDefClassBase@@QAE_NPAUCDrunkennessDefPointer@@@Z	007bb920	007bb800
 ??0CCreatureAction_UseWallMount@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00843610	007edbe0
 ?IsWallMountTargeted@CTCCarriedActionUseFish@@QBE_NABVCThing@@@Z	007edb80	007edbe0
-?OnInitialActivate@CTCSoundAtmosphere@@QAEXXZ	007f53a0	007f50b0
+?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ	007f53a0	007f50b0
 ?OnInitialActivate@CTCTargetingBase@@QAEXXZ	007f59c0	007f98e0
 ?find@CDistanceMap@@QBE?AUiterator@1@ABJ@Z	007f9830	007f98e0
 ?_M_insert_overflow@CUpdateAreaVector@@QAEXPAUCScriptedMapBrushUpdateArea@@ABU2@ABU__false_type@@K_N@Z	00826450	00820b80

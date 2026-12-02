@@ -1,0 +1,8 @@
+kind	target	head_status	new_status	head_n	new_n	touched_by	new_spellings
+SPLIT_CLOSED	006a2520	split_fixable	agree_pdb	2	1	unit:008a99f0	?SetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXPAX@Z (0079d7e0,self)
+SPLIT_CLOSED	006c0330	split_fixable	agree_pdb	2	1	unit:006c04b0	?SetupDressingAtLevel@CTCBuyableHouse@@QAEXJ@Z (006c1250,self)
+SPLIT_CLOSED	006c04b0	split_fixable	agree_pdb	2	1	unit:006c04b0	?IncrementDressLevel@CTCBuyableHouse@@QAEXXZ (0072eb40,self)
+SPLIT_CLOSED	0077cca0	split_fixable	agree_pdb	2	1	unit:0077cde0	?DoStopRunning@CTCHighlightItem@@IAEXXZ (0077cd30,self)
+SPLIT_CLOSED	007f53a0	split_fixable	agree_pdb	2	1	unit:007f50b0	?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ (007f50b0,self)
+SPLIT_CLOSED	009e5200	split_fixable	agree_pdb	2	1	unit:0121ef30	??0CSymbolMap@@QAE@XZ (00ae8bf0,self)
+SPLIT_CLOSED	013badb4	split_unknown	agree_unverified	2	1	unit:0121ef30	?g_DoorTypeSymbolMap@@3VCSymbolMap@@A (0077f510)

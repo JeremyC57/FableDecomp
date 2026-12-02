@@ -8429,7 +8429,7 @@ address	symbol	status	leaf_given
 006c0160	?GetCurrentCollectableRentValue@CTCBuyableHouse@@QBEJXZ	RELOCATION_MATCH	GetCurrentCollectableRentValue
 006c0270	?GetMaxCollectableRentValue@CTCBuyableHouse@@QBEJXZ	RELOCATION_MATCH	GetMaxCollectableRentValue
 006c0330	?SetupDressingAtLevel@CTCBuyableHouse@@QAEXJ@Z	RELOCATION_MATCH	SetupDressingAtLevel
-006c04b0	?CTCBuyableHouse_IncrementDressLevel@@YIXPAVCTCBuyableHouse@@@Z	RELOCATION_MATCH	IncrementDressLevel
+006c04b0	?IncrementDressLevel@CTCBuyableHouse@@QAEXXZ	RELOCATION_MATCH	?IncrementDressLevel@CTCBuyableHouse@@QAEXXZ
 006c04d0	?CountMoneyBags@CTCBuyableHouse@@AAEJXZ	RELOCATION_MATCH	?CountMoneyBags@CTCBuyableHouse@@AAEJXZ
 006c0580	?DestroyMoneyBags@CTCBuyableHouse@@AAEX_N@Z	RELOCATION_MATCH	?DestroyMoneyBags@CTCBuyableHouse@@AAEX_N@Z
 006c0810	?OnSerialise@CTCBuyableHouse@@QAEXPAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise
@@ -11787,7 +11787,7 @@ address	symbol	status	leaf_given
 007f4fc0	?GetShopTC@CTCStockItem@@QBEPAVCTCShop@@XZ	RELOCATION_MATCH	GetShopTC
 007f5050	?OnInitialActivate@CTCStockItem@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCStockItem@@UAEXXZ
 007f5070	?FrameUpdate@CTCStockItem_Methods@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
-007f50b0	?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ	RELOCATION_MATCH	vfunc_6
+007f50b0	?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ	RELOCATION_MATCH	?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ
 007f5860	?GetPNearestInterestingThing@CTCTargetingBase@@QBEPAVCThing@@XZ	RELOCATION_MATCH	GetPNearestInterestingThing
 007f5890	?SetPScriptOverrideInterestingThing@CTCTargetingBase@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	SetPScriptOverrideInterestingThing
 007f5950	?GetTargetedPos@CTCTargetingBase@@QBE_NAAVC3DVector@@M@Z	RELOCATION_MATCH	GetTargetedPos
@@ -13886,7 +13886,7 @@ address	symbol	status	leaf_given
 008a8f20	?GetItemDefNamesFromContainer@CGameScriptInterface@@UBEXABVCScriptThing@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	RELOCATION_MATCH	?GetItemDefNamesFromContainer@CGameScriptInterface
 008a9020	?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z	RELOCATION_MATCH	?CreatureGeneratorSetFamily@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
 008a9100	?CreateCreature@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0_N@Z	RELOCATION_MATCH	?CreateCreature@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0_N@Z
-008a99f0	?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterfaceMethods@@QBEXAAUScriptMethods@@PAX@Z	RELOCATION_MATCH	SetThingAndCarriedItemsNotAffectedByScreenFilter
+008a99f0	?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterfaceMethods@@QBEXAAUScriptMethods@@PAX@Z	RELOCATION_MATCH	?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterfaceMethods@@QBEXAAUScriptMethods@@PAX@Z
 008a9db0	?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z	RELOCATION_MATCH	?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z
 008a9dd0	?AddNewRumourToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z	RELOCATION_MATCH	?AddNewRumourToCategory@CGameScriptInterface@@UBEXABVCCharString@@0@Z
 008a9e30	?AddGossipVillage@CGameScriptInterface@@UBEXABVCCharString@@0@Z	RELOCATION_MATCH	?AddGossipVillage@CGameScriptInterface@@UBEXABVCCharString@@0@Z

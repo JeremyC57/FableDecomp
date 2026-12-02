@@ -1,5 +1,5 @@
 // CGameScriptInterface::SetThingAndCarriedItemsNotAffectedByScreenFilter -- set filter bypass on the thing and its carried items
-// Leaf: SetThingAndCarriedItemsNotAffectedByScreenFilter
+// Leaf: ?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterfaceMethods@@QBEXAAUScriptMethods@@PAX@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -16,7 +16,7 @@
 
 #include "engine/C3DVector.h"
 class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#include "engine/ETCInterfaceType.h"                          // CTCBase interface type (wfr3 C05: the shared enum CTCCarrying.h needs)
 #include "engine/CVectorMap.h"
 typedef std::pair<ETCInterfaceType, CTCBase*> ComponentEntry;template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:ComponentEntry *Start,*Finish;ComponentEntry* LowerBound(const ETCInterfaceType& key);};
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > ComponentMap; //0040F020
@@ -139,8 +139,10 @@ struct PointerVector{IntelligentPointer *Start,*Finish,*End;PointerVector():Star
 struct CEnvironmentSpellEffectInterfaceMethods{void SetBypassScreenFilter(const PointerVector&,void*);}; //006B83E0
 // Donor environment SpellEffectInterface+1A8C differs from retail+1964. Native projection preserves pointer alignment on host.
 struct EnvironmentNative{unsigned char WeatherAndThemes[0x1964];CEnvironmentSpellEffectInterfaceMethods* SpellEffectInterface;};
-struct CarryingMethods:CTCBase{void SetAllCarriedThingsAsBypassFilter(void*);}; //006A2520, type70
-FABLE_FORCEINLINE CarryingMethods* GetCarrying(CThingNative* thing){CarryingMethods* result;if(thing->UsingComponents[2]&0x40){ComponentMap* map=&thing->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)70);ComponentEntry* end=map->Finish;result=static_cast<CarryingMethods*>(((void*)(it==end||it->first>70?end:it)->second));}return result;}
+// wfr3 C05: the stand-in CarryingMethods gives way to engine/CTCCarrying.h; Ego_r.pdb ?SetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXPAX@Z (0x006A2520, type 70).
+#define FABLE_RETAIL_CTCCARRYING_SETBYPASSFILTER
+#include "engine/CTCCarrying.h"
+FABLE_FORCEINLINE CTCCarrying* GetCarrying(CThingNative* thing){CTCCarrying* result;if(thing->UsingComponents[2]&0x40){ComponentMap* map=&thing->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)70);ComponentEntry* end=map->Finish;result=static_cast<CTCCarrying*>(((void*)(it==end||it->first>70?end:it)->second));}return result;}
 struct CGameScriptInterfaceMethods:CGameScriptInterface{void SetThingAndCarriedItemsNotAffectedByScreenFilter(ScriptMethods&,void*)const;};
 void CGameScriptInterfaceMethods::SetThingAndCarriedItemsNotAffectedByScreenFilter(ScriptMethods& script,void* bypass)const{
  CThingNative* thing=script.GetPThing();PointerVector things;things.PushBack(IntelligentPointer(thing));reinterpret_cast<EnvironmentNative*>(World->PEnvironment_ptr)->SpellEffectInterface->SetBypassScreenFilter(things,bypass);

@@ -1,0 +1,17 @@
+addr       parity           behav  name
+006c04b0   RELOCATION_MATCH PASS   IncrementDressLevel
+007f50b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007f50b0   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+007f50b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007f50b0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+007f50b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007f50b0   WARN RELOC_NAME: ?GetPBuildingDef@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingDef@@@@XZ -> 0082d2d0 labelled 'CThingBuilding::PeekPSimDefinition'
+007f50b0   WARN STANDIN_LEAF ?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ (catalog CTCSoundAtmosphereVillage::OnInitialActivate; address-only name)
+007f50b0   RELOCATION_MATCH PASS   OnInitialActivate
+008a99f0   WARN RELOC_NAME: ?SetBypassScreenFilter@CEnvironmentSpellEffectInterfaceMethods@@QAEXABUPointerVector@@PAX@Z -> 006b83e0 labelled 'CEnvironmentSpellEffectInterpolator::ScreenFilterSetFlags'
+008a99f0   RELOCATION_MATCH PASS   SetThingAndCarriedItemsNotAffectedByScreenFilter
+
+WINS: 3
+  006c04b0 RELOCATION_MATCH CTCBuyableHouse::?IncrementDressLevel@CTCBuyableHouse@@QAEXXZ
+  007f50b0 RELOCATION_MATCH CTCSoundAtmosphereVillage::?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ
+  008a99f0 RELOCATION_MATCH CGameScriptInterface::?SetThingAndCarriedItemsNotAffectedByScreenFilter@CGameScriptInterfaceMethods@@QBEXAAUScriptMethods@@PAX@Z

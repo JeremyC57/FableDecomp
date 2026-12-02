@@ -1,0 +1,7 @@
+# W3C05 locks (naming_batch/lock.sh, owner W3C05): claimed during the run, all released at hand-back
+006c04b0 claimed -> RELEASED 006c04b0 -> owner file: released
+008a99f0 claimed -> RELEASED 008a99f0 -> owner file: released
+007f50b0 claimed -> RELEASED 007f50b0 -> owner file: released
+0077cde0 claimed -> RELEASED 0077cde0 -> owner file: released
+00a07900 claimed -> RELEASED 00a07900 -> owner file: released
+0121ef30 claimed -> RELEASED 0121ef30 -> owner file: released

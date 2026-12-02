@@ -1,13 +1,24 @@
+// CTCBuyableHouse::IncrementDressLevel() -- set the house up at the next dressing level, then record the frame so FrameUpdate checks
+// at once whether anything needs creating
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006C04B0.
+// Leaf: ?IncrementDressLevel@CTCBuyableHouse@@QAEXXZ
+// Callees: CTCBuyableHouse::SetupDressingAtLevel(long) @ 0x006C0330 (Ego_r.pdb / FableWin.pdb ?SetupDressingAtLevel@CTCBuyableHouse@@QAEXJ@Z,
+// public) with CurrentDressLevel + 1 (+0x1C), then CWorld::GetFrame @ 0x0049D870 stored to FrameToNextCheckIfWeNeedToCreateAnything
+// (+0x34). wfr3 C05: the free stand-in CTCBuyableHouse_IncrementDressLevel and its CTCBuyableHouse_Methods::SetDressLevel(int) callee
+// moved onto engine/CTCBuyableHouse.h (FRAMEUPDATE: the members and SetupDressingAtLevel; RECEIVEDCONFIRMATION: IncrementDressLevel).
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBUYABLEHOUSE
+#define FABLE_RETAIL_CTCBUYABLEHOUSE_FRAMEUPDATE
+#define FABLE_RETAIL_CTCBUYABLEHOUSE_RECEIVEDCONFIRMATION
+#include "engine/ETCInterfaceType.h"
 #include "engine/CTCBuyableHouse.h"
+#include "engine/CWorld.h"
 
-struct CTCBuyableHouse_Methods : CTCBuyableHouse {
-    void SetDressLevel(int lvl);
-};
-
-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
-
-void __fastcall CTCBuyableHouse_IncrementDressLevel(CTCBuyableHouse* house)
+void CTCBuyableHouse::IncrementDressLevel()
 {
-    ((CTCBuyableHouse_Methods*)house)->SetDressLevel(house->CurrentDressLevel + 1);
-    house->FrameToNextCheckIfWeNeedToCreateAnything = CWorld::GetFrame();
+    SetupDressingAtLevel(CurrentDressLevel + 1);
+    FrameToNextCheckIfWeNeedToCreateAnything = CWorld::GetFrame();
 }

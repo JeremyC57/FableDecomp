@@ -1,0 +1,21 @@
+EXPECTED_MOVES.tsv written before the tracker dry run:
+address	from	to
+006c0330	split_fixable	agree_pdb
+006c04b0	split_fixable	agree_pdb
+0077cca0	split_fixable	agree_pdb
+007f53a0	split_fixable	agree_pdb
+006a2520	split_fixable	agree_pdb
+009e5200	split_fixable	agree_pdb
+Other addresses expected unchanged in status: binder selves 0077cde0 (standin), 007f50b0 (agree_unverified), 008a99f0 (rtti_identified), 0121ef30 (standin, self _$E1); 0 new splits expected. Data target 0x013BADB4 may narrow (2 spellings -> 1) if the tracker follows data targets.
+Wed Dec  2 00:21:33 UTC 2026
+Added after the run (Wed Dec  2 00:23:21 UTC 2026): 013badb4 split_unknown -> agree_descriptive. Written before the run as a possible narrowing (2 -> 1 spellings); the status move comes from the DESCRIPTIVE.tsv registration that the spec applies (descriptive key). The other 6 lines were written before the run and match the dry run exactly.
+
+Second run (C05b, written before it, Wed Dec  2 00:29:05 UTC 2026): the same spec WITHOUT the descriptive key (DESCRIPTIVE.tsv emptied to its header; the registration becomes the RULINGS_NEEDED C05-1 proposal). Expected: the six function moves above, and 013badb4 split_unknown -> agree_unverified (one non-PDB, unregistered spelling) or any non-split one-spelling status; 0 new splits.
+address	from	to
+006c0330	split_fixable	agree_pdb
+006c04b0	split_fixable	agree_pdb
+0077cca0	split_fixable	agree_pdb
+007f53a0	split_fixable	agree_pdb
+006a2520	split_fixable	agree_pdb
+009e5200	split_fixable	agree_pdb
+013badb4	split_unknown	agree_unverified

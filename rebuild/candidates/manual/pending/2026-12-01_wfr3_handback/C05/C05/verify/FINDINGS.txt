@@ -1,0 +1,51 @@
+C05 verify (wfr3), 2026-12-02
+
+Re-grade (vland --recheck-landed, HEAD v new, non-strict + strict), all 5 rows (logs vland_{h,n}.log, strict_{h,n}.log):
+  non-strict HEAD 5/5 RELOCATION_MATCH PASS; new 5/5 RELOCATION_MATCH PASS
+  strict HEAD 3 PASS + HEADER_POLICY 006c04b0 (local CWorld) / 007f50b0; new 4 PASS + HEADER_POLICY 007f50b0 (same five
+  SHARED_HEADER_AVAILABLE warnings both sides: CDefPointer CThingBuilding CIntelligentPointer CTCVillage CThing). Not worse.
+  New-side-only warning: 007f50b0 STANDIN_LEAF ?vfunc_6@CTCSoundAtmosphereVillage@@QAEXXZ (the Leaf line is now the full self).
+
+Names: every new callee spelling is the Ego_r / FableWin PDB spelling character for character
+  (?SetupDressingAtLevel@CTCBuyableHouse@@QAEXJ@Z, ?IncrementDressLevel@CTCBuyableHouse@@QAEXXZ, ?DoStopRunning@CTCHighlightItem@@IAEXXZ,
+  ?OnInitialActivate@CTCSoundAtmosphere@@UAEXXZ, ?SetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXPAX@Z, ??0CSymbolMap@@QAE@XZ).
+  Exception: ?g_DoorTypeSymbolMap@@3VCSymbolMap@@A (0x013BADB4) is in no PDB set (Ego_r: `anonymous namespace'::DoorTypeSymbolMap) and
+  has no descriptive_names.tsv line; batch DESCRIPTIVE.tsv is header-only (C05-1 proposal not applied).
+  No target in rebuild/oracles/fold_list.tsv; tracker base shows no multi-class PDB names on any target (no NF520).
+
+Source form: every row diffed against HEAD (orig/ == HEAD re-checked after the 00:33 landing, sources and tests).
+  0077cde0 keeps the HEAD derived stand-in CTCHighlightItem_Methods as the self's class although engine/CTCHighlightItem.h (retail
+  branch, which the row now includes) declares the self: `virtual void HandleMessage(const NTCMessages::CMessageBase&); // 27 0x0077CDE0`.
+  The porter never probed the self port (probe_u21a = the stand-in only). Verifier probe probe/0077cde0_selfport.cpp (member on the
+  header class; row-local NTCMessages::CMessageBase {v00; long GetType() const}, as landed 0x004C01E0 does) grades
+  RELOCATION_MATCH / PASS non-strict and strict, self ?HandleMessage@CTCHighlightItem@@UAEXABVCMessageBase@NTCMessages@@@Z (PDB);
+  no other landed definer of that symbol. Rule: RULES_DIGEST "A HEAD row-local class is not kept when an engine header can serve:
+  probe the header before writing 'cannot serve'".
+  007f50b0: route (i) of RULES_DIGEST line 23 (virtual replaces the opaque vfptr word, sizeof/offsets same) with a DEBT line: sanctioned.
+  No __asm / naked / _emit / volatile in rows or the edited test.
+
+Census (rebuild/src + rebuild/include, re-run after the landing): SetDressLevel / CTCBuyableHouse_Methods, DoHighlightAction,
+  CStatic_009e5200 / g_CStatic_009e5200_013badb4, CarryingMethods::SetAllCarriedThingsAsBypassFilter, non-virtual
+  CTCSoundAtmosphere::OnInitialActivate: only in the batch row (or the target's own row 007f53a0). The other CarryingMethods rows
+  declare only GetThingInPrimarySlot. Deletes OK.
+
+Definer link: new strong symbols ?IncrementDressLevel@CTCBuyableHouse@@QAEXXZ (0072eb40 only calls it) and
+  ?g_DoorTypeSymbolMap@@3VCSymbolMap@@A (0077f510 declares it extern) have no other landed definer. Renamed GetCarrying(CThingNative*)
+  is a forceinline free function; the other GetCarrying hits (00692f30, 006648d0) are members.
+
+T3: every queue line naming a row or relocation target is in T3_PULL by tag + address (re-scanned on the queue as rewritten at
+  00:37:48, 3283 lines). A 00:33 snapshot briefly lacked nf303 570/571, nf340, nf372, nf374 (a landing in flight); they are back.
+  Simulating kit/prep.py's matcher on the current queue: all 19 T3_PULL entries match (1 by number, 18 by content). Note only.
+  If 0077cde0 is pulled, its T3 lines revert: nf296 (369), nf299 (479) and nf417 (3142, in T3_PULL only for this row's stand-in
+  class); the porter's C05-2 strip list omits nf417.
+Why 0077cde0 differs from 008a99f0 (which also keeps a derived self stand-in, CGameScriptInterfaceMethods): in 0077cde0 the kept
+  class stands in for the unit's own class, whose header (now included on its retail branch) declares the self at this address;
+  006c04b0 removed the same pattern (CTCBuyableHouse_Methods). The other four rows are independent units.
+Re-grade freshness: the only header changed after the re-grade (NScreenEffect_CScreenEffectPriorityStack.h, via
+  CEnvironmentSpellEffectInterpolator.h) is included by no batch row or test.
+0121ef30 size: CSymbolMap.h asserts 0x24 (retail: 0x00AE8BF0 places UsingSymbolMap at +0x24; data_vas next bound datum 0x013BADD8
+  = 0x013BADB4 + 0x24); Ego_r struct_layouts says 44 (other build), so retail-proven 0x24 stands.
+HOLDS / open claims / account B: no HOLDS file (rebuild/candidates/manual/**/*HOLDS*.tsv) names a row or target; NF372 claim (545)
+  is closed by line 548 (done); no open claim other than wfr3/wfh5/wfn4 and no B line names a row.
+Shape: RESULTS 5 ACCEPT, UNITS 3 columns, EXPECTED_MOVES 7 real moves, the one edited test under tests/.
+verify/work cleared with clean.py.

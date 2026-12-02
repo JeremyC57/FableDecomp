@@ -18,7 +18,6 @@ T1	access	CTCHeroAttachableAppearanceModifiers	1	1	engine/CTCHeroAttachableAppea
 T1	access	CTCInventory	1	1	engine/CTCInventory.h	00582027
 T1	access	CTCInventoryItem	1	1	engine/CTCInventoryItem.h	005d94b0
 T1	access	CTCMeleeTrap	1	1	engine/CTCMeleeTrap.h	00788198
-T1	access	CTCSoundAtmosphere	1	1		007f53a0
 T1	access	CTCSoundPlayer	1	1	engine/CTCSoundPlayer.h	0066bc10
 T1	access	CTCTavernGameCardBase	1	1	engine/CTCTavernGameCardBase.h	008f1d40
 T1	access	CThingPhysical	1	1	engine/CThingPhysical.h	006a4d20
@@ -55,7 +54,6 @@ T1	standin_alias	CItem	2	2	engine/CItem.h	005bd82e 005c08e6
 T1	standin_alias	CMap	2	1	engine/CMap.h	01272524 0127252c
 T1	standin_alias	CMorphingSprite	2	1	engine/CMorphingSprite.h	0124a46c 0124a49c
 T1	standin_alias	CPlayerGui	2	2	engine/CPlayerGui.h	00437800 0043a2a0
-T1	standin_alias	CTCCarrying	2	2	engine/CTCCarrying.h	006a22d0 006a2520
 T1	standin_alias	CTCDoor	2	1	engine/CTCDoor.h	007308f0 00730f90
 T1	standin_alias	CTCHeroExperience	2	2	engine/CTCHeroExperience.h	006d8170 006d83b0
 T1	standin_alias	CTCTargetingPlayer	2	1	engine/CTCTargetingPlayer.h	013baf20 013baf21
@@ -171,7 +169,7 @@ T1	standin_alias	CSubDefClassBase	1	1	engine/CSubDefClassBase.h	0044c0c0
 T1	standin_alias	CSymbolMap	1	1	engine/CSymbolMap.h	009e5200
 T1	standin_alias	CTBaseSingletonNoDefaultAlloc	1	1	engine/CTBaseSingletonNoDefaultAlloc.h	013b89fc
 T1	standin_alias	CTCBase	1	1	engine/CTCBase.h	00686900
-T1	standin_alias	CTCBuyableHouse	1	1	engine/CTCBuyableHouse.h	006c0330
+T1	standin_alias	CTCCarrying	1	1	engine/CTCCarrying.h	006a22d0
 T1	standin_alias	CTCCreatureGenerator	1	1	engine/CTCCreatureGenerator.h	01268c24
 T1	standin_alias	CTCDegradableBase	1	1	engine/CTCDegradableBase.h	008ec850
 T1	standin_alias	CTCHeroMorph	1	1	engine/CTCHeroMorph.h	0071c360
@@ -1391,7 +1389,6 @@ T3	other	COptimisedPrimitive	3	3	engine/COptimisedPrimitive.h	00ac7e10 00ac85d0 
 T3	other	CParticleMorphs	3	3		004e793c 004e794c 0081ad50
 T3	other	CSplinePosParamData	3	3		00b21450 00b214c0 00b21c90
 T3	other	CSplineRandomOffsetData	3	3		00b20fd0 00b21090 00b21160
-T3	other	CTCBuyableHouse	3	3	engine/CTCBuyableHouse.h	006bf7f0 006bfb10 006c04b0
 T3	other	CTCCreatureGenerator	3	3	engine/CTCCreatureGenerator.h	00749d60 00749dc0 00749e20
 T3	other	CTCInventoryClothing	3	3	engine/CTCInventoryClothing.h	005b34bb 005b34c1 005b34c7
 T3	other	CTCInventoryWeapons	3	3	engine/CTCInventoryWeapons.h	004d2eba 005c2de1 005c2de7
@@ -1463,6 +1460,7 @@ T3	other	CSoundMap	2	4	engine/CSoundMap.h	0045645d 0047040e
 T3	other	CTCAnimationComplex	2	6	engine/CTCAnimationComplex.h	0070b460 0070b470
 T3	other	CTCBerserk	2	2	engine/CTCBerserk.h	0078be60 0078bef0
 T3	other	CTCBoastUI	2	2	engine/CTCBoastUI.h	004d5fab 0056a860
+T3	other	CTCBuyableHouse	2	2	engine/CTCBuyableHouse.h	006bf7f0 006bfb10
 T3	other	CTCCombat	2	3	engine/CTCCombat.h	007331a0 007331e0
 T3	other	CTCEmoteIcon	2	2	engine/CTCEmoteIcon.h	004d3c61 00669390
 T3	other	CTCHitLocations	2	2	engine/CTCHitLocations.h	00814be0 00815870
