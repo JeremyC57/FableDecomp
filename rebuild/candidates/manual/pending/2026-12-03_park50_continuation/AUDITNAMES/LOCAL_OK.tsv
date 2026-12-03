@@ -1,0 +1,2 @@
+class	evidence
+CKeyframeMethodReference	not a retail type: the anonymous-namespace explicit-instantiation scaffolding of EXTRA_RULES (2026-11-20 advisor decision, private member; precedents 0x00A1A170 CIsEqualReference, landing nf150, and 0x0098E770 CRemoveObjectFromPendingMapReference) that makes row 0x00A53C50 emit its header-inline private self C3DAnimation2::GetKeyframeInterpolateFixPos (ABE) as the pick-any COMDAT its inlining callers 0x00A4CEC0 / 0x00A4D330 also emit; marked // Fidelity: scaffolding, not retail; per-TU ?A0x symbol; never called
