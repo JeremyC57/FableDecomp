@@ -1,0 +1,2 @@
+00d059b0	landing recheck ('MATCH', 'FAIL') symbol ?GetParentScript@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+00d06080	landing recheck ('MATCH', 'FAIL') symbol ?GetParentScript@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ

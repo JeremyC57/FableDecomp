@@ -85,6 +85,11 @@ inline NScript::CIsThingAlive::~CIsThingAlive() {}
 #endif
 #endif
 
+#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
+// Both script TUs expand the predicate cleanup at registration-generated Main.
+inline NScript::CIsThingAlive::~CIsThingAlive() {}
+#endif
+
 FABLE_STATIC_ASSERT_AT(30, sizeof(NScript::CIsThingAlive) == 0x10);
 
 #endif // FABLE_RETAIL_NSCRIPT

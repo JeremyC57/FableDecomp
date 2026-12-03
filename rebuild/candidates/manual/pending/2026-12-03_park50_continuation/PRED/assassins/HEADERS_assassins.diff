@@ -1,0 +1,280 @@
+--- a/rebuild/include/engine/CQ_BanditCampBossBattleScript.h
++++ b/rebuild/include/engine/CQ_BanditCampBossBattleScript.h
+@@ -19,6 +19,30 @@
+ #include "engine/CScriptThing.h"
+ #include "engine/CLevelScriptBase.h"
+ #include "engine/CEntityScriptBase.h"
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
++// Opt-in (AUTH30 / AUTH30B, rows 0x00D05A60 / 0x00D06130 Main, 0x00D05910 / 0x00D05FE0 Alloc; advisor decision 2026-11-27 R1 / R2):
++// CAssassin2 / CAssassin3 ::Main, ::Alloc and the (parent, data, me) ctor defined in the class.
++// Inferred: in-class placement. Ego_d.pdb line records put both Main bodies in q_banditcampbossbattle.hpp (file id 4944, lines
++//   997-1037 and 1053-1092; FableWin.pdb agrees), after the one-line boilerplate (Alloc + ctor + GetParentScript, line 987 / 1043)
++//   and Init (990-994 / 1046-1050). FableWin.pdb module register_scripts.obj S_FRAMEPROC flags Main, Alloc, the ctor, GetParentScript
++//   and Init "marked inline"; register_scripts.cpp's own LoadDataFromMarker / ConsolePlayCutscene / RegisterScripts are not (control).
++//   No PDB on disk has LF_UDT_SRC_LINE records, so the class head line is not read from a type record.
++// The registered objects also emit GetParentScript at 0x00D059B0 / 0x00D06080. The Init definitions remain external.
++// Needs FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS and FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS (Game references, as both
++// original PDBs have them). The bodies need these types.
++#if !defined(FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS) || !defined(FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS)
++#error FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30 needs the original CLevelScriptBase / CEntityScriptBase members
++#endif
++#include "engine/EScriptAIPriority.h"
++#include "engine/TRetVoid.h"
++#include "engine/EHeroAbility.h"
++#include "engine/ETextGroupSelectionMethod.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "engine/CScriptGameResourceObjectMovieBase.h"
++#include "engine/CWideScreenMagicPauseEntities.h"
++#include "engine/CIsThingAlive.h"
++#include "engine/CQ_SunnyvaleMasterData.h"
++#endif
+ namespace NScript {
+ class CQ_SunnyvaleMasterData;
+ class CQ_BanditCampBossBattleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+@@ -26,6 +50,10 @@
+ #ifdef FABLE_RETAIL_GATE2_GUARD_CTORS_PASS31
+     CQ_BanditCampBossBattleScript(CScriptDataBase*, CGameScriptInterfaceBase&);
+ #endif
++#if defined(FABLE_RETAIL_ASSASSIN2_PARENT_DECL_PASS29) && !defined(FABLE_RETAIL_GATE2_GUARD_CTORS_PASS31)
++    // Opt-in (P50PRED unit assassins): the CAssassin2 / CAssassin3 Main tests build the parent script; the GATE2 declaration above.
++    CQ_BanditCampBossBattleScript(CScriptDataBase*, CGameScriptInterfaceBase&);
++#endif
+     virtual void RegisterMain();                                         // 0x00D03820
+     virtual void Main();
+     virtual void Init();                                                 // 0x00D03610
+@@ -500,10 +528,110 @@
+ #ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSINS_PASS29
+     class CAssassin2 : public CEntityScriptBase {
+     public:
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
++        CAssassin2(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
++            : CEntityScriptBase(parent.Game, me), ParentClass(parent)
++        {
++            PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
++        }
++        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
++        {
++            return CCountedPointer<CEntityScriptBase>(new CAssassin2(parent, data, me));
++        }
++#else
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_TYPED_CTORS_PASS29
++        CAssassin2(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);
++#endif
+         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);
++#endif
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
++        // FableWin marks the getter inline in register_scripts.obj. The 4-byte leaf returns the parent reference at +0x14.
++        virtual CScriptBase* GetParentScript() const { return &ParentClass; }
++#else
+         virtual CScriptBase* GetParentScript() const;
++#endif
+     private:
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
++        virtual void Main()
++        {
++            TRetVoid _Fail_Val;
++            SetPredicate(CIsThingAlive(Me));
++            Game.NewScriptFrame();
++            if (IsActiveThreadTerminating())
++                return _Fail_Val.Return();
++            CScriptGameResourceObjectScriptedThingBase seh_me;
++            if (seh_me.IsValid())
++                seh_me.Release();
++            while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
++                Game.NewScriptFrame();
++                if (IsActiveThreadTerminating())
++                    return _Fail_Val.Return();
++            }
++            if (IsActiveThreadTerminating())
++                return _Fail_Val.Return();
++            bool TalkedTo = false;
++            while (!ParentClass.AssassinsUnderAttack && !ParentClass.AssassinCutsceneTriggered) {
++                Game.NewScriptFrame();
++                if (IsActiveThreadTerminating())
++                    return _Fail_Val.Return();
++                if (Me.MsgIsHitBy("SCRIPT_NAME_HERO")
++                    || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO")
++                        && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
++                    if (IsActiveThreadTerminating())
++                        return _Fail_Val.Return();
++                    ParentClass.AssassinsUnderAttack = true;
++                }
++                if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
++                    if (IsActiveThreadTerminating())
++                        return _Fail_Val.Return();
++                    if (!TalkedTo) {
++                        if (IsActiveThreadTerminating())
++                            return _Fail_Val.Return();
++                        CScriptGameResourceObjectMovieBase speech_movie;
++                        Game.StartMovieSequence("", speech_movie);
++                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
++                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
++                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_ASSASSIN2_INTRO", GROUP_SELECT_NONE, false, true, false);
++                            while (seh_me.IsPerformingScriptTask()) {
++                                Game.NewScriptFrame();
++                                if (IsActiveThreadTerminating())
++                                    return _Fail_Val.Return();
++                            }
++                            if (IsActiveThreadTerminating())
++                                return _Fail_Val.Return();
++                        }
++                        TalkedTo = true;
++                    } else {
++                        if (IsActiveThreadTerminating())
++                            return _Fail_Val.Return();
++                        CScriptGameResourceObjectMovieBase speech_movie;
++                        Game.StartMovieSequence("", speech_movie);
++                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
++                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
++                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_ASSASSIN2_REPEAT", GROUP_SELECT_NONE, false, true, false);
++                            while (seh_me.IsPerformingScriptTask()) {
++                                Game.NewScriptFrame();
++                                if (IsActiveThreadTerminating())
++                                    return _Fail_Val.Return();
++                            }
++                            if (IsActiveThreadTerminating())
++                                return _Fail_Val.Return();
++                        }
++                    }
++                }
++            }
++            if (IsActiveThreadTerminating())
++                return _Fail_Val.Return();
++            if (ParentClass.AssassinCutsceneTriggered) {
++                if (IsActiveThreadTerminating())
++                    return _Fail_Val.Return();
++                seh_me.Release();
++            }
++            Game.ClearThingHasInformation(Me);
++        }
++#else
+         virtual void Main();
++#endif
+         virtual void Init();
+     protected:
+         NScript::CQ_BanditCampBossBattleScript & ParentClass;
+@@ -512,10 +640,110 @@
+     };
+     class CAssassin3 : public CEntityScriptBase {
+     public:
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
++        CAssassin3(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
++            : CEntityScriptBase(parent.Game, me), ParentClass(parent)
++        {
++            PMasterData = static_cast<CQ_SunnyvaleMasterData*>(data);
++        }
++        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
++        {
++            return CCountedPointer<CEntityScriptBase>(new CAssassin3(parent, data, me));
++        }
++#else
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_TYPED_CTORS_PASS29
++        CAssassin3(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);
++#endif
+         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);
++#endif
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
++        // FableWin marks the getter inline in register_scripts.obj. The 4-byte leaf returns the parent reference at +0x14.
++        virtual CScriptBase* GetParentScript() const { return &ParentClass; }
++#else
+         virtual CScriptBase* GetParentScript() const;
++#endif
+     private:
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
++        virtual void Main()
++        {
++            TRetVoid _Fail_Val;
++            SetPredicate(CIsThingAlive(Me));
++            Game.NewScriptFrame();
++            if (IsActiveThreadTerminating())
++                return _Fail_Val.Return();
++            CScriptGameResourceObjectScriptedThingBase seh_me;
++            if (seh_me.IsValid())
++                seh_me.Release();
++            while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
++                Game.NewScriptFrame();
++                if (IsActiveThreadTerminating())
++                    return _Fail_Val.Return();
++            }
++            if (IsActiveThreadTerminating())
++                return _Fail_Val.Return();
++            bool TalkedTo = false;
++            while (!ParentClass.AssassinsUnderAttack && !ParentClass.AssassinCutsceneTriggered) {
++                Game.NewScriptFrame();
++                if (IsActiveThreadTerminating())
++                    return _Fail_Val.Return();
++                if (Me.MsgIsHitBy("SCRIPT_NAME_HERO")
++                    || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO")
++                        && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
++                    if (IsActiveThreadTerminating())
++                        return _Fail_Val.Return();
++                    ParentClass.AssassinsUnderAttack = true;
++                }
++                if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
++                    if (IsActiveThreadTerminating())
++                        return _Fail_Val.Return();
++                    if (!TalkedTo) {
++                        if (IsActiveThreadTerminating())
++                            return _Fail_Val.Return();
++                        CScriptGameResourceObjectMovieBase speech_movie;
++                        Game.StartMovieSequence("", speech_movie);
++                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
++                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
++                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_ASSASSIN3_INTRO", GROUP_SELECT_NONE, false, true, false);
++                            while (seh_me.IsPerformingScriptTask()) {
++                                Game.NewScriptFrame();
++                                if (IsActiveThreadTerminating())
++                                    return _Fail_Val.Return();
++                            }
++                            if (IsActiveThreadTerminating())
++                                return _Fail_Val.Return();
++                        }
++                        TalkedTo = true;
++                    } else {
++                        if (IsActiveThreadTerminating())
++                            return _Fail_Val.Return();
++                        CScriptGameResourceObjectMovieBase speech_movie;
++                        Game.StartMovieSequence("", speech_movie);
++                        CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
++                        if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
++                            seh_me.Speak(Game.GetHero(), "TEXT_QST_009_ASSASSIN3_REPEAT", GROUP_SELECT_NONE, false, true, false);
++                            while (seh_me.IsPerformingScriptTask()) {
++                                Game.NewScriptFrame();
++                                if (IsActiveThreadTerminating())
++                                    return _Fail_Val.Return();
++                            }
++                            if (IsActiveThreadTerminating())
++                                return _Fail_Val.Return();
++                        }
++                    }
++                }
++            }
++            if (IsActiveThreadTerminating())
++                return _Fail_Val.Return();
++            if (ParentClass.AssassinCutsceneTriggered) {
++                if (IsActiveThreadTerminating())
++                    return _Fail_Val.Return();
++                seh_me.Release();
++            }
++            Game.ClearThingHasInformation(Me);
++        }
++#else
+         virtual void Main();
++#endif
+         virtual void Init();
+     protected:
+         NScript::CQ_BanditCampBossBattleScript & ParentClass;
+--- a/rebuild/include/engine/CIsThingAlive.h
++++ b/rebuild/include/engine/CIsThingAlive.h
+@@ -85,6 +85,11 @@
+ #endif
+ #endif
+ 
++#ifdef FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
++// Both script TUs expand the predicate cleanup at registration-generated Main.
++inline NScript::CIsThingAlive::~CIsThingAlive() {}
++#endif
++
+ FABLE_STATIC_ASSERT_AT(30, sizeof(NScript::CIsThingAlive) == 0x10);
+ 
+ #endif // FABLE_RETAIL_NSCRIPT

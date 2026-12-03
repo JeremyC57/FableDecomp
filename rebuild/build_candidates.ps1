@@ -406280,6 +406280,20 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '012117ad_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d05a60'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CAssassin2'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCAssassin2_Main_00d05a60.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCAssassin2_Main_00d05a60_test.cpp'
+        PassPattern = '00d05a60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d06130'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CAssassin3'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCAssassin3_Main_00d06130.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCAssassin3_Main_00d06130_test.cpp'
+        PassPattern = '00d06130_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -8851,6 +8851,8 @@ address	set	witnessed_by_other_row	symbol
 012c88e0	egod	y	??_7CQ_BanditCampBossBattleScript@NScript@@6B@
 012c88f4	egod	y	??_7?$CSpawnedFunc@VCQ_BanditCampBossBattleScript@NScript@@@@6B@
 012c8a6c	egod	y	??_7?$CEntityScriptBinding@VCQ_BanditCampBossBattleScript@NScript@@@@6B@
+012c8d28	egod	y	??_7CAssassin2@CQ_BanditCampBossBattleScript@NScript@@6B@
+012c8d84	egod	y	??_7CAssassin3@CQ_BanditCampBossBattleScript@NScript@@6B@
 012c9918	egod	y	??_7?$CSpawnedFunc2@VCQ_BanditCampBossBattleScript@NScript@@MVCCharString@@@@6B@
 012c9a70	egod	y	??_7?$CActiveEntityScript@VCQ_BanditCampBossBattleScript@NScript@@@@6B@
 012c9e14	egod	y	??_7CQ_BanditCampHoldingScriptScript@NScript@@6B@

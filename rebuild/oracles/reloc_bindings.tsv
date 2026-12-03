@@ -40879,3 +40879,5 @@ _CODA_SetOutputConfig@8	00c335c0	00c1c620
 ?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z	00c27c10	00c12e50
 ?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	00c265b0	00c12e50
 ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	00c12cd0	00c12e50
+??_7CAssassin2@CQ_BanditCampBossBattleScript@NScript@@6B@	012c8d28	00d05910
+??_7CAssassin3@CQ_BanditCampBossBattleScript@NScript@@6B@	012c8d84	00d05fe0

@@ -1,64 +1,41 @@
-// NScript::CQ_BanditCampBossBattleScript::CAssassin2::Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me) -- entity-script factory of the "Assassin2" binding: new CAssassin2(parent, data, me) (CEntityScriptBase(*parent.Game, me), ParentClass = &parent, PMasterData = data) handed to a fresh CCountedPointer<CEntityScriptBase>
+// 00d05910 NScript::CQ_BanditCampBossBattleScript::CAssassin2::Alloc
 // Leaf: ?Alloc@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00D05910, 145 bytes (+ int3 padding), static `__fastcall` (hidden result
-//   pointer ecx, parent edx, data and me on the stack), `ret 8`, returns the result pointer.
-// Identity: Ego_r.pdb ?Alloc@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z is exactly the symbol this source emits.
-//   CQ_BanditCampBossBattleScript::Main 0x00D038E0 (slot 2 of the script vtable 0x012C88E0, which the "Q_BanditCampBossBattle" script's Alloc stores at its CScriptInfoManager::RegisterScripts registration) stores this address as the factory of the CEntityScriptBinding<CQ_BanditCampBossBattleScript> record named "Assassin2" (site 0x00D03AC3).
-//   Was landed as _global::Create_CVtable_012c8d28 (named by the entity vtable address); same shape as the family-pass F014 Alloc rows.
-// Callees: scalar operator new 0x00BFEA1A (0x1C = sizeof(CAssassin2), then 0x0C for the count block),
-//   CScriptThing::CScriptThing(const CScriptThing&) 0x004ABE90 (Me), and the count block's deleter
-//   0x00CDEE00 (stored, not called: `if (p) p->~CEntityScriptBase()` deleting, `__fastcall`).
-// Data: vtables CEntityScriptBase 0x012C3224 (stored before the Me copy) and CAssassin2 0x012C8D28.
-// Layout: Ego_r.pdb CQ_BanditCampBossBattleScript::CAssassin2 (28 bytes = the retail new size): ParentClass +0x14, PMasterData +0x18.
-//   CEntityScriptBase: vptr, Game +0x04, Me +0x08 (Ego_r 20 bytes). The parent's Game is CLevelScriptBase's +0x40.
-// Shape: the PDB ctor (parent, data, me) inlined: base and ParentClass in the init list, PMasterData assigned in the body;
-//   STLport-free counted pointer ctor: Data first, the null test on the argument, the 12-byte {1, deleter, Data} block
-//   read back from Data, three exits (block, failed new, null object).
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
+// Flags:
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_TYPED_CTORS_PASS29
+#define FABLE_RETAIL_BANDIT_CAMP_ASSASSINS_PASS29
+#define FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_BASE_OBJECT
 
-// 0x00CDEE00 is CCountedPointer<T>::DeleteData (engine/CCountedPointer.h; reloc_bindings binds both spellings)
-
+#define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CSCRIPTRESOURCE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_PHASE1_ARCHER_PASS26
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_EMPTY_SCRIPT_ALIVE_CTOR_PASS31
+#include "fable_compiler.h"
 #include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
-
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_BanditCampBossBattleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CAssassin2 : public CEntityScriptBase {
-    public:
-        CQ_BanditCampBossBattleScript* ParentClass;     // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-
-        CAssassin2(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CQ_SunnyvaleMasterData*)data;
-        }
-        virtual ~CAssassin2();
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CQ_BanditCampBossBattleScript::CAssassin2::Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CAssassin2(parent, data, me));
-}
+#include "engine/EScriptAIPriority.h"
+#include "engine/TRetVoid.h"
+#include "engine/EHeroAbility.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#include "engine/CQ_BanditCampBossBattleScript.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CWideScreenMagicPauseEntities.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CIsThingAlive.h"
+// Pick-any: the 46-byte movie scalar destructor matches the landed copies in 00EA2720 and 00E50FD0 (R2).
+// Pick-any (R-LINKORDER-1 debt, R-P50HELD-2): the vtable-reached ??_GCScriptGameResourceObjectScriptedThingBase is the 30-byte call form (retail
+//   Main calls the out-of-line dtor 0x007E74D0), identical to landed 0x00EA2720's copy; retail's vtable kept the 87-byte copy 0x007E7520
+//   that landed 0x00E50FD0 emits (masked EQ). NOADDR here; see UNITS/assassins/README.md.
+// Fidelity: scaffolding, not retail. RegisterScripts takes Alloc's address, which emits the inline Main via the vtable.
+namespace {
+typedef NScript::CQ_BanditCampBossBattleScript Script;
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *AllocFn)(Script&, CScriptDataBase*, const CScriptThing&);
+AllocFn GetAssassinAlloc() { return &Script::CAssassin2::Alloc; }
 }

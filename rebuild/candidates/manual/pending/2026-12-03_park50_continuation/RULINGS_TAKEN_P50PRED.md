@@ -23,3 +23,13 @@ the SFX 0x00884B60 precedent (qualified-call harness, Fidelity: scaffolding line
   symbols duplicated, added 0). Precedent: RN-W2B-2 (an identical-bytes LNK2005 against an owner lands with a DEBT line and a follow-up
   queuing the owner's pick-any port). F-P50PRED-4 queues the two owner ports (a ctor owner needs an emission form other than the
   qualified-destructor harness).
+
+## RT-P50PRED-4: R-P50HELD-2 applied to 0x00D05A60 / 0x00D06130 (??_GCScriptGameResourceObjectScriptedThingBase, R-LINKORDER-1 debt)
+The coordinator approved the booking if the 30-byte copy reads NOADDR n/n, equals a landed object's copy, and all four conditions are
+shown. It reads NOADDR n/n (owner 0x007E7520 is tabled under a stand-in), and it is disassembly- and relocation-identical to landed
+0x00EA2720's copy. The four conditions are in UNITS/assassins/README.md:
+1. compiler-generated ??_G;
+2. retail Main stores vtable 0x0127094C and calls the out-of-line dtor 0x007E74D0, while retail's vtable slot is the 87-byte 0x007E7520;
+3. the 87-byte EQ copy is landed in 0x00E50FD0 (Any), and the unit definer link has 0 duplicates;
+4. there is no single-TU form (probe and account B's measured profiles).
+Also: account B's widened GATE2 `#ifdef` is rewritten as an added block, so the header diff is add-only (cl /EP identical).

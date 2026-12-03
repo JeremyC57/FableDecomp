@@ -1,0 +1,3 @@
+address	kind	detail	owner_row	rule
+00d05a60	pick-any NEQ (compiler-generated, vtable-reached)	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z: 30-byte call form (NOADDR n/n in land_check; retail home 0x007E7520 is 87 bytes, tabled under a stand-in name). Identical (disasm+relocs, selection Any) to landed 0x00EA2720's copy; the 87-byte EQ copy is landed in 0x00E50FD0 (masked EQ, Any)	0x007E7520 / 0x00E50FD0	R-LINKORDER-1 (R-P50HELD-2; four conditions in UNITS/assassins/README.md)
+00d06130	pick-any NEQ (compiler-generated, vtable-reached)	same copy as 0x00D05A60 (identical)	0x007E7520 / 0x00E50FD0	R-LINKORDER-1 (R-P50HELD-2)

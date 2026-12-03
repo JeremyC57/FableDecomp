@@ -1,60 +1,41 @@
-// NScript::CQ_BanditCampBossBattleScript::CAssassin2::GetParentScript() const -- the entity's parent level script (ParentClass, +0x14)
+// 00d059b0 NScript::CQ_BanditCampBossBattleScript::CAssassin2::GetParentScript -- in-class getter (same opt-in), emitted through the vtable by this registration TU
 // Leaf: ?GetParentScript@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00D059B0, 4 bytes: mov eax,[ecx+14h]; ret.
-// Identity (naming wave 35, family ent): reg 00d03ac0 "Assassin2" in 00d038e0; Alloc 00d05910; vtable 012c8d28 slot 3; PDB ?GetParentScript@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was sub_00d059b0.
-//   ?GetParentScript@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ in FableWin.pdb (rebuild/candidates/manual/naming/2026-11-04_anniversary/wave3/labels_alloc.tsv).
-// Was: Member getter at this+0x14. __fastcall this=ecx. pack(1) keeps the field at the retail byte offset (natural alignment would shift an odd one). (catalog stand-in _gapscan, Leaf none).
-// Class: the class model of the landed Alloc row 0x00D05910 (rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCAssassin2_Alloc_00d05910.cpp); the Alloc body (if any) is not part of this graded body.
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
+// Flags:
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_TYPED_CTORS_PASS29
+#define FABLE_RETAIL_BANDIT_CAMP_ASSASSINS_PASS29
+#define FABLE_RETAIL_BANDIT_CAMP_ASSASSIN_INCLASS_MAIN_PASS30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_BASE_OBJECT
 
-// 0x00CDEE00 is CCountedPointer<T>::DeleteData (engine/CCountedPointer.h; reloc_bindings binds both spellings)
-
+#define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_CSCRIPTRESOURCE_ORIGINAL_ACCESS
+#define FABLE_RETAIL_PHASE1_ARCHER_PASS26
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+#define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
+#define FABLE_RETAIL_EMPTY_SCRIPT_ALIVE_CTOR_PASS31
+#include "fable_compiler.h"
 #include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
-
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_BanditCampBossBattleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CAssassin2 : public CEntityScriptBase {
-    public:
-        CQ_BanditCampBossBattleScript* ParentClass;     // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-
-        CAssassin2(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CQ_SunnyvaleMasterData*)data;
-        }
-        virtual ~CAssassin2();
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CQ_BanditCampBossBattleScript::CAssassin2::Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CAssassin2(parent, data, me));
-}
-}
-
-CScriptBase* NScript::CQ_BanditCampBossBattleScript::CAssassin2::GetParentScript() const
-{
-    return ParentClass;
+#include "engine/EScriptAIPriority.h"
+#include "engine/TRetVoid.h"
+#include "engine/EHeroAbility.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#include "engine/CQ_BanditCampBossBattleScript.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CWideScreenMagicPauseEntities.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CIsThingAlive.h"
+// Pick-any: the 46-byte movie scalar destructor matches the landed copies in 00EA2720 and 00E50FD0 (R2).
+// Pick-any (R-LINKORDER-1 debt, R-P50HELD-2): the vtable-reached ??_GCScriptGameResourceObjectScriptedThingBase is the 30-byte call form (retail
+//   Main calls the out-of-line dtor 0x007E74D0), identical to landed 0x00EA2720's copy; retail's vtable kept the 87-byte copy 0x007E7520
+//   that landed 0x00E50FD0 emits (masked EQ). NOADDR here; see UNITS/assassins/README.md.
+// Fidelity: scaffolding, not retail. RegisterScripts takes Alloc's address, which emits the inline Main via the vtable.
+namespace {
+typedef NScript::CQ_BanditCampBossBattleScript Script;
+typedef CCountedPointer<CEntityScriptBase> (FABLE_FASTCALL *AllocFn)(Script&, CScriptDataBase*, const CScriptThing&);
+AllocFn GetAssassinAlloc() { return &Script::CAssassin2::Alloc; }
 }

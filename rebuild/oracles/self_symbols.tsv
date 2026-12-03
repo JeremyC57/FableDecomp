@@ -28955,3 +28955,9 @@ address	symbol	status	leaf_given
 00c51f50	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z	RELOCATION_MATCH	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z
 00c26550	??1CPooledResource@@QAE@XZ	RELOCATION_MATCH	??1CPooledResource@@QAE@XZ
 00c12e50	?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z	RELOCATION_MATCH	?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
+00d05a60	?Main@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+00d06130	?Main@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ
+00d05910	?Alloc@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d05fe0	?Alloc@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d059b0	?GetParentScript@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ	MATCH	?GetParentScript@CAssassin2@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+00d06080	?GetParentScript@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ	MATCH	?GetParentScript@CAssassin3@CQ_BanditCampBossBattleScript@NScript@@UBEPAVCScriptBase@@XZ
