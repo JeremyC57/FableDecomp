@@ -1,0 +1,33 @@
+DIFF 00/c1/00c10a90/00c10a90.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c10d40/00c10d40.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c11230/00c11230.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c11520/00c11520.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c1bf00/00c1bf00.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c1c330/00c1c330.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c1c3f0/00c1c3f0.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c1c460/00c1c460.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c1c620/00c1c620.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c1c6a0/00c1c6a0.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c1/00c1c700/00c1c700.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c2/00c26260/00c26260.t.obj
+    .rdata .rdata bytes 
+DIFF 00/c2/00c28ae0/00c28ae0.t.obj
+    .rdata .rdata bytes 
+DIFF 01/21/012114f4/012114f4.t.obj
+    .rdata .rdata bytes 
+DIFF 01/21/0121154e/0121154e.t.obj
+    .rdata .rdata bytes 
+DIFF 01/21/012134e3/012134e3.t.obj
+    .rdata .rdata bytes 
+equal 188 differ 16

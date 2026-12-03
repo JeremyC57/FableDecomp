@@ -45126,39 +45126,39 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c27c10	Load	CPKVoiceParams	unknown	undefined	0		0	yes	accepted									
 00c27d40	MergeWordC	CMaskedChickenSign	unknown	undefined	0		0	yes	accepted									
 00c27d80	MergeByteD	CMaskedChickenSign	unknown	undefined	0		0	yes	accepted									
-00c27e60	ReleaseBuffer	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
-00c27ea0	CreateArea	CHandleBasedMemoryPool_012b4098	__fastcall	void	2	_func_uint_wchar_t *,_func_uint *	1	yes	accepted									
-00c27ef0	InsertFreeArea	CHandleBasedMemoryPool_012b4098	__thiscall	void	2	CHandleBasedMemoryPool *,CHeader *	1	yes	accepted									
-00c27f50	RemoveFreeArea	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
-00c27f80	CombineAreas	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
-00c27fd0	FindFreeArea	CHandleBasedMemoryPool_012b4098	__thiscall	CHeader *	2	CHandleBasedMemoryPool *,long	1	yes	accepted									
-00c28050	FindLargestFreeArea	CHandleBasedMemoryPool_012b4098	__thiscall	CHeader *	1	CHandleBasedMemoryPool *	1	yes	accepted									
-00c28080	UpdateLargestFreeArea	CHandleBasedMemoryPool_012b4098	__thiscall	void	1	CHandleBasedMemoryPool *	1	yes	accepted									
-00c280e0	ValidateLargestFreeArea	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0			discovered	gapscan							
-00c28120	TestIfAreaIsGrowable	CHandleBasedMemoryPool_012b4098	__thiscall	bool	3	CHandleBasedMemoryPool *,CHeader *,long	1	yes	accepted									
-00c28200	ClearFreeLists	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
-00c28220	MoveResource	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0			discovered	gapscan							
-00c28240	Initialise	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
-00c28290	ResizeArea	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
+00c27e60	ReleaseBuffer	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
+00c27ea0	CreateArea	PKCHandleBasedMemoryPool	__fastcall	void	2	_func_uint_wchar_t *,_func_uint *	1	yes	accepted									
+00c27ef0	InsertFreeArea	PKCHandleBasedMemoryPool	__thiscall	void	2	CHandleBasedMemoryPool *,CHeader *	1	yes	accepted									
+00c27f50	RemoveFreeArea	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
+00c27f80	CombineAreas	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
+00c27fd0	FindFreeArea	PKCHandleBasedMemoryPool	__thiscall	CHeader *	2	CHandleBasedMemoryPool *,long	1	yes	accepted									
+00c28050	FindLargestFreeArea	PKCHandleBasedMemoryPool	__thiscall	CHeader *	1	CHandleBasedMemoryPool *	1	yes	accepted									
+00c28080	UpdateLargestFreeArea	PKCHandleBasedMemoryPool	__thiscall	void	1	CHandleBasedMemoryPool *	1	yes	accepted									
+00c280e0	ValidateLargestFreeArea	PKCHandleBasedMemoryPool	unknown	undefined	0		0			discovered	gapscan							
+00c28120	TestIfAreaIsGrowable	PKCHandleBasedMemoryPool	__thiscall	bool	3	CHandleBasedMemoryPool *,CHeader *,long	1	yes	accepted									
+00c28200	ClearFreeLists	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
+00c28220	MoveResource	PKCHandleBasedMemoryPool	unknown	undefined	0		0			discovered	gapscan							
+00c28240	Initialise	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
+00c28290	ResizeArea	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
 00c282e0	MergeFreeArea	CLandscapeFreeAreaList_00c282e0	__thiscall	void	1	CLandscapeLayerMesh *	1	yes	accepted									
-00c28380	GetPointerFromHandle	CHandleBasedMemoryPool	__thiscall	void *	2	CHandleBasedMemoryPool *,long	1	yes	accepted									
-00c283a0	GetSizeFromHandle	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0			discovered	gapscan							
-00c283c0	Lock	CHandleBasedMemoryPool_012b4098	__thiscall	void	2	CHandleBasedMemoryPool *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CHandleBasedMemoryPool_Lock_00c283c0.cpp
-00c283e0	Unlock	CHandleBasedMemoryPool_012b4098	__thiscall	void	2	CHandleBasedMemoryPool *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CHandleBasedMemoryPool_Unlock_00c283e0.cpp
-00c28400	Defragment	CHandleBasedMemoryPool_012b4098	__thiscall	void	1	CHandleBasedMemoryPool *	1	yes	accepted									
-00c28540	InternalSetResource	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0			discovered	boundary							
-00c28560	InternalGetResource	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0			discovered	boundary							
-00c28580	MoveArea	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
-00c28610	FreeHandle	CHandleBasedMemoryPool_012b4098	__thiscall	CCategory *	2	CTCInventoryBase *,long	1	yes	accepted									
-00c28640	ValidateResources	CHandleBasedMemoryPool_012b4098	__thiscall	void	1	CHandleBasedMemoryPool *	1	yes	accepted									
-00c28690	Free	CHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
-00c286f0	PartialDefragment	CHandleBasedMemoryPool_012b4098::CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
+00c28380	GetPointerFromHandle	PKCHandleBasedMemoryPool	__thiscall	void *	2	CHandleBasedMemoryPool *,long	1	yes	accepted									
+00c283a0	GetSizeFromHandle	PKCHandleBasedMemoryPool	unknown	undefined	0		0			discovered	gapscan							
+00c283c0	Lock	PKCHandleBasedMemoryPool	__thiscall	void	2	CHandleBasedMemoryPool *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\PKCHandleBasedMemoryPool_Lock_00c283c0.cpp
+00c283e0	Unlock	PKCHandleBasedMemoryPool	__thiscall	void	2	CHandleBasedMemoryPool *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\PKCHandleBasedMemoryPool_Unlock_00c283e0.cpp
+00c28400	Defragment	PKCHandleBasedMemoryPool	__thiscall	void	1	CHandleBasedMemoryPool *	1	yes	accepted									
+00c28540	InternalSetResource	PKCHandleBasedMemoryPool	unknown	undefined	0		0			discovered	boundary							
+00c28560	InternalGetResource	PKCHandleBasedMemoryPool	unknown	undefined	0		0			discovered	boundary							
+00c28580	MoveArea	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
+00c28610	FreeHandle	PKCHandleBasedMemoryPool	__thiscall	CCategory *	2	CTCInventoryBase *,long	1	yes	accepted									
+00c28640	ValidateResources	PKCHandleBasedMemoryPool	__thiscall	void	1	CHandleBasedMemoryPool *	1	yes	accepted									
+00c28690	Free	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
+00c286f0	GrowFreeArea	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
 00c287e0	~CStackOwner_00c287e0	CStackOwner_00c287e0	unknown	undefined	0		0	yes	accepted									
-00c28870	PartialDefragment	CHandleBasedMemoryPool_012b4098	__thiscall	bool	2	CHandleBasedMemoryPool *,long	1	yes	accepted									
-00c28a80	InternalAllocateHandle	CHandleBasedMemoryPool_012b4098	__thiscall	long	1	CHandleBasedMemoryPool *	1	yes	accepted									
-00c28ae0	CVtable_012b37fc	CVtable_012b37fc	__thiscall	undefined	1	CSoundDef *	0	yes	accepted									
-00c28b80	InternalAllocate	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
-00c28c20	Allocate	CHandleBasedMemoryPool_012b4098	unknown	undefined	0		0	yes	accepted									
+00c28870	PartialDefragment	PKCHandleBasedMemoryPool	__thiscall	bool	2	CHandleBasedMemoryPool *,long	1	yes	accepted									
+00c28a80	InternalAllocateHandle	PKCHandleBasedMemoryPool	__thiscall	long	1	CHandleBasedMemoryPool *	1	yes	accepted									
+00c28ae0	PKCHandleBasedMemoryPool	PKCHandleBasedMemoryPool	__thiscall	undefined	1	CSoundDef *	0	yes	accepted									
+00c28b80	InternalAllocate	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
+00c28c20	Allocate	PKCHandleBasedMemoryPool	unknown	undefined	0		0	yes	accepted									
 00c28dc0	_Xlen	std::vector	unknown	undefined	0		0	yes	accepted									
 00c28e50	_Xlen	std::vector	unknown	undefined	0		0	yes	accepted									
 00c28fa0	Fill_Elem0x4_00c28fa0	_global	__fastcall	void	3	ENavigatorType *,ENavigatorType *,ENavigatorType *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\global_fillENavigatorTypeENavigatorType_00c28fa0.cpp
@@ -45170,17 +45170,17 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c294b0	_Uninit_fill_n	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00c29550	~CBuffer_00c29550	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c29580	_Ufill	std::vector<CUnprovenFillWord_00C29580, std::allocator<CUnprovenFillWord_00C29580>>	__thiscall	float *	4	vector<float,std::allocator<float>_> *,float *,uint,float *	1	yes	accepted									
-00c295b0	_Insert_n	std::vector<CHandleBasedMemoryPool_012b4098::CHeader*>	unknown	undefined	0		0	yes	accepted									
+00c295b0	_Insert_n	std::vector<PKCHandleBasedMemoryPool::CHeader*>	unknown	undefined	0		0	yes	accepted									
 00c29810	~CBuffer_00c29810	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c29840	_Ufill	std::vector	__thiscall	uint *	4	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint *,uint,uint *	1	yes	accepted									
 00c298d0	_Insert_n	std::vector<CHandleBasedMemoryPool::CHandleInfo>	unknown	undefined	0		0	yes	accepted									
 00c29a30	Catch@00c29a30	_global	unknown	undefined	0		0	yes	accepted									
 00c29a3c	Catch@00c29a3c	_global	unknown	undefined	0		0	yes	accepted									
 00c29af0	~CBuffer_00c29af0	CBuffer_00c29af0	unknown	undefined	0		0	yes	accepted									
-00c29b30	push_back	std::vector<CHandleBasedMemoryPool_012b4098::CHeader *, std::allocator<CHandleBasedMemoryPool_012b4098::CHeader *>>	__thiscall	void	2	CMirroredTextureHighlightsChunk *,ulong *	1	yes	accepted									
+00c29b30	push_back	std::vector<PKCHandleBasedMemoryPool::CHeader *, std::allocator<PKCHandleBasedMemoryPool::CHeader *>>	__thiscall	void	2	CMirroredTextureHighlightsChunk *,ulong *	1	yes	accepted									
 00c29bd0	~CBuffer_00c29bd0	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c29c00	~CBuffer_00c29c00	_unattributed	unknown	undefined	0		0	yes	accepted									
-00c29c30	push_back	std::vector<CHandleBasedMemoryPool_012b4098::CHandleInfo, std::allocator<CHandleBasedMemoryPool_012b4098::CHandleInfo>>	__thiscall	void	2	CParticleProgram *,C2DVector *	1	yes	accepted									
+00c29c30	push_back	std::vector<PKCHandleBasedMemoryPool::CHandleInfo, std::allocator<PKCHandleBasedMemoryPool::CHandleInfo>>	__thiscall	void	2	CParticleProgram *,C2DVector *	1	yes	accepted									
 00c29ca0	~CBuffer_00c29ca0	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c29cd0	sub_00c29cd0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c29ce0	sub_00c29ce0	_global	unknown	undefined	0		0			discovered	gapscan							

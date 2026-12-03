@@ -1,0 +1,2 @@
+  00c28ae0 RELOCATION_MATCH PKCHandleBasedMemoryPool::??0PKCHandleBasedMemoryPool@@QAE@XZ
+  012134e3 RELOCATION_MATCH _global::Unwind@012134e3

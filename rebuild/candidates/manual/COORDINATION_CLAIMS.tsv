@@ -1683,3 +1683,4 @@ date	account	item	kind	status	note
 2026-12-03	A	p50-STREAM-new NEW 0x00C12E50 CSoundEventManager::PlayEvent + funclets 0x012117A5 / 0x012117AD	author	done	park50 continuation landing 2026-12-03 (verifier cleared)
 2026-12-03	A	p50-PRED-assassins unit assassins: NEW 0x00D05A60 / 0x00D06130 CAssassin2/3::Main + co-rows 0x00D05910 0x00D059B0 0x00D05FE0 0x00D06080	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
 2026-12-03	A	p50-PRED-assassins-2 unit assassins second run: co-rows 0x00D059B0 0x00D06080 (test pass string restored)	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
+2026-12-03	A	libpk pool class rename CHandleBasedMemoryPool_012b4098 -> PKCHandleBasedMemoryPool (owner 2026-12-03): 102 rows regraded, 64 files moved, 31 catalog relabels, 20 descriptive lines	naming	done	name-only rename; objects equal to HEAD under the name map

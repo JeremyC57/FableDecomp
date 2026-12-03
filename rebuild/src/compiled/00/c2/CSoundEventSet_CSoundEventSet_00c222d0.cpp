@@ -4,7 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C222D0, 583 bytes, thiscall `ret 0Ch`, /EHsc (EH states 0..0x1b).
 // Identity: libpk sound event set (landed caller CSoundEventManager ctor 0x00C11D00 constructs it at +0x2c).
 // Callees: PKCTRRedblackTree 0x00C194F0 inside five inline keyed-tree wrappers (vtables 0x012B3EC8, 0x012B3BA8, 0x012B3860,
-//   0x012B38A8, 0x012B38F0), the table / view ctors, CHandleBasedMemoryPool_012b4098 0x00C28AE0 + Initialise 0x00C28240.
+//   0x012B38A8, 0x012B38F0), the table / view ctors, PKCHandleBasedMemoryPool 0x00C28AE0 + Initialise 0x00C28240.
 // Shape: one init-list entry per member, the pool initialised in the body.
 struct PKCTRAllocator;
 class PKCTRRedblackTree {                          // libpk red-black tree, 0x28 bytes
@@ -60,11 +60,11 @@ struct CView_00c25410 { unsigned char _body[0x30]; CView_00c25410(CTable_00c23c1
 struct CView_00c25460 { unsigned char _body[0x30]; CView_00c25460(CTable_00c23c10* table); ~CView_00c25460(); };   // 0x00C25460
 struct CView_00c254b0 { unsigned char _body[0x30]; CView_00c254b0(CTable_00c23c10* table); ~CView_00c254b0(); };   // 0x00C254B0
 
-class CHandleBasedMemoryPool_012b4098 {           // the libpk build of the handle pool (vtable 0x012B4098)
+class PKCHandleBasedMemoryPool {           // the libpk build of the handle pool (vtable 0x012B4098)
 public:
     unsigned char _body[0x454];
-    CHandleBasedMemoryPool_012b4098();                                  // 0x00C28AE0
-    ~CHandleBasedMemoryPool_012b4098();
+    PKCHandleBasedMemoryPool();                                  // 0x00C28AE0
+    ~PKCHandleBasedMemoryPool();
     bool Initialise(unsigned long size, unsigned long flags);           // 0x00C28240
 };
 
@@ -92,7 +92,7 @@ struct CSoundEventSet {
     CVtable_012b38f0 m_tree2E8;                    // +0x2e8
     CTable_00c24050  m_slots;                      // +0x318
     long             m_330;                        // +0x330
-    CHandleBasedMemoryPool_012b4098 m_pool;        // +0x334
+    PKCHandleBasedMemoryPool m_pool;        // +0x334
     CSoundEventSet(long eventCount, long groupCount, long poolSize);
 };
 

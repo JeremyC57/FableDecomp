@@ -1,6 +1,6 @@
 #ifndef FABLE_LIBPK_CSOUNDEVENTMANAGER_H
 #define FABLE_LIBPK_CSOUNDEVENTMANAGER_H
-#include "libpk/CHandleBasedMemoryPool_012b4098.h"
+#include "libpk/PKCHandleBasedMemoryPool.h"
 #ifdef FABLE_RETAIL_LIBPK_CSOUNDEVENTMANAGER_FADER
 #include "libpk/CFader.h"
 #endif
@@ -139,7 +139,7 @@ struct CSoundEventManager {
 #else
     unsigned char OpaqueManagerPrefix[0x360];
 #endif
-    CHandleBasedMemoryPool_012b4098 m_pool;
+    PKCHandleBasedMemoryPool m_pool;
 #ifdef FABLE_RETAIL_LIBPK_CSOUNDEVENTMANAGER_FADER
     // Opt-in (landing gm, row 0x00C11700): the fader at +0x7D8 (constructed by 0x00C11D00 with CFader::CFader 0x00C26010,
     //   destroyed by 0x00C13470) and its one forwarder. Descriptive names (libpk has no PDB or RTTI).

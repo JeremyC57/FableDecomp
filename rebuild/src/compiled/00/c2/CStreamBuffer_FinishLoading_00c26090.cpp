@@ -1,5 +1,5 @@
 // CStreamBuffer::FinishLoading(CSoundEventManager* manager, long success) -- end a buffer's load: unlock its pool block and drop its users; unwrap a compressed chunk in place; decode ADPCM data into a newly allocated PCM block that replaces the old one; then move the buffer from the loading queue to the idle and cached queues with a fresh LRU stamp (state 3); -1 on any failure, else 0
-// Pool callees: the libpk/audio-library build of the pool is spelled CHandleBasedMemoryPool_012b4098 (its vtable; no RTTI, no PDB) so its Lock 0x00C283C0 / Unlock 0x00C283E0 / GetPointerFromHandle 0x00C28380 never share a symbol with the engine copy (0x00A026F0 / 0x00A02710 / 0x00A026B0, Ego_r names). Owner decision 2026-10-31.
+// Pool callees: the libpk/audio-library build of the pool is spelled PKCHandleBasedMemoryPool (its vtable; no RTTI, no PDB) so its Lock 0x00C283C0 / Unlock 0x00C283E0 / GetPointerFromHandle 0x00C28380 never share a symbol with the engine copy (0x00A026F0 / 0x00A02710 / 0x00A026B0, Ego_r names). Owner decision 2026-10-31.
 // Leaf: ?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z
 struct CSoundFormat {                                     // 20-byte format record
     unsigned long  Size;                                  // +0x00
@@ -16,7 +16,7 @@ struct CSoundSample;
 struct CStreamBuffer;
 struct CSoundEventManager;
 
-class CHandleBasedMemoryPool_012b4098 { public:
+class PKCHandleBasedMemoryPool { public:
     void* GetPointerFromHandle(long handle);              // 0x00C28380
     void Lock(long handle);                               // 0x00C283C0
     void Unlock(long handle);                             // 0x00C283E0
@@ -45,7 +45,7 @@ struct CSoundEventManager {
     CStreamBufferQueue     m_loadingBuffers;              // +0x314
     unsigned char          _pad344[0x35c - 0x344];
     long                   m_useStamp;                    // +0x35C
-    CHandleBasedMemoryPool_012b4098 m_pool;                        // +0x360
+    PKCHandleBasedMemoryPool m_pool;                        // +0x360
 };
 
 long __fastcall ReadChunkExtent_00c347b0(void* first, void* second, long* outStart, long* outEnd);   // 0x00C347B0
@@ -66,7 +66,7 @@ struct CStreamBuffer {                                    // 0x2C bytes
 
 long CStreamBuffer::FinishLoading(CSoundEventManager* manager, long success)
 {
-    CHandleBasedMemoryPool_012b4098* pool = &manager->m_pool;
+    PKCHandleBasedMemoryPool* pool = &manager->m_pool;
     pool->Unlock(m_handle);
     long users = m_users;
     m_users = 0;

@@ -4,12 +4,12 @@
 #include <string.h>
 struct CSoundEventManager;
 struct CSoundSample;
-class CHandleBasedMemoryPool_012b4098 {public:void* GetPointerFromHandle(long handle);};
-struct CSoundEventManager {unsigned char OpaqueManagerPrefix[0x360];CHandleBasedMemoryPool_012b4098 m_pool;};
+class PKCHandleBasedMemoryPool {public:void* GetPointerFromHandle(long handle);};
+struct CSoundEventManager {unsigned char OpaqueManagerPrefix[0x360];PKCHandleBasedMemoryPool m_pool;};
 struct CStreamBuffer {CSoundSample* m_pSample;long m_handle;unsigned char OpaqueBufferState[0x24];void* GetPoolData(CSoundEventManager* manager);};
-static CHandleBasedMemoryPool_012b4098* ExpectedPool;
+static PKCHandleBasedMemoryPool* ExpectedPool;
 static long ExpectedHandle;static void* Result;static int Calls;
-void* CHandleBasedMemoryPool_012b4098::GetPointerFromHandle(long handle){assert(this==ExpectedPool && handle==ExpectedHandle);++Calls;return Result;}
+void* PKCHandleBasedMemoryPool::GetPointerFromHandle(long handle){assert(this==ExpectedPool && handle==ExpectedHandle);++Calls;return Result;}
 void* CStreamBuffer::GetPoolData(CSoundEventManager* manager)
 {
     return manager->m_pool.GetPointerFromHandle(m_handle);

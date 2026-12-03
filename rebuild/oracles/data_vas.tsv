@@ -2953,7 +2953,7 @@ va	section	kind	evidence
 0x012B402C	.rdata	bound	??_7CLink_012b402c@@6B@ (witness 00c26e90)
 0x012B4030	.rdata	bound	??_7CVtable_012b4030@@6B@ (witness 00c26e90)
 0x012B4034	.rdata	bound	??_7CCodaPlayback@@6B@ (witness 00c27af0)
-0x012B4098	.rdata	bound	??_7CHandleBasedMemoryPool_012b4098@@6B@ (witness 00c28ae0)
+0x012B4098	.rdata	bound	??_7PKCHandleBasedMemoryPool@@6B@ (witness 00c28ae0)
 0x012B4148	.rdata	bound	??_7CVtable_012b4148@@6B@ (witness 00c2a230)
 0x012B4150	.rdata	bound	??_7CVtable_012b4150@@6B@ (witness 00c2ab70)
 0x012B4158	.rdata	bound	??_7CVtable_012b4158@@6B@ (witness 00c2ac00)

@@ -12,7 +12,7 @@
 //   "UIManager_UpdateHeroEquipment" is a propagated label; the row was grouped with CHandleBasedMemoryPool only because it calls the
 //   pool's Lock / Unlock / GetPointerFromHandle. Twin: 0x00C26DE0 (slot 0 of vtable 0x012B402C, the stream worker's handler).
 // Callees: PKCProtectionInstance 0x00C0FFC0 / ~PKCProtectionInstance 0x00C0FFE0 over the lock 0x0143BB14;
-//   CHandleBasedMemoryPool_012b4098::Unlock 0x00C283E0 / Lock 0x00C283C0 / GetPointerFromHandle 0x00C28380 (owner +0x360);
+//   PKCHandleBasedMemoryPool::Unlock 0x00C283E0 / Lock 0x00C283C0 / GetPointerFromHandle 0x00C28380 (owner +0x360);
 //   CPooledResource::IsActive 0x00C265A0 / Release 0x00C265B0 / ~CPooledResource 0x00C26550; CSampleHeader::GetFormat 0x00C356F0 /
 //   FillPlayParameters 0x00C35770; the bank's sample and driver caches (virtual slot 17 at +0x38 / +0x50), CreateSample 0x00C0E7E0,
 //   CreateDriver 0x00C0E870; operator new 0x00BFEA1A, CStreamBuffer() 0x00C262A0, Attach 0x00C262E0, FinishLoading 0x00C26090,
@@ -22,7 +22,7 @@
 extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
 
 
-class CHandleBasedMemoryPool_012b4098 { public:
+class PKCHandleBasedMemoryPool { public:
     void* GetPointerFromHandle(long handle);                // 0x00C28380
     void Lock(long handle);                                 // 0x00C283C0
     void Unlock(long handle);                               // 0x00C283E0
@@ -100,7 +100,7 @@ class CStreamBuffer { public:                               // 0x2C bytes
 
 class CPooledResourceManager { public:
     unsigned char _pad00[0x360];
-    CHandleBasedMemoryPool_012b4098 m_pool;                 // +0x360
+    PKCHandleBasedMemoryPool m_pool;                 // +0x360
     void StartSound(CSoundDriver* driver, long flags, long* a, long* b);   // 0x00C12CD0
 };
 

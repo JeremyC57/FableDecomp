@@ -19,7 +19,7 @@ void CPooledResource::Deactivate(CSoundEventManager* manager)
 {
     ++g_deactivations; g_deactivateManager = manager; m_state = 2; g_order = g_frees;
 }
-void CHandleBasedMemoryPool_012b4098::Free(long handle) { ++g_frees; g_lastHandle = handle; g_freePool = this; }
+void PKCHandleBasedMemoryPool::Free(long handle) { ++g_frees; g_lastHandle = handle; g_freePool = this; }
 
 int main(void)
 {

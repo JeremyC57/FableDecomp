@@ -147,12 +147,12 @@ int CSoundEventSet::IsKeyEqual(const void*, const void*) const { abort(); return
 int CSoundEventSet::IsKeyLess(const void*, const void*) const { abort(); return 0; }
 long CSoundEventSet::AllocateHandle(CSoundEventManager* manager, long bytes, long padding)
 { CHECK(g_depth == 1); CHECK(this == &g_manager->m_events); CHECK(manager == g_manager); g_allocBytes = bytes; g_allocPadding = padding; Log("A"); return g_allocResult; }
-void CHandleBasedMemoryPool_012b4098::MoveResource(void*, long, void*, void*, unsigned long) { abort(); }
-int CHandleBasedMemoryPool_012b4098::CanMoveResource(void*, long) { abort(); return 0; }
-void CHandleBasedMemoryPool_012b4098::ValidateResource(void*) { abort(); }
-void CHandleBasedMemoryPool_012b4098::Lock(long handle) { CHECK(this == &g_manager->m_events.Pool); g_lockedHandle = handle; Log("K"); }
-void CHandleBasedMemoryPool_012b4098::Unlock(long handle) { CHECK(this == &g_manager->m_events.Pool); g_unlockedHandle = handle; Log("k"); }
-void* CHandleBasedMemoryPool_012b4098::GetPointerFromHandle(long handle) { CHECK(this == &g_manager->m_events.Pool); CHECK(handle == g_lockedHandle); Log("P"); return g_buffer; }
+void PKCHandleBasedMemoryPool::MoveResource(void*, long, void*, void*, unsigned long) { abort(); }
+int PKCHandleBasedMemoryPool::CanMoveResource(void*, long) { abort(); return 0; }
+void PKCHandleBasedMemoryPool::ValidateResource(void*) { abort(); }
+void PKCHandleBasedMemoryPool::Lock(long handle) { CHECK(this == &g_manager->m_events.Pool); g_lockedHandle = handle; Log("K"); }
+void PKCHandleBasedMemoryPool::Unlock(long handle) { CHECK(this == &g_manager->m_events.Pool); g_unlockedHandle = handle; Log("k"); }
+void* PKCHandleBasedMemoryPool::GetPointerFromHandle(long handle) { CHECK(this == &g_manager->m_events.Pool); CHECK(handle == g_lockedHandle); Log("P"); return g_buffer; }
 
 // manager slots other than PlayEvent are never reached
 void CSoundEventManager::AddToWorld(void*) { abort(); }

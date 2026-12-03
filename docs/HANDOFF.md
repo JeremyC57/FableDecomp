@@ -5,6 +5,12 @@ naming debt, the order of work). This session's details: `docs/journal/2026-11/2
 of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the end of `docs/pipeline/GOTCHAS.md`. Agent rules:
 `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md`. The 2026-11-01 page is at the end of
 `docs/journal/HANDOFF_ARCHIVE.md`.
+## Account A, 2026-12-03 (libpk pool rename)
+- **Owner (2026-12-03):** the libpk pool stand-in `CHandleBasedMemoryPool_012b4098` is now `PKCHandleBasedMemoryPool`
+  (`rebuild/include/libpk/PKCHandleBasedMemoryPool.h`; libpk's PKC<Name> prefix; best-guess name, descriptive_names.tsv). Record and proof:
+  `rebuild/candidates/manual/batches/2026-12-03_rename_pkchandlebasedmemorypool/`. Next on this class: the 21 pool-range addresses still
+  split on older local stand-ins (`CHandleBasedMemoryPool_Methods`, `CStackOwner_00c287e0`, ...; queue line 1710), then land 0x00C298D0.
+
 ## Account B, 2026-12-02
 
 The closest-50 review landed the viewport destructor, keyframe interpolation, subtitle preparation and TGA writer. The remaining rows have been released. Each hold has a measured result and a source or patch path. [Per-row handoff](../rebuild/candidates/manual/pending/2026-12-02_park50/RESULTS.tsv)

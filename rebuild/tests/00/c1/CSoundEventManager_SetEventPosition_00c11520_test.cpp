@@ -82,9 +82,9 @@ int CSoundEventSet::IsEqual(const void*,const void*)const { abort(); }
 int CSoundEventSet::IsLess(const void*,const void*)const { abort(); }
 int CSoundEventSet::IsKeyEqual(const void*,const void*)const { abort(); }
 int CSoundEventSet::IsKeyLess(const void*,const void*)const { abort(); }
-void CHandleBasedMemoryPool_012b4098::MoveResource(void* resource, long handle, void* from, void* to, unsigned long size) { abort(); }
-int CHandleBasedMemoryPool_012b4098::CanMoveResource(void* resource, long handle) { abort(); }
-void CHandleBasedMemoryPool_012b4098::ValidateResource(void* resource) { abort(); }
+void PKCHandleBasedMemoryPool::MoveResource(void* resource, long handle, void* from, void* to, unsigned long size) { abort(); }
+int PKCHandleBasedMemoryPool::CanMoveResource(void* resource, long handle) { abort(); }
+void PKCHandleBasedMemoryPool::ValidateResource(void* resource) { abort(); }
 long* CSoundEvent::GetIndexSlot() { abort(); }
 void CSoundEvent::ResetLevel(CSoundEventManager* manager) { abort(); }
 void CSoundEvent::SetUserGain(CSoundEventManager* manager,float gain) { abort(); }

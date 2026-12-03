@@ -3,7 +3,7 @@
 // Leaf: ?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C265B0, 47 bytes (+1 int3). Callers: 0x00C130C7, 0x00C269E8.
 // Callees: CPooledResource::IsActive @ 0x00C265A0 (`xor eax,eax ; cmp word ptr [ecx+74h],1 ; sete al`), CPooledResource::Deactivate
-//   @ 0x00C26580 (state 2, then the manager's event set Remove), CHandleBasedMemoryPool_012b4098::Free @ 0x00C28690 on the manager's
+//   @ 0x00C26580 (state 2, then the manager's event set Remove), PKCHandleBasedMemoryPool::Free @ 0x00C28690 on the manager's
 //   pool at +0x360.
 // Identity (descriptive; libpk has no PDB): libpk/CPooledResource.h declares Release(CSoundEventManager*); the manager both callers
 //   pass is the libpk CSoundEventManager (the pool at +0x360, the event set at +0x2C). Was spelled on a row-local

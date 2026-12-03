@@ -63,9 +63,9 @@ int CSoundEventList::IsLess(const void*,const void*)const{abort();}
 int CSoundEventList::IsKeyEqual(const void*,const void*)const{abort();}
 int CSoundEventList::IsKeyLess(const void*,const void*)const{abort();}
 void CSoundEventList::TransferAllFrom(CSoundEventList*){abort();}
-void CHandleBasedMemoryPool_012b4098::MoveResource(void*,long,void*,void*,unsigned long){abort();}
-int CHandleBasedMemoryPool_012b4098::CanMoveResource(void*,long){abort();}
-void CHandleBasedMemoryPool_012b4098::ValidateResource(void*){abort();}
+void PKCHandleBasedMemoryPool::MoveResource(void*,long,void*,void*,unsigned long){abort();}
+int PKCHandleBasedMemoryPool::CanMoveResource(void*,long){abort();}
+void PKCHandleBasedMemoryPool::ValidateResource(void*){abort();}
 template<class T> void PKCTRList<T>::MorphToArray(){abort();}
 template<class T> void PKCTRList<T>::MorphToTree(){abort();}
 template<class T> T* PKCTRList<T>::Find(const T*){abort();}

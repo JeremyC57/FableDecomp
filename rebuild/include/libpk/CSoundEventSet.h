@@ -14,7 +14,7 @@ struct CSoundEvent;
 class CSoundEvent;
 #endif
 #endif
-#include "libpk/CHandleBasedMemoryPool_012b4098.h"
+#include "libpk/PKCHandleBasedMemoryPool.h"
 class CPooledResource;
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
@@ -51,7 +51,7 @@ struct CSoundEventSet:public PKCTRList<CPooledResource> {
 #else
  unsigned char Unrecovered1d0[0x164];
 #endif
- CHandleBasedMemoryPool_012b4098 Pool;
+ PKCHandleBasedMemoryPool Pool;
  long AllocateHandle(CSoundEventManager*,long,long);
 #ifdef FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
  // NF63 (round 7, rows 0x00C12460 / 0x00C12520): the keyed finds the manager's StopEventsWithField10 / StopEventsWithField24 repeat
