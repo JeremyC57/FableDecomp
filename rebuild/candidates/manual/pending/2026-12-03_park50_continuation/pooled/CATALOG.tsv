@@ -1,0 +1,4 @@
+address	catalog_name	module	note
+00c266e0	CPooledResource::CPooledResource	CPooledResource	was CNavigationTask_012b3fdc::CNavigationTask_012b3fdc (vtable stand-in); relabel.tsv
+00c26550	CPooledResource::~CPooledResource	CPooledResource	was _global::SetMemberConst_00c26550 (placeholder); relabel.tsv
+00c265b0	CPooledResource::Release	CPooledResource	unchanged

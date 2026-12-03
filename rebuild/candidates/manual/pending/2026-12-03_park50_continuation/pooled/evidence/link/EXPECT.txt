@@ -1,0 +1,13 @@
+Written 2026-12-03T02:37:49Z before any link runs (P50STREAM, unit pooled).
+ext = HEAD objects of every landed row in rebuild/src/compiled 00/c1..00/c3 whose source names CPooledResource, CNavigationTask_012b3fdc or
+IsActive() (23 rows, ext_rows.txt): the only places that can define the unit's symbols, minus the unit rows 0x00C266E0 / 0x00C265B0
+(0x00C26550's HEAD source names only a placeholder struct T).
+Sets (hp37 link_dups.py, /OPT:NOREF /OPT:NOICF):
+  A = ext + HEAD 00c266e0.obj + HEAD 00c26550.obj + HEAD 00c265b0.obj
+  B = ext + new 00c266e0.obj + new 00c26550.obj + new 00c265b0.obj
+  C (planted control) = B + a second compile of new 00c26550 (copied under another file name) -> expected exactly +1 v B:
+      ??1CPooledResource@@QAE@XZ (a strong definition twice); its pick-any vftable ??_7CPooledResource@@6B@ adds nothing.
+Expected: B adds 0 duplicates v A. The new strong symbols ??0CPooledResource@@QAE@XZ, ??1CPooledResource@@QAE@XZ and
+?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z are defined once; ?IsActive@CPooledResource@@QAEJXZ is defined by both
+0x00C265B0 and 0x00C265A0 in A and in B alike (pre-existing, the same-TU definition retail's register use needs), so it is not added.
+C v B adds exactly 1.

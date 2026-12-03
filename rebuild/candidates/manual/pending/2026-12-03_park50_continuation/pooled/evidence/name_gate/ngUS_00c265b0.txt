@@ -1,0 +1,6 @@
+00c265b0 CPooledResource::Release RELOCATION_MATCH
+DEBT 00c26580 +13    split_unknown    ?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z   [landed: ?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z,?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z,?Detach@CListener_00c123b0@@QAEXPAUCSoun]
+DEBT 00c265a0 +5     split_unknown    ?IsActive@CPooledResource@@QAEJXZ   [landed: ?IsStateOne@CMember@NUnprovenLibraryState@@QAEHXZ]
+FAIL 00c265b0 self   split_unknown    ?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z   [landed: ?Release@CPooledResource@@QAEXPAVCPooledResourceManager@@@Z]
+FAIL 00c28690 +26    standin          ?Free@CHandleBasedMemoryPool_012b4098@@QAEXJ@Z
+NAME_GATE FAIL (2)

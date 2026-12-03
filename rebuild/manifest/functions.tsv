@@ -45065,7 +45065,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c26480	RemoveUsers	CStreamBuffer	unknown	undefined	0		0	yes	accepted									
 00c26500	SetDebugCameraType	CGameScriptInterface	__thiscall	void	2	CGameScriptInterface *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CGameScriptInterface_SetDebugCameraType_00c26500.cpp
 00c26520	SetShadowFadeTransform	CShaderRenderManager	__thiscall	void	2	CShaderRenderManager *,C4DVector *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CShaderRenderManager_SetShadowFadeTransform_00c26520.cpp
-00c26550	SetMemberConst_00c26550	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c26550.cpp
+00c26550	~CPooledResource	CPooledResource	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c26550.cpp
 00c26560	operator()	NScript::CIsThingAlive	__thiscall	bool	1	CIsThingAlive *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CIsThingAlive_operator_00c26560.cpp
 00c26580	Deactivate	CPooledResource	__thiscall	bool	1	CIsThingAlive *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CIsThingAlive_operator_00c26580.cpp
 00c265a0	IsActive	CPooledResource	__thiscall	wchar_t	1	CManager *	1	yes	accepted									
@@ -45081,7 +45081,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c266a0	SetDword_00c266a0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00c266b0	Evaluate	NUnprovenLibraryResponse::CDefaultStateResponse	unknown	undefined	0		0			discovered	gapscan							
 00c266d0	sub_00c266d0	_global	unknown	undefined	0		0			discovered	gapscan							
-00c266e0	CNavigationTask_012b3fdc	CNavigationTask_012b3fdc	__thiscall	undefined	1	CScriptModuleBase *	0	yes	accepted									
+00c266e0	CPooledResource	CPooledResource	__thiscall	undefined	1	CScriptModuleBase *	0	yes	accepted									
 00c26740	sub_00c26740	_global	unknown	undefined	0		0			discovered	gapscan							
 00c267e0	Process	CStreamLoadHandler	unknown	undefined	0		0	yes	accepted									
 00c26a30	CVtable_012b401c	CVtable_012b401c	__thiscall	undefined	3	CConsoleVariable *,CCharString *,long *	0	yes	accepted									

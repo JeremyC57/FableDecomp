@@ -1,0 +1,6 @@
+00c266e0 CNavigationTask_012b3fdc::CNavigationTask_012b3fdc RELOCATION_MATCH
+DEBT 00c20390 +3b    split_unknown    ??0CSoundPosition@@QAE@XZ   [landed: ??0CNavigationLayer@@QAE@XZ,??0COcclusionBase_00c20390@@QAE@XZ,??0CPosition_00c2bb10@@QAE@XZ]
+FAIL 00c203a0 +1f    standin          ??0CMessageListOwner_00c203a0@@QAE@XZ
+DESC 00c266e0 self   agree_unverified ??0CPooledResource@@QAE@XZ
+FAIL 012b3fdc +e     split_unknown    ??_7CPooledResource@@6B@   [landed: ??_7CNavigationTask_012b3fdc@@6B@]
+NAME_GATE FAIL (2)

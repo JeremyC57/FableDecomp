@@ -1,0 +1,4 @@
+00c26550 _global::SetMemberConst_00c26550 RELOCATION_MATCH
+DESC 00c26550 self   agree_unverified ??1CPooledResource@@QAE@XZ
+FAIL 012b3fdc +2     split_unknown    ??_7CPooledResource@@6B@   [landed: ??_7CNavigationTask_012b3fdc@@6B@]
+NAME_GATE FAIL (1)

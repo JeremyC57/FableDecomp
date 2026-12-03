@@ -1,0 +1,8 @@
+MOVES 3
+  00c26550	split_unknown -> agree_descriptive	spellings 2 -> 1
+  00c266e0	standin -> agree_descriptive	spellings 1 -> 1
+  012b3fdc	standin -> agree_std	spellings 1 -> 1
+changed, same status 2
+  00c26580	split_unknown	spellings 6 -> 5
+  00c265b0	split_unknown	spellings 2 -> 2
+new or wider splits 0

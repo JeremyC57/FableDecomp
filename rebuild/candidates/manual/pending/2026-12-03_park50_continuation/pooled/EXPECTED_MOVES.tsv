@@ -1,0 +1,8 @@
+# written 2026-12-03T02:40:39Z before the tracker dry run (P50STREAM unit pooled; base = HEAD tables now)
+address	from	to	why
+00c266e0	standin	agree_descriptive	self ??0CNavigationTask_012b3fdc -> ??0CPooledResource (DESCRIPTIVE style), no other spelling bound there
+00c26550	agree_unverified	agree_descriptive	no self_symbols line at HEAD (placeholder ??1T row); binder 0x00C267E0's ??1CPooledResource is the only table spelling; the new self equals it + DESCRIPTIVE
+012b3fdc	standin	agree_std	??_7CNavigationTask_012b3fdc -> ??_7CPooledResource (??_ symbols are is_std)
+00c265b0	split_unknown	split_unknown	2 spellings before (PAU/PAV CPooledResourceManager) and after (PAU CSoundEventManager self, PAV CPooledResourceManager binder 0x00C267E0); no new split
+00c26580	split_unknown	split_unknown	one spelling fewer (?Deactivate PAU CPooledResourceManager deleted), others remain
+# no other address moves; 0 new splits

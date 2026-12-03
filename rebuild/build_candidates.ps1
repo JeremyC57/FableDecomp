@@ -121643,7 +121643,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c26550'
-        Module = '_global'
+        Module = 'CPooledResource'
         Source = '00/c2/CBase_CBase_00c26550.cpp'
         TestSource = '00/c2/CBase_CBase_00c26550_test.cpp'
         PassPattern = 'PASS_00c26550'
@@ -209827,7 +209827,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c266e0'
-        Module = 'CNavigationTask_012b3fdc'
+        Module = 'CPooledResource'
         Source = '00/c2/CNavigationTask012b3fdc_CNavigationTask012b3fdc_00c266e0.cpp'
         TestSource = '00/c2/CNavigationTask012b3fdc_CNavigationTask012b3fdc_00c266e0_test.cpp'
         PassPattern = '00c266e0_TEST PASS'

@@ -1,0 +1,16 @@
+== 00c266e0 ??0CPooledResource@@QAE@XZ
+len 90 90 raw EQUAL relocs SAME offsets/types 3 3
+  reloc +e dir32: ??_7CNavigationTask_012b3fdc@@6B@ -> ??_7CPooledResource@@6B@
+  reloc +3b DISP32: ??0SEventRecord@@QAE@XZ -> ??0CSoundPosition@@QAE@XZ
+drectve EQUAL
+== 00c26550 ??1CPooledResource@@QAE@XZ
+len 7 7 raw EQUAL relocs SAME offsets/types 1 1
+  reloc +2 dir32: ??_7T@@6B@ -> ??_7CPooledResource@@6B@
+drectve EQUAL
+== 00c265b0 ?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+len 47 47 raw EQUAL relocs SAME offsets/types 3 3
+  reloc +13 DISP32: ?Deactivate@CPooledResource@@QAEXPAUCPooledResourceManager@@@Z -> ?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+drectve EQUAL
+== 00c265b0 ?IsActive@CPooledResource@@QAEJXZ
+len 11 11 raw EQUAL relocs SAME offsets/types 0 0
+drectve EQUAL

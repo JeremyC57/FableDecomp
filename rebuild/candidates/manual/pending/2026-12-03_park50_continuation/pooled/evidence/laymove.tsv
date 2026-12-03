@@ -1,0 +1,23 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict	proof
+00c266e0	CNavigationTask_012b3fdc	m_04	0x04	CPooledResource	m_handle	0x04	SAME_OFFSET	probe compile (both models, VC7.1 array-size asserts) work/lay
+00c266e0	CNavigationTask_012b3fdc	m_08	0x08	CPooledResource	m_id	0x08	SAME_OFFSET	probe
+00c266e0	CNavigationTask_012b3fdc	m_14	0x14	CPooledResource	m_offset	0x14	SAME_OFFSET	probe
+00c266e0	CNavigationTask_012b3fdc	m_18	0x18	CPooledResource	m_tail	0x18	SAME_OFFSET	probe
+00c266e0	CNavigationTask_012b3fdc	m_request	0x24	CPooledResource	m_params	0x24	SAME_OFFSET	probe
+00c266e0	CNavigationTask_012b3fdc	m_74	0x74	CPooledResource	m_state	0x74	SAME_OFFSET	probe
+00c266e0	CNavigationTask_012b3fdc	m_76	0x76	CPooledResource	m_flag	0x76	SAME_OFFSET	probe
+00c266e0	CNavigationTask_012b3fdc	sizeof	0x78	CPooledResource	sizeof	0x78	SAME_OFFSET	probe
+00c266e0	SNavigationRequest	m_1c	0x1c	CPKVoiceParams	EmitterId	0x1c	SAME_OFFSET	probe
+00c266e0	SNavigationRequest	m_20	0x20	CPKVoiceParams	UserData	0x20	SAME_OFFSET	probe
+00c266e0	SNavigationRequest	m_scaleX	0x24	CPKVoiceParams	Gain	0x24	SAME_OFFSET	probe (float both)
+00c266e0	SNavigationRequest	m_scaleY	0x28	CPKVoiceParams	Pitch	0x28	SAME_OFFSET	probe (float both)
+00c266e0	SNavigationRequest	m_2c	0x2c	CPKVoiceParams	Is3D	0x2c	SAME_OFFSET	probe
+00c266e0	SNavigationRequest	m_layer	0x30	CPKVoiceParams	Position	0x30	SAME_OFFSET	probe (SEventRecord -> CSoundPosition, both 0x10)
+00c266e0	SNavigationRequest	m_40	0x40	CPKVoiceParams	Pan	0x40	SAME_OFFSET	probe (long -> float; zero store unchanged: leaf raw EQUAL)
+00c266e0	SNavigationRequest	m_44	0x44	CPKVoiceParams	WhichCallbacks	0x44	SAME_OFFSET	probe (short -> unsigned short)
+00c266e0	SNavigationRequest	m_48	0x48	CPKVoiceParams	Unrecovered48	0x48	SAME_OFFSET	probe
+00c266e0	SNavigationRequest	m_4c	0x4c	CPKVoiceParams	Unrecovered4c	0x4c	SAME_OFFSET	probe
+00c265b0	CPooledResource(row-local)	m_handle	0x04	CPooledResource	m_handle	0x04	SAME_OFFSET	probe + leaf raw EQUAL
+00c265b0	CPooledResource(row-local)	m_state	0x74	CPooledResource	m_state	0x74	SAME_OFFSET	probe + leaf raw EQUAL
+00c265b0	CPooledResourceManager	m_pool	0x360	CSoundEventManager	m_pool	0x360	SAME_OFFSET	libpk/CSoundEventManager.h FABLE_STATIC_ASSERT_AT(12) + leaf raw EQUAL
+00c26550	T	(vptr only)	0x00	CPooledResource	(vptr only)	0x00	SAME_OFFSET	leaf raw EQUAL

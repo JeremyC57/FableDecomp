@@ -1,0 +1,3 @@
+00c266e0 True src:genuine asm=0 volatile=0 rv=0 baked_str=0 baked_data=0 forceinline=0 pragmas=0 | test:genuine asm=0 volatile=0 rv=0 baked_str=0 baked_data=0 forceinline=0 pragmas=0
+00c26550 True src:genuine asm=0 volatile=0 rv=0 baked_str=0 baked_data=0 forceinline=0 pragmas=0 | test:genuine asm=0 volatile=0 rv=0 baked_str=0 baked_data=0 forceinline=0 pragmas=0
+00c265b0 True src:genuine asm=0 volatile=0 rv=0 baked_str=0 baked_data=0 forceinline=0 pragmas=3 | test:genuine asm=0 volatile=0 rv=0 baked_str=0 baked_data=0 forceinline=0 pragmas=0

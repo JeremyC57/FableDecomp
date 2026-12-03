@@ -23252,14 +23252,14 @@ address	symbol	status	leaf_given
 00c26480	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	RELOCATION_MATCH	RemoveUsers
 00c26500	?GetFirstBlock@CPooledResource@@QAEKXZ	MATCH	?GetFirstBlock@CPooledResource@@QAEKXZ
 00c26560	?Activate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	MATCH	?Activate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
-00c265b0	?Release@CPooledResource@@QAEXPAUCPooledResourceManager@@@Z	RELOCATION_MATCH	?Release@CPooledResource
+00c265b0	?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	RELOCATION_MATCH	?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
 00c26600	?SetDword_00c26600@CClass_00c26600@@QAEXJJ@Z	MATCH	SetDword_00c26600
 00c26610	?Get@T@@QAE_NH@Z	MATCH	sub_00c26610
 00c26620	?SetDword_00c26620@CClass_00c26620@@QAEXJJ@Z	MATCH	SetDword_00c26620
 00c26670	?Get@T@@QAEDH@Z	MATCH	sub_00c26670
 00c266a0	?SetDword_00c266a0@CClass_00c266a0@@QAEXJJ@Z	MATCH	SetDword_00c266a0
 00c266d0	?Get@T@@QAEHH@Z	MATCH	sub_00c266d0
-00c266e0	??0CNavigationTask_012b3fdc@@QAE@XZ	RELOCATION_MATCH	??0CNavigationTask_012b3fdc
+00c266e0	??0CPooledResource@@QAE@XZ	RELOCATION_MATCH	??0CPooledResource@@QAE@XZ
 00c26740	?GetAddr@T@@QAEPAUSub@@XZ	MATCH	sub_00c26740
 00c26a30	??0CVtable_012b401c@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b401c@
 00c26b20	?ProcessNextRequest@PKCWorkerThread@@UAEJXZ	RELOCATION_MATCH	?ProcessNextRequest@
@@ -28953,3 +28953,4 @@ address	symbol	status	leaf_given
 00c597e0	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	RELOCATION_MATCH	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
 00c68510	?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z	RELOCATION_MATCH	?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z
 00c51f50	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z	RELOCATION_MATCH	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z
+00c26550	??1CPooledResource@@QAE@XZ	RELOCATION_MATCH	??1CPooledResource@@QAE@XZ

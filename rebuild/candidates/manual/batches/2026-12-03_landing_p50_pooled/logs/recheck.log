@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c26550   RELOCATION_MATCH PASS   SetMemberConst_00c26550
+00c265b0   RELOCATION_MATCH PASS   Release
+00c266e0   WARN STANDIN_LEAF ??0CPooledResource@@QAE@XZ (catalog CNavigationTask_012b3fdc::CNavigationTask_012b3fdc; names another function)
+00c266e0   RELOCATION_MATCH PASS   CNavigationTask_012b3fdc
+
+WINS: 3
+  00c26550 RELOCATION_MATCH _global::??1CPooledResource@@QAE@XZ
+  00c265b0 RELOCATION_MATCH CPooledResource::?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+  00c266e0 RELOCATION_MATCH CNavigationTask_012b3fdc::??0CPooledResource@@QAE@XZ

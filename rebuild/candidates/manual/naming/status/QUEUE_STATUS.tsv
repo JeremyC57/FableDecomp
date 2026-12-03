@@ -4160,7 +4160,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4701	c728	00c26090	?FinishLoading@CStreamBuffer@@QAEJPA<owner>@@J@Z	open	?Equip@CItem_00c26de0@@QAEJPAUCOwner_00c26de0@@J@Z || ?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z || ?FinishLoading@CStreamBuffer@@QAEJPAVCPooledResourceManager@@J@Z
 4702	c728	00c26390	?Release@CStreamBuffer@@QAEXPA<owner>@@@Z	open	?Detach@CEntry_00c12140@@QAEXPAUCSoundEventManager@@@Z || ?Detach@CItem_00c26de0@@QAEXPAUCOwner_00c26de0@@@Z || ?Release@CStreamBuffer@@ || ?Release@CStreamBuffer@@QAEXPAUCPanel@@@Z || ?Release@CStreamBuffer@@QAEXPAUCSoundEventManager@@@Z || ?Release@CStreamBuffer@@QAEXPAVCPooledResourceManager@@@Z
 4703	c728	00c26400	??1CStreamBuffer@@QAE@XZ	partial	??1CEntry_00c12140@@QAE@XZ || ??1CItem_00c26de0@@QAE@XZ || ?M@C00c26400@@QAEXXZ
-4704	c728	00c26550	??1CPooledResource@@QAE@XZ	partial	??1T@@QAE@XZ
+4704	c728	00c26550	??1CPooledResource@@QAE@XZ	closed	
 4705	c728	00c35770	?FillPlayParameters@CSampleHeader@@QAEJPAVCSoundPlayParameters@@@Z	partial	FillPlayParameters@CSoundTemplateRecord
 4706	c728r2	006d3e80	??$GetDef@VCBrainDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCBrainDef@@@@@Z	closed	
 4707	c728r2	00830130	?IsBrainUpdateZoneActiveThisFrame@CThingAICreature@@QBE_NXZ	closed	
@@ -4575,7 +4575,7 @@ line	tag	address	correct_symbol	status	other_spellings
 5182	land0411zg	00c62920	??0CPKDecompressedStream@@QAE@PAVIStreamOpener_00c62920@@PBDABUSStreamSegment@@@Z	open	??0CPKDecompressedStream@@QAE@PAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@@Z
 5183	land0411zg	00c48860	?Take@CMailbox_00c48860@@QAE?AUSDecoderRequest@@XZ	closed	
 5185	land0411zg	00c16900	??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z	partial	??4CIntelligentPointer_00c48770@@QAEAAU0@ABU0@@Z
-5186	land0411zg	00c266e0	??0CPooledResource@@QAE@XZ	open	??0CNavigationTask_012b3fdc
+5186	land0411zg	00c266e0	??0CPooledResource@@QAE@XZ	closed	
 5187	land0411zg	00c1e970	?GetBlockOffset@CStreamBlockReader@@...	open	?GetStreamBlockOffset@@YIKPAVCStreamBlockReader@@K@Z
 5188	land0411zg	00c1e990	?GetBlockTail@CStreamBlockReader@@...	open	?GetStreamBlockTail@@YIJPAVCStreamBlockReader@@JJ@Z
 5190	land0411zg	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?CMode_Base_OnActivate@@YIXPAX@Z || ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
@@ -8571,7 +8571,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10718	land1117fu	008200b0	?GetThemeSizeZAt@CMap@@IBEMABVC3DVector@@@Z	closed	
 10719	land1117fu	00820100	?GetThemeSizeZAt@CMap@@IBEMABVC2DCoordI@@@Z	closed	
 10720	land1117fu	0081fa90	?GetThemeMinCameraSizeZOffsetAt@CMap@@IBEMABVC2DCoordI@@@Z	closed	
-10721	land1117fu	00c26580	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	partial	?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z || ?Deactivate@CPooledResource@@QAEXPAUCPooledResourceManager@@@Z || ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z || ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager_00c123b0@@@Z || ?Reset@CItem_00c12140@@QAEXPAUCTCHero_00c12140@@@Z
+10721	land1117fu	00c26580	?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	partial	?Complete@CMember@NUnprovenLibraryState@@QAEXPAVCContext@2@@Z || ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager@@@Z || ?Detach@CListener_00c123b0@@QAEXPAUCSoundEventManager_00c123b0@@@Z || ?Reset@CItem_00c12140@@QAEXPAUCTCHero_00c12140@@@Z
 10722	land1117fu	00c10cd0	?AssignPendingItems@CSoundEventManager@@QAEXXZ	partial	?Refresh@CInventory_00c11330@@QAEXXZ
 10723	land1117fu	00c276b0	?Update@CPlaybackSlot@@QAEXXZ	partial	?Update@CCodaPlayback@@
 10724	land1117fu	00c2dde0	??1?$PKCTRList@UCSegment@@@@UAE@XZ	closed	

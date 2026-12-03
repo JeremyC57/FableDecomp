@@ -5348,9 +5348,7 @@ _Flush_00c336a0	00c336a0	00c1c110
 ?GetBlock@SEventKey@@QBEPAUSEventBlock@@XZ	00c25c60	00c25ce0
 @Sub_Construct@20	00c0b570	00c25ff0
 ?Compute@SubObjectAt360@@QAEHH@Z	00c28380	00c26240
-?Deactivate@CPooledResource@@QAEXPAUCPooledResourceManager@@@Z	00c26580	00c265b0
 ?IsActive@CPooledResource@@QAEJXZ	00c265a0	00c265b0
-??_7CNavigationTask_012b3fdc@@6B@	012b3fdc	00c266e0
 ??0CWorker_00c26c10@@QAE@PAUCLink_012b4018@@@Z	00c26c10	00c26a30
 ??_7CLink_012b4018@@6B@	012b4018	00c26a30
 ??_7CVtable_012b401c@@6B@	012b401c	00c26a30
@@ -40872,3 +40870,4 @@ _CODA_SetOutputConfig@8	00c335c0	00c1c620
 ?Update@CAudioResources@@QAEXXZ	00c1c6a0	00c12880
 ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z	00c51f00	00c597e0
 ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z	00c68510	00c51f00
+??_7CPooledResource@@6B@	012b3fdc	00c266e0

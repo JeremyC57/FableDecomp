@@ -1,0 +1,11 @@
+00c266e0 CNavigationTask_012b3fdc::CNavigationTask_012b3fdc RELOCATION_MATCH
+FAIL 00c20390 +3b    split_unknown    ??0SEventRecord@@QAE@XZ   [landed: ??0CNavigationLayer@@QAE@XZ,??0COcclusionBase_00c20390@@QAE@XZ,??0CPosition_00c2bb10@@QAE@XZ,??0CSoundPosition@@QAE@XZ]
+FAIL 00c203a0 +1f    standin          ??0CMessageListOwner_00c203a0@@QAE@XZ
+FAIL 00c266e0 self   standin          ??0CNavigationTask_012b3fdc@@QAE@XZ
+FAIL 012b3fdc +e     standin          ??_7CNavigationTask_012b3fdc@@6B@
+FAIL RELOC_NAME: ??0SEventRecord@@QAE@XZ -> 00c20390 labelled 'CSoundPosition::CSoundPosition'
+FAIL LOCAL_CLASS CMessageListOwner_00c203a0: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SEventRecord: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS SNavigationRequest: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CNavigationTask_012b3fdc: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (9)

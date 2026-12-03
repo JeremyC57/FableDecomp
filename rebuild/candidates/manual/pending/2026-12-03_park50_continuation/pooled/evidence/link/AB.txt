@@ -1,0 +1,5 @@
+## set 0: 26 objects, duplicates 1 
+  DUP ?IsActive@CPooledResource@@QAEJXZ 00c265b0.obj 00c265a0.obj;
+## set 1: 26 objects, duplicates 1 
+  DUP ?IsActive@CPooledResource@@QAEJXZ 00c265b0.obj 00c265a0.obj;
+## added by set 1: 0

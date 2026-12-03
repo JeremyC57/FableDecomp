@@ -1,0 +1,4 @@
+00c26550 CPooledResource::~CPooledResource RELOCATION_MATCH
+DESC 00c26550 self   agree_unverified ??1CPooledResource@@QAE@XZ
+OK   012b3fdc +2     agree_std        ??_7CPooledResource@@6B@
+NAME_GATE PASS

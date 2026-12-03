@@ -1,0 +1,5 @@
+## 00c266e0 # leaf ??0CPooledResource@@QAE@XZ 
+  NOADDR  NOADDR  -  -  pickany  57  -  n  n  ??0CPKVoiceParams@@QAE@XZ
+## 00c26550 # leaf ??1CPooledResource@@QAE@XZ 
+## 00c265b0 # leaf ?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z 
+  EQ  EQ  00c265a0  a,b  strong  11  11  y  y  ?IsActive@CPooledResource@@QAEJXZ

@@ -1678,3 +1678,4 @@ date	account	item	kind	status	note
 2026-12-03	A	wfm3 pool 1: matched parked rows (0x0082AFA0 0x008637D0 0x00973900 0x00CBF29F 0x00490494 0x00524EC0 0x0064822A 0x006A40D0 0x006CBAC0 0x007348C0 0x007B5E50 0x008DE7A0 0x008DFB00 0x008FC050)	author	released	round closed (wfm3 / wfr2 finished 2026-12-01); its rows are finished by the park50 continuation or stay parked
 2026-12-03	A	p50-PRED park50 continuation: 0x00E241B0 ~CIsThingAlive onto its header (owner of new row 0x00DA71E0)	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
 2026-12-03	A	p50-EAX park50 continuation: EAX co-rows 0x00C51F00 0x00C68510 0x00C597E0 for new row 0x00C51F50	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
+2026-12-03	A	p50-STREAM-pooled CPooledResource co-rows 0x00C266E0/0x00C26550/0x00C265B0 onto libpk headers	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)

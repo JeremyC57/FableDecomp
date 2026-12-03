@@ -1,0 +1,14 @@
+--- a/rebuild/include/libpk/CHandleBasedMemoryPool_012b4098.h
++++ b/rebuild/include/libpk/CHandleBasedMemoryPool_012b4098.h
+@@ -97,6 +97,11 @@
+     virtual void MoveResource(void* resource, long handle, void* from, void* to, unsigned long size);   // slot 0
+     virtual int  CanMoveResource(void* resource, long handle);                                        // slot 1
+     virtual void ValidateResource(void* resource);                                                    // slot 2
++#ifdef FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_FREE_P50
++    // P50STREAM opt-in (row 0x00C265B0): the release of one allocation, 0x00C28690 (its landed self spelling; the libpk build of
++    // Ego_r.pdb ?Free@CHandleBasedMemoryPool@@QAEXJ@Z). Declaration only.
++    void Free(long handle);                                                                           // 0x00C28690
++#endif
+ #ifdef FABLE_RETAIL_LIBPK_STREAM_BUFFER_PASS22
+     void* GetPointerFromHandle(long handle); // Existing binding and native00C28380.
+ #endif

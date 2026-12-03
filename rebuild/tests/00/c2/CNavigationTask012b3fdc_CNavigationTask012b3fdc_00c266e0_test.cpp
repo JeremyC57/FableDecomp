@@ -1,72 +1,46 @@
-// Behaviour test for 0x00C266E0 (CNavigationTask_012b3fdc constructor): the four plain words and the two
-// shorts are zeroed, the embedded request is constructed, the other words are left alone.
-#include <cstdio>
+// Behaviour test for 0x00C266E0 CPooledResource::CPooledResource (R-WFM4-1). The test links the row object (the header only declares
+// the constructor) and builds the resource in pre-filled raw storage. The two out-of-line member constructors (0x00C203A0 head object,
+// 0x00C20390 position) and the nine virtuals the vtable names are instrumented here.
+// Checks: the handle, id, offset and tail words and the two shorts are zero; the words at +0x0c/+0x10/+0x1c/+0x20 keep the fill; the
+// parameters' head and position are constructed once each at +0x24 / +0x54; the parameters' scalars are 0 / 1.0f as constructed, and
+// their tail fields are zero; a virtual call goes to this class's table.
+#include <stdio.h>
+#include <string.h>
 #include <new>
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#include "libpk/CPooledResource.h"
 
-static int g_ownerCtors = 0, g_layerCtors = 0;
+static int g_headCtors, g_positionCtors, g_slot0;
+static const void* g_headAt;
+static const void* g_positionAt;
+CMessageListOwner_00c203a0::CMessageListOwner_00c203a0() { ++g_headCtors; g_headAt = this; }
+CSoundPosition::CSoundPosition() { ++g_positionCtors; g_positionAt = this; }
+long* CPooledResource::GetIndexSlot() { ++g_slot0; return &m_id; }
+void CPooledResource::ResetLevel(CSoundEventManager*) {}
+void CPooledResource::SetUserGain(CSoundEventManager*, float) {}
+void CPooledResource::SetPlaybackParameter(CSoundEventManager*, float) {}
+void CPooledResource::ResetPlaybackState(CSoundEventManager*) {}
+void CPooledResource::Set3DPosition(CSoundEventManager*, const CSoundPosition&) {}
+void CPooledResource::SetPositionParameters(CSoundEventManager*, float, float) {}
+void CPooledResource::ApplyPan(CSoundEventManager*, float) {}
+bool CPooledResource::GetPositionFlag(CSoundEventManager*) { return false; }
 
-struct CMessageListOwner {
-    unsigned char _body[0x1c];
-    CMessageListOwner() { ++g_ownerCtors; }
-};
-
-struct CNavigationLayer {
-    void* m_pFirst;
-    void* m_pSecond;
-    void* m_pThird;
-    unsigned char m_flag;
-    CNavigationLayer() : m_pFirst(0), m_pSecond(0), m_pThird(0), m_flag(0) { ++g_layerCtors; }
-};
-
-struct SNavigationRequest {
-    CMessageListOwner m_messages;
-    long              m_1c;
-    long              m_20;
-    float             m_scaleX;
-    float             m_scaleY;
-    long              m_2c;
-    CNavigationLayer  m_layer;
-    long              m_40;
-    short             m_44;
-    long              m_48;
-    long              m_4c;
-    SNavigationRequest()
-        : m_1c(0), m_20(0), m_scaleX(1.0f), m_scaleY(1.0f), m_2c(0), m_40(0), m_44(0), m_48(0), m_4c(0)
-    {
-    }
-};
-
-struct CNavigationTask_012b3fdc {
-    virtual void v00() { }
-    virtual ~CNavigationTask_012b3fdc() { }
-    long               m_04;
-    long               m_08;
-    long               m_0c;
-    long               m_10;
-    long               m_14;
-    long               m_18;
-    long               m_1c;
-    long               m_20;
-    SNavigationRequest m_request;
-    short              m_74;
-    short              m_76;
-    CNavigationTask_012b3fdc();
-};
-
-CNavigationTask_012b3fdc::CNavigationTask_012b3fdc()
-    : m_04(0), m_08(0), m_14(0), m_18(0), m_74(0), m_76(0)
+int main(void)
 {
-}
-
-int main()
-{
-    CNavigationTask_012b3fdc* t = new CNavigationTask_012b3fdc;
-    if (t->m_04 || t->m_08 || t->m_14 || t->m_18 || t->m_74 || t->m_76 || g_ownerCtors != 1 || g_layerCtors != 1 ||
-        t->m_request.m_scaleX != 1.0f || t->m_request.m_scaleY != 1.0f || t->m_request.m_4c) {
-        std::printf("00c266e0_TEST FAIL\n");
-        return 1;
-    }
-    delete t;
-    std::printf("00c266e0_TEST PASS\n");
+    static double storage[0x78 / sizeof(double) + 1];
+    unsigned char* raw = (unsigned char*)storage;
+    memset(raw, 0xAB, sizeof(storage));
+    CPooledResource* r = new (raw) CPooledResource;
+    const unsigned long fill = 0xABABABABul;
+    int bad = 0;
+    bad |= r->m_handle != 0 || r->m_id != 0 || r->m_offset != 0 || r->m_tail != 0 || r->m_state != 0 || r->m_flag != 0;
+    bad |= (unsigned long)r->m_padding != fill || r->m_size != fill || r->m_key != fill || *(unsigned long*)&r->m_pBank != fill;
+    bad |= g_headCtors != 1 || g_headAt != raw + 0x24 || g_positionCtors != 1 || g_positionAt != raw + 0x54;
+    bad |= r->m_params.EmitterId != 0 || r->m_params.UserData != 0 || r->m_params.Gain != 1.0f || r->m_params.Pitch != 1.0f;
+    bad |= r->m_params.Is3D != 0 || r->m_params.Pan != 0.0f || r->m_params.WhichCallbacks != 0;
+    bad |= r->m_params.Unrecovered48 != 0 || r->m_params.Unrecovered4c != 0;
+    bad |= r->GetIndexSlot() != &r->m_id || g_slot0 != 1;
+    if (bad) { printf("00c266e0_TEST FAIL\n"); return 1; }
+    printf("00c266e0_TEST PASS\n");
     return 0;
 }

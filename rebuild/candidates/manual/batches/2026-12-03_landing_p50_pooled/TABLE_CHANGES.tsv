@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??_7CNavigationTask_012b3fdc@@6B@	012b3fdc	00c266e0	P50STREAM: 0x00C266E0 ported onto libpk/CPooledResource.h stores ??_7CPooledResource@@6B@ (add below); census: no other landed row emits the stand-in vtable spelling
+add	??_7CPooledResource@@6B@	012b3fdc	00c266e0	P50STREAM: the CPooledResource family vtable (libpk/CPooledResource.h "Native012b3fdc"); 0x00C26550 stores it too (DESCRIPTIVE)
+delete	?Deactivate@CPooledResource@@QAEXPAUCPooledResourceManager@@@Z	00c26580	00c265b0	P50STREAM: 0x00C265B0 ported onto libpk/CPooledResource.h binds ?Deactivate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z (already in the table, witness 00c12460, the 0x00C26580 self); census: 0x00C265B0 was the only emitter of the old spelling
