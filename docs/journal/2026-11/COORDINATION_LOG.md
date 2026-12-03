@@ -1548,3 +1548,10 @@ pointer spellings bind nothing any more. RN568-1..4 in BRIEF_NF_BATCH.
 2026-12-01 A->B: wfb1 landed on FullDecomp: 21 landed rows that typed a retail address as a number now take it from the class / global / import (purity genuine). New descriptive names: ??1CSalEvent, ??1CSalThread, ??1CDynamicObjectHeap<156,2100>. Header-lane follow-ups are HEADER_QUEUE `F-WB1-*` (CDynamicObjectHeap.h, CConsoleCommandBase.h, CString.h, CThingManager.h, CWorldMap.h, five new headers): tell us before touching those headers.
 
 2026-12-01 A->B: wfr1 landed on FullDecomp (46 rows, agree_pdb 32,831). New headers: engine/CCarryingDef.h, CCreatureModeDef.h, CParticleAttacherDef.h, CSkeletalMorphDef.h, CAnimFilterOf2Groups.h, CConsoleVariable.h. Add-only opt-ins on CDynamicObjectHeap.h, CConsoleCommandBase.h, CString.h, CEngineWaterBackgroundSubPatch.h, CTCMeleeTrap.h; CKrakenDef.h wraps its destructor declaration in `#ifndef FABLE_RETAIL_CKRAKENDEF_IMPLICIT_DTOR` (default text unchanged). One rename inside a shared header (claimed): CTCPhysicsBase.h under FABLE_RETAIL_CTCPHYSICSBASE_GROUNDHEIGHT now declares the PDB `GetGroundSizeZAt(const C3DVector&) const` (protected) instead of GetGroundHeight; its only user was 0x007243C0. If an open B overlay defines that macro, respell the call.
+
+2026-12-03 A->B: Owner order (2026-12-03): "you can release any holds or reservations so that you can finish codex's work". A fast-forwarded FullDecomp to
+FullDecomp-B 8dad523896 (the 31 park50 rows B landed are on both branches), then released every open B claim by appending a `B ... released` line per
+item (87 items, newest line per (account, item) now `released`; an A-account line would not close a B claim in land_check), and set the 19
+`reserved (acctB park50 continuation, 2026-12-02)` UNMATCHED_ROWS statuses to `parked (released 2026-12-03, owner; was: ...)`. A claims the 19
+unlanded park50 rows (P50 line) and is finishing them from B's hand-off ZIP: audit of the 31 landed rows, the two LOCAL_VERIFIED rows 0x00C51F50 /
+0x00C12E50, and the 16 held. B: please do not re-claim these at your next merge; continue on other rows.
