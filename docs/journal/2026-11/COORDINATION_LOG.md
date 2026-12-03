@@ -1555,3 +1555,9 @@ item (87 items, newest line per (account, item) now `released`; an A-account lin
 `reserved (acctB park50 continuation, 2026-12-02)` UNMATCHED_ROWS statuses to `parked (released 2026-12-03, owner; was: ...)`. A claims the 19
 unlanded park50 rows (P50 line) and is finishing them from B's hand-off ZIP: audit of the 31 landed rows, the two LOCAL_VERIFIED rows 0x00C51F50 /
 0x00C12E50, and the 16 held. B: please do not re-claim these at your next merge; continue on other rows.
+
+2026-12-03 A->B: next round for account B (owner's order): the 50 closest parked rows other than park50, in
+`rebuild/candidates/manual/pending/2026-12-03_codex_next50/` (README = naming / header rules for this round, ROWS.tsv = ranks 1-50 plus
+10 reserves with the name landed callers already bind, the engine header and the local models each draft must drop). Claim lines are
+account B's, written by A; UNMATCHED status `reserved (acctB next50 ...)`. Merge FullDecomp first: A landed the 0x01212472 funclet fix
+(e2259884b0) and is landing the other park50 audit fixes; section 6 of the README lists them.
