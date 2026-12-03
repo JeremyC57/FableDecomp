@@ -94,4 +94,15 @@ inline bool CTimer::operator==(long seconds) const { return GetTime() == seconds
 // The original timer uses interface slot 87 in this quest allocation; its destructor is a separate call.
 inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 #endif
+#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
+// Row 0x00DA71E0 CQ_MinionClifftopChaseScript::GuardChatter: the guard-comment timer expands RegisterTimer (slot 87),
+// DeregisterTimer (slot 88), SetTimer (slot 89) and GetTimer (slot 90) inline; operator== compares GetTime.
+#include "engine/CGameScriptInterfaceBase.h"
+extern CGameScriptInterfaceBase* pDSTGame;
+inline CTimer::CTimer() { TimerIndex=pDSTGame->RegisterTimer(); }
+inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+inline CTimer& CTimer::operator=(long value) { pDSTGame->SetTimer(TimerIndex,value); return *this; }
+inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
+inline bool CTimer::operator==(long value) const { return GetTime()==value; }
+#endif
 #endif // FABLE_ENGINE_CTIMER_H

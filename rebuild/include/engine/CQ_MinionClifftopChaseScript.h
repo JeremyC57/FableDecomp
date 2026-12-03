@@ -35,6 +35,11 @@ public:
     //   ProcessMission passes the comment by value). Declaration only, no layout change.
     void GuardComment(CCharString comment);                              // 0x00DA8970
 #endif
+#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
+    // Row 0x00DA71E0: Ego_r.pdb / FableWin.pdb ?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z
+    // (spawned per guard by value). Declaration only, no layout change.
+    void GuardChatter(CScriptThing Guard);                               // 0x00DA71E0
+#endif
     bool MapKeeperSaidDialog;                                            // +0x48
     bool MissionFailed;                                                  // +0x49
     bool MissionSucceeded;                                               // +0x4a

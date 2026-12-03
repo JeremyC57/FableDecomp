@@ -406234,6 +406234,14 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00b17410_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00da71e0'
+        Module = 'NScript::CQ_MinionClifftopChaseScript'
+        Source = '00/da/NScriptCQMinionClifftopChaseScript_GuardChatter_00da71e0.cpp'
+        TestSource = '00/da/NScriptCQMinionClifftopChaseScript_GuardChatter_00da71e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS64'
+        PassPattern = '00da71e0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

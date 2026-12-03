@@ -28946,3 +28946,5 @@ address	symbol	status	leaf_given
 00c1bf00	?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z	RELOCATION_MATCH	?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z
 01212472	?UpdateSourcePositions@CAudioResources@@QAEXXZ	RELOCATION_MATCH	?UpdateSourcePositions@CAudioResources@@QAEXXZ
 00c20390	??0CSoundPosition@@QAE@XZ	MATCH	CSoundPosition
+00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	RELOCATION_MATCH	??1CIsThingAlive@NScript@@UAE@XZ
+00da71e0	?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z

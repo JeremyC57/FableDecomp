@@ -1,0 +1,4 @@
+id	address	item
+F-P50PRED-1	0x00939180,0x0090C670,0x0091D8C0,0x00917380,0x00929650	row-local empty `enum EAIStateGroupType {}` in five landed AI rows; engine/EAIStateGroupType.h (this unit) now has the enumerators: a header port is possible (not done: no gain for the unit, RHP37-3 census only)
+F-P50PRED-2	0x00E241B0 includers	with the owner pick-any, the pre-existing ??1CIsThingAlive LNK2005 pairs of every header-inline includer (0x00D6A360 and the CISTHINGALIVE_BANDIT_OWNERS_PASS27 / EMPTY_SCRIPT_* rows) are closed; their ??1 copies differ in form (inline_depth 2 / RELEASEDATA variants): a census of which copies read EQ at 0x00E241B0 is open
+F-P50PRED-3	0x00D2D1A0	CBattleMinion::Main: needs a ~CIsThingAlive copy EQ to 0x00E241B0 (84) under the row's FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA form, or no copy; probes: external dtor 609 v 620; inline_depth(1) 73 v 84 (Main still 620); inline_depth(2) DIFFER 684. See NOTES.md

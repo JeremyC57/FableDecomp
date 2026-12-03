@@ -322,4 +322,14 @@ FABLE_FORCEINLINE CScriptThing::CScriptThing(const CScriptThing& other) : CBaseC
 inline CScriptThing::~CScriptThing() { }
 inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
 #endif
+#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
+// Row 0x00DA71E0 GuardChatter: the Guard argument's cleanup and the state query 0x004AAA90 (slot 13: AI_STATE_NONE on a null
+// PImp, else the thing's own state group type) expand inline.
+#include "engine/EAIStateGroupType.h"
+inline CScriptThing::~CScriptThing() {}
+inline EAIStateGroupType CScriptThing::GetCurrentStateGroupType() const {
+    if (PImp.IsNull()) return AI_STATE_NONE;
+    return PImp->GetCurrentStateGroupType();
+}
+#endif
 #endif // FABLE_ENGINE_CSCRIPTTHING_H

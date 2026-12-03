@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00e241b0   RELOCATION_MATCH PASS   ~CIsThingAlive
+
+WINS: 1
+  00e241b0 RELOCATION_MATCH NScript::CIsThingAlive::??1CIsThingAlive@NScript@@UAE@XZ

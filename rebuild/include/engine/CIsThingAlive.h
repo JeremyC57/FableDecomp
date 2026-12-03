@@ -56,6 +56,35 @@ inline CPredicateBase* CIsThingAlive::Clone() const
 }
 #endif
 
+#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
+// Row 0x00DA71E0 GuardChatter: the predicate temporary is built inline; its destructor body (0x00E241B0) expands the CScriptThing
+// member cleanup one level deep.
+#include "fable_compiler.h"
+namespace NScript {
+inline CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) {}
+}
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+// Inline-budget: the predicate destructor 0x00E241B0 expands its member's destructor one level.
+FABLE_FORCEINLINE NScript::CIsThingAlive::~CIsThingAlive() {}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
+#ifdef FABLE_RETAIL_CISTHINGALIVE_DTOR_OWNER_P50
+// Owner row 0x00E241B0: the header's empty inline destructor (the body the GuardChatter block and the other script includers emit
+// as a pick-any COMDAT), member cleanup expanded one level.
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+// Inline-budget: the predicate destructor 0x00E241B0 expands its member's destructor one level.
+inline NScript::CIsThingAlive::~CIsThingAlive() {}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
+
 FABLE_STATIC_ASSERT_AT(30, sizeof(NScript::CIsThingAlive) == 0x10);
 
 #endif // FABLE_RETAIL_NSCRIPT
