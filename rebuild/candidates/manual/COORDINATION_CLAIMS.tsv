@@ -1672,3 +1672,4 @@ date	account	item	kind	status	note
 2026-12-03	B	0x007877E0	author	claimed	next50 (owner 2026-12-03: "a new set of the closest 50 parked rows ... so codex gets it correct the first time"); written by account A; brief pending/2026-12-03_codex_next50/README.md
 2026-12-03	B	0x008FA800	author	claimed	next50 (owner 2026-12-03: "a new set of the closest 50 parked rows ... so codex gets it correct the first time"); written by account A; brief pending/2026-12-03_codex_next50/README.md
 2026-12-03	B	0x00919240	author	claimed	next50 (owner 2026-12-03: "a new set of the closest 50 parked rows ... so codex gets it correct the first time"); written by account A; brief pending/2026-12-03_codex_next50/README.md
+2026-12-03	A	p50-QUESTBAR park50 audit fix: 0x0064FDB4 onto the NPlayerGui_Graphics.h GFToScreen opt-in	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)

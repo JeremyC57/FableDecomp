@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+# none: T3_PORT_QUEUE.tsv does not name 0x0064FDB4 (grep -i, every column, 2026-12-03 ~02:00Z); no HOLDS.tsv line; newest claim B `done`. The object is byte-identical to HEAD, so no relocation target changes

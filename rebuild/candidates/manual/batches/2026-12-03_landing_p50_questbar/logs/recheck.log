@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0064fdb4   RELOCATION_MATCH PASS   DrawAt
+
+WINS: 1
+  0064fdb4 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z

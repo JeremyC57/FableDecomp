@@ -48,6 +48,7 @@
 #define FABLE_RETAIL_CTHING_HASTC_SPEED_OWNER_PASS27
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_NPLAYERGUI_GFTOSCREEN_BOX_PASS23
 // The shared conversion at 0048D940 is speed-built. The quest draw module uses size optimization.
 #include "engine/GFFloatToLongFloor.h"
 #include "fable_compiler.h"
@@ -70,12 +71,8 @@
 #include "engine/ThingAlive.h"
 // Defined in the original player_gui_draw_modules object, out of line at 00655D04.
 template<> bool FABLE_FASTCALL IS_THING_ALIVE(const CIntelligentPointer<const CThingPhysical>& thing);
-namespace NPlayerGui {
-// Same-TU CQuestInfoElementTimer::DrawAt and CQuestInfoElementCounter::DrawAt use this conversion.
-inline C2DBoxF FABLE_FASTCALL GFToScreen(const C2DBoxF& box) {
-    return box;
-}
-}
+// Same-TU CQuestInfoElementTimer::DrawAt and CQuestInfoElementCounter::DrawAt use the C2DBoxF GFToScreen conversion (header opt-in).
+#include "engine/NPlayerGui_Graphics.h"
 #ifdef _MSC_VER
 #pragma optimize("s",on)
 #endif
