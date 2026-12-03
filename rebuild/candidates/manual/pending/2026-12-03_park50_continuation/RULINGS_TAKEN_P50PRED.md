@@ -14,3 +14,12 @@ land_check reads it NOADDR (n, n) and only notes it; DEBT.tsv books it with --ad
 R-WFM2-DUP / R-M2P2-1 ("cleared by porting the owner in the SAME unit"). By symbol the new row adds no LNK2005 (0x00D6A360 already
 pairs with the owner), but it adds a second pair instance; the owner port removes both (unit definer link 0 duplicates). The port follows
 the SFX 0x00884B60 precedent (qualified-call harness, Fidelity: scaffolding line).
+
+## RT-P50PRED-3: 0x00EB5750 lands under the 2026-11-24 decision with pre-existing owner pairs booked as debt
+- The leaf-referenced NEQ ~CScriptGameResourceObjectMovieBase (25 v 66) is the first-use case of the 2026-11-24 decision itself
+  (0x00ED8680, same copy); all four conditions are shown in NEWEB/GATES.md.
+- The new object also emits pick-any ??0CScriptGameResourceObjectMovieBase / ??1CWideScreenMagicPauseEntities beside NoDuplicates owners
+  0x006E7B60 / 0x00CBE0B3, exactly as landed 0x00D62480 and 0x00ED8680 do (identical copies; definer link set 0 already has both
+  symbols duplicated, added 0). Precedent: RN-W2B-2 (an identical-bytes LNK2005 against an owner lands with a DEBT line and a follow-up
+  queuing the owner's pick-any port). F-P50PRED-4 queues the two owner ports (a ctor owner needs an emission form other than the
+  qualified-destructor harness).

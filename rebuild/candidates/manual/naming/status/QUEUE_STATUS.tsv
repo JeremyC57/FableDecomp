@@ -10038,7 +10038,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12506	land1122p26	00c76dd0	?Create@CFloatPitch@@QAEXIAAPAXPAHH@Z	closed	
 12507	land1122p26	00cd3ef0	?Get@CScriptDefinitionManager@@SIAAV1@XZ	open	?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ || _GetGlobal
 12508	land1122p26	00cde280	??$GetDef@VCRegionScriptDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCRegionScriptDef@@@@@Z	open	?GetDef_00cde280@CDefinitionManager@@QAE_NABVCCharString@@AAUCDefPointer@@@Z
-12509	land1122p26	00eb5750	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	no_binding	
+12509	land1122p26	00eb5750	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	closed	
 12510	land1122p26	00f04000	?Main@CAT_Phase1Archer@CQ_AmbushTradersScript@NScript@@EAEXXZ	closed	
 12511	land1122p26	0137ee78	?ItemIndex@CInputProcessQuickAccessItems@@0JA	open	?g_QuickAccessChargeSlot@@3JA || ?g_quickAccessChargeItem_0137ee78@@3JA
 12512	land1122p26	0137ee7c	?ButtonIndex@CInputProcessQuickAccessItems@@0JA	open	?g_QuickAccessChargeButton@@3JA || ?g_quickAccessChargeSlot_0137ee7c@@3JA

@@ -28948,3 +28948,4 @@ address	symbol	status	leaf_given
 00c20390	??0CSoundPosition@@QAE@XZ	MATCH	CSoundPosition
 00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	RELOCATION_MATCH	??1CIsThingAlive@NScript@@UAE@XZ
 00da71e0	?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z
+00eb5750	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	RELOCATION_MATCH	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ

@@ -406242,6 +406242,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /d2inlS64'
         PassPattern = '00da71e0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00eb5750'
+        Module = 'NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard'
+        Source = '00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_DoAskingHeroToTalkToAssassin_00eb5750.cpp'
+        TestSource = '00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_DoAskingHeroToTalkToAssassin_00eb5750_test.cpp'
+        PassPattern = '00eb5750_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

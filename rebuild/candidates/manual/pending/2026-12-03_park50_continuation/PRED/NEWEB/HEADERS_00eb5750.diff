@@ -1,0 +1,17 @@
+--- a/rebuild/include/engine/CScriptGameResourceObjectMovieBase.h
++++ b/rebuild/include/engine/CScriptGameResourceObjectMovieBase.h
+@@ -27,6 +27,14 @@
+ #include "fable_compiler.h"
+ #include "engine/CScriptGameResourceObjectBase.h"
+ template <class T> class CCountedPointer;
++#ifdef FABLE_RETAIL_MURDER_GUARD_MOVIE_PIMP_DECL_P50
++// Row 0x00EB5750 DoAskingHeroToTalkToAssassin: retail calls the PImp release 0x006E7AB0 out of line at 0x00EB5AC6 (the movie
++// destructor's member cleanup), so this TU sees only the declaration of that specialization (RHP23-2 form; the includer defines
++// CCountedPointer<T> first, the header contract above). The emitted ~CScriptGameResourceObjectMovieBase copy (25 bytes, calls it)
++// is the one landed 0x00D62480 / 0x00ED8680 already emit (2026-11-24 decision, F-P50PRED debt).
++class CScriptGameResourceObjectMovieBase;
++template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
++#endif
+ class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase {
+ public:
+ #ifdef FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR
