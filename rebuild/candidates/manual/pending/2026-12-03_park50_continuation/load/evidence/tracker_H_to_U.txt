@@ -1,0 +1,4 @@
+MOVES 0
+changed, same status 1
+  00c27c10	split_unknown	spellings 3 -> 3
+new or wider splits 0

@@ -1,36 +1,57 @@
-#include <assert.h>
+// Behaviour test for 0x00C27C10 CPKVoiceParams::Load (R-WFM4-1). The test links the row object (the header only declares Load) on the
+// row's headers and opt-ins; the twelve parameter setters are instrumented here and record (setter, argument bits) in call order. The
+// options and the parameters live in raw storage (no constructor runs).
+// Checks: the eleven plain fields are copied (floats bit-exact, Is3D widened, HeadRelative into Position.Relative); with WhichParams 0 only
+// the two send-fader pairs are called; with every bit set each setter is called once, in mask order, with its member's value (the three
+// unsigned setters with the float bits); the pairs always come last, (Which*SendFaders, Params.*SendFaders).
 #include <stdio.h>
 #include <string.h>
-// BEGIN exact source snapshot SHA256 9bdb7e6665c88cc8c02a56fecbe471e06921964e690a208212f703950c1897e7
-// 00c27c10 SerializedState_00c27c10::Load
-// Flags: /O2 /Oy
-// Leaf: Load
-// Layout: retail receiver fields +1c..44; manifest CBrainOutput disagrees with PDB fields. Packed input offsets established directly from retail loads.
-#pragma pack(push,1)
-struct Input {unsigned a,b,c,d;unsigned char e,pad11[3];unsigned f,g,h,i;unsigned char j,pad25,flags0,flags1;unsigned short k,l,m,pad2e;unsigned values[9];bool flag54;unsigned char pad55[3];unsigned tail;};
-struct CPKVoiceParams {
- char prefix[28];unsigned a,b,c,d,e,f,g,h;unsigned char j,pad3d[3];unsigned i;unsigned short k;
- void Set0_00c203c0(unsigned);void Set1_00c203e0(unsigned);void Set2_00c20480(unsigned);void Set3_00c204a0(unsigned);void Set4_00c204c0(unsigned);void SetFilter_00c20440(long);void Set6_00c20560(unsigned);void Set7_00c20460(bool);void Set8_00c20400(unsigned);void Set9_00c20420(unsigned);void SetPair0_00c27ba0(unsigned short,unsigned short);void SetPair1_00c27bf0(unsigned short,unsigned short);
- void Load(const Input*);
-};
-#pragma pack(pop)
-void CPKVoiceParams::Load(const Input* s){
- a=s->a;b=s->b;c=s->c;d=s->d;e=s->e;f=s->f;g=s->g;h=s->h;j=s->j;i=s->i;k=s->k;
- if(s->flags0&1)Set0_00c203c0(s->values[0]);if(s->flags0&2)Set1_00c203e0(s->values[1]);if(s->flags0&4)Set2_00c20480(s->values[3]);if(s->flags0&8)Set3_00c204a0(s->values[4]);if(s->flags0&16)Set4_00c204c0(s->values[5]);if(s->flags0&32)SetFilter_00c20440((long)s->values[6]);if(s->flags0&64)Set6_00c20560(s->values[8]);if(s->flags0&128)Set7_00c20460(s->flag54);if(s->flags1&1)Set8_00c20400(s->values[2]);if(s->flags1&2)Set9_00c20420(s->tail);
- SetPair0_00c27ba0(s->l,*(const unsigned short*)((const char*)s+0x4c));SetPair1_00c27bf0(s->m,*(const unsigned short*)((const char*)s+0x4e));
-}
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#include "libpk/CPKVoiceParams.h"
 
-// END exact source snapshot
-static unsigned seen[10],mask;
-void CPKVoiceParams::Set0_00c203c0(unsigned n){seen[0]=n;mask|=1U<<0;}
-void CPKVoiceParams::Set1_00c203e0(unsigned n){seen[1]=n;mask|=1U<<1;}
-void CPKVoiceParams::Set2_00c20480(unsigned n){seen[2]=n;mask|=1U<<2;}
-void CPKVoiceParams::Set3_00c204a0(unsigned n){seen[3]=n;mask|=1U<<3;}
-void CPKVoiceParams::Set4_00c204c0(unsigned n){seen[4]=n;mask|=1U<<4;}
-void CPKVoiceParams::SetFilter_00c20440(long n){seen[5]=(unsigned)n;mask|=1U<<5;}
-void CPKVoiceParams::Set6_00c20560(unsigned n){seen[6]=n;mask|=1U<<6;}
-void CPKVoiceParams::Set7_00c20460(bool n){seen[7]=n;mask|=1U<<7;}
-void CPKVoiceParams::Set8_00c20400(unsigned n){seen[8]=n;mask|=1U<<8;}
-void CPKVoiceParams::Set9_00c20420(unsigned n){seen[9]=n;mask|=1U<<9;}
-static unsigned pair0,pair1;void CPKVoiceParams::SetPair0_00c27ba0(unsigned short a,unsigned short b){pair0=(unsigned(a)<<16)|b;}void CPKVoiceParams::SetPair1_00c27bf0(unsigned short a,unsigned short b){pair1=(unsigned(a)<<16)|b;}
-int main(){Input input;memset(&input,0,sizeof(input));CPKVoiceParams s;memset(&s,0,sizeof(s));input.a=17;input.e=255;input.j=9;input.l=3;input.m=4;s.Load(&input);assert(s.a==17 && s.e==255 && s.j==9 && mask==0 && pair0==0x30000 && pair1==0x40000);input.flags0=255;input.flags1=3;for(int i=0;i<9;++i)input.values[i]=10+i;input.flag54=true;input.tail=99;s.Load(&input);assert(mask==1023 && seen[0]==10 && seen[2]==13 && seen[7]==1 && seen[9]==99);puts("00c27c10_TEST PASS");return 0;}
+static int g_n, g_id[16];
+static unsigned int g_arg[16], g_arg2[16];
+static void Rec(int id, unsigned int a, unsigned int b) { if (g_n < 16) { g_id[g_n] = id; g_arg[g_n] = a; g_arg2[g_n] = b; } ++g_n; }
+static unsigned int Bits(float f) { unsigned int u; memcpy(&u, &f, 4); return u; }
+void CPKVoiceParams::Set0_00c203c0(unsigned int v) { Rec(0, v, 0); }
+void CPKVoiceParams::Set1_00c203e0(unsigned int v) { Rec(1, v, 0); }
+void CPKVoiceParams::SetMinDistance(float v) { Rec(2, Bits(v), 0); }
+void CPKVoiceParams::SetMaxDistance(float v) { Rec(3, Bits(v), 0); }
+void CPKVoiceParams::Set4_00c204c0(unsigned int v) { Rec(4, v, 0); }
+void CPKVoiceParams::SetFilter_00c20440(long v) { Rec(5, (unsigned int)v, 0); }
+void CPKVoiceParams::Set6_00c20560(unsigned int v) { Rec(6, v, 0); }
+void CPKVoiceParams::Set7_00c20460(bool v) { Rec(7, v ? 1u : 0u, 0); }
+void CPKVoiceParams::Set8_00c20400(unsigned int v) { Rec(8, v, 0); }
+void CPKVoiceParams::SetScale(float v) { Rec(9, Bits(v), 0); }
+void CPKVoiceParams::SetPair0_00c27ba0(unsigned short a, unsigned short b) { Rec(10, a, b); }
+void CPKVoiceParams::SetPair1_00c27bf0(unsigned short a, unsigned short b) { Rec(11, a, b); }
+
+int main(void)
+{
+    static double os[0x60 / sizeof(double)], ps[0x50 / sizeof(double)];
+    LHA::CEventPlayOptions* o = (LHA::CEventPlayOptions*)os;
+    CPKVoiceParams* p = (CPKVoiceParams*)ps;
+    memset(os, 0, sizeof(os)); memset(ps, 0xEE, sizeof(ps));
+    o->EmitterId = 0x11; o->UserData = 0x22; o->Gain = 0.5f; o->Pitch = 1.25f; o->Is3D = true;
+    o->Pos.X = 1.0f; o->Pos.Y = -2.0f; o->Pos.Z = 3.5f; o->Pan = -0.75f; o->HeadRelative = true;
+    o->WhichParams = 0; o->WhichCallbacks = 0x1234; o->WhichGainSendFaders = 0x0101; o->WhichPitchSendFaders = 0x0202;
+    o->Params.Gain = 0.25f; o->Params.Pitch = 2.0f; o->Params.PitchVar = 0.125f; o->Params.MinDist = 4.0f; o->Params.MaxDist = 40.0f;
+    o->Params.Priority = 7; o->Params.LoopCount = -3; o->Params.GainSendFaders = 0x0303; o->Params.PitchSendFaders = 0x0404;
+    o->Params.Group = 9; o->Params.Interruptable = true; o->Params.Probability = 0.5f;
+    int bad = 0;
+    p->Load(*o);
+    bad |= p->EmitterId != 0x11 || p->UserData != 0x22 || Bits(p->Gain) != Bits(0.5f) || Bits(p->Pitch) != Bits(1.25f) || p->Is3D != 1;
+    bad |= Bits(p->Position.Position.X) != Bits(1.0f) || Bits(p->Position.Position.Y) != Bits(-2.0f) || Bits(p->Position.Position.Z) != Bits(3.5f);
+    bad |= p->Position.Relative != true || Bits(p->Pan) != Bits(-0.75f) || p->WhichCallbacks != 0x1234;
+    bad |= g_n != 2 || g_id[0] != 10 || g_arg[0] != 0x0101 || g_arg2[0] != 0x0303 || g_id[1] != 11 || g_arg[1] != 0x0202 || g_arg2[1] != 0x0404;
+    g_n = 0; o->WhichParams = 0x3FF;
+    p->Load(*o);
+    const unsigned int want[10] = { Bits(0.25f), Bits(2.0f), Bits(4.0f), Bits(40.0f), 7u, (unsigned int)-3, 9u, 1u, Bits(0.125f), Bits(0.5f) };
+    bad |= g_n != 12;
+    for (int i = 0; i < 10 && !bad; ++i) bad |= g_id[i] != i || g_arg[i] != want[i];
+    bad |= g_id[10] != 10 || g_id[11] != 11;
+    if (bad) { printf("00c27c10_TEST FAIL\n"); return 1; }
+    printf("00c27c10_TEST PASS\n");
+    return 0;
+}

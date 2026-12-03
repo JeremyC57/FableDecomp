@@ -1,0 +1,26 @@
+00c27c10 CPKVoiceParams::Load RELOCATION_MATCH
+FAIL 00c203c0 +59    split_unknown    ?Set0_00c203c0@CPKVoiceParams@@QAEXI@Z   [landed: ?TransferOut@@YIXPAUCPersistTraitsLong@@HPAVCPersistContext@@@Z]
+FAIL 00c203e0 +6a    split_unknown    ?Set1_00c203e0@CPKVoiceParams@@QAEXI@Z   [landed: ?CBrainOutput_SetAsPumpCombatActions@@YIXPAVCBrainOutput@@HJ@Z]
+FAIL 00c20400 +e4    split_unknown    ?Set8_00c20400@CPKVoiceParams@@QAEXI@Z   [landed: ?TransferOut@CPersistTraits_long@@QAEXPAX@Z]
+DEBT 00c20420 +f5    agree_unverified ?SetScale@CPKVoiceParams@@QAEXM@Z
+FAIL 00c20440 +ae    split_unknown    ?SetFilter_00c20440@CPKVoiceParams@@QAEXJ@Z   [landed: ?bind2nd_greater@@YIXPAUObj@@HJ@Z]
+FAIL 00c20460 +d3    split_unknown    ?Set7_00c20460@CPKVoiceParams@@QAEX_N@Z   [landed: ?SetAsPumpCombatActions@CBrainOutput@@QAEXH@Z]
+DEBT 00c20480 +7b    agree_unverified ?SetMinDistance@CPKVoiceParams@@QAEXM@Z
+DEBT 00c204a0 +8c    agree_unverified ?SetMaxDistance@CPKVoiceParams@@QAEXM@Z
+FAIL 00c204c0 +9d    split_unknown    ?Set4_00c204c0@CPKVoiceParams@@QAEXI@Z   [landed: ?SetWordA@COverriddenChickenSign@@QAEXG@Z]
+FAIL 00c20560 +bf    split_unknown    ?Set6_00c20560@CPKVoiceParams@@QAEXI@Z   [landed: ?Recon@@YIXPAUObj@@HJ@Z]
+FAIL 00c27ba0 +10a   split_unknown    ?SetPair0_00c27ba0@CPKVoiceParams@@QAEXGG@Z   [landed: ?SetWordC@CMaskedChickenSign@@QAEXGG@Z]
+FAIL 00c27bf0 +11f   split_unknown    ?SetPair1_00c27bf0@CPKVoiceParams@@QAEXGG@Z   [landed: ?SetByteD@CMaskedChickenSign@@QAEXGE@Z]
+FAIL 00c27c10 self   split_unknown    ?Load@CPKVoiceParams@@QAEXPBUInput@@@Z   [landed: ?Bind@CQuery_00c12d50@@QAEXPAX@Z,?Bind@SNavigationRequest_00c13310@@QAEXPAX@Z]
+FAIL RELOC_NAME: ?Set0_00c203c0@CPKVoiceParams@@QAEXI@Z -> 00c203c0 labelled 'CPersistTraits<long>::TransferOut'
+FAIL RELOC_NAME: ?Set1_00c203e0@CPKVoiceParams@@QAEXI@Z -> 00c203e0 labelled 'CBrainOutput::SetAsPumpCombatActions'
+FAIL RELOC_NAME: ?Set4_00c204c0@CPKVoiceParams@@QAEXI@Z -> 00c204c0 labelled 'COverriddenChickenSign::SetWordA'
+FAIL RELOC_NAME: ?Set6_00c20560@CPKVoiceParams@@QAEXI@Z -> 00c20560 labelled 'std::bind2nd<std::greater<long>,long>'
+FAIL RELOC_NAME: ?Set7_00c20460@CPKVoiceParams@@QAEX_N@Z -> 00c20460 labelled 'CBrainOutput::SetAsPumpCombatActions'
+FAIL RELOC_NAME: ?Set8_00c20400@CPKVoiceParams@@QAEXI@Z -> 00c20400 labelled 'CPersistTraits<long>::TransferOut'
+FAIL RELOC_NAME: ?SetPair0_00c27ba0@CPKVoiceParams@@QAEXGG@Z -> 00c27ba0 labelled 'CMaskedChickenSign::SetWordC'
+FAIL RELOC_NAME: ?SetPair1_00c27bf0@CPKVoiceParams@@QAEXGG@Z -> 00c27bf0 labelled 'CMaskedChickenSign::SetByteD'
+FAIL SHARED_HEADER_AVAILABLE (row) CPKVoiceParams: #include "libpk/CPKVoiceParams.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CPKVoiceParams: #include "libpk/CPKVoiceParams.h"
+FAIL LOCAL_CLASS Input: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (21)

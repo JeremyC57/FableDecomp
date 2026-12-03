@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c27c10	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z	style	libpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CPKVoiceParams; parameter type LHA::CEventPlayOptions is the Ego_r/FableWin record (engine/LHA_CEventPlayOptions.h) whose offsets the landed Input model read; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings (P50STREAM 2026-12-03); was ?Load@CPKVoiceParams@@QAEXPBUInput@@@Z (row-local Input model)

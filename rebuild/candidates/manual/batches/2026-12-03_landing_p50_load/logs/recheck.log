@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c27c10   WARN RELOC_NAME: ?Set0_00c203c0@CPKVoiceParams@@QAEXI@Z -> 00c203c0 labelled 'CPersistTraits<long>::TransferOut'
+00c27c10   WARN RELOC_NAME: ?Set1_00c203e0@CPKVoiceParams@@QAEXI@Z -> 00c203e0 labelled 'CBrainOutput::SetAsPumpCombatActions'
+00c27c10   WARN RELOC_NAME: ?Set4_00c204c0@CPKVoiceParams@@QAEXI@Z -> 00c204c0 labelled 'COverriddenChickenSign::SetWordA'
+00c27c10   WARN RELOC_NAME: ?Set6_00c20560@CPKVoiceParams@@QAEXI@Z -> 00c20560 labelled 'std::bind2nd<std::greater<long>,long>'
+00c27c10   WARN RELOC_NAME: ?Set7_00c20460@CPKVoiceParams@@QAEX_N@Z -> 00c20460 labelled 'CBrainOutput::SetAsPumpCombatActions'
+00c27c10   WARN RELOC_NAME: ?Set8_00c20400@CPKVoiceParams@@QAEXI@Z -> 00c20400 labelled 'CPersistTraits<long>::TransferOut'
+00c27c10   WARN RELOC_NAME: ?SetPair0_00c27ba0@CPKVoiceParams@@QAEXGG@Z -> 00c27ba0 labelled 'CMaskedChickenSign::SetWordC'
+00c27c10   WARN RELOC_NAME: ?SetPair1_00c27bf0@CPKVoiceParams@@QAEXGG@Z -> 00c27bf0 labelled 'CMaskedChickenSign::SetByteD'
+00c27c10   RELOCATION_MATCH PASS   Load
+
+WINS: 1
+  00c27c10 RELOCATION_MATCH CPKVoiceParams::?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z

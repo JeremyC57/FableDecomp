@@ -1679,3 +1679,4 @@ date	account	item	kind	status	note
 2026-12-03	A	p50-PRED park50 continuation: 0x00E241B0 ~CIsThingAlive onto its header (owner of new row 0x00DA71E0)	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
 2026-12-03	A	p50-EAX park50 continuation: EAX co-rows 0x00C51F00 0x00C68510 0x00C597E0 for new row 0x00C51F50	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
 2026-12-03	A	p50-STREAM-pooled CPooledResource co-rows 0x00C266E0/0x00C26550/0x00C265B0 onto libpk headers	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
+2026-12-03	A	p50-STREAM-load CPKVoiceParams::Load 0x00C27C10 onto LHA::CEventPlayOptions	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)

@@ -23283,7 +23283,7 @@ address	symbol	status	leaf_given
 00c27a60	?Rebind@CInventoryItem_00c27a60@@QAEXPAUCOwner_00c27a60@@@Z	RELOCATION_MATCH	CTCInventory_ProcessItemAddHelper
 00c27bc0	?GetWordC@CMaskedChickenSign@@QBEGG@Z	RELOCATION_MATCH	?GetWordC@CMaskedChickenSign@@
 00c27bf0	?SetByteD@CMaskedChickenSign@@QAEXGE@Z	RELOCATION_MATCH	?SetByteD@CMaskedChickenSign@@
-00c27c10	?Load@CPKVoiceParams@@QAEXPBUInput@@@Z	RELOCATION_MATCH	Load
+00c27c10	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z	RELOCATION_MATCH	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z
 00c27d40	?MergeWordC@CMaskedChickenSign@@QAEXGG@Z	RELOCATION_MATCH	?MergeWordC@CMaskedChickenSign@@
 00c27d80	?MergeByteD@CMaskedChickenSign@@QAEXGG@Z	RELOCATION_MATCH	?MergeByteD@CMaskedChickenSign@@
 00c27e60	?ReleaseBuffer@CHandleBasedMemoryPool_Methods@@QAEXXZ	RELOCATION_MATCH	ReleaseBuffer

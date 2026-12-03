@@ -1,0 +1,5 @@
+Written 2026-12-03T02:48:45Z before any link runs (P50STREAM, unit load).
+ext = HEAD objects of every landed row whose source names CPKVoiceParams (15 rows, ext_rows.txt), minus 0x00C27C10. Census: no landed
+source other than 0x00C27C10 defines a CPKVoiceParams::Load.
+A = ext + HEAD 00c27c10.obj ; B = ext + new 00c27c10.obj ; C (planted control) = B + a second copy of new 00c27c10.obj -> exactly +1 v B:
+?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z. Expected: B adds 0 duplicates v A; C v B adds exactly 1.

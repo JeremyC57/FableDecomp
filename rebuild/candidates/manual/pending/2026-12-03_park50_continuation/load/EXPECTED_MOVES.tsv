@@ -1,0 +1,4 @@
+# written 2026-12-03T02:49:47Z before the tracker dry run (P50STREAM unit load; base = HEAD tables now, pooled landed)
+address	from	to	why
+00c27c10	split_unknown	split_unknown	self ?Load(PBUInput) -> ?Load(ABVCEventPlayOptions@LHA); binders 0x00C12D50 / 0x00C13310 keep their Bind stand-ins: 3 spellings before and after
+# no other address moves (the twelve callee spellings are unchanged); 0 new or wider splits

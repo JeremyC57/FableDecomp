@@ -1,0 +1,11 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict	proof
+00c27c10	Input	a,b,c,d	0x00,0x04,0x08,0x0c	LHA::CEventPlayOptions	EmitterId,UserData,Gain,Pitch	0x00,0x04,0x08,0x0c	SAME_OFFSET	probe compile work/lay/ln.cpp (VC7.1 array-size asserts) + leaf raw EQUAL
+00c27c10	Input	e	0x10	LHA::CEventPlayOptions	Is3D	0x10	SAME_OFFSET	probe (unsigned char -> bool: movzx unchanged)
+00c27c10	Input	f,g,h	0x14,0x18,0x1c	LHA::CEventPlayOptions	Pos.X,Pos.Y,Pos.Z	0x14,0x18,0x1c	SAME_OFFSET	probe
+00c27c10	Input	i	0x20	LHA::CEventPlayOptions	Pan	0x20	SAME_OFFSET	probe
+00c27c10	Input	j	0x24	LHA::CEventPlayOptions	HeadRelative	0x24	SAME_OFFSET	probe
+00c27c10	Input	flags0,flags1	0x26,0x27	LHA::CEventPlayOptions	WhichParams (lo,hi byte)	0x26	SAME_OFFSET	probe; `test byte ptr [esi+26h/27h]` unchanged (leaf raw EQUAL)
+00c27c10	Input	k,l,m	0x28,0x2a,0x2c	LHA::CEventPlayOptions	WhichCallbacks,WhichGainSendFaders,WhichPitchSendFaders	0x28,0x2a,0x2c	SAME_OFFSET	probe
+00c27c10	Input	values[0..8]	0x30..0x50	LHA::CResourceOptions (Params +0x30)	Gain,Pitch,PitchVar,MinDist,MaxDist,Priority,LoopCount,{Gain,Pitch}SendFaders,Group	0x30..0x50	SAME_OFFSET	probe
+00c27c10	Input	flag54,tail	0x54,0x58	LHA::CResourceOptions	Interruptable,Probability	0x54,0x58	SAME_OFFSET	probe
+00c27c10	CPKVoiceParams(row-local, pack 1)	a..h,j,i,k	0x1c..0x38,0x3c,0x40,0x44	CPKVoiceParams (FIELDS_P50)	EmitterId,UserData,Gain,Pitch,Is3D,Position.X/Y/Z,Position.Relative,Pan,WhichCallbacks	0x1c..0x38,0x3c,0x40,0x44	SAME_OFFSET	header FABLE_STATIC_ASSERT_AT(40..42) + pooled laymove probe + leaf raw EQUAL

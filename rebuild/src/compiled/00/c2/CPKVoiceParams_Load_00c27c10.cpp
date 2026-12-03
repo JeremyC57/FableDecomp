@@ -1,18 +1,42 @@
-// 00c27c10 SerializedState_00c27c10::Load
+// CPKVoiceParams::Load(const LHA::CEventPlayOptions&) -- copies a play request's options into the libpk voice parameters: the emitter,
+// user data, gain, pitch, 3D flag, position, head-relative flag, pan and callback mask field by field, then each parameter the request's
+// WhichParams mask selects through its setter, then the two send-fader pairs
 // Flags: /O2 /Oy
-// Leaf: Load
-// Naming (naming wave 21): the receiver is the libpk CPKVoiceParams record (ctor 0x00C10A30; SetMinDistance 0x00C20480 / SetMaxDistance 0x00C204A0 / SetScale 0x00C20420 take floats: the stored words are passed as their bit patterns); the other setters keep their address names.
-// Layout: retail receiver fields +1c..44; manifest CBrainOutput disagrees with PDB fields. Packed input offsets established directly from retail loads.
-#pragma pack(push,1)
-struct Input {unsigned a,b,c,d;unsigned char e,pad11[3];unsigned f,g,h,i;unsigned char j,pad25,flags0,flags1;unsigned short k,l,m,pad2e;unsigned values[9];bool flag54;unsigned char pad55[3];unsigned tail;};
-struct CPKVoiceParams {
- char prefix[28];unsigned a,b,c,d,e,f,g,h;unsigned char j,pad3d[3];unsigned i;unsigned short k;
- void Set0_00c203c0(unsigned);void Set1_00c203e0(unsigned);void SetMinDistance(float);void SetMaxDistance(float);void Set4_00c204c0(unsigned);void SetFilter_00c20440(long);void Set6_00c20560(unsigned);void Set7_00c20460(bool);void Set8_00c20400(unsigned);void SetScale(float);void SetPair0_00c27ba0(unsigned short,unsigned short);void SetPair1_00c27bf0(unsigned short,unsigned short);
- void Load(const Input*);
-};
-#pragma pack(pop)
-void CPKVoiceParams::Load(const Input* s){
- a=s->a;b=s->b;c=s->c;d=s->d;e=s->e;f=s->f;g=s->g;h=s->h;j=s->j;i=s->i;k=s->k;
- if(s->flags0&1)Set0_00c203c0(s->values[0]);if(s->flags0&2)Set1_00c203e0(s->values[1]);if(s->flags0&4)SetMinDistance(*(const float*)&s->values[3]);if(s->flags0&8)SetMaxDistance(*(const float*)&s->values[4]);if(s->flags0&16)Set4_00c204c0(s->values[5]);if(s->flags0&32)SetFilter_00c20440((long)s->values[6]);if(s->flags0&64)Set6_00c20560(s->values[8]);if(s->flags0&128)Set7_00c20460(s->flag54);if(s->flags1&1)Set8_00c20400(s->values[2]);if(s->flags1&2)SetScale(*(const float*)&s->tail);
- SetPair0_00c27ba0(s->l,*(const unsigned short*)((const char*)s+0x4c));SetPair1_00c27bf0(s->m,*(const unsigned short*)((const char*)s+0x4e));
+// Leaf: ?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C27C10, 296 bytes. Callers: 0x00C12D50, 0x00C13310, 0x00C12E50 (PlayEvent).
+// Identity (descriptive; libpk has no PDB): the source record is LHA::CEventPlayOptions (Ego_r class record, engine/LHA_CEventPlayOptions.h):
+//   every offset the landed row's packed `Input` model read is that record's -- EmitterId +0, UserData +4, Gain +8, Pitch +0xc, Is3D +0x10,
+//   Pos +0x14, Pan +0x20, HeadRelative +0x24, WhichParams +0x26 (two mask bytes), WhichCallbacks +0x28, Which{Gain,Pitch}SendFaders
+//   +0x2a/+0x2c, Params +0x30 (Gain, Pitch, PitchVar, MinDist, MaxDist, Priority, LoopCount, Gain/PitchSendFaders +0x4c/+0x4e, Group,
+//   Interruptable +0x54, Probability +0x58). The receiver is the libpk CPKVoiceParams (FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50 layout).
+// Callees: the parameter setters as 0x00C27C10 binds them today (libpk/CPKVoiceParams.h, FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50).
+#define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+#define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+#include "libpk/CPKVoiceParams.h"
+
+void CPKVoiceParams::Load(const LHA::CEventPlayOptions& options)
+{
+    EmitterId = options.EmitterId;
+    UserData = options.UserData;
+    Gain = options.Gain;
+    Pitch = options.Pitch;
+    Is3D = options.Is3D;
+    Position.Position.X = options.Pos.X;
+    Position.Position.Y = options.Pos.Y;
+    Position.Position.Z = options.Pos.Z;
+    Position.Relative = options.HeadRelative;
+    Pan = options.Pan;
+    WhichCallbacks = options.WhichCallbacks;
+    if (options.WhichParams & 0x001) Set0_00c203c0(*(const unsigned int*)&options.Params.Gain);
+    if (options.WhichParams & 0x002) Set1_00c203e0(*(const unsigned int*)&options.Params.Pitch);
+    if (options.WhichParams & 0x004) SetMinDistance(options.Params.MinDist);
+    if (options.WhichParams & 0x008) SetMaxDistance(options.Params.MaxDist);
+    if (options.WhichParams & 0x010) Set4_00c204c0(options.Params.Priority);
+    if (options.WhichParams & 0x020) SetFilter_00c20440(options.Params.LoopCount);
+    if (options.WhichParams & 0x040) Set6_00c20560(options.Params.Group);
+    if (options.WhichParams & 0x080) Set7_00c20460(options.Params.Interruptable);
+    if (options.WhichParams & 0x100) Set8_00c20400(*(const unsigned int*)&options.Params.PitchVar);
+    if (options.WhichParams & 0x200) SetScale(options.Params.Probability);
+    SetPair0_00c27ba0(options.WhichGainSendFaders, options.Params.GainSendFaders);
+    SetPair1_00c27bf0(options.WhichPitchSendFaders, options.Params.PitchSendFaders);
 }

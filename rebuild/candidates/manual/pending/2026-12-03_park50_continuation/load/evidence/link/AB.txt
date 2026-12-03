@@ -1,0 +1,11 @@
+## set 0: 16 objects, duplicates 4 
+  DUP ??0CPKVoiceParams@@QAE@XZ 00c266e0.obj 00c10a30.obj;
+  DUP ??0CPKVoiceParams@@QAE@XZ 00c37840.obj 00c10a30.obj;
+  DUP ??0CPKVoiceParams@@QAE@XZ 00c621b0.obj 00c10a30.obj;
+  DUP ??0CPKVoiceParams@@QAE@XZ 00c62530.obj 00c10a30.obj;
+## set 1: 16 objects, duplicates 4 
+  DUP ??0CPKVoiceParams@@QAE@XZ 00c266e0.obj 00c10a30.obj;
+  DUP ??0CPKVoiceParams@@QAE@XZ 00c37840.obj 00c10a30.obj;
+  DUP ??0CPKVoiceParams@@QAE@XZ 00c621b0.obj 00c10a30.obj;
+  DUP ??0CPKVoiceParams@@QAE@XZ 00c62530.obj 00c10a30.obj;
+## added by set 1: 0

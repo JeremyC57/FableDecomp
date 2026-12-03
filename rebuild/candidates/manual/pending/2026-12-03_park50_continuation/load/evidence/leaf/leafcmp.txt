@@ -1,0 +1,2 @@
+len 296 296 raw EQUAL relocs SAME offsets/types 12 12
+drectve EQUAL
