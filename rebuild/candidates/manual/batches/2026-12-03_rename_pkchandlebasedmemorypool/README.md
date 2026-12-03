@@ -34,3 +34,9 @@ files (`.\PKCAutoFile.cpp`, `.\PKCFile.cpp`, `.\PKCSemaphore.cpp`, `libpk\PKCFra
 (`CHandleBasedMemoryPool_Methods`, `CHandleBasedMemoryPool_Retail`, `CStackOwner_00c287e0`, `CLandscapeFreeAreaList_00c282e0`,
 `SubObjectAt360`, `CHandleVector_00c28a80`; queue line 1710) or differ in signature between self and caller: 14 class-member addresses
 (0x00C27E60..0x00C28C20) and 7 std helpers stay split_unknown / standin. Fixing them changes row selves or callers (T3 ports), not a rename.
+
+**Follow-up (same day, fix commit):** `rebuild/ARTIFACT_INDEX.tsv` paths and modules mapped through PATH_MOVES; the `self_symbols.tsv`
+name column of 0x00C286F0 (GrowFreeArea) and 0x00C28AE0 (constructor) corrected; the new labels file also covers 0x00C295B0, 0x00C29B30
+and 0x00C29C30 (std helpers labelled with the old token in older labels files). `crawl/purity.py classify`: all 102 rows `genuine`.
+The Codex next-50 pack (`pending/2026-12-03_codex_next50`) never named the class. Agent 2's held 0x00C298D0 model (coordinator scratch)
+was respelled to the new class for its landing.

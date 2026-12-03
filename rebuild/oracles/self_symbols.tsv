@@ -23302,10 +23302,10 @@ address	symbol	status	leaf_given
 00c283e0	?Unlock@PKCHandleBasedMemoryPool@@QAEXJ@Z	MATCH	Unlock
 00c28580	?MoveArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@0@Z	RELOCATION_MATCH	?MoveArea@PKCHandleBasedMemoryPool@@
 00c28610	?FreeHandle@CHandleBasedMemoryPool_Retail@@QAEXJ@Z	MATCH	FreeHandle
-00c286f0	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	RELOCATION_MATCH	PartialDefragment
+00c286f0	?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z	RELOCATION_MATCH	GrowFreeArea
 00c287e0	??1CStackOwner_00c287e0@@QAE@XZ	RELOCATION_MATCH	??1CStackOwner_00c287e0@
 00c28a80	?InternalAllocateHandle@PKCHandleBasedMemoryPool@@QAEJXZ	RELOCATION_MATCH	InternalAllocateHandle
-00c28ae0	??0PKCHandleBasedMemoryPool@@QAE@XZ	RELOCATION_MATCH	??0CHandleBasedMemoryPool
+00c28ae0	??0PKCHandleBasedMemoryPool@@QAE@XZ	RELOCATION_MATCH	PKCHandleBasedMemoryPool
 00c28c20	?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z	RELOCATION_MATCH	Allocate
 00c28dc0	?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@
 00c28e50	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@
