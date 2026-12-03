@@ -14,3 +14,8 @@
 - **R3 (late include).** The GUILDSEAL opt-in must be the row's last include (it specializes a member already used by earlier
   headers; VC7.1 accepts that for a declared-only member, as many landed tests do). The header comment and an `#error` guard state
   the requirement. No precedent forbids it; the nf189 "no row-head pragma before the include" condition holds.
+
+## Coordinator (account A, 2026-12-03): R1, R2 and R3 confirmed
+All three were applied as written when SUBTITLE and GUILDSEAL landed (7f32875584): R1's #else shape and R2's nf398 reading rest on the
+measured includer OBJ EQUAL results, and R3's last-include requirement is enforced by the header's own `#error` guard. A later includer that
+breaks one of these fails its compile or its objeq; reverse the ruling then, not before.
