@@ -1,0 +1,4 @@
+Written before the run (P50PRED, unit isthingalive_dtor + NEW 0x00DA71E0):
+H -> U (owner 0x00E241B0 ported, same self, same 5 relocation pairs): 0 moves, 0 new or wider splits.
+U -> UN (NEW 0x00DA71E0, self ?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z in both PDB sets, all 15 pairs
+already in the table): 1 move, 0x00DA71E0 <unlanded/none> -> agree_pdb; 0 new or wider splits.

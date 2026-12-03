@@ -1,0 +1,28 @@
+00000000 <??1CIsThingAlive@NScript@@UAE@XZ>:
+pushl	%esi
+pushl	%edi
+movl	%ecx, %edi
+leal	0x4(%edi), %esi
+movl	$0x0, (%edi)
+movl	$0x0, (%esi)
+movl	0x8(%esi), %eax
+testl	%eax, %eax
+je	0x36 <??1CIsThingAlive@NScript@@UAE@XZ+0x36>
+decl	(%eax)
+movl	0x8(%esi), %eax
+cmpl	$0x0, (%eax)
+jne	0x36 <??1CIsThingAlive@NScript@@UAE@XZ+0x36>
+movl	0x8(%eax), %ecx
+calll	*0x4(%eax)
+movl	0x8(%esi), %eax
+pushl	%eax
+calll	0x33 <??1CIsThingAlive@NScript@@UAE@XZ+0x33>
+addl	$0x4, %esp
+movl	%esi, %ecx
+movl	$0x0, 0x4(%esi)
+movl	$0x0, 0x8(%esi)
+calll	0x4b <??1CIsThingAlive@NScript@@UAE@XZ+0x4b>
+movl	$0x0, (%edi)
+popl	%edi
+popl	%esi
+retl

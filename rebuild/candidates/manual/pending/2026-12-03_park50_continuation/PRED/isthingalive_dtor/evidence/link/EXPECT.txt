@@ -1,0 +1,11 @@
+Definer link expectations (written before the run), P50PRED 0x00DA71E0:
+- set 0 (HEAD): the HEAD objects of every landed definer of a symbol the new object defines (definer.tsv: 0x00E95380, 0x00CDDB40,
+  0x00CD4450, 0x004AA840, 0x004AB170, 0x00E241B0 (NoDuplicates ~CIsThingAlive), 0x00CDF160) + HEAD 0x00D6A360 (a landed row whose
+  object already emits a pick-any ??1CIsThingAlive beside that owner).
+  expected: >= 1 duplicate (??1CIsThingAlive@NScript@@UAE@XZ, 0x00D6A360 v 0x00E241B0: pre-existing at HEAD).
+- set 1 = set 0 + new 0x00DA71E0.                    expected: added 0.
+- control C = set 1 + Codex's archived 0x00DA71E0 object (a second GuardChatter definer). expected: added >= 1
+  (?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z).
+Unit run (written before the run): set 0 as above (HEAD owner 0x00E241B0); set 1 = the same with the PORTED owner 0x00E241B0 object
+in place of HEAD's + new 0x00DA71E0. expected: set 1 duplicates 0 (the ported owner is pick-any: the pre-existing 0x00D6A360 pair and
+the new row's pair both go); added 0.

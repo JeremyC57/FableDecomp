@@ -1,0 +1,8 @@
+00e241b0 NScript::CIsThingAlive::~CIsThingAlive RELOCATION_MATCH
+OK   0099a2e0 +47    split_fixable    ??1CBaseClass@@UAE@XZ   [landed: ??1CBase@@UAE@XZ,??1CBase@NParticleEngine@@QAE@XZ,??1CBase_0099a2e0@@QAE@XZ]
+OK   00bfe9bc +2f    agree_pdb        ??3@YAXPAX@Z
+OK   00e241b0 self   agree_pdb        ??1CIsThingAlive@NScript@@UAE@XZ
+OK   01238c8c +f     split_fixable    ??_7CScriptThing@@6B@   [landed: ??_7CEvent_00d97360@@6B@,??_7CEvent_00d9d8f0@@6B@,??_7CEvent_00da29b0@@6B@,??_7CEvent_00dca660@@6B@,??_7CEvent_00de8300@@6B@,??_7CEvent_00e39100@@6B@,??_7CEvent]
+OK   012c2ff4 +4d    agree_pdb        ??_7CPredicateBase@NScript@@6B@
+OK   012c32f0 +9     agree_pdb        ??_7CIsThingAlive@NScript@@6B@
+NAME_GATE PASS

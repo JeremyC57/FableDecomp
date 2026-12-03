@@ -1,0 +1,8 @@
+# leaf ??1CIsThingAlive@NScript@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?ReferenceIsThingAliveDestructor@?A0x6d4218c5@@YAXAAVCIsThingAlive@NScript@@@Z

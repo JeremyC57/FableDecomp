@@ -1,0 +1,18 @@
+00da71e0 NScript::CQ_MinionClifftopChaseScript::GuardChatter RELOCATION_MATCH
+OK   004aa840 +33    split_fixable    ??1CScriptThing@@UAE@XZ   [landed: ??1CScriptThing@@QAE@XZ,??1CScriptThingCopy@@UAE@XZ,??1CScriptThingParam@@UAE@XZ,??1CScriptThingRuntime@@UAE@XZ,??1ScriptMethods@@UAE@XZ,??1ScriptThingCopy@@QAE]
+OK   004aa900 +2f9   agree_pdb        ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+OK   004abe90 +1a    split_fixable    ??0CScriptThing@@QAE@ABV0@@Z   [landed: ??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z,??0CElement12_004abe90@@QAE@ABU0@@Z,??0CScriptThing@@QAE@PAX@Z,??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z,??0CSc]
+OK   0099a2e0 +59f   split_fixable    ??1CBaseClass@@UAE@XZ   [landed: ??1CBase@@UAE@XZ,??1CBase@NParticleEngine@@QAE@XZ,??1CBase_0099a2e0@@QAE@XZ]
+OK   0099eae0 +1b5   split_fixable    ??1CCharString@@QAE@XZ   [landed: ??1CCharString2@@QAE@XZ,??1CCharString@N006d41f0@@QAE@XZ,??1CCharString@NErase005dcf70@@QAE@XZ,??1CCharString@NFactory007f1b70@@QAE@XZ,??1CCharString@NManager00]
+OK   0099ebf0 +186   split_fixable    ??0CCharString@@QAE@PBDJ@Z   [landed: ??0CCharString2@@QAE@HH@Z,??0CCharString@@QAE@PBDH@Z,??0CCharString@NFactory007f1b70@@QAE@PBDH@Z,??0CCharString@X_006e11f0@@QAE@PBDH@Z,??0CRetailString@@QAE@PBD]
+OK   0099f600 +313   agree_pdb        ??H@YI?AVCCharString@@ABV0@PBD@Z
+OK   0099f690 +308   agree_pdb        ??H@YI?AVCCharString@@PBDABV0@@Z
+OK   00bfe9bc +58b   agree_pdb        ??3@YAXPAX@Z
+OK   00cb7920 +26    split_fixable    ?SetPredicate@CScriptBase@@QAEXABVCPredicateBase@NScript@@@Z   [landed: ?SetPredicate@CScriptBase@@QAEXAAUCIsThingConscious@@@Z,?_Cons_val_pair_EHeroMorphType_CEntry_v2@@YIXPAX@Z]
+OK   00cb7940 +126   split_fixable    ?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ   [landed: ?IsActiveThreadTerminating@@YIDPAUS@@@Z,?IsActiveThreadTerminating@CQR_EscortTraderScript@Row00e1e530@@QAE_NXZ,?IsActiveThreadTerminating@CQ_BanditCampScript@NS]
+OK   00cd4470 +5f6   split_fixable    ??1CTimer@@QAE@XZ   [landed: ??1CMember_00cd4470@@QAE@XZ,?Dtor@CTimer@@QAEXXZ]
+OK   00da71e0 self   agree_pdb        ?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z
+OK   01238c8c +56    split_fixable    ??_7CScriptThing@@6B@   [landed: ??_7CEvent_00d97360@@6B@,??_7CEvent_00d9d8f0@@6B@,??_7CEvent_00da29b0@@6B@,??_7CEvent_00dca660@@6B@,??_7CEvent_00de8300@@6B@,??_7CEvent_00e39100@@6B@,??_7CEvent]
+OK   012c32f0 +c     agree_pdb        ??_7CIsThingAlive@NScript@@6B@
+OK   0143e8f8 +10e   split_fixable    ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A   [landed: ?g_pGameScriptInterface@@3PAVCGameScriptInterface@@A,?g_pScriptTimerManager@@3PAUCTimerManager@@A]
+NAME_GATE PASS

@@ -1,0 +1,6 @@
+## set 0: 8 objects, duplicates 1 
+  DUP ??1CIsThingAlive@NScript@@UAE@XZ 00d6a360.obj 00e241b0.obj;
+## set 1: 9 objects, duplicates 2 
+  DUP ??1CIsThingAlive@NScript@@UAE@XZ 00d6a360.obj 00e241b0.obj;
+  DUP ??1CIsThingAlive@NScript@@UAE@XZ 00da71e0.obj 00e241b0.obj;
+## added by set 1: 0

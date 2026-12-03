@@ -1,0 +1,106 @@
+--- a/rebuild/include/engine/CTimer.h
++++ b/rebuild/include/engine/CTimer.h
+@@ -94,4 +94,15 @@
+ // The original timer uses interface slot 87 in this quest allocation; its destructor is a separate call.
+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+ #endif
++#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
++// Row 0x00DA71E0 CQ_MinionClifftopChaseScript::GuardChatter: the guard-comment timer expands RegisterTimer (slot 87),
++// DeregisterTimer (slot 88), SetTimer (slot 89) and GetTimer (slot 90) inline; operator== compares GetTime.
++#include "engine/CGameScriptInterfaceBase.h"
++extern CGameScriptInterfaceBase* pDSTGame;
++inline CTimer::CTimer() { TimerIndex=pDSTGame->RegisterTimer(); }
++inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
++inline CTimer& CTimer::operator=(long value) { pDSTGame->SetTimer(TimerIndex,value); return *this; }
++inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
++inline bool CTimer::operator==(long value) const { return GetTime()==value; }
++#endif
+ #endif // FABLE_ENGINE_CTIMER_H
+--- a/rebuild/include/engine/CScriptThing.h
++++ b/rebuild/include/engine/CScriptThing.h
+@@ -322,4 +322,14 @@
+ inline CScriptThing::~CScriptThing() { }
+ inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }
+ #endif
++#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
++// Row 0x00DA71E0 GuardChatter: the Guard argument's cleanup and the state query 0x004AAA90 (slot 13: AI_STATE_NONE on a null
++// PImp, else the thing's own state group type) expand inline.
++#include "engine/EAIStateGroupType.h"
++inline CScriptThing::~CScriptThing() {}
++inline EAIStateGroupType CScriptThing::GetCurrentStateGroupType() const {
++    if (PImp.IsNull()) return AI_STATE_NONE;
++    return PImp->GetCurrentStateGroupType();
++}
++#endif
+ #endif // FABLE_ENGINE_CSCRIPTTHING_H
+--- a/rebuild/include/engine/CIsThingAlive.h
++++ b/rebuild/include/engine/CIsThingAlive.h
+@@ -56,6 +56,35 @@
+ }
+ #endif
+ 
++#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
++// Row 0x00DA71E0 GuardChatter: the predicate temporary is built inline; its destructor body (0x00E241B0) expands the CScriptThing
++// member cleanup one level deep.
++#include "fable_compiler.h"
++namespace NScript {
++inline CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) {}
++}
++#ifdef _MSC_VER
++#pragma inline_depth(1)
++#endif
++// Inline-budget: the predicate destructor 0x00E241B0 expands its member's destructor one level.
++FABLE_FORCEINLINE NScript::CIsThingAlive::~CIsThingAlive() {}
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++#endif
++#ifdef FABLE_RETAIL_CISTHINGALIVE_DTOR_OWNER_P50
++// Owner row 0x00E241B0: the header's empty inline destructor (the body the GuardChatter block and the other script includers emit
++// as a pick-any COMDAT), member cleanup expanded one level.
++#ifdef _MSC_VER
++#pragma inline_depth(1)
++#endif
++// Inline-budget: the predicate destructor 0x00E241B0 expands its member's destructor one level.
++inline NScript::CIsThingAlive::~CIsThingAlive() {}
++#ifdef _MSC_VER
++#pragma inline_depth()
++#endif
++#endif
++
+ FABLE_STATIC_ASSERT_AT(30, sizeof(NScript::CIsThingAlive) == 0x10);
+ 
+ #endif // FABLE_RETAIL_NSCRIPT
+--- a/rebuild/include/engine/CQ_MinionClifftopChaseScript.h
++++ b/rebuild/include/engine/CQ_MinionClifftopChaseScript.h
+@@ -35,6 +35,11 @@
+     //   ProcessMission passes the comment by value). Declaration only, no layout change.
+     void GuardComment(CCharString comment);                              // 0x00DA8970
+ #endif
++#ifdef FABLE_RETAIL_MINION_GUARD_CHATTER_PASS29
++    // Row 0x00DA71E0: Ego_r.pdb / FableWin.pdb ?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z
++    // (spawned per guard by value). Declaration only, no layout change.
++    void GuardChatter(CScriptThing Guard);                               // 0x00DA71E0
++#endif
+     bool MapKeeperSaidDialog;                                            // +0x48
+     bool MissionFailed;                                                  // +0x49
+     bool MissionSucceeded;                                               // +0x4a
+--- /dev/null
++++ b/rebuild/include/engine/EAIStateGroupType.h
+@@ -0,0 +1,16 @@
++#ifndef FABLE_ENGINE_EAISTATEGROUPTYPE_H
++#define FABLE_ENGINE_EAISTATEGROUPTYPE_H
++// EAIStateGroupType enumerators (Ego_d.pdb LF_ENUM; CScriptThing::GetCurrentStateGroupType 0x004AAA90 returns 0 on a null thing;
++// GuardChatter 0x00DA71E0 compares 1 and 2). engine/fable_nscript_forward.h forward-declares the enum (MS extension); this
++// completes it.
++#include "engine/fable_nscript_forward.h"
++#if defined(_MSC_VER)
++enum EAIStateGroupType { AI_STATE_NONE=0, AI_STATE_FIGHTING=1, AI_STATE_FOLLOWING=2, AI_STATE_MISC=3 };
++#else
++// GNU: fable_nscript_forward.h defines an empty EAIStateGroupType; give the enumerators as typed constants.
++const EAIStateGroupType AI_STATE_NONE = EAIStateGroupType(0);
++const EAIStateGroupType AI_STATE_FIGHTING = EAIStateGroupType(1);
++const EAIStateGroupType AI_STATE_FOLLOWING = EAIStateGroupType(2);
++const EAIStateGroupType AI_STATE_MISC = EAIStateGroupType(3);
++#endif
++#endif // FABLE_ENGINE_EAISTATEGROUPTYPE_H

@@ -1,0 +1,16 @@
+symbol	target	first_offset	table_status	other_spellings_at_target
+??1CScriptThing@@UAE@XZ	004aa840	+33	present	6
+?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ	004aa900	+2f9	present	0
+??0CScriptThing@@QAE@ABV0@@Z	004abe90	+1a	present	10
+??1CBaseClass@@UAE@XZ	0099a2e0	+86	present	3
+??1CCharString@@QAE@XZ	0099eae0	+1b5	present	52
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	+186	present	10
+??H@YI?AVCCharString@@ABV0@PBD@Z	0099f600	+313	present	0
+??H@YI?AVCCharString@@PBDABV0@@Z	0099f690	+308	present	0
+??3@YAXPAX@Z	00bfe9bc	+72	present	0
+?SetPredicate@CScriptBase@@QAEXABVCPredicateBase@NScript@@@Z	00cb7920	+26	present	1
+?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ	00cb7940	+42	present	6
+??1CTimer@@QAE@XZ	00cd4470	+5f6	present	1
+??_7CScriptThing@@6B@	01238c8c	+56	present	18
+??_7CIsThingAlive@NScript@@6B@	012c32f0	+c	present	0
+?pDSTGame@@3PAVCGameScriptInterfaceBase@@A	0143e8f8	+94	present	2
