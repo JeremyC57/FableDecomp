@@ -1673,3 +1673,6 @@ date	account	item	kind	status	note
 2026-12-03	B	0x008FA800	author	claimed	next50 (owner 2026-12-03: "a new set of the closest 50 parked rows ... so codex gets it correct the first time"); written by account A; brief pending/2026-12-03_codex_next50/README.md
 2026-12-03	B	0x00919240	author	claimed	next50 (owner 2026-12-03: "a new set of the closest 50 parked rows ... so codex gets it correct the first time"); written by account A; brief pending/2026-12-03_codex_next50/README.md
 2026-12-03	A	p50-QUESTBAR park50 audit fix: 0x0064FDB4 onto the NPlayerGui_Graphics.h GFToScreen opt-in	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
+2026-12-03	A	p50-AUDITHDR park50 audit fixes: 0x00490494 / 0x0064A9C8 size bodies through header opt-ins	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
+2026-12-03	A	p50-AUDITHDR park50 audit fixes: 0x00490494 / 0x0064A9C8 size bodies through header opt-ins	naming	done	park50 continuation landing 2026-12-03 (verifier cleared)
+2026-12-03	A	wfm3 pool 1: matched parked rows (0x0082AFA0 0x008637D0 0x00973900 0x00CBF29F 0x00490494 0x00524EC0 0x0064822A 0x006A40D0 0x006CBAC0 0x007348C0 0x007B5E50 0x008DE7A0 0x008DFB00 0x008FC050)	author	released	round closed (wfm3 / wfr2 finished 2026-12-01); its rows are finished by the park50 continuation or stay parked

@@ -1,10 +1,6 @@
 // 0064a9c8 NPlayerGui::CDrawGuildSeal::DisplayNextMessage
 // Leaf: ?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ
 // Flags: none
-#ifdef _MSC_VER
-#pragma optimize("y",off)
-#pragma optimize("s",on)
-#endif
 #define FABLE_RETAIL_STLP_QUEUE
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -53,6 +49,8 @@
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_SELECTEDOWNED
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+// The leaf calls the out-of-line std::bitset<274>::test at 0x00410DE0 (its owner's speed body, 63 bytes): declared only here,
+// defined by the last include below.
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
@@ -78,7 +76,6 @@
 #define FABLE_RETAIL_TARGET_INFO_PASS30
 #define FABLE_RETAIL_CTHING_HASTC_SPEED_OWNER_PASS27
 #define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
-#define FABLE_RETAIL_STLP_THING_BITSET_SPEED_OWNER_PASS26
 #define FABLE_RETAIL_GUILDSEAL_STL_OWNERS_PASS30
 #define FABLE_RETAIL_DISPLAYNEXTMESSAGE_PASS30
 #define FABLE_RETAIL_STLP_DEQUE_PASS22_POP
@@ -106,15 +103,6 @@
 #endif
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
-#ifdef _MSC_VER
-#pragma optimize("s",off)
-#pragma optimize("ty",on)
-#endif
-#include "stlport/fable_thing_bitset.h"
-#ifdef _MSC_VER
-#pragma optimize("y",off)
-#pragma optimize("s",on)
-#endif
 #include "engine/EEnginePrimitiveType.h"
 #include "engine/C2DVector.h"
 #include "engine/CRGBColour.h"
@@ -144,6 +132,9 @@
 #include "engine/CSoundInit.h"
 #include "engine/NGameText_CDataBank.h"
 #include "engine/CGameScriptInterface.h"
+// Last include: the speed-mode out-of-line std::bitset<274>::test owner body (0x00410DE0), after every header that uses it.
+#define FABLE_RETAIL_STLP_THING_BITSET_TEST_SPEED_LATE_P50
+#include "stlport/fable_thing_bitset.h"
 
 // Descriptive: 0129D25C is the read-only failed sample ID. This spelling is already bound by 006D1E30.
 extern const unsigned long INVALID_SAMPLE_ID;

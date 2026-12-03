@@ -1,0 +1,25 @@
+00490494 CSubtitleRenderer::DrawPreparePrimitivesForEngine RELOCATION_MATCH
+OK   004057a0 +17c   agree_pdb        ?ReleaseData@?$CCountedPointer@VCFontBank@@@@QAEXXZ
+OK   0040d2a0 +2dd   split_fixable    ?Get@CUserProfileManager@@SIAAV1@XZ   [landed: ?GFGetSaveGameDirectoryName@@YG?AVCWideString@@XZ,?GetUserProfileManager@NUISystem@@YIPAUCUserProfileManager@1@XZ,@Dest_val_music_resolve@4]
+OK   0041be70 +3f9   agree_pdb        ?Clear@CEnginePrimitiveHandle@@QAEXXZ
+OK   00434870 +2e    agree_pdb        ?Update@CFadeInFadeOutBase@@QAEXM@Z
+OK   00438570 +305   split_fixable    ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ   [landed: ?PeekGuiDef@@YIPAUGuiOracleDefView@@XZ,?PeekGuiDef@@YIPAUPlayerGuiDefNative@@XZ,?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ,?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ]
+OK   0043f360 +408   agree_std        ??$for_each@PAVCEnginePrimitiveHandle@@V?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@@std@@YI?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@PAVCEnginePrimitiveHandle@@0V10@@Z
+OK   0048dbc3 +223   agree_pdb        ?GetBlackBarHeight@CSubtitleRenderer@@ABEMXZ
+OK   0048e062 +188   agree_pdb        ?GetTextWidthFromText@CSubtitleRenderer@@ABEMABVCWideString@@ABVCFontBank@@@Z
+OK   0048e78e +385   agree_pdb        ?DrawButtonGraphics@CSubtitleRenderer@@AAE_NABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@_N@Z
+OK   0048faa0 +27d   agree_pdb        ?DrawTextBox@CSubtitleRenderer@@AAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@@Z
+OK   0048fab6 +2ab   agree_pdb        ?DrawButtonText@CSubtitleRenderer@@AAE_NABVC2DVector@@_N@Z
+OK   004900f5 +ab    agree_pdb        ?DrawTextPrimitives@CSubtitleRenderer@@AAE?AVC2DBoxF@@ABVCEnginePrimitivePrepareInfo@@ABV2@1@Z
+OK   00490494 self   agree_pdb        ?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+OK   009bedc0 +316   agree_pdb        ?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ
+OK   009e1e10 +191   agree_pdb        ?GFVXToAX@@YIMM@Z
+OK   009e1e40 +216   agree_pdb        ?GFVYToAY@@YIMM@Z
+OK   009e1e70 +121   agree_pdb        ?GFVBoxToABox@@YIXABVC2DBoxF@@AAV1@@Z
+OK   009e2c80 +172   agree_pdb        ?GetFont@CFontManager@@QAE?AV?$CCountedPointer@VCFontBank@@@@ABVCCharString@@@Z
+OK   013961e8 +1f2   split_fixable    ?VIRTUAL_SCREEN_WIDTH@@3NA   [landed: ?g_DeprecatedScreenWidth_013961e8@@3NA,?g_ProgressScreenWidth@@3NA,?g_VirtualScreenWidth@@3NA,?g_VirtualWidth@@3NA,?g_virtualScreenWidth@@3NA]
+OK   013961f0 +20e   split_fixable    ?VIRTUAL_SCREEN_HEIGHT@@3NA   [landed: ?g_DeprecatedScreenHeight_013961f0@@3NA,?g_ProgressScreenHeight@@3NA,?g_VirtualHeight@@3NA,?g_virtualScreenHeight@@3NA]
+DEBT 013b838c +161   agree_unverified ?PFontManager@@3PAVCFontManager@@A
+OK   013b8390 +30b   agree_pdb        ?GPDisplayManager@@3PAVCDisplayManager@@A
+OK   013b86a0 +61    split_fixable    ?PMainGameComponent@CMainGameComponent@@1PAV1@A   [landed: ?Game_013b86a0@@3PAUGame@@A,?g_pApplication@@3PAUCApplication@@A,?g_pWorld@@3PAVCWorld@@A]
+NAME_GATE PASS

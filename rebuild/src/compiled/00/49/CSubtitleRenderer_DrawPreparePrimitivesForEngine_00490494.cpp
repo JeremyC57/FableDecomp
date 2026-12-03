@@ -38,6 +38,7 @@
 #define FABLE_RETAIL_C2DBOXF_EXTENTS
 #define FABLE_RETAIL_CUSERPROFILEMANAGER
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING_SIZE_BODY_P50
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
@@ -62,11 +63,7 @@
 #include "engine/CMainGameComponent.h"
 #include "engine/CWorld.h"
 #include "engine/CGameScriptInterface.h"
-#ifdef _MSC_VER
-#pragma optimize("s",on)
-#pragma optimize("y",off)
-#endif
-// The native 0048DB35 owner is the 17-byte size-optimized IsSubtitlingEnabled.
+// The native 0048DB35 owner is the 17-byte size-optimized IsSubtitlingEnabled (FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING_SIZE_BODY_P50).
 #include "engine/CUserProfileManager.h"
 #include "engine/CEnginePrimitivePrepareInfo.h"
 #define FABLE_RETAIL_STLP_MEM_FUN_REF_ORIGINAL_PASS22

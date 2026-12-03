@@ -364,7 +364,13 @@ public:
     // VOLUME blocks. Retail offsets = Ego_r.pdb before the first vector (UseNewProfileValues +0x0C, SubtitlingEnabled +0x0D) and Ego_r.pdb
     // - 4 after it (SubtitlingEnabledNewProfile +0xD1 there, +0xCD in retail). Layout-only block: not combinable with the other layout
     // opt-ins (own pads).
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING_SIZE_BODY_P50
+    // Nested opt-in (park50 P50AUDIT, 2026-12-03, row 0x00490494 CSubtitleRenderer::DrawPreparePrimitivesForEngine): the same inline,
+    // defined after the class (below) so its pick-any COMDAT is compiled as the owner 0x0048DB35's size-optimised TU compiles it.
+    inline bool IsSubtitlingEnabled() const;
+#else
     bool IsSubtitlingEnabled() const { return UseNewProfileValues ? SubtitlingEnabledNewProfile : SubtitlingEnabled; }
+#endif
     unsigned char _pad_sub_0x00[0xc];                                    // vptr, CBaseClass, ProfileName
     bool UseNewProfileValues;                                            // +0x0c
     bool SubtitlingEnabled;                                              // +0x0d
@@ -390,4 +396,16 @@ public:
     float HUDAlphaNewProfile;                                            // +0xe0
 #endif
 };
+#if defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING) && defined(FABLE_RETAIL_CUSERPROFILEMANAGER_SUBTITLING_SIZE_BODY_P50)
+// (same park50 opt-in) Fidelity: scaffolding, not retail. Callers still see the body, and VC7.1 emits the inline as a pick-any COMDAT
+// (retail calls it out of line, e.g. from 0x00490494). Under a /O2 TU that copy is 18 bytes against the owner 0x0048DB35's 17
+// (`cmp byte [ecx+0Ch],0`, a size-optimised TU). The advisor pick-any rule (EXTRA_RULES 2026-11-20 size-pragma scaffolding) needs the
+// owner's body, so the definition is compiled under that TU's optimize("s", on), then the command-line settings are restored. Same body.
+// Owner check: row 0x0048DB35 sets `#pragma optimize("s",on)` itself (catalog flags /O2 /Oy /W3). `#pragma optimize("", on)` below
+// returns to the command-line settings (VC7.1 has no push / pop for optimize), so a row that uses this opt-in must not carry a row-head
+// optimize pragma before its include of this header (nf189); it sets its own size pragmas after its includes.
+#pragma optimize("s", on)
+inline bool CUserProfileManager::IsSubtitlingEnabled() const { return UseNewProfileValues ? SubtitlingEnabledNewProfile : SubtitlingEnabled; }
+#pragma optimize("", on)
+#endif
 #endif

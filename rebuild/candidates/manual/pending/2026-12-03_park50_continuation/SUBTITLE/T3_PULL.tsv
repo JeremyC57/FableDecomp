@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+# none: T3_PORT_QUEUE.tsv does not name 0x00490494 or the owners it cites (0x0048DB35 / 0x00410DE0) (grep -i, every column, 2026-12-03 ~02:12Z); no HOLDS.tsv line; newest claim B `done`

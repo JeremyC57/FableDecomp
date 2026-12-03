@@ -1,0 +1,25 @@
+## 00490494 # leaf ?DrawPreparePrimitivesForEngine@CSubtitleRenderer@@QAEXABVCEnginePrimitivePrepareInfo@@@Z 
+  NOADDR  NOADDR  -  -  pickany  18  -  n  n  ??0C2DVector@@QAE@MM@Z
+  NOADDR  NOADDR  -  -  pickany  18  -  n  n  ??0C2DExtentsF@@QAE@MM@Z
+  NOADDR  NOADDR  -  -  pickany  3  -  n  n  ??0C2DBoxF@@QAE@XZ
+  NOADDR  NOADDR  -  -  pickany  6  -  n  n  ?GetWidth@C2DBoxF@@QBEMXZ
+  NOADDR  NOADDR  -  -  pickany  7  -  n  n  ?GetHeight@C2DBoxF@@QBEMXZ
+  EQ  EQ  0041a7e0  b  pickany  39  39  n  n  ??0C2DBoxF@@QAE@ABVC2DVector@@ABVC2DExtentsF@@@Z
+  EQ  EQ  00434870  a,b  pickany  95  95  y  y  ?Update@CFadeInFadeOutBase@@QAEXM@Z
+  NOADDR  NOADDR  -  -  pickany  16  -  n  n  ?IsFlagSet@CSubtitleRenderer@@QBE_NW4ESubtitleFlag@@@Z
+  NOADDR  NOADDR  -  -  pickany  7  -  n  n  ?IsDisplayingText@CSubtitleRenderer@@QBE_NXZ
+  NOADDR  NOADDR  -  -  pickany  7  -  n  n  ?IsInCutscene@CSubtitleRenderer@@QBE_NXZ
+  NOADDR  NOADDR  -  -  pickany  6  -  n  n  ?Get@CMainGameComponent@@SIPAV1@XZ
+  NOADDR  NOADDR  -  -  pickany  7  -  n  n  ?IsPaused@CWorld@@QBE_NXZ
+  NOADDR  NOADDR  -  -  pickany  4  -  n  n  ?GetGameScriptInterface@CWorld@@QBEAAVCGameScriptInterface@@XZ
+  EQ  EQ  0048db35  b  pickany  17  17  n  n  ?IsSubtitlingEnabled@CUserProfileManager@@QBE_NXZ
+  NOADDR  NOADDR  -  -  pickany  3  -  n  n  ?begin@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+  NOADDR  NOADDR  -  -  pickany  4  -  n  n  ?end@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEPAVCEnginePrimitiveHandle@@XZ
+  NOADDR  NOADDR  -  -  pickany  3  -  n  n  ??D?$scoped_ptr@VCWorld@@@boost@@QBEAAVCWorld@@XZ
+  NOADDR  NOADDR  -  -  pickany  3  -  n  n  ??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ
+  EQ  EQ  004057a0  a,b  pickany  53  53  y  y  ?ReleaseData@?$CCountedPointer@VCFontBank@@@@QAEXXZ
+  NOADDR  NOADDR  -  -  pickany  11  -  n  n  ??0?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@QAE@P8CEnginePrimitiveHandle@@AEXXZ@Z
+  NOADDR  NOADDR  -  -  pickany  4  -  n  n  ?PeekWorld@CMainGameComponent@@QBEABVCWorld@@XZ
+  NOADDR  NOADDR  -  -  pickany  4  -  n  n  ?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ
+  NOADDR  NOADDR  -  -  pickany  53  -  n  n  ??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+  NOADDR  NOADDR  -  -  pickany  5  -  n  n  ??$mem_fun_ref@XVCEnginePrimitiveHandle@@@std@@YI?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@P8CEnginePrimitiveHandle@@AEXXZ@Z

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0064a9c8   RELOCATION_MATCH PASS   DisplayNextMessage
+
+WINS: 1
+  0064a9c8 RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ
