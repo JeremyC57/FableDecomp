@@ -3653,7 +3653,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4166	cx11	0143cd54	?g_screenWidth@@3IA	closed	
 4167	cx11	0143cd60	?g_screenHeight@@3IA	closed	
 4168	cx11	0143e684	?_GetReadingString@@3P6GIPAUHIMC__@@IPAGPAH2PAI@ZA	closed	
-4170	cx11	00c68510	?SetSourceProperty_00c68510@CEaxSource@@QAEJKPBXKPAPAUSEaxEvent@@@Z	open	?SetSourceProperty_00c68510@CEAXBuffer@@QAEJKPBXKPAPAU_CHANGES@@@Z
+4170	cx11	00c68510	?SetSourceProperty_00c68510@CEaxSource@@QAEJKPBXKPAPAUSEaxEvent@@@Z	open	?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z
 4171	cx11	00c68f90	?SetEffectProperty_00c68f90@CEaxContext@@QAEJKKPBXKPAPAUSEaxEvent@@@Z	open	?SetEffectProperty_00c68f90@CEAXListener@@QAEJKKPBXKPAPAU_CHANGES@@@Z
 4172	cx11	00c6c0f0	?Process@CSalIIRFilter@@QAEXPAF@Z	closed	
 4173	cx11	00c6c530	?Process@CSalIIRFilter@@QAEXPAFPBF@Z	closed	

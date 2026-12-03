@@ -1,0 +1,4 @@
+len 76 76 raw EQUAL relocs SAME offsets/types 2 2
+  reloc +2d DISP32: ?SetSourceProperty_00c68510@CEAXBuffer@@QAEJKPBXKPAPAU_CHANGES@@@Z -> ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z
+  reloc +40 DISP32: ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z -> ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z
+drectve EQUAL

@@ -38081,10 +38081,8 @@ _EAX_REVERB_EFFECT	012b94b8	00c68f90
 ?GetSquaredDistanceBetweenThings@@YIMABVCScriptThing@@0@Z	00cbe583	00d37530
 _COS_45	013bad6c	0121ee10
 ?g_CStatic_00c5d0a0_0143bf68@@3UCStatic_00c5d0a0@@A	0143bf68	01224c00
-?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z	00c51a20	00c51f00
-?SetSourceProperty_00c68510@CEAXBuffer@@QAEJKPBXKPAPAU_CHANGES@@@Z	00c68510	00c51f00
+?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z	00c51a20	00c52980
 ?GetDescriptor@COwner@@QAEPAUCDescriptor@@XZ	00c3c4a0	00c3f510
-?SetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z	00c51f00	00c597e0
 ?Process@CVoiceFilter@@QAEXPAFK@Z	00c6b9d0	00c5afc0
 ?ProcessRamped@CVoiceFilter@@QAEXPAFK@Z	00c6bae0	00c5afc0
 ?g_smallObjectLightCacheDiameter_0122dcdc@@3MB	0122dcdc	00b46b90
@@ -40872,3 +40870,5 @@ _CODA_SetOutputConfig@8	00c335c0	00c1c620
 ?UpdateSourcePositions@CAudioResources@@QAEXXZ	00c1c460	00c1c620
 ?SetHeadphones@CAudioResources@@QAEX_N@Z	00c1c620	00c10d40
 ?Update@CAudioResources@@QAEXXZ	00c1c6a0	00c12880
+?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z	00c51f00	00c597e0
+?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z	00c68510	00c51f00

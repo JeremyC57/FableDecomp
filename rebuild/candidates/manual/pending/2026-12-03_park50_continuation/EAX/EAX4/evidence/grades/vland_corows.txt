@@ -1,0 +1,37 @@
+## co-rows h_ns (01:21:49Z)
+00c51f00 WARN SHARED_HEADER_AVAILABLE CEAXBuffer (engine/CEAXBuffer.h)
+00c51f00 RELOCATION_MATCH PASS SetVoiceProperty
+00c68510 RELOCATION_MATCH PASS SetSourceProperty_00c68510
+00c597e0 RELOCATION_MATCH PASS SetEAXProperty
+## co-rows h_st (01:21:52Z)
+00c51f00 WARN SHARED_HEADER_AVAILABLE CEAXBuffer (engine/CEAXBuffer.h)
+00c51f00 HEADER_POLICY - SetVoiceProperty
+00c68510 RELOCATION_MATCH PASS SetSourceProperty_00c68510
+00c597e0 RELOCATION_MATCH PASS SetEAXProperty
+## co-rows f_ns (01:31:10Z)
+00c51f00 WARN RELOC_NAME: ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z -> 00c68510 labelled 'CEAXBuffer::SetSourceProperty_00c68510'
+00c51f00 WARN RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c51f00 WARN STANDIN_LEAF ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z (catalog CEAXManager::SetVoiceProperty; names another function)
+00c51f00 RELOCATION_MATCH PASS SetVoiceProperty
+00c68510 RELOCATION_MATCH PASS SetSourceProperty_00c68510
+00c597e0 WARN RELOC_NAME: ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z -> 00c51f00 labelled 'CEAXManager::SetVoiceProperty'
+00c597e0 WARN STANDIN_LEAF ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z (catalog CCodaVoice::SetEAXProperty; names another function)
+00c597e0 RELOCATION_MATCH PASS SetEAXProperty
+## co-rows f_st (01:31:14Z)
+00c51f00 WARN RELOC_NAME: ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z -> 00c68510 labelled 'CEAXBuffer::SetSourceProperty_00c68510'
+00c51f00 WARN RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c51f00 RELOC_IDENTITY - SetVoiceProperty
+00c68510 RELOCATION_MATCH PASS SetSourceProperty_00c68510
+00c597e0 WARN RELOC_NAME: ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z -> 00c51f00 labelled 'CEAXManager::SetVoiceProperty'
+00c597e0 RELOC_IDENTITY - SetEAXProperty
+## co-rows f_stsh (01:31:19Z)
+00c51f00 WARN RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c51f00 RELOC_IDENTITY - SetEAX4Source
+00c68510 RELOCATION_MATCH PASS EAX4Source
+00c597e0 RELOCATION_MATCH PASS EAXSet
+## co-rows mutU (01:29:39Z)
+00c597e0 DIFFER(55v55) FAIL SetEAXProperty
+## co-rows mutO (01:29:45Z)
+00c51f00 DIFFER(74v76) FAIL SetVoiceProperty
+## co-rows mutO (final harness row, overlay CCodaEAX.h with ProcessChanges(lpChanges, 0)) (01:39:40Z)
+00c51f00 DIFFER(74v76) FAIL SetVoiceProperty

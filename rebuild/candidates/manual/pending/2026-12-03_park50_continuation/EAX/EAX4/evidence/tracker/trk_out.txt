@@ -1,0 +1,18 @@
+START 01:33:25 tables 01:07:02 
+trk H rc=0 01:33:31
+trk U rc=0 01:33:38
+trk UN rc=0 01:33:45
+## H -> U
+MOVES 2
+  00c51f00	agree_unverified -> agree_descriptive	spellings 1 -> 1
+  00c68510	standin -> agree_descriptive	spellings 1 -> 1
+changed, same status 1
+  00c597e0	agree_descriptive	spellings 1 -> 1
+new or wider splits 0
+## U -> UN
+MOVES 1
+  00c51f50	None -> agree_descriptive	spellings None -> 1
+changed, same status 0
+new or wider splits 0
+END 01:33:46 tables 01:07:02 
+## P50EAX tables note: the UN tracker sandbox kept the old 00c597e0 style line beside the new one (no REMOVE applied); the old spelling is no longer bound or self anywhere, so the status read is the same

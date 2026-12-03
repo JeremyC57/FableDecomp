@@ -1,0 +1,35 @@
+00c68510 CEAXBuffer::EAX4Source RELOCATION_MATCH
+DEBT 00c60410 +e     split_unknown    ?ClearEvents@CEAXListener@@QAEXXZ   [landed: ?DeleteChangesList@CEAXListener@@QAEXXZ]
+DEBT 00c647b0 +89    agree_unverified ?SetObstructionParameters@CEAXBuffer@@QAEJPBU_EAXOBSTRUCTIONPROPERTIES@@@Z
+DEBT 00c64840 +a2    agree_unverified ?SetOcclusionParameters@CEAXBuffer@@QAEJPBU_EAXOCCLUSIONPROPERTIES@@@Z
+DEBT 00c64940 +bb    agree_unverified ?SetExclusionParameters@CEAXBuffer@@QAEJPBU_EAXEXCLUSIONPROPERTIES@@@Z
+DEBT 00c649c0 +d6    agree_unverified ?SetDirect@CEAXBuffer@@QAEJJ@Z
+DEBT 00c64a00 +f4    agree_unverified ?SetDirectHF@CEAXBuffer@@QAEJJ@Z
+DEBT 00c64a40 +11a   agree_unverified ?SetRoom@CEAXBuffer@@QAEJJ@Z
+DEBT 00c64a80 +140   agree_unverified ?SetRoomHF@CEAXBuffer@@QAEJJ@Z
+DEBT 00c64ac0 +166   agree_unverified ?SetObstruction@CEAXBuffer@@QAEJJ@Z
+DEBT 00c64b00 +18c   agree_unverified ?SetObstructionLFRatio@CEAXBuffer@@QAEJM@Z
+DEBT 00c64b70 +1b2   agree_unverified ?SetOcclusion@CEAXBuffer@@QAEJJ@Z
+DEBT 00c64bb0 +1d8   agree_unverified ?SetOcclusionLFRatio@CEAXBuffer@@QAEJM@Z
+DEBT 00c64c10 +1fe   agree_unverified ?SetOcclusionRoomRatio@CEAXBuffer@@QAEJM@Z
+DEBT 00c64c70 +224   agree_unverified ?SetOcclusionDirectRatio@CEAXBuffer@@QAEJM@Z
+DEBT 00c64cd0 +24a   agree_unverified ?SetExclusion@CEAXBuffer@@QAEJJ@Z
+DEBT 00c64d10 +270   agree_unverified ?SetExclusionLFRatio@CEAXBuffer@@QAEJM@Z
+DEBT 00c64d70 +296   agree_unverified ?SetOutsideVolumeHF@CEAXBuffer@@QAEJJ@Z
+DEBT 00c64db0 +2bc   agree_unverified ?SetDopplerFactor@CEAXBuffer@@QAEJM@Z
+DEBT 00c64e20 +2e2   agree_unverified ?SetRolloffFactor@CEAXBuffer@@QAEJM@Z
+DEBT 00c64e90 +308   agree_unverified ?SetRoomRolloffFactor@CEAXBuffer@@QAEJM@Z
+DEBT 00c64f00 +32e   agree_unverified ?SetAirAbsorptionFactor@CEAXBuffer@@QAEJM@Z
+DEBT 00c64f70 +354   agree_unverified ?SetFlags@CEAXBuffer@@QAEJK@Z
+DEBT 00c64fb0 +37b   agree_unverified ?SetSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCESENDPROPERTIES@@K@Z
+DEBT 00c65170 +3a2   agree_unverified ?SetAllSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEALLSENDPROPERTIES@@K@Z
+DEBT 00c65450 +3c9   agree_unverified ?SetOcclusionSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEOCCLUSIONSENDPROPERTIES@@K@Z
+DEBT 00c65690 +3f0   agree_unverified ?SetExclusionSendParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEEXCLUSIONSENDPROPERTIES@@K@Z
+DEBT 00c65870 +417   agree_unverified ?SetActiveFXSlotID@CEAXBuffer@@QAEJPBU_GUID@@K@Z
+DEBT 00c65a00 +55    agree_unverified ?CommitEAX3@CEAXBuffer@@QAEHXZ
+DEBT 00c67c00 +44    agree_unverified ?SetAllParameters@CEAXBuffer@@QAEJPBU_EAXSOURCEPROPERTIES@@@Z
+DESC 00c68510 self   agree_unverified ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z
+FAIL SHARED_HEADER_AVAILABLE (test) CCodaObjectBase: #include "engine/CCodaObjectBase.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEAXListener: #include "engine/CEAXListener.h"
+FAIL SHARED_HEADER_AVAILABLE (test) CEAXBuffer: #include "engine/CEAXBuffer.h"
+NAME_GATE FAIL (3)

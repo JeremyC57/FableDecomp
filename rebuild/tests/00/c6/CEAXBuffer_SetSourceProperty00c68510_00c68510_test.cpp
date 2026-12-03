@@ -333,7 +333,7 @@ public:
  EAXSOURCEPROPERTIES m_defaultProperties,m_deferred;
  unsigned char Opaque250[0x170];
  EaxLong CommitDeferredSettings();
- EaxLong SetSourceProperty_00c68510(EaxULong,const void*,EaxULong,_CHANGES**);
+ EaxLong EAX4Source(EaxULong,const void*,EaxULong,_CHANGES**);
  EaxLong SetAllParameters(const EAXSOURCEPROPERTIES*); // 00c67c00
  EaxLong SetObstructionParameters(const EAXOBSTRUCTIONPROPERTIES*); // 00c647b0
  EaxLong SetOcclusionParameters(const EAXOCCLUSIONPROPERTIES*); // 00c64840
@@ -364,9 +364,9 @@ public:
 };
 #endif
 
-// CEAXBuffer::SetSourceProperty_00c68510(unsigned long,void const *,unsigned long,_CHANGES * *) -- dispatch EAX 4 source updates and return committed notifications.
-// Leaf: ?SetSourceProperty_00c68510@CEAXBuffer@@QAEJKPBXKPAPAU_CHANGES@@@Z
-EaxLong CEAXBuffer::SetSourceProperty_00c68510(EaxULong property,const void* value,EaxULong size,_CHANGES** events)
+// CEAXBuffer::EAX4Source(unsigned long,void const *,unsigned long,_CHANGES * *) -- dispatch EAX 4 source updates and return committed notifications.
+// Leaf: ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z
+EaxLong CEAXBuffer::EAX4Source(EaxULong property,const void* value,EaxULong size,_CHANGES** events)
 {
  EaxLong result=-3;
  m_pContext->ClearEvents();
@@ -556,18 +556,18 @@ int main(){CEAXListener context;CEAXBuffer source;source.m_pContext=&context;Che
  for(unsigned int index=0;index<sizeof(Cases)/sizeof(Cases[0]);++index){
  const CaseRecord& c=Cases[index];
  ResetTest();property=c.property;size=c.size;value=payload.bytes;events=&InitialEvent;context.m_lastError=97;
- assert(source.SetSourceProperty_00c68510(property,value,size,&events)==0);assert(Clears==1&&Commits==1&&events==&CommittedEvent);assert(SetterCalls==(c.kind!=0));
+ assert(source.EAX4Source(property,value,size,&events)==0);assert(Clears==1&&Commits==1&&events==&CommittedEvent);assert(SetterCalls==(c.kind!=0));
  if(c.kind){assert(SeenCase==(int)c.property);if(c.kind==2||c.kind==3)assert(SeenPointer==payload.bytes);else assert(!memcmp(SeenValue,payload.bytes,c.size));if(c.kind==3)assert(SeenSize==size);if(c.kind==4)assert(SeenFlags==1);}
  ResetTest();property=c.property|0x80000000UL;events=&InitialEvent;
- assert(source.SetSourceProperty_00c68510(property,value,size,&events)==0);assert(Clears==1&&Commits==0&&events==&InitialEvent);assert(SetterCalls==(c.kind!=0));
+ assert(source.EAX4Source(property,value,size,&events)==0);assert(Clears==1&&Commits==0&&events==&InitialEvent);assert(SetterCalls==(c.kind!=0));
  if(c.kind){
- ResetTest();property=c.property;value=0;size=c.size;events=&InitialEvent;assert(source.SetSourceProperty_00c68510(property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
- ResetTest();value=payload.bytes;size=c.size-1;events=&InitialEvent;assert(source.SetSourceProperty_00c68510(property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
- ResetTest();size=c.size;SetterResult=-12;events=&InitialEvent;assert(source.SetSourceProperty_00c68510(property,value,size,&events)==-12);assert(SetterCalls==1&&!Commits&&events==&InitialEvent);
- ResetTest();CommitResult=-13;events=&InitialEvent;assert(source.SetSourceProperty_00c68510(property,value,size,&events)==-13);assert(SetterCalls==1&&Commits==1&&events==&InitialEvent);
- ResetTest();property=c.property|0x80000000UL;SetterResult=3;events=&InitialEvent;assert(source.SetSourceProperty_00c68510(property,value,size,&events)==3);assert(Commits==0&&events==&InitialEvent);
- ResetTest();property=c.property;size=c.size+16;CommitResult=5;events=&InitialEvent;assert(source.SetSourceProperty_00c68510(property,value,size,&events)==5);assert(SetterCalls==1&&Commits==1&&events==&CommittedEvent);if(c.kind==3)assert(SeenSize==size);
+ ResetTest();property=c.property;value=0;size=c.size;events=&InitialEvent;assert(source.EAX4Source(property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
+ ResetTest();value=payload.bytes;size=c.size-1;events=&InitialEvent;assert(source.EAX4Source(property,value,size,&events)==-3);assert(Clears==1&&!SetterCalls&&!Commits&&events==&InitialEvent);
+ ResetTest();size=c.size;SetterResult=-12;events=&InitialEvent;assert(source.EAX4Source(property,value,size,&events)==-12);assert(SetterCalls==1&&!Commits&&events==&InitialEvent);
+ ResetTest();CommitResult=-13;events=&InitialEvent;assert(source.EAX4Source(property,value,size,&events)==-13);assert(SetterCalls==1&&Commits==1&&events==&InitialEvent);
+ ResetTest();property=c.property|0x80000000UL;SetterResult=3;events=&InitialEvent;assert(source.EAX4Source(property,value,size,&events)==3);assert(Commits==0&&events==&InitialEvent);
+ ResetTest();property=c.property;size=c.size+16;CommitResult=5;events=&InitialEvent;assert(source.EAX4Source(property,value,size,&events)==5);assert(SetterCalls==1&&Commits==1&&events==&CommittedEvent);if(c.kind==3)assert(SeenSize==size);
  }
  }
- ResetTest();property=0x7fffffffUL;size=160;value=payload.bytes;events=&InitialEvent;assert(source.SetSourceProperty_00c68510(property,value,size,&events)==-3);assert(Clears==1&&!Commits&&!SetterCalls&&events==&InitialEvent);
+ ResetTest();property=0x7fffffffUL;size=160;value=payload.bytes;events=&InitialEvent;assert(source.EAX4Source(property,value,size,&events)==-3);assert(Clears==1&&!Commits&&!SetterCalls&&events==&InitialEvent);
 puts("00c68510_TEST PASS");return 0;}

@@ -218180,7 +218180,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c597e0'
-        Module = 'CCodaVoice'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/CCodaVoice_SetEAXProperty_00c597e0.cpp'
         TestSource = '00/c5/CCodaVoice_SetEAXProperty_00c597e0_test.cpp'
         PassPattern = '00c597e0_TEST PASS'
@@ -306925,7 +306925,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c51f00'
-        Module = 'CEAXManager'
+        Module = 'CCodaEAX'
         Source = '00/c5/CEAXManager_SetVoiceProperty_00c51f00.cpp'
         TestSource = '00/c5/CEAXManager_SetVoiceProperty_00c51f00_test.cpp'
         PassPattern = '00c51f00_TEST PASS'
@@ -406248,6 +406248,13 @@ $catalog = @(
         Source = '00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_DoAskingHeroToTalkToAssassin_00eb5750.cpp'
         TestSource = '00/eb/NScriptCVMurderTwistFinalScriptCMurderTwistAssassinGuard_DoAskingHeroToTalkToAssassin_00eb5750_test.cpp'
         PassPattern = '00eb5750_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c51f50'
+        Module = 'CCodaEAX'
+        Source = '00/c5/CCodaEAX_SetEAX4Buffer_00c51f50.cpp'
+        TestSource = '00/c5/CCodaEAX_SetEAX4Buffer_00c51f50_test.cpp'
+        PassPattern = '00c51f50_TEST PASS'
     }
 )
 

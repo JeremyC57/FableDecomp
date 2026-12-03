@@ -1,0 +1,10 @@
+Written 2026-12-03T02:18:00Z before any link runs (P50EAX, park50 round 2).
+ext = HEAD objects of every landed row whose source names SetEAX4Source / EAX4Source / EAXSet / SetEAX4Buffer / GetEAX() (grep of
+rebuild/src/compiled, 49 rows: the only places that can define the unit's symbols, strong or pick-any), minus the unit rows.
+No landed self_symbols line is any of the unit's new strong symbols (EAX4Source@CEAXBuffer, EAXSet@CSalBaseVoice, SetEAX4Buffer@CCodaEAX).
+Sets (hp37 link_dups.py, /OPT:NOREF /OPT:NOICF):
+  A = ext + HEAD 00c51f00.obj + HEAD 00c68510.obj + HEAD 00c597e0.obj
+  B = ext + new 00c51f00.obj + new 00c68510.obj + new 00c597e0.obj + NEW 00c51f50.obj
+  C (planted control) = B + a second compile of new 00c68510 (copied under another file name) -> expected exactly +1 v B:
+      ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z (a strong definition twice); its pick-any copies add nothing.
+Expected: B adds 0 duplicates v A (SetEAX4Source is two Any copies, GetEAX Any, every new strong symbol defined once); C v B adds exactly 1.

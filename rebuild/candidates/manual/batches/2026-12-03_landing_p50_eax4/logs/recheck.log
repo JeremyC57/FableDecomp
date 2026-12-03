@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00c51f00   WARN RELOC_NAME: ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z -> 00c68510 labelled 'CEAXBuffer::SetSourceProperty_00c68510'
+00c51f00   WARN RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+00c51f00   WARN STANDIN_LEAF ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z (catalog CEAXManager::SetVoiceProperty; names another function)
+00c51f00   RELOCATION_MATCH PASS   SetVoiceProperty
+00c597e0   WARN RELOC_NAME: ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z -> 00c51f00 labelled 'CEAXManager::SetVoiceProperty'
+00c597e0   WARN STANDIN_LEAF ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z (catalog CCodaVoice::SetEAXProperty; names another function)
+00c597e0   RELOCATION_MATCH PASS   SetEAXProperty
+00c68510   RELOCATION_MATCH PASS   SetSourceProperty_00c68510
+
+WINS: 3
+  00c51f00 RELOCATION_MATCH CEAXManager::?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z
+  00c597e0 RELOCATION_MATCH CCodaVoice::?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+  00c68510 RELOCATION_MATCH CEAXBuffer::?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z

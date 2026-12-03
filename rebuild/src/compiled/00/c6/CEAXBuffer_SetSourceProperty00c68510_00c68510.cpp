@@ -1,9 +1,16 @@
-// CEAXBuffer::SetSourceProperty_00c68510(unsigned long,void const *,unsigned long,_CHANGES * *) -- dispatch EAX 4 source updates and return committed notifications.
-// Leaf: ?SetSourceProperty_00c68510@CEAXBuffer@@QAEJKPBXKPAPAU_CHANGES@@@Z
+// CEAXBuffer::EAX4Source(unsigned long,void *,unsigned long,_CHANGES * *) -- dispatch EAX 4 source updates and return committed notifications.
+// Leaf: ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C68510, 1184 bytes; callers 0x00C51F00 (CCodaEAX::SetEAX4Source) and the inlined
+//   copy of SetEAX4Source in 0x00C51F50 (CCodaEAX::SetEAX4Buffer).
+// Name (park50 P50EAX, 2026-12-03): GameCODA 2.10 SDK CODAApi.lib and CODAApiDbg.lib (EAX4Translation.obj / CodaEAX.obj) define and
+//   call ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z, the member engine/CEAXBuffer.h declares under
+//   FABLE_RETAIL_CCODAEAX_SOURCE_PROPERTY. No PDB set names it (DESCRIPTIVE one-source:gamecoda-sdk). Was the pass 11 stand-in
+//   SetSourceProperty_00c68510; the body is unchanged.
+#define FABLE_RETAIL_CCODAEAX_SOURCE_PROPERTY
 #include "engine/CEAXBuffer.h"
-long CEAXBuffer::SetSourceProperty_00c68510(unsigned long property,const void* value,unsigned long size,_CHANGES** events)
+int CEAXBuffer::EAX4Source(unsigned long property,void* value,unsigned long size,_CHANGES** events)
 {
- long result=-3;
+ int result=-3;
  m_lpEAXListener->ClearEvents();
  switch(property&0x7fffffff){
  case EAXSOURCE_NONE:result=0;break;

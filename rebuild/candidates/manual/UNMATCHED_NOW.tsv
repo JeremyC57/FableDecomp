@@ -332,7 +332,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c371c0	CTCTavernGame_OnStateUpdate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	256			
 00c425e0	Hero_ProcessExperienceBlockParry	parked (in the pool)	not graded / unknown	UNMATCHED: parked	Codex pass 23 (whole parent in the 0x012152D0 draft): 221 v 217, extra receiver lea and scratch order	original	224			
 00c461e0	CMatrix::CMatrix::InterpolateViewport	parked (in the pool)	differs at base: DIFFER(116v163)	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: parked))	DIFFER(135v163)	original	256			dead-argument-slot homing: try the same-TU noinline stand-in for the address-taking callee (de-bake B2 / 24l real body) 
-00c51f50	CDrawGuildSeal_SetProperty	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 2288 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv.	original	2288			
 00c52c40	CEngineInternalPrimitiveParticleGroup::GetRenderLayerMask	parked (in the pool)	not graded / unknown	UNMATCHED: parked	codex pass24 PARKED: The CPUID model selection uses the other available CPU operand from 0x00C52C40.	original	80			
 00c590e0	_gapscan::sub_00c590e0	parked (in the pool)	not graded / unknown	UNMATCHED: parked		gapscan	224			
 00c5b7c0	_gapscan::sub_00c5b7c0	parked (in the pool)	matches, held	UNMATCHED: parked	2026-12-02 park50: RELOCATION_MATCH, held, 1330 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv.	gapscan	1344			

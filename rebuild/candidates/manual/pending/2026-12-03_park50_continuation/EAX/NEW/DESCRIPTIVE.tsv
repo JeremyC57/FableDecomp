@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c51f50	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib and CODAApiDbg.lib (CodaEAX.obj) both define this symbol, re-read by P50EAX on 2026-12-03 (llvm-nm; the release object's SetEAX4Buffer calls ?SetEAX4Source@CCodaEAX out of line, as retail 0x00C51F50 calls 0x00C51F00). No PDB set names it; engine/CCodaEAX.h declares it (FABLE_RETAIL_CCODAEAX_SOURCE_PROPERTY). Was the propagated catalog label CDrawGuildSeal_SetProperty.

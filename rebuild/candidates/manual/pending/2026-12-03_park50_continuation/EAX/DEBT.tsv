@@ -1,0 +1,6 @@
+address	debt	note
+00c51f50	RELOC_NAME ?ProcessChanges@CCodaEAX -> 0x00C51A20 (catalog CEAXManager::QueueCommit); 0x00C51A20 split_unknown 3 spellings	R-P50EAX-1 DEBT branch (0 PDB hits); F-WM4EAX-1 / F-P50EAX-1
+00c51f00	the same RELOC_NAME (strict HEAD HEADER_POLICY -> RELOC_IDENTITY)	R-P50EAX-1 DEBT branch
+00c68510	test keeps HEAD's row-local CCodaObjectBase / CEAXListener / CEAXBuffer models (SHARED_HEADER_AVAILABLE x3, pre-existing); only the method was renamed	F-P50EAX-3
+00c597e0	DESCRIPTIVE: the existing style line ?SetEAXProperty@CCodaVoice@@UAEJPBXKPAXK@Z is replaced by the one-source:gamecoda-sdk ?EAXSet@CSalBaseVoice line (hash-keyed list: replacement)	sibling 0x00C59820 (CCodaVoice::GetEAXProperty) keeps the CCodaVoice class: F-P50EAX-2
+00c51f00	anonymous-namespace class-template emission harness CSetEAX4SourceReference (EXTRA_RULES 2026-11-20 scaffolding, R-P50EAX-2; LOCAL_OK.tsv)	as 0x0098E770 / 0x00A1A170

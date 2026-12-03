@@ -1,0 +1,6 @@
+ghidra_out/egod_carved_names.tsv 0
+ghidra_out/egor_pdb_names.tsv 0
+ghidra_out/egod_pdb_names.tsv 0
+ghidra_out/_fablewin_api.tsv 0
+ghidra_out/egod_pdb_func_names.tsv 0
+ghidra_out/egor_publics_noproc.tsv 0

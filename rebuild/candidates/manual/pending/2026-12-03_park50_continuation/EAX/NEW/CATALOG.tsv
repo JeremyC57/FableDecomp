@@ -1,0 +1,2 @@
+address	module	name	note
+00c51f50	CCodaEAX	SetEAX4Buffer	CCodaEAX::SetEAX4Buffer (GameCODA SDK spelling, DESCRIPTIVE one-source:gamecoda-sdk). UNMATCHED_ROWS / manifest label CDrawGuildSeal_SetProperty is a propagated label of another function

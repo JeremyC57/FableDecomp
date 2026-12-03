@@ -1,0 +1,5 @@
+address	verdict	self	reason	route
+00c51f50	ready	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z	RM PASS on top of UNITS/EAX4; strict RELOC_IDENTITY / name_gate FAIL (1) only by the 0x00C51A20 RELOC_NAME, DEBT under R-P50EAX-1 (no PDB backs either spelling; split 3 -> 3)	land UNITS/EAX4 first (land_all), then NEW/ with verify_and_land
+00c51f00	ready	?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z	harness in the EXTRA_RULES form (R-P50EAX-2) + LOCAL_OK; same RELOC_NAME debt	UNITS/EAX4
+00c68510	ready	?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z	self respell, leaf raw EQUAL	UNITS/EAX4
+00c597e0	ready	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	port onto engine headers, name_gate PASS, laymove SAME_OFFSET	UNITS/EAX4

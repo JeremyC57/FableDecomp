@@ -1,0 +1,5 @@
+00c597e0 CSalBaseVoice::EAXSet RELOCATION_MATCH
+DESC 00c51f00 +26    agree_unverified ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z
+DESC 00c597e0 self   agree_unverified ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+DEBT 0143bb58 +21    split_unknown    ?CODA@@3VCCodaContext@@A   [landed: ?gErrorState@@3UCErrorState@@A,?g_CStatic_00c3d7d0_0143bb58@@3UCStatic_00c3d7d0@@A,?g_CUnprovenSingleton_0143bb58@@3VCUnprovenSingleton_0143bb58@@A,?g_ErrorStat]
+NAME_GATE PASS

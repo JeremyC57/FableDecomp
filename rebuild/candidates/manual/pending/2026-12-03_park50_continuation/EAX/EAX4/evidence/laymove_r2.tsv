@@ -1,0 +1,3 @@
+address	head_class	head_field	head_off	new_class	new_member	new_off	verdict
+00c597e0	CCodaVoice	m_pEAXVoice	80	CSalBaseVoice	m_pEAXSource	80	SAME_OFFSET
+00c597e0	CSalBaseVoice	m_pEAXSource	80	CCodaContext	m_EAX	24	DIFF

@@ -2596,7 +2596,6 @@ T3	standin	CDispatcher_00ed9960	1	1		00ed9960
 T3	standin	CDispatcher_00ef8cc0	1	1		00ef8cc0
 T3	standin	CDispatcher_00f06370	1	1		00f06370
 T3	standin	CDynamicObjectHeapBase	1	1		00f36d20
-T3	standin	CEAXBuffer	1	2	engine/CEAXBuffer.h	00c68510
 T3	standin	CEAXListener	1	2	engine/CEAXListener.h	00c68f90
 T3	standin	CEditControlCentre_00c11950	1	1		012115de
 T3	standin	CEditInputProcess_008239d0	1	1		008239d0

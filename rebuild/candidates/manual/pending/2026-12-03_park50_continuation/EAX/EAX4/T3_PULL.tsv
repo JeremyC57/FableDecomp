@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+# none: T3_PORT_QUEUE.tsv (grep -i, every column, 2026-12-03 ~01:40Z) names none of the unit rows 0x00C51F50 / 0x00C51F00 / 0x00C68510 / 0x00C597E0 nor any relocation target of their HEAD or new objects (00c51a20,00c51f00,00c51f50,00c597e0,00c60410,00c647b0,00c64840,00c64940,00c649c0,00c64a00,00c64a40,00c64a80,00c64ac0,00c64b00,00c64b70,00c64bb0,00c64c10,00c64c70,00c64cd0,00c64d10,00c64d70,00c64db0,00c64e20,00c64e90,00c64f00,00c64f70,00c64fb0,00c65170,00c65450,00c65690,00c65870,00c65a00,00c67c00,00c68510,0143bb58,0143bb70)

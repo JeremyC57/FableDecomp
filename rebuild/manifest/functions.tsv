@@ -46913,7 +46913,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c51a00	GetEAXProperty	CEAXManager	unknown	undefined	0		0			discovered	boundary							
 00c51a20	PropertySerializer_WriteProperty	_global	unknown	undefined	0		0	yes	accepted									
 00c51eb0	SetFXSlotProperty	CEAXManager	unknown	undefined	0		0			discovered	boundary							
-00c51f00	SetVoiceProperty	CEAXManager	unknown	undefined	0		0	yes	accepted									
+00c51f00	SetEAX4Source	CCodaEAX	unknown	undefined	0		0	yes	accepted									
 00c51f50	CDrawGuildSeal_SetProperty	_global	unknown	undefined	0		0	yes	accepted									
 00c52840	Create	CCodaEAX	__thiscall	void	2	CPersistContext_TransferableVector<CSoundBankEntry> *,long	1	yes	accepted									
 00c52980	SetListenerProperty	CEAXManager	unknown	undefined	0		0	yes	accepted									
@@ -47139,7 +47139,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c59720	Play	CCodaVoice	__thiscall	void	2	CDataOutputStream *,C3DVector *	1	yes	accepted									
 00c59770	CheckPosition	CCodaVoice	unknown	undefined	0		0			discovered	gapscan							
 00c597b0	SetPositionC	CCodaVoice	unknown	undefined	0		0			discovered	gapscan							
-00c597e0	SetEAXProperty	CCodaVoice	__thiscall	void	1	CThing *	1	yes	accepted									
+00c597e0	EAXSet	CSalBaseVoice	__thiscall	void	1	CThing *	1	yes	accepted									
 00c59820	GetEAXProperty	CCodaVoice	__thiscall	void	1	CThing *	1	yes	accepted									
 00c59860	Reset	CCodaVoice	__thiscall	void	1	CDataInputStream *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c5\CDataInputStream_Close_00c59860.cpp
 00c59880	vfunc_18	CVtable_012b5c10	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted									
@@ -47443,7 +47443,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c67c00	SetAllParameters	CEAXBuffer	unknown	undefined	0		0	yes	accepted									
 00c67f60	CommitDeferredSettings	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c683c0	SetContextProperty	CEAXListener	unknown	undefined	0		0	yes	accepted									
-00c68510	SetSourceProperty_00c68510	CEAXBuffer	unknown	undefined	0		0	yes	accepted									
+00c68510	EAX4Source	CEAXBuffer	unknown	undefined	0		0	yes	accepted									
 00c689b0	SetSlotProperty	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c68a50	SetEnvironment	CEAXListener	unknown	undefined	0		0	yes	accepted									
 00c68d70	SetReverbAllParameters	CEAXListener	unknown	undefined	0		0	yes	accepted									

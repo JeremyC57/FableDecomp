@@ -1,0 +1,6 @@
+00c51f00 CCodaEAX::SetEAX4Source RELOCATION_MATCH
+DEBT 00c51a20 +40    split_unknown    ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z   [landed: ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z,?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z]
+DESC 00c51f00 self   agree_unverified ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z
+DESC 00c68510 +2d    agree_unverified ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z
+FAIL RELOC_NAME: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z -> 00c51a20 labelled 'CEAXManager::QueueCommit'
+NAME_GATE FAIL (1)

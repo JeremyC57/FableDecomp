@@ -1,0 +1,39 @@
+## set 0: 51 objects, duplicates 18 
+  DUP ?DeleteSources@CAudioContext@@QAEXJPBK@Z 00c72620.obj 00c57500.obj;
+  DUP ?EAXGetGlobal@CAudioContext@@QAEJPBXKPAXK@Z 00c55f60.obj 00c55940.obj;
+  DUP ?EAXSet@CAudioContext@@QAEJPBU_GUID@@KKPAXK@Z 00c880a0.obj 00c568f0.obj;
+  DUP ?EAXSetGlobal@CAudioContext@@QAEJPBXKPAXK@Z 00c564f0.obj 00c56250.obj;
+  DUP ?GenSources@CAudioContext@@QAEXJPAK@Z 00c72930.obj 00c574b0.obj;
+  DUP ?GetDeviceString@CAudioContext@@QAEPBDJ@Z 00c55da0.obj 00c55a60.obj;
+  DUP ?GetError@CAudioContext@@QAEJXZ 00c4dbe0.obj 00c4d960.obj;
+  DUP ?GetError@CAudioContext@@QAEJXZ 00c72930.obj 00c4d960.obj;
+  DUP ?GetError@CAudioContext@@QAEJXZ 00c880a0.obj 00c4d960.obj;
+  DUP ?GetSourcei@CAudioContext@@QAEXKJPAJ@Z 00c72620.obj 00c575a0.obj;
+  DUP ?IsDeviceExtensionPresent@CAudioContext@@QAE_NPBD@Z 00c55da0.obj 00c55a10.obj;
+  DUP ?Process@CAudioContext@@QAEXXZ 00c72620.obj 00c4d7d0.obj;
+  DUP ?Process@CAudioContext@@QAEXXZ 00c72930.obj 00c4d7d0.obj;
+  DUP ?Sourcef@CAudioContext@@QAEXKJM@Z 00c880a0.obj 00c72510.obj;
+  DUP ?Sourcefv@CAudioContext@@QAEXKJPBM@Z 00c880a0.obj 00c88050.obj;
+  DUP ?Sourcei@CAudioContext@@QAEXKJJ@Z 00c72620.obj 00c57550.obj;
+  DUP ?Suspend@CAudioContext@@QAEXXZ 00c72620.obj 00c4d790.obj;
+  DUP ?Suspend@CAudioContext@@QAEXXZ 00c72930.obj 00c4d790.obj;
+## set 1: 52 objects, duplicates 18 
+  DUP ?DeleteSources@CAudioContext@@QAEXJPBK@Z 00c72620.obj 00c57500.obj;
+  DUP ?EAXGetGlobal@CAudioContext@@QAEJPBXKPAXK@Z 00c55f60.obj 00c55940.obj;
+  DUP ?EAXSet@CAudioContext@@QAEJPBU_GUID@@KKPAXK@Z 00c880a0.obj 00c568f0.obj;
+  DUP ?EAXSetGlobal@CAudioContext@@QAEJPBXKPAXK@Z 00c564f0.obj 00c56250.obj;
+  DUP ?GenSources@CAudioContext@@QAEXJPAK@Z 00c72930.obj 00c574b0.obj;
+  DUP ?GetDeviceString@CAudioContext@@QAEPBDJ@Z 00c55da0.obj 00c55a60.obj;
+  DUP ?GetError@CAudioContext@@QAEJXZ 00c4dbe0.obj 00c4d960.obj;
+  DUP ?GetError@CAudioContext@@QAEJXZ 00c72930.obj 00c4d960.obj;
+  DUP ?GetError@CAudioContext@@QAEJXZ 00c880a0.obj 00c4d960.obj;
+  DUP ?GetSourcei@CAudioContext@@QAEXKJPAJ@Z 00c72620.obj 00c575a0.obj;
+  DUP ?IsDeviceExtensionPresent@CAudioContext@@QAE_NPBD@Z 00c55da0.obj 00c55a10.obj;
+  DUP ?Process@CAudioContext@@QAEXXZ 00c72620.obj 00c4d7d0.obj;
+  DUP ?Process@CAudioContext@@QAEXXZ 00c72930.obj 00c4d7d0.obj;
+  DUP ?Sourcef@CAudioContext@@QAEXKJM@Z 00c880a0.obj 00c72510.obj;
+  DUP ?Sourcefv@CAudioContext@@QAEXKJPBM@Z 00c880a0.obj 00c88050.obj;
+  DUP ?Sourcei@CAudioContext@@QAEXKJJ@Z 00c72620.obj 00c57550.obj;
+  DUP ?Suspend@CAudioContext@@QAEXXZ 00c72620.obj 00c4d790.obj;
+  DUP ?Suspend@CAudioContext@@QAEXXZ 00c72930.obj 00c4d790.obj;
+## added by set 1: 0

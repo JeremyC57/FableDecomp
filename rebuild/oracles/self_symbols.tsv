@@ -28949,3 +28949,7 @@ address	symbol	status	leaf_given
 00e241b0	??1CIsThingAlive@NScript@@UAE@XZ	RELOCATION_MATCH	??1CIsThingAlive@NScript@@UAE@XZ
 00da71e0	?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	?GuardChatter@CQ_MinionClifftopChaseScript@NScript@@QAEXVCScriptThing@@@Z
 00eb5750	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ	RELOCATION_MATCH	?DoAskingHeroToTalkToAssassin@CMurderTwistAssassinGuard@CV_MurderTwistFinalScript@NScript@@AAEXXZ
+00c51f00	?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z	RELOCATION_MATCH	?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z
+00c597e0	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z	RELOCATION_MATCH	?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z
+00c68510	?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z	RELOCATION_MATCH	?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z
+00c51f50	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z	RELOCATION_MATCH	?SetEAX4Buffer@CCodaEAX@@AAEHIPAUEAXSOURCE_tag@@PAXII@Z

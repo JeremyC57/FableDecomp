@@ -1,0 +1,43 @@
+== 00c51f00
+len 76 76 raw EQUAL relocs SAME offsets/types 2 2
+  reloc +2d DISP32: ?SetSourceProperty_00c68510@CEAXBuffer@@QAEJKPBXKPAPAU_CHANGES@@@Z -> ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z
+  reloc +40 DISP32: ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z -> ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z
+drectve EQUAL
+== 00c68510
+len 1184 1184 raw EQUAL relocs SAME offsets/types 58 58
+  reloc +29 dir32: $L1273 -> $L1278
+  reloc +430 dir32: $L1150 -> $L1155
+  reloc +434 dir32: $L1151 -> $L1156
+  reloc +438 dir32: $L1155 -> $L1160
+  reloc +43c dir32: $L1159 -> $L1164
+  reloc +440 dir32: $L1163 -> $L1168
+  reloc +444 dir32: $L1167 -> $L1172
+  reloc +448 dir32: $L1171 -> $L1176
+  reloc +44c dir32: $L1175 -> $L1180
+  reloc +450 dir32: $L1179 -> $L1184
+  reloc +454 dir32: $L1183 -> $L1188
+  reloc +458 dir32: $L1187 -> $L1192
+  reloc +45c dir32: $L1191 -> $L1196
+  reloc +460 dir32: $L1195 -> $L1200
+  reloc +464 dir32: $L1199 -> $L1204
+  reloc +468 dir32: $L1203 -> $L1208
+  reloc +46c dir32: $L1207 -> $L1212
+  reloc +470 dir32: $L1211 -> $L1216
+  reloc +474 dir32: $L1215 -> $L1220
+  reloc +478 dir32: $L1219 -> $L1224
+  reloc +47c dir32: $L1223 -> $L1228
+  reloc +480 dir32: $L1227 -> $L1232
+  reloc +484 dir32: $L1231 -> $L1236
+  reloc +488 dir32: $L1235 -> $L1240
+  reloc +48c dir32: $L1239 -> $L1244
+  reloc +490 dir32: $L1243 -> $L1248
+  reloc +494 dir32: $L1247 -> $L1252
+  reloc +498 dir32: $L1251 -> $L1256
+  reloc +49c dir32: $L1255 -> $L1260
+drectve EQUAL
+== 00c597e0
+len 55 55 raw DIFF relocs SAME offsets/types 2 2
+  reloc +21 dir32: ?g_pEAXManager@@3PAVCEAXManager@@A -> ?CODA@@3VCCodaContext@@A
+  reloc +26 DISP32: ?SetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z -> ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z
+drectve EQUAL
+00c597e0 differing byte offsets ['0x21'] head 00000000 new 18000000 (the DIR32 field +0x21: addend 0 on g_pEAXManager v 0x18 on CODA, which the linker resolves to the same 0x0143BB70)

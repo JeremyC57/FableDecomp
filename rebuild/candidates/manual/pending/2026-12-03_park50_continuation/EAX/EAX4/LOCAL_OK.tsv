@@ -1,0 +1,2 @@
+class	evidence
+CSetEAX4SourceReference	not a retail type: the anonymous-namespace explicit-instantiation scaffolding of EXTRA_RULES (2026-11-20 advisor decision, private member; precedents 0x00A1A170 CIsEqualReference, landing nf150, and 0x0098E770 CRemoveObjectFromPendingMapReference) that makes row 0x00C51F00 emit its header-inline private self CCodaEAX::SetEAX4Source (AAE) as the pick-any COMDAT its inlining includer 0x00C51F50 also emits; marked // Fidelity: scaffolding, not retail; per-TU ?A0x symbol; never called (coordinator ruling R-P50EAX-2)

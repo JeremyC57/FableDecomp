@@ -1,0 +1,3 @@
+00c51f00	CCodaEAX	SetEAX4Source
+00c68510	CEAXBuffer	EAX4Source
+00c597e0	CSalBaseVoice	EAXSet

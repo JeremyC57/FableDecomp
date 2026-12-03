@@ -1,0 +1,5 @@
+## 00c51f00 # leaf ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z 
+  NOADDR  NOADDR  -  -  pickany  6  -  n  n  ?Reference@?$CSetEAX4SourceReference@P8CCodaEAX@@AEHIPAXIPAUEAXSOURCE_tag@@@Z$1?SetEAX4Source@1@AAEHI0I1@Z@?A0x62e5d35c@@SAP8CCodaEAX@@AEHIPAXIPAUEAXSOURCE_tag@@@ZXZ
+## 00c68510 # leaf ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z 
+## 00c597e0 # leaf ?EAXSet@CSalBaseVoice@@UAEHPBU_GUID@@HPAXH@Z 
+  NOADDR  NOADDR  -  -  pickany  4  -  n  n  ?GetEAX@CCodaContext@@QBEPAVCCodaEAX@@XZ

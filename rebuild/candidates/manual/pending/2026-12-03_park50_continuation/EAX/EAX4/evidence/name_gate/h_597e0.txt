@@ -1,0 +1,7 @@
+00c597e0 CCodaVoice::SetEAXProperty RELOCATION_MATCH
+DEBT 00c51f00 +26    agree_unverified ?SetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z
+FAIL 00c597e0 self   agree_unverified ?SetEAXProperty@CCodaVoice@@UAEJPBXKPAXK@Z
+DEBT 0143bb70 +21    split_unknown    ?g_pEAXManager@@3PAVCEAXManager@@A   [landed: ?gRegistrationContext@@3PAUCRegistrationContext@@A]
+FAIL LOCAL_CLASS CEAXManager: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CCodaVoice: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (3)

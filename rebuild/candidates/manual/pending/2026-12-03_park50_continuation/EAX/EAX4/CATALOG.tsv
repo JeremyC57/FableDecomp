@@ -1,0 +1,4 @@
+address	catalog_name	module	note
+00c51f00	CCodaEAX::SetEAX4Source	CCodaEAX	was CEAXManager::SetVoiceProperty (descriptive); relabel.tsv
+00c68510	CEAXBuffer::EAX4Source	CEAXBuffer	was CEAXBuffer::SetSourceProperty_00c68510 (address stand-in); relabel.tsv
+00c597e0	CSalBaseVoice::EAXSet	CSalBaseVoice	was CCodaVoice::SetEAXProperty (descriptive); relabel.tsv

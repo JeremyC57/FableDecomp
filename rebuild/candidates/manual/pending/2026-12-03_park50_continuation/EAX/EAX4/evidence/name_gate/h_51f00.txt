@@ -1,0 +1,8 @@
+00c51f00 CEAXManager::SetVoiceProperty RELOCATION_MATCH
+DEBT 00c51a20 +40    split_unknown    ?QueueCommit@CEAXManager@@QAEXKPAUCEAXVoice@@@Z   [landed: ?ProcessChanges@CCodaEAX@@AAEXPAU_CHANGES@@PAUEAXSOURCE_tag@@@Z,?QueueCommit@CEAXManager@@QAEXPAU_CHANGES@@PAUCEAXVoice@@@Z]
+FAIL 00c51f00 self   agree_unverified ?SetVoiceProperty@CEAXManager@@QAEJKPAXKPAUCEAXVoice@@@Z
+FAIL 00c68510 +2d    standin          ?SetSourceProperty_00c68510@CEAXBuffer@@QAEJKPBXKPAPAU_CHANGES@@@Z
+FAIL SHARED_HEADER_AVAILABLE (row) CEAXBuffer: #include "engine/CEAXBuffer.h"
+FAIL LOCAL_CLASS CEAXVoice: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+FAIL LOCAL_CLASS CEAXManager: a local model; put the class in a header in the overlay (or --local-ok with evidence)
+NAME_GATE FAIL (5)
