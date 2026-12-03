@@ -8272,7 +8272,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10390	land1116p23	00a3c260	?SetBaseAnimation@C3DAnimationBlendState@@QAEXABVC3DAnimationState@@@Z	closed	
 10391	land1116p23	00550a70	??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	closed	
 10392	land1116p23	004c2df0	??1C3DAnimationBlendState@@UAE@XZ	closed	
-10393	land1116p23	00c12e50	?PlayStreamed@CSoundEventManager@@UAEJPAVCStreamSoundBank@@JKPBUInput@@@Z	no_binding	
+10393	land1116p23	00c12e50	?PlayStreamed@CSoundEventManager@@UAEJPAVCStreamSoundBank@@JKPBUInput@@@Z	open	?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
 10394	land1116p23	00c2cbd0	??0CEventScript@@QAE@PAUCScriptOwner@@@Z	no_binding	
 10396	land1116fu	00657280	?ShowScreenshotMessage@CDrawNPCName@NPlayerGui@@QAEXXZ	closed	
 10397	land1116fu	00747330	?InitialiseSneakSpeed@CTCStealth@@AAEXXZ	closed	

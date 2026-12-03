@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+nf419	(range 0x00000000-0xFFFFFFFF)	-	00c12e50	the pragma optimize("y", off) audit range	none	the row has no pragma (purity pragmas=0); the only T3_PORT_QUEUE hit over the row, its funclets and its 20 relocation targets (grep -ic, 2026-12-03 ~02:55Z)

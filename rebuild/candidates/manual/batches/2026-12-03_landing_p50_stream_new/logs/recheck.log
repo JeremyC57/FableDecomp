@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c12e50   RELOCATION_MATCH PASS   PlayEvent
+012117a5   RELOCATION_MATCH PASS   Unwind@012117a5
+012117ad   RELOCATION_MATCH PASS   Unwind@012117ad
+
+WINS: 3
+  00c12e50 RELOCATION_MATCH CSoundEventManager::?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
+  012117a5 RELOCATION_MATCH _global::Unwind@012117a5
+  012117ad RELOCATION_MATCH _global::Unwind@012117ad

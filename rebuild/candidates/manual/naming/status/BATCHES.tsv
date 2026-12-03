@@ -3992,7 +3992,7 @@ T3	-	CAIStateGroup_HoverHornetQueen	6	12	engine/CAIStateGroup_HoverHornetQueen.h
 T3	-	CDisplayManager	6	14	engine/CDisplayManager.h	004df8cb 004e76df 0057986e 009be980 009bed10 00c57310
 T3	-	CInstanceManager	6	13		00c2d160 00c2d210 00c2d260 00c2d420 00c2d520 00c2d5e0
 T3	-	CScriptHost	6	14		00c0e870 00c0e8e0 00c0ea10 00c0eaf0 00c0eb40 00c0ec10
-T3	-	CSoundEventManager	6	14		00c10cd0 00c11230 00c11f00 00c11f50 00c12140 00c12cd0
+T3	-	CSoundEventManager	6	15		00c10cd0 00c11230 00c11f00 00c11f50 00c12140 00c12cd0
 T3	-	CV_StatueMasterScript	6	10	engine/CV_StatueMasterScript.h	00c393f0 00c395b0 00c39770 00c39930 00c49c30 00ed43d0
 T3	-	PKCFrallocStatic	6	19		00c13620 00c13700 00c22840 00c22920 00c22a40 00c22b40
 T3	-	Tree	6	14		0042a1b6 0042fe07 005bac73 005bac98 00bf67f0 00bf6d50
@@ -4065,7 +4065,7 @@ T3	-	CEngineSubPrimitiveRenderer	3	5	engine/CEngineSubPrimitiveRenderer.h	00b842
 T3	-	CFader	3	7		00c25e80 00c25f40 00c25ff0
 T3	-	CGameEvent	3	6	engine/CGameEvent.h	00494168 0059b310 00656d0b
 T3	-	CItemAction	3	5		00c1ee60 00c1f380 00c1f3c0
-T3	-	CPooledResource	3	8		00c26580 00c265a0 00c265b0
+T3	-	CPooledResource	3	9		00c26580 00c265a0 00c265b0
 T3	-	CPreAllocVectorMap	3	5	engine/CPreAllocVectorMap.h	00a31700 00a31790 00a317e0
 T3	-	CRedefinerList	3	2		0124a968 0124a970 0124a994
 T3	-	CRenderLayerWin32	3	4		00c4d240 00c4d440 00c4d4b0
@@ -4846,7 +4846,7 @@ T3	-	CPKArray	1	2		00c61b90
 T3	-	CPKDecompressedStream	1	2		00c62790
 T3	-	CPKRiffReader_00c427d0	1	2		00c42850
 T3	-	CPKSerialisedShaderGroup_00c2ee80	1	3		00c2ee80
-T3	-	CPKVoiceParams	1	3		00c27c10
+T3	-	CPKVoiceParams	1	4		00c27c10
 T3	-	CPSCDecalRenderer	1	2	engine/CPSCDecalRenderer.h	00b1d790
 T3	-	CPSCSplineBase	1	2	engine/CPSCSplineBase.h	00b21630
 T3	-	CPackedBlockAllocator	1	2		009d0630

@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00c12e50	ACCEPT	-	?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z	P50STREAM NEW: RELOCATION_MATCH PASS ns + st (741 bytes), real test; name_gate FAIL 3 = the RT-1 `_012b4098` lines only (confirmed)
+012117a5	ACCEPT	-	-	funclet +0x0 of the parent block: RELOCATION_MATCH PASS ns + st
+012117ad	ACCEPT	-	-	funclet +0x8 (with the __ehhandler thunk): RELOCATION_MATCH PASS ns + st

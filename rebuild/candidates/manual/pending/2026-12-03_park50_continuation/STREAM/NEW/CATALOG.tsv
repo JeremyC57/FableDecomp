@@ -1,0 +1,4 @@
+address	module	name	note
+00c12e50	CSoundEventManager	PlayEvent	NEW catalog line (auto-re-candidates has none): CSoundEventManager::PlayEvent, length 741 (work/oracle.tsv); source CSoundEventManager_PlayEvent_00c12e50.cpp in 00/c1 (the funclet rows include it at ../src/compiled/00/c1/)
+012117a5	_global	Unwind@012117a5	NEW catalog line: _global::Unwind@012117a5, length 8 (contains Unwind@: recheck sets funclet_offset)
+012117ad	_global	Unwind@012117ad	NEW catalog line: _global::Unwind@012117ad, length 21

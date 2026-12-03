@@ -28,7 +28,16 @@ struct CAudioResources;
 #endif
 struct Input;
 struct CSoundPosition;
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+// P50STREAM opt-in (row 0x00C12E50): slot 14 is the LHA::CEngine bank overload of PlayEvent (Ego_r / FableWin type records,
+// see CSoundEventManager_PlayEvent_00c12e50 NOTES), and the driver overload of StartEvent 0x00C12CD0 in its landed spelling.
+#include "engine/LHA_CBank.h"
+namespace LHA { class CEventPlayOptions; }
+struct CDriver;
+struct CSoundEvent;
+#else
 class CSoundEvent;
+#endif
 // First15native virtual entries012B2748..012B2780; later unused entries omitted.
 // Slots +08 and +24 match the LHA::CEngine interface in both original PDBs.
 struct CSoundEventManager {
@@ -46,7 +55,11 @@ struct CSoundEventManager {
  virtual long SetWorldState(void*);
  virtual void SetListenerFrame(const CSoundPosition*,const CSoundPosition*,const CSoundPosition*);
  virtual void SetListenerPosition(const CSoundPosition*);
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+ virtual int PlayEvent(LHA::CBank&,unsigned int,unsigned int,const LHA::CEventPlayOptions&); // 0x00C12E50
+#else
  virtual long PlayStreamed(CStreamSoundBank*,long,unsigned long,const Input*);
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
  // Descriptive libpk ABI continuation. Native table012B2748 slots15..27;
  // no original library PDB names. Opaque resource selectors stay void pointers.
@@ -98,6 +111,9 @@ struct CSoundEventManager {
 #endif
  long m_nextId;
  CSoundEvent* PlayDriver(void*,long,const CPKVoiceParams*,long);
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+ CSoundEvent* StartEvent(CDriver*,long,const CPKVoiceParams*,long*);   // 0x00C12CD0 (landed self spelling)
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_STOPFIELD18
  // NF63 (round 7, row 0x00C120A0): the non-virtual sibling of StopEventsWithField10 / StopEventsWithField24 (slots 21 / 20): under the
  // module lock, every active pooled event whose +0x18 key is the argument is stopped. No caller or table reference in retail;

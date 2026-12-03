@@ -1,7 +1,13 @@
 #ifndef FABLE_LIBPK_CSOUNDEVENTLIST_H
 #define FABLE_LIBPK_CSOUNDEVENTLIST_H
 #include "libpk/PKCTRList.h"
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+// P50STREAM opt-in: the libpk event record keeps the struct key its landed spellings carry (0x00C12CD0 self
+// ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@...; 9 of 11 table spellings are U).
+struct CSoundEvent;
+#else
 class CSoundEvent;
+#endif
 class CSampleRef;
 // Descriptive concrete keyed list. Shared family slots0..15 and native C1128B slot17.
 class CSoundEventList:public PKCTRList<CSoundEvent> {

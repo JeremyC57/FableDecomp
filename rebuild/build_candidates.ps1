@@ -406256,6 +406256,30 @@ $catalog = @(
         TestSource = '00/c5/CCodaEAX_SetEAX4Buffer_00c51f50_test.cpp'
         PassPattern = '00c51f50_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c12e50'
+        Module = 'CSoundEventManager'
+        Source = '00/c1/CSoundEventManager_PlayEvent_00c12e50.cpp'
+        TestSource = '00/c1/CSoundEventManager_PlayEvent_00c12e50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '00c12e50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '012117a5'
+        Module = '_global'
+        Source = '01/21/global_Unwind012117a5_012117a5.cpp'
+        TestSource = '01/21/global_Unwind012117a5_012117a5_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '012117a5_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '012117ad'
+        Module = '_global'
+        Source = '01/21/global_Unwind012117ad_012117ad.cpp'
+        TestSource = '01/21/global_Unwind012117ad_012117ad_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '012117ad_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -40871,3 +40871,11 @@ _CODA_SetOutputConfig@8	00c335c0	00c1c620
 ?SetEAX4Source@CCodaEAX@@AAEHIPAXIPAUEAXSOURCE_tag@@@Z	00c51f00	00c597e0
 ?EAX4Source@CEAXBuffer@@QAEHKPAXKPAPAU_CHANGES@@@Z	00c68510	00c51f00
 ??_7CPooledResource@@6B@	012b3fdc	00c266e0
+??0CPKVoiceParams@@QAE@XZ	00c10a30	00c12e50
+??0CPooledResource@@QAE@XZ	00c266e0	00c12e50
+?Activate@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	00c26560	00c12e50
+?GetBlockCount@CPooledResource@@QAEKXZ	00c26520	00c12e50
+?GetFirstBlock@CPooledResource@@QAEKXZ	00c26500	00c12e50
+?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z	00c27c10	00c12e50
+?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	00c265b0	00c12e50
+?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	00c12cd0	00c12e50

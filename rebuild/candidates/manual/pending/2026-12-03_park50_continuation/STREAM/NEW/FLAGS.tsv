@@ -1,0 +1,4 @@
+address	flags	note
+00c12e50	/O2 /Oy /W3 /EHsc	lane base flags + /EHsc (the row's // Flags: line): the EH frame (push -1 ; push __ehhandler 0x012117B8) and the two unwind funclets
+012117a5	/O2 /Oy /W3 /EHsc	funclet: the parent's object and flags (catalog name _global::Unwind@012117a5 sets funclet_offset 0x0)
+012117ad	/O2 /Oy /W3 /EHsc	funclet: the parent's object and flags (catalog name _global::Unwind@012117ad sets funclet_offset 0x8)

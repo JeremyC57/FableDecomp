@@ -1,0 +1,8 @@
+address	kind	spelling	binder_or_source	ruling	note
+00c28380	split_unknown	?GetPointerFromHandle@CHandleBasedMemoryPool_012b4098@@QAEPAXJ@Z	opened by binder 0x00C26240 (?Compute@SubObjectAt360@@QAEHH@Z); the row spelling equals the 0x00C28380 self	RT-1 (confirmed) + R-WFM4-4 (a)(b)	1 split before and after (2 spellings)
+00c283c0	standin	?Lock@CHandleBasedMemoryPool_012b4098@@QAEXJ@Z	equals the 0x00C283C0 self (Leaf line)	RT-1 (confirmed)	owner-decided libpk pool name
+00c283e0	standin	?Unlock@CHandleBasedMemoryPool_012b4098@@QAEXJ@Z	equals the 0x00C283E0 self	RT-1 (confirmed)	owner-decided libpk pool name
+00c27c10	split_unknown	?Load@CPKVoiceParams@@QAEXABVCEventPlayOptions@LHA@@@Z	binders 0x00C12D50 / 0x00C13310 (stand-ins); equals the self since UNITS/load	R-WFM4-4 (name_gate DEBT)	F-P50STREAM-3
+00c265b0	split_unknown	?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z	binder 0x00C267E0 (PAV CPooledResourceManager); equals the self since UNITS/pooled	R-WFM4-4 (name_gate DEBT)	F-P50STREAM-1
+00c12cd0	split_unknown	?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z	the 0x00C12CD0 self (the overlay declares it in that landed spelling); other binders spell FindEntry_00c12cd0 / Resolve	name_gate DEBT	pre-existing
+0143bb14	split_unknown	?g_settingsLock@@3VPKCCriticalSection@@A	reuses a landed spelling (wfm4 AUDIO choice)	name_gate DEBT	pre-existing

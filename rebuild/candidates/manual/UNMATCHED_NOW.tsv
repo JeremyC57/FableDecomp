@@ -320,7 +320,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00c0b570	CAngleInterpolator::SetTarget	parked (in the pool)	differs at base: DIFFER(417v435)	UNMATCHED: parked (released 2026-12-01, owner: all reservations released; was: reserved (Codex pass 31, 2026-11-28; was: parked))	DIFFER(417v435)	original	576			x87 operand/evaluation order: VC7.1 canonicalises commutative operands and reassociates sums by operand memory class; kn
 00c0b7b0	AnimationCurve_UpdateWithDelta	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	208			
 00c0bf9b	CCharString_CopyRange_FromOffset	parked (in the pool)	not graded / unknown	UNMATCHED: parked	not a function start (Codex pass 22 EXTENT_WRONG; BOUNDS_FIX.tsv)	original	69			
-00c12e50	Combat_ExecuteSequenceAction	parked (in the pool)	differs	UNMATCHED: parked	2026-12-02 park50: DIFFER, 13 masked positions, 741 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | Codex pass 23 (whole parent in the 0x012117A5 draft): 741/741, 13 bytes differ (one offset-store order)	original	752			
 00c20580	CSoundPlayParameterOverride::ApplyTo	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	352			
 00c20720	CSoundEvent::CheckState	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	48			
 00c213c0	Thiscall_CreatureOpinionUpdate	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	416			
@@ -409,8 +408,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 00f3e120	CTriangleStripifier2::FindBestStartVertex	parked (in the pool)	not graded / unknown	UNMATCHED: parked	codex pass24 PARKED: Two reload pairs remain in reverse order at 0x00F3E291 and 0x00F3E3C5.	original	1411			
 00f3ea50	GenerateTriangleListAndStrip	parked (in the pool)	differs	UNMATCHED: parked	DIFFER(2603v2379)	original	2384			
 00f3fbe0	CFrameData::ReleaseTexture	parked (in the pool)	not graded / unknown	UNMATCHED: parked		original	24			
-012117a5	Unwind@012117a5	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has13 nonrelocated byte differences: one offset-store order	original	8			
-012117ad	Unwind@012117ad	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has13 nonrelocated byte differences: one offset-store order	original	21			
 012139db	Unwind@012139db	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation	original	8			
 012139e3	Unwind@012139e3	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation	original	8			
 012139eb	Unwind@012139eb	parked (in the pool)	differs	UNMATCHED: parked	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation	original	11			

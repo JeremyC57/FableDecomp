@@ -1,0 +1,6 @@
+# written 2026-12-03T02:54:27Z before the tracker dry run (P50STREAM NEW on HEAD 5ef8ed92ae: pooled + load landed)
+address	from	to	why
+00c12e50	none	agree_descriptive	new self ?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z + DESCRIPTIVE style line
+012117a5	none	agree_std	new funclet row, catalog _global::Unwind@012117a5 (the AUDITFIX FUNCLET row moved to agree_std the same way)
+012117ad	none	agree_std	new funclet row, catalog _global::Unwind@012117ad
+# every callee / data address keeps its status and spelling count (each relocation reuses a landed spelling: name_gate DEBT/OK lines, RT-1 lines equal their owners' selfs); 0 new or wider splits

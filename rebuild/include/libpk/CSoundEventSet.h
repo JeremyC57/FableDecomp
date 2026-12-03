@@ -8,12 +8,20 @@
 #include "libpk/CSoundEventList.h"
 #ifdef FABLE_RETAIL_CSOUNDEVENTSET_EVENTPOOL
 #include "libpk/PKCFrallocStatic.h"
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+struct CSoundEvent;
+#else
 class CSoundEvent;
+#endif
 #endif
 #include "libpk/CHandleBasedMemoryPool_012b4098.h"
 class CPooledResource;
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_POSITION_PASS23
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT
+struct CSoundEvent;
+#else
 class CSoundEvent;
+#endif
 #endif
 struct CSoundEventManager;
 // Native C22100's receiver is manager+2c and its pool is receiver+334.
