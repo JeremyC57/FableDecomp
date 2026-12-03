@@ -1,0 +1,10 @@
+## 01212472 # leaf None funclet row: leaf is a $L slice, source a unavailable
+  NOADDR  NOADDR  -  -  pickany  3  -  ?  ?  ??0C3DVector@@QAE@XZ
+  EQ  EQ  00c1bff0  a2,b  pickany  53  53  ?  ?  ?Copy@C3DVector@@QBE?AU_CVECTOR@@XZ
+  NOADDR  NOADDR  -  -  pickany  3  -  ?  ?  ??0CMatrix3x4@@QAE@XZ
+  EQ  EQ  00c1bf00  a2  static  174  174  ?  ?  ?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z
+  EQ  EQ  00c1c3f0  a2  static  110  110  ?  ?  ?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
+  EQ  EQ  00c1c330  a2  static  192  192  ?  ?  ?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z
+  EQ  EQ  00c1c460  b,c  strong  445  445  ?  ?  ?UpdateSourcePositions@CAudioResources@@QAEXXZ
+  NOADDR  NOADDR  -  -  static  11  -  ?  ?  $L2223
+  EQ  EQ  0121247d  a2  static  10  -  ?  ?  __ehhandler$?UpdateSourcePositions@CAudioResources@@QAEXXZ

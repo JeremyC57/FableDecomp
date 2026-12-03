@@ -1,0 +1,2 @@
+tag	line	address	unit_row	relation	action	note
+# none: T3_PORT_QUEUE.tsv names neither 0x01212472 nor its parent 0x00C1C460 (grep -i, every column, 2026-12-03 01:55Z); no HOLDS.tsv line; the newest COORDINATION_CLAIMS line for each is B `done`

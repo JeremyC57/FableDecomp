@@ -1,0 +1,4 @@
+MOVES 1
+  01212472	agree_unverified -> agree_std	spellings 1 -> 1
+changed, same status 0
+new or wider splits 0

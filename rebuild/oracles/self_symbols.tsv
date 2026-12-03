@@ -28944,5 +28944,5 @@ address	symbol	status	leaf_given
 00c1c330	?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z	RELOCATION_MATCH	?TransformPointThroughMirroredFrame@@YA?AVC3DVector@@ABVCMatrix3x4@@0ABV1@@Z
 00c1c3f0	?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z	MATCH	?TransformHelperPoint@@YA?AVC3DVector@@ABVCMatrix3x4@@ABV1@@Z
 00c1bf00	?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z	RELOCATION_MATCH	?BuildViewMatrix@@YIXAAVCMatrix3x4@@PAV1@ABVC3DVector@@22@Z
-01212472	?UpdateSourcePositions@CAudioResources@@QAEXXZ	RELOCATION_MATCH	Unwind@01212472
+01212472	?UpdateSourcePositions@CAudioResources@@QAEXXZ	RELOCATION_MATCH	?UpdateSourcePositions@CAudioResources@@QAEXXZ
 00c20390	??0CSoundPosition@@QAE@XZ	MATCH	CSoundPosition

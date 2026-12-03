@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+01212472	ACCEPT	?UpdateSourcePositions@CAudioResources@@QAEXXZ	?UpdateSourcePositions@CAudioResources@@QAEXXZ	P50AUDIT FUNCLET: standard EH-unwind funclet header (parent, FuncInfo 0x0136BBA0 unwind map, thunk 0x0121247D) with the `funclet block offset 0x0` Grade line, so recheck slices the parent block; catalog relabel Unwind01212472 -> _global::Unwind@01212472 (relabel.tsv). HEAD DIFFER(445v21) -> RELOCATION_MATCH PASS non-strict and strict; self unchanged (the parent symbol)
