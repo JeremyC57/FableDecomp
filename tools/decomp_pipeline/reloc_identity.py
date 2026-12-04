@@ -258,6 +258,22 @@ def retail_target(a, off, kind, retail, built=None):
         if built is not None and len(built) >= off + 4: t = (t - struct.unpack_from("<I", built, off)[0]) & 0xFFFFFFFF
     return t
 
+@lru_cache(maxsize=None)
+def registered_function_folds(root):
+    """Read the original LINK fold ledger. A spelling is valid only at its recorded address."""
+    path = Path(root) / "rebuild" / "oracles" / "fold_list.tsv"
+    if not path.is_file():
+        return {}
+    folded = {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            key = (int(row["address"], 16), row["folded"])
+            kept = row["kept"]
+            if not kept or not key[1] or folded.get(key, kept) != kept:
+                raise ValueError(f"Invalid fold ledger entry {key}")
+            folded[key] = kept
+    return folded
+
 def check(root, objdump, objpath, leaf, addr, retail, roff=0, built=None):
     """Return (hard_errors, warnings, pairs) for the graded function.
     pairs = [(offset, kind, symbol, retail_target_base)]. Offsets are relative to the retail span.
@@ -295,7 +311,9 @@ def check(root, objdump, objpath, leaf, addr, retail, roff=0, built=None):
     warn = []
     for sym, ts in sym2t.items():
         if len(ts) > 1: hard.append(f"RELOC_IDENTITY: symbol {sym} bound to {', '.join(f'{t:08x}' for t in sorted(ts))}")
+    folds = registered_function_folds(root)
     for t, syms in t2sym.items():
+        syms = {folds.get((t, sym), sym) for sym in syms}
         if len(syms) > 1 and not all(s.startswith("??_7") for s in syms):
             # two local models naming the same retail function the same way (CThingView::GetPosition
             # and CThingAICreatureView::GetPosition) are consistent; two different identities are not
@@ -323,7 +341,7 @@ def check(root, objdump, objpath, leaf, addr, retail, roff=0, built=None):
                 warn.append(f"RELOC_ALIAS: {sym} -> {t:08x} is the import thunk '{lab}'")
             elif _norm(claim.replace("[]", " array")) != _norm(thunk.replace("[]", " array")): hard.append(f"RELOC_IDENTITY: {sym} -> {t:08x} is the import thunk '{lab}'")
             continue
-        if label_agrees(sym, lab_cmp) is False: warn.append(f"RELOC_NAME: {sym} -> {t:08x} labelled '{lab}'")
+        if label_agrees(folds.get((t, sym), sym), lab_cmp) is False: warn.append(f"RELOC_NAME: {sym} -> {t:08x} labelled '{lab}'")
     return (hard, warn, pairs)
 
 
