@@ -62,3 +62,31 @@ Output: `rebuild/manifest/function_partition/` (`SUMMARY.md` plus lists). Regene
 
 The tool does not change the dashboard, the manifest or the catalog. Whether unreferenced functions count toward the
 denominator is the owner's decision.
+
+## Pilot: landing the byte-identical lookalikes (owner: "try", 2026-12-04)
+
+Pool: 22,900 functions with no reference found, each byte-identical to a landed function.
+- 224 are not real twins. They contain a rel32 call or jump out of the body, so the same bytes reach a different callee.
+- 1,711 refer to absolute addresses. 20,965 are self-contained.
+- 87% are under 16 bytes. Together they repeat only 863 distinct landed bodies: `c3` 2,782×, `8b01c3` 2,177×,
+  `8bc1c20400` 1,253×, and so on.
+
+Start evidence: 18,126 have padding on both sides; 3,619 directly follow a terminator and abut the next start.
+
+**Dry run (nothing landed).** 30 sampled addresses were given temporary `_partition_twin` manifest rows and run through
+`verify_and_land.py` without `--land`, using the twin's landed source and flags. The manifest was restored afterwards.
+- 29 of 30 compiled to MATCH.
+- The one DIFFER was the leaf-name fallback grading the wrong symbol.
+- Under `LANDVERIFY_STRICT_LEAF=1` all 30 fail on the leaf name. Each twin source defines the twin's symbol, so one name
+  would serve two addresses.
+
+**What blocks landing at scale:**
+1. **Naming.** Only 21 of the 22,900 have any label, some of them `FUN_`. Neighbouring named functions share a class
+   for 3,201, but class-plus-shape is not a name, and a `ret` between two CCountedPointer members says nothing about
+   which member it is. Every row needs its own symbol (one address, one name), so landing means about 22,900 made-up
+   names. The 2026-11-10 rule bars address-only placeholders such as `sub_`.
+2. **Start evidence.** `MANIFEST_GAP_RECOVERY.md` requires an xref for a discovered start. That rule rejected this
+   population, 43,780 gap starts, in 2026-08. Here the evidence would be padding and shape instead.
+3. **Dashboard.** These rows would change both the numerator and the denominator of the coverage figure.
+
+All three are owner decisions. Byte-matching itself is not the obstacle.
