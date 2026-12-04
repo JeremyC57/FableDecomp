@@ -30,6 +30,11 @@ because none of the 31 is a catalog row.
 begin/end/size accessors). After 0x00A46530 `std::__linear_insert`, the gap 0x00A465E0..0x00A46680 holds 4 more. So the
 unmatched total undercounts by at least these 35 functions.
 
+**Two landed rows of the same kind already count:** 0x009F5DE9 (inside 0x009F5D70 CInputManager::LoadAllEventPackages)
+and 0x00A446F4 (inside 0x00A446A0 ThreadEntry) are 6-byte catch-block tails, `mov eax,<continuation> ; ret`, landed as
+stand-in members that return the continuation address as an integer literal. An owner ruling on interior rows should cover
+them too. The other eight `Catch@` catalog rows are not interior (a naming question, not this one).
+
 **Rows whose parent is not landed (outside this group):** 004199c0 and 005b9641 are not inside any catalog row.
 0x00C29A30 and 0x00C29A3C are the catch blocks of 0x00C298D0, below.
 
@@ -38,9 +43,10 @@ unmatched total undercounts by at least these 35 functions.
 `00c298d0/` holds the park50 primary and fixture, respelt onto `libpk/PKCHandleBasedMemoryPool.h` (owner naming
 2026-12-03). It is not registered. Blockers:
 
-1. **No genuine VC7.1 RTM `<vector>` in the Linux lane.** `$FABLE_VC71/include/vector` is an older 616-line Dinkumware
-   with no `_Insert_n`: an explicit instantiation fails with C2039. The owner's `D:\Tools\vc71` headers are the ones
-   retail used; no computer folder was attached to this session to reach them.
+1. **No genuine VC7.1 RTM `<vector>` in the Linux lane.** Both lane toolsets (`$S/wine/vc71rtm` and `$S/wine/vc71`) link
+   `include/vector` to the WinDDK 3790.1830 `inc/crt/vector`, an older 616-line Dinkumware with no `_Insert_n`: an
+   explicit instantiation fails with C2039. The owner's `D:\Tools\vc71` headers are expected to carry the VC7.1 one
+   (not seen from this session; no computer folder was attached).
 2. **Callee names.** The landed `_Xlen` (0x00C28DC0) and `_Ufill` (0x00C29840) carry public `QBE`/`QAE` spellings, while
    in Dinkumware VC7.1 they are protected (`IBE`/`IAE`). 0x00C28FA0 (`Fill_Elem0x4_00c28fa0`) and 0x00C29340
    (`UninitCopy_Dword_00c29340`) are still placeholders; with the genuine header they are `std::fill` and

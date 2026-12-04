@@ -6,7 +6,8 @@ S=sys.argv[1]; R=list(csv.DictReader(open(S+'/um/UNMATCHED_NOW.tsv'),delimiter='
 G={}
 gp='rebuild/candidates/manual/pending/2026-11-28_codex_pass31/GRADES_AT_BASE.json'
 if os.path.exists(gp): G=json.load(open(gp))['grades']
-INTERIOR={'004a1c41','008f92ef','00ba115c','00bc3f3d','00bd71cc','00564d5d','00d2988b','0074bc30','00537e70'}
+# unmatched rows inside landed parents (pending/2026-12-04_interior_rows/README.md; BOUNDS_FIX pool interior-2026-12-04)
+INTERIOR={'004a1c41','004a1c8e','004ca019','005239cd','00537e70','00564d5d','005eadd6','005eaf46','005eb08d','0074b77c','0074bc30','007c977c','007fae34','0080aad1','0080bfec','008f92ef','008f92fd','009277cb','00a446ce','00a446fa','00a44719','00a46594','00ba115c','00bc3f3d','00bd71cc','00bfeea9','00bfef20','00c0bf9b','00d2988b','00d6bb91','00f3fbe0'}
 def body(r):
     a=r['address']; t=(r['best_grade']+' '+r['reserve_note']).upper()
     if r['status'].startswith('landed'): return 'matches (landed)'
